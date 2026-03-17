@@ -75,26 +75,15 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     case RID_PROGRAM_DEPENDENCY_CHECK: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Programming Dependency check 0203";
 
-        Log_Info(m_paraRef.log) << "Start() Programming Dependency check";
-        const UInt32 counter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00);
+        auto diagProgramDepedenceCheckAck = m_providerPtr->diagProgramDepedenceCheck(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{diagProgramDepedenceCheckAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
 
-        if (counter == 3000) {
-            Log_Error(m_paraRef.log) << "Max Programming Dependency check";
-            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
-        }
-        else {
-            // ToDo compatibility check, currently by pass
-            RID_FF01_ProgramDepedenceCheckStartAck ridFf01ProgramDepedenceCheckAck{RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
-            Vector<UInt8> data{ridFf01ProgramDepedenceCheckAck.getPayload()};
-
-            operationOutput.responseData.assign(data.begin(), data.end());
-            OtaPersistence::setProgrammingDependencyCheckCounter(m_paraRef.persistence, counter + 1);
-
-            promise.set_value(operationOutput);
-            Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end";
-            Log_Trace(m_paraRef.log) << toString(data);
-        }
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end 0203";
+        Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
     case RID_SECURITY_SIGNATURE_VERIFY: {
@@ -160,7 +149,51 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
+    case RID_FILE_MD5_VALIDATION: {
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() File MD5 validation";
+        
+        RID_FF11_FileMD5ValidationStartAck fileMD5Validation{};
+        Vector<UInt8> data{fileMD5Validation.getPayload()};
+
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() File MD5 validation end";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
+    case RID_DIGITAL_SIGNATURE: {
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Digital Signature";
+        
+        RID_0204_DigitalSignatureStartAck digitalSignature{};
+        Vector<UInt8> data{digitalSignature.getPayload()};
+
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Digital Signature Check";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
+    case RID_ENCRYPTION_FACTOR_DISTRIBUTION: {
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Encryption Factor Distribution";
+        
+        RID_FF15_EncryptionFactorDistributionStartAck encryptionFactorDistribution{};
+        Vector<UInt8> data{encryptionFactorDistribution.getPayload()};
+
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Encryption Factor Distribution end";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
     default: {
+        Log_Error(m_paraRef.log) << "[DiagDownloadRid] Unsupported RID: " << std::hex << routineId;
+        promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
         break;
     }
     }

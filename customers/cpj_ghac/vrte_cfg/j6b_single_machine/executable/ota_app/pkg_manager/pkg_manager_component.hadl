@@ -1,8 +1,0 @@
-import RB.VRTE.UCM.PackageManagement
-
-package ota_app {
-    
-    component UCM_app{
-        provide pp_PackageManagement for PackageManagement
-    }
-}

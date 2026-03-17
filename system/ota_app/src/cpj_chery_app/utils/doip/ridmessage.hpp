@@ -23,6 +23,10 @@
 #define RIDMESSAGE_HPP
 
 #include "udsmessage.hpp"
+
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace bosch
 {
 namespace bsw
@@ -32,12 +36,14 @@ namespace otaclient
 using swupdate::utl::Deserialzers;
 using swupdate::utl::Serialzers;
 
-static constexpr UInt8 SID_RID_31 = 0x31;
-static constexpr UInt8 SID_RID_31_ACK = 0x71;
+constexpr UInt8 SID_RID_31 = 0x31;
+constexpr UInt8 SID_RID_31_ACK = 0x71;
 // RoutineControl
-static constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0xFF01;
-static constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
-static constexpr UInt16 RID_VERSION_INSTALLATION = 0xDD03;
+constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0xFF01;
+constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
+constexpr UInt16 RID_VERSION_INSTALLATION = 0xDD03;
+constexpr UInt16 RID_PREVENT_PARTITION_SWITCH = 0xDD0F;
+constexpr UInt16 RID_VERSION_SWITCHOVER = 0xDD04;
 
 // RoutineControl
 
@@ -193,6 +199,14 @@ public:
         : RID_MessageBaseStart{RID_PROGRAM_DEPENDENCY_CHECK}
     {
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(m_start);
+        std::ignore = setValue(m_rid);
+        return Serialzers::serialzeMsg();
+    }
 };
 
 class RID_FF01_ProgramDepedenceCheckStartAck : public RID_MessageBaseStartAck
@@ -217,6 +231,94 @@ public:
         return Serialzers::serialzeMsg();
     }
 
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+class RID_DD0F_PreventPartitionSwitchStart : public RID_MessageBaseStart
+{
+public:
+    RID_DD0F_PreventPartitionSwitchStart()
+        : RID_MessageBaseStart{RID_PREVENT_PARTITION_SWITCH}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(m_start);
+        std::ignore = setValue(m_rid);
+        return Serialzers::serialzeMsg();
+    }
+};
+
+class RID_DD0F_PreventPartitionSwitchStartAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        Failure = 0x01,
+    };
+    explicit RID_DD0F_PreventPartitionSwitchStartAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_PREVENT_PARTITION_SWITCH}
+        , m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+class RID_DD04_VersionSwitchoverStart : public RID_MessageBaseStart
+{
+public:
+    RID_DD04_VersionSwitchoverStart()
+        : RID_MessageBaseStart{RID_VERSION_SWITCHOVER}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(m_start);
+        std::ignore = setValue(m_rid);
+        return Serialzers::serialzeMsg();
+    }
+};
+
+class RID_DD04_VersionSwitchoverStartAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        Failure = 0x01,
+    };
+    explicit RID_DD04_VersionSwitchoverStartAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_VERSION_SWITCHOVER}
+        , m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(m_indicates);

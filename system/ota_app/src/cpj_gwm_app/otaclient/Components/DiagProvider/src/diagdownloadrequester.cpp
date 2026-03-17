@@ -22,6 +22,11 @@
 #include "diagprovider.hpp"
 #include "typesdefine.hpp"
 
+// PRQA S 5003, 2442 EOF
+// PRQA S 2442, 5003 EOF
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace
 {
 inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
@@ -108,6 +113,28 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
         else if (SID_REQ_DOWNLOAD_34 == sid) {
             //XBE3SZH - 20251028
             //need implement 34 service condition check here
+            const std::string ucmDirPath = "/ota/bsw/ucm";
+            const std::string updateZipPath = "/ota/bsw/update.zip";
+
+            std::string rmDirCmd = "rm -rf " + ucmDirPath;
+            int dirRet = system(rmDirCmd.c_str());
+            if (dirRet == 0) {
+                Log_Debug(m_paraRef.log) << "[OTA] Deleted directory via system cmd: " << ucmDirPath;
+            } else {
+                int exitCode = WEXITSTATUS(dirRet);
+                Log_Warn(m_paraRef.log) << "[OTA] Failed to delete dir (cmd exit code: " << exitCode << "): " << ucmDirPath;
+            }
+
+            std::string rmFileCmd = "rm -f " + updateZipPath;
+            int fileRet = system(rmFileCmd.c_str());
+            if (fileRet == 0) {
+                Log_Debug(m_paraRef.log) << "[OTA] Deleted file via system cmd: " << updateZipPath;
+            } else {
+                int exitCode = WEXITSTATUS(fileRet);
+                Log_Warn(m_paraRef.log) << "[OTA] Failed to delete file (cmd exit code: " << exitCode << "): " << updateZipPath;
+            }
+
+            m_upOrDown = SID_REQ_DOWNLOAD_34;
             Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request download - 34";
             if (reqData.size() < SID_34_MINIUM_DATA_LENGTH - 1) {
                 promise.SetError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
@@ -140,39 +167,101 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
                 Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request transfer file";
             }
         }
-        else if (SID_TRANS_DATA_36 == sid) {
-            // sid36 nrc 13 > 24 > 73 > 31, previous state should be sid36 or sid38
-            UInt64 maxBlockLen = getMaxNumberOfBlockLength();
-            if (maxBlockLen == 0) {
-                promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
-                Log_Warn(m_paraRef.log) << "max block len is 0, request sequence error, should call 38 service first";
-                return promise.get_future();
+        else if(SID_REQ_UPLOAD_35 == sid)
+        {
+            m_upOrDown = SID_REQ_UPLOAD_35;
+            UDS_35_Requestingtoupload udsuploadreq{};
+            if (udsuploadreq.deserialzeMsg(reqData)) {
+                    Log_Info(m_paraRef.log) << "[DiagUpload] 35 memoryAddress is "<< udsuploadreq.memoryAddress[0]<<udsuploadreq.memoryAddress[1]<<udsuploadreq.memoryAddress[2]<<udsuploadreq.memoryAddress[3];
+                    if(udsuploadreq.memoryAddress[1]>=0 && udsuploadreq.memoryAddress[1]<3)
+                    {
+                        m_upFileKd = udsuploadreq.memoryAddress[1];
+                        Log_Info(m_paraRef.log) << "[DiagUpload] set up_file_kd ";
+                    }
+            } else {
+                // qac fix
             }
-            // nrc13 will returned, if minium or max len check failed
-            // length check:
-            // requestData not include sid, while getMaxNumberOfBlockLength() including complete message length.
-            // max data length = getMaxNumberOfBlockLength() - sid length(1byte)
-            if (reqData.size() > maxBlockLen - 1) {
-                promise.SetError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
-                Log_Warn(m_paraRef.log) << "sid 36 block length is wrong! req block length: " << reqData.size() << ", max block length: " << maxBlockLen;
-                return promise.get_future();
-            }
+            m_providerPtr->resetFileReadContext(m_upFileKd);
+            UDS_35_RequestingtouploadAck diagRequestingtouploadAck(0x40,0x2002);
+            Log_Info(m_paraRef.log) << "[DiagUpload] request UPload - 35";
 
-            auto diagTransmittingDataAck = m_providerPtr->handlerDiagTransmittingData(reqData);
-            Vector<UInt8> data{diagTransmittingDataAck.getPayload()};
-            if (not diagTransmittingDataAck.hasError()) {
+            // Log_Info(m_paraRef.log) << "[DiagDownloadRequester] start getPayload - 35";
+            Vector<UInt8> data{diagRequestingtouploadAck.getPayload()};
+            Log_Trace(m_paraRef.log) << toString(data);
+            if (not diagRequestingtouploadAck.hasError()) {
+                const UInt64 maxBlockLen = diagRequestingtouploadAck.getMaxNumberOfBlockLength();
+                setMaxNumberOfBlockLength(maxBlockLen);
+                Log_Info(m_paraRef.log) << "[DiagUpload] 35 maxBlockLen is "<< maxBlockLen ;
                 operationOutput.responseData.assign(data.begin(), data.end());
                 promise.set_value(operationOutput);
             }
-            else {
-                ara::diag::DiagUdsNrcErrc udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
-                if (diagTransmittingDataAck.getUdsNrcError(udsNrcErrc)) {
-                    Log_Warn(m_paraRef.log) << "SID_TRANS_DATA_36 HandleMessage failed!";
-                    promise.SetError(udsNrcErrc);
+            // else {
+            //     ara::diag::DiagUdsNrcErrc udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
+            //     if (diagRequestingtoDownloadAck.getUdsNrcError(udsNrcErrc)) {
+            //         Log_Info(m_paraRef.log) << "SID_REQ_TRANSFER_FILE_34 HandleMessage failed!";
+            //         promise.SetError(udsNrcErrc);
+            //     }
+            //     else {
+            //         promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            //     }
+            // }
+
+            // m_providerPtr->resetTransferDataCounter();
+            Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request transfer file";
+
+        }
+        else if (SID_TRANS_DATA_36 == sid) {
+            if(m_upOrDown == SID_REQ_DOWNLOAD_34)
+            {
+                // sid36 nrc 13 > 24 > 73 > 31, previous state should be sid36 or sid38
+                UInt64 maxBlockLen = getMaxNumberOfBlockLength();
+                if (maxBlockLen == 0) {
+                    promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
+                    Log_Warn(m_paraRef.log) << "max block len is 0, request sequence error, should call 38 service first";
+                    return promise.get_future();
+                }
+                // nrc13 will returned, if minium or max len check failed
+                // length check:
+                // requestData not include sid, while getMaxNumberOfBlockLength() including complete message length.
+                // max data length = getMaxNumberOfBlockLength() - sid length(1byte)
+                if (reqData.size() > maxBlockLen - 1) {
+                    promise.SetError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
+                    Log_Warn(m_paraRef.log) << "sid 36 block length is wrong! req block length: " << reqData.size() << ", max block length: " << maxBlockLen;
+                    return promise.get_future();
+                }
+
+                auto diagTransmittingDataAck = m_providerPtr->handlerDiagTransmittingData(reqData);
+                Vector<UInt8> data{diagTransmittingDataAck.getPayload()};
+                if (not diagTransmittingDataAck.hasError()) {
+                    operationOutput.responseData.assign(data.begin(), data.end());
+                    promise.set_value(operationOutput);
                 }
                 else {
-                    promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+                    ara::diag::DiagUdsNrcErrc udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
+                    if (diagTransmittingDataAck.getUdsNrcError(udsNrcErrc)) {
+                        Log_Warn(m_paraRef.log) << "SID_TRANS_DATA_36 HandleMessage failed!";
+                        promise.SetError(udsNrcErrc);
+                    }
+                    else {
+                        promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+                    }
                 }
+            }else if(m_upOrDown == SID_REQ_UPLOAD_35)
+            {
+                const UInt64 maxBlockLen = getMaxNumberOfBlockLength();
+                if (maxBlockLen == 0) {
+                    promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
+                    Log_Warn(m_paraRef.log) << "[UPLOAD_35]max block len is 0, request sequence error, should call 38 service first";
+                    return promise.get_future();
+                }
+                auto diagTransmittingDataAck = m_providerPtr->handlerDiagTransmittingUploadData(reqData, m_upFileKd);
+                
+                Vector<UInt8> data{diagTransmittingDataAck.getPayload()};
+                if (not diagTransmittingDataAck.hasError()) {
+                    operationOutput.responseData.assign(data.begin(), data.end());
+                    promise.set_value(operationOutput);
+                }
+
             }
         }
         else if (SID_REQ_EXIT_DOWNLOAD_37 == sid) {

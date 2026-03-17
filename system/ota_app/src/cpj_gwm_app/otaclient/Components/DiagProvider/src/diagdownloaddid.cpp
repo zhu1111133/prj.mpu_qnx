@@ -22,11 +22,19 @@
 
 #include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
 #include <ara/diag/generic_data_identifier.h>   /*PRQA S 1012 ++*/
+#include <algorithm>
 #include <memory>
 #include <cctype>
+#include <iomanip>
+#include <filesystem>
 #include <fstream>
-
+#include <sys/stat.h>
 #include "didmessage.hpp"
+
+// PRQA S 5003, 2442 EOF
+// PRQA S 2442, 5003 EOF
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 
 #ifdef __cplusplus
 extern "C" {
@@ -47,6 +55,50 @@ inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload
     //std::ignore = out.flags(ostFlag);
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
+}
+
+inline std::string bytesToHex(const bosch::bsw::Vector<bosch::bsw::UInt8>& data)
+{
+    std::ostringstream out{};
+    out << std::hex << std::setfill('0');
+    for (const auto byte : data) {
+        out << std::setw(2) << static_cast<unsigned int>(byte);
+    }
+    return out.str();
+}
+
+inline int hexNibble(const char c)
+{
+    if ((c >= '0') && (c <= '9')) {
+        return c - '0';
+    }
+    if ((c >= 'a') && (c <= 'f')) {
+        return (c - 'a') + 10;
+    }
+    if ((c >= 'A') && (c <= 'F')) {
+        return (c - 'A') + 10;
+    }
+    return -1;
+}
+
+inline bool hexToBytes(const bosch::bsw::String& hex, bosch::bsw::Vector<bosch::bsw::UInt8>& out)
+{
+    if (hex.empty() || (hex.size() % 2U != 0U)) {
+        return false;
+    }
+
+    out.clear();
+    out.reserve(hex.size() / 2U);
+    for (size_t i = 0; i < hex.size(); i += 2U) {
+        const int hi = hexNibble(hex[i]);
+        const int lo = hexNibble(hex[i + 1U]);
+        if ((hi < 0) || (lo < 0)) {
+            out.clear();
+            return false;
+        }
+        out.push_back(static_cast<bosch::bsw::UInt8>((hi << 4) | lo));
+    }
+    return true;
 }
 }  // namespace
 
@@ -82,6 +134,30 @@ void DiagDownloadDid::handleFingerPrintReadData(UInt8& year, UInt8& month, UInt8
         // Default to 10 bytes filled with 0x00
         const String fillData(UDS_F184CMD_FINGERPRINT_TOTAL_LEN, '\0');
         data = fillData;
+    }
+}
+
+void DiagDownloadDid::handleFingerPrintF0FFReadData(UInt8& year, UInt8& month, UInt8& day, UInt8& hour, UInt8& minute, UInt8& second, String& data)
+{
+    if (year == 0) {
+        year = UDS_F184CMD_YEARS_DEFAULT_VALUE;
+    }
+    if (month == 0) {
+        month = UDS_F184CMD_MONTHS_DEFAULT_VALUE;
+    }
+    if (day == 0) {
+        day = UDS_F184CMD_DAYS_DEFAULT_VALUE;
+    }
+    if (data.empty()) {
+        const Vector<UInt8> fillData(UDS_F0FFCMD_FINGERPRINT_TOTAL_LEN, 0xFF);
+        Vector<UInt8> raw{fillData};
+        raw[0] = year;
+        raw[1] = month;
+        raw[2] = day;
+        raw[3] = hour;
+        raw[4] = minute;
+        raw[5] = second;
+        data.assign(raw.begin(), raw.end());
     }
 }
 
@@ -155,6 +231,29 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
     Log_Info(m_paraRef.log) << "[DiagDownloadDid] Final SW version (size=" << data.size() << "): " << data;
 }
 
+bool execCpCmd(const std::string& src, const std::string& dst) {
+    //std::string cmd = "cp " + src + " " + dst;
+    //int ret = system(cmd.c_str());
+    //// if (ret != 0) Log_Error(m_paraRef.log) << "cp failed: " << src << " -> " << dst;
+    //return ret == 0;
+    
+    // avoid use of system() for better security and reliability, 
+    // use std::filesystem instead (C++17)
+    std::error_code ec;
+    const bool ok = std::filesystem::copy_file(src, dst, std::filesystem::copy_options::overwrite_existing, ec);
+    // if (!ok) Log_Error(m_paraRef.log) << "copy failed: " << src << " -> " << dst << ", ec=" << ec.message();
+    return ok && !ec;
+}
+
+UInt32 getFileSize(const std::string& filePath) {
+    struct stat st;
+    if (stat(filePath.c_str(), &st) != 0) {
+        // Log_Error(m_paraRef.log) << "get size failed: " << filePath;
+        return 0;
+    }
+    return static_cast<UInt32>(st.st_size);
+}
+
 ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput>
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
@@ -162,75 +261,151 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     std::ignore = dataIdentifier;
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
-
+    Log_Debug(m_paraRef.log) << "Start() did is " << dataIdentifier;
     //    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read, sid: " << std::hex << Int32(dataIdentifier);
     ara::core::Promise<ara::diag::GenericDataIdentifier::OperationOutput, ara::core::ErrorCode> promise;
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::diag::GenericDataIdentifier::OperationOutput operationOutput{};
     // Response data of positive respone message
     switch (dataIdentifier) {
-    case DID_SOFTWARE_FINGERPRINT: {
-        UInt8 readSupplier = 0;
+    case DID_SOFTWARE_FINGERPRINT_gwm: {
         UInt8 readYear = 0;
         UInt8 readMonth = 0;
         UInt8 readDay = 0;
+        UInt8 readHour = 0;
+        UInt8 readMinute = 0;
+        UInt8 readSecond = 0;
         String strData{""};
-        strData = OtaPersistence::getFingerprintData(m_paraRef.persistence, strData);
+        strData = OtaPersistence::getFingerprintDataF0FF(m_paraRef.persistence, strData);
 
-        // If persistence returned 10 bytes, parse supplier/year/month/day and serial; otherwise fallback to defaults
-        if (strData.size() >= static_cast<size_t>(UDS_F184CMD_FINGERPRINT_TOTAL_LEN)) {
-            Vector<UInt8> raw(strData.begin(), strData.end());
-            readSupplier = static_cast<UInt8>(raw[0]);
-            readYear = static_cast<UInt8>(raw[1]);
-            readMonth = static_cast<UInt8>(raw[2]);
-            readDay = static_cast<UInt8>(raw[3]);
-            Vector<UInt8> serial{raw.begin() + 4, raw.begin() + 10};
-            Vector<UInt8> payload{};
-            payload.push_back(readSupplier);
-            payload.push_back(readYear);
-            payload.push_back(readMonth);
-            payload.push_back(readDay);
-            payload.insert(payload.end(), serial.begin(), serial.end());
-            DID_F184_FingerPrintDataReadingAck fingerPrintDataReading(readSupplier, readYear, readMonth, readDay, std::move(serial));
+        Vector<UInt8> raw{};
+        if (!hexToBytes(strData, raw)) {
+            raw.assign(strData.begin(), strData.end());
+        }
+
+        if (raw.empty()) {
+            String defaultData{};
+            handleFingerPrintF0FFReadData(readYear, readMonth, readDay, readHour, readMinute, readSecond, defaultData);
+            raw.assign(defaultData.begin(), defaultData.end());
+        }
+
+        if (raw.size() < UDS_F0FFCMD_FINGERPRINT_TOTAL_LEN) {
+            Vector<UInt8> filled(UDS_F0FFCMD_FINGERPRINT_TOTAL_LEN, 0xFF);
+            const size_t copyLen = (raw.size() < filled.size()) ? raw.size() : filled.size();
+            std::copy(raw.begin(), raw.begin() + static_cast<std::ptrdiff_t>(copyLen), filled.begin());
+            raw = std::move(filled);
+        }
+
+        if (raw.size() >= static_cast<size_t>(UDS_F0FFCMD_FINGERPRINT_TOTAL_LEN)) {
+            readYear = static_cast<UInt8>(raw[0]);
+            readMonth = static_cast<UInt8>(raw[1]);
+            readDay = static_cast<UInt8>(raw[2]);
+            readHour = static_cast<UInt8>(raw[3]);
+            readMinute = static_cast<UInt8>(raw[4]);
+            readSecond = static_cast<UInt8>(raw[5]);
+            //Vector<UInt8> rest{raw.begin() + 6, raw.begin() + 48};
+            //DID_F0FF_FingerPrintDataReadingAck fingerPrintDataReading(readYear, readMonth, readDay, readHour, readMinute, readSecond, std::move(rest));
+            Vector<UInt8> testerSupplierId(raw.begin() + 6, raw.begin() + 10);
+            Vector<UInt8> testerSerialNumber(raw.begin() + 10, raw.begin() + 16);
+            Vector<UInt8> shopOrGarageCoding(raw.begin() + 16, raw.begin() + 20);
+            Vector<UInt8> supplierSpecificFingerPrintData(raw.begin() + 20, raw.begin() + 26);
+            Vector<UInt8> fotaMasterNodeSerialNumber(raw.begin() + 26, raw.begin() + 48);
+            DID_F0FF_FingerPrintDataReadingAck fingerPrintDataReading(readYear,
+                                                                     readMonth,
+                                                                     readDay,
+                                                                     readHour,
+                                                                     readMinute,
+                                                                     readSecond,
+                                                                     std::move(testerSupplierId),
+                                                                     std::move(testerSerialNumber),
+                                                                     std::move(shopOrGarageCoding),
+                                                                     std::move(supplierSpecificFingerPrintData),
+                                                                     std::move(fotaMasterNodeSerialNumber));
             Vector<UInt8> data{fingerPrintDataReading.getPayload()};
-            Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: return data size: " << data.size();
+            Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint F0FF: return data size: " << data.size();
             operationOutput.responseData.assign(data.begin(), data.end());
             promise.set_value(operationOutput);
             Log_Trace(m_paraRef.log) << toString(data);
             break;
         }
-
-        // fallback: no stored fingerprint, use defaults
-        handleFingerPrintReadData(readYear, readMonth, readDay, strData);
-        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint (default): " << strData;
-        Vector<UInt8> vData(strData.begin(), strData.end());
-        Vector<UInt8> serial(6, 0x00);
-        if (vData.size() >= 10) {
-            serial.assign(vData.begin() + 4, vData.begin() + 10);
+        break;
+    }
+case DID_SW_VERSION_gwm: {
+    String strData{""};
+    handleSwVersionRead(strData);
+    const UInt8 fixedHeader[] = {
+        0x2A, 0x2F, 0x01, 0x71,
+        0x52, 0x42, 0x5F, 0x41, 0x55, 0x54, 0x4F
+    };
+    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: " << strData;
+    Vector<UInt8> customData{};
+    customData.push_back(0x02);
+    customData.insert(customData.cend(), std::begin(fixedHeader), std::end(fixedHeader));
+    //Node Address
+    for (int i = 0; i < 9; ++i) {
+        customData.push_back(static_cast<UInt8>('0'));
+    }
+    //SWID
+    constexpr char swid[] = "S019A04XKN71-FW";
+    for (size_t i = 0; i < (sizeof(swid) - 1U); ++i) {
+        const unsigned char swidChar = static_cast<unsigned char>(swid[i]);
+        customData.push_back(static_cast<UInt8>(swidChar));
+    }
+    customData.push_back(0x2F);
+    customData.push_back(0x2F);
+    // Tool Version 
+    for (int i = 0; i < 8; ++i) {
+        customData.push_back(static_cast<UInt8>('0'));
+    }
+    // SW Version
+    if (strData.length() == 15) {
+        for (const char c : strData) {
+            const unsigned char dataChar = static_cast<unsigned char>(c);
+            customData.push_back(static_cast<UInt8>(dataChar));
         }
-        DID_F184_FingerPrintDataReadingAck fingerPrintDataReading(readSupplier, readYear, readMonth, readDay, std::move(serial));
-        Vector<UInt8> data{fingerPrintDataReading.getPayload()};
-        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: return data size: " << data.size();
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        Log_Trace(m_paraRef.log) << toString(data);
-
-        break;
     }
-    case DID_SW_VERSION: {
-        String strData{""};
-        handleSwVersionRead(strData);
-        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: " << strData;
-        Vector<UInt8> vData(strData.begin(), strData.end());
-        DID_198D_SwVersionReadingAck swVersionReading(std::move(vData));
-        Vector<UInt8> data{swVersionReading.getPayload()};
-        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: return data size: " << data.size();
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        Log_Trace(m_paraRef.log) << toString(data);
-
-        break;
+    // Stop
+    customData.push_back(0x2F);
+    customData.push_back(0x2A);
+    customData.insert(customData.cend(), std::begin(fixedHeader), std::end(fixedHeader));
+    // NodeAddress
+    for (int i = 0; i < 9; ++i) {
+        customData.push_back(static_cast<UInt8>('0'));
     }
+    // SWID
+    for (size_t i = 0; i < (sizeof(swid) - 1U); ++i) {
+        const unsigned char swidChar = static_cast<unsigned char>(swid[i]);
+        customData.push_back(static_cast<UInt8>(swidChar));
+    }
+    // End
+    customData.push_back(0x2F);
+    customData.push_back(0x2F);
+    // Tool Version
+    for (int i = 0; i < 8; ++i) {
+        customData.push_back(static_cast<UInt8>('0'));
+    }
+    // SW Version 
+    constexpr char strData1[] = "GWM_BL01V6";
+    for (size_t i = 0; i < (sizeof(strData1) - 1U); ++i) {
+        const unsigned char dataChar = static_cast<unsigned char>(strData1[i]);
+        customData.push_back(static_cast<UInt8>(dataChar));
+    }
+    for (int i = 0; i < 5; ++i) {
+        customData.push_back(static_cast<UInt8>(0x20));
+    }
+    customData.push_back(0x2F);
+    customData.push_back(0x2A);
+
+    DID_198D_SwVersionReadingAck swVersionReading(std::move(customData));
+    Vector<UInt8> data{swVersionReading.getPayload()};
+    
+    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: return data size: " << data.size();
+    operationOutput.responseData.assign(data.begin(), data.end());
+    promise.set_value(operationOutput);
+    Log_Trace(m_paraRef.log) << toString(data);
+
+    break;
+}
     case DID_CURRENT_RUNNING_PATITION_INFO: {
         // this is workaroud for bootchain read by otaclient
         {
@@ -287,11 +462,55 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
         break;
     }
-    case DID_INSTALLATION_PROGRESS: {
+    case DID_INSTALLATION_PROGRESS_gwm: {
         if (nullptr != m_providerPtr) {
             auto installProgressObtaining = m_providerPtr->diagInstallationProgressandResultObtaining().get(); /*PRQA S 0469 ++*/
-
             Vector<UInt8> data{installProgressObtaining.getPayload()};
+            const UInt8 progressValue = installProgressObtaining.installProgress;
+            Log_Info(m_paraRef.log) << "[DiagDownloadDid] now actually progress is" << static_cast<int>(progressValue) << "%.";
+            Log_Info(m_paraRef.log) << "[DiagDownloadDid] get Data is : " << toString(data);
+            
+            const auto triggerReboot = [this]() {
+                if (m_providerPtr) {
+                    m_providerPtr->requestSystemReboot();
+                    //OtaPersistence::setRebootAfterActivateFlag(m_paraRef.persistence, true);
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Triggered system reboot via DiagProvider";
+                }
+                else {
+                    Log_Error(m_paraRef.log) << "[DiagDownloadDid] Trigger reboot failed: m_providerPtr is null";
+                }
+            };
+
+            UInt8 progressByte = progressValue;
+            if (data.size() > 5) {
+                progressByte = data[5];
+            }
+            
+            // if rebooted, send 100%, only install succeed.
+            if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
+                if (data.size() > 5 && data[4] == 0x00) {
+                    data[5] = 0x64;
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] rebooted, sent 100%.";
+                }
+                //Log_Info(m_paraRef.log) << "[DiagDownloadDid] rebooted, sent 100%.";
+            }
+
+            if (progressByte >= 0x64 && data[4] == 0x00) {
+                // make sure success
+                const Bool rebooted = OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false);
+                if (!rebooted) {
+                    if (data.size() > 5) {
+                        data[4] = 0x02; // make status "installing"
+                        data[5] = 0x62;
+                    }
+                    OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, true);
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Installation complete, triggering reboot first, sent 98%, it will reboot tiwce.";
+                    triggerReboot();
+                }
+            } else {
+                OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
+            }
+
             operationOutput.responseData.assign(data.begin(), data.end());
             promise.set_value(operationOutput);
 
@@ -304,6 +523,101 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
         break;
     }
+    case DID_HW_VERSION: {
+        {
+            Vector<UInt8> data{};
+            if (m_providerPtr) {
+                Log_Info(m_paraRef.log) << "Start() DID_HW_VERSION AB";
+                data.push_back(0x01); /*PRQA S 3715 EOF*/
+                data.push_back(0x2A);
+                data.push_back(0x2F);
+                for (int i = 0; i < 9; ++i) {
+                    data.push_back('0');
+                }
+                constexpr char partNumber[] = "3609104XKN71A";
+                for (size_t i = 0; i < (sizeof(partNumber) - 1U); ++i) {
+                    const unsigned char partChar = static_cast<unsigned char>(partNumber[i]);
+                    data.push_back(static_cast<UInt8>(partChar));
+                }
+                data.push_back(0x2F);
+                data.push_back(0x2F);
+                constexpr char serialNumber[] = "260306FFFF";
+                for (size_t i = 0; i < (sizeof(serialNumber) - 1U); ++i) {
+                    const unsigned char serialChar = static_cast<unsigned char>(serialNumber[i]);
+                    data.push_back(static_cast<UInt8>(serialChar));
+                }
+                data.push_back(0x2F);
+                data.push_back(0x2A);
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+            }
+        }
+        break;
+    }
+    case DID_DIAGmod_VERSION: {
+        {
+            Vector<UInt8> data{};
+            if (m_providerPtr) {
+                Log_Info(m_paraRef.log) << "Start() DID_DIAGmod_VERSION";
+                data.push_back(0); /*PRQA S 3715 EOF*/
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+            }
+        }
+        break;
+    }
+    case DID_LOGFILE_INFORMATION: {
+        {
+            Vector<UInt8> data{};
+            if (m_providerPtr) {
+                Log_Info(m_paraRef.log) << "Start() DID_LOGFILE_INFORMATION 1";
+
+                Vector<SingleLogFileInfo> logFiles = {
+                    // otaclient.log:151KB=154624 bytes
+                    {0x2A2F, 0x00000000,0, "otaclien.log", 0x2F2A},
+                    // pkg_manager.log:30KB=30720 bytes
+                    {0x2A2F, 0x00010000,0, "pkg_manage.log", 0x2F2A},
+                    // vpkg_manager.log:34KB=34816 bytes
+                    {0x2A2F, 0x00020000,0, "vpkg_manage.log", 0x2F2A}
+                };
+                Vector<std::string> log1Paths = {
+                    "/ota/bsw/log/otaclient.log1",
+                    "/ota/bsw/log/pkg_manager.log1",
+                    "/ota/bsw/log/vpkg_manager.log1"
+                };
+                execCpCmd("/ota/bsw/log/otaclient.log", log1Paths[0]);
+                execCpCmd("/ota/bsw/log/pkg_manager.log", log1Paths[1]);
+                execCpCmd("/ota/bsw/log/vpkg_manager.log", log1Paths[2]);
+
+                for (size_t i = 0; i < logFiles.size(); ++i) {
+                    UInt32 actualSize = getFileSize(log1Paths[i]);
+                    if (actualSize > 0) {
+                        logFiles[i].memorySize = actualSize;
+                    }
+                }
+                DID_F1BB_SwVersionReadingAck logAck(std::move(logFiles));
+                data = logAck.getPayload();
+                Log_Info(m_paraRef.log) << "data.size" << data.size();
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+                Log_Trace(m_paraRef.log) << toString(data);
+                // data.push_back('D'); /*PRQA S 3715 EOF*/
+                // operationOutput.responseData.assign(data.begin(), data.end());
+                // promise.set_value(operationOutput);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+            }
+        }
+        break;
+    }
+    
     case DID_NUMBER_OF_PROGRAM_SUCCESS: {
         UInt32 installSuccessCounter{0};
         installSuccessCounter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, installSuccessCounter);
@@ -384,6 +698,66 @@ Bool DiagDownloadDid::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String d
     return ret;
 }
 
+Bool DiagDownloadDid::JudgeFingerPrintF0FFWriteData(UInt8 month,
+                                                    UInt8 day,
+                                                    UInt8 hour,
+                                                    UInt8 minute,
+                                                    UInt8 second,
+                                                    const Vector<UInt8>& testerSupplierId,
+                                                    const Vector<UInt8>& testerSerialNumber,
+                                                    const Vector<UInt8>& shopOrGarageCoding,
+                                                    const Vector<UInt8>& supplierSpecificFingerPrintData,
+                                                    const Vector<UInt8>& fotaMasterNodeSerialNumber) const
+{
+    if (month < UDS_F184CMD_MONTHS_MIN_VALUE || month > UDS_F184CMD_MONTHS_MAX_VALUE) {
+        Log_Error(m_paraRef.log) << "Fingerprint F0FF month is illegal! : " << static_cast<UInt32>(month);
+        return false;
+    }
+    if (day < UDS_F184CMD_DAYS_MIN_VALUE || day > UDS_F184CMD_DAYS_MAX_VALUE) {
+        Log_Error(m_paraRef.log) << "Fingerprint F0FF day is illegal! : " << static_cast<UInt32>(day);
+        return false;
+    }
+    if (hour < UDS_F0FFCMD_HOURS_MIN_VALUE || hour > UDS_F0FFCMD_HOURS_MAX_VALUE) {
+        Log_Error(m_paraRef.log) << "Fingerprint F0FF hour is illegal! : " << static_cast<UInt32>(hour);
+        return false;
+    }
+    if (minute < UDS_F0FFCMD_MINUTES_MIN_VALUE || minute > UDS_F0FFCMD_MINUTES_MAX_VALUE) {
+        Log_Error(m_paraRef.log) << "Fingerprint F0FF minute is illegal! : " << static_cast<UInt32>(minute);
+        return false;
+    }
+    if (second < UDS_F0FFCMD_SECONDS_MIN_VALUE || second > UDS_F0FFCMD_SECONDS_MAX_VALUE) {
+        Log_Error(m_paraRef.log) << "Fingerprint F0FF second is illegal! : " << static_cast<UInt32>(second);
+        return false;
+    }
+
+    const auto allBytesAreFF = [this](const Vector<UInt8>& dataField, const char* fieldName) {
+        for (const auto item : dataField) {
+            if (item != 0xFF) {
+                Log_Error(m_paraRef.log) << "Fingerprint F0FF " << fieldName << " is illegal!";
+                return false;
+            }
+        }
+        return true;
+    };
+
+    if (!allBytesAreFF(testerSupplierId, "tester supplier id")) {
+        return false;
+    }
+    if (!allBytesAreFF(testerSerialNumber, "tester serial number")) {
+        return false;
+    }
+    if (!allBytesAreFF(shopOrGarageCoding, "shop or garage coding")) {
+        return false;
+    }
+    if (!allBytesAreFF(supplierSpecificFingerPrintData, "supplier specific finger print data")) {
+        return false;
+    }
+    if (!allBytesAreFF(fotaMasterNodeSerialNumber, "fota master node serial number")) {
+        return false;
+    }
+    return true;
+}
+
 ara::core::Future<void>
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
@@ -400,7 +774,7 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
 
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
 
-    if (dataIdentifier == DID_SOFTWARE_FINGERPRINT) {
+    if (dataIdentifier == DID_SOFTWARE_FINGERPRINT_gwm) {
         const UInt32 counter = OtaPersistence::getProgrammingAttemptsCounter(m_paraRef.persistence, 0x00);
         if (counter == 3000) {
             Log_Error(m_paraRef.log) << "Max Programming Attempts Counter";
@@ -408,49 +782,62 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
         }
         else {
             OtaPersistence::setProgrammingAttemptsCounter(m_paraRef.persistence, counter + 1);
-            DID_F184_FingerPrintDataWriting fingerPrintDataWriting{};
-            std::ignore = fingerPrintDataWriting.deserialzeMsg(reqData);
-
-            // Build 10-byte raw data: supplierId, year, month, day, serial(6)
-            Vector<UInt8> raw(UDS_F184CMD_FINGERPRINT_TOTAL_LEN, 0x00);
-            raw[0] = fingerPrintDataWriting.supplierId;
-            raw[1] = fingerPrintDataWriting.year;
-            raw[2] = fingerPrintDataWriting.month;
-            raw[3] = fingerPrintDataWriting.day;
-            // data vector should contain 6 bytes of serial
-            if (fingerPrintDataWriting.data.size() < 6) {
-                // left-pad serial to 6 bytes with 0x00
-                auto missing = 6 - fingerPrintDataWriting.data.size();
-                // insert existing data at the end
-                for (size_t i = 0; i < missing; ++i) {
-                    raw[4 + i] = 0x00;
-                }
-                for (size_t i = 0; i < fingerPrintDataWriting.data.size(); ++i) {
-                    raw[4 + missing + i] = fingerPrintDataWriting.data[i];
-                }
+            DID_F0FF_FingerPrintDataWriting fingerPrintDataWriting{};
+            if (!fingerPrintDataWriting.deserialzeMsg(reqData)) {
+                Log_Error(m_paraRef.log) << "Write fingerprint F0FF: deserialze failed!";
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
             }
             else {
-                for (size_t i = 0; i < 6; ++i) {
-                    raw[4 + i] = fingerPrintDataWriting.data[i];
+                if (JudgeFingerPrintF0FFWriteData(fingerPrintDataWriting.month,
+                                                  fingerPrintDataWriting.day,
+                                                  fingerPrintDataWriting.hour,
+                                                  fingerPrintDataWriting.minute,
+                                                  fingerPrintDataWriting.second,
+                                                  fingerPrintDataWriting.testerSupplierId,
+                                                  fingerPrintDataWriting.testerSerialNumber,
+                                                  fingerPrintDataWriting.shopOrGarageCoding,
+                                                  fingerPrintDataWriting.supplierSpecificFingerPrintData,
+                                                  fingerPrintDataWriting.fotaMasterNodeSerialNumber)) {
+                    Vector<UInt8> raw(UDS_F0FFCMD_FINGERPRINT_TOTAL_LEN, 0xFF);
+                    raw[0] = fingerPrintDataWriting.year;
+                    raw[1] = fingerPrintDataWriting.month;
+                    raw[2] = fingerPrintDataWriting.day;
+                    raw[3] = fingerPrintDataWriting.hour;
+                    raw[4] = fingerPrintDataWriting.minute;
+                    raw[5] = fingerPrintDataWriting.second;
+                    if (fingerPrintDataWriting.testerSupplierId.size() == 4) {
+                        std::copy(fingerPrintDataWriting.testerSupplierId.begin(),
+                                  fingerPrintDataWriting.testerSupplierId.end(),
+                                  raw.begin() + 6);
+                    }
+                    if (fingerPrintDataWriting.testerSerialNumber.size() == 6) {
+                        std::copy(fingerPrintDataWriting.testerSerialNumber.begin(),
+                                  fingerPrintDataWriting.testerSerialNumber.end(),
+                                  raw.begin() + 10);
+                    }
+                    if (fingerPrintDataWriting.shopOrGarageCoding.size() == 4) {
+                        std::copy(fingerPrintDataWriting.shopOrGarageCoding.begin(),
+                                  fingerPrintDataWriting.shopOrGarageCoding.end(),
+                                  raw.begin() + 16);
+                    }
+                    if (fingerPrintDataWriting.supplierSpecificFingerPrintData.size() == 6) {
+                        std::copy(fingerPrintDataWriting.supplierSpecificFingerPrintData.begin(),
+                                  fingerPrintDataWriting.supplierSpecificFingerPrintData.end(),
+                                  raw.begin() + 20);
+                    }
+                    if (fingerPrintDataWriting.fotaMasterNodeSerialNumber.size() == 22) {
+                        std::copy(fingerPrintDataWriting.fotaMasterNodeSerialNumber.begin(),
+                                  fingerPrintDataWriting.fotaMasterNodeSerialNumber.end(),
+                                  raw.begin() + 26);
+                    }
+                    const String combinedData = bytesToHex(raw);
+                    OtaPersistence::setFingerprintDataF0FF(m_paraRef.persistence, combinedData);
+                    promise.set_value();
                 }
-            }
-
-            // Validation: ensure month/day within allowed ranges and printable serial bytes
-            String serialStr(raw.begin() + 4, raw.end());
-            const String combinedData(raw.begin(), raw.end());
-            if (JudgeFingerPrintWriteData(fingerPrintDataWriting.month, fingerPrintDataWriting.day, serialStr)) {
-                // Persist year/month/day via existing APIs for compatibility
-                OtaPersistence::setFingerPrintYear(m_paraRef.persistence, fingerPrintDataWriting.year);
-                OtaPersistence::setFingerPrintMonth(m_paraRef.persistence, fingerPrintDataWriting.month);
-                OtaPersistence::setFingerPrintDay(m_paraRef.persistence, fingerPrintDataWriting.day);
-                // Persist raw 10-byte fingerprint as string
-                OtaPersistence::setFingerprintData(m_paraRef.persistence, combinedData);
-
-                promise.set_value();
-            }
-            else {
-                Log_Error(m_paraRef.log) << "Write fingerprint: writing data is illegal!";
-                promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+                else {
+                    Log_Error(m_paraRef.log) << "Write fingerprint F0FF: writing data is illegal!";
+                    promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+                }
             }
         }
     }

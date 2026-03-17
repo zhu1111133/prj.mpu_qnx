@@ -9,6 +9,8 @@
  // Other modules should check this before attempting IPC calls.
  extern std::atomic<bool> g_ipc_is_ready;
 
+namespace diagapp {
+
  //Bit length per byte
  constexpr uint8_t BITS_PER_BYTE         = 8;
 
@@ -20,6 +22,12 @@
 
  //Service identifier for Read DID service
  constexpr uint8_t SID_READ_DID = 0x22;
+
+   //Service identifier for clear dtcservice
+ constexpr uint8_t SID_CLEAR_DTC = 0x14;
+
+   //POSITIVE RESPONSE for CLEAR DTC
+   constexpr uint8_t POS_RESP_CLEAR_DTC = 0x54;
 
  //Service identifier for Read DID service
  constexpr uint8_t SID_ECU_RESET = 0x11;
@@ -57,6 +65,11 @@ constexpr uint8_t SID_ACK = 0xA0u;
  constexpr uint8_t SEC_LEVEL1_SUBFUN_01 = 0x01;
 
  constexpr uint8_t SEC_LEVEL1_SUBFUN_02 = 0x02;
+
+// Error response code for pending request
+constexpr uint8_t NRC_78 = 0x78;
+
+} // namespace diagapp
 
 // Initialize IPC channel
 bool initialize_ipc();

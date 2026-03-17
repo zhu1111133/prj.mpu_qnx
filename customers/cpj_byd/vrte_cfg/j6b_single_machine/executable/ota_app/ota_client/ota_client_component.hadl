@@ -27,7 +27,7 @@ package ota_app {
 			provide PP_Program_Success_Num for Update_Diag_DID
 			/*Port for SW version did 198D*/
 			provide PP_SW_Version for Update_Diag_DID
-			/*Port for Programming dependency check rid ff01*/
+			/*Port for Programming dependency check rid 0203*/
 			provide PP_Program_Dependency_Check for Update_Diag_RID
 			/*Port for Security signature verification rid DD02*/
 			provide PP_Security_Signature_Verify for Update_Diag_RID
@@ -37,7 +37,12 @@ package ota_app {
 			provide PP_SW_Install_Progress_Check for Update_Diag_RID
 			/*Port for Software install status check rid FF14*/
 			provide PP_SW_Install_Status_Check for Update_Diag_RID
-
+			/*Port for File MD5 validation rid FF11*/
+			provide PP_File_MD5_Validation for Update_Diag_RID
+			/*Port for digital signature rid 0204*/
+			provide PP_Digital_Signature for Update_Diag_RID
+			/*Port for encryption factor distribution rid FF15*/
+			provide PP_Encryption_Factor_Distribution for Update_Diag_RID
 			}
     
 	component OTAClient {

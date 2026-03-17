@@ -142,7 +142,6 @@ parameters:
         variant: mpc4_base
         test_selection: test/test_management/platform/test_selections/sw_int_test/test_selections/nightly/testselection_nightly.tl.yaml
         test_suite: test/test_management/platform/test_suites/sw_int_test/test_suites/smoke-tests
-        needs_upload: true
         smoketest_upload: true
         gtest:
           enabled: false
@@ -162,15 +161,15 @@ parameters:
       dafuq:
         enabled: true
         artifactory_upload: false
-
+    # cpj_nissan is variant build of nissan l21c which project is pending, so disable build
     - name: cpj_nissan
       build:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -184,7 +183,7 @@ parameters:
         qac_min_severity: 2
         artifactory_upload: false
       coverity:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
@@ -197,7 +196,7 @@ parameters:
         coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool

@@ -123,7 +123,6 @@ parameters:
           variant: mpc4_base
           test_selection: test/test_management/platform/test_selections/sw_int_test/test_selections/nightly/testselection_nightly.tl.yaml
           test_suite: test/test_management/platform/test_suites/sw_int_test/test_suites/smoke-tests
-          needs_upload: true
           smoketest_upload: true
           gtest:
             enabled: false

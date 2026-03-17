@@ -1171,8 +1171,9 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             // For OTA, should request reboot system by ourself
             //const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
             //if (shouldReboot) {
-                Log_Info(m_paraRef.log) << "reboot system after sw install, reset to post steps";
-                getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
+            
+                //Log_Info(m_paraRef.log) << "reboot system after sw install, reset to post steps";
+                //getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
 
             //}
             break;

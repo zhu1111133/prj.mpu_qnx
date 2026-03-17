@@ -35,11 +35,11 @@ The following chapter describes all requirements for `system diag_app`.
 
    The software shall support a dedicated FOTA diagnostic session to enable software update operations. The FOTA session shall be entered via DiagnosticSessionControl and shall allow execution of software update related diagnostic services as defined by the diag_app deployment.
 
-.. req-sw:: DoIP Configuration Parameters - The system shall support the following DoIP parameters as part of its configuration as per ISO 13400.
-   :id: REQ_SW_DIAG_DOIP_01
+.. req-sw:: CPJ_CHERY DoIP Configuration Parameters - The system shall support the following DoIP parameters as part of its configuration as per ISO 13400.
+   :id: REQ_SW_CPJ_CHERY_DIAG_DOIP_01
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: Reviewed with NJR5KOR
+   :da_general_comment: reviewed with tester team
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -50,24 +50,26 @@ The following chapter describes all requirements for `system diag_app`.
    The ECU shall support the following DoIP parameters as part of ISO 13400 compliant configuration and their required values shall be supported:
 
    - **DoIpProtocolVersion = 3**
-   - **LogicalAddress = 1863**
+   - **LogicalAddress = 1024**
    - **Port = 13400**
    - **EthernetName = dwceqos0**
-   - **VIN = 12345700000000000**
-   - **EID = 18451517470**
-   - **GID = 6614300000000**
+   - **VIN = 0**
+   - **EID = 2548291338251**
+   - **GID = 0**
    - **TCP-InitialInactivityTime = 2.0s**
    - **TCP-GeneralInactivityTime = 300s**
    - **TCP-AliveCheckResponseTimeout = 0.5s**
    - **MaxInitialVehicleAnnouncementTime = 0.1s**
    - **VehicleAnnouncementInterval = 0.5s**
    - **VehicleAnnouncementCount = 3**
-   - **GenericTpConnection_0 = SA: 1895, Echo: 6**
-   - **GenericTpConnection_1 = SA: 1927, Priority: 1**
-   - **GenericTpConnection_2 = SA: 1959, Priority: 0**
-   - **PHYSICAL TargetAddress = 1863**
-   - **FUNCTIONAL TargetAddresses = 57344 / 58368 / 61197**
-   - **MaxRequestBytes = 1048588 bytes**
+   - **GenericTpConnection_0 = SA: 3712, Priority: 0**
+   - **GenericTpConnection_1 = SA: 3713, Priority: 1**
+   - **GenericTpConnection_2 = SA: 3840, Priority: 2**
+   - **GenericTpConnection_3 = SA: 3841, Priority: 3**
+   - **GenericTpConnection_4 = SA: 6, Priority: 4**
+   - **PHYSICAL TargetAddress = 1024**
+   - **FUNCTIONAL TargetAddresses = 58368**
+   - **MaxRequestBytes = 2097172 bytes**
    - **TcpBufferSize = 131072 bytes**
    - **OemSpecificRoutingActivationResponseBytesUsed = FALSE**
    - **VehicleIdentificationSyncStatus = FALSE**

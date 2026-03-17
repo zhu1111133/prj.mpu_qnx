@@ -198,6 +198,8 @@ Compile in devcontainer and build SW from root
 
 ```sh
 ./build.sh -P cpj_nissan
+./build.sh -P cpj_nissan -v l42p
+./build.sh -P cpj_nissan -v pk2c
 ```
 
 #### cpj_isuzu variant
@@ -221,12 +223,6 @@ Compile in devcontainer and build SW from root
 ./build.sh -P cpj_byd
 ```
 
-#### cpj_ghac variant
-Compile in devcontainer and build SW from root
-
-```sh
-./build.sh -P cpj_ghac
-```
 
 #### cpj_chery variant
 Compile in devcontainer and build SW from root

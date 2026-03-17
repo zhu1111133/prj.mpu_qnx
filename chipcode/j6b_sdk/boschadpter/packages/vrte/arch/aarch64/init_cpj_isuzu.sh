@@ -1,6 +1,9 @@
 #!/bin/sh
 echo "BSW: App initialization"
 
+# Change PTP clock to system clock
+echo 0 > /sys/devices/platform/soc/soc:globaltime/globaltime
+
 # Temporary remount to rw : to be fixed
 mount -o remount,rw /opt/ /opt/
 
