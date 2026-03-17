@@ -1,4 +1,3 @@
-/* PRQA S 2442,5003 ++ */
 
 
 /// ==============================================================================
@@ -27,6 +26,7 @@
 #include "ara/core/utility.h" /*PRQA S 1012 ++*/
 #include "ara/diag/diag_uds_nrc_error_domain.h"
 
+/* PRQA S 2442,5003 EOF */
 namespace bosch
 {
 namespace bsw

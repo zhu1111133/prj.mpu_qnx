@@ -1,4 +1,3 @@
-/* PRQA S 2442,5003 ++ */
 
 
 /// ==============================================================================
@@ -28,6 +27,7 @@
 #include "funccampaign.hpp"
 #include "funcdownload.hpp"
 
+/* PRQA S 2442,5003 EOF */
 namespace bosch
 {
 namespace bsw

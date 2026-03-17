@@ -1,4 +1,3 @@
-/* PRQA S 2442,5003 ++ */
 /// ==============================================================================
 /// C O P Y R I G H T
 /// ------------------------------------------------------------------------------
@@ -30,6 +29,7 @@
 #include "serviceconditiontypes.hpp"
 #include <algorithm> // for find_if
 
+/* PRQA S 2442,5003 EOF */
 // PRQA S 2442, 5003, 4117, 2427 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive

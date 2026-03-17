@@ -1,4 +1,3 @@
-/* PRQA S 2442,5003 ++ */
 /// ==============================================================================
 /// C O P Y R I G H T
 /// ------------------------------------------------------------------------------
@@ -24,6 +23,7 @@
 #include <cstdlib>
 #include <iostream>
 #include <thread>
+/* PRQA S 2442,5003 EOF */
 /* PRQA S 1034 EOF #RB_DEVIATION_PJ-W3_qacpp_1034 */
 /* PRQA S 5187 EOF #RB_DEVIATION_PJ-W3_ascm_5187 */
 #include <csignal>

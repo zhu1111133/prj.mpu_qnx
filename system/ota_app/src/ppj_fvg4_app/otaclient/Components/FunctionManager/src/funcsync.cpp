@@ -1,4 +1,3 @@
-/* PRQA S 2442,5003 ++ */
 
 
 /// ==============================================================================
@@ -26,6 +25,7 @@
 #include "message_da.hpp"
 #include "otaclient_const.hpp"
 
+/* PRQA S 2442,5003 EOF */
 namespace bosch
 {
 namespace bsw

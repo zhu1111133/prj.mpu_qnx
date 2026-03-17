@@ -1,4 +1,3 @@
-/* PRQA S 2442,5003 ++ */
 /// ==============================================================================
 /// C O P Y R I G H T
 /// ------------------------------------------------------------------------------
@@ -23,6 +22,7 @@
 #include "diagprovider.hpp"
 #include "typesdefine.hpp"
 
+/* PRQA S 2442,5003 EOF */
 namespace
 {
 inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)

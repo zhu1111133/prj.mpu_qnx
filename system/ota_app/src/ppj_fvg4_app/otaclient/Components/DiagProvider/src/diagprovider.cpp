@@ -1,4 +1,3 @@
-/* PRQA S 2442,5003 ++ */
 
 
 /// ==============================================================================
@@ -26,6 +25,7 @@
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
 
+/* PRQA S 2442,5003 EOF */
 namespace
 {
 inline std::string toString(const bosch::bsw::otaclient::UDS_38_RequestingtoTransferFile& requestingtoTransferFile)

@@ -1,4 +1,3 @@
-/* PRQA S 2442,5003 ++ */
 
 
 /// ==============================================================================
@@ -33,6 +32,7 @@
 #include "eventinfo.hpp"
 #include "typeconvert.hpp"
 
+/* PRQA S 2442,5003 EOF */
 namespace bosch
 {
 namespace bsw

@@ -1,4 +1,3 @@
-/* PRQA S 2442,5003 ++ */
 
 
 /// ==============================================================================
@@ -22,6 +21,7 @@
 
 #include "componentsmanager.hpp"
 #include "timehelper.hpp"
+/* PRQA S 2442,5003 EOF */
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 1050, 2322, 2442, 2504, 2506, 2528, 4151, 5003, 6000 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
 /* PRQA S 4822 ++ */

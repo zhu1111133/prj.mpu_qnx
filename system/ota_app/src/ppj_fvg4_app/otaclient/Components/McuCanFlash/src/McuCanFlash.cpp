@@ -1,4 +1,3 @@
-/* PRQA S 2442,5003 ++ */
 
 
 /// ==============================================================================
@@ -22,6 +21,7 @@
 
 #include "McuCanFlash.hpp"
 #include "messageid.hpp"
+/* PRQA S 2442,5003 EOF */
 /* PRQA S 1060 ++ */
 #include "commonconst.hpp"
 #include "typesdefine.hpp"
