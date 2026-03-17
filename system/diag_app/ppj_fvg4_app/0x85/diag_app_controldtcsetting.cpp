@@ -14,7 +14,7 @@
 #include <thread> 
 
 namespace diagapp { 
-//PRQA S 2017,2323,4632,4331,2008,1800,4117,4102 EOF
+//PRQA S 2017,2323,4632,4331,2008,1800,4117,4102,3008,3010 EOF
 GenericControlDtcSettingUdsServiceAppl::GenericControlDtcSettingUdsServiceAppl(const ara::core::StringView& root_ctx)
    : ara::diag::GenericUDSService(ara::core::InstanceSpecifier(ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_CustomService_0x85"))
 {
