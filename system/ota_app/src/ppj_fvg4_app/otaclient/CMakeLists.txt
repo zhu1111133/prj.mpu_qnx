@@ -27,11 +27,11 @@ endif()
 
 # Set COMPONENT_LIST, add McuCanFlash if CANFlash enabled
 if(Enable_CANFlash)
-    set(COMPONENT_LIST FunctionManager UcmmRequester BootChainProvider VdaRequester VsmRequester VehicleDataRequester StmRequester McuCanFlash)
+    set(COMPONENT_LIST FunctionManager UcmmRequester BootChainProvider VdaRequester VsmRequester VehicleDataRequester StmRequester SecRequester McuCanFlash)
 elseif(Enable_DoipFlash)
-    set(COMPONENT_LIST FunctionManager UcmmRequester BootChainProvider VdaRequester VsmRequester VehicleDataRequester StmRequester DiagProvider)
+    set(COMPONENT_LIST FunctionManager UcmmRequester BootChainProvider VdaRequester VsmRequester VehicleDataRequester StmRequester SecRequester DiagProvider)
 else()
-    set(COMPONENT_LIST FunctionManager UcmmRequester BootChainProvider VdaRequester VsmRequester VehicleDataRequester StmRequester)
+    set(COMPONENT_LIST FunctionManager UcmmRequester BootChainProvider VdaRequester VsmRequester VehicleDataRequester SecRequester StmRequester)
 endif()
 
 foreach (COMPONENT ${COMPONENT_LIST})

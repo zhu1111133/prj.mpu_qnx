@@ -61,8 +61,9 @@
 #include "vsmrequester.hpp"
 #ifdef Enable_DoipFlash
 #include "diagprovider.hpp"
-#include "SecRequester.hpp"
 #endif
+#include "SecRequester.hpp"
+
 
 
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
@@ -231,8 +232,8 @@ int main(int argc, char* argv[]) // PRQA S 1509 ++ // Auto-added QAC suppression
                 std::make_unique<VsmRequester>(parameterRef, std::make_unique<Event>(EventId::EventVsmRequester)),
                 //std::make_unique<DiagRequester>(parameterRef, std::make_unique<Event>(EventId::EventDiagRequester)),
                 //std::make_unique<SecurityRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecurityRequester)),
-                std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider))
-                std::make_unique<SecRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecRequester)),
+                 std::make_unique<SecRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecRequester)),
+                std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider))               
                 #ifdef Enable_CANFlash
                 ,std::make_unique<McuCanFlash>(parameterRef, std::make_unique<Event>(EventId::EventMcuCanFlash))
                 #endif

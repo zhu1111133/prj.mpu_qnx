@@ -96,9 +96,9 @@ public:
         VsmRequester::Ptr vsmRequester,
         //DiagRequester::Ptr diagRequester,
         //SecurityRequester::Ptr securityRequester,
-        BootChainProvider::Ptr bootChainProvider
-        #ifdef Enable_CANFlash
         SecRequester::Ptr SecRequester,
+        BootChainProvider::Ptr bootChainProvider
+        #ifdef Enable_CANFlash       
          ,McuCanFlash::Ptr McuCanFlash
         #endif
         );

@@ -63,9 +63,10 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
 /* Reason: This lambda expression does have a deduced non-void return type. */
 /* PRQA S 5003 ++ */
 /* Reason: Declaration or definition of a reserved identifier. */
-                              BootChainProvider::Ptr bootChainProvider
-                                #ifdef Enable_CANFlash
                               SecRequester::Ptr SecRequester,
+                              BootChainProvider::Ptr bootChainProvider
+                              #ifdef Enable_CANFlash
+                             
                               ,McuCanFlash::Ptr McuCanFlash
                               #endif
                               )
