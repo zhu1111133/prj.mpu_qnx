@@ -128,6 +128,8 @@ enum class MsgId : UInt16
     kDiagGetActiveBootChain = 0x006c,
     kDiagVehicleStatusCheck = 0x006d,
 
+    kDiagMd5Check = 0x006e,
+    
     // EsmRequester message id
     kEthFWStartUpdate = 0x0070,
     kEthFWResultRead = 0x0071,
