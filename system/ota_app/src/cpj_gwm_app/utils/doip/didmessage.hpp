@@ -468,13 +468,13 @@ public:
     Vector<UInt8> data{};
 };
 struct SingleLogFileInfo {
-    UInt16   start{0};          // 2字节（MSB+LSB）
-    UInt32   memoryAddress{0};  // 4字节（MSB~LSB）
-    UInt32   memorySize{0};     // 4字节（MSB~LSB）
-    std::string name{};         // 原始文件名（任意长度）
-    UInt16   stop{0};           // 2字节（MSB+LSB）
+    UInt16   start{0};          // 2 bytes (MSB + LSB)
+    UInt32   memoryAddress{0};  // 4 bytes (MSB to LSB)
+    UInt32   memorySize{0};     // 4 bytes (MSB to LSB)
+    std::string name{};         // Original file name (variable length)
+    UInt16   stop{0};           // 2 bytes (MSB + LSB)
  
-    // 序列化单个文件为字节流（固定文件名长度 = 16 字节）
+    // Serialize a single file into bytes (fixed file name length = 16 bytes)
     Vector<UInt8> serializeSingleFile() const {
         Vector<UInt8> singleFileBuffer;
  
@@ -483,11 +483,11 @@ struct SingleLogFileInfo {
         Serialzers::setValue2Vec(singleFileBuffer, memoryAddress);
         Serialzers::setValue2Vec(singleFileBuffer, memorySize);
  
-        // 处理文件名：固定 16 字节，右填充 '\0'
+        // Handle file name: fixed 16 bytes, right-padded with '\0'
         Vector<UInt8> nameBytes(16, 0); 
-        size_t copyLen = std::min(name.size(), static_cast<size_t>(16));
+        const size_t copyLen = std::min(name.size(), static_cast<size_t>(16));
         std::copy(name.begin(), name.begin() + copyLen, nameBytes.begin());
-        singleFileBuffer.insert(singleFileBuffer.end(), nameBytes.begin(), nameBytes.end());
+        singleFileBuffer.insert(singleFileBuffer.cend(), nameBytes.begin(), nameBytes.end());
  
         
         Serialzers::setValue2Vec(singleFileBuffer, stop);

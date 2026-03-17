@@ -112,7 +112,6 @@ parameters:
         docker_image: default_image
         pool: default_pool
         variant: mpc4_base
-        needs_upload: true
         gtest:
           enabled: true
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml

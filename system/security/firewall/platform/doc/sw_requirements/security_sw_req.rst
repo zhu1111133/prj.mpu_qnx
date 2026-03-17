@@ -1,10 +1,5 @@
-SECURITY Software Requirements
+Firewall Software Requirements
 =================================
-
-SECURITY (SYSTEM::SECURITY) Software Requirements
-
-This module contains the requirements pertaining to SYSTEM SECURITY, this is application
-component which is responsible for setting up framework for security features such as firewall, KMS handling, etc.
 
 Software Requirements Summary
 -----------------------------
