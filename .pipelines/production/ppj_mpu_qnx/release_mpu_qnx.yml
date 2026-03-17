@@ -127,15 +127,15 @@ stages:
 
           - script: |
               set -exo pipefail
-              $(COMPILE_COMMANDS_COMBINE_SCRIPT) $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages $(Build.Repository.LocalPath)/build/ppj_fvg4/compile_commands_combined.json
-              # Search and replace in all compile_commands.json files in the chipcode directory
-              find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
+              $(COMPILE_COMMANDS_COMBINE_SCRIPT) $(Build.Repository.LocalPath)/boschadpter/packages $(Build.Repository.LocalPath)/build/ppj_fvg4/compile_commands_combined.json
+              # Search and replace in all compile_commands.json files in the boschadpter directory
+              find $(Build.Repository.LocalPath)/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
                 echo "Processing: $file"
                 # sed -i '/\.dir\/$(Build.Repository.LocalPath)/!s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g' "$file"
                 sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$file"
               done
               mkdir -p "$(Build.ArtifactStagingDirectory)/ppj_fvg4"
-              $(COMPILE_COMMANDS_COMBINE_SCRIPT) '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages' '$(Build.ArtifactStagingDirectory)/ppj_fvg4/compile_commands_combined.json'
+              $(COMPILE_COMMANDS_COMBINE_SCRIPT) '$(Build.Repository.LocalPath)/boschadpter/packages' '$(Build.ArtifactStagingDirectory)/ppj_fvg4/compile_commands_combined.json'
             displayName: Combine all compile_commands.json files
             continueOnError: true
 

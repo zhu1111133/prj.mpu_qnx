@@ -23,7 +23,7 @@ fi
 # Set project config (default to ppj_fvg4 if not provided)
 PROJECT_CONFIG="${1:-ppj_fvg4}"
 
-PACKAGES_DIR="${REPO_ROOT}/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages"
+PACKAGES_DIR="${REPO_ROOT}/boschadpter/packages"
 OUTPUT_JSON="${REPO_ROOT}/build/${PROJECT_CONFIG}/compile_commands_combined.json"
 OUTPUT_LOG="${REPO_ROOT}/build/${PROJECT_CONFIG}/compiler_warning_boschadpter.log"
 COMPILE_COMMANDS_COMBINE_SCRIPT="${REPO_ROOT}/.pipelines/lib/custom/jobs/build/combine_compile_commands.sh"
@@ -42,29 +42,33 @@ echo "📄 Output log: $OUTPUT_LOG"
 # -----------------------------
 # Replace paths
 # -----------------------------
-find "$PACKAGES_DIR" -name "compile_commands.json" -type f | while read -r file; do
-  echo "🛠 Processing: $file"
+if [ ! -d "$PACKAGES_DIR" ]; then
+  echo "⚠️  Warning: Packages directory $PACKAGES_DIR does not exist, skipping compile_commands.json combination"
+else
+  find "$PACKAGES_DIR" -name "compile_commands.json" -type f | while read -r file; do
+    echo "🛠 Processing: $file"
 
-  # Replace current agent directory paths with placeholders
-  # First, temporarily mark .dir/ paths to preserve them, then replace repo root with placeholder, then restore .dir/ paths
-  sed -i \
-    -e "s|\\.dir/${REPO_ROOT}|###TEMP###|g" \
-    -e "s|${REPO_ROOT}|AGENT_LOCALPATH|g" \
-    -e "s|###TEMP###|.dir/AGENT_LOCALPATH|g" \
-    "$file"
+    # Replace current agent directory paths with placeholders
+    # First, temporarily mark .dir/ paths to preserve them, then replace repo root with placeholder, then restore .dir/ paths
+    sed -i \
+      -e "s|\\.dir/${REPO_ROOT}|###TEMP###|g" \
+      -e "s|${REPO_ROOT}|AGENT_LOCALPATH|g" \
+      -e "s|###TEMP###|.dir/AGENT_LOCALPATH|g" \
+      "$file"
 
-  # Replace container home directory with placeholder
-  sed -i \
-    -e "s|/home/${container_user}|AGENT_CONTAINER_HOME|g" \
-    "$file"
-done
+    # Replace container home directory with placeholder
+    sed -i \
+      -e "s|/home/${container_user}|AGENT_CONTAINER_HOME|g" \
+      "$file"
+  done
 
-# -----------------------------
-# Combine compile_commands.json
-# -----------------------------
-"${COMPILE_COMMANDS_COMBINE_SCRIPT:?COMPILE_COMMANDS_COMBINE_SCRIPT not set}" \
-  "$PACKAGES_DIR" \
-  "$OUTPUT_JSON"
+  # -----------------------------
+  # Combine compile_commands.json
+  # -----------------------------
+  "${COMPILE_COMMANDS_COMBINE_SCRIPT:?COMPILE_COMMANDS_COMBINE_SCRIPT not set}" \
+    "$PACKAGES_DIR" \
+    "$OUTPUT_JSON"
+fi
 
 # -----------------------------
 # Combine build log files
