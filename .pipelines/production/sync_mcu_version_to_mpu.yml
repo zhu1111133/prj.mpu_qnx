@@ -124,24 +124,29 @@ stages:
             displayName: Setup Conan environment
 
           - bash: |
-              mkdir -p $(Build.ArtifactStagingDirectory)/conan_version/
+              mkdir -p tools/conan/config/
               python3 tools/conan/extract_conan_versioninfo.py \
                 --package-name ppj_fvg4_sbl \
                 --channel ${{ parameters.conan_channel }} \
                 --remote ${{ parameters.conan_registry }} \
-                --output-path $(Build.ArtifactStagingDirectory)/tools/conan/config/${{ parameters.conan_version_file }}
-              cat $(Build.ArtifactStagingDirectory)/tools/conan/config/${{ parameters.conan_version_file }}
+                --output-path tools/conan/config/${{ parameters.conan_version_file }}
+              cat tools/conan/config/${{ parameters.conan_version_file }}
             displayName: 'Download latest conan versions '
             continueOnError: true
 
           - script: |
-              echo "Checkout develop branch and copy new bins..."
+              echo "Checkout develop branch and copy new conan version config..."
+              set -x 
               git fetch
               FEATURE_BRANCH="feature/MPCGIV-3738-mcu-sync-$(date +%Y%m%d-%H%M%S)"
-              git checkout ${{parameters.downstream_release_branch_name}} -b 
+              git checkout -b "$FEATURE_BRANCH" origin/${{parameters.downstream_release_branch_name}}
 
-              # Copy the bins to mcubin/ppj_fvg4_a0 folder and push to Artifactory
-              # create directory to store files for Artifactory upload
+              # Verify conan version file exists and create standardized name
+              if [ ! -f "tools/conan/config/${{ parameters.conan_version_file }}" ]; then
+                echo "Error: conan_version_file not found at tools/conan/config/${{ parameters.conan_version_file }}"
+                exit 1
+              fi
+              
               cp tools/conan/config/${{ parameters.conan_version_file }} tools/conan/config/conan_versions.json
 
               # Add, commit and push the changes 
@@ -149,6 +154,9 @@ stages:
               git status
               git diff --cached
               git commit -m "MPCGIV-3738 Sync new binaries for nightly build mcu ${{ parameters.conan_registry }} / ${{ parameters.conan_channel }}"
+              
+              # Push the feature branch before creating PR
+              git push origin "$FEATURE_BRANCH"
                             
               # Create PR
               gh pr create \
@@ -156,7 +164,5 @@ stages:
                 --body "Automated MCU binary sync from upstream file ${{ parameters.conan_version_file }}" \
                 --base "${{parameters.downstream_release_branch_name}}" \
                 --head "$FEATURE_BRANCH" \
-                --repo  $(Build.Repository.Name)
-              
-              # git push origin ${{parameters.downstream_release_branch_name}}
+                --repo $(Build.Repository.Name)
             displayName: 'Checkout develop branch and prepare PR for mcu changes'
