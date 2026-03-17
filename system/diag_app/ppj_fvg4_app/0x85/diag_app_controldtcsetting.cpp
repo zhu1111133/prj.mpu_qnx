@@ -36,11 +36,13 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
    std::ignore = meta_info;
    std::ignore = cancellation_handler;
 
+   uint8_t sub_function = request_data[0] & 0x7F;
+
    ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
 
     if (request_data.size() > 0) 
     {
-        std::vector<uint8_t> response = {0x00};
+        std::vector<uint8_t> response = {sub_function};
         ara::diag::GenericUDSService::OperationOutput output;
         output.responseData = response;
         promise.set_value(output);
