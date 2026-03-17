@@ -23,7 +23,7 @@
     #
     # [+raw]
     [+keeplinked] startup-hobotj6x-evm -u arg -vvvvv -P4 -c clst0:0x03,clst1:0x0C,clst2:0x07,clst3:0x0B,clst4:0x0D,clst5:0x0E, -W20000
-    kdumper -C -v -w external
+    #kdumper -C -v -w external
     #kdumper-mem -b0x480000000 -l384 -v -c
 
     #######################################################################
@@ -63,7 +63,7 @@
 
 	waitfor /dev/pf
     #enable firewall
-    /etc/init.d/firewall.sh &
+    #/etc/init.d/firewall.sh &
 
 	[+session] ksh &
 
