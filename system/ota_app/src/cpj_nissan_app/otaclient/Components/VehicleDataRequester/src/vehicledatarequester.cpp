@@ -282,7 +282,7 @@ void VehicleDataRequester::queryMcuVehicleData()
         reqMcuSoftwareVersion();
 
         
-        std::this_thread::sleep_for(std::chrono::seconds(30));
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
     Log_Info(m_paraRef.log) << "exit queryMcuVehicleData thread";
 }

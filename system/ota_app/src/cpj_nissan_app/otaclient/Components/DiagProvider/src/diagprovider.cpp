@@ -177,7 +177,7 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     registerEventCallback(MsgId::kNissanGetState,
                           std::bind(&DiagProvider::diagkNissanGetStateCallback, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagVehicleStatusCheck,
-                          std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
+                          std::bind(&DiagProvider::kDiagVehicleStatusCheckCallback, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
 {
@@ -501,6 +501,7 @@ Future<RID_FF01_ProgramDepedenceCheckStartAck> DiagProvider::diagProgramDepedenc
 
     auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
+    seqidToGetVehicleStatusSrcReqMap[id] = GetVehicleStatusSrcReqType::RID_FF01;
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
 
@@ -509,7 +510,7 @@ Future<RID_FF01_ProgramDepedenceCheckStartAck> DiagProvider::diagProgramDepedenc
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-void DiagProvider::diagGetVehicleStatusRes(Message& msg)
+void DiagProvider::diagFF01ProgramDependenceCheckRes(Message& msg)
 {
     STUB;
     if (!msg.isError()) {
@@ -720,9 +721,10 @@ void DiagProvider::diagFOTAStatusChangeCallback(Message& msg)
             Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
             if (m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress)
             {
-                // temporary bypass - will be fixed when MCU data is available
-                m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kReadyForActivation;
-                Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
+                auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
+                const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
+                seqidToGetVehicleStatusSrcReqMap[id] = GetVehicleStatusSrcReqType::FOTA_STATUS_CHANGE;
+                m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
 
                 // for debugging only 
                 m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<GetNissanStateReq>());
@@ -1328,6 +1330,69 @@ DiagFOTAStatus::DiagFOTAStatusDef DiagProvider::getLastFOTAStatus()
         Log_Debug(m_paraRef.log) << "No status found from log file";
         pclose(pipe);
         return DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
+    }
+}
+
+void DiagProvider::kDiagVehicleStatusCheckCallback(Message& msg)
+{
+    STUB;
+    Log_Debug(m_paraRef.log) << "kDiagVehicleStatusCheckCallback()";
+    GetVehicleStatusSrcReqType srcReq;
+    auto it = seqidToGetVehicleStatusSrcReqMap.find(msg.getSeqId());
+    if (it != seqidToGetVehicleStatusSrcReqMap.end()) {
+        srcReq = it->second;
+        Log_Debug(m_paraRef.log) << "Found SeqID in seqidToGetVehicleStatusSrcReqMap.";
+    } else {
+        Log_Warn(m_paraRef.log) << "SeqID not found in seqidToGetVehicleStatusSrcReqMap!";
+    }
+    switch (srcReq) {
+        case GetVehicleStatusSrcReqType::RID_FF01: {
+            diagFF01ProgramDependenceCheckRes(msg);
+            break;
+        }
+        case GetVehicleStatusSrcReqType::FOTA_STATUS_CHANGE: {
+            diagFOTAStatusVehicleConditionCheckRes(msg);
+            break;
+        }
+        default: {
+            Log_Warn(m_paraRef.log) << "Unknown in kDiagVehicleStatusCheckCallback";
+            break;
+        }
+    }
+}
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+void DiagProvider::diagFOTAStatusVehicleConditionCheckRes(Message& msg)
+{
+    STUB;
+    if (!msg.isError()) {
+        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+        const DiagGetVehicleStatusRes* const diagGetVehicleStatusRes = dynamic_cast<DiagGetVehicleStatusRes*>(&msg);
+        if (diagGetVehicleStatusRes != nullptr) {
+
+            if (false == diagGetVehicleStatusRes->getVehicleStatus()) 
+            {
+                m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress;
+                Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
+                std::this_thread::sleep_for(std::chrono::milliseconds(100));
+                auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
+                const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
+                seqidToGetVehicleStatusSrcReqMap[id] = GetVehicleStatusSrcReqType::FOTA_STATUS_CHANGE;
+                m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+            }
+            else
+            {
+                m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kReadyForActivation;
+                Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
+            }
+
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagGetVehicleStatusRes msg";
+        }
+    }
+    else {
+        Log_Error(m_paraRef.log) << "msg error";
     }
 }
 

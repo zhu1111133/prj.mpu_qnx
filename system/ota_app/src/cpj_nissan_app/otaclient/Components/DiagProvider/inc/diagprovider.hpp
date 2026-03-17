@@ -114,7 +114,12 @@ public:
     void diagkNissanGetStateCallback(Message& msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
-    void diagGetVehicleStatusRes(Message& msg);
+
+    void diagFF01ProgramDependenceCheckRes(Message& msg);
+    void kDiagVehicleStatusCheckCallback(Message& msg);
+    void diagFOTAStatusVehicleConditionCheckRes(Message& msg);
+    enum class GetVehicleStatusSrcReqType : UInt8 {RID_FF01, FOTA_STATUS_CHANGE};
+    std::map<SeqId, GetVehicleStatusSrcReqType> seqidToGetVehicleStatusSrcReqMap{};
 
     Future<RID_C000_StartAck> diag_RID_C000_Start(const Vector<UInt8>& payload);
     void diag_RID_C000_Res(const Message& msg);

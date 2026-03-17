@@ -45,9 +45,9 @@ DataMgr::DataMgr(swupdate::log::Logger::Ptr logger, swupdate::per::Persistence::
 {
     // only check:
     // 1. Speed <= 0.5 (km/h)
-    // 2. Vehicle State = autoAccBatTempo
+    // 2. Vehicle State = autoAccBatTempo or Sleeping
     setVehicleSafeCondition(ota_const::VEHICLE_SPEED, "0.5", "<=");
-    setVehicleSafeCondition(ota_const::VEHICLE_STATE, "autoAccBatTempo", "=");
+    setVehicleSafeCondition(ota_const::VEHICLE_STATE, "autoAccBatTempo|Sleeping", "=");
 }
 
 //
@@ -106,7 +106,20 @@ Bool DataMgr::checkVehicleConditions()
 /* PRQA S 4212 EOF #RB_DEVIATION_PJ-W3_qacpp_4212 */
 Bool DataMgr::eq(const String& target, const String& con) const
 {
-    return target == con;
+    const std::string targetStr(target.c_str());
+    const std::string conStr(con.c_str());
+    if (conStr.find('|') == std::string::npos) {
+        return targetStr == conStr;
+    }
+
+    std::stringstream ss(conStr);
+    std::string item;
+    while (std::getline(ss, item, '|')) {
+        if (targetStr == item) {
+            return true;
+        }
+    }
+    return false;
 }
 
 Bool DataMgr::lt(const String& target, const String& con) const
