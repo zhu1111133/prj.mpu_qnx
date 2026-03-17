@@ -49,6 +49,18 @@ enum class EcdsaVerifyResult : uint8_t {
     E_VERIFY_FAIL
 };
 
+/*oem file structure*/
+struct OtaSecurityFileData {
+    std::vector<uint8_t> signature;      // RSA signature
+    std::vector<uint8_t> signer_cert;    //OEM OTASIGN cert
+    std::vector<uint8_t> issuer_cert;    //OEM OTA SubCA
+};
+
+struct CertTbsAndSig {
+    std::vector<uint8_t> tbs;  // TBS (To Be Signed) 
+    std::vector<uint8_t> sig;  // signature
+};
+
 std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
                                               const std::vector<uint8_t>& raw_key_65bytes);
 
@@ -66,6 +78,10 @@ SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef& m_par
 
 std::vector<uint8_t> calculateFileMd5(ComponentParameterRef& m_paraRef,
                                       const std::string& file_path);
+
+SignatureVerifyResult Otacontainer_OEM_Signature_Verify(ComponentParameterRef& m_paraRef,
+                                                        const std::string& package_file_path,
+                                                        const std::string& security_file_path);
 
 }  // namespace otaclient
 }  // namespace bsw

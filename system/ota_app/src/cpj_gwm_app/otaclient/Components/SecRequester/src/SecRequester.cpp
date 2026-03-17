@@ -23,6 +23,9 @@
 #include "message_da.hpp"
 #include "message_diag.hpp"
 
+#define PACKAGE_FILE_PATH "/ota/update.zip"
+#define SECURITY_FILE_PATH "/ota/cert"
+
 // PRQA S 2442, 5003 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
@@ -66,6 +69,7 @@ void SecRequester::stop()
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void SecRequester::SignatureVerification([[maybe_unused]]const Message& msg) // PRQA S 4327 # This is a test code and will be adapted in upcoming implementation.
 {
+    /*===================================================================
     //Dummy testing code. It shall be removed once original code updated
     const std::string package_file_path ="/ota/update.zip";
     const std::string update_encrypted_file_path ="/ota/update_encrypted.zip";
@@ -99,10 +103,22 @@ void SecRequester::SignatureVerification([[maybe_unused]]const Message& msg) // 
         Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration_decrypt.count() << " milliseconds\n";
         Log_Debug(m_paraRef.log) <<"decrypt file return value"<<static_cast<uint8_t>(DecryptResult);
     }
+    ========================================================================*/
+    const std::string package_file_path = PACKAGE_FILE_PATH;
+    const std::string security_file_path = SECURITY_FILE_PATH;
+    const auto startTime_sign = std::chrono::steady_clock::now();
+    SignatureVerifyResult sign_result = SignatureVerifyResult::E_CERT_SIGNATURE_VERIFY_FAIL;
+    sign_result = Otacontainer_OEM_Signature_Verify(m_paraRef, package_file_path, security_file_path);
+    const auto endTime_sign = std::chrono::steady_clock::now();
+    const auto duration_sign = std::chrono::duration_cast<std::chrono::milliseconds>(
+        endTime_sign - startTime_sign);
+    Log_Debug(m_paraRef.log) << "Time taken:" << std::dec << duration_sign.count()
+            << " milliseconds\n";
+    Log_Debug(m_paraRef.log) << "verify signature return value" << static_cast<uint8_t>(sign_result);
 
     //Dummy return true
-    //bool verifyResult = (sign_result == SignatureVerifyResult::E_SUCCESS);
-    bool verifyResult = true;
+    bool verifyResult = (sign_result == SignatureVerifyResult::E_SUCCESS);
+    //bool verifyResult = true;
     auto resMsg = std::make_unique<DiagVerifyRes>(verifyResult);
     m_event.sendEvent(msg.getSeqId(),
                       EventId::EventDiagProvider,

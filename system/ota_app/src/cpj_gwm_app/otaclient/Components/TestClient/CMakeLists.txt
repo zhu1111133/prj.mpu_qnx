@@ -42,7 +42,6 @@ target_link_libraries(${SOFTWARE_COMPONENT_NAME} PUBLIC
     FunctionManager
 )
 
-# 在TestClient的CMakeLists.txt末尾加上
 install(TARGETS ${SOFTWARE_COMPONENT_NAME} ARCHIVE DESTINATION ${INSTALL_PATH_LIB})
 
 if (NOT ENABLE_BUILD_IN_PROJ)
@@ -50,4 +49,9 @@ if (NOT ENABLE_BUILD_IN_PROJ)
         INSTALL_STRIPPED_DIR /${INSTALL_PATH}/opt/app/ota_app/ota_client/bin/)
 endif (NOT ENABLE_BUILD_IN_PROJ)
 
+install(FILES
+    # ${CMAKE_CURRENT_SOURCE_DIR}/test_data/cert
+    # ${CMAKE_CURRENT_SOURCE_DIR}/test_data/update.zip
+    DESTINATION ${INSTALL_PATH}/opt/app/ota_app/ota_client/bin/
+)
 message(STATUS ">>>>>>>>>>>>>>>>>>>>>>> Component End ${SOFTWARE_COMPONENT_NAME} <<<<<<<<<<<<<<<<<<<<<<<<<<")
