@@ -34,6 +34,8 @@
 #include "message.hpp"
 #include "message_diag.hpp"
 
+#include <array>
+
 namespace bosch
 {
 namespace bsw
@@ -55,8 +57,8 @@ constexpr UInt16 UDS_36CMD_MAX_RESET_COUNTERS = 642;
 constexpr UInt8 UDS_36CMD_MAX_RETRY_COUNTERS = 2;  // 2 reties + first 1 send/receive, total 3 times
 
 struct FileReadContext {
-    UInt64 readOffset = 0;
-    UInt64 totalReadSize = 0;
+    UInt64 readOffset{0};
+    UInt64 totalReadSize{0};
 };
 
 class DiagProvider : public EventService, public std::enable_shared_from_this<DiagProvider>
@@ -147,6 +149,11 @@ private:
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};
+    Bool m_firstFrameDataFlag{true};
+    UInt64 m_totalReceivedSize{0};
+    UInt8 m_expectedUploadCounter{1};
+    UInt32 m_lastInstallProgress{0};
+    std::array<FileReadContext, 3> m_fileCtxs{}; // 0: otaclient.log, 1: pkg_manager.log, 2: vpkg_manager.log
 };
 
 }  // namespace otaclient

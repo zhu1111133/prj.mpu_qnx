@@ -1,0 +1,91 @@
+name: "Setup Kafka Environment"
+description: "Sets up Kafka configuration files for on-prem and cloud environments."
+
+inputs:
+  KAFKA_SSL_PASSWORD:
+    description: "Password for Kafka SSL key"
+    required: true
+  KAFKA_SASL_USERNAME:
+    description: "Username for Kafka SASL authentication"
+    required: true
+  KAFKA_SASL_PASSWORD:
+    description: "Password for Kafka SASL authentication"
+    required: true
+  KAFKA_CERT_PEM:
+    description: "Certificate file for Kafka SSL authentication"
+    required: true
+  KAFKA_KEY_PEM:
+    description: "Key file for Kafka SSL authentication"
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: Download Elefanto Streaming Cert
+      shell: bash
+      run: |
+        echo "Downloading Elefanto Streaming Cert"
+        # Simulate downloading the certificate file
+        cat <<EOF > elefanto_streaming.de.bosch.com.cert.pem
+        ${{ inputs.KAFKA_CERT_PEM }}
+        EOF
+
+
+    - name: Download Elefanto Streaming Key
+      shell: bash
+      run: |
+        echo "Downloading Elefanto Streaming Key"
+        # Simulate downloading the key file
+        cat <<EOF > elefanto_streaming.de.bosch.com.key.pem
+        ${{ inputs.KAFKA_KEY_PEM }}
+        EOF
+
+    - name: Set up cert and key file for Kafka
+      shell: bash
+      run: |
+        echo "Setting up cert and key file for Kafka"
+        chmod a+r elefanto_streaming.de.bosch.com.cert.pem
+        chmod a+r elefanto_streaming.de.bosch.com.key.pem
+
+    - name: Create Kafka On-Prem Configuration
+      shell: bash
+      run: |
+        echo "Creating Kafka On-Prem configuration..."
+        kafka_file_name="kafka_configuration_onprem.yaml"
+        kafka_file=$(realpath $kafka_file_name)
+
+        echo 'bootstrap.servers: "si0vm03488.de.bosch.com:9093,si0vm03489.de.bosch.com:9093,si0vm03499.de.bosch.com:9093"' > $kafka_file
+        echo 'security.protocol: "SSL"' >> $kafka_file
+        echo 'ssl.ca.location: /etc/ssl/certs/ca-certificates.crt' >> $kafka_file
+        echo 'ssl.certificate.location: elefanto_streaming.de.bosch.com.cert.pem' >> $kafka_file
+        echo 'ssl.key.location: elefanto_streaming.de.bosch.com.key.pem' >> $kafka_file
+        echo "ssl.key.password: ${{ inputs.KAFKA_SSL_PASSWORD }}" >> $kafka_file
+
+        echo "Kafka On-Prem configuration created:"
+        cat $kafka_file
+
+    - name: Create Kafka Cloud Configuration
+      shell: bash
+      run: |
+        echo "Creating Kafka Cloud configuration..."
+        kafka_file_name="kafka_configuration_cloud.yaml"
+        kafka_file=$(realpath $kafka_file_name)
+
+        echo 'bootstrap.servers: pkc-w7d6j.germanywestcentral.azure.confluent.cloud:9092' > $kafka_file
+        echo 'security.protocol: SASL_SSL' >> $kafka_file
+        echo 'sasl.mechanisms: PLAIN' >> $kafka_file
+        echo "sasl.username: ${{ inputs.KAFKA_SASL_USERNAME }}" >> $kafka_file
+        echo "sasl.password: ${{ inputs.KAFKA_SASL_PASSWORD }}" >> $kafka_file
+        echo 'session.timeout.ms: 45000' >> $kafka_file
+        echo 'client.id: ccloud-python-client-b4cde515-b682-4fa6-89f6-1c1eeae04660' >> $kafka_file
+
+        echo "Kafka Cloud configuration created:"
+        cat $kafka_file
+
+    - name: Determine Kafka File to Use
+      shell: bash
+      run: |
+        echo "Determining Kafka file to use..."
+        kafka_onprem_file=$(realpath kafka_configuration_onprem.yaml)
+        echo "Onprem Kafka file: $kafka_onprem_file"
+        echo "kafka_onprem_file=$kafka_onprem_file" >> $GITHUB_ENV
