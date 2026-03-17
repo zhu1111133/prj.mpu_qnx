@@ -38,7 +38,7 @@ steps:
           BASE_PATH_INPUT="$(artifactory_dev_base_path)"
       else
           echo "ℹ️ No match. Using Temp/Dev Path."
-          BASE_PATH_INPUT="$(artifactory_temp_base_path)"
+          BASE_PATH_INPUT="$(artifactory_dev_base_path)"
       fi
 
       if [ -z "$(RELEASE_VERSION)" ]; then
