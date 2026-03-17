@@ -1,12 +1,12 @@
-.. _security_policy:
+.. _02_Security_Policy:
 
-Security Policy Requirements
-=================================
+02. Security Policy
+===================
 
 The following chapter describes security policies requirements for `system security`.
 
 .. req-sw:: Activation of Mandatory Access Control.
-   :id: REQ_SW_SECMANAGER_SECURITY_POLICY_01
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_01
    :da_safety_integrity: ASIL B
    :derives:
    :da_general_comment: No
@@ -23,7 +23,7 @@ The following chapter describes security policies requirements for `system secur
    By enforcing fine-grained access control policies, MAC enhances the overall security posture of the automotive system, mitigating the risk of unauthorized access, data breaches, and malicious activities.
 
 .. req-sw:: Least Privileges.
-   :id: REQ_SW_SECMANAGER_SECURITY_POLICY_02
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_02
    :da_safety_integrity: ASIL B
    :derives:
    :da_general_comment: No
@@ -37,7 +37,7 @@ The following chapter describes security policies requirements for `system secur
    ensuring that it operates with the minimum permissions necessary to fulfill its designated functions.
 
 .. req-sw:: Least Privileges.
-   :id: REQ_SW_SECMANAGER_SECURITY_POLICY_03
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_03
    :da_safety_integrity: ASIL B
    :derives:
    :da_general_comment: No
@@ -51,7 +51,7 @@ The following chapter describes security policies requirements for `system secur
    maintaining a consistent approach to privilege management throughout the software ecosystem.
 
 .. req-sw:: White List-based Security Policy.
-   :id: REQ_SW_SECMANAGER_SECURITY_POLICY_04
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_04
    :da_safety_integrity: ASIL B
    :derives:
    :da_general_comment: No
@@ -71,7 +71,7 @@ The following chapter describes security policies requirements for `system secur
    assigned to a type
 
 .. req-sw:: Ability Subranges.
-   :id: REQ_SW_SECMANAGER_SECURITY_POLICY_05
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_05
    :da_safety_integrity: ASIL B
    :derives:
    :da_general_comment: No
@@ -90,7 +90,7 @@ The following chapter describes security policies requirements for `system secur
    Link: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/abilities.html
 
 .. req-sw:: Initialization of Default Rules as empty set.
-   :id: REQ_SW_SECMANAGER_SECURITY_POLICY_06
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_06
    :da_safety_integrity: ASIL B
    :derives:
    :da_general_comment: No
@@ -108,7 +108,7 @@ The following chapter describes security policies requirements for `system secur
    the following line has to be define: allow default self:ability {};
 
 .. req-sw:: Definition and Enforcement of Process Abilities.
-   :id: REQ_SW_SECMANAGER_SECURITY_POLICY_07
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_07
    :da_safety_integrity: ASIL B
    :derives:
    :da_general_comment: No
@@ -125,7 +125,7 @@ The following chapter describes security policies requirements for `system secur
    (https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/procmgr_ability.html)
 
 .. req-sw:: Prohibition of Critical Static and Custom Abilities Usage.
-   :id: REQ_SW_SECMANAGER_SECURITY_POLICY_08
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_08
    :da_safety_integrity: ASIL B
    :derives:
    :da_general_comment: No
@@ -157,7 +157,7 @@ The following chapter describes security policies requirements for `system secur
    vfs/mount-blk
 
 .. req-sw:: Prohibition of new Custom Abilities.
-   :id: REQ_SW_SECMANAGER_SECURITY_POLICY_09
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_09
    :da_safety_integrity: ASIL B
    :derives:
    :da_general_comment: No
@@ -178,7 +178,7 @@ The following chapter describes security policies requirements for `system secur
    vulnerabilities and exploits.
 
 .. req-sw:: Provision of Minimum Rule Set MAC (MAC Dependency Information).
-   :id: REQ_SW_SECMANAGER_SECURITY_POLICY_10
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_10
    :da_safety_integrity: ASIL B
    :derives:
    :da_general_comment: No
@@ -207,7 +207,7 @@ The following chapter describes security policies requirements for `system secur
    - https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/secpol_language.html
 
 .. req-sw:: Storing compiled security policy file.
-   :id: REQ_SW_SECMANAGER_SECURITY_POLICY_11
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_11
    :da_safety_integrity: ASIL B
    :derives:
    :da_general_comment: No
@@ -225,7 +225,7 @@ The following chapter describes security policies requirements for `system secur
    used to check the integrity of data when loading the IFS into memory.
 
 .. req-sw:: secpolgenerate utility.
-   :id: REQ_SW_SECMANAGER_SECURITY_POLICY_12
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_12
    :da_safety_integrity: ASIL B
    :derives:
    :da_general_comment: No
@@ -245,7 +245,7 @@ The following chapter describes security policies requirements for `system secur
    in a production IFS.
 
 .. req-sw:: Ranges for process privileges.
-   :id: REQ_SW_SECMANAGER_SECURITY_POLICY_13
+   :id: REQ_SW_SYSTEM_SECURITY_POLICY_13
    :da_safety_integrity: ASIL B
    :derives:
    :da_general_comment: No
@@ -263,8 +263,3 @@ The following chapter describes security policies requirements for `system secur
    libsecpol-gen.so.1 provides support for the secpol API that interacts with a mock security policy during system
    development and is intentionally insecure. Therefore, avoid storing libsecpol-gen.so.1 alongside secpolgenerate
    in a production IFS.
-
-
-
-
-
