@@ -43,11 +43,16 @@ else
 fi
 vlanid="180"
 vlanpcp="3"
+vlanmac="aa:bb:cc:dd:00:06"
 ifname="vlan${vlanid}"
 echo "Configuring $ifname (VLAN $vlanid, IP $vlanip, PCP $vlanpcp)..."
 ifconfig $ifname create
 ifconfig $ifname vlan $vlanid vlandev dwceqos0
+ifconfig $ifname ether $vlanmac
 ifconfig $ifname vlanpcp $vlanpcp
 ifconfig $ifname $vlanip/24 up
+
+ifconfig dwceqos0 up
+ifconfig dwceqos0 promisc
 
 pfctl -d
