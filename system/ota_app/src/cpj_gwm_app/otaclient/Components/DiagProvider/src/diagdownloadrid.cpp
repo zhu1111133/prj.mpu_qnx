@@ -27,6 +27,11 @@
 #include <memory>
 #include <ostream>
 
+// PRQA S 5003, 2442 EOF
+// PRQA S 2442, 5003 EOF
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace
 {
 inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
@@ -40,6 +45,17 @@ inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
 }
+
+inline std::string bytesToHex(const bosch::bsw::Vector<bosch::bsw::UInt8>& data)
+{
+    std::ostringstream out{};
+    out << std::hex << std::setfill('0');
+    for (const auto byte : data) {
+        out << std::setw(2) << static_cast<unsigned int>(byte);
+    }
+    return out.str();
+}
+
 }  // namespace
 
 namespace bosch
@@ -126,40 +142,78 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         String savedMd5Data{""};
         String sendMd5Data{""};
         RID_0210_Md5CheckAck::IndicatesType ret = RID_0210_Md5CheckAck::IndicatesType::Failure;
+        //2btye logic addr + 1byte file type +2byte install type +16byte MD5
         if (reqData.size() >= 21) {
-            sendMd5Data.assign(reqData.begin() + 5, reqData.begin() + 21);
-            savedMd5Data = OtaPersistence::getUpdateMD5Data(m_paraRef.persistence, savedMd5Data);
-            if(sendMd5Data.empty())
+            if(reqData[2] == 0x0)
             {
-                Log_Info(m_paraRef.log) << "[DiagDownloadrid] sendMd5Data empty, return 1";
+                //NRC 22
+                Log_Error(m_paraRef.log) << "file type =0x00, return 0x22";
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
             }
-            else if(savedMd5Data.empty())
-            {
-                OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, sendMd5Data);
-                Log_Info(m_paraRef.log) << "[DiagDownloadrid] savedMd5Data empty, update to: " << sendMd5Data;
-            }
-            else
-            {
-                Log_Info(m_paraRef.log) << "[DiagDownloadrid] savedMd5Data: " << savedMd5Data;
-                if (savedMd5Data != sendMd5Data) {
+            else if(reqData[2] >= 0x1 && reqData[2] <= 0x3)
+            {   //judge MD5
+                Vector<UInt8> sendMd5Binary;
+                sendMd5Binary.assign(reqData.begin() + 5, reqData.begin() + 21);
+                sendMd5Data = bytesToHex(sendMd5Binary);
+                savedMd5Data = OtaPersistence::getUpdateMD5Data(m_paraRef.persistence, savedMd5Data);
+                if(sendMd5Data.empty())
+                {
+                    Log_Info(m_paraRef.log) << "[DiagDownloadrid] sendMd5Data empty, return 1";
+                }
+                else if(savedMd5Data.empty())
+                {
                     OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, sendMd5Data);
-                    Log_Info(m_paraRef.log) << "[DiagDownloadrid] MD5 mismatch, update to: " << sendMd5Data;
+                    Log_Info(m_paraRef.log) << "[DiagDownloadrid] savedMd5Data empty, update to: " << sendMd5Data;
                 }
                 else
                 {
-                    Log_Info(m_paraRef.log) << "[DiagDownloadrid] MD5 is same return 0";
-                    ret = RID_0210_Md5CheckAck::IndicatesType::Successful;
+                    Log_Info(m_paraRef.log) << "[DiagDownloadrid] savedMd5Data: " << savedMd5Data;
+                    if (savedMd5Data != sendMd5Data) {
+                        OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, sendMd5Data);
+                        Log_Info(m_paraRef.log) << "[DiagDownloadrid] MD5 mismatch, update to: " << sendMd5Data;
+                    }
+                    else
+                    {
+                        Log_Info(m_paraRef.log) << "[DiagDownloadrid] MD5 is same return 0";
+                        ret = RID_0210_Md5CheckAck::IndicatesType::Successful;
+                    }
                 }
+                ara::diag::GenericRoutine::OperationOutput operationOutput{};
+                RID_0210_Md5CheckAck md5checkack{ret};
+                Vector<UInt8> data{md5checkack.getPayload()};
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
             }
+            else if(reqData[2] >= 0x4 && reqData[2] <= 0x5)
+            {
+                Log_Info(m_paraRef.log) << "[DiagDownloadrid] File Type 0x4-0x5 return same0";
+                ret = RID_0210_Md5CheckAck::IndicatesType::Successful;
+                ara::diag::GenericRoutine::OperationOutput operationOutput{};
+                RID_0210_Md5CheckAck md5checkack{ret};
+                Vector<UInt8> data{md5checkack.getPayload()};
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else
+            {
+                //NRC 22
+                Log_Error(m_paraRef.log) << "file type not in 0x00~0x05, return 0x22";
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            }
+
         }
-        ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        RID_0210_Md5CheckAck md5checkack{ret};
-        Vector<UInt8> data{md5checkack.getPayload()};
- 
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
+        else
+        {
+            Log_Error(m_paraRef.log) << "0x210 length err return 0x22";
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+        }
+        // ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        // RID_0210_Md5CheckAck md5checkack{ret};
+        // Vector<UInt8> data{md5checkack.getPayload()};
+        // operationOutput.responseData.assign(data.begin(), data.end());
+        // promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() md5 check end";
-        Log_Trace(m_paraRef.log) << toString(data);        
+        // Log_Trace(m_paraRef.log) << toString(data);        
         break;
     }
     case RID_CRC_CKECK:
