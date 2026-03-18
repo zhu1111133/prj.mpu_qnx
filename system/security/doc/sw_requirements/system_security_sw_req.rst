@@ -1,5 +1,9 @@
-Firewall Software Requirements
-=================================
+System Security Software Requirements
+=====================================
+
+System Security Software Requirements
+
+This module contains the requirements pertaining to System Security
 
 Software Requirements Summary
 -----------------------------
@@ -8,9 +12,10 @@ Software Requirements Summary
    :types: req-sw
    :style: datatable
    :columns: id as "ID", title as "Requirement Heading", da_safety_integrity as "Safety Integrity", da_status as "Requirement Status"
-   :filter: "SECMANAGER_SECURITY" in id
+   :filter: "SYSTEM_SECURITY" in id
 
 .. toctree::
     :maxdepth: 2
 
-    security_firewall.rst
+    01_Firewall.rst
+    02_Security_Policy.rst

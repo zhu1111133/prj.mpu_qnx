@@ -130,7 +130,7 @@ include_patterns = [
     "test/test_management/**",
     "system/ota_app/doc/**",
     "system/persistency_manager/doc/**",
-    "system/security/**",
+    "system/security/doc/**",
     "system/diag_app/doc/**",
     "system/qnx_bsp/doc/**",
     "arch/doc/**",
