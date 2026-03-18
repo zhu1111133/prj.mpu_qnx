@@ -19,3 +19,4 @@ Software Requirements Summary
 
     01_Firewall.rst
     02_Security_Policy.rst
+    03_secure_boot.rst
