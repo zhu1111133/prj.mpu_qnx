@@ -225,7 +225,7 @@ public:
     {
         std::stringstream out;
         /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-        const Map<DaGetResultDef, String> resultStrMap{
+        static Map<DaGetResultDef, String> resultStrMap{
             {DaGetResultDef::kInit, "kInit"},
             {DaGetResultDef::kUpgrading, "kUpgrading"},
             {DaGetResultDef::kSucceed, "kSucceed"},
@@ -249,7 +249,7 @@ public:
     {
         std::stringstream out;
         /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-        const Map<DaInstallErrorCode, String> resultStrMap{
+        static Map<DaInstallErrorCode, String> resultStrMap{
             {DaInstallErrorCode::kSucceed, "kSucceed"},
             {DaInstallErrorCode::kIdle, "kIdle"},
             {DaInstallErrorCode::kUpgrading, "kUpgrading"},
