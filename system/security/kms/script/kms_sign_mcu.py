@@ -46,13 +46,14 @@ class SigKey_use_case_id(str, Enum):
 
     PATITION_OTA_SIGN_KEY =  "ota_container_sign"
     SECURE_BOOT_SIGN_KEY = "sec_boot_sign"
+    QNX_TRUSTED_DISK_KEY = "qnx_trusted_disk"
 
 def validate_use_case(key_use_case_id: SigKey_use_case_id):
     if not isinstance(key_use_case_id, SigKey_use_case_id):
         logging.error("Invalid key_use_case_id type: %s", type(key_use_case_id))
         raise TypeError("key_use_case_id must be SigKey_use_case_id")
 
-    if key_use_case_id.value not in ("ota_container_sign", "sec_boot_sign"):
+    if key_use_case_id.value not in ("ota_container_sign", "sec_boot_sign", "qnx_trusted_disk"):
         logging.error("Unsupported key use case: %s", key_use_case_id)
         raise ValueError(f"Unsupported key use case: {key_use_case_id}")
 	
@@ -75,9 +76,14 @@ def init_smartcard_and_kmskeys(key_use_case_id: SigKey_use_case_id):
         if key_use_case_id == SigKey_use_case_id.SECURE_BOOT_SIGN_KEY:
             print(f"[DEBUG:kms_sign_mcu.py] Using SECURE_BOOT_SIGN_KEY - reading 'boot_sign_keyinfo' section")
             sig_keyinfo = get_key_values("boot_sign_keyinfo")
-        else:
+        elif key_use_case_id == SigKey_use_case_id.PATITION_OTA_SIGN_KEY:
             print(f"[DEBUG:kms_sign_mcu.py] Using OTA_SIGN_KEY - reading 'ota_sign_keyinfo' section")
             sig_keyinfo = get_key_values("ota_sign_keyinfo")
+        elif key_use_case_id == SigKey_use_case_id.QNX_TRUSTED_DISK_KEY:
+            print(f"[DEBUG:kms_sign_mcu.py] Using QNX_TRUSTED_DISK_KEY - reading 'qnx_trusted_disk_keyinfo' section")
+            sig_keyinfo = get_key_values("qnx_trusted_disk_keyinfo")
+        else:
+            raise ValueError(f"Unsupported key use case: {key_use_case_id}")
         
         print(f"[DEBUG:kms_sign_mcu.py] sig_keyinfo dict contents: {sig_keyinfo}")
         print(f"[DEBUG:kms_sign_mcu.py] Looking for key: '{key_use_case_id.value}' in sig_keyinfo")
@@ -407,6 +413,10 @@ def get_signature_by_swsigningclient(
         hash_algo = "SHA2_256"
         padding_algo = "PKCS_V1_5"
     elif key_use_case_id == SigKey_use_case_id.PATITION_OTA_SIGN_KEY:
+        sign_algo = "ECDSA"
+        hash_algo = "SHA2_256"
+        padding_algo = "ECDSA"
+    elif key_use_case_id == SigKey_use_case_id.QNX_TRUSTED_DISK_KEY:
         sign_algo = "ECDSA"
         hash_algo = "SHA2_256"
         padding_algo = "ECDSA"
