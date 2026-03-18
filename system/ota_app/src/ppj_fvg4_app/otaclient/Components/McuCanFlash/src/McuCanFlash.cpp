@@ -21,7 +21,6 @@
 
 #include "McuCanFlash.hpp"
 #include "messageid.hpp"
-/* PRQA S 2442,5003 EOF */
 /* PRQA S 1060 ++ */
 #include "commonconst.hpp"
 #include "typesdefine.hpp"
@@ -50,7 +49,10 @@
 #include <semaphore.h>
 #include <signal.h>
 #include <stdint.h>
+/* PRQA S 4823 ++ */
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "udsmessage.hpp"
 #include "message_diag.hpp"
 #include "otaclientpath.hpp"
@@ -66,39 +68,42 @@
 /* PRQA S 2400 ++ */
 /* PRQA S 2427 ++ */
 /******************************************************************************/
-namespace
-{
-using bosch::bsw::Int32;
-using bosch::bsw::UInt32;
-using bosch::bsw::Char;
+/* PRQA S 1800 ++ */
+#define SMP_1KB_LEN		     (1024)/**< sample send and recv data length*/    /* PRQA S 1026 ++ */
+#define SMP_4KB_LEN          (1024*4)/**< sample send and recv data length*/  /* PRQA S 1026 ++ */
+/* PRQA S 2400 ++ */
+#define PAYLOAD_LENGTH       4
+#define SMP_TIMEOUT_VAL		 (1000)/**< sample recv timeout value*/ /* PRQA S 1026 ++ */
+#define SMP_SLEEP_1S		 (1u)/**< sample sleep 1s*/
+#define SMP_SLEEP_10S        (10u)/**< sample sleep 10s*/  /* PRQA S 1026 ++ */
+/* PRQA S 2313 ++ */
+/* PRQA S 2300 ++ */
+#define SMP_100CNT           (100u)/**< sample 100 counts*/  /* PRQA S 1026 ++ */
+#define SMP_CHAN_NUM         (2)/**< sample channel number*/  /* PRQA S 1026 ++ */
+#define SMP_THREAD_NUM_IPC   (2)/**< sample thread number*/   /* PRQA S 1026 ++ */
+/* PRQA S 4102 ++ */
+/* PRQA S 2313 ++ */
+/* PRQA S 4102 ++ */
+/* PRQA S 2313 ++ */
+/* PRQA S 2300 ++ */
+#define SMP_THREAD_NUM_MAX   (2)/**< sample thread number*/
+#define SMP_ROLL_POS		 (4)/**< sample rolling count position*/ /* PRQA S 1026 ++ */
+#define SMP_CFG_FILE         "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json"  // need to be checked 
+#define RES_TIMEOUT_VAL      (1000)/**< recv timeout value*/  /* PRQA S 1026 ++ */
 
-constexpr Int32 kSmp1kbLen{1024};
-constexpr Int32 kSmp4kbLen{1024 * 4};
-constexpr Int32 kPayloadLength{4};
-constexpr Int32 kSmpTimeoutVal{1000};
-constexpr UInt32 kSmpSleep1s{1U};
-constexpr UInt32 kSmpSleep10s{10U};
-constexpr UInt32 kSmp100Cnt{100U};
-constexpr Int32 kSmpChanNum{2};
-constexpr Int32 kSmpThreadNumIpc{2};
-constexpr Int32 kSmpThreadNumMax{2};
-constexpr Int32 kSmpRollPos{4};
-constexpr const Char* kSmpCfgFile{"/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json"};
-constexpr Int32 kResTimeoutVal{1000};
-
-std::atomic<std::uint8_t> mcu_can_flash_reply_received{0};
+static std::atomic<std::uint8_t> g_reply_received{0};
 //Maximum Response buffer size
-constexpr size_t mcu_can_flash_max_resp_buffer_size{4096U};
+constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
 
 // definition for the global IPC status flag.
 // It is declared with 'extern' in diag_app_ipc.h to be made visible to other source files.
-std::atomic<bool> mcu_can_flash_ipc_is_ready{false};
+static std::atomic<bool> g_ipc_is_ready{false};
 
 /*thread arg*/
 struct th_arg_t {
     int num; // thread number
     bool is_running; // running status
-    const char *device; // ShareMeM or IPC device name
+	const char *device; // ShareMeM or IPC device name
 };
 
 struct service_context_t {
@@ -112,19 +117,21 @@ struct service_context_t {
 /* PRQA S 5003 ++ */
 };
 
-struct service_context_t mcu_can_flash_ctx {
-    kSmp4kbLen,
-    kSmpCfgFile,
+static struct service_context_t g_ctx {
+    SMP_4KB_LEN,
+    SMP_CFG_FILE,
 };
 
-ipcfhal_chan_t mcu_can_flash_ipcf_generic_ch;
-bool mcu_can_flash_flag_initialized{false};
+static ipcfhal_chan_t ipcf_generic_ch;
+static bool flag_initialized = false;
 /* PRQA S 2442 ++ */
 /* PRQA S 5003 ++ */
-ipcfhal_chan_t mcu_can_flash_ipcf_generic_ch_tx;
-bool mcu_can_flash_flag_initialized_tx{false};
+static ipcfhal_chan_t ipcf_generic_ch_tx;
+static bool flag_initialized_tx = false;
 
 
+namespace
+{
 inline std::string toString(const bosch::bsw::Vector<uint8_t>& data)
 /* PRQA S 3840 ++ */
 {
@@ -134,7 +141,7 @@ inline std::string toString(const bosch::bsw::Vector<uint8_t>& data)
     std::ostringstream out;
     out << "Data= ";
     // PRQA S 1724++ # RB_DEVIATION_PJ-W3_rcma_1724
-    std::ignore = std::for_each(data.begin(), data.end(), [&out](bosch::bsw::Vector<uint8_t>::value_type v) -> void { out << std::hex << static_cast<bosch::bsw::UInt32>(v) << " "; }); /*PRQA S 3133 ++*/
+    std::ignore = std::for_each(data.begin(), data.end(), [&out](bosch::bsw::Vector<uint8_t>::value_type v) { out << std::hex << static_cast<bosch::bsw::UInt32>(v) << " "; }); /*PRQA S 3133 ++*/
     return out.str();
 }
 }  // namespace
@@ -158,29 +165,19 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 /* PRQA S 2442 ++ */
 /* PRQA S 5003 ++ */
     , std::enable_shared_from_this<McuCanFlash>{}
-    , IPCRecivedDataLength{0U}
-    , Ser34_request_size{0U}
-    , Total_Size_recived{0U}
-    , m_Service34_res{}
-    , m_Service36_res{}
-    , m_Service37_res{}
-    , m_Service31_res{}
-    , m_Service22_res{}
-    , m_errorIntsallation{ErrorCode::Ok}
-    , data{}
     , m_paraRef{paraRef}
 {
 /* PRQA S 2442 ++ */
 /* PRQA S 5003 ++ */
     Log_Debug(m_paraRef.log) << "create McuCanFlash";
-    registerEventCallback(MsgId::kDiagRequestDownload, [this](Message& msg) -> void { McudiagRequestingtoDownloadRes(msg); });
-    registerEventCallback(MsgId::kDiagTransferData, [this](Message& msg) -> void { McudiagTransmittingDataRes(msg); });
+    registerEventCallback(MsgId::kDiagRequestDownload,std::bind(&McuCanFlash::McudiagRequestingtoDownloadRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagTransferData,std::bind(&McuCanFlash::McudiagTransmittingDataRes, this, std::placeholders::_1));
 /* PRQA S 2442 ++ */
 /* PRQA S 5003 ++ */
 /* PRQA S 2442 ++ */
-    registerEventCallback(MsgId::kDiagTransferExit, [this](Message& msg) -> void { McudiagRequestingtoExitDownloadingModeRes(msg); });
-    registerEventCallback(MsgId::kDiagUpgradeStart, [this](Message& msg) -> void { McuResponseRID(msg); });
-    registerEventCallback(MsgId::kDiagGetResultInd, [this](Message& msg) -> void { McuResponseDID(msg); });
+    registerEventCallback(MsgId::kDiagTransferExit,std::bind(&McuCanFlash::McudiagRequestingtoExitDownloadingModeRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagUpgradeStart,std::bind(&McuCanFlash::McuResponseRID, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagGetResultInd,std::bind(&McuCanFlash::McuResponseDID, this, std::placeholders::_1));
 }
 
 void McuCanFlash::start()
@@ -218,7 +215,7 @@ void McuCanFlash::ReadIPCdataPerEachcycle(void){
 /* PRQA S 2849 ++ */
 /* PRQA S 5017 ++ */
 /* PRQA S 3803 ++ */
-        auto return_value = ipc_request_response(&McuUDSpayload[0]);
+        auto return_value = ipc_request_response(McuUDSpayload);    
 /* PRQA S 2442 ++ */
 /* PRQA S 5003 ++ */
         if(return_value >0){
@@ -329,7 +326,7 @@ void McuCanFlash::init()
 /* PRQA S 5017 ++ */
 /* PRQA S 3803 ++ */
         // Set the global flag to true only on complete success.
-        mcu_can_flash_ipc_is_ready = true;
+        g_ipc_is_ready = true;
 /* PRQA S 4102 ++ */
         Log_Debug(m_paraRef.log) << "IPC channels initialized successfully";
     }
@@ -366,35 +363,30 @@ void McuCanFlash::McuDecodeUDSMsg(){
 
 /* PRQA S 2442 ++ */
 /* PRQA S 5003 ++ */
-    switch (McuUDSpayload[0]) {
+   switch (McuUDSpayload[0]) {        
 /* PRQA S 3080 ++ */
-    case 0x34 : {
-        processService34();
-        break;
-    }
+    case 0x34 :
+       processService34();
+       break;
 /* PRQA S 3082 ++ */
-    case 0x36 : {
+   case 0x36 :   
 /* PRQA S 3080 ++ */
 /* PRQA S 3030 ++ */
 /* PRQA S 3803 ++ */
-        processService36();
-        break;
-    }
-    case 0x37 : {
-        processService37();
-        break;
-    }
-    case 0x31 : {
-        McuProcessRID();
+       processService36();
+       break;
+    case 0x37 :   
+       processService37();
+       break;       
+    case 0x31 :   
+       McuProcessRID();
 /* PRQA S 4899 ++ */
 /* PRQA S 3082 ++ */
-        break;
-    }
-    case 0x22 : {
-        McuProcessDID();
-        break;
-    }
-    default : {
+       break; 
+    case 0x22 :   
+       McuProcessDID();
+       break; 
+    default :   
 /* PRQA S 2442 ++ */
 /* PRQA S 3082 ++ */
 /* PRQA S 2442 ++ */
@@ -406,7 +398,6 @@ void McuCanFlash::McuDecodeUDSMsg(){
         l_ServiceDefault_res.sid_res=McuUDSpayload[0];
         ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
         break;
-            }
     }
 /* PRQA S 4211 ++ */
     Log_Warn(m_paraRef.log) << "exit test_diag ";   
@@ -435,7 +426,7 @@ void McuCanFlash::processService34(void){
 void McuCanFlash::processService36(void){  
         
     m_Service36_res.nrc =0;       
-    const Service36_req* const Service36_req_data = reinterpret_cast<const Service36_req*>(McuUDSpayload);
+    const Service36_req* Service36_req_data = reinterpret_cast<const Service36_req*>(McuUDSpayload); 
 	Log_Debug(m_paraRef.log) << "Enter Service 36";       
 /* PRQA S 2442 ++ */
 /* PRQA S 5003 ++ */
@@ -449,8 +440,8 @@ void McuCanFlash::processService36(void){
         if (m_diagRequestSeq == McuDiagHanderRequestSequence::kStateReqTrasferFile || m_diagRequestSeq == McuDiagHanderRequestSequence::kStateTransferData) {
             auto msgPtr = std::make_unique<DiagTransferDataReq>();
             msgPtr->setBlockCounter(Service36_req_data->blockSize);
-            data.assign(&Service36_req_data->data[0],
-            &Service36_req_data->data[0] + (IPCRecivedDataLength - 2));
+            data.assign(Service36_req_data->data,
+            Service36_req_data->data + (IPCRecivedDataLength - 2));
             msgPtr->setData(data);
             getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
 /* PRQA S 2442 ++ */
@@ -596,6 +587,7 @@ void McuCanFlash::McuResponseRID([[maybe_unused]] Message& msg){
 
 void McuCanFlash::McuProcessDID(void){
 
+    static UInt32 installProgress{0}; 
     Service22_req l_Service22_req; 
     memcpy(&l_Service22_req,&McuUDSpayload[0],sizeof(l_Service22_req));
     if(l_Service22_req.did != 0xf0f2){  
@@ -605,9 +597,13 @@ void McuCanFlash::McuProcessDID(void){
         ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));  
     }
     else{
-        Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "
+        if (installProgress != static_cast<UInt32>(m_installProgress)) {
+             Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "
                                  << static_cast<UInt32>(m_installProgress) << "% "
                                  << uint8_t(m_installStatus);
+             installProgress = static_cast<UInt32>(m_installProgress);
+		
+        }
         Log_Debug(m_paraRef.log) << "McuResponseRID";
         if(m_errorIntsallation ==ErrorCode::Ok){
             m_Service22_res.progress = m_installProgress;
@@ -649,13 +645,13 @@ void McuCanFlash:: McuResponseDID(Message& msg){
 Bool McuCanFlash::initialize_ipc()
 {
     bool is_ok = true; 
-    const char * const json_path = mcu_can_flash_ctx.ipcfhal_config;
+    const char *json_path = g_ctx.ipcfhal_config;
     Int32 ret = 0;
 
     // --- Initialize RX channel ---
-    if (!mcu_can_flash_flag_initialized)
+    if (!flag_initialized)
     {
-        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch4", &mcu_can_flash_ipcf_generic_ch, json_path);
+        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch4", &ipcf_generic_ch, json_path);
         if (ret < 0)
         {
             Log_Debug(m_paraRef.log) << "[ERROR] RX channel getchan failed!";
@@ -664,7 +660,7 @@ Bool McuCanFlash::initialize_ipc()
 
         if (is_ok) // Only proceed if the previous step was successful.
         {
-            ret = hb_ipcfhal_init(&mcu_can_flash_ipcf_generic_ch);
+            ret = hb_ipcfhal_init(&ipcf_generic_ch);
             if (ret < 0) {
                 Log_Debug(m_paraRef.log) << "[ERROR] RX channel init failed!";
                 is_ok = false;
@@ -673,7 +669,7 @@ Bool McuCanFlash::initialize_ipc()
 
         if (is_ok)
         {
-           ret = hb_ipcfhal_config(&mcu_can_flash_ipcf_generic_ch);
+           ret = hb_ipcfhal_config(&ipcf_generic_ch);
            if (ret < 0) {
                 Log_Debug(m_paraRef.log) << "[ERROR] RX channel config failed!";
                 is_ok = false;
@@ -681,14 +677,14 @@ Bool McuCanFlash::initialize_ipc()
         }
 
         if(is_ok) {
-            mcu_can_flash_flag_initialized = true;
+            flag_initialized = true;
         }
     }
 
     // --- Initialize TX channel ---
-    if (!mcu_can_flash_flag_initialized_tx && is_ok) // Only proceed if everything is still ok.
+    if (!flag_initialized_tx && is_ok) // Only proceed if everything is still ok.
     {
-        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch5", &mcu_can_flash_ipcf_generic_ch_tx, json_path);
+        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch5", &ipcf_generic_ch_tx, json_path);
         if (ret < 0)
         {
             Log_Debug(m_paraRef.log) << "[ERROR] TX channel getchan failed!";
@@ -697,7 +693,7 @@ Bool McuCanFlash::initialize_ipc()
 
         if (is_ok) 
         {
-             ret = hb_ipcfhal_init(&mcu_can_flash_ipcf_generic_ch_tx);
+             ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
             if (ret < 0) { 
             Log_Debug(m_paraRef.log) << " Channel[] failed with hb_ipcfhal_init!"; 
              is_ok = false;
@@ -706,7 +702,7 @@ Bool McuCanFlash::initialize_ipc()
 
         if(is_ok)
         {
-          ret = hb_ipcfhal_config(&mcu_can_flash_ipcf_generic_ch_tx);
+          ret = hb_ipcfhal_config(&ipcf_generic_ch_tx);
           if (ret < 0)
           {
             Log_Debug(m_paraRef.log) << "Channel failed with hb_ipcfhal_config!";
@@ -716,7 +712,7 @@ Bool McuCanFlash::initialize_ipc()
         }
 
         if(is_ok) {
-            mcu_can_flash_flag_initialized_tx = true;
+            flag_initialized_tx = true;
         }
     }
 
@@ -730,13 +726,13 @@ Bool McuCanFlash::initialize_ipc()
 void McuCanFlash::cleanup_ipc()
 {
     Log_Debug(m_paraRef.log) << "Cleaning up IPC channels";
-    if (mcu_can_flash_flag_initialized)
+    if (flag_initialized)
     {
-        hb_ipcfhal_deinit(&mcu_can_flash_ipcf_generic_ch);
+        hb_ipcfhal_deinit(&ipcf_generic_ch);
     }
-    if (mcu_can_flash_flag_initialized_tx)
+    if (flag_initialized_tx)
     {
-        hb_ipcfhal_deinit(&mcu_can_flash_ipcf_generic_ch_tx);
+        hb_ipcfhal_deinit(&ipcf_generic_ch_tx);
     }
 }
 
@@ -744,8 +740,8 @@ Int32 McuCanFlash::ipc_request_response(uint8_t data[]) {
     
     // 1. Send the request to MCU
     // 2. Wait for the response from MCU
-    const Int32 timeout_ms = kResTimeoutVal;
-    Int32 recv_ret = hb_ipcfhal_recv(data, 4096, timeout_ms, &mcu_can_flash_ipcf_generic_ch);
+    Int32 timeout_ms = RES_TIMEOUT_VAL;
+    Int32 recv_ret = hb_ipcfhal_recv(data, 4096, timeout_ms, &ipcf_generic_ch);
   
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
     {
@@ -756,9 +752,6 @@ Int32 McuCanFlash::ipc_request_response(uint8_t data[]) {
       //  Log_Debug(m_paraRef.log) << "Recv timeout: ret= " << recv_ret;
 
     }
-        else
-        {
-        }
 
     return recv_ret; // Return the result 
 }
@@ -766,7 +759,7 @@ Int32 McuCanFlash::ipc_request_response(uint8_t data[]) {
 Int32 McuCanFlash::ipc_Mcu_response(UInt8*request_msg , uint8_t size) {
     
     // 1. Send the request to MCU
-    const Int32 send_ret = ipcfhal_send(&mcu_can_flash_ipcf_generic_ch_tx, request_msg, size);
+    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg, size);
     if (send_ret < 0) {
         Log_Debug(m_paraRef.log) << " send to MCU failed!";
         return -1; 
@@ -779,19 +772,20 @@ Int32 McuCanFlash::ipc_Mcu_response(UInt8*request_msg , uint8_t size) {
 Int32 McuCanFlash::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int len)
 {
     int retry_count = 5;
-    while (retry_count > 0)
-    {
-        if (hb_ipcfhal_send(data, len, channel) == len)
-        {
-            return 0;
-        }
 
-        --retry_count;
-        sleep(kSmpSleep1s);
+    while((hb_ipcfhal_send(data, len, channel) != len) && (retry_count-- > 0))
+    {
+        sleep(SMP_SLEEP_1S);
     }
 
-    Log_Debug(m_paraRef.log) << "ipcfhal_send fail!";
-    return -1;
+    if (retry_count == 0)
+    {
+        printf("ipcfhal_send fail!\n");
+        Log_Debug(m_paraRef.log) << "ipcfhal_send fail!";
+        return -1;
+    }
+
+    return 0;
 }
 
 }  // namespace otaclient
