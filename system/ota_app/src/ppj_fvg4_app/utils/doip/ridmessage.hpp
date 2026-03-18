@@ -110,6 +110,7 @@ public:
     {
         Successful = 0x00,
         Failure = 0x01,
+        SignatureVerifyResult_FAIL = 0x02
     };
     explicit RID_DD03_VersionInstallationStartAck(IndicatesType indicates)
         : RID_MessageBaseStartAck{RID_VERSION_INSTALLATION}
@@ -196,6 +197,11 @@ public:
     {
         std::ignore = setValue(m_indicates);
         return UDSMessage::getPayload();
+    }
+
+    uint8_t getIndicates() const
+    {
+        return static_cast<uint8_t>(m_indicates);
     }
 
 private:

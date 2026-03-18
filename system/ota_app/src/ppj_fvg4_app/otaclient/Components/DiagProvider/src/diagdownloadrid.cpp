@@ -201,14 +201,21 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Install";
+        auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecurityVerify(reqData).get(); /*PRQA S 0469 ++ */ //For sec test
+        if(diagSecuritySignatureVerifyAck.getIndicates() == 0x00) {
 
-        auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
-        Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
+            auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
+            Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
+            operationOutput.responseData.assign(data.begin(), data.end());
+        }   
+        else {
+            RID_DD03_VersionInstallationStartAck riddd03SigVerify{RID_DD03_VersionInstallationStartAck::IndicatesType::SignatureVerifyResult_FAIL};
+            Vector<UInt8> data{riddd03SigVerify.getPayload()};
+            operationOutput.responseData.assign(data.begin(), data.end());
+        }
 
         promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() Software Install end";
-        Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
     
