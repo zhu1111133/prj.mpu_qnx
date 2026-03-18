@@ -444,6 +444,19 @@ public:
         return per->GetValue(FLAG, defaultValue);
     }
 
+    // - test for secure boot mode
+    // enum class SecureBootMode : UInt8
+    // {
+    //     NonSecure = 0,
+    //     Secure = 1,
+    //     kInvalid = 0xFF,
+    // };
+
+    static UInt8 getSecureBootMode(const Persistence::Ptr& per, UInt8 defaultValue)
+    {
+        const String FLAG{"SecureBoot"};
+        return per->GetValue(FLAG, defaultValue);
+    }
 
 };
 

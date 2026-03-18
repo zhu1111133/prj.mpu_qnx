@@ -41,6 +41,7 @@ using swupdate::com::Message;
 using swupdate::com::SeqId;
 using swupdate::log::Logger;
 using swupdate::per::Persistence;
+using swupdate::utl::deleteFile;
 
 SecRequester::SecRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     : EventService{std::move(eventPtr), "SecRequester"}
@@ -400,7 +401,7 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
         endTime_sign - startTime_sign);
     Log_Debug(m_paraRef.log)  << "Time taken:" << std::dec << duration_sign.count()
             << " milliseconds\n";
-    Log_Debug(m_paraRef.log) << "verify signature return value" << std::showbase << std::hex << static_cast<uint8_t>(sign_result);
+    Log_Debug(m_paraRef.log) << "verify signature return value:" << std::dec << static_cast<Int32>(sign_result);
 
     if (sign_result != SignatureVerifyResult::E_SUCCESS)
     {
@@ -420,7 +421,7 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
     const auto duration_decrypt = std::chrono::duration_cast<std::chrono::milliseconds>(
         endTime_decrypt - startTime_decrypt);
     Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration_decrypt.count() << " milliseconds\n";
-    Log_Debug(m_paraRef.log) << "decrypt file return value" << std::showbase << std::hex << static_cast<uint8_t>(decryptResult);
+    Log_Debug(m_paraRef.log) << "decrypt file return value:" << std::dec << static_cast<Int32>(decryptResult);
 
     if (decryptResult != AesDecryptResult::E_SUCCESS)
     {
@@ -428,7 +429,11 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
         return;
     }
 
-    sendVerifyResult(SecurityVerifyResult::E_SUCCESS);
+    sendVerifyResult(SecurityVerifyResult::E_SUCCESS);  
+    Log_Debug(m_paraRef.log) << "Notify Security Verify Success to DiagProvider";
+
+    deleteFile(encrypted_file_path);
+    Log_Debug(m_paraRef.log) << "delete encrypted container: " << encrypted_file_path;
 }
 
 }  // namespace otaclient

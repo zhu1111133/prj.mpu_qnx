@@ -146,8 +146,8 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagInstallationProgressandResultObtainingInd, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart,
                           std::bind(&DiagProvider::diagVersionInstallationRes, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kDiagSecurityVerify,
-                          std::bind(&DiagProvider::diagSecurityVerifyRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagVerifyCheck,
+                          std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
@@ -156,6 +156,8 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagVehicleStatusCheck,
                           std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagSecurityVerify,
+                          std::bind(&DiagProvider::diagSecurityVerifyRes, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
 {
@@ -570,7 +572,9 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
 
-    auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
+    const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+    auto msgPtr = (SecureBootMode == 0U) ? std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH):
+                                           std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH);
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
@@ -706,16 +710,14 @@ Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecuritySigna
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecurityVerify(const Vector<UInt8>& payload)
+Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
 {
-    RID_DD02_SecuritySignatureVerifyStart ridDd02SecuritySignatureVerifyStart{};
-    std::ignore = ridDd02SecuritySignatureVerifyStart.deserialzeMsg(payload);
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     Log_Debug(m_paraRef.log) << "diagSecurityVerify";
 
-    Promise<RID_DD02_SecuritySignatureVerifyStartAck> p;
-    Future<RID_DD02_SecuritySignatureVerifyStartAck> f = p.get_future();
+    Promise<SecurityVerifyStartAck> p;
+    Future<SecurityVerifyStartAck> f = p.get_future();
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
 
@@ -741,16 +743,16 @@ void DiagProvider::diagSecurityVerifyRes(Message& msg)
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const DiagSecurityVerifyRes* const diagSecurityVerifyRes = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
         if (diagSecurityVerifyRes != nullptr) {
-            RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType type{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
+            SecurityVerifyStartAck::IndicatesType type{SecurityVerifyStartAck::IndicatesType::Successful};
             DiagSecurityVerifyRes::SecurityVerifyResult result = diagSecurityVerifyRes->getSecurityVerifyResult();
-            type = static_cast<RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType>(result);
+            type = static_cast<SecurityVerifyStartAck::IndicatesType>(result);
 
-            const RID_DD02_SecuritySignatureVerifyStartAck dd02SecuritySignatureVerifyStartAck{type};
+            const SecurityVerifyStartAck securityVerifyStartAck{type};
             auto pr = safeMapAt(msg.getSeqId());
-            //Promise<RID_DD02_SecuritySignatureVerifyStartAck>* const p = pr.get<Promise<RID_DD02_SecuritySignatureVerifyStartAck>>();
-            auto* p = &ara::core::get<ara::core::Promise<RID_DD02_SecuritySignatureVerifyStartAck, ara::core::ErrorCode>>(pr);  
+            //Promise<SecurityVerifyStartAck>* const p = pr.get<Promise<SecurityVerifyStartAck>>();
+            auto* p = &ara::core::get<ara::core::Promise<SecurityVerifyStartAck, ara::core::ErrorCode>>(pr);  
             if (nullptr != p) {
-                p->set_value(dd02SecuritySignatureVerifyStartAck);
+                p->set_value(securityVerifyStartAck);
                 safeMapErase(msg.getSeqId());
             }
             else {
@@ -776,7 +778,7 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
         if (diagVerifyRes != nullptr) {
             RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType type{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
             if (!diagVerifyRes->getVerifyResult()) {
-                //type = RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::OEMSignatureFails;
+                type = RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::OEMSignatureFails;
             }
 
             const RID_DD02_SecuritySignatureVerifyStartAck dd02SecuritySignatureVerifyStartAck{type};

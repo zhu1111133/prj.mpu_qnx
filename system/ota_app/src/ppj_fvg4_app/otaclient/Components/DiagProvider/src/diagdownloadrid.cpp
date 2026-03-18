@@ -179,39 +179,64 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     case RID_SECURITY_SIGNATURE_VERIFY: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-       // Temporary solution, since we don't have verify function        
-       //Log_Info(m_paraRef.log) << "Start() Security signature verify begin";
+              
+        Log_Info(m_paraRef.log) << "Start() Security signature verify begin";
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
-      
-        //RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
-        //Vector<UInt8> data{riddd02SigVerify.getPayload()};
-        //auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecuritySignatureVerify(reqData).get(); /*PRQA S 0469 ++ */
-        auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecurityVerify(reqData).get(); /*PRQA S 0469 ++ */ //For sec test
-        Vector<UInt8> data{diagSecuritySignatureVerifyAck.getPayload()};
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
-        Log_Trace(m_paraRef.log) << toString(data);
-        break;
+
+        const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+        if(SecureBootMode == 0U)
+        {
+            Log_Warn(m_paraRef.log) << "Device is in non-secure boot mode, skip signature verify and return success.";
+            RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
+            Vector<UInt8> data{riddd02SigVerify.getPayload()};
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+            Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
+            Log_Trace(m_paraRef.log) << toString(data);
+            break;
+        } else {
+            Log_Info(m_paraRef.log) << "Device is in secure boot mode, start signature verify.";
+            // Temporary solution, since we don't have verify function ready, we will return success, and will update later once we have the function ready.
+            RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
+            Vector<UInt8> data{riddd02SigVerify.getPayload()};
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+            Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
+            Log_Trace(m_paraRef.log) << toString(data);
+            break;
+        }
     }
     case RID_VERSION_INSTALLATION: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Install";
-        auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecurityVerify(reqData).get(); /*PRQA S 0469 ++ */ //For sec test
-        if(diagSecuritySignatureVerifyAck.getIndicates() == 0x00) {
-
+        const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+        if(SecureBootMode == 0U)
+        {
+            Log_Warn(m_paraRef.log) << "Device is in non-secure boot mode, skip signature verify.";
             auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
             Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
             operationOutput.responseData.assign(data.begin(), data.end());
-        }   
-        else {
-            RID_DD03_VersionInstallationStartAck riddd03SigVerify{RID_DD03_VersionInstallationStartAck::IndicatesType::SignatureVerifyResult_FAIL};
-            Vector<UInt8> data{riddd03SigVerify.getPayload()};
-            operationOutput.responseData.assign(data.begin(), data.end());
+            Log_Trace(m_paraRef.log) << toString(data);
+        } else {
+            Log_Warn(m_paraRef.log) << "Device is in secure boot mode, start security verify.";
+            auto diagSecurityVerifyAck = m_providerPtr->diagSecurityVerify().get(); /*PRQA S 0469 ++ */
+            if (diagSecurityVerifyAck.getIndicates() == static_cast<UInt8>(SecurityVerifyStartAck::IndicatesType::Successful)) {
+    
+                Log_Warn(m_paraRef.log) << "Security verify passed, start installation.";
+                auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
+                Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
+                operationOutput.responseData.assign(data.begin(), data.end());
+                Log_Trace(m_paraRef.log) << toString(data);
+            }   
+            else {
+                //Log_Error(m_paraRef.log) << "Skip installation due to security verify failed indicate: " << std::dec << static_cast<Int32>(diagSecurityVerifyAck.getIndicates());
+                RID_DD03_VersionInstallationStartAck riddd03SigVerify{RID_DD03_VersionInstallationStartAck::IndicatesType::SignatureVerifyResult_FAIL};
+                Vector<UInt8> data{riddd03SigVerify.getPayload()};
+                operationOutput.responseData.assign(data.begin(), data.end());
+                Log_Trace(m_paraRef.log) << toString(data);
+            }
         }
 
         promise.set_value(operationOutput);
