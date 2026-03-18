@@ -97,7 +97,15 @@ namespace Executable
     class App
     {
     public:
-        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx})
+        App(const ara::core::StringView& root_ctx)
+            : mMyReadWrite(root_ctx)
+            , mEcuResetHandlerHard(root_ctx)
+            , mEcuResetHandlerSoft(root_ctx)
+            , mSecurityAccessAppl(ara::core::String{root_ctx})
+            , mSecurityAccessApplLvl35(ara::core::String{root_ctx},
+                                       "PPortPrototype_SecaLvl35",
+                                       SEC_LEVEL35_SUBFUN_35,
+                                       SEC_LEVEL35_SUBFUN_36)
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -109,6 +117,7 @@ namespace Executable
             mEcuResetHandlerHard.Offer();
             mEcuResetHandlerSoft.Offer();
 			mSecurityAccessAppl.Offer();
+			mSecurityAccessApplLvl35.Offer();
             printf("[INFO] Service offered\n");
         }
 
@@ -121,6 +130,7 @@ namespace Executable
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetSoftResetHandler mEcuResetHandlerSoft;
 		ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
+		ara::diag::swc1::SecurityAccessAppl mSecurityAccessApplLvl35;
     };
 
     static void signalHandler(std::int32_t signal)

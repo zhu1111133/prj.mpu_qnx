@@ -22,3 +22,4 @@ qnxsdp_setup.sh
 tools/docs/build/
 CMakeUserPresets.json
 local.keytab
+.idea/

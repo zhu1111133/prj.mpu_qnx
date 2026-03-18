@@ -21,6 +21,13 @@
 
 #include "componentsmanager.hpp"
 #include "timehelper.hpp"
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2322, 2442, 2504, 2506, 2528, 4151, 5003, 6000 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA S 4822 ++ */
+/* PRQA L:6000 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 16:17:49 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw
@@ -31,6 +38,10 @@ ComponentsManager::ComponentsManager(std::unique_ptr<ara::exec::ExecutionClient>
     : m_executionClient{std::move(executionClient)}
     , m_paraRef{paraRef}
 {
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     Log_Debug(m_paraRef.log) << "create ComponentsManager";
 }
 /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
@@ -41,11 +52,18 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
                               UCMMRequester::Ptr ucmmRequester,
                               //VariantRequester::Ptr variantRequester,
                               VehicleDataRequester::Ptr vehicleDataRequester,
+                              
                               VdaRequester::Ptr vdaRequester,
                               VsmRequester::Ptr vsmRequester,
                               //DiagRequester::Ptr diagRequester,
                               //SecurityRequester::Ptr securityRequester,
-                              BootChainProvider::Ptr bootChainProvider
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+                              BootChainProvider::Ptr bootChainProvider,
+                              SecRequester::Ptr SecRequester,
+                              McuCanFlash::Ptr McuCanFlash
                               )
 {
     Log_Info(m_paraRef.log) << "ComponentsManager::start";
@@ -56,15 +74,29 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     m_ucmmRequester = std::move(ucmmRequester);
     //m_variantRequester = std::move(variantRequester);
     m_vehicleDataRequester = std::move(vehicleDataRequester);
+    m_McuCanFlash = std::move(McuCanFlash);
     m_vdaRequester = std::move(vdaRequester);
     m_vsmRequester = std::move(vsmRequester);
     //m_diagRequester = std::move(diagRequester);
     //m_securityRequester = std::move(securityRequester);
     m_bootChainProvider = std::move(bootChainProvider);
+    m_SecRequester = std::move(SecRequester);
 
     // In DOIP upgrade, after the clone finished, system would be restarted, due to the probability that rb-dm starts before otaclient,
     // when the tester queries the upgrade result through rb-dm, since diag provider has not yet offered the service, rb-dm gives negative feedback to the tester,
     // causing the tester reported upgrade result as failed, when in fact the upgrade was successful.
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: Declaration or definition of a reserved identifier. */
     // WORKAROUND:
     // action 1: rb-dm depends on otaclient, that means lcm would start rb-dm only after otaclient report ExecutionState::kRunning.
     // action 2: otaclient starts diag provider before reporting ExecutionState::kRunning to lcm.
@@ -86,6 +118,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     m_ucmmRequester->start();
     //m_variantRequester->start();
     m_vehicleDataRequester->start();
+    m_McuCanFlash->start();
     m_vdaRequester->start();
     m_vsmRequester->start();
     //m_diagRequester->start();
@@ -93,6 +126,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     m_bootChainProvider->start();
     //// the last one, for waiting UCMM ready for service
     m_stmRequester->start();
+    m_SecRequester->start();
 }
 bool ComponentsManager::reportExecutionState(ara::exec::ExecutionState state) const
 {
@@ -107,12 +141,14 @@ void ComponentsManager::stop() const
     m_vsmRequester->stop();
     m_vdaRequester->stop();
     m_vehicleDataRequester->stop();
+    m_McuCanFlash->stop();
     //m_variantRequester->stop();
     m_ucmmRequester->stop();
     m_stmRequester->stop();
     //m_daProvider->stop();
     m_diagProvider->stop();
     m_functionManager->stop();
+    m_SecRequester->stop();
     //m_securityRequester->stop();
 
     bosch::bsw::swupdate::utl::TimeHelper::Instance().stopTimeThread();

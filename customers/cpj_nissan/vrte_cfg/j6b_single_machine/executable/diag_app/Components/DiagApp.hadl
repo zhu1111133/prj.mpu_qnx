@@ -6,10 +6,34 @@ package RB.DiagApp namespace DiagApp {
     {
     	read(value of uint8_t)
     }
+
+    interface<DiagnosticDataIdentifierInterface> DataIdentifier_F012
+    {
+    	read(value of uint8_t)
+    }
+    
+    interface<DiagnosticDataIdentifierInterface> DataIdentifier_F194
+    {
+    	read(value of uint8_t)
+    }
+    
+    interface<DiagnosticDataIdentifierInterface> DataIdentifier_F195
+    {
+    	read(value of uint8_t)
+    }
+
+    interface<DiagnosticSecurityLevelInterface> DiagnosticSecurityLevelInterface
+    interface<DiagnosticEcuResetInterface>DiagnosticEcuResetInterface
     
     component DiagApp {
 
         provide pMyPort for DataIdentifier_MyPort
+        provide PPortPrototype_DID_F012 for DataIdentifier_F012
+        provide PPortPrototype_DID_F194 for DataIdentifier_F194
+        provide PPortPrototype_DID_F195 for DataIdentifier_F195
+        provide PPortPrototype_SecaLvl1 for DiagnosticSecurityLevelInterface
+        provide PPortPrototype_EcuHardReset for DiagnosticEcuResetInterface
+        provide PPortPrototype_EcuKeyOffOnReset for DiagnosticEcuResetInterface
     }
 }
 

@@ -764,6 +764,60 @@ private:
     String m_activeBootChain;
 };
 
+class DiagSetActiveBootChainReq : public MessageDiag
+{
+public:
+    explicit DiagSetActiveBootChainReq(const UInt8& input)
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagSetActiveBootChain)}
+        , m_input(input)
+    {
+    }
+
+    // for fixing qacpp-6.2.0:4619
+    void getInputBootChain() && = delete;
+
+    // return Horizon input value (0 or 1)
+    const UInt8& getInputBootChain() const&
+    {
+        // convert from Nissan input to Horizon input
+        return (m_input == 0x02 ? 0x01 : 0x00);
+    }
+
+private:
+    UInt8 m_input;
+};
+
+class DiagSetActiveBootChainRes : public MessageDiag
+{
+public:
+    explicit DiagSetActiveBootChainRes(const Bool& result, const UInt8& activeBank)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagSetActiveBootChain)}
+        , m_result(result)
+        , m_activeBank(activeBank)
+    {
+    }
+
+    // for fixing qacpp-6.2.0:4619
+    void getResult() && = delete;
+    const Bool& getResult() const&
+    {
+        return m_result;
+    }
+
+    // for fixing qacpp-6.2.0:4619
+    void getActiveBank() && = delete;
+
+    // return Horizon input value (0 or 1)
+    const UInt8& getActiveBank() const&
+    {
+        return m_activeBank;
+    }
+
+private:
+    Bool m_result;
+    UInt8 m_activeBank;
+};
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch

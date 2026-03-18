@@ -18,6 +18,15 @@
  //Diagnostic Identifier (DID) for the specific data being requested.
  constexpr uint16_t MPU_DID = 0x0458;
 
+ // customer DIDs
+ constexpr uint16_t MCU_DID_F012 = 0xF012;
+ constexpr uint16_t MCU_DID_F194 = 0xF194;
+ constexpr uint16_t MCU_DID_F195 = 0xF195;
+
+ constexpr uint16_t MCU_DID_F012_SIZE = 10;
+ constexpr uint16_t MCU_DID_F194_SIZE = 32;
+ constexpr uint16_t MCU_DID_F195_SIZE = 32;
+
  //Service identifier for Read DID service
  constexpr uint8_t SID_READ_DID = 0x22;
 
@@ -26,6 +35,9 @@
 
  //subfunction for soft reset
  constexpr uint8_t SUBFUNC_SOFT_RESET = 0x03;
+
+   //subfunction for key off on reset
+ constexpr uint8_t SUBFUNC_KEYOFFON_RESET = 0x02;
 
   //subfunction for hard reset
  constexpr uint8_t SUBFUNC_HARD_RESET = 0x01;

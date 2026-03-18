@@ -22,3 +22,6 @@ Software Requirements Summary
     diagnostics_mpu_mcu_ipc.rst
     diagnostic-ecu-reset-service.rst
     diagnostic-security_service.rst
+    diagnostic-routine-control-service.rst
+    diagnostic-read-data-by-identifier.rst
+    diagnostic-write-data-by-identifier.rst

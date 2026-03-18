@@ -45,29 +45,18 @@ main_build()
         action="print"
     fi
 
-    local t_variant=""
-    if [ "$customer" = "cpj_nissan" ]; then
-        if [ "$project_variant" = "l21c" ]; then
-            t_variant="1b_l21c"
-        elif [ "$project_variant" = "pk2c" ]; then
-            t_variant="1b_pk2c"
-        elif [ "$project_variant" = "l42p" ]; then
-            t_variant="2b_l42p"
-        else #keep old minset
-            t_variant=""
-        fi
-
-    # elif [ "$customer" = "cpj_jetour" ]; then
-    #     if [ "$project_variant" = "b1" ]; then
-    #         t_variant="1b_b1"
-    #     elif [ "$project_variant" = "b2" ]; then
-    #         t_variant="1b_b2"
-    #     else #keep old minset
-    #         t_variant=""
-    #     fi
-    fi # empty for ppj
-
-    platform_build $action $modulename $t_variant
+    # project_variant: can support many format variant customer have
+    #   projectVariant          : if projectVariant only supports a hwType
+    #   projectVariant + hwType : if projectVariant supports many hwType
+    # Example:
+    #   l21c
+    #   l21c_1b
+    #   l21c_1bb_b2
+    #   l42p_2b
+    #   l42p_2bb_b2
+    #   l42p_2bb_b1_svc
+    #   l42p_2bb_b2_svc
+    platform_build $action $modulename $project_variant
     if [ $? -ne 0 ]; then
         return 1
     fi

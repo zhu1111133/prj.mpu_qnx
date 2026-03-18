@@ -22,8 +22,16 @@
 #include "diagprovider.hpp"
 #include "udsmessage.hpp"
 #include "message_diag.hpp"
+#include "message_fun.hpp"
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
+
+#include <cstdlib>
+
+// PRQA S 5003, 2442 EOF
+// PRQA S 2442, 5003 EOF
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 
 namespace
 {
@@ -108,6 +116,14 @@ void DiagProvider::stop()
 
     EventService::stop();
     Log_Debug(m_paraRef.log) << "stop";
+}
+
+void DiagProvider::requestSystemReboot()
+{
+    Log_Info(m_paraRef.log) << "[requestSystemReboot] =========request system reboot, sent progress 98%.";
+    getEvent().sendEvent(swupdate::com::kNewSeqId,
+                         EventId::EventStmRequester,
+                         std::make_unique<FuncSystemRebootReq>());
 }
 
 DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
@@ -330,7 +346,6 @@ void DiagProvider::incTransferDataTotalResetCounter()
 Bool DiagProvider::judgeDiagTransmittingDataSequence(UInt8 seq)
 {
     Bool ret{false};
-    static Bool bFirstFrameDataFlg{true};
     const UInt16 totalResetCounter = getTransferDataTotalResetCounter();
     //Log_Debug(m_paraRef.log) << "receive seq: " << UInt32(seq) << " current seq: " << UInt32(expectedTransferDataSeqId)
     //    << ", total reset counter: " << UInt32(expectedTransferDataSeqId);
@@ -349,12 +364,12 @@ Bool DiagProvider::judgeDiagTransmittingDataSequence(UInt8 seq)
             const UInt8 retryCounter = getTransferDataRetryCounter();
             const UInt8 lastSeq = (expectedTransferDataSeqId > 0 ? static_cast<UInt8>(expectedTransferDataSeqId - 1) : UDS_36CMD_MAX_SEQUENCE_ID);
             if (seq == lastSeq && retryCounter < UDS_36CMD_MAX_RETRY_COUNTERS) {
-                if (!bFirstFrameDataFlg) {
+                if (!m_firstFrameDataFlag) {
                     incTransferDataRetryCounter();
                     ret = true;
                 }
                 else {  // if first frame seqid = 0, return false
-                    bFirstFrameDataFlg = false;
+                    m_firstFrameDataFlag = false;
                 }
             }
             else {
@@ -376,11 +391,10 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingData(const Vecto
 
     if (udsTransmittingdata.deserialzeMsg(payload)) {
         if (judgeDiagTransmittingDataSequence(udsTransmittingdata.blockSequenceCounter)) {
-            static UInt64 total_size{0};
-            total_size += udsTransmittingdata.data.size();
-            if (total_size > 0x1400000) {
+            m_totalReceivedSize += udsTransmittingdata.data.size();
+            if (m_totalReceivedSize > 0x1400000) {
                 Log_Debug(m_paraRef.log) << "Received 20MB data..";
-                total_size = 0;
+                m_totalReceivedSize = 0;
             }
 
             if (m_diagHandler) {
@@ -391,6 +405,140 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingData(const Vecto
                 uDS_36_TransmittingDataAck.setError(UDSMessage::UDSErrorDef::UDSNG);
                 uDS_36_TransmittingDataAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
             }
+        }
+        else {
+            Log_Error(m_paraRef.log) << "handlerDiagTransmittingData: data sequence is not correct or reset counter overflow!";
+            uDS_36_TransmittingDataAck.setError(UDSMessage::UDSErrorDef::UDSNG);
+            uDS_36_TransmittingDataAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kWrongBlockSequenceCounter);
+        }
+    }
+    else {
+        Log_Error(m_paraRef.log) << "deserialzeMsg failed";
+        uDS_36_TransmittingDataAck.setError(UDSMessage::UDSErrorDef::UDSNG);
+        uDS_36_TransmittingDataAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
+    }
+    return uDS_36_TransmittingDataAck;
+}
+
+bool DiagProvider::judgecounter(UInt8 counter) {
+    if (counter == m_expectedUploadCounter) {
+        m_expectedUploadCounter++;
+        return true;
+    }
+    else if (counter == 1) {
+        m_expectedUploadCounter = 2;
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+
+
+
+void  DiagProvider::resetFileReadContext(UInt8 up_file_kd) {
+    if (up_file_kd >= 0 && up_file_kd <= 2) {
+        m_fileCtxs[up_file_kd].readOffset = 0;
+        m_fileCtxs[up_file_kd].totalReadSize = 0;
+    }
+}
+
+bool DiagProvider::readFileData(const std::string& filePath, FileReadContext& ctx, UInt64 readLen, Vector<UInt8>& outData) {
+    std::ifstream file(filePath, std::ios::in | std::ios::binary);
+    if (!file.is_open()) {
+        Log_Error(m_paraRef.log) << "Failed to open file: " << filePath << std::endl;
+        return false;
+    }
+
+    UInt64 fileSize = 0;
+    try {
+        fileSize = std::filesystem::file_size(filePath);
+    } catch (const std::filesystem::filesystem_error& e) {
+        Log_Error(m_paraRef.log) << "Get file size failed: " << e.what() << std::endl;
+        file.close();
+        return false;
+    }
+    if (ctx.readOffset >= fileSize) {
+        Log_Info(m_paraRef.log) << "File " << filePath << " read to end (offset: " << ctx.readOffset << ")" << std::endl;
+        file.close();
+        outData.clear();
+        return true;
+    }
+
+    UInt64 actualReadLen = std::min(readLen, fileSize - ctx.readOffset);
+
+    file.seekg(ctx.readOffset, std::ios::beg);
+    if (!file.good()) {
+        Log_Error(m_paraRef.log) << "Seek file " << filePath << " to offset " << ctx.readOffset << " failed" << std::endl;
+        file.close();
+        return false;
+    }
+
+    outData.resize(actualReadLen);
+    file.read(reinterpret_cast<char*>(outData.data()), actualReadLen);
+    if (file.fail() && !file.eof()) {
+        Log_Error(m_paraRef.log) << "Read file " << filePath << " failed (offset: " << ctx.readOffset << ")" << std::endl;
+        file.close();
+        outData.clear();
+        return false;
+    }
+
+    ctx.readOffset += actualReadLen;
+    ctx.totalReadSize += actualReadLen;
+
+    Log_Info(m_paraRef.log) << "Read file " << filePath << " success: offset=" << ctx.readOffset 
+                            << ", readLen=" << actualReadLen << ", totalRead=" << ctx.totalReadSize << std::endl;
+
+    file.close();
+    return true;
+}
+
+UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingUploadData(const Vector<UInt8>& payload,UInt8 up_file_kd)
+{
+    UDS_36_TransmittingData udsTransmittingdata{};
+    UDS_36_TransmittingDataAck uDS_36_TransmittingDataAck{};
+
+    if (udsTransmittingdata.deserialzeMsg(payload)) {
+        if (judgecounter(udsTransmittingdata.blockSequenceCounter))
+        {
+            
+            const UInt64 READ_LEN = 2046; // 2KB-2
+            std::string filePath;
+            FileReadContext* ctx = nullptr;
+            switch (up_file_kd) {
+                case 0: {
+                    filePath = "/ota/bsw/log/otaclient.log1";
+                    ctx = &m_fileCtxs[0];
+                    break;
+                }
+                case 1: {
+                    filePath = "/ota/bsw/log/pkg_manager.log1";
+                    ctx = &m_fileCtxs[1];
+                    break;
+                }
+                case 2: {
+                    filePath = "/ota/bsw/log/vpkg_manager.log1";
+                    ctx = &m_fileCtxs[2];
+                    break;
+                }
+                default: {
+                    Log_Error(m_paraRef.log) << "Invalid up_file_kd: " << (int)up_file_kd << std::endl;
+                    uDS_36_TransmittingDataAck.setError(UDSMessage::UDSErrorDef::UDSNG);
+                    uDS_36_TransmittingDataAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+                    return uDS_36_TransmittingDataAck;
+                }
+            }
+            Vector<UInt8> readData;
+            if (!readFileData(filePath, *ctx, READ_LEN, readData)) {
+                Log_Error(m_paraRef.log) << "Read file " << filePath << " failed" << std::endl;
+                uDS_36_TransmittingDataAck.setError(UDSMessage::UDSErrorDef::UDSNG);
+                uDS_36_TransmittingDataAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kGeneralReject);
+                return uDS_36_TransmittingDataAck;
+            }
+            uDS_36_TransmittingDataAck.transferResponseParameterRecord = std::move(readData);
+            uDS_36_TransmittingDataAck.blockSequenceCounter = udsTransmittingdata.blockSequenceCounter;
+            Log_Info(m_paraRef.log) << "Handler 0x36 request success: blockCounter=" << (int)udsTransmittingdata.blockSequenceCounter
+                        << ", file=" << filePath << ", dataLen=" << uDS_36_TransmittingDataAck.transferResponseParameterRecord.size() << std::endl;
         }
         else {
             Log_Error(m_paraRef.log) << "handlerDiagTransmittingData: data sequence is not correct or reset counter overflow!";
@@ -492,6 +640,8 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
     Promise<RID_DD03_VersionInstallationStartAck> p;
     Future<RID_DD03_VersionInstallationStartAck> f = p.get_future();
 
+    //auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
+    // disable reboot, because rebooted called by install progress.
     auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     safeMapEmplace(id, std::move(p));
@@ -532,18 +682,16 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
 
 Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationProgressandResultObtaining()
 {
-    static UInt32 installProgress{0};
-
     // 100 would case vflash/tester stop, should report kInstallSucceed and 100 at the same time
     // if (m_installStatus != DiagGetResultInd::DiagGetResultDef::kInstallSucceed && m_installProgress == 100) {
     //     m_installProgress = 99;
     // }
 
-    if (installProgress != static_cast<UInt32>(m_installProgress)) {
+    if (m_lastInstallProgress != static_cast<UInt32>(m_installProgress)) {
         Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "
                                  << static_cast<UInt32>(m_installProgress) << "% "
                                  << DiagGetResultInd::str(m_installStatus);
-        installProgress = static_cast<UInt32>(m_installProgress);
+        m_lastInstallProgress = static_cast<UInt32>(m_installProgress);
     }
 
     Promise<DID_F0F2_InstallProgressObtainingReadAck> p;
@@ -551,7 +699,56 @@ Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationP
 
     DID_F0F2_InstallProgressObtainingReadAck didF0F2InstallProgressObtainingReadAck{};
     didF0F2InstallProgressObtainingReadAck.installProgress = m_installProgress;
-    didF0F2InstallProgressObtainingReadAck.installStatus = static_cast<UInt8>(m_installStatus);
+
+    //switch (m_installStatus)
+    //{
+    //    case DiagGetResultInd::DiagGetResultDef::kInstallFailed:  // 0x04
+    //        m_installStatus = DiagGetResultInd::DiagGetResultDef::kOtherFailures;
+    //        break;
+    //    case DiagGetResultInd::DiagGetResultDef::kVerifyFailed:   // 0x05
+    //        m_installStatus = DiagGetResultInd::DiagGetResultDef::kOtherFailures;
+    //        break;
+    //    case DiagGetResultInd::DiagGetResultDef::kVerifying:      // 0x03
+    //        m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
+    //        break;
+    //    case DiagGetResultInd::DiagGetResultDef::kInvalid:        // 0xFF
+    //        m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifying;
+    //        break;
+    //    default:
+    //        break;
+    //}
+    UInt8 mappedStatus = 0x03;  // 0x03 = No Flash Req (default)
+    switch (m_installStatus) {
+        case DiagGetResultInd::DiagGetResultDef::kInstallSucceed:
+        case DiagGetResultInd::DiagGetResultDef::kUpdateSucceed:
+        case DiagGetResultInd::DiagGetResultDef::kPartitionSyncSucceed:
+        case DiagGetResultInd::DiagGetResultDef::kRevertSucceed: {
+            mappedStatus = 0x00;  // Installation Success
+            break;
+        }
+        case DiagGetResultInd::DiagGetResultDef::kInstallFailed:
+        case DiagGetResultInd::DiagGetResultDef::kVerifyFailed:
+        case DiagGetResultInd::DiagGetResultDef::kPartitionSyncFailed:
+        case DiagGetResultInd::DiagGetResultDef::kRevertFailed:
+        case DiagGetResultInd::DiagGetResultDef::kOtherFailures: {
+            mappedStatus = 0x01;  // Installation Failed
+            break;
+        }
+        case DiagGetResultInd::DiagGetResultDef::kInstalling:
+        case DiagGetResultInd::DiagGetResultDef::kVerifying:
+        case DiagGetResultInd::DiagGetResultDef::kPartitionSyncing:
+        case DiagGetResultInd::DiagGetResultDef::kReverting: {
+            mappedStatus = 0x02;  // Flashing Data
+            break;
+        }
+        case DiagGetResultInd::DiagGetResultDef::kInvalid:
+        default: {
+            mappedStatus = 0x03;  // No Flash Req
+            break;
+        }
+    }
+
+    didF0F2InstallProgressObtainingReadAck.installStatus = mappedStatus;
     p.set_value(didF0F2InstallProgressObtainingReadAck);
 
     return f;

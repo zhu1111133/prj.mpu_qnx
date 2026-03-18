@@ -52,6 +52,7 @@ CampaignPhaseCheck::CampaignPhaseCheck(ComponentParameterRef& paraRef, Event& ev
 
 PhaseId CampaignPhaseCheck::changeSts(const CampaignPhaseCheck::StsId stsId)
 {
+    // coverity[unused_value] : Intentional re-initialization pattern.
     PhaseId phaseid{getPhaseId()};
     Log_Trace(m_paraRef.log) << "CampaignPhaseCheck::changeSts " << m_stsId << "=>" << stsId;
     m_stsId = stsId;
@@ -119,6 +120,7 @@ PhaseId CampaignPhaseCheck::vehicleStatusCheckReq(const Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseCheck::getVariantInfoRes(Message& msg)
 {
+    // coverity[unused_value] : Intentional re-initialization pattern.
     StsId stsId{StsId::kChecking};
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */

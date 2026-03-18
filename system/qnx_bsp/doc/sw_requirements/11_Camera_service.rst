@@ -5,17 +5,34 @@
 
 The following chapter describes all requirements for `camera service`.
 
-.. req-sw:: Camera Service XXX.
+.. req-sw:: Supported camera deserializer
    :id: REQ_SW_QNXBSP_CAMERA_01
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: draft
-   :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
+   :da_status: Submitted
+   :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
 
-   1.Camera Service XXX.
+   camera deserializer should types:
+   
+   Platform project: max96724, max96716
+   
+   Customer project: max96714, max96792, max96722
 
-   2.Camera Service XXX.
+.. req-sw:: Supported camera serializer
+   :id: REQ_SW_QNXBSP_CAMERA_02
+   :da_safety_integrity: QM    
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Verification through code review
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+
+   camera serializer should types:
+   
+   Platform project: max96717, max96793
