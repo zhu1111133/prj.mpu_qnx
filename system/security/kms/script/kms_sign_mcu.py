@@ -8,9 +8,23 @@ import copy
 import binascii
 from enum import Enum
 from utility.progress_spinner import with_spinner, ProgressSpinner
-from env_bootstrap import ensure_customer_base_dir_interactive
+from env_bootstrap import set_kms_config_for_customer
 from kms_logging import setup_logging
-ensure_customer_base_dir_interactive()
+
+# Auto-detect customer from OEM environment variable (set by build scripts)
+# This replaces the need for manual KMS_KEY_CFG_PATH export
+oem_name = os.getenv("OEM", "ppj_fvg4")
+logging.info("Auto-detecting KMS config")
+logging.info("OEM environment variable = '%s'", oem_name)
+logging.info("Current KMS_KEY_CFG_PATH = %s", os.getenv('KMS_KEY_CFG_PATH'))
+try:
+    set_kms_config_for_customer(oem_name)
+    logging.info("After set_kms_config_for_customer: KMS_KEY_CFG_PATH = %s", os.getenv('KMS_KEY_CFG_PATH'))
+except Exception as e:
+    logging.warning("Could not auto-set KMS config for '%s': %s", oem_name, e)
+    logging.info("Falling back to KMS_KEY_CFG_PATH environment variable")
+    logging.info("Fallback KMS_KEY_CFG_PATH = %s", os.getenv('KMS_KEY_CFG_PATH'))
+
 setup_logging()
 
 # KMS / ECUPKI specific imports
@@ -30,15 +44,15 @@ def print_info(message: str):
 class SigKey_use_case_id(str, Enum):
     """Supported SigKey  Id."""
 
-    PATITION_IA_SIGN_KEY = "ia_sign"
     PATITION_OTA_SIGN_KEY =  "ota_container_sign"
+    SECURE_BOOT_SIGN_KEY = "sec_boot_sign"
 
 def validate_use_case(key_use_case_id: SigKey_use_case_id):
     if not isinstance(key_use_case_id, SigKey_use_case_id):
         logging.error("Invalid key_use_case_id type: %s", type(key_use_case_id))
         raise TypeError("key_use_case_id must be SigKey_use_case_id")
 
-    if key_use_case_id.value not in ("ia_sign", "ota_container_sign"):
+    if key_use_case_id.value not in ("ota_container_sign", "sec_boot_sign"):
         logging.error("Unsupported key use case: %s", key_use_case_id)
         raise ValueError(f"Unsupported key use case: {key_use_case_id}")
 	
@@ -46,16 +60,44 @@ def init_smartcard_and_kmskeys(key_use_case_id: SigKey_use_case_id):
     """
     Resolve KMS key ID and smartcard PIN from config
     """
+    print("\n" + "="*80)
+    print("[DEBUG:kms_sign_mcu.py] init_smartcard_and_kmskeys() called")
+    print("="*80)
+    print(f"[DEBUG:kms_sign_mcu.py] key_use_case_id = {key_use_case_id}")
+    print(f"[DEBUG:kms_sign_mcu.py] key_use_case_id.value = {key_use_case_id.value}")
+    print(f"[DEBUG:kms_sign_mcu.py] KMS_KEY_CFG_PATH = {os.getenv('KMS_KEY_CFG_PATH')}")
+    print(f"[DEBUG:kms_sign_mcu.py] OEM = {os.getenv('OEM')}")
+    
     validate_use_case(key_use_case_id)
 
     try:
-        sig_keyinfo = get_key_values("ota_sign_keyinfo")
-        key_id = int(sig_keyinfo[key_use_case_id])
+        # Determine config section based on use case
+        if key_use_case_id == SigKey_use_case_id.SECURE_BOOT_SIGN_KEY:
+            print(f"[DEBUG:kms_sign_mcu.py] Using SECURE_BOOT_SIGN_KEY - reading 'boot_sign_keyinfo' section")
+            sig_keyinfo = get_key_values("boot_sign_keyinfo")
+        else:
+            print(f"[DEBUG:kms_sign_mcu.py] Using OTA_SIGN_KEY - reading 'ota_sign_keyinfo' section")
+            sig_keyinfo = get_key_values("ota_sign_keyinfo")
+        
+        print(f"[DEBUG:kms_sign_mcu.py] sig_keyinfo dict contents: {sig_keyinfo}")
+        print(f"[DEBUG:kms_sign_mcu.py] Looking for key: '{key_use_case_id.value}' in sig_keyinfo")
+        
+        if key_use_case_id.value not in sig_keyinfo:
+            print(f"[ERROR:kms_sign_mcu.py] Key '{key_use_case_id.value}' NOT FOUND in sig_keyinfo!")
+            print(f"[ERROR:kms_sign_mcu.py] Available keys: {list(sig_keyinfo.keys())}")
+            raise KeyError(f"Key '{key_use_case_id.value}' not found in config section")
+        
+        key_id = int(sig_keyinfo[key_use_case_id.value])
+        print(f"[DEBUG:kms_sign_mcu.py] Successfully parsed key_id = {key_id}")
 
         smcard_cfg = get_key_values("smartcard_info")
+        print(f"[DEBUG:kms_sign_mcu.py] smartcard_info dict contents: {smcard_cfg}")
         smart_card_pin = smcard_cfg["smartcard_pw"]
+        print(f"[DEBUG:kms_sign_mcu.py] smart_card_pin = {'*' * len(smart_card_pin)} (length: {len(smart_card_pin)})")
 
         logging.info("Resolved KMS key_id=%s use_case=%s",key_id,key_use_case_id,)
+        print("[DEBUG:kms_sign_mcu.py] init_smartcard_and_kmskeys() completed successfully")
+        print("="*80 + "\n")
 
         return key_id, smart_card_pin
 
@@ -72,21 +114,29 @@ def init_ecupki_client(smart_card_pin: str):
     return proxy._kms_api
 
 def get_key_values(section):
+    logging.debug("get_key_values() called for section: '%s'", section)
+    
     file_path = os.getenv("KMS_KEY_CFG_PATH")
+    logging.debug("KMS_KEY_CFG_PATH env var = %s", file_path)
     if not file_path:
+        logging.error("KMS_KEY_CFG_PATH environment variable is NOT SET!")
         raise EnvironmentError("KMS_KEY_CFG_PATH not set")
-
+    logging.debug("Checking if file exists: %s", file_path)
     if not os.path.exists(file_path):
+        logging.error("Config file does NOT exist at: %s", file_path)
         raise FileNotFoundError(f"KMS key config not found: {file_path}")
-
+    logging.debug("Config file found, reading...")
     config = configparser.ConfigParser()
     config.read(file_path)
     print_info(f"Using KMS key config : {os.getenv('KMS_KEY_CFG_PATH')}")
-
+    logging.debug("Available sections in config file: %s", config.sections())
     if section not in config:
+        logging.error("Section '%s' NOT FOUND in config file!", section)
+        logging.error("Available sections: %s", config.sections())
         raise KeyError(f"Section '{section}' not found in {file_path}")
-
-    return dict(config[section])
+    section_dict = dict(config[section])
+    logging.debug("Section '%s' contents: %s", section, section_dict)
+    return section_dict
 
 def parse_ecdsa_signature(asn1_signature):
     if not isinstance(asn1_signature, bytes):
@@ -284,3 +334,174 @@ def get_cvccertificate_by_ecupkiclient(key_use_case_id: SigKey_use_case_id,) -> 
     kms_api.escrypt_ecupki_client_free(cert.ptr)
 
     return binascii.hexlify(cvccert_array_copy)
+
+
+def init_swsigning_client(smart_card_pin: str):
+    """
+    Initialize ESCRYPT SW Signing Client library, set PIN, return library handle
+    
+    The library is part of the ESCRYPT Client Library SDK:
+    - Library: /usr/lib/client_library_sdk/libsigningclient.so
+    - Configuration: tools-bosch-shared/docker/client_library_sdk/signingclient.conf
+    - Registered in ldconfig, can be loaded directly by name
+    """
+    try:
+        sw_signing_lib = ctypes.CDLL("libsigningclient.so")
+        logging.info("Successfully loaded SW Signing Client library")
+    except OSError as ex:
+        raise RuntimeError(
+            f"Failed to load ESCRYPT SW Signing Client library: {ex}\n"
+            "Expected: libsigningclient.so in system library path\n"
+            "Location: /usr/lib/client_library_sdk/libsigningclient.so\n"
+            "Please ensure Client Library SDK is installed (see ClientLibrarySDK_UserGuide.pdf section 5)"
+        )
+    
+    # Initialize the library
+    ret = sw_signing_lib.escrypt_sw_signing_client_init()
+    if ret != 0:
+        sw_signing_lib.escrypt_sw_signing_client_getLastErrorMsg.restype = ctypes.c_char_p
+        error_msg = sw_signing_lib.escrypt_sw_signing_client_getLastErrorMsg()
+        raise RuntimeError(f"SW Signing Client init failed: {error_msg.decode()}")
+    
+    # Set smartcard PIN
+    ret = sw_signing_lib.escrypt_sw_signing_client_setTokenPasswd(
+        ctypes.c_char_p(smart_card_pin.encode('utf-8'))
+    )
+    if ret != 0:
+        sw_signing_lib.escrypt_sw_signing_client_getLastErrorMsg.restype = ctypes.c_char_p
+        error_msg = sw_signing_lib.escrypt_sw_signing_client_getLastErrorMsg()
+        raise RuntimeError(f"Failed to set token password: {error_msg.decode()}")
+    
+    logging.info("SW Signing Client initialized successfully")
+    return sw_signing_lib
+
+
+def get_signature_by_swsigningclient(
+    data: bytes,
+    key_use_case_id: SigKey_use_case_id,
+    hash_algo: str = "SHA2_256",
+    padding_algo: str = "PKCS_V1_5"
+) -> bytes:
+    """
+    Sign hash data using ESCRYPT SW Signing Client library.
+    
+    Args:
+        data: Hash data to sign (already hashed, e.g., SHA-256 digest)
+        key_use_case_id: Key use case identifier (e.g., SECURE_BOOT_SIGN_KEY)
+        hash_algo: Hash algorithm name (e.g., "SHA2_256", "SHA2_512")
+                   See SW_SIGNING_HASH_* constants in escrypt_sw_signing_client_def.h
+        padding_algo: Padding algorithm ("PKCS_V1_5", "PSS", or "ECDSA")
+    
+    Returns:
+        Signature as bytes
+    
+    Raises:
+        RuntimeError: If signing fails
+    """
+    # Resolve key ID and PIN from config
+    key_id, smart_card_pin = init_smartcard_and_kmskeys(key_use_case_id)
+
+    # Select algorithm for secure boot and OTA use cases
+    if key_use_case_id == SigKey_use_case_id.SECURE_BOOT_SIGN_KEY:
+        sign_algo = "RSA_4096"
+        hash_algo = "SHA2_256"
+        padding_algo = "PKCS_V1_5"
+    elif key_use_case_id == SigKey_use_case_id.PATITION_OTA_SIGN_KEY:
+        sign_algo = "ECDSA"
+        hash_algo = "SHA2_256"
+        padding_algo = "ECDSA"
+    else:
+        # Default to ECDSA for any other use case
+        sign_algo = "ECDSA"
+        hash_algo = "SHA2_256"
+        padding_algo = "ECDSA"
+
+    # Initialize SW Signing Client
+    sw_signing_lib = init_swsigning_client(smart_card_pin)
+
+    # Output pointers for signature
+    # SDK: uint8_t** signature, size_t* signatureLen
+    signature_ptr = ctypes.POINTER(ctypes.c_uint8)()
+    signature_len = ctypes.c_size_t()  # SDK uses size_t*, not uint64_t*
+
+    # Set up function signature matching SDK exactly:
+    # int32_t escrypt_sw_signing_client_signHashBinary(
+    #     const uint8_t* binaryHash, size_t binaryHashLen, int64_t keyId,
+    #     const char* paddingScheme, const char* hashAlgorithm,
+    #     uint8_t** signature, size_t* signatureLen)
+    sw_signing_lib.escrypt_sw_signing_client_signHashBinary.restype = ctypes.c_int32
+    sw_signing_lib.escrypt_sw_signing_client_signHashBinary.argtypes = [
+        ctypes.POINTER(ctypes.c_uint8),                 # binaryHash       (const uint8_t*)
+        ctypes.c_size_t,                                # binaryHashLen    (size_t)
+        ctypes.c_int64,                                 # keyId            (int64_t)
+        ctypes.c_char_p,                                # paddingScheme    (const char*)
+        ctypes.c_char_p,                                # hashAlgorithm    (const char*)
+        ctypes.POINTER(ctypes.POINTER(ctypes.c_uint8)), # signature        (uint8_t**)
+        ctypes.POINTER(ctypes.c_size_t),                # signatureLen     (size_t*)
+    ]
+
+    # Convert data to C buffer
+    data_buf = (ctypes.c_uint8 * len(data))(*data)
+
+    # Print selected algorithm for debug
+    print_info(f"SW Signing Client: Signing hash with key_id={key_id}, algo={sign_algo}/{hash_algo}/{padding_algo}")
+    logging.info(
+        "Calling SW Signing Client signHashBinary(key_id=%s, sign_algo=%s, hash_algo=%s, padding=%s, data_len=%d)",
+        key_id, sign_algo, hash_algo, padding_algo, len(data)
+    )
+
+    # Call signing function matching SDK argument order exactly:
+    # (binaryHash, binaryHashLen, keyId, paddingScheme, hashAlgorithm, signature, signatureLen)
+    with with_spinner(f"Signing with SW Signing Client (key {key_id})"):
+        ret = sw_signing_lib.escrypt_sw_signing_client_signHashBinary(
+            data_buf,
+            ctypes.c_size_t(len(data)),   # SDK: size_t binaryHashLen
+            ctypes.c_int64(key_id),
+            ctypes.c_char_p(padding_algo.encode('utf-8')),
+            ctypes.c_char_p(hash_algo.encode('utf-8')),
+            ctypes.byref(signature_ptr),
+            ctypes.byref(signature_len),  # SDK: size_t* signatureLen
+        )
+    print_info(f"[DEBUG] SW Signing Client signHashBinary returned: {ret}")
+    print(f"escrypt_sw_signing_client_signHashBinary() return value: {ret}")
+    print_info(f"[DEBUG] signature_ptr: {signature_ptr}")
+    print_info(f"[DEBUG] signature_len: {signature_len.value}")
+    if ret != 0:
+        # Get error message and error code
+        sw_signing_lib.escrypt_sw_signing_client_getLastErrorMsg.restype = ctypes.c_char_p
+        sw_signing_lib.escrypt_sw_signing_client_getLastErrorCode.restype = ctypes.c_int32
+        error_msg = sw_signing_lib.escrypt_sw_signing_client_getLastErrorMsg()
+        error_code = sw_signing_lib.escrypt_sw_signing_client_getLastErrorCode()
+        print_info(f"[ERROR] SW Signing Client signing failed: {error_msg.decode('utf-8')} (code {error_code})")
+        logging.error("SW Signing Client signing failed (key_id=%s): %s (code %d)", key_id, error_msg.decode('utf-8'), error_code)
+        # Cleanup
+        sw_signing_lib.escrypt_sw_signing_client_cleanup()
+        raise RuntimeError(f"Signing failed: {error_msg.decode('utf-8')} (code {error_code})")
+    # Success - copy signature data
+    print_info(f"Signature generated successfully (length={signature_len.value} bytes)")
+    logging.info("Signature generated successfully (len=%d bytes, key_id=%s)", signature_len.value, key_id)
+
+    # Sanity-check: RSA-4096 signature must be exactly 512 bytes.
+    # If the library returned a different length the image would be silently corrupted.
+    if key_use_case_id == SigKey_use_case_id.SECURE_BOOT_SIGN_KEY:
+        expected_sig_len = 512  # RSA-4096 = 4096/8 bytes
+        if signature_len.value != expected_sig_len:
+            sw_signing_lib.escrypt_sw_signing_client_cleanup()
+            raise RuntimeError(
+                f"RSA-4096 signature must be exactly {expected_sig_len} bytes, "
+                f"but KMS returned {signature_len.value} bytes. "
+                "This would silently corrupt the image. Aborting."
+            )
+
+    signature = bytes(signature_ptr[:signature_len.value])
+    print_info(f"[DEBUG] signature first 16 bytes (hex): {binascii.hexlify(signature[:16])}")
+    print_info(f"[DEBUG] signature last  16 bytes (hex): {binascii.hexlify(signature[-16:])}")
+    print_info(f"[DEBUG] signature full  (hex): {binascii.hexlify(signature)}")
+    # Free memory allocated by SW Signing Client
+    # SDK: void escrypt_sw_signing_client_free(void* ptr)
+    sw_signing_lib.escrypt_sw_signing_client_free.argtypes = [ctypes.c_void_p]
+    sw_signing_lib.escrypt_sw_signing_client_free.restype = None
+    sw_signing_lib.escrypt_sw_signing_client_free(ctypes.cast(signature_ptr, ctypes.c_void_p))
+    # Cleanup library
+    sw_signing_lib.escrypt_sw_signing_client_cleanup()
+    return signature

@@ -1,0 +1,14 @@
+{
+    "vbmeta_common": {
+        "make_by_other": true,
+        "components": [],
+        "depends": ["boot_a", "system_a", "basesystem_a", "asw_a"],
+        "fs_type": null,
+        "medium": "emmc",
+        "have_anti_ver": true,
+        "ota_is_update": true,
+        "ota_update_mode": "image",
+        "part_type": "AB",
+        "size": "1m"
+    }
+}
