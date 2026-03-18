@@ -7,15 +7,17 @@ rec_suffix=""
 json_file=""
 PART_BUILD_WITH_KMS_KEYS="n"
 LOCAL_KEYIMAGE_BUILD_WITH_KMS_KEYS="y"
+CUSTOMER_ARG=""
 
 function help() {
-    echo "  Usage: $1 [debug] [bigend|littleend] [recovery] <json_file> --kms [y|n]"
+    echo "  Usage: $1 [debug] [bigend|littleend] [recovery] [json_file] --kms [y|n] -P <customer>"
     echo "  debug        : Enable debug logs"
     echo "  bigend       : Use big-endian format"
     echo "  littleend    : Use little-endian format (default)"
     echo "  recovery     : Generate recovery keyimage (affects filenames/params)"
-    echo "  json_file    : JSON description file (required)"
-    echo "  --kms        : Enable(y)/ Disable(n)"
+    echo "  json_file    : JSON description file (optional, default: key_image.json)"
+    echo "  --kms        : Enable(y) / Disable(n) KMS key derivation"
+    echo "  -P           : Customer/Project name (ppj_fvg4|cpj_nissan|cpj_msil|cpj_isuzu|cpj_byd|cpj_chery|cpj_ghac|cpj_gwm|cpj_jetour)"
     exit 1
 }
 
@@ -49,6 +51,14 @@ while [[ $# -gt 0 ]]; do
             fi
             shift 2
             ;;
+        -P)
+            if [ -z "$2" ]; then
+                echo "ERR: -P requires a customer name argument"
+                help
+            fi
+            CUSTOMER_ARG="$2"
+            shift 2
+            ;;
         *.json)
             json_file="$1"
             shift
@@ -63,18 +73,30 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
+# Set default JSON file if not provided
 if [ -z "${json_file}" ]; then
-    echo "Error: JSON file not provided."
-    help
+    json_file="key_image.json"
+    echo "INFO: Using default JSON file: ${json_file}"
 fi
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-source "${script_dir}/customer.conf"
-# Default customer
-RB_CUSTOMER_NAME="${RB_CUSTOMER_NAME:-ppj_fvg4}"
-export RB_CUSTOMER_NAME
+# Determine customer name priority: -P argument > environment > customer.conf > default
+if [ -n "${CUSTOMER_ARG}" ]; then
+    RB_CUSTOMER_NAME="${CUSTOMER_ARG}"
+    echo "INFO: Customer selected from -P argument: ${RB_CUSTOMER_NAME}"
+elif [ -n "${RB_CUSTOMER_NAME}" ]; then
+    echo "INFO: Customer from environment variable: ${RB_CUSTOMER_NAME}"
+elif [ -f "${script_dir}/customer.conf" ]; then
+    source "${script_dir}/customer.conf"
+    RB_CUSTOMER_NAME="${RB_CUSTOMER_NAME:-ppj_fvg4}"
+    echo "INFO: Customer from customer.conf: ${RB_CUSTOMER_NAME}"
+else
+    RB_CUSTOMER_NAME="ppj_fvg4"
+    echo "INFO: Using default customer: ${RB_CUSTOMER_NAME}"
+fi
 
+export RB_CUSTOMER_NAME
 echo "INFO: Selected customer = ${RB_CUSTOMER_NAME}"
 
 # Validate customer and select base path
@@ -91,12 +113,27 @@ case "${RB_CUSTOMER_NAME}" in
     cpj_isuzu)
         CUSTOMER_BASE_DIR="${script_dir}/customer/cpj_isuzu"
         ;;
+    cpj_byd)
+        CUSTOMER_BASE_DIR="${script_dir}/customer/cpj_byd"
+        ;;
+    cpj_chery)
+        CUSTOMER_BASE_DIR="${script_dir}/customer/cpj_chery"
+        ;;
+    cpj_ghac)
+        CUSTOMER_BASE_DIR="${script_dir}/customer/cpj_ghac"
+        ;;
+    cpj_gwm)
+        CUSTOMER_BASE_DIR="${script_dir}/customer/cpj_gwm"
+        ;;
+    cpj_jetour)
+        CUSTOMER_BASE_DIR="${script_dir}/customer/cpj_jetour"
+        ;;
     *)
         if [ -d "${script_dir}/customer/${RB_CUSTOMER_NAME}" ]; then
             CUSTOMER_BASE_DIR="${script_dir}/customer/${RB_CUSTOMER_NAME}"
         else
             echo "ERR: Unknown customer '${RB_CUSTOMER_NAME}'"
-            echo "Allowed values: ppj_fvg4 | cpj_nissan | cpj_msil | cpj_isuzu"
+            echo "Allowed values: ppj_fvg4 | cpj_nissan | cpj_msil | cpj_isuzu | cpj_byd | cpj_chery | cpj_ghac | cpj_gwm | cpj_jetour"
             exit 1
         fi
         ;;
@@ -108,6 +145,7 @@ export RB_CUSTOMER_NAME
 export CUSTOMER_BASE_DIR
 
 echo "INFO: Customer base dir = ${CUSTOMER_BASE_DIR}"
+echo "INFO: Exported RB_CUSTOMER_NAME=${RB_CUSTOMER_NAME} for KMS auto-detection"
 
 if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
     echo "INFO: Build with KMS ON"

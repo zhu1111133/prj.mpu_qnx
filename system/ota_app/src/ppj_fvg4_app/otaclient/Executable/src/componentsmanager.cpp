@@ -38,6 +38,10 @@ ComponentsManager::ComponentsManager(std::unique_ptr<ara::exec::ExecutionClient>
     : m_executionClient{std::move(executionClient)}
     , m_paraRef{paraRef}
 {
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
     Log_Debug(m_paraRef.log) << "create ComponentsManager";
 }
 /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
@@ -53,7 +57,12 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
                               VsmRequester::Ptr vsmRequester,
                               //DiagRequester::Ptr diagRequester,
                               //SecurityRequester::Ptr securityRequester,
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
                               BootChainProvider::Ptr bootChainProvider,
+                              SecRequester::Ptr SecRequester,
                               McuCanFlash::Ptr McuCanFlash
                               )
 {
@@ -71,10 +80,23 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     //m_diagRequester = std::move(diagRequester);
     //m_securityRequester = std::move(securityRequester);
     m_bootChainProvider = std::move(bootChainProvider);
+    m_SecRequester = std::move(SecRequester);
 
     // In DOIP upgrade, after the clone finished, system would be restarted, due to the probability that rb-dm starts before otaclient,
     // when the tester queries the upgrade result through rb-dm, since diag provider has not yet offered the service, rb-dm gives negative feedback to the tester,
     // causing the tester reported upgrade result as failed, when in fact the upgrade was successful.
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* PRQA S 2442 ++ */
+/* Reason: This lambda expression does have a deduced non-void return type. */
+/* PRQA S 5003 ++ */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: Declaration or definition of a reserved identifier. */
+/* Reason: Declaration or definition of a reserved identifier. */
     // WORKAROUND:
     // action 1: rb-dm depends on otaclient, that means lcm would start rb-dm only after otaclient report ExecutionState::kRunning.
     // action 2: otaclient starts diag provider before reporting ExecutionState::kRunning to lcm.
@@ -104,6 +126,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     m_bootChainProvider->start();
     //// the last one, for waiting UCMM ready for service
     m_stmRequester->start();
+    m_SecRequester->start();
 }
 bool ComponentsManager::reportExecutionState(ara::exec::ExecutionState state) const
 {
@@ -125,6 +148,7 @@ void ComponentsManager::stop() const
     //m_daProvider->stop();
     m_diagProvider->stop();
     m_functionManager->stop();
+    m_SecRequester->stop();
     //m_securityRequester->stop();
 
     bosch::bsw::swupdate::utl::TimeHelper::Instance().stopTimeThread();
