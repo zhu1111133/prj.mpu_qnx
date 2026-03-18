@@ -40,12 +40,20 @@ using Percent = swupdate::com::Percent;
 
 using checkFunction = std::function<Bool(const String& target, const String& con)>;
 
+constexpr UInt8 VEHICLE_SPEED_RESULT = 0x02;
+constexpr UInt8 VOLTAGE_LOW_RESULT = 0x03;
+constexpr UInt8 VOLTAGE_HIGH_RESULT = 0x04;
+constexpr UInt8 GEAR_POSITION_RESULT = 0x05;
+constexpr UInt8 RESULT_OK = 0x00;
+
+const String ECU_VOLTAGE = "Voltage";
 struct VehicleCondition
 {
     String key;
     String value;
     String oper;
     checkFunction check;
+    UInt8 result;
 };
 
 class DataMgr final
@@ -77,9 +85,9 @@ public:
     ~DataMgr() = default;
 
     void updateVehicleStatus(const String& key, const String& value);
-    void setVehicleSafeCondition(const String& key, const String& value, const String& oper);
+    void setVehicleSafeCondition(const String& key, const String& value, const String& oper, const UInt8& result);
     //const Vector<VehicleCondition>& allVehicleSafeConditions() const { return m_vehicleConditionVec; }
-    Bool checkVehicleConditions();
+    UInt8 checkVehicleConditions();
 
     swupdate::com::UpgradeResultType getUpgradeResult() const;
     void setUpgradeResult(swupdate::com::UpgradeResultType result);

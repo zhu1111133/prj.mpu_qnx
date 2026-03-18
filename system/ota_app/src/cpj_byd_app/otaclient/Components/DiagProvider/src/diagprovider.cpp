@@ -136,6 +136,10 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagVehicleStatusCheck,
+                          std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagMd5Check,
+                          std::bind(&DiagProvider::diagFileMd5ValidationRes, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
 {
@@ -187,6 +191,15 @@ void DiagProvider::startServer()
 
     auto softwareInstallStatusCheckPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SW_Install_Status_Check"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(softwareInstallStatusCheckPtr));
+
+    auto fileMD5ValidationPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_File_MD5_Validation"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(fileMD5ValidationPtr));
+
+    auto digitalSignaturePtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Digital_Signature"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(digitalSignaturePtr));
+
+    auto encryptionFactorDistributionPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Encryption_Factor_Distribution"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(encryptionFactorDistributionPtr));
 
     for (auto& diagDownloadRid : m_diagDownloadRidVector) {
         std::ignore = diagDownloadRid->Offer();
@@ -424,6 +437,79 @@ UDS_37_RequestingtoExitDownloadingModeAck DiagProvider::handlerDiagRequestingtoE
     return uds37RequestingtoExitDownloadingModeAck;
 }
 
+Future<RID_0203_ProgramDepedenceCheckStartAck> DiagProvider::diagProgramDepedenceCheck(const Vector<UInt8>& payload)
+{
+    RID_0203_ProgramDepedenceCheckStart rid0203ProgramDepedenceCheckStart{};
+    std::ignore = rid0203ProgramDepedenceCheckStart.deserialzeMsg(payload);
+    Log_Debug(m_paraRef.log) << "DiagVehicleStatusCheck";
+
+    Promise<RID_0203_ProgramDepedenceCheckStartAck> p;
+    Future<RID_0203_ProgramDepedenceCheckStartAck> f = p.get_future();
+
+    auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
+    const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
+    safeMapEmplace(id, std::move(p));
+    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+
+    f.wait();
+    return f;
+}
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+void DiagProvider::diagGetVehicleStatusRes(Message& msg)
+{
+    STUB;
+    if (!msg.isError()) {
+        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+        const DiagGetVehicleStatusRes* const diagGetVehicleStatusRes = dynamic_cast<DiagGetVehicleStatusRes*>(&msg);
+        if (diagGetVehicleStatusRes != nullptr) {
+            RID_0203_ProgramDepedenceCheckStartAck::IndicatesType type{RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
+            //Log_Warn(m_paraRef.log) << "diagGetVehicleStatusRes->getVehicleStatus()" << std::hex << static_cast<int>(diagGetVehicleStatusRes->getVehicleStatus()) << std::dec;
+
+            if (VEHICLE_SPEED_RESULT == diagGetVehicleStatusRes->getVehicleStatus()) 
+            {
+                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::VehicleSpeedFail;
+            }
+            else if (GEAR_POSITION_RESULT == diagGetVehicleStatusRes->getVehicleStatus()) 
+            {
+                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::GearPositionFail;
+            }
+            else if (VOLTAGE_LOW_RESULT == diagGetVehicleStatusRes->getVehicleStatus()) 
+            {
+                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::VoltageLowFail;
+            }
+            else if (VOLTAGE_HIGH_RESULT == diagGetVehicleStatusRes->getVehicleStatus()) 
+            {
+                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::VoltageHighFail;
+            }
+            /*else if (3000 <= OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00))
+            {
+                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::ProgramCounterFail; 
+            } BYD has no such requirements*/
+            else 
+            {    
+                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::Successful;
+            }
+
+            const RID_0203_ProgramDepedenceCheckStartAck l_ProgramDepedenceCheckStartAck{type};
+            auto pr = safeMapAt(msg.getSeqId());
+            auto* p = &ara::core::get<ara::core::Promise<RID_0203_ProgramDepedenceCheckStartAck, ara::core::ErrorCode>>(pr);  
+            if (nullptr != p) {
+                p->set_value(l_ProgramDepedenceCheckStartAck);
+                safeMapErase(msg.getSeqId());
+            }
+            else {
+                Log_Error(m_paraRef.log) << "This error will block the Response";
+            }
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagGetVehicleStatusRes msg";
+        }
+    }
+    else {
+        Log_Error(m_paraRef.log) << "msg error";
+    }
+}
 Future<RID_FF12_VersionInstallationStartAck> DiagProvider::diagVersionInstallation(const Vector<UInt8>& payload)
 {
     RID_FF12_VersionInstallationStart ridFF12VersionInstallationStart{};
@@ -626,6 +712,64 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
         Log_Error(m_paraRef.log) << "msg error";
     }
 }  // namespace otaclient
+
+Future<RID_FF11_FileMD5ValidationStartAck> DiagProvider::diagFileMd5Validation(const Vector<UInt8>& payload,const std::string& filePath)
+{
+    RID_FF11_FileMD5ValidationStart ridFF11FileMD5ValidationStart{};
+    std::ignore = ridFF11FileMD5ValidationStart.deserialzeMsg(payload);
+    m_fileMD5ValueDiagReq = Vector<UInt8>(ridFF11FileMD5ValidationStart.fileMD5Value.begin(), ridFF11FileMD5ValidationStart.fileMD5Value.end());
+
+    Log_Debug(m_paraRef.log) << "diagFileMd5Validation";
+
+    Promise<RID_FF11_FileMD5ValidationStartAck> p;
+    Future<RID_FF11_FileMD5ValidationStartAck> f = p.get_future();
+
+    auto msgPtr = std::make_unique<DiagMd5Req>(filePath);
+    const SeqId id = m_event.setMsgId(*msgPtr.get());
+    safeMapEmplace(id, std::move(p));
+    m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
+    f.wait();
+    return f;
+}
+
+void DiagProvider::diagFileMd5ValidationRes(Message& msg)
+{
+    STUB;
+    if (!msg.isError()) {
+        const DiagMd5Res* const diagMd5Res = dynamic_cast<DiagMd5Res*>(&msg);
+        if (diagMd5Res != nullptr) {
+            RID_FF11_FileMD5ValidationStartAck fileMD5ValidationAck{};
+            auto md5Result = diagMd5Res->getMd5Result();
+
+            if (md5Result.empty()) {
+                fileMD5ValidationAck.m_indicateStatus = RID_FF11_FileMD5ValidationStartAck::IndicatesType::Failure;
+            } else {
+                fileMD5ValidationAck.m_md5Value = Vector<UInt8>(md5Result.begin(), md5Result.end());
+                if (fileMD5ValidationAck.m_md5Value == m_fileMD5ValueDiagReq) {
+                    fileMD5ValidationAck.m_indicateStatus = RID_FF11_FileMD5ValidationStartAck::IndicatesType::Successful;
+                } else {
+                    fileMD5ValidationAck.m_indicateStatus = RID_FF11_FileMD5ValidationStartAck::IndicatesType::Failure;
+                }
+            }
+
+            auto pr = safeMapAt(msg.getSeqId());
+            auto* p = &ara::core::get<ara::core::Promise<RID_FF11_FileMD5ValidationStartAck, ara::core::ErrorCode>>(pr);
+            if (nullptr != p) {
+                p->set_value(fileMD5ValidationAck);
+                safeMapErase(msg.getSeqId());
+            }
+            else {
+                Log_Error(m_paraRef.log) << "This error will block the Response";
+            }
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagMd5Res msg";
+        }
+    }
+    else {
+        Log_Error(m_paraRef.log) << "msg error";
+    }
+}
 
 Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
 {

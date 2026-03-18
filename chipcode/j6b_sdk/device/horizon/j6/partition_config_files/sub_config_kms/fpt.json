@@ -1,0 +1,15 @@
+{
+    "fpt_common": {
+        "components":["${TARGET_DEPLOY_DIR}/fpt/fpt.bin:32k"],
+        "components_nose":["${TARGET_DEPLOY_DIR}/fpt/fpt_nose.bin:32k"],
+        "raw_img_list":["${TARGET_DEPLOY_DIR}/fpt/fpt_L0.bin:32k:L0"],
+        "post_cmd":[
+            "pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
+        ],
+        "medium": "nor",
+        "life_img": "${KEYMGT_V2}",
+        "nose_support": true,
+        "part_type": "PERMANENT",
+        "size": "32k"
+    }
+}

@@ -285,7 +285,7 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         {
             std::cout << "[INFO] DID 4000 read" << std::endl;
 
-            std::vector<std::uint8_t> Data{0xF9, 0xB8, 0x00, 0x00};
+            std::vector<std::uint8_t> Data{0xFB, 0xB8, 0x00, 0x00};
             operationOutput.responseData.assign(Data.begin(), Data.end());
 
             promise.set_value(operationOutput);
@@ -296,7 +296,7 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         {
             std::cout << "[INFO] DID 4080 read" << std::endl;
 
-            std::vector<std::uint8_t> Data(DID_LENGTH_4080, 0x00);
+            std::vector<std::uint8_t> Data{0x9E, 0x00, 0x00, 0x00};
             operationOutput.responseData.assign(Data.begin(), Data.end());
 
             promise.set_value(operationOutput);
@@ -435,6 +435,68 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             handle_SystemSupplierECUSWVersion_F195_Read(strData);
 
             std::vector<std::uint8_t> Data(strData.begin(), strData.end());
+
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_F18C:
+        {
+            std::cout << "[INFO] DID F18C read" << std::endl;
+
+            std::vector<std::uint8_t> Data{
+                0x31, 0x30, 0x5F, 
+                0x37, 0x30, 0x32, 0x30, 0x30, 0x31, 0x31, 0x33, 0x34, 0x41, 0x41,
+                0x5F, 0x31, 0x31, 0x5F,
+                0x31, 0x4D, 0x45, 
+                0x5F, 0x31, 0x32, 0x5F,
+                0x00, 0x00, 0x00, 0x01, 0x00, 0x01,
+                0x20, 0x20, 0x20, 0x20, 0x20};
+
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_F197:
+        {
+            std::cout << "[INFO] DID F197 read" << std::endl;
+
+            std::vector<std::uint8_t> Data{0x43, 0x48, 0x45, 0x52, 0x59, 0x20, 0x41, 0x44, 0x43, 0x43};
+
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_4007:
+        {
+            std::cout << "[INFO] DID 4007 read" << std::endl;
+
+            std::vector<std::uint8_t> Data(DID_LENGTH_4007, 0x00);
+
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_4C0F:
+        {
+            std::cout << "[INFO] DID 4C0F read" << std::endl;
+
+            std::vector<std::uint8_t> Data(DID_LENGTH_4C0F, 0x00);
+
+            operationOutput.responseData.assign(Data.begin(), Data.end());
+            promise.set_value(operationOutput);
+
+            break;
+        }
+        case DID_470B:
+        {
+            std::cout << "[INFO] DID 470B read" << std::endl;
+
+            std::vector<std::uint8_t> Data(DID_LENGTH_470B, 0x00);
 
             operationOutput.responseData.assign(Data.begin(), Data.end());
             promise.set_value(operationOutput);

@@ -30,6 +30,8 @@
 /* generated: 2026-03-03 16:17:49 */
 /* END AUTO-GENERATED QAC SUPPRESSIONS */
 
+// PRQA S 2336 EOF
+// 2336 # The EventInfo class is a simple data holder with no complex logic.
 namespace bosch
 {
 namespace bsw
@@ -78,7 +80,8 @@ enum class EventId : UInt16
     EventParameterUpdaterProvider = 35U,
     EventParameterFunctionManager = 36U,
     EventBootChainProvider = 37U,
-    EventMcuCanFlash =38U
+    EventMcuCanFlash =38U,
+    EventSecRequester = 39U,
 };
 
 using SrcEventId = EventId;
@@ -87,6 +90,7 @@ using DstEventId = EventId;
 inline std::ostringstream& operator<<(std::ostringstream& out, const EventId& eventId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
+    /* PRQA S 2366 ++ */
     static Map<EventId, String> eventmap =
         {
             {EventId::EventError, "Error"},

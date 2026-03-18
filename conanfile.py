@@ -92,6 +92,7 @@ class Mpc4MpuConanfile(ConanFile):
                 f.write(f"export QNX_TOOLCHAIN_PATH=\"{qnx_package_path}\"\n")
                 f.write(f"# Source QNX SDP environment\n")
                 f.write(f"source {qnxsdp_env_path}\n")
+                f.write(f"export QNX_LICENSE_QUEUE_TIMEOUT=1800\n")
 
             ### VRTE integration ###
             vrte_tool_path = self.dependencies["vrteb-conan2"].package_folder + "/tools"
