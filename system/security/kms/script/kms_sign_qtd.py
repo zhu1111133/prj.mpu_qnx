@@ -31,7 +31,7 @@ def main():
     # Sign using ECDSA/SHA2-256 via SW Signing Client
     signature = get_signature_by_swsigningclient(
         data=hash_data,
-        key_use_case_id=SigKey_use_case_id.SECURE_BOOT_SIGN_KEY,
+        key_use_case_id=SigKey_use_case_id.QNX_TRUSTED_DISK_KEY,
         hash_algo="SHA2_256",
         padding_algo="ECDSA",
     )
