@@ -34,7 +34,10 @@ extern "C" {
 #ifdef __cplusplus
 }
 #endif
-
+// PRQA S 5003, 2442 EOF 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace
 {
 inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
@@ -321,6 +324,60 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         }
         operationOutput.responseData.assign(hash.begin(), hash.end());
         promise.set_value(operationOutput);
+
+        break;
+    }
+    case DID_BOOT_SOFTWARE_IDENTIFIER: {
+        const String fillData(32, ' ');
+        Vector<UInt8> vData(fillData.begin(), fillData.end());
+        DID_F180_BootLoaderVersionReadAck bootSwVersionReading(std::move(vData));
+        Vector<UInt8> data{bootSwVersionReading.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
+
+        break;
+    }
+    case DID_SPARE_PART_NUMBER: {
+        String sparePartNumber{"702001134AA     "};
+        Vector<UInt8> vData(sparePartNumber.begin(), sparePartNumber.end());
+        DID_F187_SparePartNumberReadAck sparePartNumberReadAck(std::move(vData));
+        Vector<UInt8> data{sparePartNumberReadAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
+
+        break;
+    }
+    case DID_ECU_HARDWARE_VERSION_NUMBER: {
+        const String fillData(24, ' ');
+        Vector<UInt8> vData(fillData.begin(), fillData.end());
+        DID_F089_HWVersionReadAck hwVersionReading(std::move(vData));
+        Vector<UInt8> data{hwVersionReading.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
+
+        break;
+    }
+    case DID_SUPPLIER_IDENTIFIER: {
+        String supplierID{"1ME       "};
+        Vector<UInt8> vData(supplierID.begin(), supplierID.end());
+        DID_F18A_SupplierIDReadAck supplierIDReadAck(std::move(vData));
+        Vector<UInt8> data{supplierIDReadAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
+
+        break;
+    }
+    case DID_SIGNATURE_PUB_KEY_STATUS: {
+        DID_F160_SignaturePubKeyStatusReadAck signaturePubKeyStatusReadAck{};
+        signaturePubKeyStatusReadAck.signaturePubKeyStatus = 0x00;
+        Vector<UInt8> data{signaturePubKeyStatusReadAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
 
         break;
     }

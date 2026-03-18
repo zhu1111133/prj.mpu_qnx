@@ -1014,6 +1014,9 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, false);
             //Disable the active flag
             //OtaPersistence::setStartActivateFlag(m_paraRef.persistence, true);
+            //Increase the programming counter
+            const UInt32 counter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00);
+            OtaPersistence::setProgrammingDependencyCheckCounter(m_paraRef.persistence, counter + 1);
 
             // For doip, the reboot action is triggered by tester, the tester send 11 01 when the Progress = 100 and Result is succeed.
             m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));

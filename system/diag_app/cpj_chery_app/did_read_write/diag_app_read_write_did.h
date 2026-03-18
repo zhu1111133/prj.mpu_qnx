@@ -51,6 +51,16 @@ constexpr std::uint16_t DID_F193 = 0xF193;
 constexpr std::uint16_t DID_LENGTH_F193 = 9;
 constexpr std::uint16_t DID_F195 = 0xF195;
 constexpr std::uint16_t DID_LENGTH_F195 = 9;
+constexpr std::uint16_t DID_F18C = 0xF18C;
+constexpr std::uint16_t DID_LENGTH_F18C = 36;
+constexpr std::uint16_t DID_F197 = 0xF197;
+constexpr std::uint16_t DID_LENGTH_F197 = 10;
+constexpr std::uint16_t DID_4007 = 0x4007;
+constexpr std::uint16_t DID_LENGTH_4007 = 204;
+constexpr std::uint16_t DID_4C0F = 0x4C0F ;
+constexpr std::uint16_t DID_LENGTH_4C0F = 204;
+constexpr std::uint16_t DID_470B = 0x470B;
+constexpr std::uint16_t DID_LENGTH_470B = 14;
 
 class DiagCustomerDid : public ara::diag::GenericDataIdentifier
 {
