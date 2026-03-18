@@ -111,21 +111,26 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPha
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
     out << "StsId::";
     switch (stsId) {
-    case CampaignPhaseRevert::StsId::kIdle:
+    case CampaignPhaseRevert::StsId::kIdle: {
         out << "kIdle";
         break;
-    case CampaignPhaseRevert::StsId::kWorking:
+    }
+    case CampaignPhaseRevert::StsId::kWorking: {
         out << "kWorking";
         break;
-    case CampaignPhaseRevert::StsId::kDone:
+    }
+    case CampaignPhaseRevert::StsId::kDone: {
         out << "kDone";
         break;
-    case CampaignPhaseRevert::StsId::kCancelling:
+    }
+    case CampaignPhaseRevert::StsId::kCancelling: {
         out << "kCancelling";
         break;
-    default:
+    }
+    default: {
         out << "Unknown";
         break;
+    }
     }
     return out;
 }

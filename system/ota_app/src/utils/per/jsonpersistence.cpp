@@ -31,7 +31,10 @@ namespace swupdate
 {
 namespace per
 {
-static String json_path{"/ota/ota_db.json"};
+namespace
+{
+String json_path{"/ota/ota_db.json"};
+}
 
 JsonPersistence::JsonPersistence(const String& name, JsonType type)
     : Persistence{name}

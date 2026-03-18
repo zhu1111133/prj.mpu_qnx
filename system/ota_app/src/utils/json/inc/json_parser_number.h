@@ -47,21 +47,21 @@ public:
      * @param[in] input : object to read the data from
      * @return always "JSON_PARSE_ERROR". See "json_types.h"
      */
-    virtual JsonError parse(JsonInputInterface& input) noexcept override;
+    JsonError parse(JsonInputInterface& input) noexcept override final;
     /**
      * @brief add item to object with the storer
      * @param[in] storer : storer that handles the storage
      * @param[in] name : name of the item
      * @return return value of the storer
      */
-    virtual bool add_object_storer(JsonStorerInterface& storer, const char* name) noexcept override;
+    bool add_object_storer(JsonStorerInterface& storer, const char* name) noexcept override final;
     /**
      * @brief add item to array with the storer
      * @param[in] storer : storer that handles the storage
      * @param[in] name : name of the item
      * @return return value of the storer
      */
-    virtual bool add_array_storer(JsonStorerInterface& storer) noexcept override;
+    bool add_array_storer(JsonStorerInterface& storer) noexcept override final;
 
 private:
     /**

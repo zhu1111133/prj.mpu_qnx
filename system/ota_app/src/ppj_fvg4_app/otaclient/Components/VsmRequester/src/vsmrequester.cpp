@@ -52,34 +52,42 @@ ara::core::String ToString(const SafetyStatesVectorType& states)
     if (!states.empty()) {
         auto it = states.cbegin();
         switch (*it) {
-        case SafetyStatesType::Safe:
+        case SafetyStatesType::Safe: {
             ret += "Safe";
             break;
-        case SafetyStatesType::NotSafe:
+        }
+        case SafetyStatesType::NotSafe: {
             ret += "NotSafe";
             break;
-        case SafetyStatesType::NotSupported:
+        }
+        case SafetyStatesType::NotSupported: {
             ret += "NotSupported";
             break;
-        default:
+        }
+        default: {
             ret += "Unknown";
             break;
+        }
         }
         for (++it; it != states.cend(); ++it) {
             ret += ", ";
             switch (*it) {
-            case SafetyStatesType::Safe:
+            case SafetyStatesType::Safe: {
                 ret += "Safe";
                 break;
-            case SafetyStatesType::NotSafe:
+            }
+            case SafetyStatesType::NotSafe: {
                 ret += "NotSafe";
                 break;
-            case SafetyStatesType::NotSupported:
+            }
+            case SafetyStatesType::NotSupported: {
                 ret += "NotSupported";
                 break;
-            default:
+            }
+            default: {
                 ret += "Unknown";
                 break;
+            }
             }
         }
     }

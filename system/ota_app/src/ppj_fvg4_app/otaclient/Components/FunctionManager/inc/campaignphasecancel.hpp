@@ -95,15 +95,18 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPha
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
     out << "StsId::";
     switch (stsId) {
-    case CampaignPhaseCancel::StsId::kIdle:
+    case CampaignPhaseCancel::StsId::kIdle: {
         out << "kIdle";
         break;
-    case CampaignPhaseCancel::StsId::kDone:
+    }
+    case CampaignPhaseCancel::StsId::kDone: {
         out << "kDone";
         break;
-    default:
+    }
+    default: {
         out << "Unknown";
         break;
+    }
     }
     return out;
 }

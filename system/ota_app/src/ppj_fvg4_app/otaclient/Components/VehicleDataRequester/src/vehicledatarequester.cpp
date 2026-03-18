@@ -110,16 +110,21 @@ inline std::string toString(const bosch::bsw::Vector<uint8_t>& data)
 inline const char* gearToString(bosch::bsw::otaclient::ActualGearEnum gear)
 {
     switch (gear) {
-    case bosch::bsw::otaclient::ActualGearEnum::GearP:
+    case bosch::bsw::otaclient::ActualGearEnum::GearP: {
         return "P";
-    case bosch::bsw::otaclient::ActualGearEnum::GearR:
+    }
+    case bosch::bsw::otaclient::ActualGearEnum::GearR: {
         return "R";
-    case bosch::bsw::otaclient::ActualGearEnum::GearN:
+    }
+    case bosch::bsw::otaclient::ActualGearEnum::GearN: {
         return "N";
-    case bosch::bsw::otaclient::ActualGearEnum::GearD:
+    }
+    case bosch::bsw::otaclient::ActualGearEnum::GearD: {
         return "D";
-    default:
+    }
+    default: {
         return nullptr;
+    }
     }
 }
 }  // namespace

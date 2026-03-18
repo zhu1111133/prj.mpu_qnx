@@ -236,16 +236,21 @@ UInt8 DataMgr::getStepWeight(Step id)
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
     // a map to store the weight of each step in the upgrade process. The sum should be 100
     switch (id) {
-    case Step::kUnknown:
+    case Step::kUnknown: {
         return 0;
-    case Step::kExtract:
+    }
+    case Step::kExtract: {
         return 5;
-    case Step::kTransfer:
+    }
+    case Step::kTransfer: {
         return 5;
-    case Step::kUcmmProcess:
+    }
+    case Step::kUcmmProcess: {
         return 90;
-    default:
+    }
+    default: {
         return 0;
+    }
     }
 }
 

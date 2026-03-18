@@ -135,33 +135,42 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPha
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
     out << "StsId::";
     switch (stsId) {
-    case CampaignPhaseCheck::StsId::kIdle:
+    case CampaignPhaseCheck::StsId::kIdle: {
         out << "kIdle";
         break;
-    case CampaignPhaseCheck::StsId::kSecurityCheck:
+    }
+    case CampaignPhaseCheck::StsId::kSecurityCheck: {
         out << "kSecurityCheck";
         break;
-    case CampaignPhaseCheck::StsId::kChecking:
+    }
+    case CampaignPhaseCheck::StsId::kChecking: {
         out << "kChecking";
         break;
-    case CampaignPhaseCheck::StsId::kModeChange:
+    }
+    case CampaignPhaseCheck::StsId::kModeChange: {
         out << "kModeChange";
         break;
-    case CampaignPhaseCheck::StsId::kModeRestore:
+    }
+    case CampaignPhaseCheck::StsId::kModeRestore: {
         out << "kModeRestore";
         break;
-    case CampaignPhaseCheck::StsId::kDone:
+    }
+    case CampaignPhaseCheck::StsId::kDone: {
         out << "kDone";
         break;
-    case CampaignPhaseCheck::StsId::kCancelling:
+    }
+    case CampaignPhaseCheck::StsId::kCancelling: {
         out << "kCancelling";
         break;
-    case CampaignPhaseCheck::StsId::kReverting:
+    }
+    case CampaignPhaseCheck::StsId::kReverting: {
         out << "kReverting";
         break;
-    default:
+    }
+    default: {
         out << "Unknown";
         break;
+    }
     }
     return out;
 }

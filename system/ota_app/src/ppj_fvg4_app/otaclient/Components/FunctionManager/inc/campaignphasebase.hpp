@@ -55,39 +55,50 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const PhaseId& ph
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
     out << "PhaseId::";
     switch (phaseId) {
-    case PhaseId::kIdle:
+    case PhaseId::kIdle: {
         out << "kIdle";
         break;
-    case PhaseId::kCheck:
+    }
+    case PhaseId::kCheck: {
         out << "kCheck";
         break;
-    case PhaseId::kVp:
+    }
+    case PhaseId::kVp: {
         out << "kVp";
         break;
-    case PhaseId::kSwp:
+    }
+    case PhaseId::kSwp: {
         out << "kSwp";
         break;
-    case PhaseId::kUpdating:
+    }
+    case PhaseId::kUpdating: {
         out << "kUpdating";
         break;
-    case PhaseId::kCancelling:
+    }
+    case PhaseId::kCancelling: {
         out << "kCancelling";
         break;
-    case PhaseId::kActivating:
+    }
+    case PhaseId::kActivating: {
         out << "kActivating";
         break;
-    case PhaseId::kReverting:
+    }
+    case PhaseId::kReverting: {
         out << "kReverting";
         break;
-    case PhaseId::kFinishing:
+    }
+    case PhaseId::kFinishing: {
         out << "kFinishing";
         break;
-    case PhaseId::kError:
+    }
+    case PhaseId::kError: {
         out << "kError";
         break;
-    default:
+    }
+    default: {
         out << "Unknown";
         break;
+    }
     }
 
     return out;

@@ -30,6 +30,7 @@
 #include "threadhelper.hpp"
 
 /* PRQA S 2000 EOF #RB_DEVIATION_PJ-W3_qacpp_2000 */
+/* PRQA S 1048 EOF # Legacy logging macro names are project-wide API; renaming would break extensive call sites */
 extern const bosch::bsw::Char* logComponentName();
 
 //usage: DebugL << 1 << "+" << 2 << '=' << 3;

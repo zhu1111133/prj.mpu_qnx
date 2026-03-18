@@ -50,33 +50,42 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const FuncId& fun
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
     out << "FuncId::";
     switch (funcId) {
-    case FuncId::kinit:
+    case FuncId::kinit: {
         out << "kinit";
         break;
-    case FuncId::kIdle:
+    }
+    case FuncId::kIdle: {
         out << "kIdle";
         break;
-    case FuncId::kSync:
+    }
+    case FuncId::kSync: {
         out << "kSync";
         break;
-    case FuncId::kCampaign:
+    }
+    case FuncId::kCampaign: {
         out << "kCampaign";
         break;
-    case FuncId::kDelPkg:
+    }
+    case FuncId::kDelPkg: {
         out << "kDelPkg";
         break;
-    case FuncId::kHistory:
+    }
+    case FuncId::kHistory: {
         out << "kHistory";
         break;
-    case FuncId::kDownload:
+    }
+    case FuncId::kDownload: {
         out << "kDownload";
         break;
-    case FuncId::kError:
+    }
+    case FuncId::kError: {
         out << "kError";
         break;
-    default:
+    }
+    default: {
         out << "Unknown";
         break;
+    }
     }
 
     return out;

@@ -71,9 +71,9 @@ inline std::string toString(const bosch::bsw::otaclient::UDS_36_TransmittingData
     return out.str();
 }
 
-Bool g_diagProviderFirstFrameDataFlg{true};
-UInt64 g_diagProviderTransferTotalSize{0};
-UInt32 g_diagProviderInstallProgress{0};
+bosch::bsw::Bool g_diagProviderFirstFrameDataFlg{true};
+bosch::bsw::UInt64 g_diagProviderTransferTotalSize{0};
+bosch::bsw::UInt32 g_diagProviderInstallProgress{0};
 }  // namespace
 
 namespace bosch

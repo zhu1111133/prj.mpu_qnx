@@ -456,51 +456,66 @@ public:
         std::stringstream out;
         /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
         switch (result) {
-        case DiagGetResultDef::kUpdateSucceed:
+        case DiagGetResultDef::kUpdateSucceed: {
             out << "kUpdateSucceed";
             break;
-        case DiagGetResultDef::kInstalling:
+        }
+        case DiagGetResultDef::kInstalling: {
             out << "kInstalling";
             break;
-        case DiagGetResultDef::kInstallFailed:
+        }
+        case DiagGetResultDef::kInstallFailed: {
             out << "kInstallFailed";
             break;
-        case DiagGetResultDef::kInstallSucceed:
+        }
+        case DiagGetResultDef::kInstallSucceed: {
             out << "kInstallSucceed";
             break;
-        case DiagGetResultDef::kVerifying:
+        }
+        case DiagGetResultDef::kVerifying: {
             out << "kVerifying";
             break;
-        case DiagGetResultDef::kVerifyFailed:
+        }
+        case DiagGetResultDef::kVerifyFailed: {
             out << "kVerifyFailed";
             break;
-        case DiagGetResultDef::kPartitionSyncing:
+        }
+        case DiagGetResultDef::kPartitionSyncing: {
             out << "kPartitionSyncing";
             break;
-        case DiagGetResultDef::kPartitionSyncFailed:
+        }
+        case DiagGetResultDef::kPartitionSyncFailed: {
             out << "kPartitionSyncFailed";
             break;
-        case DiagGetResultDef::kPartitionSyncSucceed:
+        }
+        case DiagGetResultDef::kPartitionSyncSucceed: {
             out << "kPartitionSyncSucceed";
             break;
-        case DiagGetResultDef::kReverting:
+        }
+        case DiagGetResultDef::kReverting: {
             out << "kReverting";
             break;
-        case DiagGetResultDef::kRevertFailed:
+        }
+        case DiagGetResultDef::kRevertFailed: {
             out << "kRevertFailed";
             break;
-        case DiagGetResultDef::kRevertSucceed:
+        }
+        case DiagGetResultDef::kRevertSucceed: {
             out << "kRevertSucceed";
             break;
-        case DiagGetResultDef::kOtherFailures:
+        }
+        case DiagGetResultDef::kOtherFailures: {
             out << "kOtherFailures";
             break;
-        case DiagGetResultDef::kInvalid:
+        }
+        case DiagGetResultDef::kInvalid: {
             out << "kInvalid";
             break;
-        default:
+        }
+        default: {
             out << "need defined in " << __builtin_FILE();
             break;
+        }
         }
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         return out.str();

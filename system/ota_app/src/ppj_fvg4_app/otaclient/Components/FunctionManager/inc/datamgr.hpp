@@ -128,21 +128,26 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const DataMgr::St
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
     out << "stepId::";
     switch (id) {
-    case DataMgr::Step::kUnknown:
+    case DataMgr::Step::kUnknown: {
         out << "kUnknown";
         break;
-    case DataMgr::Step::kExtract:
+    }
+    case DataMgr::Step::kExtract: {
         out << "kExtract";
         break;
-    case DataMgr::Step::kTransfer:
+    }
+    case DataMgr::Step::kTransfer: {
         out << "kTransfer";
         break;
-    case DataMgr::Step::kUcmmProcess:
+    }
+    case DataMgr::Step::kUcmmProcess: {
         out << "kUcmmProcess";
         break;
-    default:
+    }
+    default: {
         out << "Unknown";
         break;
+    }
     }
     return out;
 }

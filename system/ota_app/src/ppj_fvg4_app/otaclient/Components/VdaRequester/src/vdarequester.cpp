@@ -44,18 +44,22 @@ inline std::string toString(const SafetyStatesType& safetyStatesType)
     out << "received SafetyStates: ";
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
     switch (safetyStatesType) {
-    case SafetyStatesType::Safe:
+    case SafetyStatesType::Safe: {
         out << "Safe";
         break;
-    case SafetyStatesType::NotSafe:
+    }
+    case SafetyStatesType::NotSafe: {
         out << "NotSafe";
         break;
-    case SafetyStatesType::NotSupported:
+    }
+    case SafetyStatesType::NotSupported: {
         out << "NotSupported";
         break;
-    default:
+    }
+    default: {
         out << "need defined in " << __builtin_FILE();
         break;
+    }
     }
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
@@ -65,42 +69,54 @@ inline std::string toString(const CampaignStateType& campaignStateType)
     std::ostringstream out{};
     out << "received CampaignState: ";
     switch (campaignStateType) {
-    case CampaignStateType::kIdle:
+    case CampaignStateType::kIdle: {
         out << "kIdle";
         break;
-    case CampaignStateType::kSyncing:
+    }
+    case CampaignStateType::kSyncing: {
         out << "kSyncing";
         break;
-    case CampaignStateType::kVehiclePackageTransferring:
+    }
+    case CampaignStateType::kVehiclePackageTransferring: {
         out << "kVehiclePackageTransferring";
         break;
-    case CampaignStateType::kTransferApproving:
+    }
+    case CampaignStateType::kTransferApproving: {
         out << "kTransferApproving";
         break;
-    case CampaignStateType::kTransferring:
+    }
+    case CampaignStateType::kTransferring: {
         out << "kTransferring";
         break;
-    case CampaignStateType::kProcessApproving:
+    }
+    case CampaignStateType::kProcessApproving: {
         out << "kProcessApproving";
         break;
-    case CampaignStateType::kProcessing:
+    }
+    case CampaignStateType::kProcessing: {
         out << "kProcessing";
         break;
-    case CampaignStateType::kActivateApproving:
+    }
+    case CampaignStateType::kActivateApproving: {
         out << "kActivateApproving";
         break;
-    case CampaignStateType::kActivating:
+    }
+    case CampaignStateType::kActivating: {
         out << "kActivating";
         break;
-    case CampaignStateType::kVehicleChecking:
+    }
+    case CampaignStateType::kVehicleChecking: {
         out << "kVehicleChecking";
         break;
-    case CampaignStateType::kRollingBack:
+    }
+    case CampaignStateType::kRollingBack: {
         out << "kRollingBack";
         break;
-    default:
+    }
+    default: {
         out << "need defined in " << __builtin_FILE();
         break;
+    }
     }
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();

@@ -49,7 +49,6 @@
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 /* PRQA S 1509 EOF # Independent process in multi-process architecture design */
-/* PRQA S 1723 EOF # Logging macro creates static context for efficiency */
 namespace Executable
 {
 extern "C" {
@@ -108,7 +107,7 @@ using bosch::bsw::UInt32;
 
 // PRQA S 1510 EOF # RB_DEVIATION_PJ-W3_rcma_1510
 // PRQA S 2427 EOF # RB_DEVIATION_PJ-W3_qacpp_2427
-int main(int argc, char* argv[]) // PRQA S 1509 # Independent executable entry point by architecture design
+int main(int argc, char* argv[])
 {
     try {
         bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("Main");

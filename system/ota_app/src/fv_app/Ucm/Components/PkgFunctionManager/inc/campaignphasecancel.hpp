@@ -88,7 +88,7 @@ private:
 inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseCancel::StsId& stsId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<CampaignPhaseCancel::StsId, String> stsMapStr =
+    Map<CampaignPhaseCancel::StsId, String> stsMapStr =
         {
             {CampaignPhaseCancel::StsId::kIdle, "kIdle"},
             {CampaignPhaseCancel::StsId::kDone, "kDone"},
