@@ -331,19 +331,21 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         break;
     }
 case DID_SW_VERSION_gwm: {
-    String strData{""};
-    handleSwVersionRead(strData);
+    // String strData{""};
+    // handleSwVersionRead(strData);
     const UInt8 fixedHeader[] = {
         0x2A, 0x2F, 0x01, 0x71,
         0x52, 0x42, 0x5F, 0x41, 0x55, 0x54, 0x4F
     };
-    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: " << strData;
+    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: GWM_BL01V06";
     Vector<UInt8> customData{};
     customData.push_back(0x02);
     customData.insert(customData.cend(), std::begin(fixedHeader), std::end(fixedHeader));
     //Node Address
+    constexpr char nodeaddr[] = "AAARX-77A";
     for (int i = 0; i < 9; ++i) {
-        customData.push_back(static_cast<UInt8>('0'));
+        const unsigned char nodeaddrChar = static_cast<unsigned char>(nodeaddr[i]);
+        customData.push_back(static_cast<UInt8>(nodeaddrChar));
     }
     //SWID
     constexpr char swid[] = "S019A04XKN71-FW";
@@ -358,11 +360,13 @@ case DID_SW_VERSION_gwm: {
         customData.push_back(static_cast<UInt8>('0'));
     }
     // SW Version
-    if (strData.length() == 15) {
-        for (const char c : strData) {
-            const unsigned char dataChar = static_cast<unsigned char>(c);
-            customData.push_back(static_cast<UInt8>(dataChar));
-        }
+    constexpr char strData1[] = "GWM_BL01V06";
+    for (size_t i = 0; i < (sizeof(strData1) - 1U); ++i) {
+        const unsigned char dataChar = static_cast<unsigned char>(strData1[i]);
+        customData.push_back(static_cast<UInt8>(dataChar));
+    }
+    for (int i = 0; i < 4; ++i) {
+        customData.push_back(static_cast<UInt8>(0x20));
     }
     // Stop
     customData.push_back(0x2F);
@@ -370,7 +374,8 @@ case DID_SW_VERSION_gwm: {
     customData.insert(customData.cend(), std::begin(fixedHeader), std::end(fixedHeader));
     // NodeAddress
     for (int i = 0; i < 9; ++i) {
-        customData.push_back(static_cast<UInt8>('0'));
+        const unsigned char nodeaddrChar = static_cast<unsigned char>(nodeaddr[i]);
+        customData.push_back(static_cast<UInt8>(nodeaddrChar));
     }
     // SWID
     for (size_t i = 0; i < (sizeof(swid) - 1U); ++i) {
@@ -385,12 +390,12 @@ case DID_SW_VERSION_gwm: {
         customData.push_back(static_cast<UInt8>('0'));
     }
     // SW Version 
-    constexpr char strData1[] = "GWM_BL01V6";
-    for (size_t i = 0; i < (sizeof(strData1) - 1U); ++i) {
-        const unsigned char dataChar = static_cast<unsigned char>(strData1[i]);
+     constexpr char strData2[] = "GWM_BL02V03";
+    for (size_t i = 0; i < (sizeof(strData2) - 1U); ++i) {
+        const unsigned char dataChar = static_cast<unsigned char>(strData2[i]);
         customData.push_back(static_cast<UInt8>(dataChar));
     }
-    for (int i = 0; i < 5; ++i) {
+    for (int i = 0; i < 4; ++i) {
         customData.push_back(static_cast<UInt8>(0x20));
     }
     customData.push_back(0x2F);
@@ -531,8 +536,10 @@ case DID_SW_VERSION_gwm: {
                 data.push_back(0x01); /*PRQA S 3715 EOF*/
                 data.push_back(0x2A);
                 data.push_back(0x2F);
+                constexpr char nodeaddr[] = "AAARX-77A";
                 for (int i = 0; i < 9; ++i) {
-                    data.push_back('0');
+                    const unsigned char nodeaddrChar = static_cast<unsigned char>(nodeaddr[i]);
+                    data.push_back(static_cast<UInt8>(nodeaddrChar));
                 }
                 constexpr char partNumber[] = "3609104XKN71A";
                 for (size_t i = 0; i < (sizeof(partNumber) - 1U); ++i) {
