@@ -241,6 +241,11 @@ public:
         return UDSMessage::getPayload();
     }
 
+    uint8_t getIndicates() const
+    {
+        return static_cast<uint8_t>(m_indicates);
+    }
+
 private:
     IndicatesType m_indicates{IndicatesType::Successful};
 };
