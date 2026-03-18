@@ -7,8 +7,6 @@
 #include <openssl/evp.h>
 #include <hsm_crypto_interface.h>
 #include <hb_st_key_manager.h>
-#include "diagdownloadrid.hpp"
-#include "diagprovider.hpp"
 #include "typesdefine.hpp"
 
 namespace bosch {

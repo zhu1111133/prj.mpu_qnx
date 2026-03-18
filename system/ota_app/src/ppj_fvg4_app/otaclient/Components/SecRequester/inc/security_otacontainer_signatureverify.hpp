@@ -6,8 +6,6 @@
 #include <vector>
 #include <cstdint>
 #include <openssl/evp.h>
-#include "diagdownloadrid.hpp"
-#include "diagprovider.hpp"
 #include "typesdefine.hpp"
 namespace bosch {
 namespace bsw {
