@@ -22,7 +22,7 @@ parameters:
 steps:
   - bash: |
       set -eo pipefail
-      tools/cx-scripts/setup_bdc_credential.sh
+      $(Build.Repository.LocalPath)/tools/cx-scripts/setup_bdc_credential.sh
     displayName: Setup Credentials
     env:
       LOGIN_USER: $(technical-user-name)
@@ -33,6 +33,6 @@ steps:
   # Build the documentation
   - bash: |
       set -eo pipefail
-      ./tools/docs/generate_sphinx_doc.sh --${{ parameters.docs_build }}
+      $(Build.Repository.LocalPath)/tools/docs/generate_sphinx_doc.sh --${{ parameters.docs_build }}
     displayName: Build documentation
 
