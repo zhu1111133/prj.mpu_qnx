@@ -39,7 +39,7 @@
 #include "componentParameterRef.hpp"
 //#include "securityrequester.hpp"
 #include "bootchainprovider.hpp"
-
+#include "SecRequester.hpp"
 
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 1800, 2524 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
@@ -90,6 +90,7 @@ public:
         //DiagRequester::Ptr diagRequester,
         //SecurityRequester::Ptr securityRequester,
         BootChainProvider::Ptr bootChainProvider,
+        SecRequester::Ptr SecRequester,
          McuCanFlash::Ptr McuCanFlash
         );
 
@@ -116,6 +117,7 @@ private:
     //SecurityRequester::Ptr m_securityRequester{nullptr};
 /* PRQA S 1800 ++ */
     BootChainProvider::Ptr m_bootChainProvider{nullptr};
+    SecRequester::Ptr m_SecRequester{nullptr};
      McuCanFlash::Ptr m_McuCanFlash{nullptr};
 };
 

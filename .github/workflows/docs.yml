@@ -31,13 +31,18 @@ on:
       docker_image:
         type: string
         required: false
-        default: "artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2026-02-13.103617-base"
+        default: "artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2026-03-06.070707-base"
       ref:
         type: string
         required: false
         default: ${{ github.ref }}
         description: |
           The GitHub ref to use for publishing. Ensure the correct revision (sha), branch, or tag is used.
+      publish_to_kafka:
+        type: boolean
+        required: false
+        default: false
+        description: 'Whether to publish Sphinx-Needs data to Kafka.'
 
 jobs:
   docs:
@@ -73,6 +78,40 @@ jobs:
           cd /workspaces && ./tools/docs/generate_sphinx_doc.sh &&\
           rm -rf generated &&\
           rm ~/.netrc"
+
+      - name: Setup Kafka Environment
+        if: inputs.publish_to_kafka == true
+        uses: ./.github/actions/setup-kafka-env
+        continue-on-error: true
+        with:
+          KAFKA_SASL_USERNAME: ${{ secrets.KAFKA_SASL_USERNAME }}
+          KAFKA_SASL_PASSWORD: ${{ secrets.KAFKA_SASL_PASSWORD }}
+          KAFKA_CERT_PEM: ${{ secrets.KAFKA_CERT_PEM }}
+          KAFKA_KEY_PEM: ${{ secrets.KAFKA_KEY_PEM }}
+
+      - name: Publish Sphinx-Needs to Kafka
+        if: inputs.publish_to_kafka == true
+        shell: bash
+        continue-on-error: true
+        run: |
+          echo 'Searching for kafka config file...' && find . -name 'kafka_configuration_cloud.yaml'
+          echo 'Searching for needs.json file...' && find . -name 'needs.json'
+          echo 'Searching for schema.ttl file...' && find . -name 'schema.ttl'
+          kafka_file="kafka_configuration_cloud.yaml"
+          docker run --pull=always --rm \
+          -v ${{ github.workspace }}:/workspaces \
+          -e KAFKA_FILE=${kafka_file} \
+          -e GITHUB_ACTIONS=${{ github.actions }} \
+          -e GITHUB_REF_NAME=${{ github.ref_name }} \
+          -e GITHUB_EVENT_NAME=${{ github.event_name }} \
+          -e GITHUB_HEAD_REF=${{ github.head_ref }} \
+          -e GITHUB_SHA=${{ github.sha }} \
+          -e GITHUB_SERVER_URL=${{ github.server_url }} \
+          -e GITHUB_REPOSITORY=${{ github.repository }} \
+          -e ELEFANTO_IS_GH_CI="true" \
+          ${{ inputs.docker_image }} /bin/bash -c "\
+          cd /workspaces &&\
+          elefanto-sn-connector --debug --topic service.elefanto.prod-write-triples --needs_path ${{ inputs.docs_build_dir }}/needs.json --schema_path ./tools/docs/build/rdf/schema.ttl mpc4-mpu-qnx"
 
       - name: Setup Python
         uses: actions/setup-python@v5
