@@ -307,8 +307,6 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
     ret = hb_akcipher_init(&context, &akcipher_config);
     if (ret != TEEC_SUCCESS) {
         Log_Debug(m_paraRef.log)  << "ECDSA P256 init fail with error code 0x" << std::hex << ret << "\n";
-        hb_st_key_invalidate(key_id);
-        hb_st_key_delete(&key_path[0], key_meta_data);
         free(key_meta_data); // PRQA S 5259 # Freeing allocated memory on error path
         hb_st_key_deinit();
         return EcdsaVerifyResult::E_AKCIPHER_INIT_FAIL;
@@ -322,10 +320,6 @@ EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
    
     // Always cleanup resources
     hb_akcipher_destroy(&context);
-   
-    // Cleanup key like in test.cpp
-    hb_st_key_invalidate(key_id);
-    hb_st_key_delete(&key_path[0], key_meta_data);
    
     free(key_meta_data); // PRQA S 5259 # Freeing allocated memory on success path as well
     hb_st_key_deinit();
