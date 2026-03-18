@@ -63,9 +63,10 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
 /* Reason: This lambda expression does have a deduced non-void return type. */
 /* PRQA S 5003 ++ */
 /* Reason: Declaration or definition of a reserved identifier. */
-                              BootChainProvider::Ptr bootChainProvider
-                                #ifdef Enable_CANFlash
-                              SecRequester::Ptr SecRequester,
+
+                              BootChainProvider::Ptr bootChainProvider,
+                              SecRequester::Ptr secRequester
+                              #ifdef Enable_CANFlash
                               ,McuCanFlash::Ptr McuCanFlash
                               #endif
                               )
@@ -88,7 +89,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     //m_diagRequester = std::move(diagRequester);
     //m_securityRequester = std::move(securityRequester);
     m_bootChainProvider = std::move(bootChainProvider);
-    m_SecRequester = std::move(SecRequester);
+    m_SecRequester = std::move(secRequester);
 
     // In DOIP upgrade, after the clone finished, system would be restarted, due to the probability that rb-dm starts before otaclient,
     // when the tester queries the upgrade result through rb-dm, since diag provider has not yet offered the service, rb-dm gives negative feedback to the tester,
@@ -163,7 +164,7 @@ void ComponentsManager::stop() const
     #ifdef Enable_DoipFlash
      m_diagProvider->stop();
     #endif
-    m_functionManager->stop();
+        m_functionManager->stop();
     m_SecRequester->stop();
     //m_securityRequester->stop();
 

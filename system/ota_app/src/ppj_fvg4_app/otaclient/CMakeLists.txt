@@ -31,7 +31,7 @@ if(Enable_CANFlash)
 elseif(Enable_DoipFlash)
     set(COMPONENT_LIST FunctionManager UcmmRequester BootChainProvider VdaRequester VsmRequester VehicleDataRequester StmRequester SecRequester DiagProvider)
 else()
-    set(COMPONENT_LIST FunctionManager UcmmRequester BootChainProvider VdaRequester VsmRequester VehicleDataRequester StmRequester)
+    set(COMPONENT_LIST FunctionManager UcmmRequester BootChainProvider VdaRequester VsmRequester VehicleDataRequester SecRequester StmRequester)
 endif()
 
 foreach (COMPONENT ${COMPONENT_LIST})
