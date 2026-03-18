@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <openssl/evp.h>
 #include "typesdefine.hpp"
+#include "SecRequester.hpp"
 namespace bosch {
 namespace bsw {
 namespace otaclient {
