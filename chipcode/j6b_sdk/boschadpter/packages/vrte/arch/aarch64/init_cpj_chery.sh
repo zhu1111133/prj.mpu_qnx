@@ -27,7 +27,6 @@ echo "$vlans" | while read vlanid ip pcp; do
   ifconfig $iface $ip/24 up
 done
 
-pfctl -d
 
 echo "BSW: App initialization"
 
