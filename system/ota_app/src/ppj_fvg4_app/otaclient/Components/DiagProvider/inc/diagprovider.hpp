@@ -94,13 +94,11 @@ public:
     Future<RID_FF01_ProgramDepedenceCheckStartAck> diagProgramDepedenceCheck(const Vector<UInt8>& payload);
     Future<RID_DD03_VersionInstallationStartAck> diagVersionInstallation(const Vector<UInt8>& payload);
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
-    Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecurityVerify(const Vector<UInt8>& payload); //For sec test
 
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
 
     void diagVersionInstallationRes(const Message& msg);
     void diagSecuritySignatureVerifyRes(Message& msg);
-    void diagSecurityVerifyRes(Message& msg); //For sec test
 
     void resetTransferDataCounter();
     void diagInstallationProgressandResultObtainingInd(Message& msg);
