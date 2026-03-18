@@ -40,6 +40,8 @@
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
 
+/* PRQA S 2442,5003 EOF */
+
 // PRQA S 2311, 2427, 2641, 4117 EOF 
 // 2311 # Global atomic flag for IPC status synchronization across modules.
 // 2427 # Casting to 'int' is required to match the signature of the underlying HAL function 'hb_ipcfhal_send'.

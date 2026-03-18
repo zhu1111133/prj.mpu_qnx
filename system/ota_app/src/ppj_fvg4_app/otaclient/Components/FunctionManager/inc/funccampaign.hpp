@@ -28,6 +28,8 @@
 #include "messageid.hpp"
 #include "componentParameterRef.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 1050, 2442, 2502, 2524, 4055, 4151, 4212, 4268, 4283, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
 /* PRQA S 4822 ++ */

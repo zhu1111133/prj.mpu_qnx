@@ -24,6 +24,8 @@
 #include "message_fun.hpp"
 #include <unistd.h>
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw

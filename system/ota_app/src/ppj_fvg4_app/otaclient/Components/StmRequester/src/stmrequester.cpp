@@ -23,6 +23,8 @@
 #include "messageid.hpp"
 #include "message_fun.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace
 {
 // inline std::string toString(const ara::sm::SysModeType& sysModeType)

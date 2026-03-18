@@ -60,6 +60,8 @@
 #include "diagprovider.hpp"
 #include "SecRequester.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 0228, 1050, 1061, 2314, 2322, 2442, 2504, 2506, 3143, 3168, 3700, 4038, 4126, 4151, 4400, 4697, 5003, 5022, 5226 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */

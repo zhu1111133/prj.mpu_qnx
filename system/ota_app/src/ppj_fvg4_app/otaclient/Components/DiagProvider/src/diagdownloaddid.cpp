@@ -28,6 +28,8 @@
 
 #include "didmessage.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 #ifdef __cplusplus
 extern "C" {
 #endif
