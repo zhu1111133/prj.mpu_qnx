@@ -18,7 +18,9 @@
 /// @remarks
 
 #include <fstream>
+#include <zlib.h>
 #include "SecRequester.hpp"
+#include "otaclientpath.hpp"
 #include "message_fun.hpp"
 #include "message_da.hpp"
 #include "message_diag.hpp"
@@ -45,7 +47,7 @@ SecRequester::SecRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create SecRequester";
-    registerEventCallback(MsgId::kDiagVerifyCheck, std::bind(&SecRequester::SignatureVerification, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagSecurityVerify, std::bind(&SecRequester::SecureVerification, this, std::placeholders::_1));
  }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -63,44 +65,370 @@ void SecRequester::stop()
     Log_Debug(m_paraRef.log) << "stop";
 }
 
+bool SecRequester::ProcessSecureContainerHeader(const String& secureContainerPath,
+                                                const String& headerPath,
+                                                const String& encryptedContainerPath)
+{
+    constexpr auto kHeaderSize = static_cast<std::streamsize>(kSecureHeaderSizeBytes);
+    constexpr auto kCopyBufferSize = static_cast<std::streamsize>(kSecurePayloadCopyBufferSizeBytes);
+    std::ifstream secureContainer(secureContainerPath.c_str(), std::ios::binary);
+    if (!secureContainer.is_open())
+    {
+        Log_Error(m_paraRef.log) << "Failed to open secure container: " << secureContainerPath;
+        return false;
+    }
+
+    Array<Char, static_cast<std::size_t>(kHeaderSize)> headerBuffer{};
+    secureContainer.read(headerBuffer.data(), kHeaderSize);
+    const auto readSize = secureContainer.gcount();
+    if (readSize != kHeaderSize)
+    {
+        Log_Error(m_paraRef.log) << "Secure container header size is invalid, expected " << std::dec << kHeaderSize
+                                 << " bytes but got " << readSize;
+        return false;
+    }
+
+    std::ofstream headerFile(headerPath.c_str(), std::ios::binary | std::ios::trunc);
+    if (!headerFile.is_open())
+    {
+        Log_Error(m_paraRef.log) << "Failed to open secure header file: " << headerPath;
+        return false;
+    }
+
+    headerFile.write(headerBuffer.data(), readSize);
+    if (!headerFile.good())
+    {
+        Log_Error(m_paraRef.log) << "Failed to write secure header file: " << headerPath;
+        return false;
+    }
+
+    std::ofstream encryptedContainerFile(encryptedContainerPath.c_str(), std::ios::binary | std::ios::trunc);
+    if (!encryptedContainerFile.is_open())
+    {
+        Log_Error(m_paraRef.log) << "Failed to open encrypted container file: " << encryptedContainerPath;
+        return false;
+    }
+
+    Array<Char, static_cast<std::size_t>(kCopyBufferSize)> payloadBuffer{};
+    while (secureContainer.good())
+    {
+        secureContainer.read(payloadBuffer.data(), kCopyBufferSize);
+        const auto payloadSize = secureContainer.gcount();
+        if (payloadSize <= 0)
+        {
+            break;
+        }
+
+        encryptedContainerFile.write(payloadBuffer.data(), payloadSize);
+        if (!encryptedContainerFile.good())
+        {
+            Log_Error(m_paraRef.log) << "Failed to write encrypted container file: " << encryptedContainerPath;
+            return false;
+        }
+    }
+
+    Log_Debug(m_paraRef.log) << "Secure container header generated at: " << headerPath;
+    Log_Debug(m_paraRef.log) << "Encrypted payload generated at: " << encryptedContainerPath;
+    return true;
+}
+
+UInt32 SecRequester::CalculateCrc32(const Vector<UInt8>& data, std::size_t length) const
+{
+    // 初始化CRC值为0
+    uLong crc = crc32(0L, Z_NULL, 0);
+    
+    // 调用zlib的crc32函数计算校验值
+    crc = crc32(crc, reinterpret_cast<const Bytef*>(data.data()), static_cast<uInt>(length));
+    
+    return static_cast<UInt32>(crc);
+}
+
+bool SecRequester::VerifySecureHeaderCrc(const String& headerPath)
+{
+    std::ifstream headerFile(headerPath.c_str(), std::ios::binary);
+    if (!headerFile.is_open())
+    {
+        Log_Error(m_paraRef.log) << "Failed to open secure header file for CRC check: " << headerPath;
+        return false;
+    }
+
+    headerFile.seekg(0, std::ios::end);
+    const auto headerSize = headerFile.tellg();
+    if (headerSize <= 0)
+    {
+        Log_Error(m_paraRef.log) << "Failed to get secure header size for CRC check: " << headerPath;
+        return false;
+    }
+
+    headerFile.seekg(0, std::ios::beg);
+    Vector<UInt8> headerBytes(static_cast<std::size_t>(headerSize));
+    headerFile.read(reinterpret_cast<Char*>(headerBytes.data()), headerSize);
+    if (headerFile.gcount() != headerSize)
+    {
+        Log_Error(m_paraRef.log) << "Failed to read secure header for CRC check: " << headerPath;
+        return false;
+    }
+
+    constexpr std::size_t kCrcByteSize = kSecureHeaderCrcSizeBytes;
+    if (headerBytes.size() <= kCrcByteSize)
+    {
+        Log_Error(m_paraRef.log) << "Secure header size is too small for CRC check: " << headerBytes.size();
+        return false;
+    }
+
+    const std::size_t crcOffset = headerBytes.size() - kCrcByteSize;
+
+    //Using big endian
+    const UInt32 extractedCrc = (static_cast<UInt32>(headerBytes[crcOffset]) << 24U) |
+                            (static_cast<UInt32>(headerBytes[crcOffset + 1U]) << 16U) |
+                            (static_cast<UInt32>(headerBytes[crcOffset + 2U]) << 8U) |
+                            static_cast<UInt32>(headerBytes[crcOffset + 3U]);
+
+
+    const UInt32 calculatedCrc = CalculateCrc32(headerBytes, crcOffset);
+    if (calculatedCrc != extractedCrc)
+    {
+        Log_Error(m_paraRef.log) << "Secure header CRC check failed, extracted=" << std::hex << extractedCrc
+                                 << " calculated=" << calculatedCrc;
+        return false;
+    }
+
+    Log_Debug(m_paraRef.log) << "Secure header CRC check passed";
+    return true;
+}
+
+bool SecRequester::ExtractSecureHeaderEcdsa(const String& headerPath, const String& ecdsaPath)
+{
+    constexpr std::size_t kEcdsaByteSize = kSecureHeaderEcdsaSizeBytes;
+    std::ifstream headerFile(headerPath.c_str(), std::ios::binary);
+    if (!headerFile.is_open())
+    {
+        Log_Error(m_paraRef.log) << "Failed to open secure header file for ECDSA extraction: " << headerPath;
+        return false;
+    }
+
+    Vector<UInt8> ecdsaBytes(kEcdsaByteSize);
+    headerFile.read(reinterpret_cast<char*>(ecdsaBytes.data()), static_cast<std::streamsize>(kEcdsaByteSize));
+    const auto readSize = headerFile.gcount();
+    if (readSize != static_cast<std::streamsize>(kEcdsaByteSize))
+    {
+        Log_Error(m_paraRef.log) << "Secure header size is too small for ECDSA extraction, expected "
+                                 << std::dec << kEcdsaByteSize << " bytes but got " << readSize;
+        return false;
+    }
+
+    std::ofstream ecdsaFile(ecdsaPath.c_str(), std::ios::binary | std::ios::trunc);
+    if (!ecdsaFile.is_open())
+    {
+        Log_Error(m_paraRef.log) << "Failed to open ECDSA output file: " << ecdsaPath;
+        return false;
+    }
+
+    ecdsaFile.write(reinterpret_cast<const char*>(ecdsaBytes.data()), static_cast<std::streamsize>(ecdsaBytes.size()));
+    if (!ecdsaFile.good())
+    {
+        Log_Error(m_paraRef.log) << "Failed to write ECDSA output file: " << ecdsaPath;
+        return false;
+    }
+
+    Log_Debug(m_paraRef.log) << "ECDSA data generated at: " << ecdsaPath;
+    return true;
+}
+
+bool SecRequester::ExtractIvFromSecureHeader(const String& headerPath,
+                                             Array<UInt8, kSecureHeaderIvSizeBytes>& iv) const
+{
+    constexpr auto kIvOffset = static_cast<std::streamoff>(kSecureHeaderIvOffsetBytes);
+    constexpr auto kIvSize = static_cast<std::streamsize>(kSecureHeaderIvSizeBytes);
+
+    std::ifstream headerFile(headerPath.c_str(), std::ios::binary);
+    if (!headerFile.is_open())
+    {
+        Log_Error(m_paraRef.log) << "Failed to open secure header file for IV extraction: " << headerPath;
+        return false;
+    }
+
+    headerFile.seekg(kIvOffset, std::ios::beg);
+    if (!headerFile.good())
+    {
+        Log_Error(m_paraRef.log) << "Failed to seek IV offset in secure header: " << headerPath;
+        return false;
+    }
+
+    headerFile.read(reinterpret_cast<char*>(iv.data()), kIvSize);
+    const auto readSize = headerFile.gcount();
+    if (readSize != kIvSize)
+    {
+        Log_Error(m_paraRef.log) << "Secure header does not contain enough IV data, expected "
+                                 << std::dec << kIvSize << " bytes but got " << readSize;
+        return false;
+    }
+
+    Log_Debug(m_paraRef.log) << "IV extracted from secure header offset " << std::showbase << std::hex
+                             << kSecureHeaderIvOffsetBytes;
+    return true;
+}
+
+bool SecRequester::ExtractContainerHashFromSecureHeader(const String& headerPath,
+                                                        Array<UInt8, kSecureHeaderContainerHashSizeBytes>& containerHash) const
+{
+    constexpr auto kContainerHashOffset = static_cast<std::streamoff>(kSecureHeaderContainerHashOffsetBytes);
+    constexpr auto kContainerHashSize = static_cast<std::streamsize>(kSecureHeaderContainerHashSizeBytes);
+
+    std::ifstream headerFile(headerPath.c_str(), std::ios::binary);
+    if (!headerFile.is_open())
+    {
+        Log_Error(m_paraRef.log) << "Failed to open secure header file for container hash extraction: " << headerPath;
+        return false;
+    }
+
+    headerFile.seekg(kContainerHashOffset, std::ios::beg);
+    if (!headerFile.good())
+    {
+        Log_Error(m_paraRef.log) << "Failed to seek container hash offset in secure header: " << headerPath;
+        return false;
+    }
+
+    headerFile.read(reinterpret_cast<char*>(containerHash.data()), kContainerHashSize);
+    const auto readSize = headerFile.gcount();
+    if (readSize != kContainerHashSize)
+    {
+        Log_Error(m_paraRef.log) << "Secure header does not contain enough container hash data, expected "
+                                 << std::dec << kContainerHashSize << " bytes but got " << readSize;
+        return false;
+    }
+
+    Log_Debug(m_paraRef.log) << "Container hash extracted from secure header offset " << std::showbase << std::hex
+                             << kSecureHeaderContainerHashOffsetBytes;
+    return true;
+}
+
+
+bool SecRequester::SecureContainerPreprocess(const String& container_file_path,
+                                             const String& header_file_path,
+                                             const String& encrypted_file_path,
+                                             const String& ecdsa_file_path,
+                                             Array<UInt8, kSecureHeaderIvSizeBytes>& iv,
+                                             Array<UInt8, kSecureHeaderContainerHashSizeBytes>& container_hash,
+                                             DiagSecurityVerifyRes::SecurityVerifyResult& verifyResult)
+{
+    // Step 1. split secure container
+    if (!ProcessSecureContainerHeader(container_file_path, header_file_path, encrypted_file_path))
+    {
+        Log_Error(m_paraRef.log) << "Failed to split secure container";
+        verifyResult = DiagSecurityVerifyRes::SecurityVerifyResult::E_ProcessSecureContainerHeader_FAIL;
+        return false;
+    }
+
+    // Step 2. verify secure header CRC
+    if (!VerifySecureHeaderCrc(header_file_path))
+    {
+        Log_Error(m_paraRef.log) << "Failed to verify secure header CRC";
+        verifyResult = DiagSecurityVerifyRes::SecurityVerifyResult::E_VerifySecureHeaderCrc_FAIL;
+        return false;
+    }
+
+    // Step 3. extract ECDSA data from secure header
+    if (!ExtractSecureHeaderEcdsa(header_file_path, ecdsa_file_path))
+    {
+        Log_Error(m_paraRef.log) << "Failed to extract ECDSA data from secure header";
+        verifyResult = DiagSecurityVerifyRes::SecurityVerifyResult::E_ExtractSecureHeaderEcdsa_FAIL;
+        return false;
+    }
+
+    // Step 4. extract IV from secure header
+    if (!ExtractIvFromSecureHeader(header_file_path, iv))
+    {
+        Log_Error(m_paraRef.log) << "Failed to extract IV from secure header";
+        verifyResult = DiagSecurityVerifyRes::SecurityVerifyResult::E_ExtractIvFromSecureHeader_FAIL;
+        return false;
+    }
+
+    // Step 5. extract container hash from secure header
+    if (!ExtractContainerHashFromSecureHeader(header_file_path, container_hash))
+    {
+        Log_Error(m_paraRef.log) << "Failed to extract container hash from secure header";
+        verifyResult = DiagSecurityVerifyRes::SecurityVerifyResult::E_ExtractContainerHashFromSecureHeader_FAIL;
+        return false;
+    }
+
+    return true;
+}
+
+
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-void SecRequester::SignatureVerification([[maybe_unused]]const Message& msg) // PRQA S 4327 # This is a test code and will be adapted in upcoming implementation.
+void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQA S 4327 # This is a test code and will be adapted in upcoming implementation.
 {
 
     //Dummy testing code. It shall be removed once original code updated
-    const std::string package_file_path ="/ota/update.zip";
-    const std::string update_encrypted_file_path ="/ota/update_encrypted.zip";
-    const std::string ecdsa_file_path ="/ota/update.ecdsa";
-    const uint8_t iv[16] = {0x3A, 0xA7, 0xD4, 0xE3, 0xE9, 0x9F, 0xA0, 0x0C, 0x2E, 0xC8, 0xBE, 0x8A, 0x62, 0x01, 0xA4, 0x55};
+    const String container_file_path = ota_paths::SECURE_CONTAINER_PATH;
+    const String encrypted_file_path = ota_paths::SECURE_ENCRYPT_CONTAINER_PATH;
+    const String decrypted_file_path = ota_paths::SECURE_DECRYPT_CONTAINER_PATH;
+    const String header_file_path = ota_paths::SECURE_HEADER_PATH;
+    const String ecdsa_file_path = ota_paths::SECURE_ECDSA_PATH;
+    Array<UInt8, kSecureHeaderIvSizeBytes> iv{};
+    Array<UInt8, kSecureHeaderContainerHashSizeBytes> container_hash{};
+    using SecurityVerifyResult = DiagSecurityVerifyRes::SecurityVerifyResult;
+    SecurityVerifyResult verifyResult = SecurityVerifyResult::E_SUCCESS;
 
-    const uint8_t container_hash[32] = {0x28, 0x67, 0xc8, 0xb5, 0xbc, 0xdc, 0xa4, 0xea, 0x6c, 0x40, 0x65, 0xf8, 0x48, 0x7f, 0xbf, 0x8a,
-        0xe5, 0xcb, 0x73, 0xb4, 0x4f, 0xc8, 0x7a, 0x1a, 0x30, 0x19, 0x66, 0x34, 0xd7, 0xf9, 0x97, 0x27};
+    std::ignore = msg;
 
-    // auto msgPtr = std::make_unique<DiagVerifyRes>(bool(uint8_t(0)));
-    // m_event.sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
+    const auto sendVerifyResult = [&](SecurityVerifyResult result) {
+        m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagSecurityVerifyRes>(result));
+    };
+        
 
-    //ComponentParameterRef& m_paraRef;
+    if (!SecureContainerPreprocess(container_file_path,
+                                   header_file_path,
+                                   encrypted_file_path,
+                                   ecdsa_file_path,
+                                   iv,
+                                   container_hash,
+                                   verifyResult))
+    {
+        sendVerifyResult(verifyResult);
+        return;
+    }
+    Log_Debug(m_paraRef.log) << "Starting Otacontainer_Signature_Verify";
     const auto startTime_sign = std::chrono::steady_clock::now();
     SignatureVerifyResult sign_result = SignatureVerifyResult::E_CERT_SIGNATURE_VERIFY_FAIL;
-    sign_result = Otacontainer_Signature_Verify(m_paraRef, update_encrypted_file_path, ecdsa_file_path);
+    sign_result = Otacontainer_Signature_Verify(m_paraRef,
+                                                std::string{encrypted_file_path.c_str()},
+                                                std::string{ecdsa_file_path.c_str()});
     const auto endTime_sign = std::chrono::steady_clock::now();
     const auto duration_sign = std::chrono::duration_cast<std::chrono::milliseconds>(
         endTime_sign - startTime_sign);
     Log_Debug(m_paraRef.log)  << "Time taken:" << std::dec << duration_sign.count()
             << " milliseconds\n";
-    Log_Debug(m_paraRef.log) <<"verify signature return value"<<static_cast<uint8_t>(sign_result);
+    Log_Debug(m_paraRef.log) << "verify signature return value" << std::showbase << std::hex << static_cast<uint8_t>(sign_result);
 
-    const auto startTime_decrypt = std::chrono::steady_clock::now();
-    AesDecryptResult DecryptResult = AesDecryptResult::E_KEY_INIT_FAIL;
-    if(static_cast<uint8_t>(sign_result) == 0U){
-        DecryptResult = Otacontainer_Decrypt(m_paraRef, update_encrypted_file_path, "/ota/update_decrypted.zip", &iv[0], &container_hash[0]);
-        const auto endTime_decrypt = std::chrono::steady_clock::now();
-        const auto duration_decrypt = std::chrono::duration_cast<std::chrono::milliseconds>(
-        endTime_decrypt - startTime_decrypt);
-        Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration_decrypt.count() << " milliseconds\n";
-        Log_Debug(m_paraRef.log) <<"decrypt file return value"<<static_cast<uint8_t>(DecryptResult);
+    if (sign_result != SignatureVerifyResult::E_SUCCESS)
+    {
+        sendVerifyResult(SecurityVerifyResult::E_SignatureVerifyResult_FAIL);
+        return;
     }
 
+    Log_Debug(m_paraRef.log) << "Starting Otacontainer_Decrypt";
+    const auto startTime_decrypt = std::chrono::steady_clock::now();
+    AesDecryptResult decryptResult = AesDecryptResult::E_KEY_INIT_FAIL;
+    decryptResult = Otacontainer_Decrypt(m_paraRef,
+                                         std::string{encrypted_file_path.c_str()},
+                                         std::string{decrypted_file_path.c_str()},
+                                         iv.data(),
+                                         container_hash.data());
+    const auto endTime_decrypt = std::chrono::steady_clock::now();
+    const auto duration_decrypt = std::chrono::duration_cast<std::chrono::milliseconds>(
+        endTime_decrypt - startTime_decrypt);
+    Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration_decrypt.count() << " milliseconds\n";
+    Log_Debug(m_paraRef.log) << "decrypt file return value" << std::showbase << std::hex << static_cast<uint8_t>(decryptResult);
+
+    if (decryptResult != AesDecryptResult::E_SUCCESS)
+    {
+        sendVerifyResult(SecurityVerifyResult::E_AesDecryptResult_FAIL);
+        return;
+    }
+
+    sendVerifyResult(SecurityVerifyResult::E_SUCCESS);
 }
 
 }  // namespace otaclient

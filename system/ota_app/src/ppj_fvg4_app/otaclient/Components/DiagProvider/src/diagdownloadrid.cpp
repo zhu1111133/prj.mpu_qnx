@@ -184,9 +184,11 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
       
-        RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
-        Vector<UInt8> data{riddd02SigVerify.getPayload()};
-        auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecuritySignatureVerify(reqData).get(); /*PRQA S 0469 ++ */
+        //RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
+        //Vector<UInt8> data{riddd02SigVerify.getPayload()};
+        //auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecuritySignatureVerify(reqData).get(); /*PRQA S 0469 ++ */
+        auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecurityVerify(reqData).get(); /*PRQA S 0469 ++ */ //For sec test
+        Vector<UInt8> data{diagSecuritySignatureVerifyAck.getPayload()};
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
         operationOutput.responseData.assign(data.begin(), data.end());

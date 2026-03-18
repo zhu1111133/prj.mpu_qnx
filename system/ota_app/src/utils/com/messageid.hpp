@@ -127,6 +127,7 @@ enum class MsgId : UInt16
 
     kDiagGetActiveBootChain = 0x006c,
     kDiagVehicleStatusCheck = 0x006d,
+    kDiagSecurityVerify = 0x006e,
 
     kDiagMd5Check = 0x006e,
     
@@ -403,7 +404,7 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
             {MsgId::kActivateDone, "kActivateDone"},
             {MsgId::kVehicleCheckDone, "kVehicleCheckDone"},
             {MsgId::kDiagUpgradeStart, "kDiagUpgradeStart"},
-            {MsgId::kDiagVerifyCheck, "kDiagVerifyCheck"},
+            {MsgId::kDiagSecurityVerify, "kDiagSecurityVerify"},
             {MsgId::kDiagRequestDownload, "kDiagRequestDownload"},
             {MsgId::kDiagRequestFile, "kDiagRequestFile"},
             {MsgId::kDiagRequestFileResume, "kDiagRequestFileResume"},
