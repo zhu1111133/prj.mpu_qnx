@@ -424,6 +424,7 @@ bool StmRequester::isNormalMode()
 void StmRequester::funcSystemRebootReq(const Message& msg)
 {
     STUB;
+    std::ignore = msg;
     // if (nullptr == m_ecu_resetProxy) {
     //     init();
     //     if (nullptr == m_ecu_resetProxy) {
@@ -442,7 +443,7 @@ void StmRequester::funcSystemRebootReq(const Message& msg)
     // ECU reset temp solution for SW install post steps
     Log_Info(m_paraRef.log) << "Sleep 1s and request reset.";
     std::this_thread::sleep_for(std::chrono::seconds(1));
-    system("reboot");
+    system("reboot"); // PRQA S 5031, 5368 EOF
 }
 
 }  // namespace otaclient

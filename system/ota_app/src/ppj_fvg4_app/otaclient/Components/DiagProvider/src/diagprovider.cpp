@@ -70,6 +70,10 @@ inline std::string toString(const bosch::bsw::otaclient::UDS_36_TransmittingData
     out << "data size: " << transmittingData.data.size();
     return out.str();
 }
+
+Bool g_diagProviderFirstFrameDataFlg{true};
+UInt64 g_diagProviderTransferTotalSize{0};
+UInt32 g_diagProviderInstallProgress{0};
 }  // namespace
 
 namespace bosch
@@ -371,7 +375,6 @@ void DiagProvider::incTransferDataTotalResetCounter()
 Bool DiagProvider::judgeDiagTransmittingDataSequence(UInt8 seq)
 {
     Bool ret{false};
-    static Bool bFirstFrameDataFlg{true};
     const UInt16 totalResetCounter = getTransferDataTotalResetCounter();
     //Log_Debug(m_paraRef.log) << "receive seq: " << UInt32(seq) << " current seq: " << UInt32(expectedTransferDataSeqId)
     //    << ", total reset counter: " << UInt32(expectedTransferDataSeqId);
@@ -395,7 +398,7 @@ Bool DiagProvider::judgeDiagTransmittingDataSequence(UInt8 seq)
             const UInt8 retryCounter = getTransferDataRetryCounter();
             const UInt8 lastSeq = (expectedTransferDataSeqId > 0 ? static_cast<UInt8>(expectedTransferDataSeqId - 1) : UDS_36CMD_MAX_SEQUENCE_ID);
             if (seq == lastSeq && retryCounter < UDS_36CMD_MAX_RETRY_COUNTERS) {
-                if (!bFirstFrameDataFlg) {
+                if (!g_diagProviderFirstFrameDataFlg) {
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
                     incTransferDataRetryCounter();
@@ -404,7 +407,7 @@ Bool DiagProvider::judgeDiagTransmittingDataSequence(UInt8 seq)
                 else {  // if first frame seqid = 0, return false
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
-                    bFirstFrameDataFlg = false;
+                    g_diagProviderFirstFrameDataFlg = false;
                 }
             }
             else {
@@ -432,11 +435,10 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingData(const Vecto
 // PRQA S 5003    ++ // Auto-added QAC suppression
     if (udsTransmittingdata.deserialzeMsg(payload)) {
         if (judgeDiagTransmittingDataSequence(udsTransmittingdata.blockSequenceCounter)) {
-            static UInt64 total_size{0};
-            total_size += udsTransmittingdata.data.size();
-            if (total_size > 0x1400000) {
+            g_diagProviderTransferTotalSize += udsTransmittingdata.data.size();
+            if (g_diagProviderTransferTotalSize > 0x1400000) {
                 Log_Debug(m_paraRef.log) << "Received 20MB data..";
-                total_size = 0;
+                g_diagProviderTransferTotalSize = 0;
             }
 
             if (m_diagHandler) {
@@ -540,7 +542,7 @@ void DiagProvider::diagGetVehicleStatusRes(Message& msg)
 
             const RID_FF01_ProgramDepedenceCheckStartAck ff01ProgramDepedenceCheckStartAck{type};
             auto pr = safeMapAt(msg.getSeqId());
-            auto* p = &ara::core::get<ara::core::Promise<RID_FF01_ProgramDepedenceCheckStartAck, ara::core::ErrorCode>>(pr);  
+            auto* const p = &ara::core::get<ara::core::Promise<RID_FF01_ProgramDepedenceCheckStartAck, ara::core::ErrorCode>>(pr);  
             if (nullptr != p) {
                 p->set_value(ff01ProgramDepedenceCheckStartAck);
 // PRQA S 2442    ++ // Auto-added QAC suppression
@@ -600,7 +602,7 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     // }
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<RID_DD03_VersionInstallationStartAck>* const p = pr.get<Promise<RID_DD03_VersionInstallationStartAck>>();
-    auto* p = &ara::core::get<ara::core::Promise<RID_DD03_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<RID_DD03_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);  
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
 
@@ -619,17 +621,16 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
 
 Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationProgressandResultObtaining()
 {
-    static UInt32 installProgress{0};
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
 
-    if (installProgress != static_cast<UInt32>(m_installProgress)) {
+    if (g_diagProviderInstallProgress != static_cast<UInt32>(m_installProgress)) {
         Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
                                  << static_cast<UInt32>(m_installProgress) << "% "
                                  << DiagGetResultInd::str(m_installStatus);
-        installProgress = static_cast<UInt32>(m_installProgress);
+        g_diagProviderInstallProgress = static_cast<UInt32>(m_installProgress);
     }
 
     Promise<DID_F0F2_InstallProgressObtainingReadAck> p;
@@ -723,7 +724,7 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
             const RID_DD02_SecuritySignatureVerifyStartAck dd02SecuritySignatureVerifyStartAck{type};
             auto pr = safeMapAt(msg.getSeqId());
             //Promise<RID_DD02_SecuritySignatureVerifyStartAck>* const p = pr.get<Promise<RID_DD02_SecuritySignatureVerifyStartAck>>();
-            auto* p = &ara::core::get<ara::core::Promise<RID_DD02_SecuritySignatureVerifyStartAck, ara::core::ErrorCode>>(pr);  
+            auto* const p = &ara::core::get<ara::core::Promise<RID_DD02_SecuritySignatureVerifyStartAck, ara::core::ErrorCode>>(pr);  
             if (nullptr != p) {
                 p->set_value(dd02SecuritySignatureVerifyStartAck);
                 safeMapErase(msg.getSeqId());
@@ -756,7 +757,7 @@ Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
         const DiagGetActiveBootChainOutput out{};
         auto pr = safeMapAt(id);
         //Promise<DiagGetActiveBootChainOutput>* const outputPtr = pr.get<Promise<DiagGetActiveBootChainOutput>>();
-        auto* outputPtr = &ara::core::get<ara::core::Promise<DiagGetActiveBootChainOutput, ara::core::ErrorCode>>(pr);  
+        auto* const outputPtr = &ara::core::get<ara::core::Promise<DiagGetActiveBootChainOutput, ara::core::ErrorCode>>(pr);  
         if (nullptr != outputPtr) {
             /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
             outputPtr->set_value(out);
@@ -794,7 +795,7 @@ void DiagProvider::diagGetActiveBootChainRes(Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<DiagGetActiveBootChainOutput>* const p = pr.get<Promise<DiagGetActiveBootChainOutput>>();
-    auto* p = &ara::core::get<ara::core::Promise<DiagGetActiveBootChainOutput, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<DiagGetActiveBootChainOutput, ara::core::ErrorCode>>(pr);  
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         p->set_value(out);

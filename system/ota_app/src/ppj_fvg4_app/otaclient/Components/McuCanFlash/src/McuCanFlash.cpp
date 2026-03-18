@@ -93,7 +93,7 @@
 
 static std::atomic<std::uint8_t> g_reply_received{0};
 //Maximum Response buffer size
-constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
+constexpr size_t kMcuCanFlashMaxRespBufferSize = 4096;
 
 // definition for the global IPC status flag.
 // It is declared with 'extern' in diag_app_ipc.h to be made visible to other source files.
@@ -117,17 +117,17 @@ struct service_context_t {
 /* PRQA S 5003 ++ */
 };
 
-static struct service_context_t g_ctx {
+static struct service_context_t g_mcuCanFlashCtx {
     SMP_4KB_LEN,
     SMP_CFG_FILE,
 };
 
-static ipcfhal_chan_t ipcf_generic_ch;
-static bool flag_initialized = false;
+static ipcfhal_chan_t g_ipcfGenericCh;
+static bool g_flagInitialized = false;
 /* PRQA S 2442 ++ */
 /* PRQA S 5003 ++ */
-static ipcfhal_chan_t ipcf_generic_ch_tx;
-static bool flag_initialized_tx = false;
+static ipcfhal_chan_t g_ipcfGenericChTx;
+static bool g_flagInitializedTx = false;
 
 
 namespace
@@ -645,13 +645,13 @@ void McuCanFlash:: McuResponseDID(Message& msg){
 Bool McuCanFlash::initialize_ipc()
 {
     bool is_ok = true; 
-    const char *json_path = g_ctx.ipcfhal_config;
+    const char *json_path = g_mcuCanFlashCtx.ipcfhal_config;
     Int32 ret = 0;
 
     // --- Initialize RX channel ---
-    if (!flag_initialized)
+    if (!g_flagInitialized)
     {
-        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch4", &ipcf_generic_ch, json_path);
+        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch4", &g_ipcfGenericCh, json_path);
         if (ret < 0)
         {
             Log_Debug(m_paraRef.log) << "[ERROR] RX channel getchan failed!";
@@ -660,7 +660,7 @@ Bool McuCanFlash::initialize_ipc()
 
         if (is_ok) // Only proceed if the previous step was successful.
         {
-            ret = hb_ipcfhal_init(&ipcf_generic_ch);
+            ret = hb_ipcfhal_init(&g_ipcfGenericCh);
             if (ret < 0) {
                 Log_Debug(m_paraRef.log) << "[ERROR] RX channel init failed!";
                 is_ok = false;
@@ -669,7 +669,7 @@ Bool McuCanFlash::initialize_ipc()
 
         if (is_ok)
         {
-           ret = hb_ipcfhal_config(&ipcf_generic_ch);
+           ret = hb_ipcfhal_config(&g_ipcfGenericCh);
            if (ret < 0) {
                 Log_Debug(m_paraRef.log) << "[ERROR] RX channel config failed!";
                 is_ok = false;
@@ -677,14 +677,14 @@ Bool McuCanFlash::initialize_ipc()
         }
 
         if(is_ok) {
-            flag_initialized = true;
+            g_flagInitialized = true;
         }
     }
 
     // --- Initialize TX channel ---
-    if (!flag_initialized_tx && is_ok) // Only proceed if everything is still ok.
+    if (!g_flagInitializedTx && is_ok) // Only proceed if everything is still ok.
     {
-        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch5", &ipcf_generic_ch_tx, json_path);
+        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch5", &g_ipcfGenericChTx, json_path);
         if (ret < 0)
         {
             Log_Debug(m_paraRef.log) << "[ERROR] TX channel getchan failed!";
@@ -693,7 +693,7 @@ Bool McuCanFlash::initialize_ipc()
 
         if (is_ok) 
         {
-             ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
+             ret = hb_ipcfhal_init(&g_ipcfGenericChTx);
             if (ret < 0) { 
             Log_Debug(m_paraRef.log) << " Channel[] failed with hb_ipcfhal_init!"; 
              is_ok = false;
@@ -702,7 +702,7 @@ Bool McuCanFlash::initialize_ipc()
 
         if(is_ok)
         {
-          ret = hb_ipcfhal_config(&ipcf_generic_ch_tx);
+          ret = hb_ipcfhal_config(&g_ipcfGenericChTx);
           if (ret < 0)
           {
             Log_Debug(m_paraRef.log) << "Channel failed with hb_ipcfhal_config!";
@@ -712,7 +712,7 @@ Bool McuCanFlash::initialize_ipc()
         }
 
         if(is_ok) {
-            flag_initialized_tx = true;
+            g_flagInitializedTx = true;
         }
     }
 
@@ -726,13 +726,13 @@ Bool McuCanFlash::initialize_ipc()
 void McuCanFlash::cleanup_ipc()
 {
     Log_Debug(m_paraRef.log) << "Cleaning up IPC channels";
-    if (flag_initialized)
+    if (g_flagInitialized)
     {
-        hb_ipcfhal_deinit(&ipcf_generic_ch);
+        hb_ipcfhal_deinit(&g_ipcfGenericCh);
     }
-    if (flag_initialized_tx)
+    if (g_flagInitializedTx)
     {
-        hb_ipcfhal_deinit(&ipcf_generic_ch_tx);
+        hb_ipcfhal_deinit(&g_ipcfGenericChTx);
     }
 }
 
@@ -741,7 +741,7 @@ Int32 McuCanFlash::ipc_request_response(uint8_t data[]) {
     // 1. Send the request to MCU
     // 2. Wait for the response from MCU
     Int32 timeout_ms = RES_TIMEOUT_VAL;
-    Int32 recv_ret = hb_ipcfhal_recv(data, 4096, timeout_ms, &ipcf_generic_ch);
+    Int32 recv_ret = hb_ipcfhal_recv(data, kMcuCanFlashMaxRespBufferSize, timeout_ms, &g_ipcfGenericCh);
   
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
     {
@@ -759,7 +759,7 @@ Int32 McuCanFlash::ipc_request_response(uint8_t data[]) {
 Int32 McuCanFlash::ipc_Mcu_response(UInt8*request_msg , uint8_t size) {
     
     // 1. Send the request to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg, size);
+    int send_ret = ipcfhal_send(&g_ipcfGenericChTx, request_msg, size);
     if (send_ret < 0) {
         Log_Debug(m_paraRef.log) << " send to MCU failed!";
         return -1; 

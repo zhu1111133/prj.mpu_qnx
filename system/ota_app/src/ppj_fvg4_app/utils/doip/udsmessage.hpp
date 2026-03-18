@@ -202,7 +202,7 @@ public:
 
 private:
     /* coverity[uncaught_exception] : No exception can be thrown; input size is validated (<=8), and only read access is performed. */
-    static bool convertFileSize(UInt64& output, const Vector<UInt8>& data) // PRQA S 4678，4287  # output parameter is pure out-param
+    static bool convertFileSize(UInt64& output, const Vector<UInt8>& data) // PRQA S 4678,4287  # output parameter is pure out-param
     {
         if (data.empty() || data.size() > 8) {
             ErrorL << "$34 Req data size too long";
@@ -340,7 +340,7 @@ public:
 
 private:
     /* coverity[uncaught_exception] : No exception can be thrown; input size is validated (<=8), and only read access is performed. */
-    static bool convertFileSize(UInt64& output, const Vector<UInt8>& data) // PRQA S 4678，4287  # output parameter is pure out-param
+    static bool convertFileSize(UInt64& output, const Vector<UInt8>& data) // PRQA S 4678,4287  # output parameter is pure out-param
     {
         if (data.empty() || data.size() > 8) {
             ErrorL << "$38 Req file size too long";

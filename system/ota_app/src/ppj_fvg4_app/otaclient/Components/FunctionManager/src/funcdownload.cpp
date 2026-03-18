@@ -166,7 +166,7 @@ UInt64 FuncDownload::getFileSize(const String& filePath) {
         return 0;
     }
 
-    std::streampos size = localFs.tellg();
+    const std::streampos size = localFs.tellg();
     localFs.close(); // RAII would do this anyway, but explicit is clear
 
     if (size == std::streampos(-1)) {
@@ -217,7 +217,7 @@ FuncId FuncDownload::diagFileResume(Message& msg)
         fileSizeMatchFlag = true;
     }
     // file exist and resume flag set
-    Bool bShouldResume = resumeFlagSet && fileExistsFlag && fileSizeMatchFlag;
+    const Bool bShouldResume = resumeFlagSet && fileExistsFlag && fileSizeMatchFlag;
 
     if (bShouldResume) {
 
@@ -231,9 +231,9 @@ FuncId FuncDownload::diagFileResume(Message& msg)
             m_fs->close();
             m_fs.reset();
 
-            int fd = open(filePath.c_str(), O_RDWR);
+            const int fd = open(filePath.c_str(), O_RDWR);
             if (fd >= 0) {
-                int syncResult = fsync(fd);  // force sync to eMMC
+                const int syncResult = fsync(fd);  // force sync to eMMC
                 if(syncResult != 0)
                 {
                     Log_Error(m_paraRef.log) << "fsync failed" ;
@@ -302,7 +302,9 @@ FuncId FuncDownload::diagFileResume(Message& msg)
 
         if (bError) {
             // Clean up on error during resume setup
-            if (m_fs) m_fs.reset();
+            if (m_fs) {
+                m_fs.reset();
+            }
             m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFileResume), ErrorCode::FileNotOpen)); // Consider specific error code
             return changeSts(StsId::kIdle);
         }
@@ -372,7 +374,9 @@ FuncId FuncDownload::diagFileResume(Message& msg)
 
         if (bError) {
             // Clean up on error during fresh start setup
-            if (m_fs) m_fs.reset();
+            if (m_fs) {
+                m_fs.reset();
+            }
             m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFileResume), ErrorCode::FileNotOpen));
             return changeSts(StsId::kIdle);
         }

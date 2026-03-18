@@ -109,14 +109,24 @@ private:
 inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseRevert::StsId& stsId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<CampaignPhaseRevert::StsId, String> stsMapStr =
-        {
-            {CampaignPhaseRevert::StsId::kIdle, "kIdle"},
-            {CampaignPhaseRevert::StsId::kWorking, "kWorking"},
-            {CampaignPhaseRevert::StsId::kDone, "kDone"},
-            {CampaignPhaseRevert::StsId::kCancelling, "kCancelling"},
-        };
-    out << "StsId::" << stsMapStr[stsId];
+    out << "StsId::";
+    switch (stsId) {
+    case CampaignPhaseRevert::StsId::kIdle:
+        out << "kIdle";
+        break;
+    case CampaignPhaseRevert::StsId::kWorking:
+        out << "kWorking";
+        break;
+    case CampaignPhaseRevert::StsId::kDone:
+        out << "kDone";
+        break;
+    case CampaignPhaseRevert::StsId::kCancelling:
+        out << "kCancelling";
+        break;
+    default:
+        out << "Unknown";
+        break;
+    }
     return out;
 }
 

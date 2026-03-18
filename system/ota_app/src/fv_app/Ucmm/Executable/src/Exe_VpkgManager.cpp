@@ -108,7 +108,7 @@ using bosch::bsw::UInt32;
 
 // PRQA S 1510 EOF # RB_DEVIATION_PJ-W3_rcma_1510
 // PRQA S 2427 EOF # RB_DEVIATION_PJ-W3_qacpp_2427
-int main(int argc, char* argv[])
+int main(int argc, char* argv[]) // PRQA S 1509 # Independent executable entry point by architecture design
 {
     try {
         bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("Main");
@@ -174,6 +174,7 @@ int main(int argc, char* argv[])
             logger->setLevel(level);
 
             // use error log for printing out these info in mpfileChannel
+            /* PRQA S 1723 ++ # Log_ macros use __func__ static context by design */
             Log_Error(logger) << "***********************************************************************";
             Log_Error(logger) << bosch::bsw::ucmm::project_buildid();
             Log_Error(logger) << "CommitID :" << bosch::bsw::ucmm::commitid_string();
@@ -213,6 +214,7 @@ int main(int argc, char* argv[])
 
             std::cout << "Main: Stopped!" << std::endl;
             componentsManager->stop();
+            /* PRQA S 1723 -- */
         }
 
         Log_Info(logger) << "Main: Return";

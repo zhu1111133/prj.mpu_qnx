@@ -71,10 +71,8 @@ private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "PhaseSwp"; } /* PRQA S 1724 EOF #RB_DEVIATION_PJ-W3_rcma_1724 */
 
-#if 0
     // currently, this function not used by any event, but future maybe.
-    PhaseId updateFailed(Message& msg);
-#endif
+    // PhaseId updateFailed(Message& msg);
 
 private:
     PhaseIdMap<StsId> m_phaseIdMap{
@@ -114,15 +112,27 @@ private:
 inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseSwp::StsId& stsId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<CampaignPhaseSwp::StsId, String> stsMapStr =
-        {
-            {CampaignPhaseSwp::StsId::kIdle, "kIdle"},
-            {CampaignPhaseSwp::StsId::kChecking, "kChecking"},
-            {CampaignPhaseSwp::StsId::kWorking, "kWorking"},
-            {CampaignPhaseSwp::StsId::kCancelling, "kCancelling"},
-            {CampaignPhaseSwp::StsId::kDone, "kDone"},
-        };
-    out << "StsId::" << stsMapStr[stsId];
+    out << "StsId::";
+    switch (stsId) {
+    case CampaignPhaseSwp::StsId::kIdle:
+        out << "kIdle";
+        break;
+    case CampaignPhaseSwp::StsId::kChecking:
+        out << "kChecking";
+        break;
+    case CampaignPhaseSwp::StsId::kWorking:
+        out << "kWorking";
+        break;
+    case CampaignPhaseSwp::StsId::kCancelling:
+        out << "kCancelling";
+        break;
+    case CampaignPhaseSwp::StsId::kDone:
+        out << "kDone";
+        break;
+    default:
+        out << "Unknown";
+        break;
+    }
     return out;
 }
 

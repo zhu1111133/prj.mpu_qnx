@@ -22,6 +22,7 @@
 #include "diagdeletehandler.hpp"
 #include "udsmessage.hpp"
 #include "diagprovider.hpp"
+#include <filesystem>
 
 /* PRQA S 2442,5003 EOF */
 
@@ -69,7 +70,8 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagDeleteHandler::transferFile(UDS_3
     }
     else if (isInWhilteList(m_pathMasterWhileList, filePath)) {
         {
-            if (0 != std::remove(filePath.c_str())) {
+            const bool deleted = std::filesystem::remove(filePath.c_str());
+            if (!deleted) {
                 ack.setError(UDSMessage::UDSErrorDef::UDSNG);
             }
         }
@@ -88,6 +90,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagDeleteHandler::transferFile(UDS_3
 Future<UDS_34_RequestingtoDownloadAck> DiagDeleteHandler::transferReq(UDS_34_RequestingtoDownload& transferReq)
 {
     STUB;
+    std::ignore = transferReq;
     Promise<UDS_34_RequestingtoDownloadAck> p;
     Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
     return f;
@@ -134,7 +137,7 @@ void DiagDeleteHandler::slaveFileTransferDeleteRes(Message& msg)
     }
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
-    auto* p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);  
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         p->set_value(udsDeleteFileAck);

@@ -48,16 +48,39 @@ ara::core::String ToString(const SafetyConditionsVectorType& conditions)
 ara::core::String ToString(const SafetyStatesVectorType& states)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static ara::core::Map<SafetyStatesType, ara::core::String> SafetyStateStrMap = {{SafetyStatesType::Safe, "Safe"},
-                                                                                    {SafetyStatesType::NotSafe, "NotSafe"},
-                                                                                    {SafetyStatesType::NotSupported, "NotSupported"}};
-
     ara::core::String ret = "[";
     if (!states.empty()) {
         auto it = states.cbegin();
-        ret += SafetyStateStrMap[*it];
+        switch (*it) {
+        case SafetyStatesType::Safe:
+            ret += "Safe";
+            break;
+        case SafetyStatesType::NotSafe:
+            ret += "NotSafe";
+            break;
+        case SafetyStatesType::NotSupported:
+            ret += "NotSupported";
+            break;
+        default:
+            ret += "Unknown";
+            break;
+        }
         for (++it; it != states.cend(); ++it) {
-            ret += ", " + SafetyStateStrMap[*it];
+            ret += ", ";
+            switch (*it) {
+            case SafetyStatesType::Safe:
+                ret += "Safe";
+                break;
+            case SafetyStatesType::NotSafe:
+                ret += "NotSafe";
+                break;
+            case SafetyStatesType::NotSupported:
+                ret += "NotSupported";
+                break;
+            default:
+                ret += "Unknown";
+                break;
+            }
         }
     }
     return ret + "]";

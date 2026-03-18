@@ -53,19 +53,42 @@ enum class PhaseId : std::uint16_t
 inline std::ostringstream& operator<<(std::ostringstream& out, const PhaseId& phaseId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<PhaseId, String> phaseMapStr =
-        {
-            {PhaseId::kIdle, "kIdle"},
-            {PhaseId::kCheck, "kCheck"},
-            {PhaseId::kVp, "kVp"},
-            {PhaseId::kSwp, "kSwp"},
-            {PhaseId::kUpdating, "kUpdating"},
-            {PhaseId::kCancelling, "kCancelling"},
-            {PhaseId::kActivating, "kActivating"},
-            {PhaseId::kReverting, "kReverting"},
-            {PhaseId::kFinishing, "kFinishing"},
-            {PhaseId::kError, "kError"}};
-    out << "PhaseId::" << phaseMapStr[phaseId];
+    out << "PhaseId::";
+    switch (phaseId) {
+    case PhaseId::kIdle:
+        out << "kIdle";
+        break;
+    case PhaseId::kCheck:
+        out << "kCheck";
+        break;
+    case PhaseId::kVp:
+        out << "kVp";
+        break;
+    case PhaseId::kSwp:
+        out << "kSwp";
+        break;
+    case PhaseId::kUpdating:
+        out << "kUpdating";
+        break;
+    case PhaseId::kCancelling:
+        out << "kCancelling";
+        break;
+    case PhaseId::kActivating:
+        out << "kActivating";
+        break;
+    case PhaseId::kReverting:
+        out << "kReverting";
+        break;
+    case PhaseId::kFinishing:
+        out << "kFinishing";
+        break;
+    case PhaseId::kError:
+        out << "kError";
+        break;
+    default:
+        out << "Unknown";
+        break;
+    }
 
     return out;
 }

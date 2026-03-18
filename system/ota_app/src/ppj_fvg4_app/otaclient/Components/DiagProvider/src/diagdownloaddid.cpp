@@ -130,34 +130,35 @@ void DiagDownloadDid::handleFingerPrintReadData(UInt8& year, UInt8& month, UInt8
 void DiagDownloadDid::handleSwVersionRead(String& data)
 {
     constexpr UInt8 SW_VERSION_DID_SIZE = 15;  // Must match ARXML DID-SIZE
+    const String swVersionFilePath{SW_VERSION_FILE_PATH};
     
     if (data.empty()) {
-        std::ifstream file(SW_VERSION_FILE_PATH);
+        std::ifstream file(swVersionFilePath.c_str());
         if (file.is_open()) {
-            Log_Info(m_paraRef.log) << "[DiagDownloadDid] Reading SW version from: " << SW_VERSION_FILE_PATH;
+            Log_Info(m_paraRef.log) << "[DiagDownloadDid] Reading SW version from: " << swVersionFilePath;
             std::string line;
             bool foundVersion = false;
             
             // Search for line containing "SW_Version:"
             while (std::getline(file, line)) {
-                size_t swVersionPos = line.find("SW_Version:");
+                const size_t swVersionPos = line.find("SW_Version:");
                 if (swVersionPos != std::string::npos) {
                     foundVersion = true;
                     Log_Info(m_paraRef.log) << "[DiagDownloadDid] Found SW_Version: " << line;
                     
                     // Extract value after "SW_Version:"
-                    size_t valueStartPos = swVersionPos + 11;  // Length of "SW_Version:"
+                    const size_t valueStartPos = swVersionPos + 11;  // Length of "SW_Version:"
                     if (valueStartPos < line.length()) {
                         std::string versionValue = line.substr(valueStartPos);
                         
                         // Trim leading whitespace
-                        size_t firstNonSpace = versionValue.find_first_not_of(" \t");
+                        const size_t firstNonSpace = versionValue.find_first_not_of(" \t");
                         if (firstNonSpace != std::string::npos) {
                             versionValue = versionValue.substr(firstNonSpace);
                         }
                         
                         // Trim trailing whitespace
-                        size_t lastNonSpace = versionValue.find_last_not_of(" \n\r\t");
+                        const size_t lastNonSpace = versionValue.find_last_not_of(" \n\r\t");
                         if (lastNonSpace != std::string::npos) {
                             versionValue = versionValue.substr(0, lastNonSpace + 1);
                         }
@@ -171,11 +172,11 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
             file.close();
             
             if (!foundVersion) {
-                Log_Error(m_paraRef.log) << "[DiagDownloadDid] SW_Version: not found in file: " << SW_VERSION_FILE_PATH;
+                Log_Error(m_paraRef.log) << "[DiagDownloadDid] SW_Version: not found in file: " << swVersionFilePath;
             }
         }
         else {
-            Log_Error(m_paraRef.log) << "[DiagDownloadDid] Failed to open file: " << SW_VERSION_FILE_PATH;
+            Log_Error(m_paraRef.log) << "[DiagDownloadDid] Failed to open file: " << swVersionFilePath;
         }
         
         if (data.empty()) {
@@ -191,6 +192,8 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
     } else if (data.size() > SW_VERSION_DID_SIZE) {
         // Truncate if too long
         data.resize(SW_VERSION_DID_SIZE);
+    }
+    else {
     }
     
     Log_Info(m_paraRef.log) << "[DiagDownloadDid] Final SW version (size=" << data.size() << "): " << data;
@@ -254,7 +257,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             readYear = static_cast<UInt8>(raw[1]);
             readMonth = static_cast<UInt8>(raw[2]);
             readDay = static_cast<UInt8>(raw[3]);
-            Vector<UInt8> serial{raw.begin() + 4, raw.begin() + 10};
+            Vector<UInt8> serial{raw.cbegin() + 4, raw.cbegin() + 10};
             Vector<UInt8> payload{};
             payload.push_back(readSupplier);
             payload.push_back(readYear);
@@ -443,7 +446,7 @@ Bool DiagDownloadDid::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String d
 
     for (const auto item : data) {
         // pragma m2cpp suppress 5404 "Argument explicitly cast to unsigned char as per C++ standard requirement"
-        if (std::isprint(static_cast<unsigned char>(item)) || std::isspace(static_cast<unsigned char>(item))) { /*PRQA S 3145 EOF*/
+        if (std::isprint(static_cast<unsigned char>(item)) || std::isspace(static_cast<unsigned char>(item))) { /*PRQA S 3145 5404 EOF*/
             ret = true;
         }
         else {
@@ -519,7 +522,7 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
             // data vector should contain 6 bytes of serial
             if (fingerPrintDataWriting.data.size() < 6) {
                 // left-pad serial to 6 bytes with 0x00
-                auto missing = 6 - fingerPrintDataWriting.data.size();
+                const auto missing = 6 - fingerPrintDataWriting.data.size();
                 // insert existing data at the end
                 for (size_t i = 0; i < missing; ++i) {
                     raw[4 + i] = 0x00;
@@ -535,7 +538,7 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
             }
 
             // Validation: ensure month/day within allowed ranges and printable serial bytes
-            String serialStr(raw.begin() + 4, raw.end());
+            const String serialStr(raw.cbegin() + 4, raw.cend());
             const String combinedData(raw.begin(), raw.end());
             if (JudgeFingerPrintWriteData(fingerPrintDataWriting.month, fingerPrintDataWriting.day, serialStr)) {
                 // Persist year/month/day via existing APIs for compatibility
