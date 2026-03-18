@@ -127,7 +127,7 @@ enum class MsgId : UInt16
 
     kDiagGetActiveBootChain = 0x006c,
     kDiagVehicleStatusCheck = 0x006d,
-    
+    kDiagSecurityVerify = 0x006e,
 
     kDiagMd5Check = 0x006e,
     kDiagSecurityVerify = 0x006f,

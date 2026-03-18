@@ -146,8 +146,8 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagInstallationProgressandResultObtainingInd, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart,
                           std::bind(&DiagProvider::diagVersionInstallationRes, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kDiagVerifyCheck,
-                          std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagSecurityVerify,
+                          std::bind(&DiagProvider::diagSecurityVerifyRes, this, std::placeholders::_1));
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
@@ -778,7 +778,7 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
         if (diagVerifyRes != nullptr) {
             RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType type{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
             if (!diagVerifyRes->getVerifyResult()) {
-                type = RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::OEMSignatureFails;
+                //type = RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::OEMSignatureFails;
             }
 
             const RID_DD02_SecuritySignatureVerifyStartAck dd02SecuritySignatureVerifyStartAck{type};

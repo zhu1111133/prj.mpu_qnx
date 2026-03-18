@@ -213,10 +213,14 @@ class RID_DD02_SecuritySignatureVerifyStartAck : public RID_MessageBaseStartAck
 public:
     enum class IndicatesType : UInt8
     {
-        Successful = 0x00,
-        SupplierSignatureFails = 0x01,
-        OEMSignatureFails = 0x02,
-        KeysDoNotExist = 0x03,
+        Successful = 0,
+        ProcessSecureContainerHeader_FAIL = 0x01,
+        VerifySecureHeaderCrc_FAIL = 0x02,
+        ExtractSecureHeaderEcdsa_FAIL = 0x03,
+        ExtractIvFromSecureHeader_FAIL = 0x04,
+        ExtractContainerHashFromSecureHeader_FAIL = 0x05,
+        SignatureVerifyResult_FAIL = 0x06,
+        AesDecryptResult_FAIL
     };
 
     explicit RID_DD02_SecuritySignatureVerifyStartAck(IndicatesType indicates)
