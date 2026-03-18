@@ -71,7 +71,7 @@ stages:
         
 
           steps:
-            - ${{ if eq(variables['System.PullRequest.PullRequestId'], '') }}:
+            - ${{ if ne(coalesce(parameters.VARIANT.taco.fast.pr, 'false'), 'true') }}:
               - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
 
             - ${{ if eq(variables['System.PullRequest.PullRequestId'], '') }}:
@@ -103,9 +103,9 @@ stages:
               ARTIFACTORY_PATH: $[ dependencies.taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}.outputs['fast_artifactory_path.artifactory_path'] ]
               COMMIT_HASH: ${{ parameters.VARIANT.taco.fast.ciParams.COMMIT_HASH }}
             additionalParams: '{"repository_url":"$(Build.Repository.Uri)", "commit_hash":"$(Build.SourceVersion)" }'
-            ${{ if ne(variables['System.PullRequest.PullRequestId'], '') }}:
+            ${{ if ne(coalesce(parameters.VARIANT.taco.fast.pr, 'false'), 'true') }}:
               tacoInput: $[ dependencies.taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}.outputs['taco_trigger.taco_input'] ]
-            ${{ if eq(variables['System.PullRequest.PullRequestId'], '') }}:
+            ${{ else }}:
               tacoInput: '{"metadata": {"username": "das9abt", "canoecfg_file": "", "build_exe_path": "", "vtest_proj_path": "", "vtuexe_file": "", "testmod_file": "", "variant_comb": "", "backlog_test_list": []}, "test_list": [{"type": "vTestStudio", "enabled": true, "tc_id": "68b13b42-1574-4569-9bec-86c5896bd422", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "af57b89b-1111-40c3-860f-646dd63ebdfe", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "59b1078a-1732-4151-b537-49051f63c85b", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "4b4c786e-0b78-4aaa-945d-10c99b2654ae", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "e64f1502-9754-4923-b159-9a36b58438d8", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "4a49873e-4bd5-4600-a913-d155ceeb8f9e", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "a34054bb-271a-4344-8162-be764e5d193c", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "af0848a6-cd80-4fc4-ab3d-53c98ede59af", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}]}'
 
 
@@ -119,7 +119,7 @@ stages:
           container: ${{ parameters.VARIANT.taco.docker_image }}
           condition: always()
           steps:
-            - ${{ if eq(variables['System.PullRequest.PullRequestId'], '') }}:
+            - ${{ if ne(coalesce(parameters.VARIANT.taco.fast.pr, 'false'), 'true') }}:
               - checkout: self
                 clean: true
                 path: $(code_repo_name)
