@@ -444,7 +444,7 @@ void StmRequester::funcSystemRebootReq(const Message&)
     // ECU reset temp solution for SW install post steps
     Log_Info(m_paraRef.log) << "Sleep 1s and request reset.";
     std::this_thread::sleep_for(std::chrono::seconds(1));
-    static_cast<void>(::execl("/sbin/reboot", "reboot", nullptr));
+    system("reboot");
 }
 
 }  // namespace otaclient
