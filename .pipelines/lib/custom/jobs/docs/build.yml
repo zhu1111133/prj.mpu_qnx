@@ -33,6 +33,6 @@ steps:
   # Build the documentation
   - bash: |
       set -eo pipefail
-      tools/docs/generate_sphinx_doc.sh --${{ parameters.docs_build }}
+      ./tools/docs/generate_sphinx_doc.sh --${{ parameters.docs_build }}
     displayName: Build documentation
 
