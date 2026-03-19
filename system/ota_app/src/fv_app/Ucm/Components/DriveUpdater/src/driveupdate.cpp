@@ -286,53 +286,24 @@ Bool DriveUpdate::checkClonePackage()
     return true;
 }
 
-Bool DriveUpdate::partitionsync()
-{
-    STUB;
-    Log_Info(m_paraRef.log) << "start sync partitions";
-    if (!checkInit()) {
-        return false;
-    }
-    
-    // For QNX, flashing log is in /dev/shmem/slogger2/Exe_PkgManager.<pid>
-    m_remoteLogProcess = "Exe_PkgManager";
-    if (ota_set_owner(OTA_SERVICE) != 0) {
-        return false;
-    }
-    startRemoteLogThread();
-    if (otaPartitionSync() < 0) {
-        Log_Error(m_paraRef.log) << "failed to sync partitions";
-        stopRemoteLogThread();
-        printRemoteLog();
-        return false;
-    }
-    stopRemoteLogThread();
-    printRemoteLog();
-    Log_Info(m_paraRef.log) << "end sync partitions";
-    return true;
-}
-
-
-// For J6B, need call otaPartitionSync() to perform the partition sync
 Bool DriveUpdate::clone()
 {
-    const Bool ret = partitionsync();
-    //skip the nor flash bak partition sync
-    // if (ret) {
-    //     ret = updateNorFlashMain();
-    // }
-    clearFlags();
+    STUB;
+    if (!checkClonePackage()) {
+        // if there is no clone package, do not clone and return true now
+        return true;
+    }
+    Bool ret = processUpdate(ota_paths::CLONE_ZIP.c_str());
     return ret;
 }
 
 Bool DriveUpdate::revert()
 {
-    const Bool ret = clone();
-    // For J6B, confirmed with Horizon, no need perform back up for back partitions
+    Bool ret = clone();
     // if (ret) {
     //     ret = updateNorFlashMain();
     // }
-    // clearFlags();
+    clearFlags();
     return ret;
 }
 
@@ -501,9 +472,8 @@ void DriveUpdate::storeDeployChain()
 
 Bool DriveUpdate::checkDeploy()
 {
-    const Bool ret = checkDeployImpl();
-    // can not clear flags after check deploy, need perform partition sync.
-    // clearFlags();
+    Bool ret = checkDeployImpl();
+    clearFlags();
     return ret;
 }
 
@@ -538,11 +508,11 @@ Bool DriveUpdate::checkDeployImpl()
         ret_i = otaCheckUpdate();
         if (ret_i != 0) {
             Log_Warn(m_paraRef.log) << "boot check failed " << ret_i;
-        } else {
-            ret_i = otaMarkOTASuccessful();
-            if (ret_i != 0) {
-                Log_Warn(m_paraRef.log) << "mark boot success failed " << ret_i;
-            }
+        }
+
+        ret_i = otaMarkOTASuccessful();
+        if (ret_i != 0) {
+            Log_Warn(m_paraRef.log) << "mark boot success failed " << ret_i;
         }
         return true;
     }
