@@ -1191,3 +1191,243 @@ TEST_F(PersistencyAppTest, RunReadFromDatabaseReturnsFalseAbortsSequence)
         ara::core::StringView("persistency_manager/app"));
     app.Run();
 }
+// ===========================================================================
+// Tests for main_ut()
+//
+// main_ut() is the UNIT_TEST-mode entry point of persistency.cpp.  It wires
+// together the AUTOSAR middleware lifecycle with PersistencyApp:
+//
+//   1. ara::core::Initialize()
+//   2. Register SIGINT / SIGTERM signal handlers
+//   3. Construct Executable::PersistencyApp and call Init()
+//   4. ara::exec::ExecutionClient::ReportExecutionState(kRunning)
+//   5. Main loop: Run() → sleep_for(200s)   [exits when stopMain is true]
+//   6. ara::core::Deinitialize()
+//
+// The three stubs in persistency_stubs.cpp are made controllable so we can
+// drive the early-return paths (steps 1 and 4) without entering the 200-second
+// main loop.  The loop-dependent paths (steps 5–6) require signal delivery to
+// set Executable::stopMain and are therefore not covered here; they are
+// exercised at the integration level.
+// ===========================================================================
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Controllable-stub globals defined in persistency_stubs.cpp
+// ─────────────────────────────────────────────────────────────────────────────
+extern bool g_core_init_should_fail;
+extern bool g_exec_report_should_fail;
+extern bool g_deinit_should_fail;
+extern int  g_deinit_call_count;
+extern bool g_raise_sigterm_on_sleep;
+extern int  g_sleep_call_count;
+extern bool g_signal_sigint_should_fail;
+extern bool g_signal_sigterm_should_fail;
+
+// Forward declaration — main_ut is defined in persistency.cpp (UNIT_TEST build)
+extern int main_ut(int argc, char* argv[]);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Test fixture for main_ut
+// ─────────────────────────────────────────────────────────────────────────────
+class MainUtTest : public ::testing::Test
+{
+protected:
+    NiceMock<MockKeyValueStorage> mock_kvs_;
+    NiceMock<MockFileStorage>     mock_fs_;
+
+    void SetUp() override
+    {
+        ara::per::g_mock_kvs = &mock_kvs_;
+        ara::per::g_mock_fs  = &mock_fs_;
+        ON_CALL(mock_kvs_, IsWritable()).WillByDefault(Return(true));
+        // When Run() executes inside the loop, WriteToFile must not crash.
+        // Return a storage-not-found error so WriteToFile takes its silent
+        // else-branch; Run() does not abort on file-access errors.
+        // Result<UniqueHandle<T>> is move-only so Return() cannot copy it;
+        // use Invoke with a lambda that constructs a fresh error each call.
+        ON_CALL(mock_fs_, OpenFileReadWrite(_, _))
+            .WillByDefault(::testing::Invoke(
+                [](ara::core::StringView, ara::per::OpenMode)
+                    -> ara::core::Result<ara::per::UniqueHandle<ara::per::ReadWriteAccessor>>
+                {
+                    return ara::core::Result<ara::per::UniqueHandle<ara::per::ReadWriteAccessor>>::FromError(
+                        ara::per::MakeErrorCode(ara::per::PerErrc::kStorageNotFound, 0));
+                }));
+        g_core_init_should_fail      = false;
+        g_exec_report_should_fail    = false;
+        g_deinit_should_fail         = false;
+        g_deinit_call_count          = 0;
+        g_raise_sigterm_on_sleep     = false;
+        g_sleep_call_count           = 0;
+        g_signal_sigint_should_fail  = false;
+        g_signal_sigterm_should_fail = false;
+    }
+
+    void TearDown() override
+    {
+        ara::per::g_mock_kvs = nullptr;
+        ara::per::g_mock_fs  = nullptr;
+        g_core_init_should_fail      = false;
+        g_exec_report_should_fail    = false;
+        g_deinit_should_fail         = false;
+        g_deinit_call_count          = 0;
+        g_raise_sigterm_on_sleep     = false;
+        g_sleep_call_count           = 0;
+        g_signal_sigint_should_fail  = false;
+        g_signal_sigterm_should_fail = false;
+    }
+};
+
+// ---------------------------------------------------------------------------
+// TC-1: ara::core::Initialize() fails → main_ut returns EXIT_FAILURE
+//        immediately without constructing PersistencyApp or entering the loop.
+// ---------------------------------------------------------------------------
+TEST_F(MainUtTest, Initialize_Fails_ReturnsExitFailure)
+{
+    g_core_init_should_fail = true;
+
+    // No KVS / FS operations should occur — the application never starts
+    EXPECT_CALL(mock_kvs_, RemoveAllKeys()).Times(0);
+    EXPECT_CALL(mock_fs_,  OpenFileReadWrite(_, _)).Times(0);
+
+    const int result = main_ut(0, nullptr);
+
+    EXPECT_EQ(result, EXIT_FAILURE);
+}
+
+// ---------------------------------------------------------------------------
+// TC-2: When Initialize() fails, ara::core::Deinitialize() must NOT be called.
+//        (The code returns before reaching any Deinitialize call site.)
+// ---------------------------------------------------------------------------
+TEST_F(MainUtTest, Initialize_Fails_DeinitializeIsNotCalled)
+{
+    g_core_init_should_fail = true;
+
+    main_ut(0, nullptr);
+
+    EXPECT_EQ(g_deinit_call_count, 0);
+}
+
+// ---------------------------------------------------------------------------
+// TC-3: argc and argv are both ignored (std::ignore) — passing non-zero argc
+//        and a non-null argv must not alter the return code.
+// ---------------------------------------------------------------------------
+TEST_F(MainUtTest, ArgcArgv_AreIgnored_OutcomeIsUnchanged)
+{
+    g_core_init_should_fail = true;  // keep the test fast (no loop)
+
+    char  arg0[] = "app";
+    char  arg1[] = "--extra";
+    char* fake_argv[] = {arg0, arg1, nullptr};
+
+    const int result = main_ut(2, fake_argv);
+
+    EXPECT_EQ(result, EXIT_FAILURE);
+}
+
+// ---------------------------------------------------------------------------
+// TC-4: ExecutionClient::ReportExecutionState() fails →
+//        main_ut must call ara::core::Deinitialize() and return EXIT_FAILURE.
+// ---------------------------------------------------------------------------
+TEST_F(MainUtTest, ReportExecutionState_Fails_ReturnsExitFailure)
+{
+    g_exec_report_should_fail = true;
+
+    // Run() is never reached — no KVS / FS calls expected
+    EXPECT_CALL(mock_kvs_, RemoveAllKeys()).Times(0);
+    EXPECT_CALL(mock_fs_,  OpenFileReadWrite(_, _)).Times(0);
+
+    const int result = main_ut(0, nullptr);
+
+    EXPECT_EQ(result, EXIT_FAILURE);
+}
+
+// ---------------------------------------------------------------------------
+// TC-5: When ReportExecutionState() fails, Deinitialize() is called exactly
+//        once (neither skipped nor called twice).
+// ---------------------------------------------------------------------------
+TEST_F(MainUtTest, ReportExecutionState_Fails_DeinitializeCalledExactlyOnce)
+{
+    g_exec_report_should_fail = true;
+
+    main_ut(0, nullptr);
+
+    EXPECT_EQ(g_deinit_call_count, 1);
+}
+
+// ---------------------------------------------------------------------------
+// TC-6: Happy path — loop body executes once, Deinitialize succeeds.
+//        Covers C0 (while-body, shutdown print, Deinitialize call,
+//        HasValue success branch, return EXIT_SUCCESS) and
+//        C1 (while condition = true AND while condition = false).
+//
+// Mechanism: nanosleep stub (persistency_stubs.cpp) calls raise(SIGTERM)
+// when g_raise_sigterm_on_sleep is true.  main_ut registers
+// Executable::signalHandler for SIGTERM before entering the loop, so raise()
+// is synchronous and sets stopMain = true before nanosleep returns.  On the
+// next while-condition evaluation the loop exits and the cleanup path runs.
+// ---------------------------------------------------------------------------
+TEST_F(MainUtTest, MainLoop_RunsOnce_DeinitSucceeds_ReturnsSuccess)
+{
+    g_raise_sigterm_on_sleep = true;  // SIGTERM in sleep → stopMain=true → loop exits
+
+    const int result = main_ut(0, nullptr);
+
+    EXPECT_EQ(result, EXIT_SUCCESS);
+    EXPECT_EQ(g_sleep_call_count, 1);   // sleep_for(200s) reached exactly once
+    EXPECT_EQ(g_deinit_call_count, 1);  // cleanup Deinitialize called once
+}
+
+// ---------------------------------------------------------------------------
+// TC-7: Deinitialize() fails after the loop exits → EXIT_FAILURE.
+//        Covers C1 false-branch of `if (deinit_ret.HasValue() == false)` and
+//        the final return EXIT_FAILURE in the cleanup section.
+//
+// Note on stopMain state: GTest runs tests in definition order within a
+// fixture, so TC-6 executes before TC-7.  After TC-6, stopMain is already
+// true, meaning the while loop is skipped in TC-7 and sleep is not called.
+// This is intentional: the while-body coverage is provided by TC-6; TC-7
+// focuses exclusively on the Deinitialize-failure branch.
+// When TC-7 is run in isolation (--gtest_filter) stopMain is false;
+// g_raise_sigterm_on_sleep=true ensures the loop still exits via SIGTERM.
+// ---------------------------------------------------------------------------
+TEST_F(MainUtTest, MainLoop_DeinitFails_ReturnsFailure)
+{
+    g_raise_sigterm_on_sleep = true;  // ensures loop exits when run in isolation
+    g_deinit_should_fail     = true;
+
+    const int result = main_ut(0, nullptr);
+
+    EXPECT_EQ(result, EXIT_FAILURE);
+    EXPECT_EQ(g_deinit_call_count, 1);  // cleanup Deinitialize called exactly once
+}
+
+// ---------------------------------------------------------------------------
+// TC-8: signal(SIGINT, ...) returns SIG_ERR → main_ut returns EXIT_FAILURE
+//        immediately.  Deinitialize() must NOT be called because the code
+//        exits before ever reaching a Deinitialize call site.
+// ---------------------------------------------------------------------------
+TEST_F(MainUtTest, SigInt_RegistrationFails_ReturnsExitFailure)
+{
+    g_signal_sigint_should_fail = true;
+
+    const int result = main_ut(0, nullptr);
+
+    EXPECT_EQ(result, EXIT_FAILURE);
+    EXPECT_EQ(g_deinit_call_count, 0);  // no Deinitialize on signal-registration failure
+}
+
+// ---------------------------------------------------------------------------
+// TC-9: signal(SIGTERM, ...) returns SIG_ERR → main_ut returns EXIT_FAILURE.
+//        SIGINT was registered successfully; SIGTERM is the one that fails.
+//        Deinitialize() must still NOT be called.
+// ---------------------------------------------------------------------------
+TEST_F(MainUtTest, SigTerm_RegistrationFails_ReturnsExitFailure)
+{
+    g_signal_sigterm_should_fail = true;
+
+    const int result = main_ut(0, nullptr);
+
+    EXPECT_EQ(result, EXIT_FAILURE);
+    EXPECT_EQ(g_deinit_call_count, 0);  // no Deinitialize on signal-registration failure
+}

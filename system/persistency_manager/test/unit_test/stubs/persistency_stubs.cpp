@@ -26,6 +26,87 @@
 #include <cstdlib>
 #include <iostream>
 #include <cstring>
+#include <csignal>
+#include <time.h>
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Controllable flags used by MainUtTest to exercise the early-return paths of
+// main_ut() without entering the 200-second main loop.
+// ─────────────────────────────────────────────────────────────────────────────
+bool g_core_init_should_fail   = false;  ///< Make ara::core::Initialize() fail
+bool g_exec_report_should_fail = false;  ///< Make ExecutionClient::ReportExecutionState() fail
+bool g_deinit_should_fail      = false;  ///< Make ara::core::Deinitialize() fail
+int  g_deinit_call_count       = 0;      ///< Counts how many times Deinitialize() was called
+
+// ─────────────────────────────────────────────────────────────────────────────
+// nanosleep / clock_nanosleep stubs
+//
+// std::this_thread::sleep_for(200s) in main_ut's while loop calls nanosleep
+// (libstdc++ on Linux uses nanosleep internally).  By defining nanosleep in
+// the test binary its PLT entry in libstdc++.so is resolved to this stub at
+// load time, making the 200-second sleep a no-op.
+//
+// When g_raise_sigterm_on_sleep is true the stub also calls raise(SIGTERM)
+// before returning.  At this point main_ut has already registered
+// Executable::signalHandler for SIGTERM; raise() is synchronous so the
+// handler sets Executable::stopMain = true before nanosleep returns.  On the
+// next while-condition check the loop exits and the cleanup path runs.
+// ─────────────────────────────────────────────────────────────────────────────
+bool g_raise_sigterm_on_sleep = false;  ///< Deliver SIGTERM inside nanosleep
+int  g_sleep_call_count       = 0;      ///< How many times nanosleep was entered
+
+extern "C" int nanosleep(const struct timespec* /*req*/, struct timespec* rem)
+{
+    ++g_sleep_call_count;
+    if (g_raise_sigterm_on_sleep)
+    {
+        raise(SIGTERM);  // → Executable::signalHandler → stopMain = true
+    }
+    if (rem != nullptr) { rem->tv_sec = 0; rem->tv_nsec = 0; }
+    return 0;  // success — no remaining time; libstdc++ loop exits immediately
+}
+
+extern "C" int clock_nanosleep(clockid_t /*clockid*/, int /*flags*/,
+                               const struct timespec* /*req*/,
+                               struct timespec* rem)
+{
+    ++g_sleep_call_count;
+    if (g_raise_sigterm_on_sleep)
+    {
+        raise(SIGTERM);
+    }
+    if (rem != nullptr) { rem->tv_sec = 0; rem->tv_nsec = 0; }
+    return 0;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// signal() stub
+//
+// main_ut() calls signal(SIGINT, ...) then signal(SIGTERM, ...) to register
+// Executable::signalHandler.  On failure it returns EXIT_FAILURE immediately
+// (without calling Deinitialize).  We intercept signal() so individual
+// registrations can be made to fail.
+//
+// When the fail flag is NOT set, the handler is forwarded to the kernel via
+// sigaction() so raise(SIGTERM) in our nanosleep stub still invokes
+// Executable::signalHandler and sets stopMain = true (used by TC-6 / TC-7).
+// ─────────────────────────────────────────────────────────────────────────────
+bool g_signal_sigint_should_fail  = false;  ///< Make signal(SIGINT,  ...) return SIG_ERR
+bool g_signal_sigterm_should_fail = false;  ///< Make signal(SIGTERM, ...) return SIG_ERR
+
+extern "C" __sighandler_t signal(int signum, __sighandler_t handler) noexcept
+{
+    if (signum == SIGINT  && g_signal_sigint_should_fail)  return SIG_ERR;
+    if (signum == SIGTERM && g_signal_sigterm_should_fail) return SIG_ERR;
+
+    // Actually register via sigaction so raise() works correctly in TC-6/TC-7.
+    struct sigaction sa{}, old_sa{};
+    sa.sa_handler = handler;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_flags = SA_RESTART;  // BSD semantics matching the default signal() behaviour
+    if (::sigaction(signum, &sa, &old_sa) != 0) return SIG_ERR;
+    return old_sa.sa_handler;
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ara::core stubs
@@ -40,11 +121,22 @@ namespace ara { namespace core {
 
 Result<void> Initialize() noexcept
 {
+    if (g_core_init_should_fail)
+    {
+        return Result<void>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure));
+    }
     return Result<void>();
 }
 
 Result<void> Deinitialize() noexcept
 {
+    ++g_deinit_call_count;
+    if (g_deinit_should_fail)
+    {
+        return Result<void>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure));
+    }
     return Result<void>();
 }
 
@@ -88,6 +180,11 @@ ExecutionClient::ExecutionClient() noexcept
 ara::core::Result<void>
 ExecutionClient::ReportExecutionState(ExecutionState /*state*/) const noexcept
 {
+    if (g_exec_report_should_fail)
+    {
+        return ara::core::Result<void>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure));
+    }
     return ara::core::Result<void>();
 }
 
