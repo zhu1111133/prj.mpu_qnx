@@ -270,7 +270,7 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
 {
     const std::ios::fmtflags ostFlag(out.flags());
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<MsgId, String> msgidStr =
+    const Map<MsgId, String> msgidStr =
         {
             {MsgId::kError, "kError"},
             {MsgId::kIdTest1, "kIdTest1"},
@@ -445,11 +445,14 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
 
         };
 
-    if (msgidStr.count(msgId) != 0) {
-        out << msgidStr[msgId];
-    }
-    else {
-        out << std::hex << UInt32(msgId) << " :need defined in " << __builtin_FILE(); /* PRQA S 3082 EOF #RB_DEVIATION_PJ-W3_qacpp_3082 */
+    {
+        const auto it = msgidStr.find(msgId);
+        if (it != msgidStr.end()) {
+            out << it->second;
+        }
+        else {
+            out << std::hex << UInt32(msgId) << " :need defined in " << __builtin_FILE(); /* PRQA S 3082 EOF #RB_DEVIATION_PJ-W3_qacpp_3082 */
+        }
     }
 
     std::ignore = out.flags(ostFlag);

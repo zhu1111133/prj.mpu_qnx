@@ -30,11 +30,9 @@ namespace swupdate
 {
 namespace log
 {
-#if 0
-void Logger::init() const
-{
-}
-#endif
+// void Logger::init() const
+// {
+// }
 void Logger::fini()
 {
     if (m_writer != nullptr) {

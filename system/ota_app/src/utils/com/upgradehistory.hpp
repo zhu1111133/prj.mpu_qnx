@@ -95,7 +95,7 @@ using UpgradeResultVectorType = Vector<UpgradeResultType>;
 inline std::ostringstream& operator<<(std::ostringstream& out, const UpgradeResultType& result)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<UpgradeResultType, String> resultMapStr =
+    const Map<UpgradeResultType, String> resultMapStr =
         {
             {UpgradeResultType::kIdle, "kIdle"},
             {UpgradeResultType::kTransferring, "kTransferring"},
@@ -126,7 +126,15 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const UpgradeResu
             {UpgradeResultType::kFinalSucceed, "kFinalSucceed"},
             {UpgradeResultType::kInvalid, "kInvalid"},
         };
-    out << resultMapStr[result];
+    {
+        const auto it = resultMapStr.find(result);
+        if (it != resultMapStr.end()) {
+            out << it->second;
+        }
+        else {
+            out << "UnknownUpgradeResult";
+        }
+    }
     return out;
 }
 
@@ -528,22 +536,34 @@ private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     String toString(OTAActionType actionType) const
     {
-        static Map<OTAActionType, String> actionMapStr{
+        const Map<OTAActionType, String> actionMapStr{
             {OTAActionType::kInstall, "kInstall"},
             {OTAActionType::kUpdate, "kUpdate"},
             {OTAActionType::kRemove, "kRemove"},
 
         };
-        return actionMapStr.at(actionType);
+        {
+            const auto it = actionMapStr.find(actionType);
+            if (it != actionMapStr.end()) {
+                return it->second;
+            }
+            return String("UnknownAction");
+        }
     }
 
     String toString(OTAResultType resultType) const
     {
-        static Map<OTAResultType, String> resultMapStr{
+        const Map<OTAResultType, String> resultMapStr{
             {OTAResultType::kSuccessfull, "kSuccessfull"},
             {OTAResultType::kFailed, "kFailed"},
         };
-        return resultMapStr.at(resultType);
+        {
+            const auto it = resultMapStr.find(resultType);
+            if (it != resultMapStr.end()) {
+                return it->second;
+            }
+            return String("UnknownResult");
+        }
     }
 
     LastHistoryType m_lastUpgradeResult;

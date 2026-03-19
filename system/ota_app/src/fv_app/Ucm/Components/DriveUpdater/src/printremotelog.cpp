@@ -120,14 +120,14 @@ void DriveUpdate::printRemoteLogThroughSlogger2()
         return;
     }
 
-    slog2_log_t my_log;
+    slog2_log_t my_log = static_cast<slog2_log_t>(0);
     slog2_log_info_t log_info = SLOG2_LOG_INFO_INIT;
     slog2_packet_info_t packet_info = SLOG2_PACKET_INFO_INIT;
     slog2_buffer_info_t buffer_info = SLOG2_BUFFER_INFO_INIT;
 
     /* Open a log file */
     my_log = slog2_open_log(m_remoteLogFile.c_str());
-    if (my_log == 0) {
+    if (my_log == static_cast<slog2_log_t>(0)) {
         Log_Error(m_paraRef.log) << "Couldn't open " << m_remoteLogFile;
         return;
     }
@@ -201,14 +201,14 @@ void DriveUpdate::findRemoteLogFile()
     const std::string logPath = "/dev/slog2/notify";
 
     while (m_readingLog.load()) {
-        std::ifstream file(logPath);
-        if (!file.is_open()) {
+        std::ifstream ifs(logPath);
+        if (!ifs.is_open()) {
             Log_Error(m_paraRef.log) << "Unable to open " << logPath;
             return;
         }
 
         std::string line;
-        while (std::getline(file, line)) {
+        while (std::getline(ifs, line)) {
             // Check if the line starts with "ota_process" or "Exe_PkgManager"
             if (line.find(m_remoteLogProcess) == 0) {
                 // Split the line at ':'

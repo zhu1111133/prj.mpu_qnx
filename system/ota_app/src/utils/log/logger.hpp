@@ -61,9 +61,9 @@ public:
 /**
 	 * @brief init log
 	 */
-#if 0
-    void init() const;
-#endif
+
+    // void init() const;
+
     void fini();
 
     /**

@@ -49,6 +49,7 @@ using swupdate::per::Persistence;
 
 DriveUpdaterProvider::DriveUpdaterProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     : EventService(std::move(eventPtr), "DuProvider")
+    , std::enable_shared_from_this<DriveUpdaterProvider>()
     , m_paraRef{paraRef}
     , m_driveUpdate{paraRef}
     , m_endPercent{false}
@@ -98,7 +99,7 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
         const String zipPath = rmsg->getParaZipPath();  // use the m_paraZipPath to pass soc zip path
         // loop to notify install progress every 10 seconds
         m_endPercent = false;
-        Thread([&]() {
+        Thread([this]() {
             bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("DUProcess");
             UInt8 lastPercent = 0;
             UInt8 currentPercent = 0;
@@ -109,7 +110,9 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
                     notifyProgress();
                     lastPercent = currentPercent;
                 }
-                if (currentPercent >= 100) break;
+                if (currentPercent >= 100) {
+                    break;
+                }
                 std::this_thread::sleep_for(std::chrono::seconds(10));
             }
         }).detach();
@@ -424,7 +427,7 @@ void DriveUpdaterProvider::createInactiveBootChainUnavailableFile() const
     UInt8 active{};
     String inactiveBootChain{"unknown bootchain"};
     String flagFile = ota_paths::INACTIVE_BOOTCHAIN_UNAVAILABLE_FLAG_FILE;
-    if (m_driveUpdate.getActivateBootChain(active)) {
+    if (m_driveUpdate.getActivateBootChain(static_cast<UInt8&>(active))) {
         inactiveBootChain = (active == 0x00 ? "B" : "A");
     }
     Log_Error(m_paraRef.log) << "bootchain " << inactiveBootChain << " is damaged! Create bootchain unavailable file: " << flagFile;
