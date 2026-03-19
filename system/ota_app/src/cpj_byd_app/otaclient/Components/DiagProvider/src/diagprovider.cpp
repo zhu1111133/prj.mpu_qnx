@@ -188,6 +188,18 @@ void DiagProvider::startServer()
     auto softwareInstallStatusCheckPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SW_Install_Status_Check"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(softwareInstallStatusCheckPtr));
 
+    auto fileMD5ValidationPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_File_MD5_Validation"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(fileMD5ValidationPtr));
+
+    auto updatePreconditionCheckPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_PreCondition_Check"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(updatePreconditionCheckPtr));
+
+    auto digitalSignaturePtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Digital_Signature"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(digitalSignaturePtr));
+
+    auto encryptionFactorDistributionPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Encryption_Factor_Distribution"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(encryptionFactorDistributionPtr));
+
     for (auto& diagDownloadRid : m_diagDownloadRidVector) {
         std::ignore = diagDownloadRid->Offer();
     }

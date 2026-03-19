@@ -275,12 +275,6 @@ service remoteproctsync /system/bin/hrut_remoteproc_timesync
     type hrut_remoteproc_timesync_t
     id 1001 1001
 
-service pinctrl_adaption /bin/pinctrl.sh
-    depend service pinctrl
-    depend service eth_ready
-    waitfor /sys/class/boardinfo/adc_boardid
-    oneshot
-
 service ptp /system/sbin/ptp
     depend service eth_ready
     type ptp_t
