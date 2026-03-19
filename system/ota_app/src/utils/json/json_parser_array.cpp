@@ -60,9 +60,9 @@ JsonError JsonParserArrayItem::parse(JsonInputInterface& input) noexcept
     }
     if (JSON_NO_ERROR == parse_char_no_store<'['>(input)) {
         char c = '\0';
-        const JsonError err = m_parser.get_first_char_after_whiterspace(input, c);
-        if (JSON_NO_ERROR != err) {
-            return error;
+        const JsonError wsError = m_parser.get_first_char_after_whiterspace(input, c);
+        if (JSON_NO_ERROR != wsError) {
+            return wsError;
         }
         if (c == ']') {
             return finish_array();
@@ -73,9 +73,9 @@ JsonError JsonParserArrayItem::parse(JsonInputInterface& input) noexcept
             if (nullptr == value_item) {
                 return JSON_OUT_OF_MEMORY;
             }
-            const JsonError error = value_item->parse(input);
-            if (error != JSON_NO_ERROR) {
-                return error;
+            const JsonError parseError = value_item->parse(input);
+            if (parseError != JSON_NO_ERROR) {
+                return parseError;
             }
             if (!value_item->destroy()) {
                 return JSON_MEMORY_ERROR;

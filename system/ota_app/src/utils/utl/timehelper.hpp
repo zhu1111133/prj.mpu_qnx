@@ -45,8 +45,11 @@ public:
     {
         /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
         /* PRQA S 3516 EOF # RB_DEVIATION_PJ-W3_qacpp_3516 */
+        if (s_instance_ptr == nullptr) {
+            s_instance_ptr = new TimeHelper();
+        }
         initMillisecondThread();
-        return s_instance;
+        return *s_instance_ptr;
     }
 
     /// Copy Semantics
@@ -74,7 +77,7 @@ public:
     static void stopTimeThread();
 
 private:
-    static inline TimeHelper s_instance{};
+    static TimeHelper* s_instance_ptr;
     static inline std::unique_ptr<std::thread> s_thread_ptr{};
     static inline std::unique_ptr<OnceToken> s_token_ptr{};
     /// Explicit parameterized constructor

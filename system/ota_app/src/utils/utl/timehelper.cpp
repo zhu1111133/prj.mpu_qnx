@@ -34,6 +34,7 @@ namespace swupdate
 {
 namespace utl
 {
+TimeHelper* TimeHelper::s_instance_ptr = nullptr;
 bool TimeHelper::m_endflag = false;
 
 UInt64 TimeHelper::getCurrentSecond(Bool systemTime)

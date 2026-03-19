@@ -213,12 +213,11 @@ bool JsonParserNumberItem::check_int() noexcept
         if (size > 11) {
             return false;
         }
-            if (size == 11) {
-                // make exact check
-                const char* sub = m_string + 1;
-                if (std::strcmp(sub, "2147483648") > 0) {
-                    return false;
-                }
+        else if (size == 11) {
+            // make exact check
+            const char* sub = m_string + 1;
+            if (std::strcmp(sub, "2147483648") > 0) {
+                return false;
             }
         }
     }

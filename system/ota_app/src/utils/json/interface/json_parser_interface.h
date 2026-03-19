@@ -90,7 +90,6 @@ public:
      *        The object should be created with "create_parser" that don't use also the heap
      * @param [in] pointer to object.
      */
-    void operator delete(void*) {}
     void operator delete(void*) noexcept {}
 
     /**

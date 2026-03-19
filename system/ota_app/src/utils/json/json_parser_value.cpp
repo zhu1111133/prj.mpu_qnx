@@ -104,12 +104,12 @@ JsonError JsonParserValueItem::parse(JsonInputInterface& input) noexcept
         if (item->is_whitespace()) {
             return JSON_PARSE_ERROR;
         }
-        if (!store_complex_value(item)) {
+        if (!store_complex_value(*item)) {
             return JSON_STORER_ERROR;
         }
         result = item->parse(input);  // store result for later return
         if (result == JSON_NO_ERROR) {
-            if (!store_simple_value(item)) {
+            if (!store_simple_value(*item)) {
                 return JSON_STORER_ERROR;
             }
         }

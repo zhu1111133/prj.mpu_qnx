@@ -367,16 +367,16 @@ Vector<File> getAllFilesAndDirs(const String& rootPath)
                         if (S_ISDIR(sub_st.st_mode)) {
                             File dir(rootPath + "/" + dentName, FileType::kDir);
                             /* PRQA S 3803 EOF #RB_DEVIATION_PJ-W3_qacpp_3803 */
-                            retval.emplace_back(dir);
+                            retval.emplace_back(std::move(dir));
                             /* PRQA S 1521 EOF #RB_DEVIATION_PJ-W3_rcma_1521 */
                             Vector<File> files = getAllFilesAndDirs(dir.getPath());
                             for (auto& file : files) {
-                                retval.emplace_back(file);
+                                retval.emplace_back(std::move(file));
                             }
                         }
                         else if (S_ISREG(sub_st.st_mode)) {
                             File file(rootPath + "/" + String(dentName), FileType::kFile); /*PRQA S 3840 ++*/
-                            retval.emplace_back(file);
+                            retval.emplace_back(std::move(file));
                         }
                         else {
                             std::cerr << "is not dir or reg file" << std::endl;
@@ -422,14 +422,16 @@ void deleteAllFiles(const String& dir)
     std::sort(files.begin(), files.end(), [](File const& a, File const& b) -> Bool { return a.getNestCount() > b.getNestCount(); });
     for (auto& file : files) {
         std::error_code ec;
-        const bool removed = std::filesystem::remove(file.getPath(), ec);
+        const std::filesystem::path p(file.getPath().c_str());
+        const bool removed = std::filesystem::remove(p, ec);
         if (!removed) {
             std::cerr << "deleteAllFiles: remove file failed: " << file.getPath() << " error: " << ec.message() << std::endl;
         }
     }
     {
         std::error_code ec;
-        const bool removed = std::filesystem::remove(dir, ec);
+        const std::filesystem::path p(dir.c_str());
+        const bool removed = std::filesystem::remove(p, ec);
         if (!removed) {
             std::cerr << "deleteFile: remove dir failed: " << dir << " error: " << ec.message() << std::endl;
         }
@@ -440,7 +442,8 @@ void deleteFile(const String& fileName)
 {
     {
         std::error_code ec;
-        const bool removed = std::filesystem::remove(fileName, ec);
+        const std::filesystem::path p(fileName.c_str());
+        const bool removed = std::filesystem::remove(p, ec);
         if (!removed) {
             std::cerr << "deleteFile: remove failed: " << fileName << " error: " << ec.message() << std::endl;
         }
@@ -452,7 +455,9 @@ void renameFile(const String& oldName, const String& newName)
     /* PRQA S 5009 EOF #RB_DEVIATION_PJ-W3_certcppcm_5009 */
     {
         std::error_code ec;
-        std::filesystem::rename(oldName, newName, ec);
+        const std::filesystem::path from(oldName.c_str());
+        const std::filesystem::path to(newName.c_str());
+        std::filesystem::rename(from, to, ec);
         if (ec) {
             std::cerr << "renameFile: rename failed: old: " << oldName << ", new: " << newName << " error: " << ec.message() << std::endl;
         }
