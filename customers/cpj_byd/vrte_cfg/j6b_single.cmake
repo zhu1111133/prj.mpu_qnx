@@ -87,6 +87,9 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm_diag_monitor_port_config.arxml")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm-aap-state-manager-component-ecuresetrequest.arxml")
 
+    # customers/ppj_fvg4/vrte_cfg/j6b_single_machine/executable/diag_app/DEXT/dia-diagnostic-manager-rb_diag-interfaces.arxml
+    # /home/xbe3szh/.conan2/p/prp-c934016897cfa6/p/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces.arxml
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces.arxml")
 
     set(arxml ${APPS_ARXML} ${PRP_ARXML})
 

@@ -1,0 +1,29 @@
+cmake_minimum_required(VERSION 3.21)
+
+set(PPJ_FVG4_APP_UT_ROOT ${CMAKE_CURRENT_SOURCE_DIR})
+set(PPJ_FVG4_APP_SRC_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/..)
+
+add_library(ppj_fvg4_app_diagprovider_ut_test STATIC
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/serviceconditioncheck.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diaghandlerbase.cpp
+)
+target_include_directories(ppj_fvg4_app_diagprovider_ut_test
+    PUBLIC
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/stub
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/inc
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_PpjFvg4_OtaClient_Components_DiagProvider_Tests"
+    TEST_SOURCES
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/serviceconditioncheck_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diaghandlerbase_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/serviceconditioncheck.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diaghandlerbase.cpp
+    LIBRARIES
+        ppj_fvg4_app_diagprovider_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_DiagProvider_Tests)
