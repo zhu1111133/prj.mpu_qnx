@@ -1,0 +1,4 @@
+#ifndef DIAGPROVIDER_HPP
+#define DIAGPROVIDER_HPP
+
+#endif
