@@ -173,12 +173,9 @@ function mount_all
 
 function create_ota_flags
 {
-cat <<EOF > /ota/ota_flags.txt
-
-ota_update_request
-ota_install_status
-ota_install_result 
-EOF
+echo 0 > /ota/ota_update_request.txt
+echo 0 > /ota/ota_install_status.txt
+echo 0 > /ota/ota_install_result.txt 
 }
 
 function create_mtd_alias
