@@ -171,6 +171,16 @@ function mount_all
 	touch /tmp/initrc.pid
 }
 
+function create_ota_flags
+{
+cat <<EOF > /ota/ota_flags.txt
+
+ota_update_request
+ota_install_status
+ota_install_result 
+EOF
+}
+
 function create_mtd_alias
 {
     disk_info=$(cat "/sys/class/vspiflash/part" | sed '1d' | sed 's/"//g' | sed 's/://g' | awk '{printf("if [ -e /dev/%s ]; then ln -s /dev/%s $by_name_prefix/%s; fi\n", $1, $1, $4)}')
@@ -215,6 +225,7 @@ if [ "$1" == "mount" ]; then
     echo "Executing mountall..."
 	get_info
 	mount_all
+	create_ota_flags
 elif [ "$1" == "byname" ]; then
 	echo "Executing byname&vspi..."
 	get_info
