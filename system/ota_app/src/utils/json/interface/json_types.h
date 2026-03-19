@@ -29,7 +29,7 @@ namespace json
 /**
  * @brief Error Codes that can be returnted if some error occurs.
  */
-
+/* PRQA S 2438 EOF # RB_DEVIATION_PJ-W3_qacpp_2438 */
 enum JsonError
 {
     JSON_NO_ERROR = 0,  /**< No error. */

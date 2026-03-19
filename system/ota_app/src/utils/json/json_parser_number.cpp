@@ -16,8 +16,9 @@
 //*******************************************************************************/
 
 #include "inc/json_parser_number.h"
-#include "cstdlib"
-#include "cstring"
+#include <cstdlib>
+#include <cstring>
+#include <charconv>
 
 namespace bosch
 {
@@ -36,7 +37,7 @@ namespace json
 
 JsonError JsonParserNumberItem::parse_exponent_prefix(JsonInputInterface& input) noexcept
 {
-    char c = 0;
+    char c = '\0';
     if (input.get(c)) {
         if (c == 'E' || c == 'e') {
             if (!push_back(c)) {
@@ -72,7 +73,7 @@ JsonError JsonParserNumberItem::parse_exponent_prefix(JsonInputInterface& input)
 JsonError JsonParserNumberItem::parse_digits(JsonInputInterface& input) noexcept
 {
     JsonError return_value = JSON_PARSE_ERROR;
-    JsonError temp;
+    JsonError temp = JSON_PARSE_ERROR;
     do {
         temp = parse_digit(input);
         if (temp == JSON_OUT_OF_MEMORY) {
@@ -93,7 +94,7 @@ JsonError JsonParserNumberItem::parse_digits(JsonInputInterface& input) noexcept
 
 JsonError JsonParserNumberItem::parse(JsonInputInterface& input) noexcept
 {
-    JsonError error;
+    JsonError error = JSON_PARSE_ERROR;
     error = parse_sign(input);
     if (error == JSON_OUT_OF_MEMORY) {
         return error;
@@ -157,7 +158,12 @@ JsonError JsonParserNumberItem::parse(JsonInputInterface& input) noexcept
  * @return value or undefined, if precondition is wrong
  */
 
-Double JsonParserNumberItem::get_double_value() noexcept { return strtod(c_str(), nullptr); }
+Double JsonParserNumberItem::get_double_value() noexcept
+{
+    char* endptr = nullptr;
+    const char* s = c_str();
+    return std::strtod(s, &endptr);
+}
 
 /**
  * @brief interpret the string stored in this object as double.
@@ -165,7 +171,19 @@ Double JsonParserNumberItem::get_double_value() noexcept { return strtod(c_str()
  * @return value or undefined, if precondition is wrong
  */
 
-int32_t JsonParserNumberItem::get_int_value() noexcept { return static_cast<int32_t>(strtoll(c_str(), nullptr, 10)); }
+int32_t JsonParserNumberItem::get_int_value() noexcept
+{
+    const char* s = c_str();
+    long long val = 0;
+    // use from_chars for robust integer parsing
+    const std::size_t len = std::strlen(s);
+    auto res = std::from_chars(s, s + len, val, 10);
+    if (res.ec == std::errc()) {
+        return static_cast<int32_t>(val);
+    }
+    // fallback to std::strtoll
+    return static_cast<int32_t>(std::strtoll(s, nullptr, 10));
+}
 
 /**
  * @brief check if the value can be interpreted as "int32_t" or not
@@ -177,15 +195,17 @@ int32_t JsonParserNumberItem::get_int_value() noexcept { return static_cast<int3
 
 bool JsonParserNumberItem::check_int() noexcept
 {
-    auto size = strlen(m_string);
+    const auto size = std::strlen(m_string);
     for (size_t i = 0; i < size; ++i) {
         switch (m_string[i]) {
         case 'E':
         case 'e':
-        case '.':
+        case '.': {
             return false;
-        default:
+        }
+        default: {
             break;
+        }
         }
     }
     if (m_string[0] == '-') {
@@ -193,10 +213,12 @@ bool JsonParserNumberItem::check_int() noexcept
         if (size > 11) {
             return false;
         }
-        else if (size == 11) {
-            // make exact check
-            if (strcmp(&m_string[1], "2147483648") > 0) {
-                return false;
+            if (size == 11) {
+                // make exact check
+                const char* sub = m_string + 1;
+                if (std::strcmp(sub, "2147483648") > 0) {
+                    return false;
+                }
             }
         }
     }
@@ -206,7 +228,8 @@ bool JsonParserNumberItem::check_int() noexcept
         }
         else if (size == 10) {
             // make exact check
-            if (strcmp(m_string, "2147483647") > 0) {
+            const char* base = m_string;
+            if (std::strcmp(base, "2147483647") > 0) {
                 return false;
             }
         }
@@ -224,11 +247,11 @@ bool JsonParserNumberItem::check_int() noexcept
 bool JsonParserNumberItem::add_object_storer(JsonStorerInterface& storer, const char* name) noexcept
 {
     if (!check_int()) {
-        Double value = get_double_value();
+        const Double value = get_double_value();
         return storer.AddDoubleToObject(name, value);
     }
     else {
-        int32_t value = get_int_value();
+        const int32_t value = get_int_value();
         return storer.AddInt32ToObject(name, value);
     }
 }
@@ -243,11 +266,11 @@ bool JsonParserNumberItem::add_object_storer(JsonStorerInterface& storer, const 
 bool JsonParserNumberItem::add_array_storer(JsonStorerInterface& storer) noexcept
 {
     if (!check_int()) {
-        Double value = get_double_value();
+        const Double value = get_double_value();
         return storer.AddDoubleToArray(value);
     }
     else {
-        int32_t value = get_int_value();
+        const int32_t value = get_int_value();
         return storer.AddInt32ToArray(value);
     }
 }

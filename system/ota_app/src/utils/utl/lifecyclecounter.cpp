@@ -31,8 +31,10 @@ namespace swupdate
 {
 namespace utl
 {
-static String json_path{"/ota/bsw/persist/lifeCycle"};
-static String counter_key{"lifeCycleCounter"};
+namespace {
+const String json_path{"/ota/bsw/persist/lifeCycle"};
+const String counter_key{"lifeCycleCounter"};
+}  // anonymous namespace
 
 LifeCycleCounter::LifeCycleCounter()
     : m_config{nullptr}

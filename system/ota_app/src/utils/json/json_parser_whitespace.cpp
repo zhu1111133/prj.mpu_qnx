@@ -33,19 +33,30 @@ namespace json
 
 JsonError JsonParserWhitespaceItem::parse(JsonInputInterface& input) noexcept
 {
-    char c = 0;
+    char c = '\0';
     while (input.get(c)) {
-        bool is_whitespace;
+        bool is_whitespace = false;
         switch (c) {
-        case ' ':
-        case '\r':
-        case '\n':
-        case '\t':
+        case ' ': {
             is_whitespace = true;
             break;
-        default:
+        }
+        case '\r': {
+            is_whitespace = true;
+            break;
+        }
+        case '\n': {
+            is_whitespace = true;
+            break;
+        }
+        case '\t': {
+            is_whitespace = true;
+            break;
+        }
+        default: {
             is_whitespace = false;
             break;
+        }
         }
         if (!is_whitespace) {
             break;

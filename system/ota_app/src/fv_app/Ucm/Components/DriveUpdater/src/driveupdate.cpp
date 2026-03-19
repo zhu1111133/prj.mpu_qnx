@@ -166,7 +166,7 @@ Bool DriveUpdate::monitorUpdate() noexcept
             }
             case UPGRADE_IN_PROGRESS: {
                 progressUpdated = (m_progress < progress);
-                partNameUpdated = (std::memcmp(part_name.data(), old_part_name.data(), part_name.size()) != 0);
+                partNameUpdated = (std::memcmp(reinterpret_cast<const unsigned char*>(part_name.data()), reinterpret_cast<const unsigned char*>(old_part_name.data()), part_name.size()) != 0);
                 if (progressUpdated || partNameUpdated) {
                     Log_Debug(m_paraRef.log) << "Current state: "
                                              << otaUpdateResult2Str(state) << " progress: "
@@ -177,7 +177,7 @@ Bool DriveUpdate::monitorUpdate() noexcept
                         previousUpdateTime = std::chrono::steady_clock::now();
                     }
                     if (partNameUpdated) {
-                        std::memcpy(old_part_name.data(), part_name.data(), old_part_name.size() - 1);
+                        std::memcpy(reinterpret_cast<unsigned char*>(old_part_name.data()), reinterpret_cast<const unsigned char*>(part_name.data()), old_part_name.size() - 1);
                         old_part_name[old_part_name.size() - 1] = 0;
                     }
                 }

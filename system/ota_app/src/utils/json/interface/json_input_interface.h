@@ -63,11 +63,13 @@ public:
         }
         else {
             m_take_lastchar = 0;
-            if (!getc_implementation(m_lastchar)) {
+            char temp = 0;
+            if (!getc_implementation(temp)) {
                 c = 0;
                 return false;
             }
             else {
+                m_lastchar = static_cast<unsigned char>(temp);
                 saturated_increment(m_pos);
                 if (m_lastchar == '\n') {
                     saturated_increment(m_line);
@@ -78,7 +80,7 @@ public:
                 }
             }
         }
-        c = m_lastchar;
+        c = static_cast<char>(m_lastchar);
         return true;
     }
     /**
@@ -157,7 +159,7 @@ private:
      * @brief Last character that was read.
      */
 
-    char m_lastchar;
+    unsigned char m_lastchar;
 
     /**
      * @brief position byte that was read.

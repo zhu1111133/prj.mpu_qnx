@@ -63,21 +63,24 @@ UInt32 UUIDv4::myRand()
 
 void UUIDv4::setTimeLow()
 {
-    for (std::uint8_t& tmp : getUuidType().getMember().getTimeLow()) {
+    auto& container = getUuidType().getMember().getTimeLow();
+    for (std::uint8_t& tmp : container) {
         tmp = static_cast<std::uint8_t>(myRand() % 255U);
     }
 }
 
 void UUIDv4::setTimeMid()
 {
-    for (std::uint8_t& tmp : getUuidType().getMember().getTimeMid()) {
+    auto& container = getUuidType().getMember().getTimeMid();
+    for (std::uint8_t& tmp : container) {
         tmp = static_cast<std::uint8_t>(myRand() % 255U);
     }
 }
 
 void UUIDv4::setTimeHiAndVersion()
 {
-    for (std::uint8_t& tmp : getUuidType().getMember().getTimeHi()) {
+    auto& container = getUuidType().getMember().getTimeHi();
+    for (std::uint8_t& tmp : container) {
         tmp = static_cast<std::uint8_t>(myRand() % 255U);
     }
     /// @note Set the four most significant bits (bits 12 through 15) of the
@@ -103,7 +106,8 @@ void UUIDv4::setClockSeqLow()
 
 void UUIDv4::setNode()
 {
-    for (std::uint8_t& tmp : getUuidType().getMember().getNode()) {
+    auto& container = getUuidType().getMember().getNode();
+    for (std::uint8_t& tmp : container) {
         tmp = static_cast<std::uint8_t>(myRand() % 255U);
     }
 }

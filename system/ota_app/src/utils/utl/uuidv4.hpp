@@ -17,8 +17,8 @@
 /// @version
 /// @remarks
 
-#ifndef ARA_UCM_UUIDv4_H
-#define ARA_UCM_UUIDv4_H
+#ifndef ARA_UCM_UUIDV4_H
+#define ARA_UCM_UUIDV4_H
 
 #include "uuid.hpp"
 #include <mutex>

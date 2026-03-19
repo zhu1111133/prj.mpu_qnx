@@ -91,6 +91,7 @@ public:
      * @param [in] pointer to object.
      */
     void operator delete(void*) {}
+    void operator delete(void*) noexcept {}
 
     /**
      * @brief Create method for the different items. The first character decides which type

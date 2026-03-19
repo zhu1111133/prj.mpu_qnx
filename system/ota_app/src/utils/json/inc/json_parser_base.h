@@ -127,7 +127,7 @@ public:
     JsonError parse_char_no_store(JsonInputInterface& input) const noexcept
     {
         JsonError return_value = JSON_PARSE_ERROR;
-        char c = 0;
+        char c = '\0';
         if (input.get(c)) {
             if (c == T) {
                 return_value = JSON_NO_ERROR;
@@ -226,7 +226,7 @@ public:
     JsonError parse_char(JsonInputInterface& input) noexcept
     {
         JsonError return_value = JSON_PARSE_ERROR;
-        char c = 0;
+        char c = '\0';
         if (input.get(c)) {
             if (c == T) {
                 if (push_back(c)) {
@@ -276,7 +276,7 @@ protected:
      * @brief method for pushing a character at the end of "m_string"
      * @return true-> character is stored, false -> out of memmory
      */
-    bool push_back(const char c) noexcept;
+    bool push_back(const unsigned char c) noexcept;
 
     size_t m_string_current_pos{0}; /**< position in string */
     /* must be the last entry in memory !!! */

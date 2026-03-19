@@ -90,6 +90,9 @@ public:
     void writeChannels(const std::shared_ptr<LogContext>& ctx);
 
 private:
+    static inline std::shared_ptr<Logger> s_instance{nullptr};
+
+private:
     Map<String, std::shared_ptr<LogChannel>> m_channels{};
     LogWriter::Ptr m_writer{nullptr};
     LogLevel m_logLevel{LogLevel::LTrace};

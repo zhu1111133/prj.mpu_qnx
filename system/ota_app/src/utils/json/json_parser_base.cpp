@@ -38,10 +38,10 @@ bool JsonParserBaseItem::destroy() noexcept { return m_parser.set_old_memory(rei
  * @return true-> character is stored, false -> out of memmory
  */
 
-bool JsonParserBaseItemWithString::push_back(const char c) noexcept
+bool JsonParserBaseItemWithString::push_back(const unsigned char c) noexcept
 {
     if (m_parser.add_extra_char()) {
-        m_string[m_string_current_pos] = c;
+        m_string[m_string_current_pos] = static_cast<char>(c);
         ++m_string_current_pos;
         m_string[m_string_current_pos] = 0;
         return true;
