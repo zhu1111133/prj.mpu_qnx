@@ -1432,7 +1432,7 @@
                                   <SHORT-NAME>GenericTpConnection_0</SHORT-NAME>
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
-                                <SD GID="sourceAddress">3712</SD>
+                                <SD GID="sourceAddress">1</SD>
                               </SDG>
                               <SDG GID="GenericTpConnection">
                                 <SDG-CAPTION>
@@ -1448,7 +1448,7 @@
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
                                 <SD GID="priority">1</SD>
-                                <SD GID="sourceAddress">1</SD>
+                                <SD GID="sourceAddress">3713</SD>
                               </SDG>
                               <SDG GID="DoIpServerThread">
                                 <SDG-CAPTION>
