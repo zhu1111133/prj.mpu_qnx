@@ -183,19 +183,25 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 void McuCanFlash::start()
 /* PRQA S 4066 ++ */
 {
-    EventService::start();
+    try {
+        EventService::start();
 /* PRQA S 4066 ++ */
-    Log_Debug(m_paraRef.log) << "start";
-    init();
+        Log_Debug(m_paraRef.log) << "start";
+        init();
 /* PRQA S 4066 ++ */
-    m_queryThread = Thread(&McuCanFlash::ReadIPCdataPerEachcycle, this);
+        m_queryThread = Thread(&McuCanFlash::ReadIPCdataPerEachcycle, this);
+    }
+    catch (...) {
+        Log_Error(m_paraRef.log) << "start unexpected exception";
+    }
 }
 /* PRQA S 4066 ++ */
 
 void McuCanFlash::ReadIPCdataPerEachcycle(void){
 /* PRQA S 4066 ++ */
-    std::this_thread::sleep_for(std::chrono::milliseconds(10000));
-    while(!m_endflag){
+    try {
+        std::this_thread::sleep_for(std::chrono::milliseconds(10000));
+        while(!m_endflag){
 /* PRQA S 4068 ++ */
 /* PRQA S 4102 ++ */
 /* PRQA S 1800 ++ */
@@ -218,11 +224,11 @@ void McuCanFlash::ReadIPCdataPerEachcycle(void){
         auto return_value = ipc_request_response(McuUDSpayload);    
 /* PRQA S 2442 ++ */
 /* PRQA S 5003 ++ */
-        if(return_value >0){
-            Log_Debug(m_paraRef.log) << "IPC data Received";
-            Log_Debug(m_paraRef.log) << "Length of IPC data"<<return_value;
-            IPCRecivedDataLength = uint16_t( return_value);
-            McuDecodeUDSMsg();
+            if(return_value >0){
+                Log_Debug(m_paraRef.log) << "IPC data Received";
+                Log_Debug(m_paraRef.log) << "Length of IPC data"<<return_value;
+                IPCRecivedDataLength = uint16_t( return_value);
+                McuDecodeUDSMsg();
 /* PRQA S 3030 ++ */
 /* PRQA S 2442 ++ */
 /* PRQA S 3000 ++ */
@@ -234,9 +240,13 @@ void McuCanFlash::ReadIPCdataPerEachcycle(void){
 /* PRQA S 3803 ++ */
 /* PRQA S 5003 ++ */
 /* PRQA S 4117 ++ */
-        } 
+            }
 /* PRQA S 3840 ++ */
 /* PRQA S 3705 ++ */
+        }
+    }
+    catch (...) {
+        Log_Error(m_paraRef.log) << "ReadIPCdataPerEachcycle unexpected exception";
     }
 }
 void McuCanFlash::stop()
@@ -249,13 +259,24 @@ void McuCanFlash::stop()
 /* PRQA S 3080 ++ */
 /* PRQA S 3030 ++ */
 /* PRQA S 3803 ++ */
-    EventService::stop();
-    Log_Debug(m_paraRef.log) << "stop";
+    try {
+        EventService::stop();
+        Log_Debug(m_paraRef.log) << "stop";
 /* PRQA S 2442 ++ */
 /* PRQA S 5003 ++ */
-    cleanup_ipc();
-    m_endflag = true;
-    stopQueryThread();
+        cleanup_ipc();
+        m_endflag = true;
+        stopQueryThread();
+    }
+    catch (...) {
+        m_endflag = true;
+        try {
+            Log_Error(m_paraRef.log) << "stop unexpected exception";
+            stopQueryThread();
+        }
+        catch (...) {
+        }
+    }
 /* PRQA S 2442 ++ */
 /* PRQA S 3082 ++ */
 /* PRQA S 3080 ++ */
@@ -498,37 +519,69 @@ void McuCanFlash::processService37(void){
 
 void McuCanFlash::McudiagRequestingtoDownloadRes( Message& msg){
 /* PRQA S 4117 ++ */
-    const DiagRequestDownloadRes* const diagRequestDownloadRes = dynamic_cast<DiagRequestDownloadRes*>(&msg);
-    Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes";     
-   
-    if(diagRequestDownloadRes->isError() == true){        
+    try {
+        const DiagRequestDownloadRes* const diagRequestDownloadRes = dynamic_cast<DiagRequestDownloadRes*>(&msg);
+        Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes";
+
+        if (diagRequestDownloadRes == nullptr) {
+            m_Service34_res.nrc = uint8_t(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            Log_Warn(m_paraRef.log) << "not DiagRequestDownloadRes msg";
+        }
+        else if(diagRequestDownloadRes->isError() == true){
 /* PRQA S 2442 ++ */
 /* PRQA S 5003 ++ */
-       m_Service34_res.nrc =ConvertToCustomerError(diagRequestDownloadRes->getErrCode());
-       Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes NRC error code ="<<int(m_Service34_res.nrc);
-       m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;        
+           m_Service34_res.nrc =ConvertToCustomerError(diagRequestDownloadRes->getErrCode());
+           Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes NRC error code ="<<int(m_Service34_res.nrc);
+           m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;
 
 /* PRQA S 4070 ++ */
+        }
+        ipc_Mcu_response((uint8_t *) &m_Service34_res, sizeof(m_Service34_res));
     }
-    ipc_Mcu_response((uint8_t *) &m_Service34_res, sizeof(m_Service34_res));   
+    catch (...) {
+        m_Service34_res.nrc = uint8_t(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+        try {
+            Log_Error(m_paraRef.log) << "McudiagRequestingtoDownloadRes unexpected exception";
+            ipc_Mcu_response((uint8_t *) &m_Service34_res, sizeof(m_Service34_res));
+        }
+        catch (...) {
+        }
+    }
 }
 
 void McuCanFlash::McudiagTransmittingDataRes(Message& msg){
-    const DiagTransferDataRes* const diagTransferDataRes = dynamic_cast<DiagTransferDataRes*>(&msg); 
-    m_Service36_res.blockSize = diagTransferDataRes->blockCounter();    
+    try {
+        const DiagTransferDataRes* const diagTransferDataRes = dynamic_cast<DiagTransferDataRes*>(&msg);
+        if (diagTransferDataRes == nullptr) {
+            m_Service36_res.nrc = uint8_t(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            Log_Warn(m_paraRef.log) << "not DiagTransferDataRes msg";
+        }
+        else {
+            m_Service36_res.blockSize = diagTransferDataRes->blockCounter();
 /* PRQA S 4117 ++ */
 /* PRQA S 2427 ++ */
 /* PRQA S 2442 ++ */
 /* PRQA S 5003 ++ */
-    Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes Block Number ="<<int(m_Service36_res.blockSize);
-    if(diagTransferDataRes->isError() == true){
-       m_Service36_res.nrc = ConvertToCustomerError(diagTransferDataRes->getErrCode());
-       Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes NRC error code ="<<int(m_Service36_res.nrc);
-    }    
-    ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res));
+            Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes Block Number ="<<int(m_Service36_res.blockSize);
+            if(diagTransferDataRes->isError() == true){
+               m_Service36_res.nrc = ConvertToCustomerError(diagTransferDataRes->getErrCode());
+               Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes NRC error code ="<<int(m_Service36_res.nrc);
+            }
+        }
+        ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res));
 /* PRQA S 2427 ++ */
 /* PRQA S 4211 ++ */
 /* PRQA S 2427 ++ */
+    }
+    catch (...) {
+        m_Service36_res.nrc = uint8_t(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+        try {
+            Log_Error(m_paraRef.log) << "McudiagTransmittingDataRes unexpected exception";
+            ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res));
+        }
+        catch (...) {
+        }
+    }
 }
 /* PRQA S 3363 ++ */
 /* PRQA S 4074 ++ */
@@ -542,15 +595,30 @@ void McuCanFlash::McudiagTransmittingDataRes(Message& msg){
 /* PRQA S 5003 ++ */
 /* PRQA S 3804 ++ */
 void McuCanFlash::McudiagRequestingtoExitDownloadingModeRes( Message& msg){
-   
-	Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes";
-    const DiagTransferExitRes* const diagTransferExitRes = dynamic_cast<DiagTransferExitRes*>(&msg);
-    if(diagTransferExitRes->isError() == true){        
-       m_Service37_res.nrc = ConvertToCustomerError (diagTransferExitRes->getErrCode());
 
-       Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes NRC error code ="<<int(m_Service37_res.nrc);
+    try {
+        Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes";
+        const DiagTransferExitRes* const diagTransferExitRes = dynamic_cast<DiagTransferExitRes*>(&msg);
+        if (diagTransferExitRes == nullptr) {
+            m_Service37_res.nrc = uint8_t(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            Log_Warn(m_paraRef.log) << "not DiagTransferExitRes msg";
+        }
+        else if(diagTransferExitRes->isError() == true){
+           m_Service37_res.nrc = ConvertToCustomerError (diagTransferExitRes->getErrCode());
+
+           Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes NRC error code ="<<int(m_Service37_res.nrc);
+        }
+        ipc_Mcu_response((uint8_t *) &m_Service37_res, sizeof(m_Service37_res));
     }
-    ipc_Mcu_response((uint8_t *) &m_Service37_res, sizeof(m_Service37_res));   
+    catch (...) {
+        m_Service37_res.nrc = uint8_t(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+        try {
+            Log_Error(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes unexpected exception";
+            ipc_Mcu_response((uint8_t *) &m_Service37_res, sizeof(m_Service37_res));
+        }
+        catch (...) {
+        }
+    }
 }
 
 uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode){
@@ -579,10 +647,15 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode){
  }
 
 void McuCanFlash::McuResponseRID([[maybe_unused]] Message& msg){ 
-    Log_Debug(m_paraRef.log) << "McuResponseRID";
-    m_Service31_res.results =0;
-    m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
-    ipc_Mcu_response((uint8_t *) &m_Service31_res, sizeof(m_Service31_res));  
+    try {
+        Log_Debug(m_paraRef.log) << "McuResponseRID";
+        m_Service31_res.results =0;
+        m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
+        ipc_Mcu_response((uint8_t *) &m_Service31_res, sizeof(m_Service31_res));
+    }
+    catch (...) {
+        Log_Error(m_paraRef.log) << "McuResponseRID unexpected exception";
+    }
 }
 
 void McuCanFlash::McuProcessDID(void){
@@ -618,26 +691,30 @@ void McuCanFlash::McuProcessDID(void){
 }
 
 void McuCanFlash:: McuResponseDID(Message& msg){
-  
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DiagGetResultInd* const diagGetResultInd = dynamic_cast<DiagGetResultInd*>(&msg);
-    if (diagGetResultInd != nullptr) {
-        m_installProgress = diagGetResultInd->installProgress();
-        m_installStatus =McuDiagGetResultDef(diagGetResultInd->installStatus());
-        if(diagGetResultInd->isError() == true){
+    try {
+        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+        const DiagGetResultInd* const diagGetResultInd = dynamic_cast<DiagGetResultInd*>(&msg);
+        if (diagGetResultInd != nullptr) {
+            m_installProgress = diagGetResultInd->installProgress();
+            m_installStatus =McuDiagGetResultDef(diagGetResultInd->installStatus());
+            if(diagGetResultInd->isError() == true){
 
-            m_errorIntsallation = diagGetResultInd->getErrCode();
-            
-        }
+                m_errorIntsallation = diagGetResultInd->getErrCode();
 
-        Log_Debug(m_paraRef.log) << "Progress:" << static_cast<UInt32>(m_installProgress);
-        Log_Debug(m_paraRef.log) << "Status:" << int(m_installStatus);
-        Log_Debug(m_paraRef.log) << "ErrorCode:" << int(m_errorIntsallation);
+            }
 
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not DiagGetResultInd msg";
-        }
+            Log_Debug(m_paraRef.log) << "Progress:" << static_cast<UInt32>(m_installProgress);
+            Log_Debug(m_paraRef.log) << "Status:" << int(m_installStatus);
+            Log_Debug(m_paraRef.log) << "ErrorCode:" << int(m_errorIntsallation);
+
+            }
+            else {
+                Log_Warn(m_paraRef.log) << "not DiagGetResultInd msg";
+            }
+    }
+    catch (...) {
+        Log_Error(m_paraRef.log) << "McuResponseDID unexpected exception";
+    }
     }  
 
 

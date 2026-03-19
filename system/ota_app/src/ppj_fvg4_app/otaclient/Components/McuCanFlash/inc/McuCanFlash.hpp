@@ -91,7 +91,7 @@ class Service34_res{
 /* PRQA S 2324 ++ */
     public:
 	uint8_t sid_resp =0x74;
-    uint8_t nrc;    
+    uint8_t nrc = 0;    
 };
 class Service36_req{
     public:
@@ -103,8 +103,8 @@ class Service36_req{
 class Service36_res{
     public:
 	uint8_t sid_resp =0x76;
-    uint8_t blockSize;
-    uint8_t nrc;    
+    uint8_t blockSize = 0;
+    uint8_t nrc = 0;    
 };
 
 class Service37_req{
@@ -117,7 +117,7 @@ class Service37_req{
 class Service37_res{
     public:
 	uint8_t sid_resp =0x77;
-    uint8_t nrc;     
+    uint8_t nrc = 0;     
 /* PRQA S 1800 ++ */
 };
 class Service22_req{
@@ -132,9 +132,9 @@ class Service22_res{
     public:
     uint8_t sid_res =0x62;
 	uint16_t did=0xf0f2; 
-    uint8_t status;
+    uint8_t status = 0;
 /* PRQA S 1800 ++ */
-    uint8_t progress;
+    uint8_t progress = 0;
 };
 
 class Service31_req{
@@ -154,7 +154,7 @@ class Service31_res{
     uint8_t sid_res =0x71;
     uint8_t SubID=0x1;
 	uint16_t RID=0xdd03; 
-    uint8_t results;// 0- Sucessful or other than failure
+    uint8_t results = 0;// 0- Sucessful or other than failure
 };
 
 class ServiceDefault_res{
@@ -227,7 +227,7 @@ private:
     Service22_res m_Service22_res;
     McuDiagHanderRequestSequence m_diagRequestSeq{McuDiagHanderRequestSequence::kStateInit};
     McuDiagGetResultDef m_installStatus{McuDiagGetResultDef::kInstalling};
-    ErrorCode m_errorIntsallation;
+    ErrorCode m_errorIntsallation{ErrorCode::Ok};
     uint8_t m_installProgress{0};
     Vector<UInt8> data;
     uint8_t ConvertToCustomerError(ErrorCode errorCode);
