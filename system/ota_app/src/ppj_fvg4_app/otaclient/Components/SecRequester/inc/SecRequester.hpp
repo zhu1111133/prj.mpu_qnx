@@ -88,6 +88,8 @@ private:
     bool ProcessSecureContainerHeader(const String& secureContainerPath,
                                       const String& headerPath,
                                       const String& encryptedContainerPath);
+    bool ProcessDummySecureContainerPayload(const String& containerFilePath,
+                                            const String& decryptedFilePath);
     bool VerifySecureHeaderCrc(const String& headerPath);
     bool ExtractSecureHeaderEcdsa(const String& headerPath, const String& ecdsaPath);
     bool ExtractIvFromSecureHeader(const String& headerPath,

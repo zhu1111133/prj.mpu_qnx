@@ -154,7 +154,6 @@ AesDecryptResult initCipher(ComponentParameterRef& m_paraRef,
                                    const size_t ivlen,
                                    int64_t& key_id,
                                    const size_t keylen,
-                                   char* key_path,
                                    hb_key_meta_data* key_meta_data,
                                    struct hb_crypto_st& context,
                                    hb_skcipher_config& cipher_config) {
@@ -199,9 +198,7 @@ AesDecryptResult initCipher(ComponentParameterRef& m_paraRef,
 // 4678 Size of all output parameters are clearly defined and validated.
 // 4287 The function guarantees full initialization before return
 AesDecryptResult initHashContext(ComponentParameterRef& m_paraRef,
-                                        int64_t& key_id,
                                         const size_t keylen,
-                                        char* key_path,
                                         hb_key_meta_data* key_meta_data,
                                         struct hb_crypto_st& context,
                                         EVP_MD_CTX*& hash_context) {
@@ -421,14 +418,14 @@ AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef,
     struct hb_crypto_st context{};
     hb_skcipher_config cipher_config{};
 
-    result = initCipher(m_paraRef, aes_iv, ivlen, key_id, keylen, &key_path[0], key_meta_data, context, cipher_config);
+    result = initCipher(m_paraRef, aes_iv, ivlen, key_id, keylen, key_meta_data, context, cipher_config);
     if (result != AesDecryptResult::E_SUCCESS) {
         return result;
     }
 
     // Phase 4: Initialize OpenSSL hash context
     EVP_MD_CTX *hash_context = nullptr;
-    result = initHashContext(m_paraRef, key_id, keylen, &key_path[0], key_meta_data, context, hash_context);
+    result = initHashContext(m_paraRef, keylen, key_meta_data, context, hash_context);
     if (result != AesDecryptResult::E_SUCCESS) {
         return result;
     }

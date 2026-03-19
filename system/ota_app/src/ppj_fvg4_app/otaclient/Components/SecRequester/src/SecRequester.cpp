@@ -133,12 +133,64 @@ bool SecRequester::ProcessSecureContainerHeader(const String& secureContainerPat
     return true;
 }
 
+bool SecRequester::ProcessDummySecureContainerPayload(const String& containerFilePath,
+                                                      const String& decryptedFilePath)
+{
+    constexpr auto kHeaderSize = static_cast<std::streamsize>(kSecureHeaderSizeBytes);
+    constexpr auto kCopyBufferSize = static_cast<std::streamsize>(kSecurePayloadCopyBufferSizeBytes);
+
+    std::ifstream secureContainer(containerFilePath.c_str(), std::ios::binary);
+    if (!secureContainer.is_open())
+    {
+        Log_Error(m_paraRef.log) << "Failed to open dummy secure container: " << containerFilePath;
+        return false;
+    }
+
+    Array<Char, static_cast<std::size_t>(kHeaderSize)> headerBuffer{};
+    secureContainer.read(headerBuffer.data(), kHeaderSize);
+    const auto readSize = secureContainer.gcount();
+    if (readSize != kHeaderSize)
+    {
+        Log_Error(m_paraRef.log) << "Dummy secure container header size is invalid, expected " << std::dec << kHeaderSize
+                                 << " bytes but got " << readSize;
+        return false;
+    }
+
+    std::ofstream decryptedFile(decryptedFilePath.c_str(), std::ios::binary | std::ios::trunc);
+    if (!decryptedFile.is_open())
+    {
+        Log_Error(m_paraRef.log) << "Failed to open decrypted payload file: " << decryptedFilePath;
+        return false;
+    }
+
+    Array<Char, static_cast<std::size_t>(kCopyBufferSize)> payloadBuffer{};
+    while (secureContainer.good())
+    {
+        secureContainer.read(payloadBuffer.data(), kCopyBufferSize);
+        const auto payloadSize = secureContainer.gcount();
+        if (payloadSize <= 0)
+        {
+            break;
+        }
+
+        decryptedFile.write(payloadBuffer.data(), payloadSize);
+        if (!decryptedFile.good())
+        {
+            Log_Error(m_paraRef.log) << "Failed to write decrypted payload file: " << decryptedFilePath;
+            return false;
+        }
+    }
+
+    Log_Debug(m_paraRef.log) << "Dummy secure payload generated at: " << decryptedFilePath;
+    return true;
+}
+
 UInt32 SecRequester::CalculateCrc32(const Vector<UInt8>& data, std::size_t length) const
 {
-    // 初始化CRC值为0
+    // Initialize the CRC value to 0
     uLong crc = crc32(0L, Z_NULL, 0);
     
-    // 调用zlib的crc32函数计算校验值
+    // Call zlib's crc32 function to calculate the checksum
     crc = crc32(crc, reinterpret_cast<const Bytef*>(data.data()), static_cast<uInt>(length));
     
     return static_cast<UInt32>(crc);
@@ -390,50 +442,68 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
         sendVerifyResult(verifyResult);
         return;
     }
-    Log_Debug(m_paraRef.log) << "Starting Otacontainer_Signature_Verify";
-    const auto startTime_sign = std::chrono::steady_clock::now();
-    SignatureVerifyResult sign_result = SignatureVerifyResult::E_CERT_SIGNATURE_VERIFY_FAIL;
-    sign_result = Otacontainer_Signature_Verify(m_paraRef,
-                                                std::string{encrypted_file_path.c_str()},
-                                                std::string{ecdsa_file_path.c_str()});
-    const auto endTime_sign = std::chrono::steady_clock::now();
-    const auto duration_sign = std::chrono::duration_cast<std::chrono::milliseconds>(
-        endTime_sign - startTime_sign);
-    Log_Debug(m_paraRef.log)  << "Time taken:" << std::dec << duration_sign.count()
-            << " milliseconds\n";
-    Log_Debug(m_paraRef.log) << "verify signature return value:" << std::dec << static_cast<Int32>(sign_result);
+    Log_Debug(m_paraRef.log) << "SecureContainerPreprocess success";
+    
 
-    if (sign_result != SignatureVerifyResult::E_SUCCESS)
+    const bool DummySecurityContainer = OtaPersistence::getDummySecurityContainer(m_paraRef.persistence, 0U);
+    if(DummySecurityContainer == true)
     {
-        sendVerifyResult(SecurityVerifyResult::E_SignatureVerifyResult_FAIL);
-        return;
+        Log_Debug(m_paraRef.log) << "DummySecurityContainer flag is set, skip signature verification and decryption";
+        if (!ProcessDummySecureContainerPayload(container_file_path, decrypted_file_path))
+        {
+            Log_Error(m_paraRef.log) << "Failed to process dummy secure container payload";
+            sendVerifyResult(SecurityVerifyResult::E_AesDecryptResult_FAIL);
+            return;
+        }
+        sendVerifyResult(SecurityVerifyResult::E_SUCCESS);
+        deleteFile(encrypted_file_path);
+        Log_Debug(m_paraRef.log) << "delete encrypted container: " << encrypted_file_path;
+    } else {
+        Log_Debug(m_paraRef.log) << "Starting Otacontainer_Signature_Verify";
+        const auto startTime_sign = std::chrono::steady_clock::now();
+        SignatureVerifyResult sign_result = SignatureVerifyResult::E_CERT_SIGNATURE_VERIFY_FAIL;
+        sign_result = Otacontainer_Signature_Verify(m_paraRef,
+                                                    std::string{encrypted_file_path.c_str()},
+                                                    std::string{ecdsa_file_path.c_str()});
+        const auto endTime_sign = std::chrono::steady_clock::now();
+        const auto duration_sign = std::chrono::duration_cast<std::chrono::milliseconds>(
+            endTime_sign - startTime_sign);
+        Log_Debug(m_paraRef.log)  << "Time taken:" << std::dec << duration_sign.count()
+                << " milliseconds\n";
+        Log_Debug(m_paraRef.log) << "verify signature return value:" << std::dec << static_cast<Int32>(sign_result);
+    
+        if (sign_result != SignatureVerifyResult::E_SUCCESS)
+        {
+            sendVerifyResult(SecurityVerifyResult::E_SignatureVerifyResult_FAIL);
+            return;
+        }
+    
+        Log_Debug(m_paraRef.log) << "Starting Otacontainer_Decrypt";
+        const auto startTime_decrypt = std::chrono::steady_clock::now();
+        AesDecryptResult decryptResult = AesDecryptResult::E_KEY_INIT_FAIL;
+        decryptResult = Otacontainer_Decrypt(m_paraRef,
+                                             std::string{encrypted_file_path.c_str()},
+                                             std::string{decrypted_file_path.c_str()},
+                                             iv.data(),
+                                             container_hash.data());
+        const auto endTime_decrypt = std::chrono::steady_clock::now();
+        const auto duration_decrypt = std::chrono::duration_cast<std::chrono::milliseconds>(
+            endTime_decrypt - startTime_decrypt);
+        Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration_decrypt.count() << " milliseconds\n";
+        Log_Debug(m_paraRef.log) << "decrypt file return value:" << std::dec << static_cast<Int32>(decryptResult);
+    
+        if (decryptResult != AesDecryptResult::E_SUCCESS)
+        {
+            sendVerifyResult(SecurityVerifyResult::E_AesDecryptResult_FAIL);
+            return;
+        }
+    
+        sendVerifyResult(SecurityVerifyResult::E_SUCCESS);  
+        Log_Debug(m_paraRef.log) << "Notify Security Verify Success to DiagProvider";
+
+        deleteFile(encrypted_file_path);
+        Log_Debug(m_paraRef.log) << "delete encrypted container: " << encrypted_file_path;
     }
-
-    Log_Debug(m_paraRef.log) << "Starting Otacontainer_Decrypt";
-    const auto startTime_decrypt = std::chrono::steady_clock::now();
-    AesDecryptResult decryptResult = AesDecryptResult::E_KEY_INIT_FAIL;
-    decryptResult = Otacontainer_Decrypt(m_paraRef,
-                                         std::string{encrypted_file_path.c_str()},
-                                         std::string{decrypted_file_path.c_str()},
-                                         iv.data(),
-                                         container_hash.data());
-    const auto endTime_decrypt = std::chrono::steady_clock::now();
-    const auto duration_decrypt = std::chrono::duration_cast<std::chrono::milliseconds>(
-        endTime_decrypt - startTime_decrypt);
-    Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration_decrypt.count() << " milliseconds\n";
-    Log_Debug(m_paraRef.log) << "decrypt file return value:" << std::dec << static_cast<Int32>(decryptResult);
-
-    if (decryptResult != AesDecryptResult::E_SUCCESS)
-    {
-        sendVerifyResult(SecurityVerifyResult::E_AesDecryptResult_FAIL);
-        return;
-    }
-
-    sendVerifyResult(SecurityVerifyResult::E_SUCCESS);  
-    Log_Debug(m_paraRef.log) << "Notify Security Verify Success to DiagProvider";
-
-    deleteFile(encrypted_file_path);
-    Log_Debug(m_paraRef.log) << "delete encrypted container: " << encrypted_file_path;
 }
 
 }  // namespace otaclient

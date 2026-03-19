@@ -458,6 +458,20 @@ public:
         return per->GetValue(FLAG, defaultValue);
     }
 
+    // - test for Dummy Security Container
+    // enum class DummySecurityContainer : UInt8
+    // {
+    //     SecurityContainer = 0,
+    //     DummySecurityContainer = 1,
+    //     kInvalid = 0xFF,
+    // };
+
+    static UInt8 getDummySecurityContainer(const Persistence::Ptr& per, UInt8 defaultValue)
+    {
+        const String FLAG{"DummySecurityContainer"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+
 };
 
 }  // namespace otaclient
