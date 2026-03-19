@@ -449,7 +449,7 @@ private:
 public:
 
     UInt8 lengthFormatIdentifier{0x40};                            // max number of block is 4Byte
-    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x01, 0x00, 0x02};  // max num current set to 64KB
+    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x40, 0x00, 0x02};  // max num current set to 4MB
     ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
 };
 
@@ -584,7 +584,7 @@ private:
 public:
     WorkMode workmode{};
     UInt8 lengthFormatIdentifier{0x04};                            // max number of block is 4Byte
-    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x01, 0x00, 0x02};  // max num current set to 64KB
+    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x40, 0x00, 0x02};  // max num current set to 4MB
     UInt8 dataFormat{0x10};
     UInt8 fileSizeParameterLen{};
     Vector<UInt8> uncompressedFileSize{};
