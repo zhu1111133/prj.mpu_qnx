@@ -69,11 +69,11 @@ TEST(ServiceConditionCheckTest, ExecuteChecksRejectsUnknownDidForReadByIdentifie
 
     ASSERT_NE(strategyIt, g_serviceStrategies.end());
 
-    const std::uint8_t reqData[] = {0xABu, 0xCDu};
     CheckContext ctx{};
-    ctx.hasData = true;
-    ctx.reqDataLen = 2u;
-    ctx.reqDataPtr = reqData;
+    ctx.hasData = false;
+    ctx.reqDataLen = 0u;
+    ctx.reqDataPtr = nullptr;
+    ctx.identifiedSubId = 0xABCDu;
 
     EXPECT_EQ(ExecuteChecks(*strategyIt, ctx), UdsNrc::kRequestOutOfRange);
 }
