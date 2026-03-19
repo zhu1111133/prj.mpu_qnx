@@ -2,7 +2,10 @@ cmake_minimum_required(VERSION 3.21)
 
 add_library(persistency_manager_test STATIC 
     ${CMAKE_SOURCE_DIR}/system/persistency_manager/src/persistency.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/stubs/persistency_stubs.cpp
 )
+
+target_compile_definitions(persistency_manager_test PUBLIC UNIT_TEST)
 
 target_include_directories(persistency_manager_test 
     PUBLIC

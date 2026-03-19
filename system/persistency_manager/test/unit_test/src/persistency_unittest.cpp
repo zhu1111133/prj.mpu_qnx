@@ -1,0 +1,860 @@
+/// ==============================================================================
+/// C O P Y R I G H T
+/// ------------------------------------------------------------------------------
+/// Copyright (c) 2026 by Robert Bosch GmbH. All rights reserved.
+/// ==============================================================================
+
+#include "gtest/gtest.h"
+#include "gmock/gmock.h"
+
+#include <ara/core/instance_specifier.h>
+#include <ara/core/string.h>
+#include <ara/core/result.h>
+#include <ara/per/key_value_storage.h>
+#include <ara/per/shared_handle.h>
+#include <ara/per/per_error_domain.h>
+#include <ara/per/file_storage.h>
+#include <ara/per/unique_handle.h>
+#include <ara/per/read_write_accessor.h>
+
+#include <cstdlib>
+#include <memory>
+
+using ::testing::_;
+using ::testing::Return;
+using ::testing::NiceMock;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Forward declarations matching the SUT signatures
+// ─────────────────────────────────────────────────────────────────────────────
+int WriteToDatabase(const ara::core::String &database,
+                    const ara::core::String &key,
+                    const ara::core::String &value);
+
+int UpdateSparePartNumber(const ara::core::String &database,
+                          const ara::core::String &sparePartNumber);
+
+void WriteToFile(const ara::core::StringView shortName,
+                 const ara::core::StringView filename,
+                 const ara::core::StringView message,
+                 const ara::per::OpenMode mode);
+
+bool ReadFromDatabase(const ara::core::StringView database,
+                      ara::core::StringView key);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GMock class for KeyValueStorage (pure virtual interface)
+// ─────────────────────────────────────────────────────────────────────────────
+class MockKeyValueStorage : public ara::per::KeyValueStorage
+{
+public:
+    MOCK_METHOD(ara::core::Result<ara::core::Vector<ara::core::String>>,
+                GetAllKeys, (), (const, noexcept, override));
+    MOCK_METHOD(ara::core::Result<bool>,
+                KeyExists, (ara::core::StringView key), (const, noexcept, override));
+    MOCK_METHOD(ara::core::Result<void>,
+                RemoveKey, (ara::core::StringView key), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<void>,
+                RecoverKey, (ara::core::StringView key), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<void>,
+                ResetKey, (ara::core::StringView key), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<void>,
+                RemoveAllKeys, (), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<void>,
+                SyncToStorage, (), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<void>,
+                DiscardPendingChanges, (), (noexcept, override));
+    MOCK_METHOD((ara::core::Result<ara::core::Vector<uint8_t>>),
+                FetchValueFromRamtable,
+                (ara::core::StringView key, uint16_t kvs_type),
+                (const, noexcept, override));
+    MOCK_METHOD(ara::core::Result<void>,
+                SetValueToRamtable,
+                (ara::core::StringView key,
+                 ara::core::Span<const uint8_t> value,
+                 uint16_t kvs_type),
+                (noexcept, override));
+    MOCK_METHOD(bool, IsWritable, (), (const, noexcept, override));
+    MOCK_METHOD(ara::core::Result<void>,
+                SetValueAny,
+                (ara::core::StringView key, AnyValue value),
+                (noexcept, override));
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Global stub state used to control ara::per::OpenKeyValueStorage behaviour
+// ─────────────────────────────────────────────────────────────────────────────
+struct KvsStubState
+{
+    bool openShouldFail{false};
+    std::shared_ptr<MockKeyValueStorage> kvsInstance;
+};
+
+static KvsStubState g_kvsStub;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Forward declaration for FileStorage mock (fully defined at end of file)
+// ─────────────────────────────────────────────────────────────────────────────
+class MockFileStorage;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Global stub state used to control ara::per::OpenFileStorage behaviour
+// ─────────────────────────────────────────────────────────────────────────────
+struct FsStubState
+{
+    bool openShouldFail{false};
+    std::shared_ptr<MockFileStorage> fsInstance;
+};
+
+static FsStubState g_fsStub;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Stub implementation of the free function OpenKeyValueStorage
+//
+// The SharedHandle<T> private ctor is accessible via HandleFactory (friend).
+// We provide HandleFactory here so we can construct a valid SharedHandle for
+// tests without linking the real persistency library.
+// ─────────────────────────────────────────────────────────────────────────────
+namespace ara { namespace per {
+
+class HandleFactory
+{
+public:
+    template <typename T>
+    static SharedHandle<T> MakeSharedHandle(std::shared_ptr<T> ptr)
+    {
+        return SharedHandle<T>(std::move(ptr));
+    }
+
+    template <typename T>
+    static UniqueHandle<T> MakeUniqueHandle(std::unique_ptr<T> ptr)
+    {
+        return UniqueHandle<T>(std::move(ptr));
+    }
+};
+
+ara::core::Result<SharedHandle<FileStorage>>
+OpenFileStorage(const ara::core::InstanceSpecifier& /*fs*/) noexcept
+{
+    if (g_fsStub.openShouldFail)
+    {
+        return ara::core::Result<SharedHandle<FileStorage>>::FromError(
+            ara::core::ErrorCode(PerErrc::kStorageNotFound));
+    }
+    auto handle = HandleFactory::MakeSharedHandle<FileStorage>(
+        std::static_pointer_cast<FileStorage>(g_fsStub.fsInstance));
+    return ara::core::Result<SharedHandle<FileStorage>>(std::move(handle));
+}
+
+ara::core::Result<SharedHandle<KeyValueStorage>>
+OpenKeyValueStorage(const ara::core::InstanceSpecifier& /*kvs*/) noexcept
+{
+    if (g_kvsStub.openShouldFail)
+    {
+        return ara::core::Result<SharedHandle<KeyValueStorage>>::FromError(
+            ara::core::ErrorCode(PerErrc::kStorageNotFound));
+    }
+    auto handle = HandleFactory::MakeSharedHandle<KeyValueStorage>(g_kvsStub.kvsInstance);
+    return ara::core::Result<SharedHandle<KeyValueStorage>>(std::move(handle));
+}
+
+ara::core::Result<void>
+RemoveKeyValueStorageCache(std::shared_ptr<void> /*kvsImpl*/) noexcept
+{
+    return ara::core::Result<void>();
+}
+
+}} // namespace ara::per
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Test fixture
+// ─────────────────────────────────────────────────────────────────────────────
+class WriteToDatabaseTest : public ::testing::Test
+{
+protected:
+    void SetUp() override
+    {
+        g_kvsStub.openShouldFail = false;
+        g_kvsStub.kvsInstance    = std::make_shared<NiceMock<MockKeyValueStorage>>();
+
+        // Sane defaults so uninteresting calls don't break tests
+        ON_CALL(*g_kvsStub.kvsInstance, IsWritable()).WillByDefault(Return(true));
+        ON_CALL(*g_kvsStub.kvsInstance, RemoveAllKeys())
+            .WillByDefault(Return(ara::core::Result<void>()));
+        ON_CALL(*g_kvsStub.kvsInstance, SyncToStorage())
+            .WillByDefault(Return(ara::core::Result<void>()));
+        ON_CALL(*g_kvsStub.kvsInstance, SetValueAny(_, _))
+            .WillByDefault(Return(ara::core::Result<void>()));
+    }
+
+    void TearDown() override
+    {
+        g_kvsStub.kvsInstance.reset();
+    }
+
+    MockKeyValueStorage& mock() { return *g_kvsStub.kvsInstance; }
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Test cases for WriteToDatabase
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// TC-1: Happy path – all operations succeed → EXIT_SUCCESS
+TEST_F(WriteToDatabaseTest, HappyPath_ReturnsSuccess)
+{
+    EXPECT_CALL(mock(), RemoveAllKeys())
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(mock(), IsWritable()).WillRepeatedly(Return(true));
+    EXPECT_CALL(mock(), SetValueAny(_, _))
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(mock(), SyncToStorage())
+        .WillOnce(Return(ara::core::Result<void>()));
+
+    const int result = WriteToDatabase("DB1_R_PORT", "test_key", "test_value");
+
+    EXPECT_EQ(result, EXIT_SUCCESS);
+}
+
+/// TC-2: OpenKeyValueStorage fails → EXIT_FAILURE (step 2 error path)
+TEST_F(WriteToDatabaseTest, OpenKeyValueStorage_Fails_ReturnsFailure)
+{
+    g_kvsStub.openShouldFail = true;
+
+    const int result = WriteToDatabase("DB1_R_PORT", "test_key", "test_value");
+
+    EXPECT_EQ(result, EXIT_FAILURE);
+}
+
+/// TC-3: RemoveAllKeys fails → EXIT_FAILURE (step 3 error path)
+TEST_F(WriteToDatabaseTest, RemoveAllKeys_Fails_ReturnsFailure)
+{
+    EXPECT_CALL(mock(), RemoveAllKeys())
+        .WillOnce(Return(ara::core::Result<void>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure))));
+
+    const int result = WriteToDatabase("DB1_R_PORT", "test_key", "test_value");
+
+    EXPECT_EQ(result, EXIT_FAILURE);
+}
+
+/// TC-4: SetValue (IsWritable returns false → kIllegalWriteAccess) → EXIT_FAILURE (step 4 error path)
+TEST_F(WriteToDatabaseTest, SetValue_Fails_DueToReadOnlyStorage_ReturnsFailure)
+{
+    EXPECT_CALL(mock(), RemoveAllKeys())
+        .WillOnce(Return(ara::core::Result<void>()));
+    // Returning false from IsWritable causes SetValue<T> to return kIllegalWriteAccess
+    EXPECT_CALL(mock(), IsWritable()).WillRepeatedly(Return(false));
+
+    const int result = WriteToDatabase("DB1_R_PORT", "test_key", "test_value");
+
+    EXPECT_EQ(result, EXIT_FAILURE);
+}
+
+/// TC-5: SetValueAny (underlying serialization) fails → EXIT_FAILURE (step 4 error path)
+TEST_F(WriteToDatabaseTest, SetValue_Fails_DueToStorageError_ReturnsFailure)
+{
+    EXPECT_CALL(mock(), RemoveAllKeys())
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(mock(), IsWritable()).WillRepeatedly(Return(true));
+    EXPECT_CALL(mock(), SetValueAny(_, _))
+        .WillOnce(Return(ara::core::Result<void>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure))));
+
+    const int result = WriteToDatabase("DB1_R_PORT", "test_key", "test_value");
+
+    EXPECT_EQ(result, EXIT_FAILURE);
+}
+
+/// TC-6: SyncToStorage fails → EXIT_FAILURE (step 5 error path)
+TEST_F(WriteToDatabaseTest, SyncToStorage_Fails_ReturnsFailure)
+{
+    EXPECT_CALL(mock(), RemoveAllKeys())
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(mock(), IsWritable()).WillRepeatedly(Return(true));
+    EXPECT_CALL(mock(), SetValueAny(_, _))
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(mock(), SyncToStorage())
+        .WillOnce(Return(ara::core::Result<void>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure))));
+
+    const int result = WriteToDatabase("DB1_R_PORT", "test_key", "test_value");
+
+    EXPECT_EQ(result, EXIT_FAILURE);
+}
+
+/// TC-7: RemoveAllKeys is called exactly once per WriteToDatabase invocation
+TEST_F(WriteToDatabaseTest, RemoveAllKeys_CalledExactlyOnce)
+{
+    EXPECT_CALL(mock(), RemoveAllKeys()).Times(1)
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(mock(), IsWritable()).WillRepeatedly(Return(true));
+    EXPECT_CALL(mock(), SetValueAny(_, _))
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(mock(), SyncToStorage())
+        .WillOnce(Return(ara::core::Result<void>()));
+
+    WriteToDatabase("DB1_R_PORT", "test_key", "test_value");
+}
+
+/// TC-8: SyncToStorage is called exactly once on success
+TEST_F(WriteToDatabaseTest, SyncToStorage_CalledExactlyOnce)
+{
+    EXPECT_CALL(mock(), RemoveAllKeys())
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(mock(), IsWritable()).WillRepeatedly(Return(true));
+    EXPECT_CALL(mock(), SetValueAny(_, _))
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(mock(), SyncToStorage()).Times(1)
+        .WillOnce(Return(ara::core::Result<void>()));
+
+    WriteToDatabase("DB1_R_PORT", "test_key", "test_value");
+}
+
+/// TC-9: Empty key and value strings are accepted without error
+TEST_F(WriteToDatabaseTest, EmptyKeyAndValue_ReturnsSuccess)
+{
+    EXPECT_CALL(mock(), RemoveAllKeys())
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(mock(), IsWritable()).WillRepeatedly(Return(true));
+    EXPECT_CALL(mock(), SetValueAny(_, _))
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(mock(), SyncToStorage())
+        .WillOnce(Return(ara::core::Result<void>()));
+
+    const int result = WriteToDatabase("DB1_R_PORT", "", "");
+
+    EXPECT_EQ(result, EXIT_SUCCESS);
+}
+
+/// TC-10: SyncToStorage is NOT called when SetValue fails (early return)
+TEST_F(WriteToDatabaseTest, SyncToStorage_NotCalled_WhenSetValueFails)
+{
+    EXPECT_CALL(mock(), RemoveAllKeys())
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(mock(), IsWritable()).WillRepeatedly(Return(true));
+    EXPECT_CALL(mock(), SetValueAny(_, _))
+        .WillOnce(Return(ara::core::Result<void>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure))));
+    EXPECT_CALL(mock(), SyncToStorage()).Times(0);
+
+    WriteToDatabase("DB1_R_PORT", "key", "value");
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Test fixture for UpdateSparePartNumber
+// ─────────────────────────────────────────────────────────────────────────────
+class UpdateSparePartNumberTest : public ::testing::Test
+{
+protected:
+    void SetUp() override
+    {
+        g_kvsStub.openShouldFail = false;
+        g_kvsStub.kvsInstance    = std::make_shared<NiceMock<MockKeyValueStorage>>();
+
+        ON_CALL(*g_kvsStub.kvsInstance, IsWritable()).WillByDefault(Return(true));
+        ON_CALL(*g_kvsStub.kvsInstance, SetValueAny(_, _))
+            .WillByDefault(Return(ara::core::Result<void>()));
+        ON_CALL(*g_kvsStub.kvsInstance, SyncToStorage())
+            .WillByDefault(Return(ara::core::Result<void>()));
+    }
+
+    void TearDown() override
+    {
+        g_kvsStub.kvsInstance.reset();
+    }
+
+    MockKeyValueStorage& mock() { return *g_kvsStub.kvsInstance; }
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Test cases for UpdateSparePartNumber
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// TC-1: Happy path – all operations succeed → EXIT_SUCCESS
+TEST_F(UpdateSparePartNumberTest, HappyPath_ReturnsSuccess)
+{
+    EXPECT_CALL(mock(), IsWritable()).WillRepeatedly(Return(true));
+    EXPECT_CALL(mock(), SetValueAny(_, _))
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(mock(), SyncToStorage())
+        .WillOnce(Return(ara::core::Result<void>()));
+
+    const int result = UpdateSparePartNumber("DB2_R_PORT", "702000381AA");
+
+    EXPECT_EQ(result, EXIT_SUCCESS);
+}
+
+/// TC-2: OpenKeyValueStorage fails → EXIT_FAILURE
+TEST_F(UpdateSparePartNumberTest, OpenKeyValueStorage_Fails_ReturnsFailure)
+{
+    g_kvsStub.openShouldFail = true;
+
+    const int result = UpdateSparePartNumber("DB2_R_PORT", "702000381AA");
+
+    EXPECT_EQ(result, EXIT_FAILURE);
+}
+
+/// TC-3: SetValue fails because storage is read-only (IsWritable = false) → EXIT_FAILURE
+TEST_F(UpdateSparePartNumberTest, SetValue_Fails_DueToReadOnlyStorage_ReturnsFailure)
+{
+    EXPECT_CALL(mock(), IsWritable()).WillRepeatedly(Return(false));
+
+    const int result = UpdateSparePartNumber("DB2_R_PORT", "702000381AA");
+
+    EXPECT_EQ(result, EXIT_FAILURE);
+}
+
+/// TC-4: SetValueAny (serialization layer) fails → EXIT_FAILURE
+TEST_F(UpdateSparePartNumberTest, SetValue_Fails_DueToStorageError_ReturnsFailure)
+{
+    EXPECT_CALL(mock(), IsWritable()).WillRepeatedly(Return(true));
+    EXPECT_CALL(mock(), SetValueAny(_, _))
+        .WillOnce(Return(ara::core::Result<void>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure))));
+
+    const int result = UpdateSparePartNumber("DB2_R_PORT", "702000381AA");
+
+    EXPECT_EQ(result, EXIT_FAILURE);
+}
+
+/// TC-5: SyncToStorage fails → EXIT_FAILURE
+TEST_F(UpdateSparePartNumberTest, SyncToStorage_Fails_ReturnsFailure)
+{
+    EXPECT_CALL(mock(), IsWritable()).WillRepeatedly(Return(true));
+    EXPECT_CALL(mock(), SetValueAny(_, _))
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(mock(), SyncToStorage())
+        .WillOnce(Return(ara::core::Result<void>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure))));
+
+    const int result = UpdateSparePartNumber("DB2_R_PORT", "702000381AA");
+
+    EXPECT_EQ(result, EXIT_FAILURE);
+}
+
+/// TC-6: The key passed to SetValue is always "sparePartNumber" regardless of the spare part value
+TEST_F(UpdateSparePartNumberTest, SetValue_AlwaysUsesSparePartNumberKey)
+{
+    EXPECT_CALL(mock(), IsWritable()).WillRepeatedly(Return(true));
+    // Verify the key argument is exactly "sparePartNumber"
+    EXPECT_CALL(mock(), SetValueAny(ara::core::StringView("sparePartNumber"), _))
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(mock(), SyncToStorage())
+        .WillOnce(Return(ara::core::Result<void>()));
+
+    UpdateSparePartNumber("DB2_R_PORT", "some_spare_part_value");
+}
+
+/// TC-7: SyncToStorage is NOT called when SetValue fails (early return guard)
+TEST_F(UpdateSparePartNumberTest, SyncToStorage_NotCalled_WhenSetValueFails)
+{
+    EXPECT_CALL(mock(), IsWritable()).WillRepeatedly(Return(true));
+    EXPECT_CALL(mock(), SetValueAny(_, _))
+        .WillOnce(Return(ara::core::Result<void>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure))));
+    EXPECT_CALL(mock(), SyncToStorage()).Times(0);
+
+    UpdateSparePartNumber("DB2_R_PORT", "702000381AA");
+}
+
+/// TC-8: SetValue and SyncToStorage are each called exactly once on success
+TEST_F(UpdateSparePartNumberTest, SetValueAndSyncToStorage_EachCalledOnce)
+{
+    EXPECT_CALL(mock(), IsWritable()).WillRepeatedly(Return(true));
+    EXPECT_CALL(mock(), SetValueAny(_, _)).Times(1)
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(mock(), SyncToStorage()).Times(1)
+        .WillOnce(Return(ara::core::Result<void>()));
+
+    UpdateSparePartNumber("DB2_R_PORT", "702000381AA");
+}
+
+/// TC-9: Different spare part number values are forwarded without altering the return code
+TEST_F(UpdateSparePartNumberTest, DifferentSparePartValues_AllReturnSuccess)
+{
+    const ara::core::String values[] = {"000000000AA", "999999999ZZ", ""};
+    for (const auto& val : values)
+    {
+        g_kvsStub.kvsInstance = std::make_shared<NiceMock<MockKeyValueStorage>>();
+        ON_CALL(*g_kvsStub.kvsInstance, IsWritable()).WillByDefault(Return(true));
+        ON_CALL(*g_kvsStub.kvsInstance, SetValueAny(_, _))
+            .WillByDefault(Return(ara::core::Result<void>()));
+        ON_CALL(*g_kvsStub.kvsInstance, SyncToStorage())
+            .WillByDefault(Return(ara::core::Result<void>()));
+
+        EXPECT_EQ(UpdateSparePartNumber("DB2_R_PORT", val), EXIT_SUCCESS)
+            << "Failed for spare part value: " << val.c_str();
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GMock class for ReadWriteAccessor (inherits ReadAccessor – all pure virtuals)
+// ─────────────────────────────────────────────────────────────────────────────
+class MockReadWriteAccessor : public ara::per::ReadWriteAccessor
+{
+public:
+    // From ReadWriteAccessor
+    MOCK_METHOD(ara::core::Result<void>, SyncToFile, (), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<void>, SetFileSize, (std::uint64_t), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<void>, WriteText, (ara::core::StringView), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<void>, WriteBinary, (ara::core::Span<const ara::core::Byte>), (noexcept, override));
+    // operator<< is not used by the SUT – provide a trivial concrete implementation
+    ara::per::ReadWriteAccessor& operator<<(ara::core::StringView /*s*/) noexcept override { return *this; }
+    // From ReadAccessor
+    MOCK_METHOD(ara::core::Result<char>, PeekChar, (), (const, noexcept, override));
+    MOCK_METHOD(ara::core::Result<ara::core::Byte>, PeekByte, (), (const, noexcept, override));
+    MOCK_METHOD(ara::core::Result<char>, GetChar, (), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<ara::core::Byte>, GetByte, (), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<ara::core::String>, ReadText, (), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<ara::core::String>, ReadText, (std::uint64_t), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<ara::core::Vector<ara::core::Byte>>, ReadBinary, (), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<ara::core::Vector<ara::core::Byte>>, ReadBinary, (std::uint64_t), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<ara::core::String>, ReadLine, (char), (noexcept, override));
+    MOCK_METHOD(std::uint64_t, GetSize, (), (const, noexcept, override));
+    MOCK_METHOD(std::uint64_t, GetPosition, (), (const, noexcept, override));
+    MOCK_METHOD(ara::core::Result<void>, SetPosition, (std::uint64_t), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<std::uint64_t>, MovePosition, (ara::per::Origin, std::int64_t), (noexcept, override));
+    MOCK_METHOD(bool, IsEof, (), (const, noexcept, override));
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GMock class for FileStorage (all pure virtuals)
+// ─────────────────────────────────────────────────────────────────────────────
+class MockFileStorage : public ara::per::FileStorage
+{
+public:
+    MOCK_METHOD((ara::core::Result<ara::core::Vector<ara::core::String>>),
+                GetAllFileNames, (), (const, noexcept, override));
+    MOCK_METHOD(ara::core::Result<bool>,
+                FileExists, (ara::core::StringView), (const, noexcept, override));
+    MOCK_METHOD((ara::core::Result<ara::per::UniqueHandle<ara::per::ReadWriteAccessor>>),
+                OpenFileReadWrite, (ara::core::StringView), (noexcept, override));
+    MOCK_METHOD((ara::core::Result<ara::per::UniqueHandle<ara::per::ReadWriteAccessor>>),
+                OpenFileReadWrite, (ara::core::StringView, ara::per::OpenMode), (noexcept, override));
+    MOCK_METHOD((ara::core::Result<ara::per::UniqueHandle<ara::per::ReadWriteAccessor>>),
+                OpenFileReadWrite,
+                (ara::core::StringView, ara::per::OpenMode, ara::core::Span<ara::core::Byte>),
+                (noexcept, override));
+    MOCK_METHOD((ara::core::Result<ara::per::UniqueHandle<ara::per::ReadAccessor>>),
+                OpenFileReadOnly, (ara::core::StringView), (noexcept, override));
+    MOCK_METHOD((ara::core::Result<ara::per::UniqueHandle<ara::per::ReadAccessor>>),
+                OpenFileReadOnly, (ara::core::StringView, ara::per::OpenMode), (noexcept, override));
+    MOCK_METHOD((ara::core::Result<ara::per::UniqueHandle<ara::per::ReadAccessor>>),
+                OpenFileReadOnly,
+                (ara::core::StringView, ara::per::OpenMode, ara::core::Span<ara::core::Byte>),
+                (noexcept, override));
+    MOCK_METHOD((ara::core::Result<ara::per::UniqueHandle<ara::per::ReadWriteAccessor>>),
+                OpenFileWriteOnly, (ara::core::StringView), (noexcept, override));
+    MOCK_METHOD((ara::core::Result<ara::per::UniqueHandle<ara::per::ReadWriteAccessor>>),
+                OpenFileWriteOnly, (ara::core::StringView, ara::per::OpenMode), (noexcept, override));
+    MOCK_METHOD((ara::core::Result<ara::per::UniqueHandle<ara::per::ReadWriteAccessor>>),
+                OpenFileWriteOnly,
+                (ara::core::StringView, ara::per::OpenMode, ara::core::Span<ara::core::Byte>),
+                (noexcept, override));
+    MOCK_METHOD(ara::core::Result<void>, DeleteFile, (ara::core::StringView), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<void>, RecoverFile, (ara::core::StringView), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<void>, ResetFile, (ara::core::StringView), (noexcept, override));
+    MOCK_METHOD(ara::core::Result<std::uint64_t>, GetCurrentFileSize, (ara::core::StringView), (const, noexcept, override));
+    MOCK_METHOD(ara::core::Result<ara::per::FileInfo>, GetFileInfo, (ara::core::StringView), (const, noexcept, override));
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Helper: build a UniqueHandle<ReadWriteAccessor> from a shared_ptr via
+//         HandleFactory (friend of UniqueHandle<T>).
+// ─────────────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// Helper: build a UniqueHandle<ReadWriteAccessor> from a unique_ptr.
+// ─────────────────────────────────────────────────────────────────────────────
+static ara::per::UniqueHandle<ara::per::ReadWriteAccessor>
+MakeRwHandle(std::unique_ptr<ara::per::ReadWriteAccessor> ptr)
+{
+    return ara::per::HandleFactory::MakeUniqueHandle<ara::per::ReadWriteAccessor>(
+        std::move(ptr));
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Test fixture for WriteToFile
+//
+// Strategy: a NiceMock<MockReadWriteAccessor> is heap-allocated and its raw
+// pointer is remembered for EXPECT_CALL / ON_CALL.  A shared_ptr holds
+// temporary ownership; on the first OpenFileReadWrite call the shared_ptr
+// releases its raw pointer into a unique_ptr that becomes the UniqueHandle.
+// All expectations are verified before WriteToFile returns.
+// ─────────────────────────────────────────────────────────────────────────────
+class WriteToFileTest : public ::testing::Test
+{
+protected:
+    void SetUp() override
+    {
+        g_fsStub.openShouldFail = false;
+        g_fsStub.fsInstance     = std::make_shared<NiceMock<MockFileStorage>>();
+
+        auto owned = new NiceMock<MockReadWriteAccessor>();
+        rwRaw_ = owned;
+
+        ON_CALL(*rwRaw_, WriteText(_))
+            .WillByDefault(Return(ara::core::Result<void>()));
+        ON_CALL(*rwRaw_, SyncToFile())
+            .WillByDefault(Return(ara::core::Result<void>()));
+
+        ON_CALL(*g_fsStub.fsInstance,
+                OpenFileReadWrite(::testing::An<ara::core::StringView>(),
+                                  ::testing::An<ara::per::OpenMode>()))
+            .WillByDefault([this](ara::core::StringView, ara::per::OpenMode) {
+                // Transfer ownership to a unique_ptr — may only be called once.
+                auto uptr = std::unique_ptr<ara::per::ReadWriteAccessor>(rwRaw_);
+                rwRaw_ = nullptr;  // ownership transferred; TearDown must not delete
+                return ara::core::Result<ara::per::UniqueHandle<ara::per::ReadWriteAccessor>>(
+                    MakeRwHandle(std::move(uptr)));
+            });
+    }
+
+    void TearDown() override
+    {
+        // If OpenFileReadWrite was never called (or failed), rwRaw_ still owns
+        // the mock — delete it to avoid GMock's leaked-object warning.
+        if (rwRaw_ != nullptr)
+        {
+            delete rwRaw_;
+            rwRaw_ = nullptr;
+        }
+        g_fsStub.fsInstance.reset();
+    }
+
+    MockFileStorage&        fsMock() { return *g_fsStub.fsInstance; }
+    MockReadWriteAccessor&  rwMock() { return *rwRaw_; }
+
+    NiceMock<MockReadWriteAccessor>* rwRaw_{nullptr};
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Test cases for WriteToFile
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// TC-1: Happy path – all operations succeed; no crash, no assertions fired
+TEST_F(WriteToFileTest, HappyPath_AllOperationsSucceed)
+{
+    EXPECT_CALL(rwMock(), WriteText(_))
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(rwMock(), SyncToFile())
+        .WillOnce(Return(ara::core::Result<void>()));
+
+    WriteToFile("File_R_Port", "test.txt", "hello", ara::per::OpenMode::kTruncate);
+}
+
+/// TC-2: OpenFileStorage fails – WriteText and SyncToFile must NOT be called
+TEST_F(WriteToFileTest, OpenFileStorage_Fails_DoesNotProceed)
+{
+    g_fsStub.openShouldFail = true;
+
+    EXPECT_CALL(rwMock(), WriteText(_)).Times(0);
+    EXPECT_CALL(rwMock(), SyncToFile()).Times(0);
+
+    WriteToFile("File_R_Port", "test.txt", "hello", ara::per::OpenMode::kTruncate);
+}
+
+/// TC-3: OpenFileReadWrite fails – WriteText and SyncToFile must NOT be called
+TEST_F(WriteToFileTest, OpenFileReadWrite_Fails_DoesNotProceed)
+{
+    EXPECT_CALL(fsMock(), OpenFileReadWrite(
+                              ::testing::An<ara::core::StringView>(),
+                              ::testing::An<ara::per::OpenMode>()))
+        .WillOnce(Return(ara::core::Result<ara::per::UniqueHandle<ara::per::ReadWriteAccessor>>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kFileNotFound))));
+
+    EXPECT_CALL(rwMock(), WriteText(_)).Times(0);
+    EXPECT_CALL(rwMock(), SyncToFile()).Times(0);
+
+    WriteToFile("File_R_Port", "test.txt", "hello", ara::per::OpenMode::kTruncate);
+}
+
+/// TC-4: WriteText fails – SyncToFile must NOT be called
+TEST_F(WriteToFileTest, WriteText_Fails_SyncNotCalled)
+{
+    EXPECT_CALL(rwMock(), WriteText(_))
+        .WillOnce(Return(ara::core::Result<void>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure))));
+    EXPECT_CALL(rwMock(), SyncToFile()).Times(0);
+
+    WriteToFile("File_R_Port", "test.txt", "hello", ara::per::OpenMode::kTruncate);
+}
+
+/// TC-5: SyncToFile fails – function completes without aborting
+TEST_F(WriteToFileTest, SyncToFile_Fails_CompletesGracefully)
+{
+    EXPECT_CALL(rwMock(), WriteText(_))
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(rwMock(), SyncToFile())
+        .WillOnce(Return(ara::core::Result<void>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure))));
+
+    WriteToFile("File_R_Port", "test.txt", "hello", ara::per::OpenMode::kTruncate);
+}
+
+/// TC-6: WriteText and SyncToFile are each called exactly once on the happy path
+TEST_F(WriteToFileTest, WriteTextAndSyncToFile_EachCalledOnce)
+{
+    EXPECT_CALL(rwMock(), WriteText(_)).Times(1)
+        .WillOnce(Return(ara::core::Result<void>()));
+    EXPECT_CALL(rwMock(), SyncToFile()).Times(1)
+        .WillOnce(Return(ara::core::Result<void>()));
+
+    WriteToFile("File_R_Port", "test.txt", "hello", ara::per::OpenMode::kTruncate);
+}
+
+/// TC-7: OpenFileReadWrite receives the correct filename and mode arguments
+TEST_F(WriteToFileTest, OpenFileReadWrite_ReceivesCorrectArguments)
+{
+    const ara::core::StringView expectedFile{"my_file.txt"};
+    const ara::per::OpenMode    expectedMode{ara::per::OpenMode::kAtTheEnd};
+
+    EXPECT_CALL(fsMock(),
+                OpenFileReadWrite(expectedFile, expectedMode))
+        .WillOnce([this](ara::core::StringView, ara::per::OpenMode) {
+            auto uptr = std::unique_ptr<ara::per::ReadWriteAccessor>(rwRaw_);
+            rwRaw_ = nullptr;
+            return ara::core::Result<ara::per::UniqueHandle<ara::per::ReadWriteAccessor>>(
+                MakeRwHandle(std::move(uptr)));
+        });
+
+    WriteToFile("File_R_Port", expectedFile, "data", expectedMode);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Test fixture for ReadFromDatabase
+// ─────────────────────────────────────────────────────────────────────────────
+class ReadFromDatabaseTest : public ::testing::Test
+{
+protected:
+    void SetUp() override
+    {
+        g_kvsStub.openShouldFail = false;
+        g_kvsStub.kvsInstance    = std::make_shared<NiceMock<MockKeyValueStorage>>();
+
+        // Default: FetchValueFromRamtable returns an error so GetValue<T> fails.
+        // ReadFromDatabase still returns true in that path — the key tests are
+        // (a) return false only on OpenKeyValueStorage failure, and
+        // (b) FetchValueFromRamtable is called with the correct key.
+        ON_CALL(*g_kvsStub.kvsInstance, FetchValueFromRamtable(_, _))
+            .WillByDefault(Return(ara::core::Result<ara::core::Vector<uint8_t>>::FromError(
+                ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure))));
+    }
+
+    void TearDown() override
+    {
+        g_kvsStub.kvsInstance.reset();
+    }
+
+    MockKeyValueStorage& mock() { return *g_kvsStub.kvsInstance; }
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Test cases for ReadFromDatabase
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// TC-1: OpenKeyValueStorage fails → returns false
+TEST_F(ReadFromDatabaseTest, OpenKeyValueStorage_Fails_ReturnsFalse)
+{
+    g_kvsStub.openShouldFail = true;
+
+    const bool result = ReadFromDatabase("DB1_R_PORT", "test_key");
+
+    EXPECT_FALSE(result);
+}
+
+/// TC-2: OpenKeyValueStorage succeeds, GetValue fails → still returns true
+/// (ReadFromDatabase only returns false on OpenKeyValueStorage failure)
+TEST_F(ReadFromDatabaseTest, OpenKeyValueStorage_Succeeds_GetValue_Fails_ReturnsTrue)
+{
+    EXPECT_CALL(mock(), FetchValueFromRamtable(_, _))
+        .WillOnce(Return(ara::core::Result<ara::core::Vector<uint8_t>>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure))));
+
+    const bool result = ReadFromDatabase("DB1_R_PORT", "test_key");
+
+    EXPECT_TRUE(result);
+}
+
+/// TC-3: FetchValueFromRamtable is called with exactly the key passed to ReadFromDatabase
+TEST_F(ReadFromDatabaseTest, GetValue_CalledWithCorrectKey)
+{
+    EXPECT_CALL(mock(), FetchValueFromRamtable(ara::core::StringView("my_key"), _))
+        .WillOnce(Return(ara::core::Result<ara::core::Vector<uint8_t>>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure))));
+
+    ReadFromDatabase("DB1_R_PORT", "my_key");
+}
+
+/// TC-4: FetchValueFromRamtable is NOT called when OpenKeyValueStorage fails
+TEST_F(ReadFromDatabaseTest, FetchValueFromRamtable_NotCalled_WhenOpenFails)
+{
+    g_kvsStub.openShouldFail = true;
+
+    EXPECT_CALL(mock(), FetchValueFromRamtable(_, _)).Times(0);
+
+    ReadFromDatabase("DB1_R_PORT", "test_key");
+}
+
+/// TC-5: FetchValueFromRamtable is called exactly once per ReadFromDatabase invocation
+TEST_F(ReadFromDatabaseTest, FetchValueFromRamtable_CalledExactlyOnce)
+{
+    EXPECT_CALL(mock(), FetchValueFromRamtable(_, _)).Times(1)
+        .WillOnce(Return(ara::core::Result<ara::core::Vector<uint8_t>>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure))));
+
+    ReadFromDatabase("DB1_R_PORT", "test_key");
+}
+
+/// TC-6: Empty key string is accepted – function returns true when OpenKVS succeeds
+TEST_F(ReadFromDatabaseTest, EmptyKey_OpenSucceeds_ReturnsTrue)
+{
+    const bool result = ReadFromDatabase("DB1_R_PORT", "");
+
+    EXPECT_TRUE(result);
+}
+
+/// TC-7: Return value is strictly false (not merely falsy) when OpenKVS fails
+TEST_F(ReadFromDatabaseTest, ReturnValue_IsFalse_OnOpenFailure)
+{
+    g_kvsStub.openShouldFail = true;
+
+    EXPECT_EQ(ReadFromDatabase("DB1_R_PORT", "any_key"), false);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Helper: build a Vector<uint8_t> that Serde<ara::core::String> can deserialize.
+// Format: 8-byte little-endian length prefix followed by raw character bytes.
+// ─────────────────────────────────────────────────────────────────────────────
+static ara::core::Vector<uint8_t>
+SerializeString(const std::string& s)
+{
+    ara::core::Vector<uint8_t> buf(sizeof(uint64_t) + s.size());
+    const uint64_t len = static_cast<uint64_t>(s.size());
+    std::memcpy(buf.data(), &len, sizeof(uint64_t));
+    std::memcpy(buf.data() + sizeof(uint64_t), s.data(), s.size());
+    return buf;
+}
+
+/// TC-8: GetValue succeeds – result.HasValue() true-branch is taken → returns true
+TEST_F(ReadFromDatabaseTest, GetValue_Succeeds_ReturnsTrue)
+{
+    EXPECT_CALL(mock(), FetchValueFromRamtable(ara::core::StringView("test_key"), _))
+        .WillOnce(Return(
+            ara::core::Result<ara::core::Vector<uint8_t>>(SerializeString("stored_value"))));
+
+    const bool result = ReadFromDatabase("DB1_R_PORT", "test_key");
+
+    EXPECT_TRUE(result);
+}
+
+/// TC-9: GetValue succeeds with an empty string value – true-branch still taken
+TEST_F(ReadFromDatabaseTest, GetValue_Succeeds_EmptyValue_ReturnsTrue)
+{
+    EXPECT_CALL(mock(), FetchValueFromRamtable(_, _))
+        .WillOnce(Return(
+            ara::core::Result<ara::core::Vector<uint8_t>>(SerializeString(""))));
+
+    const bool result = ReadFromDatabase("DB1_R_PORT", "test_key");
+
+    EXPECT_TRUE(result);
+}
