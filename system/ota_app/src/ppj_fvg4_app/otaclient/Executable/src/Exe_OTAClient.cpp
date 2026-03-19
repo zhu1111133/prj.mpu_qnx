@@ -54,11 +54,16 @@
 #include "ucmmrequester.hpp"
 //#include "variantrequester.hpp"
 #include "vehicledatarequester.hpp"
+#ifdef Enable_CANFlash
 #include "McuCanFlash.hpp"
+#endif
 #include "vdarequester.hpp"
 #include "vsmrequester.hpp"
+#ifdef Enable_DoipFlash
 #include "diagprovider.hpp"
+#endif
 #include "SecRequester.hpp"
+
 
 
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
@@ -88,7 +93,9 @@ using bosch::bsw::otaclient::ComponentParameterRef;
 using bosch::bsw::otaclient::ComponentsManager;
 //using bosch::bsw::otaclient::DaProvider;
 using bosch::bsw::otaclient::DataMgr;
+#ifdef Enable_DoipFlash
 using bosch::bsw::otaclient::DiagProvider;
+#endif
 //using bosch::bsw::otaclient::DiagRequester;
 using bosch::bsw::otaclient::FunctionManager;
 using bosch::bsw::otaclient::OtaPersistence;
@@ -99,7 +106,9 @@ using bosch::bsw::otaclient::UCMMRequester;
 using bosch::bsw::otaclient::VdaRequester;
 using bosch::bsw::otaclient::VehicleDataRequester;
 using bosch::bsw::otaclient::SecRequester;
+#ifdef Enable_CANFlash
 using bosch::bsw::otaclient::McuCanFlash;
+#endif
 
 using bosch::bsw::otaclient::VsmRequester;
 using bosch::bsw::swupdate::com::Event;
@@ -211,7 +220,9 @@ int main(int argc, char* argv[]) // PRQA S 1509 ++ // Auto-added QAC suppression
             /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
             componentsManager->start(
                 std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager)),
+                #ifdef Enable_DoipFlash
                 std::make_shared<DiagProvider>(parameterRef, std::make_unique<Event>(EventId::EventDiagProvider)),
+                #endif
                 //std::make_shared<DaProvider>(parameterRef, std::make_unique<Event>(EventId::EventDaProvider)),
                 std::make_unique<StmRequester>(parameterRef, std::make_unique<Event>(EventId::EventStmRequester)),
                 std::make_unique<UCMMRequester>(parameterRef, std::make_unique<Event>(EventId::EventUcmmRequester), payloadSize),
@@ -221,9 +232,11 @@ int main(int argc, char* argv[]) // PRQA S 1509 ++ // Auto-added QAC suppression
                 std::make_unique<VsmRequester>(parameterRef, std::make_unique<Event>(EventId::EventVsmRequester)),
                 //std::make_unique<DiagRequester>(parameterRef, std::make_unique<Event>(EventId::EventDiagRequester)),
                 //std::make_unique<SecurityRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecurityRequester)),
-                std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider)),
-                std::make_unique<SecRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecRequester)),
-                std::make_unique<McuCanFlash>(parameterRef, std::make_unique<Event>(EventId::EventMcuCanFlash))
+                 std::make_unique<SecRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecRequester)),
+                std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider))               
+                #ifdef Enable_CANFlash
+                ,std::make_unique<McuCanFlash>(parameterRef, std::make_unique<Event>(EventId::EventMcuCanFlash))
+                #endif
 
                 );
 
