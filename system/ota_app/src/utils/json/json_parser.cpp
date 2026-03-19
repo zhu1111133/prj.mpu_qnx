@@ -142,20 +142,27 @@ void JsonParser::set_error(JsonInputInterface& input)
 const char* JsonParserInterface::get_error_text(const JsonError error_code)
 {
     switch (error_code) {
-    case JSON_NO_ERROR:
+    case JSON_NO_ERROR: {
         return "no error";
-    case JSON_OUT_OF_MEMORY:
+    }
+    case JSON_OUT_OF_MEMORY: {
         return "internal memory exhausted";
-    case JSON_PARSE_ERROR:
+    }
+    case JSON_PARSE_ERROR: {
         return "parse error";
-    case JSON_CALL_ERROR:
+    }
+    case JSON_CALL_ERROR: {
         return "maximum caller deepness reached";
-    case JSON_STORER_ERROR:
+    }
+    case JSON_STORER_ERROR: {
         return "storer object reports an error";
-    case JSON_MEMORY_ERROR:
+    }
+    case JSON_MEMORY_ERROR: {
         return "internal memory error";
-    default:
+    }
+    default: {
         return "unknown error";
+    }
     }
 }
 

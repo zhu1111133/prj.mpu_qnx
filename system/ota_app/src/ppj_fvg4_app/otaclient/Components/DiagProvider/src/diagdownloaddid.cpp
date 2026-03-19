@@ -444,10 +444,10 @@ Bool DiagDownloadDid::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String d
         return ret;
     }
 
-    for (const auto item : data) {
-        // pragma m2cpp suppress 5404 "Argument explicitly cast to unsigned char as per C++ standard requirement"
-        // PRQA S 3145 5404 EOF
-        if (static_cast<bool>(std::isprint(static_cast<unsigned char>(item)) || std::isspace(static_cast<unsigned char>(item)))) { 
+    for (unsigned char item : data) {
+        /* PRQA S 3145 5404 EOF */
+        if ((std::isprint(item) != 0) || (std::isspace(item) != 0)) {
+            // valid character
             ret = true;
         }
         else {

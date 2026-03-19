@@ -150,7 +150,7 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const UpgradeResu
 
 inline UpgradeStepType upgradeResult2Step(UpgradeResultType result)
 {
-    static const Map<UpgradeResultType, UpgradeStepType> stepMap =
+    const Map<UpgradeResultType, UpgradeStepType> stepMap =
         {
             {UpgradeResultType::kIdle, UpgradeStepType::kIdle},
             {UpgradeResultType::kTransferring, UpgradeStepType::kPreInstall},
@@ -181,7 +181,7 @@ inline UpgradeStepType upgradeResult2Step(UpgradeResultType result)
             {UpgradeResultType::kFinalSucceed, UpgradeStepType::kPostInstall},
             {UpgradeResultType::kInvalid, UpgradeStepType::kPreInstall},
         };
-    const auto& it = stepMap.find(result);
+    const auto it = stepMap.find(result);
     if (it != stepMap.end()) {
         return it->second;
     }
@@ -211,7 +211,7 @@ inline Bool isPostInstall(UpgradeResultType result)
 // any failure during the whole campaign, including transferring process
 inline Bool isUpgradeFailed(UpgradeResultType result)
 {
-    static const std::set<UpgradeResultType> failedSet = {
+    const std::set<UpgradeResultType> failedSet = {
         UpgradeResultType::kTransferFailed,
         UpgradeResultType::kPreInstallFailed,
         UpgradeResultType::kInstallFailed,

@@ -65,7 +65,7 @@ public:
      * @param[in] max_caller_deepness : maximum recursion that is allowed from the caller
      * @return "JSON_NO_ERROR" or cause of failure. see "json_types.h"
      */
-    JsonError parse(JsonInputInterface& input, const uint32_t max_caller_deepness) noexcept override;
+    JsonError parse(JsonInputInterface& input, const uint32_t max_caller_deepness) noexcept final;
 
     /**
      * @brief get error position of parsed text
@@ -74,7 +74,7 @@ public:
      * @param [in] line_position : position in the line.
      * @return true if some error occurred, false if not. References are only updated if return value is true
      */
-    bool get_error_position(uint32_t& pos, uint32_t& line, uint32_t& line_position) const noexcept override final;
+    bool get_error_position(uint32_t& pos, uint32_t& line, uint32_t& line_position) const noexcept final;
 
     /**
      * @brief Create method for the different items. The first character decides which type
@@ -83,7 +83,7 @@ public:
      * @return pointer ot ther new created item or "nullptr". "nullptr" means that the
      *         parser runs out of memory
      */
-    JsonParserBaseItem* create(const char first_char) noexcept override final
+    JsonParserBaseItem* create(const char first_char) noexcept final
     {
         return m_factory.create(first_char, *this);
     }
@@ -91,24 +91,24 @@ public:
      * @brief return the object of type "JsonStorerInterface" that was given to the creator function
      * @return the storer.
      */
-    JsonStorerInterface& get_json_storer() noexcept override final { return m_json_storer; }
+    JsonStorerInterface& get_json_storer() noexcept final { return m_json_storer; }
     /**
      * @brief add extra char on heap for the current item. This works only for the last item that was created on memory.
      *        This function is used to handle variable length strings.
      * @return "false" -> parser runs out of memory
      */
-    bool add_extra_char() noexcept override final { return m_factory.add_extra_char(); }
+    bool add_extra_char() noexcept final { return m_factory.add_extra_char(); }
     /**
      * @brief reset the pointer of the current memory back to an older value.
      * @param [in] old_memory : old memory pointer
      * @return "false" -> old memory is not in the currently used area
      */
-    bool set_old_memory(void* old_memory) noexcept override final { return m_factory.set_old_memory(old_memory); }
+    bool set_old_memory(void* old_memory) noexcept final { return m_factory.set_old_memory(old_memory); }
     /**
      * @brief increment and check maximum caller deepness.
      * @return false -> maximum deepness reached
      */
-    bool increment_caller_deepness() noexcept override final
+    bool increment_caller_deepness() noexcept final
     {
         ++m_current_call_deepness;
         return (m_current_call_deepness <= m_max_caller_deepness);
@@ -117,7 +117,7 @@ public:
      * @brief decrement and check if caller deepness still >= 0.
      * @return false -> decrement failure
      */
-    bool decrement_caller_deepness() noexcept override final
+    bool decrement_caller_deepness() noexcept final
     {
         if (m_current_call_deepness > 0) {
             --m_current_call_deepness;
@@ -134,7 +134,7 @@ public:
      *                 value of this function is "JSON_NO_ERROR"
      * @return JSON_NO_ERROR or some error occurred. See "json_types.h" for more infos-
      */
-    JsonError get_first_char_after_whiterspace(JsonInputInterface& input, char& c) noexcept override final;
+    JsonError get_first_char_after_whiterspace(JsonInputInterface& input, char& c) noexcept final;
 
 private:
     void set_error(JsonInputInterface& input);

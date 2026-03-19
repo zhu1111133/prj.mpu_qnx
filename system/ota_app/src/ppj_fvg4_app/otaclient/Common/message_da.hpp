@@ -234,7 +234,7 @@ public:
             {DaGetResultDef::kInvalid, "kInvalid"},
         };
 
-        auto it = resultStrMap.find(result);
+        const auto it = resultStrMap.find(result);
         if (it != resultStrMap.end()) {
             out << it->second;
         }
@@ -274,7 +274,7 @@ public:
             {DaInstallErrorCode::kLastErrorCode, "kLastErrorCode"},
         };
 
-        auto it = resultStrMap.find(code);
+        const auto it = resultStrMap.find(code);
         if (it != resultStrMap.end()) {
             out << it->second;
         }

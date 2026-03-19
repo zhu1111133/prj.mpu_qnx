@@ -127,7 +127,7 @@ public:
     JsonError parse_char_no_store(JsonInputInterface& input) const noexcept
     {
         JsonError return_value = JSON_PARSE_ERROR;
-        char c;
+        char c = 0;
         if (input.get(c)) {
             if (c == T) {
                 return_value = JSON_NO_ERROR;
@@ -138,6 +138,10 @@ public:
         }
         return return_value;
     }
+
+     /* Prevent c_str() on temporaries which would return pointer to internal storage that may
+         dangle. The rvalue-qualified overload was removed to avoid overload/virtual conflicts
+         on some toolchains. Do not call c_str() on temporaries. */
 
 protected:
     JsonParserInterface& m_parser; /**< parser the item is connected to */
@@ -162,30 +166,30 @@ public:
      * @param[in] input : object to read the data from
      * @return always "JSON_PARSE_ERROR". See "json_types.h"
      */
-    virtual JsonError parse(JsonInputInterface&) noexcept override { return JSON_PARSE_ERROR; }
+    JsonError parse(JsonInputInterface&) noexcept final { return JSON_PARSE_ERROR; }
     /**
      * @brief add item to object with the storer
      * @param[in] storer : storer that handles the storage
      * @param[in] name : name of the item
      * @return false -> fails always
      */
-    virtual bool add_object_storer(JsonStorerInterface&, const char*) noexcept override { return false; }
+    bool add_object_storer(JsonStorerInterface&, const char*) noexcept final { return false; }
     /**
      * @brief add item to array with the storer
      * @param[in] storer : storer that handles the storage
      * @return false -> fails always
      */
-    virtual bool add_array_storer(JsonStorerInterface&) noexcept override { return false; }
+    bool add_array_storer(JsonStorerInterface&) noexcept final { return false; }
     /**
      * @brief method for getting the stored string or a default string defined for each class
      * @return returns always "INVALID"
      */
-    virtual const char* c_str() const noexcept override { return "INVALID"; }
+    const char* c_str() const noexcept final { return "INVALID"; }
     /**
      * @brief method for checking if the item is simple type
      * @return false
      */
-    virtual bool is_simple_type() const noexcept override { return false; }
+    bool is_simple_type() const noexcept final { return false; }
 };
 
 /**
@@ -210,7 +214,7 @@ public:
      * @brief method for getting the stored string.
      * @return returns the stored string
      */
-    virtual const char* c_str() const noexcept override { return m_string; }
+    const char* c_str() const noexcept override { return m_string; }
     /**
      * @brief template for reading a charater from input and check for a value.
      *        If the check is successful, it will be store at the end of the string
@@ -222,7 +226,7 @@ public:
     JsonError parse_char(JsonInputInterface& input) noexcept
     {
         JsonError return_value = JSON_PARSE_ERROR;
-        char c;
+        char c = 0;
         if (input.get(c)) {
             if (c == T) {
                 if (push_back(c)) {
@@ -250,7 +254,7 @@ public:
     JsonError parse_char(JsonInputInterface& input) noexcept
     {
         JsonError return_value = JSON_PARSE_ERROR;
-        char c;
+        char c = 0;
         if (input.get(c)) {
             if (c >= T1 && c <= T2) {
                 if (push_back(c)) {
@@ -274,7 +278,7 @@ protected:
      */
     bool push_back(const char c) noexcept;
 
-    size_t m_string_current_pos; /**< position in string */
+    size_t m_string_current_pos{0}; /**< position in string */
     /* must be the last entry in memory !!! */
     char m_string[1]; /**< start of the string in memory */
 };

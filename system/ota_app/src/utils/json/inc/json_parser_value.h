@@ -47,34 +47,34 @@ public:
      * @param[in] input : object to read the data from
      * @return "JSON_NO_ERROR" or cause of failure. see "json_types.h"
      */
-    JsonError parse(JsonInputInterface& input) noexcept override final;
+    JsonError parse(JsonInputInterface& input) noexcept final;
     /**
      * @brief method for getting the stored string or a default string defined for each class
      * @return returns always "VALUE"
      */
-    const char* c_str() const noexcept override final { return "VALUE"; }
+    const char* c_str() const noexcept final { return "VALUE"; }
     /**
      * @brief set the name
      */
-    void set_name(const char* name) noexcept override final { m_name = name; }
+    void set_name(const char* name) noexcept final { m_name = name; }
     /**
      * @brief add item to object with the storer
      * @param[in] storer : storer that handles the storage
      * @param[in] name : name of the item
      * @return return value of the storer
      */
-    bool add_object_storer(JsonStorerInterface&, const char*) noexcept override final { return false; }
+    bool add_object_storer(JsonStorerInterface&, const char*) noexcept final { return false; }
     /**
      * @brief add item to array with the storer
      * @param[in] storer : storer that handles the storage
      * @return return value of the storer
      */
-    bool add_array_storer(JsonStorerInterface&) noexcept override final { return false; }
+    bool add_array_storer(JsonStorerInterface&) noexcept final { return false; }
     /**
      * @brief method for checking if the item is simple
      * @return always false
      */
-    bool is_simple_type() const noexcept override final { return false; }
+    bool is_simple_type() const noexcept final { return false; }
 
 private:
     /**

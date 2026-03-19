@@ -86,7 +86,7 @@ private:
     template <class T>
     JsonParserBaseItem* allocateItem(JsonParserInterface& parser)
     {
-        void* ptr = m_json_memory.allocate<T>();
+        void* const ptr = m_json_memory.allocate<T>();
         if (ptr) {
             return new (ptr) T(parser);
         }

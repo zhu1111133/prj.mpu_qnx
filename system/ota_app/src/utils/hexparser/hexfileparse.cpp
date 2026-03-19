@@ -19,6 +19,7 @@
 /// @remarks
 
 #include "hexfileparse.hpp"
+#include <iostream>
 
 namespace bosch
 {
@@ -36,7 +37,7 @@ Int32 FileLoader::LoadFile(const char* file)
     /* PRQA S 3600 EOF #RB_DEVIATION_PJ-W3_qacpp_3600 */
     const Int32 fd = open(file, O_RDONLY);
     if (fd < 0) {
-        std::ignore = printf("ERROR: failed to open file.\n");
+        std::cerr << "ERROR: failed to open file." << std::endl;
         return -1;
     }
 
@@ -46,7 +47,7 @@ Int32 FileLoader::LoadFile(const char* file)
         fl_raw_data_ptr_ = reinterpret_cast<char*>(mmap(NULL, fl_raw_data_size_, PROT_READ, MAP_PRIVATE, fd, 0)); /*PRQA S 1024 EOF*/
     }
     else {
-        std::ignore = printf("ERROR: failed to lseek.\n");
+        std::cerr << "ERROR: failed to lseek." << std::endl;
         std::ignore = close(fd);
         return -1;
     }
@@ -55,7 +56,7 @@ Int32 FileLoader::LoadFile(const char* file)
     /* PRQA S 3080 EOF #RB_DEVIATION_PJ-W3_qacpp_3080 */
     /* PRQA S 2895 EOF #RB_DEVIATION_PJ-W3_qacpp_2895 */
     if (MAP_FAILED == fl_raw_data_ptr_) {
-        std::ignore = printf("ERROR: failed to read data....\n");
+        std::cerr << "ERROR: failed to read data...." << std::endl;
         return -1;
     }
     else {

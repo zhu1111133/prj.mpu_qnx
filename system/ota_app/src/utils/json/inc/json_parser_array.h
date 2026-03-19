@@ -47,35 +47,35 @@ public:
      * @param[in] input : object to read the data from
      * @return "JSON_NO_ERROR" or cause of failure. see "json_types.h"
      */
-    JsonError parse(JsonInputInterface& input) noexcept override final;
+    JsonError parse(JsonInputInterface& input) noexcept final;
     /**
      * @brief method for getting the stored string or a default string defined for each class
      * @return returns always "ARRAY"
      */
-    const char* c_str() const noexcept override final { return "ARRAY"; }
+    const char* c_str() const noexcept final { return "ARRAY"; }
     /**
      * @brief method for checking if the item is simple type
      * @return false because an array is more complex
      */
-    bool is_simple_type() const noexcept override final { return false; }
+    bool is_simple_type() const noexcept final { return false; }
     /**
      * @brief method for checking if the item is an array
      * @return true
      */
-    bool is_array() const noexcept override final { return true; }
+    bool is_array() const noexcept final { return true; }
     /**
      * @brief add item to object with the storer
      * @param[in] storer : storer that handles the storage
      * @param[in] name : name of the item
      * @return false -> fails always
      */
-    bool add_object_storer(JsonStorerInterface&, const char*) noexcept override final { return false; }
+    bool add_object_storer(JsonStorerInterface&, const char*) noexcept final { return false; }
     /**
      * @brief add item to array with the storer
      * @param[in] storer : storer that handles the storage
      * @return false -> fails always
      */
-    bool add_array_storer(JsonStorerInterface&) noexcept override final { return false; }
+    bool add_array_storer(JsonStorerInterface&) noexcept final { return false; }
 
 private:
     /**

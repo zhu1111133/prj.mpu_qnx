@@ -35,6 +35,8 @@ namespace fsm
 class FiniteStateMachine final
 {
 public:
+    // Explicit default constructor
+    FiniteStateMachine() noexcept = default;
     constexpr static const std::size_t input_size = 10;  /// Input size
     constexpr static const std::size_t state_size = 10;  /// Size of state
     constexpr static const std::size_t output_size = 2;  /// Output size

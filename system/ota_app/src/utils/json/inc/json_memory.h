@@ -45,8 +45,7 @@ public:
      */
     static inline uintptr_t get_aligned_mem(void* mem) noexcept
     {
-        uintptr_t memory_ptr_value;
-        memory_ptr_value = reinterpret_cast<uintptr_t>(mem);
+        uintptr_t memory_ptr_value = reinterpret_cast<uintptr_t>(mem);
         memory_ptr_value += (ALIGNMENT - 1);
         memory_ptr_value &= ~(ALIGNMENT - 1);
         return memory_ptr_value;
@@ -62,7 +61,7 @@ public:
         , m_end_of_memory(reinterpret_cast<uint8_t*>(memory) + size)
         , m_current_memory(reinterpret_cast<uint8_t*>(memory))
     {
-        uintptr_t memory_ptr_value = get_aligned_mem(m_current_memory);
+        const uintptr_t memory_ptr_value = get_aligned_mem(m_current_memory);
         if (memory_ptr_value <= reinterpret_cast<uintptr_t>(m_end_of_memory)) {
             m_current_memory = reinterpret_cast<uint8_t*>(memory_ptr_value);
         }
@@ -113,7 +112,7 @@ public:
     void* allocate() noexcept
     {
         T* memory = nullptr;
-        uintptr_t memory_ptr_value = get_aligned_mem(m_current_memory);
+        const uintptr_t memory_ptr_value = get_aligned_mem(m_current_memory);
         if (memory_ptr_value + sizeof(T) <= reinterpret_cast<uintptr_t>(m_end_of_memory)) {
             m_current_memory = reinterpret_cast<uint8_t*>(memory_ptr_value);
             memory = reinterpret_cast<T*>(m_current_memory);

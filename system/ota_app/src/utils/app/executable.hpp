@@ -25,6 +25,6 @@ namespace Executable
 {
 // PRQA S 1525 EOF #RB_DEVIATION_PJ - W3_rcma_1525
 // PRQA S 1723 EOF #RB_DEVIATION_PJ - W3_rcma_1723
-extern std::atomic<bool> stopMain;
+inline std::atomic<bool> stopMain{false};
 }  // namespace Executable
 #endif
