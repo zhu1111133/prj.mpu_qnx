@@ -68,18 +68,16 @@ stages:
           workspace:
             clean: all
           container: ${{ parameters.VARIANT.taco.docker_image }}
-        
 
           steps:
-            - ${{ if ne(coalesce(parameters.VARIANT.taco.fast.pr, 'false'), 'true') }}:
+
+            - checkout: none
+            - ${{ if eq(variables['System.PullRequest.PullRequestId'], '') }}:
               - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
 
-            - ${{ if eq(variables['System.PullRequest.PullRequestId'], '') }}:
-              - template: /.pipelines/lib/custom/jobs/taco/taco_fast_trigger.yml
-                parameters:
-                  VARIANT: ${{ parameters.VARIANT }}
-
-
+            - template: /.pipelines/lib/custom/jobs/taco/taco_fast_trigger.yml
+              parameters:
+                VARIANT: ${{ parameters.VARIANT }}
 
         - template: templates/jobs/trigger-fast-cfg.yml@FASTPipelineTemplates
           parameters:
@@ -117,22 +115,21 @@ stages:
           workspace:
             clean: all
           container: ${{ parameters.VARIANT.taco.docker_image }}
-          condition: always()
+          condition: and(always(), ne(variables['Build.Reason'], 'PullRequest'))
           steps:
-            - ${{ if ne(coalesce(parameters.VARIANT.taco.fast.pr, 'false'), 'true') }}:
-              - checkout: self
-                clean: true
-                path: $(code_repo_name)
+            - checkout: self
+              clean: true
+              path: $(code_repo_name)
 
-              - template: /.pipelines/lib/custom/jobs/taco/taco_fast_fetch.yml
-                parameters:
-                  VARIANT: ${{ parameters.VARIANT }}
-                  FAST_VARIANT: ${{ fast_variant }}
+            - template: /.pipelines/lib/custom/jobs/taco/taco_fast_fetch.yml
+              parameters:
+                VARIANT: ${{ parameters.VARIANT }}
+                FAST_VARIANT: ${{ fast_variant }}
 
         - job: publish_smoke_reports
           displayName: "Upload Smoke Test Reports"
           dependsOn: taco_${{ parameters.VARIANT.name }}_fetch
-          condition: and( succeeded(), eq(${{ parameters.VARIANT.taco.smoketest_upload }}, true) )
+          condition: and(succeeded(), eq(${{ parameters.VARIANT.taco.smoketest_upload }}, true))
           pool:
             name: pfint_testbench
           steps:
