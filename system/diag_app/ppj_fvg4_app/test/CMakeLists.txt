@@ -1,5 +1,13 @@
 cmake_minimum_required(VERSION 3.21)
 
+# Detect QNX environment for conditional compilation and linking
+if (CMAKE_SYSTEM_NAME MATCHES "QNX" OR EXISTS "$ENV{QNX_TARGET}")
+    set(QNX TRUE)
+    add_definitions(-DQNX_AARCH64)
+else()
+    set(QNX FALSE)
+endif()
+
 add_library(diag_app_test STATIC ${CMAKE_CURRENT_SOURCE_DIR}/../diag_app_read.cpp)
 
 # Make sure stub directory is included for both compilation and includes

@@ -1,0 +1,12 @@
+include(neutrino_armv8_qcc122_debug)
+
+[tool_requires]
+*:ra6_btc/0.15.3@khw1sh/mpc4-testing
+*:qnx_build_tools_arm/8.0.2.1.0.1.02206t202512102320l-2@compiler-team/qoshrop_exp_c2_release
+
+[conf]
+tools.build:compiler_executables={'c':'qcc','cpp':'q++','asm':'qcc'}
+tools.build:cflags=['-Vgcc_ntoaarch64le']
+tools.build:cxxflags=['-Vgcc_ntoaarch64le_cxx']
+user.mpc4_mpu:target_build_enabled=True
+user.mpc4_mpu:unit_test_enabled=True

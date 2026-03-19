@@ -1,0 +1,4 @@
+include(ut_qcc)
+
+[conf]
+user.mpc4_mpu:project_variant=ppj_fvg4

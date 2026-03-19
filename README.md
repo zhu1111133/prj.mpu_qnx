@@ -280,7 +280,6 @@ MPU unit test framework
    cmake --build --preset ut_gcc --target mpc4_mcu_app_all_unit_tests
    cmake --build --preset ut_gcc --target test
    ```
-
   Coco and unit test build and execution for gcc on PC
    ```sh
    conan install . -pr:h tools/conan/profiles/coco_gcc --build=missing
@@ -294,3 +293,16 @@ MPU unit test framework
    cmake --preset doxygen_ppj_fvg4
    cmake --build --preset doxygen_ppj_fvg4 --target doxygen -j 12
    ```
+    Unit test build for QCC on QNX target toolchain
+     ```sh
+     conan install . -pr:h tools/conan/profiles/ut_qcc --build=missing
+     cmake --preset ut_qcc
+     cmake --build --preset ut_qcc --target mpc4_mcu_app_all_unit_tests
+     ```
+
+    Unit test build for QCC on QNX target toolchain with ppj_fvg4 project variant
+     ```sh
+     conan install . -pr:h tools/conan/profiles/ut_qcc_ppj_fvg4 --build=missing
+     cmake --preset ut_qcc_ppj_fvg4
+     cmake --build --preset ut_qcc_ppj_fvg4 --target mpc4_mcu_app_all_unit_tests
+     ```

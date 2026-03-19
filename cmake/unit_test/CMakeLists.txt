@@ -1,3 +1,10 @@
+# GTestRabbit uses "if(${CMAKE_SYSTEM_PROCESSOR} IN_LIST ...)" during package
+# setup. Ensure processor is defined for QNX cross builds to avoid parse issues.
+if(NOT CMAKE_SYSTEM_PROCESSOR)
+    set(CMAKE_SYSTEM_PROCESSOR aarch64)
+endif()
+cmake_policy(SET CMP0057 NEW)
+
 find_package(GTestRabbit REQUIRED)
 
 if (MPC4_MPU_CODE_COVERAGE_ENABLED)
