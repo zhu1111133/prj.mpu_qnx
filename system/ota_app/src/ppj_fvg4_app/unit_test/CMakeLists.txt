@@ -27,3 +27,24 @@ add_gtest_rabbit(
 )
 
 add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_DiagProvider_Tests)
+
+add_library(ppj_fvg4_app_bootchainprovider_ut_test STATIC
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/BootChainProvider/src/bootchainprovider.cpp
+)
+target_include_directories(ppj_fvg4_app_bootchainprovider_ut_test
+    PUBLIC
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/BootChainProvider/src/stub
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_PpjFvg4_OtaClient_Components_BootChainProvider_Tests"
+    TEST_SOURCES
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/BootChainProvider/src/bootchainprovider_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/BootChainProvider/src/bootchainprovider.cpp
+    LIBRARIES
+        ppj_fvg4_app_bootchainprovider_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_BootChainProvider_Tests)
