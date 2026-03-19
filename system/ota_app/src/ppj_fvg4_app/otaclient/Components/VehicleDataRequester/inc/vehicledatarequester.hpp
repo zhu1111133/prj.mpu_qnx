@@ -63,7 +63,7 @@ using ActualGearEnum = enum class ActualGearEnumType : UInt8 {
 
 /// Constant expressions to handle Error value
 /// Constant expression to hold the factor required to compute the Vehicle Speed from physical value to raw value
-const FLoat g_vehicleSpeed_factor_f32 = 0.01;
+const Double g_vehicleSpeed_factor_f32 = 0.01;
 /// Constant expressions to handle Error value
 const UInt32 g_signal_ErrorValue_u32 = 0xFFFFFFFE;
 const UInt8 g_signal_ErrorValue_u8 = 0xFE;

@@ -105,7 +105,7 @@ inline DaGetResultInd::DaGetResultDef upgradeResultType2DaResult(swupdate::com::
     return DaGetResultInd::DaGetResultDef::kInvalid;
 }
 
-inline DiagGetResultInd::DiagGetResultDef upgradeResultType2DiagResult(swupdate::com::UpgradeResultType upgradeResult, bool enableRollback, bool startedActivate)
+inline DiagGetResultInd::DiagGetResultDef upgradeResultType2DiagResult(swupdate::com::UpgradeResultType upgradeResult, bool enableRollback, bool /*startedActivate*/)
 {
 
     static Map<swupdate::com::UpgradeResultType, DiagGetResultInd::DiagGetResultDef> diagResultMap{
