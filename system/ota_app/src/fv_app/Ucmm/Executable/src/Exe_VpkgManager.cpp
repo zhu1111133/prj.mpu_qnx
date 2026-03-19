@@ -172,8 +172,8 @@ int main(int argc, char* argv[])
             const LogLevel level = static_cast<LogLevel>(OtaPersistence::getLogLevel(araPersistence, static_cast<UInt16>(LogLevel::LDebug)));
             logger->setLevel(level);
 
+            // PRQA S 1723 EOF # RB_DEVIATION_PJ-W3_qacpp_1723
             // use error log for printing out these info in mpfileChannel
-            /* PRQA S 1723 ++ # Log_ macros use __func__ static context by design */
             Log_Error(logger) << "***********************************************************************";
             Log_Error(logger) << bosch::bsw::ucmm::project_buildid();
             Log_Error(logger) << "CommitID :" << bosch::bsw::ucmm::commitid_string();
@@ -213,7 +213,6 @@ int main(int argc, char* argv[])
 
             std::cout << "Main: Stopped!" << std::endl;
             componentsManager->stop();
-            /* PRQA S 1723 -- */
         }
 
         Log_Info(logger) << "Main: Return";

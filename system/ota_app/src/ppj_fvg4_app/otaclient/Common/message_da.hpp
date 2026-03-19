@@ -225,7 +225,7 @@ public:
     {
         std::stringstream out;
         /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-        static Map<DaGetResultDef, String> resultStrMap{
+        const Map<DaGetResultDef, String> resultStrMap{
             {DaGetResultDef::kInit, "kInit"},
             {DaGetResultDef::kUpgrading, "kUpgrading"},
             {DaGetResultDef::kSucceed, "kSucceed"},
@@ -234,10 +234,10 @@ public:
             {DaGetResultDef::kInvalid, "kInvalid"},
         };
 
-        if (resultStrMap.count(result) != 0) {
-            out << resultStrMap[result];
+        auto it = resultStrMap.find(result);
+        if (it != resultStrMap.end()) {
+            out << it->second;
         }
-
         else {
             out << "need defined in " << __builtin_FILE();
         }
@@ -249,7 +249,7 @@ public:
     {
         std::stringstream out;
         /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-        static Map<DaInstallErrorCode, String> resultStrMap{
+        const Map<DaInstallErrorCode, String> resultStrMap{
             {DaInstallErrorCode::kSucceed, "kSucceed"},
             {DaInstallErrorCode::kIdle, "kIdle"},
             {DaInstallErrorCode::kUpgrading, "kUpgrading"},
@@ -274,10 +274,10 @@ public:
             {DaInstallErrorCode::kLastErrorCode, "kLastErrorCode"},
         };
 
-        if (resultStrMap.count(code) != 0) {
-            out << resultStrMap[code];
+        auto it = resultStrMap.find(code);
+        if (it != resultStrMap.end()) {
+            out << it->second;
         }
-
         else {
             out << "need defined in " << __builtin_FILE();
         }
