@@ -54,6 +54,9 @@ constexpr uint8_t SID_ACK = 0xA0u;
   //POSITIVE RESPONSE for SECURITY ACCESS
   constexpr uint8_t POS_RESP_SECURITY_ACCESS = 0x67;
 
+ //NEGATIVE RESPONSE
+ constexpr uint8_t NEG_RESP = 0x7F;
+
  //Maximum Response buffer size
  constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
 
@@ -69,6 +72,8 @@ constexpr uint8_t SID_ACK = 0xA0u;
  constexpr uint8_t SEC_LEVEL1_SUBFUN_01 = 0x01;
 
  constexpr uint8_t SEC_LEVEL1_SUBFUN_02 = 0x02;
+
+ constexpr uint8_t SEC_NRC_INVALID_KEY = 0x35;
 
 // Initialize IPC channel
 bool initialize_ipc();
