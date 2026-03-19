@@ -1426,7 +1426,7 @@
                               <SD GID="ethernetName">dwceqos0</SD>
                               <SD GID="oemSpecificRoutingActivationResponseBytesUsed">true</SD>
                               <SD GID="vin">0</SD>
-                              <SD GID="tcpBufferSize">2097172</SD>
+                              <SD GID="tcpBufferSize">32768</SD>
                               <SDG GID="GenericTpConnection">
                                 <SDG-CAPTION>
                                   <SHORT-NAME>GenericTpConnection_0</SHORT-NAME>
@@ -1479,7 +1479,7 @@
                         </SDGS>
                       </ADMIN-DATA>
                       <EID>2548291338251</EID>
-                      <GID>111111</GID>
+                      <GID>0</GID>
                       <LOGICAL-ADDRESS>1804</LOGICAL-ADDRESS>
                       <MAX-REQUEST-BYTES>2097172</MAX-REQUEST-BYTES>
                       <NETWORK-INTERFACES>
