@@ -972,10 +972,10 @@
                                 <SD GID="actionListTimeout">30</SD>
                                 <SD GID="safeMemoryInMB">5</SD>
                                 <SD GID="loadDiagMonitorIf">false</SD>
-								<SD GID="loadEcuResetIf">false</SD>
+                                <SD GID="loadEcuResetIf">false</SD>
                                 <SD GID="loadUpdateAllowedIfAndUpdateRequestIf">false</SD>
                                 <SD GID="loadNetworkStateIf">false</SD>
-								<SD GID="loadPhmRecoveryIf">true</SD>
+                                <SD GID="loadPhmRecoveryIf">true</SD>
                               </SDG>
                               <SDG GID="StateMachineDefinitions">
                                 <SDG-CAPTION>
@@ -1565,7 +1565,7 @@
                         </DLT-CONTEXT-REF-CONDITIONAL>
                       </CONTEXTS>
                     </DLT-APPLICATION>
-					<DLT-APPLICATION>
+                    <DLT-APPLICATION>
                       <SHORT-NAME>DltApplication_CRYP</SHORT-NAME>
                       <APPLICATION-DESCRIPTION>Crypto Daemon</APPLICATION-DESCRIPTION>
                       <APPLICATION-ID>CRYP</APPLICATION-ID>
@@ -1719,39 +1719,6 @@
               <ELEMENTS>
                 <ETHERNET-CLUSTER>
                   <SHORT-NAME>FlexibleSafety_MD_EthernetCluster</SHORT-NAME>
-                  <ETHERNET-CLUSTER-VARIANTS>
-                    <ETHERNET-CLUSTER-CONDITIONAL>
-                      <PHYSICAL-CHANNELS>
-                        <ETHERNET-PHYSICAL-CHANNEL>
-                          <SHORT-NAME>FlexibleSafety_MD_PhysicalChannel</SHORT-NAME>
-                          <NETWORK-ENDPOINTS>
-                            <NETWORK-ENDPOINT>
-                              <SHORT-NAME>FlexibleSafety_MD_NetworkEndpoint</SHORT-NAME>
-                              <NETWORK-ENDPOINT-ADDRESSES>
-                                <IPV-4-CONFIGURATION>
-                                  <IPV-4-ADDRESS>10.44.0.28</IPV-4-ADDRESS>
-                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
-                                  <NETWORK-MASK>255.255.255.0</NETWORK-MASK>
-                                </IPV-4-CONFIGURATION>
-                              </NETWORK-ENDPOINT-ADDRESSES>
-                              <PRIORITY>1</PRIORITY>
-                            </NETWORK-ENDPOINT>
-                            <NETWORK-ENDPOINT>
-                              <SHORT-NAME>FlexibleSafety_SD_NetworkEndpoint</SHORT-NAME>
-                              <NETWORK-ENDPOINT-ADDRESSES>
-                                <IPV-4-CONFIGURATION>
-                                  <IPV-4-ADDRESS>239.0.0.255</IPV-4-ADDRESS>
-                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
-                                  <NETWORK-MASK>255.255.0.0</NETWORK-MASK>
-                                </IPV-4-CONFIGURATION>
-                              </NETWORK-ENDPOINT-ADDRESSES>
-                              <PRIORITY>1</PRIORITY>
-                            </NETWORK-ENDPOINT>
-                          </NETWORK-ENDPOINTS>
-                        </ETHERNET-PHYSICAL-CHANNEL>
-                      </PHYSICAL-CHANNELS>
-                    </ETHERNET-CLUSTER-CONDITIONAL>
-                  </ETHERNET-CLUSTER-VARIANTS>
                 </ETHERNET-CLUSTER>
               </ELEMENTS>
             </AR-PACKAGE>
