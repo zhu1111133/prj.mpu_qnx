@@ -12,7 +12,7 @@ fi
 
 # VLAN list
 vlans="
-69 192.168.69.11 4
+62 192.168.62.11 4
 "
 
 echo "$vlans" | while read vlanid ip pcp; do
@@ -26,6 +26,9 @@ echo "$vlans" | while read vlanid ip pcp; do
   ifconfig $iface vlanpcp $pcp
   ifconfig $iface $ip/24 up
 done
+
+arp -s 192.168.62.31 02:51:52:00:00:1F
+arp -s 192.168.62.32 02:51:52:00:00:20
 
 pfctl -d
 
