@@ -56,7 +56,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -66,7 +66,7 @@ parameters:
         splunk_oem: "BYD"
         artifactory_upload: false
       coverity:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
@@ -75,13 +75,13 @@ parameters:
         splunk_oem: "BYD"
         artifactory_upload: false
       compiler_warnings:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
         splunk_upload: false
         splunk_variant: "cpj_byd"
-        splunk_oem: "Platform"
+        splunk_oem: "BYD"
         artifactory_upload: false
       doxygen:
         enabled: false
@@ -97,7 +97,7 @@ parameters:
         splunk_coverage_variants: ["coco_gcc_cpj_byd"]
         splunk_upload: false
         splunk_variant: "cpj_byd"
-        splunk_oem: "Platform"
+        splunk_oem: "BYD"
         artifactory_upload: false
       unittests:
         enabled: false
@@ -106,16 +106,20 @@ parameters:
         pool: default_pool
         unittest_variants: ["ut_gcc_cpj_byd"]
         splunk_upload: false
+        splunk_variant: "cpj_byd"
+        splunk_oem: "BYD" 
         artifactory_upload: false
       taco:
         enabled: false
         docker_image: default_image
         pool: default_pool
+        variant: mpc4_base
+        needs_upload: false
         gtest:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
-          preset: dummy
-          target: dummy
+          preset: ut_gcc_cpj_byd
+          target: mpc4_mcu_app_all_unit_tests
         fast:
           enabled: false
 
@@ -130,20 +134,20 @@ resources:
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
         
 stages:
-  - stage: upload_release_version
-    displayName: 'Store and Publish Release Version'
+  - stage: build_mpu_qnx_version_info
+    displayName: 'MPU QNX Build Version Info' 
     jobs:
       - job: archive_tag
-        displayName: 'Archive Release Version'
+        displayName: 'Archive Release Version Info'
         pool: $(small_pool)
         container: default_image
         steps:
           - checkout: none
           - script: |
               echo "${{ parameters.sw_release_version }}" > $(Build.ArtifactStagingDirectory)/version.txt
-            displayName: 'Store Release Version'
+            displayName: 'Store release version'
           - task: PublishBuildArtifacts@1
-            displayName: 'Publish Version Artifact'
+            displayName: 'Publish version artifact'
             inputs:
               PathtoPublish: '$(Build.ArtifactStagingDirectory)/version.txt'
               ArtifactName: 'VersionInfo'

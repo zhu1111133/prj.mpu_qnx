@@ -38,7 +38,7 @@ variables:
 parameters:
   - name: sw_release_version
     type: string
-    default: 'FVG4_2503'
+    default: 'CPJ_BYD'
 
   - name: upload_release
     type: boolean
@@ -55,7 +55,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -70,20 +70,15 @@ parameters:
         docker_image: default_image
         pool: onprem_pool
         splunk_upload: false
-        splunk_variant: "cpj_byd"
-        splunk_oem: "BYD"
         artifactory_upload: false
       compiler_warnings:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
-        splunk_upload: true
-        splunk_variant: "cpj_byd"
-        splunk_oem: "BYD"
         artifactory_upload: false
       doxygen:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
@@ -94,17 +89,14 @@ parameters:
         pool: default_pool
         coverage_variants: ["coco_gcc"]
         splunk_coverage_variants: ["coco_gcc"]
-        splunk_upload: true
-        splunk_variant: "cpj_byd"
-        splunk_oem: "BYD"
+        splunk_upload: false
         artifactory_upload: false
       unittests:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
         unittest_variants: ["ut_gcc"]
-        splunk_upload: false
         artifactory_upload: false
       taco:
         enabled: false
@@ -161,10 +153,3 @@ stages:
       ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
       ARTIFACT_PATH: $(artifactory_base_path)
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
-  - template: /.pipelines/lib/custom/stages/utils/trigger_fast_pipeline.yml
-    parameters:
-      VARIANT: ${{ parameters.VARIANTS }}
-  # In the script it seem to build for nissan and then trigger platform
-  # but check previous pipeline it target is platform
-
-# mpc4-generic-temp-local/prj.mpc4_qnx/

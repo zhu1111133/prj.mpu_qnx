@@ -515,7 +515,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -524,28 +524,28 @@ parameters:
         splunk_variant: "cpj_byd"
         splunk_oem: "BYD"
         quality_diff_check: false
-        jira_ticket_automation: false
+        jira_ticket_automation: true
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
       coverity:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
         splunk_upload: false
         quality_diff_check: false
-        jira_ticket_automation: false
+        jira_ticket_automation: true
         quality_diff_check_dry_run: false
         coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
         quality_diff_check: false
-        jira_ticket_automation: false
+        jira_ticket_automation: true
         quality_diff_check_dry_run: false
         warning_min_severity: 0
         artifactory_upload: false
@@ -554,7 +554,7 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/doxygen/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
-        doxygen_variants: ["doxygen_ppj_fvg4"]
+        doxygen_variants: ["doxygen_cpj_byd"]
         splunk_upload: false
         artifactory_upload: false
       coverage:
@@ -587,7 +587,7 @@ parameters:
       dafuq:
         enabled: false
         artifactory_upload: false
-
+        
     - name: cpj_chery
       build:
         enabled: true
