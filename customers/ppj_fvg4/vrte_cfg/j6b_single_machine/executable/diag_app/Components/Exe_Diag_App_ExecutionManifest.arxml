@@ -36,6 +36,9 @@
                   <ADMIN-DATA>
                     <SDGS>
                       <SDG GID="VRTE">
+                          <SDG GID="dependencies">
+                          <SD GID="RUNNING">rb_dm</SD>
+                        </SDG>
                         <SD GID="uid">0</SD>
                         <SD GID="gid">0</SD>
                       </SDG>
