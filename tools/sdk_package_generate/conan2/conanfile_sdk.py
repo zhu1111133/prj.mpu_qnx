@@ -10,20 +10,20 @@
 # of a patent, utility model or design.
 # ==============================================================================
 
-from conans import tools
 from conan import ConanFile
+from conan.tools.files import copy
 import os
 import glob
 
 class J6BSDKConanfile(ConanFile):
     name = "j6bsdk"
-    version = "0.8.0.2602.5.0"
+    version = "0.8.0.trim_1.2.0_conan2"
     user = "horizon"
     channel = "release"
     settings = "os", "compiler", "arch", "build_type"
 
     def package(self):
-        sdk_root_path = "../../chipcode/j6b_sdk/"
+        sdk_root_path = "../../../chipcode/j6b_sdk/"
 
         # Exclude all header files from camsys (files are owned by HR Camera Stack Repo)
         camSysHeaderList = ([os.path.basename(p) for p in glob.glob(os.path.join(sdk_root_path, "hbre/camsys/**/*.h"), recursive=True) if os.path.isfile(p)])
@@ -31,7 +31,10 @@ class J6BSDKConanfile(ConanFile):
 
         self.output.info(f"SDK root path: {sdk_root_path}")
         self.output.info(f"Include path: {os.path.join(sdk_root_path, 'install/usr/include/')}")
-        self.copy("*.h", dst="install/usr/include", src=os.path.join(sdk_root_path, "install/usr/include/"), excludes=camSysHeaderList)
+        copy(self, "*.h", 
+             dst=os.path.join(self.package_folder, "install/usr/include"), 
+             src=os.path.join(sdk_root_path, "install/usr/include"), 
+             excludes=camSysHeaderList)
         # Only debug build available. Exclude libs for other build_types
         libs_path = os.path.join(sdk_root_path, "out/debug-qnx-64/")
         # if (self.settings.build_type == "Debug"):
@@ -40,16 +43,30 @@ class J6BSDKConanfile(ConanFile):
         #     libs_path = os.path.join(sdk_root_path, "out/release-qnx-64/")
         # else:
         #     raise Exception("Unsupported build_type: {}".format(self.settings.build_type))
-        self.copy("*.so*", dst="target/deploy/rootfs/lib", src=os.path.join(libs_path, "target/deploy/rootfs/lib/"))
-        self.copy("*.so*", dst="basesystem/lib", src=os.path.join(libs_path, "target/deploy/basesystem/lib/"))
-        self.copy("conanfile_sdk.py", dst="conan", src=".")
-        self.copy("make_sdk_package.sh", dst="conan", src=".")
+        copy(self, "*.so*", 
+             dst=os.path.join(self.package_folder, "target/deploy/rootfs/lib"), 
+             src=os.path.join(libs_path, "target/deploy/rootfs/lib"))
+        copy(self, "*.so*", 
+             dst=os.path.join(self.package_folder, "basesystem/lib"), 
+             src=os.path.join(libs_path, "target/deploy/basesystem/lib"))
+        copy(self, "conanfile_sdk.py", 
+             dst=os.path.join(self.package_folder, "conan"), 
+             src=os.getcwd())
+        copy(self, "make_sdk_package.sh", 
+             dst=os.path.join(self.package_folder, "conan"), 
+             src=os.getcwd())
         #copy used profiles
-        conan_package_dst_folder = "conan/conan_profiles"
-        self.copy("*", dst=conan_package_dst_folder, src="conan_profiles")
-        conan_cache_profiles = os.path.join(os.environ.get("CONAN_USER_HOME"), ".conan/profiles")
-        self.copy("gcc-8-linux-x86_64", dst=conan_package_dst_folder, src=conan_cache_profiles)
-        self.copy("neutrino_armv8_qcc122", dst=conan_package_dst_folder, src=conan_cache_profiles)
+        conan_package_dst_folder = os.path.join(self.package_folder, "conan/conan_profiles")
+        copy(self, "*", 
+             dst=conan_package_dst_folder, 
+             src=os.path.join(os.getcwd(), "..", "conan_profiles"))
+        conan_cache_profiles = os.path.expanduser(os.path.join(os.environ.get("CONAN_HOME"), "profiles"))
+        copy(self, "gcc-8-linux-x86_64", 
+             dst=conan_package_dst_folder, 
+             src=conan_cache_profiles)
+        copy(self, "neutrino_armv8_qcc122", 
+             dst=conan_package_dst_folder, 
+             src=conan_cache_profiles)
 
     def package_info(self):
         self.cpp_info.names["cmake_find_package"] = "j6b_sdk"
