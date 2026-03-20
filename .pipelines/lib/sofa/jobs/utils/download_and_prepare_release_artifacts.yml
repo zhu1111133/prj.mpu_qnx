@@ -49,7 +49,7 @@ steps:
       CLEAN_BASE_PATH="${BASE_PATH_INPUT%/}"
       echo "Cleaned Base Path: $CLEAN_BASE_PATH"
 
-      ARTIFACTORY_WILDCARD_PATH="${CLEAN_BASE_PATH}/$(RELEASE_VERSION)/output_*/${{ parameters.VARIANT.name }}_$(RELEASE_VERSION)_output.tar.gz"
+      ARTIFACTORY_WILDCARD_PATH="${CLEAN_BASE_PATH}/$(RELEASE_VERSION)/output_*/$cpj_$(RELEASE_VERSION)_output.tar.gz"
       echo "Target: ${ARTIFACTORY_WILDCARD_PATH}"
 
       DOWNLOAD_DIR="$(System.DefaultWorkingDirectory)/downloaded-artifacts"
