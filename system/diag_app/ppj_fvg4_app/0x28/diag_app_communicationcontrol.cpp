@@ -32,11 +32,11 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
 {
-   std::ignore = sid;
+   
    std::ignore = meta_info;
    std::ignore = cancellation_handler;
 
-   uint8_t sub_function = request_data[0] & 0x7F;
+  /* uint8_t sub_function = request_data[0] & 0x7F;
 
    ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
 
@@ -53,6 +53,34 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
         return promise.get_future();
     }
-}
+}*/
 
+   ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
+   std::vector<uint8_t> request_msg;
+       request_msg.push_back(sid); 
+   for (size_t i = 0; i < request_data.size(); ++i) {
+       request_msg.push_back(request_data[i]);
+   }
+   
+
+   std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+  
+
+    int result = ipc_request_response(request_msg, response_msg);
+      
+   if (result > 0)
+    {
+            // Positive response 
+            ara::diag::GenericUDSService::OperationOutput output;
+            output.responseData = {response_msg[0]};
+            promise.set_value(output);
+            return promise.get_future();
+        
+   } 
+   else 
+   {
+    promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    return promise.get_future();
+   }
+}
 } // namespace diagapp
