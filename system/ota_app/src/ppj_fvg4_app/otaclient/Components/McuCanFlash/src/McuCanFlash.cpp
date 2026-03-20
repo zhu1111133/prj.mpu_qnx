@@ -741,19 +741,12 @@ void McuCanFlash::McuProcessDID(void){
         };
         switch (l_Service22_req.did) {
             case McuCanFlash::DID_F0F2: {
-                if (installProgress != static_cast<UInt32>(m_installProgress)) {
-                    Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "
-                        << static_cast<UInt32>(m_installProgress) << "% "
-                        << uint8_t(m_installStatus);
-                    installProgress = static_cast<UInt32>(m_installProgress);
-                }
                 Log_Debug(m_paraRef.log) << "McuResponseRID";
+                m_Service22_res.status = (uint8_t)m_installStatus;
                 if (m_errorIntsallation == ErrorCode::Ok) {
                     m_Service22_res.progress = m_installProgress;
-                    m_Service22_res.status = (uint8_t)m_installStatus;
                 } else {
                     m_Service22_res.progress = ConvertToCustomerError(m_errorIntsallation);
-                    m_Service22_res.status = uint8_t(McuDiagGetResultDef::kOtherFailures);
                 }
                 ipc_Mcu_response((uint8_t*)&m_Service22_res, sizeof(m_Service22_res));
                 break;
