@@ -26,7 +26,7 @@ resources:
 
   pipelines:
   - pipeline: release_pipeline
-    source: '\mpu_qnx\cpj_byd\MPC4.prj.mpu_qnx.BYD_RELEASE'
+    source: 'MPC4.prj.mpu_qnx.BYD_RELEASE'
     trigger:
       branches:
       - develop
