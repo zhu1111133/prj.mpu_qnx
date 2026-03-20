@@ -50,6 +50,9 @@ constexpr uint8_t SID_ACK = 0xA0u;
   //POSITIVE RESPONSE for SECURITY ACCESS
   constexpr uint8_t POS_RESP_SECURITY_ACCESS = 0x67;
 
+  //POSITIVE RESPONSE for CONTROL DTC SETTING
+  constexpr uint8_t POS_RESP_CONTROL_DTC = 0xC5;
+
  //Maximum Response buffer size
  constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
 
