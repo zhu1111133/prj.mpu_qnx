@@ -516,10 +516,10 @@ public:
 
     UInt64 getMaxNumberOfBlockLength(void)
     {
-        const UInt64 byte0 = maxNumberOfBlockLength[0];
-        const UInt64 byte1 = maxNumberOfBlockLength[1];
-        const UInt64 byte2 = maxNumberOfBlockLength[2];
-        const UInt64 byte3 = maxNumberOfBlockLength[3];
+        const UInt64 byte0 = gwm_get_maxNumberOfBlockLength[0];
+        const UInt64 byte1 = gwm_get_maxNumberOfBlockLength[1];
+        const UInt64 byte2 = gwm_get_maxNumberOfBlockLength[2];
+        const UInt64 byte3 = gwm_get_maxNumberOfBlockLength[3];
         return static_cast<UInt64>(byte0 << 24) + static_cast<UInt64>(byte1 << 16) + static_cast<UInt64>(byte2 << 8) + byte3 - 2;
     }
 
@@ -557,6 +557,7 @@ private:
 public:
 
     UInt8 lengthFormatIdentifier{0x40};                            // max number of block is 4Byte
+    Vector<UInt8> gwm_get_maxNumberOfBlockLength{0x00, 0x00, 0x50, 0x0A};
     Vector<UInt8> maxNumberOfBlockLength{0x00, 0x00, 0x50, 0x06};  // max num current set to 64KB
     ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
 };

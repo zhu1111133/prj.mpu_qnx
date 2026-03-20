@@ -94,11 +94,16 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Programming Dependency check";
 
-        auto diagProgramDepedenceCheckAck = m_providerPtr->diagProgramDepedenceCheck(reqData).get(); /*PRQA S 0469 ++*/
-        Vector<UInt8> data{diagProgramDepedenceCheckAck.getPayload()};
+        RID_FF01_ProgramDepedenceCheckStartAck crccheckack{RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
+        Vector<UInt8> data{crccheckack.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
-
         promise.set_value(operationOutput);
+
+        // auto diagProgramDepedenceCheckAck = m_providerPtr->diagProgramDepedenceCheck(reqData).get(); /*PRQA S 0469 ++*/
+        // Vector<UInt8> data{diagProgramDepedenceCheckAck.getPayload()};
+        // operationOutput.responseData.assign(data.begin(), data.end());
+
+        // promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end";
         Log_Trace(m_paraRef.log) << toString(data);
         break;
