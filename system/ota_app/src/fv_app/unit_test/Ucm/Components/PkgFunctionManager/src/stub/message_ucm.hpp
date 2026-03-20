@@ -31,10 +31,16 @@ public:
 class UcmTransferStartRes : public swupdate::com::Message
 {
 public:
-    explicit UcmTransferStartRes(Bool)
+    explicit UcmTransferStartRes(Bool result)
         : Message(swupdate::com::MsgId::kPmTransferStart)
+        , m_result(result)
     {
     }
+
+    Bool getResult() const { return m_result; }
+
+private:
+    Bool m_result{false};
 };
 
 class UcmTransferDataReq : public swupdate::com::Message
@@ -44,6 +50,11 @@ public:
         : Message(swupdate::com::MsgId::kPmTransferData)
         , m_blockCounter(blockCounter)
         , m_data(data)
+    {
+    }
+
+    UcmTransferDataReq(const Vector<UInt8>& data, UInt64 blockCounter)
+        : UcmTransferDataReq(blockCounter, data)
     {
     }
 
@@ -58,8 +69,9 @@ private:
 class UcmTransferDataRes : public swupdate::com::Message
 {
 public:
-    explicit UcmTransferDataRes(Bool)
+    explicit UcmTransferDataRes(Bool result)
         : Message(swupdate::com::MsgId::kPmTransferData)
+        , m_result(result)
     {
     }
 
@@ -68,7 +80,10 @@ public:
         m_errCode = errCode;
     }
 
+    Bool getResult() const { return m_result; }
+
 private:
+    Bool m_result{false};
     swupdate::com::ErrorCode m_errCode{swupdate::com::ErrorCode::Ok};
 };
 
@@ -102,8 +117,9 @@ public:
 class UcmProcessSwPackageRes : public swupdate::com::Message
 {
 public:
-    explicit UcmProcessSwPackageRes(Bool)
+    explicit UcmProcessSwPackageRes(Bool result)
         : Message(swupdate::com::MsgId::kPmProcessSwPackage)
+        , m_result(result)
     {
     }
 
@@ -112,7 +128,10 @@ public:
         m_errCode = errCode;
     }
 
+    Bool getResult() const { return m_result; }
+
 private:
+    Bool m_result{false};
     swupdate::com::ErrorCode m_errCode{swupdate::com::ErrorCode::Ok};
 };
 
@@ -137,10 +156,16 @@ public:
 class UcmActivateRes : public swupdate::com::Message
 {
 public:
-    explicit UcmActivateRes(Bool)
+    explicit UcmActivateRes(Bool result)
         : Message(swupdate::com::MsgId::kPmActivate)
+        , m_result(result)
     {
     }
+
+    Bool getResult() const { return m_result; }
+
+private:
+    Bool m_result{false};
 };
 
 class UcmFinishReq : public swupdate::com::Message
@@ -155,10 +180,16 @@ public:
 class UcmFinishRes : public swupdate::com::Message
 {
 public:
-    explicit UcmFinishRes(Bool)
+    explicit UcmFinishRes(Bool result)
         : Message(swupdate::com::MsgId::kPmFinish)
+        , m_result(result)
     {
     }
+
+    Bool getResult() const { return m_result; }
+
+private:
+    Bool m_result{false};
 };
 
 class UcmRollbackReq : public swupdate::com::Message
@@ -182,30 +213,54 @@ public:
 class UcmRevertProcessedSwPackagesRes : public swupdate::com::Message
 {
 public:
-    explicit UcmRevertProcessedSwPackagesRes(Bool)
+    explicit UcmRevertProcessedSwPackagesRes(Bool result)
         : Message(swupdate::com::MsgId::kPmRevertProcessedSwPackages)
+        , m_result(result)
     {
     }
+
+    Bool getResult() const { return m_result; }
+
+private:
+    Bool m_result{false};
 };
 
 class UcmRollbackRes : public swupdate::com::Message
 {
 public:
-    explicit UcmRollbackRes(Bool)
+    explicit UcmRollbackRes(Bool result)
         : Message(swupdate::com::MsgId::kPmRollback)
+        , m_result(result)
     {
     }
+
+    Bool getResult() const { return m_result; }
+
+private:
+    Bool m_result{false};
 };
 
 class UcmUpgradeResultNotify : public swupdate::com::Message
 {
 public:
-    UcmUpgradeResultNotify(swupdate::com::UpgradeResultType,
-                           swupdate::com::ErrorCode,
-                           UInt8)
+    UcmUpgradeResultNotify(swupdate::com::UpgradeResultType result,
+                           swupdate::com::ErrorCode code,
+                           UInt8 progress)
         : Message(swupdate::com::MsgId::kPmCurrentStatus)
+        , m_result(result)
+        , m_code(code)
+        , m_progress(progress)
     {
     }
+
+    swupdate::com::UpgradeResultType getResult() const { return m_result; }
+    swupdate::com::ErrorCode getCode() const { return m_code; }
+    UInt8 getProgress() const { return m_progress; }
+
+private:
+    swupdate::com::UpgradeResultType m_result{swupdate::com::UpgradeResultType::kIdle};
+    swupdate::com::ErrorCode m_code{swupdate::com::ErrorCode::Ok};
+    UInt8 m_progress{0U};
 };
 
 }  // namespace ucm

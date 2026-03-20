@@ -99,9 +99,35 @@ add_gtest_rabbit(
 
 add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_PkgFunctionManager_Tests)
 
+add_library(fv_app_ucmprovider_ut_test STATIC
+    ${FV_APP_SOURCE_ROOT}/Ucm/Components/UcmProvider/src/ucmprovider.cpp
+)
+target_include_directories(fv_app_ucmprovider_ut_test
+    PUBLIC
+        ${FV_APP_TEST_ROOT}/Ucm/Components/UcmProvider/src/stub
+        ${FV_APP_TEST_ROOT}/Ucm/Components/UcmProvider/src/stub/ara
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/UcmProvider/inc
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_FvApp_Ucm_Components_UcmProvider_Tests"
+    TEST_SOURCES
+        ${FV_APP_TEST_ROOT}/Ucm/Components/UcmProvider/src/ucmprovider_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/UcmProvider/src/ucmprovider.cpp
+    LIBRARIES
+        fv_app_ucmprovider_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_UcmProvider_Tests)
+
+
 if(TARGET test)
     add_dependencies(test
         ota_app_FvApp_Ucm_Components_DriveUpdater_Tests
         ota_app_FvApp_Ucm_Components_PkgFunctionManager_Tests
+        ota_app_FvApp_Ucm_Components_UcmProvider_Tests
     )
 endif()

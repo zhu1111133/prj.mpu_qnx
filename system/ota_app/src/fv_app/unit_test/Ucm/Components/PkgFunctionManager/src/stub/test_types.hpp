@@ -8,10 +8,13 @@
 #include <atomic>
 #include <cmath>
 #include <mutex>
+#include <future>
 #include <sstream>
 #include <string>
 #include <thread>
 #include <queue>
+#include <type_traits>
+#include <typeinfo>
 #include <utility>
 #include <vector>
 
@@ -114,6 +117,8 @@ enum class ErrorCode : UInt32
     UnexpectedPackage,
     RevertFailed,
     RollbackFailed,
+    ProcessedSoftwarePackageInconsistent,
+    ActivationFailed,
 };
 
 struct MessageInfo
@@ -187,12 +192,16 @@ public:
     SeqId getSeqId() const { return m_seqId; }
     MsgType getMsgType() const { return m_msgType; }
     EventId getSrcId() const { return m_srcId; }
+    bool isError() const { return m_errorCode != ErrorCode::Ok; }
+    ErrorCode getErrCode() const { return m_errorCode; }
+    void setErrCode(ErrorCode code) { m_errorCode = code; }
 
 private:
     MsgType m_msgType;
     MsgId m_msgId;
     SeqId m_seqId;
     EventId m_srcId;
+    ErrorCode m_errorCode{ErrorCode::Ok};
 };
 
 struct SentEvent
@@ -217,12 +226,21 @@ public:
         sendEvent(0U, eventId, std::move(message));
     }
 
+    SeqId setMsgId(Message& msg)
+    {
+        std::ignore = msg;
+        return ++m_lastSeqId;
+    }
+
     std::unique_ptr<Message> recv()
     {
         return nullptr;
     }
 
     std::vector<SentEvent> sentEvents;
+
+private:
+    SeqId m_lastSeqId{0U};
 };
 
 }  // namespace com
@@ -350,6 +368,191 @@ public:
 };
 
 }  // namespace ucm
+
+namespace ara
+{
+namespace core
+{
+using ErrorCode = int;
+
+template <typename T, typename E = ErrorCode>
+class Future
+{
+public:
+    Future() = default;
+    explicit Future(std::shared_future<T> f)
+        : m_future(std::move(f))
+    {
+    }
+
+    void wait() const
+    {
+        // no-op in unit-test stub to avoid blocking on asynchronous production flows
+    }
+
+    T get()
+    {
+        return m_future.get();
+    }
+
+private:
+    std::shared_future<T> m_future{};
+};
+
+template <typename T, typename E = ErrorCode>
+class Promise
+{
+public:
+    Future<T, E> get_future()
+    {
+        return Future<T, E>(m_promise.get_future().share());
+    }
+
+    void set_value(const T& value)
+    {
+        m_promise.set_value(value);
+    }
+
+    void set_value(T&& value)
+    {
+        m_promise.set_value(std::move(value));
+    }
+
+    void SetError(E)
+    {
+        m_promise.set_value(T{});
+    }
+
+    template <typename AnyError>
+    void SetError(AnyError)
+    {
+        m_promise.set_value(T{});
+    }
+
+private:
+    std::promise<T> m_promise;
+};
+
+template <typename... Ts>
+class Variant
+{
+private:
+    struct HolderBase
+    {
+        virtual ~HolderBase() = default;
+        virtual const std::type_info& type() const = 0;
+    };
+
+    template <typename T>
+    struct Holder final : HolderBase
+    {
+        explicit Holder(T&& v)
+            : value(std::forward<T>(v))
+        {
+        }
+
+        const std::type_info& type() const override
+        {
+            return typeid(T);
+        }
+
+        T value;
+    };
+
+public:
+    Variant() = default;
+    ~Variant() = default;
+
+    Variant(const Variant&) = delete;
+    Variant& operator=(const Variant&) = delete;
+    Variant(Variant&&) noexcept = default;
+    Variant& operator=(Variant&&) noexcept = default;
+
+    template <typename T>
+    Variant(T&& value)
+    {
+        using StoredT = typename std::decay<T>::type;
+        m_holder.reset(new Holder<StoredT>(std::forward<T>(value)));
+    }
+
+    template <typename T>
+    Variant& operator=(T&& value)
+    {
+        using StoredT = typename std::decay<T>::type;
+        m_holder.reset(new Holder<StoredT>(std::forward<T>(value)));
+        return *this;
+    }
+
+    template <typename T>
+    T* get_if()
+    {
+        if ((m_holder != nullptr) && (m_holder->type() == typeid(T))) {
+            auto* holder = static_cast<Holder<T>*>(m_holder.get());
+            return &(holder->value);
+        }
+        return nullptr;
+    }
+
+    template <typename T>
+    const T* get_if() const
+    {
+        if ((m_holder != nullptr) && (m_holder->type() == typeid(T))) {
+            const auto* holder = static_cast<const Holder<T>*>(m_holder.get());
+            return &(holder->value);
+        }
+        return nullptr;
+    }
+
+private:
+    std::unique_ptr<HolderBase> m_holder{};
+};
+
+template <typename T, typename... Ts>
+T& get(Variant<Ts...>& v)
+{
+    auto* ptr = v.template get_if<T>();
+    if (ptr == nullptr) {
+        throw std::bad_cast();
+    }
+    return *ptr;
+}
+
+template <typename T, typename... Ts>
+const T& get(const Variant<Ts...>& v)
+{
+    auto* ptr = v.template get_if<T>();
+    if (ptr == nullptr) {
+        throw std::bad_cast();
+    }
+    return *ptr;
+}
+}  // namespace core
+
+namespace com
+{
+class InstanceIdentifier
+{
+public:
+    InstanceIdentifier() = default;
+    explicit InstanceIdentifier(const String& id)
+        : m_id(id)
+    {
+    }
+
+    String ToString() const { return m_id; }
+    UInt32 getInstanceId() const { return 1U; }
+
+private:
+    String m_id{"1"};
+};
+
+enum class MethodCallProcessingMode : UInt8
+{
+    kEvent = 0U,
+};
+}  // namespace com
+}  // namespace ara
+
 }  // namespace bsw
 }  // namespace bosch
 
