@@ -278,28 +278,28 @@ void VehicleDataRequester::queryMcuVehicleData()
         VectorVehicleData vectorVehicleData{};
 
         const UInt32 vehicleSpeed = reqVehicleSpeed();
-        //Log_Debug(m_paraRef.log) << "[resp] Vehicle Speed Raw = " << vehicleSpeed << ", Phy = " << static_cast<Double>((vehicleSpeed) * g_vehicleSpeed_factor_f32);
+        Log_Debug(m_paraRef.log) << "[resp] Vehicle Speed Raw = " << vehicleSpeed << ", Phy = " << static_cast<Double>((vehicleSpeed) * g_vehicleSpeed_factor_f32);
         vectorVehicleData.push_back({"Speed", std::to_string(static_cast<Double>(vehicleSpeed) * g_vehicleSpeed_factor_f32)});
         
         const ActualGearEnum actualGear = static_cast<ActualGearEnum>(reqGearPosition());
-        //Log_Debug(m_paraRef.log) << "[resp] GearPosition: " << std::hex << static_cast<int>(actualGear) << std::dec;
+        Log_Debug(m_paraRef.log) << "[resp] GearPosition: " << std::hex << static_cast<int>(actualGear) << std::dec;
         static Map<ActualGearEnum, String> sActualGearMap{
+            {ActualGearEnum::UNDEFINED, "UNDEFINED"},
             {ActualGearEnum::GearP, "P"},
             {ActualGearEnum::GearR, "R"},
             {ActualGearEnum::GearN, "N"},
             {ActualGearEnum::GearD, "D"},
         };
-        if (sActualGearMap.count(actualGear) != 0) {
-            vectorVehicleData.push_back({"Gear", sActualGearMap.at(actualGear)});
-        }
+        vectorVehicleData.push_back({"Gear", sActualGearMap.at(actualGear)});
         
         const UInt16 voltage = reqVoltage();
-        //Log_Debug(m_paraRef.log) << "[resp] Voltage = " << static_cast<UInt16>(voltage);
+        Log_Debug(m_paraRef.log) << "[resp] Voltage = " << static_cast<UInt16>(voltage);
         vectorVehicleData.push_back({"Voltage", std::to_string(static_cast<UInt16>(voltage) )});
 
         // Fill Vehicle Data into map
         for (const auto& item : vectorVehicleData) {
             m_paraRef.dataMgr->updateVehicleStatus(item.key, item.value);
+            //Log_Debug(m_paraRef.log) << "update vehicle data: " << item.key << " = " << item.value;
         }
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
