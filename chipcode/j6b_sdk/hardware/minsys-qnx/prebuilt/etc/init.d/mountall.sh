@@ -79,11 +79,8 @@ function mount_part
 			if grep -q "kms_on" /etc/version 2>/dev/null; then
 				echo "kms_on is found in version, use kms key for qtd"
 				qtd_key="/etc/init.d/ec_public_key_kms.pem"
-			elif
-				echo "kms_off is found in version, use default key for qtd"
-				qtd_key="/etc/init.d/ec_public_key.pem"
-			else 
-				echo "kms status is unknown, use default key for qtd"
+			else
+				echo "kms_on not found in version, use default key for qtd"
 				qtd_key="/etc/init.d/ec_public_key.pem"
 			fi
 			attempt=1
