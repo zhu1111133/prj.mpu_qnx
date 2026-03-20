@@ -76,10 +76,20 @@ function mount_part
 			fi
 		else
 			echo "qtd mount $mount_part_name dev_name=$dev_name"
+			if grep -q "kms_on" /etc/version 2>/dev/null; then
+				echo "kms_on is found in version, use kms key for qtd"
+				qtd_key="/etc/init.d/ec_public_key_kms.pem"
+			elif
+				echo "kms_off is found in version, use default key for qtd"
+				qtd_key="/etc/init.d/ec_public_key.pem"
+			else 
+				echo "kms status is unknown, use default key for qtd"
+				qtd_key="/etc/init.d/ec_public_key.pem"
+			fi
 			attempt=1
 			max_retries=3
 			while [ $attempt -le $max_retries ]; do
-				mount -t qtd -o key=/etc/init.d/ec_public_key.pem,stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name
+				mount -t qtd -o key=${qtd_key},stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name
 				echo "Mounting key"
 				[ $? -eq 0 ] && break || ((attempt++))
 			done
