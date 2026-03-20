@@ -104,7 +104,7 @@ steps:
 
   - task: ExtractFiles@1
     inputs:
-      archiveFilePatterns: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/out.zip'
+      archiveFilePatterns: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/**/out.zip'
       destinationFolder: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/'
       cleanDestinationFolder: false
       overwriteExistingFiles: true
