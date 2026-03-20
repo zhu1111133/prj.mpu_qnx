@@ -233,13 +233,12 @@ private:
     uint8_t ConvertToCustomerError(ErrorCode errorCode);
   
 private:
-    //using Lock = std::lock_guard<std::mutex>;// not required, shall be check with Xiangyu
     ComponentParameterRef& m_paraRef;
-    //std::atomic<UInt16> m_reqID{0};// not required, shall be check with Xiangyu
     Bool m_stopQuery{false};
-    //std::atomic<Bool> m_reqByOutside{false};// not required, shall be check with Xiangyu
-    //std::atomic<UInt16> m_outsideReqID{0};// not required, shall be check with Xiangyu
+    bool secRequesterResponseReceived{false};
+    uint8_t secResult{0};
     std::thread m_queryThread{};
+    std::mutex secRequesterMutex;
 };
 
 }  // namespace otaclient

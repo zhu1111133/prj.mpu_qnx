@@ -1,5 +1,3 @@
-
-
 /// ==============================================================================
 /// C O P Y R I G H T
 /// ------------------------------------------------------------------------------
@@ -24,6 +22,8 @@
 /* PRQA S 1060 ++ */
 #include "commonconst.hpp"
 #include "typesdefine.hpp"
+
+#include "SecurityUtils.hpp"
 
 /******************************************************************************/
 /*----------------------------------Includes----------------------------------*/
@@ -178,6 +178,24 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     registerEventCallback(MsgId::kDiagTransferExit,std::bind(&McuCanFlash::McudiagRequestingtoExitDownloadingModeRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart,std::bind(&McuCanFlash::McuResponseRID, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetResultInd,std::bind(&McuCanFlash::McuResponseDID, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagSecurityVerify,[this]( Message& msg){
+        this->secRequesterResponseReceived = true;
+        // Proper dynamic cast for msg
+        auto diagResult = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
+        if (diagResult) {
+            Log_Debug("McuCanFlash") << "Received security verify event, processing result.";
+            // Use DiagSecurityVerifyRes result to set secResult and error code
+            this->secResult = static_cast<uint8_t>(diagResult->getSecurityVerifyResult());
+            if (this->secResult == 0) {
+                Log_Debug("McuCanFlash") << "Security verification successful.";
+            } else {
+                Log_Warn("McuCanFlash") << "Security verification failed.";
+            }
+        } else {
+            Log_Debug("McuCanFlash") << "Received security verify event, but could not cast msg to DiagSecurityVerifyRes.";
+        }
+    });
+
 }
 
 void McuCanFlash::start()
@@ -499,36 +517,34 @@ void McuCanFlash::processService37(void){
 void McuCanFlash::McudiagRequestingtoDownloadRes( Message& msg){
 /* PRQA S 4117 ++ */
     const DiagRequestDownloadRes* const diagRequestDownloadRes = dynamic_cast<DiagRequestDownloadRes*>(&msg);
-    Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes";     
-   
-    if(diagRequestDownloadRes->isError() == true){        
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-       m_Service34_res.nrc =ConvertToCustomerError(diagRequestDownloadRes->getErrCode());
-       Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes NRC error code ="<<int(m_Service34_res.nrc);
-       m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;        
-
-/* PRQA S 4070 ++ */
+    Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes";
+    if (diagRequestDownloadRes == nullptr) {
+        Log_Warn(m_paraRef.log) << "diagRequestDownloadRes is NULL, cannot process download response.";
+        m_Service34_res.nrc = uint8_t(McuDiagGetResultDef::kOtherFailures);
+    } else {
+        if (diagRequestDownloadRes->isError() == true) {
+            m_Service34_res.nrc = ConvertToCustomerError(diagRequestDownloadRes->getErrCode());
+            Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes NRC error code =" << int(m_Service34_res.nrc);
+            m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;
+        }
     }
-    ipc_Mcu_response((uint8_t *) &m_Service34_res, sizeof(m_Service34_res));   
+    ipc_Mcu_response((uint8_t*)&m_Service34_res, sizeof(m_Service34_res));
 }
 
 void McuCanFlash::McudiagTransmittingDataRes(Message& msg){
-    const DiagTransferDataRes* const diagTransferDataRes = dynamic_cast<DiagTransferDataRes*>(&msg); 
-    m_Service36_res.blockSize = diagTransferDataRes->blockCounter();    
-/* PRQA S 4117 ++ */
-/* PRQA S 2427 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-    Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes Block Number ="<<int(m_Service36_res.blockSize);
-    if(diagTransferDataRes->isError() == true){
-       m_Service36_res.nrc = ConvertToCustomerError(diagTransferDataRes->getErrCode());
-       Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes NRC error code ="<<int(m_Service36_res.nrc);
-    }    
-    ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res));
-/* PRQA S 2427 ++ */
-/* PRQA S 4211 ++ */
-/* PRQA S 2427 ++ */
+    const DiagTransferDataRes* const diagTransferDataRes = dynamic_cast<DiagTransferDataRes*>(&msg);
+    if (diagTransferDataRes == nullptr) {
+        Log_Warn(m_paraRef.log) << "diagTransferDataRes is NULL, cannot process data response.";
+        m_Service36_res.nrc = uint8_t(McuDiagGetResultDef::kOtherFailures);
+    } else {
+        m_Service36_res.blockSize = diagTransferDataRes->blockCounter();
+        Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes Block Number =" << int(m_Service36_res.blockSize);
+        if (diagTransferDataRes->isError() == true) {
+            m_Service36_res.nrc = ConvertToCustomerError(diagTransferDataRes->getErrCode());
+            Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes NRC error code =" << int(m_Service36_res.nrc);
+        }
+    }
+    ipc_Mcu_response((uint8_t*)&m_Service36_res, sizeof(m_Service36_res));
 }
 /* PRQA S 3363 ++ */
 /* PRQA S 4074 ++ */
@@ -543,40 +559,157 @@ void McuCanFlash::McudiagTransmittingDataRes(Message& msg){
 /* PRQA S 3804 ++ */
 void McuCanFlash::McudiagRequestingtoExitDownloadingModeRes( Message& msg){
    
-	Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes";
+    Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes";
     const DiagTransferExitRes* const diagTransferExitRes = dynamic_cast<DiagTransferExitRes*>(&msg);
-    if(diagTransferExitRes->isError() == true){        
-       m_Service37_res.nrc = ConvertToCustomerError (diagTransferExitRes->getErrCode());
-
-       Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes NRC error code ="<<int(m_Service37_res.nrc);
+    if (diagTransferExitRes == nullptr) {
+        Log_Warn(m_paraRef.log) << "diagTransferExitRes is NULL, cannot process exit response.";
+        m_Service37_res.nrc = uint8_t(McuDiagGetResultDef::kOtherFailures);
+    } else {
+        if (diagTransferExitRes->isError() == true) {
+            m_Service37_res.nrc = ConvertToCustomerError(diagTransferExitRes->getErrCode());
+            Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes NRC error code =" << int(m_Service37_res.nrc);
+        }
     }
-    ipc_Mcu_response((uint8_t *) &m_Service37_res, sizeof(m_Service37_res));   
+    ipc_Mcu_response((uint8_t*)&m_Service37_res, sizeof(m_Service37_res));
 }
 
-uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode){
-
-    return uint8_t((uint16_t(errorCode)%1000) +0x81);
+uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
+    switch (errorCode) {
+        case ErrorCode::Ok:
+            return 0x00;
+        case ErrorCode::InsufficientMemory:
+            return 0x81;
+        case ErrorCode::IncorrectBlock:
+            return 0x82;
+        case ErrorCode::IncorrectSize:
+            return 0x83;
+        case ErrorCode::InvalidTransferId:
+            return 0x84;
+        case ErrorCode::OperationNotPermitted:
+            return 0x85;
+        case ErrorCode::InsufficientData:
+            return 0x86;
+        case ErrorCode::PackageInconsistent:
+            return 0x87;
+        case ErrorCode::AuthenticationFailed:
+            return 0x88;
+        case ErrorCode::OldVersion:
+            return 0x89;
+        case ErrorCode::GeneralReject:
+            return 0x8A;
+        case ErrorCode::GeneralMemoryError:
+            return 0x8B;
+        case ErrorCode::ServiceBusy:
+            return 0x8C;
+        case ErrorCode::InvalidPackageManifest:
+            return 0x8D;
+        case ErrorCode::NothingToRevert:
+            return 0x8E;
+        case ErrorCode::NotAbleToRevertPackages:
+            return 0x8F;
+        case ErrorCode::CancelFailed:
+            return 0x90;
+        case ErrorCode::NothingToRollback:
+            return 0x91;
+        case ErrorCode::NotAbleToRollback:
+            return 0x92;
+        case ErrorCode::PreActivationFailed:
+            return 0x93;
+        case ErrorCode::ErrorNoValidProcessing:
+            return 0x94;
+        case ErrorCode::MissingDependencies:
+            return 0x95;
+        case ErrorCode::ProcessSwPackageCancelled:
+            return 0x96;
+        case ErrorCode::ProcessedSoftwarePackageInconsistent:
+            return 0x97;
+        case ErrorCode::IncompatiblePackageVersion:
+            return 0x98;
+        case ErrorCode::BlockInconsistent:
+            return 0x99;
+        case ErrorCode::TransferInterrupted:
+            return 0x9A;
+        case ErrorCode::VerificationFailed:
+            return 0x9B;
+        case ErrorCode::IncompatibleDelta:
+            return 0x9C;
+        case ErrorCode::IncorrectBlockSize:
+            return 0x9D;
+        case ErrorCode::NewCampaignDisabled:
+            return 0x9E;
+        case ErrorCode::UnexpectedPackage:
+            return 0x9F;
+        case ErrorCode::UpdateSessionRejected:
+            return 0xA0;
+        case ErrorCode::BusyWithCampaign:
+            return 0xA1;
+        case ErrorCode::InvalidChecksumDescription:
+            return 0xA2;
+        case ErrorCode::SoftwareClusterMissing:
+            return 0xA3;
+        case ErrorCode::TransferFailed:
+            return 0xA4;
+        case ErrorCode::SecurityVerificationFailed:
+            return 0xA5;
+        // Add more mappings as needed
+        default:
+            return 0xFF; // Unknown error
+    }
 }
 
 //================testing RID DDO3==================================
  void McuCanFlash::McuProcessRID(void){    
     Service31_req l_Service31_req;
-    memcpy(&l_Service31_req,&McuUDSpayload[0],IPCRecivedDataLength); 
-    if(l_Service31_req.RID==0xdd03){
-        Log_Debug(m_paraRef.log) << "diagVersionInstallation";
-        auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
+    memcpy(&l_Service31_req, &McuUDSpayload[0], IPCRecivedDataLength);
+    // Lambda for secure container upgrade
+    auto secureContainerLambda = [this](const std::string& path) {
+        Log_Debug("McuCanFlash") << "Using secure container path: " << path;
+        auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, path);
         m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-        m_errorIntsallation = ErrorCode::Ok;
+    };
 
+    // Lambda for negative response to MCU
+    auto sendNegativeResponseLambda = [this](ErrorCode errorCode) {
+        Service31_res l_Service31_res;
+        l_Service31_res.results = ConvertToCustomerError(errorCode);
+        ipc_Mcu_response((uint8_t *) &l_Service31_res, sizeof(l_Service31_res));
+    };
+    auto sendDefaultResponseLambda = [this](uint8_t sid, uint8_t result) {
+                ServiceDefault_res l_ServiceDefault_res;
+                l_ServiceDefault_res.sid_res = sid;
+                l_ServiceDefault_res.results = result;
+                ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
+    };
+    switch (l_Service31_req.RID) {
+        case 0xdd03: {
+            const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+            if (SecureBootMode == 0U) {
+                // Send event to SecRequester
+                auto msgPtr = std::make_unique<DiagSecurityVerifyReq>();
+                m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
+                std::unique_lock<std::mutex> lock(secRequesterMutex);
+                secRequesterConditionVariable.wait(lock, []{ return secRequesterResponseReceived; });
+                if(secResult == 0) {
+                    secureContainerLambda(ota_paths::SECURE_CONTAINER_PATH);
+                    m_errorIntsallation = ErrorCode::Ok;
+                } else {
+                    m_errorIntsallation = ErrorCode::SecuritySignatureValueError;
+                    Log_Warn(m_paraRef.log) << "Security verification failed, cannot start upgrade.";
+                    sendNegativeResponseLambda(m_errorIntsallation);
+                }
+            } else {
+                secureContainerLambda(ota_paths::SW_PACKAGE_PATH);
+                m_errorIntsallation = ErrorCode::Ok;
+                // Optionally: Wait for SecRequester response and handle result
+            }
+            Log_Debug(m_paraRef.log) << "diagVersionInstallation";
+            break;
+        }
+        default: {      
+            sendDefaultResponseLambda(McuUDSpayload[0], 0x22);
+            break;
+        }
     }
-    else{           
-        ServiceDefault_res l_ServiceDefault_res;
-        l_ServiceDefault_res.sid_res=McuUDSpayload[0];
-        l_ServiceDefault_res.results=0x22;
-        ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
-    }
-    
- }
 
 void McuCanFlash::McuResponseRID([[maybe_unused]] Message& msg){ 
     Log_Debug(m_paraRef.log) << "McuResponseRID";
@@ -587,34 +720,39 @@ void McuCanFlash::McuResponseRID([[maybe_unused]] Message& msg){
 
 void McuCanFlash::McuProcessDID(void){
 
-    static UInt32 installProgress{0}; 
-    Service22_req l_Service22_req; 
-    memcpy(&l_Service22_req,&McuUDSpayload[0],sizeof(l_Service22_req));
-    if(l_Service22_req.did != 0xf0f2){  
-        ServiceDefault_res l_ServiceDefault_res;
-        l_ServiceDefault_res.sid_res=McuUDSpayload[0];
-        l_ServiceDefault_res.results=0x22;
-        ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));  
-    }
-    else{
-        if (installProgress != static_cast<UInt32>(m_installProgress)) {
-             Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "
-                                 << static_cast<UInt32>(m_installProgress) << "% "
-                                 << uint8_t(m_installStatus);
-             installProgress = static_cast<UInt32>(m_installProgress);
-		
+        static UInt32 installProgress{0};
+        Service22_req l_Service22_req;
+        memcpy(&l_Service22_req, &McuUDSpayload[0], sizeof(l_Service22_req));
+        auto sendDefaultResponseLambda = [this](uint8_t sid, uint8_t result) {
+            ServiceDefault_res l_ServiceDefault_res;
+            l_ServiceDefault_res.sid_res = sid;
+            l_ServiceDefault_res.results = result;
+            ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
+        };
+        switch (l_Service22_req.did) {
+            case 0xf0f2: {
+                if (installProgress != static_cast<UInt32>(m_installProgress)) {
+                    Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "
+                        << static_cast<UInt32>(m_installProgress) << "% "
+                        << uint8_t(m_installStatus);
+                    installProgress = static_cast<UInt32>(m_installProgress);
+                }
+                Log_Debug(m_paraRef.log) << "McuResponseRID";
+                if (m_errorIntsallation == ErrorCode::Ok) {
+                    m_Service22_res.progress = m_installProgress;
+                    m_Service22_res.status = (uint8_t)m_installStatus;
+                } else {
+                    m_Service22_res.progress = ConvertToCustomerError(m_errorIntsallation);
+                    m_Service22_res.status = uint8_t(McuDiagGetResultDef::kOtherFailures);
+                }
+                ipc_Mcu_response((uint8_t*)&m_Service22_res, sizeof(m_Service22_res));
+                break;
+            }
+            default: {
+                sendDefaultResponseLambda(McuUDSpayload[0], 0x22);
+                break;
+            }
         }
-        Log_Debug(m_paraRef.log) << "McuResponseRID";
-        if(m_errorIntsallation ==ErrorCode::Ok){
-            m_Service22_res.progress = m_installProgress;
-            m_Service22_res.status = (uint8_t)m_installStatus;            
-        }
-        else{
-            m_Service22_res.progress =ConvertToCustomerError(m_errorIntsallation);           
-            m_Service22_res.status = uint8_t(McuDiagGetResultDef::kOtherFailures);
-        }
-        ipc_Mcu_response((uint8_t *) &m_Service22_res, sizeof(m_Service22_res));  
-    }
 }
 
 void McuCanFlash:: McuResponseDID(Message& msg){
@@ -787,6 +925,13 @@ Int32 McuCanFlash::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int 
 
     return 0;
 }
+
+/* PRQA S 2442 ++ */
+/* PRQA S 5003 ++ */
+
+
+// Example invocation:
+// auto msgPtr = secureContainerLambda(ota_paths::SECURE_CONTAINER_PATH);
 
 }  // namespace otaclient
 }  // namespace bsw
