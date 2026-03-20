@@ -1,0 +1,7 @@
+import RB.VRTE.MPC.NaviPathUserSelectStsService
+
+package RB.SomeipComponentPackage {
+    component Someip{
+        require rp_NaviPathUserSelectStsService for NaviPathUserSelectStsService
+    }
+}
