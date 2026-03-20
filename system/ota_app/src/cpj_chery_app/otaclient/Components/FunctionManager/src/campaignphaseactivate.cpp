@@ -42,7 +42,7 @@ CampaignPhaseActivate::CampaignPhaseActivate(ComponentParameterRef& paraRef, Eve
     m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivating);
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));
-    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(00));
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(50));
     notifyProgress();
 }
 
@@ -138,7 +138,7 @@ PhaseId CampaignPhaseActivate::activateRes(Message& msg)
             OtaPersistence::setPackageHashB(m_paraRef.persistence, tempHash);
         }
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateSucceed);
-        m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(25));
+        m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(70));
         m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncStartFinishingReq>());
     }
     else {
