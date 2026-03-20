@@ -9,6 +9,7 @@ set(UTILS_SRC_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/..)
 add_library(utils_utl_ut_test STATIC
     ${UTILS_SRC_ROOT}/utl/stringhelper.cpp
     ${UTILS_SRC_ROOT}/utl/sourcelocation.cpp
+    ${UTILS_SRC_ROOT}/utl/fileUtility.cpp
 )
 target_include_directories(utils_utl_ut_test
     PUBLIC
@@ -22,9 +23,11 @@ add_gtest_rabbit(
     TEST_SOURCES
         ${UTILS_UT_ROOT}/utl/stringhelper_unittest.cpp
         ${UTILS_UT_ROOT}/utl/sourcelocation_unittest.cpp
+        ${UTILS_UT_ROOT}/utl/fileUtility_unittest.cpp
     SOURCES_UNDER_TEST
         ${UTILS_SRC_ROOT}/utl/stringhelper.cpp
         ${UTILS_SRC_ROOT}/utl/sourcelocation.cpp
+        ${UTILS_SRC_ROOT}/utl/fileUtility.cpp
     LIBRARIES
         utils_utl_ut_test
         int::unittest_settings
