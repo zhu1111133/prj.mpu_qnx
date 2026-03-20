@@ -360,13 +360,10 @@ case DID_SW_VERSION_gwm: {
         customData.push_back(static_cast<UInt8>('0'));
     }
     // SW Version
-    constexpr char strData1[] = "GWM_BL01V06";
+    constexpr char strData1[] = "S019A06XKN71101";
     for (size_t i = 0; i < (sizeof(strData1) - 1U); ++i) {
         const unsigned char dataChar = static_cast<unsigned char>(strData1[i]);
         customData.push_back(static_cast<UInt8>(dataChar));
-    }
-    for (int i = 0; i < 4; ++i) {
-        customData.push_back(static_cast<UInt8>(0x20));
     }
     // Stop
     customData.push_back(0x2F);
@@ -377,9 +374,10 @@ case DID_SW_VERSION_gwm: {
         const unsigned char nodeaddrChar = static_cast<unsigned char>(nodeaddr[i]);
         customData.push_back(static_cast<UInt8>(nodeaddrChar));
     }
-    // SWID
-    for (size_t i = 0; i < (sizeof(swid) - 1U); ++i) {
-        const unsigned char swidChar = static_cast<unsigned char>(swid[i]);
+    // SWID2
+    constexpr char swid1[] = "S019C0WXKN71-MW";
+    for (size_t i = 0; i < (sizeof(swid1) - 1U); ++i) {
+        const unsigned char swidChar = static_cast<unsigned char>(swid1[i]);
         customData.push_back(static_cast<UInt8>(swidChar));
     }
     // End
@@ -389,14 +387,11 @@ case DID_SW_VERSION_gwm: {
     for (int i = 0; i < 8; ++i) {
         customData.push_back(static_cast<UInt8>('0'));
     }
-    // SW Version 
-     constexpr char strData2[] = "GWM_BL02V03";
-    for (size_t i = 0; i < (sizeof(strData2) - 1U); ++i) {
+    // SW Version2 
+    constexpr char strData2[] = "S019C01AKN71101";
+    for (size_t i = 0; i < (sizeof(strData1) - 1U); ++i) {
         const unsigned char dataChar = static_cast<unsigned char>(strData2[i]);
         customData.push_back(static_cast<UInt8>(dataChar));
-    }
-    for (int i = 0; i < 4; ++i) {
-        customData.push_back(static_cast<UInt8>(0x20));
     }
     customData.push_back(0x2F);
     customData.push_back(0x2A);
