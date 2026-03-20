@@ -5,6 +5,7 @@
 #include <atomic>
 #include <cstddef>
 
+// PRQA S 2300 EOF # This is design from platform
  // Global flag to indicate the status of the IPC initialization. Set to true on success.
  // Other modules should check this before attempting IPC calls.
  extern std::atomic<bool> g_ipc_is_ready;

@@ -2,7 +2,7 @@
 #include "diag_app_ipc.h"
 
 #include "ara/diag/diag_error_domain.h"
-#include "ara/diag/diag_uds_nrc_error_domain.h"
+#include "ara/diag/diag_uds_nrc_error_domain.h" // PRQA S 1060 # this is used in this file for setting NRC response!
 
 // Basic C++ includes
 #include <ara/core/promise.h>

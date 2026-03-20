@@ -72,9 +72,9 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
 
    request_msg.push_back(SID_SECURITY_ACCESS);
    request_msg.push_back(subfunc_to_request);
-   request_msg.insert(request_msg.end(),&key[0],&key[SEEDKEY_LENGTH]);
+   static_cast<void>(request_msg.insert(request_msg.cend(),&key[0],&key[SEEDKEY_LENGTH]));
 
-   int result = ipc_request_response(request_msg, response_msg);
+   int32_t result = ipc_request_response(request_msg, response_msg);
 
    if ((result > 0) && (response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS) && (response_msg[ARRAY_INDEX_1] == subfunc_to_request))
    {
