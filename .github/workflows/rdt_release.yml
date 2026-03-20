@@ -48,13 +48,13 @@ jobs:
           echo "Release type: ${{ github.event.inputs.release_type }}"
           source /opt/python/rdt/bin/activate
           rdt \
-            --config_file=${{ github.event.inputs.config_file }} \
-            --release_type=${{ github.event.inputs.release_type }} \
-            --template_version=${{ github.event.inputs.template_version }} \
-            --config_page_id=${{ github.event.inputs.config_page_id }} \
-            --confluence_publish_token=MDA5MjIyMjM2NjE2OpHYPV2nD1hW0TvFu9l9qDQNidF \
-            --jira_token=${{ secrets.TECHNICAL_USER_TOKEN_JIRA }} \
-            --github_token=${{ secrets.TECHNICAL_USER_TOKEN_GITHUB }}
+          --config_file=./.config_files/release_configuration.yaml \
+          --release_type=internal \
+          --template_version 2.0 \
+          --confluence_publish_token=NDI1NTczNDc0NDU5OuPTL6SkP828bn8Se+dqwO0DTrnC \
+          --config_page_id=913454115 \
+          --jira_token=OTk2MjA3ODY5Mzk2Ol4sZalFL2slgONHA7d4tj97DbP6 \
+          --github_token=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
 
       - name: Verify output exists
         shell: bash
