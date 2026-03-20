@@ -21,7 +21,7 @@ on:
       config_page_id:
         description: "Confluence config page ID"
         required: true
-        default: "6960027050"
+        default: "913454115"
 
 jobs:
   run-rdt:
@@ -67,10 +67,10 @@ jobs:
           --config_file=./.config_files/release_configuration.yaml \
           --release_type=internal \
           --template_version 2.0 \
-          --confluence_publish_token=NDI1NTczNDc0NDU5OuPTL6SkP828bn8Se+dqwO0DTrnC \
-          --config_page_id=6960027050 \
-          --jira_token=OTk2MjA3ODY5Mzk2Ol4sZalFL2slgONHA7d4tj97DbP6 \
-          --github_token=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
+          --confluence_publish_token=MDA5MjIyMjM2NjE2OpHYPV2nD1hW0TvFu9l9qDQNidF \
+          --config_page_id=913454115 \
+          --jira_token=NDE1MTM4ODIwNDExOsbmX+fuEysmhFyNZZz2S4l8obTS \
+          --github_token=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
 
       - name: Verify output exists
         shell: bash
