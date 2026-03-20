@@ -41,6 +41,11 @@ public:
         }
     }
 
+    swupdate::com::Event& getEvent()
+    {
+        return m_event;
+    }
+
 protected:
     virtual void Recv() {}
 

@@ -73,6 +73,20 @@ enum class MsgId : UInt32
     kPmRevertProcessedSwPackages,
     kPmRollback,
     kPmCurrentStatus,
+    kVpmTransferVehiclePackage,
+    kVpmTransferStart,
+    kVpmTransferData,
+    kVpmTransferExit,
+    kVpmTransferState,
+    kVpmSafetyConditions,
+    kVpmRequestedPackage,
+    kVsmSafetyState,
+    kVpmGetUpgradeResult,
+    kVpmActivate,
+    kVpmFinish,
+    kVpmRevert,
+    kVpmRollback,
+    kVpmGetCampaignHistory,
 };
 
 enum class EventId : UInt32
@@ -275,6 +289,11 @@ class Persistence
 {
 public:
     using Ptr = std::shared_ptr<Persistence>;
+
+    bool StoreValue(const char*, const String&)
+    {
+        return true;
+    }
 };
 }  // namespace per
 
@@ -293,6 +312,24 @@ public:
     {
     }
 };
+
+template <typename Src, typename Dst, typename Conv>
+Dst vectorTypeConvert(const Src&, Conv)
+{
+    return Dst{};
+}
+
+template <typename Src, typename Dst>
+Dst vectorTypeConvert(const Src&)
+{
+    return Dst{};
+}
+
+template <typename Src, typename Dst>
+Dst enumTypeConvert(Src src)
+{
+    return static_cast<Dst>(src);
+}
 }  // namespace utl
 
 }  // namespace swupdate
@@ -374,6 +411,24 @@ namespace ara
 namespace core
 {
 using ErrorCode = int;
+using String = bosch::bsw::String;
+
+class StringView
+{
+public:
+    constexpr StringView(const char* s)
+        : m_data(s)
+    {
+    }
+
+    const char* data() const
+    {
+        return m_data;
+    }
+
+private:
+    const char* m_data;
+};
 
 template <typename T, typename E = ErrorCode>
 class Future
