@@ -6,16 +6,27 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(UTILS_UT_ROOT ${CMAKE_CURRENT_SOURCE_DIR})
 set(UTILS_SRC_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/..)
 
+if (ENABLE_AUTOSAR)
+    build_utility()
+endif (ENABLE_AUTOSAR)
+
 add_library(utils_utl_ut_test STATIC
     ${UTILS_SRC_ROOT}/utl/stringhelper.cpp
     ${UTILS_SRC_ROOT}/utl/sourcelocation.cpp
     ${UTILS_SRC_ROOT}/utl/fileUtility.cpp
+    ${UTILS_SRC_ROOT}/utl/oncetoken.cpp
+    ${UTILS_SRC_ROOT}/utl/threadhelper.cpp
+    ${UTILS_SRC_ROOT}/utl/uuid.cpp
+    ${UTILS_SRC_ROOT}/utl/uuidv4.cpp
+    ${UTILS_SRC_ROOT}/utl/hashHelper.cpp
 )
 target_include_directories(utils_utl_ut_test
     PUBLIC
         ${UTILS_SRC_ROOT}/utl
         ${UTILS_SRC_ROOT}/type
         ${UTILS_SRC_ROOT}/debug
+        ${UTILS_SRC_ROOT}/utl/poco
+        ${CMAKE_CURRENT_SOURCE_DIR}/../../../3rdparty/poco-1.12.4/Foundation/include
 )
 
 add_gtest_rabbit(
@@ -24,10 +35,18 @@ add_gtest_rabbit(
         ${UTILS_UT_ROOT}/utl/stringhelper_unittest.cpp
         ${UTILS_UT_ROOT}/utl/sourcelocation_unittest.cpp
         ${UTILS_UT_ROOT}/utl/fileUtility_unittest.cpp
+        ${UTILS_UT_ROOT}/utl/oncetoken_unittest.cpp
+        ${UTILS_UT_ROOT}/utl/threadhelper_unittest.cpp
+        ${UTILS_UT_ROOT}/utl/uuid_unittest.cpp
+        ${UTILS_UT_ROOT}/utl/uuidv4_unittest.cpp
     SOURCES_UNDER_TEST
         ${UTILS_SRC_ROOT}/utl/stringhelper.cpp
         ${UTILS_SRC_ROOT}/utl/sourcelocation.cpp
         ${UTILS_SRC_ROOT}/utl/fileUtility.cpp
+        ${UTILS_SRC_ROOT}/utl/oncetoken.cpp
+        ${UTILS_SRC_ROOT}/utl/threadhelper.cpp
+        ${UTILS_SRC_ROOT}/utl/uuid.cpp
+        ${UTILS_SRC_ROOT}/utl/uuidv4.cpp
     LIBRARIES
         utils_utl_ut_test
         int::unittest_settings
