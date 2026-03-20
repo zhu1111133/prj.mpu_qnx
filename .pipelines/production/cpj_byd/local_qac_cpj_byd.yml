@@ -54,7 +54,7 @@ parameters:
         splunk_oem: "BYD"
         artifactory_upload: true
       coverity:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
@@ -67,7 +67,7 @@ parameters:
         splunk_oem: "BYD"
         artifactory_upload: true
       compiler_warnings:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
