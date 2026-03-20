@@ -17,6 +17,8 @@ package RB.DiagApp namespace DiagApp {
         provide PPortPrototype_EcuSoftReset for DiagnosticEcuResetInterface
         provide PPortPrototype_SecaLvl1 for DiagnosticSecurityLevelInterface
         provide PPortPrototype_SecaLvl35 for DiagnosticSecurityLevelInterface
+        provide PPortPrototype_SecaLvl19 for DiagnosticSecurityLevelInterface
+        provide PPortPrototype_SecaLvl29 for DiagnosticSecurityLevelInterface
     }
 }
 

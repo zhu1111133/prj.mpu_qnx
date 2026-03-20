@@ -337,9 +337,9 @@ case DID_SW_VERSION_gwm: {
         0x2A, 0x2F, 0x01, 0x71,
         0x52, 0x42, 0x5F, 0x41, 0x55, 0x54, 0x4F
     };
-    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: GWM_BL01V06";
+    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: S019A06";
     Vector<UInt8> customData{};
-    customData.push_back(0x02);
+    customData.push_back(0x01);
     customData.insert(customData.cend(), std::begin(fixedHeader), std::end(fixedHeader));
     //Node Address
     constexpr char nodeaddr[] = "AAARX-77A";
@@ -368,33 +368,33 @@ case DID_SW_VERSION_gwm: {
     // Stop
     customData.push_back(0x2F);
     customData.push_back(0x2A);
-    customData.insert(customData.cend(), std::begin(fixedHeader), std::end(fixedHeader));
-    // NodeAddress
-    for (int i = 0; i < 9; ++i) {
-        const unsigned char nodeaddrChar = static_cast<unsigned char>(nodeaddr[i]);
-        customData.push_back(static_cast<UInt8>(nodeaddrChar));
-    }
-    // SWID2
-    constexpr char swid1[] = "S019C0WXKN71-MW";
-    for (size_t i = 0; i < (sizeof(swid1) - 1U); ++i) {
-        const unsigned char swidChar = static_cast<unsigned char>(swid1[i]);
-        customData.push_back(static_cast<UInt8>(swidChar));
-    }
-    // End
-    customData.push_back(0x2F);
-    customData.push_back(0x2F);
-    // Tool Version
-    for (int i = 0; i < 8; ++i) {
-        customData.push_back(static_cast<UInt8>('0'));
-    }
-    // SW Version2 
-    constexpr char strData2[] = "S019C01AKN71101";
-    for (size_t i = 0; i < (sizeof(strData1) - 1U); ++i) {
-        const unsigned char dataChar = static_cast<unsigned char>(strData2[i]);
-        customData.push_back(static_cast<UInt8>(dataChar));
-    }
-    customData.push_back(0x2F);
-    customData.push_back(0x2A);
+    // customData.insert(customData.cend(), std::begin(fixedHeader), std::end(fixedHeader));
+    // // NodeAddress
+    // for (int i = 0; i < 9; ++i) {
+    //     const unsigned char nodeaddrChar = static_cast<unsigned char>(nodeaddr[i]);
+    //     customData.push_back(static_cast<UInt8>(nodeaddrChar));
+    // }
+    // // SWID2
+    // constexpr char swid1[] = "S019C0WXKN71-MW";
+    // for (size_t i = 0; i < (sizeof(swid1) - 1U); ++i) {
+    //     const unsigned char swidChar = static_cast<unsigned char>(swid1[i]);
+    //     customData.push_back(static_cast<UInt8>(swidChar));
+    // }
+    // // End
+    // customData.push_back(0x2F);
+    // customData.push_back(0x2F);
+    // // Tool Version
+    // for (int i = 0; i < 8; ++i) {
+    //     customData.push_back(static_cast<UInt8>('0'));
+    // }
+    // // SW Version2 
+    // constexpr char strData2[] = "S019C01AKN71101";
+    // for (size_t i = 0; i < (sizeof(strData1) - 1U); ++i) {
+    //     const unsigned char dataChar = static_cast<unsigned char>(strData2[i]);
+    //     customData.push_back(static_cast<UInt8>(dataChar));
+    // }
+    // customData.push_back(0x2F);
+    // customData.push_back(0x2A);
 
     DID_198D_SwVersionReadingAck swVersionReading(std::move(customData));
     Vector<UInt8> data{swVersionReading.getPayload()};

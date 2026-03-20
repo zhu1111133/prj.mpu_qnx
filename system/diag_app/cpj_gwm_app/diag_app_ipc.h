@@ -62,6 +62,14 @@ constexpr uint8_t SID_ACK = 0xA0u;
 
  constexpr uint8_t SEC_LEVEL35_SUBFUN_36 = 0x36;
 
+ constexpr uint8_t SEC_LEVEL19_SUBFUN_19 = 0x19;
+
+ constexpr uint8_t SEC_LEVEL19_SUBFUN_1A = 0x1A;
+
+ constexpr uint8_t SEC_LEVEL29_SUBFUN_29 = 0x29;
+
+ constexpr uint8_t SEC_LEVEL29_SUBFUN_2A = 0x2A;
+
 // Initialize IPC channel
 bool initialize_ipc();
 
