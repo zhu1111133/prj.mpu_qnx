@@ -1,0 +1,57 @@
+# Local pipeline to run Helix QAC only for cpj_byd
+# Intended for manual runs (no PR trigger)
+
+trigger: none
+
+pr: none
+
+variables:
+  - group: technical-user-credentials
+  - group: kafka-credentials
+  - template: /.pipelines/vars/global_variables.yml
+  - template: /.pipelines/vars/containers.yml
+
+parameters:
+  - name: sw_release_version
+    type: string
+    default: 'CPJ_BYD_LOCAL_QAC'
+
+  - name: VARIANTS
+    displayName: Stage Configuration of Variants
+    type: object
+    default:
+      - name: cpj_byd
+        build:
+          enabled: true
+          setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
+          docker_image: default_image
+          pool: default_pool
+        qac:
+          enabled: true
+          setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
+          docker_image: default_image
+          pool: default_pool
+          qac_variants: ["cpj_byd_CPP"]
+          # 本地只看报告，不上传 Splunk/Artifactory
+          splunk_upload: false
+          splunk_variant: "cpj_byd"
+          splunk_oem: "BYD"
+          artifactory_upload: false
+
+resources:
+  containers:
+    - container: default_image
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+
+stages:
+  - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
+  - ${{ each variant in parameters.VARIANTS }}:
+    - template: /.pipelines/lib/sofa/stages/sca/sca_full.yml
+      parameters:
+        VARIANT: ${{ variant }}
+        RELEASE_VERSION: ${{ parameters.sw_release_version }}
