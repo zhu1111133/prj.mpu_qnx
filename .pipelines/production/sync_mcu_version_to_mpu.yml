@@ -39,11 +39,15 @@ parameters:
   
   - name: conan_version_file
     type: string
-    default: 'conan_version_ppj_release.json'
+    default: 'conan_versions.json'
 
   - name: conan_channel
     type: string
     default: $(conan_dev_channel)
+  
+  - name: conan_version
+    type: string
+    default: 'latest'
 
   - name: conan_registry
     type: string
@@ -51,8 +55,7 @@ parameters:
 
   - name: downstream_release_branch_name
     type: string
-    # default: 'develop'
-    default: 'feature/MPCGIV-12589-publish-mcu-bins-in-conan-package-2'
+    default: 'develop'
 
 resources:
   containers:
@@ -125,11 +128,20 @@ stages:
 
           - bash: |
               mkdir -p tools/conan/config/
-              python3 tools/conan/extract_conan_versioninfo.py \
-                --package-name ppj_fvg4_sbl \
-                --channel ${{ parameters.conan_channel }} \
-                --remote ${{ parameters.conan_registry }} \
-                --output-path tools/conan/config/${{ parameters.conan_version_file }}
+              if [ "${{ parameters.conan_version }}" != "latest" ]; then
+                python3 tools/conan/extract_conan_versioninfo.py \
+                  --package-name ppj_fvg4_sbl \
+                  --channel ${{ parameters.conan_channel }} \
+                  --remote ${{ parameters.conan_registry }} \
+                  --output-path tools/conan/config/${{ parameters.conan_version_file }} \
+                  --input-version ${{ parameters.conan_version }}
+              else
+                python3 tools/conan/extract_conan_versioninfo.py \
+                  --package-name ppj_fvg4_sbl \
+                  --channel ${{ parameters.conan_channel }} \
+                  --remote ${{ parameters.conan_registry }} \
+                  --output-path tools/conan/config/${{ parameters.conan_version_file }}
+              fi
               cat tools/conan/config/${{ parameters.conan_version_file }}
             displayName: 'Download latest conan versions '
             continueOnError: true
@@ -146,23 +158,13 @@ stages:
                 echo "Error: conan_version_file not found at tools/conan/config/${{ parameters.conan_version_file }}"
                 exit 1
               fi
-              
-              cp tools/conan/config/${{ parameters.conan_version_file }} tools/conan/config/conan_versions.json
-
+            
               # Add, commit and push the changes 
               git add tools/conan/config/
               git status
               git diff --cached
               git commit -m "MPCGIV-3738 Sync new binaries for nightly build mcu ${{ parameters.conan_registry }} / ${{ parameters.conan_channel }}"
-              
-              # Push the feature branch before creating PR
-              git push origin "$FEATURE_BRANCH"
                             
-              # Create PR
-              gh pr create \
-                --title "MCU Binary Sync: From ${{ parameters.conan_registry }} / ${{ parameters.conan_channel }}" \
-                --body "Automated MCU binary sync from upstream file ${{ parameters.conan_version_file }}" \
-                --base "${{parameters.downstream_release_branch_name}}" \
-                --head "$FEATURE_BRANCH" \
-                --repo $(Build.Repository.Name)
+              echo "PR Number: $PR_NUMBER"
+              git push origin "HEAD:${{parameters.downstream_release_branch_name}}"
             displayName: 'Checkout develop branch and prepare PR for mcu changes'

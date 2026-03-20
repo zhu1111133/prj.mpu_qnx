@@ -13,11 +13,13 @@ Extract Conan Package Version Information
 
 This script performs the following operations:
 1. Queries conan list for all package versions
-2. Finds the master version and its package ID
-3. Searches for other versions with the same package ID
+2. Finds the master version and its recipe revision hash
+3. Searches for other versions with the same recipe revision hash
 4. Loads existing version info from configuration
 5. Updates configuration if versions change
 6. Commits changes to git (if in a git repo)
+
+If --input-version is provided, skips the matching version search and uses the provided version directly.
 """
 
 import argparse
@@ -34,12 +36,14 @@ class ConanVersionExtractor:
     """Extract and manage Conan package version information"""
 
     def __init__(self, package_name: str, user: str, channel: str,
-                 remote: str = "mpc4-conan-temp-local", debug_mode: bool = False):
+                 remote: str = "mpc4-conan-temp-local", debug_mode: bool = False,
+                 input_version: Optional[str] = None):
         self.package_name = package_name
         self.user = user
         self.channel = channel
         self.remote = remote
         self.debug_mode = debug_mode
+        self.input_version = input_version
         self.package_ref = f"{package_name}/*@{user}/{channel}"
 
     def log_debug(self, message: str):
@@ -73,8 +77,8 @@ class ConanVersionExtractor:
             print(f"Error parsing JSON: {e}", file=sys.stderr)
             sys.exit(1)
 
-    def find_master_package_id(self, data: Dict) -> Optional[str]:
-        """Find the package ID of the master version"""
+    def find_master_recipe_revision(self, data: Dict) -> Optional[str]:
+        """Find the recipe revision hash of the master version"""
         try:
             remote_data = data.get(self.remote, {})
             master_key = f"{self.package_name}/master@{self.user}/{self.channel}"
@@ -90,25 +94,17 @@ class ConanVersionExtractor:
                 print("No revisions found for master version", file=sys.stderr)
                 return None
 
-            # Get first revision
-            first_revision = next(iter(revisions.keys()))
-            packages = revisions[first_revision].get("packages", {})
-
-            if not packages:
-                print("No packages found in master revision", file=sys.stderr)
-                return None
-
-            # Get first package ID
-            package_id = next(iter(packages.keys()))
-            print(f"✓ Master package ID: {package_id}")
-            return package_id
+            # Get first revision (recipe revision hash)
+            recipe_revision = next(iter(revisions.keys()))
+            print(f"✓ Master recipe revision: {recipe_revision}")
+            return recipe_revision
 
         except (KeyError, StopIteration) as e:
-            print(f"Error extracting master package ID: {e}", file=sys.stderr)
+            print(f"Error extracting master recipe revision: {e}", file=sys.stderr)
             return None
 
-    def find_matching_versions(self, data: Dict, target_package_id: str) -> List[str]:
-        """Find all versions with the same package ID as master"""
+    def find_matching_versions(self, data: Dict, target_recipe_revision: str) -> List[str]:
+        """Find all versions with the same recipe revision hash as master"""
         matching_versions = []
         master_version = f"{self.package_name}/master@{self.user}/{self.channel}"
 
@@ -119,9 +115,8 @@ class ConanVersionExtractor:
                 revisions = version_data.get("revisions", {})
 
                 for revision_key, revision_data in revisions.items():
-                    packages = revision_data.get("packages", {})
-
-                    if target_package_id in packages:
+                    # Check if this revision matches the target recipe revision
+                    if revision_key == target_recipe_revision:
                         # Don't include master itself
                         if version_key != master_version:
                             matching_versions.append(version_key)
@@ -133,7 +128,7 @@ class ConanVersionExtractor:
             return []
 
     def get_first_matching_version(self, matching_versions: List[str]) -> Optional[str]:
-        """Get the first matching version (with same package ID as master)"""
+        """Get the first matching version (with same recipe revision as master)"""
         if not matching_versions:
             return None
 
@@ -232,22 +227,39 @@ class ConanVersionExtractor:
         print(f"Remote: {self.remote}")
         print(f"Output: {output_path}\n")
 
-        # Step 1: Run conan list
-        print("Step 1: Querying conan list...")
-        data = self.run_conan_list()
+        # If input version is provided, use it directly
+        if self.input_version:
+            print(f"Using provided input version: {self.input_version}\n")
+            version_string = self.input_version
+            master_recipe_revision = None
+            matching_versions = []
 
-        # Step 2: Find master package ID
-        print("\nStep 2: Finding master package ID...")
-        master_package_id = self.find_master_package_id(data)
-        if not master_package_id:
-            return False
+        else:
+            # Step 1: Run conan list
+            print("Step 1: Querying conan list...")
+            data = self.run_conan_list()
 
-        # Step 3: Find matching versions
-        print("\nStep 3: Finding matching versions...")
-        matching_versions = self.find_matching_versions(data, master_package_id)
-        print(f"✓ Found {len(matching_versions)} matching versions")
+            # Step 2: Find master recipe revision
+            print("\nStep 2: Finding master recipe revision...")
+            master_recipe_revision = self.find_master_recipe_revision(data)
+            if not master_recipe_revision:
+                return False
 
-        first_match = self.get_first_matching_version(matching_versions)
+            # Step 3: Find matching versions
+            print("\nStep 3: Finding matching versions...")
+            matching_versions = self.find_matching_versions(data, master_recipe_revision)
+            print(f"✓ Found {len(matching_versions)} matching versions")
+
+            first_match = self.get_first_matching_version(matching_versions)
+
+            # Extract version from first_match (e.g., "ppj_fvg4_app_1b/20260205+46465+e9e025a2@mpc4_mcu/test")
+            # Format: "package_name/VERSION@user/channel"
+            version_string = ""
+            if first_match:
+                parts = first_match.split("/")
+                if len(parts) >= 2:
+                    version_part = parts[1].split("@")[0]
+                    version_string = version_part
 
         # Step 4: Load existing config
         print("\nStep 4: Loading existing configuration...")
@@ -256,15 +268,6 @@ class ConanVersionExtractor:
 
         # Step 5: Update config
         print("\nStep 5: Updating configuration...")
-
-        # Extract version from first_match (e.g., "ppj_fvg4_app_1b/20260205+46465+e9e025a2@mpc4_mcu/test")
-        # Format: "package_name/VERSION@user/channel"
-        version_string = ""
-        if first_match:
-            parts = first_match.split("/")
-            if len(parts) >= 2:
-                version_part = parts[1].split("@")[0]
-                version_string = version_part
 
         new_config = {
             "conan_user": self.user,
@@ -283,11 +286,10 @@ class ConanVersionExtractor:
         # Add metadata only in debug mode
         if self.debug_mode:
             new_config["metadata"] = {
-                "master_package_id": master_package_id,
+                "master_recipe_revision": master_recipe_revision,
                 "matching_versions": matching_versions,
-                "first_matching_version": first_match,
-                "timestamp": datetime.now().isoformat(),
-                "all_versions": list(data.get(self.remote, {}).keys())
+                "input_version_used": self.input_version is not None,
+                "timestamp": datetime.now().isoformat()
             }
             self.log_debug("Config includes metadata (debug mode enabled)")
         else:
@@ -308,11 +310,15 @@ class ConanVersionExtractor:
 
         # Summary
         print("\n=== Summary ===")
-        print(f"Master version: {self.package_name}/master@{self.user}/{self.channel}")
-        print(f"Master package ID: {master_package_id}")
-        print(f"Total matching versions: {len(matching_versions)}")
-        if first_match:
-            print(f"Matching version: {version_string}")
+        if self.input_version:
+            print(f"Version used: {version_string} (from --input-version argument)")
+        else:
+            print(f"Master version: {self.package_name}/master@{self.user}/{self.channel}")
+            print(f"Master recipe revision: {master_recipe_revision}")
+            print(f"Total matching versions: {len(matching_versions)}")
+
+        if version_string:
+            print(f"Applied version: {version_string}")
             print(f"Applied to:")
             print(f"  - ppj_fvg4_app_1b: {version_string}")
             print(f"  - ppj_fvg4_app_2b: {version_string}")
@@ -323,6 +329,8 @@ class ConanVersionExtractor:
             print(f"  - ppj_fvg4_app_2bb_b2_svc: {version_string}")
 
         return True
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Extract Conan package version information"
@@ -334,6 +342,8 @@ def main():
                        help="Conan remote name (default: mpc4-release)")
     parser.add_argument("--output-path", required=True,
                        help="Output file path for version info (JSON)")
+    parser.add_argument("--input-version", required=False, default=None,
+                       help="Use provided version directly, skip matching version search")
     parser.add_argument("--debug-mode", action="store_true",
                        help="Enable debug mode with verbose logging and metadata in config")
 
@@ -346,7 +356,8 @@ def main():
         user=args.user,
         channel=args.channel,
         remote=args.remote,
-        debug_mode=args.debug_mode
+        debug_mode=args.debug_mode,
+        input_version=args.input_version
     )
 
     success = extractor.extract(output_path)
