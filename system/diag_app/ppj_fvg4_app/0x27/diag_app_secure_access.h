@@ -40,6 +40,13 @@ private:
    // Those variables will be set and defined in constructor
    std::vector<uint8_t> m_OEMSeed;
    std::vector<uint8_t> m_OEMKey;
+
+   /*
+    * Used to track if the method getSeed has been successfully called.
+    * This to avoid to call CompareKey without having sent a Seed
+    * state = 0 NOT_CALLED, state = 1 CALLED
+    */
+   uint16_t m_getSeedCalled;
 };
 
 } // namespace swc1
