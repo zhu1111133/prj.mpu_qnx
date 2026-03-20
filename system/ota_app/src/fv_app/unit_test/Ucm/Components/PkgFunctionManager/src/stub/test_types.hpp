@@ -1,0 +1,363 @@
+#ifndef PKGFUNCTIONMANAGER_TEST_TYPES_HPP
+#define PKGFUNCTIONMANAGER_TEST_TYPES_HPP
+
+#include <cstdint>
+#include <functional>
+#include <map>
+#include <memory>
+#include <atomic>
+#include <cmath>
+#include <mutex>
+#include <sstream>
+#include <string>
+#include <thread>
+#include <queue>
+#include <utility>
+#include <vector>
+
+namespace bosch
+{
+namespace bsw
+{
+using Bool = bool;
+using Char = char;
+using Int32 = std::int32_t;
+using UInt8 = std::uint8_t;
+using UInt16 = std::uint16_t;
+using UInt32 = std::uint32_t;
+using UInt64 = std::uint64_t;
+using Double = double;
+using String = std::string;
+using Mutex = std::mutex;
+
+template <typename K, typename V>
+using Map = std::map<K, V>;
+
+template <typename T>
+using Vector = std::vector<T>;
+
+namespace swupdate
+{
+namespace com
+{
+using SeqId = UInt32;
+using Percent = UInt8;
+constexpr SeqId kNewSeqId = 0U;
+
+enum class MsgType : UInt8
+{
+    kPrcReq = 0U,
+    kPrcRes,
+    kEvtInd,
+};
+
+enum class MsgId : UInt32
+{
+    kError = 0U,
+    kFuncStartActivating,
+    kFuncStartFinishing,
+    kFuncStartUpdating,
+    kFuncUpdateResult,
+    kFuncCancelAsRevert,
+    kFuncCancelAsRollback,
+    kPmTransferStart,
+    kPmTransferData,
+    kPmTransferExit,
+    kPmProcessSwPackage,
+    kPmGetUpgradeResult,
+    kPmActivate,
+    kPmFinish,
+    kPmRevertProcessedSwPackages,
+    kPmRollback,
+    kPmCurrentStatus,
+};
+
+enum class EventId : UInt32
+{
+    EventFunctionManager = 1U,
+    EventUcmProvider = 2U,
+    EventDriveUpdaterProvider = 3U,
+    EventParameterUpdaterProvider = 4U,
+    EventStmRequester = 5U,
+};
+
+inline std::ostringstream& operator<<(std::ostringstream& out, const EventId& eventId)
+{
+    out << static_cast<UInt32>(eventId);
+    return out;
+}
+
+inline std::ostringstream& operator<<(std::ostringstream& out, const MsgType& msgType)
+{
+    out << static_cast<UInt32>(msgType);
+    return out;
+}
+
+inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgId)
+{
+    out << static_cast<UInt32>(msgId);
+    return out;
+}
+
+enum class ErrorCode : UInt32
+{
+    Ok = 0U,
+    OperationNotPermitted,
+    PackageNotExist,
+    InvalidPackageManifest,
+    InsufficientSpace,
+    ExtractPackageFailed,
+    CloneFailed,
+    CreateFolderFailed,
+    FilePathInvalid,
+    TransferFailed,
+    UnexpectedPackage,
+    RevertFailed,
+    RollbackFailed,
+};
+
+struct MessageInfo
+{
+    MessageInfo(MsgType type, MsgId id)
+        : msgType(type)
+        , msgId(id)
+    {
+    }
+
+    MsgType msgType;
+    MsgId msgId;
+};
+
+enum class UpgradeResultType : UInt32
+{
+    kIdle = 0U,
+    kTransferring,
+    kTransferSucceed,
+    kTransferFailed,
+    kPreInstalling,
+    kPreInstallFailed,
+    kInstalling,
+    kInstallFailed,
+    kInstallSucceed,
+    kActivating,
+    kActivateSucceed,
+    kActivateFailed,
+    kReverting,
+    kRevertSucceed,
+    kRevertFailed,
+    kRollbacking,
+    kRollbackSucceed,
+    kRollbackFailed,
+    kCloning,
+    kCloneSucceed,
+    kCloneFailed,
+};
+
+enum class InstallPercent : UInt8
+{
+    kIdle = 0U,
+    kAllDone = 100U,
+};
+
+class Message
+{
+public:
+    explicit Message(MsgId msgId = MsgId::kError, SeqId seqId = 0U)
+        : m_msgType(MsgType::kPrcReq)
+        , m_msgId(msgId)
+        , m_seqId(seqId)
+        , m_srcId(EventId::EventFunctionManager)
+    {
+    }
+
+    Message(MessageInfo info,
+            ErrorCode,
+            EventId srcId = EventId::EventFunctionManager,
+            SeqId seqId = kNewSeqId)
+        : m_msgType(info.msgType)
+        , m_msgId(info.msgId)
+        , m_seqId(seqId)
+        , m_srcId(srcId)
+    {
+    }
+
+    virtual ~Message() = default;
+
+    MsgId getMsgId() const { return m_msgId; }
+    SeqId getSeqId() const { return m_seqId; }
+    MsgType getMsgType() const { return m_msgType; }
+    EventId getSrcId() const { return m_srcId; }
+
+private:
+    MsgType m_msgType;
+    MsgId m_msgId;
+    SeqId m_seqId;
+    EventId m_srcId;
+};
+
+struct SentEvent
+{
+    SeqId seqId;
+    EventId eventId;
+    std::unique_ptr<Message> message;
+};
+
+class Event
+{
+public:
+    using Ptr = std::shared_ptr<Event>;
+
+    void sendEvent(SeqId seqId, EventId eventId, std::unique_ptr<Message> message)
+    {
+        sentEvents.push_back(SentEvent{seqId, eventId, std::move(message)});
+    }
+
+    void sendEvent(EventId eventId, std::unique_ptr<Message> message)
+    {
+        sendEvent(0U, eventId, std::move(message));
+    }
+
+    std::unique_ptr<Message> recv()
+    {
+        return nullptr;
+    }
+
+    std::vector<SentEvent> sentEvents;
+};
+
+}  // namespace com
+
+namespace log
+{
+class Logger
+{
+public:
+    using Ptr = std::shared_ptr<Logger>;
+};
+
+class LogSink
+{
+public:
+    template <typename T>
+    LogSink& operator<<(const T&)
+    {
+        return *this;
+    }
+};
+
+inline LogSink WriteLevel(const Logger::Ptr&)
+{
+    return LogSink{};
+}
+}  // namespace log
+
+namespace per
+{
+class Persistence
+{
+public:
+    using Ptr = std::shared_ptr<Persistence>;
+};
+}  // namespace per
+
+namespace utl
+{
+inline String fileGetName(const String& path)
+{
+    const auto pos = path.find_last_of('/');
+    return pos == String::npos ? path : path.substr(pos + 1U);
+}
+
+class ThreadHelper
+{
+public:
+    static void setThreadName(const String&)
+    {
+    }
+};
+}  // namespace utl
+
+}  // namespace swupdate
+
+namespace ucm
+{
+using swupdate::com::Event;
+using swupdate::com::Message;
+using swupdate::com::MsgId;
+using swupdate::com::MsgType;
+using swupdate::com::MessageInfo;
+using swupdate::com::EventId;
+
+enum class ArtifactType : UInt32
+{
+    kUnknown = 0U,
+    kMasterSoc = 1U,
+    kSlaveSoc = 2U,
+    kMasterSocParameter = 3U,
+    kSlaveSocParameter = 4U,
+};
+
+enum class ProcessResult : UInt8
+{
+    kProcessing = 0U,
+    kSucceed,
+    kFailed,
+};
+
+struct Artifact
+{
+    ArtifactType artifactType{ArtifactType::kMasterSoc};
+    String artifactPath{};
+};
+
+struct ArtifactProcessResult
+{
+    ProcessResult processResult{ProcessResult::kProcessing};
+    swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
+};
+
+class OtaPersistence
+{
+public:
+    using UCM_State = swupdate::com::UpgradeResultType;
+
+    static UCM_State getUcmState(const swupdate::per::Persistence::Ptr&, UCM_State defaultValue)
+    {
+        return defaultValue;
+    }
+
+    static void setUcmState(const swupdate::per::Persistence::Ptr&, UCM_State)
+    {
+    }
+
+    static Bool getAutoDeployTestFlag(const swupdate::per::Persistence::Ptr&, Bool defaultValue)
+    {
+        return defaultValue;
+    }
+
+    static void setEnableClone(const swupdate::per::Persistence::Ptr&, UInt16)
+    {
+    }
+
+    static void setEnableRollback(const swupdate::per::Persistence::Ptr&, UInt16)
+    {
+    }
+
+    static UInt16 getEnableRollback(const swupdate::per::Persistence::Ptr&, UInt16 defaultValue)
+    {
+        return defaultValue;
+    }
+};
+
+}  // namespace ucm
+}  // namespace bsw
+}  // namespace bosch
+
+#define Log_Info(logger) bosch::bsw::swupdate::log::WriteLevel(logger)
+#define Log_Error(logger) bosch::bsw::swupdate::log::WriteLevel(logger)
+#define Log_Warn(logger) bosch::bsw::swupdate::log::WriteLevel(logger)
+#define Log_Debug(logger) bosch::bsw::swupdate::log::WriteLevel(logger)
+#define Log_Trace(logger) bosch::bsw::swupdate::log::WriteLevel(logger)
+#define STUB do {} while (false)
+
+#endif
