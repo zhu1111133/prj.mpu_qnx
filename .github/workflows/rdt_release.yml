@@ -38,6 +38,40 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify required git tags
+        shell: bash
+        run: |
+          echo "Checking required tags..."
+
+          PREV_TAG=$(grep previous_release_tag .config_files/release_configuration.yaml | awk '{print $2}')
+          LATEST_TAG=$(grep latest_release_tag .config_files/release_configuration.yaml | awk '{print $2}')
+
+          echo "Previous tag: $PREV_TAG"
+          echo "Latest tag: $LATEST_TAG"
+
+          git fetch --tags
+
+          if ! git rev-parse "$PREV_TAG" >/dev/null 2>&1; then
+            echo "❌ Previous tag not found!"
+            exit 1
+          fi
+
+          if ! git rev-parse "$LATEST_TAG" >/dev/null 2>&1; then
+            echo "❌ Latest tag not found!"
+            exit 1
+          fi
+
+          echo "✅ Tags verified"
+
+      - name: Debug git state
+        run: |
+          echo "Current commit:"
+          git rev-parse HEAD
+          echo "Available tags:"
+          git tag | tail -20    
 
       - name: Run RDT Tool
         shell: bash
@@ -57,6 +91,17 @@ jobs:
             --jira_token=${{ secrets.TECHNICAL_USER_TOKEN_JIRA }} \
             --github_token=${{ secrets.TECHNICAL_USER_TOKEN_GITHUB }}
 
+      - name: Validate RDT output files
+        run: |
+          DOCX_FILE=$(ls output/*.docx 2>/dev/null | head -1)
+
+          if [ -z "$DOCX_FILE" ]; then
+            echo "❌ No DOCX file generated!"
+            exit 1
+          fi
+
+          echo "✅ Found release note: $DOCX_FILE"
+
       - name: Verify output exists
         shell: bash
         run: |
@@ -67,7 +112,7 @@ jobs:
 
       - name: Upload output
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
         with:
           name: rdt-output
           path: output/
