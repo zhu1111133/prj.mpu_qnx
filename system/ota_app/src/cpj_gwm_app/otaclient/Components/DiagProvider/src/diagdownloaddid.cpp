@@ -481,34 +481,48 @@ case DID_SW_VERSION_gwm: {
                 }
             };
 
-            UInt8 progressByte = progressValue;
-            if (data.size() > 5) {
-                progressByte = data[5];
-            }
-            
-            // if rebooted, send 100%, only install succeed.
-            if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
-                if (data.size() > 5 && data[4] == 0x00) {
-                    data[5] = 0x64;
-                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] rebooted, sent 100%.";
-                }
-                //Log_Info(m_paraRef.log) << "[DiagDownloadDid] rebooted, sent 100%.";
+            if (data.size() <= 5) {
+                Log_Error(m_paraRef.log) << "[DiagDownloadDid] Invalid data size: " << data.size();
+                break;
             }
 
-            if (progressByte >= 0x64 && data[4] == 0x00) {
-                // make sure success
-                const Bool rebooted = OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false);
-                if (!rebooted) {
-                    if (data.size() > 5) {
-                        data[4] = 0x02; // make status "installing"
-                        data[5] = 0x62;
-                    }
+            const UInt8 actualProgress = data[5];
+            const UInt8 actualStatus = data[4];
+
+            if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
+                // rebooted, return 100%
+                data[4] = 0x00;
+                data[5] = 0x64;
+                OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
+                Log_Info(m_paraRef.log) << "[DiagDownloadDid] After reboot, sent 100% with status 0x00 (success).";
+            }
+            else if (actualProgress >= 0x61 && actualProgress < 0x64) {
+                data[4] = 0x02;
+                data[5] = 0x61;
+                Log_Info(m_paraRef.log) << "[DiagDownloadDid] First time >=97%, sent 97% (0x61).";
+                if (!OtaPersistence::getInstallFirst97(m_paraRef.persistence, false)) {
+                    OtaPersistence::setInstallFirst97(m_paraRef.persistence, true);
+                }
+            }
+            else if (actualProgress >= 0x64) {
+                if (OtaPersistence::getInstallFirst97(m_paraRef.persistence, true)) {
+                    data[4] = 0x02;
+                    data[5] = 0x61; 
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] First time >=100%, sent 97% (0x61) to trigger reboot.";
+                    OtaPersistence::setInstallFirst97(m_paraRef.persistence, false);
+                } else {
+                    data[4] = 0x02;
+                    data[5] = 0x62;
                     OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, true);
-                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Installation complete, triggering reboot first, sent 98%, it will reboot tiwce.";
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Reach 100% second time, sent 98% with status 0x02, triggering reboot.";
                     triggerReboot();
                 }
-            } else {
-                OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
+            }
+            else {
+                // normal status.
+                Log_Info(m_paraRef.log) << "[DiagDownloadDid] Normal progress, sent actual value: " 
+                                        << static_cast<int>(actualProgress) << "%.";
+                OtaPersistence::setInstallFirst97(m_paraRef.persistence, true);
             }
 
             operationOutput.responseData.assign(data.begin(), data.end());
@@ -520,7 +534,6 @@ case DID_SW_VERSION_gwm: {
             Log_Error(m_paraRef.log) << "m_providerPtr is Null";
             promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
         }
-
         break;
     }
     case DID_HW_VERSION: {
