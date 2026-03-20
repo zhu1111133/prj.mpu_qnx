@@ -147,14 +147,13 @@ AesDecryptResult initAndImportKey(ComponentParameterRef& m_paraRef,
 // ---------------------------------------------------------------------------
 // initCipher
 //   Configures hb_skcipher_config and calls hb_skcipher_init.  On failure
-//   the key is invalidated/deleted and metadata freed, matching the original.
+//   metadata freed, matching the original.
 // ---------------------------------------------------------------------------
 AesDecryptResult initCipher(ComponentParameterRef& m_paraRef,
                                    const uint8_t* aes_iv,
                                    const size_t ivlen,
                                    int64_t& key_id,
                                    const size_t keylen,
-                                   char* key_path,
                                    hb_key_meta_data* key_meta_data,
                                    struct hb_crypto_st& context,
                                    hb_skcipher_config& cipher_config) {
@@ -180,8 +179,6 @@ AesDecryptResult initCipher(ComponentParameterRef& m_paraRef,
     TEEC_Result ret = hb_skcipher_init(&context, &cipher_config);
     if (ret != TEEC_SUCCESS) {
         Log_Debug(m_paraRef.log) << "Failed to initialize HSM crypto context, error code: 0x" << std::hex << ret << std::endl;
-        hb_st_key_invalidate(key_id);
-        hb_st_key_delete(key_path, key_meta_data);
         // Clear sensitive data before freeing
         memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
         free(key_meta_data); // PRQA S 5259 # Freeing allocated memory on error path
@@ -201,9 +198,7 @@ AesDecryptResult initCipher(ComponentParameterRef& m_paraRef,
 // 4678 Size of all output parameters are clearly defined and validated.
 // 4287 The function guarantees full initialization before return
 AesDecryptResult initHashContext(ComponentParameterRef& m_paraRef,
-                                        int64_t& key_id,
                                         const size_t keylen,
-                                        char* key_path,
                                         hb_key_meta_data* key_meta_data,
                                         struct hb_crypto_st& context,
                                         EVP_MD_CTX*& hash_context) {
@@ -219,8 +214,6 @@ AesDecryptResult initHashContext(ComponentParameterRef& m_paraRef,
     if (hash_context == nullptr) {
         Log_Debug(m_paraRef.log) << "Failed to create EVP MD context" << std::endl;
         hb_skcipher_destroy(&context);
-        hb_st_key_invalidate(key_id);
-        hb_st_key_delete(key_path, key_meta_data);
         memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
         free(key_meta_data); // PRQA S 5259 # Freeing allocated memory on error path
         hb_st_key_deinit();
@@ -232,8 +225,6 @@ AesDecryptResult initHashContext(ComponentParameterRef& m_paraRef,
         Log_Debug(m_paraRef.log) << "Failed to initialize SHA256 digest" << std::endl;
         EVP_MD_CTX_free(hash_context);
         hb_skcipher_destroy(&context);
-        hb_st_key_invalidate(key_id);
-        hb_st_key_delete(key_path, key_meta_data);
         memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
         free(key_meta_data); // PRQA S 5259 # Freeing allocated memory on error path
         hb_st_key_deinit();
@@ -427,14 +418,14 @@ AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef,
     struct hb_crypto_st context{};
     hb_skcipher_config cipher_config{};
 
-    result = initCipher(m_paraRef, aes_iv, ivlen, key_id, keylen, &key_path[0], key_meta_data, context, cipher_config);
+    result = initCipher(m_paraRef, aes_iv, ivlen, key_id, keylen, key_meta_data, context, cipher_config);
     if (result != AesDecryptResult::E_SUCCESS) {
         return result;
     }
 
     // Phase 4: Initialize OpenSSL hash context
     EVP_MD_CTX *hash_context = nullptr;
-    result = initHashContext(m_paraRef, key_id, keylen, &key_path[0], key_meta_data, context, hash_context);
+    result = initHashContext(m_paraRef, keylen, key_meta_data, context, hash_context);
     if (result != AesDecryptResult::E_SUCCESS) {
         return result;
     }
@@ -457,8 +448,6 @@ AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef,
             
         EVP_MD_CTX_free(hash_context);
         hb_skcipher_destroy(&context);
-        hb_st_key_invalidate(key_id);
-        hb_st_key_delete(&key_path[0], key_meta_data);
         memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
         free(key_meta_data); // PRQA S 5259 # Freeing allocated memory on error path
         hb_st_key_deinit();
@@ -482,10 +471,6 @@ AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef,
 
     EVP_MD_CTX_free(hash_context);
     hb_skcipher_destroy(&context);
-
-    // Cleanup key like in ota_verify.cpp
-    hb_st_key_invalidate(key_id);
-    hb_st_key_delete(&key_path[0], key_meta_data);
 
     // Clear sensitive data before freeing
     memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen); // PRQA S 2849, 4884 # zero initialize the entire structure including flexible array member
