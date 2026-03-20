@@ -2,3 +2,4 @@ j6b_debug_defconfig
 j6b_release_defconfig
 j6b_mpc4_debug_defconfig
 j6b_mpc4_32g_debug_defconfig
+j6b_mpc4_dvt_debug_defconfig
