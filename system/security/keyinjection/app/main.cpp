@@ -30,7 +30,7 @@ int subfunction = 1;
 
 // IPC variabled
 #define SMP_4KB_LEN         (1024*4)//send and recv data length
-#define SMP_CFG_FILE        "/opt/app/keyinject_app/etc/Sec_ipcfhal_config.json"  // need to be checked 
+#define SMP_CFG_FILE        "/opt/app/secmanager/etc/Sec_ipcfhal_config.json"  // need to be checked 
 static bool flag_initialized = false;
 struct service_context_t {
     uint32_t package_size; //Max package size

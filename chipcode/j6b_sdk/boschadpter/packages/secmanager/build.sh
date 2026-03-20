@@ -28,7 +28,7 @@ function clean() {
 function install_package()
 {
    mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/secmanager
-   cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/* ${RB_INSTALL_PATH}/opt/
+   cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/* ${RB_INSTALL_PATH}/opt/
 }
 
 function build_all() {
@@ -90,13 +90,12 @@ function post_build() {
     MODULE_DEV_DIR="${OUT_DIR}/${MODULE_NAME}_dev"
 
     if [ "${HB_PKG_VRTE_RUNTIME_DEB}" == "y" ]; then
-        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/bin"
-        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/etc"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/secmanager/bin"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/secmanager/etc"
 
     # Copy binaries
-    echo "Failing after this"
-    cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/bin"* "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/bin"
-    cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/app/keyinject_app/etc"* "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/etc"
+    cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/secmanager/bin"* "${MODULE_RUNTIME_DIR}/opt/app/secmanager/bin"
+    cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/secmanager/etc"* "${MODULE_RUNTIME_DIR}/opt/app/secmanager/etc"
 
     mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type runtime \
@@ -106,13 +105,12 @@ function post_build() {
     fi
 
     if [ "${HB_PKG_VRTE_DEV_DEB}" == "y" ]; then
-        mkdir -p "${MODULE_DEV_DIR}/opt/app/secmanager/keyinjection/bin"
-        mkdir -p "${MODULE_DEV_DIR}/opt/app/secmanager/keyinjection/etc"
-        
+        mkdir -p "${MODULE_DEV_DIR}/opt/app/secmanager/bin"
+        mkdir -p "${MODULE_DEV_DIR}/opt/app/secmanager/etc"
 
     # Copy binaries
-    cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/bin"*  "${MODULE_DEV_DIR}/opt/app/secmanager/keyinjection/bin"
-    cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/app/keyinject_app/etc"*  "${MODULE_DEV_DIR}/opt/app/secmanager/keyinjection/etc"
+    cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/secmanager/bin"*  "${MODULE_DEV_DIR}/opt/app/secmanager/bin"
+    cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/secmanager/etc"*  "${MODULE_DEV_DIR}/opt/app/secmanager/etc"
 
     mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type dev \

@@ -18,5 +18,5 @@ install(
     RUNTIME DESTINATION bin
 )
 
-install(TARGETS keyinject_app ARCHIVE DESTINATION ${INSTALL_PATH_LIB})
-install(FILES ${HB_IPCFHAL_JSON_CONFIG} DESTINATION /${INSTALL_PATH}/opt/app/keyinject_app/etc)
+install(TARGETS keyinject_app DESTINATION /${INSTALL_PATH}/opt/app/secmanager/bin)
+install(FILES ${HB_IPCFHAL_JSON_CONFIG} DESTINATION /${INSTALL_PATH}/opt/app/secmanager/etc)
