@@ -39,6 +39,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Test Confluence connectivity
+        shell: bash
+        run: |
+          curl -v -H "Authorization: Bearer NDI1NTczNDc0NDU5OuPTL6SkP828bn8Se+dqwO0DTrnC" \
+          "https://inside-docupedia.bosch.com/confluence/rest/api/content/913454115"
+
       - name: Run RDT Tool
         shell: bash
         run: |
