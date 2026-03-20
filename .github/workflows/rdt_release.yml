@@ -52,7 +52,7 @@ jobs:
             --release_type=${{ github.event.inputs.release_type }} \
             --template_version=${{ github.event.inputs.template_version }} \
             --config_page_id=${{ github.event.inputs.config_page_id }} \
-            --confluence_publish_token=${{ secrets.TECHNICAL_USER_TOKEN_DOCUPEDIA }} \
+            --confluence_publish_token=NDI1NTczNDc0NDU5OuPTL6SkP828bn8Se+dqwO0DTrnC \
             --jira_token=${{ secrets.TECHNICAL_USER_TOKEN_JIRA }} \
             --github_token=${{ secrets.TECHNICAL_USER_TOKEN_GITHUB }}
 
