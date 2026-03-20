@@ -45,8 +45,12 @@ jobs:
       - name: Test Confluence connectivity
         shell: bash
         run: |
-          curl -v -H "Authorization: Bearer NDI1NTczNDc0NDU5OuPTL6SkP828bn8Se+dqwO0DTrnC" \
-          "https://inside-docupedia.bosch.com/confluence/rest/api/content/913454115"
+          STATUS=$(curl -s -o /tmp/conf_response.txt -w "%{http_code}" \
+            -H "Authorization: Bearer NDI1NTczNDc0NDU5OuPTL6SkP828bn8Se+dqwO0DTrnC" \
+            "https://inside-docupedia.bosch.com/confluence/rest/api/content/6960027050")
+          echo "HTTP Status: $STATUS"
+          echo "Response body:"
+          cat /tmp/conf_response.txt
 
       - name: Run RDT Tool
         shell: bash
