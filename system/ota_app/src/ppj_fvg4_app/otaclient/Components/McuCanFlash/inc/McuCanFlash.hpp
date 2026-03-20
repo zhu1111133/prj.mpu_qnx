@@ -163,10 +163,11 @@ class ServiceDefault_res{
     uint8_t SubID=0x1;
     uint8_t results =0x22;// 0- Sucessful or other than failure
 };
- 
+constexpr uint16_t RID_DD03 = 0xdd03;
 
 
 class McuCanFlash : public EventService, public std::enable_shared_from_this<McuCanFlash>
+    static constexpr uint16_t DID_F0F2 = 0xf0f2;
 {
 public:
     using Ptr = std::unique_ptr<McuCanFlash>;
@@ -203,7 +204,8 @@ private:
     inline const Char* logComponentName() const { return "McuCanFlash"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
     void ReadIPCdataPerEachcycle(void);
     void McuDecodeUDSMsg();
-    uint8_t McuUDSpayload[4096];
+    static constexpr size_t MCU_UDS_PAYLOAD_SIZE = 4096;
+    uint8_t McuUDSpayload[MCU_UDS_PAYLOAD_SIZE];
     void McuSendUDSMsg(Message& msg);
     Int32 ipc_Mcu_response(UInt8*request_msg , uint8_t size);
     void stopQueryThread();
@@ -239,6 +241,7 @@ private:
     uint8_t secResult{0};
     std::thread m_queryThread{};
     std::mutex secRequesterMutex;
+    std::condition_variable secRequesterConditionVariable;
 };
 
 }  // namespace otaclient

@@ -179,21 +179,25 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     registerEventCallback(MsgId::kDiagUpgradeStart,std::bind(&McuCanFlash::McuResponseRID, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetResultInd,std::bind(&McuCanFlash::McuResponseDID, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagSecurityVerify,[this]( Message& msg){
-        this->secRequesterResponseReceived = true;
         // Proper dynamic cast for msg
         auto diagResult = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
-        if (diagResult) {
-            Log_Debug("McuCanFlash") << "Received security verify event, processing result.";
-            // Use DiagSecurityVerifyRes result to set secResult and error code
-            this->secResult = static_cast<uint8_t>(diagResult->getSecurityVerifyResult());
-            if (this->secResult == 0) {
-                Log_Debug("McuCanFlash") << "Security verification successful.";
+        {
+            if (diagResult) {
+                Log_Debug("McuCanFlash") << "Received security verify event, processing result.";
+                // Use DiagSecurityVerifyRes result to set secResult and error code
+                this->secResult = static_cast<uint8_t>(diagResult->getSecurityVerifyResult());
+                if (this->secResult == 0) {
+                    Log_Debug("McuCanFlash") << "Security verification successful.";
+                } else {
+                    Log_Warn("McuCanFlash") << "Security verification failed.";
+                }
             } else {
-                Log_Warn("McuCanFlash") << "Security verification failed.";
+                Log_Debug("McuCanFlash") << "Received security verify event, but could not cast msg to DiagSecurityVerifyRes.";
             }
-        } else {
-            Log_Debug("McuCanFlash") << "Received security verify event, but could not cast msg to DiagSecurityVerifyRes.";
+            this->secRequesterResponseReceived = true;
+            secRequesterConditionVariable.notify_all();
         }
+
     });
 
 }
@@ -681,7 +685,7 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
                 ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
     };
     switch (l_Service31_req.RID) {
-        case 0xdd03: {
+        case RID_DD03: {
             const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
             if (SecureBootMode == 0U) {
                 // Send event to SecRequester
@@ -730,7 +734,7 @@ void McuCanFlash::McuProcessDID(void){
             ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
         };
         switch (l_Service22_req.did) {
-            case 0xf0f2: {
+            case McuCanFlash::DID_F0F2: {
                 if (installProgress != static_cast<UInt32>(m_installProgress)) {
                     Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "
                         << static_cast<UInt32>(m_installProgress) << "% "
@@ -879,7 +883,7 @@ Int32 McuCanFlash::ipc_request_response(uint8_t data[]) {
     // 1. Send the request to MCU
     // 2. Wait for the response from MCU
     Int32 timeout_ms = RES_TIMEOUT_VAL;
-    Int32 recv_ret = hb_ipcfhal_recv(data, 4096, timeout_ms, &ipcf_generic_ch);
+    Int32 recv_ret = hb_ipcfhal_recv(data, MAX_RESP_BUFFER_SIZE, timeout_ms, &ipcf_generic_ch);
   
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
     {
