@@ -92,13 +92,14 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         case DID_4C0F:
         case DID_470B:
         {
-            if (!g_ipc_is_ready)
+            if (g_ipc_is_ready.load() == false)
             {
                 promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
                 return promise.get_future();
             }
 
             int index = findDIDIndex(dataIdentifier);
+            (void)index;
             if (index < 0)
             {
                 promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
@@ -106,6 +107,7 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             }
 
             std::uint16_t l_did_length_u16 = g_didList[index].m_length_u16;
+            (void)l_did_length_u16;
 
             std::vector<uint8_t> request_msg;
             request_msg.push_back(SID_READ_DID); // SID
@@ -114,6 +116,7 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
             std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
             int result = ipc_request_response(request_msg, response_msg);
+            if (result != 0) {}
 
             if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID)
             {
@@ -212,6 +215,7 @@ DiagCustomerDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
     ara::core::Promise<void> promise;
 
     int index = findDIDIndex(dataIdentifier);
+    (void)index;
     if (index < 0)
     {
         std::cout << "[ERROR] DID not found " << std::endl;
@@ -220,6 +224,7 @@ DiagCustomerDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
     }
 
     std::uint16_t l_did_length_u16 = g_didList[index].m_length_u16;
+    (void)l_did_length_u16;
 
     std::vector<uint8_t> request_msg;
     uint8_t txid = 0;
@@ -227,15 +232,12 @@ DiagCustomerDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
     request_msg.push_back(SID_WRITE_DID); // SID
     request_msg.push_back(static_cast<uint8_t>(dataIdentifier >> BITS_PER_BYTE));
     request_msg.push_back(static_cast<uint8_t>(dataIdentifier & G_CONST_MASK_VALUE));
-    request_msg.insert(request_msg.end(), requestData.begin() , requestData.begin() + l_did_length_u16);
-
-    std::cout << "[INFO] request message data: ";
-    for (auto v : request_msg) std::cout << "0x" << std::hex << static_cast<int>(v) << " ";
-    std::cout << std::endl;
+    request_msg.insert(request_msg.cend(), requestData.cbegin() , requestData.cbegin() + l_did_length_u16);
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
 
     int result = ipc_request_response(request_msg, response_msg);
+    if (result != 0) {}
 
     if (result > 0)
     {

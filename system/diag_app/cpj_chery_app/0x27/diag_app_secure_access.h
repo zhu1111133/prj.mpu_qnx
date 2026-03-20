@@ -20,11 +20,11 @@ public:
 
     ~SecurityAccessAppl() override;
 
-    virtual ara::core::Future<ara::core::Span<std::uint8_t>> GetSeed( ara::core::Span<const std::uint8_t> security_access_data_record,
+    ara::core::Future<ara::core::Span<std::uint8_t>> GetSeed( ara::core::Span<const std::uint8_t> security_access_data_record,
                                                                         const ara::diag::MetaInfo&          meta_info,
                                                                         ara::diag::CancellationHandler      cancellation_handler ) override;
 
-    virtual ara::core::Future<KeyCompareResultType> CompareKey( ara::core::Span<const std::uint8_t> key, const ara::diag::MetaInfo& meta_info,
+    ara::core::Future<KeyCompareResultType> CompareKey( ara::core::Span<const std::uint8_t> key, const ara::diag::MetaInfo& meta_info,
                                                                 ara::diag::CancellationHandler cancellation_handler ) override;
 
 private:
@@ -49,10 +49,10 @@ public:
     ara::core::Future<KeyCompareResultType> CompareKey( ara::core::Span<const std::uint8_t> key, const ara::diag::MetaInfo& meta_info,
                                                                 ara::diag::CancellationHandler cancellation_handler ) override;
 private:
-   std::vector<uint8_t> m_OEMSeed_Lev3;
-   std::vector<uint8_t> m_OEMKey_Lev3;
+    std::vector<uint8_t> m_OEMSeed_Lev3;
+    std::vector<uint8_t> m_OEMKey_Lev3;
 
-   uint16_t m_getSeedCalled_Lev3;
+    uint16_t m_getSeedCalled_Lev3;
 };
 
 } // namespace swc1
