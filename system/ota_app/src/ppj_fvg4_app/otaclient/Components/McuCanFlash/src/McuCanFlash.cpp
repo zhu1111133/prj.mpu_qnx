@@ -432,7 +432,13 @@ void McuCanFlash::processService34(void){
     Log_Debug(m_paraRef.log) << "Service 34 file size"<<Service34_req_data.FileSize;
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
     Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
-    msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+    const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+    if(SecureBootMode == 0U)
+    {
+        msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+    } else {
+        msgPtr->setFilepath(ota_paths::SECURE_CONTAINER_PATH);
+    }
 /* PRQA S 2442 ++ */
 /* PRQA S 5003 ++ */
     Ser34_request_size = Service34_req_data.FileSize;
@@ -694,7 +700,7 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
                 std::unique_lock<std::mutex> lock(secRequesterMutex);
                 secRequesterConditionVariable.wait(lock, []{ return secRequesterResponseReceived; });
                 if(secResult == 0) {
-                    secureContainerLambda(ota_paths::SECURE_CONTAINER_PATH);
+                    secureContainerLambda(ota_paths::SECURE_DECRYPT_CONTAINER_PATH);
                     m_errorIntsallation = ErrorCode::Ok;
                 } else {
                     m_errorIntsallation = ErrorCode::SecuritySignatureValueError;
