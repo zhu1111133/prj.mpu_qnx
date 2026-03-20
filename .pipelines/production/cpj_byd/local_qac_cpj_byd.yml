@@ -33,6 +33,36 @@ parameters:
           pool: default_pool
           qac_variants: ["cpj_byd_CPP"]
           # 本地只看报告，不上传 Splunk/Artifactory
+          quality_diff_check: false
+          jira_ticket_automation: false
+          quality_diff_check_dry_run: false
+          qac_min_severity: 2
+          splunk_upload: false
+          splunk_variant: "cpj_byd"
+          splunk_oem: "BYD"
+          artifactory_upload: false
+        coverity:
+          enabled: false
+          setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
+          docker_image: default_image
+          pool: onprem_pool
+          quality_diff_check: false
+          jira_ticket_automation: false
+          quality_diff_check_dry_run: false
+          coverity_min_impact: "Medium"
+          splunk_upload: false
+          splunk_variant: "cpj_byd"
+          splunk_oem: "BYD"
+          artifactory_upload: false
+        compiler_warnings:
+          enabled: false
+          setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+          docker_image: default_image
+          pool: default_pool
+          quality_diff_check: false
+          jira_ticket_automation: false
+          quality_diff_check_dry_run: false
+          warning_min_severity: 0
           splunk_upload: false
           splunk_variant: "cpj_byd"
           splunk_oem: "BYD"
