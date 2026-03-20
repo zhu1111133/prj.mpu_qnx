@@ -1,0 +1,21 @@
+{
+    "HSM_FW_common": {
+        "components": [
+            "${TARGET_DEPLOY_DIR}/hsm/hsmfw_se.pkg:384k"
+        ],
+        "raw_img_list": [
+            "${TARGET_DEPLOY_DIR}/hsm/hsmfw_se_L0.pkg:384k:L0"
+        ],
+        "post_cmd": [
+            "pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
+        ],
+        "fs_type": null,
+        "medium": "nor",
+        "load_addr": "0x08004400",
+        "entry_addr": "0x08004400",
+        "ota_is_update": true,
+        "part_type": "AB",
+        "life_img": "${KEYMGT_V2}",
+        "size": "384k"
+    }
+}
