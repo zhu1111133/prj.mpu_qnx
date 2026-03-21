@@ -55,6 +55,21 @@ using swupdate::per::Persistence;
 #pragma pack(push)
 #pragma pack(1)
 #pragma pack(pop)
+
+constexpr int SMP_1KB_LEN = 1024; /**< sample send and recv data length */
+constexpr int SMP_4KB_LEN = 1024 * 4; /**< sample send and recv data length */
+constexpr int PAYLOAD_LENGTH = 4;
+constexpr int SMP_TIMEOUT_VAL = 1000; /**< sample recv timeout value */
+constexpr unsigned SMP_SLEEP_1S = 1u; /**< sample sleep 1s */
+constexpr unsigned SMP_SLEEP_10S = 10u; /**< sample sleep 10s */
+constexpr unsigned SMP_100CNT = 100u; /**< sample 100 counts */
+constexpr int SMP_CHAN_NUM = 2; /**< sample channel number */
+constexpr int SMP_THREAD_NUM_IPC = 2; /**< sample thread number */
+constexpr int SMP_THREAD_NUM_MAX = 2; /**< sample thread number */
+constexpr int SMP_ROLL_POS = 4; /**< sample rolling count position */
+constexpr const char* SMP_CFG_FILE = "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json"; // need to be checked
+constexpr int RES_TIMEOUT_VAL = 1000; /**< recv timeout value */
+
 enum class McuDiagHanderRequestSequence : UInt8
 {
     kStateInit = 0x00,             // initial state
@@ -164,10 +179,22 @@ class ServiceDefault_res{
     uint8_t results =0x22;// 0- Sucessful or other than failure
 };
 constexpr uint16_t RID_DD03 = 0xdd03;
+static constexpr uint16_t DID_F0F2 = 0xf0f2;
 
 
-class McuCanFlash : public EventService, public std::enable_shared_from_this<McuCanFlash>
-    static constexpr uint16_t DID_F0F2 = 0xf0f2;
+
+    struct th_arg_t {
+        int num; // thread number
+        bool is_running; // running status
+        const char *device; // ShareMeM or IPC device name
+    };
+
+    struct service_context_t {
+        uint32_t package_size; /* Max package size*/
+        const char* ipcfhal_config; /* ipcfhal json config file */
+    };
+
+class McuCanFlash : public EventService, public std::enable_shared_from_this<McuCanFlash>    
 {
 public:
     using Ptr = std::unique_ptr<McuCanFlash>;
@@ -242,6 +269,14 @@ private:
     std::thread m_queryThread{};
     std::mutex secRequesterMutex;
     std::condition_variable secRequesterConditionVariable;
+    service_context_t g_ctx {SMP_4KB_LEN, SMP_CFG_FILE};
+    ipcfhal_chan_t ipcf_generic_ch;
+    bool flag_initialized = false;
+    ipcfhal_chan_t ipcf_generic_ch_tx;
+    bool flag_initialized_tx = false;
+    std::atomic<std::uint8_t> g_reply_received{0};
+    static constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
+    std::atomic<bool> g_ipc_is_ready{false};
 };
 
 }  // namespace otaclient

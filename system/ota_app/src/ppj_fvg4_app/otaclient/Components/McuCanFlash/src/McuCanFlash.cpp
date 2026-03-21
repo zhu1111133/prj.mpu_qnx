@@ -23,24 +23,12 @@
 #include "commonconst.hpp"
 #include "typesdefine.hpp"
 
-#include "SecurityUtils.hpp"
-
 /******************************************************************************/
 /*----------------------------------Includes----------------------------------*/
-/* PRQA S 1060 ++ */
-/* PRQA S 5186 ++ */
-/* PRQA S 1014 ++ */
-/* PRQA S 5188 ++ */
-/* PRQA S 1060 ++ */
 /******************************************************************************/
 /* PRQA S 1060 ++ */
 /* PRQA S 1014 ++ */
 #include <sys/time.h>
-/* PRQA S 1061 ++ */
-/* PRQA S 1060 ++ */
-/* PRQA S 1061 ++ */
-/* PRQA S 1014 ++ */
-/* PRQA S 5188 ++ */
 #include <unistd.h>
 #include <stdio.h>
 #include <string.h>
@@ -61,102 +49,12 @@
 #include "ipcf_hal_errno.h"
 
 
-/******************************************************************************/
-/* PRQA S 2313 ++ */
-/* PRQA S 2300 ++ */
-/*-----------------------------------Macros-----------------------------------*/
-/* PRQA S 2400 ++ */
-/* PRQA S 2427 ++ */
-/******************************************************************************/
-/* PRQA S 1800 ++ */
-#define SMP_1KB_LEN		     (1024)/**< sample send and recv data length*/    /* PRQA S 1026 ++ */
-#define SMP_4KB_LEN          (1024*4)/**< sample send and recv data length*/  /* PRQA S 1026 ++ */
-/* PRQA S 2400 ++ */
-#define PAYLOAD_LENGTH       4
-#define SMP_TIMEOUT_VAL		 (1000)/**< sample recv timeout value*/ /* PRQA S 1026 ++ */
-#define SMP_SLEEP_1S		 (1u)/**< sample sleep 1s*/
-#define SMP_SLEEP_10S        (10u)/**< sample sleep 10s*/  /* PRQA S 1026 ++ */
-/* PRQA S 2313 ++ */
-/* PRQA S 2300 ++ */
-#define SMP_100CNT           (100u)/**< sample 100 counts*/  /* PRQA S 1026 ++ */
-#define SMP_CHAN_NUM         (2)/**< sample channel number*/  /* PRQA S 1026 ++ */
-#define SMP_THREAD_NUM_IPC   (2)/**< sample thread number*/   /* PRQA S 1026 ++ */
-/* PRQA S 4102 ++ */
-/* PRQA S 2313 ++ */
-/* PRQA S 4102 ++ */
-/* PRQA S 2313 ++ */
-/* PRQA S 2300 ++ */
-#define SMP_THREAD_NUM_MAX   (2)/**< sample thread number*/
-#define SMP_ROLL_POS		 (4)/**< sample rolling count position*/ /* PRQA S 1026 ++ */
-#define SMP_CFG_FILE         "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json"  // need to be checked 
-#define RES_TIMEOUT_VAL      (1000)/**< recv timeout value*/  /* PRQA S 1026 ++ */
-
-static std::atomic<std::uint8_t> g_reply_received{0};
-//Maximum Response buffer size
-constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
-
-// definition for the global IPC status flag.
-// It is declared with 'extern' in diag_app_ipc.h to be made visible to other source files.
-static std::atomic<bool> g_ipc_is_ready{false};
-
-/*thread arg*/
-struct th_arg_t {
-    int num; // thread number
-    bool is_running; // running status
-	const char *device; // ShareMeM or IPC device name
-};
-
-struct service_context_t {
-    uint32_t package_size; /* Max package size*/
-/* PRQA S 4269 ++ */
-/* PRQA S 4051 ++ */
-/* PRQA S 4050 ++ */
-/* PRQA S 4207 ++ */
-    const char* ipcfhal_config; /* ipcfhal json config file */
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-};
-
-static struct service_context_t g_ctx {
-    SMP_4KB_LEN,
-    SMP_CFG_FILE,
-};
-
-static ipcfhal_chan_t ipcf_generic_ch;
-static bool flag_initialized = false;
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-static ipcfhal_chan_t ipcf_generic_ch_tx;
-static bool flag_initialized_tx = false;
-
-
-namespace
-{
-inline std::string toString(const bosch::bsw::Vector<uint8_t>& data)
-/* PRQA S 3840 ++ */
-{
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-/* PRQA S 3082 ++ */
-    std::ostringstream out;
-    out << "Data= ";
-    // PRQA S 1724++ # RB_DEVIATION_PJ-W3_rcma_1724
-    std::ignore = std::for_each(data.begin(), data.end(), [&out](bosch::bsw::Vector<uint8_t>::value_type v) { out << std::hex << static_cast<bosch::bsw::UInt32>(v) << " "; }); /*PRQA S 3133 ++*/
-    return out.str();
-}
-}  // namespace
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-
 namespace bosch
 {
 namespace bsw
 {
 namespace otaclient
 {
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-/* PRQA S 2442 ++ */
 using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::MsgId;
 
@@ -167,14 +65,10 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     , std::enable_shared_from_this<McuCanFlash>{}
     , m_paraRef{paraRef}
 {
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
+
     Log_Debug(m_paraRef.log) << "create McuCanFlash";
     registerEventCallback(MsgId::kDiagRequestDownload,std::bind(&McuCanFlash::McudiagRequestingtoDownloadRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagTransferData,std::bind(&McuCanFlash::McudiagTransmittingDataRes, this, std::placeholders::_1));
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-/* PRQA S 2442 ++ */
     registerEventCallback(MsgId::kDiagTransferExit,std::bind(&McuCanFlash::McudiagRequestingtoExitDownloadingModeRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart,std::bind(&McuCanFlash::McuResponseRID, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetResultInd,std::bind(&McuCanFlash::McuResponseDID, this, std::placeholders::_1));
@@ -183,16 +77,16 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
         auto diagResult = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
         {
             if (diagResult) {
-                Log_Debug("McuCanFlash") << "Received security verify event, processing result.";
+                Log_Debug(m_paraRef.log) << "Received security verify event, processing result.";
                 // Use DiagSecurityVerifyRes result to set secResult and error code
                 this->secResult = static_cast<uint8_t>(diagResult->getSecurityVerifyResult());
                 if (this->secResult == 0) {
-                    Log_Debug("McuCanFlash") << "Security verification successful.";
+                    Log_Debug(m_paraRef.log) << "Security verification successful.";
                 } else {
-                    Log_Warn("McuCanFlash") << "Security verification failed.";
+                    Log_Warn(m_paraRef.log) << "Security verification failed.";
                 }
             } else {
-                Log_Debug("McuCanFlash") << "Received security verify event, but could not cast msg to DiagSecurityVerifyRes.";
+                Log_Debug(m_paraRef.log) << "Received security verify event, but could not cast msg to DiagSecurityVerifyRes.";
             }
             this->secRequesterResponseReceived = true;
             secRequesterConditionVariable.notify_all();
@@ -209,221 +103,103 @@ void McuCanFlash::start()
 /* PRQA S 4066 ++ */
     Log_Debug(m_paraRef.log) << "start";
     init();
-/* PRQA S 4066 ++ */
     m_queryThread = Thread(&McuCanFlash::ReadIPCdataPerEachcycle, this);
 }
-/* PRQA S 4066 ++ */
+
 
 void McuCanFlash::ReadIPCdataPerEachcycle(void){
 /* PRQA S 4066 ++ */
     std::this_thread::sleep_for(std::chrono::milliseconds(10000));
     while(!m_endflag){
-/* PRQA S 4068 ++ */
-/* PRQA S 4102 ++ */
-/* PRQA S 1800 ++ */
-/* PRQA S 3080 ++ */
-/* PRQA S 3030 ++ */
-/* PRQA S 3803 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 1800 ++ */
-/* PRQA S 5003 ++ */
-/* PRQA S 4102 ++ */
+
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
-/* PRQA S 2869 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 4884 ++ */
-/* PRQA S 2849 ++ */
-/* PRQA S 5017 ++ */
-/* PRQA S 3803 ++ */
-        auto return_value = ipc_request_response(McuUDSpayload);    
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
+        auto return_value = ipc_request_response(McuUDSpayload); 
         if(return_value >0){
             Log_Debug(m_paraRef.log) << "IPC data Received";
             Log_Debug(m_paraRef.log) << "Length of IPC data"<<return_value;
             IPCRecivedDataLength = uint16_t( return_value);
             McuDecodeUDSMsg();
-/* PRQA S 3030 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 3000 ++ */
-/* PRQA S 1800 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 3082 ++ */
-/* PRQA S 3080 ++ */
-/* PRQA S 3030 ++ */
-/* PRQA S 3803 ++ */
-/* PRQA S 5003 ++ */
-/* PRQA S 4117 ++ */
+
         } 
-/* PRQA S 3840 ++ */
-/* PRQA S 3705 ++ */
+
     }
 }
 void McuCanFlash::stop()
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
 {
-/* PRQA S 3082 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-/* PRQA S 3080 ++ */
-/* PRQA S 3030 ++ */
-/* PRQA S 3803 ++ */
+
     EventService::stop();
     Log_Debug(m_paraRef.log) << "stop";
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
     cleanup_ipc();
     m_endflag = true;
     stopQueryThread();
-/* PRQA S 2442 ++ */
-/* PRQA S 3082 ++ */
-/* PRQA S 3080 ++ */
-/* PRQA S 3030 ++ */
-/* PRQA S 3803 ++ */
-/* PRQA S 5003 ++ */
+
 }
 
 void McuCanFlash::stopQueryThread()
 {
     if (m_queryThread.joinable()) {
-/* PRQA S 3082 ++ */
-/* PRQA S 3080 ++ */
-/* PRQA S 3030 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-/* PRQA S 3803 ++ */
         Log_Info(m_paraRef.log) << "stop m_queryThread";
         m_queryThread.join();
-/* PRQA S 3400 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
         Log_Info(m_paraRef.log) << "stop m_queryThread done";
     }
-/* PRQA S 3082 ++ */
-/* PRQA S 2427 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-/* PRQA S 3080 ++ */
-/* PRQA S 3030 ++ */
-/* PRQA S 3803 ++ */
-}
-/* PRQA S 3400 ++ */
 
-/* PRQA S 3082 ++ */
-/* PRQA S 2427 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 3082 ++ */
-/* PRQA S 2427 ++ */
-/* PRQA S 3080 ++ */
-/* PRQA S 3030 ++ */
-/* PRQA S 3803 ++ */
-/* PRQA S 5003 ++ */
+}
+
 void McuCanFlash::init()
-/* PRQA S 2442 ++ */
-/* PRQA S 3400 ++ */
-/* PRQA S 1800 ++ */
-/* PRQA S 5003 ++ */
+
 {
-/* PRQA S 3082 ++ */
-/* PRQA S 2427 ++ */
-/* PRQA S 3080 ++ */
-/* PRQA S 3030 ++ */
-/* PRQA S 3803 ++ */
-/* PRQA S 4212 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 3082 ++ */
-/* PRQA S 5003 ++ */
+
     Log_Info(m_paraRef.log) << "Enter init().";
     if (initialize_ipc())
     {
-/* PRQA S 4102 ++ */
-/* PRQA S 2869 ++ */
-/* PRQA S 4884 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-/* PRQA S 2849 ++ */
-/* PRQA S 5017 ++ */
-/* PRQA S 3803 ++ */
-        // Set the global flag to true only on complete success.
+
         g_ipc_is_ready = true;
-/* PRQA S 4102 ++ */
+
         Log_Debug(m_paraRef.log) << "IPC channels initialized successfully";
     }
-/* PRQA S 3080 ++ */
-/* PRQA S 3030 ++ */
-/* PRQA S 3803 ++ */
+
     else
     {
-/* PRQA S 4283 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-        // If initialization fails, the application exits.
-/* PRQA S 3080 ++ */
-/* PRQA S 3030 ++ */
-/* PRQA S 3803 ++ */
+
         Log_Error(m_paraRef.log) << "IPC initialization failed";
     }
-/* PRQA S 2336 ++ */
-/* PRQA S 4102 ++ */
-/* PRQA S 5017 ++ */
-/* PRQA S 3803 ++ */
-/* PRQA S 4102 ++ */
+
     Log_Info(m_paraRef.log) << "End Init().";
 }
-/* PRQA S 3080 ++ */
-/* PRQA S 3030 ++ */
-/* PRQA S 3803 ++ */
 
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-/* PRQA S 3082 ++ */
 
 void McuCanFlash::McuDecodeUDSMsg(){
 
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-   switch (McuUDSpayload[0]) {        
-/* PRQA S 3080 ++ */
-    case 0x34 :
-       processService34();
-       break;
-/* PRQA S 3082 ++ */
-   case 0x36 :   
-/* PRQA S 3080 ++ */
-/* PRQA S 3030 ++ */
-/* PRQA S 3803 ++ */
-       processService36();
-       break;
-    case 0x37 :   
-       processService37();
-       break;       
-    case 0x31 :   
-       McuProcessRID();
-/* PRQA S 4899 ++ */
-/* PRQA S 3082 ++ */
-       break; 
-    case 0x22 :   
-       McuProcessDID();
-       break; 
-    default :   
-/* PRQA S 2442 ++ */
-/* PRQA S 3082 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 2427 ++ */
-/* PRQA S 5003 ++ */
-        ServiceDefault_res l_ServiceDefault_res;
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-        l_ServiceDefault_res.sid_res=McuUDSpayload[0];
-        ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
-        break;
+    // Lambda for sending default response
+    auto sendDefaultResponseLambda = [this](uint8_t sid, uint8_t result = 0) {
+          ServiceDefault_res l_ServiceDefault_res;
+          l_ServiceDefault_res.sid_res = sid;
+          l_ServiceDefault_res.results = result;
+          ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
+    };
+
+    switch (McuUDSpayload[0]) {
+     case 0x34 :
+         processService34();
+         break;
+     case 0x36 :
+         processService36();
+         break;
+     case 0x37 :
+         processService37();
+         break;
+     case 0x31 :
+         McuProcessRID();
+         break;
+     case 0x22 :
+         McuProcessDID();
+         break;
+     default :
+         sendDefaultResponseLambda(McuUDSpayload[0]);
+         break;
     }
-/* PRQA S 4211 ++ */
-    Log_Warn(m_paraRef.log) << "exit test_diag ";   
-   }
+    Log_Warn(m_paraRef.log) << "exit test_diag ";
+}
 /* PRQA S 4117 ++ */
 void McuCanFlash::processService34(void){
     Service34_req Service34_req_data;
@@ -431,33 +207,40 @@ void McuCanFlash::processService34(void){
     memcpy(&Service34_req_data, &McuUDSpayload[0],IPCRecivedDataLength);
     Log_Debug(m_paraRef.log) << "Service 34 file size"<<Service34_req_data.FileSize;
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
-    Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
     const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
     if(SecureBootMode == 0U)
     {
         msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+        Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
+
     } else {
         msgPtr->setFilepath(ota_paths::SECURE_CONTAINER_PATH);
+        Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SECURE_CONTAINER_PATH;
+
     }
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
     Ser34_request_size = Service34_req_data.FileSize;
     Total_Size_recived =0;
     msgPtr->setFileSize(Ser34_request_size);  
     getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));  
     Log_Debug(m_paraRef.log) << "after event 0x34";            
     m_diagRequestSeq = McuDiagHanderRequestSequence::kStateReqTrasferFile;       
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
 
 }
 void McuCanFlash::processService36(void){  
         
     m_Service36_res.nrc =0;       
     const Service36_req* Service36_req_data = reinterpret_cast<const Service36_req*>(McuUDSpayload); 
-	Log_Debug(m_paraRef.log) << "Enter Service 36";       
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
+	Log_Debug(m_paraRef.log) << "Enter Service 36";   
+    auto sendTransferDataEvent = [this](const Service36_req* req_data, uint16_t ipc_len) {
+        auto msgPtr = std::make_unique<DiagTransferDataReq>();
+        msgPtr->setBlockCounter(req_data->blockSize);
+        data.assign(req_data->data, req_data->data + (ipc_len - 2));
+        msgPtr->setData(data);
+        getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+        m_diagRequestSeq = McuDiagHanderRequestSequence::kStateTransferData;
+        Log_Debug(m_paraRef.log) << "transferData ::Correct sequence";
+    };    
+    
     Total_Size_recived += IPCRecivedDataLength-2;
     if (IPCRecivedDataLength < SID_36_MINIUM_DATA_LENGTH_DOWNLOAD && Total_Size_recived >Ser34_request_size) {
         Log_Debug(m_paraRef.log) << "SID_36_MINIUM_DATA_LENGTH_DOWNLOAD";
@@ -466,23 +249,11 @@ void McuCanFlash::processService36(void){
     }
     else {
         if (m_diagRequestSeq == McuDiagHanderRequestSequence::kStateReqTrasferFile || m_diagRequestSeq == McuDiagHanderRequestSequence::kStateTransferData) {
-            auto msgPtr = std::make_unique<DiagTransferDataReq>();
-            msgPtr->setBlockCounter(Service36_req_data->blockSize);
-            data.assign(Service36_req_data->data,
-            Service36_req_data->data + (IPCRecivedDataLength - 2));
-            msgPtr->setData(data);
-            getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-            m_diagRequestSeq = McuDiagHanderRequestSequence::kStateTransferData;
-            Log_Debug(m_paraRef.log) << "transferData ::Correct sequence";
+            // Lambda for sending transfer data event
+            sendTransferDataEvent(Service36_req_data, IPCRecivedDataLength);
         }
         else {
             m_Service36_res.nrc= uint8_t(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
-/* PRQA S 1800 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 1800 ++ */
-/* PRQA S 5003 ++ */
             Log_Debug(m_paraRef.log) << "transferData ::kRequestSequenceError";
             m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;
             ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res));
@@ -490,9 +261,6 @@ void McuCanFlash::processService36(void){
         }
 }
 void McuCanFlash::processService37(void){
-/* PRQA S 2442 ++ */
-/* PRQA S 1800 ++ */
-/* PRQA S 5003 ++ */
         Log_Debug(m_paraRef.log) << "UDSRequestingtoExitDownloadingMode";
         m_Service37_res.nrc =0;
         if (m_diagRequestSeq == McuDiagHanderRequestSequence::kStateReqTrasferFile || m_diagRequestSeq == McuDiagHanderRequestSequence::kStateTransferData) {
@@ -502,16 +270,12 @@ void McuCanFlash::processService37(void){
                 m_Service37_res.nrc= uint8_t(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
                 ipc_Mcu_response((uint8_t*) &m_Service37_res, sizeof(m_Service37_res));
              }
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
             else {
                 auto msgPtr = std::make_unique<DiagTransferExitReq>();
                 getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
                 m_diagRequestSeq = McuDiagHanderRequestSequence::kStateReqExitDownload;
 /* PRQA S 4211 ++ */
             }
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
         }
 /* PRQA S 3803 ++ */
         else {
@@ -556,17 +320,7 @@ void McuCanFlash::McudiagTransmittingDataRes(Message& msg){
     }
     ipc_Mcu_response((uint8_t*)&m_Service36_res, sizeof(m_Service36_res));
 }
-/* PRQA S 3363 ++ */
-/* PRQA S 4074 ++ */
-/* PRQA S 3803 ++ */
-/* PRQA S 3230 ++ */
-/* PRQA S 3000 ++ */
-/* PRQA S 4290 ++ */
 
-/* PRQA S 5228 ++ */
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-/* PRQA S 3804 ++ */
 void McuCanFlash::McudiagRequestingtoExitDownloadingModeRes( Message& msg){
    
     Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes";
@@ -659,8 +413,6 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
             return 0xA3;
         case ErrorCode::TransferFailed:
             return 0xA4;
-        case ErrorCode::SecurityVerificationFailed:
-            return 0xA5;
         // Add more mappings as needed
         default:
             return 0xFF; // Unknown error
@@ -672,8 +424,8 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
     Service31_req l_Service31_req;
     memcpy(&l_Service31_req, &McuUDSpayload[0], IPCRecivedDataLength);
     // Lambda for secure container upgrade
-    auto secureContainerLambda = [this](const std::string& path) {
-        Log_Debug("McuCanFlash") << "Using secure container path: " << path;
+    auto secureContainerLambda = [this](const bosch::bsw::String& path) {
+        Log_Debug(m_paraRef.log) << "Using secure container path: " << path;
         auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, path);
         m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
     };
@@ -698,7 +450,7 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
                 auto msgPtr = std::make_unique<DiagSecurityVerifyReq>();
                 m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
                 std::unique_lock<std::mutex> lock(secRequesterMutex);
-                secRequesterConditionVariable.wait(lock, []{ return secRequesterResponseReceived; });
+                secRequesterConditionVariable.wait(lock, [this]{ return secRequesterResponseReceived; });
                 if(secResult == 0) {
                     secureContainerLambda(ota_paths::SECURE_DECRYPT_CONTAINER_PATH);
                     m_errorIntsallation = ErrorCode::Ok;
@@ -710,7 +462,6 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
             } else {
                 secureContainerLambda(ota_paths::SW_PACKAGE_PATH);
                 m_errorIntsallation = ErrorCode::Ok;
-                // Optionally: Wait for SecRequester response and handle result
             }
             Log_Debug(m_paraRef.log) << "diagVersionInstallation";
             break;
@@ -720,6 +471,7 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
             break;
         }
     }
+}
 
 void McuCanFlash::McuResponseRID([[maybe_unused]] Message& msg){ 
     Log_Debug(m_paraRef.log) << "McuResponseRID";
@@ -740,7 +492,7 @@ void McuCanFlash::McuProcessDID(void){
             ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
         };
         switch (l_Service22_req.did) {
-            case McuCanFlash::DID_F0F2: {
+            case DID_F0F2: {
                 Log_Debug(m_paraRef.log) << "McuResponseRID";
                 m_Service22_res.status = (uint8_t)m_installStatus;
                 if (m_errorIntsallation == ErrorCode::Ok) {
@@ -929,12 +681,6 @@ Int32 McuCanFlash::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int 
     return 0;
 }
 
-/* PRQA S 2442 ++ */
-/* PRQA S 5003 ++ */
-
-
-// Example invocation:
-// auto msgPtr = secureContainerLambda(ota_paths::SECURE_CONTAINER_PATH);
 
 }  // namespace otaclient
 }  // namespace bsw
