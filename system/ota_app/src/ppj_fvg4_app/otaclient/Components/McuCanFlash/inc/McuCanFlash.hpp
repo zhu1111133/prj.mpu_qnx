@@ -260,7 +260,7 @@ private:
     uint8_t m_installProgress{0};
     Vector<UInt8> data;
     uint8_t ConvertToCustomerError(ErrorCode errorCode);
-  
+    void reset();
 private:
     ComponentParameterRef& m_paraRef;
     Bool m_stopQuery{false};

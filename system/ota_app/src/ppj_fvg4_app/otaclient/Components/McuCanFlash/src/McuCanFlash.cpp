@@ -200,6 +200,26 @@ void McuCanFlash::McuDecodeUDSMsg(){
     }
     Log_Warn(m_paraRef.log) << "exit test_diag ";
 }
+void McuCanFlash::reset() {
+    m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;
+    m_installStatus = McuDiagGetResultDef::kInstalling;
+    m_errorIntsallation = ErrorCode::Ok;
+    m_installProgress = 0;
+    Ser34_request_size = 0;
+    Total_Size_recived = 0;
+    IPCRecivedDataLength = 0;
+    data.clear();
+    secRequesterResponseReceived = false;
+    secResult = 0;
+    // Reset response structures to default values
+    m_Service34_res = Service34_res();
+    m_Service36_res = Service36_res();
+    m_Service37_res = Service37_res();
+    m_Service31_res = Service31_res();
+    m_Service22_res = Service22_res();
+    // Optionally clear payload
+    std::fill(std::begin(McuUDSpayload), std::end(McuUDSpayload), 0);
+}
 /* PRQA S 4117 ++ */
 void McuCanFlash::processService34(void){
     Service34_req Service34_req_data;
@@ -338,85 +358,7 @@ void McuCanFlash::McudiagRequestingtoExitDownloadingModeRes( Message& msg){
 }
 
 uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
-    switch (errorCode) {
-        case ErrorCode::Ok:
-            return 0x00;
-        case ErrorCode::InsufficientMemory:
-            return 0x81;
-        case ErrorCode::IncorrectBlock:
-            return 0x82;
-        case ErrorCode::IncorrectSize:
-            return 0x83;
-        case ErrorCode::InvalidTransferId:
-            return 0x84;
-        case ErrorCode::OperationNotPermitted:
-            return 0x85;
-        case ErrorCode::InsufficientData:
-            return 0x86;
-        case ErrorCode::PackageInconsistent:
-            return 0x87;
-        case ErrorCode::AuthenticationFailed:
-            return 0x88;
-        case ErrorCode::OldVersion:
-            return 0x89;
-        case ErrorCode::GeneralReject:
-            return 0x8A;
-        case ErrorCode::GeneralMemoryError:
-            return 0x8B;
-        case ErrorCode::ServiceBusy:
-            return 0x8C;
-        case ErrorCode::InvalidPackageManifest:
-            return 0x8D;
-        case ErrorCode::NothingToRevert:
-            return 0x8E;
-        case ErrorCode::NotAbleToRevertPackages:
-            return 0x8F;
-        case ErrorCode::CancelFailed:
-            return 0x90;
-        case ErrorCode::NothingToRollback:
-            return 0x91;
-        case ErrorCode::NotAbleToRollback:
-            return 0x92;
-        case ErrorCode::PreActivationFailed:
-            return 0x93;
-        case ErrorCode::ErrorNoValidProcessing:
-            return 0x94;
-        case ErrorCode::MissingDependencies:
-            return 0x95;
-        case ErrorCode::ProcessSwPackageCancelled:
-            return 0x96;
-        case ErrorCode::ProcessedSoftwarePackageInconsistent:
-            return 0x97;
-        case ErrorCode::IncompatiblePackageVersion:
-            return 0x98;
-        case ErrorCode::BlockInconsistent:
-            return 0x99;
-        case ErrorCode::TransferInterrupted:
-            return 0x9A;
-        case ErrorCode::VerificationFailed:
-            return 0x9B;
-        case ErrorCode::IncompatibleDelta:
-            return 0x9C;
-        case ErrorCode::IncorrectBlockSize:
-            return 0x9D;
-        case ErrorCode::NewCampaignDisabled:
-            return 0x9E;
-        case ErrorCode::UnexpectedPackage:
-            return 0x9F;
-        case ErrorCode::UpdateSessionRejected:
-            return 0xA0;
-        case ErrorCode::BusyWithCampaign:
-            return 0xA1;
-        case ErrorCode::InvalidChecksumDescription:
-            return 0xA2;
-        case ErrorCode::SoftwareClusterMissing:
-            return 0xA3;
-        case ErrorCode::TransferFailed:
-            return 0xA4;
-        // Add more mappings as needed
-        default:
-            return 0xFF; // Unknown error
-    }
+    return uint8_t((uint16_t(errorCode)%1000) +0x81);
 }
 
 //================testing RID DDO3==================================
@@ -430,20 +372,23 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
         m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
     };
 
-    // Lambda for negative response to MCU
-    auto sendNegativeResponseLambda = [this](ErrorCode errorCode) {
-        Service31_res l_Service31_res;
-        l_Service31_res.results = ConvertToCustomerError(errorCode);
-        ipc_Mcu_response((uint8_t *) &l_Service31_res, sizeof(l_Service31_res));
-    };
     auto sendDefaultResponseLambda = [this](uint8_t sid, uint8_t result) {
                 ServiceDefault_res l_ServiceDefault_res;
                 l_ServiceDefault_res.sid_res = sid;
                 l_ServiceDefault_res.results = result;
                 ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
     };
+    auto sendAndReset = [this]() {
+            m_Service31_res.results = 0;
+            ipc_Mcu_response((uint8_t *) &m_Service31_res, sizeof(m_Service31_res));
+            m_installStatus = McuDiagGetResultDef::kInstalling;
+            m_errorIntsallation = ErrorCode::Ok;
+            m_installProgress = 0;
+    };
     switch (l_Service31_req.RID) {
-        case RID_DD03: {
+        case RID_DD03: {           // Lambda to set results, send response, and reset installation status
+            reset();
+            sendAndReset();            
             const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
             if (SecureBootMode == 0U) {
                 // Send event to SecRequester
@@ -457,7 +402,6 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
                 } else {
                     m_errorIntsallation = ErrorCode::SecuritySignatureValueError;
                     Log_Warn(m_paraRef.log) << "Security verification failed, cannot start upgrade.";
-                    sendNegativeResponseLambda(m_errorIntsallation);
                 }
             } else {
                 secureContainerLambda(ota_paths::SW_PACKAGE_PATH);
@@ -473,11 +417,11 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
     }
 }
 
+
 void McuCanFlash::McuResponseRID([[maybe_unused]] Message& msg){ 
-    Log_Debug(m_paraRef.log) << "McuResponseRID";
-    m_Service31_res.results =0;
+    Log_Debug(m_paraRef.log) << "McuResponseRID";    
     m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
-    ipc_Mcu_response((uint8_t *) &m_Service31_res, sizeof(m_Service31_res));  
+   
 }
 
 void McuCanFlash::McuProcessDID(void){
