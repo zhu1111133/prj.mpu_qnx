@@ -1,0 +1,112 @@
+chapter1_yaml:
+  Project:
+    text: MPC4
+    link: ''
+  Release_Note_for:
+    text: FVG4_2602.3.1
+    link: ''
+  Variants:
+    text: MPC4_baseMPC4S_plus
+    link: ''
+  Release_Date:
+    text: ''
+    link: ''
+  Customer:
+    text: DFL, ISUZU, MSIL
+    link: ''
+  Vehicle:
+    text: N/A
+    link: ''
+  Product:
+    text: MPC4 as a product
+    link: ''
+  Main_Release_Baseline(Basis_Major_SW_Release):
+    text: FVG4_2602.3.1
+    link: ''
+  Predecessor_Release(Prev._Prototype_Release):
+    text: FVG4_PI2512.5.2
+    link: ''
+  HW_Release_Baseline:
+    text: FVG4_HW B0/B1 Sample (1 Box and 2 Box)
+    link: ''
+  SW_Identification:
+    nested_table_1:
+    - col1:
+        text: Repository
+        link: ''
+      col2:
+        text: Component
+        link: ''
+      col3:
+        text: Branch
+        link: ''
+      col4:
+        text: Git tag
+        link: ''
+      col5:
+        text: Git Commit ID
+        link: ''
+    - col1:
+        text: prj.mpu_qnx
+        link: https://github.boschdevcloud.com/mpc4/prj.mpu_qnx
+      col2:
+        text: BSW J6B MPU
+        link: ''
+      col3:
+        text: develop
+        link: ''
+      col4:
+        text: FVG4_2602.3.1
+        link: https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/releases/tag/FVG4_2602.3.1
+      col5:
+        text: 745627a2a85d
+        link: ''
+    - col1:
+        text: prj.mcu_bsw
+        link: https://github.boschdevcloud.com/mpc4/prj.mcu_bsw
+      col2:
+        text: BSW MCU
+        link: ''
+      col3:
+        text: develop
+        link: ''
+      col4:
+        text: FVG4_2602.3.1
+        link: https://github.boschdevcloud.com/mpc4/prj.mcu_bsw/tree/FVG4_2602.3.1
+      col5:
+        text: acad71787cfc
+        link: ''
+  Repository:
+    text: Component
+    link: ''
+  prj.mpu_qnx:
+    text: BSW J6B MPU
+    link: ''
+  prj.mcu_bsw:
+    text: BSW MCU
+    link: ''
+  Bosch_Product_ReleaseCategory_(1…5)(See_Method_-Limited_Release_Guideline_chapter_2.2.1):
+    text: CAT.2 PF Release
+    link: ''
+  Safety_level(acc._to_ISO26262:2018):
+    text: 'Release Scope: QM CAT-2 only à Failsafe Concept on Vehicle /SysFn level
+      needed (e.g. ET)'
+    link: ''
+  System_Test:
+    text: 'Release specific Problem tickets:[FVG4_2602.3.1 Problem tickets raised
+      by Systemtest] Issue Navigator - tracker08Problem ticket raised by the SysT
+      overall:[FVG4 Problem tickets (SysT)] Issue Navigator - tracker08Test Plan is
+      RQM:Test Plan: 110355: PI2602 Test Plan - Quality ManagementIf you don''t have
+      access:11_How to get access to RQM (Test Specification)PI2602 System Test results:https://inside-docupedia.bosch.com/confluence2/x/zEtyNgDefect
+      tracking:10_[MPC4 HW+] ::[Defects Tracking] - Front Video Generation 4 Platform
+      - Docupedia IISplunkIf you need access:https://inside-docupedia.bosch.com/confluence/display/CCD/HowTo+access+to+splunk+project+apps'
+    link: https://rb-tracker.bosch.com/tracker08/issues/?filter=199926
+  MCU_MPU_start_commit:
+    text:
+      MCU: a753be4e0db9bd0938becbe40d2b1bd0a75dd217
+      MPU: 682cb92b32192272cdd1539e1a68b91e50a86d85
+    link: ''
+  OSS_Scan_report:
+    text: FVG4_2512.1.1 - All Documents (without Revision Sets)
+    link: https://sites.inside-share5.bosch.com/sites/187820/Documents/Forms/All%20Documents%20without%20Revision%20Sets.aspx?RootFolder=%2Fsites%2F187820%2FDocuments%2F03%5FSW%2F00%5FLicenses%2FPlatform%2FFOSS%2FFVG4%5F2512%2E1%2E1
+  limitations: []
