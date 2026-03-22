@@ -32,6 +32,9 @@ namespace diagapp {
  //Service identifier for Read DID service
  constexpr uint8_t SID_ECU_RESET = 0x11;
 
+  //Service identifier for Control DTC Setting
+  constexpr uint8_t SID_CONTROL_DTC = 0x85;
+
  //subfunction for soft reset
  constexpr uint8_t SUBFUNC_SOFT_RESET = 0x03;
 

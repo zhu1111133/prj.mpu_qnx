@@ -38,34 +38,57 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
 
    ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
 
-   const uint8_t sub_function = request_data[0] & 0x7F;
+   std::vector<uint8_t> request_msg;
+
+   bool    subfunctionAvailable { false };
+   uint8_t subFunction { 0U };
+
    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
 
-   if (request_data.size() > 0) 
+   if( !request_data.empty() )
    {
-      std::vector<uint8_t> request_buffer(request_data.begin(), request_data.end());
-      request_buffer.push_back(sid);
-      request_buffer.push_back(static_cast<uint8_t>(sub_function));
-
-      int result = ipc_request_response(request_buffer, response_msg);
-
-      ara::diag::GenericUDSService::OperationOutput output;
-
-      if (response_msg[ARRAY_INDEX_0] == POS_RESP_CONTROL_DTC)
-      { 
-         output.responseData = response_msg;
-         promise.set_value(output);
-      } 
-      else 
-      {
-         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
-      }
+        subFunction          = request_data[0] & 0x7FU; // mask out SPR bit
+        subfunctionAvailable = true;
    }
-   else 
+   if( subfunctionAvailable )
    {
-      promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
-   }
+       switch( subFunction )
+       {
+        case 0x01:
+        {
+           promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
+           return promise.get_future();
+        }
+        break;
+        case 0x02:
+        {
+           request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
+           request_msg.push_back(0x02);
 
-   return promise.get_future();
+           int result = ipc_request_response(request_msg, response_msg);
+           if (result > 0)
+           {
+                ara::diag::GenericUDSService::OperationOutput output;
+                output.responseData = response_msg;
+                promise.set_value(output);
+           }
+           else
+           {
+               promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+           }
+           break;
+        }
+        default:
+        {
+           promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
+           break;
+        }
+        }
+    }
+    else
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
+    }
+    return promise.get_future();
 }
 } // namespace diagapp
