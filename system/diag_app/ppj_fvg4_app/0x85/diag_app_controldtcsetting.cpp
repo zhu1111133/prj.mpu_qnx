@@ -68,9 +68,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
            int result = ipc_request_response(request_msg, response_msg);
            if (result > 0)
            {
-                ara::diag::GenericUDSService::OperationOutput output;
-                output.responseData = response_msg;
-                promise.set_value(output);
+                promise.set_value(ara::diag::GenericUDSService::OperationOutput{response_msg});
            }
            else
            {
