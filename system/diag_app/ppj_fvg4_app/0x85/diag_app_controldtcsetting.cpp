@@ -57,7 +57,6 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
         case 0x01:
         {
            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
-           return promise.get_future();
         }
         break;
         case 0x02:
@@ -65,7 +64,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
            request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
            request_msg.push_back(0x02);
 
-           int result = ipc_request_response(request_msg, response_msg);
+           std::int32_t result = ipc_request_response(request_msg, response_msg);
            if (result > 0)
            {
                 promise.set_value(ara::diag::GenericUDSService::OperationOutput{response_msg});
