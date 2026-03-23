@@ -1,6 +1,10 @@
 #pragma once
+#ifndef SWUPDATE_LOGGER_HPP
+#define SWUPDATE_LOGGER_HPP
+#endif
 
 #include <ostream>
+#include "threadhelper.hpp"
 
 inline const char* logComponentName() { return "UT"; }
 
@@ -36,10 +40,16 @@ public:
 }  // namespace bsw
 }  // namespace bosch
 
-#define WriteL(level) bosch::bsw::swupdate::log::LogContextCapturer( \
-    *bosch::bsw::swupdate::log::Logger::get(), level, \
+#define WriteLevel(logger, level) bosch::bsw::swupdate::log::LogContextCapturer( \
+    *logger, level, \
     __builtin_FILE(), __builtin_FUNCTION(), \
     static_cast<unsigned int>(__builtin_LINE()), logComponentName())
+#define Log_Trace(logger) WriteLevel(logger, bosch::bsw::swupdate::log::LogLevel::LTrace)
+#define Log_Debug(logger) WriteLevel(logger, bosch::bsw::swupdate::log::LogLevel::LDebug)
+#define Log_Info(logger)  WriteLevel(logger, bosch::bsw::swupdate::log::LogLevel::LInfo)
+#define Log_Warn(logger)  WriteLevel(logger, bosch::bsw::swupdate::log::LogLevel::LWarn)
+#define Log_Error(logger) WriteLevel(logger, bosch::bsw::swupdate::log::LogLevel::LError)
+#define WriteL(level) WriteLevel(bosch::bsw::swupdate::log::Logger::get(), level)
 #define TraceL WriteL(bosch::bsw::swupdate::log::LogLevel::LTrace)
 #define DebugL WriteL(bosch::bsw::swupdate::log::LogLevel::LDebug)
 #define InfoL  WriteL(bosch::bsw::swupdate::log::LogLevel::LInfo)
