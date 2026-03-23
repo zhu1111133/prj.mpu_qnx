@@ -167,17 +167,37 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
             functionalCheck // Use variable instead of inline lambda
         };
 
-        strategy.subFunctionRules[0xFF01u] = {
-            MakeSessionCheck({0x01u, 0x02u, 0x03u}),
+        strategy.subFunctionRules[0x0203u] = {
+            MakeSessionCheck({0x02u, 0x03u}),
             MakeSecurityCheck(0x00u)
         };
 
-        strategy.subFunctionRules[0xDD02u] = {
+        strategy.subFunctionRules[0xFF12u] = {
             MakeSessionCheck({0x02u}),
             MakeSecurityCheck(0x02u)
         };
 
-        strategy.subFunctionRules[0xDD03u] = {
+        strategy.subFunctionRules[0xFF13u] = {
+            MakeSessionCheck({0x02u}),
+            MakeSecurityCheck(0x02u)
+        };
+
+        strategy.subFunctionRules[0xFF14u] = {
+            MakeSessionCheck({0x02u}),
+            MakeSecurityCheck(0x02u)
+        };
+
+        strategy.subFunctionRules[0xFF11u] = {
+            MakeSessionCheck({0x02u}),
+            MakeSecurityCheck(0x02u)
+        };
+
+        strategy.subFunctionRules[0x0204u] = {
+            MakeSessionCheck({0x02u}),
+            MakeSecurityCheck(0x02u)
+        };
+
+        strategy.subFunctionRules[0xFF15u] = {
             MakeSessionCheck({0x02u}),
             MakeSecurityCheck(0x02u)
         };
@@ -201,36 +221,6 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
             MakeDataLengthCheck(0, 0) 
         };
 
-        strategy.subFunctionRules[0x198Du] = {
-            MakeSessionCheck({0x01u, 0x02u, 0x03u}),
-            MakeSecurityCheck(0x00u)
-        };
-
-        strategy.subFunctionRules[0xF0F0u] = {
-            MakeSessionCheck({0x01u, 0x02u, 0x03u}),
-            MakeSecurityCheck(0x00u)
-        };
-
-        strategy.subFunctionRules[0xF0F1u] = {
-            MakeSessionCheck({0x01u, 0x02u, 0x03u}),
-            MakeSecurityCheck(0x00u)
-        };
-
-        strategy.subFunctionRules[0xF0F3u] = {
-            MakeSessionCheck({0x01u, 0x02u, 0x03u}),
-            MakeSecurityCheck(0x00u)
-        };
-
-        strategy.subFunctionRules[0xF184u] = {
-            MakeSessionCheck({0x02u}),
-            MakeSecurityCheck(0x02u)
-        };
-
-        strategy.subFunctionRules[0xF0F2u] = {
-            MakeSessionCheck({0x02u}),
-            MakeSecurityCheck(0x02u)
-        };
-
         strategy.defaultSubFunctionRule = { unknownDidCheck };
 
         return strategy;
@@ -247,11 +237,6 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
 
         strategy.globalChecks = {
             MakeDataLengthCheck(3u, 255u) 
-        };
-
-        strategy.subFunctionRules[0xF184u] = {
-            MakeSessionCheck({0x02u}),
-            MakeSecurityCheck(0x02u)
         };
 
         strategy.defaultSubFunctionRule = { unknownDidCheck };
