@@ -57,6 +57,17 @@ inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload
     return out.str();
 }
 
+inline bool bcdToDec(bosch::bsw::UInt8 bcd, bosch::bsw::UInt8& dec)
+{
+    const bosch::bsw::UInt8 hi = (bcd >> 4U) & 0x0FU;
+    const bosch::bsw::UInt8 lo = bcd & 0x0FU;
+    if ((hi > 9U) || (lo > 9U)) {
+        return false;
+    }
+    dec = static_cast<bosch::bsw::UInt8>((hi * 10U) + lo);
+    return true;
+}
+
 inline std::string bytesToHex(const bosch::bsw::Vector<bosch::bsw::UInt8>& data)
 {
     std::ostringstream out{};
@@ -801,11 +812,24 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
                 promise.SetError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
             }
             else {
-                if (JudgeFingerPrintF0FFWriteData(fingerPrintDataWriting.month,
-                                                  fingerPrintDataWriting.day,
-                                                  fingerPrintDataWriting.hour,
-                                                  fingerPrintDataWriting.minute,
-                                                  fingerPrintDataWriting.second,
+                UInt8 decMonth = 0;
+                UInt8 decDay = 0;
+                UInt8 decHour = 0;
+                UInt8 decMinute = 0;
+                UInt8 decSecond = 0;
+                if (!bcdToDec(fingerPrintDataWriting.month, decMonth)
+                    || !bcdToDec(fingerPrintDataWriting.day, decDay)
+                    || !bcdToDec(fingerPrintDataWriting.hour, decHour)
+                    || !bcdToDec(fingerPrintDataWriting.minute, decMinute)
+                    || !bcdToDec(fingerPrintDataWriting.second, decSecond)) {
+                    Log_Error(m_paraRef.log) << "Write fingerprint F0FF: BCD decode failed!";
+                    promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+                }
+                else if (JudgeFingerPrintF0FFWriteData(decMonth,
+                                                  decDay,
+                                                  decHour,
+                                                  decMinute,
+                                                  decSecond,
                                                   fingerPrintDataWriting.testerSupplierId,
                                                   fingerPrintDataWriting.testerSerialNumber,
                                                   fingerPrintDataWriting.shopOrGarageCoding,
