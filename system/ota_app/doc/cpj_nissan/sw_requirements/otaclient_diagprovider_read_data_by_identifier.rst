@@ -186,3 +186,65 @@ The following chapter describes all requirements for `OTA dia read data by ident
       Example:
       Send: 22 01 02 03
       Recv: 7F 22 13 // NRC 13 - Incorrect message length or invalid format
+
+.. req-sw:: read data by identifier service of DID F0A1 - Resume Flag and Address
+   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_08
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a)ECU power up
+                              b)Enter into programming session
+                              c)Enter 22 F0 A1
+                              d)Expected response is 62 F0 A1 XX YY ZZZZZZZZ TTTTTTTT (18 bytes payload)
+   :da_cfr_index: Low
+
+   The SW shall send positive response containing the resume download status information.
+   The resumeIdentifier indicates whether a file download is in progress and can be resumed.
+   The addressOrFileAndLengthFormatIdentifier indicates the byte length of memoryAddressOrFileInfo and remainedSize fields.
+   The memoryAddressOrFileInfo indicates the current file position (number of bytes already downloaded on disk).
+   The remainedSize indicates the number of bytes remaining to complete the file download.
+
+   The request and response message format is as below:
+
+   .. code-block:: text
+
+      e.g:
+      resumeIdentifier: 0x01 (download in progress)
+      addressOrFileAndLengthFormatIdentifier: 0x88 (8 bytes address + 8 bytes size)
+      memoryAddressOrFileInfo: 24162305 bytes already downloaded
+      remainedSize: 285936728 bytes remaining
+
+      Request code:
+         | RDBI  | DID_HB | DID_LB |
+         |  22   |   F0   |   A1   |
+
+         Byte Description:
+            RDBI   - ReadDataByIdentifier Request SID
+            DID_HB - dataIdentifier high byte
+            DID_LB - dataIdentifier low byte
+
+      Response code:
+         | RDBIPR | DID_HB | DID_LB | RI | AFLFID |          MAFI_B1 ... MAFI_Bn           |           RS_B1 ... RS_Bn              |
+         |   62   |   F0   |   A1   | 01 |   88   | 00  00  00  00  01  70  B0  01         | 00  00  00  00  11  0B  0C  58         |
+
+         Byte Description:
+            RDBIPR          - ReadDataByIdentifier Response SID (62h)
+            DID_HB          - dataIdentifier high byte (F0h)
+            DID_LB          - dataIdentifier low byte (A1h)
+            RI              - resumeIdentifier (00h = no resume, 01h = resume available)
+            AFLFID          - addressOrFileAndLengthFormatIdentifier (88h = 8 byte address + 8 byte size)
+            MAFI_B1..MAFI_Bn - memoryAddressOrFileInfo (8 bytes, file position / bytes already downloaded)
+            RS_B1..RS_Bn    - remainedSize (8 bytes, compressed file size minus file position)
+
+      Note:
+         - RI = 0x00: No file download in progress. MAFI and RS fields are all zeros.
+         - RI = 0x01: File download in progress, can be resumed.
+           MAFI = actual file size on disk at /ota/bsw/update.zip (same as filePosition in $38 mode 0x06 response).
+           RS = total compressed file size (from $38 request) minus MAFI.
+         - AFLFID is hardcoded to 0x88 (8 bytes for memoryAddressOrFileInfo, 8 bytes for remainedSize).
+         - Total payload size: 1 (RI) + 1 (AFLFID) + 8 (MAFI) + 8 (RS) = 18 bytes.
+

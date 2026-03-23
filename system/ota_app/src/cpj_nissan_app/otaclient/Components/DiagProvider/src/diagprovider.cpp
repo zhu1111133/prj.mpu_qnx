@@ -24,9 +24,11 @@
 // #include "message_fun.hpp"
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
+#include "otapersistence.hpp"
 #include <string>
 #include <cstdio>
 #include <cstdlib>
+#include <fstream>
 
 namespace
 {
@@ -707,6 +709,53 @@ Future<DID_F0A0_FotaStatusReadAck> DiagProvider::diagF0A0Read()
     // for debugging only 
     m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<GetNissanStateReq>());
 
+    return f;
+}
+
+Future<DID_F0A1_ResumeFlagAndAddressReadAck> DiagProvider::diagF0A1Read()
+{
+    Log_Debug(m_paraRef.log) << "diagF0A1Read()";
+
+    Promise<DID_F0A1_ResumeFlagAndAddressReadAck> p;
+    Future<DID_F0A1_ResumeFlagAndAddressReadAck> f = p.get_future();
+    DID_F0A1_ResumeFlagAndAddressReadAck ack{};
+
+    const Bool resumeFlag = OtaPersistence::getFileDownloadFlag(m_paraRef.persistence, false);
+    ack.resumeIdentifier = resumeFlag ? static_cast<UInt8>(0x01) : static_cast<UInt8>(0x00);
+    ack.addressOrFileAndLengthFormatIdentifier = 0x88;
+
+    if (resumeFlag) {
+        // Get file position: actual downloaded file size on disk (same approach as funcdownload::getFileSize)
+        UInt64 filePosition = 0;
+        std::ifstream fileStream(ota_paths::SW_PACKAGE_PATH.c_str(), std::ios::binary | std::ios::ate);
+        if (fileStream.is_open()) {
+            const std::streampos pos = fileStream.tellg();
+            if (pos != std::streampos(-1)) {
+                filePosition = static_cast<UInt64>(pos);
+            }
+            fileStream.close();
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "F0A1: Cannot open file to get position: " << ota_paths::SW_PACKAGE_PATH;
+        }
+
+        // Get total compressed file size from persistence (set by service 38 at download start)
+        const UInt64 compressedFileSize = OtaPersistence::getFileDownloadedSize(m_paraRef.persistence, static_cast<UInt64>(0));
+
+        ack.memoryAddressOrFileInfo = filePosition;
+        ack.remainedSize = (compressedFileSize > filePosition) ? (compressedFileSize - filePosition) : 0;
+
+        Log_Info(m_paraRef.log) << "F0A1: resumeFlag=1, filePosition=" << filePosition
+                                << ", compressedFileSize=" << compressedFileSize
+                                << ", remainedSize=" << ack.remainedSize;
+    }
+    else {
+        ack.memoryAddressOrFileInfo = 0;
+        ack.remainedSize = 0;
+        Log_Info(m_paraRef.log) << "F0A1: resumeFlag=0, no resume data";
+    }
+
+    p.set_value(ack);
     return f;
 }
 

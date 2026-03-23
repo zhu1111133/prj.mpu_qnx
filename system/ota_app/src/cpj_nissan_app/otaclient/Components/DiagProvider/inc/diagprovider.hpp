@@ -103,6 +103,7 @@ public:
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
     Future<DID_F0A0_FotaStatusReadAck> diagF0A0Read();
+    Future<DID_F0A1_ResumeFlagAndAddressReadAck> diagF0A1Read();
 
     void diagVersionInstallationRes(const Message& msg);
     void STMdiagVersionInstallationRes(const Message &msg);
