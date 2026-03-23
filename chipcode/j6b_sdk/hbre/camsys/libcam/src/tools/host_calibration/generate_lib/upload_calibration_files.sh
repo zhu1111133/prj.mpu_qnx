@@ -76,7 +76,7 @@ FILES_TO_ARCHIVE=()
 HAS_ERRORS=0
 
 # Check for mandatory files
-MANDATORY_FILES=("BUILD.bazel" "verify_package_md5_qnx.ksh")
+MANDATORY_FILES=("BUILD.bazel" "verify_package_md5_qnx.sh")
 for f in "${MANDATORY_FILES[@]}"; do
     if [ ! -f "$f" ]; then
         echo -e "${C_BOLD}${C_RED}ERROR: Mandatory file not found: $f${C_RESET}"
