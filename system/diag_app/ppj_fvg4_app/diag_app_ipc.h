@@ -42,6 +42,10 @@ namespace diagapp {
  //POSITIVE RESPONSE for Read DID
  constexpr uint8_t POS_RESP_READ_DID = 0x62;
 
+ constexpr uint8_t NRC_CONDITIONS_NOT_CORRECT  = 0x22;
+
+ constexpr uint8_t NRC_REQUEST_OUT_OF_RANGE = 0x31;
+
  //POSITIVE RESPONSE for ECU Reset
  constexpr uint8_t POS_RESP_ECU_RESET = 0x51;
 
