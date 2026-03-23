@@ -222,7 +222,7 @@ if [ "$1" == "mount" ]; then
     echo "Executing mountall..."
 	get_info
 	mount_all
-	create_ota_flags
+	#create_ota_flags
 elif [ "$1" == "byname" ]; then
 	echo "Executing byname&vspi..."
 	get_info
