@@ -12,6 +12,7 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
    :derives:
    :da_general_comment: Reviewed by NJR5KOR-dev team
    :da_test_platform: BSW_SoL
+   :da_feature_name: Control DTC setting
    :da_safety_relevance: NO
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -29,6 +30,7 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
    :derives:
    :da_general_comment: Reviewed by NJR5KOR-dev team
    :da_test_platform: BSW_SoL
+   :da_feature_name: Control DTC setting
    :da_safety_relevance: NO
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -47,6 +49,7 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
    :derives:
    :da_general_comment: Reviewed by NJR5KOR-dev team
    :da_test_platform: BSW_SoL
+   :da_feature_name: Control DTC setting
    :da_safety_relevance: NO
    :da_security_relevance: Yes
    :da_status: Submitted
