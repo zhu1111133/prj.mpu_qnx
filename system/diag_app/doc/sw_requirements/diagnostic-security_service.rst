@@ -51,8 +51,8 @@ The following chapter describes all requirements for `Secure Access Service`.
    :da_req_category: REQ
    :da_verification_criteria: a) Flash memory has to be erased or flash all image
                               b) Enter into extended session
-                              c) Send invalid length(valid are 2 byte seed and 2 byte key)
-                              d) NRC 13(Response code : 7F 27 12) is expected.
+                              c) Send invalid subfunction(valid are 0x01 for seed and 0x02 for key)
+                              d) NRC 12(Response code : 7F 27 12) is expected.
    :da_cfr_index: Low
 
    The SW shall send NRC 12 for any other subfunctions sent.
