@@ -87,6 +87,7 @@ Arch patches are provided in these PRs:<br>
 
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_qnx_hang_secpol.patch --whitespace=nowarn
 ```
 ## SECURITY patches
 Security patches were provided in this PR:<br>
