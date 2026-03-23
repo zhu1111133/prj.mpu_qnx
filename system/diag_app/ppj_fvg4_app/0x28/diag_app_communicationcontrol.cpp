@@ -72,6 +72,10 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
             return promise.get_future();
         } 
     }
-   
+    else
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
+        return promise.get_future();
+    }
 }
 } // namespace diagapp
