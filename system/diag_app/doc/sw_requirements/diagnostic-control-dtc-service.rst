@@ -11,6 +11,7 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: Reviewed by NJR5KOR-dev team
+   :da_test_platform: BSW_SoL
    :da_safety_relevance: NO
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -65,7 +66,7 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: Reviewed by NJR5KOR-dev team and VMT2KOR-systemtest team.
-   :da_test_platform: BSW_HoL
+   :da_test_platform: BSW_SoL
    :da_feature_name: Control DTC setting
    :da_safety_relevance: NO
    :da_security_relevance: No
