@@ -6,22 +6,24 @@ namespace {
 
 using bosch::bsw::swupdate::utl::TimeHelper;
 
-TEST(TimeHelperTest, GetCurrentSecondReturnsNonZero)
+TEST(TimeHelperTest, GetTimeStrReturnsFormattedString)
 {
-    auto& timeHelper = TimeHelper::Instance();
-    auto second = timeHelper.getCurrentSecond();
-    
-    // Second should be greater than 0
-    EXPECT_GT(second, 0u);
+    auto& th = TimeHelper::Instance();
+    const time_t knownTime = 1700000000;
+    const auto result = th.getTimeStr("%Y-%m-%d", knownTime);
+
+    EXPECT_NE(result, "%Y-%m-%d");
+    EXPECT_EQ(result.size(), 10u);
 }
 
-TEST(TimeHelperTest, GetCurrentMillisecondReturnsNonZero)
+TEST(TimeHelperTest, GetYearOffsetStringReturnsReasonableOffset)
 {
-    auto& timeHelper = TimeHelper::Instance();
-    auto millisecond = timeHelper.getCurrentMillisecond();
-    
-    // Millisecond should be greater than 0
-    EXPECT_GT(millisecond, 0u);
+    auto& th = TimeHelper::Instance();
+    const auto result = th.getYearOffsetString();
+    const int offset = std::stoi(result);
+
+    EXPECT_GE(offset, 20);
+    EXPECT_LE(offset, 50);
 }
 
 }  // namespace

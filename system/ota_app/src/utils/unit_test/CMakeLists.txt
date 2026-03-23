@@ -19,14 +19,17 @@ add_library(utils_utl_ut_test STATIC
     ${UTILS_SRC_ROOT}/utl/uuid.cpp
     ${UTILS_SRC_ROOT}/utl/uuidv4.cpp
     ${UTILS_SRC_ROOT}/utl/hashHelper.cpp
+    ${UTILS_SRC_ROOT}/utl/timehelper.cpp
+    ${UTILS_SRC_ROOT}/utl/lifecyclecounter.cpp
+    ${UTILS_SRC_ROOT}/utl/serialzers.cpp
 )
 target_include_directories(utils_utl_ut_test
     PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/utl
+        ${CMAKE_CURRENT_SOURCE_DIR}/utl/stub
         ${UTILS_SRC_ROOT}/utl
         ${UTILS_SRC_ROOT}/type
         ${UTILS_SRC_ROOT}/debug
-        ${UTILS_SRC_ROOT}/utl/poco
-        ${CMAKE_CURRENT_SOURCE_DIR}/../../../3rdparty/poco-1.12.4/Foundation/include
 )
 
 add_gtest_rabbit(
@@ -39,6 +42,10 @@ add_gtest_rabbit(
         ${UTILS_UT_ROOT}/utl/threadhelper_unittest.cpp
         ${UTILS_UT_ROOT}/utl/uuid_unittest.cpp
         ${UTILS_UT_ROOT}/utl/uuidv4_unittest.cpp
+        ${UTILS_UT_ROOT}/utl/hashHelper_unittest.cpp
+        ${UTILS_UT_ROOT}/utl/timehelper_unittest.cpp
+        ${UTILS_UT_ROOT}/utl/lifecyclecounter_unittest.cpp
+        ${UTILS_UT_ROOT}/utl/serialzers_unittest.cpp
     SOURCES_UNDER_TEST
         ${UTILS_SRC_ROOT}/utl/stringhelper.cpp
         ${UTILS_SRC_ROOT}/utl/sourcelocation.cpp
@@ -47,6 +54,10 @@ add_gtest_rabbit(
         ${UTILS_SRC_ROOT}/utl/threadhelper.cpp
         ${UTILS_SRC_ROOT}/utl/uuid.cpp
         ${UTILS_SRC_ROOT}/utl/uuidv4.cpp
+        ${UTILS_SRC_ROOT}/utl/hashHelper.cpp
+        ${UTILS_SRC_ROOT}/utl/timehelper.cpp
+        ${UTILS_SRC_ROOT}/utl/lifecyclecounter.cpp
+        ${UTILS_SRC_ROOT}/utl/serialzers.cpp
     LIBRARIES
         utils_utl_ut_test
         int::unittest_settings

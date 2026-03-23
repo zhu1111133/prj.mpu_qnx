@@ -6,23 +6,19 @@ namespace {
 
 using bosch::bsw::swupdate::utl::LifeCycleCounter;
 
-TEST(LifeCycleCounterTest, InstanceReturnsSingleton)
+TEST(LifeCycleCounterTest, InstanceReturnsSameSingleton)
 {
-    auto& instance1 = LifeCycleCounter::Instance();
-    auto& instance2 = LifeCycleCounter::Instance();
-    
-    // Both references should point to the same instance
-    EXPECT_EQ(&instance1, &instance2);
+    auto& a = LifeCycleCounter::Instance();
+    auto& b = LifeCycleCounter::Instance();
+
+    EXPECT_EQ(&a, &b);
 }
 
-TEST(LifeCycleCounterTest, ReadLifeCycleCounterDoesNotCrash)
+TEST(LifeCycleCounterTest, ReadLifeCycleCounterReturnsZeroOnFreshInit)
 {
     auto& counter = LifeCycleCounter::Instance();
-    
-    // Should not crash when reading
-    counter.readLifeCycleCounter();
-    
-    SUCCEED();
+
+    EXPECT_EQ(counter.readLifeCycleCounter(), 0u);
 }
 
 }  // namespace
