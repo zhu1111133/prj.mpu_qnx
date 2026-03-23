@@ -84,6 +84,7 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/provide_cpj_nissa
 ```
 ## Arch patches
 Arch patches are provided in these PRs:<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/932
 
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
