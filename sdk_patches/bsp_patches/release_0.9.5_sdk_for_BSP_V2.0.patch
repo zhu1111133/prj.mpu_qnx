@@ -1,0 +1,888 @@
+diff --git a/build_tools/hobot_tools/partition_tools/partitions.py b/build_tools/hobot_tools/partition_tools/partitions.py
+index 3dfad3bc0..b08f0dce8 100755
+--- a/build_tools/hobot_tools/partition_tools/partitions.py
++++ b/build_tools/hobot_tools/partition_tools/partitions.py
+@@ -680,6 +680,9 @@ class package:
+             mod["name"] += "_" + suffix1
+             mod["base"] = base_mod["out"]
+             mod["base_diff"] = [diff_key + "_" + suffix1]
++            sc_key = "static_config_" + suffix1
++            if sc_key in self.mod_set:
++                mod["base_diff"].append(sc_key)             
+             if suffix1.endswith("_a"):
+                 b_mod = diff_key + "_" + suffix1[:-len("_a")] + "_b"
+                 if b_mod not in self.mod_set.keys():
+diff --git a/device/horizon/j6/defconfig/j6b_mpc4_32g_debug_defconfig b/device/horizon/j6/defconfig/j6b_mpc4_32g_debug_defconfig
+index c9b5b22cd..c0cc1b8a9 100644
+--- a/device/horizon/j6/defconfig/j6b_mpc4_32g_debug_defconfig
++++ b/device/horizon/j6/defconfig/j6b_mpc4_32g_debug_defconfig
+@@ -26,7 +26,7 @@ export J6B=y
+ export HR_TARGET_VENDOR="horizon"
+ export HR_TARGET_PROJECT="j6b"
+ export HR_CHIP_DIR="j6"
+-export TAG_NAME="BSP_V0.9.5_1b_2b_v1.0"
++export TAG_NAME="BSP_V0.9.5_1b_2b_v2.0"
+ 
+ #
+ # src directory configuration
+diff --git a/device/horizon/j6/defconfig/j6b_mpc4_debug_defconfig b/device/horizon/j6/defconfig/j6b_mpc4_debug_defconfig
+index fa487e623..867e1def6 100644
+--- a/device/horizon/j6/defconfig/j6b_mpc4_debug_defconfig
++++ b/device/horizon/j6/defconfig/j6b_mpc4_debug_defconfig
+@@ -26,7 +26,7 @@ export J6B=y
+ export HR_TARGET_VENDOR="horizon"
+ export HR_TARGET_PROJECT="j6b"
+ export HR_CHIP_DIR="j6"
+-export TAG_NAME="BSP_V0.9.5_1b_2b_v1.0"
++export TAG_NAME="BSP_V0.9.5_1b_2b_v2.0"
+ 
+ #
+ # src directory configuration
+diff --git a/device/horizon/j6/partition_config_files/sub_config/calib.json b/device/horizon/j6/partition_config_files/sub_config/calib.json
+index a0d1d6234..03e88bf46 100644
+--- a/device/horizon/j6/partition_config_files/sub_config/calib.json
++++ b/device/horizon/j6/partition_config_files/sub_config/calib.json
+@@ -2,8 +2,10 @@
+ 	"calib_common": {
+ 		"pre_cmd": [
+ 			"[ -d ${DEPLOY_CALIB_DIR}/ ] || mkdir -p ${DEPLOY_CALIB_DIR}/",
+-			"[ ! -d ${SRC_INSTALL_DIR}/calib ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/calib/. ${DEPLOY_CALIB_DIR}",
+-			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/calib.build ${DEPLOY_CALIB_DIR} ${PRODUCT_IMAGE_DIR}/calib.img"
++			"[ ! -d ${SRC_INSTALL_DIR}/calib ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/calib/eMMC*.bin ${DEPLOY_CALIB_DIR}",
++			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/calib.build ${DEPLOY_CALIB_DIR} ${PRODUCT_IMAGE_DIR}/calib.img",
++			"[ ! -d ${SRC_INSTALL_DIR}/calib ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/calib/MPC4_OneBoxIntrinsicCalibration.bin ${DEPLOY_CALIB_DIR}",
++			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/calib.build ${DEPLOY_CALIB_DIR} ${PRODUCT_IMAGE_DIR}/calib_static.img"				
+ 		],
+ 		"components":[],
+ 		"is_rootfs": true,
+diff --git a/device/horizon/j6/partition_config_files/sub_config/static_config.json b/device/horizon/j6/partition_config_files/sub_config/static_config.json
+index 4a5f68d69..678061ac6 100644
+--- a/device/horizon/j6/partition_config_files/sub_config/static_config.json
++++ b/device/horizon/j6/partition_config_files/sub_config/static_config.json
+@@ -1,11 +1,16 @@
+ {
+ 	"static_config_common": {
+-		"components":[],
+-		"fs_type": null,
++        "components":[],
++		"components_nose":[],
++		"raw_img_list":	"${SRC_HBBIN_DIR}/static_config/j6b_static_config.json",
++		"post_cmd":[
++						"pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
++		],
++		"keys": ["${PART_MISC_ENC_MODE}", "ohp"],
+ 		"medium": "nor",
+-		"ota_is_update": false,
+ 		"part_type": "PERMANENT",
+-		"no_img": true,
++		"nose_support": true,	
++		"multi_img": true,			
+ 		"size": "32k"
+ 	}
+ }
+diff --git a/hardware/minsys-qnx/images/hobot_j6b.build b/hardware/minsys-qnx/images/hobot_j6b.build
+index 9ff072d53..4383556e2 100755
+--- a/hardware/minsys-qnx/images/hobot_j6b.build
++++ b/hardware/minsys-qnx/images/hobot_j6b.build
+@@ -79,8 +79,6 @@
+ 	/bin/pinctrl.sh &
+ 
+ 	/etc/init.d/hobot-appinit.sh &
+-
+-	qconn port=8133
+ }
+ 
+ # Redirect console messages
+diff --git a/hbbin/boot/j6b/bl31-dts/hobot-j6x-firewall-config.dtsi b/hbbin/boot/j6b/bl31-dts/hobot-j6x-firewall-config.dtsi
+index 65cf87a6b..57285f15c 100644
+--- a/hbbin/boot/j6b/bl31-dts/hobot-j6x-firewall-config.dtsi
++++ b/hbbin/boot/j6b/bl31-dts/hobot-j6x-firewall-config.dtsi
+@@ -90,38 +90,38 @@
+ 					read-disable-ids = <0x5 0x6 0x7>;
+ 					write-disable-ids = <0x5 0x6 0x7>;
+ 			};
+-			/* J6B Evm Base */
++			/* J6B MPC4_1BB_B2 */
+ 			/* 0xAEA0_0000 ~ 0xC000_0000 */
+-			bpu_base_disable_region1@AEA00007 {
+-					reg = <0x0 0xAEA00000 0x0 0x11600000>;
++			bpu_1BB_B2_disable_region1@AEA00017 {
++					reg = <0x0 0xAEA00000 0x0 0x21E00000>;
+ 					security_cfg = <0x0>;
+ 					/* disable bpu masters */
+ 					read-disable-ids = <0x0 0x1>;
+ 					write-disable-ids = <0x0 0x1>;
+-					boardid = <0x7>;
++					boardid = <0x17>;
+ 			};
+ 			/* 0xE000_0000 ~ 0x4_0000_0000 */
+-			bpu_base_disable_region2@E0000000 {
++			bpu_1BB_B2_disable_region2@E0000017 {
+ 					reg = <0x0 0xE0000000 0x3 0x20000000>;
+ 					security_cfg = <0x0>;
+ 					read_disable = <0x0>;
+ 					/* disable bpu masters write */
+ 					write-disable-ids = <0x0 0x1>;
+-					boardid = <0x7>;
++					boardid = <0x17>;
+ 			};
+ 			/* 0xB440_0000 ~ 0xC000_0000 */
+-			vdsp_base_disable_region1@B4400000 {
++			vdsp_1BB_B2_disable_region1@B4400017 {
+ 					reg = <0x0 0xB4400000 0x0 0x0BC00000>;
+ 					security_cfg = <0x0>;
+ 					/* disable vdsp masters */
+ 					read-disable-ids = <0x2 0x3 0x4>;
+ 					write-disable-ids = <0x2 0x3 0x4>;
+-					boardid = <0x7>;
++					boardid = <0x17>;
+ 			};
+-			/* J6B Evm Plus */
++			/* J6B MPC4_2B_B1 */
+ 			/* 0xAEA0_0000 ~ 0x2_8000_0000 */
+-			bpu_plus_disable_region1@AEA00004 {
+-					reg = <0x0 0xAEA00000 0x1 0xD1600000>;
++			bpu_2B_B1_disable_region1@AEA00004 {
++					reg = <0x0 0xAEA00000 0x1 0xF1E00000>;
+ 					security_cfg = <0x0>;
+ 					/* disable bpu masters */
+ 					read-disable-ids = <0x0 0x1>;
+@@ -129,7 +129,7 @@
+ 					boardid = <0x4>;
+ 			};
+ 			/* 0x2_B000_0000 ~ 0x4_0000_0000 */
+-			bpu_plus_disable_region2@2B0000000 {
++			bpu_2B_B1_disable_region2@2B0000004 {
+ 					reg = <0x2 0xB0000000 0x1 0x50000000>;
+ 					security_cfg = <0x0>;
+ 					read_disable = <0x0>;
+@@ -138,7 +138,7 @@
+ 					boardid = <0x4>;
+ 			};
+ 			/* 0xB440_0000 ~ 0x2_8000_0000 */
+-			vdsp_plus_disable_region1@B4400004 {
++			vdsp_2B_B1_disable_region1@B4400004 {
+ 					reg = <0x0 0xB4400000 0x1 0xCBC00000>;
+ 					security_cfg = <0x0>;
+ 					/* disable vdsp masters */
+@@ -146,6 +146,34 @@
+ 					write-disable-ids = <0x2 0x3 0x4>;
+ 					boardid = <0x4>;
+ 			};
++			/* J6B MPC4_2BB_B2 */
++			/* 0xAEA0_0000 ~ 0x2_8000_0000 */
++			bpu_2BB_B2_disable_region1@AEA00014 {
++					reg = <0x0 0xAEA00000 0x1 0xF1E00000>;
++					security_cfg = <0x0>;
++					/* disable bpu masters */
++					read-disable-ids = <0x0 0x1>;
++					write-disable-ids = <0x0 0x1>;
++					boardid = <0x14>;
++			};
++			/* 0x2_B000_0000 ~ 0x4_0000_0000 */
++			bpu_2BB_B2_disable_region2@2B0000014 {
++					reg = <0x2 0xB0000000 0x1 0x50000000>;
++					security_cfg = <0x0>;
++					read_disable = <0x0>;
++					/* disable bpu masters write */
++					write-disable-ids = <0x0 0x1>;
++					boardid = <0x14>;
++			};
++			/* 0xB440_0000 ~ 0x2_8000_0000 */
++			vdsp_2BB_B2_disable_region1@B4400014 {
++					reg = <0x0 0xB4400000 0x1 0xCBC00000>;
++					security_cfg = <0x0>;
++					/* disable vdsp masters */
++					read-disable-ids = <0x2 0x3 0x4>;
++					write-disable-ids = <0x2 0x3 0x4>;
++					boardid = <0x14>;
++			};
+ 		};
+ 
+ 		ddr_axi_cam_firewall@27890000 {
+diff --git a/hbbin/build.sh b/hbbin/build.sh
+index 29427b211..3860c73f6 100755
+--- a/hbbin/build.sh
++++ b/hbbin/build.sh
+@@ -56,6 +56,11 @@ function mk_misc
+ 	cpfiles ${SRC_HBBIN_DIR}/misc/ ${TARGET_DEPLOY_DIR}/
+ }
+ 
++function mk_static_bin
++{
++	cpfiles ${SRC_HBBIN_DIR}/static_config/ ${TARGET_DEPLOY_DIR}/
++}
++
+ function mk_acore_cfg
+ {
+ 	${SRC_HBBIN_DIR}/boot/${HR_TARGET_PROJECT}/bl31-dts/build.sh all
+@@ -128,6 +133,7 @@ function all
+ 	mk_keyimage
+ 	mk_ddr
+ 	mk_misc
++	mk_static_bin
+ 	mk_scp
+ 	mk_r52stl
+ 	mk_static_indicator_benchmark
+@@ -166,6 +172,9 @@ function clean
+ 	if [ -d "${TARGET_DEPLOY_DIR}/r52stl/" ]; then
+ 		rm -rf ${TARGET_DEPLOY_DIR}/r52stl/
+ 	fi
++	if [ -d "${TARGET_DEPLOY_DIR}/static_config/" ]; then
++		rm -rf ${TARGET_DEPLOY_DIR}/static_config/
++	fi		
+ 	if [ -d "$TARGET_PRODUCT_DIR/tools" ]; then
+ 		rm -rf $TARGET_PRODUCT_DIR/tools/static_indicator_benchmark_tool*
+ 	fi
+diff --git a/hbbin/qnxdts/hobot-j6b-mpc4-1b-b0.dts b/hbbin/qnxdts/hobot-j6b-mpc4-1b-b0.dts
+index a18666da0..20a82c433 100644
+--- a/hbbin/qnxdts/hobot-j6b-mpc4-1b-b0.dts
++++ b/hbbin/qnxdts/hobot-j6b-mpc4-1b-b0.dts
+@@ -26,13 +26,13 @@
+ 
+ 		ion_carveout: ion_carveout@800000000 {
+ 			compatible = "ion-carveout";
+-			reg = <0x0 0xD0000000 0x0 0x0E000000>;
++			reg = <0x0 0xD2000000 0x0 0x0E000000>;
+ 			status = "okay";
+ 		};
+ 
+ 		ion_cma: ion_cma@C80000000 {
+ 			compatible = "ion-cma";
+-			reg = <0x0 0xC0000000 0x0 0x01800000>;
++			reg = <0x0 0xD0800000 0x0 0x01800000>;
+ 			status = "okay";
+ 		};
+ 	};
+diff --git a/hbbin/qnxdts/hobot-j6b-mpc4-2b-b0.dts b/hbbin/qnxdts/hobot-j6b-mpc4-2b-b0.dts
+index c9c3ed560..b01c24c2b 100644
+--- a/hbbin/qnxdts/hobot-j6b-mpc4-2b-b0.dts
++++ b/hbbin/qnxdts/hobot-j6b-mpc4-2b-b0.dts
+@@ -27,13 +27,13 @@
+ 
+ 		ion_carveout: ion_carveout@800000000 {
+ 			compatible = "ion-carveout";
+-			reg = <0x0 0xD0000000 0x0 0x0E000000>;
++			reg = <0x0 0xD2000000 0x0 0x0E000000>;
+ 			status = "okay";
+ 		};
+ 
+ 		ion_cma: ion_cma@C80000000 {
+ 			compatible = "ion-cma";
+-			reg = <0x0 0xC0000000 0x0 0x01800000>;
++			reg = <0x0 0xD0800000 0x0 0x01800000>;
+ 			status = "okay";
+ 		};
+ 	};
+diff --git a/hbbin/qnxdts/hobot-j6b-mpc4-2b-b1-b2.dts b/hbbin/qnxdts/hobot-j6b-mpc4-2b-b1-b2.dts
+index c4449f4e3..bee4a0c32 100644
+--- a/hbbin/qnxdts/hobot-j6b-mpc4-2b-b1-b2.dts
++++ b/hbbin/qnxdts/hobot-j6b-mpc4-2b-b1-b2.dts
+@@ -27,13 +27,13 @@
+ 
+ 		ion_carveout: ion_carveout@800000000 {
+ 			compatible = "ion-carveout";
+-			reg = <0x2 0xA0000000 0x0 0x0E000000>;
++			reg = <0x2 0xA2000000 0x0 0x0E000000>;
+ 			status = "okay";
+ 		};
+ 
+ 		ion_cma: ion_cma@C80000000 {
+ 			compatible = "ion-cma";
+-			reg = <0x2 0x80000000 0x0 0x01800000>;
++			reg = <0x2 0xA0800000 0x0 0x01800000>;
+ 			status = "okay";
+ 		};
+ 	};
+@@ -46,21 +46,21 @@
+ &litemmu_cpe0 {
+ 	reg_cfg = <0x10>, <0x11>, <0x12>, <0x13>,    //cfg0-3
+ 				<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+-				<0x28>, <0x29>, <0x2A>, <0x1B>,    //cfg8-11
++				<0x18>, <0x19>, <0x2A>, <0x1B>,    //cfg8-11
+ 				<0x2C>, <0x1D>, <0x1E>, <0x1F>;    //cfg12-15
+ };
+ 
+ &litemmu_vdsp_idma {
+ 	reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+ 				<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+-				<0x28>, <0x29>, <0x2A>, <0xB>,    //cfg8-11
++				<0x18>, <0x19>, <0x2A>, <0xB>,    //cfg8-11
+ 				<0x2C>, <0x1D>, <0x1E>, <0xF>;    //cfg12-15
+ };
+ 
+ &litemmu_vdsp_core {
+ 	reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+ 				<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+-				<0x28>, <0x29>, <0x2A>, <0xB>,    //cfg8-11
++				<0x18>, <0x19>, <0x2A>, <0xB>,    //cfg8-11
+ 				<0x2C>, <0x1D>, <0x1E>, <0xF>;    //cfg12-15
+ };
+ 
+diff --git a/hbbin/qnxdts/hobot-j6b-soc.dtsi b/hbbin/qnxdts/hobot-j6b-soc.dtsi
+index 8be3b8cf1..079f8696e 100755
+--- a/hbbin/qnxdts/hobot-j6b-soc.dtsi
++++ b/hbbin/qnxdts/hobot-j6b-soc.dtsi
+@@ -561,7 +561,7 @@
+ 			reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+ 					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+ 					<0x18>, <0x19>, <0x1A>, <0xB>,    //cfg8-11
+-					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
++					<0x1C>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
+ 			module-id = <337>;
+ 			hw-id = <0>;
+ 			//stl-name="litemmu-vdsp-core";
+@@ -577,7 +577,7 @@
+ 			reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+ 					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+ 					<0x18>, <0x19>, <0x1A>, <0xB>,    //cfg8-11
+-					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
++					<0x1C>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
+ 			module-id = <917>;
+ 			hw-id = <1>;
+ 			//stl-name="litemmu-vdsp-idma";
+@@ -593,7 +593,7 @@
+ 			reg_cfg = <0x10>, <0x11>, <0x12>, <0x13>,    //cfg0-3
+ 					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+ 					<0x18>, <0x19>, <0x1A>, <0x1B>,    //cfg8-11
+-					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
++					<0x1C>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
+ 			module-id = <918>;
+ 			hw-id = <2>;
+ 			//stl-name="litemmu-cpe0";
+diff --git a/hbbin/static_config/j6b_static_config.json b/hbbin/static_config/j6b_static_config.json
+new file mode 100644
+index 000000000..12be20c07
+--- /dev/null
++++ b/hbbin/static_config/j6b_static_config.json
+@@ -0,0 +1,9 @@
++[
++	"${TARGET_DEPLOY_DIR}/static_config/static_config_1b.bin:32k:J6B_MPC4_1B_B0_V1.0",
++	"${TARGET_DEPLOY_DIR}/static_config/static_config_1bb_b2.bin:32k:J6B_MPC4_1BB_B2_V1.0",
++	"${TARGET_DEPLOY_DIR}/static_config/static_config_2b.bin:32k:J6B_MPC4_2B_B0_V1.0",
++	"${TARGET_DEPLOY_DIR}/static_config/static_config_2b_b1.bin:32k:J6B_MPC4_2B_B1_V1.0",
++	"${TARGET_DEPLOY_DIR}/static_config/static_config_2bb_b2.bin:32k:J6B_MPC4_2BB_B2_V1.0",
++	"${TARGET_DEPLOY_DIR}/static_config/static_config_2bb_b1_svc.bin:32k:J6B_MPC4_2B_B1_SVC_V1.0",
++	"${TARGET_DEPLOY_DIR}/static_config/static_config_2bb_b2_svc.bin:32k:J6B_MPC4_2BB_B2_SVC_V1.0"	
++]
+diff --git a/hbbin/static_config/static_config_1b.bin b/hbbin/static_config/static_config_1b.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..0c7d3db1ba289cdfcb7806df75fa009b6d0abe4d
+GIT binary patch
+literal 30720
+zcmeI)O-=$a7=Ym(g$p=oJHN1_C?qJ6$Y9u!i6O>?kVrJ1$&E{Q9>CMMbwezH#_1Rh
+z7(&#%C85)P-?YusvMfRfv3Oj()NDOywL7-js0?k{DDjskovT0wa(|2LxBa=4F<ysJ
+zUQ=`vGd9J1;(E2T#WifLWt5egqE}qp%%)fOwRLBx%Tc?>#r6Dldg;O<^M~`3chJha
+zO(mm`MO53{PH}vq;_^Ga=BS>eDr$G~Zn@t*ujA=g@y=u#j*sqUF8_2SvqL2tjoMkO
+zWq%EMe~`plhc2EQm3a$rfgje=o<9|6sgu<JQt2>?lQgRz$mLNe@AWc6*@RW*>br7W
+zgiO8T@ag^Pc-3}!>|Hz$AHM&*KD|BfVjjjo009ILKmY**5I_I{1Q0*~0R#|0009IL
+zKmY**5I_I{1Q0*~0R#|0009ILKmY**5I_I{1Q0*~0R#|0009ILKmY**5J2F+2yp*@
+ze>=(jfB*jgww34pKllH)Ju~DZfB*srAb<b@2q1s}0tg_000IagfB*srAb<b@2q1s}
+k0tg_000IagfB*srAb<b@2q1s}0tg_000Iag@K*)i0fD-P5dZ)H
+
+literal 0
+HcmV?d00001
+
+diff --git a/hbbin/static_config/static_config_1bb_b2.bin b/hbbin/static_config/static_config_1bb_b2.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..8f37c84576d473254e3a58f335ab3a8d40061964
+GIT binary patch
+literal 30720
+zcmeI)&rZTH9Ki8D%3eThyRi*!3>^tbL>Yz~A%++ajzpsI5quUeUVR21idX`T-G~Ov
+zLezXqLjV2tYx7w-79oUKzAoQAQxDr|$5cC&ktsU`{_>zJRg*P&xJ?ey;#w+6j@^+&
+zyFDSgVKPaki<uqO(iGb<wU$BbbVYx9eLv4{pS;bWU&=R}-Yp*T8#^uHVmdcfCGD)+
+zQZo45M7h83BE2(Jcc1CE#*HviLE6c>?znAl=A*CXJG0!MoIcKN{P|eMCrUP(-etRO
+zeht}R7}mA+?R=J~xUc~`@xxl0^QUTB>TsPvD(wgLFp3*TQkfz5U9TdP30Oz2zgIDC
+zkx}6|Y&~DjSMIyHs%Vd1zW+S;-Y%+Gha3nXfB*srAb<b@2q1s}0tg_000IagfB*sr
+zAb<b@2q1s}0tg_000IagfB*srAb<b@2q1s}0tg_000IagfB*srAb<b@2>cfT?*AX|
+zO>+Og_<sQV%5(pp`~Ul%8R8K@009ILKmY**5I_I{1Q0*~0R#|0009ILKmY**5I_I{
+i1Q0*~0R#|0009ILKmY**5I_I{1Q0*~0R#~Es{$Vy6N7C4
+
+literal 0
+HcmV?d00001
+
+diff --git a/hbbin/static_config/static_config_2b.bin b/hbbin/static_config/static_config_2b.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..adb6893fa08defffaa7ccf986fdcc28acf70b7b9
+GIT binary patch
+literal 30720
+zcmeI)QBJ}z7{Kuz!^d4f(spAT#21FLWJ)A53~z)OV@wnh3C1(|qUZ1`-ho&$8rm5R
+z7(&$iOG4Lv-`eKa@>o32^A<0QH(%HNb|=%-MrEMOMv1>X=~C82P3&)xy^cGVN>isJ
+zt*j-F(oyejJ~K&5=wceWRw7KSrq>-`JxnLJPyVViP<B-B@%Vl=pWK+Rm$<{Z$vbEj
+zc}t3Ly@+ai+bK@ZWZizJ+Zr~aScaXf$nAdfyo$$P#k1>4Fgkghn*8&jNRFjwHvNls
+zTmKr0UO%cU6_|LD%EVcK3H-1Y`uxe75-KVO5K;wUJ&KdYp^&=E-s@$C)Cpx~`Mu1s
+zi-?`$@ag^Pc-6K&)-Ik0&)<IzUf+*)F%M%PfB*srAb<b@2q1s}0tg_000IagfB*sr
+zAb<b@2q1s}0tg_000IagfB*srAb<b@2q1s}0tg_000IagfB*srAb<b@2q5rZ1i1gd
+zzn$d%zx#gx+sbqQpZovYo*D8HKmY**5I_I{1Q0*~0R#|0009ILKmY**5I_I{1Q0*~
+j0R#|0009ILKmY**5I_I{1Q0*~0R#|0009IL_^SdRxX6Qr
+
+literal 0
+HcmV?d00001
+
+diff --git a/hbbin/static_config/static_config_2b_b1.bin b/hbbin/static_config/static_config_2b_b1.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..fabfee52452f5f7d0bb9e1b48c7565992a3f5dea
+GIT binary patch
+literal 30720
+zcmeI)Urxd>9Ki7&!UJ#tN!yKW@W!UYpu|On;f)Yuj8P$xU_6sA-orx?OG0BiqhW>+
+zHQ(}3e*N`dJ}r+$2q9LltG9-!hgse;)mCL>%2pkJd8bR&lufz6O%}PomQGWzAyr-|
+z`cXP5?w1SOs--D5Fm))~krRr+^y+awyM1nK8UyWS%^6Q07R%X<O^d{z&hNZ~sO)!@
+z3_mtejq5IPdZt?Lm_c{kj$#$&y|VAN+wYrv{8hepJqsqsPjlP<d@PeAB|DwQMV6Ug
+zLs<-?mezsIm#Ip;4cNpFYiaJEYHF!Brzn*U!d4U~?L)b~3hr62mr$mIyHw@62pK1C
+z`qTL8eAU<+yn|r$^8M%F?xfhkGE9L00tg_000IagfB*srAb<b@2q1s}0tg_000Iag
+zfB*srAb<b@2q1s}0tg_000IagfB*srAb<b@2q1s}0tg_000IagfWW^I;Qjypj*|EP
+z{{I2gmFN9G@Bi!G8TuoD00IagfB*srAb<b@2q1s}0tg_000IagfB*srAb<b@2q1s}
+f0tg_000IagfB*srAb<b@2q1s}0tg`RR|Vby*0q7*
+
+literal 0
+HcmV?d00001
+
+diff --git a/hbbin/static_config/static_config_2bb_b1_svc.bin b/hbbin/static_config/static_config_2bb_b1_svc.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..fabfee52452f5f7d0bb9e1b48c7565992a3f5dea
+GIT binary patch
+literal 30720
+zcmeI)Urxd>9Ki7&!UJ#tN!yKW@W!UYpu|On;f)Yuj8P$xU_6sA-orx?OG0BiqhW>+
+zHQ(}3e*N`dJ}r+$2q9LltG9-!hgse;)mCL>%2pkJd8bR&lufz6O%}PomQGWzAyr-|
+z`cXP5?w1SOs--D5Fm))~krRr+^y+awyM1nK8UyWS%^6Q07R%X<O^d{z&hNZ~sO)!@
+z3_mtejq5IPdZt?Lm_c{kj$#$&y|VAN+wYrv{8hepJqsqsPjlP<d@PeAB|DwQMV6Ug
+zLs<-?mezsIm#Ip;4cNpFYiaJEYHF!Brzn*U!d4U~?L)b~3hr62mr$mIyHw@62pK1C
+z`qTL8eAU<+yn|r$^8M%F?xfhkGE9L00tg_000IagfB*srAb<b@2q1s}0tg_000Iag
+zfB*srAb<b@2q1s}0tg_000IagfB*srAb<b@2q1s}0tg_000IagfWW^I;Qjypj*|EP
+z{{I2gmFN9G@Bi!G8TuoD00IagfB*srAb<b@2q1s}0tg_000IagfB*srAb<b@2q1s}
+f0tg_000IagfB*srAb<b@2q1s}0tg`RR|Vby*0q7*
+
+literal 0
+HcmV?d00001
+
+diff --git a/hbbin/static_config/static_config_2bb_b2.bin b/hbbin/static_config/static_config_2bb_b2.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..8f6a4ae5cf4b14b15f9150e4cd87599de64c5bb7
+GIT binary patch
+literal 30720
+zcmeI)UrNI;9Ki7$r5A7{>EG>bopw+i4%f-v#t;!fJ8(=qif8ae@ED%KvkWs>XVa-{
+zQijSmdq{uzCBKwU+s8}@Ar{YzSI6{&PSQ2qR&8k7Rug~uq;u7f4Y|LY>?ihKI*zS@
+zSX-e;gLvG(na_$*Eln!|(|fWRltR&)T-;6b>j!5w=vL|tCbzSBepRGJWS1+Ks^vOM
+z+e&)=x>hw_C$_veK2aaV%$i<%)C@x9CEYCjti&oGewFWD=I;3Dep;+O9m(iW$yUob
+z>vYW5ko5<FueDp`vsgve4HStV_R_q6s-dM`Jw>Us>-j+#H4mgRHOtR>xrH(l%3Cex
+zl$#8ra=5X+TCW;gi)#pmPv8G$k1uaEY(ohI5I_I{1Q0*~0R#|0009ILKmY**5I_I{
+z1Q0*~0R#|0009ILKmY**5I_I{1Q0*~0R#|0009ILKmY**5I_I{1Q0*~0R;Yy0O$Yr
+z_b564Z~q^_uJWA!=luV!?+o)1KmY**5I_I{1Q0*~0R#|0009ILKmY**5I_I{1Q0*~
+j0R#|0009ILKmY**5I_I{1Q0*~0R#|0009IL_^Sf%UND67
+
+literal 0
+HcmV?d00001
+
+diff --git a/hbbin/static_config/static_config_2bb_b2_svc.bin b/hbbin/static_config/static_config_2bb_b2_svc.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..8f6a4ae5cf4b14b15f9150e4cd87599de64c5bb7
+GIT binary patch
+literal 30720
+zcmeI)UrNI;9Ki7$r5A7{>EG>bopw+i4%f-v#t;!fJ8(=qif8ae@ED%KvkWs>XVa-{
+zQijSmdq{uzCBKwU+s8}@Ar{YzSI6{&PSQ2qR&8k7Rug~uq;u7f4Y|LY>?ihKI*zS@
+zSX-e;gLvG(na_$*Eln!|(|fWRltR&)T-;6b>j!5w=vL|tCbzSBepRGJWS1+Ks^vOM
+z+e&)=x>hw_C$_veK2aaV%$i<%)C@x9CEYCjti&oGewFWD=I;3Dep;+O9m(iW$yUob
+z>vYW5ko5<FueDp`vsgve4HStV_R_q6s-dM`Jw>Us>-j+#H4mgRHOtR>xrH(l%3Cex
+zl$#8ra=5X+TCW;gi)#pmPv8G$k1uaEY(ohI5I_I{1Q0*~0R#|0009ILKmY**5I_I{
+z1Q0*~0R#|0009ILKmY**5I_I{1Q0*~0R#|0009ILKmY**5I_I{1Q0*~0R;Yy0O$Yr
+z_b564Z~q^_uJWA!=luV!?+o)1KmY**5I_I{1Q0*~0R#|0009ILKmY**5I_I{1Q0*~
+j0R#|0009ILKmY**5I_I{1Q0*~0R#|0009IL_^Sf%UND67
+
+literal 0
+HcmV?d00001
+
+diff --git a/install/aarch64le/calib/eMMC_static_config1.bin b/install/aarch64le/calib/eMMC_static_config1.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..5a1e6334f111459eb9db08789b3b897706103300
+GIT binary patch
+literal 448
+zcmZQzU|{&S{@*DDARX-N<_@HY0--=al)^!-D9ljLK+gc-$Ph0_Lqj72M+K;mfsvJ|
+zft9JDm4N{map^F~AXGCjC@}KwXk82v>C$5^C^iWS@v$^8G;j)nh9ri5ZT$L?&Bn$)
+K9lxv#SsVbZcpWAH
+
+literal 0
+HcmV?d00001
+
+diff --git a/install/aarch64le/calib/eMMC_static_config2.bin b/install/aarch64le/calib/eMMC_static_config2.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..5a1e6334f111459eb9db08789b3b897706103300
+GIT binary patch
+literal 448
+zcmZQzU|{&S{@*DDARX-N<_@HY0--=al)^!-D9ljLK+gc-$Ph0_Lqj72M+K;mfsvJ|
+zft9JDm4N{map^F~AXGCjC@}KwXk82v>C$5^C^iWS@v$^8G;j)nh9ri5ZT$L?&Bn$)
+K9lxv#SsVbZcpWAH
+
+literal 0
+HcmV?d00001
+
+diff --git a/tools/misc_tools/fastboot_tools/flash_all_1b_b0_b1.sh b/tools/misc_tools/fastboot_tools/flash_all_1b_b0_b1.sh
+index 639d8bef7..a74ad1c65 100755
+--- a/tools/misc_tools/fastboot_tools/flash_all_1b_b0_b1.sh
++++ b/tools/misc_tools/fastboot_tools/flash_all_1b_b0_b1.sh
+@@ -311,10 +311,10 @@ fastboot_flash_calib() {
+ 	if [ x"${mode_calib}" == x"false" ];then
+ 		return
+ 	fi
+-	echo "this will flash calibration image"
++	echo "this will flash calibration and static configuration image"
+ 	fastboot oem interface:blk
+ 
+-	fastboot flash -S 32M calib "${img_dir}/calib.img"
++	fastboot flash -S 32M calib "${img_dir}/calib_static.img"
+ }
+ 
+ mode_disk=" "
+diff --git a/tools/misc_tools/fastboot_tools/flash_all_1bb_b2.sh b/tools/misc_tools/fastboot_tools/flash_all_1bb_b2.sh
+index 4095f4f55..ffe376e6d 100755
+--- a/tools/misc_tools/fastboot_tools/flash_all_1bb_b2.sh
++++ b/tools/misc_tools/fastboot_tools/flash_all_1bb_b2.sh
+@@ -311,10 +311,10 @@ fastboot_flash_calib() {
+ 	if [ x"${mode_calib}" == x"false" ];then
+ 		return
+ 	fi
+-	echo "this will flash calibration image"
++	echo "this will flash calibration and static configuration image"
+ 	fastboot oem interface:blk
+ 
+-	fastboot flash -S 32M calib "${img_dir}/calib.img"
++	fastboot flash -S 32M calib "${img_dir}/calib_static.img"
+ }
+ 
+ mode_disk=" "
+diff --git a/tools/misc_tools/fastboot_tools/flash_all_2b_b0_b1.sh b/tools/misc_tools/fastboot_tools/flash_all_2b_b0_b1.sh
+index 43d8ce481..f5dd3f28d 100755
+--- a/tools/misc_tools/fastboot_tools/flash_all_2b_b0_b1.sh
++++ b/tools/misc_tools/fastboot_tools/flash_all_2b_b0_b1.sh
+@@ -307,10 +307,21 @@ fastboot_flash_app() {
+ 	fi		
+ }
+ 
++fastboot_flash_calib() {
++	if [ x"${mode_calib}" == x"false" ];then
++		return
++	fi
++	echo "this will flash static configuration image"
++	fastboot oem interface:blk
++
++	fastboot flash -S 32M calib "${img_dir}/calib.img"
++}
++
+ mode_disk=" "
+ mode_mtd=" "
+ mode_blk=" "
+ mode_app=" "
++mode_calib=" "
+ slot_a=" "
+ slot_b=" "
+ 
+@@ -358,6 +369,7 @@ case $flash_mode in
+ 		mode_mtd="true"
+ 		mode_blk="true"
+ 		mode_app="true"
++		mode_calib="false"		
+ 		mode_recovery="true"
+ 		;;
+ 	"mtd")
+@@ -366,6 +378,7 @@ case $flash_mode in
+ 		mode_mtd="true"
+ 		mode_blk="false"
+ 		mode_app="false"
++		mode_calib="false"		
+ 		mode_recovery="false"
+ 		;;
+ 	"blk")
+@@ -374,6 +387,7 @@ case $flash_mode in
+ 		mode_mtd="false"
+ 		mode_blk="blk"
+ 		mode_app="false"
++		mode_calib="false"		
+ 		mode_recovery="false"
+ 		;;
+ 	"app")
+@@ -382,6 +396,7 @@ case $flash_mode in
+ 		mode_mtd="false"
+ 		mode_blk="false"
+ 		mode_app="true"
++		mode_calib="false"		
+ 		mode_recovery="false"
+         ;;
+ 	"disk")
+@@ -390,6 +405,7 @@ case $flash_mode in
+ 		mode_mtd="false"
+ 		mode_blk="true"
+ 		mode_app="false"
++		mode_calib="true"		
+ 		mode_recovery="true"
+         ;;
+ 	*)
+@@ -398,6 +414,7 @@ case $flash_mode in
+ 		mode_mtd="true"
+ 		mode_blk="true"
+ 		mode_app="false"
++		mode_calib="false"		
+ 		mode_recovery="true"
+         ;;
+ esac
+@@ -502,6 +519,7 @@ fastboot_flash_disk
+ fastboot_flash_mtd
+ fastboot_flash_blk
+ fastboot_flash_app
++fastboot_flash_calib
+ fastboot_flash_recovery
+ 
+ 
+diff --git a/tools/misc_tools/fastboot_tools/flash_all_2bb_b1_svc.sh b/tools/misc_tools/fastboot_tools/flash_all_2bb_b1_svc.sh
+index 10a8eb31a..717cb441e 100644
+--- a/tools/misc_tools/fastboot_tools/flash_all_2bb_b1_svc.sh
++++ b/tools/misc_tools/fastboot_tools/flash_all_2bb_b1_svc.sh
+@@ -307,10 +307,21 @@ fastboot_flash_app() {
+ 	fi		
+ }
+ 
++fastboot_flash_calib() {
++	if [ x"${mode_calib}" == x"false" ];then
++		return
++	fi
++	echo "this will flash static configuration image"
++	fastboot oem interface:blk
++
++	fastboot flash -S 32M calib "${img_dir}/calib.img"
++}
++
+ mode_disk=" "
+ mode_mtd=" "
+ mode_blk=" "
+ mode_app=" "
++mode_calib=" "
+ slot_a=" "
+ slot_b=" "
+ 
+@@ -358,6 +369,7 @@ case $flash_mode in
+ 		mode_mtd="true"
+ 		mode_blk="true"
+ 		mode_app="true"
++		mode_calib="false"
+ 		mode_recovery="true"
+ 		;;
+ 	"mtd")
+@@ -366,6 +378,7 @@ case $flash_mode in
+ 		mode_mtd="true"
+ 		mode_blk="false"
+ 		mode_app="false"
++		mode_calib="false"		
+ 		mode_recovery="false"
+ 		;;
+ 	"blk")
+@@ -374,6 +387,7 @@ case $flash_mode in
+ 		mode_mtd="false"
+ 		mode_blk="blk"
+ 		mode_app="false"
++		mode_calib="false"		
+ 		mode_recovery="false"
+ 		;;
+ 	"app")
+@@ -382,6 +396,7 @@ case $flash_mode in
+ 		mode_mtd="false"
+ 		mode_blk="false"
+ 		mode_app="true"
++		mode_calib="false"		
+ 		mode_recovery="false"
+         ;;
+ 	"disk")
+@@ -390,6 +405,7 @@ case $flash_mode in
+ 		mode_mtd="false"
+ 		mode_blk="true"
+ 		mode_app="false"
++		mode_calib="true"		
+ 		mode_recovery="true"
+         ;;
+ 	*)
+@@ -398,6 +414,7 @@ case $flash_mode in
+ 		mode_mtd="true"
+ 		mode_blk="true"
+ 		mode_app="false"
++		mode_calib="false"		
+ 		mode_recovery="true"
+         ;;
+ esac
+@@ -502,6 +519,7 @@ fastboot_flash_disk
+ fastboot_flash_mtd
+ fastboot_flash_blk
+ fastboot_flash_app
++fastboot_flash_calib
+ fastboot_flash_recovery
+ 
+ 
+diff --git a/tools/misc_tools/fastboot_tools/flash_all_2bb_b2.sh b/tools/misc_tools/fastboot_tools/flash_all_2bb_b2.sh
+index ecbecbf3c..d370e1917 100755
+--- a/tools/misc_tools/fastboot_tools/flash_all_2bb_b2.sh
++++ b/tools/misc_tools/fastboot_tools/flash_all_2bb_b2.sh
+@@ -282,7 +282,7 @@ fastboot_flash_app() {
+ 	if [ x"${mode_app}" == x"false" ];then
+ 		return
+ 	fi
+-	echo "this will flash all img to asw and bsw"
++	echo "this will flash images to asw, bsw, dataset"
+ 	fastboot oem interface:blk
+ 
+ 	if [ x"${slot_a}" == x"true" ];then
+@@ -307,10 +307,21 @@ fastboot_flash_app() {
+ 	fi		
+ }
+ 
++fastboot_flash_calib() {
++	if [ x"${mode_calib}" == x"false" ];then
++		return
++	fi
++	echo "this will flash static configuration image"
++	fastboot oem interface:blk
++
++	fastboot flash -S 32M calib "${img_dir}/calib.img"
++}
++
+ mode_disk=" "
+ mode_mtd=" "
+ mode_blk=" "
+ mode_app=" "
++mode_calib=" "
+ slot_a=" "
+ slot_b=" "
+ 
+@@ -358,6 +369,7 @@ case $flash_mode in
+ 		mode_mtd="true"
+ 		mode_blk="true"
+ 		mode_app="true"
++		mode_calib="false"			
+ 		mode_recovery="true"
+ 		;;
+ 	"mtd")
+@@ -366,6 +378,7 @@ case $flash_mode in
+ 		mode_mtd="true"
+ 		mode_blk="false"
+ 		mode_app="false"
++		mode_calib="false"			
+ 		mode_recovery="false"
+ 		;;
+ 	"blk")
+@@ -374,6 +387,7 @@ case $flash_mode in
+ 		mode_mtd="false"
+ 		mode_blk="blk"
+ 		mode_app="false"
++		mode_calib="false"			
+ 		mode_recovery="false"
+ 		;;
+ 	"app")
+@@ -382,6 +396,7 @@ case $flash_mode in
+ 		mode_mtd="false"
+ 		mode_blk="false"
+ 		mode_app="true"
++		mode_calib="false"			
+ 		mode_recovery="false"
+         ;;
+ 	"disk")
+@@ -390,6 +405,7 @@ case $flash_mode in
+ 		mode_mtd="false"
+ 		mode_blk="true"
+ 		mode_app="false"
++		mode_calib="true"		
+ 		mode_recovery="true"
+         ;;
+ 	*)
+@@ -398,6 +414,7 @@ case $flash_mode in
+ 		mode_mtd="true"
+ 		mode_blk="true"
+ 		mode_app="false"
++		mode_calib="false"		
+ 		mode_recovery="true"
+         ;;
+ esac
+@@ -502,6 +519,7 @@ fastboot_flash_disk
+ fastboot_flash_mtd
+ fastboot_flash_blk
+ fastboot_flash_app
++fastboot_flash_calib
+ fastboot_flash_recovery
+ 
+ 
+diff --git a/tools/misc_tools/fastboot_tools/flash_all_2bb_b2_svc.sh b/tools/misc_tools/fastboot_tools/flash_all_2bb_b2_svc.sh
+index 4319014a9..c9b249bfc 100644
+--- a/tools/misc_tools/fastboot_tools/flash_all_2bb_b2_svc.sh
++++ b/tools/misc_tools/fastboot_tools/flash_all_2bb_b2_svc.sh
+@@ -307,10 +307,21 @@ fastboot_flash_app() {
+ 	fi		
+ }
+ 
++fastboot_flash_calib() {
++	if [ x"${mode_calib}" == x"false" ];then
++		return
++	fi
++	echo "this will flash static configuration image"
++	fastboot oem interface:blk
++
++	fastboot flash -S 32M calib "${img_dir}/calib.img"
++}
++
+ mode_disk=" "
+ mode_mtd=" "
+ mode_blk=" "
+ mode_app=" "
++mode_calib=" "
+ slot_a=" "
+ slot_b=" "
+ 
+@@ -358,6 +369,7 @@ case $flash_mode in
+ 		mode_mtd="true"
+ 		mode_blk="true"
+ 		mode_app="true"
++		mode_calib="false"		
+ 		mode_recovery="true"
+ 		;;
+ 	"mtd")
+@@ -366,6 +378,7 @@ case $flash_mode in
+ 		mode_mtd="true"
+ 		mode_blk="false"
+ 		mode_app="false"
++		mode_calib="false"		
+ 		mode_recovery="false"
+ 		;;
+ 	"blk")
+@@ -374,6 +387,7 @@ case $flash_mode in
+ 		mode_mtd="false"
+ 		mode_blk="blk"
+ 		mode_app="false"
++		mode_calib="false"		
+ 		mode_recovery="false"
+ 		;;
+ 	"app")
+@@ -382,6 +396,7 @@ case $flash_mode in
+ 		mode_mtd="false"
+ 		mode_blk="false"
+ 		mode_app="true"
++		mode_calib="false"		
+ 		mode_recovery="false"
+         ;;
+ 	"disk")
+@@ -390,6 +405,7 @@ case $flash_mode in
+ 		mode_mtd="false"
+ 		mode_blk="true"
+ 		mode_app="false"
++		mode_calib="true"		
+ 		mode_recovery="true"
+         ;;
+ 	*)
+@@ -398,6 +414,7 @@ case $flash_mode in
+ 		mode_mtd="true"
+ 		mode_blk="true"
+ 		mode_app="false"
++		mode_calib="false"		
+ 		mode_recovery="true"
+         ;;
+ esac
+@@ -502,6 +519,7 @@ fastboot_flash_disk
+ fastboot_flash_mtd
+ fastboot_flash_blk
+ fastboot_flash_app
++fastboot_flash_calib
+ fastboot_flash_recovery
+ 
+ 

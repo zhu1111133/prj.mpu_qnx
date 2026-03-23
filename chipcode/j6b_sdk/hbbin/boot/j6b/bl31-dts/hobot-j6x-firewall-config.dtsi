@@ -90,38 +90,38 @@
 					read-disable-ids = <0x5 0x6 0x7>;
 					write-disable-ids = <0x5 0x6 0x7>;
 			};
-			/* J6B Evm Base */
+			/* J6B MPC4_1BB_B2 */
 			/* 0xAEA0_0000 ~ 0xC000_0000 */
-			bpu_base_disable_region1@AEA00007 {
-					reg = <0x0 0xAEA00000 0x0 0x11600000>;
+			bpu_1BB_B2_disable_region1@AEA00017 {
+					reg = <0x0 0xAEA00000 0x0 0x21E00000>;
 					security_cfg = <0x0>;
 					/* disable bpu masters */
 					read-disable-ids = <0x0 0x1>;
 					write-disable-ids = <0x0 0x1>;
-					boardid = <0x7>;
+					boardid = <0x17>;
 			};
 			/* 0xE000_0000 ~ 0x4_0000_0000 */
-			bpu_base_disable_region2@E0000000 {
+			bpu_1BB_B2_disable_region2@E0000017 {
 					reg = <0x0 0xE0000000 0x3 0x20000000>;
 					security_cfg = <0x0>;
 					read_disable = <0x0>;
 					/* disable bpu masters write */
 					write-disable-ids = <0x0 0x1>;
-					boardid = <0x7>;
+					boardid = <0x17>;
 			};
 			/* 0xB440_0000 ~ 0xC000_0000 */
-			vdsp_base_disable_region1@B4400000 {
+			vdsp_1BB_B2_disable_region1@B4400017 {
 					reg = <0x0 0xB4400000 0x0 0x0BC00000>;
 					security_cfg = <0x0>;
 					/* disable vdsp masters */
 					read-disable-ids = <0x2 0x3 0x4>;
 					write-disable-ids = <0x2 0x3 0x4>;
-					boardid = <0x7>;
+					boardid = <0x17>;
 			};
-			/* J6B Evm Plus */
+			/* J6B MPC4_2B_B1 */
 			/* 0xAEA0_0000 ~ 0x2_8000_0000 */
-			bpu_plus_disable_region1@AEA00004 {
-					reg = <0x0 0xAEA00000 0x1 0xD1600000>;
+			bpu_2B_B1_disable_region1@AEA00004 {
+					reg = <0x0 0xAEA00000 0x1 0xF1E00000>;
 					security_cfg = <0x0>;
 					/* disable bpu masters */
 					read-disable-ids = <0x0 0x1>;
@@ -129,7 +129,7 @@
 					boardid = <0x4>;
 			};
 			/* 0x2_B000_0000 ~ 0x4_0000_0000 */
-			bpu_plus_disable_region2@2B0000000 {
+			bpu_2B_B1_disable_region2@2B0000004 {
 					reg = <0x2 0xB0000000 0x1 0x50000000>;
 					security_cfg = <0x0>;
 					read_disable = <0x0>;
@@ -138,13 +138,41 @@
 					boardid = <0x4>;
 			};
 			/* 0xB440_0000 ~ 0x2_8000_0000 */
-			vdsp_plus_disable_region1@B4400004 {
+			vdsp_2B_B1_disable_region1@B4400004 {
 					reg = <0x0 0xB4400000 0x1 0xCBC00000>;
 					security_cfg = <0x0>;
 					/* disable vdsp masters */
 					read-disable-ids = <0x2 0x3 0x4>;
 					write-disable-ids = <0x2 0x3 0x4>;
 					boardid = <0x4>;
+			};
+			/* J6B MPC4_2BB_B2 */
+			/* 0xAEA0_0000 ~ 0x2_8000_0000 */
+			bpu_2BB_B2_disable_region1@AEA00014 {
+					reg = <0x0 0xAEA00000 0x1 0xF1E00000>;
+					security_cfg = <0x0>;
+					/* disable bpu masters */
+					read-disable-ids = <0x0 0x1>;
+					write-disable-ids = <0x0 0x1>;
+					boardid = <0x14>;
+			};
+			/* 0x2_B000_0000 ~ 0x4_0000_0000 */
+			bpu_2BB_B2_disable_region2@2B0000014 {
+					reg = <0x2 0xB0000000 0x1 0x50000000>;
+					security_cfg = <0x0>;
+					read_disable = <0x0>;
+					/* disable bpu masters write */
+					write-disable-ids = <0x0 0x1>;
+					boardid = <0x14>;
+			};
+			/* 0xB440_0000 ~ 0x2_8000_0000 */
+			vdsp_2BB_B2_disable_region1@B4400014 {
+					reg = <0x0 0xB4400000 0x1 0xCBC00000>;
+					security_cfg = <0x0>;
+					/* disable vdsp masters */
+					read-disable-ids = <0x2 0x3 0x4>;
+					write-disable-ids = <0x2 0x3 0x4>;
+					boardid = <0x14>;
 			};
 		};
 
