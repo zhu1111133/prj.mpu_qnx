@@ -22,14 +22,17 @@ add_library(utils_utl_ut_test STATIC
     ${UTILS_SRC_ROOT}/utl/timehelper.cpp
     ${UTILS_SRC_ROOT}/utl/lifecyclecounter.cpp
     ${UTILS_SRC_ROOT}/utl/serialzers.cpp
+    ${UTILS_SRC_ROOT}/zip/zipUtility.cpp
 )
 target_include_directories(utils_utl_ut_test
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/utl
         ${CMAKE_CURRENT_SOURCE_DIR}/utl/stub
+        ${CMAKE_CURRENT_SOURCE_DIR}/zip/stub
         ${UTILS_SRC_ROOT}/utl
         ${UTILS_SRC_ROOT}/type
         ${UTILS_SRC_ROOT}/debug
+        ${UTILS_SRC_ROOT}/zip
 )
 
 add_gtest_rabbit(
@@ -46,6 +49,7 @@ add_gtest_rabbit(
         ${UTILS_UT_ROOT}/utl/timehelper_unittest.cpp
         ${UTILS_UT_ROOT}/utl/lifecyclecounter_unittest.cpp
         ${UTILS_UT_ROOT}/utl/serialzers_unittest.cpp
+        ${UTILS_UT_ROOT}/zip/zipUtility_unittest.cpp
     SOURCES_UNDER_TEST
         ${UTILS_SRC_ROOT}/utl/stringhelper.cpp
         ${UTILS_SRC_ROOT}/utl/sourcelocation.cpp
@@ -58,6 +62,7 @@ add_gtest_rabbit(
         ${UTILS_SRC_ROOT}/utl/timehelper.cpp
         ${UTILS_SRC_ROOT}/utl/lifecyclecounter.cpp
         ${UTILS_SRC_ROOT}/utl/serialzers.cpp
+        ${UTILS_SRC_ROOT}/zip/zipUtility.cpp
     LIBRARIES
         utils_utl_ut_test
         int::unittest_settings
