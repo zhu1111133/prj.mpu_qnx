@@ -1,1 +1,6 @@
-
+.*/system/persistency_manager/.*
+.*/system/diag_app/.*
+.*/chipcode/j6b_sdk/.*
+.*/system/emmcdvtestapp/.*
+.*/system/ota_app/src/utils/.*
+.*/system/ota_app/src/fv_app/.*
