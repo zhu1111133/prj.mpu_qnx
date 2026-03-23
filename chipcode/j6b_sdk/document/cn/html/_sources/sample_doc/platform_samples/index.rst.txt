@@ -19,6 +19,7 @@
    ./sample_doc_platform_samples_high_temperature_sample.rst
    ./sample_doc_platform_samples_diagnose_sample_qnx.rst
    ./sample_doc_platform_samples_mcu_camsys.rst
+   ./sample_doc_platform_samples_mcu_construction_sample.rst
    ./sample_doc_platform_samples_mcu_crypto_keystore_sample.rst
    ./sample_doc_platform_samples_mcu_provision_sample.rst
    ./sample_doc_platform_samples_mcu_store_hsmlog_to_flash.rst

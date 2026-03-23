@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.5. J6X Main域STL功能和集成介绍" href="j6_safty_main_stl.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -338,14 +338,14 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_safty_stl_handler_strategy.html" class="md-nav__link">1.7. J6X FUSA错误集成策略</a>
+      <a href="j6_safty_stl_handler_strategy.html" class="md-nav__link">1.7. J6X FuSa错误集成策略</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_safty_stl_monitor.html" class="md-nav__link">1.8. J6X SOC内外部监控机制</a>
+      <a href="j6_safty_stl_monitor.html" class="md-nav__link">1.8. J6X SoC内外部监控机制</a>
       
     
     </li></ul>
@@ -385,6 +385,20 @@
     
     
       <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -428,12 +442,12 @@
 <section id="boot">
 <h2 id="boot"><span class="section-number">1.4.1. </span>BOOT自检介绍<a class="headerlink" href="#boot" title="Link to this heading">¶</a></h2>
 <p>J6X 芯片支持硬件BIST自检，主要分为两大类检查：MBIST（Memory built-in self-test）和LBIST（Logic built-in self-test）。</p>
-<p>J6X 的硬件BIST操作主要分为3个部分，每个阶段对应的模块都有M/LBIST，如下：</p>
+<p>J6X 的硬件BIST操作主要分为3个部分，每个部分对应的模块都有M/LBIST，如下：</p>
 <p>（1）MCU M/LBIST</p>
 <p>（2）MAIN M/LBIST</p>
 <p>（3）CPU BIST</p>
 <figure class="align-center">
-<img alt="" src="../../_images/73312aad7f1b161d5498b7d39ae64ef7.jpg"/>
+<img alt="" src="../../_images/BOOT.png"/>
 </figure>
 </section>
 <section id="mcu-m-lbist">
@@ -443,11 +457,10 @@
 </section>
 <section id="main-m-lbist">
 <h2 id="main-m-lbist"><span class="section-number">1.4.3. </span>MAIN M/LBIST<a class="headerlink" href="#main-m-lbist" title="Link to this heading">¶</a></h2>
-<p>此部分包含各UBSYS BIST测试，由软件注入pattern进行测试，BIST失败直接SOC重启。</p>
+<p>此部分包含各SUBSYS BIST测试，由软件注入pattern进行测试，BIST失败直接SOC重启。</p>
 </section>
 <section id="cpu-bist">
 <h2 id="cpu-bist"><span class="section-number">1.4.4. </span>CPU BIST<a class="headerlink" href="#cpu-bist" title="Link to this heading">¶</a></h2>
-<p><strong>R52P BIST</strong></p>
 <p>集成建议：在J6B上，MCU的两个cluster都是硬件上lock-step并且无法修改，已经达到ASIL-D要求，所以无需集成该功能。</p>
 </section>
 </section>

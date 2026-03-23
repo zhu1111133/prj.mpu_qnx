@@ -555,10 +555,10 @@ static int sdhci_hobot_probe(struct udevice *dev)
 	{
 		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_5, ARRAY_SIZE(sdemmc_pins_DS_5), true, true);
 	}
-	else if (boot_flags_p->boardid_adc_ch0 == 0x17)   // for 1B-B0 [B2]
+	else if (boot_flags_p->boardid_adc_ch0 == 0x17)   // for 1B-B [B2]
 	{
 		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_6, ARRAY_SIZE(sdemmc_pins_DS_6), true, true);
-	}
+	}	
 	else // for others
 	{
 		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_5, ARRAY_SIZE(sdemmc_pins_DS_5), true, true);

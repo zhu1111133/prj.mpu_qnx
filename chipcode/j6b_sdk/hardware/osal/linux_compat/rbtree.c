@@ -150,7 +150,7 @@ static void __rb_erase_color(struct rb_node *node, struct rb_node *parent,
 	struct rb_node *other;
 	unsigned long color;
 
-	while (((node == NULL) || rb_is_black(node)) && (node != root->rb_node)) {
+	while (parent && ((node == NULL) || rb_is_black(node)) && (node != root->rb_node)) {
 		if (parent->rb_left == node) {
 			other = parent->rb_right;
 			if (rb_is_red(other)) {

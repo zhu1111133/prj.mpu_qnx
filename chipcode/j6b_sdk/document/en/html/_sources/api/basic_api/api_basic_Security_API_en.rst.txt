@@ -55,12 +55,12 @@ ECIES (Elliptic Curve Integrated Encryption Scheme) follows the ANSI X9.63 stand
 
 .. code:: c
 
-   #define TA_ALGO_AES_GMAC                0x100
-   #define TA_ALGO_SM4_GMAC                0x101
+   #define TA_ALGO_AES_GMAC                0x100U
+   #define TA_ALGO_SM4_GMAC                0x101U
 
-   #define TA_ALGO_ECIES_P256              0x100
-   #define TA_ALGO_ECIES_P384              0x101
-   #define TA_ALGO_ECIES_P521              0x102
+   #define TA_ALGO_ECIES_P256              0x100U
+   #define TA_ALGO_ECIES_P384              0x101U
+   #define TA_ALGO_ECIES_P521              0x102U
 
    struct hb_crypto_st {
       TEEC_Context ctx;              /**< represents a connection between CA and TEE */
@@ -555,8 +555,8 @@ Interface description: libsecure_storage is the external interface library for J
       2 After reading from RPMB, inject the secondary KEK ciphertext encryptedAesKey and the secondary KEK plaintext signature aesKeySign into TEE: key_st_type=0xa=0b1010, it needs to be decrypted using the security_pri_key (rsa2048 private key), and the plaintext signature must be verified using the customer public key.
       3 After reading from RPMB, inject CMAC_AES_Key: key_st_type=0xc=0b1100, TEE needs to decrypt it using the secondary KEK, and verify the plaintext signature using the customer public key.
       4 After reading from RPMB, inject IOT key: key_st_type=0xc=0b1100, TEE needs to decrypt it using the secondary KEK, and verify the plaintext signature using the customer public key.
-      5 After reading from RPMB, inject TEE newborn key Encrypt_AES_Key: key_st_type==0x1=0b0001, TEE needs to decrypt it using J6X KEK.
-      6 After reading from RPMB, inject TEE newborn key Reset_AES_Key: key_st_type==0x1=0b0001, TEE needs to decrypt it using J6X KEK.
+      5 After reading from RPMB, inject TEE newborn key Encrypt_AES_Key: key_st_type=0x1=0b0001, TEE needs to decrypt it using J6X KEK.
+      6 After reading from RPMB, inject TEE newborn key Reset_AES_Key: key_st_type=0x1=0b0001, TEE needs to decrypt it using J6X KEK.
       */
       uint32_t	key_st_type;	/**< key store type, need to decrypt by which key
                   * range:[0,31]; default:0
@@ -677,8 +677,6 @@ ringid);
 
 Creates a key of the specified key type using J6 keymaster and returns the key ID of the created key.
 
-If the option is of type "new", creates a key of the specified key type on the given keyring, with the key name set to the content specified by description.
-
 [Parameter Description]
 
 - [IN] const char \*type: Key type; currently only supports the fixed value "secure-key"
@@ -696,6 +694,8 @@ new [keylen] keytype=[type]
 Example: new 1024 keytype=A1000030
 
 1024 specifies the key length, and keytype specifies the key type. For key type definitions, refer to :ref:`Key Types <secure_storage key type>`.
+
+If the option is of type "new", creates a key of the specified key type on the given keyring, with the key name set to the content specified by description.
 
 - [IN] size_t plen: Length of the input option when creating the key
 
@@ -754,7 +754,7 @@ This function reads the payload of a secure key. The secure key payload read fro
 
 - [IN] key_serial_t id: Key ID
 
-- [OUT] char \*buffer: Used to return the read key content, which can be imported into the secure key of the same chip via the hb_st_key_import or hb_st_key_update interface
+- [OUT] char \*buffer: Used to return the payload content of the read key, which can be imported into the secure key of the same chip via the hb_st_key_import or hb_st_key_update interface
 
 - [IN] size_t buflen: Length of the buffer, should be the length from buffer to \\0
 
@@ -815,7 +815,7 @@ Note: The caller must have read or search permission for this key. The key must 
 
 - [IN] key_serial_t id: Key id
 
-- [OUT] char \*buffer: Used to return the read key content
+- [OUT] char \*buffer: Used to return the payload content of the read key
 
 - [IN] size_t buflen: Length of the buffer
 
@@ -867,7 +867,7 @@ int64_t hb_st_key_update(key_serial_t id, const void \*payload, size_t plen);
 
 [Function Description]
 
-This function updates the information of a secure key in TEE. The key must be a ciphertext key exported using skey_read.
+This function updates the information of a secure key in TEE. The key must be a ciphertext key exported using hb_st_skey_read.
 
 Note: The caller must have write permission for this key.
 
@@ -912,7 +912,7 @@ keydata is the hexadecimal representation of the ciphertext key read by hb_st_sk
    int64_t ret;
    int64_t key_ser1, key_ser2;
    uint8_t read_buf[4096], read_buf2[4096];
-   size_t buflen = 4096, buflen2 = 4096;
+   size_t buflen = 4096;
    char *pload = "new 4096 keytype=0xA1000030";
    int pload_len = strlen(pload);
    char update_pload[8192] = "";
@@ -956,7 +956,7 @@ Note: The caller must have read and search permissions for this key, and the key
 
 - [IN] key_serial_t id: Key ID
 
-- [OUT] char \*buffer: Buffer to return the read key content
+- [OUT] char \*buffer: Buffer to return the secure key from the TEE
 
 - [IN] size_t buflen: Length of the buffer
 
@@ -1025,7 +1025,7 @@ Revoke a TEE key.
 .. code:: c
 
    long ret;
-   int64_t id;
+   key_serial_t id;
    ret = hb_st_key_invalidate(id);
 
 
@@ -1039,8 +1039,6 @@ int64_t hb_st_key_clear_all(void);
 [Function Description]
 
 This function clears all keys managed by OPTEE.
-
-[Parameter Description]
 
 ..
 
@@ -1059,7 +1057,7 @@ This function clears all keys managed by OPTEE.
 .. code:: c
 
    long ret = hb_st_key_clear_all();
-   if (ret <= 0) {
+   if (ret < 0) {
       printf("hb_st_key_clear_all key fail\n");
    }
    return ret;
@@ -1225,7 +1223,7 @@ The user service program reads the header information of the data from key_name.
    int64_t ret;
    ret = hb_st_key_info_read("/storage/secure/servicepubsig", &meta_data);
    if (ret != HBST_OK) {
-      free(key_meta_data);
+      free(meta_data);
       return -1;
    }
 
@@ -1240,7 +1238,7 @@ int64_t hb_st_data_delete(const char \*data_name, hb_key_meta_data
 
 [Function Description]
 
-Deletes the file specified by data_name from secure storage.
+The user service program deletes the key data specified in the input parameters.
 
 [Parameter Description]
 
@@ -1282,7 +1280,7 @@ int64_t hb_st_key_delete(const char \*key_name, hb_key_meta_data
 
 [Function Description]
 
-Deletes the file specified by key_name.
+The user service program deletes the key specified in the input parameters.
 
 [Parameter Description]
 
@@ -1309,7 +1307,7 @@ Deletes the file specified by key_name.
 .. code:: c
 
    long ret = 0;
-   uint8_t data_name[] = "/storage/secure/servicepubsig";
+   const char data_name[] = "/storage/secure/servicepubsig";
    hb_key_meta_data meta_data;
    ret = hb_st_key_delete(data_name, &meta_data);
 
@@ -1350,7 +1348,10 @@ Imports a key read from secure storage into TEE.
 
    int64_t key_ser;
    hb_key_meta_data *key_meta_data;
-   int keydata_len = serpublen;
+   size_t keylen = 0;
+   size_t siglen = 0;
+   char custom_sig_data[4096] = {0};
+   hb_st_key_type_test key_type_test = 0;
    key_meta_data = malloc(sizeof(hb_key_meta_data) + keylen + siglen);
    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + siglen);
 
@@ -1457,7 +1458,7 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
    int64_t ret;
    ret = hb_st_key_init(NULL,NULL);
    if (ret < 0) {
-      ALOGE("hb_st_key_init failed\n");
+      printf("hb_st_key_init failed\n");
       return -1;
    }
 
@@ -1472,10 +1473,6 @@ int64_t hb_st_key_deinit(void);
 [Function Description]
 
 Deinitialization
-
-[Parameter Description]
-
-- None
 
 ..
 
@@ -1500,7 +1497,7 @@ Deinitialization
    int64_t ret;
    ret = hb_st_key_deinit();
    if (ret < 0) {
-         ALOGE("hb_st_key_deinit failed\n");
+         printf("hb_st_key_deinit failed\n");
          return -1;
    }
 
@@ -1571,7 +1568,7 @@ Store sensitive data; certificate files can be stored as sensitive data
 
 - [IN] hb_key_meta_data \*file_data: File information description
 
-- [OUT] unsigned char \*\*outbuf: Output data when only encryption is performed
+- [OUT] unsigned char \*\*outbuf: The decrypted output data includes the hb_key_meta_data header
 
 ..
 
@@ -1622,7 +1619,7 @@ Reads stored sensitive data. The output outbuf is a pointer to hb_key_meta_data*
 
 - [IN] hb_key_meta_data \*file_data: File information descriptor
 
-- [OUT] unsigned char \*\*outbuf: Decrypted output data
+- [OUT] unsigned char \*\*outbuf: The decrypted output data includes the hb_key_meta_data header.
 
 ..
 
@@ -1657,6 +1654,40 @@ Reads stored sensitive data. The output outbuf is a pointer to hb_key_meta_data*
    ret = hb_st_file_load("/storage/secure/test", key_meta_data, &decrypt_data);
    EXPECT_EQ(0, ret);
 
+hb_st_get_keyid_by_usage
++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int64_t hb_st_get_keyid_by_usage(uint32_t key_flag, uint32_t key_usage)
+
+[Function Description]
+
+Obtain the key ID that meets both the key_flag and key_usage requirements
+
+[Parameter Description]
+
+- [IN] uint32_t key_flag: Flags that the queried key must possess. The key satisfies this requirement if at least one bit in its flags matches key_flag.
+
+For supported key_flag values, refer to :ref:`Key Permission Flags <keyflag>`
+
+- [IN] uint32_t key_usage: Usage of the key. The key satisfies this requirement if its usage exactly matches key_usage.
+
+For supported key_usage values, refer to :ref:`Usage Scenarios <keyusage>`
+
+[Return Value]
+
+- Success: Returns the key ID
+
+- Failure: Returns -1, indicating no matching key was found
+
+[Sample Code]
+
+.. code:: c
+
+   key_serial_t keyid;
+   keyid = hb_st_get_keyid_by_usage(0x1, 0x11);
+   EXPECT_GE(keyid, 0);
 
 SecureStorage Persist API
 -------------------------
@@ -1709,8 +1740,6 @@ int32_t hb_persist_register(void);
 [Function Description]
 
 Registers with the secure storage service.
-
-[Parameter Description]
 
 ..
 
@@ -1881,7 +1910,7 @@ Requests deletion of data from the secure storage service. Deletes data from RPM
 
 - [IN] fd: Connection established with the secure storage service
 
-- [INOUT] file_name: Name of the file to be deleted
+- [IN] file_name: Name of the file to be deleted
 
 ..
 
@@ -1923,7 +1952,7 @@ Requests the secure storage service to delete data.
 
 - [IN] fd: Connection established with the secure storage service.
 
-- [INOUT] file_name: Name of the file to be deleted.
+- [IN] file_name: Name of the file to be deleted.
 
 - [IN] persistdata: Information of the file to be deleted.
 

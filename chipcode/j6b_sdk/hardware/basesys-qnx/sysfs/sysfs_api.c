@@ -17,7 +17,7 @@ static const struct sysfs_node* os_sysfs_match(const struct sysfs_node *node, ch
 	int32_t slen;
 
 	sep = strchr(path, (int)'/');
-	if (node->isdir == 0 || sep == NULL) {
+	if (sep == NULL || node->isdir == 0) {
 		/* node is file or path is last */
 		if (strcmp(node->name, path) == 0)
 			return node;
@@ -270,6 +270,7 @@ static int32_t os_param_store(const struct sysfs_param *param, char *buf, uint32
 	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS],  ## violation reason SYSSW_V_22.8_01
 	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS],  ## violation reason SYSSW_V_22.9_01
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[cert_err33_c_violation:SUPPRESS]
 		*((uint32_t *)param->addr) = (uint32_t)strtoul(buf, NULL, 0);
 
 	return (int32_t)count;

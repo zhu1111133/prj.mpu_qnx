@@ -46,6 +46,7 @@
  * @callergraph
  * @design
  */
+#if !(defined(CONFIG_SIGIB) && !defined(CONFIG_DIAGNOSTIC))
 int8_t ddrphy_get_quickboot_imem(struct ddr_para_input* input, struct ddr_phy_offset_value* config)
 {
 	if (input == NULL || config == NULL) {
@@ -60,3 +61,4 @@ int8_t ddrphy_get_quickboot_imem(struct ddr_para_input* input, struct ddr_phy_of
 
 	return 0;
 }
+#endif

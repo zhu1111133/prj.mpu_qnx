@@ -15,7 +15,7 @@
 #define A520_SBIST_EVENT_ID				(uint16_t)EventId_SelfcheckFail
 #define A520_BASE_MODULE_ID				(uint16_t)ModuleId_Subsysreg20
 
-#define MAX_CASE_NUM					64
+#define MAX_CASE_NUM					76
 #define MIN_CASE_NUM					0
 
 #define CPU_POLLING_INTERVAL				100

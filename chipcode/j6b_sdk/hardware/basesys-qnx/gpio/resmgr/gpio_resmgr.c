@@ -85,7 +85,7 @@ int32_t register_gpio_dev(gpio_attr_t *gpio_attr)
 	 * connect and I/O functions.
 	 * On error, returns -1 and errno is set.
 	 */
-	snprintf(path_and_name, sizeof(path_and_name), "/dev/%s", pdev->name);
+	(void)snprintf(path_and_name, sizeof(path_and_name), "/dev/%s", pdev->name);
 	device_id = resmgr_attach(pdev->dpp, &pdev->rattr, path_and_name,
 		_FTYPE_ANY, 0, &pdev->co_funcs, &pdev->io_funcs, gpio_attr);
 	if (device_id == -1) {
@@ -140,18 +140,18 @@ int32_t unregister_gpio_dev(gpio_attr_t *gpio_attr)
 	return (int)((unsigned int)ret1 | (unsigned int)ret2);
 }
 
-static int32_t test_suspend(struct device *dev)
+static int32_t gpio_suspend(struct device *dev)
 {
-    HB_PM_PRINTF(HB_POWMAN_LOG_ERR, "suspend for %s %d\n", dev->name, getpid());
+    HB_PM_PRINTF(HB_POWMAN_LOG_INFO, "suspend for %s %d\n", dev->name, getpid());
 	atomic_store(&g_gpio_suspend, 1);
 
     return 0;
 }
 
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-static int32_t test_resume(struct device *dev)
+static int32_t gpio_resume(struct device *dev)
 {
-    HB_PM_PRINTF(HB_POWMAN_LOG_ERR, "resume for %s %d\n", dev->name, getpid());
+    HB_PM_PRINTF(HB_POWMAN_LOG_INFO, "resume for %s %d\n", dev->name, getpid());
 
     return 0;
 }
@@ -161,8 +161,8 @@ static int32_t test_resume(struct device *dev)
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 struct hb_powman_pm_ops pm_ops = {
-   .suspend = test_suspend,
-   .resume = test_resume,
+   .suspend = gpio_suspend,
+   .resume = gpio_resume,
 };
 
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_05

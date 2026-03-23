@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.12.4. 应用程序接口" href="mcu_mcallcdd_spi_3_api.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -619,6 +619,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -668,6 +675,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -988,8 +1009,8 @@ VARIANT-PRE-COMPILE</p></td>
 <td><p>0..1</p></td>
 <td><p>Container for the references to DemEventParameter elements which shall be invoked using the API
 Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced
-DemEventParameter’s DemEventId  sym-bolic value. The standardized errors are provided in this
-con-tainer and can be extended by vendor-specific error refer-ences.</p></td>
+DemEventParameter’s DemEventId symbolic value. The standardized errors are provided in this
+container and can be extended by vendor-specific error refer-ences.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>SpiDriver</strong></p></td>
 <td><p>1</p></td>
@@ -1019,7 +1040,7 @@ Name</strong></p></th>
 <td><p>Container for the references to DemEventParameter elements which shall be invoked using the API
 Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced
 DemEventParame-ter’s DemEventId symbolic value. The standardized errors are provided in this
-container and can| be extended by vendor-specific error references.</p></td>
+container and can be extended by vendor-specific error references.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Configuration
 Parameters</strong></p></td>
@@ -1550,7 +1571,7 @@ Parameters</strong></p></td>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td><p>A sequence references several jobs, which are executed during a commu-nication sequence.</p></td>
+<td><p>A sequence references several jobs, which are executed during a communication sequence.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
 <td><p>AUTOSAR specification</p></td>
@@ -1740,7 +1761,7 @@ of EB Channels and only.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
 <td><p>The SPI_CHANNEL_TYPE parameter has to be configured as EB for this Channel.</p>
-<p>The SPI_CHANNEL_BUFFERS_ALLOWED parameter has to be config-ured as 1 or 2.</p>
+<p>The SPI_CHANNEL_BUFFERS_ALLOWED parameter has to be configured as 1 or 2.</p>
 </td>
 </tr>
 </tbody>

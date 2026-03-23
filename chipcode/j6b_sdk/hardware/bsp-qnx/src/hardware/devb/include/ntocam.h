@@ -40,6 +40,7 @@
 
 #define _NTO_CAM_VERSION					100
 
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define XSTR(x)								#x
 #define CAM_STRINGIZE(x)					XSTR((x))
 #define CAM_ARRAY_SIZE( _x )				( sizeof( (_x) ) / sizeof( (_x)[0] ) )
@@ -126,22 +127,33 @@ static inline paddr64_t cam_mphys( const void *addr )
 		return( (paddr64_t) -1LL );
 	}
 
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	return( offset );
 }
 
+//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 int cam_cdb( CCB *);
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 #define cam_cdb( ccb )				( (CDB *)(ccb)->cam_cdb_io.cam_cdb_bytes )
 
+//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 int cam_cdb_lun( DEVEXT *);				// only set lun in the cdb when SCSI version < 2
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 #define cam_cdb_lun( dext )			( ( (dext)->version & INQ_VANSI ) < 2 ? SC_LUN_CDB( (dext)->lun ) : 0 )
 
+//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 void cam_set_pdrvr( CCB *, void *);
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 #define cam_set_pdrvr( ccb, pdrv )	( (ccb)->cam_pdrv_ptr = (void *)(pdrv) )
 
+//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 void cam_set_cbf( CCB *, void *);
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 #define cam_set_cbf( ccb, cbf )		( (ccb)->cam_cbfcnp = (void *)(cbf) )
 
+//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 void cam_data_ptr( CCB_SCSIIO *, void *);
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 #define cam_data_ptr( ccb, data )	(ccb)->cam_data.cam_data_ptr = 					\
 									( (ccb)->cam_ch.cam_flags & CAM_DATA_PHYS ) ?		\
 									cam_mphys( (void *)(uintptr_t)(data) ) : (uintptr_t)(data)
@@ -152,13 +164,16 @@ void cam_data_ptr( CCB_SCSIIO *, void *);
 									(_x)->cam_ch.cam_ccb_len -							\
 									offsetof(struct ccb_header, cam_func_code)) )
 
+//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 void cam_set_sense(CCB *, void *);
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 #define cam_set_sense(ccb, sense)	( ((CCB_SCSIIO *)(ccb))->cam_sense_ptr =	\
 									(unsigned char *)(sense),				\
 									(((CCB_SCSIIO *)(ccb))->cam_sense_len =	\
 									sizeof(*(sense))) )
-
+//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 void cam_target( CCB_SCSIIO *, DEVEXT * );
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 #define cam_target( ccb, dext )		( (ccb)->cam_ch.cam_path_id		= (dext)->path_id,	\
 									  (ccb)->cam_ch.cam_target_id	= (dext)->target,	\
 									  (ccb)->cam_ch.cam_target_lun	= (dext)->lun,		\
@@ -253,6 +268,7 @@ struct _devobj {
 	PDRVR					*pdrvr;			// pointer to peripheral driver
 	TAILQ_ENTRY(_devobj)	dlink;			// pointer to next device
 	void					*dext;			// device extension
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	void					*dentry;
 	int						verbosity;
 	int						vflags;

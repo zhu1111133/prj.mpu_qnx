@@ -6,7 +6,6 @@
 #define HW_TIMER 24000
 #define HBPLAYER_TEST_CFG_PATH "/app/bin/vps/vpm/cfg/vio_tool_cfg/vio_tool_server_lite.json"
 
-static int hbplayer_init_flag = 0;
 static int hbplayer_err_flag = 0;
 
 static uint64_t vio_test_gettime_us(void) {
@@ -113,44 +112,60 @@ void normal_buf_info_print(const hb_vio_buffer_t *buf)
 
 int read_yuv420_file(const char *filename, char *addr0, char *addr1, uint32_t y_size)
 {
-	if (filename == NULL || addr0 == NULL || y_size == 0) {
-		vio_dbg("ERR(%s):null param.\n", __func__);
-		return -1;
-	}
+    int ret = 0;
+    uint32_t uv_size = y_size / 2;
+    char *buffer = NULL;
+    FILE *file_fd = NULL;
 
-	FILE *Fd = NULL;
-	Fd = fopen(filename, "r");
-	char *buffer = NULL;
+    if (filename == NULL || addr0 == NULL || y_size == 0) {
+        vio_err("ERR(%s):null param.\n", __func__);
+        return -1;
+    }
 
-	if (Fd == NULL) {
-		vio_dbg("ERR(%s):open(%s) fail\n", __func__, filename);
-		return -1;
-	}
+    file_fd = fopen(filename, "r");
+    if (file_fd == NULL) {
+        vio_err("ERR(%s):open(%s) fail\n", __func__, filename);
+        ret = -1;
+        goto clean;
+    }
 
-	buffer = (char *)malloc(y_size + y_size / 2);  // NOLINT
+    buffer = (char *)malloc(y_size + uv_size);
+    if (buffer == NULL) {
+        vio_err("ERR:malloc file");
+        ret = -1;
+        goto clean;
+    }
 
-	if (fread(buffer, 1, y_size, Fd) != y_size) {
-		vio_dbg("read bin(%s) to addr fail\n", filename);
-		return -1;
-	}
+    if (fread(buffer, 1, y_size, file_fd) != y_size) {
+        vio_err("read bin(%s) to addr fail\n", filename);
+        ret = -1;
+        goto clean;
+    }
 
-	if (fread(buffer + y_size, 1, y_size/2, Fd) != y_size/2) {
-		vio_dbg("read bin(%s) to addr fail\n", filename);
-		return -1;
-	}
+    if (fread(buffer + y_size, sizeof(char), uv_size, file_fd) != uv_size) {
+        vio_err("read bin(%s) to addr fail\n", filename);
+        ret = -1;
+        goto clean;
+    }
 
-	memcpy(addr0, buffer, y_size);
-	memcpy(addr1, buffer + y_size, y_size/2);
+    memcpy(addr0, buffer, y_size);
+    memcpy(addr1, buffer + y_size, uv_size);
 
-	fflush(Fd);
+    if (fflush(file_fd)) {
+        vio_err("read bin(%s) to addr fail\n", filename);
+        ret = -1;
+        goto clean;
+    }
 
-	if (Fd)
-		fclose(Fd);
-	if (buffer)
-		free(buffer);
+    vio_dbg("(%s):file read(%s), size(%d)\n", __func__, filename, y_size);
 
-	vio_dbg("(%s):file read(%s), size(%d)\n", __func__, filename, y_size);
-	return 0;
+clean:
+    if (file_fd)
+        fclose(file_fd);
+    if (buffer)
+        free(buffer);
+
+    return ret;
 }
 
 int dumpToFile2plane(char *filename, char *srcBuf, char *srcBuf1,
@@ -191,11 +206,6 @@ int dumpToFile2plane(char *filename, char *srcBuf, char *srcBuf1,
 	vio_dbg("filedump(%s, size(%d) is successed\n", filename, size);
 
 	return 0;
-}
-
-static void send_yuvdata(struct cmd_header *info, void *ptr, uint32_t size, void *ptr1, uint32_t size1)
-{
-	return;
 }
 
 int normal_img_hbplayer_show(const hb_vio_buffer_t *normal_buf, int pipeline)

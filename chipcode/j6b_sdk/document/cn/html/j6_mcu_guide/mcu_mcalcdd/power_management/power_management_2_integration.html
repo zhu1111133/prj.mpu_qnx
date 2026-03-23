@@ -46,7 +46,7 @@
   
   
   
-    <title>3.25.2. 集成指导</title>
+    <title>3.25.3. 集成指导</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
@@ -62,11 +62,11 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.26. OTA用户手册" href="../ota/index.html" />
-    <link rel="prev" title="3.25.1. 简介" href="power_management_0_introduction.html" />
+    <link rel="prev" title="3.25.2. 应用程序接口" href="power_management_1_api_v2.html" />
   
    
 
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 3.25.2. 集成指导 </span>
+          <span class="md-header-nav__topic"> 3.25.3. 集成指导 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -427,18 +427,25 @@
     <li class="md-nav__item">
     
     
-    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.25.2. 集成指导 </label>
+      <a href="power_management_1_api_v2.html" class="md-nav__link">3.25.2. 应用程序接口</a>
+      
     
-      <a href="#" class="md-nav__link md-nav__link--active">3.25.2. 集成指导</a>
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.25.3. 集成指导 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.25.3. 集成指导</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-power-management-power-management-2-integration--page-root" class="md-nav__link">3.25.2. 集成指导</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-power-management-power-management-2-integration--page-root" class="md-nav__link">3.25.3. 集成指导</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.25.2.1. 示例代码</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.25.3.1. 示例代码</a>
         </li></ul>
             </nav>
         </li>
@@ -463,6 +470,13 @@
       
     
     </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
     
     </li></ul>
     
@@ -516,6 +530,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -530,9 +558,9 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-power-management-power-management-2-integration--page-root" class="md-nav__link">3.25.2. 集成指导</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-power-management-power-management-2-integration--page-root" class="md-nav__link">3.25.3. 集成指导</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.25.2.1. 示例代码</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.25.3.1. 示例代码</a>
         </li></ul>
             </nav>
         </li>
@@ -546,9 +574,9 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="id1">
-<h1 id="j6-mcu-guide-mcu-mcalcdd-power-management-power-management-2-integration--page-root"><span class="section-number">3.25.2. </span>集成指导<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-power-management-power-management-2-integration--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-mcu-guide-mcu-mcalcdd-power-management-power-management-2-integration--page-root"><span class="section-number">3.25.3. </span>集成指导<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-power-management-power-management-2-integration--page-root" title="Link to this heading">¶</a></h1>
 <section id="id2">
-<h2 id="id2"><span class="section-number">3.25.2.1. </span>示例代码<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h2 id="id2"><span class="section-number">3.25.3.1. </span>示例代码<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>请参考 <a class="reference internal" href="../../../sample_doc/platform_samples/sample_doc_platform_samples_power_control_qnx.html"><span class="doc">power management sample</span></a></p>
 </section>
 </section>
@@ -563,7 +591,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="power_management_0_introduction.html" title="3.25.1. 简介"
+            <a href="power_management_1_api_v2.html" title="3.25.2. 应用程序接口"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -572,7 +600,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.25.1. </span>简介 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.25.2. </span>应用程序接口 </span>
               </div>
             </a>
           

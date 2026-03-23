@@ -16,7 +16,7 @@ U-Boot功能概述
 Verified Boot
 ~~~~~~~~~~~~~~~~
 
-在J6X BOOT软件系统中，验证启动功能使用Android平台成熟的AVB2.0方案，该方案完善、成熟、高效、支持AB分区，并且具有完整的工具可供使用。
+在J6X BOOT软件系统中，验证启动功能使用Android平台成熟的AVB2.0方案。该方案完善、成熟、高效、支持AB分区，并且具有完整的工具可供使用。
 
 Download
 ~~~~~~~~~~~
@@ -34,7 +34,7 @@ U-Boot编译及打包
 
 开发环境参考 :doc:`开发环境准备 <../j6_sysdev_development_environment>`。
 
-build环境搭建参考 :doc:`build与生成镜像 <../build/index>`
+build环境搭建参考 :doc:`build与生成镜像 <../build/index>`。
 
 编译及打包命令参考如下：
 
@@ -42,57 +42,16 @@ build环境搭建参考 :doc:`build与生成镜像 <../build/index>`
 
     # 初始化编译相关环境变量
     user.name@hz-server-1:~/work/J6/soc$ source build_tools/Compiler/qnx800/qnxsdp-env.sh
-    QNX_HOST=/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/host/linux/x86_64
-    QNX_TARGET=/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/target/qnx
-    MAKEFLAGS=-I/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/target/qnx/usr/include
-
     user.name@hz-server-1:~/work/J6/soc$ make lunch
-    make -C /home/user.name/work/J6/soc/build_tools/kbuild_tools/src O=/home/user.name/work/J6/soc/out/host/kbuild_tools config
-    make[3]: Nothing to be done for 'config'.
-    You're in configuration
-    Lunch menu...pick a combo:
 
-    J6
-            1 ---> j6x_debug_defconfig
-            2 ---> j6x_release_defconfig
-
-    Which would you like?  1
-
-    You select CHIP=J6X Config=j6x_debug_defconfig
-    #
-    # configuration written to .config
-    #
-
-    user.name@hz-server-1:~/work/J6/soc$ make lunch
-    =========================================
-    BOARD_CONFIG="j6x_debug_defconfig"
-    ARCH="arm64"
-    CROSS_COMPILE="/home/user.name/work/J6/soc/out/host/toolchain//arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-"
-    HR_TARGET_VENDOR="horizon"
-    HR_TARGET_PROJECT="j6x"
-    HR_TARGET_MODE="debug"
-    HR_TARGET_BIT="64"
-    =========================================
-    Shortcut commands: 
-        build.sh docker: bd, bdall, bdm, bdkmhb, bdkmk
-        kernel menuconfig: bkmc
-        kernel targets: build.sh k_modules bkt <kernel-target>
-            kenrel-target:
-                    all		  - Build all targets marked with [*]
-                    vmlinux	  - Build the bare kernel
-                    modules	  - Build all modules
-                    modules_install - Install all modules to INSTALL_MOD_PATH (default: /)
-                    dir/            - Build all files in dir and below
-                    dir/file.[ois]  - Build specified target only
-
-    #编译U-Boot
+    # 编译U-Boot
     bdm uboot
 
-    #打包完整镜像，打包完成后镜像生成在$HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages目录下
+    # 打包完整镜像，打包完成后镜像生成在$HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages目录下
     cd $HR_TOP_DIR
     bd img disk
 
-    #打包U-Boot镜像，打包完成后镜像生成在$HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages目录下
+    # 打包U-Boot镜像，打包完成后镜像生成在$HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages目录下
     bd img uboot_a
     bd img uboot_b
 
@@ -100,19 +59,19 @@ build环境搭建参考 :doc:`build与生成镜像 <../build/index>`
 网络调试
 ~~~~~~~~~~~
 
-在J6X系统软件中，U-Boot中主要功能之一烧录镜像依赖于网络，因此网络适配与调试为U-Boot开发过程中主要关注问题。
+在J6X系统软件中，U-Boot中主要功能之一烧录镜像依赖于网络。因此网络适配与调试为U-Boot开发过程中主要关注问题。
 
 Phy配置
 ^^^^^^^^^^
 
-在phy相关适配中，除phy芯片本身驱动外，主要关注dts中gmac节点下phy地址及pin配置，如下图所示：
+在phy相关适配中，除phy芯片本身驱动外，主要关注dts中gmac节点下phy地址及pin配置，以下仅供参考：
 
 .. code:: bash
 
     eth0: eth0 {
         status = "disabled";
         compatible = "hobot,j6-gmac";
-        /*MAC, XPCS, ETH PHY, PCIE PHY, hsis reg*/
+        /*MAC, XPCS, ETH PHY, hsis reg*/
         reg = <0x0 0x330f0000 0x0 0x10000>,
             <0x0 0x33200000 0x0 0x80000>;
         phy-handle = <&phy1>;
@@ -127,7 +86,7 @@ Phy配置
     eth1: eth1 {
         status = "disabled";
         compatible = "hobot,j6-gmac";
-        /*MAC, XPCS, ETH PHY, PCIE PHY, hsis reg*/
+        /*MAC, XPCS, ETH PHY, hsis reg*/
         reg = <0x0 0x33100000 0x0 0x10000>,
             <0x0 0x33280000 0x0 0x80000>;
         phy-mode = "sgmii";
@@ -156,7 +115,7 @@ Phy配置
 J6X引脚配置
 ^^^^^^^^^^^^^
 
-在emmc调试过程中，需要检查emmc的供电电压与J6X sdio接口的供电电压是否相同，检查PAD的配置电压是否匹配，以及在波形不符合预期的情况下，可以配置J6X对应引脚的驱动能力。可以在$HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-pinctrl.dtsi配置。
+在emmc调试过程中，需要检查emmc的供电电压与J6X SDIO接口的供电电压是否相同，检查PAD的配置电压是否匹配，以及在波形不符合预期的情况下，可以配置J6X对应引脚的驱动能力。可以在$HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-pinctrl.dtsi配置。
 
 |image5|
 
@@ -167,14 +126,14 @@ J6X引脚配置
 Fix-link配置
 ^^^^^^^^^^^^^^^
 
-在J6X不经过phy芯片，直连switch的情况下，即称之为fix-link模式，可以参考设备树$HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-soc.dts中的eth1节点设置，如下所示：
+在J6X不经过phy芯片，直连switch的情况下，即称之为fix-link模式。可以参考设备树$HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-soc.dts中的eth1节点设置，以下仅供参考：
 
 .. code:: bash
 
     eth1: eth1 {
         status = "disabled";
         compatible = "hobot,j6-gmac";
-        /*MAC, XPCS, ETH PHY, PCIE PHY, hsis reg*/
+        /*MAC, XPCS, ETH PHY, hsis reg*/
         reg = <0x0 0x33100000 0x0 0x10000>,
             <0x0 0x33280000 0x0 0x80000>;
         phy-mode = "sgmii";
@@ -197,7 +156,7 @@ debug log
 
 boot console可用于输出error和trace log，但默认情况下U-Boot使用的debug()、pr\_debug()等宏都不会输出任何内容。
 
-如果希望只在某个.c文件中开启这些debug输出，我们需要定义DEBUG宏并且改变CONFIG\_LOGLEVEL宏，在#include之前添加下面三条宏定义，或者修改这个.c文件的Makefile，如下图所示：
+如果希望只在某个.c文件中开启这些debug输出，需要定义DEBUG宏并且改变CONFIG\_LOGLEVEL宏。在#include之前添加下面三条宏定义，或者修改这个.c文件的Makefile，如下图所示：
 
 |image7|
 
@@ -224,7 +183,7 @@ boot console可用于输出error和trace log，但默认情况下U-Boot使用的
     setenv serverip xx.xx.xx.xx #设置服务端ip
     setenv ethaddr/eth1addr x.x.x.x.x.x #设置mac地址
     setenv netmask xx.xx.xx.xx #设置网关
-    setenv ethact ethernet@59110000/59120000 #设置目标网口
+    setenv ethact gmac1 #设置目标网口
     #给kernel cmdline添加参数
     setenv bootargs ${bootargs} <items to add>
     #打开Kernel debug输出
@@ -235,9 +194,9 @@ boot console可用于输出error和trace log，但默认情况下U-Boot使用的
     fastboot udp #fastboot 通过网络烧写镜像
 
 .. |image1| image:: ./media/boot.drawio_qnx.png
-   
-   
-.. |image2| image:: ./media/fastboot-uboot_qnx.png
+
+.. |image2| image:: ./media/fastboot-uboot_j6b_qnx.png
+
    
 .. |image3| image:: ./media/image4.png
    

@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="1.4.4. Module Bringup" href="j6_media_debug_camera_development_sensor_guide_bringup_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -436,7 +436,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -471,14 +471,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -559,7 +566,7 @@
 <td><p>camera_sample</p></td>
 <td><p>Main features:</p>
 <p>Camera connection debugging, only calls Camera lib and some ISP functions.</p>
-<p>For direct CIM output, you can use hobotplayer to view the RAW output.</p>
+<p>For direct CIM output, you can use hbplayer to view the RAW output.</p>
 </td>
 </tr>
 <tr class="row-odd"><td><p>Calling Script</p></td>
@@ -605,7 +612,7 @@
 
 <span class="c1"># Directly execute:</span>
 
-<span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">sample</span><span class="o">/</span><span class="n">S83_Sample</span><span class="o">/</span><span class="n">S83E04_Module</span><span class="o">/</span><span class="n">camera_sample</span><span class="o">/</span><span class="n">scripts</span><span class="o">/</span><span class="n">camera_sample</span><span class="o">.</span><span class="n">sh</span> <span class="n">case_evm_plus</span> <span class="mi">9</span>
+<span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">sample</span><span class="o">/</span><span class="n">S83_Sample</span><span class="o">/</span><span class="n">S83E04_Module</span><span class="o">/</span><span class="n">camera_sample</span><span class="o">/</span><span class="n">scripts</span><span class="o">/</span><span class="n">camera_sample</span><span class="o">.</span><span class="n">sh</span> <span class="n">case_evm_plus</span> <span class="mi">9</span> <span class="n">tb25</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -710,14 +717,14 @@ Mainly used to transfer image data to hbplayer tool on a PC through the network 
 <span id="hbplayer"></span><h3 id="hbplayer-exe"><span class="section-number">1.4.3.3.2. </span>hbplayer.exe<a class="headerlink" href="#hbplayer-exe" title="Link to this heading">¶</a></h3>
 <p>Obtaining hbplayer: Please contact AE for availability.</p>
 <p>Installation: Simply extract the compressed package.</p>
-<p>Running: hobotplayer.exe</p>
+<p>Running: hbplayer.exe</p>
 <ul class="simple">
 <li><p>Viewing YUV</p></li>
 </ul>
 <p>For the camera_sample’s running case, the raw viewing mode is used. For the default running configuration of the tuning script, the yuv viewing mode is used.</p>
-<p>Simply configure the IP in hobotplayer and connect:</p>
-<p><img alt="image25" src="../../../_images/image272.png"/></p>
-<p>Once connected successfully, the following message will be displayed (the same for subsequent steps), and the hobotplayer main window will display normally.</p>
+<p>Simply configure the IP in hbplayer and connect:</p>
+<p><img alt="image25" src="../../../_images/image271.png"/></p>
+<p>Once connected successfully, the following message will be displayed (the same for subsequent steps), and the hbplayer main window will display normally.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mi">21</span><span class="p">:</span><span class="mi">09</span><span class="p">:</span><span class="mi">24</span><span class="p">]</span><span class="n">dump_server_thread_start</span><span class="p">[</span><span class="mi">286</span><span class="p">]</span> <span class="n">viomonitor</span> <span class="n">L</span><span class="p">:</span> <span class="n">wait</span> <span class="n">new</span> <span class="n">socket</span> <span class="n">connect</span><span class="o">.</span>
 
 <span class="p">[</span><span class="mi">21</span><span class="p">:</span><span class="mi">09</span><span class="p">:</span><span class="mi">24</span><span class="p">]</span><span class="n">server_thread_client_process</span><span class="p">[</span><span class="mi">220</span><span class="p">]</span> <span class="n">viomonitor</span> <span class="n">L</span><span class="p">:</span> <span class="n">read</span> <span class="n">success</span><span class="p">,</span> <span class="nb">len</span> <span class="o">=</span> <span class="mi">24</span>
@@ -726,8 +733,8 @@ Mainly used to transfer image data to hbplayer tool on a PC through the network 
 <ul class="simple">
 <li><p>Viewing RAW</p></li>
 </ul>
-<p>Only the tuning script method supports RAW viewing. Follow the instructions in the next section to run the script, and then connect using hobotplayer:</p>
-<p><img alt="image26" src="../../../_images/image282.png"/></p>
+<p>Only the tuning script method supports RAW viewing. Follow the instructions in the next section to run the script, and then connect using hbplayer:</p>
+<p><img alt="image26" src="../../../_images/image281.png"/></p>
 <p>Once connected successfully, you can see the YUV data in the main window, and the RAW data in the pop-up window.</p>
 <ul class="simple">
 <li><p>Viewing Dumped RAW</p></li>
@@ -738,7 +745,7 @@ Mainly used to transfer image data to hbplayer tool on a PC through the network 
 </section>
 <section id="tuning-script">
 <span id="tuning-sh"></span><h2 id="tuning-script"><span class="section-number">1.4.3.4. </span>Tuning Script<a class="headerlink" href="#tuning-script" title="Link to this heading">¶</a></h2>
-<p>The tuning script serves as a unified entrance for ISP tuning for various modules and is presented in a menu form for ease of use.</p>
+<p>The tuning script serves as a unified entry point for ISP tuning across various modules and provides a menu-based interface for users. The script will continue to evolve, and this document is an example description based on a specific version.</p>
 <p>It consists of 2 main scripts and some configuration files:</p>
 <ul class="simple">
 <li><p>run_tuning.sh  – the main entrance script</p></li>
@@ -824,9 +831,9 @@ Mainly used to transfer image data to hbplayer tool on a PC through the network 
 
 <span class="c1"># Example devices: 0x48-MAX9296A, 0x28-MAX20087(POC), 0x40-MAX9295A, 0x10-SENSOR</span>
 
-<span class="mi">0</span> <span class="mi">1</span> <span class="mi">2</span> <span class="mi">3</span> <span class="mi">4</span> <span class="mi">5</span> <span class="mi">6</span> <span class="mi">7</span> <span class="mi">8</span> <span class="mi">9</span> <span class="n">a</span> <span class="n">b</span> <span class="n">c</span> <span class="n">d</span> <span class="n">e</span> <span class="n">f</span>
+     <span class="mi">0</span>  <span class="mi">1</span>  <span class="mi">2</span>  <span class="mi">3</span>  <span class="mi">4</span>  <span class="mi">5</span>  <span class="mi">6</span>  <span class="mi">7</span>  <span class="mi">8</span>  <span class="mi">9</span>  <span class="n">a</span>  <span class="n">b</span>  <span class="n">c</span>  <span class="n">d</span>  <span class="n">e</span>  <span class="n">f</span>
 
-<span class="mi">00</span><span class="p">:</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span>
+<span class="mi">00</span><span class="p">:</span>          <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span>
 
 <span class="mi">10</span><span class="p">:</span> <span class="mi">10</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span>
 
@@ -852,7 +859,7 @@ i2cdump -y -f 0 0x28
 
 # Including:
 
-0 1 2 3 4 5 6 7 8 9 a b c d e f 0123456789abcdef
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f 0123456789abcdef
 
 00: 00 1f 21 10 00 00 00 0c 00 00 XX XX XX XX XX XX .?!?...?..XXXXXX
 
@@ -952,7 +959,7 @@ f0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XXXXXXXXXXXXXXXX
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

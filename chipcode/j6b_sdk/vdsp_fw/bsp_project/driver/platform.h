@@ -130,37 +130,9 @@ static inline uint32_t __raw_readl(const uint32_t addr)
 	return (*(volatile uint32_t *)(addr));
 }
 
-static inline void hobot_memcpy(uint8_t *dst, const uint8_t *src,uint32_t len)
-{
-	volatile uint8_t *p_d;
-	const uint8_t *p_s;
-	uint32_t tmp = len;
-
-	p_d = dst;
-	p_s = src;
-	while(tmp != 0U) {
-		tmp = tmp-1U;
-		*p_d = *p_s;
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		p_d = p_d+1;
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		p_s = p_s+1;
-	}
-}
-
-static inline void hobot_memset(uint8_t *dst, uint8_t val,uint32_t len)
-{
-	volatile uint8_t *p_d;
-	uint32_t tmp = 0;
-
-	p_d = dst;
-	while(tmp != len) {
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		*(p_d + tmp) = val;
-		tmp = tmp + 1U;
-	}
-}
-
+/* Functions with readback*/
+void hobot_memcpy(uint8_t *dst, const uint8_t *src,uint32_t len);
+void hobot_memset(uint8_t *dst, uint8_t val,uint32_t len);
 
 // Uart related
 /**

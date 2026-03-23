@@ -1,10 +1,9 @@
-/*
- * Horizon Robotics
- *
- *  Copyright (C) 2023 Horizon Robotics Inc.
- *  All rights reserved.
- *
- */
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2019 -2023, Horizon Robotics Co., Ltd.
+ *                   All rights reserved.
+ ***/
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -40,7 +39,9 @@ static void message_rotate(const char *dir, int number)
 	}
 
 	for (int i = number; i > 0; i--) {
+		// coverity[cert_err33_c_violation:SUPPRESS]
 		snprintf(old_path, sizeof(old_path), "message.%d", i - 1);
+		// coverity[cert_err33_c_violation:SUPPRESS]
 		snprintf(new_path, sizeof(new_path), "message.%d", i);
 		ret = rename(old_path, new_path);
 		if (ret < 0 && errno != ENOENT) {
@@ -141,6 +142,7 @@ static void message_add_reset_count(const char *dir, const char *reset_count)
 		if (strncmp(entry->d_name, "message.", 8) != 0)
 			continue;
 
+		// coverity[cert_err33_c_violation:SUPPRESS]
 		snprintf(filename, sizeof(filename), "%s", entry->d_name);
 
 		if (has_resetcount(filename) == 0) {
@@ -207,6 +209,7 @@ static int find_oldest(const char *dir, const char *keyword, char *name)
 			closedir(dp);
 			return 0;
 		}
+		// coverity[cert_err33_c_violation:SUPPRESS]
 		snprintf(path, sizeof(path), "%s/%s", dir, e->d_name);
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -244,6 +247,7 @@ static int count_files(const char *dir, const char *keyword)
 #elif __QNX__
 		char path[MAX_PATH] = { 0 };
 		struct stat st = { 0 };
+		// coverity[cert_err33_c_violation:SUPPRESS]
 		snprintf(path, sizeof(path), "%s/%s", dir, e->d_name);
 		if (stat(path, &st) == 0) {
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -287,6 +291,7 @@ static int dir_size(const char *dir)
 			closedir(dp);
 			return 0;
 		}
+		// coverity[cert_err33_c_violation:SUPPRESS]
 		snprintf(path, sizeof(path), "%s/%s", dir, e->d_name);
 
 		ret = stat(path, &st);

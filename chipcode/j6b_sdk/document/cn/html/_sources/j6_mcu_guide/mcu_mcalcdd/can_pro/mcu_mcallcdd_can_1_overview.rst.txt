@@ -6,17 +6,17 @@
 
 
 - 最大可使用CAN controller数量：6。
-- CAN最高传输速率：8M。(受限于transceiver的波特率限制，目前实验室只测试验证到5M波特率。)
+- CAN最高传输速率：8M。（受限于transceiver的波特率限制，目前实验室只测试验证到5M波特率）
 - 一个controller的Ram内划分的Block个数：
-    CAN0~CAN2：4 Block (可变payload);
+    CAN0~CAN2：4 Block （可变payload）；
 
-    CAN3~CAN5：4 Block (可变payload)+ 4 Block(固定payload)。
+    CAN3~CAN5：4 Block （可变payload）+ 4 Block（固定payload）。
 
 - 一个controller支持的最大Mailbox个数为128。
 - 一个controller支持一路RxFIFO，FIFO深度为：
-    CAN0~CAN2：8 * 64 bytes;
+    CAN0~CAN2：8 * 64 bytes；
 
-    CAN3~CAN5：32 * 64 bytes;
+    CAN3~CAN5：32 * 64 bytes。
 
 - 考虑到系统层面的唤醒功能，软件驱动不支持controller的PretendedNetwork功能。
 - 不支持 TTController，即不支持TTCAN（一种基于CAN总线的高层协议）。
@@ -55,6 +55,7 @@
 - Config\\McalCdd\\gen_xxx\\Can\\inc\\Can_PBcfg.h
 - Config\\McalCdd\\gen_xxx\\Can\\inc\\Can_Lld_Ip_Cfg.h
 - Config\\McalCdd\\gen_xxx\\Can\\inc\\Can_Lld_Ip_PBcfg.h
+- Config\\McalCdd\\gen_xxx\\Can\\inc\\Can_Externals.h
 
 文件关系图
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -68,7 +69,7 @@
 .. image:: media/image1.png
     :align: center
 
-S01E03 CAN子系统即CAN Driver，它包含两层：底层与硬件交互的是Lowlevel
+CAN子系统即CAN Driver，它包含两层：底层是Lowlevel
 Driver层，负责controller的寄存器操作；上层是Autosar MCAL层，负责与上层的
 AUTOSAR CanIf模块通过标准化API接口进行交互。
 

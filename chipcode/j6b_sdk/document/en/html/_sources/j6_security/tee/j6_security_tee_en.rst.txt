@@ -1,0 +1,378 @@
+ARM TrustZone
+==========================
+
+ARM TrustZone technology is a fundamental feature of all Cortex-A class processors, introduced through ARM architectural security extensions. These extensions provide a consistent programmer model across vendors, platforms, and applications while offering true hardware-backed secure environments.
+
+ARM TrustZone is a system-wide security approach aimed at high-performance computing platforms for a wide range of applications, including secure payments, digital rights management (DRM), enterprise services, and web-based services. Tightly integrated with Cortex-A processors and extended through the AMBA AXI bus and dedicated TrustZone system IP blocks, ARM TrustZone provides security mechanisms at the hardware level. This system-level approach means secure memory, cryptographic blocks, and peripherals such as keyboards and screens can be protected from software attacks.
+
+OP-TEE Overall Architecture
+============================
+
+From a system architecture perspective, the diagram below shows the 64-bit platform system architecture after ARM TrustZone is enabled. The entire system is split into two worlds: the non-secure world on the left and the secure world on the right. The secure world can access resources in both worlds, whereas the non-secure world can access only non-secure resources; any attempt by the non-secure world to access secure resources triggers a hardware bus error and cannot succeed.
+
+Communication between the two worlds must go through ARM Trusted Firmware as a bridge. When the CPU is in the non-secure world and wishes to enter the secure world, it first enters ARM Trusted Firmware (via the ARM SMC instruction). The Secure Monitor code inside ARM Trusted Firmware switches the CPU from non-secure to secure identity, after which it enters the secure world with secure identity, and vice versa. This identity switch between secure and non-secure is performed entirely at the hardware level.
+
+.. image:: media_en/image01.png
+   :align: center
+   :alt:
+
+Among current open-source projects for ARM TrustZone, OP-TEE is widely used. OP-TEE is an open-source project that implements a complete Trusted Execution Environment (TEE) and can run alongside a non-secure OS. OP-TEE consists of three parts: optee_os, optee_client, and optee_driver. The overall architecture is shown below:
+
+.. image:: media_en/image02_qnx.png
+   :align: center
+   :alt:
+
+About OP-TEE
+==========================
+
+The SOC uses OP-TEE as its TEE solution. Horizon develops on top of OP-TEE v3.19 to provide a secure execution environment for the SOC.
+
+.. _Compiling OP-TEE:
+
+Compiling OP-TEE
+-----------------
+
+The OP-TEE source is located at ``{sdk_dir}/optee/``. Before building, set up the build environment as described in :ref:`Build Environment Setup <Build Environment Setup>`.
+
+Compilation commands:
+
+.. code:: console
+
+        # Enter the SDK directory {sdk_dir} and source the build environment (see above).
+        # Build:
+        bdm optee
+        # Output elf:
+        ${OUTPUT_BUILD_DIR}/optee/core/tee.elf
+        # Package:
+        bd img optee_a
+        # Output img:
+        ${TARGET_PRODUCT_DIR}/img_packages/optee.img
+
+Runtime Memory and Lifecycle
+--------------------------------
+
+OP-TEE OS runs in memory at addresses 0x4200_0000–0x43E0_0000 and 0xA200_0000–0xA200_8000.
+
+.. attention::
+    Remember to reserve this memory region in the OS DTS; otherwise unpredictable errors such as system crashes may occur.
+
+OP-TEE OS memory layout is shown below and contains the following parts:
+
+IPC: 64 KB reserved, accessible by both HSM and TEE, used for IPC between TEE and HSM.
+
+share memory: 10176KB is reserved, accessible by both REE and TEE, and can be used for data transfer between REE and TEE.
+
+TEE core: OP-TEE kernel runtime space, 6 MB total, of which 2 MB is heap for runtime malloc.
+
+TA: 14MB reserved, runtime space for TAs. Each TA has its own isolated address space; memory allocated to a TA can be accessed only by that TA and the OP-TEE kernel, not by other TAs.
+
+Log: 32KB reserved, accessible by TEE, used to store TEE logs.
+
+.. image:: media_en/image03_j6bqnx.png
+   :align: center
+   :alt:
+
+Once OP-TEE OS starts, it remains resident in memory.
+
+Example Boot Log
+--------------------
+
+.. code:: text
+
+   I/TC: OP-TEE version: 8850482 (gcc version 12.2.1 20221205 (Arm GNU Toolchain 12.2.Rel1 (Build arm-12.24))) #2 Mon Jul 29 14:25:07 UTC 2024 aarch64
+   I/TC: Primary CPU initializing
+   I/TC: Primary CPU switching to normal world boot
+
+
+Firmware Version Identification
+----------------------------------
+
+OP-TEE OS version can be obtained in several ways:
+
+-  From the boot log above:
+
+.. code:: text
+
+   I/TC: OP-TEE version: 8850482
+
+
+-  Via ``cat /proc/version_optee``
+
+.. code:: console
+
+   root@hobot:~# cat /proc/version_optee
+   optee revision 3.19 (8850482b)
+
+(Note: the above prints are for reference only; version numbers and dates may vary with SDK releases.)
+
+TA Development
+==========================
+
+OP-TEE OS supports dynamically loading and running Trusted Applications (TAs), which are applications executing in the secure world and can access secure-world resources.
+
+For secure TA execution, TAs are usually signed and encrypted: signing ensures TA integrity, and encryption ensures TA confidentiality. TA signing is mandatory; TA encryption is optional and can be enabled according to user needs.
+
+For development convenience, the current SDK includes a built-in key pair; in real deployments users must replace the signing key with their own.
+
+
+Keys
+-----------------
+
+TA signing and encryption rely on the keyimage. Two slots in the keyimage are reserved for TA signing and encryption keys. During secure-boot, HSM parses the keyimage and imports the keys into HSM. When OP-TEE loads a TA, it obtains the TA encryption and signing keys from HSM via IPC and parses the TA.
+
+.. image:: media_en/image04.png
+   :align: center
+   :alt:
+
+For detailed keyimage usage, refer to :ref:`keyimage <keyimage>`.
+
+Signature
+-----------------
+
+OP-TEE signs TAs by default during compilation and verifies the signature when loading a TA to ensure integrity. The default signing algorithm is RSA with key lengths of 2048, 3072, or 4096 bits.
+
+.. _Replacing Key-1:
+
+Replacing Keys
+~~~~~~~~~~~~~~~~~~~~~
+
+-  Generate a key pair with openssl and save it in ``default_ta.pem``.
+
+.. code:: console
+
+   openssl genrsa -out default_ta.pem 2048
+
+-  Replace OP-TEE’s TA signing key: copy the generated ``default_ta.pem`` to ``{sdk_dir}/device/horizon/${HR_CHIP_DIR}/secure_keys_files/optee/`` and overwrite the original file.
+
+-  Replace the TA verification key in keyimage: extract the public key from ``default_ta.pem``, rename it to ``RSA_2048_pub_for_ta_verify.pem``, and copy it to the keyimage key directory: ``{sdk_dir}/device/horizon/${HR_CHIP_DIR}/secure_keys_files/keyimage/rsa/``.
+-  Regenerate ``keyimage.bin`` and package it into ``keyimage.img``.
+
+
+Encryption
+-----------------
+
+OP-TEE can be configured to encrypt TAs during compilation. When loading a TA, OP-TEE automatically detects whether the TA is encrypted; if encrypted, it first verifies the signature and then decrypts. The default encryption algorithm is AES-GCM with a 256-bit key.
+
+Encryption Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+TA encryption is enabled by default in OP-TEE. To disable it, remove ``CFG_ENCRYPT_TA ?= y`` from ``{sdk_dir}/optee/core/arch/arm/plat-hobot/conf.mk``.
+
+
+.. _Replacing Key-2:
+
+Replacing Keys
+~~~~~~~~~~~~~~~~
+
+If TA encryption is required, replace the key as follows:
+
+-  Generate a 32-byte key in hex format, for example:
+
+.. code:: text
+
+   1b481a093c12bd74d1dfc99d62026706f8e5d4c2bf59273e000ad4823ed207bd
+
+-  Replace OP-TEE’s TA encryption key: open ``{sdk_dir}/optee/ta/arch/arm/link.mk`` and replace the key after TA_ENC_KEY when CFG_USE_MINI_HSM is not 'y'.
+
+.. image:: media_en/image05.png
+   :align: center
+   :alt:
+
+-  Replace the TA decryption key in keyimage: open ``{sdk_dir}/device/horizon/${HR_CHIP_DIR}/secure_keys_files/keyimage/sym/AES_256_for_loadta_in_keyimage.txt`` and replace its contents with your key.
+
+-  Regenerate ``keyimage.bin`` and package it into ``keyimage.img``.
+
+
+
+SDK Preparation
+-----------------
+
+After replacing the keys as described above, you need to rebuild OP-TEE; refer to :ref:`Compiling OP-TEE <Compiling OP-TEE>` for the build steps.
+
+Once the build finishes, ``hobot_tee_devkit.7z`` will be generated under ``${TARGET_PRODUCT_DIR}``. With this TEE SDK you can develop your own Trusted Applications (TAs).
+
+After extracting ``hobot_tee_devkit.7z``, you will find several demos under ``ta/test`` that can be used as references.
+
+
+Compilation
+-----------------
+
+Obtain ``hobot_tee_devkit.7z``, extract it, switch to the ``hobot_tee_devkit`` directory, and build as follows:
+
+-  Place the TA source code in the ``ta/customer`` directory.
+
+-  Open the ``Makefile`` located in ``ta/customer``.
+
+-  Add the newly created directory name to the TA_SUBDIRS variable in the ``Makefile``.
+
+-  Check that the CROSS_COMPILE environment variable in ``build.sh`` points to your current toolchain and is correct.
+
+-  Run ``./build.sh all`` to build the TA.
+
+-  After the build, under ``hobot_tee_devkit/out/ta/customer`` you will see a directory with the same name as the TA source; inside is the corresponding TA binary with a ``.ta`` suffix.
+
+-  If you need to clean and rebuild, switch to the ``hobot_tee_devkit`` directory and run: ``./build.sh clean``.
+
+-  Copy the built TA binary to the board’s ``/system/lib/optee_armtz`` directory; the CA can then invoke it by UUID.
+
+
+
+Debugging Methods
+-----------------
+
+Error Codes
+~~~~~~~~~~~~
+When an exception occurs, check the error code to determine the type. Common OP-TEE error codes are:
+
+.. code:: c
+
+   #define TEE_SUCCESS                       0x00000000
+   #define TEE_ERROR_CORRUPT_OBJECT          0xF0100001
+   #define TEE_ERROR_CORRUPT_OBJECT_2        0xF0100002
+   #define TEE_ERROR_STORAGE_NOT_AVAILABLE   0xF0100003
+   #define TEE_ERROR_STORAGE_NOT_AVAILABLE_2 0xF0100004
+   #define TEE_ERROR_CIPHERTEXT_INVALID      0xF0100006
+   #define TEE_ERROR_GENERIC                 0xFFFF0000
+   #define TEE_ERROR_ACCESS_DENIED           0xFFFF0001
+   #define TEE_ERROR_CANCEL                  0xFFFF0002
+   #define TEE_ERROR_ACCESS_CONFLICT         0xFFFF0003
+   #define TEE_ERROR_EXCESS_DATA             0xFFFF0004
+   #define TEE_ERROR_BAD_FORMAT              0xFFFF0005
+   #define TEE_ERROR_BAD_PARAMETERS          0xFFFF0006
+   #define TEE_ERROR_BAD_STATE               0xFFFF0007
+   #define TEE_ERROR_ITEM_NOT_FOUND          0xFFFF0008
+   #define TEE_ERROR_NOT_IMPLEMENTED         0xFFFF0009
+   #define TEE_ERROR_NOT_SUPPORTED           0xFFFF000A
+   #define TEE_ERROR_NO_DATA                 0xFFFF000B
+   #define TEE_ERROR_OUT_OF_MEMORY           0xFFFF000C
+   #define TEE_ERROR_BUSY                    0xFFFF000D
+   #define TEE_ERROR_COMMUNICATION           0xFFFF000E
+   #define TEE_ERROR_SECURITY                0xFFFF000F
+   #define TEE_ERROR_SHORT_BUFFER            0xFFFF0010
+   #define TEE_ERROR_EXTERNAL_CANCEL         0xFFFF0011
+   #define TEE_ERROR_OVERFLOW                0xFFFF300F
+   #define TEE_ERROR_TARGET_DEAD             0xFFFF3024
+   #define TEE_ERROR_STORAGE_NO_SPACE        0xFFFF3041
+   #define TEE_ERROR_MAC_INVALID             0xFFFF3071
+   #define TEE_ERROR_SIGNATURE_INVALID       0xFFFF3072
+   #define TEE_ERROR_TIME_NOT_SET            0xFFFF5000
+   #define TEE_ERROR_TIME_NEEDS_RESET        0xFFFF5001
+
+Call Stack
+~~~~~~~~~~~~
+
+When TEE core or a TA crashes, panic information is printed. Use the SDK script to display the call stack. The script is located at ``{sdk_dir}/optee/scripts/symbolize.py`` and must be run in the build environment.
+
+Steps:
+
+-  Capture the panic output on the board, e.g.:
+
+.. code:: text
+
+   E/TC:? 0
+   E/TC:? 0 TA panicked with code 0xffff0006
+   E/LD:  Status of TA e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304
+   E/LD:   arch: aarch64
+   E/LD:  region  0: va 0x40004000 pa 0xa2600000 size 0x002000 flags rw-s (ldelf)
+   E/LD:  region  1: va 0x40006000 pa 0xa2602000 size 0x011000 flags r-xs (ldelf)
+   E/LD:  region  2: va 0x40017000 pa 0xa2613000 size 0x001000 flags rw-s (ldelf)
+   E/LD:  region  3: va 0x40018000 pa 0xa2614000 size 0x004000 flags rw-s (ldelf)
+   E/LD:  region  4: va 0x4001c000 pa 0xa2618000 size 0x001000 flags r--s
+   E/LD:  region  5: va 0x4001d000 pa 0xa2646000 size 0x001000 flags rw-s (stack)
+   E/LD:  region  6: va 0x4001e000 pa 0xa5e30000 size 0x001000 flags rw-- (param)
+   E/LD:  region  7: va 0x4001f000 pa 0xa5e40000 size 0x001000 flags rw-- (param)
+   E/LD:  region  8: va 0x40028000 pa 0x00001000 size 0x021000 flags r-xs [0]
+   E/LD:  region  9: va 0x40049000 pa 0x00022000 size 0x00c000 flags rw-s [0]
+   E/LD:   [0] e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304 @ 0x40028000
+   E/LD:  Call stack:
+   E/LD:   0x40034518
+   E/LD:   0x40029030
+   E/LD:   0x40028510
+   E/LD:   0x40028644
+   E/LD:   0x40035c78
+   E/LD:   0x40035d2c
+   E/LD:   0x4002910c
+
+-  Run the script in the build environment; the -d argument is the path to the ELF binary: for TEE core panic use tee.elf, for TA panic use the TA’s ELF:
+
+.. code:: console
+
+   core: {sdk_dir}/optee/scripts/symbolize.py -d path/to/tee.elf
+   or
+   TA: {sdk_dir}/optee/scripts/symbolize.py -d path/to/ta.elf
+
+-  Paste the panic output into the script’s terminal to obtain the symbolic call stack:
+
+.. code:: console
+
+   :~/root$ {sdk_dir}/optee/scripts/symbolize.py -d path/to/ta.elf
+   E/TC:? 0
+   E/TC:? 0 TA panicked with code 0xffff0006 (TEE_ERROR_BAD_PARAMETERS)
+   E/LD:  Status of TA e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304
+   E/LD:   arch: aarch64
+   E/LD:  region  0: va 0x40004000 pa 0xa2600000 size 0x002000 flags rw-s (ldelf)
+   E/LD:  region  1: va 0x40006000 pa 0xa2602000 size 0x011000 flags r-xs (ldelf)
+   E/LD:  region  2: va 0x40017000 pa 0xa2613000 size 0x001000 flags rw-s (ldelf)
+   E/LD:  region  3: va 0x40018000 pa 0xa2614000 size 0x004000 flags rw-s (ldelf)
+   E/LD:  region  4: va 0x4001c000 pa 0xa2618000 size 0x001000 flags r--s
+   E/LD:  region  5: va 0x4001d000 pa 0xa2646000 size 0x001000 flags rw-s (stack)
+   E/LD:  region  6: va 0x4001e000 pa 0xa5e30000 size 0x001000 flags rw-- (param)
+   E/LD:  region  7: va 0x4001f000 pa 0xa5e40000 size 0x001000 flags rw-- (param)
+   E/LD:  region  8: va 0x40028000 pa 0x00001000 size 0x021000 flags r-xs [0] .ta_head .text .rodata .gnu.hash .dynsym .dynstr .hash .rela.dyn
+   E/LD:  region  9: va 0x40049000 pa 0x00022000 size 0x00c000 flags rw-s [0] .dynamic .got .rela.got .data .bss
+   E/LD:   [0] e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304 @ 0x40028000 (bin/debug/ta/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.elf)
+   E/LD:  Call stack:
+   E/LD:   0x40034518 TEE_Panic at optee/lib/libutee/tee_api_panic.c:24
+   E/LD:   0x40029030 crypto_skcipher_update at optee/ta/skcipher/skcipher_ta_api.c:322
+   E/LD:   0x40028510 TA_skcipher_update at optee/ta/skcipher/skcipher_ta.c:300
+   E/LD:   0x40028644 TA_InvokeCommandEntryPoint at optee/ta/skcipher/skcipher_ta.c:384
+   E/LD:   0x40035c78 entry_invoke_command at optee/lib/libutee/arch/arm/user_ta_entry.c:370
+   E/LD:   0x40035d2c __utee_entry at optee/lib/libutee/arch/arm/user_ta_entry.c:390
+
+Hobot TA
+-----------------
+
+In the ``{sdk_dir}/optee/ta/`` directory, Horizon has implemented several TAs for HSM crypto and secure storage. Users can refer to them when developing their own TAs, or directly invoke Horizon’s TAs to perform secure storage and HSM crypto operations inside a TA.
+
+.. attention::
+   If you need cryptographic algorithms based on HSM inside TEE, it is recommended to use Horizon-provided TAs. If you implement your own HSM-based crypto TA, GP interface usage must follow Horizon-defined rules; refer to Horizon TA implementations (see Hobot TA) for examples.
+
+Hobot TA list:
+
++-------------------+-------------------------------------------------+
+| TA                | description                                     |
++===================+=================================================+
+| aead              | Authenticated encryption TA: ccm, gcm           |
++-------------------+-------------------------------------------------+
+| akcipher          | Asymmetric crypto TA:                           |
+|                   | sign/verify, encrypt/decrypt; rsa, ecdsa, sm2   |
++-------------------+-------------------------------------------------+
+| hb_secure_save    | Secure-storage TA for key management            |
++-------------------+-------------------------------------------------+
+| hb_secure_storage | Secure-storage TA for REE FS & RPMB read/write  |
++-------------------+-------------------------------------------------+
+| kpp               | Key-agreement TA: ecdh, x25519, x448, sm2       |
++-------------------+-------------------------------------------------+
+| md                | Digest TA: HASH, hmac, cmac                     |
++-------------------+-------------------------------------------------+
+| skcipher          | Symmetric-cipher TA: aes, sm4                   |
++-------------------+-------------------------------------------------+
+
+When OP-TEE is built, these TAs are built together and the resulting .ta files are copied into the root filesystem. After flashing, you can find them on the board under ``/system/lib/optee_armtz/``.
+
+Pkcs11 TA
+-----------------
+
+TEE crypto can be implemented in two ways: one is HSM-based (as used by Hobot TAs), the other is based on the algorithm library inside OP-TEE OS, which is what the Pkcs11 TA uses.
+
+- TAs based on OP-TEE OS algorithms support: AES/RSA/ECDSA/SHA224/SHA256/SHA384/SHA512/HMAC.
+
+- GP interface usage in these TAs follows the GlobalPlatform standard.
+
+- To use Pkcs11 TA you must port or implement the upper-layer user library on the REE side; Horizon does not provide this library.
+
+- An open-source pkcs11_tool has been ported as a debug sample. Usage example: ``/app/sample/S83_Sample/S83E08_Crypto/optee_pkcs11_sample/bin/pkcs11-tool --module /system/lib/libckteec.so --slot-index 0 --init-token --label softtoken0 --so-pin 123456 --init-pin --pin 654321``.
+
+.. attention::
+    Any service that accesses OP-TEE (crypto, secure storage, etc.) must start after tee-supplicant.
+

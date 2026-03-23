@@ -47,7 +47,7 @@ static int32_t cdev_common_open(resmgr_context_t *ctp, io_open_t *msg,
 		osal_pr_err("%s Attach ocb Failed, rc %d !!\n", __func__, rc);
 		goto attach_err;
 	}
-	ocb->reserved = drv_ctx;
+	ocb->reserved = (void *)drv_ctx;
 
 	if (cdev->ops != NULL && cdev->ops->open != NULL) {
 		drv_ctx->open_ret = cdev->ops->open(&cdev->inode, &drv_ctx->cfile);
@@ -67,7 +67,7 @@ err:
 static int32_t cdev_common_close(resmgr_context_t *ctp, void *reserved, RESMGR_OCB_T *ocb)
 {
 	int32_t rc = EOK;
-	struct driver_context *drv_ctx = ocb->reserved;
+	struct driver_context *drv_ctx = (struct driver_context *)ocb->reserved;
 	struct qnx_cdev *cdev;
 
 	if (drv_ctx == NULL) {
@@ -94,7 +94,7 @@ static int32_t cdev_common_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMG
 {
 	int32_t rc = 0;
 	uint16_t d_size = 0;
-	struct driver_context *drv_ctx = ocb->reserved;
+	struct driver_context *drv_ctx = (struct driver_context *)ocb->reserved;
 	struct qnx_cdev *cdev = drv_ctx->cdev;
 	uint8_t stack_buf[256] = {0};
 	void *arg = NULL;
@@ -148,7 +148,7 @@ static int32_t cdev_common_msg(resmgr_context_t *ctp, io_msg_t *msg, RESMGR_OCB_
 	int32_t ret = 0;
 	ssize_t rc = 0;
 	cdev_msg_t *io_msg;
-	struct driver_context *drv_ctx = ocb->reserved;
+	struct driver_context *drv_ctx = (struct driver_context *)ocb->reserved;
 	struct qnx_cdev *cdev = drv_ctx->cdev;
 
 	if (cdev == NULL) {
@@ -194,7 +194,7 @@ static int32_t cdev_common_write(resmgr_context_t *ctp, io_write_t *msg, RESMGR_
 	int32_t nbytes;
 	char *buf = NULL;
 	char *tmp_buf = NULL;
-	struct driver_context *drv_ctx = ocb->reserved;
+	struct driver_context *drv_ctx = (struct driver_context *)ocb->reserved;
 	struct qnx_cdev *cdev = drv_ctx->cdev;
 
 	rc = iofunc_write_verify(ctp, msg, (iofunc_ocb_t*)ocb, NULL);
@@ -236,7 +236,7 @@ static int32_t cdev_common_write(resmgr_context_t *ctp, io_write_t *msg, RESMGR_
 	if (rc >= 0) {
 		_IO_SET_WRITE_NBYTES(ctp, rc);
 		return _RESMGR_NPARTS(0);
-	} else if (rc < 0) {
+	} else {
 		// return -1 with errno(-rc)
 		return -rc;
 	}
@@ -248,7 +248,7 @@ static int32_t cdev_common_read(resmgr_context_t *ctp, io_read_t *msg, iofunc_oc
 	char *buf = NULL;
 	int32_t nbytes = 0;
 	ssize_t rc = 0;
-	struct driver_context *drv_ctx = ocb->reserved;
+	struct driver_context *drv_ctx = (struct driver_context *)ocb->reserved;
 	struct qnx_cdev *cdev = drv_ctx->cdev;
 
 	/* Verify a client's read access to a resource */
@@ -276,7 +276,7 @@ static int32_t cdev_common_read(resmgr_context_t *ctp, io_read_t *msg, iofunc_oc
 
 static int32_t cdev_common_poll(resmgr_context_t *ctp, io_notify_t *msg, RESMGR_OCB_T *ocb)
 {
-	struct driver_context *drv_ctx = ocb->reserved;
+	struct driver_context *drv_ctx = (struct driver_context *)ocb->reserved;
 	struct qnx_cdev *cdev = drv_ctx->cdev;
 	int32_t rc = 0;
 	struct poll_table_struct wait;
@@ -292,7 +292,7 @@ static int32_t cdev_common_poll(resmgr_context_t *ctp, io_notify_t *msg, RESMGR_
 static int32_t cdev_common_unblock(resmgr_context_t *ctp, io_pulse_t *msg, RESMGR_OCB_T *ocb)
 {
 	int rc;
-	struct driver_context *drv_ctx = ocb->reserved;
+	struct driver_context *drv_ctx = (struct driver_context *)ocb->reserved;
 	struct qnx_cdev *cdev = drv_ctx->cdev;
 
 	if (cdev != NULL && cdev->ops != NULL && cdev->ops->unblock != NULL) {
@@ -637,6 +637,7 @@ int32_t qnx_drv_start_irqthread(uint32_t irq, const char *name, irq_handler_t dr
 	ret = pthread_attr_init(&pattr);
 	if (ret != 0) {
 		osal_pr_err("failed to init pthread attr, ret %d\n", ret);
+		free(p);
 		return ret;
 	}
 	pthread_attr_setstacksize(&pattr, 32 * 1024);

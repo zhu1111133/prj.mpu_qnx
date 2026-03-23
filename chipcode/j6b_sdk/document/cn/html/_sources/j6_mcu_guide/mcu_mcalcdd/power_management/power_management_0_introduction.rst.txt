@@ -4,9 +4,9 @@
 具体包括：
 
 - 电源相关寄存器操作：pmu/clock/reset等芯片power相关的寄存器操作。
-- Main域电源管理：包括控制main domain on/off/reboot/suspend/resume等。
+- Main域电源管理：包括控制main domain on/off。
 - SCMI service：与A核通讯并给main domain提供Power相关的控制。
-- 整机重启/关机/休眠唤醒的控制。
+- 整机重启/关机的控制。
 
 范围
 ---------------------------------------------------------------------

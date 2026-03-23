@@ -3,406 +3,374 @@ import sys
 import serial
 import time
 import json
-from rich.progress import Progress, TextColumn, BarColumn
-from rich.progress import TimeElapsedColumn, TimeRemainingColumn
+import argparse
+from types import SimpleNamespace
 from xmodem import XMODEM
+from rich.progress import (
+    Progress,
+    TextColumn,
+    BarColumn,
+    TimeElapsedColumn,
+    TimeRemainingColumn,
+)
 
 
-help_msg = '''
-********************[j6 xmodem file load tools]***********************
-Usage: python3 xmodem_file_load.py @config_file @mcu_port @acore_port
-       @port: the uart port,like </dev/tty*>
-       @config_file: the file config json, like <j6_file_config.json>
-**********************************************************************
-'''
+loggers = {}
+base_path = "./out/j6b/mpc4"
 
 
-def get_FileSize_1k(file_s):
-    fsize = os.path.getsize(file_s)
-    fsize = fsize / 1024
-    size_a = int(fsize)
-    if (fsize - size_a) >= 0:
-        rel_size = size_a + 1
+class ImgPath:
+    def __init__(self, json_file, secure_mode=False):
+        with open(json_file, "r", encoding="utf-8") as f:
+            data = json.load(f)
+
+        self.image_list = [
+            "cmd_load_sbl", "sbl_pkg", "cmd_exit", "spl_info", "mcu_info",
+            "acore_dtb", "acore_bl31", "acore_tee", "acore_uboot"
+        ]
+        if secure_mode:
+            self.image_list = [
+                "cmd_load_hsmfw", "hsmfw_se_pkg", "cmd_exit_hsmfw", "fpt",
+                "keyimage", "SBL", "spl", "mcu_info", "acore_dtb",
+                "acore_bl31", "acore_tee", "acore_uboot"
+            ]
+
+        for img in self.image_list:
+            img_data = data.get("img_data", {}).get(img, {})
+            addr = img_data.get("addr")
+            file_path = os.path.join(
+                os.getcwd(),
+                base_path,
+                img_data.get("file")
+            )
+            uart_mode = img_data.get("uart")
+            time_delay = img_data.get("time", 1)
+
+            if addr is None:
+                raise ValueError(f"Cannot find {img} in config")
+            if not os.path.exists(file_path):
+                raise FileNotFoundError(f"File not found: {file_path}")
+
+            setattr(self, img, SimpleNamespace(
+                addr=addr,
+                file=file_path,
+                uart_mode=uart_mode,
+                time_delay=time_delay
+            ))
+
+        self.uart_rate = data.get("uart_rate") or 921600
+
+
+class SerialLogger:
+    def __init__(
+        self,
+        port,
+        baudrate,
+        print_enable=True,
+        log_file=None,
+        retry_interval=1
+    ):
+        self.port = port
+        self.baudrate = baudrate
+        self.print_enable = print_enable
+        self.log_file = log_file
+        self.retry_interval = retry_interval
+        self._fh = (
+            open(log_file, "a", encoding="utf-8", newline="")
+            if log_file
+            else None
+        )
+        self.buffer = ""
+        self.ser = None
+        self._open_serial()
+
+    def _open_serial(self):
+        while self.ser is None:
+            try:
+                self.ser = serial.Serial(self.port, self.baudrate, timeout=1)
+                if self.print_enable:
+                    print(f"[{self.port}] Connected.")
+            except (serial.SerialException, OSError):
+                print(
+                    f"[{self.port}] Connect failed, "
+                    f"retrying in {self.retry_interval}s..."
+                )
+                time.sleep(self.retry_interval)
+
+    def stop(self):
+        if self._fh:
+            self._fh.close()
+        if self.ser:
+            try:
+                self.ser.close()
+            except Exception:
+                pass
+
+    def read_and_log(self):
+        if not self.ser:
+            return -1
+        try:
+            if self.ser.in_waiting:
+                chunk = (
+                    self.ser.read(self.ser.in_waiting)
+                    .decode("utf-8", "ignore")
+                )
+                if chunk:
+                    self.buffer += chunk
+                    if self.print_enable:
+                        print(f"[{self.ser.port}] {chunk}", end="")
+                    if self._fh:
+                        self._fh.write(chunk)
+                        self._fh.flush()
+            return 0
+        except (serial.SerialException, OSError):
+            print(f"[{self.port}] Serial error")
+
+    def send_data(self, data):
+        if not self.ser:
+            return
+        try:
+            if isinstance(data, str):
+                data = data.encode("utf-8")
+            self.ser.write(data)
+            self.ser.flush()
+        except (serial.SerialException, OSError):
+            print(f"[{self.port}] Serial send error")
+
+    def wait_for_pattern(self, pattern, timeout):
+        start = time.time()
+        while time.time() - start < timeout:
+            self.read_and_log()
+            if pattern in self.buffer:
+                return True
+            time.sleep(0.05)
+        return False
+
+    def clear_buffer(self):
+        self.buffer = ""
+
+
+def get_file_size_kb(filepath):
+    return (os.path.getsize(filepath) + 1023) // 1024
+
+
+def s_callback(total, success, error, task_id, progress):
+    progress.advance(task_id, 1)
+
+
+def start_serial_logger(port, baudrate, log_file=None, print_log=True):
+    if port in loggers:
+        return loggers[port]
+    logger = SerialLogger(
+        port,
+        baudrate,
+        print_enable=print_log,
+        log_file=log_file
+    )
+    loggers[port] = logger
+    return logger
+
+
+def stop_serial_logger(port=None):
+    global loggers
+    if port:
+        logger = loggers.pop(port, None)
+        if logger:
+            logger.stop()
     else:
-        rel_size = size_a
-    return rel_size
+        for logger in loggers.values():
+            logger.stop()
+        loggers.clear()
 
 
-def get_FileSize_128B(file_s):
-    fsize = os.path.getsize(file_s)
-    fsize = fsize / 128
-    size_a = int(fsize)
-    if (fsize - size_a) >= 0:
-        rel_size = size_a + 1
+def hb_xmodem_send_file(
+    tag,
+    addr,
+    file_path,
+    port,
+    logger,
+    baudrate,
+    handshake_timeout=15
+):
+    if logger is None or logger.ser is None:
+        print(f"[error] Logger for port {port} not started")
+        return False
+
+    def getc(size, _timeout=1):
+        try:
+            return logger.ser.read(size) or None
+        except serial.SerialException:
+            return None
+
+    def putc(data, _timeout=1):
+        try:
+            return logger.ser.write(data)
+        except serial.SerialException:
+            return None
+
+    file_size = get_file_size_kb(file_path)
+
+    if not logger.wait_for_pattern("CC", handshake_timeout):
+        print(f"[load info] {tag} XMODEM handshake timeout.")
+        return False
+
+    logger.ser.reset_input_buffer()
+    logger.ser.reset_output_buffer()
+    logger.clear_buffer()
+
+    with Progress(TextColumn("[progress.description]{task.description}"),
+                  BarColumn(),
+                  TextColumn("[progress.percentage]{task.percentage:>3.0f}%"),
+                  TimeRemainingColumn(),
+                  TimeElapsedColumn()) as progress:
+
+        task_id = progress.add_task(
+            description=f"Loading {tag}",
+            total=file_size
+        )
+
+        modem = XMODEM(getc, putc, mode="xmodem1k")
+        with open(file_path, "rb") as stream:
+            success = modem.send(
+                stream,
+                timeout=60,
+                quiet=False,
+                callback=lambda t, s, e: s_callback(t, s, e, task_id, progress)
+            )
+        progress.stop()
+
+    if success:
+        print(f"[load info] {tag} sent successfully.")
     else:
-        rel_size = size_a
-    return rel_size
-
-
-def s_callback(total_packets, success_count, error_count):
-    progress.advance(loadx_progress, advance=1)
-
-
-def send_serial_data(port, baudrate, data):
-    try:
-        ser = serial.Serial(port, baudrate)
-        data_with_newline = data + " \n"
-        ser.write(data_with_newline.encode())
-        print(f"[load info] Data '{data}' with newline \
-                has been sent to serial port {port}.")
-    except serial.SerialException as e:
-        print(f"[load info] Serial error: {e}")
-    finally:
-        if 'ser' in locals() and ser.is_open:
-            ser.close()
-
-
-def detect_serial_output(port, baudrate, string_groups=None,
-                         target_string=None, timeout=10):
-    detected_groups = []
-    try:
-        ser = serial.Serial(port, baudrate, timeout=timeout)
-        start_time = time.time()
-        accumulated_data = ""
-        while True:
-            if ser.in_waiting:
-                data = ser.read(ser.in_waiting).decode('utf-8', 'ignore')
-                accumulated_data += data
-                if target_string and target_string in accumulated_data:
-                    print(f"[load info] Detected target string \
-                            '{target_string}' in serial output.")
-                    return True
-                if string_groups:
-                    for i, group in enumerate(string_groups):
-                        if all(target in accumulated_data for target in
-                                group) and i not in detected_groups:
-                            detected_groups.append(i)
-                            print(f"[load info] Detected group {i} \
-                                    in serial output.")
-                            return detected_groups
-            if time.time() - start_time > timeout:
-                break
-    except serial.SerialException as e:
-        print(f"[load info] Serial error: {e}")
-    finally:
-        print("[serial info] Start:")
-        print(accumulated_data)
-        print("[serial info] End:")
-        if 'ser' in locals() and ser.is_open:
-            ser.close()
-    return False
-
-
-def hb_check_file(img_info, s_tag):
-    s_file_p = img_info.get('file')
-    s_file = f"{current_path}/{s_tag}/{s_file_p}"
-    img_info['file'] = s_file
-    if os.path.isfile(s_file):
-        print('[load info] found file {}'.format(s_file))
-    else:
-        print('[load warning] {} not found, skipping!!!'.format(s_file))
-        img_info = None
-
-
-def hb_xmodem_send_file(s_tag, s_addr, s_file, port, baudrate):
-    def getc(size, timeout=1):
-        return ser.read(size) or None
-
-    def putc(data, timeout=1):
-        return ser.write(data)
-
-    send_timeout = 25
-    accumulated_data = ""
-    # s_file_size=get_FileSize_128B(s_file)
-    s_file_size = get_FileSize_1k(s_file)
-
-    try:
-        ser = serial.Serial(port, baudrate)
-        modem = XMODEM(getc, putc, "xmodem1k")
-
-        # wait for the taget into xmodem mode ###
-        start_time = time.time()
-        while True:
-            if ser.in_waiting:
-                load_flag = ser.read(ser.in_waiting).decode('utf-8', 'ignore')
-                accumulated_data += load_flag
-            if "CCC" in accumulated_data:
-                accumulated_data = ""
-                break
-            if time.time() - start_time > send_timeout:
-                print(f"[load info] xmodem load failed, \
-                        serial data: {accumulated_data}")
-                exit(0)
-
-        global loadx_progress
-        global progress
-        with Progress(TextColumn("[progress.description]{task.description}"),
-                      BarColumn(),
-                      TextColumn("[progress.percentage]\
-                                 {task.percentage:>3.0f}%"),
-                      TimeRemainingColumn(),
-                      TimeElapsedColumn()) as progress:
-            loadx_progress = \
-                    progress.add_task(description=f'Load {s_tag} image',
-                                      total=s_file_size)
-            with open(s_file, 'rb') as stream:
-                success = modem.send(stream, timeout=60,
-                                     quiet=False, callback=s_callback)
-            time.sleep(0.5)
-            progress.stop()
-
-            # wait for the taget into console mode ###
-            start_time = time.time()
-            while True:
-                if ser.in_waiting:
-                    boot_flag = ser.read(ser.in_waiting).decode('utf-8',
-                                                                'ignore')
-                    accumulated_data += boot_flag
-                if "Horizon" in accumulated_data or success:
-                    accumulated_data = ""
-                    break
-                if time.time() - start_time > send_timeout:
-                    print(f"[load info] xmodem load failed, \
-                            serial data: {accumulated_data}")
-                    exit(0)
-
-            print('[load info] load {} succeed !'.format(s_tag))
-            # print(f'[load info] boot flag {boot_flag} success {success}')
-    except serial.SerialException as e:
-        print(f"Serial error: {e}")
-    finally:
-        if 'ser' in locals() and ser.is_open:
-            ser.close()
-
-
-def hb_xmodem_send_acore_file(s_tag, s_addr, s_file, port, baudrate):
-    def getc(size, timeout=1):
-        return ser.read(size) or None
-
-    def putc(data, timeout=1):
-        return ser.write(data)
-
-    send_timeout = 25
-    accumulated_data = ""
-    # s_file_size=get_FileSize_128B(s_file)
-    s_file_size = get_FileSize_1k(s_file)
-
-    try:
-        ser = serial.Serial(port, baudrate)
-        modem = XMODEM(getc, putc, "xmodem1k")
-
-        # wait for the taget into xmodem mode ###
-        start_time = time.time()
-        while True:
-            if ser.in_waiting:
-                load_flag = ser.read(ser.in_waiting).decode('utf-8', 'ignore')
-                accumulated_data += load_flag
-            if "CCC" in accumulated_data:
-                accumulated_data = ""
-                break
-            if time.time() - start_time > send_timeout:
-                print(f"[load info] xmodem load failed, \
-                        serial data: {accumulated_data}")
-                exit(0)
-
-        global loadx_progress
-        global progress
-        with Progress(TextColumn("[progress.description]{task.description}"),
-                      BarColumn(),
-                      TextColumn("[progress.percentage]\
-                                 {task.percentage:>3.0f}%"),
-                      TimeRemainingColumn(),
-                      TimeElapsedColumn()) as progress:
-            loadx_progress = \
-                    progress.add_task(description=f'Load {s_tag} image',
-                                      total=s_file_size)
-            with open(s_file, 'rb') as stream:
-                success = modem.send(stream, timeout=60,
-                                     quiet=False, callback=s_callback)
-            time.sleep(0.5)
-            progress.stop()
-
-            print('[load info] load {} succeed !'.format(s_tag))
-    except serial.SerialException as e:
-        print(f"Serial error: {e}")
-    finally:
-        if 'ser' in locals() and ser.is_open:
-            ser.close()
-
-
-def hb_xmodem_check_config(config_file):
-    global platform, board_type, uart_rate, hw_id
-    global cmd_load_sbl, sbl_pkg, cmd_exit
-    global spl_info, mcu_info
-    global acore_dtb, acore_bl31, acore_tee, acore_uboot
-    with open(config_file) as file_config_data:
-        load_data = json.load(file_config_data)
-        img_data = load_data['img_data']
-        platform = load_data['platform']
-        board_type = load_data['board_type']
-        uart_rate = load_data['uart_rate']
-        hw_id = load_data['hw_id']
-        print(f'[load info] platform: {platform} ||| board_type: {board_type} \
-                ||| uart_rate: {uart_rate} ||| hw_id: {hw_id}')
-
-        firmware_path = (f'out/{platform}/{board_type}')
-        cmd_load_sbl = img_data.get('cmd_load_sbl')
-        sbl_pkg = img_data.get('sbl_pkg')
-        cmd_exit = img_data.get('cmd_exit')
-        spl_info = img_data.get('spl_info')
-        mcu_info = img_data.get('mcu_info')
-        acore_dtb = img_data.get('acore_dtb')
-        acore_bl31 = img_data.get('acore_bl31')
-        acore_tee = img_data.get('acore_tee')
-        acore_uboot = img_data.get('acore_uboot')
-
-        if cmd_load_sbl:
-            hb_check_file(cmd_load_sbl, firmware_path)
-
-        if sbl_pkg:
-            hb_check_file(sbl_pkg, firmware_path)
-
-        if cmd_exit:
-            hb_check_file(cmd_exit, firmware_path)
-
-        if spl_info:
-            hb_check_file(spl_info, firmware_path)
-
-        if mcu_info:
-            hb_check_file(mcu_info, firmware_path)
-
-        if acore_dtb:
-            hb_check_file(acore_dtb, firmware_path)
-
-        if acore_bl31:
-            hb_check_file(acore_bl31, firmware_path)
-
-        if acore_tee:
-            hb_check_file(acore_tee, firmware_path)
-
-        if acore_uboot:
-            hb_check_file(acore_uboot, firmware_path)
-
-        file_config_data.close()
+        print(f"[load info] {tag} send failed.")
+    return success
 
 
 if __name__ == "__main__":
-    current_path = os.getcwd()
-    platform = ''
-    board_type = ''
-    uart_rate = ''
-    hw_id = ''
-    cmd_load_sbl = {}
-    sbl_pkg = {}
-    cmd_exit = {}
-    spl_info = {}
-    mcu_info = {}
-    acore_dtb = {}
-    acore_bl31 = {}
-    acore_tee = {}
-    acore_uboot = {}
+    parser = argparse.ArgumentParser(description="XMODEM SBL loader")
+    parser.add_argument(
+        '-m', '--mcu_img_name', type=str, default='Default',
+        help='mcu img name used, if not, it will use the config file.'
+    )
+    parser.add_argument(
+        '-c', '--config_file', type=str, default='j6b_sbl_xmodem_config.json',
+        help='config file used, default is j6b_sbl_xmodem_config.json'
+    )
+    parser.add_argument(
+        '-mp', '--mcu_uart_port', type=str, required=True,
+        help='mcu uart port'
+    )
+    parser.add_argument(
+        '-ap', '--acore_uart_port', type=str, required=True,
+        help='acore uart port'
+    )
+    parser.add_argument(
+        '-ml', '--mcu_log_path', type=str,
+        help='mcu log storage path'
+    )
+    parser.add_argument(
+        '-al', '--acore_log_path', type=str,
+        help='acore log storage path'
+    )
+    parser.add_argument(
+        '-bp', '--base_dir_path', type=str,
+        help='image files base path'
+    )
+    parser.add_argument(
+        '-dm', '--download_mode', type=str, default='kernel',
+        help='download mode: kernel/uboot/mcu_only, default is kernel'
+    )
+    parser.add_argument(
+        '-mt', "--mcu_test_time", type=float, default=-1,
+        help='mcu test time, if not, it will use the config file'
+    )
+    parser.add_argument(
+        '-se', '--security_mode', action='store_true',
+        help='if use secure mode'
+    )
+    parser.add_argument(
+        '-pr', '--log_to_screen', action='store_true',
+        help='if print log to screen when downloading'
+    )
+    args = parser.parse_args()
 
-    if len(sys.argv) < 3:
-        print('{}'.format(help_msg))
-        sys.exit(1)
+    if args.base_dir_path:
+        base_path = args.base_dir_path
 
-    uart_rate = 921600
-    config_file = sys.argv[1]
-    uart_port = sys.argv[2]
-    acore_uart_port = sys.argv[3]
+    print('[load info] MCU port:', args.mcu_uart_port)
+    print('[load info] ACORE port:', args.acore_uart_port)
+    print('[load info] config file:', args.config_file)
 
-    print('[load info] port: {}'.format(uart_port))
-    print('[load info] transfer file config: {}'.format(config_file))
+    ImageConfig = ImgPath(args.config_file, secure_mode=args.security_mode)
 
-    # check the config
-    hb_xmodem_check_config(config_file)
+    logger_mcu = start_serial_logger(
+        args.mcu_uart_port,
+        ImageConfig.uart_rate,
+        log_file=args.mcu_log_path,
+        print_log=args.log_to_screen
+    )
+    logger_acore = start_serial_logger(
+        args.acore_uart_port,
+        ImageConfig.uart_rate,
+        log_file=args.acore_log_path,
+        print_log=args.log_to_screen
+    )
 
-    # # set hw id
-    # send_serial_data(uart_port, uart_rate, f"set_hwid {hw_id}")
+    exit_code = 0
+    try:
+        for img in ImageConfig.image_list:
+            cfg = getattr(ImageConfig, img)
+            uart_port = (
+                args.mcu_uart_port
+                if cfg.uart_mode == "MCU"
+                else args.acore_uart_port
+            )
+            logger_use = (
+                logger_mcu
+                if cfg.uart_mode == "MCU"
+                else logger_acore
+            )
+            file_path = cfg.file
+            time_delay = cfg.time_delay
+            if img == "mcu_info":
+                if args.mcu_img_name != "Default":
+                    file_path = os.path.join(
+                        os.getcwd(),
+                        base_path,
+                        args.mcu_img_name
+                    )
+                if args.mcu_test_time != -1:
+                    time_delay = args.mcu_test_time
 
-    # load cmd_load_sbl
-    if cmd_load_sbl:
-        s_addr = cmd_load_sbl['addr']
-        img_file = cmd_load_sbl['file']
-        hb_xmodem_send_file('cmd_load_sbl', s_addr, img_file,
-                            uart_port, uart_rate)
+            success = hb_xmodem_send_file(
+                img,
+                cfg.addr,
+                file_path,
+                uart_port,
+                logger_use,
+                ImageConfig.uart_rate,
+                handshake_timeout=20
+            )
+            if not success:
+                print(f"[error] Failed to send {img}, aborting.")
+                exit_code = -1
+                break
 
-    # load sbl_pkg
-    if sbl_pkg:
-        s_addr = sbl_pkg['addr']
-        img_file = sbl_pkg['file']
-        hb_xmodem_send_file('sbl_pkg', s_addr, img_file, uart_port, uart_rate)
+            if img == "acore_uboot":
+                for i in range(10):
+                    logger_acore.send_data(b'\x03')
+                    time.sleep(0.5)
+                if args.download_mode == "uboot":
+                    break
+                elif args.download_mode == "kernel":
+                    logger_acore.send_data("boot\n")
 
-    # load cmd_exit
-    if cmd_exit:
-        s_addr = cmd_exit['addr']
-        img_file = cmd_exit['file']
-        hb_xmodem_send_file('cmd_exit', s_addr, img_file, uart_port, uart_rate)
+            start_time = time.time()
+            while time.time() - start_time < time_delay:
+                logger_use.read_and_log()
 
-    time.sleep(10)
-
-    # load spl
-    if spl_info:
-        s_addr = spl_info['addr']
-        img_file = spl_info['file']
-        hb_xmodem_send_file('spl_info', s_addr, img_file, uart_port, uart_rate)
-
-    # load mcu
-    if mcu_info:
-        s_addr = mcu_info['addr']
-        img_file = mcu_info['file']
-        hb_xmodem_send_file('mcu_info', s_addr, img_file, uart_port, uart_rate)
-
-    # load dtb
-    if acore_dtb:
-        s_addr = acore_dtb['addr']
-        img_file = acore_dtb['file']
-        hb_xmodem_send_acore_file('acore_dtb', s_addr, img_file,
-                                  acore_uart_port, uart_rate)
-
-    # load bl31
-    if acore_bl31:
-        s_addr = acore_bl31['addr']
-        img_file = acore_bl31['file']
-        hb_xmodem_send_acore_file('acore_bl31', s_addr, img_file,
-                                  acore_uart_port, uart_rate)
-
-    # load tee
-    if acore_tee:
-        s_addr = acore_tee['addr']
-        img_file = acore_tee['file']
-        hb_xmodem_send_acore_file('acore_tee', s_addr, img_file,
-                                  acore_uart_port, uart_rate)
-
-    # load uboot
-    if acore_uboot:
-        s_addr = acore_uboot['addr']
-        img_file = acore_uboot['file']
-        hb_xmodem_send_acore_file('acore_uboot', s_addr, img_file,
-                                  acore_uart_port, uart_rate)
-
-    ser = serial.Serial(acore_uart_port, uart_rate, timeout=0.1)
-    time.sleep(2)
-    start_time = time.time()
-    send_timeout = 10
-    accumulated_data = ""
-    send_str = '\n'
-    while True:
-        time.sleep(0.1)
-        ser.write(send_str.encode('utf-8'))
-        if ser.in_waiting:
-            load_flag = ser.read(ser.in_waiting).decode('utf-8', 'ignore')
-            accumulated_data += load_flag
-        if "Hobot" in accumulated_data:
-            accumulated_data = ""
-            print("console mode")
-            break
-        if "Listening for fastboot" in accumulated_data:
-            accumulated_data = ""
-            print("fastboot mode")
-            break
-        if time.time() - start_time > send_timeout:
-            print(f"[load info] xmodem load failed, \
-                       serial data: {accumulated_data}")
-            exit(0)
-    print("All load done")
+            if img == "mcu_info" and args.download_mode == "mcu_only":
+                break
+    finally:
+        stop_serial_logger()
+    sys.exit(exit_code)

@@ -46,7 +46,7 @@ The system software provides libidu.so for application use. Applications can dir
 
 
 API Reference:
-:doc:`Media Interface <../../api/media_api/api_media_display_en>`
+:doc:`Display Output System <../../api/media_api/api_media_display_en>`
 
 Binding Channel Solution
 ---------------------------------------------

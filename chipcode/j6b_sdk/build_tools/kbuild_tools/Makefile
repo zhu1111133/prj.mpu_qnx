@@ -15,7 +15,8 @@ kconfig = ${HR_TOP_DIR}/device/common/kconfig_files/Kconfig
 vendor_dir = ${HR_TOP_DIR}/device/horizon
 chip_defconfig = ${vendor_dir}/${CHIP_DIR}/defconfig/
 
-cur_board_config = ${HR_TOP_DIR}/.config
+cur_board_config = ${HR_TOP_DIR}/out/.config
+export KCONFIG_CONFIG=${cur_board_config}
 
 BoardConfig =
 save_target = ${chip_defconfig}/$(NAME)

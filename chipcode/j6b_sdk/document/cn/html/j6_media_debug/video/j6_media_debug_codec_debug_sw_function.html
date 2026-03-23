@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="7.3. 调试方法" href="j6_media_debug_codec_debug_dbg_method.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -419,6 +419,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -469,7 +483,7 @@
 <section id="id2">
 <h2 id="id2"><span class="section-number">7.2.1. </span>整体框架<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>MediaCodec子系统会提供音视频的编解码组件，原始流封装和视频录像等功能。该系统主要会封装底层codec硬件资源和软件编解码库，为上层提供编解码能力。
-开发者可以基于提供的编解码接口实现H265和H264视频的编解码功能，也可以使用视频录像功能实现摄像头数据的录制。</p>
+开发者可以基于提供的编解码接口实现H264/H265视频的编解码功能，也可以使用视频录像功能实现摄像头数据的录制。</p>
 <img alt="" class="align-center" src="../../_images/image16_j6b_qnx.png"/>
 </section>
 <section id="api">
@@ -522,7 +536,7 @@ buffer的空间大小为bit_rate*vbv_buffer_size/1000(kb)，该buffer的大小�
 <td><p>[10,3000]</p></td>
 <td><p>10</p></td>
 </tr>
-<tr class="row-even"><td><p>ctu_level_rc_enalbe</p></td>
+<tr class="row-even"><td><p>ctu_level_rc_enable</p></td>
 <td><p>H264/H265的码率控制可以工作在CTU级别的控制，该模式可以达到更高精度的码率控制，但是会损失编码图像质量，该模式不可以和ROI编码一起工作，当使能ROI编码时，该功能自动失效。 </p></td>
 <td><p>[0,1]</p></td>
 <td><p>0</p></td>
@@ -569,13 +583,13 @@ buffer的空间大小为bit_rate*vbv_buffer_size/1000(kb)，该buffer的大小�
 </tr>
 <tr class="row-odd"><td><p>max_delta_qp</p></td>
 <td><p>当hvs_qp_enable使能后有效，指定HVS
-qp值的最大偏差范围。</p></td>
+QP值的最大偏差范围。</p></td>
 <td><p>[0,51]</p></td>
 <td><p>10</p></td>
 </tr>
 <tr class="row-even"><td><p>qp_map_enable</p></td>
 <td><p>使能ROI编码时的QP
-map</p></td>
+Map</p></td>
 <td><p>[0,1]</p></td>
 <td><p>0</p></td>
 </tr>
@@ -610,7 +624,7 @@ map</p></td>
 <td><p>30</p></td>
 </tr>
 <tr class="row-odd"><td><p>qp_map_enable</p></td>
-<td><p>使能ROI编码时的QP map</p></td>
+<td><p>使能ROI编码时的QP Map</p></td>
 <td><p>[0,1]</p></td>
 <td><p>0</p></td>
 </tr>
@@ -655,11 +669,11 @@ map</p></td>
 <td><p>63</p></td>
 </tr>
 <tr class="row-odd"><td><p>vbv_buffer_size</p></td>
-<td><p>指定VBVBuffer的大小，单位是ms；实际的VBVbuffer的空间大小为bit_rate*vbv_buffer_size/1000（kb），该buffer的大小会影响编码图像质量和码率控制精度。当该buffer比较小时，码率控制精确度高，但图像编码质量较差；当该buffer比较大时，图像编码质量高，但是码率波动大。</p></td>
+<td><p>指定VBV Buffer的大小，单位是ms；实际的VBV buffer的空间大小为bit_rate*vbv_buffer_size/1000（kb），该buffer的大小会影响编码图像质量和码率控制精度。当该buffer比较小时，码率控制精确度高，但图像编码质量较差；当该buffer比较大时，图像编码质量高，但是码率波动大。</p></td>
 <td><p>[10,3000]</p></td>
 <td><p>3000</p></td>
 </tr>
-<tr class="row-even"><td><p>ctu_level_rc_enalbe</p></td>
+<tr class="row-even"><td><p>ctu_level_rc_enable</p></td>
 <td><p>H264/H265的码率控制可以工作在CTU级别的控制，该模式可以达到更高精度的码率控制，但是会损失编码图像质量，该模式不可以和ROI编码一起工作，当使能ROI编码时，该功能自动失效。 </p></td>
 <td><p>[0,1]</p></td>
 <td><p>0</p></td>
@@ -705,12 +719,12 @@ map</p></td>
 <td><p>2</p></td>
 </tr>
 <tr class="row-odd"><td><p>max_delta_qp</p></td>
-<td><p>当hvs_qp_enable使能后有效，指定HVSqp值的最大偏差范围。</p></td>
+<td><p>当hvs_qp_enable使能后有效，指定HVS QP值的最大偏差范围。</p></td>
 <td><p>[0,51]</p></td>
 <td><p>10</p></td>
 </tr>
 <tr class="row-even"><td><p>qp_map_enable</p></td>
-<td><p>使能ROI编码时的QPmap</p></td>
+<td><p>使能ROI编码时的QPMap</p></td>
 <td><p>[0,1]</p></td>
 <td><p>0</p></td>
 </tr>
@@ -780,12 +794,12 @@ map</p></td>
 <td><p>30</p></td>
 </tr>
 <tr class="row-even"><td><p>qp_map_array</p></td>
-<td><p>指定QPmap表，需要为每一个宏块或subCTU指定一个QP值。每个QP值占一个字节，并且按照光栅扫描方向排序。</p></td>
+<td><p>指定QpMap表，需要为每一个宏块或subCTU指定一个QP值。每个QP值占一个字节，并且按照光栅扫描方向排序。</p></td>
 <td><p>指针地址</p></td>
 <td><p>NULL</p></td>
 </tr>
 <tr class="row-odd"><td><p>qp_map_array_count</p></td>
-<td><p>指定QPmap表的大小。</p></td>
+<td><p>指定QP Map表的大小。</p></td>
 <td><p>[0,
 MC_VIDEO_MAX_SUB_CTU_NUM]&amp;&amp;(ALIGN64(picWidth)&gt;&gt;5)*(ALIGN64(picHeight)&gt;&gt;5)</p></td>
 <td><p>0</p></td>

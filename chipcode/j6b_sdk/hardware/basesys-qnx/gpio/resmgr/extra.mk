@@ -21,5 +21,4 @@ EXTRA_INCVPATH += $(PROJECT_ROOT)/../../sysfs/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../pinctrl_client/public
 
 # powerman
-EXTRA_INCVPATH += $(PROJECT_ROOT)/../../libhb_powman/include
-
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../../install/usr/include/

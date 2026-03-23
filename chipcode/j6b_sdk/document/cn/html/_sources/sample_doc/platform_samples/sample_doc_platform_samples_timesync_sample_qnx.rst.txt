@@ -17,9 +17,9 @@ timesync sample
 
 上图时间同步流程总结如下：
 
-* 外部gptp master设备作为整个J6X的时间源；
-* 首先通过MCU侧gptp时间同步将gptp master的时间同步给MCU侧的Stbm，该过程持续进行；
-* gptp master的时间同步给Stbm之后，MCU timesync软件将该时间同步给RTC；
+* 外部gPTP master设备作为整个J6X的时间源；
+* 首先通过MCU侧gPTP时间同步将gPTP master的时间同步给MCU侧的Stbm，该过程持续进行；
+* gPTP master的时间同步给Stbm之后，MCU timesync软件将该时间同步给RTC；
 * 接下来Acore timesync_sample软件将RTC时间同步到Acore网卡和QNX系统时间;
 
 特性说明：
@@ -36,8 +36,8 @@ timesync sample
 
 上图时间同步流程总结如下：
 
-* 外部gptp master设备作为整个J6X的时间源；
-* 首先通过ptpd2软件将gptp master的时间同步给Acore侧的网卡；然后将网卡时间同步给QNX系统时间，该过程持续进行；
+* 外部gPTP master设备作为整个J6X的时间源；
+* 首先通过ptpd2软件将gPTP master的时间同步给Acore侧的网卡；然后将网卡时间同步给QNX系统时间，该过程持续进行；
 * 接下来通过Acore timesync_sample软件将网卡时间同步给MCU侧RTC和Stbm；
 
 特性说明：
@@ -53,9 +53,9 @@ timesync sample
 
 上图时间同步流程总结如下：
 
-* gptp master作为整个J6X的时间源；
-* gptp master的时间首先通过gptp同步到MCU的StbmPhc，该过程持续进行；
-* gptp master的时间同步给StbmPhc之后，MCU侧timesync软件将StbmPhc的时间同步给RTC，该过程只同步一次；
+* gPTP master作为整个J6X的时间源；
+* gPTP master的时间首先通过gPTP同步到MCU的StbmPhc，该过程持续进行；
+* gPTP master的时间同步给StbmPhc之后，MCU侧timesync软件将StbmPhc的时间同步给RTC，该过程只同步一次；
 * 之后，Acore timesync_sample软件一边将StbmPhc的时间同步给Acore QNX系统时间，一边将RTC时间同步给Acore网卡时间；
 
 特性说明：
@@ -96,23 +96,24 @@ MCU编译
 
 编译环境
 >>>>>>>>
- MCU侧本sample的编译环境使用MCU代码中的build工具，请参考: :doc:`MCU代码编译指南 <../../j6_mcu_guide/mcu_os_dev_guide/j6_sysdev_mcu_0_build>`。
+
+MCU侧本sample的编译环境使用MCU代码中的build工具，请参考: :doc:`MCU代码编译指南 <../../j6_mcu_guide/mcu_os_dev_guide/j6_sysdev_mcu_0_build>`。
 
 编译说明
 >>>>>>>>
 
-        * 对于编译product（product镜像是指完整的AUTOSAR产品镜像，需要您根据自己的工程场景自行补充BSW/RTE/SWC等相关源码）
+* 对于编译product（product镜像是指完整的AUTOSAR产品镜像，需要您根据自己的工程场景自行补充BSW/RTE/SWC等相关源码）
 
-        .. code:: bash
+.. code:: bash
 
-               # 进入Build/Autosar目录
-               python build_autosar.py product evm onebox j6b # 硬件板或者项目名，比如这个的evm onebox j6b表示地平线evm onebox板 j6b代表J6B板子
+       # 进入Build/Autosar目录
+       python build_autosar.py product evm onebox j6b # 硬件板或者项目名，比如这个的evm onebox j6b表示地平线evm onebox板 j6b代表J6B板子
 
 
 注意事项
 >>>>>>>>
 
-地平线提供的MCU镜像中默认没有打开ptp至RTC连续同步的功能，而是默认ptp至RTC只同步一次时间，这是通过宏 PRODUCT_IMAGE 的定义实现的。这部分的配置在 ./Service/TimeSync/src/Hobot_TimeSync.c 文件中，内容如下：
+地平线提供的MCU镜像中默认没有打开ptp至RTC连续同步的功能，而是默认ptp至RTC只同步一次时间，这是通过宏 PRODUCT_IMAGE 的定义实现的。这部分的配置在 {mcu_dir}/mcu/Service/TimeSync/src/Hobot_TimeSync.c 文件中，内容如下：
 
 .. code:: C
 
@@ -186,7 +187,7 @@ J6B Evm
 
 - 烧写好支持MCU侧时间同步服务的MCU固件。
 
-- 若需要运行gptp时间同步，需要保证网络连通。
+- 若需要运行gPTP时间同步，需要保证J6X与外部gPTP master设备网络连通。
 
 
 运行指南
@@ -222,7 +223,7 @@ MCU侧通过宏PRODUCT_IMAGE默认关闭了ptp至RTC连续同步的功能，详�
 
 Acore 时间同步log如下：
 
-.. code:: shell
+.. code:: text
 
     ************************************************
     Monotonic time: second = 49, nanosecond = 923999619
@@ -254,7 +255,7 @@ Acore log说明：
 
 MCU时间同步log如下：
 
-.. code:: shell
+.. code:: text
 
     [078147.338808 0]*
     [078147.339857 0]RTC snapshot time:1706384759.555610708
@@ -265,9 +266,9 @@ MCU时间同步log如下：
     [078147.355721 0]Rtc Time: 1706384759s 572487162ns
     [078148.338808 0]*
 
-此外还有EthTSyn模块的调试log：
+此外还有EthTSync模块的调试log：
 
-.. code:: shell
+.. code:: text
 
     [015.723254 0]ptp ori_t: 0 946686871s.707313482ns, cor_t: 0 0s.125718394ns
     [015.793649 0]ptp ori_t: 0 946686871s.832916402ns, cor_t: 0 0s.063100132ns
@@ -275,7 +276,7 @@ MCU时间同步log如下：
     [015.974639 0]ptp ori_t: 0 946686872s.083126990ns, cor_t: 0 0s.000238891ns
     [016.105366 0]ptp ori_t: 0 946686872s.208244934ns, cor_t: 0 0s.000302300ns
 
-EthTSyn的log会在每次接收到ptp报文的时候出现，和时间同步的log没有固定的顺序关系。
+EthTSync的log会在每次接收到ptp报文的时候出现，和时间同步的log没有固定的顺序关系。
 
 MCU log说明：
 
@@ -296,7 +297,7 @@ MCU log说明：
 时间源接入Acore的单时间域方案
 """""""""""""""""""""""""""""""""
 
-MCU侧在./Service/TimeSync/src/Hobot_TimeSync.c代码中进行如下配置修改：
+MCU侧在{mcu_dir}/mcu/Service/TimeSync/src/Hobot_TimeSync.c代码中进行如下配置修改：
 
 .. code:: C
 
@@ -329,11 +330,11 @@ MCU侧在./Service/TimeSync/src/Hobot_TimeSync.c代码中进行如下配置修�
 
 MCU侧的修改需要注意 PRODUCT_IMAGE 宏的影响，详细内容请参考上述注意事项章节。
 
-此外，还应该注意的是，此方案中MCU不应该作为Slave接入EthTSyn服务或者CanTSyn服务，否则会造成Stbm时间异常。
+此外，还应该注意的是，此方案中MCU不应该作为Slave接入EthTSync服务或者CanTSync服务，否则会造成Stbm时间异常。
 
-目前MCU工程默认配置是作为Slave接入EthTSyn服务，因此需要在MCU侧的HorizonTask.c文件进行如下修改：
+目前MCU工程默认配置是作为Slave接入EthTSync服务，因此需要在MCU侧的HorizonBswTask.c文件进行如下修改：
 
-- 在./Target/Target_J6B/Target-hobot/target/HorizonBswTask.c文件（请根据具体工程查找对应路径）中删除EthTSyn_MainFunction函数。如果没有该函数请忽略即可。
+- 在{mcu_dir}/mcu/Target/Target_J6B/Target-hobot/target/HorizonBswTask.c文件（请根据具体工程查找对应路径）中删除EthTSyn_MainFunction函数。如果没有该函数请忽略即可。
 
 刷写启动后，执行如下命令，第一条命令设置log等级，允许输出打印到控制台；第二条命令启动ptp时间同步，将外部ptp master时间同步到Acore网卡，
 同时将网卡时间同步到QNX系统时间；第四条命令启动时间同步程序，将Acore网卡时间同步给MCU侧RTC和Stbm。
@@ -348,14 +349,14 @@ MCU侧的修改需要注意 PRODUCT_IMAGE 宏的影响，详细内容请参考�
 
 关键参数说明：
 
--p 1: 同步网卡1的时间；          -p 0: 同步网卡0的时间(默认);    板子的网卡硬件存在差异，按照实际使用的情况而定
+-p 1：同步网卡1的时间；          -p 0：同步网卡0的时间(默认);    板子的网卡硬件存在差异，按照实际使用的情况而定
 
--r: 将Acore网卡时间同步给MCU RTC时间
+-r：将Acore网卡时间同步给MCU RTC时间
 
 
 Acore时间同步log如下：
 
-.. code:: shell
+.. code:: text
 
     ************************************************
     Monotonic time: second = 57, nanosecond = 917467580
@@ -372,7 +373,7 @@ Acore log说明：
 
 MCU时间同步log如下：
 
-.. code:: shell
+.. code:: text
 
     [016074.204581 0]*
     [016074.206571 0]RTC snapshot time:1706324048.361455192
@@ -386,9 +387,9 @@ MCU时间同步log如下：
     [016075.092754 0]Rtc Time: 1706324049s 249606722ns
     [016075.204581 0]*
 
-此外还有EthTSyn模块的调试log：
+此外还有EthTSync模块的调试log：
 
-.. code:: shell
+.. code:: text
 
     [015.723254 0]ptp ori_t: 0 946686871s.707313482ns, cor_t: 0 0s.125718394ns
     [015.793649 0]ptp ori_t: 0 946686871s.832916402ns, cor_t: 0 0s.063100132ns
@@ -396,7 +397,7 @@ MCU时间同步log如下：
     [015.974639 0]ptp ori_t: 0 946686872s.083126990ns, cor_t: 0 0s.000238891ns
     [016.105366 0]ptp ori_t: 0 946686872s.208244934ns, cor_t: 0 0s.000302300ns
 
-EthTSyn的log会在每次接收到ptp报文的时候出现，和时间同步的log没有固定的顺序关系。需要注意的是，Acore的单时间域方案中，MCU不从EthTSyn获取时间。因此可以忽略EthTSyn的log。
+EthTSync的log会在每次接收到ptp报文的时候出现，和时间同步的log没有固定的顺序关系。需要注意的是，Acore的单时间域方案中，MCU不从EthTSync获取时间。因此可以忽略EthTSync的log。
 
 MCU log说明：
 
@@ -406,13 +407,13 @@ MCU log说明：
 
 "ptp ori_t: 0 946686871s.707313482ns, cor_t: 0 0s.125718394ns" 表示从ptp报文获取的原始时间和偏移校正时间，分别对应“ptp 原始时间：secondsHi=0，seconds=946686871 nanoseconds = 707313482， 校正时间：secondsHi=0，seconds=0 nanoseconds = 125718394”。ptp的原始时间和校正时间两者之和就是ptp报文传递的真实时间。
 
-注意，实际交付的软件不包含gPTP功能，此处EthTSyn 和 Stbm相关的打印，仅为地平线内部功能演示。
+注意，实际交付的软件不包含gPTP功能，此处EthTSync 和 Stbm相关的打印，仅为地平线内部功能演示。
 
 
 时间源接入MCU的双时间域方案
 """""""""""""""""""""""""""""""""
 
-MCU侧在./Service/TimeSync/src/Hobot_TimeSync.c代码中进行如下配置修改：
+MCU侧在{mcu_dir}/mcu/Service/TimeSync/src/Hobot_TimeSync.c代码中进行如下配置修改：
 
 .. code:: C
 
@@ -445,7 +446,7 @@ MCU侧在./Service/TimeSync/src/Hobot_TimeSync.c代码中进行如下配置修�
 
 MCU侧的修改需要注意 PRODUCT_IMAGE 宏的影响，详细内容请参考上述注意事项章节。
 
-MCU侧在./Service/TimeSync/src/TimeKeeper_RTC.c代码中进行如下配置修改：
+MCU侧在{mcu_dir}/mcu/Service/TimeSync/src/TimeKeeper_RTC.c代码中进行如下配置修改：
 
 .. code:: C
 
@@ -474,21 +475,21 @@ MCU侧在./Service/TimeSync/src/TimeKeeper_RTC.c代码中进行如下配置修�
 
 关键参数说明：
 
--s 1: 同步系统时间(默认)；       -s 0: 不同步系统时间
+-s 1：同步系统时间(默认)；       -s 0：不同步系统时间
 
--b: 将MCU侧Stbm时间同步到Acore QNX系统时间
+-b：将MCU侧Stbm时间同步到Acore QNX系统时间
 
--e 1: 使用调频机制(默认)；       -e 0: 使用调相机制
+-e 1：使用调频机制(默认)；       -e 0：使用调相机制
 
--p 1: 同步网卡1的时间；          -p 0: 同步网卡0的时间(默认);    板子的网卡硬件存在差异，按照实际使用的情况而定
+-p 1：同步网卡1的时间；          -p 0：同步网卡0的时间(默认);    板子的网卡硬件存在差异，按照实际使用的情况而定
 
--w: 设置报警误差阈值(默认值1000000，单位：ns)
+-w：设置报警误差阈值(默认值1000000，单位：ns)
 
 -n：设置网卡时间误差的报警阈值(默认值100000，单位：ns)
 
 Acore时间同步log如下：
 
-.. code:: shell
+.. code:: text
 
     ************************************************
     Monotonic time: second = 56, nanosecond = 913351000
@@ -517,7 +518,7 @@ MCU侧进行时间同步，时间同步质量在MCU侧查看。
 
 MCU时间同步log如下：
 
-.. code:: shell
+.. code:: text
 
     [0285.214948 0]*
     [0285.219564 0]Stbm(PHC) snapshot time:1706307649.747098714
@@ -528,9 +529,9 @@ MCU时间同步log如下：
     [0285.230526 0]Rtc Time: 1706307649s 760233898ns
     [0286.214948 0]*
 
-此外还有EthTSyn模块的调试log：
+此外还有EthTSync模块的调试log：
 
-.. code:: shell
+.. code:: text
 
     [015.723254 0]ptp ori_t: 0 946686871s.707313482ns, cor_t: 0 0s.125718394ns
     [015.793649 0]ptp ori_t: 0 946686871s.832916402ns, cor_t: 0 0s.063100132ns
@@ -538,7 +539,7 @@ MCU时间同步log如下：
     [015.974639 0]ptp ori_t: 0 946686872s.083126990ns, cor_t: 0 0s.000238891ns
     [016.105366 0]ptp ori_t: 0 946686872s.208244934ns, cor_t: 0 0s.000302300ns
 
-EthTSyn的log会在每次接收到ptp报文的时候出现，和时间同步的log没有固定的顺序关系。
+EthTSync的log会在每次接收到ptp报文的时候出现，和时间同步的log没有固定的顺序关系。
 
 MCU log说明：
 
@@ -555,7 +556,9 @@ MCU log说明：
 
 "ptp ori_t: 0 946686871s.707313482ns, cor_t: 0 0s.125718394ns" 表示从ptp报文获取的原始时间和偏移校正时间，分别对应“ptp 原始时间：secondsHi=0，seconds=946686871 nanoseconds = 707313482， 校正时间：secondsHi=0，seconds=0 nanoseconds = 125718394”。ptp的原始时间和校正时间两者之和就是ptp报文传递的真实时间。
 
+.. attention::
 
-注意，实际交付的软件不包含gPTP功能，此处EthTSyn 和 Stbm相关的打印，仅为地平线内部功能演示。
+    实际交付的软件不包含gPTP功能，此处EthTSync 和 Stbm相关的打印，仅为地平线内部功能演示。
 
-注意，如上sample中的Log仅供参考，用户实际运行的Log和本文Log可能会有一些小差异，以实际运行为主。
+    如上sample中的Log仅供参考，用户实际运行的Log和本文Log可能会有一些小差异，以实际运行为主。
+

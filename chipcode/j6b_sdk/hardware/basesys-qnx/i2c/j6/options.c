@@ -31,6 +31,7 @@ void i2c_slogf(const unsigned i2cverbose, unsigned vbose, const char *fmt, ...)
         if (-1 == status) {
             //coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
             va_start(arg, fmt);
+            //coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
             status = vfprintf(stderr, fmt, arg);
             //coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
             va_end(arg);
@@ -97,24 +98,28 @@ int32_t hobot_j6i2c_parse_options(hobot_j6i2c_t *dev, int32_t argc, char *argv[]
                 //coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
                 interface = (unsigned int)strtoul(optarg, &optarg, 0);
                 //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+                //coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
                 dev->bus_num = (int16_t)interface;
                 break;
             case (int32_t)'p':
                 //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
                 //coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
                 //coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+                //coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
                 dev->physbase = (uint32_t)strtoul(optarg, NULL, 0);
                 break;
             case (int32_t)'i':
                 //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
                 //coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
                 //coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+                //coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
                 dev->irq = (uint32_t)strtoul(optarg, NULL, 0);
                 break;
 			case (int32_t)'v':
                 //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
                 //coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
                 //coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+                //coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
                 dev->verbose = (int32_t)strtoul(optarg, NULL, 0);
                 break;
             case (int32_t)'?':

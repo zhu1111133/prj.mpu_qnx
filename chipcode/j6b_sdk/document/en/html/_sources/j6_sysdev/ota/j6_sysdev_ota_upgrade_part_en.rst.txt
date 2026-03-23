@@ -1,7 +1,7 @@
 J6X OTA Upgrade Endpoint Introduction
 =====================================
 
-J6X provides libupdate.so externally, which contains the APIs required for upgrades. For API definitions, please refer to :doc:`OTA api <../../api/basic_api/api_basic_ota_en>`.
+J6X provides libupdate.so externally, which contains the APIs required for upgrades. For API definitions, please refer to :doc:`J6X OTA API Introduction <../../api/basic_api/api_basic_ota_en>`.
 
 ota_tool Usage
 -------------------------
@@ -13,7 +13,6 @@ ota_tool Usage
    ota_tool Usage:
       -v, --version                      get this library's version,
                                              system version,
-                                             antirollback version
       -b, --boot                         check ota update status when boot.
       -s, --setpartition [partition]     set A/B slot partition, 0--A; 1--B.
       -g, --getpartition                 get A/B slot partition, 0--A; 1--B.
@@ -30,7 +29,7 @@ Parameter descriptions:
 
 -  -h displays help information
 
--  -v retrieves the libupdate.so version, current system software version, and antirollback version
+-  -v retrieves the libupdate.so version, current system software version
 
 -  -b checks the OTA update status upon boot (this is automatically triggered after system startup; users need not concern themselves with it)
 
@@ -146,7 +145,7 @@ ota_update_all_img
 
 4. Wait until `otaGetResult` returns `OTA_UPGRADE_SUCCESS` or `OTA_UPGRADE_FAILED`. During the wait, call `otaGetProgress`, `otaGetResult`, and `otaGetUpdatingImageName` to obtain upgrade progress, result, and the image being upgraded, and call `OTA_show_Process_Bar` to display this information on the console
 
-5. If the upgrade result `otaGetResult` is `OTA_UPGRADE_SUCCESS`, consider the upgrade successful, call `otaSetPartition` to set the ab slot to the opposite slot, then reboot the SoC
+5. If the upgrade result `otaGetResult` is `OTA_UPGRADE_SUCCESS`, consider the upgrade successful, call `otaSetPartition` to set the ab slot to the opposite slot, then reboot the SOC
 
 .. image:: media_en/otatool-ota_update_all_img.png
    :align: center
@@ -223,8 +222,13 @@ After J6 boots, a `hobot-otatool.service` service is started, which calls `ota_t
 
 6. Call `otaMarkOTASuccessful` to mark boot success
 
-7. Call `otaPartitionSync` to synchronize AB partitions and BAK partitions
+7. Call `otaPartitionSync` to synchronize AB partitions
 
 .. image:: media_en/otatool-ota_boot_check.png
    :align: center
    :alt: Framework
+
+
+OTA Abnormal Scenarios such as Power Loss and Restart
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Only normal booting is guaranteed; OTA must be restarted from the beginning.

@@ -3,7 +3,7 @@
 
 假设和限制
 ---------------------------------------------------------------------
-- 在开启WdgEnableFlushByself的情况下，AUTOSAR 4.4.0标准接口：Wdg_SetMode及Wdg_SetTriggerConditon使用方式有所变动，具体请参考集成指导章节。
+- 在开启宏WdgEnableFlushByself的情况下，AUTOSAR 4.4.0标准接口：Wdg_SetMode及Wdg_SetTriggerCondition使用方式有所变动，具体请参考集成指导章节。
 - 在关闭宏WDG_DISABLE_ALLOWED的情况下，不能重复调用AUTOSAR 4.4.0标准接口：Wdg_Init。
 
 依赖
@@ -11,7 +11,7 @@
 - COMMON：COMMON模块包含所有MCAL模块所需的通用文件或者定义。
 - DET：DET 模块用于启用开发错误检测。使用的 API 函数是 Det_ReportError()。开发错误检测的激活或者停用可使用Wdg Dev Error Detection配置参数进行配置。
 - RESOURCE：RESOURCE模块用于选择微控制器衍生产品。
-- Os：Os模块用于操作系统配置。驱动模块需要Os来检索应用信息。
+- OS：OS模块用于操作系统配置。驱动模块需要OS来检索应用信息。
 - MCU：MCU 驱动程序为其他驱动软件模块所需的基本微控制器初始化、关断功能、复位和微控制器特定功能提供服务。在使用 WDG 驱动程序之前，需要初始化时钟
 - GPT: GPT驱动程序可以为其他驱动软件模块提供定时器功能。当使用外部定时器喂狗的模式时，需要调用GPT模块的相关接口。
 

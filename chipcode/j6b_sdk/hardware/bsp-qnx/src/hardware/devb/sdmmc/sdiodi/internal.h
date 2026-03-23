@@ -44,13 +44,13 @@
 //#define SDIO_TRACE
 #define SDIO_TRACE_EVENT				1
 
-#define SDIO_VENDOR_ID_WILDCARD			0xffff
-#define SDIO_DEVICE_ID_WILDCARD			0xffff
+#define SDIO_VENDOR_ID_WILDCARD			0xffffU
+#define SDIO_DEVICE_ID_WILDCARD			0xffffU
 
 #define SDIO_PRIORITY					21
 #define SDIO_INVALID_NUM				(-0xBAD1)
 #define SDIO_STACK_SIZE					32768//16384
-#define SDIO_TSTATE_CREATING			0x00
+#define SDIO_TSTATE_CREATING			0x00U
 #define SDIO_TSTATE_INITIALIZED			0x01
 #define SDIO_TSTATE_INIT_FAILURE		0x02
 
@@ -64,12 +64,12 @@
 
 #define SDIO_CMD_RETRIES				3
 #define SDIO_RESET_RETRIES				3
-#define SDIO_MAX_BUS_ERRS				2
-#define SDIO_DFLT_BLKSZ					512
-#define SDIO_BLKSZ_512					512
-#define SDIO_BLKSZ_4K					4096
-#define SDIO_CLK_INIT					400000
-#define SDIO_TIMEOUT_MS_TO_NS( _to )	( (uint64_t)( _to ) * 1000LL * 1000LL )
+#define SDIO_MAX_BUS_ERRS				2U
+#define SDIO_DFLT_BLKSZ					512U
+#define SDIO_BLKSZ_512					512U
+#define SDIO_BLKSZ_4K					4096U
+#define SDIO_CLK_INIT					400000U
+#define SDIO_TIMEOUT_MS_TO_NS( _to )	( (uint64_t)( _to ) * 1000ULL * 1000ULL )
 
 #define SDIO_CHK_GEN( _d )		( (_d)->instance.generation != (_d)->hc->generation )
 
@@ -93,14 +93,15 @@ typedef struct _sdio_pci_dev		sdio_pci_dev_t;
 #define DTR_MAX_SDR12			25000000
 #define DTR_MAX_HS400			200000000
 #define DTR_MAX_HS200			200000000
-#define DTR_MAX_HS52			52000000
-#define DTR_MAX_HS26			26000000
-#define DTR_MIN_LS				100000
-#define DTR_HS_DEC				5000000
-#define DTR_LS_DEC				50000
+#define DTR_MAX_HS52			52000000U
+#define DTR_MAX_HS26			26000000U
+#define DTR_MIN_LS				100000U
+#define DTR_HS_DEC				5000000U
+#define DTR_LS_DEC				50000U
 
 struct _sdio_product {
 	_Uint32t		did;			// device id
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	_Uint32t		class;
 	_Uint32t		aflags;
 	char			*name;
@@ -114,7 +115,7 @@ struct _sdio_vendor {
 	sdio_product_t	*chipsets;
 };
 
-#define DEV_ERRATA_WILDCARD		(~0)
+#define DEV_ERRATA_WILDCARD		(~(0U))
 
 struct _sdio_device_errata {
 	char		*pnm;
@@ -124,8 +125,8 @@ struct _sdio_device_errata {
 	uint32_t	prv_e;
 	uint32_t	erev;
 
-#define DEV_ERRATA_ACMD12			0x01
-#define DEV_ERRATA_DISCARD_SUP		0x02
+#define DEV_ERRATA_ACMD12			0x01U
+#define DEV_ERRATA_DISCARD_SUP		0x02U
 	uint32_t	errata;
 	uint32_t	rsettle;
 };
@@ -161,10 +162,10 @@ struct _sdio_hc_entry {
 	_Uint32t	nentries;
 	int			(*dinit)(sdio_hc_t *);
 
-#define PM_IDLE			0
-#define PM_ACTIVE		1
-#define PM_SLEEP		2
-#define PM_SUSPEND		3
+#define PM_IDLE			0U
+#define PM_ACTIVE		1U
+#define PM_SLEEP		2U
+#define PM_SUSPEND		3U
 	int			(*pm)(sdio_hc_t *, uint32_t action);
 	int			(*cmd)(sdio_hc_t *, sdio_cmd_t *);
 	int			(*abort)(sdio_hc_t *, sdio_cmd_t *);
@@ -177,20 +178,21 @@ struct _sdio_hc_entry {
 #define HC_EV_BS		20	// board specific events start here
 	int			(*event)(sdio_hc_t *, sdio_event_t *);
 #define CD_RMV			0x00		// card removed
-#define CD_INS			0x01		// card inserted
-#define CD_WP			0x80		// card write protected
+#define CD_INS			0x01U		// card inserted
+#define CD_WP			0x80U		// card write protected
 	int			(*cd)(sdio_hc_t *);
 
 	int			(*pwr)(sdio_hc_t *, uint32_t vdd);
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	int			(*clk)(sdio_hc_t *, uint32_t clk);
 
 #define BUS_MODE_OPEN_DRAIN		0
 #define BUS_MODE_PUSH_PULL		1
 	int			(*bus_mode)(sdio_hc_t *, uint32_t mode);
 
-#define BUS_WIDTH_1				1
-#define BUS_WIDTH_4				4
-#define BUS_WIDTH_8				8
+#define BUS_WIDTH_1				1U
+#define BUS_WIDTH_4				4U
+#define BUS_WIDTH_8				8U
 	int			(*bus_width)(sdio_hc_t *, uint32_t width);
 
 #define TIMING_HS400			9
@@ -204,10 +206,10 @@ struct _sdio_hc_entry {
 #define TIMING_LS				1
 	int			(*timing)(sdio_hc_t *, uint32_t timing);
 
-#define SIGNAL_VOLTAGE_3_3		1
-#define SIGNAL_VOLTAGE_3_0		2
-#define SIGNAL_VOLTAGE_1_8		3
-#define SIGNAL_VOLTAGE_1_2		4
+#define SIGNAL_VOLTAGE_3_3		1U
+#define SIGNAL_VOLTAGE_3_0		2U
+#define SIGNAL_VOLTAGE_1_8		3U
+#define SIGNAL_VOLTAGE_1_2		4U
 	int			(*signal_voltage)(sdio_hc_t *, uint32_t sv);
 
 #define	DRV_TYPE_B				1
@@ -225,23 +227,23 @@ struct _sdio_dev {
 
 	_Uint32t				dtype;			// device type
 
-#define DEV_FLAG_PRESENT		0x001		// device present
-#define DEV_FLAG_LOCKED			0x002
-#define DEV_FLAG_INVALID_CARD	0x004
-#define DEV_FLAG_MEDIA_CHANGE	0x008
-#define DEV_FLAG_IDLE			0x010
-#define DEV_FLAG_ACTIVE			0x020
-#define DEV_FLAG_SLEEP			0x040
-#define DEV_FLAG_HS				0x080		// high speed
-#define DEV_FLAG_HS200			0x100		// high speed 200
-#define DEV_FLAG_HS400			0x200		// high speed 400
-#define DEV_FLAG_DDR			0x400		// DDR
-#define DEV_FLAG_UHS			0x800		// UHS
-#define DEV_FLAG_BKOPS			0x1000		// BKOPS
-#define DEV_FLAG_SIG_ERR		0x2000		// signal switch error
-#define DEV_FLAG_WRITE_PROTECT	0x4000		// write protected
-#define DEV_FLAG_WCE			0x8000		// Write Cache Enable
-#define DEV_FLAG_HS400ES		0x10000		// high speed 400 enhanced strobe
+#define DEV_FLAG_PRESENT		0x001U		// device present
+#define DEV_FLAG_LOCKED			0x002U
+#define DEV_FLAG_INVALID_CARD	0x004U
+#define DEV_FLAG_MEDIA_CHANGE	0x008U
+#define DEV_FLAG_IDLE			0x010U
+#define DEV_FLAG_ACTIVE			0x020U
+#define DEV_FLAG_SLEEP			0x040U
+#define DEV_FLAG_HS				0x080U		// high speed
+#define DEV_FLAG_HS200			0x100U		// high speed 200
+#define DEV_FLAG_HS400			0x200U		// high speed 400
+#define DEV_FLAG_DDR			0x400U		// DDR
+#define DEV_FLAG_UHS			0x800U		// UHS
+#define DEV_FLAG_BKOPS			0x1000U		// BKOPS
+#define DEV_FLAG_SIG_ERR		0x2000U		// signal switch error
+#define DEV_FLAG_WRITE_PROTECT	0x4000U		// write protected
+#define DEV_FLAG_WCE			0x8000U		// Write Cache Enable
+#define DEV_FLAG_HS400ES		0x10000U	// high speed 400 enhanced strobe
 	_Uint32t				flags;
 
 	_Uint32t				rsettle;
@@ -293,11 +295,13 @@ struct _sdio_hc_cfg {
 
 	_Uint16t			vid;
 	_Uint16t			did;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	_Uint32t			class;
 	int					idx;
 
 	uint32_t			sg_max;
 
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	uint32_t			clk;
 
 	uint32_t			bus_width;
@@ -357,6 +361,7 @@ struct _sdio_hc {							// Host Controller
 	TAILQ_ENTRY(_sdio_hc)	hlink;
 	sdio_hc_cfg_t		cfg;
 	sdio_hc_entry_t		entry;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	sdio_dev_t			device;
 	pthread_mutex_t		mutex;
 	pthread_cond_t		cond;
@@ -370,14 +375,14 @@ struct _sdio_hc {							// Host Controller
 	_Uint32t			generation;
 
 
-#define HC_FLAG_INITIALIZED			( 1 << 1 )
-#define	HC_FLAG_RST					( 1 << 2 )
-#define	HC_FLAG_TUNE				( 1 << 3 )
-#define	HC_FLAG_DEV_SD				( 1 << 4 )
-#define	HC_FLAG_DEV_MMC				( 1 << 5 )
-#define	HC_FLAG_DEV_SDIO			( 1 << 6 )
+#define HC_FLAG_INITIALIZED			( 1U << 1 )
+#define	HC_FLAG_RST					( 1U << 2 )
+#define	HC_FLAG_TUNE				( 1U << 3 )
+#define	HC_FLAG_DEV_SD				( 1U << 4 )
+#define	HC_FLAG_DEV_MMC				( 1U << 5 )
+#define	HC_FLAG_DEV_SDIO			( 1U << 6 )
 #define	HC_FLAG_DEV_TYPE			( HC_FLAG_DEV_SD | HC_FLAG_DEV_MMC | HC_FLAG_DEV_SDIO )
-#define	HC_FLAG_SKIP_PWRUP			( 1 << 7 )
+#define	HC_FLAG_SKIP_PWRUP			( 1U << 7 )
 	_Uint32t			flags;
 
 	_Uint64t			caps;				// Capabilities, see HC_CAP_xxx
@@ -408,6 +413,7 @@ struct _sdio_hc {							// Host Controller
 	_Uint32t			clk_init;
 
 	_Uint32t			ocr;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	_Uint32t			clk;
 	_Uint32t			vdd;
 	_Uint32t			timing;				// see TIMING_xxx
@@ -425,10 +431,10 @@ struct _sdio_hc {							// Host Controller
 #define SDIO_EV_TIMER		0
 #define SDIO_EV_CD			1
 
-#define SDIO_CD_INTERVAL	1
+#define SDIO_CD_INTERVAL	1U
 
 struct _sdio_ctrl {
-#define SDIO_CFLAG_SCAN			0x1
+#define SDIO_CFLAG_SCAN			0x1U
 	_Uint32t					flags;
 	_Uint32t					state;
 	int							priority;
@@ -457,7 +463,7 @@ struct _sdio_ctrl {
 struct sdio_device {
 	TAILQ_ENTRY(sdio_device)	dlink;
 	sdio_device_instance_t		instance;
-#define DEV_FLAG_RMV_PENDING	0x01
+#define DEV_FLAG_RMV_PENDING	0x01U
 	_Uint32t					flags;
 	_Uint32t					usage;
 	void						*user;
@@ -475,7 +481,7 @@ extern sdio_vendor_t		sdio_vendors[];
 extern int fls( int val );
 extern int sdio_options( sdio_hc_t *hc, char *options );
 extern ssize_t __attribute__((__format__(__printf__, 5, 6)))sdio_slogf( int opcode, int severity, int verbosity, int vlevel, const char *fmt, ... );
-
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 extern int sdio_timer_settime( int tid, uint32_t sec, uint32_t nsec, int repeat );
 extern int sdio_set_thread_state( uint32_t *tstate, int state );
 extern int sdio_create_thread( pthread_t *tid, pthread_attr_t *aattr, void *(*func)(void *), void *arg, int priority, uint32_t *tstate, char *name );
@@ -534,6 +540,7 @@ extern int sdio_cmd_cmplt( sdio_hc_t *hc, struct sdio_cmd *cmd, uint32_t status 
 extern int mmc_ident( sdio_hc_t *hc );
 extern int mmc_init_device( sdio_hc_t *hc, uint32_t ocr, int flgs );
 extern int mmc_bus_error( sdio_dev_t *dev );
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int mmc_bkops_cfg( sdio_dev_t *dev );
 extern int mmc_sleep_awake( sdio_dev_t *dev, int flgs );
 extern int mmc_send_ext_csd( sdio_dev_t *dev, uint8_t *csd );
@@ -541,6 +548,7 @@ extern int mmc_set_partition( sdio_dev_t *dev, uint32_t partition );
 extern int mmc_cache( sdio_dev_t *dev, int op, uint32_t timeout );
 extern uint64_t mmc_erase_timeout( sdio_dev_t *dev, uint32_t etype, uint64_t nlba );
 extern int mmc_erase( sdio_dev_t *dev, uint32_t partition, uint32_t flgs, uint64_t lba, uint32_t nlba );
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int mmc_write_protect( sdio_dev_t *dev, int op, int ptype, int mode, uint32_t lba, uint32_t nlba );
 extern int mmc_switch( sdio_dev_t *dev, uint32_t cmdset, uint32_t mode, uint32_t index, uint32_t value, uint32_t timeout );
 extern int mmc_rpmb_rw( sdio_dev_t *dev, void *pf, uint32_t nf, uint32_t flgs );
@@ -564,27 +572,39 @@ extern int sd_pwroff_notify( sdio_dev_t *dev, int op, int timeout );
 // sd.c end
 
 // bs.c
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int bs_powman( sdio_hc_t *hc, int state );
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int bs_pad_conf( sdio_hc_t *hc, int state );
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int bs_clock_gate( sdio_hc_t *hc, int op );
 extern int bs_event( sdio_hc_t *hc, sdio_event_t *ev );
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int bs_set_ldo( sdio_hc_t *hc, int ldo, uint32_t voltage );
 // bs.c end
 
 // soc.c
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int sdio_soc_scan( void );
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int sdio_soc_device( sdio_hc_t *hc );
 // soc.c end
 
 // pci.c
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int sdio_pci_init( void );
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int sdio_pci_dinit( void );
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int sdio_pci_scan( void );
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int sdio_pci_device( sdio_hc_t *hc );
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int sdio_pci_detach_device( sdio_hc_t *hc );
 // pci.c end
 
 // libc
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern uint64_t _syspage_time( clockid_t clock_id );
 
 #endif

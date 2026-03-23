@@ -2369,7 +2369,7 @@ static void rproc_auto_boot_callback(const struct firmware *fw, void *context)
 {
 	struct rproc *rproc = context;
 
-	rproc_boot(rproc);
+	(void)rproc_boot(rproc);
 
 	release_firmware(fw);
 }
@@ -3036,9 +3036,9 @@ int rproc_add(struct rproc *rproc)
 
 #if !defined(RPROC_QNX)
 rproc_remove_dev:
-#endif
 	rproc_delete_debug_dir(rproc);
 	device_del(dev);
+#endif
 rproc_remove_cdev:
 	rproc_char_device_remove(rproc);
 	return ret;
@@ -3226,16 +3226,16 @@ struct rproc *rproc_alloc(struct device *dev, const char *name,
 #endif
 
 	if (rproc_alloc_firmware(rproc, name, firmware))
-		goto put_device;
+		goto free_name;
 
 	if (rproc_alloc_ops(rproc, ops))
-		goto put_device;
+		goto free_name;
 
 	/* Assign a unique device index and name */
 	rproc->index = ida_alloc(&rproc_dev_index, OSAL_KMALLOC_KERNEL);
 	if (rproc->index < 0) {
 		osal_pr_err("ida_alloc failed: %d\n", rproc->index);
-		goto put_device;
+		goto free_name;
 	}
 
 	dev_set_name(&rproc->dev, "remoteproc%d", rproc->index);
@@ -3257,6 +3257,10 @@ struct rproc *rproc_alloc(struct device *dev, const char *name,
 
 	return rproc;
 
+free_name:
+#if defined(RPROC_QNX)
+	osal_kfree((void *)rproc->name);
+#endif
 put_device:
 	put_device(&rproc->dev);
 	return NULL;

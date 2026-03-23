@@ -108,7 +108,7 @@ API Sample Operation Flowchart Between Acore and MCU (POLL Mode)
    :align: center
    :alt: 
 
-After completing the libipcfhal initialization, the Acore Sample creates 4 sending threads and 4 receiving threads. Once the MCU receives the first frame, bidirectional communication with the Acore begins. For the MCU polling mode, the Sample uses instance7channel0 and instance7channel1 for bidirectional communication. For the MCU interrupt mode, instance8channel0 and instance8channel1 are used for bidirectional communication. By default, the Sample sends single packets of 1024 bytes at a 10 ms interval, and the Sample runs for 10 seconds.
+After the Acore Sample completes the initialization of libipcfhal, it creates 4 sending threads and 4 receiving threads. Once the MCU receives the first frame, bidirectional communication with the Acore begins. For the MCU polling mode, the Sample uses instance7channel0 and instance7channel1 for bidirectional communication. For the MCU interrupt mode, instance8channel0 and instance8channel1 are used for bidirectional communication. By default, the Sample sends single packets of 1024 bytes at a 10 ms interval, and the Sample runs for 10 seconds.
 
 Compilation
 ------------------------------------------------------------

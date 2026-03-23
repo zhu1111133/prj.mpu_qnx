@@ -61,11 +61,11 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="2. QNX and Linux Performance Differences and Optimization Recommendations" href="QNX_performance_vs_linux_en.html" />
-    <link rel="prev" title="&lt;no title&gt;" href="index.html" />
+    <link rel="prev" title="J6X QNX Performance Optimization Guide" href="index.html" />
   
    
 
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -160,7 +160,7 @@
       <ul class="md-tabs__list">
             
             <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link">&lt;no title&gt;</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link">J6X QNX Performance Optimization Guide</a></li>
       </ul>
     </div>
   </nav>
@@ -192,7 +192,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -234,7 +234,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -266,6 +266,11 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
@@ -465,6 +470,22 @@
       <a href="QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
       
     
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
     </li>
   </ul>
   
@@ -558,7 +579,7 @@ Performance</a></p>
 <section id="top">
 <h3 id="top"><span class="section-number">1.1.1. </span>top<a class="headerlink" href="#top" title="Link to this heading">¶</a></h3>
 <p>QNX also provides the <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/top.html">top</a> command. Its displayed information differs slightly from that of Linux.</p>
-<p><strong>Top Help Information:</strong></p>
+<p><strong>top Help Information:</strong></p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># use top</span>
 top<span class="w"> </span>-<span class="w"> </span>display<span class="w"> </span>system<span class="w"> </span>usage<span class="w"> </span><span class="o">(</span>UNIX<span class="o">)</span>
 top<span class="w"> </span><span class="o">[</span>-bdt<span class="o">]</span><span class="w"> </span><span class="o">[</span>-D<span class="w"> </span>delay<span class="o">]</span><span class="w"> </span><span class="o">[</span>-i<span class="w"> </span>number<span class="o">]</span><span class="w"> </span><span class="o">[</span>-p<span class="w"> </span>priority<span class="o">]</span><span class="w"> </span><span class="o">[</span>-z<span class="w"> </span>num_threads<span class="o">]</span>
@@ -572,7 +593,7 @@ Options:
 <span class="w">    </span>-t<span class="w"> </span>display<span class="w"> </span>thread<span class="w"> </span>names
 </pre></div>
 </div>
-<p><strong>Top Output Information</strong></p>
+<p><strong>top Output Information</strong></p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>top
 Computing<span class="w"> </span>times...
 <span class="m">112</span><span class="w"> </span>processes<span class="p">;</span><span class="w"> </span><span class="m">1676</span><span class="w"> </span>threads<span class="p">;</span>
@@ -603,18 +624,17 @@ Processes:<span class="w">           </span><span class="m">112</span><span clas
 Threads:<span class="w">            </span><span class="m">1676</span><span class="w">    </span><span class="m">1678</span><span class="w">    </span><span class="m">1677</span>
 </pre></div>
 </div>
-<p><strong>Top Information Description</strong></p>
+<p><strong>top Information Description</strong></p>
 <ul class="simple">
 <li><p>The Memory line displays the basic memory information of the system.</p></li>
 <li><p>Program information is shown only by thread, and the CPU utilization is based on the total number of cores.</p></li>
 <li><p>The actual overall system load is calculated by averaging Idle Avg. The CPU Usage observed in the IDE corresponds to this value.</p></li>
-<li><p>The sum of kernel + user utilization in CPU states does not match 100% - Idle.Avg. This issue has been reported to BlackBerry, but it has not yet been fixed.</p></li>
 </ul>
 </section>
 <section id="hogs">
 <h3 id="hogs"><span class="section-number">1.1.2. </span>hogs<a class="headerlink" href="#hogs" title="Link to this heading">¶</a></h3>
 <p>In QNX, the <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/h/hogs.html">hogs</a>  is used to check the CPU and memory usage of processes.</p>
-<p><strong>Hogs Help Information</strong></p>
+<p><strong>hogs Help Information</strong></p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/root#<span class="w"> </span>use<span class="w"> </span>hogs
 hogs<span class="w"> </span><span class="o">[</span>options<span class="o">]</span><span class="w"> </span><span class="o">[</span>pids<span class="w"> </span>...<span class="o">]</span>
 
@@ -628,7 +648,7 @@ Options:
 <span class="w">    </span>-l<span class="w"> </span>length<span class="w">     </span>Limit<span class="w"> </span>the<span class="w"> </span>length<span class="w"> </span>of<span class="w"> </span>process<span class="w"> </span>names<span class="w"> </span>to<span class="w"> </span>this<span class="w"> </span>length<span class="w"> </span><span class="o">(</span>default:<span class="w"> </span><span class="m">14</span><span class="o">)</span>
 </pre></div>
 </div>
-<p><strong>Hogs Output Information</strong></p>
+<p><strong>hogs Output Information</strong></p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>root@hobot:/root#<span class="w"> </span>hogs<span class="w"> </span>-%1c<span class="w"> </span>-l<span class="w"> </span><span class="m">32</span>
 <span class="w">     </span>PID<span class="w">                             </span>NAME<span class="w">  </span>MSEC<span class="w"> </span>PIDS<span class="w">  </span>SYS<span class="w">       </span>MEMORY
 <span class="w">  </span><span class="m">299036</span><span class="w">             </span>/system/sbin/smmuman<span class="w">   </span><span class="m">190</span><span class="w">   </span><span class="m">1</span>%<span class="w">   </span><span class="m">6</span>%<span class="w">   </span>1000k<span class="w">   </span><span class="m">0</span>%
@@ -651,18 +671,16 @@ Options:
 <span class="w">       </span><span class="m">5</span><span class="w">                           </span><span class="o">[</span>idle<span class="o">]</span><span class="w">   </span><span class="m">958</span><span class="w">   </span><span class="m">5</span>%<span class="w">  </span><span class="m">31</span>%<span class="w">      </span>0k<span class="w">   </span><span class="m">0</span>%
 </pre></div>
 </div>
-<p><strong>Hogs Information Description</strong></p>
-<blockquote>
-<div><ul class="simple">
-<li><p>Hogs displays CPU usage by process and does not show internal threads.</p></li>
+<p><strong>hogs Information Description</strong></p>
+<ul class="simple">
+<li><p>hogs displays CPU usage by process and does not show internal threads.</p></li>
 <li><p>PIDS represents the ratio of the process’s runtime to the total runtime of all other processes during the measurement interval. This value approximates the percentage of total system load.</p></li>
 <li><p>On multi-core systems, the sum of all processes’ runtime can exceed single-core time. For example, on a 6-core system, the maximum value can reach 600%.</p></li>
 <li><p>SYS represents the proportion of time this process ran during the measurement interval relative to that interval. It corresponds to a single-core (100%) utilization, and to get the usage relative to the entire system, it should be divided by the total number of cores.</p></li>
-<li><p>The percentage shown by Hogs is only accurate to the nearest integer.</p></li>
+<li><p>The percentage shown by hogs is only accurate to the nearest integer.</p></li>
 <li><p>By averaging the SYS column for idle, the total system average load can be calculated.</p></li>
-<li><p>Hogs can also display the memory usage of processes, which can be used for memory analysis and optimization.</p></li>
+<li><p>hogs can also display the memory usage of processes, which can be used for memory analysis and optimization.</p></li>
 </ul>
-</div></blockquote>
 </section>
 </section>
 <section id="qnx-trace-capture-method">
@@ -673,8 +691,7 @@ Guide</a></p>
 <p>This section only presents commonly used methods for offline trace capture.</p>
 <section id="capturing-trace-with-tracelogger">
 <h3 id="capturing-trace-with-tracelogger"><span class="section-number">1.2.1. </span>Capturing Trace with tracelogger<a class="headerlink" href="#capturing-trace-with-tracelogger" title="Link to this heading">¶</a></h3>
-<p>QNX supports various trace events and also allows users to insert trace logs.
-Trace can be captured using the <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/tracelogger.html">tracelogger</a> command and trace logs can be printed with the <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/traceprinter.html">traceprinter</a> command.</p>
+<p>QNX supports various trace events and also allows users to insert trace logs.Trace can be captured using the <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/tracelogger.html">tracelogger</a> command and trace logs can be printed with the <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/traceprinter.html">traceprinter</a> command.</p>
 <p>When capturing logs with tracelogger, filter parameters must be set to control the volume of trace data. Since only trace classes can be filtered, trace logs may still be large when the system is busy.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>-F<span class="w"> </span>num<span class="w"> </span>Filter<span class="w"> </span>the<span class="w"> </span>events<span class="w"> </span>based<span class="w"> </span>on<span class="w"> </span>the<span class="w"> </span>following<span class="w"> </span>possible<span class="w"> </span>num<span class="w"> </span>values:
 <span class="w">    </span><span class="m">0</span><span class="w"> </span>—<span class="w"> </span>Do<span class="w"> </span>not<span class="w"> </span><span class="nb">set</span><span class="w"> </span>any<span class="w"> </span>filtering.
@@ -938,9 +955,9 @@ t:0x4c676226b1<span class="w"> </span>CPU:00<span class="w"> </span>SYSTEM<span 
 <ul class="simple">
 <li><dl class="simple">
 <dt>For detailed analysis methods, refer to the official documentation:</dt><dd><ul>
-<li><p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/sat_user_guide.html">System Analysis Toolkit (SAT) User’s Guide</a>  Basic Introduction to Trace</p></li>
-<li><p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/sat_kernel_activity.html">Analyzing kernel activity with the System Profiler</a>  Overview of the UI</p></li>
-<li><p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/sat_system_profiler.html">System Profiler</a>  Detailed UI guide</p></li>
+<li><p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/about.html">System Analysis Toolkit (SAT) User’s Guide</a>  Basic Introduction to Trace</p></li>
+<li><p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/sysprofiler_analyzing_kernel.html">Analyzing kernel activity with the System Profiler</a>  Overview of the UI</p></li>
+<li><p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/sysprofiler_tool.html">System Profiler</a>  Detailed UI guide</p></li>
 </ul>
 </dd>
 </dl>
@@ -1068,7 +1085,7 @@ runtimes</a></p>
 <p>In QNX8, the cluster mechanism for setting a runmask is a software grouping of CPUs and does not fully correspond to the hardware clusters of a multi-core processor.</p>
 <p>Refer to the documentation: <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/multicore_processor_affinity.html">Processor affinity, clusters, runmasks, and inherit
 masks</a></p>
-<p>Cluster groups are defined using the <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/startup_options.html">-c</a>parameter in the startup command.</p>
+<p>Cluster groups are defined using the <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/startup_options.html">startup -c option</a>.</p>
 <p>Since the runmask can only be selected from predefined groups when being configured, we have defined groups beyond the physical clusters to support more flexible core binding operations. A maximum of 6 groups are supported, with “all CPUs” and “single CPU” being implicit groups that require no definition.</p>
 <p>In this definition, the names clstX are merely identifiers and can be chosen arbitrarily; the actual focus is only on the cpumask values.</p>
 <p>Customer projects can adjust the groups according to their CPU affinity configuration requirements.</p>
@@ -1168,7 +1185,7 @@ processes</a></p>
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="index.html" title="&lt;no title&gt;"
+            <a href="index.html" title="J6X QNX Performance Optimization Guide"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -1177,7 +1194,7 @@ processes</a></p>
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> &lt;no title&gt; </span>
+                      class="md-footer-nav__direction"> "Previous" </span> J6X QNX Performance Optimization Guide </span>
               </div>
             </a>
           
@@ -1205,7 +1222,7 @@ processes</a></p>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

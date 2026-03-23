@@ -1,7 +1,7 @@
 File System Support
 ==============================
 
-Uboot
+U-Boot
 ----------------
 
 ext4
@@ -9,7 +9,7 @@ ext4
 
 Under U-Boot, the common ext4 ls/load/write command is supported:
 
-.. code:: bash
+.. code:: console
 
     Hobot$ ext4load
     ext4load - load binary file from a Ext4 filesystem
@@ -18,7 +18,7 @@ Under U-Boot, the common ext4 ls/load/write command is supported:
         - load binary file 'filename' from 'dev' on 'interface'
           to address 'addr' from ext4 filesystem
 
-.. code:: bash
+.. code:: console
 
     Hobot$ ext4ls
     ext4ls - list files in a directory (default /)
@@ -26,7 +26,7 @@ Under U-Boot, the common ext4 ls/load/write command is supported:
     ext4ls <interface> <dev[:part]> [directory]
         - list files from 'dev' on 'interface' in a 'directory'
 
-.. code:: bash
+.. code:: console
 
     Hobot$ ext4size
     ext4size - determine a file's size
@@ -35,7 +35,7 @@ Under U-Boot, the common ext4 ls/load/write command is supported:
         - Find file 'filename' from 'dev' on 'interface'
           and determine its size.
 
-.. code:: bash
+.. code:: console
 
     Hobot$ ext4write
     ext4write - create a file in the root directory
@@ -54,7 +54,7 @@ qnx6fs
 eMMC under QNX supports the use of the qnx6fs file system, and the following are common uses:
 
 
-.. code:: bash
+.. code:: console
 
     ##Assume that the eMMC target partition device under qnx is /dev/mmc0.ms.32
     format: mkqnx6fs -q /dev/mmc0.ms.32 -v userdata

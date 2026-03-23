@@ -23,13 +23,14 @@ This section focuses on the MCU image flashing, providing methods for quickly fl
 
 	.. code:: bash
 
-		dcache off
-		fastboot 0
+		fastboot udp
 
 5. Execute the following command in the img_packages directory of the release image package:
 
 	.. code:: bash
 
+		export ANDROID_SERIAL=udp:xx.xx.xx.xx:5554
+		# In a Windows environment, use Git Bash to execute the relevant commands
 		fastboot oem interface:mtd
 		# Flash partition A SBL_nose.img in Non-Secure mode
 		fastboot flash SBL_a SBL_nose.img
@@ -85,4 +86,185 @@ Reflash the newly generated KeyImage, the SBL image (if the key for verifying th
 Notes for USB Flashing after Using the Key Injection Feature
 ---------------------------------------------------------------------------------------------------------------------------------------------------
 After using the key injection feature, the injected keys are stored in the keystore partition. When flashing the image, you cannot directly flash the flash_disk.img. Instead, you must upgrade the image by partition. Otherwise, the data in the keystore partition will be erased.
+
+
+Programming Images to NorFlash Using the Lauterbach Debugger
+--------------------------------------------------------------------------
+
+This function relies on the Lauterbach Flash download tool provided in the Horizon MCU software package. The tool paths are as follows:
+
+	.. code::
+
+		mcu/Tools/Lauterbach_Fls_Tool/J6B_FlashDownloadTool.bin
+		mcu/Tools/Lauterbach_Fls_Tool/j6b_flash_tool.cmm
+
+This tool can be used in serial / flash boot mode.
+
+If the following message appears during tool loading:
+
+	.. code::
+
+		error occurred, id='.EMU_ERRDEBUG'
+
+it is a normal phenomenon and does not affect normal tool operation.
+
+When the tool is running normally, the Flash data can be accessed directly through the debugger.\
+The Flash base address 0x0 is mapped to 0x1800_0000. Reading is supported, and data bits can be written from 1 to 0, but erasing data in the data.dump window is not supported.
+
+.. attention::
+
+	When using this tool, if the system includes an **external watchdog**, the watchdog must be manually disabled before use. Otherwise, during power-off or debugging, the system will trigger a hard reset due to the watchdog not being serviced. The system will then restore the Flash boot flow, power up all modules again, and forcibly exit the tool.
+
+The tool supports three working modes:
+
+1. MCU image download mode
+
+    Programs the MCU image (maximum 5.5MB) to SlotA and SlotB respectively.
+
+2. Specified-address image download mode
+
+    Programs an image of a specified size to a specified address in NorFlash.
+
+3. Flash data read mode
+
+    Reads binary data of a fixed length from a specified Flash address and saves it as a local file.
+
+Command Usage Description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A total of six options are supported:
+
+	.. code::
+
+		[option1]: mode.......... Working mode (1/2/3), default is mode 1
+		[option2]: toolpath...... Tool path, default is C:\J6B_FlashDownloadTool.bin
+		[option3]: imgpath....... Image path, default is C:\Ready.img
+		[option4]: flsoffset..... Flash start address for download/read, hexadecimal value required,default is the MCU A-partition image address 0x338000
+		[option5]: img_size...... Image size, hexadecimal value required, unit: KB, default is 0x1600 (5MB)
+		[option6]: reload_tool... Whether to reload the tool; default is not reloading. Use "reload" to reload.
+
+Rules for Using Command Parameters:
+
+	If there are parameters after the **last valid parameter**, they can be omitted, and default values will be used.
+
+	If intermediate parameters need to be skipped and default values used, `default` must be explicitly specified.
+
+	For example, the following two commands are equivalent:
+
+		.. code::
+
+			DO D:\j6b_flash_tool.cmm 1 D:\J6B_FlashDownloadTool.bin D:\J6B_MCU_V1.0.img default 0x500 default
+			DO D:\j6b_flash_tool.cmm 1 D:\J6B_FlashDownloadTool.bin D:\J6B_MCU_V1.0.img default 0x500
+
+	The above commands mean:
+
+		- Working mode: 1 (MCU image download)
+		- Tool path: `D:\J6B_FlashDownloadTool.bin`
+		- Image path: `D:\MCU_J6B_EVM_PLUS_V1.0.img`
+		- Flash start address: default value `0x338000`
+		- Image size: `0x560 KB`
+		- Tool is not reloaded
+
+.. attention::
+
+	When a Trace32 window is opened, the tool is automatically loaded into the MCU when the CMM script is executed for the first time. Therefore, as long as the MCU is not reset, the tool does not need to be reloaded.
+
+	If the MCU is reset, the tool must be reloaded, either by adding the `reload` option or by reopening the Trace32 interface and running the CMM script again.
+
+Detailed Description of Working Modes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. MCU Image Download Mode
+
+In this mode, the image is automatically programmed to the MCU A partition and B partition respectively. **It is not recommended to manually specify the Flash start address in this mode**.
+
+Command Examples:
+
+	.. code::
+
+		DO D:\J6B_FlashDownloadTool.cmm
+		# All parameters use default values. The C:\Ready.img image is downloaded
+		# to the MCU A & B partitions in Flash. 5MB of data is programmed,
+		# and remaining space is filled with zeros.
+
+		DO D:\j6b_flash_tool.cmm 1 D:\J6B_FlashDownloadTool.bin D:\MCU_J6B_EVM_PLUS_V1.0.img default 0x560
+		# The D:\MCU_J6B_EVM_PLUS_V1.0.img image is downloaded to the MCU A & B partitions
+		# in Flash, programming 0x560 KB of data, and the tool is reloaded into the MCU
+		# during use.
+
+Observed Behavior:
+
+	.. image::  ./media_en/J6BLauterbachDownMCU.png
+
+	The above image shows the complete Trace32 log output when operating normally in this mode.
+
+	.. image::  ./media_en/J6BLauterbachDownMCU_Uart.png
+
+	If the MCU is connected to a serial port, the log output shown above can be observed in the terminal.
+
+2. Specified-Address Image Download Mode
+
+In this mode, an image of a specified size is programmed to a specified Flash address. **The Flash start address must be aligned to a 4KB boundary**.
+
+Command Example:
+
+	.. code::
+
+		DO D:\j6b_flash_tool.cmm 2 D:\J6B_FlashDownloadTool.bin D:\flash_disk_J6B_EVM_PLUS_V1.0.img 0 0x5C20 reload
+		# The D:\flash_disk_J6B_EVM_PLUS_V1.0.img image is downloaded to Flash starting
+		# at address 0x0, programming 0x5C20 KB of image data, and the tool is reloaded
+		# into the MCU during use.
+
+Observed Behavior:
+
+	.. image::  ./media_en/J6BLauterbachDownDisk.png
+
+	The above image shows the complete Trace32 log output when operating normally in this mode. The message error occurred, id='.LOAD_OVERLAP' is a normal phenomenon and does not affect usage.
+
+	.. image::  ./media_en/J6BLauterbachDownDisk_Uart.png
+
+	If the MCU is connected to a serial port, the log output shown above can be observed in the terminal.
+
+3. Flash Data Read Mode
+
+In this mode, binary data of a fixed length is read from a specified Flash address and saved locally.\
+The read address range must be within the actual Flash size. **The Flash start address must be aligned to a 4KB boundary**.
+
+Command Example:
+
+	.. code::
+
+		DO D:\j6b_flash_tool.cmm 3 D:\J6B_FlashDownloadTool.bin D:\disk.img 0 0x5C20
+		# Reads 0x5C20 KB of data from Flash starting at address 0x0
+		# and saves it as the D:\disk.img file.
+
+Observed Behavior:
+
+	.. image::  ./media_en/J6BLauterbachRead.png
+
+	The above image shows the complete Trace32 log output when operating normally in this mode.
+
+	No log output is printed on the serial terminal in this mode.
+
+Common Usage Scenarios
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. Program MCU Image Only
+
+	.. code::
+
+		DO D:\j6b_flash_tool.cmm 1 D:\J6B_FlashDownloadTool.bin D:\MCU_J6B_EVM_PLUS_V1.0.img default 0x560
+
+2. Program the Complete flash_disk Image
+
+   	.. code::
+
+		DO D:\j6b_flash_tool.cmm 2 D:\J6B_FlashDownloadTool.bin D:\flash_disk_J6B_EVM_PLUS_V1.0.img 0 0x5C20
+
+3. Extract an Existing Image from Flash
+
+	.. code::
+
+		DO D:\j6b_flash_tool.cmm 3 D:\J6B_FlashDownloadTool.bin D:\disk.img 0 0x5C20
+
 

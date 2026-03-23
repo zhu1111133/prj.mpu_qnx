@@ -225,6 +225,10 @@ static inline struct task_struct* kthread_run(int32_t(*threadfn)(void*), void* d
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS] ## violation reason SYSSW_V_21.3_01
 	struct task_struct *t = calloc(sizeof(struct task_struct), 1);
+	if (t == NULL) {
+		return NULL;
+	}
+
 	get_task_struct(t);
 	osal_thread_init(&t->th, &t->th_attr, threadfn, data);
 	pthread_setname_np(t->th.handle, namefmt);

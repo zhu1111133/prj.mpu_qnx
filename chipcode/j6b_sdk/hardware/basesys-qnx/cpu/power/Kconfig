@@ -4,7 +4,7 @@ config HB_PKG_CPUPOWER
     depends on  HB_COMP_HARDWARE
     select HB_PKG_LIBMISCFS
     select HB_PKG_LIBOF
-    select HB_PKG_LIBHB_POWMAN
+    select HB_PKG_LIBHBPOWERCTL
     bool "Build cpupower driver"
     default y
 

@@ -182,7 +182,9 @@ int32_t isp_stl_ecc_check_fault_status(uint32_t hw_id, HB_BOOL *bFault, HB_BOOL 
 	*bFault = HB_FALSE;
 	p_hw_ctx = isp_drv_get_hw_ctx(hw_id);
 	if (p_hw_ctx == HB_NULL) {
+#ifdef __linux__
 		LOG(LOG_ERR, "[hw%d]p_hw_ctx = %pK, is null", hw_id, p_hw_ctx);
+#endif
 		return HB_FAILURE;
 	}
 
@@ -198,10 +200,12 @@ int32_t isp_stl_ecc_check_fault_status(uint32_t hw_id, HB_BOOL *bFault, HB_BOOL 
 			*bFault = HB_TRUE;
 			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS],	## violation reason SYSSW_V_11.4_01
 			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_01
+#ifdef __linux__
 			LOG((enLog == HB_TRUE) ? LOG_WARNING : LOG_NOTICE, "[hw%d]status[%#x]:%#x", hw_id,
 			    (uint32_t)(((uint64_t)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_status0)
 			    + (uint64_t)REG_OFFSET * i * sizeof(uint32_t)) & ISP_HALF_WORD_MASK),
 			    u32Value);
+#endif
 
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 			//coverity[misra_c_2012_rule_18_1_violation:SUPPRESS],	## violation reason SYSSW_V_18.1_03
@@ -222,10 +226,12 @@ int32_t isp_stl_ecc_check_fault_status(uint32_t hw_id, HB_BOOL *bFault, HB_BOOL 
 		*bFault = HB_TRUE;
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS],	## violation reason SYSSW_V_11.4_01
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_01
+#ifdef __linux__
 		LOG((enLog == HB_TRUE) ? LOG_WARNING : LOG_NOTICE, "[hw%d]status[%#x]:%#x", hw_id,
 			    (uint32_t)(((uint64_t)(&p_hw_ctx->isp_addr.isp_top_vir->isp_mission_int_status0)
 			    + (uint64_t)REG_OFFSET * i * sizeof(uint32_t)) & ISP_HALF_WORD_MASK),
 			    u32Value);
+#endif
 
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 		//coverity[misra_c_2012_rule_18_1_violation:SUPPRESS],	## violation reason SYSSW_V_18.1_03
@@ -269,14 +275,18 @@ int32_t isp_stl_ecc_injection(uint32_t hw_id, uint16_t fchm_err_code)
 
 	p_hw_ctx = isp_drv_get_hw_ctx(hw_id);
 	if (p_hw_ctx == HB_NULL) {
+#ifdef __linux__
 		LOG(LOG_ERR, "[hw%d]p_hw_ctx = %pK, is null", hw_id, p_hw_ctx);
+#endif
 		return HB_FAILURE;
 	}
 
 	if (fchm_err_code < ISP_FCHM_ERR_CODE_ANTIFOG_LATENT
 	    || fchm_err_code > ISP_FCHM_ERR_CODE_AXI_CHK
 	    || ISP_FCHM_ERR_CODE_FAULT == fchm_err_code) {
+#ifdef __linux__
 		LOG(LOG_ERR, "[hw%d]fchm_err_code = %d, is illegal param", hw_id, fchm_err_code);
+#endif
 		return HB_FAILURE;
 	}
 
@@ -314,12 +324,14 @@ int32_t isp_stl_ecc_injection(uint32_t hw_id, uint16_t fchm_err_code)
 	iowrite32(~selfcheck_array[index][1], (HB_VOID *)((uint64_t)(&p_hw_ctx->isp_addr.isp_ipe_vir->password)
 			             + (uint64_t)(selfcheck_array[index][0] + sizeof(uint32_t))));
 
+#ifdef __linux__
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS],	## violation reason SYSSW_V_11.4_01
 	LOG(LOG_NOTICE, "[hw%d]inject[%#x]u32Value = %#x, ~u32Value = %#x, index = %d", hw_id,
 			(uint32_t)(((uint64_t)(&p_hw_ctx->isp_addr.isp_ipe_vir->password)
 			+ (uint64_t)selfcheck_array[index][0]) & ISP_HALF_WORD_MASK),
 			selfcheck_array[index][1],
 			~selfcheck_array[index][1], index);
+#endif
 	osal_udelay(500);
 
 	/*mask int*/

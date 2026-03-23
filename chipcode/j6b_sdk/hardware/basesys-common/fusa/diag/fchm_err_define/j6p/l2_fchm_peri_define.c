@@ -18,8 +18,8 @@
 //coverity[misra_c_2012_rule_9_4_violation:SUPPRESS], ## violation reason SYSSW_V_9.4_01
 struct errcode_struct l2_fchm_errcode_info_peri[] = {
     {   2U,   2U,  (uint16_t)ModuleId_AcoreDiag0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*EX, u_peri_sys_reg, fusa_ctrl_rsv_wr[1]*/
-    {  27U,  27U,       (uint16_t)ModuleId_Emmc0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_emmc_host_chip_wrap_0, sdemmc0_asf_int_nonfatal*/
-    {  28U,  28U,       (uint16_t)ModuleId_Emmc0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_emmc_host_chip_wrap_0, sdemmc0_asf_int_fatal*/
+    {  27U,  27U,       (uint16_t)ModuleId_Emmc0, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 5,},  /*HW, u_emmc_host_chip_wrap_0, sdemmc0_asf_int_nonfatal*/
+    {  28U,  28U,       (uint16_t)ModuleId_Emmc0,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 6,},  /*HW, u_emmc_host_chip_wrap_0, sdemmc0_asf_int_fatal*/
     {  40U,  40U,       (uint16_t)ModuleId_Mdma2, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mdma0, latent_err_ch1*/
     {  42U,  42U,       (uint16_t)ModuleId_Mdma2, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mdma0, latent_err_ch2*/
     {  44U,  44U,       (uint16_t)ModuleId_Mdma2, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_mdma0, latent_err_ch3*/

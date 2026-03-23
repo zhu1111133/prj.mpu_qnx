@@ -1,0 +1,7 @@
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../include/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../../../hardware/osal/qnx/
+
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/../os/qnx/

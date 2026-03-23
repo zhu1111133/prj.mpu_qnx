@@ -816,6 +816,7 @@ BOOL VideoSetupDecListenerCtx(VideoDecListenerCtx * ctx,
 		len = (int32_t)read(fd, buf, sizeof(buf));
 		if (len > 0) {
 			errno = 0;
+			//coverity[cert_str32_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str32_01
 			tmp = (int32_t)strtol(buf, &endptr, 10);
 			if (errno != 0) {
 				VLOG(ERR, "%s [ERROR] String env is not an invalid integer.\n", FILE_TAG);

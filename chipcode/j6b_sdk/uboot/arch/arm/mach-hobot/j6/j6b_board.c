@@ -27,7 +27,7 @@
 #include <asm/io.h>
 #include <blk.h>
 #include <bootstage.h>
-
+#include <mach/hobot_mmap.h>
 
 #define CONFIG_SYS_J6P_LOW_DDR_BASE 0x90000000
 
@@ -87,6 +87,8 @@ ulong board_get_usable_ram_top(ulong total_size)
 
 int dram_init(void)
 {
+    build_mem_map();
+
     if (fdtdec_setup_mem_size_base() != 0)
         return -EINVAL;
 

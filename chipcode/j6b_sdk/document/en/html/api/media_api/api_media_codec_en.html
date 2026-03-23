@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="2.3. Display Output System" href="api_media_display_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -297,125 +297,129 @@
         </li>
         <li class="md-nav__item"><a href="#hb-mm-mc-set-callback" class="md-nav__link">2.2.2.4. hb_mm_mc_set_callback</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-configure" class="md-nav__link">2.2.2.5. hb_mm_mc_configure</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-vlc-buffer-listener" class="md-nav__link">2.2.2.5. hb_mm_mc_set_vlc_buffer_listener</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-start" class="md-nav__link">2.2.2.6. hb_mm_mc_start</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-configure" class="md-nav__link">2.2.2.6. hb_mm_mc_configure</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-stop" class="md-nav__link">2.2.2.7. hb_mm_mc_stop</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-start" class="md-nav__link">2.2.2.7. hb_mm_mc_start</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-pause" class="md-nav__link">2.2.2.8. hb_mm_mc_pause</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-stop" class="md-nav__link">2.2.2.8. hb_mm_mc_stop</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-flush" class="md-nav__link">2.2.2.9. hb_mm_mc_flush</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-pause" class="md-nav__link">2.2.2.9. hb_mm_mc_pause</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-release" class="md-nav__link">2.2.2.10. hb_mm_mc_release</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-flush" class="md-nav__link">2.2.2.10. hb_mm_mc_flush</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-state" class="md-nav__link">2.2.2.11. hb_mm_mc_get_state</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-release" class="md-nav__link">2.2.2.11. hb_mm_mc_release</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-status" class="md-nav__link">2.2.2.12. hb_mm_mc_get_status</a>
+        <li class="md-nav__item"><a href="#hb-mm-strerror" class="md-nav__link">2.2.2.12. hb_mm_strerror</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-queue-input-buffer" class="md-nav__link">2.2.2.13. hb_mm_mc_queue_input_buffer</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-state" class="md-nav__link">2.2.2.13. hb_mm_mc_get_state</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-dequeue-input-buffer" class="md-nav__link">2.2.2.14. hb_mm_mc_dequeue_input_buffer</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-status" class="md-nav__link">2.2.2.14. hb_mm_mc_get_status</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-queue-output-buffer" class="md-nav__link">2.2.2.15. hb_mm_mc_queue_output_buffer</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-queue-input-buffer" class="md-nav__link">2.2.2.15. hb_mm_mc_queue_input_buffer</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-dequeue-output-buffer" class="md-nav__link">2.2.2.16. hb_mm_mc_dequeue_output_buffer</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-dequeue-input-buffer" class="md-nav__link">2.2.2.16. hb_mm_mc_dequeue_input_buffer</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-longterm-ref-mode" class="md-nav__link">2.2.2.17. hb_mm_mc_get_longterm_ref_mode</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-queue-output-buffer" class="md-nav__link">2.2.2.17. hb_mm_mc_queue_output_buffer</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-longterm-ref-mode" class="md-nav__link">2.2.2.18. hb_mm_mc_set_longterm_ref_mode</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-dequeue-output-buffer" class="md-nav__link">2.2.2.18. hb_mm_mc_dequeue_output_buffer</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-intra-refresh-config" class="md-nav__link">2.2.2.19. hb_mm_mc_get_intra_refresh_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-longterm-ref-mode" class="md-nav__link">2.2.2.19. hb_mm_mc_get_longterm_ref_mode</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-intra-refresh-config" class="md-nav__link">2.2.2.20. hb_mm_mc_set_intra_refresh_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-longterm-ref-mode" class="md-nav__link">2.2.2.20. hb_mm_mc_set_longterm_ref_mode</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-rate-control-config" class="md-nav__link">2.2.2.21. hb_mm_mc_get_rate_control_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-intra-refresh-config" class="md-nav__link">2.2.2.21. hb_mm_mc_get_intra_refresh_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-rate-control-config" class="md-nav__link">2.2.2.22. hb_mm_mc_set_rate_control_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-intra-refresh-config" class="md-nav__link">2.2.2.22. hb_mm_mc_set_intra_refresh_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-deblk-filter-config" class="md-nav__link">2.2.2.23. hb_mm_mc_get_deblk_filter_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-rate-control-config" class="md-nav__link">2.2.2.23. hb_mm_mc_get_rate_control_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-deblk-filter-config" class="md-nav__link">2.2.2.24. hb_mm_mc_set_deblk_filter_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-rate-control-config" class="md-nav__link">2.2.2.24. hb_mm_mc_set_rate_control_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-sao-config" class="md-nav__link">2.2.2.25. hb_mm_mc_get_sao_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-deblk-filter-config" class="md-nav__link">2.2.2.25. hb_mm_mc_get_deblk_filter_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-sao-config" class="md-nav__link">2.2.2.26. hb_mm_mc_set_sao_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-deblk-filter-config" class="md-nav__link">2.2.2.26. hb_mm_mc_set_deblk_filter_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-entropy-config" class="md-nav__link">2.2.2.27. hb_mm_mc_get_entropy_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-sao-config" class="md-nav__link">2.2.2.27. hb_mm_mc_get_sao_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-entropy-config" class="md-nav__link">2.2.2.28. hb_mm_mc_set_entropy_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-sao-config" class="md-nav__link">2.2.2.28. hb_mm_mc_set_sao_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-vui-timing-config" class="md-nav__link">2.2.2.29. hb_mm_mc_get_vui_timing_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-entropy-config" class="md-nav__link">2.2.2.29. hb_mm_mc_get_entropy_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-vui-timing-config" class="md-nav__link">2.2.2.30. hb_mm_mc_set_vui_timing_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-entropy-config" class="md-nav__link">2.2.2.30. hb_mm_mc_set_entropy_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-slice-config" class="md-nav__link">2.2.2.31. hb_mm_mc_get_slice_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-vui-timing-config" class="md-nav__link">2.2.2.31. hb_mm_mc_get_vui_timing_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-slice-config" class="md-nav__link">2.2.2.32. hb_mm_mc_set_slice_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-vui-timing-config" class="md-nav__link">2.2.2.32. hb_mm_mc_set_vui_timing_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-insert-user-data" class="md-nav__link">2.2.2.33. hb_mm_mc_insert_user_data</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-slice-config" class="md-nav__link">2.2.2.33. hb_mm_mc_get_slice_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-request-idr-frame" class="md-nav__link">2.2.2.34. hb_mm_mc_request_idr_frame</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-slice-config" class="md-nav__link">2.2.2.34. hb_mm_mc_set_slice_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-skip-pic" class="md-nav__link">2.2.2.35. hb_mm_mc_skip_pic</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-insert-user-data" class="md-nav__link">2.2.2.35. hb_mm_mc_insert_user_data</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-smart-bg-enc-config" class="md-nav__link">2.2.2.36. hb_mm_mc_get_smart_bg_enc_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-request-idr-frame" class="md-nav__link">2.2.2.36. hb_mm_mc_request_idr_frame</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-smart-bg-enc-config" class="md-nav__link">2.2.2.37. hb_mm_mc_set_smart_bg_enc_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-skip-pic" class="md-nav__link">2.2.2.37. hb_mm_mc_skip_pic</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-pred-unit-config" class="md-nav__link">2.2.2.38. hb_mm_mc_get_pred_unit_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-smart-bg-enc-config" class="md-nav__link">2.2.2.38. hb_mm_mc_get_smart_bg_enc_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-pred-unit-config" class="md-nav__link">2.2.2.39. hb_mm_mc_set_pred_unit_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-smart-bg-enc-config" class="md-nav__link">2.2.2.39. hb_mm_mc_set_smart_bg_enc_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-transform-config" class="md-nav__link">2.2.2.40. hb_mm_mc_get_transform_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-pred-unit-config" class="md-nav__link">2.2.2.40. hb_mm_mc_get_pred_unit_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-transform-config" class="md-nav__link">2.2.2.41. hb_mm_mc_set_transform_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-pred-unit-config" class="md-nav__link">2.2.2.41. hb_mm_mc_set_pred_unit_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-roi-config" class="md-nav__link">2.2.2.42. hb_mm_mc_get_roi_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-transform-config" class="md-nav__link">2.2.2.42. hb_mm_mc_get_transform_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-roi-config" class="md-nav__link">2.2.2.43. hb_mm_mc_set_roi_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-transform-config" class="md-nav__link">2.2.2.43. hb_mm_mc_set_transform_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-mode-decision-config" class="md-nav__link">2.2.2.44. hb_mm_mc_get_mode_decision_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-roi-config" class="md-nav__link">2.2.2.44. hb_mm_mc_get_roi_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-mode-decision-config" class="md-nav__link">2.2.2.45. hb_mm_mc_set_mode_decision_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-roi-config" class="md-nav__link">2.2.2.45. hb_mm_mc_set_roi_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-user-data" class="md-nav__link">2.2.2.46. hb_mm_mc_get_user_data</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-mode-decision-config" class="md-nav__link">2.2.2.46. hb_mm_mc_get_mode_decision_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-release-user-data" class="md-nav__link">2.2.2.47. hb_mm_mc_release_user_data</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-mode-decision-config" class="md-nav__link">2.2.2.47. hb_mm_mc_set_mode_decision_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-fd" class="md-nav__link">2.2.2.48. hb_mm_mc_get_fd</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-user-data" class="md-nav__link">2.2.2.48. hb_mm_mc_get_user_data</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-close-fd" class="md-nav__link">2.2.2.49. hb_mm_mc_close_fd</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-release-user-data" class="md-nav__link">2.2.2.49. hb_mm_mc_release_user_data</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-camera" class="md-nav__link">2.2.2.50. hb_mm_mc_set_camera</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-fd" class="md-nav__link">2.2.2.50. hb_mm_mc_get_fd</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-vui-config" class="md-nav__link">2.2.2.51. hb_mm_mc_get_vui_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-close-fd" class="md-nav__link">2.2.2.51. hb_mm_mc_close_fd</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-vui-config" class="md-nav__link">2.2.2.52. hb_mm_mc_set_vui_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-camera" class="md-nav__link">2.2.2.52. hb_mm_mc_set_camera</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-3dnr-enc-config" class="md-nav__link">2.2.2.53. hb_mm_mc_get_3dnr_enc_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-vui-config" class="md-nav__link">2.2.2.53. hb_mm_mc_get_vui_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-3dnr-enc-config" class="md-nav__link">2.2.2.54. hb_mm_mc_set_3dnr_enc_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-vui-config" class="md-nav__link">2.2.2.54. hb_mm_mc_set_vui_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-request-idr-header" class="md-nav__link">2.2.2.55. hb_mm_mc_request_idr_header</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-3dnr-enc-config" class="md-nav__link">2.2.2.55. hb_mm_mc_get_3dnr_enc_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-enable-idr-frame" class="md-nav__link">2.2.2.56. hb_mm_mc_enable_idr_frame</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-3dnr-enc-config" class="md-nav__link">2.2.2.56. hb_mm_mc_set_3dnr_enc_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-register-audio-encoder" class="md-nav__link">2.2.2.57. hb_mm_mc_register_audio_encoder</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-request-idr-header" class="md-nav__link">2.2.2.57. hb_mm_mc_request_idr_header</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-unregister-audio-encoder" class="md-nav__link">2.2.2.58. hb_mm_mc_unregister_audio_encoder</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-enable-idr-frame" class="md-nav__link">2.2.2.58. hb_mm_mc_enable_idr_frame</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-register-audio-decoder" class="md-nav__link">2.2.2.59. hb_mm_mc_register_audio_decoder</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-register-audio-encoder" class="md-nav__link">2.2.2.59. hb_mm_mc_register_audio_encoder</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-unregister-audio-decoder" class="md-nav__link">2.2.2.60. hb_mm_mc_unregister_audio_decoder</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-unregister-audio-encoder" class="md-nav__link">2.2.2.60. hb_mm_mc_unregister_audio_encoder</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-explicit-header-config" class="md-nav__link">2.2.2.61. hb_mm_mc_get_explicit_header_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-register-audio-decoder" class="md-nav__link">2.2.2.61. hb_mm_mc_register_audio_decoder</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-explicit-header-config" class="md-nav__link">2.2.2.62. hb_mm_mc_set_explicit_header_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-unregister-audio-decoder" class="md-nav__link">2.2.2.62. hb_mm_mc_unregister_audio_decoder</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-roi-avg-qp" class="md-nav__link">2.2.2.63. hb_mm_mc_get_roi_avg_qp</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-explicit-header-config" class="md-nav__link">2.2.2.63. hb_mm_mc_get_explicit_header_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-roi-avg-qp" class="md-nav__link">2.2.2.64. hb_mm_mc_set_roi_avg_qp</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-explicit-header-config" class="md-nav__link">2.2.2.64. hb_mm_mc_set_explicit_header_config</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-roi-avg-qp" class="md-nav__link">2.2.2.65. hb_mm_mc_get_roi_avg_qp</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-roi-avg-qp" class="md-nav__link">2.2.2.66. hb_mm_mc_set_roi_avg_qp</a>
         </li></ul>
             </nav>
         </li>
@@ -447,21 +451,19 @@
         </li>
         <li class="md-nav__item"><a href="#mc-h265-qp-map-params-t" class="md-nav__link">2.2.3.13. mc_h265_qp_map_params_t</a>
         </li>
-        <li class="md-nav__item"><a href="#mc-mjpeg-fix-qp-params-t" class="md-nav__link">2.2.3.14. mc_mjpeg_fix_qp_params_t</a>
+        <li class="md-nav__item"><a href="#mc-video-custom-gop-pic-params-t" class="md-nav__link">2.2.3.14. mc_video_custom_gop_pic_params_t</a>
         </li>
-        <li class="md-nav__item"><a href="#mc-video-custom-gop-pic-params-t" class="md-nav__link">2.2.3.15. mc_video_custom_gop_pic_params_t</a>
+        <li class="md-nav__item"><a href="#mc-inter-status-t" class="md-nav__link">2.2.3.15. mc_inter_status_t</a>
         </li>
-        <li class="md-nav__item"><a href="#mc-inter-status-t" class="md-nav__link">2.2.3.16. mc_inter_status_t</a>
+        <li class="md-nav__item"><a href="#media-codec-context-t" class="md-nav__link">2.2.3.16. media_codec_context_t</a>
         </li>
-        <li class="md-nav__item"><a href="#media-codec-context-t" class="md-nav__link">2.2.3.17. media_codec_context_t</a>
+        <li class="md-nav__item"><a href="#mc-video-codec-enc-params-t" class="md-nav__link">2.2.3.17. mc_video_codec_enc_params_t</a>
         </li>
-        <li class="md-nav__item"><a href="#mc-video-codec-enc-params-t" class="md-nav__link">2.2.3.18. mc_video_codec_enc_params_t</a>
+        <li class="md-nav__item"><a href="#mc-video-codec-dec-params-t" class="md-nav__link">2.2.3.18. mc_video_codec_dec_params_t</a>
         </li>
-        <li class="md-nav__item"><a href="#mc-video-codec-dec-params-t" class="md-nav__link">2.2.3.19. mc_video_codec_dec_params_t</a>
+        <li class="md-nav__item"><a href="#mc-audio-codec-enc-params-t" class="md-nav__link">2.2.3.19. mc_audio_codec_enc_params_t</a>
         </li>
-        <li class="md-nav__item"><a href="#mc-audio-codec-enc-params-t" class="md-nav__link">2.2.3.20. mc_audio_codec_enc_params_t</a>
-        </li>
-        <li class="md-nav__item"><a href="#mc-audio-codec-dec-params-t" class="md-nav__link">2.2.3.21. mc_audio_codec_dec_params_t</a>
+        <li class="md-nav__item"><a href="#mc-audio-codec-dec-params-t" class="md-nav__link">2.2.3.20. mc_audio_codec_dec_params_t</a>
         </li></ul>
             </nav>
         </li>
@@ -648,7 +650,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -683,14 +685,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -744,125 +753,129 @@
         </li>
         <li class="md-nav__item"><a href="#hb-mm-mc-set-callback" class="md-nav__link">2.2.2.4. hb_mm_mc_set_callback</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-configure" class="md-nav__link">2.2.2.5. hb_mm_mc_configure</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-vlc-buffer-listener" class="md-nav__link">2.2.2.5. hb_mm_mc_set_vlc_buffer_listener</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-start" class="md-nav__link">2.2.2.6. hb_mm_mc_start</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-configure" class="md-nav__link">2.2.2.6. hb_mm_mc_configure</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-stop" class="md-nav__link">2.2.2.7. hb_mm_mc_stop</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-start" class="md-nav__link">2.2.2.7. hb_mm_mc_start</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-pause" class="md-nav__link">2.2.2.8. hb_mm_mc_pause</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-stop" class="md-nav__link">2.2.2.8. hb_mm_mc_stop</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-flush" class="md-nav__link">2.2.2.9. hb_mm_mc_flush</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-pause" class="md-nav__link">2.2.2.9. hb_mm_mc_pause</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-release" class="md-nav__link">2.2.2.10. hb_mm_mc_release</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-flush" class="md-nav__link">2.2.2.10. hb_mm_mc_flush</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-state" class="md-nav__link">2.2.2.11. hb_mm_mc_get_state</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-release" class="md-nav__link">2.2.2.11. hb_mm_mc_release</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-status" class="md-nav__link">2.2.2.12. hb_mm_mc_get_status</a>
+        <li class="md-nav__item"><a href="#hb-mm-strerror" class="md-nav__link">2.2.2.12. hb_mm_strerror</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-queue-input-buffer" class="md-nav__link">2.2.2.13. hb_mm_mc_queue_input_buffer</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-state" class="md-nav__link">2.2.2.13. hb_mm_mc_get_state</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-dequeue-input-buffer" class="md-nav__link">2.2.2.14. hb_mm_mc_dequeue_input_buffer</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-status" class="md-nav__link">2.2.2.14. hb_mm_mc_get_status</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-queue-output-buffer" class="md-nav__link">2.2.2.15. hb_mm_mc_queue_output_buffer</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-queue-input-buffer" class="md-nav__link">2.2.2.15. hb_mm_mc_queue_input_buffer</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-dequeue-output-buffer" class="md-nav__link">2.2.2.16. hb_mm_mc_dequeue_output_buffer</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-dequeue-input-buffer" class="md-nav__link">2.2.2.16. hb_mm_mc_dequeue_input_buffer</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-longterm-ref-mode" class="md-nav__link">2.2.2.17. hb_mm_mc_get_longterm_ref_mode</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-queue-output-buffer" class="md-nav__link">2.2.2.17. hb_mm_mc_queue_output_buffer</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-longterm-ref-mode" class="md-nav__link">2.2.2.18. hb_mm_mc_set_longterm_ref_mode</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-dequeue-output-buffer" class="md-nav__link">2.2.2.18. hb_mm_mc_dequeue_output_buffer</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-intra-refresh-config" class="md-nav__link">2.2.2.19. hb_mm_mc_get_intra_refresh_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-longterm-ref-mode" class="md-nav__link">2.2.2.19. hb_mm_mc_get_longterm_ref_mode</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-intra-refresh-config" class="md-nav__link">2.2.2.20. hb_mm_mc_set_intra_refresh_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-longterm-ref-mode" class="md-nav__link">2.2.2.20. hb_mm_mc_set_longterm_ref_mode</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-rate-control-config" class="md-nav__link">2.2.2.21. hb_mm_mc_get_rate_control_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-intra-refresh-config" class="md-nav__link">2.2.2.21. hb_mm_mc_get_intra_refresh_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-rate-control-config" class="md-nav__link">2.2.2.22. hb_mm_mc_set_rate_control_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-intra-refresh-config" class="md-nav__link">2.2.2.22. hb_mm_mc_set_intra_refresh_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-deblk-filter-config" class="md-nav__link">2.2.2.23. hb_mm_mc_get_deblk_filter_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-rate-control-config" class="md-nav__link">2.2.2.23. hb_mm_mc_get_rate_control_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-deblk-filter-config" class="md-nav__link">2.2.2.24. hb_mm_mc_set_deblk_filter_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-rate-control-config" class="md-nav__link">2.2.2.24. hb_mm_mc_set_rate_control_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-sao-config" class="md-nav__link">2.2.2.25. hb_mm_mc_get_sao_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-deblk-filter-config" class="md-nav__link">2.2.2.25. hb_mm_mc_get_deblk_filter_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-sao-config" class="md-nav__link">2.2.2.26. hb_mm_mc_set_sao_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-deblk-filter-config" class="md-nav__link">2.2.2.26. hb_mm_mc_set_deblk_filter_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-entropy-config" class="md-nav__link">2.2.2.27. hb_mm_mc_get_entropy_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-sao-config" class="md-nav__link">2.2.2.27. hb_mm_mc_get_sao_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-entropy-config" class="md-nav__link">2.2.2.28. hb_mm_mc_set_entropy_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-sao-config" class="md-nav__link">2.2.2.28. hb_mm_mc_set_sao_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-vui-timing-config" class="md-nav__link">2.2.2.29. hb_mm_mc_get_vui_timing_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-entropy-config" class="md-nav__link">2.2.2.29. hb_mm_mc_get_entropy_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-vui-timing-config" class="md-nav__link">2.2.2.30. hb_mm_mc_set_vui_timing_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-entropy-config" class="md-nav__link">2.2.2.30. hb_mm_mc_set_entropy_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-slice-config" class="md-nav__link">2.2.2.31. hb_mm_mc_get_slice_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-vui-timing-config" class="md-nav__link">2.2.2.31. hb_mm_mc_get_vui_timing_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-slice-config" class="md-nav__link">2.2.2.32. hb_mm_mc_set_slice_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-vui-timing-config" class="md-nav__link">2.2.2.32. hb_mm_mc_set_vui_timing_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-insert-user-data" class="md-nav__link">2.2.2.33. hb_mm_mc_insert_user_data</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-slice-config" class="md-nav__link">2.2.2.33. hb_mm_mc_get_slice_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-request-idr-frame" class="md-nav__link">2.2.2.34. hb_mm_mc_request_idr_frame</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-slice-config" class="md-nav__link">2.2.2.34. hb_mm_mc_set_slice_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-skip-pic" class="md-nav__link">2.2.2.35. hb_mm_mc_skip_pic</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-insert-user-data" class="md-nav__link">2.2.2.35. hb_mm_mc_insert_user_data</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-smart-bg-enc-config" class="md-nav__link">2.2.2.36. hb_mm_mc_get_smart_bg_enc_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-request-idr-frame" class="md-nav__link">2.2.2.36. hb_mm_mc_request_idr_frame</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-smart-bg-enc-config" class="md-nav__link">2.2.2.37. hb_mm_mc_set_smart_bg_enc_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-skip-pic" class="md-nav__link">2.2.2.37. hb_mm_mc_skip_pic</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-pred-unit-config" class="md-nav__link">2.2.2.38. hb_mm_mc_get_pred_unit_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-smart-bg-enc-config" class="md-nav__link">2.2.2.38. hb_mm_mc_get_smart_bg_enc_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-pred-unit-config" class="md-nav__link">2.2.2.39. hb_mm_mc_set_pred_unit_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-smart-bg-enc-config" class="md-nav__link">2.2.2.39. hb_mm_mc_set_smart_bg_enc_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-transform-config" class="md-nav__link">2.2.2.40. hb_mm_mc_get_transform_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-pred-unit-config" class="md-nav__link">2.2.2.40. hb_mm_mc_get_pred_unit_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-transform-config" class="md-nav__link">2.2.2.41. hb_mm_mc_set_transform_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-pred-unit-config" class="md-nav__link">2.2.2.41. hb_mm_mc_set_pred_unit_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-roi-config" class="md-nav__link">2.2.2.42. hb_mm_mc_get_roi_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-transform-config" class="md-nav__link">2.2.2.42. hb_mm_mc_get_transform_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-roi-config" class="md-nav__link">2.2.2.43. hb_mm_mc_set_roi_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-transform-config" class="md-nav__link">2.2.2.43. hb_mm_mc_set_transform_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-mode-decision-config" class="md-nav__link">2.2.2.44. hb_mm_mc_get_mode_decision_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-roi-config" class="md-nav__link">2.2.2.44. hb_mm_mc_get_roi_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-mode-decision-config" class="md-nav__link">2.2.2.45. hb_mm_mc_set_mode_decision_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-roi-config" class="md-nav__link">2.2.2.45. hb_mm_mc_set_roi_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-user-data" class="md-nav__link">2.2.2.46. hb_mm_mc_get_user_data</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-mode-decision-config" class="md-nav__link">2.2.2.46. hb_mm_mc_get_mode_decision_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-release-user-data" class="md-nav__link">2.2.2.47. hb_mm_mc_release_user_data</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-mode-decision-config" class="md-nav__link">2.2.2.47. hb_mm_mc_set_mode_decision_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-fd" class="md-nav__link">2.2.2.48. hb_mm_mc_get_fd</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-user-data" class="md-nav__link">2.2.2.48. hb_mm_mc_get_user_data</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-close-fd" class="md-nav__link">2.2.2.49. hb_mm_mc_close_fd</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-release-user-data" class="md-nav__link">2.2.2.49. hb_mm_mc_release_user_data</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-camera" class="md-nav__link">2.2.2.50. hb_mm_mc_set_camera</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-fd" class="md-nav__link">2.2.2.50. hb_mm_mc_get_fd</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-vui-config" class="md-nav__link">2.2.2.51. hb_mm_mc_get_vui_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-close-fd" class="md-nav__link">2.2.2.51. hb_mm_mc_close_fd</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-vui-config" class="md-nav__link">2.2.2.52. hb_mm_mc_set_vui_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-camera" class="md-nav__link">2.2.2.52. hb_mm_mc_set_camera</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-3dnr-enc-config" class="md-nav__link">2.2.2.53. hb_mm_mc_get_3dnr_enc_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-vui-config" class="md-nav__link">2.2.2.53. hb_mm_mc_get_vui_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-3dnr-enc-config" class="md-nav__link">2.2.2.54. hb_mm_mc_set_3dnr_enc_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-vui-config" class="md-nav__link">2.2.2.54. hb_mm_mc_set_vui_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-request-idr-header" class="md-nav__link">2.2.2.55. hb_mm_mc_request_idr_header</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-3dnr-enc-config" class="md-nav__link">2.2.2.55. hb_mm_mc_get_3dnr_enc_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-enable-idr-frame" class="md-nav__link">2.2.2.56. hb_mm_mc_enable_idr_frame</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-3dnr-enc-config" class="md-nav__link">2.2.2.56. hb_mm_mc_set_3dnr_enc_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-register-audio-encoder" class="md-nav__link">2.2.2.57. hb_mm_mc_register_audio_encoder</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-request-idr-header" class="md-nav__link">2.2.2.57. hb_mm_mc_request_idr_header</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-unregister-audio-encoder" class="md-nav__link">2.2.2.58. hb_mm_mc_unregister_audio_encoder</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-enable-idr-frame" class="md-nav__link">2.2.2.58. hb_mm_mc_enable_idr_frame</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-register-audio-decoder" class="md-nav__link">2.2.2.59. hb_mm_mc_register_audio_decoder</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-register-audio-encoder" class="md-nav__link">2.2.2.59. hb_mm_mc_register_audio_encoder</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-unregister-audio-decoder" class="md-nav__link">2.2.2.60. hb_mm_mc_unregister_audio_decoder</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-unregister-audio-encoder" class="md-nav__link">2.2.2.60. hb_mm_mc_unregister_audio_encoder</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-explicit-header-config" class="md-nav__link">2.2.2.61. hb_mm_mc_get_explicit_header_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-register-audio-decoder" class="md-nav__link">2.2.2.61. hb_mm_mc_register_audio_decoder</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-explicit-header-config" class="md-nav__link">2.2.2.62. hb_mm_mc_set_explicit_header_config</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-unregister-audio-decoder" class="md-nav__link">2.2.2.62. hb_mm_mc_unregister_audio_decoder</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-get-roi-avg-qp" class="md-nav__link">2.2.2.63. hb_mm_mc_get_roi_avg_qp</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-explicit-header-config" class="md-nav__link">2.2.2.63. hb_mm_mc_get_explicit_header_config</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mm-mc-set-roi-avg-qp" class="md-nav__link">2.2.2.64. hb_mm_mc_set_roi_avg_qp</a>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-explicit-header-config" class="md-nav__link">2.2.2.64. hb_mm_mc_set_explicit_header_config</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-mm-mc-get-roi-avg-qp" class="md-nav__link">2.2.2.65. hb_mm_mc_get_roi_avg_qp</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-mm-mc-set-roi-avg-qp" class="md-nav__link">2.2.2.66. hb_mm_mc_set_roi_avg_qp</a>
         </li></ul>
             </nav>
         </li>
@@ -894,21 +907,19 @@
         </li>
         <li class="md-nav__item"><a href="#mc-h265-qp-map-params-t" class="md-nav__link">2.2.3.13. mc_h265_qp_map_params_t</a>
         </li>
-        <li class="md-nav__item"><a href="#mc-mjpeg-fix-qp-params-t" class="md-nav__link">2.2.3.14. mc_mjpeg_fix_qp_params_t</a>
+        <li class="md-nav__item"><a href="#mc-video-custom-gop-pic-params-t" class="md-nav__link">2.2.3.14. mc_video_custom_gop_pic_params_t</a>
         </li>
-        <li class="md-nav__item"><a href="#mc-video-custom-gop-pic-params-t" class="md-nav__link">2.2.3.15. mc_video_custom_gop_pic_params_t</a>
+        <li class="md-nav__item"><a href="#mc-inter-status-t" class="md-nav__link">2.2.3.15. mc_inter_status_t</a>
         </li>
-        <li class="md-nav__item"><a href="#mc-inter-status-t" class="md-nav__link">2.2.3.16. mc_inter_status_t</a>
+        <li class="md-nav__item"><a href="#media-codec-context-t" class="md-nav__link">2.2.3.16. media_codec_context_t</a>
         </li>
-        <li class="md-nav__item"><a href="#media-codec-context-t" class="md-nav__link">2.2.3.17. media_codec_context_t</a>
+        <li class="md-nav__item"><a href="#mc-video-codec-enc-params-t" class="md-nav__link">2.2.3.17. mc_video_codec_enc_params_t</a>
         </li>
-        <li class="md-nav__item"><a href="#mc-video-codec-enc-params-t" class="md-nav__link">2.2.3.18. mc_video_codec_enc_params_t</a>
+        <li class="md-nav__item"><a href="#mc-video-codec-dec-params-t" class="md-nav__link">2.2.3.18. mc_video_codec_dec_params_t</a>
         </li>
-        <li class="md-nav__item"><a href="#mc-video-codec-dec-params-t" class="md-nav__link">2.2.3.19. mc_video_codec_dec_params_t</a>
+        <li class="md-nav__item"><a href="#mc-audio-codec-enc-params-t" class="md-nav__link">2.2.3.19. mc_audio_codec_enc_params_t</a>
         </li>
-        <li class="md-nav__item"><a href="#mc-audio-codec-enc-params-t" class="md-nav__link">2.2.3.20. mc_audio_codec_enc_params_t</a>
-        </li>
-        <li class="md-nav__item"><a href="#mc-audio-codec-dec-params-t" class="md-nav__link">2.2.3.21. mc_audio_codec_dec_params_t</a>
+        <li class="md-nav__item"><a href="#mc-audio-codec-dec-params-t" class="md-nav__link">2.2.3.20. mc_audio_codec_dec_params_t</a>
         </li></ul>
             </nav>
         </li>
@@ -1019,8 +1030,12 @@
 <h1 id="api-media-api-api-media-codec-en--page-root"><span class="section-number">2.2. </span>Encoding and Decoding<a class="headerlink" href="#api-media-api-api-media-codec-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="mediacodec-interface-description">
 <h2 id="mediacodec-interface-description"><span class="section-number">2.2.1. </span>MediaCodec Interface Description<a class="headerlink" href="#mediacodec-interface-description" title="Link to this heading">¶</a></h2>
-<p>The MediaCodec module is mainly used for the encoding and decoding of audio, video. It provides a set of interfaces that allow users to input data to be processed and retrieve the processed data. This module supports multiple instances of encoding or decoding working simultaneously. The encoding and decoding of video is implemented by hardware, and users need to call libmultimedia.so. The audio encoding and decoding are implemented by software based on FFMPEG’s interface, and users need to call libffmedia.so. The following shows the video encoding and decoding specifications and audio encoding and decoding specifications supported by J6X. It should be noted that AAC encoding and decoding requires a license authorization, so users need to obtain authorization before enabling the relevant code.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>H265<span class="w"> </span>profile<span class="w"> </span>supports<span class="w"> </span>up<span class="w"> </span>to<span class="w"> </span>Main<span class="w"> </span>profile,<span class="w"> </span>Level<span class="w"> </span>supports<span class="w"> </span>up<span class="w"> </span>to<span class="w"> </span>L5.1,<span class="w"> </span>and<span class="w"> </span>Tier<span class="w"> </span>supports<span class="w"> </span>Main-tier.<span class="w"> </span>H264<span class="w"> </span>profile<span class="w"> </span>supports<span class="w"> </span>up<span class="w"> </span>to<span class="w"> </span>High<span class="w"> </span>profile,<span class="w"> </span>Level<span class="w"> </span>supports<span class="w"> </span>up<span class="w"> </span>to<span class="w"> </span>L5.2.<span class="w"> </span>Audio<span class="w"> </span>supports<span class="w"> </span>G.711<span class="w"> </span>A-law/Mu-law,<span class="w"> </span>G.729<span class="w"> </span>ADPCM,<span class="w"> </span>ADPCM<span class="w"> </span>IMA<span class="w"> </span>WAV,<span class="w"> </span>FLAC,<span class="w"> </span>AAC<span class="w"> </span>LC,<span class="w"> </span>AAC<span class="w"> </span>Main,<span class="w"> </span>AAC<span class="w"> </span>SSR,<span class="w"> </span>AAC<span class="w"> </span>LTP,<span class="w"> </span>AAC<span class="w"> </span>LD,<span class="w"> </span>AAC<span class="w"> </span>HE,<span class="w"> </span>and<span class="w"> </span>AAC<span class="w"> </span>HEv2<span class="w"> </span><span class="o">(</span>AAC<span class="w"> </span>requires<span class="w"> </span>license<span class="w"> </span>authorization<span class="o">)</span>.
+<p>The MediaCodec module is mainly used for the encoding and decoding of audio, video. It provides a set of interfaces that allow users to input data to be processed and retrieve the processed data. This module supports multiple instances of encoding or decoding working simultaneously. The encoding and decoding of video are implemented by hardware, and users need to call libmultimedia.so. The audio encoding and decoding are implemented by software based on FFMPEG’s interface, and users need to call libffmedia.so. The following shows the video encoding and decoding specifications and audio encoding and decoding specifications supported by J6X. It should be noted that AAC encoding and decoding requires a license authorization, so users need to obtain authorization before enabling the relevant code.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Video:<span class="w"> </span>supports<span class="w"> </span>H265/H264.
+<span class="w">    </span>H265<span class="w"> </span>profile<span class="w"> </span>supports<span class="w"> </span>up<span class="w"> </span>to<span class="w"> </span>Main<span class="w"> </span>profile,<span class="w"> </span>Level<span class="w"> </span>supports<span class="w"> </span>up<span class="w"> </span>to<span class="w"> </span>L5.1,<span class="w"> </span>and<span class="w"> </span>Tier<span class="w"> </span>supports<span class="w"> </span>Main-tier.
+<span class="w">    </span>H264<span class="w"> </span>profile<span class="w"> </span>supports<span class="w"> </span>up<span class="w"> </span>to<span class="w"> </span>High<span class="w"> </span>profile,<span class="w"> </span>Level<span class="w"> </span>supports<span class="w"> </span>up<span class="w"> </span>to<span class="w"> </span>L5.2.
+Audio:<span class="w"> </span>supports<span class="w"> </span>G.711<span class="w"> </span>A-law/Mu-law,<span class="w"> </span>G.729<span class="w"> </span>ADPCM,<span class="w"> </span>ADPCM<span class="w"> </span>IMA<span class="w"> </span>WAV,<span class="w"> </span>FLAC,<span class="w"> </span>AAC<span class="w"> </span>LC,<span class="w"> </span>AAC<span class="w"> </span>Main,<span class="w"> </span>AAC<span class="w"> </span>SSR,<span class="w"> </span>AAC<span class="w"> </span>LTP,<span class="w"> </span>AAC<span class="w"> </span>LD,<span class="w"> </span>AAC<span class="w"> </span>HE,<span class="w"> </span>and<span class="w"> </span>AAC<span class="w"> </span>HEv2.
+<span class="w">    </span>Note:<span class="w"> </span>AAC<span class="w"> </span>requires<span class="w"> </span>license<span class="w"> </span>authorization.
 </pre></div>
 </div>
 <p>In addition, the data sources for video and image include two types: VIO input images and user-input YUV data. User-input YUV data can be loaded from files or obtained through network transmission. As for audio, the data sources include two types: audio input from MIC and user-input PCM data. The audio input from MIC is a digital signal captured by the Audio Codec, while the user-input PCM data can be obtained from files or through network transmission.</p>
@@ -1033,8 +1048,7 @@
 <tbody>
 <tr class="row-odd"><td><p>Index</p></td>
 <td><p>GOP
-Stru
-cture</p></td>
+Structure</p></td>
 <td><p>Low
 Delay
 (encoding
@@ -1110,15 +1124,15 @@ Requirement</p></td>
 <section id="bitrate-control">
 <h3 id="bitrate-control"><span class="section-number">2.2.1.4. </span>Bitrate Control<a class="headerlink" href="#bitrate-control" title="Link to this heading">¶</a></h3>
 <p>MediaCodec supports bitrate control for H264, H265. For H264 and H265 encoding channels, five bitrate control modes are supported: CBR, VBR, AVBR, FixQp, and QpMap. CBR ensures stable overall encoding bitrate, VBR ensures stable quality of the encoded images, and AVBR balances both bitrate and image quality to produce a relatively stable bitstream. FixQp fixes the QP value for each I-frame and P-frame, while QpMap specifies the QP value for each block in a frame. The block size for H265 is 32x32 and H264 is 16x16.</p>
-<p>For CBR and AVBR, the encoder internally finds a suitable QP value for each frame to maintain a constant bitrate. The encoder supports three levels of bitrate control: frame-level, CTU/MB-level, and subCTU/subMB-level. Frame-level control generates a QP value for each frame based on the target bitrate to ensure constant bitrate. CTU/MB-level control generates a QP value for each block based on the target bitrate of each 64x64 CTU or 16x16 MB, providing better bitrate control. However, frequent QP value adjustments can lead to unstable image quality. subCTU/subMB-level control generates a QP value for each 32x32 subCTU or 8x8 subMB. Complex blocks receive higher QP values, while static blocks receive lower QP values because the human eye is more sensitive to static regions compared to complex regions. The detection of complex and static regions relies on internal hardware modules. This level of control aims to improve subjective image quality while ensuring constant bitrate. Under this mode, SSIM score is higher, but PSNR score may decrease.</p>
+<p>For CBR and AVBR, the encoder internally finds a suitable QP value for each frame to maintain a constant bitrate. The encoder supports three levels of bitrate control: frame-level, CTU/MB-level, and Sub-CTU/Sub-MB-level. Frame-level control generates a QP value for each frame based on the target bitrate to ensure constant bitrate. CTU/MB-level control generates a QP value for each block based on the target bitrate of each 64x64 CTU or 16x16 MB, providing better bitrate control. However, frequent QP value adjustments can lead to unstable image quality. Sub-CTU/Sub-MB-level control generates a QP value for each 32x32 Sub-CTU or 8x8 Sub-MB. Complex blocks receive higher QP values, while static blocks receive lower QP values because the human eye is more sensitive to static regions compared to complex regions. The detection of complex and static regions relies on internal hardware modules. This level of control aims to improve subjective image quality while ensuring constant bitrate. Under this mode, SSIM score is higher, but PSNR score may decrease.</p>
 </section>
 <section id="roi">
 <h3 id="roi"><span class="section-number">2.2.1.5. </span>ROI<a class="headerlink" href="#roi" title="Link to this heading">¶</a></h3>
-<p>The implementation of ROI encoding relies on a similar approach to QPMap, where users need to set QP values for each block in raster scan order, as shown in the following figure:</p>
+<p>The implementation of ROI encoding relies on a similar approach to QpMap, where users need to set QP values for each block in raster scan order, as shown in the following figure:</p>
 <p><img alt="roi_map" src="../../_images/roi_map.png"/></p>
 <p>For H264 encoding, the size of each block is 16x16, while in H265 it is 32x32. In the ROI map table, each QP value occupies one byte, with sizes ranging from 0 to 51. ROI encoding can work together with CBR and AVBR. When CBR or AVBR is not enabled, the actual QP value of each block area is the value specified in the ROI map. When CBR or AVBR is enabled, the actual value of each block area is obtained by the following formula:</p>
 <p>QP(i) =  MQP(i)+ RQP(i) - ROIAvgQP</p>
-<p>Among them, MQP is the value in the ROI map, RQP is the value obtained by internal rate control of the encoder, and ROIAvaQP is the average value of QP in the ROI map.</p>
+<p>Among them, MQP is the value in the ROI map, RQP is the value obtained by internal rate control of the encoder, and ROIAvgQP is the average value of QP in the ROI map.</p>
 </section>
 <section id="input-and-output-buffer-management">
 <h3 id="input-and-output-buffer-management"><span class="section-number">2.2.1.6. </span>Input and Output Buffer Management<a class="headerlink" href="#input-and-output-buffer-management" title="Link to this heading">¶</a></h3>
@@ -1139,7 +1153,7 @@ Requirement</p></td>
 <section id="hb-mm-mc-get-descriptor">
 <h3 id="hb-mm-mc-get-descriptor"><span class="section-number">2.2.2.1. </span>hb_mm_mc_get_descriptor<a class="headerlink" href="#hb-mm-mc-get-descriptor" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
-<p>const media_codec_descriptor_t*hb_mm_mc_get_descriptor(media_codec_id_t
+<p>const media_codec_descriptor_t *hb_mm_mc_get_descriptor(media_codec_id_t
 codec_id)</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
@@ -1190,7 +1204,7 @@ encoder, media_codec_context_t *context)</p>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">    </span><span class="n">media_codec_context_t</span><span class="w"> </span><span class="n">context</span><span class="p">;</span>
 <span class="w">    </span><span class="n">memset</span><span class="p">(</span><span class="o">&amp;</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">context</span><span class="p">));</span>
-<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_get_default_context</span><span class="p">(</span><span class="n">MEDIA_CODEC_ID_H265</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">context</span><span class="p">)</span>
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_get_default_context</span><span class="p">(</span><span class="n">MEDIA_CODEC_ID_H265</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">context</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
@@ -1211,7 +1225,7 @@ encoder, media_codec_context_t *context)</p>
 <li><p>HB_MEDIA_ERR_INVALID_PARAMS: Invalid parameters.</p></li>
 <li><p>HB_MEDIA_ERR_OPERATION_NOT_ALLOWED: Operation not allowed.</p></li>
 <li><p>HB_MEDIA_ERR_INSUFFICIENT_RES: Insufficient internal memory resources.</p></li>
-<li><p>HB_MEDIA_ERR_NO_FREE_INSTANCE: No available instance (up to 32 for Video, 64 for MJPEG/JPEG, and 32 for Audio).</p></li>
+<li><p>HB_MEDIA_ERR_NO_FREE_INSTANCE: No available instance (up to 32 for Video, and 32 for Audio).</p></li>
 </ul>
 <p>[Feature Description]</p>
 <p>Initialize the encoder or decoder. After a successful call, MediaCodec enters the MEDIA_CODEC_STATE_INITIALIZED state.</p>
@@ -1250,18 +1264,18 @@ encoder, media_codec_context_t *context)</p>
 <span class="w">            </span><span class="n">inputBuffer</span><span class="o">-&gt;</span><span class="n">vframe_buf</span><span class="p">.</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">asyncCtx</span><span class="o">-&gt;</span><span class="n">inFile</span><span class="p">);</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="k">if</span><span class="p">(</span><span class="n">fseek</span><span class="p">(</span><span class="n">asyncCtx</span><span class="o">-&gt;</span><span class="n">inFile</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Failed to rewind input filen"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Failed to rewind input file</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fread</span><span class="p">(</span><span class="n">inputBuffer</span><span class="o">-&gt;</span><span class="n">vframe_buf</span><span class="p">.</span><span class="n">vir_ptr</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
 <span class="w">                </span><span class="n">inputBuffer</span><span class="o">-&gt;</span><span class="n">vframe_buf</span><span class="p">.</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">asyncCtx</span><span class="o">-&gt;</span><span class="n">inFile</span><span class="p">);</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Failed to read input filen"</span><span class="p">);</span>
+<span class="w">                    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Failed to read input file</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s There is no more input data!n"</span><span class="p">,</span><span class="w"> </span><span class="n">TAG</span><span class="p">);</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s There is no more input data!</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">TAG</span><span class="p">);</span>
 <span class="w">        </span><span class="n">inputBuffer</span><span class="o">-&gt;</span><span class="n">vframe_buf</span><span class="p">.</span><span class="n">frame_end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TRUE</span><span class="p">;</span>
 <span class="w">        </span><span class="n">noMoreInput</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
@@ -1277,7 +1291,7 @@ encoder, media_codec_context_t *context)</p>
 <span class="w">    </span><span class="n">fwrite</span><span class="p">(</span><span class="n">outputBuffer</span><span class="o">-&gt;</span><span class="n">vstream_buf</span><span class="p">.</span><span class="n">vir_ptr</span><span class="p">,</span>
 <span class="w">    </span><span class="n">outputBuffer</span><span class="o">-&gt;</span><span class="n">vstream_buf</span><span class="p">.</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">asyncCtx</span><span class="o">-&gt;</span><span class="n">outFile</span><span class="p">);</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">outputBuffer</span><span class="o">-&gt;</span><span class="n">vstream_buf</span><span class="p">.</span><span class="n">stream_end</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"There is no more output data!n"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"There is no more output data!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">        </span><span class="n">asyncCtx</span><span class="o">-&gt;</span><span class="n">lastStream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
@@ -1286,13 +1300,13 @@ encoder, media_codec_context_t *context)</p>
 <span class="w">    </span><span class="n">AsyncMediaCtx</span><span class="w"> </span><span class="o">*</span><span class="n">asyncCtx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">AsyncMediaCtx</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">userdata</span><span class="p">;</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">asyncCtx</span><span class="o">-&gt;</span><span class="n">lastStream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"ERROR happened!n"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"ERROR happened!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 <span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">on_vlc_buffer_message</span><span class="p">(</span><span class="n">hb_ptr</span><span class="w"> </span><span class="n">userdata</span><span class="p">,</span><span class="w"> </span><span class="n">hb_s32</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">vlc_buf</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">MediaCodecTestContext</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">MediaCodecTestContext</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">userdata</span><span class="p">;</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s %s VLC Buffer size = %d; Reset to %d.n"</span><span class="p">,</span><span class="w"> </span><span class="n">TAG</span><span class="p">,</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s %s VLC Buffer size = %d; Reset to %d.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">TAG</span><span class="p">,</span>
 <span class="w">    </span><span class="n">__FUNCTION__</span><span class="p">,</span>
 <span class="w">    </span><span class="o">*</span><span class="n">vlc_buf</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">vlc_buf_size</span><span class="p">);</span>
 <span class="w">    </span><span class="o">*</span><span class="n">vlc_buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">vlc_buf_size</span><span class="p">;</span>
@@ -1437,8 +1451,31 @@ media_codec_callback_t *callback, hb_ptr userdata)</p>
 <p>[Sample Code]</p>
 <p>Refer to <a class="reference internal" href="#id1"><span class="std std-ref">hb_mm_mc_initialize</span></a>.</p>
 </section>
+<section id="hb-mm-mc-set-vlc-buffer-listener">
+<h3 id="hb-mm-mc-set-vlc-buffer-listener"><span class="section-number">2.2.2.5. </span>hb_mm_mc_set_vlc_buffer_listener<a class="headerlink" href="#hb-mm-mc-set-vlc-buffer-listener" title="Link to this heading">¶</a></h3>
+<p>[Function Declaration]</p>
+<p>hb_s32 hb_mm_mc_set_vlc_buffer_listener(media_codec_context_t *context, const
+media_codec_callback_t *callback, hb_ptr userdata)</p>
+<p>[Parameter Description]</p>
+<ul class="simple">
+<li><p>[IN] media_codec_context_t *context: Context of the specified codec type.</p></li>
+<li><p>[IN] const media_codec_callback_t *callback: User callback function, only callback.on_vlc_buffer_message is useful.</p></li>
+<li><p>[IN] hb_ptr userdata: Pointer to user data. This value will be passed as an input parameter when the callback function is called.</p></li>
+</ul>
+<p>[Return Value]</p>
+<ul class="simple">
+<li><p>0: Success.</p></li>
+<li><p>HB_MEDIA_ERR_UNKNOWN: Unknown error.</p></li>
+<li><p>HB_MEDIA_ERR_INVALID_PARAMS: Invalid parameters.</p></li>
+<li><p>HB_MEDIA_ERR_OPERATION_NOT_ALLOWED: Operation not allowed.</p></li>
+</ul>
+<p>[Feature Description]</p>
+<p>The function pointer for setting the VLC buffer size is called. After calling this function, MediaCodec will allocate an instance of the VLC buffer based on the user-defined value. Note: The default VLC buffer size is the result of firmware security redundancy calculation. If the user changes the value too small, errors may occur during buffer registration or encoding. Therefore, it is recommended to use this function only for debugging scenarios.</p>
+<p>[Sample Code]</p>
+<p>Refer to <a class="reference internal" href="#id1"><span class="std std-ref">hb_mm_mc_initialize</span></a>.</p>
+</section>
 <section id="hb-mm-mc-configure">
-<h3 id="hb-mm-mc-configure"><span class="section-number">2.2.2.5. </span>hb_mm_mc_configure<a class="headerlink" href="#hb-mm-mc-configure" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-configure"><span class="section-number">2.2.2.6. </span>hb_mm_mc_configure<a class="headerlink" href="#hb-mm-mc-configure" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_configure(media_codec_context_t *context)</p>
 <p>[Parameter Description]</p>
@@ -1460,7 +1497,7 @@ media_codec_callback_t *callback, hb_ptr userdata)</p>
 <p>Refer to <a class="reference internal" href="#id1"><span class="std std-ref">hb_mm_mc_initialize</span></a>.</p>
 </section>
 <section id="hb-mm-mc-start">
-<h3 id="hb-mm-mc-start"><span class="section-number">2.2.2.6. </span>hb_mm_mc_start<a class="headerlink" href="#hb-mm-mc-start" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-start"><span class="section-number">2.2.2.7. </span>hb_mm_mc_start<a class="headerlink" href="#hb-mm-mc-start" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_start(media_codec_context_t *context, const
 mc_av_codec_startup_params_t *info)</p>
@@ -1484,7 +1521,7 @@ mc_av_codec_startup_params_t *info)</p>
 <p>Refer to <a class="reference internal" href="#id1"><span class="std std-ref">hb_mm_mc_initialize</span></a>.</p>
 </section>
 <section id="hb-mm-mc-stop">
-<h3 id="hb-mm-mc-stop"><span class="section-number">2.2.2.7. </span>hb_mm_mc_stop<a class="headerlink" href="#hb-mm-mc-stop" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-stop"><span class="section-number">2.2.2.8. </span>hb_mm_mc_stop<a class="headerlink" href="#hb-mm-mc-stop" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_stop(media_codec_context_t *context)</p>
 <p>[Parameter Description]</p>
@@ -1504,7 +1541,7 @@ mc_av_codec_startup_params_t *info)</p>
 <p>Refer to <a class="reference internal" href="#id1"><span class="std std-ref">hb_mm_mc_initialize</span></a>.</p>
 </section>
 <section id="hb-mm-mc-pause">
-<h3 id="hb-mm-mc-pause"><span class="section-number">2.2.2.8. </span>hb_mm_mc_pause<a class="headerlink" href="#hb-mm-mc-pause" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-pause"><span class="section-number">2.2.2.9. </span>hb_mm_mc_pause<a class="headerlink" href="#hb-mm-mc-pause" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_pause(media_codec_context_t *context)</p>
 <p>[Parameter Description]</p>
@@ -1524,7 +1561,7 @@ mc_av_codec_startup_params_t *info)</p>
 <p>Refer to <a class="reference internal" href="#id2"><span class="std std-ref">hb_mm_mc_queue_input_buffer</span></a>.</p>
 </section>
 <section id="hb-mm-mc-flush">
-<h3 id="hb-mm-mc-flush"><span class="section-number">2.2.2.9. </span>hb_mm_mc_flush<a class="headerlink" href="#hb-mm-mc-flush" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-flush"><span class="section-number">2.2.2.10. </span>hb_mm_mc_flush<a class="headerlink" href="#hb-mm-mc-flush" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_flush(media_codec_context_t *context)</p>
 <p>[Parameter Description]</p>
@@ -1544,7 +1581,7 @@ mc_av_codec_startup_params_t *info)</p>
 <p>Refer to <a class="reference internal" href="#id2"><span class="std std-ref">hb_mm_mc_queue_input_buffer</span></a>.</p>
 </section>
 <section id="hb-mm-mc-release">
-<h3 id="hb-mm-mc-release"><span class="section-number">2.2.2.10. </span>hb_mm_mc_release<a class="headerlink" href="#hb-mm-mc-release" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-release"><span class="section-number">2.2.2.11. </span>hb_mm_mc_release<a class="headerlink" href="#hb-mm-mc-release" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_release(media_codec_context_t *context)</p>
 <p>[Parameter Description]</p>
@@ -1563,8 +1600,28 @@ mc_av_codec_startup_params_t *info)</p>
 <p>[Sample Code]</p>
 <p>Refer to <a class="reference internal" href="#id1"><span class="std std-ref">hb_mm_mc_initialize</span></a>.</p>
 </section>
+<section id="hb-mm-strerror">
+<h3 id="hb-mm-strerror"><span class="section-number">2.2.2.12. </span>hb_mm_strerror<a class="headerlink" href="#hb-mm-strerror" title="Link to this heading">¶</a></h3>
+<p>[Function Declaration]</p>
+<p>hb_s32 hb_mm_strerror(hb_s32 err_num, hb_string err_buf, size_t errbuf_size)</p>
+<p>[Parameter Description]</p>
+<ul class="simple">
+<li><p>[IN] hb_s32 err_num: error code to describe</p></li>
+<li><p>[OUT] hb_string err_buf: buffer to which description is written</p></li>
+<li><p>[IN] size_t errbuf_size: the size in bytes of errbuf</p></li>
+</ul>
+<p>[Return Value]</p>
+<ul class="simple">
+<li><p>0: Success.</p></li>
+<li><p>&lt;0: Query failed.</p></li>
+</ul>
+<p>[Feature Description]</p>
+<p>Query a description of the HB_MEDIA_ERR code.</p>
+<p>[Sample Code]</p>
+<p>Refer to <a class="reference internal" href="#id4"><span class="std std-ref">hb_mm_mc_get_user_data</span></a></p>
+</section>
 <section id="hb-mm-mc-get-state">
-<h3 id="hb-mm-mc-get-state"><span class="section-number">2.2.2.11. </span>hb_mm_mc_get_state<a class="headerlink" href="#hb-mm-mc-get-state" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-state"><span class="section-number">2.2.2.13. </span>hb_mm_mc_get_state<a class="headerlink" href="#hb-mm-mc-get-state" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_state(media_codec_context_t *context,
 media_codec_state_t *state)</p>
@@ -1587,7 +1644,7 @@ media_codec_state_t *state)</p>
 <p>Refer to <a class="reference internal" href="#id1"><span class="std std-ref">hb_mm_mc_initialize</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-status">
-<h3 id="hb-mm-mc-get-status"><span class="section-number">2.2.2.12. </span>hb_mm_mc_get_status<a class="headerlink" href="#hb-mm-mc-get-status" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-status"><span class="section-number">2.2.2.14. </span>hb_mm_mc_get_status<a class="headerlink" href="#hb-mm-mc-get-status" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_status(media_codec_context_t *context,
 mc_inter_status_t *status)</p>
@@ -1610,7 +1667,7 @@ mc_inter_status_t *status)</p>
 <p>Refer to <a class="reference internal" href="#id5"><span class="std std-ref">hb_mm_mc_get_fd</span></a>.</p>
 </section>
 <section id="hb-mm-mc-queue-input-buffer">
-<h3 id="hb-mm-mc-queue-input-buffer"><span class="section-number">2.2.2.13. </span>hb_mm_mc_queue_input_buffer<a class="headerlink" href="#hb-mm-mc-queue-input-buffer" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-queue-input-buffer"><span class="section-number">2.2.2.15. </span>hb_mm_mc_queue_input_buffer<a class="headerlink" href="#hb-mm-mc-queue-input-buffer" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_queue_input_buffer(media_codec_context_t *context,
 media_codec_buffer_t *buffer, hb_s32 timeout)</p>
@@ -1702,31 +1759,31 @@ media_codec_buffer_t *buffer, hb_s32 timeout)</p>
 <span class="w">                    </span><span class="n">inputBuffer</span><span class="p">.</span><span class="n">vframe_buf</span><span class="p">.</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">inFile</span><span class="p">);</span>
 <span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                        </span><span class="k">if</span><span class="p">(</span><span class="n">fseek</span><span class="p">(</span><span class="n">inFile</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Failed to rewind input filen"</span><span class="p">);</span>
+<span class="w">                            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Failed to rewind input file</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fread</span><span class="p">(</span><span class="n">inputBuffer</span><span class="p">.</span><span class="n">vframe_buf</span><span class="p">.</span><span class="n">vir_ptr</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
 <span class="w">                        </span><span class="n">inputBuffer</span><span class="p">.</span><span class="n">vframe_buf</span><span class="p">.</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">inFile</span><span class="p">);</span>
 <span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Failed to read input filen"</span><span class="p">);</span>
+<span class="w">                            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Failed to read input file</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                        </span><span class="p">}</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Time up(%d)n"</span><span class="p">,</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">duration</span><span class="p">);</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Time up(%d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">duration</span><span class="p">);</span>
 <span class="w">            </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"There is no more input data!n"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"There is no more input data!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">            </span><span class="n">inputBuffer</span><span class="p">.</span><span class="n">vframe_buf</span><span class="p">.</span><span class="n">frame_end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TRUE</span><span class="p">;</span>
 <span class="w">            </span><span class="n">noMoreInput</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_queue_input_buffer</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">inputBuffer</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Queue input buffer fail.n"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Queue input buffer fail.</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">            </span><span class="k">break</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">HB_MEDIA_ERR_WAIT_TIMEOUT</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Dequeue input buffer fail.n"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Dequeue input buffer fail.</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                </span><span class="k">break</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
@@ -1743,17 +1800,17 @@ media_codec_buffer_t *buffer, hb_s32 timeout)</p>
 <span class="w">                </span><span class="n">outputBuffer</span><span class="p">.</span><span class="n">vstream_buf</span><span class="p">.</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">outFile</span><span class="p">);</span>
 <span class="w">                </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_queue_output_buffer</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">outputBuffer</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Queue output buffer fail.n"</span><span class="p">);</span>
+<span class="w">                    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Queue output buffer fail.</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                    </span><span class="k">break</span><span class="p">;</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">outputBuffer</span><span class="p">.</span><span class="n">vstream_buf</span><span class="p">.</span><span class="n">stream_end</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                    </span><span class="n">printf</span><span class="p">(</span><span class="s">"There is no more output data!n"</span><span class="p">);</span>
+<span class="w">                    </span><span class="n">printf</span><span class="p">(</span><span class="s">"There is no more output data!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                    </span><span class="n">lastStream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">                    </span><span class="k">break</span><span class="p">;</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">HB_MEDIA_ERR_WAIT_TIMEOUT</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Dequeue output buffer fail.n"</span><span class="p">);</span>
+<span class="w">                    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Dequeue output buffer fail.</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                    </span><span class="k">break</span><span class="p">;</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">            </span><span class="p">}</span>
@@ -1823,7 +1880,7 @@ media_codec_buffer_t *buffer, hb_s32 timeout)</p>
 </div>
 </section>
 <section id="hb-mm-mc-dequeue-input-buffer">
-<h3 id="hb-mm-mc-dequeue-input-buffer"><span class="section-number">2.2.2.14. </span>hb_mm_mc_dequeue_input_buffer<a class="headerlink" href="#hb-mm-mc-dequeue-input-buffer" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-dequeue-input-buffer"><span class="section-number">2.2.2.16. </span>hb_mm_mc_dequeue_input_buffer<a class="headerlink" href="#hb-mm-mc-dequeue-input-buffer" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_dequeue_input_buffer(media_codec_context_t *context,
 media_codec_buffer_t *buffer, hb_s32 timeout)</p>
@@ -1849,7 +1906,7 @@ media_codec_buffer_t *buffer, hb_s32 timeout)</p>
 <p>Refer to <a class="reference internal" href="#id2"><span class="std std-ref">hb_mm_mc_queue_input_buffer</span></a>.</p>
 </section>
 <section id="hb-mm-mc-queue-output-buffer">
-<h3 id="hb-mm-mc-queue-output-buffer"><span class="section-number">2.2.2.15. </span>hb_mm_mc_queue_output_buffer<a class="headerlink" href="#hb-mm-mc-queue-output-buffer" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-queue-output-buffer"><span class="section-number">2.2.2.17. </span>hb_mm_mc_queue_output_buffer<a class="headerlink" href="#hb-mm-mc-queue-output-buffer" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_queue_output_buffer(media_codec_context_t *context,
 media_codec_buffer_t *buffer, hb_s32 timeout)</p>
@@ -1875,7 +1932,7 @@ media_codec_buffer_t *buffer, hb_s32 timeout)</p>
 <p>Refer to <a class="reference internal" href="#id2"><span class="std std-ref">hb_mm_mc_queue_input_buffer</span></a>.</p>
 </section>
 <section id="hb-mm-mc-dequeue-output-buffer">
-<h3 id="hb-mm-mc-dequeue-output-buffer"><span class="section-number">2.2.2.16. </span>hb_mm_mc_dequeue_output_buffer<a class="headerlink" href="#hb-mm-mc-dequeue-output-buffer" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-dequeue-output-buffer"><span class="section-number">2.2.2.18. </span>hb_mm_mc_dequeue_output_buffer<a class="headerlink" href="#hb-mm-mc-dequeue-output-buffer" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_dequeue_output_buffer(media_codec_context_t *context,
 media_codec_buffer_t *buffer, media_codec_output_buffer_info_t *info,
@@ -1903,7 +1960,7 @@ hb_s32 timeout)</p>
 <p>Refer to <a class="reference internal" href="#id2"><span class="std std-ref">hb_mm_mc_queue_input_buffer</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-longterm-ref-mode">
-<h3 id="hb-mm-mc-get-longterm-ref-mode"><span class="section-number">2.2.2.17. </span>hb_mm_mc_get_longterm_ref_mode<a class="headerlink" href="#hb-mm-mc-get-longterm-ref-mode" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-longterm-ref-mode"><span class="section-number">2.2.2.19. </span>hb_mm_mc_get_longterm_ref_mode<a class="headerlink" href="#hb-mm-mc-get-longterm-ref-mode" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_longterm_ref_mode(media_codec_context_t *context,
 mc_video_longterm_ref_mode_t *params)</p>
@@ -1952,7 +2009,9 @@ mc_video_longterm_ref_mode_t *params)</p>
 <span class="w">    </span><span class="n">ENC_CONFIG_3DNR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">22</span><span class="p">),</span>
 <span class="w">    </span><span class="n">ENC_CONFIG_REQUEST_IDR_HEADER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">23</span><span class="p">),</span>
 <span class="w">    </span><span class="n">ENC_CONFIG_ENABLE_IDR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">24</span><span class="p">),</span>
-<span class="w">    </span><span class="n">ENC_CONFIG_TOTAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">25</span><span class="p">),</span>
+<span class="w">    </span><span class="n">ENC_CONFIG_ENABLE_EXP_HEADER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">25</span><span class="p">),</span>
+<span class="w">    </span><span class="n">ENC_CONFIG_ROI_AVG_QP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">26</span><span class="p">),</span>
+<span class="w">    </span><span class="n">ENC_CONFIG_TOTAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">27</span><span class="p">),</span>
 <span class="p">}</span><span class="w"> </span><span class="n">ENC_CONFIG_MESSAGE</span><span class="p">;</span>
 
 <span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">MediaCodecTestContext</span><span class="w"> </span><span class="p">{</span>
@@ -1976,6 +2035,8 @@ mc_video_longterm_ref_mode_t *params)</p>
 <span class="w">    </span><span class="n">mc_video_transform_params_t</span><span class="w"> </span><span class="n">transform</span><span class="p">;</span>
 <span class="w">    </span><span class="n">mc_video_roi_params_t</span><span class="w"> </span><span class="n">roi</span><span class="p">;</span>
 <span class="w">    </span><span class="n">mc_video_mode_decision_params_t</span><span class="w"> </span><span class="n">mode_decision</span><span class="p">;</span>
+<span class="w">    </span><span class="n">hb_s32</span><span class="w"> </span><span class="n">enable_explicit_header</span><span class="p">;</span>
+<span class="w">    </span><span class="n">hb_u32</span><span class="w"> </span><span class="n">roi_avg_qp</span><span class="p">;</span>
 <span class="p">}</span><span class="w"> </span><span class="n">MediaCodecTestContext</span><span class="p">;</span>
 
 <span class="n">Uint64</span><span class="w"> </span><span class="nf">osal_gettime</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
@@ -2256,6 +2317,14 @@ mc_video_longterm_ref_mode_t *params)</p>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">message</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">ENC_CONFIG_REQUEST_IDR_HEADER</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_request_idr_header</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">force_idr_header</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">message</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">ENC_CONFIG_ENABLE_EXP_HEADER</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_set_explicit_header_config</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">enable_explicit_header</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">message</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">ENC_CONFIG_ROI_AVG_QP</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_set_roi_avg_qp</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">roi_avg_qp</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 
 <span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">do_sync_encoding</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -2442,13 +2511,26 @@ mc_video_longterm_ref_mode_t *params)</p>
 <span class="w">    </span><span class="n">ctx</span><span class="p">.</span><span class="n">inputFileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inputFileName</span><span class="p">;</span>
 <span class="w">    </span><span class="n">ctx</span><span class="p">.</span><span class="n">outputFileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">outputFileName</span><span class="p">;</span>
 <span class="w">    </span><span class="n">ctx</span><span class="p">.</span><span class="n">duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_get_explicit_header_config</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ctx</span><span class="p">.</span><span class="n">enable_explicit_header</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">ctx</span><span class="p">.</span><span class="n">enable_explicit_header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_get_roi_avg_qp</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ctx</span><span class="p">.</span><span class="n">roi_avg_qp</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">ctx</span><span class="p">.</span><span class="n">roi_avg_qp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ctx</span><span class="p">.</span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ENC_CONFIG_ENABLE_EXP_HEADER</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">ENC_CONFIG_ROI_AVG_QP</span><span class="p">;</span>
+
 <span class="w">    </span><span class="n">do_sync_encoding</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ctx</span><span class="p">);</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 </section>
 <section id="hb-mm-mc-set-longterm-ref-mode">
-<h3 id="hb-mm-mc-set-longterm-ref-mode"><span class="section-number">2.2.2.18. </span>hb_mm_mc_set_longterm_ref_mode<a class="headerlink" href="#hb-mm-mc-set-longterm-ref-mode" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-longterm-ref-mode"><span class="section-number">2.2.2.20. </span>hb_mm_mc_set_longterm_ref_mode<a class="headerlink" href="#hb-mm-mc-set-longterm-ref-mode" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_longterm_ref_mode(media_codec_context_t *context,
 const mc_video_longterm_ref_mode_t *params)</p>
@@ -2471,7 +2553,7 @@ const mc_video_longterm_ref_mode_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-intra-refresh-config">
-<h3 id="hb-mm-mc-get-intra-refresh-config"><span class="section-number">2.2.2.19. </span>hb_mm_mc_get_intra_refresh_config<a class="headerlink" href="#hb-mm-mc-get-intra-refresh-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-intra-refresh-config"><span class="section-number">2.2.2.21. </span>hb_mm_mc_get_intra_refresh_config<a class="headerlink" href="#hb-mm-mc-get-intra-refresh-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_intra_refresh_config(media_codec_context_t
 *context, mc_video_intra_refresh_params_t *params)</p>
@@ -2493,7 +2575,7 @@ const mc_video_longterm_ref_mode_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-set-intra-refresh-config">
-<h3 id="hb-mm-mc-set-intra-refresh-config"><span class="section-number">2.2.2.20. </span>hb_mm_mc_set_intra_refresh_config<a class="headerlink" href="#hb-mm-mc-set-intra-refresh-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-intra-refresh-config"><span class="section-number">2.2.2.22. </span>hb_mm_mc_set_intra_refresh_config<a class="headerlink" href="#hb-mm-mc-set-intra-refresh-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_intra_refresh_config(media_codec_context_t
 *context, const mc_video_intra_refresh_params_t *params)</p>
@@ -2516,7 +2598,7 @@ const mc_video_longterm_ref_mode_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-rate-control-config">
-<h3 id="hb-mm-mc-get-rate-control-config"><span class="section-number">2.2.2.21. </span>hb_mm_mc_get_rate_control_config<a class="headerlink" href="#hb-mm-mc-get-rate-control-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-rate-control-config"><span class="section-number">2.2.2.23. </span>hb_mm_mc_get_rate_control_config<a class="headerlink" href="#hb-mm-mc-get-rate-control-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_rate_control_config(media_codec_context_t *context,
 mc_rate_control_params_t *params)</p>
@@ -2533,12 +2615,12 @@ mc_rate_control_params_t *params)</p>
 <li><p>HB_MEDIA_ERR_INVALID_PARAMS: Invalid parameters.</p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>Get the rate control parameters. These parameters are dynamic and applicable to H264/H265/MJPEG.</p>
+<p>Get the rate control parameters. These parameters are dynamic and applicable to H264/H265.</p>
 <p>[Sample Code]</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-set-rate-control-config">
-<h3 id="hb-mm-mc-set-rate-control-config"><span class="section-number">2.2.2.22. </span>hb_mm_mc_set_rate_control_config<a class="headerlink" href="#hb-mm-mc-set-rate-control-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-rate-control-config"><span class="section-number">2.2.2.24. </span>hb_mm_mc_set_rate_control_config<a class="headerlink" href="#hb-mm-mc-set-rate-control-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_rate_control_config(media_codec_context_t *context,
 const mc_rate_control_params_t *params)</p>
@@ -2556,12 +2638,12 @@ const mc_rate_control_params_t *params)</p>
 <li><p>HB_MEDIA_ERR_INVALID_PARAMS: Invalid parameters.</p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>Set the rate control parameters. These parameters are dynamic and applicable to H264/H265/MJPEG.</p>
+<p>Set the rate control parameters. These parameters are dynamic and applicable to H264/H265.</p>
 <p>[Sample Code]</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-deblk-filter-config">
-<h3 id="hb-mm-mc-get-deblk-filter-config"><span class="section-number">2.2.2.23. </span>hb_mm_mc_get_deblk_filter_config<a class="headerlink" href="#hb-mm-mc-get-deblk-filter-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-deblk-filter-config"><span class="section-number">2.2.2.25. </span>hb_mm_mc_get_deblk_filter_config<a class="headerlink" href="#hb-mm-mc-get-deblk-filter-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_deblk_filter_config(media_codec_context_t *context,
 mc_video_deblk_filter_params_t *params)</p>
@@ -2583,7 +2665,7 @@ mc_video_deblk_filter_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-set-deblk-filter-config">
-<h3 id="hb-mm-mc-set-deblk-filter-config"><span class="section-number">2.2.2.24. </span>hb_mm_mc_set_deblk_filter_config<a class="headerlink" href="#hb-mm-mc-set-deblk-filter-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-deblk-filter-config"><span class="section-number">2.2.2.26. </span>hb_mm_mc_set_deblk_filter_config<a class="headerlink" href="#hb-mm-mc-set-deblk-filter-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_deblk_filter_config(media_codec_context_t *context,
 const mc_video_deblk_filter_params_t *params)</p>
@@ -2606,7 +2688,7 @@ const mc_video_deblk_filter_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-sao-config">
-<h3 id="hb-mm-mc-get-sao-config"><span class="section-number">2.2.2.25. </span>hb_mm_mc_get_sao_config<a class="headerlink" href="#hb-mm-mc-get-sao-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-sao-config"><span class="section-number">2.2.2.27. </span>hb_mm_mc_get_sao_config<a class="headerlink" href="#hb-mm-mc-get-sao-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_sao_config(media_codec_context_t *context,
 mc_h265_sao_params_t *params)</p>
@@ -2628,7 +2710,7 @@ mc_h265_sao_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-set-sao-config">
-<h3 id="hb-mm-mc-set-sao-config"><span class="section-number">2.2.2.26. </span>hb_mm_mc_set_sao_config<a class="headerlink" href="#hb-mm-mc-set-sao-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-sao-config"><span class="section-number">2.2.2.28. </span>hb_mm_mc_set_sao_config<a class="headerlink" href="#hb-mm-mc-set-sao-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_sao_config(media_codec_context_t *context, const
 mc_h265_sao_params_t *params)</p>
@@ -2651,7 +2733,7 @@ mc_h265_sao_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-entropy-config">
-<h3 id="hb-mm-mc-get-entropy-config"><span class="section-number">2.2.2.27. </span>hb_mm_mc_get_entropy_config<a class="headerlink" href="#hb-mm-mc-get-entropy-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-entropy-config"><span class="section-number">2.2.2.29. </span>hb_mm_mc_get_entropy_config<a class="headerlink" href="#hb-mm-mc-get-entropy-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_entropy_config(media_codec_context_t *context, mc_h264_entropy_params_t *params)</p>
 <p>[Parameter Description]</p>
@@ -2673,7 +2755,7 @@ mc_h265_sao_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-set-entropy-config">
-<h3 id="hb-mm-mc-set-entropy-config"><span class="section-number">2.2.2.28. </span>hb_mm_mc_set_entropy_config<a class="headerlink" href="#hb-mm-mc-set-entropy-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-entropy-config"><span class="section-number">2.2.2.30. </span>hb_mm_mc_set_entropy_config<a class="headerlink" href="#hb-mm-mc-set-entropy-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>extern hb_s32 hb_mm_mc_set_entropy_config(media_codec_context_t *context, const mc_h264_entropy_params_t *params)</p>
 <p>[Parameter Description]</p>
@@ -2695,7 +2777,7 @@ mc_h265_sao_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-vui-timing-config">
-<h3 id="hb-mm-mc-get-vui-timing-config"><span class="section-number">2.2.2.29. </span>hb_mm_mc_get_vui_timing_config<a class="headerlink" href="#hb-mm-mc-get-vui-timing-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-vui-timing-config"><span class="section-number">2.2.2.31. </span>hb_mm_mc_get_vui_timing_config<a class="headerlink" href="#hb-mm-mc-get-vui-timing-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_vui_timing_config(media_codec_context_t *context,
 mc_video_vui_timing_params_t *params)</p>
@@ -2717,7 +2799,7 @@ mc_video_vui_timing_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-set-vui-timing-config">
-<h3 id="hb-mm-mc-set-vui-timing-config"><span class="section-number">2.2.2.30. </span>hb_mm_mc_set_vui_timing_config<a class="headerlink" href="#hb-mm-mc-set-vui-timing-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-vui-timing-config"><span class="section-number">2.2.2.32. </span>hb_mm_mc_set_vui_timing_config<a class="headerlink" href="#hb-mm-mc-set-vui-timing-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_vui_timing_config(media_codec_context_t *context,
 const mc_video_vui_timing_params_t *params)</p>
@@ -2740,7 +2822,7 @@ const mc_video_vui_timing_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-slice-config">
-<h3 id="hb-mm-mc-get-slice-config"><span class="section-number">2.2.2.31. </span>hb_mm_mc_get_slice_config<a class="headerlink" href="#hb-mm-mc-get-slice-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-slice-config"><span class="section-number">2.2.2.33. </span>hb_mm_mc_get_slice_config<a class="headerlink" href="#hb-mm-mc-get-slice-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_slice_config(media_codec_context_t *context,
 mc_video_slice_params_t *params)</p>
@@ -2762,7 +2844,7 @@ mc_video_slice_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-set-slice-config">
-<h3 id="hb-mm-mc-set-slice-config"><span class="section-number">2.2.2.32. </span>hb_mm_mc_set_slice_config<a class="headerlink" href="#hb-mm-mc-set-slice-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-slice-config"><span class="section-number">2.2.2.34. </span>hb_mm_mc_set_slice_config<a class="headerlink" href="#hb-mm-mc-set-slice-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_slice_config(media_codec_context_t *context, const
 mc_video_slice_params_t *params)</p>
@@ -2785,7 +2867,7 @@ mc_video_slice_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-insert-user-data">
-<h3 id="hb-mm-mc-insert-user-data"><span class="section-number">2.2.2.33. </span>hb_mm_mc_insert_user_data<a class="headerlink" href="#hb-mm-mc-insert-user-data" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-insert-user-data"><span class="section-number">2.2.2.35. </span>hb_mm_mc_insert_user_data<a class="headerlink" href="#hb-mm-mc-insert-user-data" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_insert_user_data(media_codec_context_t * context, hb_u8
 *data, hb_u32 length)</p>
@@ -2808,7 +2890,7 @@ mc_video_slice_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-request-idr-frame">
-<h3 id="hb-mm-mc-request-idr-frame"><span class="section-number">2.2.2.34. </span>hb_mm_mc_request_idr_frame<a class="headerlink" href="#hb-mm-mc-request-idr-frame" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-request-idr-frame"><span class="section-number">2.2.2.36. </span>hb_mm_mc_request_idr_frame<a class="headerlink" href="#hb-mm-mc-request-idr-frame" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_request_idr_frame(media_codec_context_t *context)</p>
 <p>[Parameter Description]</p>
@@ -2828,7 +2910,7 @@ mc_video_slice_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-skip-pic">
-<h3 id="hb-mm-mc-skip-pic"><span class="section-number">2.2.2.35. </span>hb_mm_mc_skip_pic<a class="headerlink" href="#hb-mm-mc-skip-pic" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-skip-pic"><span class="section-number">2.2.2.37. </span>hb_mm_mc_skip_pic<a class="headerlink" href="#hb-mm-mc-skip-pic" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_skip_pic(media_codec_context_t *context, hb_s32
 src_idx)</p>
@@ -2851,7 +2933,7 @@ src_idx)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-smart-bg-enc-config">
-<h3 id="hb-mm-mc-get-smart-bg-enc-config"><span class="section-number">2.2.2.36. </span>hb_mm_mc_get_smart_bg_enc_config<a class="headerlink" href="#hb-mm-mc-get-smart-bg-enc-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-smart-bg-enc-config"><span class="section-number">2.2.2.38. </span>hb_mm_mc_get_smart_bg_enc_config<a class="headerlink" href="#hb-mm-mc-get-smart-bg-enc-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>extern hb_s32 hb_mm_mc_get_smart_bg_enc_config(media_codec_context_t *context, mc_video_smart_bg_enc_params_t *params)</p>
 <p>[Parameter Description]</p>
@@ -2872,7 +2954,7 @@ src_idx)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-set-smart-bg-enc-config">
-<h3 id="hb-mm-mc-set-smart-bg-enc-config"><span class="section-number">2.2.2.37. </span>hb_mm_mc_set_smart_bg_enc_config<a class="headerlink" href="#hb-mm-mc-set-smart-bg-enc-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-smart-bg-enc-config"><span class="section-number">2.2.2.39. </span>hb_mm_mc_set_smart_bg_enc_config<a class="headerlink" href="#hb-mm-mc-set-smart-bg-enc-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_smart_bg_enc_config(media_codec_context_t *context, const mc_video_smart_bg_enc_params_t *params)</p>
 <p>[Parameter Description]</p>
@@ -2894,7 +2976,7 @@ src_idx)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-pred-unit-config">
-<h3 id="hb-mm-mc-get-pred-unit-config"><span class="section-number">2.2.2.38. </span>hb_mm_mc_get_pred_unit_config<a class="headerlink" href="#hb-mm-mc-get-pred-unit-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-pred-unit-config"><span class="section-number">2.2.2.40. </span>hb_mm_mc_get_pred_unit_config<a class="headerlink" href="#hb-mm-mc-get-pred-unit-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_pred_unit_config(media_codec_context_t *context,
 mc_video_pred_unit_params_t *params)</p>
@@ -2916,7 +2998,7 @@ mc_video_pred_unit_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-set-pred-unit-config">
-<h3 id="hb-mm-mc-set-pred-unit-config"><span class="section-number">2.2.2.39. </span>hb_mm_mc_set_pred_unit_config<a class="headerlink" href="#hb-mm-mc-set-pred-unit-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-pred-unit-config"><span class="section-number">2.2.2.41. </span>hb_mm_mc_set_pred_unit_config<a class="headerlink" href="#hb-mm-mc-set-pred-unit-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_pred_unit_config(media_codec_context_t *context,
 const mc_video_pred_unit_params_t *params)</p>
@@ -2939,7 +3021,7 @@ const mc_video_pred_unit_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-transform-config">
-<h3 id="hb-mm-mc-get-transform-config"><span class="section-number">2.2.2.40. </span>hb_mm_mc_get_transform_config<a class="headerlink" href="#hb-mm-mc-get-transform-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-transform-config"><span class="section-number">2.2.2.42. </span>hb_mm_mc_get_transform_config<a class="headerlink" href="#hb-mm-mc-get-transform-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_transform_config(media_codec_context_t *context,
 mc_video_transform_params_t *params)</p>
@@ -2961,7 +3043,7 @@ mc_video_transform_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-set-transform-config">
-<h3 id="hb-mm-mc-set-transform-config"><span class="section-number">2.2.2.41. </span>hb_mm_mc_set_transform_config<a class="headerlink" href="#hb-mm-mc-set-transform-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-transform-config"><span class="section-number">2.2.2.43. </span>hb_mm_mc_set_transform_config<a class="headerlink" href="#hb-mm-mc-set-transform-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_transform_config(media_codec_context_t *context,
 const mc_video_transform_params_t *params)</p>
@@ -2984,7 +3066,7 @@ const mc_video_transform_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-roi-config">
-<h3 id="hb-mm-mc-get-roi-config"><span class="section-number">2.2.2.42. </span>hb_mm_mc_get_roi_config<a class="headerlink" href="#hb-mm-mc-get-roi-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-roi-config"><span class="section-number">2.2.2.44. </span>hb_mm_mc_get_roi_config<a class="headerlink" href="#hb-mm-mc-get-roi-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_roi_config(media_codec_context_t *context,
 mc_video_roi_params_t *params)</p>
@@ -3006,7 +3088,7 @@ mc_video_roi_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-set-roi-config">
-<h3 id="hb-mm-mc-set-roi-config"><span class="section-number">2.2.2.43. </span>hb_mm_mc_set_roi_config<a class="headerlink" href="#hb-mm-mc-set-roi-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-roi-config"><span class="section-number">2.2.2.45. </span>hb_mm_mc_set_roi_config<a class="headerlink" href="#hb-mm-mc-set-roi-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_roi_config(media_codec_context_t *context, const
 mc_video_roi_params_t *params)</p>
@@ -3029,7 +3111,7 @@ mc_video_roi_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-mode-decision-config">
-<h3 id="hb-mm-mc-get-mode-decision-config"><span class="section-number">2.2.2.44. </span>hb_mm_mc_get_mode_decision_config<a class="headerlink" href="#hb-mm-mc-get-mode-decision-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-mode-decision-config"><span class="section-number">2.2.2.46. </span>hb_mm_mc_get_mode_decision_config<a class="headerlink" href="#hb-mm-mc-get-mode-decision-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_mode_decision_config(media_codec_context_t *context, mc_video_mode_decision_params_t *params)</p>
 <p>[Parameter Description]</p>
@@ -3050,7 +3132,7 @@ mc_video_roi_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-set-mode-decision-config">
-<h3 id="hb-mm-mc-set-mode-decision-config"><span class="section-number">2.2.2.45. </span>hb_mm_mc_set_mode_decision_config<a class="headerlink" href="#hb-mm-mc-set-mode-decision-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-mode-decision-config"><span class="section-number">2.2.2.47. </span>hb_mm_mc_set_mode_decision_config<a class="headerlink" href="#hb-mm-mc-set-mode-decision-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_mode_decision_config(media_codec_context_t *context, const mc_video_mode_decision_params_t *params)</p>
 <p>[Parameter Description]</p>
@@ -3072,7 +3154,7 @@ mc_video_roi_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-user-data">
-<h3 id="hb-mm-mc-get-user-data"><span class="section-number">2.2.2.46. </span>hb_mm_mc_get_user_data<a class="headerlink" href="#hb-mm-mc-get-user-data" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-user-data"><span class="section-number">2.2.2.48. </span>hb_mm_mc_get_user_data<a class="headerlink" href="#hb-mm-mc-get-user-data" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_user_data(media_codec_context_t *context,
 mc_user_data_buffer_t *params , hb_s32 timeout)</p>
@@ -3751,7 +3833,7 @@ mc_user_data_buffer_t *params , hb_s32 timeout)</p>
 </div>
 </section>
 <section id="hb-mm-mc-release-user-data">
-<h3 id="hb-mm-mc-release-user-data"><span class="section-number">2.2.2.47. </span>hb_mm_mc_release_user_data<a class="headerlink" href="#hb-mm-mc-release-user-data" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-release-user-data"><span class="section-number">2.2.2.49. </span>hb_mm_mc_release_user_data<a class="headerlink" href="#hb-mm-mc-release-user-data" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_release_user_data(media_codec_context_t * context,
 const mc_user_data_buffer_t * params)</p>
@@ -3774,7 +3856,7 @@ const mc_user_data_buffer_t * params)</p>
 <p>Refer to <a class="reference internal" href="#id4"><span class="std std-ref">hb_mm_mc_get_user_data</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-fd">
-<h3 id="hb-mm-mc-get-fd"><span class="section-number">2.2.2.48. </span>hb_mm_mc_get_fd<a class="headerlink" href="#hb-mm-mc-get-fd" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-fd"><span class="section-number">2.2.2.50. </span>hb_mm_mc_get_fd<a class="headerlink" href="#hb-mm-mc-get-fd" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_fd(media_codec_context_t * context, hb_s32 *fd)</p>
 <p>[Parameter Description]</p>
@@ -3861,7 +3943,7 @@ const mc_user_data_buffer_t * params)</p>
 <span class="w">                    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_queue_output_buffer</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">outputBuffer</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
 
 <span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">outputBuffer</span><span class="p">.</span><span class="n">vstream_buf</span><span class="p">.</span><span class="n">stream_end</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%There is no more output data!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">printf</span><span class="p">(</span><span class="s">"There is no more output data!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                        </span><span class="n">lastStream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">                        </span><span class="k">break</span><span class="p">;</span>
 <span class="w">                    </span><span class="p">}</span>
@@ -4010,7 +4092,7 @@ const mc_user_data_buffer_t * params)</p>
 </div>
 </section>
 <section id="hb-mm-mc-close-fd">
-<h3 id="hb-mm-mc-close-fd"><span class="section-number">2.2.2.49. </span>hb_mm_mc_close_fd<a class="headerlink" href="#hb-mm-mc-close-fd" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-close-fd"><span class="section-number">2.2.2.51. </span>hb_mm_mc_close_fd<a class="headerlink" href="#hb-mm-mc-close-fd" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_close_fd(media_codec_context_t * context, hb_s32 fd)</p>
 <p>[Parameter Description]</p>
@@ -4032,7 +4114,7 @@ const mc_user_data_buffer_t * params)</p>
 <p>Refer to <a class="reference internal" href="#id5"><span class="std std-ref">hb_mm_mc_get_fd</span></a>.</p>
 </section>
 <section id="hb-mm-mc-set-camera">
-<h3 id="hb-mm-mc-set-camera"><span class="section-number">2.2.2.50. </span>hb_mm_mc_set_camera<a class="headerlink" href="#hb-mm-mc-set-camera" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-camera"><span class="section-number">2.2.2.52. </span>hb_mm_mc_set_camera<a class="headerlink" href="#hb-mm-mc-set-camera" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_camera(media_codec_context_t *context, hb_s32
 pipeline, hb_s32 channel_port_id)</p>
@@ -4099,7 +4181,7 @@ pipeline, hb_s32 channel_port_id)</p>
 </div>
 </section>
 <section id="hb-mm-mc-get-vui-config">
-<h3 id="hb-mm-mc-get-vui-config"><span class="section-number">2.2.2.51. </span>hb_mm_mc_get_vui_config<a class="headerlink" href="#hb-mm-mc-get-vui-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-vui-config"><span class="section-number">2.2.2.53. </span>hb_mm_mc_get_vui_config<a class="headerlink" href="#hb-mm-mc-get-vui-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_vui_config(media_codec_context_t *context,
 mc_video_vui_params_t *params)</p>
@@ -4245,32 +4327,32 @@ mc_video_vui_params_t *params)</p>
 <span class="w">                </span><span class="n">inputBuffer</span><span class="p">.</span><span class="n">vframe_buf</span><span class="p">.</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">inFile</span><span class="p">);</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                    </span><span class="k">if</span><span class="p">(</span><span class="n">fseek</span><span class="p">(</span><span class="n">inFile</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                        </span><span class="n">printf</span><span class="p">(</span><span class="s">"Failed to rewind input filen"</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">printf</span><span class="p">(</span><span class="s">"Failed to rewind input file</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fread</span><span class="p">(</span><span class="n">inputBuffer</span><span class="p">.</span><span class="n">vframe_buf</span><span class="p">.</span><span class="n">vir_ptr</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
 <span class="w">                        </span><span class="n">inputBuffer</span><span class="p">.</span><span class="n">vframe_buf</span><span class="p">.</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">inFile</span><span class="p">);</span>
 <span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Failed to read input filen"</span><span class="p">);</span>
+<span class="w">                            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Failed to read input file</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                        </span><span class="p">}</span>
 <span class="w">                    </span><span class="p">}</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Time up(%d)n"</span><span class="p">,</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">duration</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Time up(%d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">duration</span><span class="p">);</span>
 <span class="w">                </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"There is no more input data!n"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"There is no more input data!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                </span><span class="n">inputBuffer</span><span class="p">.</span><span class="n">vframe_buf</span><span class="p">.</span><span class="n">frame_end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TRUE</span><span class="p">;</span>
 <span class="w">                </span><span class="n">noMoreInput</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">            </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_queue_input_buffer</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">inputBuffer</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Queue input buffer fail.n"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Queue input buffer fail.</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                </span><span class="k">break</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">HB_MEDIA_ERR_WAIT_TIMEOUT</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Dequeue input buffer fail.n"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Dequeue input buffer fail.</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                </span><span class="k">break</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
@@ -4287,17 +4369,17 @@ mc_video_vui_params_t *params)</p>
 <span class="w">                </span><span class="n">outputBuffer</span><span class="p">.</span><span class="n">vstream_buf</span><span class="p">.</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">outFile</span><span class="p">);</span>
 <span class="w">            </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_queue_output_buffer</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">outputBuffer</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Queue output buffer fail.n"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Queue output buffer fail.</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                </span><span class="k">break</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">outputBuffer</span><span class="p">.</span><span class="n">vstream_buf</span><span class="p">.</span><span class="n">stream_end</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"There is no more output data!n"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"There is no more output data!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                </span><span class="n">lastStream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">                </span><span class="k">break</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">HB_MEDIA_ERR_WAIT_TIMEOUT</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Dequeue output buffer fail.n"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Dequeue output buffer fail.</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                </span><span class="k">break</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
@@ -4375,7 +4457,7 @@ mc_video_vui_params_t *params)</p>
 </div>
 </section>
 <section id="hb-mm-mc-set-vui-config">
-<h3 id="hb-mm-mc-set-vui-config"><span class="section-number">2.2.2.52. </span>hb_mm_mc_set_vui_config<a class="headerlink" href="#hb-mm-mc-set-vui-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-vui-config"><span class="section-number">2.2.2.54. </span>hb_mm_mc_set_vui_config<a class="headerlink" href="#hb-mm-mc-set-vui-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_vui_config(media_codec_context_t *context, const
 mc_video_vui_params_t *params)</p>
@@ -4398,7 +4480,7 @@ mc_video_vui_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id6"><span class="std std-ref">hb_mm_mc_get_vui_config</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-3dnr-enc-config">
-<h3 id="hb-mm-mc-get-3dnr-enc-config"><span class="section-number">2.2.2.53. </span>hb_mm_mc_get_3dnr_enc_config<a class="headerlink" href="#hb-mm-mc-get-3dnr-enc-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-3dnr-enc-config"><span class="section-number">2.2.2.55. </span>hb_mm_mc_get_3dnr_enc_config<a class="headerlink" href="#hb-mm-mc-get-3dnr-enc-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_3dnr_enc_config(media_codec_context_t *context, mc_video_3dnr_enc_params_t *params)</p>
 <p>[Parameter Description]</p>
@@ -4541,32 +4623,32 @@ mc_video_vui_params_t *params)</p>
 <span class="w">                </span><span class="n">inputBuffer</span><span class="p">.</span><span class="n">vframe_buf</span><span class="p">.</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">inFile</span><span class="p">);</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                    </span><span class="k">if</span><span class="p">(</span><span class="n">fseek</span><span class="p">(</span><span class="n">inFile</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                        </span><span class="n">printf</span><span class="p">(</span><span class="s">"Failed to rewind input filen"</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">printf</span><span class="p">(</span><span class="s">"Failed to rewind input file</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fread</span><span class="p">(</span><span class="n">inputBuffer</span><span class="p">.</span><span class="n">vframe_buf</span><span class="p">.</span><span class="n">vir_ptr</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
 <span class="w">                        </span><span class="n">inputBuffer</span><span class="p">.</span><span class="n">vframe_buf</span><span class="p">.</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">inFile</span><span class="p">);</span>
 <span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Failed to read input filen"</span><span class="p">);</span>
+<span class="w">                            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Failed to read input file</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                        </span><span class="p">}</span>
 <span class="w">                    </span><span class="p">}</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Time up(%d)n"</span><span class="p">,</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">duration</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Time up(%d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">duration</span><span class="p">);</span>
 <span class="w">                </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"There is no more input data!n"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"There is no more input data!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                </span><span class="n">inputBuffer</span><span class="p">.</span><span class="n">vframe_buf</span><span class="p">.</span><span class="n">frame_end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TRUE</span><span class="p">;</span>
 <span class="w">                </span><span class="n">noMoreInput</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">            </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_queue_input_buffer</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">inputBuffer</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Queue input buffer fail.n"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Queue input buffer fail.</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                </span><span class="k">break</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">HB_MEDIA_ERR_WAIT_TIMEOUT</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Dequeue input buffer fail.n"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Dequeue input buffer fail.</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                </span><span class="k">break</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
@@ -4583,17 +4665,17 @@ mc_video_vui_params_t *params)</p>
 <span class="w">                </span><span class="n">outputBuffer</span><span class="p">.</span><span class="n">vstream_buf</span><span class="p">.</span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">outFile</span><span class="p">);</span>
 <span class="w">            </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_queue_output_buffer</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">outputBuffer</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Queue output buffer fail.n"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Queue output buffer fail.</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                </span><span class="k">break</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">outputBuffer</span><span class="p">.</span><span class="n">vstream_buf</span><span class="p">.</span><span class="n">stream_end</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"There is no more output data!n"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"There is no more output data!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                </span><span class="n">lastStream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">                </span><span class="k">break</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">HB_MEDIA_ERR_WAIT_TIMEOUT</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Dequeue output buffer fail.n"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"Dequeue output buffer fail.</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">                </span><span class="k">break</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
@@ -4669,7 +4751,7 @@ mc_video_vui_params_t *params)</p>
 </div>
 </section>
 <section id="hb-mm-mc-set-3dnr-enc-config">
-<h3 id="hb-mm-mc-set-3dnr-enc-config"><span class="section-number">2.2.2.54. </span>hb_mm_mc_set_3dnr_enc_config<a class="headerlink" href="#hb-mm-mc-set-3dnr-enc-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-3dnr-enc-config"><span class="section-number">2.2.2.56. </span>hb_mm_mc_set_3dnr_enc_config<a class="headerlink" href="#hb-mm-mc-set-3dnr-enc-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_3dnr_enc_config(media_codec_context_t *context,    const mc_video_3dnr_enc_params_t *params)</p>
 <p>[Parameter Description]</p>
@@ -4691,7 +4773,7 @@ mc_video_vui_params_t *params)</p>
 <p>Refer to <a class="reference internal" href="#id7"><span class="std std-ref">hb_mm_mc_get_3dnr_enc_config</span></a>.</p>
 </section>
 <section id="hb-mm-mc-request-idr-header">
-<h3 id="hb-mm-mc-request-idr-header"><span class="section-number">2.2.2.55. </span>hb_mm_mc_request_idr_header<a class="headerlink" href="#hb-mm-mc-request-idr-header" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-request-idr-header"><span class="section-number">2.2.2.57. </span>hb_mm_mc_request_idr_header<a class="headerlink" href="#hb-mm-mc-request-idr-header" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_request_idr_header(media_codec_context_t *context,
 hb_u32 force_header)</p>
@@ -4720,7 +4802,7 @@ hb_u32 force_header)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-enable-idr-frame">
-<h3 id="hb-mm-mc-enable-idr-frame"><span class="section-number">2.2.2.56. </span>hb_mm_mc_enable_idr_frame<a class="headerlink" href="#hb-mm-mc-enable-idr-frame" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-enable-idr-frame"><span class="section-number">2.2.2.58. </span>hb_mm_mc_enable_idr_frame<a class="headerlink" href="#hb-mm-mc-enable-idr-frame" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_enable_idr_frame(media_codec_context_t *context,
 hb_bool enable)</p>
@@ -4743,7 +4825,7 @@ hb_bool enable)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-register-audio-encoder">
-<h3 id="hb-mm-mc-register-audio-encoder"><span class="section-number">2.2.2.57. </span>hb_mm_mc_register_audio_encoder<a class="headerlink" href="#hb-mm-mc-register-audio-encoder" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-register-audio-encoder"><span class="section-number">2.2.2.59. </span>hb_mm_mc_register_audio_encoder<a class="headerlink" href="#hb-mm-mc-register-audio-encoder" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_register_audio_encoder(hb_s32 *handle,
 mc_audio_encode_param_t *encoder)</p>
@@ -4803,7 +4885,7 @@ mc_audio_encode_param_t *encoder)</p>
 </div>
 </section>
 <section id="hb-mm-mc-unregister-audio-encoder">
-<h3 id="hb-mm-mc-unregister-audio-encoder"><span class="section-number">2.2.2.58. </span>hb_mm_mc_unregister_audio_encoder<a class="headerlink" href="#hb-mm-mc-unregister-audio-encoder" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-unregister-audio-encoder"><span class="section-number">2.2.2.60. </span>hb_mm_mc_unregister_audio_encoder<a class="headerlink" href="#hb-mm-mc-unregister-audio-encoder" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_unregister_audio_encoder(hb_s32 handle)</p>
 <p>[Parameter Description]</p>
@@ -4824,7 +4906,7 @@ mc_audio_encode_param_t *encoder)</p>
 <p>Refer to <a class="reference internal" href="#id8"><span class="std std-ref">hb_mm_mc_register_audio_encoder</span></a>.</p>
 </section>
 <section id="hb-mm-mc-register-audio-decoder">
-<h3 id="hb-mm-mc-register-audio-decoder"><span class="section-number">2.2.2.59. </span>hb_mm_mc_register_audio_decoder<a class="headerlink" href="#hb-mm-mc-register-audio-decoder" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-register-audio-decoder"><span class="section-number">2.2.2.61. </span>hb_mm_mc_register_audio_decoder<a class="headerlink" href="#hb-mm-mc-register-audio-decoder" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_register_audio_decoder(hb_s32 *handle,
 mc_audio_decode_param_t *decoder)</p>
@@ -4880,7 +4962,7 @@ mc_audio_decode_param_t *decoder)</p>
 </div>
 </section>
 <section id="hb-mm-mc-unregister-audio-decoder">
-<h3 id="hb-mm-mc-unregister-audio-decoder"><span class="section-number">2.2.2.60. </span>hb_mm_mc_unregister_audio_decoder<a class="headerlink" href="#hb-mm-mc-unregister-audio-decoder" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-unregister-audio-decoder"><span class="section-number">2.2.2.62. </span>hb_mm_mc_unregister_audio_decoder<a class="headerlink" href="#hb-mm-mc-unregister-audio-decoder" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_unregister_audio_decoder(hb_s32 handle)</p>
 <p>[Parameter Description]</p>
@@ -4901,7 +4983,7 @@ mc_audio_decode_param_t *decoder)</p>
 <p>Refer to <a class="reference internal" href="#id9"><span class="std std-ref">hb_mm_mc_register_audio_decoder</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-explicit-header-config">
-<h3 id="hb-mm-mc-get-explicit-header-config"><span class="section-number">2.2.2.61. </span>hb_mm_mc_get_explicit_header_config<a class="headerlink" href="#hb-mm-mc-get-explicit-header-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-explicit-header-config"><span class="section-number">2.2.2.63. </span>hb_mm_mc_get_explicit_header_config<a class="headerlink" href="#hb-mm-mc-get-explicit-header-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_explicit_header_config (media_codec_context_t
 *context, hb_s32 *status)</p>
@@ -4923,7 +5005,7 @@ mc_audio_decode_param_t *decoder)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-set-explicit-header-config">
-<h3 id="hb-mm-mc-set-explicit-header-config"><span class="section-number">2.2.2.62. </span>hb_mm_mc_set_explicit_header_config<a class="headerlink" href="#hb-mm-mc-set-explicit-header-config" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-explicit-header-config"><span class="section-number">2.2.2.64. </span>hb_mm_mc_set_explicit_header_config<a class="headerlink" href="#hb-mm-mc-set-explicit-header-config" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_explicit_header_config (media_codec_context_t
 *context, hb_s32 status)</p>
@@ -4946,7 +5028,7 @@ mc_audio_decode_param_t *decoder)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-get-roi-avg-qp">
-<h3 id="hb-mm-mc-get-roi-avg-qp"><span class="section-number">2.2.2.63. </span>hb_mm_mc_get_roi_avg_qp<a class="headerlink" href="#hb-mm-mc-get-roi-avg-qp" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-get-roi-avg-qp"><span class="section-number">2.2.2.65. </span>hb_mm_mc_get_roi_avg_qp<a class="headerlink" href="#hb-mm-mc-get-roi-avg-qp" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_get_roi_avg_qp(media_codec_context_t * context, hb_u32
 * params)</p>
@@ -4968,7 +5050,7 @@ mc_audio_decode_param_t *decoder)</p>
 <p>Refer to <a class="reference internal" href="#id3"><span class="std std-ref">hb_mm_mc_get_longterm_ref_mode</span></a>.</p>
 </section>
 <section id="hb-mm-mc-set-roi-avg-qp">
-<h3 id="hb-mm-mc-set-roi-avg-qp"><span class="section-number">2.2.2.64. </span>hb_mm_mc_set_roi_avg_qp<a class="headerlink" href="#hb-mm-mc-set-roi-avg-qp" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mm-mc-set-roi-avg-qp"><span class="section-number">2.2.2.66. </span>hb_mm_mc_set_roi_avg_qp<a class="headerlink" href="#hb-mm-mc-set-roi-avg-qp" title="Link to this heading">¶</a></h3>
 <p>[Function Declaration]</p>
 <p>hb_s32 hb_mm_mc_set_roi_avg_qp(media_codec_context_t * context, hb_u32
 params)</p>
@@ -5057,6 +5139,14 @@ params)</p>
 <span class="w">    </span><span class="n">MEDIA_CODEC_ID_OPUS</span><span class="p">,</span>
 <span class="w">    </span><span class="n">MEDIA_CODEC_ID_CELT</span><span class="p">,</span>
 <span class="w">    </span><span class="n">MEDIA_CODEC_ID_MOV_TEXT</span><span class="p">,</span>
+<span class="w">    </span><span class="n">MEDIA_CODEC_ID_H264_HW1</span><span class="p">,</span>
+<span class="w">    </span><span class="n">MEDIA_CODEC_ID_H264_HW2</span><span class="p">,</span>
+<span class="w">    </span><span class="n">MEDIA_CODEC_ID_H265_HW1</span><span class="p">,</span>
+<span class="w">    </span><span class="n">MEDIA_CODEC_ID_H265_HW2</span><span class="p">,</span>
+<span class="w">    </span><span class="n">MEDIA_CODEC_ID_MJPEG_HW1</span><span class="p">,</span>
+<span class="w">    </span><span class="n">MEDIA_CODEC_ID_MJPEG_HW2</span><span class="p">,</span>
+<span class="w">    </span><span class="n">MEDIA_CODEC_ID_JPEG_HW1</span><span class="p">,</span>
+<span class="w">    </span><span class="n">MEDIA_CODEC_ID_JPEG_HW2</span><span class="p">,</span>
 <span class="w">    </span><span class="n">MEDIA_CODEC_ID_TOTAL</span><span class="p">,</span>
 <span class="p">}</span><span class="w"> </span><span class="n">media_codec_id_t</span><span class="p">;</span>
 </pre></div>
@@ -5065,7 +5155,7 @@ params)</p>
 <section id="mc-video-rate-control-mode-t">
 <h3 id="mc-video-rate-control-mode-t"><span class="section-number">2.2.3.3. </span>mc_video_rate_control_mode_t<a class="headerlink" href="#mc-video-rate-control-mode-t" title="Link to this heading">¶</a></h3>
 <p>[Description]</p>
-<p>Define the rate control modes for video. Currently, rate control is only supported for H264, H265, and MJPEG encoding channels.</p>
+<p>Define the rate control modes for video. Currently, rate control is only supported for H264 and H265 encoding channels.</p>
 <p>[Definition]</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">_mc_video_rate_control_mode</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">MC_AV_RC_MODE_NONE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span>
@@ -5279,20 +5369,8 @@ params)</p>
 </pre></div>
 </div>
 </section>
-<section id="mc-mjpeg-fix-qp-params-t">
-<h3 id="mc-mjpeg-fix-qp-params-t"><span class="section-number">2.2.3.14. </span>mc_mjpeg_fix_qp_params_t<a class="headerlink" href="#mc-mjpeg-fix-qp-params-t" title="Link to this heading">¶</a></h3>
-<p>[Description]</p>
-<p>Define the adjustable parameter set for MJPEG under the FixQp control mode.</p>
-<p>[Definition]</p>
-<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_mc_mjpeg_fix_qp_params</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">hb_u32</span><span class="w"> </span><span class="n">frame_rate</span><span class="p">;</span>
-<span class="w">    </span><span class="n">hb_u32</span><span class="w"> </span><span class="n">quality_factor</span><span class="p">;</span>
-<span class="p">}</span><span class="w"> </span><span class="n">mc_mjpeg_fix_qp_params_t</span><span class="p">;</span>
-</pre></div>
-</div>
-</section>
 <section id="mc-video-custom-gop-pic-params-t">
-<h3 id="mc-video-custom-gop-pic-params-t"><span class="section-number">2.2.3.15. </span>mc_video_custom_gop_pic_params_t<a class="headerlink" href="#mc-video-custom-gop-pic-params-t" title="Link to this heading">¶</a></h3>
+<h3 id="mc-video-custom-gop-pic-params-t"><span class="section-number">2.2.3.14. </span>mc_video_custom_gop_pic_params_t<a class="headerlink" href="#mc-video-custom-gop-pic-params-t" title="Link to this heading">¶</a></h3>
 <p>[Description]</p>
 <p>Define the data structure for a custom GOP structure table.</p>
 <p>[Definition]</p>
@@ -5309,7 +5387,7 @@ params)</p>
 </div>
 </section>
 <section id="mc-inter-status-t">
-<h3 id="mc-inter-status-t"><span class="section-number">2.2.3.16. </span>mc_inter_status_t<a class="headerlink" href="#mc-inter-status-t" title="Link to this heading">¶</a></h3>
+<h3 id="mc-inter-status-t"><span class="section-number">2.2.3.15. </span>mc_inter_status_t<a class="headerlink" href="#mc-inter-status-t" title="Link to this heading">¶</a></h3>
 <p>[Description]</p>
 <p>Define the internal status information of media codec.</p>
 <p>[Definition]</p>
@@ -5329,7 +5407,7 @@ params)</p>
 </div>
 </section>
 <section id="media-codec-context-t">
-<h3 id="media-codec-context-t"><span class="section-number">2.2.3.17. </span>media_codec_context_t<a class="headerlink" href="#media-codec-context-t" title="Link to this heading">¶</a></h3>
+<h3 id="media-codec-context-t"><span class="section-number">2.2.3.16. </span>media_codec_context_t<a class="headerlink" href="#media-codec-context-t" title="Link to this heading">¶</a></h3>
 <p>[Description]</p>
 <p>Define the context of the Media codec.</p>
 <p>[Definition]</p>
@@ -5350,9 +5428,9 @@ params)</p>
 </div>
 </section>
 <section id="mc-video-codec-enc-params-t">
-<h3 id="mc-video-codec-enc-params-t"><span class="section-number">2.2.3.18. </span>mc_video_codec_enc_params_t<a class="headerlink" href="#mc-video-codec-enc-params-t" title="Link to this heading">¶</a></h3>
+<h3 id="mc-video-codec-enc-params-t"><span class="section-number">2.2.3.17. </span>mc_video_codec_enc_params_t<a class="headerlink" href="#mc-video-codec-enc-params-t" title="Link to this heading">¶</a></h3>
 <p>[Description]</p>
-<p>Defines the encoding parameters for video encoders. Supported video encoder types include H264, H265, MJPEG, and JPEG.</p>
+<p>Defines the encoding parameters for video encoders. Supported video encoder types include H264 and H265.</p>
 <p>[Definition]</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_mc_video_codec_enc_params</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">hb_s32</span><span class="w"> </span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="p">;</span>
@@ -5379,9 +5457,9 @@ params)</p>
 </div>
 </section>
 <section id="mc-video-codec-dec-params-t">
-<h3 id="mc-video-codec-dec-params-t"><span class="section-number">2.2.3.19. </span>mc_video_codec_dec_params_t<a class="headerlink" href="#mc-video-codec-dec-params-t" title="Link to this heading">¶</a></h3>
+<h3 id="mc-video-codec-dec-params-t"><span class="section-number">2.2.3.18. </span>mc_video_codec_dec_params_t<a class="headerlink" href="#mc-video-codec-dec-params-t" title="Link to this heading">¶</a></h3>
 <p>[Description]</p>
-<p>Define the decoding parameters for video decoders. Supported video decoder types include H264, H265, MJPEG, and JPEG.</p>
+<p>Define the decoding parameters for video decoders. Supported video decoder types include H264 and H265.</p>
 <p>[Definition]</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_mc_video_codec_dec_params</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">mc_av_stream_feeding_mode_t</span><span class="w"> </span><span class="n">feed_mode</span><span class="p">;</span>
@@ -5401,7 +5479,7 @@ params)</p>
 </div>
 </section>
 <section id="mc-audio-codec-enc-params-t">
-<h3 id="mc-audio-codec-enc-params-t"><span class="section-number">2.2.3.20. </span>mc_audio_codec_enc_params_t<a class="headerlink" href="#mc-audio-codec-enc-params-t" title="Link to this heading">¶</a></h3>
+<h3 id="mc-audio-codec-enc-params-t"><span class="section-number">2.2.3.19. </span>mc_audio_codec_enc_params_t<a class="headerlink" href="#mc-audio-codec-enc-params-t" title="Link to this heading">¶</a></h3>
 <p>[Description]</p>
 <p>Define the encoding parameters for the audio codec.</p>
 <p>[Definition]</p>
@@ -5420,7 +5498,7 @@ params)</p>
 </div>
 </section>
 <section id="mc-audio-codec-dec-params-t">
-<h3 id="mc-audio-codec-dec-params-t"><span class="section-number">2.2.3.21. </span>mc_audio_codec_dec_params_t<a class="headerlink" href="#mc-audio-codec-dec-params-t" title="Link to this heading">¶</a></h3>
+<h3 id="mc-audio-codec-dec-params-t"><span class="section-number">2.2.3.20. </span>mc_audio_codec_dec_params_t<a class="headerlink" href="#mc-audio-codec-dec-params-t" title="Link to this heading">¶</a></h3>
 <p>[Description]</p>
 <p>Define the decoding parameters for the audio codec.</p>
 <p>[Definition]</p>
@@ -6100,8 +6178,8 @@ output_file_name)</p>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">mr_ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mr_set_camera</span><span class="p">(</span><span class="n">recorderCtx</span><span class="p">,</span><span class="w"> </span><span class="n">mr_ctx</span><span class="o">-&gt;</span><span class="n">pipeline</span><span class="p">,</span>
-<span class="w">                </span><span class="n">mr_ctx</span><span class="o">-&gt;</span><span class="n">channel_id</span><span class="p">);</span>
+<span class="w">    </span><span class="n">mr_ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mr_set_camera_pym</span><span class="p">(</span><span class="n">recorderCtx</span><span class="p">,</span><span class="w"> </span><span class="n">mr_ctx</span><span class="o">-&gt;</span><span class="n">pipeline</span><span class="p">,</span>
+<span class="w">                </span><span class="n">mr_ctx</span><span class="o">-&gt;</span><span class="n">channel_id</span><span class="p">,</span><span class="w"> </span><span class="n">PYM_SRC_DATA</span><span class="p">);</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mr_ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">hb_mm_mr_release</span><span class="p">(</span><span class="n">recorderCtx</span><span class="p">);</span>
 <span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s Failed to set camera.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">TAG</span><span class="p">);</span>
@@ -6461,7 +6539,7 @@ pipeline, hb_s32 channel_port_id)</p>
 <p>[Feature Description]</p>
 <p>Set the encoding parameters for the Camera input source.</p>
 <p>[Sample Code]</p>
-<p>Refer to <a class="reference internal" href="#id11"><span class="std std-ref">hb_mm_mr_get_default_context</span></a>.</p>
+<p>Refer to <a class="reference internal" href="#id12"><span class="std std-ref">hb_mm_mr_get_mr_video_source_ex</span></a>.</p>
 </section>
 <section id="hb-mm-mr-set-camera-pym">
 <h3 id="hb-mm-mr-set-camera-pym"><span class="section-number">2.2.8.7. </span>hb_mm_mr_set_camera_pym<a class="headerlink" href="#hb-mm-mr-set-camera-pym" title="Link to this heading">¶</a></h3>
@@ -7258,7 +7336,7 @@ media_recorder_state_t *state)</p>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

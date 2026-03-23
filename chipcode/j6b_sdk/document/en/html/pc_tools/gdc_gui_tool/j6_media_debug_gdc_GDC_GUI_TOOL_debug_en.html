@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="3. VDSP Cadence Tool" href="../vdsp_cadence_tool/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -235,7 +235,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -475,14 +475,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -570,13 +577,13 @@
 <li><p>Windows</p></li>
 </ol>
 <p>Installation Environment: Install Node.js first. Refer to the official website for installation instructions.</p>
-<p>Installation Dependency: In the Windows command line, go to the directory of the tool file (e.g., gdc-tool-gui-xxxx-windows) released by GDC and run npm install -production.</p>
+<p>Installation Dependency: In the Windows command line, go to the directory of the tool file (e.g., gdc-tool-gui-xxxx-windows) released by GDC and run npm install --production.</p>
 <p>Application Startup: In the Windows command line, go to the file directory (e.g., gdc-tool-gui-xxxx-windows), run node app.js, and access <a class="reference external" href="http://localhost:3000/">http://localhost:3000/</a>using Chrome browser.</p>
 <ol class="arabic simple" start="2">
 <li><p>Linux</p></li>
 </ol>
-<p>Installation Environment: apt install nodejs-legacy</p>
-<p>Installation Dependency: In the file directory, run npm install -production.</p>
+<p>Installation Environment: apt install nodejs</p>
+<p>Installation Dependency: In the file directory, run npm install --production.</p>
 <p>Application Startup: Run node app.js and access <a class="reference external" href="http://localhost:3000/">http://localhost:3000/</a>.</p>
 </section>
 <section id="transformation-modes-in-gui-tool">
@@ -891,6 +898,7 @@ cylindricity_x</p></td>
 <section id="keystone-dewarping">
 <h2 id="keystone-dewarping"><span class="section-number">2.2.9. </span>Keystone+Dewarping<a class="headerlink" href="#keystone-dewarping" title="Link to this heading">¶</a></h2>
 <p>[Function Description]</p>
+<p>First perform the Keystone transformation and then the Equidistant transformation. Keystone distortion occurs when an image is projected onto an inclined surface, resulting in the image no longer being rectangular but trapezoidal. The distortion parameters include the left base angle of the trapezoid and the right base angle of the trapezoid. The remaining parameters are the same as those for the Equidistant transformation.</p>
 <p><img alt="image22" src="../../_images/3-23.png"/></p>
 <p>[Member Description]</p>
 <table>
@@ -1568,7 +1576,7 @@ In the transformation grid, the angle of the right boundary relative to the bott
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

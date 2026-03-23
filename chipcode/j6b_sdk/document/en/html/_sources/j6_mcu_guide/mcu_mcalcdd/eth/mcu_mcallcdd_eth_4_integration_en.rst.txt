@@ -40,7 +40,7 @@ The EthCtrlConfig configuration set is specific to the controller. The following
 - Based on the hardware design of the RMII signal interface, select ETH_MAC_LAYER_TYPE_XMII for the MAC type EthCtrlMacLayerType and REDUCED for the subtype EthCtrlMacLayerSubType. The maximum supported rate is 100M. Here, set EthCtrlMacLayerSpeed to ETH_MAC_LAYER_SPEED_100M.
 - The working mode can be selected as interrupt or polling by enabling or disabling RX/TX interrupts.
 - The MDIO interface type clause22/clause45 can be enabled or disabled via EthCtrlEnableMii or EthCtrlEnableMmd, respectively.
-- The Ecuc is only referenced in multi-core configuration scenarios and is disabled in this example.
+- The EcuC is only referenced in multi-core configuration scenarios and is disabled in this example.
 
 Example: EthCtrlConfigEgressFifo
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -69,16 +69,6 @@ EthCtrlVendorSpecific is a set of parameters that contains vendor specific featu
 - The working mode can be selected as full-duplex or half-duplex using the EthDuplexMode configuration parameter. Full duplex is recommended.
 - If EthGlobalTimeSupport is enabled, the timestamp accuracy is required to be defined in nanoseconds.
 
-.. image:: media_en/image8.png
-    :align: center
-
-- These configurations are MAC feature enablement items. The gray box indicates that the configuration items are non-configurable, such as CRC stripping enablement. For details, see Chapter 3.
-
-.. image:: media_en/image9.png
-    :align: center
-
-- These configurations are MAC filter enablement items. The gray box indicates that the configuration items are non-configurable. For details, see Chapter 3.
-
 .. image:: media_en/image10.png
     :align: center
 
@@ -88,7 +78,7 @@ EthCtrlVendorSpecific is a set of parameters that contains vendor specific featu
     :align: center
 
 - Scheduler is a necessary configuration item. MAC support multiple Qos scheduling algorithms. SP strict priority scheduling is recommended.
-- EthTotalPacketsPerCycle can be configured only when the scheduling algorithm is WEIGHTED_ROUND_ROBIN, and EthTotalQuantumPerCycle can be configured only when the scheduling algorithm is DEFICIT_WEIGHTED_ROUND_ROBIN. For details, see Chapter 3.
+- EthTotalPacketsPerCycle can be configured only when the scheduling algorithm is WEIGHTED_ROUND_ROBIN, and EthTotalQuantumPerCycle can be configured only when the scheduling algorithm is DEFICIT_WEIGHTED_ROUND_ROBIN. For details, see :ref:`Configuration Description <Configuration Description>`.
 
 .. image:: media_en/image12.png
     :align: center
@@ -114,8 +104,8 @@ EthCtrlConfigTimeAwareShaper is a set of configuration parameters that support E
     :align: center
 
 - The base time of gate control list is specified in seconds and nanoseconds, respectively, as EthGateConfigBaseTimeInSecond and EthGateConfigBaseTimeInNanoSecond.
-- The execution period of the gate control list is EthGateConfigCycleTime and the extension time is EthGateConfigExtendTime (unit: nanosecond).
-- If frame preemption is disabled, EthReleaseAdvanceTime and EthHoldAdvanceTime do not take effect. For details, see Chapter 3. If frame preemption is enabled, the preemption type (preemptable/express) needs to be defined for each configured FIFO at the EthPreemptionClassification.
+- The execution period of the gate control list is EthGateConfigCycleTime and the extension time is EthGateConfigExtendTime (unit: nanoseconds).
+- If frame preemption is disabled, EthReleaseAdvanceTime and EthHoldAdvanceTime do not take effect. For details, see :ref:`Configuration Description <Configuration Description>`. If frame preemption is enabled, the preemption type (preemptable/express) needs to be defined for each configured FIFO at the EthPreemptionClassification.
 
 .. image:: media_en/image15.png
     :align: center
@@ -240,7 +230,7 @@ IRQ
 
 Multicore Support
 ---------------------------------------------------------------------
-Ethernet Driver support multi-core. The driver and its configuration elements can be mapped to an EcuC partitions through "EthEcucPartionRef". When multicore is enabled, the following assumptions will be implemented:
+Ethernet Driver support multi-core. The driver and its configuration elements can be mapped to an EcuC partitions through "EthEcucPartitionRef". When multicore is enabled, the following assumptions will be implemented:
 
 - The module initialization function, Eth_Init, takes a configuration structure for a specific core as input.
 - Within the module, the PartitionIdx returned by the API ETH_GET_PARTITION_IDX is used to index the EcuC partition, referencing the appropriate configuration elements.
@@ -260,10 +250,10 @@ To enable the multicore support function for ETH, check the Eth Multicore Suppor
 .. image:: media_en/image22.png
     :align: center
 
-Example: EthEcucPartionRef
+Example: EthEcucPartitionRef
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-To bind the ETH driver to another core, you need to further associate it with the partition configuration in EthEcucPartionRef.
+To bind the ETH driver to another core, you need to further associate it with the partition configuration in EthEcucPartitionRef.
 It is worth noting that if the associated configuration is not used, the tool will report an error. The figure below shows the ETH driver bound to EcuC Partition 1 (mapped to core1).
 
 .. image:: media_en/image23.png

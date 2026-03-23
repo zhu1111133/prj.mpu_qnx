@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/ksh
 
 # --------- Globals for cleanup ----------
 child_pids=""

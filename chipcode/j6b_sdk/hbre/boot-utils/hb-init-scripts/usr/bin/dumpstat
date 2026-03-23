@@ -1,23 +1,23 @@
-#!/bin/bash
+#!/bin/ksh
 
 pid=
 tmpfile=
 file=""
 
-function err_return () {
+err_return() {
     ret=$?
 
     echo "$testcase failed! ret $ret"
     exit 1
 }
 
-function usage () {
+usage() {
     echo "Show process or thread callstack and status
     -p pid, Client mode, Show callstack and stat of all threads in the process
     -f file, Client mode, Save callstack and stat to specified file, or output to stdout"
 }
 
-function is_pid_vaild () {
+is_pid_vaild() {
     if ! echo "$1" | grep -qE '^[0-9]+$'; then
         exit 0
     fi
@@ -27,7 +27,7 @@ function is_pid_vaild () {
     fi
 }
 
-function dump () {
+dump() {
     printf "=== === === === Dump process:%s stat === === === ===\n" "$pid" >> $tmpfile
     printf "Timestamp: %s\n" "$(date +"%Y-%m-%d %H:%M:%S.%N")" >> $tmpfile
 

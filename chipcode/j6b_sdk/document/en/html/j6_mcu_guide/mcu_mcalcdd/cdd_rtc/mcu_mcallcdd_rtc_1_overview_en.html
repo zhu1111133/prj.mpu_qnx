@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.20.3. Configuration Descriptions" href="mcu_mcallcdd_rtc_2_configuration_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -492,6 +492,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -505,7 +512,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -540,14 +547,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -597,7 +611,6 @@
 <li><p>The software is designed based on basic scenarios and is extensible but does not fully cover all product requirements.</p></li>
 <li><p>Development platform/operating system: AUTOSAR.</p></li>
 <li><p>Development/compilation tools: ETAS/GreenHills.</p></li>
-<li><p>Alarm-related function interfaces (Rtc_StartAlarm, Rtc_StopAlarm, Rtc_ReadAlarm) are only permitted to be used for configuring the RTC alarm as a wake-up source during the sleep wake-up process. For the sleep/wakeup process, please strictly follow the original Horizon code. It is generally not recommended to operate the RTC during sleep/wakeup.</p></li>
 </ul>
 </section>
 <section id="file-structure">
@@ -616,7 +629,7 @@
 <h2 id="descriptions"><span class="section-number">3.20.2.3. </span>Descriptions<a class="headerlink" href="#descriptions" title="Link to this heading">¶</a></h2>
 <p>The RTC driver is one of the CDD drivers in the standard AUTOSAR CDD.</p>
 <p>As shown in the following figure, the RTC provides interfaces for the upper layer and hides the underlying hardware:</p>
-<img alt="../../../_images/overview1.png" class="align-center" src="../../../_images/overview1.png"/>
+<img alt="../../../_images/overview2.png" class="align-center" src="../../../_images/overview2.png"/>
 </section>
 </section>
 
@@ -667,7 +680,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

@@ -4,6 +4,9 @@ Integration Guide
 Configurations
 ---------------------------------------------------------------------
 
+.. _Clock Config:
+
+The configuration of the Mcu module can be referred to in the configuration project under the Config path. Generally, no additional configuration is required. The default clock frequency settings for each module in the reference project are as follows:
 
 
 
@@ -33,57 +36,15 @@ J6B Default Frequency Configuration (Fixed)
 +------------+---------------+
 | ADC        |       40      |
 +------------+---------------+
-| SYSCNT     |       40      |
+| SYSCNT     |      1000     |
 +------------+---------------+
 
-Example: Steps to Configure an Mcu Clock
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Check the Mcu Clock Init Api checkbox
-
-.. image:: media_en/image1.png
-    :align: center
-
-Check the Mcu Reg Init Default checkbox
-
-.. image:: media_en/image2.png
-    :align: center
-
-Click the "+" button in the upper right corner of the figure below to add a ClockSettingConfig subitem
-
-.. image:: media_en/image3.png
-    :align: center
-
-Double-click the Index corresponding to the ClockSettingConfig to enter the ClockSettingConfig subpage
-
-.. image:: media_en/image4.png
-    :align: center
-
-Click the McuRfclkSettingConf tab. Click the "+" button in the upper right corner of the figure below to add a McuRfclkSettingConf subitem
-
-.. image:: media_en/image5.png
-    :align: center
-
-Double-click the Index corresponding to the McuRfclkSettingConf to enter the McuRfclkSettingConf subpage.
-1. Firstly, in the Clock Id dropdown menu, select the Clock Id that you want to configure.
-2. Next, in the Clock Source Mux dropdown menu, select the input clock source for that clock ID.
-3. Then, in the Clock Divisor input box, set the frequency division coefficient of clock.
-4. Finally, click the Clock Rate button to display the clock output rate.
-
-.. image:: media_en/image6.png
-    :align: center
-
-Example: Step to enable Mcu Reset
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Check the Mcu Perform Reset API checkbox.
-
-.. image:: media_en/image7.png
-    :align: center
 
 Initialization and Scheduling
 ---------------------------------------------------------------------
 The Mcu driver initialization function is Mcu_Init(...).
 
-he Mcu module does not have periodic scheduling.
+The Mcu module does not have periodic scheduling.
 
 Sequence
 ---------------------------------------------------------------------
@@ -95,7 +56,7 @@ Mcu initialization services
 .. image:: media_en/image8.png
     :align: center
 
-Mcu Perform Reset Api
+Mcu Perform Reset API
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. image:: media_en/image9.png

@@ -969,6 +969,7 @@ static int32_t parse_init_options(const char * const options, struct j6e_pdmac_c
 					//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 					//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 					//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+					//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 					p_dmac_dev->ist_priority = (int)strtoimax(value, NULL, 10);
 				}
 				break;

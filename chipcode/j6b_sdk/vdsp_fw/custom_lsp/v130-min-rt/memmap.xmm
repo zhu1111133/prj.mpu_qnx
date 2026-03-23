@@ -76,7 +76,7 @@ END sysram1
 
 BEGIN sram
 0xB2400000: sysram : sram : 0x1bde000 : executable, writable ;
- sram0 : F : 0xB2400000 - 0xB24002ff : .ResetVector.text .ResetHandler.literal .ResetHandler.text;
+ sram0 : F : 0xB2400000 - 0xB24002ff : .ResetVector.text;
  sram1 : C : 0xB2400300 - 0xB240032f : .MemoryExceptionVector.literal;
  sram2 : F : 0xB2400330 - 0xB2400fff : .MemoryExceptionVector.text;
  sram3 : F : 0xB2401000 - 0xB2401177 : .WindowVectors.text;
@@ -98,7 +98,8 @@ BEGIN sram
  sram19 : F : 0xB2401340 - 0xB2401377 : .UserExceptionVector.text;
  sram20 : C : 0xB2401378 - 0xB24013bf : .DoubleExceptionVector.literal;
  sram21 : F : 0xB24013c0 - 0xB24013ff : .DoubleExceptionVector.text;
- sram22 : C : 0xB2401400 - 0xB3FDDFFF :  STACK :  HEAP : .resource_table .sram.rodata .clib.rodata .rtos.rodata .rodata .sram.literal .literal .rtos.literal .clib.literal .sram.text .stl.literal .stl.text .stl.poc.literal .stl.poc.text .text .clib.text .rtos.text .clib.data .clib.percpu.data .rtos.percpu.data .rtos.data .sram.data .data __llvm_prf_data __llvm_prf_cnts __llvm_prf_names __llvm_prf_vnds __llvm_covmap __llvm_covfun .note.gnu.build-id .clib.bss .clib.percpu.bss .rtos.percpu.bss .rtos.bss .sram.bss .bss;
+ sram22 : C : 0xB2401400 - 0xB24015ff : .ResetHandler.literal .ResetHandler.text;
+ sram23 : C : 0xB2401600 - 0xB3FDDFFF :  STACK :  HEAP : .resource_table .sram.rodata .clib.rodata .rtos.rodata .rodata .sram.literal .literal .rtos.literal .clib.literal .sram.text .stl.literal .stl.text .stl.poc.literal .stl.poc.text .text .clib.text .rtos.text .clib.data .clib.percpu.data .rtos.percpu.data .rtos.data .sram.data .data __llvm_prf_data __llvm_prf_cnts __llvm_prf_names __llvm_prf_vnds __llvm_covmap __llvm_covfun .note.gnu.build-id .clib.bss .clib.percpu.bss .rtos.percpu.bss .rtos.bss .sram.bss .bss;
 END sram
 
 BEGIN noncached_v130
@@ -109,9 +110,14 @@ BEGIN noncached_v130
 END noncached_v130
 
 BEGIN ipcfnoncached
-0xB4000000: sysram : ipcfnoncached : 0x400000 : writable, uncached ;
- ipcfnoncached_0 : C : 0xB4000000 - 0xB43FFFFF : .ipcfhalmem;
+0xB4000000: sysram : ipcfnoncached : 0x100000 : executable, writable, uncached ;
+ ipcfnoncached_0 : C : 0xB4000000 - 0xB40FFFFF : .ipcfhalctrlmem;
 END ipcfnoncached
+
+BEGIN ipcfcached
+0xB4100000: sysram : ipcfcached : 0x300000 : writable ;
+ ipcfcached_0 : C : 0xB4100000 - 0xB43FFFFF : .ipcfhaldatamem;
+END ipcfcached
 
 BEGIN sysram2
 0xb4400000: sysram : sysram2 : 0x4BC00000 : writable ;

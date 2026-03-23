@@ -4,6 +4,7 @@ config HB_PKG_RESET
     depends on HB_COMP_HARDWARE
     select HB_PKG_LIBOF
     select HB_PKG_LIBREGMAP
+    select HB_PKG_PWR_MGMT if J6B
     bool "Build package reset"
     default y
 

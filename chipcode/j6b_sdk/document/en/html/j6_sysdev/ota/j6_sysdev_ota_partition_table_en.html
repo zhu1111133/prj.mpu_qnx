@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="6.3. J6X OTA Packaging Tool" href="j6_sysdev_ota_mk_package_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -298,7 +298,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -389,7 +389,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -433,7 +433,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -468,14 +468,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -536,7 +543,6 @@ During OTA updates, target partitions are updated on a per-partition basis. J6X 
 <td><ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">ubootenv</span></code>, <code class="docutils literal notranslate"><span class="pre">veeprom</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">misc</span></code>, <code class="docutils literal notranslate"><span class="pre">userdata</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">backhaul</span></code>, <code class="docutils literal notranslate"><span class="pre">map</span></code></p></li>
 </ul>
 </td>
 </tr>
@@ -545,22 +551,6 @@ During OTA updates, target partitions are updated on a per-partition basis. J6X 
 <td><p>AB partitions are updated alternately.</p></td>
 <td><ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">boot_a</span></code>, <code class="docutils literal notranslate"><span class="pre">boot_b</span></code></p></li>
-</ul>
-</td>
-</tr>
-<tr class="row-even"><td><p>BACK Partition</p></td>
-<td><ul class="simple">
-<li><p>Partitions with the same prefix and suffix <code class="docutils literal notranslate"><span class="pre">_bak</span></code> are called back partitions.</p></li>
-<li><p>In J6X systems, these mainly refer to HSM partitions, consisting primarily of one main partition and several backup partitions.</p></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li><p>Only the primary partition is updated.</p></li>
-<li><p>After successful update and verification of the primary partition, its content is synchronized to the backup partition.</p></li>
-</ul>
-</td>
-<td><ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">HSM_FW</span></code>, <code class="docutils literal notranslate"><span class="pre">HSM_FW_bak</span></code></p></li>
 </ul>
 </td>
 </tr>
@@ -616,7 +606,7 @@ During OTA updates, target partitions are updated on a per-partition basis. J6X 
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

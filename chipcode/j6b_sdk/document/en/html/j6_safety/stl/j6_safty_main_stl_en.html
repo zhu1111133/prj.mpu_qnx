@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.6. J6X MCU Domain STL Function and Integration" href="j6_safty_mcu_stl_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -160,7 +160,7 @@
       <ul class="md-tabs__list">
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6 SW Function Safety User Guide Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Function Safety User Guide Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>STL</a></li>
       </ul>
     </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -235,7 +235,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -377,14 +377,14 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_safty_stl_handler_strategy_en.html" class="md-nav__link">1.7. J6X FUSA Error Integration Strategy</a>
+      <a href="j6_safty_stl_handler_strategy_en.html" class="md-nav__link">1.7. J6X FuSa Error Integration Strategy</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_safty_stl_monitor_en.html" class="md-nav__link">1.8. J6X Soc Internal and External Monitoring Mechanisms</a>
+      <a href="j6_safty_stl_monitor_en.html" class="md-nav__link">1.8. J6X SoC Internal and External Monitoring Mechanisms</a>
       
     
     </li></ul>
@@ -423,14 +423,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -504,12 +511,12 @@
 <p>The power-on fault injection self-test is executed at startup, running after the IP is powered on and before task operations begin. The purpose is to perform hardware self-tests before task operations or before certain devices are turned on to verify hardware functional safety.
 The fault injection self-test relies on the STL drivers of each module to execute relevant functions, which are used to verify the functional safety of the IP hardware.</p>
 <figure class="align-center">
-<img alt="" src="../../_images/Power-On-en.png"/>
+<img alt="" src="../../_images/Power-On-en.jpg"/>
 </figure>
 </section>
 <section id="j6x-main-domain-software-periodic-safety-check-mechanism">
 <h3 id="j6x-main-domain-software-periodic-safety-check-mechanism"><span class="section-number">1.5.1.2. </span>J6X Main Domain Software Periodic Safety Check Mechanism<a class="headerlink" href="#j6x-main-domain-software-periodic-safety-check-mechanism" title="Link to this heading">¶</a></h3>
-<p>The purpose of the software periodic safety check mechanism is to ensure functional safety throughout the J6X power-on cycle. After the J6X SoC is powered on, the Diagnose Driver and STL service will each initiate a Cyclic Safety thread. The safety thread will periodically call the Cyclic Safety Test cases, and if the self-test case detects an error, it will promptly report it.
+<p>The purpose of the software periodic safety check mechanism is to ensure functional safety throughout the J6X power-on cycle. After the J6X SoC is powered on, the Diagnose Driver and STL service will each initiate a Cyclic Safety thread. The safety thread will periodically call the <code class="docutils literal notranslate"><span class="pre">Cyclic</span> <span class="pre">Safety</span> <span class="pre">Test</span> <span class="pre">case</span></code> , and if the self-test case detects an error, it will promptly report it.
 Functions include:</p>
 <ol class="arabic simple">
 <li><p>After power-on, continuously monitoring IP safety.</p></li>
@@ -530,7 +537,7 @@ Functions include:</p>
 <p>To ensure the safety integrity of critical components, SafetyLib provides two types of tests:</p>
 <ol class="arabic simple">
 <li><p>Cyclic Safety Self-Test: Tests performed during runtime.</p></li>
-<li><p>Injection Self-Test: A one-time fault injection test, usually conducted in the early pre-run, pre-run, or post-run phase.</p></li>
+<li><p>Injection Self-Test: A one-time fault injection test, usually conducted in the early pre-run, pre-run, or run phase.</p></li>
 </ol>
 </section>
 <section id="safetylib-test-phases">
@@ -551,93 +558,58 @@ Functions include:</p>
 </section>
 <section id="customer-integration-main-safety-sample-code">
 <h2 id="customer-integration-main-safety-sample-code"><span class="section-number">1.5.4. </span>Customer Integration Main Safety Sample Code<a class="headerlink" href="#customer-integration-main-safety-sample-code" title="Link to this heading">¶</a></h2>
-<dl class="field-list simple">
-<dt class="field-odd">doc<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Refer to <cite>diagnose Sample(acore) &lt;./../../sample_doc/platform_samples/sample_doc_platform_samples_diagnose_sample_qnx_en&gt;</cite></p>
-</dd>
-</dl>
+<p>Refer to <a class="reference internal" href="../../sample_doc/platform_samples/sample_doc_platform_samples_diagnose_sample_qnx_en.html"><span class="doc">Diagnose Sample (Acore)</span></a></p>
 </section>
 <section id="error-reporting">
 <h2 id="error-reporting"><span class="section-number">1.5.5. </span>Error Reporting<a class="headerlink" href="#error-reporting" title="Link to this heading">¶</a></h2>
 <section id="j6x-main-domain-stl-fault-injection-function">
 <h3 id="j6x-main-domain-stl-fault-injection-function"><span class="section-number">1.5.5.1. </span>J6X Main Domain STL Fault Injection Function<a class="headerlink" href="#j6x-main-domain-stl-fault-injection-function" title="Link to this heading">¶</a></h3>
-<p>The Main domain STL provides methods to simulate FuSa fault injection.</p>
+<p>The Main domain STL provides methods to simulate FuSa fault injection. Frequent fault injection is prohibited, and it is recommended that the time interval between two fault injections be no less than 100 ms to avoid adverse impacts on the system.</p>
 <p><strong>Example: PYM Module</strong></p>
 <p>Used to simulate different FuSa hardware fault injections in the PYM module, triggering the J6X functional safety error handling logic.</p>
 <table>
 <thead>
-<tr class="row-odd"><th class="head"><p>CMD                                                       |       Function Description</p></th>
+<tr class="row-odd"><th class="head"><p>CMD</p></th>
+<th class="head"><p>Function Description</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>stl_service_tool -F 1 -m 228 -f 7 -c 119 -s 4             |       Inject (7, 119) FuSa hardware error code</p></td>
+<tr class="row-even"><td><p>stl_service_tool -F 1 -m 228 -f 7 -c 119 -s 4</p></td>
+<td><p>Inject (7, 119) FuSa hardware error code</p></td>
 </tr>
-<tr class="row-odd"><td><p>stl_service_tool -F 1 -m 228 -f 7 -c 120 -s 22            |       Inject (7, 120) FuSa hardware error code</p></td>
+<tr class="row-odd"><td><p>stl_service_tool -F 1 -m 228 -f 7 -c 120 -s 22</p></td>
+<td><p>Inject (7, 120) FuSa hardware error code</p></td>
 </tr>
-<tr class="row-even"><td><p>stl_service_tool -F 1 -m 228 -f 7 -c 121 -s 2             |       Inject (7, 121) FuSa hardware error code</p></td>
+<tr class="row-even"><td><p>stl_service_tool -F 1 -m 228 -f 7 -c 121 -s 2</p></td>
+<td><p>Inject (7, 121) FuSa hardware error code</p></td>
 </tr>
 </tbody>
 </table>
 <p>CMD Parameter Description:</p>
 <table>
 <thead>
-<tr class="row-odd"><th class="head"><p>Parameter                    |       Description</p></th>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><dl class="option-list">
-<dt><kbd><span class="option">-s<var>tl_service_tool</var></span></kbd></dt>
-<dd><div class="line-block">
-<div class="line">FuSa hardware fault injection tool provided by J6X for the Main domain</div>
-</div>
-</dd>
-</dl>
-</td>
+<tr class="row-even"><td><p>stl_service_tool</p></td>
+<td><p>FuSa hardware fault injection tool provided by J6X for the Main domain</p></td>
 </tr>
-<tr class="row-odd"><td><dl class="option-list">
-<dt><kbd><span class="option">-F</span></kbd></dt>
-<dd><div class="line-block">
-<div class="line">Function parameter (1: indicates fault injection function)</div>
-</div>
-</dd>
-</dl>
-</td>
+<tr class="row-odd"><td><p>-F</p></td>
+<td><p>Function parameter (1: indicates fault injection function)</p></td>
 </tr>
-<tr class="row-even"><td><dl class="option-list">
-<dt><kbd><span class="option">-m</span></kbd></dt>
-<dd><div class="line-block">
-<div class="line">Module parameter (228: represents the PYM module)</div>
-</div>
-</dd>
-</dl>
-</td>
+<tr class="row-even"><td><p>-m</p></td>
+<td><p>Module parameter (228: represents the PYM module)</p></td>
 </tr>
-<tr class="row-odd"><td><dl class="option-list">
-<dt><kbd><span class="option">-f</span></kbd></dt>
-<dd><div class="line-block">
-<div class="line">fchm_id (l1_fchm error code)</div>
-</div>
-</dd>
-</dl>
-</td>
+<tr class="row-odd"><td><p>-f</p></td>
+<td><p>fchm_id (l1_fchm error code)</p></td>
 </tr>
-<tr class="row-even"><td><dl class="option-list">
-<dt><kbd><span class="option">-c</span></kbd></dt>
-<dd><div class="line-block">
-<div class="line">fchm_err_code (l2_fchm error code)</div>
-</div>
-</dd>
-</dl>
-</td>
+<tr class="row-even"><td><p>-c</p></td>
+<td><p>fchm_err_code (l2_fchm error code)</p></td>
 </tr>
-<tr class="row-odd"><td><dl class="option-list">
-<dt><kbd><span class="option">-s</span></kbd></dt>
-<dd><div class="line-block">
-<div class="line">Error source ID</div>
-</div>
-</dd>
-</dl>
-</td>
+<tr class="row-odd"><td><p>-s</p></td>
+<td><p>Error source ID</p></td>
 </tr>
 </tbody>
 </table>
@@ -650,7 +622,7 @@ Functions include:</p>
 <p>If a user-space process in the J6X Acore needs to report diagnostics, it can do so by calling the diagnostic message reporting APIs provided by the Diaglib library. The Diaglib library will then forward the diagnostic messages to the Diagnose Driver, allowing the user-space process to integrate into the J6X diagnostic system. For user IP STL in driver space, it only needs to call the diagnostic reporting API provided by the Diagnose Driver to report messages.
 The process is illustrated in the following figure:</p>
 <figure class="align-center">
-<img alt="" src="../../_images/Diagnose-Reporting-en.png"/>
+<img alt="" src="../../_images/Diagnose-Reporting.png"/>
 </figure>
 <ol class="arabic simple">
 <li><p>J6X User-Space Process Diagnostic Reporting Flow:</p></li>
@@ -659,7 +631,7 @@ The process is illustrated in the following figure:</p>
 <p>② Diaglib forwards the diagnostic messages to the Diagnose Driver.</p>
 <p>③ Diagnose Driver sends the diagnostic messages to the MCU via IPC.</p>
 <ol class="arabic simple" start="2">
-<li><p>Kernel-Space Driver Diagnostic Reporting Flow:</p></li>
+<li><p>Driver-Space Diagnostic Reporting Flow:</p></li>
 </ol>
 <p>① IP STL calls the diagnostic reporting API provided by the Diagnose Driver to report diagnostic messages to the Diagnose Driver.</p>
 <p>② Diagnose Driver processes the messages internally and sends them to the MCU via IPC.</p>
@@ -681,9 +653,9 @@ The process is illustrated in the following figure:</p>
 <span class="cm"> * @ASIL{B}</span>
 <span class="cm"> * @brief Report event</span>
 <span class="cm"> *</span>
-<span class="cm"> * @param[in] module_id:(range: 0x1FFF - 0xFFFF)</span>
+<span class="cm"> * @param[in] module_id:(range: 0x0FFF - 0xFFFF)</span>
 <span class="cm"> * @param[in] event_id: (range: 1 - 0xFFFF)</span>
-<span class="cm"> * @param[in] event_status; EventStaFixed : error recovery, EventStaFail : error happened</span>
+<span class="cm"> * @param[in] event_status: EventStaFixed(error recovery), EventStaFail(error happened)</span>
 <span class="cm"> * @param[out] None</span>
 <span class="cm"> *</span>
 <span class="cm"> * @retval =0: mean succ!</span>
@@ -704,9 +676,9 @@ The process is illustrated in the following figure:</p>
 <span class="cm"> * @ASIL{B}</span>
 <span class="cm"> * @brief Report event with payload</span>
 <span class="cm"> *</span>
-<span class="cm"> * @param[in] module_id:(range: 0x1FFF - 0xFFFF)</span>
+<span class="cm"> * @param[in] module_id:(range: 0x0FFF - 0xFFFF)</span>
 <span class="cm"> * @param[in] event_id: (range: 1 - 0xFFFF)</span>
-<span class="cm"> * @param[in] event_status; EventStaFixed : error recovery, EventStaFail : error happened</span>
+<span class="cm"> * @param[in] event_status: EventStaFixed(error recovery), EventStaFail(error happened)</span>
 <span class="cm"> * @param[in] payload: payload info</span>
 <span class="cm"> * @param[out] None</span>
 <span class="cm"> *</span>
@@ -803,7 +775,7 @@ The process is illustrated in the following figure:</p>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

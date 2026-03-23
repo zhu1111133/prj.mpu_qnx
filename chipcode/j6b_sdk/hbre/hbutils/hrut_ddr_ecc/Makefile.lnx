@@ -13,16 +13,13 @@ HRUT_DDR_ECC_BIN = ${MODULE_OUT_DIR_HRUT_DDR}/hrut_ddr_ecc
 HRUT_DDR_SSMOD_BIN = ${MODULE_OUT_DIR_HRUT_DDR}/hrut_ddr_ssmod
 HRUT_DDR_MISC_BIN = ${MODULE_OUT_DIR_HRUT_DDR}/hrut_ddr_misc
 
-STRESS_SRC = stressapptest
-STRESS_DEST = ${MODULE_OUT_DIR_HRUT_DDR}/stressapptest
-
 INCS := -I./
 LIBS += -lpthread -march=armv8-a+crc
 CFLAGS += ${CFLAGS_EXEC}
 
 .PHONY: all clean install
 
-all: $(HRUT_DDR_ECC_BIN) $(HRUT_DDR_SSMOD_BIN) $(HRUT_DDR_MISC_BIN) $(STRESS_DEST) install
+all: $(HRUT_DDR_ECC_BIN) $(HRUT_DDR_SSMOD_BIN) $(HRUT_DDR_MISC_BIN) install
 
 
 $(HRUT_DDR_ECC_BIN): $(HRUT_DDR_ECC_OBJ)
@@ -41,14 +38,10 @@ ${MODULE_OUT_DIR_HRUT_DDR}/%.o: %.c
 	@echo "Compiling $<"
 	$(Q)$(CC) $(CFLAGS) -c $< $(INCS) $(LDFLAGS) $(LIBS) -o $@
 
-$(STRESS_DEST): $(STRESS_SRC)
-	@echo "Copying stressapptest to $(STRESS_DEST)"
-	$(Q)cp $(STRESS_SRC) $(STRESS_DEST)
-
-install:  $(HRUT_DDR_ECC_BIN) $(HRUT_DDR_SSMOD_BIN) $(HRUT_DDR_MISC_BIN) $(STRESS_DEST)
+install:  $(HRUT_DDR_ECC_BIN) $(HRUT_DDR_SSMOD_BIN) $(HRUT_DDR_MISC_BIN)
 ifeq ($(HB_PKG_HBUTILS_RUNTIME_DEB), y)
 	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/hobot/bin/
-	install $(HRUT_DDR_ECC_BIN) $(HRUT_DDR_SSMOD_BIN) $(HRUT_DDR_MISC_BIN) $(STRESS_DEST) ${MODULE_RUNTIME_DIR}/usr/hobot/bin/
+	install $(HRUT_DDR_ECC_BIN) $(HRUT_DDR_SSMOD_BIN) $(HRUT_DDR_MISC_BIN) ${MODULE_RUNTIME_DIR}/usr/hobot/bin/
 endif
 
 clean:

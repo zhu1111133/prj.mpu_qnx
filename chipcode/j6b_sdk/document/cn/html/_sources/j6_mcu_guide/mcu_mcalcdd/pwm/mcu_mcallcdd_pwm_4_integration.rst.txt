@@ -7,7 +7,7 @@
 **概要**
 
 
-EB可以给J6X最多配置2个独立通道pwm，每个通道可以设置周期，占空比，极性，波形对齐方式，中断边沿，中断通知，dma输出，dma完成中断通知。
+EB可以给J6X最多配置2个独立通道PWM，每个通道可以设置周期，占空比，极性，波形对齐方式，中断边沿，中断通知，DMA输出，DMA完成中断通知。
 
 
 **容器**
@@ -26,7 +26,7 @@ EB可以给J6X最多配置2个独立通道pwm，每个通道可以设置周期�
 
 **容器 CommonPublishedInformation**
 
-主要显示一些Pwm模块公共的信息:
+主要显示一些PWM模块公共的信息:
 
 - ArReleaseMajorVersion
 - ArReleaseMinorVersion
@@ -43,7 +43,7 @@ EB可以给J6X最多配置2个独立通道pwm，每个通道可以设置周期�
 
 **容器 PwmGeneral**
 
-Pwm一些特性的支持
+PWM一些特性的支持
 
 |image4|
 
@@ -73,61 +73,57 @@ Pwm模块API的一些开关
 
 **容器 PwmChannelConfigSet**
 
-包含Pwm 所有驱动通道配置
+包含PWM所有驱动通道配置
 
 包含2个子容器
 
 PwmChannel
 
-   Pwm逻辑通道的配置
+   PWM逻辑通道的配置
 
 PwmModule
 
-   Pwm硬件层相关的配置
+   PWM硬件层相关的配置
 
 |image8|
 
 **容器 PwmChannel**
 
-独立配置每个Pwm通道的列表
+独立配置每个PWM通道的列表
 
 包含多个参数:
 
 
 Channel ID (0 -> 1)
 
-   Pwm的逻辑通道(0 -> 1)
+   PWM的逻辑通道(0 -> 1)
 
 
 PwmHwChannels
 
-   Pwm逻辑通道对应的底层硬件通道配置，这是个引用节点
+   PWM逻辑通道对应的底层硬件通道配置，这是个引用节点
 
 |image9|
-
-|image10|
 
 **容器 PwmModule**
 
 配置Pwm 硬件Ip的列表
 
-包含2个子容器
-
 Pwm Module Id
 
-   Pwm硬件ip的id
+   PWM硬件ip的id
 
 Pwm Hardware instance init mode
 
-   Pwm硬件ip的的模式：
+   PWM硬件ip的的模式：
 
       正常模式PWM_LLD_MODE_NORMAL
 
 PwmHwChannels
 
-   硬件pwm通道列表
+   硬件PWM通道列表
 
-|image11|
+|image10|
 
 **容器 PwmHwChannels**
 
@@ -135,7 +131,7 @@ PwmHwChannels
 
 Pwm Hardware Channel Id
 
-   硬件pwm通道索引
+   硬件PWM通道索引
 
 Channel Clock Div Ratio (0 -> 255)
 
@@ -143,25 +139,25 @@ Channel Clock Div Ratio (0 -> 255)
 
 Channel Polarity
 
-   Pwm极性
+   PWM极性
 
 Channel Period
 
-   Pwm 周期
+   PWM周期
    
 
-   该配置项的值等于该Channel的时钟频率除以期望的PWM频率。在J6X平台上，Channel的时钟频率等于200 MHz（PWM IP时钟）除以Channel Clock Div Ratio 加1的值。假设需要设置的pwm频率为500Hz，该channel的Channel Clock Div Ratio配置项的值为1，则此配置项的值为200000000/(1+1)/500=200000
+   该配置项的值等于该channel的时钟频率除以期望的PWM频率。在J6X平台上，channel的时钟频率默认等于200 MHz（PWM IP时钟）（可参考时钟频率：:ref:`3.10.5.1.配置 <Clock Config>`）除以Channel Clock Div Ratio 加1的值。假设需要设置的PWM频率为500Hz，该channel的Channel Clock Div Ratio配置项的值为1，则此配置项的值为200000000/(1+1)/500=200000
 
 
 Channel Edge Mode
 
-   中断或者dma触发边沿类型
+   中断或者DMA触发边沿类型
 
 Channel Duty Cycle
 
-   pwm占空比
+   PWM占空比
 
-   此配置项的值等于Channel Period的值乘以期望的占空比。假设需要设置的pwm占空比为50%，则此配置项的值为Channel Period的值乘以50%
+   此配置项的值等于Channel Period的值乘以期望的占空比。假设需要设置的PWM占空比为50%，则此配置项的值为Channel Period的值乘以50%
 
    因此，假设想要得到频率为500Hz、占空比为50%的PWM，该channel的Channel Clock Div Ratio配置项的值为1，此配置项的值等于200000000/(1+1)/500 * 50% = 100000
 
@@ -176,23 +172,31 @@ Clear Mode
 
 Channel Triger Width (0 -> 15)
 
-   adc触发脉冲的宽度
+   ADC触发脉冲的宽度
 
 Channel Interrupt Notification Enable
 
    中断通知函数使能
 
-Interrupt Notifction Callback function
+.. attention::
+
+   Pwm中断处理函数有两种: Pwm_PwmxIsr和Pwm_PwmxChIsr, 其中x代表Pwm Ip编号，Pwm_PwmxIsr处理Ip所有channel的中断，Pwm_PwmxChIsr处理指定通道的中断。
+   
+   如果同一Ip的Pwm所有通道不存在输入，只用作输出，则Pwm_PwmxIsr适用。
+   
+   如果同一IP的Pwm通道一部分用作Pwm输出，一部分用作Icu输入，则Pwm_PwmxChIsr适用，避免和Icu通道冲突，需要注意的是，Pwm_PwmxChIsr参数为硬件channel号。
+
+Interrupt Notification Callback function
 
    中断通知函数的名称
 
-Channel Dma complete Notification Enable
+Channel DMA complete Notification Enable
 
-   dma传输完成通知使能
+   DMA传输完成通知使能
 
-Dma Cmplt Callback function
+DMA Cmplt Callback function
 
-   dma传输完成通知函数名称
+   DMA传输完成通知函数名称
 
 |image13|
 
@@ -248,18 +252,18 @@ Memmap
 |                                       | section**     |                         |
 +---------------------------------------+---------------+-------------------------+
 |                                       |               | Start of Memory Section |
-| Pwm_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration | for Config Data         |
+| Pwm_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration | for Config Data.        |
 |                                       | Data          |                         |
 +---------------------------------------+---------------+-------------------------+
 |                                       |               | End of Memory Section   |
-| Pwm_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data         |
+| Pwm_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data.        |
 |                                       | Data          |                         |
 +---------------------------------------+---------------+-------------------------+
 | Pwm_START_SEC_CODE                    | Code          | Start of memory Section |
-|                                       |               | for Code                |
+|                                       |               | for Code.               |
 +---------------------------------------+---------------+-------------------------+
 | Pwm_STOP_SEC_CODE                     | Code          | End of memory Section   |
-|                                       |               | for Code                |
+|                                       |               | for Code.               |
 +---------------------------------------+---------------+-------------------------+
 |                                       | Variable      | Used for variables,     |
 | Pwm_START_SEC_VAR_CLEARED_UNSPECIFIED |               | structures, arrays.     |
@@ -271,10 +275,10 @@ Memmap
 | Pwm_STOP_SEC_VAR_CLEARED_UNSPECIFIED  |               |                         |
 +---------------------------------------+---------------+-------------------------+
 |                                       | Constant      | Start of Memory Section |
-| Pwm_START_SEC_VAR_CONST_UNSPECIFIED   |               | for Constant Data       |
+| Pwm_START_SEC_VAR_CONST_UNSPECIFIED   |               | for Constant Data.      |
 +---------------------------------------+---------------+-------------------------+
 |                                       | Constant      | End of Memory Section   |
-| Pwm_STOP_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data       |
+| Pwm_STOP_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data.      |
 +---------------------------------------+---------------+-------------------------+
 |                                       | Variable      | Used for variables,     |
 | Pwm_START_SEC_VAR_INIT_UNSPECIFIED    |               | structures, arrays.     |

@@ -100,15 +100,15 @@ Check Pinmux Configuration
     [Setup]    Open Connection And Log In
     ${peri}=    Run Command    cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins
     Log To File And Console    ${peri}
-    Should Contain  ${peri}    mux(25009064: 1)
-    Should Contain  ${peri}    mux(25009068: 1)
-    Should Contain  ${peri}    mux(2500906c: 0)
-    Should Contain  ${peri}    mux(25009070: 0)
-    Should Contain  ${peri}    mux(25009074: 0)
-    Should Contain  ${peri}    mux(25009078: 0)
+    Should Contain  ${peri}    mux(0x25009064: 0x1)
+    Should Contain  ${peri}    mux(0x25009068: 0x1)
+    Should Contain  ${peri}    mux(0x2500906c: 0x0)
+    Should Contain  ${peri}    mux(0x25009070: 0x0)
+    Should Contain  ${peri}    mux(0x25009074: 0x0)
+    Should Contain  ${peri}    mux(0x25009078: 0x0)
     ${cam}=    Run Command    cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins
     Log To File And Console    ${cam}
-    Should Contain  ${cam}    mux(24060060: 0)
+    Should Contain  ${cam}    mux(0x24060060: 0x0)
     [Teardown]    simple_ssh.Close Connection
 
 Check GPIO Status
@@ -185,7 +185,7 @@ EMMC Speed Test
     ${stdout}=    Run Command    /bin/dd if=/dev/zero of=/ota/largefile bs=1M count=256
     Log To File And Console    ${stdout}
     Should Contain    ${stdout}    copied
-    Run Command    bash /userdata/target_test_scripts/io/Seq_Write_fio.sh > /dev/null 2>&1 &
+    Run Command    sh /userdata/target_test_scripts/io/Seq_Write_fio.sh > /dev/null 2>&1 &
     Sleep  15s   wait fio running
     ${log_seq_w}=   Run Command   cat /userdata/target_test_scripts/io/Seq_Write_fio.log
     ${ret_seq_w}=    Get Lines Containing String    ${log_seq_w}    iops
@@ -194,7 +194,7 @@ EMMC Speed Test
     Should Not Be Empty    ${avg_match_seq_w}    msg=avg value not found
     ${avg_value_seq_w}=    Evaluate    float($avg_match_seq_w[0])    modules=math
     ### Run Keyword If    ${avg_value_seq_w} > 28.5   Log To File And Console    Seq Write avg speed ${avg_value_seq_w}MiB/s    ELSE    Fail    Seq Write avg speed ${avg_value_seq_w}MiB/s not reaching 28.5MiB/s
-    Run Command    bash /userdata/target_test_scripts/io/Seq_Read_fio.sh > /dev/null 2>&1 &
+    Run Command    sh /userdata/target_test_scripts/io/Seq_Read_fio.sh > /dev/null 2>&1 &
     Sleep  15s   wait fio running
     ${log_seq_r}=   Run Command   cat /userdata/target_test_scripts/io/Seq_Read_fio.log
     ${ret_seq_r}=    Get Lines Containing String    ${log_seq_r}    iops
@@ -203,7 +203,7 @@ EMMC Speed Test
     Should Not Be Empty    ${avg_match_seq_r}    msg=avg value not found
     ${avg_value_seq_r}=    Evaluate    float($avg_match_seq_r[0])    modules=math
     ### Run Keyword If    ${avg_value_seq_r} > 240  Log To File And Console    Seq Read avg speed ${avg_value_seq_r}MiB/s    ELSE    Fail    Seq Read avg speed ${avg_value_seq_r}MiB/s not reaching 240MiB/s
-    Run Command    bash /userdata/target_test_scripts/io/Random_Write_fio.sh > /dev/null 2>&1 &
+    Run Command    sh /userdata/target_test_scripts/io/Random_Write_fio.sh > /dev/null 2>&1 &
     Sleep  15s   wait fio running
     ${log_random_w}=   Run Command   cat /userdata/target_test_scripts/io/Random_Write_fio.log
     ${ret_random_w}=    Get Lines Containing String    ${log_random_w}    iops
@@ -212,7 +212,7 @@ EMMC Speed Test
     Should Not Be Empty    ${avg_match_random_w}    msg=avg value not found
     ${avg_value_random_w}=    Evaluate    float($avg_match_random_w[0])    modules=math
     ### Run Keyword If    ${avg_value_random_w} > 28.5   Log To File And Console    Random Write avg speed ${avg_value_random_w}MiB/s    ELSE    Fail    Random Write avg speed ${avg_value_random_w}MiB/s not reaching 28.5MiB/s
-    Run Command    bash /userdata/target_test_scripts/io/Random_Read_fio.sh > /dev/null 2>&1 &
+    Run Command    sh /userdata/target_test_scripts/io/Random_Read_fio.sh > /dev/null 2>&1 &
     Sleep  15s   wait fio running
     ${log_random_r}=   Run Command   cat /userdata/target_test_scripts/io/Random_Read_fio.log
     ${ret_random_r}=    Get Lines Containing String    ${log_random_r}    iops
@@ -330,7 +330,7 @@ Camera Sample Test
     ${stdout}=    Borad Type
     IF    "${stdout}" == "1B"
         Log To File And Console    1Box Front camera sample testing
-        Run Command    bash /userdata/target_test_scripts/camera/1Box_front/Start_1box_front_camera_sample.sh > /dev/null 2>&1 &
+        Run Command    sh /userdata/target_test_scripts/camera/1Box_front/Start_1box_front_camera_sample.sh > /dev/null 2>&1 &
         Sleep  20s   wait sample running
         Run Command   slay camera_sample
         ${log}=    Run Command   cat /userdata/target_test_scripts/camera/1Box_front/1b_front.log
@@ -338,7 +338,7 @@ Camera Sample Test
         Should Contain    ${log}    : fps
     ELSE
         Log To File And Console    2Box Front camera sample testing
-        Run Command    bash /userdata/target_test_scripts/camera/2Box_front/Start_2box_front_camera_sample.sh > /dev/null 2>&1 &
+        Run Command    sh /userdata/target_test_scripts/camera/2Box_front/Start_2box_front_camera_sample.sh > /dev/null 2>&1 &
         Sleep  20s   wait sample running
         Run Command   slay camera_sample
         ${log}=    Run Command   cat /userdata/target_test_scripts/camera/2Box_front/2b_front.log
@@ -351,7 +351,7 @@ Timesync Sample Test
     [Documentation]  SDK_CHECKLIST_018  Test timesync sample.
     [Tags]    Verification
     [Setup]    Open Connection And Log In
-    Run Command    bash /userdata/target_test_scripts/timesync/Start_timesync_sample.sh > /dev/null 2>&1 &
+    Run Command    sh /userdata/target_test_scripts/timesync/Start_timesync_sample.sh > /dev/null 2>&1 &
     Sleep  3s   wait sample running
     Run Command   slay timesync_sample
     ${log}=    Run Command   cat /userdata/target_test_scripts/timesync/timesync.log

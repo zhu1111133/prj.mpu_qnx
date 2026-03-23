@@ -53,7 +53,7 @@ Hbmem APIs cannot be used by non-root users.
 +-----------------------------------------+---------------------------------------------------+--------------------------------------------------------------------------------------------+
 |                                         | hb_mem_wait_share_status_with_vaddr               | Wait for shared info by virtual addr.                                                      |
 +-----------------------------------------+---------------------------------------------------+--------------------------------------------------------------------------------------------+
-|                                         | hb_mem_get_buffer_process_info                    | Get process PID holding the buffer via virtual addr.                                       |
+|                                         | hb_mem_get_buffer_process_info                    | Get process PID holding the buffer by  virtual addr.                                       |
 +-----------------------------------------+---------------------------------------------------+--------------------------------------------------------------------------------------------+
 |                                         | hb_mem_get_buffer_process_info_with_share_id      | Get process PID holding the buffer by share_id.                                            |
 +-----------------------------------------+---------------------------------------------------+--------------------------------------------------------------------------------------------+
@@ -88,12 +88,6 @@ Hbmem APIs cannot be used by non-root users.
 |                                         | hb_mem_set_buf_rw_permission                      | Set buffer permission in other processes by fd.                                            |
 +-----------------------------------------+---------------------------------------------------+--------------------------------------------------------------------------------------------+
 |                                         | hb_mem_set_buf_gid                                | Change buffer owner's GID by fd.                                                           |
-+-----------------------------------------+---------------------------------------------------+--------------------------------------------------------------------------------------------+
-|                                         | hb_mem_get_heap_size                              | Get heap size                                                                              |
-+-----------------------------------------+---------------------------------------------------+--------------------------------------------------------------------------------------------+
-|                                         | hb_mem_scatter_alloc_com_buf_with_label           | Alloc memory or share memory                                                               |
-+-----------------------------------------+---------------------------------------------------+--------------------------------------------------------------------------------------------+
-|                                         | hb_mem_get_buffer_process_cons_info_with_share_id | Get consume cnt process information for the specified buffer                               |
 +-----------------------------------------+---------------------------------------------------+--------------------------------------------------------------------------------------------+
 | Memory Pool: hb_mem_pool.c              | hb_mem_pool_create                                | Create memory pool.                                                                        |
 +-----------------------------------------+---------------------------------------------------+--------------------------------------------------------------------------------------------+
@@ -160,7 +154,7 @@ Memory Allocation Attribute Description
 Data Item                                Description    
 HB_MEM_USAGE_CPU_READ_NEVER              CPU will never read this memory; the memory will not be assigned read attributes.
 HB_MEM_USAGE_CPU_READ_OFTEN              CPU frequently reads this memory; the memory will be assigned read attributes.
-HB_MEM_USAGE_CPU_READ_MASK               Used to obtain the mask for read-related attributes; HB_MEM_USAGE_CPU_READ_OFTEN attribute\
+HB_MEM_USAGE_CPU_READ_MASK               Used to obtain the mask for read-related attributes; HB_MEM_USAGE_CPU_READ_OFTEN attribute 
                                          takes precedence over HB_MEM_USAGE_CPU_READ_NEVER.
 HB_MEM_USAGE_CPU_WRITE_NEVER             CPU will never write to this memory; the memory will not be assigned write attributes.
 HB_MEM_USAGE_CPU_WRITE_OFTEN             CPU frequently writes to this memory; the memory will be assigned write attributes, and read
@@ -175,6 +169,7 @@ HB_MEM_USAGE_HW_GDC                      The memory is used as input buffer for 
 HB_MEM_USAGE_HW_GDC_OUT                  The memory is used as output buffer for geometric distortion correction module;
                                          has no effect on memory allocation, used for debugging.
 HB_MEM_USAGE_HW_STITCH                   The memory is used by stitch module; has no effect on memory allocation, used for debugging.
+                                         The J6B does not support Stitch functions; this attribute is included for compatibility purposes only.
 HB_MEM_USAGE_HW_OPTICAL_FLOW             The memory is used by optical flow module; has no effect on memory allocation, used for debugging.
 HB_MEM_USAGE_HW_BPU                      The memory is used by BPU module; has no effect on memory allocation, used for debugging.
 HB_MEM_USAGE_HW_ISP                      The memory is used by ISP module; has no effect on memory allocation, used for debugging.
@@ -184,8 +179,10 @@ HB_MEM_USAGE_HW_JPEG_CODEC               The memory is used by JPEG codec module
 HB_MEM_USAGE_HW_VDSP                     The memory is used by VDSP module; has no effect on memory allocation, used for debugging.
 HB_MEM_USAGE_HW_IPC                      The memory is used by IPC module; has no effect on memory allocation, used for debugging.
 HB_MEM_USAGE_HW_PCIE                     The memory is used by PCIe module; has no effect on memory allocation, used for debugging.
+                                         The J6B does not support PCIe functions; this attribute is included for compatibility purposes only.
 HB_MEM_USAGE_HW_YNR                      The memory is used by YNR module; has no effect on memory allocation, used for debugging.
-HB_MEM_USAGE_HW_MASK                     Used to obtain the mask for hardware-related attributes. Attributes under this mask are mutually exclusive, with\
+                                         The J6B does not support YNR functions; this attribute is included for compatibility purposes only.
+HB_MEM_USAGE_HW_MASK                     Used to obtain the mask for hardware-related attributes. Attributes under this mask are mutually exclusive, with 
                                          descending priority from top to bottom. 
                                          If multiple attributes or undefined values are set, the default will be "other".
 HB_MEM_USAGE_MAP_INITIALIZED             Memory requires initialization. It will be zeroed after allocation.
@@ -211,7 +208,7 @@ HB_MEM_USAGE_PRIV_HEAP_RESERVED          Allocate memory from Carveout heap. Thi
 HB_MEM_USAGE_PRIV_HEAP_2_RESERVERD       Allocate memory from Carveout heap2, This is the legacy definition (compatible with previously used customer enums)
                                          and is **not recommended for use**.
 HB_MEM_USAGE_PRIV_HEAP_2_RESERVED        Allocate memory from Carveout heap2, This is the latest definition and is **recommended for use**.
-HB_MEM_USAGE_PRIV_MASK                   Used to obtain the mask for private attributes. The attributes under this mask are mutually exclusive,\
+HB_MEM_USAGE_PRIV_MASK                   Used to obtain the mask for private attributes. The attributes under this mask are mutually exclusive, \
                                          with priorities decreasing from top to bottom. If multiple attributes are specified, the one with the highest priority
                                          will be selected by default. If the specified value does not match any of the above, the buffer will be allocated
                                          from the DMA heap by default.
@@ -247,7 +244,7 @@ Memory Allocation Principle
 
 When allocating memory via the ION driver in Hbmem, it first checks whether the expected heap has sufficient memory.
 If not, allocation from other heap is required. The allocation logic is as follows:
-(cma_reserved=>cma or carveout =>cma or cma).
+(If memory allocation is requested from the cma_reserved heap, and it is insufficient, then memory will be allocated from the cma heap; similarly, if memory allocation is requested from the carveout heap, and it is insufficient, then memory will be allocated from the cma heap).
 
 Header File Description
 ---------------------------------------------------------
@@ -261,5 +258,5 @@ The public header files of libhbmem are: `hb_mem_mgr.h`, `hbmem.h`, and `hb_mem_
 Static and Dynamic Library Description
 ---------------------------------------------------------
 
-The compilation output of libhbmem includes one static library `libhbmemS.a` and two dynamic libraries: `libhbmem.so.1` and `libhbmem.so`.
+The compilation output of libhbmem includes one static library `libhbmem.a` and two dynamic libraries: `libhbmem.so.1` and `libhbmem.so`.
 

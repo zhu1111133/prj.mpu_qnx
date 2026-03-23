@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***
  *                     COPYRIGHT NOTICE
  *            Copyright (C) 2023 - 2023 Horizon Robotics, Inc.
@@ -60,37 +61,37 @@ static inline int32_t get_loglevel(void)
 #define pr_verbose(fmt, ...)	\
 	do {	\
 		if (get_loglevel() >= CONSOLE_VERBOSE_LEVEL)	\
-			fprintf(stdout, LOG_TAG "[DEBUG]" here_fmt(fmt), ##__VA_ARGS__);	\
+			(void)fprintf(stdout, LOG_TAG "[DEBUG]" here_fmt(fmt), ##__VA_ARGS__);	\
 	} while (0);
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_debug(fmt, ...)	\
 	do {	\
 		if (get_loglevel() >= CONSOLE_DEBUG_LEVEL)	\
-			fprintf(stdout, LOG_TAG "[DEBUG]" here_fmt(fmt), ##__VA_ARGS__);	\
+			(void)fprintf(stdout, LOG_TAG "[DEBUG]" here_fmt(fmt), ##__VA_ARGS__);	\
 	} while (0);
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_info(fmt, ...)	\
 	do {	\
 		if (get_loglevel() >= CONSOLE_INFO_LEVEL)	\
-			fprintf(stdout, LOG_TAG "[INFO]" here_fmt(fmt), ##__VA_ARGS__);	\
+			(void)fprintf(stdout, LOG_TAG "[INFO]" here_fmt(fmt), ##__VA_ARGS__);	\
 	} while (0);
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_warn(fmt, ...)	\
 	do {	\
 		if (get_loglevel() >= CONSOLE_WARNING_LEVEL)	\
-			fprintf(stdout, LOG_TAG "[WARN]" here_fmt(fmt), ##__VA_ARGS__);	\
+			(void)fprintf(stdout, LOG_TAG "[WARN]" here_fmt(fmt), ##__VA_ARGS__);	\
 	} while (0);
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_err(fmt, ...)	\
 	do {	\
 		if (get_loglevel() >= CONSOLE_ERROR_LEVEL)	\
-			fprintf(stdout, LOG_TAG "[ERROR]" here_fmt(fmt), ##__VA_ARGS__);	\
+			(void)fprintf(stdout, LOG_TAG "[ERROR]" here_fmt(fmt), ##__VA_ARGS__);	\
 	} while (0);
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define pr_fatal(fmt, ...)	\
 	do {	\
 		if (get_loglevel() >= CONSOLE_FATAL_LEVEL)	\
-			fprintf(stdout, LOG_TAG "[FATAL]" here_fmt(fmt), ##__VA_ARGS__);	\
+			(void)fprintf(stdout, LOG_TAG "[FATAL]" here_fmt(fmt), ##__VA_ARGS__);	\
 	} while (0);
 
 #endif /* ALOG_SUPPORT */

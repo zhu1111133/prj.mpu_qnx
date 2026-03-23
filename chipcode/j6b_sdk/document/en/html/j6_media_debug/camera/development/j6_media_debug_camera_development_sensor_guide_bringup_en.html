@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="1.4.5. Tuning Adaptation" href="j6_media_debug_camera_development_sensor_guide_tuning_adaptation_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -329,11 +329,11 @@
         </li>
         <li class="md-nav__item"><a href="#debugging-and-verification" class="md-nav__link">1.4.4.5. Debugging and Verification</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#cam-test-for-debugging-purposes-only" class="md-nav__link">1.4.4.5.1. CAM_TEST for Debugging Purposes Only</a>
+        <li class="md-nav__item"><a href="#cam-test-for-debugging-access-only" class="md-nav__link">1.4.4.5.1. Cam_test for Debugging Access Only</a>
         </li>
-        <li class="md-nav__item"><a href="#tuning-tool-for-effect-verification" class="md-nav__link">1.4.4.5.2. tuning_tool for Effect Verification</a>
+        <li class="md-nav__item"><a href="#tuning-tool-for-effect-verification" class="md-nav__link">1.4.4.5.2. Tuning_tool for Effect Verification</a>
         </li>
-        <li class="md-nav__item"><a href="#vpm-gtest-for-full-channel-verification" class="md-nav__link">1.4.4.5.3. VPM_GTEST for Full-Channel Verification</a>
+        <li class="md-nav__item"><a href="#vio-scenario-sample-for-full-channel-verification" class="md-nav__link">1.4.4.5.3. Vio_scenario_sample for Full-Channel Verification</a>
         </li></ul>
             </nav>
         </li>
@@ -476,7 +476,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -511,14 +511,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -584,11 +591,11 @@
         </li>
         <li class="md-nav__item"><a href="#debugging-and-verification" class="md-nav__link">1.4.4.5. Debugging and Verification</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#cam-test-for-debugging-purposes-only" class="md-nav__link">1.4.4.5.1. CAM_TEST for Debugging Purposes Only</a>
+        <li class="md-nav__item"><a href="#cam-test-for-debugging-access-only" class="md-nav__link">1.4.4.5.1. Cam_test for Debugging Access Only</a>
         </li>
-        <li class="md-nav__item"><a href="#tuning-tool-for-effect-verification" class="md-nav__link">1.4.4.5.2. tuning_tool for Effect Verification</a>
+        <li class="md-nav__item"><a href="#tuning-tool-for-effect-verification" class="md-nav__link">1.4.4.5.2. Tuning_tool for Effect Verification</a>
         </li>
-        <li class="md-nav__item"><a href="#vpm-gtest-for-full-channel-verification" class="md-nav__link">1.4.4.5.3. VPM_GTEST for Full-Channel Verification</a>
+        <li class="md-nav__item"><a href="#vio-scenario-sample-for-full-channel-verification" class="md-nav__link">1.4.4.5.3. Vio_scenario_sample for Full-Channel Verification</a>
         </li></ul>
             </nav>
         </li>
@@ -677,10 +684,10 @@
 <p><strong>Link in DES</strong> configuration: in the cam json: deserial_port under port_# and <strong>vc_index</strong> in the CIM json.</p>
 </div>
 <p><strong>GPIO Connection and Status</strong></p>
-<p>There is a GPIO connection between the DES and J6. Before debugging, it is necessary to confirm the status of certain GPIO, as follows:</p>
+<p>There is a GPIO connection between the DES and J6X. Before debugging, it is necessary to confirm the status of certain GPIO, as follows:</p>
 <p>DES’s <strong>PWDNB</strong>: should be set to 1 to make it work.</p>
 <p>POC’s <strong>EN</strong> (if applicable): should be set to 1 to provide power to the sensor.</p>
-<p>For the index corresponding to each GPIO on the J6, refer to the GPIO-related documentation: <a class="reference internal" href="../../../j6_sysdev/soc/gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html"><span class="doc">GPIO Usage</span></a>.</p>
+<p>For the index corresponding to each GPIO on the J6X, refer to the GPIO-related documentation: <a class="reference internal" href="../../../j6_sysdev/soc/gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en.html"><span class="doc">GPIO Usage</span></a>.</p>
 <p>The GPIO can be operated by command:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Out GPIO: GPIO480,500,503,480 pull high</span>
 <span class="n">root</span><span class="nd">@hobot</span><span class="p">:</span><span class="o">/</span><span class="c1">#  gpio_debug -g 480 0 1</span>
@@ -1461,25 +1468,25 @@ extern "C" {
 
     };
 
-    static uint32_t $ {NAME} _stream_on_setting[] = {
+    static uint32_t ${NAME}_stream_on_setting[] = {
 
         // setting to add.
 
     };
 
-    static uint32_t $ {NAME} _stream_off_setting[] = {
+    static uint32_t ${NAME}_stream_off_setting[] = {
 
         // setting to add.
 
     };
 
-    static uint32_t $ {DES} _init_setting[] = {
+    static uint32_t ${DES} _init_setting[] = {
 
         // setting to add.
 
     };
 
-    static uint32_t $ {DES} _stream_on_setting[] = {
+    static uint32_t ${DES} _stream_on_setting[] = {
 
         // setting to add.
 
@@ -1495,7 +1502,7 @@ extern "C" {
 
 EOF
 
-cat &lt;&lt;EOF &gt; utility/sensor/$ {NAME} _utility.c
+cat &lt;&lt;EOF &gt; utility/sensor/${NAME}_utility.c
 
     /***************************************************************************
 
@@ -1537,11 +1544,11 @@ cat &lt;&lt;EOF &gt; utility/sensor/$ {NAME} _utility.c
 
              sensor_info-&gt;deserial_index, des-&gt;bus_num, des-&gt;deserial_addr);
 
-    setting_size = sizeof($ {DES} _init_setting)/sizeof(uint32_t)/2;
+    setting_size = sizeof(${DES} _init_setting)/sizeof(uint32_t)/2;
 
     ret = vin_write_array(sensor_info-&gt;bus_num, des-&gt;deserial_addr, REG16_VAL8,
 
-                          setting_size, $ {DES} _init_setting);
+                          setting_size, ${DES} _init_setting);
 
     if(ret &lt; 0) {
 
@@ -1571,11 +1578,11 @@ static int32_t sensor_des_start(sensor_info_t *sensor_info)
 
     vin_info("start %s[%d]\n", des-&gt;deserial_name, sensor_info-&gt;deserial_index);
 
-    setting_size = sizeof($ {DES} _stream_on_setting)/sizeof(uint32_t)/2;
+    setting_size = sizeof(${DES} _stream_on_setting)/sizeof(uint32_t)/2;
 
     ret = vin_write_array(sensor_info-&gt;bus_num, des-&gt;deserial_addr, REG16_VAL8,
 
-                          setting_size, $ {DES} _stream_on_setting);
+                          setting_size, ${DES} _stream_on_setting);
 
     if(ret &lt; 0) {
 
@@ -1605,11 +1612,11 @@ static int32_t sensor_setting_init(sensor_info_t *sensor_info)
 
              sensor_info-&gt;bus_num, sensor_info-&gt;sensor_addr);
 
-    setting_size = sizeof($ {NAME} _init_setting)/sizeof(uint32_t)/2;
+    setting_size = sizeof(${NAME}_init_setting)/sizeof(uint32_t)/2;
 
     ret = vin_write_array(sensor_info-&gt;bus_num, sensor_info-&gt;sensor_addr, REG16_VAL16,
 
-                          setting_size, $ {NAME} _init_setting);
+                          setting_size, ${NAME}_init_setting);
 
     if(ret &lt; 0) {
 
@@ -1720,11 +1727,11 @@ static int32_t sensor_stream_on(sensor_info_t *sensor_info)
 
     vin_info("start %s\n", sensor_info-&gt;sensor_name);
 
-    setting_size = sizeof($ {NAME} _stream_on_setting)/sizeof(uint32_t)/2;
+    setting_size = sizeof(${NAME}_stream_on_setting)/sizeof(uint32_t)/2;
 
     ret = vin_write_array(sensor_info-&gt;bus_num, sensor_info-&gt;sensor_addr, REG16_VAL16,
 
-                          setting_size, $ {NAME} _stream_on_setting);
+                          setting_size, ${NAME}_stream_on_setting);
 
     if(ret &lt; 0) {
 
@@ -1750,11 +1757,11 @@ static int32_t sensor_stream_off(sensor_info_t *sensor_info)
 
     vin_info("stop %s\n", sensor_info-&gt;sensor_name);
 
-    setting_size = sizeof($ {NAME} _stream_off_setting)/sizeof(uint32_t)/2;
+    setting_size = sizeof(${NAME}_stream_off_setting)/sizeof(uint32_t)/2;
 
     ret = vin_write_array(sensor_info-&gt;bus_num, sensor_info-&gt;sensor_addr, REG16_VAL16,
 
-                          setting_size, $ {NAME} _stream_off_setting);
+                          setting_size, ${NAME}_stream_off_setting);
 
     if(ret &lt; 0) {
 
@@ -2123,7 +2130,7 @@ EOF
 <section id="basic-process-requirements">
 <h3 id="basic-process-requirements"><span class="section-number">1.4.4.3.4. </span>Basic Process Requirements<a class="headerlink" href="#basic-process-requirements" title="Link to this heading">¶</a></h3>
 <p>The following diagram shows the position of the four basic APIs of the sensor implementation in the entire Camera lib process:</p>
-<p><a class="reference internal" href="../../../_images/image321.jpeg"><img alt="image30" src="../../../_images/image321.jpeg" style="width: 5.90625in; height: 6.07292in;"/></a></p>
+<p><img alt="image30" src="../../../_images/image321.jpeg"/></p>
 <p>The main process requirements to pay attention to here are:</p>
 <ul class="simple">
 <li><p>Almost all required initialization configurations should be completed within the initialization process. <strong>At the end of the initialization process, the stream should be off</strong> to ensure that MIPI is in LP state.</p></li>
@@ -2380,8 +2387,8 @@ EOF
 <h2 id="debugging-and-verification"><span class="section-number">1.4.4.5. </span>Debugging and Verification<a class="headerlink" href="#debugging-and-verification" title="Link to this heading">¶</a></h2>
 <p>First, place the libdemoSnr.so and libdemoDes.so generated by the compilation into <strong>/usr/hobot/lib/sensor</strong> on the board.</p>
 <p>By default, after debugging is completed and submitted, it will be compiled into an image and updated on the board for use.</p>
-<section id="cam-test-for-debugging-purposes-only">
-<h3 id="cam-test-for-debugging-purposes-only"><span class="section-number">1.4.4.5.1. </span>CAM_TEST for Debugging Purposes Only<a class="headerlink" href="#cam-test-for-debugging-purposes-only" title="Link to this heading">¶</a></h3>
+<section id="cam-test-for-debugging-access-only">
+<h3 id="cam-test-for-debugging-access-only"><span class="section-number">1.4.4.5.1. </span>Cam_test for Debugging Access Only<a class="headerlink" href="#cam-test-for-debugging-access-only" title="Link to this heading">¶</a></h3>
 <p>Prepare the JSON files mentioned above:</p>
 <ul class="simple">
 <li><p>hb_j6dev.json – camera configuration, in the current directory.</p></li>
@@ -2405,11 +2412,11 @@ EOF
 </div>
 </section>
 <section id="tuning-tool-for-effect-verification">
-<h3 id="tuning-tool-for-effect-verification"><span class="section-number">1.4.4.5.2. </span>tuning_tool for Effect Verification<a class="headerlink" href="#tuning-tool-for-effect-verification" title="Link to this heading">¶</a></h3>
+<h3 id="tuning-tool-for-effect-verification"><span class="section-number">1.4.4.5.2. </span>Tuning_tool for Effect Verification<a class="headerlink" href="#tuning-tool-for-effect-verification" title="Link to this heading">¶</a></h3>
 <p>After successful raw data connection, you can use the tuning_tool to perform ISP tuning adaptation and effect verification.</p>
 </section>
-<section id="vpm-gtest-for-full-channel-verification">
-<h3 id="vpm-gtest-for-full-channel-verification"><span class="section-number">1.4.4.5.3. </span>VPM_GTEST for Full-Channel Verification<a class="headerlink" href="#vpm-gtest-for-full-channel-verification" title="Link to this heading">¶</a></h3>
+<section id="vio-scenario-sample-for-full-channel-verification">
+<h3 id="vio-scenario-sample-for-full-channel-verification"><span class="section-number">1.4.4.5.3. </span>Vio_scenario_sample for Full-Channel Verification<a class="headerlink" href="#vio-scenario-sample-for-full-channel-verification" title="Link to this heading">¶</a></h3>
 <p>Refer to the existing case:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">sample</span><span class="o">/</span><span class="n">S83_Sample</span><span class="o">/</span><span class="n">S83E04_Module</span><span class="o">/</span><span class="n">vio_scenario_sample</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">vio_scenario_sample</span> \
 <span class="o">-</span><span class="n">v</span> <span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">sample</span><span class="o">/</span><span class="n">S83_Sample</span><span class="o">/</span><span class="n">S83E04_Module</span><span class="o">/</span><span class="n">vio_scenario_sample</span><span class="o">/</span><span class="n">cfg</span><span class="o">/</span><span class="n">Scenario_1V_cpe0_sen_cim0_isp0_pym0_mode2_sample</span><span class="o">/</span><span class="n">vpm_config</span><span class="o">.</span><span class="n">json</span> \
@@ -2541,10 +2548,6 @@ EOF
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># To view the prints from the MIPI driver, focusing on any relevant fatal error prints:</span>
 
 <span class="n">dmesg</span> <span class="o">|</span><span class="n">grep</span> <span class="n">mipi</span>
-
-<span class="c1"># To view the MIPI interrupt count:</span>
-
-<span class="n">cat</span> <span class="o">/</span><span class="n">proc</span><span class="o">/</span><span class="n">interrupts</span> <span class="o">|</span><span class="n">grep</span> <span class="n">mipi</span>
 </pre></div>
 </div>
 </section>
@@ -2594,7 +2597,7 @@ EOF
 
 <span class="c1"># Resolution configuration with IPI:</span>
 
- <span class="p">[</span><span class="n">I</span><span class="o">|</span><span class="n">VPF</span><span class="o">|</span><span class="n">vio_hw_common_api</span><span class="o">.</span><span class="n">c</span><span class="o">+</span><span class="mi">261</span><span class="p">]:</span> <span class="p">[</span><span class="n">DUMP</span><span class="p">]</span> <span class="n">reg</span><span class="p">:[</span><span class="n">IPI_IMG_SIZE</span><span class="p">][</span><span class="mh">0x0004</span><span class="p">],</span> <span class="n">value</span><span class="p">:[</span><span class="mh">0x07800500</span><span class="p">]</span> <span class="o">--&gt;</span> <span class="n">cim1</span><span class="o">-</span><span class="n">IPI1</span><span class="p">:</span> <span class="mh">0x780</span><span class="o">-&gt;</span><span class="mi">1920</span><span class="p">,</span> <span class="mh">0x500</span><span class="o">-&gt;</span><span class="mi">1280</span>
+ <span class="p">[</span><span class="n">I</span><span class="o">|</span><span class="n">VPF</span><span class="o">|</span><span class="n">vio_hw_common_api</span><span class="o">.</span><span class="n">c</span><span class="o">+</span><span class="mi">261</span><span class="p">]:</span> <span class="p">[</span><span class="n">DUMP</span><span class="p">]</span> <span class="n">reg</span><span class="p">:[</span><span class="n">IPI_IMG_SIZE</span><span class="p">][</span><span class="mh">0x0004</span><span class="p">],</span> <span class="n">value</span><span class="p">:[</span><span class="mh">0x07800500</span><span class="p">]</span> <span class="o">--&gt;</span> <span class="n">cim0</span><span class="o">-</span><span class="n">IPI0</span><span class="p">:</span> <span class="mh">0x780</span><span class="o">-&gt;</span><span class="mi">1920</span><span class="p">,</span> <span class="mh">0x500</span><span class="o">-&gt;</span><span class="mi">1280</span>
 </pre></div>
 </div>
 <p>The above is the configuration of height/width in the CIM configuration JSON file, which can be modified after confirming the sensor output.</p>
@@ -2609,7 +2612,7 @@ EOF
 
 <span class="c1"># Receiver status with IPI:</span>
 
-<span class="p">[</span><span class="n">I</span><span class="o">|</span><span class="n">VPF</span><span class="o">|</span><span class="n">vio_hw_common_api</span><span class="o">.</span><span class="n">c</span><span class="o">+</span><span class="mi">261</span><span class="p">]:</span> <span class="p">[</span><span class="n">DUMP</span><span class="p">]</span> <span class="n">reg</span><span class="p">:[</span><span class="n">IPI_DBG</span><span class="p">][</span><span class="mh">0x0078</span><span class="p">],</span> <span class="n">value</span><span class="p">:[</span><span class="mh">0x07800500</span><span class="p">]</span> <span class="o">--&gt;</span> <span class="n">cim1</span><span class="o">-</span><span class="n">IPI1</span><span class="p">:</span> <span class="mh">0x780</span><span class="o">-&gt;</span><span class="mi">1920</span><span class="p">,</span> <span class="mh">0x500</span><span class="o">-&gt;</span><span class="mi">1280</span>
+<span class="p">[</span><span class="n">I</span><span class="o">|</span><span class="n">VPF</span><span class="o">|</span><span class="n">vio_hw_common_api</span><span class="o">.</span><span class="n">c</span><span class="o">+</span><span class="mi">261</span><span class="p">]:</span> <span class="p">[</span><span class="n">DUMP</span><span class="p">]</span> <span class="n">reg</span><span class="p">:[</span><span class="n">IPI_DBG</span><span class="p">][</span><span class="mh">0x0078</span><span class="p">],</span> <span class="n">value</span><span class="p">:[</span><span class="mh">0x07800500</span><span class="p">]</span> <span class="o">--&gt;</span> <span class="n">cim0</span><span class="o">-</span><span class="n">IPI0</span><span class="p">:</span> <span class="mh">0x780</span><span class="o">-&gt;</span><span class="mi">1920</span><span class="p">,</span> <span class="mh">0x500</span><span class="o">-&gt;</span><span class="mi">1280</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -2639,6 +2642,7 @@ EOF
 <p>Each ISP has 10 ctx, that are configured using ctx_id in vmp_config.json. There is a certain correspondence with CIM:</p>
 <p>0~1 – Online channels of CIM, selected by isp_ch0~isp_ch1 configuration in CIM, and selected by VPM configuration.</p>
 <p>2~9 – Offline channels of CIM, selected by ctx_id in the VPM configuration.</p>
+<p>10~11 – Not used; no need to pay attention.</p>
 </div>
 </section>
 <section id="fps-statistics">
@@ -2709,13 +2713,13 @@ EOF
 
   <span class="c1"># Collect logcat information to file: logcat.txt</span>
 
- <span class="n">slog2info</span> <span class="o">-</span><span class="n">w</span> <span class="o">&gt;</span> <span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">logcat</span><span class="o">.</span><span class="n">txt</span>
+ <span class="n">slog2info</span> <span class="o">-</span><span class="n">w</span> <span class="o">&gt;</span> <span class="o">/</span><span class="n">log</span><span class="o">/</span><span class="n">logcat</span><span class="o">.</span><span class="n">txt</span>
 </pre></div>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For the programs that have been executed, their log information will be automatically saved in the following directory, which can be used to check historical issues:</p>
-<p>/log/usr/</p>
+<p>/log/kernel</p>
 </div>
 </section>
 <section id="serdes-register-viewing">
@@ -2792,7 +2796,7 @@ for r in $regs; do echo "i2c$bus@$dev: $r = \`i2ctransfer -y -f $bus w2@$dev $((
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>
