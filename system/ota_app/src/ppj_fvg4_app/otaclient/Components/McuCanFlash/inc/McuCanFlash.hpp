@@ -94,6 +94,7 @@ enum class McuDiagHanderRequestSequence : UInt8
         kRevertSucceed = 0x0B,
         kOtherFailures = 0xFE,   // other failures
         kInvalid = 0xFF,  // invalid value
+        SignatureFail = 0x10,    // error state
     };
 
 class Service34_req{

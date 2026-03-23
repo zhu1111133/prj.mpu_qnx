@@ -401,6 +401,8 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
                     m_errorIntsallation = ErrorCode::Ok;
                 } else {
                     m_errorIntsallation = ErrorCode::SecuritySignatureValueError;
+                    m_installStatus = McuDiagGetResultDef::SignatureFail;
+
                     Log_Warn(m_paraRef.log) << "Security verification failed, cannot start upgrade.";
                 }
             } else {
