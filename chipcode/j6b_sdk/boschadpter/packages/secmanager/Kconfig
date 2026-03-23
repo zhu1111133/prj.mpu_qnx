@@ -42,4 +42,22 @@ config HB_PKG_SECMANAGER_PATH
     string "Path to package secmanager"
     default "boschadpter/packages/secmanager"
 
+config HB_COMP_FCH_CERT_VERIFY
+    depends on HB_COMP_SECMANAGER
+    bool "Build FCH certificate verification component"
+    default y
+    help
+      Front Camera Head (FCH) X.509 certificate signature verification
+      using HSM hardware-accelerated cryptography. Verifies sensor
+      certificates using hardcoded OmniVision global public key.
+
+config BUILD_FCH_TEST
+    depends on HB_COMP_FCH_CERT_VERIFY
+    bool "Build FCH certificate verification test executable"
+    default n
+    help
+      Build test executable for FCH certificate verification.
+      Only needed for standalone testing. Production code uses
+      the library API directly (library-only approach, like RPMB secure storage).
+
 endmenu

@@ -90,11 +90,21 @@ function post_build() {
     MODULE_DEV_DIR="${OUT_DIR}/${MODULE_NAME}_dev"
 
     if [ "${HB_PKG_VRTE_RUNTIME_DEB}" == "y" ]; then
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/secmanager/fchsec_app/bin"
+
+    # Copy binaries (only if bin directory exists - when BUILD_FCH_TEST=y)
+    if [ -d "${OUT_DIR}/_bin_$VRTEB_ARCH/bin" ] && [ "$(ls -A ${OUT_DIR}/_bin_$VRTEB_ARCH/bin 2>/dev/null)" ]; then
+        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/secmanager/fchsec_app/bin"
+    else
+        echo "Skipping bin copy - no test executable built (BUILD_FCH_TEST=OFF)"
+    fi
+    
         mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/bin"
 
     # Copy binaries
     echo "Failing after this"
     cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/bin"
+
 
     mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type runtime \
@@ -104,10 +114,20 @@ function post_build() {
     fi
 
     if [ "${HB_PKG_VRTE_DEV_DEB}" == "y" ]; then
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/secmanager/fchsec_app/bin"
+
+    # Copy binaries (only if bin directory exists - when BUILD_FCH_TEST=y)
+    if [ -d "${OUT_DIR}/_bin_$VRTEB_ARCH/bin" ] && [ "$(ls -A ${OUT_DIR}/_bin_$VRTEB_ARCH/bin 2>/dev/null)" ]; then
+        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/bin/"*  "${MODULE_RUNTIME_DIR}/opt/app/secmanager/fchsec_app/bin"
+    else
+        echo "Skipping bin copy for dev package - no test executable built (BUILD_FCH_TEST=OFF)"
+    fi
+    
         mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/bin"
 
     # Copy binaries
     cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/bin/"*  "${MODULE_RUNTIME_DIR}/opt/app/secmanager/keyinjection/bin"
+
 
     mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type dev \
