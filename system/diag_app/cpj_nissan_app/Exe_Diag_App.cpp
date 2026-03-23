@@ -97,7 +97,7 @@ namespace Executable
     class App
     {
     public:
-        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mDidF012(root_ctx),mDidF194(root_ctx),mDidF195(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerKeyOffOn(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx})
+        App(const ara::core::StringView& root_ctx) :mMyReadWrite{root_ctx},mDidF012{root_ctx},mDidF194{root_ctx},mDidF195{root_ctx},mEcuResetHandlerHard{root_ctx},mEcuResetHandlerKeyOffOn{root_ctx},mSecurityAccessAppl(ara::core::String{root_ctx})
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -105,13 +105,13 @@ namespace Executable
         void Init() const
         {
             printf("[INFO] Initializing application\n");
-            mMyReadWrite.Offer();
-            mDidF012.Offer();
-            mDidF194.Offer();
-            mDidF195.Offer();
-            mEcuResetHandlerHard.Offer();
-            mEcuResetHandlerKeyOffOn.Offer();
-			mSecurityAccessAppl.Offer();
+            static_cast<void>(mMyReadWrite.Offer());
+            static_cast<void>(mDidF012.Offer());
+            static_cast<void>(mDidF194.Offer());
+            static_cast<void>(mDidF195.Offer());
+            static_cast<void>(mEcuResetHandlerHard.Offer());
+            static_cast<void>(mEcuResetHandlerKeyOffOn.Offer());
+            static_cast<void>(mSecurityAccessAppl.Offer());
             printf("[INFO] Service offered\n");
         }
 

@@ -25,28 +25,25 @@ EcuResetHardResetHandler::EcuResetHardResetHandler( const ara::core::StringView&
      )
 {
     std::cout << "[INFO] EcuResetHardResetHandler constructor called" << std::endl;
-    //
 }
 
-EcuResetHardResetHandler::~EcuResetHardResetHandler()
-{
-    std::cout << "[INFO] EcuResetHardResetHandler destructor called" << std::endl;
- 
-}
-
+// PRQA S 2008  1 # this function parameter (cancellationHandler) is defined by VRTE code gen, can't modify
 ara::core::Future<void> EcuResetHardResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
     std::cout << "EnableRapidShutdown called (dummy success)." << std::endl;
+    std::ignore = enable;
+    std::ignore = metaInfo;
+    std::ignore = cancellationHandler;
     ara::core::Promise<void> promise;
     promise.set_value();
     return promise.get_future();
 }
 
+// PRQA S 2008  2 # this function parameter (cancellationHandler) is defined by VRTE code gen, can't modify
 ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
-  
-     std::cout << "[INFO] EcuResetHardResetHandler::RequestReset called, resetType: "
+    std::cout << "[INFO] EcuResetHardResetHandler::RequestReset called, resetType: "
               << static_cast<uint32_t>(resetType) << ", id: ";
 
     if (id.has_value()) {
@@ -69,8 +66,8 @@ ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::Reset
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
     // Send request over IPC and wait for the response buffer to be filled
-    int result = ipc_request_response(request_msg, response_msg);
-      
+    const int32_t result = ipc_request_response(request_msg, response_msg);
+
     // On POSITIVE RESPONSE for ECU Reset, store
     // the transaction id (tx_id) that will be acknowledged later in ExecuteReset.
     if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_ECU_RESET) {
@@ -99,7 +96,7 @@ void EcuResetHardResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo)
     ack_msg.push_back(SID_ACK);
     ack_msg.push_back(this->tx_id_from_response);
     // Send the ACK over IPC to trigger the actual soft-reset on the MCU
-    ipc_send_msg(ack_msg);
+    std::ignore = ipc_send_msg(ack_msg);
 
     std::cout << "[INFO] Soft reset trigger on MCU via IPC." << std::endl;
 }
