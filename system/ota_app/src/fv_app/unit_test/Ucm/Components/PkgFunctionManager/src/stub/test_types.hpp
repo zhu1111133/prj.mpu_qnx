@@ -3,6 +3,8 @@
 
 #include <cstdint>
 #include <functional>
+#include <chrono>
+#include <algorithm>
 #include <map>
 #include <memory>
 #include <atomic>
@@ -72,6 +74,13 @@ enum class MsgId : UInt32
     kPmFinish,
     kPmRevertProcessedSwPackages,
     kPmRollback,
+    kPmGetSwClusterInfo,
+    kPmGetSwClusterChangeInfo,
+    kPmGetSwPackages,
+    kPmDeleteTransfer,
+    kPmGetSwProcessProgress,
+    kPmCancel,
+    kPmGetHistory,
     kPmCurrentStatus,
     kVpmTransferVehiclePackage,
     kVpmTransferStart,
@@ -81,22 +90,43 @@ enum class MsgId : UInt32
     kVpmSafetyConditions,
     kVpmRequestedPackage,
     kVsmSafetyState,
+    kVsmVehicleCheck,
+    kVsmSafetyConditions,
     kVpmGetUpgradeResult,
     kVpmActivate,
     kVpmFinish,
     kVpmRevert,
     kVpmRollback,
     kVpmGetCampaignHistory,
+    kVdaCancelCampaign,
+    kVdaAllowCampaign,
+    kVdaDriverApproval,
+    kVdaGetCampaignHistory,
+    kVdaGetSwClusterDescription,
+    kVdaGetSwPackageDescription,
+    kVdaGetSwTransferProgress,
+    kVdaGetSwProcessProgress,
+    kVdaApprovalRequired,
+    kVdaCampaignState,
+    kVdaSafetyConditions,
 };
 
 enum class EventId : UInt32
 {
     EventFunctionManager = 1U,
     EventUcmProvider = 2U,
+    EventVdaProvider = 10U,
+    EventUcmmProvider = 11U,
     EventDriveUpdaterProvider = 3U,
     EventParameterUpdaterProvider = 4U,
     EventStmRequester = 5U,
+    EventUcmRequester1 = 6U,
+    EventUcmRequester2 = 7U,
+    EventUcmRequester3 = 8U,
+    EventError = 9U,
 };
+
+using DstEventId = EventId;
 
 inline std::ostringstream& operator<<(std::ostringstream& out, const EventId& eventId)
 {
@@ -119,6 +149,9 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
 enum class ErrorCode : UInt32
 {
     Ok = 0U,
+    WrongMessageType,
+    ProxyNotReady,
+    ProxyCallTimeout,
     OperationNotPermitted,
     PackageNotExist,
     InvalidPackageManifest,
@@ -204,6 +237,7 @@ public:
 
     MsgId getMsgId() const { return m_msgId; }
     SeqId getSeqId() const { return m_seqId; }
+    void setSeqId(SeqId seqId) { m_seqId = seqId; }
     MsgType getMsgType() const { return m_msgType; }
     EventId getSrcId() const { return m_srcId; }
     bool isError() const { return m_errorCode != ErrorCode::Ok; }
@@ -230,6 +264,13 @@ class Event
 public:
     using Ptr = std::shared_ptr<Event>;
 
+    Event() = default;
+
+    explicit Event(EventId srcId)
+        : m_srcId(srcId)
+    {
+    }
+
     void sendEvent(SeqId seqId, EventId eventId, std::unique_ptr<Message> message)
     {
         sentEvents.push_back(SentEvent{seqId, eventId, std::move(message)});
@@ -251,10 +292,16 @@ public:
         return nullptr;
     }
 
+    EventId getSrcId() const
+    {
+        return m_srcId;
+    }
+
     std::vector<SentEvent> sentEvents;
 
 private:
     SeqId m_lastSeqId{0U};
+    EventId m_srcId{EventId::EventFunctionManager};
 };
 
 }  // namespace com
@@ -410,8 +457,83 @@ namespace ara
 {
 namespace core
 {
-using ErrorCode = int;
 using String = bosch::bsw::String;
+
+template <typename T>
+using Vector = ::bosch::bsw::Vector<T>;
+
+template <typename K, typename V>
+using Map = ::bosch::bsw::Map<K, V>;
+
+class ErrorCode
+{
+public:
+    ErrorCode() = default;
+    explicit ErrorCode(Int32 value)
+        : m_value(value)
+    {
+    }
+
+    Int32 Value() const { return m_value; }
+
+    operator Int32() const
+    {
+        return m_value;
+    }
+
+private:
+    Int32 m_value{0};
+};
+
+enum class future_status : UInt8
+{
+    ready = 0U,
+    timeout,
+};
+
+template <typename T, typename E = ErrorCode>
+class Result
+{
+public:
+    Result()
+        : m_hasValue(true)
+        , m_value{}
+        , m_error{}
+    {
+    }
+
+    explicit Result(const T& value)
+        : m_hasValue(true)
+        , m_value(value)
+        , m_error{}
+    {
+    }
+
+    explicit Result(T&& value)
+        : m_hasValue(true)
+        , m_value(std::move(value))
+        , m_error{}
+    {
+    }
+
+    static Result FromError(const E& error)
+    {
+        Result ret;
+        ret.m_hasValue = false;
+        ret.m_error = error;
+        return ret;
+    }
+
+    bool HasValue() const { return m_hasValue; }
+    const T& Value() const { return m_value; }
+    T& Value() { return m_value; }
+    const E& Error() const { return m_error; }
+
+private:
+    bool m_hasValue{true};
+    T m_value{};
+    E m_error{};
+};
 
 class StringView
 {
@@ -445,13 +567,33 @@ public:
         // no-op in unit-test stub to avoid blocking on asynchronous production flows
     }
 
+    template <typename Rep, typename Period>
+    future_status wait_for(const std::chrono::duration<Rep, Period>&) const
+    {
+        return future_status::ready;
+    }
+
     T get()
     {
-        return m_future.get();
+        if (m_future.valid()) {
+            return m_future.get();
+        }
+        return m_result.Value();
+    }
+
+    Result<T, E> GetResult() const
+    {
+        return m_result;
+    }
+
+    explicit Future(const Result<T, E>& result)
+        : m_result(result)
+    {
     }
 
 private:
     std::shared_future<T> m_future{};
+    Result<T, E> m_result{};
 };
 
 template <typename T, typename E = ErrorCode>
@@ -460,32 +602,32 @@ class Promise
 public:
     Future<T, E> get_future()
     {
-        return Future<T, E>(m_promise.get_future().share());
+        return Future<T, E>(m_result);
     }
 
     void set_value(const T& value)
     {
-        m_promise.set_value(value);
+        m_result = Result<T, E>(value);
     }
 
     void set_value(T&& value)
     {
-        m_promise.set_value(std::move(value));
+        m_result = Result<T, E>(std::move(value));
     }
 
     void SetError(E)
     {
-        m_promise.set_value(T{});
+        m_result = Result<T, E>::FromError(E{});
     }
 
     template <typename AnyError>
     void SetError(AnyError)
     {
-        m_promise.set_value(T{});
+        m_result = Result<T, E>::FromError(E{});
     }
 
 private:
-    std::promise<T> m_promise;
+    Result<T, E> m_result{};
 };
 
 template <typename... Ts>
