@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 30
 
     container:
-      image: ${{ vars.BDC_ARTIFACTORY_URL }}/${{ vars.BDC_ARTIFACTORY_REPO }}/mpu:2026-03-19.111433-base
+      image: artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2026-03-19.111433-base
       credentials:
         username: ${{ secrets.TECHNICAL_USER_NT_EMAIL }}
         password: ${{ secrets.TECHNICAL_USER_TOKEN_BDC_ARTIFACTORY_02 }}
@@ -66,7 +66,7 @@ jobs:
 
       - name: Upload output
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
         with:
           name: rdt-output
           path: output/
