@@ -275,7 +275,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     default: {
         // should not reach here, but give print and NRC
         Log_Error(m_paraRef.log) << "Unhandled RID 0x" << std::hex << routineId;
-        promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kServiceNotSupported));
+        promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
         break;
     }
     }
