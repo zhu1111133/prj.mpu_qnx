@@ -1,0 +1,776 @@
+MCU Provision Sample
+=======================================
+
+Overview
+----------
+
+This document's sample implements the provision functionality via commands provided on the MCU side.
+
+Software Architecture Description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Sample Software Architecture
+
+.. image:: ./media_en/mcu_prov/struct.png
+   :align: center
+   :alt: 
+
+In the Sample software architecture, the MCU calls interfaces provided by the Service module to communicate with the Crypto module and HSM, thereby implementing the provision functionality.
+
+Hardware Data Flow Description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Sample Data Flow
+
+.. image:: ./media_en/mcu_prov/data_flow.png
+   :align: center
+   :alt: 
+
+- The MCU calls interfaces from the Service module to communicate with the Crypto module and HSM, enabling eFuse read and write operations.
+- The MCU calls interfaces from the Service module to perform Flash read and write operations via the FLS driver.
+- The MCU calls interfaces from the Service module to communicate with the Crypto module and HSM, implementing image re-encryption.
+
+Code Location and Directory Structure
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Sample Code Location and Directory Structure on the MCU Side
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Code Path
+
+.. code:: bash
+
+	#Sample source code path
+	mcu/samples/Provision
+
+
+Directory Structure
+
+.. code:: bash
+
+        #Sample source code path
+        .
+        ├── SConscript  #Sample compilation file
+        └── src
+                └── Sam_Prov.c #Sample source code file
+
+
+API Flow Description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: ./media_en/mcu_prov/api.png
+   :align: center
+   :alt: 
+
+- Use Provision_SetMode to set whether the system is in debug mode or normal mode. In debug mode, eFuse operations are not written to the actual eFuse hardware. In normal mode, eFuse operations are permanently written to the hardware and cannot be reversed.
+- In debug mode, call Provision_KeepReset to ensure that the current eFuse settings remain effective after reboot.
+- Use the Provision_GetLifecycle API to retrieve the current lifecycle state.
+- In debug mode, execute the provisioning process using the Provision_ImageEfuse API.
+
+Compilation
+------------------------------------------------------------
+
+Compilation Environment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The MCU-side compilation environment uses the greenhills build tool.
+
+Compilation Instructions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+MCU-side compilation commands
+
+.. code:: bash
+
+	#The Sample's execution depends on the specific OS scheduling. Please adapt this Sample to your OS according to your OS deployment before compiling and running it.
+	#Currently, Horizon's compilation method is:
+	python build_autosar.py product evm onebox j6b #Take EVM OneBox as an example
+
+Running Instructions
+------------------------------------------------------------
+
+Supported Platforms
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+J6B Evm
+
+
+Hardware Environment Setup
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use the hardware corresponding to the platform
+
+Running Guide
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+MCU-side command:
+
+.. code:: bash
+
+        prov_eFusepwron # Use this command to power on the eFuse before provisioning. It is only available in the J6B Plus EVM image.
+
+        prov_eFusepwroff # Use this command to power off the eFuse before provisioning. It is only available in the J6B Plus EVM image.
+
+        prov_setmode 0 # Set the current mode to debug mode, where eFuse operations will not physically burn to the eFuse hardware, intended for functional development and debugging.
+
+        prov_setmode 1 # Set the current mode to normal mode, where eFuse operations will physically burn to the eFuse hardware.
+
+        prov_startprov 0 # Ready to start the provisioning process using a non-unique key per device (non-one-key-per-device) scheme.
+
+        prov_startprov 1 # Ready to start the provisioning process using the unique key per device (one-key-per-device) scheme.
+
+        prov_confirmstartprov # After executing the prov_startprov command, you need to use this command to confirm the provisioning process.
+
+        prov_getlifecycle # Get the lifecycle
+
+        prov_keepautosense # In debug mode, ensure the current eFuse operation remains effective after reboot
+
+
+Running Result Description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Note: The following log is for reference only. Actual runtime logs from the user's environment may have minor differences compared to the log in this document. Rely on your actual output for definitive results.
+
+Mode setting on the MCU side
+
+.. code:: console
+
+        horizon:/$ prov_setmode 0
+        [013.438882 0][Prov Sam] Start setting the mode to debug mode.
+        [HSM:1970:1:1:0:0:13:494391] [HSM_Efuse_Lld_SetAutoDebugMode, 429]HSM: Set Efuse To Autosense Debug Mode(429) ok
+        [HSM:1970:1:1:0:0:13:495764] [HSM_FwProv_SetMode, 939]Switch Prov Mode to Debug
+        [013.441697 0][Prov Sam] Set Mode to debug mode ok
+        Return: 0, 0x00000000
+
+Program output result description
+
+- Set the current mode to debug mode.
+
+Get the lifecycle state from the MCU side
+
+.. code:: console
+
+        horizon:/$ prov_getlifecycle
+        [0226.423871 0][Prov Sam] Start to get lifecycle.
+        [0226.424276 0][Prov Sam] Lifecycle is LIFECYCLE_ATE (0)
+        Return: 0, 0x00000000
+
+Program output result description
+
+- This command gets the current lifecycle. The log shows the hardware lifecycle is 0 (LIFECYCLE_ATE).
+
+Maintain eFuse settings on the MCU during debug mode
+
+.. code:: console
+
+        horizon:/$ prov_keepautosense
+        [07251.306885 0][Prov Sam] Start to keep autosense.
+        [HSM:1970:1:1:2:0:51:365361] [HSM_AutoSense_KeepReset, 224]HSM_AutoSense_KeepReset 224: AutoSense Keep Reset
+        [07251.308657 0][Prov Sam] keep autosense ok
+        Return: 0, 0x00000000
+
+
+Program output result description
+
+- This command preserves debug eFuse values in debug mode. In debug mode, these values are not written to the actual eFuse hardware. After reboot, the previously used debug eFuse values remain effective.
+
+
+Power on the eFuse from the MCU side (for J6B Plus EVM board only)
+
+.. code:: console
+
+        horizon:/$ prov_eFusepwron 
+        [036.408101 0][Prov Sam] eFuse is powered on.
+        Return: 0, 0x00000000
+
+Program output result description
+
+- This command can power on the eFuse. This sample uses a fixed delay to ensure the hardware is powered on. It is recommended to use ADC or other methods to confirm whether the hardware is powered on.
+
+Power off the eFuse from the MCU side (for J6B Plus EVM board only)
+
+.. code:: console
+
+        horizon:/$ prov_eFusepwroff
+        [020.946511 0][Prov Sam] eFuse is powered off.
+        Return: 0, 0x00000000
+
+
+Program output result description
+
+- This command can power off the eFuse. This sample uses a fixed delay to ensure the hardware is powered down. It is recommended to use ADC or other methods to confirm whether the hardware is powered down.
+
+The MCU starts the provisioning process using a non-unique key per device scheme.
+
+.. code:: console
+
+        horizon:/$ prov_startprov 0
+        [019.330281 0]!!!!!!! Attention: !!!!!!!!!
+        [019.330582 0]Provisioning will be performed using a non-unique key per device scheme in debug mode.
+        [019.331690 0]If you confirm to proceed with provisioning, please continue by entering the prov_confirmstartprov command.
+        Return: 0, 0x00000000
+
+        horizon:/$ prov_confirmstartprov
+        [042.272782 0]start provisioning using a non-unique key per device scheme in debug mode.
+        Return: 1, 0x00000001
+
+        horizon:/$ [075.182098 0][Prov Sam] Start to provision image and eFuse.
+        [HSM:1970:1:1:0:1:15:241733] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-3ff81ca8
+        [HSM:1970:1:1:0:1:15:243075] [HSM_HostProv_IpcDist, 386]HSM_HostProv_IpcDist 386:efusemap Fw Addr 0x3ff81ca8, Paddr 0x3ff81ca8, size 0xe0, crc 0xa4290f56
+        [HSM:1970:1:1:0:1:15:244937] [HSM_HCK_prov, 325]HCK provision start
+        [HSM:1970:1:1:0:1:15:245761] Flag = 0x0
+                                        [HSM:1970:1:1:0:1:15:246188] [HSM_HRK_prov, 623]HRK was fixed
+        [HSM:1970:1:1:0:1:15:246921] Flag = 0x0
+                                        [HSM:1970:1:1:0:1:15:247348] [HSM_HUK_prov, 649]HUK was fixed
+        [HSM:1970:1:1:0:1:15:248080] [HSM_FwProv_ProvFipsHuk, 572]Fips crc is empty
+        [HSM:1970:1:1:0:1:15:249271] [HSM_HostProv_IpcDist, 444]HOST_PROV_IPC_CMD_EFUSEMAP ending
+        [HSM:1970:1:1:0:1:15:251468] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:15:258029] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x8000, crc 0x683ea7d2
+        [HSM:1970:1:1:0:1:15:259677] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:15:260806] [HSM_FwUpdate_RecyptDist, 539]HSM_FwUpdate_RecyptDist FwType = 208 lifecycle = 2
+        [HSM:1970:1:1:0:1:15:354619] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:15:420263] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x60fe57b2
+        [HSM:1970:1:1:0:1:15:421911] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:15:423040] [HSM_FwUpdate_RecyptDist, 539]HSM_FwUpdate_RecyptDist FwType = 210 lifecycle = 2
+        [HSM:1970:1:1:0:1:15:424230] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:15:467108] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:16:426000] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:16:491553] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x60fe57b2
+        [HSM:1970:1:1:0:1:16:493201] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:16:494330] [HSM_FwUpdate_RecyptDist, 539]HSM_FwUpdate_RecyptDist FwType = 210 lifecycle = 2
+        [HSM:1970:1:1:0:1:16:495520] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:16:538398] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:17:509681] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:17:575691] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0xfb20a108
+        [HSM:1970:1:1:0:1:17:577339] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:17:578468] [HSM_FwUpdate_RecyptDist, 539]HSM_FwUpdate_RecyptDist FwType = 210 lifecycle = 2
+        [HSM:1970:1:1:0:1:17:579658] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:17:622536] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:18:583076] [HSM_FwProv_ProvFwFinish, 491]CUSTOMER_LOCKBANK: 0
+        [HSM:1970:1:1:0:1:18:584846] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:18:591408] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x8000, crc 0x5ec31311
+        [HSM:1970:1:1:0:1:18:593086] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:18:594215] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 212 lifecycle = 3
+        [HSM:1970:1:1:0:1:18:595375] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:18:596474] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:18:598732] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:18:676706] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:18:683267] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x8000, crc 0x5ec31311
+        [HSM:1970:1:1:0:1:18:684915] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:18:686044] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 212 lifecycle = 3
+        [HSM:1970:1:1:0:1:18:687234] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:18:688333] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:18:690561] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:18:769023] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:18:775584] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x8000, crc 0x850c7caa
+        [HSM:1970:1:1:0:1:18:777232] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:18:778361] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 212 lifecycle = 3
+        [HSM:1970:1:1:0:1:18:779551] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:18:780650] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:18:782908] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:18:884198] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:19:37720] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0xc0000, crc 0xd5131861
+        [HSM:1970:1:1:0:1:19:39368] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:19:40497] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 213 lifecycle = 3
+        [HSM:1970:1:1:0:1:19:41657] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:19:42725] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:19:109437] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:21:40405] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:21:170412] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0xc0000, crc 0xd5131861
+        [HSM:1970:1:1:0:1:21:172091] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:21:173220] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 213 lifecycle = 3
+        [HSM:1970:1:1:0:1:21:174379] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:21:175478] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:21:242160] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:23:186861] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:23:316776] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0xc0000, crc 0xc6e19faf
+        [HSM:1970:1:1:0:1:23:318424] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:23:319553] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 213 lifecycle = 3
+        [HSM:1970:1:1:0:1:23:320744] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:23:321842] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:23:388494] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:25:269016] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:25:334568] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x25f3279f
+        [HSM:1970:1:1:0:1:25:336216] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:25:337345] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 218 lifecycle = 3
+        [HSM:1970:1:1:0:1:25:338536] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:25:339634] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:25:341008] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:26:286564] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:26:352208] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x25f3279f
+        [HSM:1970:1:1:0:1:26:353886] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:26:355015] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 218 lifecycle = 3
+        [HSM:1970:1:1:0:1:26:356175] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:26:357274] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:26:358647] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:27:307163] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:27:372716] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x163ad138
+        [HSM:1970:1:1:0:1:27:374394] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:27:375523] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 218 lifecycle = 3
+        [HSM:1970:1:1:0:1:27:376714] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:27:377782] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:27:379186] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:28:377965] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:28:722574] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x200000, crc 0xb5cf3a15
+        [HSM:1970:1:1:0:1:28:724222] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:28:725382] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 217 lifecycle = 3
+        [HSM:1970:1:1:0:1:28:726542] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:28:727640] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:28:729013] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:33:791697] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:34:160036] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x200000, crc 0xb5cf3a15
+        [HSM:1970:1:1:0:1:34:161714] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:34:162844] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 217 lifecycle = 3
+        [HSM:1970:1:1:0:1:34:164034] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:34:165132] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:34:166506] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:39:133058] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:39:477942] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x200000, crc 0x4a3b4434
+        [HSM:1970:1:1:0:1:39:479620] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:39:480750] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 217 lifecycle = 3
+        [HSM:1970:1:1:0:1:39:481940] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:39:483038] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:39:484412] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:44:336247] [HSM_FwProv_ProvFwFinish, 491]CUSTOMER_LOCKBANK: 0
+        [0104.280329 0][Prov Sam] Provision image and eFuse Done.
+
+Program output result description
+
+- This command executes the complete provisioning flow using a non-unique key per device scheme. The eFuse map used in the provisioning process is hardcoded as an array in the MCU sample code and can be adapted by customers according to their specific requirements.
+
+The MCU starts the provisioning process with a unique key per device scheme.
+
+.. code:: console
+
+        horizon:/$ prov_startprov 1
+        [026.094313 0]!!!!!!! Attention: !!!!!!!!!
+        [026.094614 0]Provisioning will be performed using the unique key per device scheme in debug mode.
+        [026.095700 0]If you confirm to proceed with provisioning, please continue by entering the prov_confirmstartprov command.
+        Return: 0, 0x00000000
+
+        horizon:/$ prov_confirmstartprov
+        [033.925226 0]start provisioning using the unique key per device scheme in debug mode.
+        Return: 1, 0x00000001
+
+        horizon:/$ [092.317966 0][Prov Sam] Start to provision image and eFuse.
+        [HSM:1970:1:1:0:1:32:374394] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-3ff81bc8
+        [HSM:1970:1:1:0:1:32:375737] [HSM_HostProv_IpcDist, 386]HSM_HostProv_IpcDist 386:efusemap Fw Addr 0x3ff81bc8, Paddr 0x3ff81bc8, size 0xe0, crc 0xd81b0e95
+        [HSM:1970:1:1:0:1:32:377599] [HSM_HCK_prov, 325]HCK provision start
+        [HSM:1970:1:1:0:1:32:378423] Flag = 0x3000000
+                                                [HSM:1970:1:1:0:1:32:378911] [HSM_HRK_prov, 626]HRK is random
+        [HSM:1970:1:1:0:1:32:379643] Flag = 0x3000000
+                                                [HSM:1970:1:1:0:1:32:380132] [HSM_HUK_prov, 652]HUK is random
+        [HSM:1970:1:1:0:1:32:381261] [HSM_HostProv_IpcDist, 444]HOST_PROV_IPC_CMD_EFUSEMAP ending
+        [HSM:1970:1:1:0:1:32:383367] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:32:389928] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x8000, crc 0x683ea7d2
+        [HSM:1970:1:1:0:1:32:391606] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:32:392736] [HSM_FwUpdate_RecyptDist, 539]HSM_FwUpdate_RecyptDist FwType = 208 lifecycle = 2
+        [HSM:1970:1:1:0:1:32:487128] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:32:552711] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x60fe57b2
+        [HSM:1970:1:1:0:1:32:554359] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:32:555519] [HSM_FwUpdate_RecyptDist, 539]HSM_FwUpdate_RecyptDist FwType = 210 lifecycle = 2
+        [HSM:1970:1:1:0:1:32:556678] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:32:599587] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:33:566902] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:33:632912] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x60fe57b2
+        [HSM:1970:1:1:0:1:33:634591] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:33:635720] [HSM_FwUpdate_RecyptDist, 539]HSM_FwUpdate_RecyptDist FwType = 210 lifecycle = 2
+        [HSM:1970:1:1:0:1:33:636910] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:33:679788] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:34:654763] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:34:720346] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0xfb20a108
+        [HSM:1970:1:1:0:1:34:721994] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:34:723124] [HSM_FwUpdate_RecyptDist, 539]HSM_FwUpdate_RecyptDist FwType = 210 lifecycle = 2
+        [HSM:1970:1:1:0:1:34:724314] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:34:767222] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:35:712656] [HSM_FwProv_ProvFwFinish, 491]CUSTOMER_LOCKBANK: 0
+        [HSM:1970:1:1:0:1:35:714548] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:35:721109] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x8000, crc 0x5ec31311
+        [HSM:1970:1:1:0:1:35:722788] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:35:723917] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 212 lifecycle = 3
+        [HSM:1970:1:1:0:1:35:725077] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:35:726175] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:35:728434] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:35:807170] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:35:813762] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x8000, crc 0x5ec31311
+        [HSM:1970:1:1:0:1:35:815410] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:35:816539] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 212 lifecycle = 3
+        [HSM:1970:1:1:0:1:35:817729] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:35:818797] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:35:821056] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:35:897778] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:35:904370] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x8000, crc 0x850c7caa
+        [HSM:1970:1:1:0:1:35:906018] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:35:907147] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 212 lifecycle = 3
+        [HSM:1970:1:1:0:1:35:908337] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:35:909436] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:35:911694] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:36:38239] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:36:168428] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0xc0000, crc 0xd5131861
+        [HSM:1970:1:1:0:1:36:170076] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:36:171236] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 213 lifecycle = 3
+        [HSM:1970:1:1:0:1:36:172396] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:36:173494] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:36:240176] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:38:167696] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:38:297642] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0xc0000, crc 0xd5131861
+        [HSM:1970:1:1:0:1:38:299320] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:38:300449] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 213 lifecycle = 3
+        [HSM:1970:1:1:0:1:38:301609] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:38:302708] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:38:369450] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:40:326054] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:40:456030] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0xc0000, crc 0xc6e19faf
+        [HSM:1970:1:1:0:1:40:457678] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:40:458807] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 213 lifecycle = 3
+        [HSM:1970:1:1:0:1:40:459997] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:40:461096] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:40:527808] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:42:408574] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:42:474158] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x25f3279f
+        [HSM:1970:1:1:0:1:42:475806] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:42:476935] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 218 lifecycle = 3
+        [HSM:1970:1:1:0:1:42:478125] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:42:479224] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:42:480597] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:43:448339] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:43:514014] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x25f3279f
+        [HSM:1970:1:1:0:1:43:515662] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:43:516791] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 218 lifecycle = 3
+        [HSM:1970:1:1:0:1:43:517982] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:43:519080] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:43:520453] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:44:487067] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:44:552742] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x163ad138
+        [HSM:1970:1:1:0:1:44:554420] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:44:555549] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 218 lifecycle = 3
+        [HSM:1970:1:1:0:1:44:556709] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:44:557808] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:44:559181] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:45:566627] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:45:911511] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x200000, crc 0xb5cf3a15
+        [HSM:1970:1:1:0:1:45:913190] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:45:914349] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 217 lifecycle = 3
+        [HSM:1970:1:1:0:1:45:915509] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:45:916608] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:45:917981] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:50:973432] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:51:341343] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x200000, crc 0xb5cf3a15
+        [HSM:1970:1:1:0:1:51:343022] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:51:344151] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 217 lifecycle = 3
+        [HSM:1970:1:1:0:1:51:345341] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:51:346440] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:51:347813] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:56:351414] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000
+        [HSM:1970:1:1:0:1:56:695932] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x200000, crc 0x4a3b4434
+        [HSM:1970:1:1:0:1:56:697610] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******
+        [HSM:1970:1:1:0:1:56:698740] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 217 lifecycle = 3
+        [HSM:1970:1:1:0:1:56:699930] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:1:56:701028] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
+        [HSM:1970:1:1:0:1:56:702402] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
+        [HSM:1970:1:1:0:2:1:560249] [HSM_FwProv_ProvFwFinish, 491]CUSTOMER_LOCKBANK: 0
+        [0121.509737 0][Prov Sam] Provision image and eFuse Done.
+
+Program output result description
+
+- This command executes the complete provisioning flow using a unique key per device scheme. The eFuse map used in the provisioning process is hardcoded as an array in the MCU sample code and can be adapted by customers according to their specific requirements.
+
+
+Notes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- This sample is not compiled into the image by default. If you need to use this sample, modify the file ``Target/Target_J6B/Target-hobot/target/SoftwareFeatures.h`` and change the following macro to STD_ON.
+
+.. code:: c
+
+        /* mcu provision support */
+        #define HORIZON_PROVISION_ENABLE        (STD_OFF)
+
+- In normal mode, all eFuse operations are irreversible. Before performing any write operation, ensure that the value to be written is correct.
+- During software debugging, you can use the Provision_SetMode API to set the current mode to debug mode.
+- The Provision_ImageEfuse API involves extensive Flash read and write operations and is time-consuming. It is recommended to call this function in a low-priority task. Since Flash usage has limitations (see the :ref:`Assumptions and Limitations <section-fls-constraints-en>` and :ref:`Multi-core Support <section-fls-Multicore-en>` sections in the Flash documentation), the provision functionality must be executed within the same task as other Flash operations.
+- The provision functionality depends on multiple modules. When using the provision feature, ensure that the following interfaces are called successfully. For details on the calling sequence, refer to ``Target/Target_J6B/Target-hobot/target/HorizonBswTask.c``. For the OTA module, the provision feature only depends on the partition table obtained by the MCU OTA during the initialization phase, and is independent of Acore's OTA.
+
+.. code:: c
+
+        Fls_Init(NULL_PTR);
+        OtaFlashIpc_Init();
+        Ipc_Init(&Ipc_PrivShmCfgInstance0, IpcConf_Priv_IpcInstance_IpcInstance_0);
+        Crypto_Init(NULL_PTR);
+        OtaFlash_MainFunction();
+
+- In this sample, the eFuse map is embedded into the MCU code as an array. Customers can also receive the eFuse map externally through other methods (e.g., via communication interfaces) for provisioning. Simply adapt and modify the implementation according to actual requirements.
+
+.. code:: c
+
+        /* Data used in non-unique key per device (non-one-key-per-device) scheme */
+        static uint8 EfuseMapBin[] =
+        {
+                0xD8, 0x07, 0x4F, 0x27, 0xAC, 0x6A, 0x51, 0x6E, 0x81, 0x77, 0x66, 0x0C, 0x13, 0x9D, 0xFE, 0xF6,
+                0x19, 0x00, 0x52, 0x0E, 0xE3, 0x5F, 0x13, 0xD3, 0x1D, 0xAB, 0x04, 0xF7, 0x76, 0x87, 0x2C, 0x00,
+                0xF1, 0x6B, 0x5C, 0xAD, 0x74, 0xA9, 0xEC, 0xB1, 0x69, 0xCF, 0xDA, 0x27, 0x8D, 0x22, 0xBF, 0xA2,
+                0xCE, 0x25, 0xE4, 0x88, 0xB8, 0x63, 0x86, 0x51, 0xB2, 0x41, 0x98, 0xE3, 0x28, 0x9F, 0x07, 0x16,
+                0x2C, 0xF4, 0xD0, 0x25, 0x7B, 0x2D, 0x1E, 0x1E, 0x49, 0x82, 0x3B, 0x2A, 0xD2, 0xD1, 0x48, 0xBD,
+                0x25, 0xC0, 0xD4, 0xA8, 0xC6, 0x55, 0x18, 0x8E, 0x48, 0x2D, 0x69, 0xE1, 0xF8, 0x75, 0x5A, 0xD4,
+                0x61, 0x16, 0x53, 0xDE, 0xF8, 0xAC, 0x63, 0x92, 0x6C, 0xF8, 0x3B, 0x2F, 0xD1, 0x1C, 0xD8, 0x9F,
+                0x67, 0x17, 0x1F, 0x58, 0x29, 0x52, 0xE4, 0xCB, 0x5D, 0xA5, 0x69, 0xEE, 0xFD, 0x99, 0x6A, 0x4C,
+                0xF9, 0x1F, 0xAA, 0x3C, 0x9F, 0x04, 0xBB, 0x89, 0x47, 0x92, 0x7F, 0xED, 0x86, 0xED, 0x2E, 0xDB,
+                0x3A, 0x26, 0x78, 0x51, 0x84, 0x87, 0xB2, 0x45, 0xAB, 0x3E, 0x6F, 0x95, 0x9F, 0xB5, 0x54, 0x54,
+                0x0E, 0x57, 0x48, 0x07, 0x6C, 0x7A, 0xE9, 0x52, 0xF9, 0x7C, 0x0E, 0x26, 0x40, 0x9E, 0x96, 0x3C,
+                0x0F, 0x28, 0x37, 0x25, 0xC2, 0xCA, 0xFE, 0x1B, 0x27, 0x2B, 0xED, 0x89, 0xDF, 0x4B, 0x07, 0x11,
+                0x39, 0x95, 0x18, 0x45, 0x2B, 0x1E, 0x93, 0x5A, 0x0A, 0xD6, 0x5F, 0x70, 0x7B, 0x33, 0xB4, 0xDB,
+                0x60, 0xFC, 0x44, 0xD5, 0xCC, 0x2E, 0xB4, 0x57, 0xAC, 0xDD, 0xF5, 0x5C, 0x8F, 0xF8, 0x07, 0x6A,
+        };
+
+        /* Data used in unique key per device (one-key-per-device) scheme */
+        static uint8 EfuseMapBinUniqueKey[] =
+        {
+                0xD8, 0x07, 0x4F, 0x27, 0xAC, 0x6A, 0x51, 0x6E, 0x81, 0x77, 0x66, 0x0C, 0x13, 0x9D, 0xFE, 0xF6,
+                0x19, 0x00, 0x52, 0x0E, 0xE3, 0x5F, 0x13, 0xD3, 0x1D, 0xAB, 0x04, 0xF7, 0x76, 0x87, 0x2C, 0x00,
+                0xF1, 0x6B, 0x5C, 0xAD, 0x74, 0xA9, 0xEC, 0xB1, 0x69, 0xCF, 0xDA, 0x27, 0x8D, 0x22, 0xBF, 0xA2,
+                0xCE, 0x25, 0xE4, 0x88, 0xB8, 0x63, 0x86, 0x51, 0xB2, 0x41, 0x98, 0xE3, 0x28, 0x9F, 0x07, 0x16,
+                0x2C, 0xF4, 0xD0, 0x25, 0x7B, 0x2D, 0x1E, 0x1E, 0x49, 0x82, 0x3B, 0x2A, 0xD2, 0xD1, 0x48, 0xBD,
+                0x25, 0xC0, 0xD4, 0xA8, 0xC6, 0x55, 0x18, 0x8E, 0x48, 0x2D, 0x69, 0xE1, 0xF8, 0x75, 0x5A, 0xD4,
+                0x61, 0x16, 0x53, 0xDE, 0xF8, 0xAC, 0x63, 0x92, 0x6C, 0xF8, 0x3B, 0x2F, 0xD1, 0x1C, 0xD8, 0x9F,
+                0x67, 0x17, 0x1F, 0x58, 0x29, 0x52, 0xE4, 0xCB, 0x5D, 0xA5, 0x69, 0xEE, 0xFD, 0x99, 0x6A, 0x4C,
+                0x29, 0x54, 0xBF, 0x64, 0x8C, 0x92, 0x65, 0x48, 0x34, 0x25, 0xBB, 0xB4, 0x4B, 0x7E, 0x82, 0x7A,
+                0xD2, 0x57, 0xDF, 0xF3, 0x48, 0xCE, 0x74, 0xDA, 0x27, 0xDC, 0xDB, 0xD2, 0x0D, 0x01, 0x44, 0x23,
+                0x1B, 0x7C, 0xAF, 0x38, 0xD7, 0x80, 0x53, 0x2E, 0x5D, 0x26, 0x99, 0xB9, 0x00, 0x9A, 0xBB, 0x88,
+                0x34, 0x63, 0xBA, 0xE3, 0x8F, 0x10, 0xA4, 0x8D, 0x89, 0xD9, 0x88, 0x54, 0x3B, 0x09, 0x42, 0x97,
+                0x4B, 0x7C, 0xA0, 0xAA, 0xBD, 0x64, 0x06, 0x34, 0xEE, 0x17, 0xA8, 0x8B, 0x51, 0x0D, 0xBA, 0x3D,
+                0x18, 0x6F, 0x90, 0xEB, 0x9D, 0xD5, 0xB7, 0xF3, 0x1E, 0x17, 0xE6, 0xB5, 0x71, 0x90, 0x81, 0x1A,
+        };
+
+- When debugging provisioning with the non-unique key per device scheme based on this sample, the J6B Base EVM board can use the following command sequence:
+
+.. code:: bash
+
+        prov_getlifecycle     # Get current lifecycle; it should be 0
+        prov_setmode 0        # Set mode to debug
+        prov_startprov 0      # Ready to start provisioning using non-unique key per device scheme
+        prov_confirmstartprov # After executing the prov_startprov command, you need to use this command to confirm the provisioning process.
+        prov_getlifecycle     # Get current lifecycle; it should be 4
+        prov_keepautosense    # In debug mode, keep eFuse operations effective after reboot
+        mcureboot             # Reboot
+
+- When debugging provisioning with the unique key per device scheme based on this sample, the J6B Base EVM board can use the following command sequence:
+
+.. code:: bash
+
+        prov_getlifecycle     # Get current lifecycle; it should be 0
+        prov_setmode 0        # Set mode to debug
+        prov_startprov 1      # Ready to start provisioning using unique key per device scheme
+        prov_confirmstartprov # After executing the prov_startprov command, you need to use this command to confirm the provisioning process.
+        prov_getlifecycle     # Get current lifecycle; it should be 4
+        prov_keepautosense    # In debug mode, keep eFuse operations effective after reboot
+        mcureboot             # Reboot
+
+- When performing formal provisioning with the non-unique key per device scheme based on this sample, the J6B Base EVM board can use the following command sequence:
+
+.. attention:: Formal provisioning will burn the eFuse hardware, which is irreversible. Ensure the eFuse map data is correct before proceeding.
+
+.. code:: bash
+
+        prov_getlifecycle     # Get current lifecycle; it should be 0
+        prov_setmode 1        # Set mode to normal
+        prov_startprov 0      # Ready to start provisioning using non-unique key per device scheme
+        prov_confirmstartprov # After executing the prov_startprov command, you need to use this command to confirm the provisioning process.
+        prov_getlifecycle     # Get current lifecycle; it should be 4
+        mcureboot             # Reboot
+
+- When performing formal provisioning with the unique key per device scheme based on this sample, the J6B Base EVM board can use the following command sequence:
+
+.. attention:: Formal provisioning will burn the eFuse hardware, which is irreversible. Ensure the eFuse map data is correct before proceeding.
+
+.. code:: bash
+
+        prov_getlifecycle     # Get current lifecycle; it should be 0
+        prov_setmode 1        # Set mode to normal
+        prov_startprov 1      # Ready to start provisioning using unique key per device scheme
+        prov_confirmstartprov # After executing the prov_startprov command, you need to use this command to confirm the provisioning process.
+        prov_getlifecycle     # Get current lifecycle; it should be 4
+        mcureboot             # Reboot
+
+- When debugging provisioning with the non-unique key per device scheme based on this sample, the J6B Plus EVM board can use the following command sequence:
+
+.. attention:: The eFuse on the J6B Plus EVM board requires GPIO for power sequencing. Therefore, the `prov_eFusepwron` and `prov_eFusepwroff` commands must be used to power on/off the eFuse before and after provisioning.
+
+.. code:: bash
+
+        prov_getlifecycle     # Get current lifecycle; it should be 0
+        prov_setmode 0        # Set mode to debug
+        prov_eFusepwron       # Power on the eFuse
+        prov_startprov 0      # Ready to start provisioning using non-unique key per device scheme
+        prov_confirmstartprov # After executing the prov_startprov command, you need to use this command to confirm the provisioning process.
+        prov_getlifecycle     # Get current lifecycle; it should be 4
+        prov_eFusepwroff      # Power off the eFuse
+        prov_keepautosense    # In debug mode, keep eFuse operations effective after reboot
+        mcureboot             # Reboot
+
+- When debugging provisioning with the unique key per device scheme based on this sample, the J6B Plus EVM board can use the following command sequence:
+
+.. attention:: The eFuse on the J6B Plus EVM board requires GPIO for power sequencing. Therefore, the `prov_eFusepwron` and `prov_eFusepwroff` commands must be used to power on/off the eFuse before and after provisioning.
+
+.. code:: bash
+
+        prov_getlifecycle     # Get current lifecycle; it should be 0
+        prov_setmode 0        # Set mode to debug
+        prov_eFusepwron       # Power on the eFuse
+        prov_startprov 1      # Ready to start provisioning using unique key per device scheme
+        prov_confirmstartprov # After executing the prov_startprov command, you need to use this command to confirm the provisioning process.
+        prov_getlifecycle     # Get current lifecycle; it should be 4
+        prov_eFusepwroff      # Power off the eFuse
+        prov_keepautosense    # In debug mode, keep eFuse operations effective after reboot
+        mcureboot             # Reboot
+
+- When performing formal provisioning with the non-unique key per device scheme based on this sample, the J6B Plus EVM board can use the following command sequence:
+
+.. attention:: The eFuse on the J6B Plus EVM board requires GPIO for power sequencing. Therefore, the `prov_eFusepwron` and `prov_eFusepwroff` commands must be used to power on/off the eFuse before and after provisioning. Formal provisioning will burn the eFuse hardware, which is irreversible. Ensure the eFuse map data is correct before proceeding.
+
+.. code:: bash
+
+        prov_getlifecycle     # Get current lifecycle; it should be 0
+        prov_setmode 1        # Set mode to normal
+        prov_eFusepwron       # Power on the eFuse
+        prov_startprov 0      # Ready to start provisioning using non-unique key per device scheme
+        prov_confirmstartprov # After executing the prov_startprov command, you need to use this command to confirm the provisioning process.
+        prov_getlifecycle     # Get current lifecycle; it should be 4
+        prov_eFusepwroff      # Power off the eFuse
+        mcureboot             # Reboot
+
+- When performing formal provisioning with the unique key per device scheme based on this sample, the J6B Plus EVM board can use the following command sequence:
+
+.. attention:: The eFuse on the J6B Plus EVM board requires GPIO for power sequencing. Therefore, the `prov_eFusepwron` and `prov_eFusepwroff` commands must be used to power on/off the eFuse before and after provisioning. Formal provisioning will burn the eFuse hardware, which is irreversible. Ensure the eFuse map data is correct before proceeding.
+
+.. code:: bash
+
+        prov_getlifecycle     # Get current lifecycle; it should be 0
+        prov_setmode 1        # Set mode to normal
+        prov_eFusepwron       # Power on the eFuse
+        prov_startprov 1      # Ready to start provisioning using unique key per device scheme
+        prov_confirmstartprov # After executing the prov_startprov command, you need to use this command to confirm the provisioning process.
+        prov_getlifecycle     # Get current lifecycle; it should be 4
+        prov_eFusepwroff      # Power off the eFuse
+        mcureboot             # Reboot
+
+- If the board has a recovery partition, the provision function requires that the images for the A/B/R partitions have been successfully burned. Otherwise, the provision function may behave abnormally. If the board does not have a recovery partition, the provision function requires that the images for the A/B partitions have been successfully burned. Otherwise, the provision function may behave abnormally.
+- The current provision function uses partition names to look up partition parameters. If the partition names are modified, the following macros need to be updated. Code path: ``Service/Provision/inc/Provision.h``.
+
+.. code:: c
+
+        #define XSPI_IVT_NAME               ((uint8 *)"fpt")
+        #define XSPI_HSM_A_NAME             ((uint8 *)"HSM_FW_a")
+        #define XSPI_HSM_B_NAME             ((uint8 *)"HSM_FW_b")
+        #define XSPI_KEYIMAGE_A_NAME        ((uint8 *)"keyimage_a")
+        #define XSPI_KEYIMAGE_B_NAME        ((uint8 *)"keyimage_b")
+        #define XSPI_SBL_A_NAME             ((uint8 *)"SBL_a")
+        #define XSPI_SBL_B_NAME             ((uint8 *)"SBL_b")
+        #define XSPI_SPL_A_NAME             ((uint8 *)"spl_a")
+        #define XSPI_SPL_B_NAME             ((uint8 *)"spl_b")
+        #define XSPI_MCU_A_NAME             ((uint8 *)"MCU_a")
+        #define XSPI_MCU_B_NAME             ((uint8 *)"MCU_b")
+        #define XSPI_RECOVERY_NAME          ((uint8 *)"recovery")
+
+.. _section-efusepwr:
+
+eFuse Power Control
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- When using this sample for the provision operation, as the process involves the burning of eFuse, it is essential to ensure that the eFuse module is stably powered on. Please ask the customer to raise the corresponding eFuse power enable pins in advance according to the specific board-level electrical design And add the necessary power-on delay as required to ensure that the eFuse power supply reaches a stable state before performing subsequent operations.
+
+- In this sample, the J6B Plus EVM uses extended IO to control eFuse power sequencing, as defined by the macro below. Users need to confirm the specific IO according to their actual hardware design. Additionally, this sample implements the Sam_OperateIO function to control the GPIO state. This interface serves as an implementation example, and users should adapt it according to their specific requirements.
+  If using the J6 MCU's GPIO, you can call the Dio_WriteChannel interface to control the GPIO output level. If using expanded GPIO, refer to the implementation of TCA9539_WriteChannel to develop the control driver for the expanded GPIO.
+
+.. code:: c
+
+        /*The GPIO number controls the eFuse power sequencing. It must be adapted to the actual hardware configuration.*/
+        #define SAM_EFUSE_POWER_IO    (75U)
+
+        /*
+        This function is a sample implementation.
+        If controlling the eFuse power via the MCU's GPIO, the correct pin ID (PinId) must be provided
+        according to the actual hardware configuration. If using expanded GPIO to control the eFuse power,
+        the expanded GPIO driver adaptation must be implemented independently.
+        */
+
+        static Std_ReturnType Sam_OperateIO(uint32 PinId, uint8 Level)
+        {
+                Std_ReturnType RetVal = E_NOT_OK;
+                if (Level == STD_LOW || Level == STD_HIGH)
+                {
+                        if (PinId < J6_GPIO_MCU_CHANNEL_NUM + J6_GPIO_AON_CHANNEL_NUM)
+                        {
+                                // coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+                                Dio_WriteChannel(PinId, Level);
+                                RetVal = E_OK;
+                        }
+                        else if (PinId < J6_GPIO_MCU_CHANNEL_NUM + J6_GPIO_AON_CHANNEL_NUM + TCA9539_CHANNEL_NUM * (uint8)TCA9539_DEVICE_MAX)
+                        {
+                                /*If using expanded GPIO to control the eFuse power, the expanded GPIO driver adaptation must be implemented independently.*/
+                                PinId -= J6_GPIO_MCU_CHANNEL_NUM + J6_GPIO_AON_CHANNEL_NUM;
+                                // coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+                                // coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+                                TCA9539_DEVICE DeviceId = (TCA9539_DEVICE)(PinId / 16U);
+                                // coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+                                uint8 TCA9539_PinId = PinId % 16U;
+                                RetVal = TCA9539_WriteChannel(DeviceId, TCA9539_PinId, Level);
+                        }
+                        else
+                        {
+                                RetVal = E_NOT_OK;
+                        }
+                }
+                return RetVal;
+        }
+
+- In this sample, the Sam_OperateIO function is implemented to control the GPIO state. This interface is an example implementation, and users should adapt it according to their specific requirements.
+
+- In this sample, after controlling eFuse power-on, a delay of 5ms is used to assume the hardware has completed power-on; after controlling eFuse power-off, a delay of 5ms is used to assume the hardware has completed power-off.
+
+.. attention:: Using a fixed delay is not recommended for mass production. It is recommended to use ADC or other methods to check whether the hardware has truly completed power sequencing. Ensure the hardware has truly completed power sequencing before proceeding with subsequent steps.
+
+.. code:: c
+
+        /*
+        Power-on/off delay time.
+        Due to hardware characteristics, a delay is required after operating the GPIO
+        for power switching to ensure the power state transition is fully completed.
+        This waiting period must be adjusted according to the actual hardware.
+        It is recommended to use hardware such as ADC to verify power state completion, rather than relying solely on a fixed delay.
+        */
+        #define SAM_EFUSE_PWROP_DELAY (5*1000U)/*5000us*/
+
+- In this sample, for the J6B Plus EVM hardware, ``prov_eFusepwron`` and ``prov_eFusepwroff`` are used to implement eFuse power-on and power-off, respectively. Additionally, the ``prov_startprov`` and ``prov_confirmstartprov`` commands check whether ``prov_eFusepwron`` has been executed. Only after ``prov_eFusepwron`` has been executed is provisioning allowed to continue. This ensures that the eFuse is properly powered on before provisioning begins. Users can also implement this logic using other methods, such as a state machine.
+
+.. attention:: Ensure the eFuse power supply state is correct before and after provisioning. Confirm that the hardware has truly completed power sequencing before executing subsequent steps. Provisioning and eFuse power sequencing diagram:
+
+.. image:: ./media_en/mcu_prov/efuse_on_off_flow.png
+   :align: center
+   :alt: 
+
+- J6B supports provisioning from either the acore side or the MCU side, but only one side can be active at a time. Concurrent provisioning from both the acore and MCU sides is not allowed.
+
+More
+--------------------------------------------------
+
+In this sample, the MCU-side functionality is placed in Core0_OsTask_BswBg_10ms of the current system. If you do not use this sample functionality, you can delete the corresponding functions.
+
+.. code:: c
+
+        TASK(Core0_OsTask_BswBg_10ms)//may not 10ms scheduling
+        {
+                //Other unrelated functions omitted.
+                //The following content implements this sample functionality. Modify it as needed based on your actual requirements. If you do not use this functionality, you can delete the following content.
+                #if (defined(HORIZON_PROVISION_ENABLE) && (STD_ON == HORIZON_PROVISION_ENABLE))
+                Sam_ProvImageEfuse();
+                #ifdef MULTI_ACCESS_FLASH
+                MemAcc_MainFunction();
+                #else
+                while(MEMIF_IDLE != Fls_GetStatus())
+                {
+                        Fls_MainFunction();
+                }
+                #endif
+                #endif
+        }
+

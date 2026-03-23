@@ -1,0 +1,178 @@
+{
+	"common_config": "common.json",
+	"img_lists": {
+		"fpt": {
+			"info": {
+				"aad": null,
+				"enc": "cmac",
+				"iv": "common"
+			},
+			"keys": {
+				"L0": {
+					"key": "hck4_0"
+				},
+				"L2": {
+					"key": "hck4"
+				}
+			},
+			"layout": null
+		},
+		"ivt": {
+			"info": {
+				"enc": "cmac",
+				"iv": "common",
+				"raw_img": null,
+				"base_name": "ivt",
+				"out_dir": "${TARGET_DEPLOY_DIR}/fpt"
+			},
+			"keys": {
+				"nose": {
+					"key": "nose",
+					"dir_suffix": "",
+					"img_suffix": "_nose.pkg"
+				},
+				"L0": {
+					"key": "hck4_0",
+					"dir_suffix": "",
+					"img_suffix": "_se_L0.pkg"
+				},
+				"L2": {
+					"key": "hck4",
+					"dir_suffix": "",
+					"img_suffix": "_se.pkg"
+				}
+			},
+			"layout": "ivt", 
+			"data": {
+				"tag": "TAG_IVT",
+				"version": 1,
+				"ivf_pos_a": "0x00008000",
+				"ivf_pos_b": "0x00010000",
+				"hscp_pos_a": "0x00E48000",
+				"hscp_pos_b": "0x00E48000",
+				"hscp_pos_r": "0x00E50000",
+				"hsmfw_pos_a": "0x00028000",
+				"hsmfw_pos_b": "0x00088000",
+				"hsmfw_pos_r": "0x010C8000",
+				"kimg_pos_a": "0x000E8000",
+				"kimg_pos_b": "0x000F0000",
+				"kimg_pos_r": "0x01000000",
+				"sbl_pos_a": "0x000F8000",
+				"sbl_pos_b": "0x001B8000",
+				"sbl_pos_r": "0x01008000",
+				"misc_pos": "0x00008000",
+				"hsmlog_pos_a": "0x00E60000",
+				"hsmlog_pos_b": "0x00E80000",
+				"fpt_magic": "0x1fab",
+				"fpt_version": "0x0001"
+			}
+		},
+		"ivf": {
+			"info": {
+				"enc": "cmac",
+				"iv": "common",
+				"raw_img": null,
+				"base_name": "ivf",
+				"out_dir": "${TARGET_DEPLOY_DIR}/ivf"
+			},
+			"keys": {
+				"nose": {
+					"key": "nose",
+					"dir_suffix": "",
+					"img_suffix": "_nose.pkg"
+				},
+				"L0": {
+					"key": "hck4_0",
+					"dir_suffix": "",
+					"img_suffix": "_se_L0.pkg"
+				},
+				"L2": {
+					"key": "hck4",
+					"dir_suffix": "",
+					"img_suffix": "_se.pkg"
+				}
+			},
+			"layout": "ivf",
+			"data": {
+				"tag": "TAG_IVF",
+				"version": 1,
+				"jump_flag": "0xcd319aa6",
+				"slot_a_validity": "0xcd319aa6",
+				"slot_b_validity": "0xcd319aa6",
+				"slot_r_validity": "0xcd319aa6",
+				"retry_limit": "0x04"
+			}
+		},
+		"hscp": {
+			"info": {
+				"enc": "cmac",
+				"iv": "common",
+				"raw_img": null,
+				"base_name": "hscp",
+				"out_dir": "${TARGET_DEPLOY_DIR}/fpt"
+			},
+			"keys": {
+				"nose": {
+					"key": "nose",
+					"dir_suffix": "",
+					"img_suffix": "_nose.pkg"
+				},
+				"L0": {
+					"key": "hck4_0",
+					"dir_suffix": "",
+					"img_suffix": "_se_L0.pkg"
+				},
+				"L2": {
+					"key": "hck4",
+					"dir_suffix": "",
+					"img_suffix": "_se.pkg"
+				}
+			},
+			"layout": "hscp", 
+			"data": {
+				"tag": "TAG_HSCP",
+				"version": 1,
+				"trn_data_ofst": "0x000000c0",
+				"trn_data_len": "0x00000100",
+				"cfg_param": {
+					"layout": "hscp_param",
+					"data": {
+						"flash_info": {
+							"layout": "flash_info_t",
+							"data": {
+								"dqs_pin": "0x01",
+								"freq_sel": "0x03",
+								"dqs_drop_en": "0x01"
+							}
+						},
+						"flash_info_ext_1": {
+							"layout": "flash_info_ext_1_t",
+							"data": {}
+						},
+						"conf_seq": {
+							"layout": "com_inst_t",
+							"data": {
+								"inst_des_0": "0x00101c09",
+								"addr_0": "0x00000001",
+								"wdata_0": "0x00000014",
+								"inst_des_1": "0x00101c09",
+								"addr_1": "0x00000005",
+								"wdata_1": "0x000000fe",
+								"inst_des_2": "0x00102409",
+								"wdata_2": "0x000000e7"
+							}
+						},
+						"global_seq_cfg": "0x0000208f",
+						"read_seq_cfg0": "0x14bb4bcc",
+						"read_seq_cfg1": "0x0000cc01",
+						"trn_step": "0x4",
+						"trn_end": "0x7f",
+						"best_txdly": "0x40",
+						"best_rxdly": "0x40"
+					}
+				}
+			},
+			"train_data": "ffff00ffffff0000ffffcccccc33cccccc3333ccccccffffffeeffffffeeeeffffffddffffffddddffffffbbffffffbbbbffffff77ffffff7777ff77bbddeeffffffff00ffffff0000ffffcccccc33cccccc3333ccccccffffffeeffffffeeeeffffffddffffffddddffffffbbffffffbbbbffffff77ffffff7777ff77bbddeeffff00ffffff0000ffffcccccc33cccccc3333ccccccffffffeeffffffeeeeffffffddffffffddddffffffbbffffffbbbbffffff77ffffff7777ff77bbddeeffffffff00ffffff0000ffffcccccc33cccccc3333ccccccffffffeeffffffeeeeffffffddffffffddddffffffbbffffffbbbbffffff77ffffff7777ff77bbddee"
+		}
+	}
+}

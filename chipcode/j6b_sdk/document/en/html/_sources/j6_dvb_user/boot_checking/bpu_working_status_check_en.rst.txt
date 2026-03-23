@@ -1,0 +1,29 @@
+BPU Working Status Check
+------------------------------------------------------------------------------
+
+Use the following command to check the BPU working status and the version of the currently running BPU firmware:
+
+Checking BPU Working Status:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Execute the following command in the shell. If "BPU Test Case(1) Pass" is displayed and a time consumption log is printed, it indicates that the BPU is functioning properly. Otherwise, it means the BPU is not working correctly. (Note: The corresponding output can only be seen in dmesg, and dmesg -c will clear previous kernel logs.)
+
+.. code:: shell
+
+   root@hobot:~# dmesg -c
+   root@hobot:~# ...
+   root@hobot:~# echo 1 >/sys/devices/system/bpu/bpu0/power_enable
+   root@hobot:~# echo 1 >/sys/devices/system/bpu/bpu0/test
+   root@hobot:~# dmesg | grep bpu
+   *** BPU Test Case(1) Pass, Use time(226us)!
+
+
+Checking BPU Firmware Version:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Run the command cat /sys/devices/system/bpu/bpu0/fw_version in the shell to check the firmware version of the BPU.
+
+.. code:: shell
+
+   root@hobot:~# cat /sys/devices/system/bpu/bpu0/fw_version
+   1.0.1

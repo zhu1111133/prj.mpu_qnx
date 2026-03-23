@@ -1,0 +1,21 @@
+{
+	"acore_cfg_common": {
+		"components":["${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.img.dtb:2m"],
+		"pre_cmd": [
+			"mk_hb_img.py ${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.dtb ${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.img.dtb ${PART_COMMON_HEADER_PRIV_KEY} 0xAB000000 1 ${PART_COMMON_HEADER_PUB_KEY} 0 0 4 ACFG ${PRODUCT_IMAGE_DIR}/bl31.img ${PRODUCT_IMAGE_DIR}/optee.img ${PRODUCT_IMAGE_DIR}/uboot.img"
+		],
+		"depends": [
+			"bl31_a",
+			"optee_a",
+			"uboot_a"
+		],
+		"fs_type": null,
+		"medium": "emmc",
+		"load_addr": "0xAB000000",
+		"ota_update_mode": "image",
+		"ota_is_update": true,
+		"part_type": "AB",
+		"magic": "ACFG",
+		"size": "2m"
+	}
+}

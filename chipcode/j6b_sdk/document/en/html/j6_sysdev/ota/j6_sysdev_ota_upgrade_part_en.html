@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>6.6. J6X OTA Upgrade Endpoint Introduction</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="7. SOC" href="../soc/index.html" />
+    <link rel="prev" title="6.5. J6X OTA Implementation Details" href="j6_sysdev_ota_implementation_detail_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/ota/j6_sysdev_ota_upgrade_part_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 6.6. J6X OTA Upgrade Endpoint Introduction </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">6. </span>OTA</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_overview_en.html" class="md-nav__link">1. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_development_environment_en.html" class="md-nav__link">2. Development Environment Preparation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../build/index.html" class="md-nav__link">3. Building and Image Generation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../download/index.html" class="md-nav__link">4. Flashing Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">6. OTA</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_ota_introduction_en.html" class="md-nav__link">6.1. J6X OTA Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_ota_partition_table_en.html" class="md-nav__link">6.2. System Partitions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_ota_mk_package_en.html" class="md-nav__link">6.3. J6X OTA Packaging Tool</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_ota_package_en.html" class="md-nav__link">6.4. OTA Upgrade Package Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_ota_implementation_detail_en.html" class="md-nav__link">6.5. J6X OTA Implementation Details</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 6.6. J6X OTA Upgrade Endpoint Introduction </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">6.6. J6X OTA Upgrade Endpoint Introduction</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-ota-j6-sysdev-ota-upgrade-part-en--page-root" class="md-nav__link">6.6. J6X OTA Upgrade Endpoint Introduction</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ota-tool-usage" class="md-nav__link">6.6.1. ota_tool Usage</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota-tool-implementation" class="md-nav__link">6.6.2. ota_tool Implementation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ota-update-all-img" class="md-nav__link">6.6.2.1. ota_update_all_img</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota-boot-check" class="md-nav__link">6.6.2.2. ota_boot_check</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota-abnormal-scenarios-such-as-power-loss-and-restart" class="md-nav__link">6.6.2.3. OTA Abnormal Scenarios such as Power Loss and Restart</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#ota-tool-usage" class="md-nav__link">6.6.1. ota_tool Usage</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#ota-tool-implementation" class="md-nav__link">6.6.2. ota_tool Implementation</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lbus/index.html" class="md-nav__link">8. Low-speed Bus</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../timesync/index.html" class="md-nav__link">12. Time Sync Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../storage/index.html" class="md-nav__link">15. Storage</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">16. Log System Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc introduce</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-ota-j6-sysdev-ota-upgrade-part-en--page-root" class="md-nav__link">6.6. J6X OTA Upgrade Endpoint Introduction</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ota-tool-usage" class="md-nav__link">6.6.1. ota_tool Usage</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota-tool-implementation" class="md-nav__link">6.6.2. ota_tool Implementation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ota-update-all-img" class="md-nav__link">6.6.2.1. ota_update_all_img</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota-boot-check" class="md-nav__link">6.6.2.2. ota_boot_check</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota-abnormal-scenarios-such-as-power-loss-and-restart" class="md-nav__link">6.6.2.3. OTA Abnormal Scenarios such as Power Loss and Restart</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="j6x-ota-upgrade-endpoint-introduction">
+<h1 id="j6-sysdev-ota-j6-sysdev-ota-upgrade-part-en--page-root"><span class="section-number">6.6. </span>J6X OTA Upgrade Endpoint Introduction<a class="headerlink" href="#j6-sysdev-ota-j6-sysdev-ota-upgrade-part-en--page-root" title="Link to this heading">¶</a></h1>
+<p>J6X provides libupdate.so externally, which contains the APIs required for upgrades. For API definitions, please refer to <a class="reference internal" href="../../api/basic_api/api_basic_ota_en.html"><span class="doc">J6X OTA API Introduction</span></a>.</p>
+<section id="ota-tool-usage">
+<h2 id="ota-tool-usage"><span class="section-number">6.6.1. </span>ota_tool Usage<a class="headerlink" href="#ota-tool-usage" title="Link to this heading">¶</a></h2>
+<p><cite>ota_tool</cite> is a utility that implements the <cite>libupdate.so</cite> API, used to manually initiate OTA upgrades on the board. ota_tool can serve as a sample reference during OTA Service development. The code is located at hbre/otaupdate/src/ota_tool.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ota_tool Usage:
+   -v, --version                      get this library's version,
+                                          system version,
+   -b, --boot                         check ota update status when boot.
+   -s, --setpartition [partition]     set A/B slot partition, 0--A; 1--B.
+   -g, --getpartition                 get A/B slot partition, 0--A; 1--B.
+   -p, --package [package_path]       specify the path of package, the package paths can be relative or absolute, it's length must be smaller than 64 bytes.
+   -n, --noreboot                     request ota without reboot.
+   -c, --checksign                    signature check.
+   -i, --signature                    signature information file.
+   -k, --skip_set_partition           skipping setting partition to the opposite.
+   -h, --help                         Display this help screen.
+</pre></div>
+</div>
+<p>Before using <cite>ota_tool</cite> for an upgrade, the OTA upgrade package must be uploaded to the board.</p>
+<p>Parameter descriptions:</p>
+<ul class="simple">
+<li><p>-h displays help information</p></li>
+<li><p>-v retrieves the libupdate.so version, current system software version</p></li>
+<li><p>-b checks the OTA update status upon boot (this is automatically triggered after system startup; users need not concern themselves with it)</p></li>
+<li><p>-s sets the next boot A/B slot</p></li>
+<li><p>-g retrieves the current A/B slot</p></li>
+<li><p>-p specifies the upgrade package</p></li>
+<li><p>-n prevents automatic reboot after a successful upgrade</p></li>
+<li><p>-c enables signature verification</p></li>
+<li><p>-i specifies the signature file (must follow -p)</p></li>
+<li><p>-k skips switching partitions</p></li>
+</ul>
+<p>Example:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ota_tool</span><span class="w"> </span><span class="o">-</span><span class="n">p</span><span class="w"> </span><span class="n">all_in_one_full</span><span class="p">.</span><span class="n">zip</span>
+</pre></div>
+</div>
+</section>
+<section id="ota-tool-implementation">
+<h2 id="ota-tool-implementation"><span class="section-number">6.6.2. </span>ota_tool Implementation<a class="headerlink" href="#ota-tool-implementation" title="Link to this heading">¶</a></h2>
+<p>ota_tool is implemented in C, with source code contained in a single file, <cite>otainterface.c</cite>.
+It implements functions such as retrieving the system software version, checking upgrade results, setting/getting ab slots, performing OTA upgrades, forced upgrades, and OTA package signature verification.</p>
+<p>If the -c parameter is provided, the specified signature file is used to verify the upgrade package’s signature.</p>
+<p>Finally, <cite>ota_update_all_img</cite> is called to start the upgrade.</p>
+<section id="ota-update-all-img">
+<h3 id="ota-update-all-img"><span class="section-number">6.6.2.1. </span>ota_update_all_img<a class="headerlink" href="#ota-update-all-img" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">ota_update_all_img</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">zip_path</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">     </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">     </span><span class="kt">uint8_t</span><span class="w">             </span><span class="n">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">     </span><span class="kt">uint8_t</span><span class="w">             </span><span class="n">next_slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">     </span><span class="kt">int32_t</span><span class="w">             </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">     </span><span class="n">ota_update_result_e</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">     </span><span class="kt">char</span><span class="w">                </span><span class="n">part_name</span><span class="p">[</span><span class="n">ARRAY_32</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+
+<span class="w">     </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaGetPartition</span><span class="p">(</span><span class="o">&amp;</span><span class="n">slot</span><span class="p">);</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
+
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">slot</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">next_slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"The slot [%d] to be burned</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">next_slot</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">next_slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">slot</span><span class="p">;</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"The slot [%d] to be burned</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">next_slot</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
+
+<span class="w">     </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaInitLib</span><span class="p">();</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"error:init failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
+
+<span class="w">     </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaRequestStart</span><span class="p">(</span><span class="n">zip_path</span><span class="p">,</span><span class="w"> </span><span class="n">OTA_TOOL</span><span class="p">);</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: start ota update failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">             </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">     </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">otaGetResult</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OTA_UPGRADE_SUCCESS</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">otaGetResult</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OTA_UPGRADE_FAILED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaGetProgress</span><span class="p">();</span>
+<span class="w">             </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaGetResult</span><span class="p">();</span>
+<span class="w">             </span><span class="n">otaGetUpdatingImageName</span><span class="p">(</span><span class="n">part_name</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">part_name</span><span class="p">));</span>
+
+<span class="w">             </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">UPGRADE_FAILED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                     </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: ota update failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                     </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">                     </span><span class="k">break</span><span class="p">;</span>
+<span class="w">             </span><span class="p">}</span>
+<span class="w">             </span><span class="n">OTA_show_Process_Bar</span><span class="p">(</span><span class="n">part_name</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="p">,</span>
+<span class="w">                                  </span><span class="s">"OTA is upgrading ..."</span><span class="p">);</span>
+<span class="w">             </span><span class="n">usleep</span><span class="p">(</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="p">);</span>
+<span class="w">     </span><span class="p">}</span>
+
+<span class="nl">err</span><span class="p">:</span>
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">otaGetResult</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">OTA_UPGRADE_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaSetPartition</span><span class="p">(</span><span class="n">next_slot</span><span class="p">);</span>
+<span class="w">             </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                     </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: set partition failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                     </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">             </span><span class="p">}</span>
+<span class="w">             </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_is_reboot</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                     </span><span class="n">printf</span><span class="p">(</span><span class="s">"reboot system!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                     </span><span class="n">ota_system_exe</span><span class="p">(</span><span class="s">"reboot"</span><span class="p">);</span>
+<span class="w">             </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                     </span><span class="n">printf</span><span class="p">(</span><span class="s">"ota update success and waiting for reboot!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="p">}</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">     </span><span class="n">otaDeinitLib</span><span class="p">();</span>
+
+<span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Call <cite>otaGetPartition</cite> to retrieve the current AB slot</p></li>
+<li><p>Call <cite>otaInitLib</cite> to initialize libupdate.so</p></li>
+<li><p>Call <cite>otaRequestStart</cite> with the upgrade package and owner (OTA_TOOL) to start the upgrade</p></li>
+<li><p>Wait until <cite>otaGetResult</cite> returns <cite>OTA_UPGRADE_SUCCESS</cite> or <cite>OTA_UPGRADE_FAILED</cite>. During the wait, call <cite>otaGetProgress</cite>, <cite>otaGetResult</cite>, and <cite>otaGetUpdatingImageName</cite> to obtain upgrade progress, result, and the image being upgraded, and call <cite>OTA_show_Process_Bar</cite> to display this information on the console</p></li>
+<li><p>If the upgrade result <cite>otaGetResult</cite> is <cite>OTA_UPGRADE_SUCCESS</cite>, consider the upgrade successful, call <cite>otaSetPartition</cite> to set the ab slot to the opposite slot, then reboot the SOC</p></li>
+</ol>
+<img alt="Framework" class="align-center" src="../../_images/otatool-ota_update_all_img.png"/>
+<p>After the upgrade process completes and the system reboots, <cite>ota_tool -b</cite> should be executed to verify the upgrade result and perform subsequent operations.</p>
+</section>
+<section id="ota-boot-check">
+<h3 id="ota-boot-check"><span class="section-number">6.6.2.2. </span>ota_boot_check<a class="headerlink" href="#ota-boot-check" title="Link to this heading">¶</a></h3>
+<p>After J6 boots, a <cite>hobot-otatool.service</cite> service is started, which calls <cite>ota_tool -b</cite>. This option checks whether the file <cite>/ota/ota_tool_force_upgrade</cite> exists. If it exists, the upgrade process is entered (this process will re-invoke the upgrade command). If the file does not exist, the upgrade verification process <cite>ota_boot_check</cite> is entered.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">ota_boot_check</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">     </span><span class="kt">int32_t</span><span class="w">               </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">     </span><span class="k">enum</span><span class="w"> </span><span class="n">ota_update_owner</span><span class="w"> </span><span class="n">owner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaInitLib</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: init failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="k">goto</span><span class="w"> </span><span class="n">exit</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
+
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaGetOwnerFlag</span><span class="p">(</span><span class="o">&amp;</span><span class="n">owner</span><span class="p">))</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: Get owner flag failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="k">goto</span><span class="w"> </span><span class="n">exit</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
+
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">owner</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">NORMAL_BOOT</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"Normal boot</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaMarkOTASuccessful</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                     </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: mark boot success failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="p">}</span>
+<span class="w">             </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
+
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">owner</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OTA_TOOL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"ota_tool is not owner, owner is [%d]</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">owner</span><span class="p">);</span>
+<span class="w">             </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
+
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaCheckUpdate</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: boot check failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="k">goto</span><span class="w"> </span><span class="n">exit</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
+
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaMarkOTASuccessful</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: mark boot success failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="k">goto</span><span class="w"> </span><span class="n">exit</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
+
+<span class="w">     </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaPartitionSync</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: partition sync failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">             </span><span class="k">goto</span><span class="w"> </span><span class="n">exit</span><span class="p">;</span>
+<span class="w">     </span><span class="p">}</span>
+
+<span class="w">     </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaDeinitLib</span><span class="p">();</span>
+
+<span class="nl">exit</span><span class="p">:</span>
+<span class="w">     </span><span class="n">otaClearFlags</span><span class="p">();</span>
+<span class="w">     </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Call <cite>otaInitLib</cite></p></li>
+<li><p>Call <cite>otaGetOwnerFlag</cite> to retrieve the upgrade owner</p></li>
+<li><p>If the owner is <cite>NORMAL_BOOT</cite>, call <cite>otaMarkOTASuccessful</cite> to mark boot success, then exit</p></li>
+<li><p>If the owner is not <cite>OTA_TOOL</cite>, exit normally</p></li>
+<li><p>Call <cite>otaCheckUpdate</cite> to retrieve the upgrade result. If the upgrade result is abnormal, call <cite>otaClearFlags</cite> to clear the OTA flag and terminate the OTA process</p></li>
+<li><p>Call <cite>otaMarkOTASuccessful</cite> to mark boot success</p></li>
+<li><p>Call <cite>otaPartitionSync</cite> to synchronize AB partitions</p></li>
+</ol>
+<img alt="Framework" class="align-center" src="../../_images/otatool-ota_boot_check.png"/>
+</section>
+<section id="ota-abnormal-scenarios-such-as-power-loss-and-restart">
+<h3 id="ota-abnormal-scenarios-such-as-power-loss-and-restart"><span class="section-number">6.6.2.3. </span>OTA Abnormal Scenarios such as Power Loss and Restart<a class="headerlink" href="#ota-abnormal-scenarios-such-as-power-loss-and-restart" title="Link to this heading">¶</a></h3>
+<p>Only normal booting is guaranteed; OTA must be restarted from the beginning.</p>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_sysdev_ota_implementation_detail_en.html" title="6.5. J6X OTA Implementation Details"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">6.5. </span>J6X OTA Implementation Details </span>
+              </div>
+            </a>
+          
+          
+            <a href="../soc/index.html" title="7. SOC"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">7. </span>SOC </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

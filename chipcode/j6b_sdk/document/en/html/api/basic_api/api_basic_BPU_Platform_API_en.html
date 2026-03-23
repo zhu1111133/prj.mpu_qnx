@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.2. BPU Platform API</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="1.3. VDSP API" href="api_basic_VDSP_en.html" />
+    <link rel="prev" title="1.1. Overview" href="api_basic_overview_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#api/basic_api/api_basic_BPU_Platform_API_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 1.2. BPU Platform API </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Platform Underlying Software Interface Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>Basic Interface</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. Basic Interface</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_overview_en.html" class="md-nav__link">1.1. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.2. BPU Platform API </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.2. BPU Platform API</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-bpu-platform-api-en--page-root" class="md-nav__link">1.2. BPU Platform API</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#bpu-control-api-data-description" class="md-nav__link">1.2.1. BPU Control API Data Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#bpu-core-type-definitions" class="md-nav__link">1.2.1.1. BPU Core Type Definitions</a>
+        </li>
+        <li class="md-nav__item"><a href="#control-macro-definitions" class="md-nav__link">1.2.1.2. Control Macro Definitions</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#bpu-control-api" class="md-nav__link">1.2.2. BPU Control API</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hb-bpu-set-clk" class="md-nav__link">1.2.2.1. hb_bpu_set_clk</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-bpu-set-power" class="md-nav__link">1.2.2.2. hb_bpu_set_power</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-bpu-get-power" class="md-nav__link">1.2.2.3. hb_bpu_get_power</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#bpu-api-return-values" class="md-nav__link">1.2.3. BPU API Return Values</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#bpu-control-api-data-description" class="md-nav__link">1.2.1. BPU Control API Data Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#bpu-control-api" class="md-nav__link">1.2.2. BPU Control API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#bpu-api-return-values" class="md-nav__link">1.2.3. BPU API Return Values</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_VDSP_en.html" class="md-nav__link">1.3. VDSP API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_Security_API_en.html" class="md-nav__link">1.4. Security API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_hbmem_en.html" class="md-nav__link">1.5. Hbmem API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_ota_en.html" class="md-nav__link">1.6. J6X OTA API Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_boardinfo_en.html" class="md-nav__link">1.7. Boardinfo API Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_powerctl_en.html" class="md-nav__link">1.8. Powerctl Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_timesynchal_en.html" class="md-nav__link">1.9. TimesyncHal API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_ipcf/index.html" class="md-nav__link">1.10. IPC API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_diagnosis_en.html" class="md-nav__link">1.11. Diagnostic API</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../media_api/index.html" class="md-nav__link">2. Media Interface</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-bpu-platform-api-en--page-root" class="md-nav__link">1.2. BPU Platform API</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#bpu-control-api-data-description" class="md-nav__link">1.2.1. BPU Control API Data Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#bpu-core-type-definitions" class="md-nav__link">1.2.1.1. BPU Core Type Definitions</a>
+        </li>
+        <li class="md-nav__item"><a href="#control-macro-definitions" class="md-nav__link">1.2.1.2. Control Macro Definitions</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#bpu-control-api" class="md-nav__link">1.2.2. BPU Control API</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hb-bpu-set-clk" class="md-nav__link">1.2.2.1. hb_bpu_set_clk</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-bpu-set-power" class="md-nav__link">1.2.2.2. hb_bpu_set_power</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-bpu-get-power" class="md-nav__link">1.2.2.3. hb_bpu_get_power</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#bpu-api-return-values" class="md-nav__link">1.2.3. BPU API Return Values</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="bpu-platform-api">
+<h1 id="api-basic-api-api-basic-bpu-platform-api-en--page-root"><span class="section-number">1.2. </span>BPU Platform API<a class="headerlink" href="#api-basic-api-api-basic-bpu-platform-api-en--page-root" title="Link to this heading">¶</a></h1>
+<p>Header File: hb_bpu.h</p>
+<p>Library: libbpu.so</p>
+<section id="bpu-control-api-data-description">
+<h2 id="bpu-control-api-data-description"><span class="section-number">1.2.1. </span>BPU Control API Data Description<a class="headerlink" href="#bpu-control-api-data-description" title="Link to this heading">¶</a></h2>
+<section id="bpu-core-type-definitions">
+<h3 id="bpu-core-type-definitions"><span class="section-number">1.2.1.1. </span>BPU Core Type Definitions<a class="headerlink" href="#bpu-core-type-definitions" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">CORE_TYPE_UNKNOWN</span><span class="p">,</span>
+<span class="w">    </span><span class="n">CORE_TYPE_4PE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">CORE_TYPE_1PE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">CORE_TYPE_2PE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">CORE_TYPE_ANY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">CORE_TYPE_INVALID</span><span class="p">,</span>
+<span class="p">}</span><span class="w"> </span><span class="n">hb_bpu_core_type_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Data Item</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>CORE_TYPE_UNKNOWN</strong></p></td>
+<td><p><strong>Unknown BPU CORE</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>CORE_TYPE_4PE</strong></p></td>
+<td><p><strong>4PE type BPU CORE</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>CORE_TYPE_1PE</strong></p></td>
+<td><p><strong>1PE type BPU CORE</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>CORE_TYPE_2PE</strong></p></td>
+<td><p><strong>2PE type BPU CORE</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>CORE_TYPE_ANY</strong></p></td>
+<td><p><strong>Generic type BPU CORE
+(BPU CORE type is not distinguished on J6)</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>CORE_TYPE_INVALID</strong></p></td>
+<td><p><strong>Invalid type BPU CORE</strong></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="control-macro-definitions">
+<span id="macro-define"></span><h3 id="control-macro-definitions"><span class="section-number">1.2.1.2. </span>Control Macro Definitions<a class="headerlink" href="#control-macro-definitions" title="Link to this heading">¶</a></h3>
+<p>#define BPU_HIGHEST_FRQ 0</p>
+<p>#define BPU_POWER_OFF 0</p>
+<p>#define BPU_POWER_ON 1</p>
+<p>#define BPU_CLK_OFF 0</p>
+<p>#define BPU_CLK_ON 1</p>
+</section>
+</section>
+<section id="bpu-control-api">
+<h2 id="bpu-control-api"><span class="section-number">1.2.2. </span>BPU Control API<a class="headerlink" href="#bpu-control-api" title="Link to this heading">¶</a></h2>
+<p>The BPU Control API provides functions to turn the BPU clock on/off and power on/off.</p>
+<section id="hb-bpu-set-clk">
+<h3 id="hb-bpu-set-clk"><span class="section-number">1.2.2.1. </span>hb_bpu_set_clk<a class="headerlink" href="#hb-bpu-set-clk" title="Link to this heading">¶</a></h3>
+<p>[Function Declaration]</p>
+<p>hb_bpu_err_t hb_bpu_set_clk(uint32_t core_index, uint64_t val);</p>
+<p>[Feature Description]</p>
+<p>Turn the BPU clock on/off.</p>
+<p>[Parameter Description]</p>
+<ul class="simple">
+<li><p>[IN] uint32_t core_index: Valid BPU Core index, range: 0 to BPU Core Num.</p></li>
+<li><p>[IN] uint64_t val: Refer to <a class="reference internal" href="#macro-define"><span class="std std-ref">Control Macro Definitions</span></a>.</p>
+<ul>
+<li><p>BPU_CLK_OFF –       turn off BPU clock.</p></li>
+<li><p>BPU_CLK_ON  –       turn on BPU clock.</p></li>
+</ul>
+</li>
+</ul>
+<p>[Return Value]</p>
+<ul class="simple">
+<li><p>Success: 0.</p></li>
+<li><p>Failure: Other values, refer to <a class="reference internal" href="#bpu-api-return-value"><span class="std std-ref">BPU API Return Values</span></a>.</p></li>
+</ul>
+<p>[Sample Code]</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="n">hb_bpu_core_t</span><span class="w"> </span><span class="n">core</span><span class="p">;</span>
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_bpu_core_open</span><span class="p">(</span><span class="o">&amp;</span><span class="n">core</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"BPU Core[0] open failed ret = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">ret</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_bpu_set_clk</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">BPU_CLK_OFF</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"BPU Core[0] set clock status failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">hb_bpu_core_close</span><span class="p">(</span><span class="n">core</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">hb_bpu_core_close</span><span class="p">(</span><span class="n">core</span><span class="p">);</span>
+<span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="hb-bpu-set-power">
+<h3 id="hb-bpu-set-power"><span class="section-number">1.2.2.2. </span>hb_bpu_set_power<a class="headerlink" href="#hb-bpu-set-power" title="Link to this heading">¶</a></h3>
+<p>[Function Declaration]</p>
+<p>hb_bpu_err_t hb_bpu_set_power(uint32_t core_index, uint32_t status);</p>
+<p>[Feature Description]</p>
+<p>Turn BPU power on/off.</p>
+<p>[Parameter Description]</p>
+<ul class="simple">
+<li><p>[IN] uint32_t core_index: Valid BPU Core index, range: 0 to BPU Core Num.</p></li>
+<li><p>[IN] uint32_t status: Refer to <a class="reference internal" href="#macro-define"><span class="std std-ref">Control Macro Definitions</span></a>.</p>
+<ul>
+<li><p>BPU_POWER_OFF – power off BPU.</p></li>
+<li><p>BPU_POWER_ON  – power on BPU.</p></li>
+</ul>
+</li>
+</ul>
+<p>[Return Value]</p>
+<ul class="simple">
+<li><p>Success: 0.</p></li>
+<li><p>Failure: Other values, refer to <a class="reference internal" href="#bpu-api-return-value"><span class="std std-ref">BPU API Return Values</span></a>.</p></li>
+</ul>
+<p>[Sample Code]</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="n">hb_bpu_core_t</span><span class="w"> </span><span class="n">core</span><span class="p">;</span>
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_bpu_core_open</span><span class="p">(</span><span class="o">&amp;</span><span class="n">core</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"BPU Core[0] open failed ret = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">ret</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_bpu_set_power</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">BPU_POWER_OFF</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"BPU Core[0] set power status failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">hb_bpu_core_close</span><span class="p">(</span><span class="n">core</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">hb_bpu_core_close</span><span class="p">(</span><span class="n">core</span><span class="p">);</span>
+<span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="hb-bpu-get-power">
+<h3 id="hb-bpu-get-power"><span class="section-number">1.2.2.3. </span>hb_bpu_get_power<a class="headerlink" href="#hb-bpu-get-power" title="Link to this heading">¶</a></h3>
+<p>[Function Declaration]</p>
+<p>hb_bpu_err_t hb_bpu_get_power(uint32_t core_index, uint32_t *status);</p>
+<p>[Feature Description]</p>
+<p>Get the power status of the BPU.</p>
+<p>[Parameter Description]</p>
+<ul class="simple">
+<li><p>[IN] uint32_t core_index: Valid BPU Core index, range: 0 to BPU Core Num.</p></li>
+<li><p>[OUT] uint32_t *status: Pointer to the retrieved BPU power status, refer to <a class="reference internal" href="#macro-define"><span class="std std-ref">Control Macro Definitions</span></a>.</p>
+<ul>
+<li><p>BPU_POWER_OFF – power off BPU.</p></li>
+<li><p>BPU_POWER_ON – power on BPU.</p></li>
+</ul>
+</li>
+</ul>
+<p>[Return Value]</p>
+<ul class="simple">
+<li><p>Success: 0.</p></li>
+<li><p>Failure: Other values, refer to <a class="reference internal" href="#bpu-api-return-value"><span class="std std-ref">BPU API Return Values</span></a>.</p></li>
+</ul>
+<p>[Sample Code]</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="kt">uint32_t</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
+<span class="n">hb_bpu_core_t</span><span class="w"> </span><span class="n">core</span><span class="p">;</span>
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_bpu_core_open</span><span class="p">(</span><span class="o">&amp;</span><span class="n">core</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"BPU Core[0] open failed ret = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">ret</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_bpu_get_power</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">status</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"BPU Core[0] get power status failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">hb_bpu_core_close</span><span class="p">(</span><span class="n">core</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"BPU Core[0] power status is %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">);</span>
+<span class="n">hb_bpu_core_close</span><span class="p">(</span><span class="n">core</span><span class="p">);</span>
+<span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="bpu-api-return-values">
+<span id="bpu-api-return-value"></span><h2 id="bpu-api-return-values"><span class="section-number">1.2.3. </span>BPU API Return Values<a class="headerlink" href="#bpu-api-return-values" title="Link to this heading">¶</a></h2>
+<p>Control-related return value definitions:</p>
+<p>#define BPU_OK 0 //Operation successful.</p>
+<p>#define BPU_NO_CORE -1 //No corresponding BPU Core.</p>
+<p>#define BPU_INVAL -2 //Invalid data.</p>
+<p>#define BPU_NOMEM -3 //Memory error.</p>
+<p>#define BPU_TIMEOUT -4 //Timeout error.</p>
+<p>#define BPU_NODATA -5 //No data error.</p>
+<p>#define BPU_NOGRP -6 //Nonexistent group.</p>
+<p>#define BPU_NOTSPT -7 //Not supported.</p>
+<p>#define BPU_NOPERMISSION -8 //No permission.</p>
+<p>#define BPU_BUSY -9 //Busy error.</p>
+<p>#define BPU_CANCEL -10 //Canceled.</p>
+<p>#define BPU_UNKNOW -11 //Unknown error.</p>
+<p>#define BPU_IOCTL -12 //ioctl error.</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="api_basic_overview_en.html" title="1.1. Overview"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.1. </span>Overview </span>
+              </div>
+            </a>
+          
+          
+            <a href="api_basic_VDSP_en.html" title="1.3. VDSP API"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.3. </span>VDSP API </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

@@ -1,0 +1,1529 @@
+Configuration Description
+=====================================================================
+This chapter describes all configuration parameters related to the WDG module,
+including the AUTOSAR WDG module standard document requirements and the configuration options provided by the J6X chip characteristics.
+
+Wdg_Cfg_Defines.h mainly includes macro switches for all functions.
+
+Wdg_Cfg.h, Wdgx_PBcfg.h and Wdgx_PBcfg.c contain defined symbol names and contents.
+
+Configuration Concept
+---------------------------------------------------------------------
+Configuration Classes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++------------------+-------------------------------------------------+
+| **Item**         | **Description**                                 |
++------------------+-------------------------------------------------+
+| Pre-compile      | All code and data is decided before the         |
+| time             | compiler runs.                                  |
++------------------+-------------------------------------------------+
+| Link time        | No data is added when compiling a code, the     |
+|                  | data is added from other modules by the linker  |
+|                  | during the linking phase.                       |
++------------------+-------------------------------------------------+
+| Post-build       | The data used in the code is not added to the   |
+| time             | code after the compilation and linking is       |
+|                  | completed, but the code point to a flash        |
+|                  | address by means of a pointer, and the data is  |
+|                  | usually provided during the manufacture process |
+|                  | or at a later stage.                            |
++------------------+-------------------------------------------------+
+
+Variant
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++------------------------+-----------------------------------------------+
+| **Item**               | **Description**                               |
++------------------------+-----------------------------------------------+
+|                        | This variant is only allowed to include       |
+| VARIANT-PRE-COMPILE    | parameters that are configured to be          |
+|                        | pre-compile time.                             |
++------------------------+-----------------------------------------------+
+| VARIANT-LINK-TIME      | This variant is only allowed to include       |
+|                        | parameters that are configured as Pre-compile |
+|                        | time and Link time.                           |
++------------------------+-----------------------------------------------+
+| VARIANT-POST-BUILD     | This variant is only allowed to include       |
+|                        | parameters that are configured as Pre-compile |
+|                        | time, Link time and Post-build time.          |
++------------------------+-----------------------------------------------+
+
+Version Parameters
+---------------------------------------------------------------------
+
++-----------------------------------+-----------+------------+-----------------------------+
+|  **Item**                         |  **File** |  **Value** |  **Description**            |
+|                                   |           |            |                             |
+|                                   |           |            |                             |
+|                                   |           |            |                             |
+|                                   |           |            |                             |
++-----------------------------------+-----------+------------+-----------------------------+
+|  WDGx_VENDOR_ID                   |           |            |  Vendor Id according to     |
+|                                   |  Wdgx.h   |  196       |  AUTOSAR vendor list        |
++-----------------------------------+-----------+------------+-----------------------------+
+|  WDGx_MODULE_ID                   |           |            |  Module Id according to     |
+|                                   |  Wdgx.h   |  102       |  AUTOSAR module list        |
++-----------------------------------+-----------+------------+-----------------------------+
+|                                   |           |  4         |  Major version number of    |
+|  WDGx_AR_RELEASE_MAJOR_VERSION    |  Wdgx.h   |            |  AUTOSAR specification      |
++-----------------------------------+-----------+------------+-----------------------------+
+|                                   |           |  4         |  Minor version number of    |
+|  WDGx_AR_RELEASE_MINOR_VERSION    |  Wdgx.h   |            |  AUTOSAR specification      |
++-----------------------------------+-----------+------------+-----------------------------+
+|                                   |           |  0         |  Revision version number of |
+|  WDGx_AR_RELEASE_REVISION_VERSION |  Wdgx.h   |            |  AUTOSAR specification      |
++-----------------------------------+-----------+------------+-----------------------------+
+|  WDGx_SW_MAJOR_VERSION            |           |  1         |  Major version number of    |
+|                                   |  Wdgx.h   |            |  this driver                |
++-----------------------------------+-----------+------------+-----------------------------+
+|  WDGx_SW_MINOR_VERSION            |           |  0         |  Minor version number of    |
+|                                   |  Wdgx.h   |            |  this driver                |
++-----------------------------------+-----------+------------+-----------------------------+
+|  WDGx_SW_PATCH_VERSION            |           |  0         |  Patch version number of    |
+|                                   |  Wdgx.h   |            |  this driver                |
++-----------------------------------+-----------+------------+-----------------------------+
+
+
+EB Tresos Configurations
+---------------------------------------------------------------------
+The current content of this chapter selects some parameters according to the WDG module.
+The actual content is supplemented according to the EB configuration parameters of the corresponding module.
+
++-----------------+----------------------+-----+-----+
+| **Module Name** | Wdg                  |     |     |
++-----------------+----------------------+-----+-----+
+| **Module        | Configuration of the |     |     |
+| Description**   | WDG (Watchdog)       |     |     |
+|                 | module.              |     |     |
++-----------------+----------------------+-----+-----+
+| **Post-Build    | TRUE                 |     |     |
+| Variant         |                      |     |     |
+| Support**       |                      |     |     |
++-----------------+----------------------+-----+-----+
+| **Supported     | VARIANT-LINK-TIME,   |     |     |
+| Config          | VARIANT-POST-BUILD,  |     |     |
+| Variants**      | VARIANT-PRE-COMPILE  |     |     |
++-----------------+----------------------+-----+-----+
+
++-----------------------------+------------------+---------------------------------------+
+| **Included                  |                  |                                       |
+| Containers**                |                  |                                       |
++-----------------------------+------------------+---------------------------------------+
+| **Container Name**          | **Multiplicity** | **Scope / Dependency**                |
+|                             |                  |                                       |
+|                             |                  |                                       |
++-----------------------------+------------------+---------------------------------------+
+|                             | 0 .. 1             | Container for the references to     |
+| WdgDemEventParameterRefs    |                  | DemEventParameter elements which      |
+|                             |                  | shall be invoked using the API        |
+|                             |                  | Dem_SetEventStatus in case the        |
+|                             |                  | corresponding error occurs. The       |
+|                             |                  | EventId is taken from the referenced  |
+|                             |                  | DemEventParameter's DemEventId        |
+|                             |                  | symbolic value. The standardized      |
+|                             |                  | errors are provided in this container |
+|                             |                  | and can be extended by                |
+|                             |                  | vendor-specific error references.     |
++-----------------------------+------------------+---------------------------------------+
+| WdgGeneral                  | 1                | All general parameters of the         |
+|                             |                  | watchdog driver are collected here.   |
++-----------------------------+------------------+---------------------------------------+
+|                             | 1                | Container holding all WDG specific    |
+| WdgPublishedInformation     |                  | published information parameters.     |
++-----------------------------+------------------+---------------------------------------+
+| WdgSettingsConfig           | 1                | Configuration items for the different |
+|                             |                  | watchdog settings, including those    |
+|                             |                  | for external watchdog hardware.       |
+|                             |                  |                                       |
+|                             |                  | Note: All postbuild parameters are    |
+|                             |                  | handled via this container.           |
++-----------------------------+------------------+---------------------------------------+
+
+Container: WdgDemEventParameterRefs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
++-----------------+----------------------------------------------------+
+| **Container     | WdgDemEventParameterRefs                           |
+| Name**          |                                                    |
++-----------------+----------------------------------------------------+
+|                 | Container for the references to DemEventParameter  |
+| **Description** | elements which shall be invoked using the API      |
+|                 | Dem_SetEventStatus in case the corresponding error |
+|                 | occurs. The EventId is taken from the referenced   |
+|                 | DemEventParameter's DemEventId symbolic value. The |
+|                 | standardized errors are provided in this container |
+|                 | and can be extended by vendor-specific error       |
+|                 | references.                                        |
++-----------------+----------------------------------------------------+
+|                 |                                                    |
+| **Configuration |  --                                                |
+| Parameters**    |                                                    |
++-----------------+----------------------------------------------------+
+
+Parameter: WDG_E_DISABLE_REJECTED
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+--------------------------+-----+--------------+
+| **Name**         | WDG_E_DISABLE_REJECTED   |     |              |
++------------------+--------------------------+-----+--------------+
+| **Description**  | Reference to the                              |
+|                  | DemEventParameter which                       |
+|                  | shall be issued when the                      |
+|                  | error "Initialization or                      |
+|                  | mode switch failed                            |
+|                  | because it would disable                      |
+|                  | the watchdog" has                             |
+|                  | occurred. All instances should be same.       |
++------------------+--------------------------+-----+--------------+
+| **Source**       | AUTOSAR specification    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity** | 1                        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Type**         | Symbolic name reference  |     |              |
+|                  | to [ DemEventParameter ] |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | FALSE                    |     |              |
+| Variant Value**  |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Value          | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Scope**        | Local                    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Dependency**   | None                     |     |              |
++------------------+--------------------------+-----+--------------+
+
+Parameter: WDG_E_MODE_FAILED
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+--------------------------+-----+--------------+
+| **Name**         | WDG_E_MODE_FAILED        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Description**  | Reference to the                              |
+|                  | DemEventParameter which                       |
+|                  | shall be issued when the                      |
+|                  | error "Setting a                              |
+|                  | watchdog mode failed                          |
+|                  | (during initialization                        |
+|                  | or mode switch)" has                          |
+|                  | occurred. All instances should be same.       |
++------------------+--------------------------+-----+--------------+
+| **Source**       | AUTOSAR specification    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity** | 1                        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Type**         | Symbolic name reference  |     |              |
+|                  | to [ DemEventParameter ] |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | FALSE                    |     |              |
+| Variant Value**  |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Value          | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Scope**        | Local                    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Dependency**   | None                     |     |              |
++------------------+--------------------------+-----+--------------+
+
+Container: WdgGeneral
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++-----------------+---------------------------------------------------+
+| **Container     | WdgGeneral                                        |
+| Name**          |                                                   |
++-----------------+---------------------------------------------------+
+|                 | All general parameters of the watchdog driver are |
+| **Description** | collected here.                                   |
++-----------------+---------------------------------------------------+
+|                 |                                                   |
+| **Configuration | --                                                |
+| Parameters**    |                                                   |
++-----------------+---------------------------------------------------+
+
+Parameter: WdgDevErrorDetect
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+--------------------------+-----+--------------+
+| **Name**         | WdgDevErrorDetect        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Description**  | Switches the development                      |
+|                  | error detection and                           |
+|                  | notification on or off.                       |
+|                  | All instances should be same.                 |
+|                  | TRUE: detection and                           |
+|                  | notification is enabled.                      |
+|                  |                                               |
+|                  | FALSE: detection and                          |
+|                  | notification is                               |
+|                  | disabled.                                     |
++------------------+--------------------------+-----+--------------+
+| **Source**       | AUTOSAR specification    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity** | 1                        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Type**         | EcucBooleanParamDef      |     |              |
++------------------+--------------------------+-----+--------------+
+| **Range**        | TRUE/FALSE               |     |              |
++------------------+--------------------------+-----+--------------+
+| **Default        | FALSE                    |     |              |
+| Value**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | FALSE                    |     |              |
+| Variant Value**  |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Value          | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Scope**        | Local                    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Dependency**   | None                     |     |              |
++------------------+--------------------------+-----+--------------+
+
+Parameter: WdgInstanceBindToCore
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+--------------------------+-----+--------------+
+| **Name**         | WdgInstanceBindToCore    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Description**  | Switches if this WDG instance                 |
+|                  | should bind to core and choose                |
+|                  | which core to run in.                         |
+|                  | All instances should be same true/false.      |
+|                  | TRUE: (Recommended) User must choose          |
+|                  | which core should this WDG instance run in.   |
+|                  |                                               |
+|                  | FALSE: This WDG instance will run in          |
+|                  | a free way without core restriction.          |
+|                  |                                               |
++------------------+--------------------------+-----+--------------+
+| **Source**       | Horizon specification    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity** | 1                        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Type**         | EcucBooleanParamDef      |     |              |
++------------------+--------------------------+-----+--------------+
+| **Range**        | TRUE/FALSE               |     |              |
++------------------+--------------------------+-----+--------------+
+| **Type**         | EcucEnumrationParamDef   |     |              |
++------------------+--------------------------+-----+--------------+
+| **Range**        | 0~x                      |     | x determined |
+|                  |                          |     | by MCU RTE   |
+|                  |                          |     | core nums    |
++------------------+--------------------------+-----+--------------+
+| **Default        | FALSE                    |     |              |
+| Value**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | FALSE                    |     |              |
+| Variant Value**  |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Value          | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Scope**        | Local                    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Dependency**   | None                     |     |              |
++------------------+--------------------------+-----+--------------+
+
+Parameter: WdgDisableAllowed
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+-------------------------+-----+--------------+
+| **Name**         | WdgDisableAllowed       |     |              |
++------------------+-------------------------+-----+--------------+
+| **Description**  | Compile switch to allow                      |
+|                  | / forbid disabling the                       |
+|                  | watchdog driver during                       |
+|                  | runtime. All instances should be same        |
+|                  |                                              |
+|                  | True: Disabling the                          |
+|                  | watchdog driver at                           |
+|                  | runtime is allowed.                          |
+|                  | False: Disabling the                         |
+|                  | watchdog driver at                           |
+|                  | runtime is not allowed.                      |
++------------------+-------------------------+-----+--------------+
+| **Source**       | AUTOSAR specification   |     |              |
++------------------+-------------------------+-----+--------------+
+| **Multiplicity** | 1                       |     |              |
++------------------+-------------------------+-----+--------------+
+| **Type**         | EcucBooleanParamDef     |     |              |
++------------------+-------------------------+-----+--------------+
+| **Range**        | TRUE/FALSE              |     |              |
++------------------+-------------------------+-----+--------------+
+| **Default        | --                      |     |              |
+| Value**          |                         |     |              |
++------------------+-------------------------+-----+--------------+
+| **Post-Build     | FALSE                   |     |              |
+| Variant Value**  |                         |     |              |
++------------------+-------------------------+-----+--------------+
+| **Value          | Pre-compile time        | X   | All Variants |
+| Configuration    |                         |     |              |
+| Class**          |                         |     |              |
++------------------+-------------------------+-----+--------------+
+|                  | Link time               | --  |              |
++------------------+-------------------------+-----+--------------+
+|                  | Post-build time         | --  |              |
++------------------+-------------------------+-----+--------------+
+| **Scope**        | Local                   |     |              |
++------------------+-------------------------+-----+--------------+
+| **Dependency**   | Safety relevant compile |     |              |
+|                  | switch, this has to be  |     |              |
+|                  | in accordance with the  |     |              |
+|                  | corresponding settings  |     |              |
+|                  | for the watchdog        |     |              |
+|                  | manager.                |     |              |
++------------------+-------------------------+-----+--------------+
+
+Parameter: WdgIndex
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+--------------------------+-----+--------------+
+| **Name**         | WdgIndex                 |     |              |
++------------------+--------------------------+-----+--------------+
+| **Description**  | Specifies the InstanceId                      |
+|                  | of this module instance.                      |
+|                  | If only one instance is                       |
+|                  | present it shall have                         |
+|                  | the Id 0.                                     |
+|                  | Not used in our                               |
+|                  | configuration.                                |
++------------------+--------------------------+-----+--------------+
+| **Source**       | AUTOSAR specification    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity** | 1                        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Type**         | EcucIntegerParamDef      |     |              |
++------------------+--------------------------+-----+--------------+
+| **Range**        | 0 .. 255                 |     |              |
++------------------+--------------------------+-----+--------------+
+| **Default        | --                       |     |              |
+| Value**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | FALSE                    |     |              |
+| Variant Value**  |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Value          | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Scope**        | Local                    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Dependency**   | None                     |     |              |
++------------------+--------------------------+-----+--------------+
+
+Parameter: WdgInitialTimeout
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+----------------------------+-----+---------------------+
+| **Name**         | WdgInitialTimeout          |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Description**  | The initial timeout                                    |
+|                  | (sec) for the trigger                                  |
+|                  | condition to be                                        |
+|                  | initialized during Init                                |
+|                  | function. It shall be                                  |
+|                  | not larger than                                        |
+|                  | WdgMaxTimeout.                                         |
+|                  | Not used in our                                        |
+|                  | configuration.                                         |
+|                  | We use                                                 |
+|                  | WdgInstanceInitialTimeout                              |
+|                  | configuration to realize                               |
+|                  | similar functions.                                     |
++------------------+----------------------------+-----+---------------------+
+| **Source**       | AUTOSAR specification      |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Multiplicity** | 1                          |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Type**         | EcucFloatParamDef          |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Range**        | 0 .. 65.535(s)             |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Default        | --                         |     |                     |
+| Value**          |                            |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Post-Build     | FALSE                      |     |                     |
+| Variant Value**  |                            |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Value          | Pre-compile time           | X   | VARIANT-PRE-COMPILE |
+| Configuration    |                            |     |                     |
+| Class**          |                            |     |                     |
++------------------+----------------------------+-----+---------------------+
+|                  | Link time                  | --  |                     |
++------------------+----------------------------+-----+---------------------+
+|                  | Post-build time            | --  |                     |
++------------------+----------------------------+-----+---------------------+
+| **Scope**        | Local                      |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Dependency**   | None                       |     |                     |
++------------------+----------------------------+-----+---------------------+
+
+Parameter: WdgMaxTimeout
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+-----------------------+-----+---------------------+
+| **Name**         | WdgMaxTimeout         |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Description**  | The maximum timeout                               |
+|                  | (sec) to which the                                |
+|                  | watchdog trigger                                  |
+|                  | condition can be                                  |
+|                  | initialized.                                      |
+|                  | Not used in our                                   |
+|                  | configuration.                                    |
+|                  | We use                                            |
+|                  | WdgInstanceMaxTimeout                             |
+|                  | configuration                                     |
+|                  | to realize                                        |
+|                  | similar functions.                                |
++------------------+-----------------------+-----+---------------------+
+| **Source**       | AUTOSAR specification |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Multiplicity** | 1                     |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Type**         | EcucFloatParamDef     |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Range**        | 0 .. 65.535(s)        |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Default        | --                    |     |                     |
+| Value**          |                       |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Post-Build     | FALSE                 |     |                     |
+| Variant Value**  |                       |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Value          | Pre-compile time      | X   | VARIANT-PRE-COMPILE |
+| Configuration    |                       |     |                     |
+| Class**          |                       |     |                     |
++------------------+-----------------------+-----+---------------------+
+|                  | Link time             | --  |                     |
++------------------+-----------------------+-----+---------------------+
+|                  | Post-build time       | --  |                     |
++------------------+-----------------------+-----+---------------------+
+| **Scope**        | Local                 |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Dependency**   | None                  |     |                     |
++------------------+-----------------------+-----+---------------------+
+|                  |                       |     |                     |
++------------------+-----------------------+-----+---------------------+
+
+Parameter: WdgRunArea
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+--------------------------+-----+--------------+
+| **Name**         | WdgRunArea               |     |              |
++------------------+--------------------------+-----+--------------+
+| **Description**  | Represents the watchdog                       |
+|                  | driver execution area is                      |
+|                  | either from ROM(Flash)                        |
+|                  | or RAM as required with                       |
+|                  | the particular                                |
+|                  | microcontroller.                              |
+|                  | Not used in our                               |
+|                  | configuration.                                |
+|                  | We only run in ram area.                      |
++------------------+--------------------------+-----+--------------+
+| **Source**       | AUTOSAR specification    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity** | 1                        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Type**         | EcucEnumerationParamDef  |     |              |
++------------------+--------------------------+-----+--------------+
+| **Range**        | RAM/ROM                  |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | FALSE                    |     |              |
+| Variant          |                          |     |              |
+| Multiplicity**   |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | FALSE                    |     |              |
+| Variant Value**  |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Value          | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Scope**        | Local                    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Dependency**   | None                     |     |              |
++------------------+--------------------------+-----+--------------+
+
+Parameter: WdgTriggerLocation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+--------------------------+-----+--------------+
+| **Name**         | WdgTriggerLocation       |     |              |
++------------------+--------------------------+-----+--------------+
+| **Description**  | Location (memory                              |
+|                  | address) of the watchdog                      |
+|                  | trigger routine.                              |
+|                  | Not used in our                               |
+|                  | configuration.                                |
++------------------+--------------------------+-----+--------------+
+| **Source**       | AUTOSAR specification    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity** | 1                        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Type**         | EcucFunctionNameDef      |     |              |
++------------------+--------------------------+-----+--------------+
+| **Range**        | --                       |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | FALSE                    |     |              |
+| Variant          |                          |     |              |
+| Multiplicity**   |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | FALSE                    |     |              |
+| Variant Value**  |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Value          | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Scope**        | Local                    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Dependency**   | Only relevant if         |     |              |
+|                  | provided by hardware and |     |              |
+|                  | needed by the system.    |     |              |
++------------------+--------------------------+-----+--------------+
+
+Parameter: WdgVersionInfoApi
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+--------------------------+-----+--------------+
+| **Name**         | WdgVersionInfoApi        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Description**  | Compile switch to enable                      |
+|                  | / disable the version                         |
+|                  | information API                               |
+|                  |                                               |
+|                  | True: API enabled                             |
+|                  |                                               |
+|                  | False: API disabled                           |
++------------------+--------------------------+-----+--------------+
+| **Source**       | AUTOSAR specification    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity** | 1                        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Type**         | EcucBooleanParamDef      |     |              |
++------------------+--------------------------+-----+--------------+
+| **Range**        | TRUE/FALSE               |     |              |
++------------------+--------------------------+-----+--------------+
+| **Default        | FALSE                    |     |              |
+| value**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | FALSE                    |     |              |
+| Variant Value**  |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Value          | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Scope**        | Local                    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Dependency**   | None                     |     |              |
++------------------+--------------------------+-----+--------------+
+
+Parameter: WdgEcucPartitionRef
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+--------------------------+-----+--------------+
+| **Name**         | WdgEcucPartitionRef      |     |              |
++------------------+--------------------------+-----+--------------+
+| **Description**  | Maps the WDG driver to                        |
+|                  | zero or one ECUC                              |
+|                  | partitions to make the                        |
+|                  | modules API available in                      |
+|                  | this partition.                               |
+|                  | Not used in our                               |
+|                  | configuration.                                |
++------------------+--------------------------+-----+--------------+
+| **Source**       | AUTOSAR specification    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity** | 1                        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | TRUE                     |     |              |
+| Variant          |                          |     |              |
+| Multiplicity**   |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | TRUE                     |     |              |
+| Variant Value**  |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity   | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Value          | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Scope**        | ECU                      |     |              |
++------------------+--------------------------+-----+--------------+
+| **Dependency**   | None                     |     |              |
++------------------+--------------------------+-----+--------------+
+
+Parameter: WdgDemReportError
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+--------------------------+-----+--------------+
+| **Name**         | WdgDemReportError        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Description**  | Switches the Dem Error                        |
+|                  | Reporting on or off.                          |
+|                  | All instances should be same.                 |
+|                  | TRUE:  Dem Error Report                       |
+|                  | is enabled.                                   |
+|                  |                                               |
+|                  | FALSE:  Dem Error Report                      |
+|                  | is disabled.                                  |
++------------------+--------------------------+-----+--------------+
+| **Source**       | Horizon Robotics         |     |              |
+|                  | specification            |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity** | 1                        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Type**         | EcucBooleanParamDef      |     |              |
++------------------+--------------------------+-----+--------------+
+| **Range**        | TRUE/FALSE               |     |              |
++------------------+--------------------------+-----+--------------+
+| **Default        | FALSE                    |     |              |
+| value**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | FALSE                    |     |              |
+| Variant Value**  |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Value          | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Scope**        | Local                    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Dependency**   | None                     |     |              |
++------------------+--------------------------+-----+--------------+
+
+Parameter: WdgEnableFlushByself
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+--------------------------+-----+--------------+
+| **Name**         | WdgEnableFlushByself     |     |              |
++------------------+--------------------------+-----+--------------+
+| **Description**  | Decide whether to use                         |
+|                  | the timing time of the                        |
+|                  | Gpt module or the                             |
+|                  | timeout time of the WDG                       |
+|                  | hardware itself as the                        |
+|                  | time for                                      |
+|                  | Wdg_SetTriggerCondition                       |
+|                  | flush.                                        |
+|                  |                                               |
+|                  | TRUE: Use the timeout                         |
+|                  | time of the WDG hardware                      |
+|                  | to flush.                                     |
+|                  |                                               |
+|                  | FALSE: Use the timing                         |
+|                  | time of the Gpt module                        |
+|                  | to flush.                                     |
++------------------+--------------------------+-----+--------------+
+| **Source**       | Horizon Robotics         |     |              |
+|                  | specification            |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity** | 1                        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Type**         | EcucBooleanParamDef      |     |              |
++------------------+--------------------------+-----+--------------+
+| **Range**        | TRUE/FALSE               |     |              |
++------------------+--------------------------+-----+--------------+
+| **Default        | FALSE                    |     |              |
+| value**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | FALSE                    |     |              |
+| Variant Value**  |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Value          | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Scope**        | Local                    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Dependency**   | None                     |     |              |
++------------------+--------------------------+-----+--------------+
+
+Parameter: GptSourceClock
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+-----------------------+-----+---------------------+
+| **Name**         | GptSourceClock        |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Description**  | The Gpt Source Clock                              |
+|                  | Frequency(kHz) used                               |
+|                  | for WDG.                                          |
++------------------+-----------------------+-----+---------------------+
+| **Source**       | Horizon Robotics      |     |                     |
+|                  | specification         |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Multiplicity** | 1                     |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Type**         | EcucFloatParamDef     |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Range**        | --                    |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Default        | 40.0                  |     |                     |
+| Value**          |                       |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Post-Build     | FALSE                 |     |                     |
+| Variant Value**  |                       |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Value          | Pre-compile time      | X   | VARIANT-PRE-COMPILE |
+| Configuration    |                       |     |                     |
+| Class**          |                       |     |                     |
++------------------+-----------------------+-----+---------------------+
+|                  | Link time             | --  |                     |
++------------------+-----------------------+-----+---------------------+
+|                  | Post-build time       | --  |                     |
++------------------+-----------------------+-----+---------------------+
+| **Scope**        | Local                 |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Dependency**   | None                  |     |                     |
++------------------+-----------------------+-----+---------------------+
+
+Parameter: WdgEnableMonitorTask
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+--------------------------+-----+--------------+
+| **Name**         | WdgEnableMonitorTask     |     |              |
++------------------+--------------------------+-----+--------------+
+| **Description**  | Decide whether WDG                            |
+|                  | Monitor Task is enabled.                      |
+|                  |                                               |
+|                  | TRUE: WDG Monitor Task                        |
+|                  | is enabled.                                   |
+|                  |                                               |
+|                  | FALSE: WDG Monitor Task                       |
+|                  | is disabled.                                  |
++------------------+--------------------------+-----+--------------+
+| **Source**       | Horizon Robotics         |     |              |
+|                  | specification            |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity** | 1                        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Type**         | EcucBooleanParamDef      |     |              |
++------------------+--------------------------+-----+--------------+
+| **Range**        | TRUE/FALSE               |     |              |
++------------------+--------------------------+-----+--------------+
+| **Default        | FALSE                    |     |              |
+| value**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | FALSE                    |     |              |
+| Variant Value**  |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Value          | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Scope**        | Local                    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Dependency**   | None                     |     |              |
++------------------+--------------------------+-----+--------------+
+
+Parameter: WdgEnableDebugMode
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+--------------------------+-----+--------------+
+| **Name**         | WdgEnableDebugMode       |     |              |
++------------------+--------------------------+-----+--------------+
+| **Description**  | Decide whether WDG                            |
+|                  | Debug mode is enabled.                        |
+|                  |                                               |
+|                  | TRUE: WDG Debug mode                          |
+|                  | is enabled.                                   |
+|                  |                                               |
+|                  | FALSE: WDG Debug mode                         |
+|                  | is disabled.                                  |
++------------------+--------------------------+-----+--------------+
+| **Source**       | Horizon Robotics         |     |              |
+|                  | specification            |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity** | 1                        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Type**         | EcucBooleanParamDef      |     |              |
++------------------+--------------------------+-----+--------------+
+| **Range**        | TRUE/FALSE               |     |              |
++------------------+--------------------------+-----+--------------+
+| **Default        | FALSE                    |     |              |
+| value**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | FALSE                    |     |              |
+| Variant Value**  |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Value          | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Scope**        | Local                    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Dependency**   | None                     |     |              |
++------------------+--------------------------+-----+--------------+
+
+Container: WdgSettingsConfig
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++-----------------+------------------------------------------------------+
+| **Container     | WdgSettingsConfig                                    |
+| Name**          |                                                      |
++-----------------+------------------------------------------------------+
+|                 | Configuration items for the different watchdog       |
+| **Description** | settings, including those for external watchdog      |
+|                 | hardware. Note: All postbuild parameters are handled |
+|                 | via this container.                                  |
++-----------------+------------------------------------------------------+
+|                 |                                                      |
+| **Configuration |  --                                                  |
+| Parameters**    |                                                      |
++-----------------+------------------------------------------------------+
+
+Parameter: WdgInstanceInitialTimeout
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+----------------------------+-----+---------------------+
+| **Name**         | WdgInstanceInitialTimeout  |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Description**  | The initial timeout                                    |
+|                  | (sec) for the trigger                                  |
+|                  | condition to be                                        |
+|                  | initialized during Init                                |
+|                  | function for specific                                  |
+|                  | WDG instance. It shall be                              |
+|                  | not larger than                                        |
+|                  | WdgInstanceMaxTimeout.                                 |
++------------------+----------------------------+-----+---------------------+
+| **Source**       | Horizon Robotics           |     |                     |
+|                  | specification              |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Multiplicity** | 1                          |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Type**         | EcucFloatParamDef          |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Range**        | 0 .. 65.535(s)             |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Default        | 5.0                        |     |                     |
+| Value**          |                            |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Post-Build     | FALSE                      |     |                     |
+| Variant Value**  |                            |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Value          | Pre-compile time           | X   | VARIANT-PRE-COMPILE |
+| Configuration    |                            |     |                     |
+| Class**          |                            |     |                     |
++------------------+----------------------------+-----+---------------------+
+|                  | Link time                  | --  |                     |
++------------------+----------------------------+-----+---------------------+
+|                  | Post-build time            | --  |                     |
++------------------+----------------------------+-----+---------------------+
+| **Scope**        | Local                      |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Dependency**   | None                       |     |                     |
++------------------+----------------------------+-----+---------------------+
+
+Parameter: WdgInstanceMaxTimeout
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+-----------------------+-----+---------------------+
+| **Name**         | WdgInstanceMaxTimeout |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Description**  | The maximum timeout                               |
+|                  | (sec) to which the                                |
+|                  | watchdog trigger                                  |
+|                  | condition can be                                  |
+|                  | initialized.                                      |
++------------------+-----------------------+-----+---------------------+
+| **Source**       | Horizon Robotics      |     |                     |
+|                  | specification         |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Multiplicity** | 1                     |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Type**         | EcucFloatParamDef     |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Range**        | 0 .. 65.535(s)        |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Default        | 65.535                |     |                     |
+| Value**          |                       |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Post-Build     | FALSE                 |     |                     |
+| Variant Value**  |                       |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Value          | Pre-compile time      | X   | VARIANT-PRE-COMPILE |
+| Configuration    |                       |     |                     |
+| Class**          |                       |     |                     |
++------------------+-----------------------+-----+---------------------+
+|                  | Link time             | --  |                     |
++------------------+-----------------------+-----+---------------------+
+|                  | Post-build time       | --  |                     |
++------------------+-----------------------+-----+---------------------+
+| **Scope**        | Local                 |     |                     |
++------------------+-----------------------+-----+---------------------+
+| **Dependency**   | None                  |     |                     |
++------------------+-----------------------+-----+---------------------+
+
+Parameter: WdgInstanceCallbackNotification
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+---------------------------------+-----+---------------------+
+| **Name**         | WdgInstanceCallbackNotification |     |                     |
++------------------+-----------------------+-----+---+-----+---------------------+
+| **Description**  | WdgInstanceCallbackNotification                             |
+|                  | is only usable when                                         |
+|                  | WdgEnableFlushByself,                                       |
+|                  | WdgWindowMode and                                           |
+|                  | WdgInterruptMode are all                                    |
+|                  | enabled. Users can customize                                |
+|                  | the name and content of this                                |
+|                  | callback function, which will                               |
+|                  | be called when the WDG triggers                             |
+|                  | an interrupt for the first                                  |
+|                  | timeout.                                                    |
++------------------+---------------------------------+-----+---------------------+
+| **Source**       | Horizon Robotics                |     |                     |
+|                  | specification                   |     |                     |
++------------------+---------------------------------+-----+---------------------+
+| **Multiplicity** | 1                               |     |                     |
++------------------+---------------------------------+-----+---------------------+
+| **Type**         | EcucFunctionNameDef             |     |                     |
++------------------+---------------------------------+-----+---------------------+
+| **Range**        | --                              |     |                     |
++------------------+-----------------------+-----+---+-----+---------------------+
+| **Default        | NULL_PTR                        |     |                     |
+| Value**          |                                 |     |                     |
++------------------+-----------------------+-----+---+-----+---------------------+
+| **Post-Build     | FALSE                           |     |                     |
+| Variant Value**  |                                 |     |                     |
++------------------+-----------------------+-----+---+-----+---------------------+
+| **Value          | Pre-compile time                      | VARIANT-PRE-COMPILE |
+| Configuration    |                                       |                     |
+| Class**          |                                       |                     |
++------------------+-----------------------+-----+---+-----+---------------------+
+|                  | Link time                             |                     |
++------------------+-----------------------+-----+---+-----+---------------------+
+|                  | Post-build time                       |                     |
++------------------+-----------------------+-----+---+-----+---------------------+
+| **Scope**        | Local                                 |                     |
++------------------+-----------------------+-----+---+-----+---------------------+
+| **Dependency**   | None                                  |                     |
++------------------+-----------------------+-----+---+-----+---------------------+
+
+Parameter: WdgInstanceDefaultMode
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+--------------------------------+-----+--------------------+
+| **Name**         | WdgInstanceDefaultMode         |     |                    |
++------------------+--------------------------------+-----+--------------------+
+| **Description**  | Default mode for                                          |
+|                  | watchdog driver                                           |
+|                  | initialization.                                           |
+|                  |                                                           |
+|                  | ImplementationType:                                       |
+|                  | WdgIf_ModeType                                            |
++------------------+--------------------------------+-----+--------------------+
+| **Source**       | AUTOSAR specification          |     |                    |
++------------------+--------------------------------+-----+--------------------+
+| **Multiplicity** | 1                              |     |                    |
++------------------+--------------------------------+-----+--------------------+
+| **Type**         | EcucEnumerationParamDef        |     |                    |
++------------------+--------------------------------+-----+--------------------+
+| **Range**        | WDGIF_FAST_MODE/               |     |                    |
+|                  | WDGIF_OFF_MODE/WDGIF_SLOW_MODE |     |                    |
++------------------+--------------------------------+-----+--------------------+
+| **Default        | WDGIF_SLOW_MODE                |     |                    |
+| Value**          |                                |     |                    |
++------------------+--------------------------------+-----+--------------------+
+| **Post-Build     | FALSE                          |     |                    |
+| Variant Value**  |                                |     |                    |
++------------------+--------------------------------+-----+--------------------+
+| **Value          | Pre-compile time               | X   | VARIANT-PRE-COMPILE|
+| Configuration    |                                |     |                    |
+| Class**          |                                |     |                    |
++------------------+--------------------------------+-----+--------------------+
+|                  | Link time                      | X   | VARIANT-POST-BUILD |
+|                  |                                |     |                    |
++------------------+--------------------------------+-----+--------------------+
+|                  | Post-build time                | X   | VARIANT-POST-BUILD |
+|                  |                                |     |                    |
++------------------+--------------------------------+-----+--------------------+
+| **Scope**        | Local                          |     |                    |
++------------------+--------------------------------+-----+--------------------+
+| **Dependency**   | "Off" mode only possible       |     |                    |
+|                  | if disabling the               |     |                    |
+|                  | watchdog driver is             |     |                    |
+|                  | allowed.                       |     |                    |
++------------------+--------------------------------+-----+--------------------+
+
+Parameter: WdgWindowMode
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+--------------------------+-----+--------------+
+| **Name**         | WdgWindowMode            |     |              |
++------------------+--------------------------+-----+--------------+
+| **Description**  | Decide whether WDG                            |
+|                  | hardware setting is                           |
+|                  | window mode or normal                         |
+|                  | mode.                                         |
+|                  |                                               |
+|                  | TRUE: WDG hardware                            |
+|                  | setting is window mode.                       |
+|                  |                                               |
+|                  | FALSE: WDG hardware                           |
+|                  | setting is normal mode.                       |
++------------------+--------------------------+-----+--------------+
+| **Source**       | Horizon Robotics         |     |              |
+|                  | specification            |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity** | 1                        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Type**         | EcucBooleanParamDef      |     |              |
++------------------+--------------------------+-----+--------------+
+| **Range**        | TRUE/FALSE               |     |              |
++------------------+--------------------------+-----+--------------+
+| **Default        | FALSE                    |     |              |
+| value**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | FALSE                    |     |              |
+| Variant Value**  |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Value          | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Scope**        | Local                    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Dependency**   | None                     |     |              |
++------------------+--------------------------+-----+--------------+
+
+Parameter: WdgInterruptMode
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++------------------+--------------------------+-----+--------------+
+| **Name**         | WdgInterruptMode         |     |              |
++------------------+--------------------------+-----+--------------+
+| **Description**  | WdgInterruptMode is only                      |
+|                  | usable when WdgWindowMode      |              |
+|                  | is enabled, it decides                        |
+|                  | that when first timeout                       |
+|                  | comes in window mode,                         |
+|                  | whether to trigger an                         |
+|                  | interrupt.                                    |
+|                  |                                               |
+|                  | TRUE: Trigger an                              |
+|                  | interrupt when first                          |
+|                  | timeout comes in window                       |
+|                  | mode.                                         |
+|                  |                                               |
+|                  | FALSE: Do not trigger an                      |
+|                  | interrupt when first                          |
+|                  | timeout comes in window                       |
+|                  | mode.                                         |
++------------------+--------------------------+-----+--------------+
+| **Source**       | Horizon Robotics         |     |              |
+|                  | specification            |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity** | 1                        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Type**         | EcucBooleanParamDef      |     |              |
++------------------+--------------------------+-----+--------------+
+| **Range**        | TRUE/FALSE               |     |              |
++------------------+--------------------------+-----+--------------+
+| **Default        | FALSE                    |     |              |
+| value**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | FALSE                    |     |              |
+| Variant Value**  |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Value          | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Scope**        | Local                    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Dependency**   | None                     |     |              |
++------------------+--------------------------+-----+--------------+
+
+Container: WdgSettingsSlow
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++-----------------+------------------------------------------------------+
+| **Container     | WdgSettingsSlow                                      |
+| Name**          |                                                      |
++-----------------+------------------------------------------------------+
+|                 | Hardware dependent settings for                      |
+| **Description** | the watchdog driver's "slow" mode.                   |
+|                 | The difference in the hardware settings              |
+|                 | between slow mode and fast mode should only          |
+|                 | be WdgTimeoutPeriod.                                 |
++-----------------+------------------------------------------------------+
+|                 |                                                      |
+| **Configuration |  --                                                  |
+| Parameters**    |                                                      |
++-----------------+------------------------------------------------------+
+
+
++------------------+----------------------------+-----+---------------------+
+| **Name**         | WdgTimeoutPeriod           |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Description**  | WDG hardware timeout                                   |
+|                  | period.                                                |
++------------------+----------------------------+-----+---------------------+
+| **Source**       | Horizon Robotics           |     |                     |
+|                  | specification              |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Multiplicity** | 1                          |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Type**         | EcucFloatParamDef          |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Range**        | 0 .. 65.535(s)             |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Default        | 0.2                        |     |                     |
+| Value**          |                            |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Post-Build     | FALSE                      |     |                     |
+| Variant Value**  |                            |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Value          | Pre-compile time           | X   | VARIANT-PRE-COMPILE |
+| Configuration    |                            |     |                     |
+| Class**          |                            |     |                     |
++------------------+----------------------------+-----+---------------------+
+|                  | Link time                  | --  |                     |
++------------------+----------------------------+-----+---------------------+
+|                  | Post-build time            | --  |                     |
++------------------+----------------------------+-----+---------------------+
+| **Scope**        | Local                      |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Dependency**   | None                       |     |                     |
++------------------+----------------------------+-----+---------------------+
+
+Container: WdgSettingsFast
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++-----------------+------------------------------------------------------+
+| **Container     | WdgSettingsFast                                      |
+| Name**          |                                                      |
++-----------------+------------------------------------------------------+
+|                 | Hardware dependent settings for the                  |
+| **Description** | watchdog driver's "fast" mode.                       |
+|                 |                                                      |
+|                 |                                                      |
++-----------------+------------------------------------------------------+
+|                 |                                                      |
+| **Configuration |  --                                                  |
+| Parameters**    |                                                      |
++-----------------+------------------------------------------------------+
+
++------------------+----------------------------+-----+---------------------+
+| **Name**         | WdgTimeoutPeriod           |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Description**  | WDG hardware timeout                                   |
+|                  | period.                                                |
++------------------+----------------------------+-----+---------------------+
+| **Source**       | Horizon Robotics           |     |                     |
+|                  | specification              |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Type**         | EcucFloatParamDef          |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Range**        | 0 .. 65.535(s)             |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Default        | 0.1                        |     |                     |
+| Value**          |                            |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Post-Build     | FALSE                      |     |                     |
+| Variant Value**  |                            |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Value          | Pre-compile time           | X   | VARIANT-PRE-COMPILE |
+| Configuration    |                            |     |                     |
+| Class**          |                            |     |                     |
++------------------+----------------------------+-----+---------------------+
+|                  | Link time                  | --  |                     |
++------------------+----------------------------+-----+---------------------+
+|                  | Post-build time            | --  |                     |
++------------------+----------------------------+-----+---------------------+
+| **Scope**        | Local                      |     |                     |
++------------------+----------------------------+-----+---------------------+
+| **Dependency**   | None                       |     |                     |
++------------------+----------------------------+-----+---------------------+
+
+
+Container: WdgSettingsOff
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++-----------------+------------------------------------------------------+
+| **Container     | WdgSettingsOff                                       |
+| Name**          |                                                      |
++-----------------+------------------------------------------------------+
+|                 | Hardware dependent settings for the                  |
+| **Description** | watchdog driver's "off" mode.                        |
+|                 |                                                      |
+|                 |                                                      |
++-----------------+------------------------------------------------------+
+|                 |                                                      |
+| **Configuration |  --                                                  |
+| Parameters**    |                                                      |
++-----------------+------------------------------------------------------+
+
+Container: WdgExternalConfiguration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++-----------------+------------------------------------------------------+
+| **Container     | WdgExternalConfiguration                             |
+| Name**          |                                                      |
++-----------------+------------------------------------------------------+
+| **Description** | Configuration items for an external watchdog         |
+|                 | hardware                                             |
++-----------------+------------------------------------------------------+
+|                 |                                                      |
+| **Configuration |  --                                                  |
+| Parameters**    |                                                      |
++-----------------+------------------------------------------------------+
+
++------------------+--------------------------+-----+--------------+
+| **Name**         | WdgExternalContainerRef  |     |              |
++------------------+--------------------------+-----+--------------+
+| **Description**  | Reference to either:                          |
+|                  | a DioChannelGroup                             |
+|                  | container in case                             |
+|                  | is connected via DIO                          |
+|                  | pins,                                         |
+|                  |                                               |
+|                  | an                                            |
+|                  | SpiSequenceConfiguration                      |
+|                  | container in case the                         |
+|                  | watchdog hardware is                          |
+|                  | accessed via SPI.                             |
+|                  |                                               |
+|                  | Not used in our                               |
+|                  | configuration.                                |
++------------------+--------------------------+-----+--------------+
+| **Source**       | AUTOSAR specification    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity** | 1                        |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | TRUE                     |     |              |
+| Variant          |                          |     |              |
+| Multiplicity**   |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Post-Build     | TRUE                     |     |              |
+| Variant Value**  |                          |     |              |
++------------------+--------------------------+-----+--------------+
+| **Multiplicity   | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Value          | Pre-compile time         | X   | All Variants |
+| Configuration    |                          |     |              |
+| Class**          |                          |     |              |
++------------------+--------------------------+-----+--------------+
+|                  | Link time                | --  |              |
++------------------+--------------------------+-----+--------------+
+|                  | Post-build time          | --  |              |
++------------------+--------------------------+-----+--------------+
+| **Scope**        | local                    |     |              |
++------------------+--------------------------+-----+--------------+
+| **Dependency**   | None                     |     |              |
++------------------+--------------------------+-----+--------------+
+
+Container: CommonPublishedInformation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Ar Release Major Version
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++-----------------+--------------------------+-----+-----+
+| **Name**        | Ar Release Major Version |     |     |
++-----------------+--------------------------+-----+-----+
+| **Description** | Major version number of              |
+|                 | AUTOSAR specification on             |
+|                 | which the driver is                  |
+|                 | based on.                            |
++-----------------+--------------------------+-----+-----+
+| **Source**      | AUTOSAR specification    |     |     |
++-----------------+--------------------------+-----+-----+
+| **Range**       | 0 .. 255                 |     |     |
++-----------------+--------------------------+-----+-----+
+| **Default       | 4                        |     |     |
+| Value**         |                          |     |     |
++-----------------+--------------------------+-----+-----+
+| **Scope**       | Local                    |     |     |
++-----------------+--------------------------+-----+-----+
+| **Dependency**  | None                     |     |     |
++-----------------+--------------------------+-----+-----+
+
+Ar Release Minor Version
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++-----------------+--------------------------+-----+-----+
+| **Name**        | Ar Release Minor Version |     |     |
++-----------------+--------------------------+-----+-----+
+| **Description** | Minor version number of              |
+|                 | AUTOSAR specification on             |
+|                 | which the driver is                  |
+|                 | based on.                            |
++-----------------+--------------------------+-----+-----+
+| **Source**      | AUTOSAR specification    |     |     |
++-----------------+--------------------------+-----+-----+
+| **Range**       | 0 .. 255                 |     |     |
++-----------------+--------------------------+-----+-----+
+| **Default       | 4                        |     |     |
+| Value**         |                          |     |     |
++-----------------+--------------------------+-----+-----+
+| **Scope**       | Local                    |     |     |
++-----------------+--------------------------+-----+-----+
+| **Dependency**  | None                     |     |     |
++-----------------+--------------------------+-----+-----+
+
+Ar Release Revision Version
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++-----------------+--------------------------+-----+-----+
+| **Name**        | Ar Release Revision      |     |     |
+|                 | Version                  |     |     |
++-----------------+--------------------------+-----+-----+
+| **Description** | Revision version number              |
+|                 | of AUTOSAR specification             |
+|                 | on which the driver is               |
+|                 | based on.                            |
++-----------------+--------------------------+-----+-----+
+| **Source**      | AUTOSAR specification    |     |     |
++-----------------+--------------------------+-----+-----+
+| **Range**       | 0 .. 255                 |     |     |
++-----------------+--------------------------+-----+-----+
+| **Default       | 0                        |     |     |
+| Value**         |                          |     |     |
++-----------------+--------------------------+-----+-----+
+| **Scope**       | Local                    |     |     |
++-----------------+--------------------------+-----+-----+
+| **Dependency**  | None                     |     |     |
++-----------------+--------------------------+-----+-----+
+
+Vendor Id
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++-------------------+---------------------------------------+
+| **Name**          | Vendor Id                             |
++-------------------+---------------------------------------+
+| **Description**   | Vendor Id according to AUTOSAR vendor |
+|                   | list                                  |
++-------------------+---------------------------------------+
+| **Source**        | AUTOSAR specification                 |
++-------------------+---------------------------------------+
+| **Range**         | 0 .. 255                              |
++-------------------+---------------------------------------+
+| **Default Value** | 196                                   |
++-------------------+---------------------------------------+
+| **Scope**         | Local                                 |
++-------------------+---------------------------------------+
+| **Dependency**    | None                                  |
++-------------------+---------------------------------------+
+
+Module Id
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++-------------------+---------------------------------------+
+| **Name**          | Module Id                             |
++-------------------+---------------------------------------+
+| **Description**   | Module Id according to AUTOSAR module |
+|                   | list                                  |
++-------------------+---------------------------------------+
+| **Source**        | AUTOSAR specification                 |
++-------------------+---------------------------------------+
+| **Range**         | 0 .. 255                              |
++-------------------+---------------------------------------+
+| **Default Value** | 102                                   |
++-------------------+---------------------------------------+
+| **Scope**         | Local                                 |
++-------------------+---------------------------------------+
+| **Dependency**    | None                                  |
++-------------------+---------------------------------------+
+
+Sw Major Version
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++-------------------+-------------------------------------+
+| **Name**          | Sw Major Version                    |
++-------------------+-------------------------------------+
+| **Description**   | Major version number of this driver |
++-------------------+-------------------------------------+
+| **Source**        | AUTOSAR specification               |
++-------------------+-------------------------------------+
+| **Range**         | 0 .. 255                            |
++-------------------+-------------------------------------+
+| **Default Value** | 1                                   |
++-------------------+-------------------------------------+
+| **Scope**         | Local                               |
++-------------------+-------------------------------------+
+| **Dependency**    | None                                |
++-------------------+-------------------------------------+
+
+Sw Minor Version
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++-------------------+-------------------------------------+
+| **Name**          | Sw Minor Version                    |
++-------------------+-------------------------------------+
+| **Description**   | Minor version number of this driver |
++-------------------+-------------------------------------+
+| **Source**        | AUTOSAR specification               |
++-------------------+-------------------------------------+
+| **Range**         | 0 .. 255                            |
++-------------------+-------------------------------------+
+| **Default Value** | 0                                   |
++-------------------+-------------------------------------+
+| **Scope**         | Local                               |
++-------------------+-------------------------------------+
+| **Dependency**    | None                                |
++-------------------+-------------------------------------+
+
+Sw Patch Version
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++-------------------+-------------------------------------+
+| **Name**          | Sw Patch Version                    |
++-------------------+-------------------------------------+
+| **Description**   | Patch version number of this driver |
++-------------------+-------------------------------------+
+| **Source**        | AUTOSAR specification               |
++-------------------+-------------------------------------+
+| **Range**         | 0 .. 255                            |
++-------------------+-------------------------------------+
+| **Default Value** | 0                                   |
++-------------------+-------------------------------------+
+| **Scope**         | Local                               |
++-------------------+-------------------------------------+
+| **Dependency**    | None                                |
++-------------------+-------------------------------------+
+

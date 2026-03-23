@@ -1,0 +1,12 @@
+.. generated toc file
+
+J6X Platform PC Tools User Manual
+==================================
+
+.. toctree::
+   :numbered:
+   :caption: Contents:
+
+   ./tuning_tool/index.rst
+   ./gdc_gui_tool/index.rst
+   ./vdsp_cadence_tool/index.rst

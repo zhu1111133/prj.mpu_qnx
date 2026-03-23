@@ -1,0 +1,12 @@
+menu "hrut_ddr_ecc"
+
+config HB_PKG_HRUT_DDR_ECC
+    bool "Build hrut_ddr_ecc driver"
+    default y
+
+config HB_PKG_HRUT_DDR_ECC_PATH
+    depends on HB_PKG_HRUT_DDR_ECC
+    string "Path to hrut_ddr_ecc driver"
+    default "hbre/hbutils/hrut_ddr_ecc"
+
+endmenu

@@ -1,0 +1,6 @@
+Package: PKG_NAME
+Version: PKG_VERSION
+Depends: PKG_DEPEND
+Architecture: PKG_ARCH
+Maintainer: guiyang.yuan guiyang.yuan@horizon.ai
+Description: Contains libotfcrc. The interface is used to read and check hsm otfcrc.

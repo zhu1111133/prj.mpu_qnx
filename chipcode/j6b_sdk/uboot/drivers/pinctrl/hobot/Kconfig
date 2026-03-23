@@ -1,0 +1,34 @@
+config PINCTRL_HOBOT
+	bool "HOBOT J6 pinctrl driver"
+	depends on ARCH_HOBOT && PINCTRL_FULL && DM
+	default y
+	help
+	  Say Y here to enable the hobot j6 pinctrl driver
+
+	  This option provides a pinctrl driver for J6 SoC
+	  familiy, e.g. J6P/E. This feature depends on device tree
+	  configuration.
+
+config PINCTRL_HOBOT_J6P
+	bool "HOBOT J6P pinctrl driver"
+	depends on PINCTRL_HOBOT
+	help
+        Say Y here to enable the hobot j6P pinctrl driver
+        This option provides a pinctrl driver for J6P
+        This feature depends on device tree configuration.
+
+config PINCTRL_HOBOT_J6E
+	bool "HOBOT J6E pinctrl driver"
+	depends on PINCTRL_HOBOT
+	help
+        Say Y here to enable the hobot j6E pinctrl driver
+        This option provides a pinctrl driver for J6E
+        This feature depends on device tree configuration.
+
+config PINCTRL_HOBOT_J6B
+	bool "HOBOT J6B pinctrl driver"
+	depends on PINCTRL_HOBOT
+	help
+        Say Y here to enable the hobot j6E pinctrl driver
+        This option provides a pinctrl driver for J6B
+        This feature depends on device tree configuration.

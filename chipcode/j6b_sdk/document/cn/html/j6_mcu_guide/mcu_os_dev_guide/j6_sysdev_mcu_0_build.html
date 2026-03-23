@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.1. MCU代码编译指南</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="1.2. MCU镜像烧写指南" href="j6_sysdev_mcu_1_img_download.html" />
+    <link rel="prev" title="1. MCU系统开发指南" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_os_dev_guide/j6_sysdev_mcu_0_build" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.1. MCU代码编译指南 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X MCU指导手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>MCU系统开发指南</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X MCU指导手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. MCU系统开发指南</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.1. MCU代码编译指南 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.1. MCU代码编译指南</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-0-build--page-root" class="md-nav__link">1.1. MCU代码编译指南</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.1.1. 基础信息</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.1.2. MCU编译环境安装说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-build" class="md-nav__link">1.1.3. MCU Build系统说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.1.3.1. 编译一个MCU镜像</a>
+        </li>
+        <li class="md-nav__item"><a href="#section-change-build" class="md-nav__link">1.1.3.2. 添加/修改MCU镜像编译</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.1.4. MCU集成说明</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">1.1.1. 基础信息</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">1.1.2. MCU编译环境安装说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#mcu-build" class="md-nav__link">1.1.3. MCU Build系统说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id5" class="md-nav__link">1.1.4. MCU集成说明</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_1_img_download.html" class="md-nav__link">1.2. MCU镜像烧写指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_1_1_img_secure_download.html" class="md-nav__link">1.3. Secure模式MCU镜像烧写指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_2_debugger.html" class="md-nav__link">1.4. MCU调试器使用说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu.html" class="md-nav__link">1.5. MCU最小系统开发</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_4_lite_integration.html" class="md-nav__link">1.6. MCU Lite镜像说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_5_software_framework.html" class="md-nav__link">1.7. MCU 软件框架</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_6_flash_partition.html" class="md-nav__link">1.8. Flash 分区表</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_7_sram_partition.html" class="md-nav__link">1.9. MCU SRAM调整指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_8_flash_usage.html" class="md-nav__link">1.10. J6X Flash 使用汇总说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_irq_table.html" class="md-nav__link">1.11. MCU中断号及模块对应关系</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_intergration.html" class="md-nav__link">2. MCU功能集成指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-0-build--page-root" class="md-nav__link">1.1. MCU代码编译指南</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.1.1. 基础信息</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.1.2. MCU编译环境安装说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-build" class="md-nav__link">1.1.3. MCU Build系统说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.1.3.1. 编译一个MCU镜像</a>
+        </li>
+        <li class="md-nav__item"><a href="#section-change-build" class="md-nav__link">1.1.3.2. 添加/修改MCU镜像编译</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.1.4. MCU集成说明</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="mcu">
+<h1 id="j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-0-build--page-root"><span class="section-number">1.1. </span>MCU代码编译指南<a class="headerlink" href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-0-build--page-root" title="Link to this heading">¶</a></h1>
+<section id="id1">
+<h2 id="id1"><span class="section-number">1.1.1. </span>基础信息<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>MCU编译工具链目前支持GreenHills工具链。对于GreenHills工具链，目前地平线内部使用2022.01.04版本。为避免一致性问题，请尽量使用2022版。</p></li>
+<li><p>MCAL开发遵循AUTOSAR 4.4标准。</p></li>
+<li><p>MCU核为ARM R52+，可以参考ARM官方文档： <a class="reference external" href="https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation">Arm® Cortex®-R52+ Processor Technical Reference Manual</a> 。</p></li>
+</ol>
+</section>
+<section id="id2">
+<h2 id="id2"><span class="section-number">1.1.2. </span>MCU编译环境安装说明<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p>安装环境依赖python3.10及pip，这部分请根据自己的PC系统参考网上相关说明。推荐使用python3.10进行编译，其他版本可能存在未知兼容性问题。以下的所有编译命令中的python默认为python3：</p>
+<blockquote>
+<div><ul>
+<li><p>首先安装以下插件：</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>scons
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pyyaml
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>ecdsa
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pyelftools
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>cryptography
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>如果是在windows环境：</p>
+<blockquote>
+<div><p>如果用的是GreenHills工具链，将工具链路径导入环境变量中：</p>
+<blockquote>
+<div><img alt="../../_images/windows_env.png" src="../../_images/windows_env.png"/>
+</div></blockquote>
+<p>若需要编译在SBL时同时将SBL.bin打包为SBL.img，则需将SBL打包工具导入Path环境变量中。工具路径为源码包内：mcu/Tools/hbcrypto/hbcrypto.exe。需要注意的是，工具须在一个同名目录中，例如工具放在D:\Tools\hbcrypto\hbcrypto.exe，则环境变量配置为：</p>
+<blockquote>
+<div><img alt="../../_images/windows_sbl_package_env.png" src="../../_images/windows_sbl_package_env.png"/>
+</div></blockquote>
+</div></blockquote>
+</li>
+<li><p>如果是在Linux环境：</p>
+<blockquote>
+<div><p>如果用的是GreenHills工具链，将工具链路径导入环境变量中，例如工具链路径为/home/common/ghs/compiler/，则环境变量配置为：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">GHS_PATH</span><span class="o">=</span><span class="s2">"/home/common/ghs/compiler/"</span>
+</pre></div>
+</div>
+<p>若需要编译在SBL时同时将SBL.bin打包为SBL.img，则需将SBL打包工具导入Path环境变量中。工具路径为源码包内：mcu/Tools/hbcrypto/hbcrypto。需要注意的是，工具须在一个同名目录中，例如工具放在/home/user/tools/hbcrypto/hbcrypto，则环境变量配置为：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$PATH</span>:/home/user/tools/hbcrypto
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</li>
+</ol>
+</section>
+<section id="mcu-build">
+<span id="section-build"></span><h2 id="mcu-build"><span class="section-number">1.1.3. </span>MCU Build系统说明<a class="headerlink" href="#mcu-build" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<h3 id="id3"><span class="section-number">1.1.3.1. </span>编译一个MCU镜像<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p>编译MCU镜像</p>
+<blockquote>
+<div><p>如果 <strong>拿到地平线的源码</strong> ，即可通过scons进行MCU镜像编译和生成，编译工具目录在mcu/Build。</p>
+<ul>
+<li><p>编译product（product镜像是指完整的AUTOSAR产品镜像，需要您根据自己的工程场景自行补充BSW/RTE/SWC等相关源码，并根据您的实际工程修改编译配置文件，以解决可能遇到的编译问题）</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入Build/Autosar目录，如果使用GreenHills工具链编译</span>
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 硬件板或者项目名，比如evm onebox表示地平线EVM板，默认使用GreenHills工具链编译</span>
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>debug<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 与上述命令等效，即默认编译为debug镜像，默认使用GreenHills工具链编译</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>编译lite镜像，关于此镜像的详细说明请参考 <a class="reference internal" href="j6_sysdev_mcu_4_lite_integration.html#section-lite-introduction"><span class="std std-ref">MCU Lite镜像说明</span></a> 章节。</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>编译lite的ETAS镜像版本（假如您已有RTA-OS源码）</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入Build/Autosar目录，如果使用GreenHills工具链编译</span>
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>lite<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 硬件板或者项目名，比如evm onebox表示地平线EVM板，默认使用GreenHills工具链编译</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>编译lite的FreeRtos镜像版本</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入Build/FreeRtos目录，如果使用GreenHills工具链编译</span>
+python<span class="w"> </span>build_freertos.py<span class="w"> </span>lite<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 硬件板或者项目名，比如evm onebox表示地平线EVM板，默认使用GreenHills工具链编译</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>编译SBL镜像（BootLoader镜像）</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入Build/Autosar目录，如果使用GreenHills工具链编译</span>
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 默认使用GreenHills工具链编译</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>所有镜像的release镜像（该镜像在保证mcu功能完整正常的前提下，只打印少数关键日志，停止打印多余日志，您可以参考其中的编译脚本，自行定制符合您需求的release镜像编译方式）</p>
+<blockquote>
+<div><p>只需要在原有输入命令的后面加入release命令，例如：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入Build/Autosar目录，如果使用GreenHills工具链编译</span>
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>release<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 默认使用GreenHills工具链编译</span>
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>lite<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>release<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 默认使用GreenHills工具链编译</span>
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot<span class="w"> </span>release<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 默认使用GreenHills工具链编译</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>编译成功会有类似如下的打印：</p>
+<blockquote>
+<div><img alt="../../_images/build_success.png" src="../../_images/build_success.png"/>
+</div></blockquote>
+</li>
+<li><p>编译生成产物说明：</p>
+<blockquote>
+<div><p>生成的代码在源码包的output路径下，即mcu/output/dbg，包含基础的.rsp文件、.elf文件与.bin文件。若环境搭建完整，则生成产物也包含打包后的.img文件，例如编译命令为python build_autosar.py product evm onebox j6b，则生成产物在mcu/output/dbg/J6B_MCU_EVM_ONEBOX_V1.0：</p>
+<blockquote>
+<div><img alt="../../_images/j6b_build_output.png" src="../../_images/j6b_build_output.png"/>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>J6_MCU_DEBUG.dla
+J6_MCU_DEBUG.map
+J6_MCU_DEBUG.dnm
+J6_MCU_DEBUG.elf
+J6_MCU_RAW.bin<span class="w">              </span><span class="c1"># 未注入编译时间等信息前的bin文件</span>
+J6_MCU_DEBUG.bin<span class="w">            </span><span class="c1"># 注入编译时间等信息后的bin文件</span>
+J6_MCU_DEBUG.rsp<span class="w">            </span><span class="c1"># 参与编译链接的所有代码所在路径</span>
+J6B_MCU_EVM_ONEBOX_V1.0.bin<span class="w"> </span><span class="c1"># 最终生成的bin文件</span>
+MCU_J6B_EVM_ONEBOX_V1.0.img<span class="w"> </span><span class="c1"># 最终生成的img文件</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</li>
+</ol>
+</section>
+<section id="section-change-build">
+<span id="id4"></span><h3 id="section-change-build"><span class="section-number">1.1.3.2. </span>添加/修改MCU镜像编译<a class="headerlink" href="#section-change-build" title="Link to this heading">¶</a></h3>
+<ol class="arabic">
+<li><p>编译系统目录结构</p>
+<blockquote>
+<div><p>编译工具位于：mcu/Build/Autosar。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Autosar
+├──<span class="w"> </span>build_autosar.py<span class="w"> </span><span class="c1"># 编译脚本</span>
+├──<span class="w"> </span>build_config<span class="w">     </span><span class="c1"># 编译命令对应的配置所在目录</span>
+│<span class="w">   </span>├──<span class="w"> </span>J6B
+│<span class="w">   </span>└──<span class="w"> </span>├──<span class="w"> </span>boot.yaml
+│<span class="w">       </span>├──<span class="w"> </span>lite-evm-onebox.yaml
+│<span class="w">       </span>└──<span class="w"> </span>product-evm-onebox.yaml
+├──<span class="w"> </span>Linker<span class="w">           </span><span class="c1"># 编译link脚本所在目录</span>
+│<span class="w">   </span>└──<span class="w"> </span>ghs
+│<span class="w">       </span>└──<span class="w"> </span>J6B
+│<span class="w">           </span>├──<span class="w"> </span>link_boot.ld
+│<span class="w">           </span>└──<span class="w"> </span>link.ld
+├──<span class="w"> </span>package_tools<span class="w">   </span><span class="c1"># 打包工具所在目录</span>
+│<span class="w">   </span>├──<span class="w"> </span>app
+│<span class="w">   </span>│<span class="w">   </span>├──<span class="w"> </span>ia_p256_private.pem
+│<span class="w">   </span>│<span class="w">   </span>└──<span class="w"> </span>pack_flash_img.py
+│<span class="w">   </span>└──<span class="w"> </span>boot
+│<span class="w">       </span>├──<span class="w"> </span>header_sbl_aes256_j6b.key
+│<span class="w">       </span>├──<span class="w"> </span>header_sbl_sm4.key
+│<span class="w">       </span>├──<span class="w"> </span>ia_p256_private.pem
+│<span class="w">       </span>├──<span class="w"> </span>pack_flash_img_j6b.py
+│<span class="w">       </span>└──<span class="w"> </span>run_hbbin2img.py
+├──<span class="w"> </span>SConstruct<span class="w">      </span><span class="c1"># scons配置文件所在目录</span>
+├──<span class="w"> </span>setting_files
+│<span class="w">   </span>├──<span class="w"> </span>ghs
+│<span class="w">       </span>├──<span class="w"> </span>settings_boot.py
+│<span class="w">       </span>├──<span class="w"> </span>settings_lite.py
+│<span class="w">       </span>├──<span class="w"> </span>settings_product.py
+└──<span class="w"> </span>site_scons<span class="w">      </span><span class="c1"># scons工具依赖文件所在目录</span>
+<span class="w">        </span>├──<span class="w"> </span>scons_common.py
+<span class="w">        </span>└──<span class="w"> </span>site_tools
+<span class="w">                </span>├──<span class="w"> </span>ghs_arm.py
+<span class="w">                </span>├──<span class="w"> </span>memory_usage.py
+<span class="w">                </span>├──<span class="w"> </span>objcopy.exe
+<span class="w">                </span>└──<span class="w"> </span>prebuild.py
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>添加/修改编译命令</p>
+<blockquote>
+<div><ul>
+<li><p>编译配置文件：.yaml</p>
+<blockquote>
+<div><p>找到对应的配置文件目录为：mcu/Build/Autosar/build_config/J6B，根据自己的需求添加一个yaml文件，yaml文件的命名与编译命令相同：例如添加的是 product-evm-onebox.yaml，那么对应的编译命令就是python build_autosar.py product evm onebox j6b</p>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>从mcu目录开始所有的目录名中都不允许出现横杠字符’-’。</p>
+</div>
+</div></blockquote>
+</li>
+<li><p>.yaml文件结构</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>HardwareBoard:<span class="w"> </span>EVM_ONEBOX<span class="w"> </span><span class="c1"># 板子硬件类型，是产物的命名来源之一</span>
+HardwareVersion:<span class="w"> </span>V1.0<span class="w">     </span><span class="c1"># 板子硬件版本，是产物的命名来源之一</span>
+BinProcess:<span class="w"> </span>True<span class="w">          </span><span class="c1"># 是否要注入信息到bin之中 only 'True' or 'False'</span>
+SettingFile:<span class="w"> </span>Build/Autosar/setting_files/__COMPILER__/settings_lite.py<span class="w"> </span><span class="c1"># setting文件路径</span>
+LinkFIle:<span class="w"> </span>Build/Autosar/Linker/__COMPILER__/J6B/link.ld<span class="w">                </span><span class="c1"># link文件路径</span>
+Bin_StartAddr:<span class="w"> </span>0x40000000<span class="w">    </span><span class="c1"># 镜像在SRAM中的起始地址，和注入信息到bin中的流程有关</span>
+MacroDefinition:<span class="w">             </span><span class="c1"># 添加的宏定义</span>
+<span class="w">  </span>-<span class="w"> </span>MY_IMAGE_MACRO
+BuildPath:<span class="w">                   </span><span class="c1"># 编译的代码路径（目录）,依赖sconscript文件</span>
+<span class="w">  </span>-<span class="w"> </span>McalCdd
+<span class="w">  </span>-<span class="w"> </span>Config/McalCdd/gen_onebox_evm_6b
+<span class="w">  </span>-<span class="w"> </span>Platform
+<span class="w">  </span>-<span class="w"> </span>BootLoader/Xmodem
+<span class="w">  </span>-<span class="w"> </span>Service/PowerManagement
+<span class="w">  </span>-<span class="w"> </span>Target/Target_J6B/Common
+<span class="w">  </span>-<span class="w"> </span>Target/Target_J6B/Target-hobot
+<span class="w">  </span>-<span class="w"> </span>Os/__COMPILER__/J6B/RTA-OS-hobot
+HeadPath:<span class="w">                    </span><span class="c1"># 不依赖sconscript文件，直接包含头文件的目录</span>
+<span class="w">  </span>-<span class="w"> </span>sample/inc<span class="w">               </span><span class="c1"># sample/inc该级目录下的所有头文件包含到编译中</span>
+SourcePath:<span class="w">                  </span><span class="c1"># 不依赖sconscript文件，直接包含.c源文件</span>
+<span class="w">  </span>-<span class="w"> </span>sample/src/test.c
+AsmPath:<span class="w">                     </span><span class="c1"># 不依赖sconscript文件，直接包含.s源文件</span>
+<span class="w">  </span>-<span class="w"> </span>sample/src/test.s
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</li>
+</ol>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>yaml配置文件中凡是包含 __COMPILER__ 的字样，编译系统都会自动解析为对应编译器名称的路径，如使用ghs编译，Build/Autosar/Linker/__COMPILER__/J6B/link.ld会被解析为Build/Autosar/Linker/ghs/J6B/link.ld</p>
+</div>
+</section>
+</section>
+<section id="id5">
+<h2 id="id5"><span class="section-number">1.1.4. </span>MCU集成说明<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>下面的代码目录可能会因为不同的SDK路径有所不同。同时因为Autosar的部分(包括OS和中间件)会有授权等原因，请根据具体项目需求确认。</p>
+<p>下面的目录说明仅供参考，用于理解功能划分。</p>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>MCU
+├──<span class="w"> </span>BootLoader<span class="w">           </span><span class="c1"># SBL相关代码</span>
+├──<span class="w"> </span>Build<span class="w">                </span><span class="c1"># Build系统，包含编译/链接脚本</span>
+├──<span class="w"> </span>Config<span class="w">               </span><span class="c1"># 针对各种不同board的McalCdd模块配置</span>
+├──<span class="w"> </span>McalCdd<span class="w">              </span><span class="c1"># 各种模块驱动代码</span>
+├──<span class="w"> </span>OpenSource<span class="w">           </span><span class="c1"># FreeRtos开源代码仓库</span>
+├──<span class="w"> </span>Os<span class="w">                   </span><span class="c1"># 各种OS的源码，针对不同板子配置生成不同OS源码</span>
+├──<span class="w"> </span>output<span class="w">               </span><span class="c1"># 编译/链接生成文件的所在目录</span>
+├──<span class="w"> </span>Platform<span class="w">             </span><span class="c1"># 平台配置相关，比如基础数据定义，各个模块的Memmap配置，此部分可以由客户自己替换</span>
+<span class="p">|</span><span class="w">   </span>├──<span class="w"> </span>Compiler<span class="w">         </span><span class="c1"># 平台配置和编译器相关的定义</span>
+<span class="p">|</span><span class="w">   </span>├──<span class="w"> </span>Memmap<span class="w">           </span><span class="c1"># 模块的memmap配置</span>
+<span class="p">|</span><span class="w">   </span>├──<span class="w"> </span>Schm<span class="w">             </span><span class="c1"># 模块驱动中可能涉及到exclusive区域定义，可能需要客户选择填充</span>
+├──<span class="w"> </span>SafetyLib<span class="w">            </span><span class="c1"># 包含fchm驱动代码，功能安全框架代码，芯片模块的STL库</span>
+├──<span class="w"> </span>Service<span class="w">              </span><span class="c1"># 包含地平线自研的中间服务代码，比如电源管理，OTA管理，Log/Shell等</span>
+├──<span class="w"> </span>Target<span class="w">               </span><span class="c1"># 系统基础代码，比如启动相关，任务定义相关，中断相关等</span>
+└──<span class="w"> </span>Tools<span class="w">                </span><span class="c1"># 工具类目录，比如MCU调试用的劳德巴赫脚本</span>
+</pre></div>
+</div>
+<p>当拿到SDK后用户需要集成自己的功能，通常会遵循如下大致步骤：</p>
+<ol class="arabic">
+<li><p>如果想替换OS，请修改Build下：</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>对应编译yaml文件中的OS代码路径；</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>如果用到了McalCdd相关模块，需要根据实际板子的情况，修改Config下对应模块的PBcfg等文件。比如使用了哪个Uart、波特率是多少等。</p></li>
+<li><p>一些McalCdd模块会有临界区配置要求，请在Platform/Schm路径下找到对应模块的文件，在其中添加实现。比如在多个核上都使用Adc，那么Adc的临界区通常需要使用spinlock；如果只有单核上使用Adc并且只有一个task使用，那么Adc的临界区实现就可以留空。总之，要根据自己的集成情况，确认临界区代码应该用什么实现方式。</p>
+<blockquote>
+<div><img alt="../../_images/schm_example.png" src="../../_images/schm_example.png"/>
+</div></blockquote>
+</li>
+<li><p>同理如果使用的McalCdd模块中，比如全局的变量/代码等，想根据自身项目的情况安排在不同镜像区域，那么可以修改Platform/Memmap下对应模块的memmap配置。比如改模块代码所在section，可以改：</p>
+<blockquote>
+<div><img alt="../../_images/memmap_example.png" src="../../_images/memmap_example.png"/>
+</div></blockquote>
+</li>
+<li><p>如果是Autosar OS，通常配置生成OS之后，task/中断/callback等需要用户填充代码实现。这一部分逻辑我们通常放在Target目录，如下是一个典型的文件及其功能：</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>.
+├──<span class="w"> </span>HorizonCbk.c<span class="w">        </span><span class="c1"># 需要填充的OS callback函数</span>
+├──<span class="w"> </span>HorizonHook.c<span class="w">       </span><span class="c1"># 需要填充的OS Hook函数</span>
+├──<span class="w"> </span>HorizonISR.c<span class="w">        </span><span class="c1"># 需要填充的中断处理实现</span>
+├──<span class="w"> </span>HorizonTask.c<span class="w">       </span><span class="c1"># 需要填充任务处理实现</span>
+├──<span class="w"> </span>main.c<span class="w">              </span><span class="c1"># SoC相关配置逻辑，通常在此函数中启动OS</span>
+├──<span class="w"> </span>startup.s<span class="w">           </span><span class="c1"># 基于J6X MCU的启动代码，保护对R52 MPU/栈指针等的初始化</span>
+├──<span class="w"> </span>Target.c<span class="w">            </span><span class="c1"># J6X上与SoC相关的设置，其函数通常由main.c在启动OS之前调用</span>
+└──<span class="w"> </span>Target.h
+</pre></div>
+</div>
+<p>更多与MCU启动相关的细节，可以参考 <a class="reference internal" href="j6_sysdev_mcu.html#mcu"><span class="std std-ref">MCU最小系统开发</span></a> 章节。</p>
+</div></blockquote>
+</li>
+</ol>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>yaml配置文件中指定有setting文件路径，例如：SettingFile: Build/Autosar/setting_files/settings_lite.py，该文件中有项目上使用的编译和链接参数，请不要随意修改对应参数。</p>
+<p>如对 <cite>-thumb -algin8</cite> 等参数修改会导致数据结构的对齐、指令生成受到影响。</p>
+</div>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="1. MCU系统开发指南"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1. </span>MCU系统开发指南 </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_sysdev_mcu_1_img_download.html" title="1.2. MCU镜像烧写指南"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.2. </span>MCU镜像烧写指南 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

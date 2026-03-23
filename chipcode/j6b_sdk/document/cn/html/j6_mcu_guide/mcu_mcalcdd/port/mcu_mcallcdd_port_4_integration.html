@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.11.5. 集成指导</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="3.12. SPI用户手册" href="../spi/index.html" />
+    <link rel="prev" title="3.11.4. 应用程序接口" href="mcu_mcallcdd_port_3_api.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_mcalcdd/port/mcu_mcallcdd_port_4_integration" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 3.11.5. 集成指导 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU指导手册</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE开发手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.11. </span>PORT用户手册</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X MCU指导手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_os_dev_guide/index.html" class="md-nav__link">1. MCU系统开发指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_intergration.html" class="md-nav__link">2. MCU功能集成指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE开发手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">3.1. ADC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../can_pro/index.html" class="md-nav__link">3.2. CAN_Pro用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto/index.html" class="md-nav__link">3.3. Crypto用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../dio/index.html" class="md-nav__link">3.4. DIO用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">3.5. ETH用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">3.6. PWM用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">3.7. FLS用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">3.8. GPT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../icu/index.html" class="md-nav__link">3.9. ICU用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">3.10. MCU用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3.11. PORT用户手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_port_0_introduction.html" class="md-nav__link">3.11.1. 简介</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_port_1_overview.html" class="md-nav__link">3.11.2. 概览</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_port_2_configuration.html" class="md-nav__link">3.11.3. 配置说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_port_3_api.html" class="md-nav__link">3.11.4. 应用程序接口</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.11.5. 集成指导 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.11.5. 集成指导</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-port-mcu-mcallcdd-port-4-integration--page-root" class="md-nav__link">3.11.5. 集成指导</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.11.5.1. 配置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#example-portgeneral" class="md-nav__link">3.11.5.1.1. Example：PortGeneral</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-step-to-configure-a-pin" class="md-nav__link">3.11.5.1.2. Example：Step to configure a pin</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.11.5.2. 初始化和调度</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.11.5.3. 时序图</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overall-configuration-of-ports" class="md-nav__link">3.11.5.3.1. Overall Configuration of Ports</a>
+        </li>
+        <li class="md-nav__item"><a href="#set-the-direction-of-a-port-pin" class="md-nav__link">3.11.5.3.2. Set the direction of a Port Pin</a>
+        </li>
+        <li class="md-nav__item"><a href="#refresh-the-direction-of-all-port-pins" class="md-nav__link">3.11.5.3.3. Refresh the direction of all Port Pins</a>
+        </li>
+        <li class="md-nav__item"><a href="#change-the-mode-of-a-port-pin" class="md-nav__link">3.11.5.3.4. Change the mode of a Port Pin</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.11.5.4. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#multicore" class="md-nav__link">3.11.5.5. Multicore</a>
+        </li>
+        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.11.5.6. Other</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#drive-strengthslew-rateschmitt" class="md-nav__link">3.11.5.6.1. Drive Strength、Slew Rate、Schmitt配置限制说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#pindrive-strength-pin" class="md-nav__link">3.11.5.6.1.1. pin的Drive Strength(驱动强度)配置存在部分共用关系，如下文所述。（下文未提到的pin，因为没有对应的配置寄存器，因此无法配置驱动强度）：</a>
+        </li>
+        <li class="md-nav__item"><a href="#pinschmitt-pin-schmitt" class="md-nav__link">3.11.5.6.1.2. pin的Schmitt使能配置存在部分共用关系，如下文所述。（下文未提到的pin，因为没有对应的配置寄存器，因此无法使能Schmitt功能）：</a>
+        </li>
+        <li class="md-nav__item"><a href="#pinslew-rate-pin" class="md-nav__link">3.11.5.6.1.3. pin的Slew Rate(压摆率)配置存在部分共用关系，如下文所述。（下文未提到的pin，因为没有对应的配置寄存器，因此无法修改压摆率）：</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.11.5.6.2. 映射表</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">3.12. SPI用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">3.13. WDG用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">3.14. CPUSYS用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_firewall/index.html" class="md-nav__link">3.16. Firewall用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">3.19. UART用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">3.20. RTC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">3.21. I2C用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">3.22. CRC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">3.23. J6 EB 安装指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_boot/index.html" class="md-nav__link">3.24. MCU Boot 用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power_management/index.html" class="md-nav__link">3.25. 电源管理用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">3.26. OTA用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log 用户手册</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-port-mcu-mcallcdd-port-4-integration--page-root" class="md-nav__link">3.11.5. 集成指导</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.11.5.1. 配置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#example-portgeneral" class="md-nav__link">3.11.5.1.1. Example：PortGeneral</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-step-to-configure-a-pin" class="md-nav__link">3.11.5.1.2. Example：Step to configure a pin</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.11.5.2. 初始化和调度</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.11.5.3. 时序图</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overall-configuration-of-ports" class="md-nav__link">3.11.5.3.1. Overall Configuration of Ports</a>
+        </li>
+        <li class="md-nav__item"><a href="#set-the-direction-of-a-port-pin" class="md-nav__link">3.11.5.3.2. Set the direction of a Port Pin</a>
+        </li>
+        <li class="md-nav__item"><a href="#refresh-the-direction-of-all-port-pins" class="md-nav__link">3.11.5.3.3. Refresh the direction of all Port Pins</a>
+        </li>
+        <li class="md-nav__item"><a href="#change-the-mode-of-a-port-pin" class="md-nav__link">3.11.5.3.4. Change the mode of a Port Pin</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.11.5.4. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#multicore" class="md-nav__link">3.11.5.5. Multicore</a>
+        </li>
+        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.11.5.6. Other</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#drive-strengthslew-rateschmitt" class="md-nav__link">3.11.5.6.1. Drive Strength、Slew Rate、Schmitt配置限制说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#pindrive-strength-pin" class="md-nav__link">3.11.5.6.1.1. pin的Drive Strength(驱动强度)配置存在部分共用关系，如下文所述。（下文未提到的pin，因为没有对应的配置寄存器，因此无法配置驱动强度）：</a>
+        </li>
+        <li class="md-nav__item"><a href="#pinschmitt-pin-schmitt" class="md-nav__link">3.11.5.6.1.2. pin的Schmitt使能配置存在部分共用关系，如下文所述。（下文未提到的pin，因为没有对应的配置寄存器，因此无法使能Schmitt功能）：</a>
+        </li>
+        <li class="md-nav__item"><a href="#pinslew-rate-pin" class="md-nav__link">3.11.5.6.1.3. pin的Slew Rate(压摆率)配置存在部分共用关系，如下文所述。（下文未提到的pin，因为没有对应的配置寄存器，因此无法修改压摆率）：</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.11.5.6.2. 映射表</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-port-mcu-mcallcdd-port-4-integration--page-root"><span class="section-number">3.11.5. </span>集成指导<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-port-mcu-mcallcdd-port-4-integration--page-root" title="Link to this heading">¶</a></h1>
+<section id="id2">
+<h2 id="id2"><span class="section-number">3.11.5.1. </span>配置<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="example-portgeneral">
+<h3 id="example-portgeneral"><span class="section-number">3.11.5.1.1. </span>Example：PortGeneral<a class="headerlink" href="#example-portgeneral" title="Link to this heading">¶</a></h3>
+<p>通过勾选PortGeneral中相应功能与否，决定Det、多核、各种API功能是否在PORT驱动中开启。</p>
+<p>在NotUsedPortPin中统一配置所有未使用的引脚的上下拉、方向以及电平。</p>
+<p>在PortPps中，可以配置是否使能Pps配置以及选择Pps的源。</p>
+<p>在PortPinPower中可以配置部分引脚的工作电压，可选的有1.8v和3.3v。仅支持对一组为单位的pin进行配置，一组中包含的pin在界面中进行了说明。</p>
+<img alt="../../../_images/image235.png" class="align-center" src="../../../_images/image235.png"/>
+</section>
+<section id="example-step-to-configure-a-pin">
+<span id="section-port-integration"></span><h3 id="example-step-to-configure-a-pin"><span class="section-number">3.11.5.1.2. </span>Example：Step to configure a pin<a class="headerlink" href="#example-step-to-configure-a-pin" title="Link to this heading">¶</a></h3>
+<p>点击PortContainer界面，在此可建立多个PortContainer，对不同类型的引脚进行分类。</p>
+<img alt="../../../_images/image813.png" class="align-center" src="../../../_images/image813.png"/>
+<p>每个PortContainer可以包含多个PortPin，既可以在该界面对每个PortPin进行设置，也可以通过双击index进入详细配置界面。</p>
+<img alt="../../../_images/image917.png" class="align-center" src="../../../_images/image917.png"/>
+<p>下图界面是PORT最重要的一项PortPin Id的配置，该Id为软件定义Id。该Id可复用的功能可在本章最后一小节的表中查看。</p>
+<img alt="../../../_images/image1012.png" class="align-center" src="../../../_images/image1012.png"/>
+<p>PORT模块的主要功能之一就是配置引脚的参数，该功能在PortPin容器中配置:</p>
+<ol class="arabic simple">
+<li><p>可在容器中自定义PortPin Id对应名称，该名称仅作表述，不在代码中起作用；</p></li>
+<li><p>可在详细配置中勾选设置Schmitt使能、输入使能、GPIO使能、输入输出方向是否可变、MUX的mode是否可变；</p></li>
+<li><p>可在详细配置中通过列表选择IO类型(SDIO or GPIO)、Slew Rate、Drive Strength、PullType、电平方向和默认值等。</p></li>
+</ol>
+<p>补充：</p>
+<ul class="simple">
+<li><p>Slew Rate选择ConfigType0代表不使能，高低电平切换速率正常，满足绝大部分场景；ConfigType1代表使能，高低电平切换更快，一般适用高速的通信场景。用户根据自己的硬件方案自行配置。</p></li>
+<li><p>Drive Strength配置的数字越大，驱动能力越强。Drive Strength的区别主要由IO类型决定，SDIO一般包含16个档次、GPIO一般包含8个档次。</p></li>
+</ul>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>对于所有引脚，仅在Gpio模式下设置方向和电平才有实际意义和作用。
+当引脚复用为其它功能，如CAN TX、CAN RX、I2C SDA时，方向和电平由对应功能模块决定。无需配置方向和电平。</p>
+</div>
+</section>
+</section>
+<section id="id3">
+<h2 id="id3"><span class="section-number">3.11.5.2. </span>初始化和调度<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>所有涉及到引脚的外设模块的使用依赖于PORT，这些模块的初始化与使用需要在PORT初始化后进行。</p>
+<p>PORT模块没有需要调度的函数。</p>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">3.11.5.3. </span>时序图<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>下面显示了使用PORT模块的一些时序图。</p>
+<p>如下序列图来自 AUTOSAR_SWS_PortDriver.pdf。</p>
+<section id="overall-configuration-of-ports">
+<h3 id="overall-configuration-of-ports"><span class="section-number">3.11.5.3.1. </span>Overall Configuration of Ports<a class="headerlink" href="#overall-configuration-of-ports" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/image419.png" class="align-center" src="../../../_images/image419.png"/>
+</section>
+<section id="set-the-direction-of-a-port-pin">
+<h3 id="set-the-direction-of-a-port-pin"><span class="section-number">3.11.5.3.2. </span>Set the direction of a Port Pin<a class="headerlink" href="#set-the-direction-of-a-port-pin" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/image519.png" class="align-center" src="../../../_images/image519.png"/>
+</section>
+<section id="refresh-the-direction-of-all-port-pins">
+<h3 id="refresh-the-direction-of-all-port-pins"><span class="section-number">3.11.5.3.3. </span>Refresh the direction of all Port Pins<a class="headerlink" href="#refresh-the-direction-of-all-port-pins" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/image612.png" class="align-center" src="../../../_images/image612.png"/>
+</section>
+<section id="change-the-mode-of-a-port-pin">
+<h3 id="change-the-mode-of-a-port-pin"><span class="section-number">3.11.5.3.4. </span>Change the mode of a Port Pin<a class="headerlink" href="#change-the-mode-of-a-port-pin" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/image713.png" class="align-center" src="../../../_images/image713.png"/>
+</section>
+</section>
+<section id="memmap">
+<h2 id="memmap"><span class="section-number">3.11.5.4. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Section name</strong></p></td>
+<td><p><strong>Type of
+section</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>PORT_START_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<td><p>Configuration
+Data</p></td>
+<td><p>Start of Memory Section
+of Config Data.</p></td>
+</tr>
+<tr class="row-odd"><td><p>PORT_STOP_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<td><p>Configuration
+Data</p></td>
+<td><p>End of Memory Section
+of Config Data.</p></td>
+</tr>
+<tr class="row-even"><td><p>PORT_START_SEC_CODE</p></td>
+<td><p>Code</p></td>
+<td><p>Start of memory Section
+of Code.</p></td>
+</tr>
+<tr class="row-odd"><td><p>PORT_STOP_SEC_CODE</p></td>
+<td><p>Code</p></td>
+<td><p>End of memory Section
+of Code.</p></td>
+</tr>
+<tr class="row-even"><td><p>PORT_START_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for variables,
+structures, arrays.
+These variables are
+initialized with zero
+after every reset.</p></td>
+</tr>
+<tr class="row-odd"><td><p>PORT_STOP_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+</tr>
+<tr class="row-even"><td><p>PORT_START_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<td><p>Constant</p></td>
+<td><p>Start of Memory Section
+of Constant Data.</p></td>
+</tr>
+<tr class="row-odd"><td><p>PORT_STOP_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<td><p>Constant</p></td>
+<td><p>End of Memory Section
+of Constant Data.</p></td>
+</tr>
+<tr class="row-even"><td><p>PORT_START_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for variables,
+structures, arrays.
+These variables are
+initialized with
+certain values after
+every reset.</p></td>
+</tr>
+<tr class="row-odd"><td><p>PORT_STOP_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="multicore">
+<h2 id="multicore"><span class="section-number">3.11.5.5. </span>Multicore<a class="headerlink" href="#multicore" title="Link to this heading">¶</a></h2>
+<p>PORT模块支持多核配置，可通过“PortEcucPartitionRef”配置引脚可映射的Ecuc分区。当启用多核时：</p>
+<ul class="simple">
+<li><p>在模块内部，将使用API Port_GetCoreID()返回的CoreId来返回运行核Id；</p></li>
+<li><p>若启用了DET错误上报，模块将检查当前资源是否在核上可用；</p></li>
+</ul>
+<p>启用多核时，需要注意:</p>
+<ul class="simple">
+<li><p>打开宏PORT_SUPPORT_MULTICORE；</p></li>
+<li><p>在列表PortEcucPartitionRef中至少引用一个Ecuc分区;</p></li>
+</ul>
+<p>如要配置Ecuc Partition，首先需要在Ecuc模块如下位置添加Partition。</p>
+<img alt="../../../_images/image207.png" class="align-center" src="../../../_images/image207.png"/>
+<p>然后在PORT模块里的PortEcucPartitionRef添加对应Partition，下图示例添加了Partition 0和Partition 2。</p>
+<p>Partition相关具体操作参照： <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration.html"><span class="doc">Resource/EcuC/Os用户手册-集成指导</span></a> 。</p>
+<img alt="../../../_images/image2113.png" class="align-center" src="../../../_images/image2113.png"/>
+</section>
+<section id="other">
+<h2 id="other"><span class="section-number">3.11.5.6. </span>Other<a class="headerlink" href="#other" title="Link to this heading">¶</a></h2>
+<section id="drive-strengthslew-rateschmitt">
+<h3 id="drive-strengthslew-rateschmitt"><span class="section-number">3.11.5.6.1. </span>Drive Strength、Slew Rate、Schmitt配置限制说明<a class="headerlink" href="#drive-strengthslew-rateschmitt" title="Link to this heading">¶</a></h3>
+<section id="pindrive-strength-pin">
+<h4 id="pindrive-strength-pin"><span class="section-number">3.11.5.6.1.1. </span>pin的Drive Strength(驱动强度)配置存在部分共用关系，如下文所述。（下文未提到的pin，因为没有对应的配置寄存器，因此无法配置驱动强度）：<a class="headerlink" href="#pindrive-strength-pin" title="Link to this heading">¶</a></h4>
+<p>pin 0上的ds配置寄存器会配置pin 0-3，包含以下pad：</p>
+<ul class="simple">
+<li><p>I2C4_SCL</p></li>
+<li><p>I2C4_SDA</p></li>
+<li><p>I2C5_SCL</p></li>
+<li><p>I2C5_SDA</p></li>
+</ul>
+<p>pin 4上的ds配置寄存器会配置pin 4-8，包含以下pad：</p>
+<ul class="simple">
+<li><p>JTG_TCK</p></li>
+<li><p>JTG_TRSTN</p></li>
+<li><p>JTG_TMS</p></li>
+<li><p>JTG_TDI</p></li>
+<li><p>JTG_TDO</p></li>
+</ul>
+<p>pin 9上的ds配置寄存器会配置pin 9-12，包含以下pad：</p>
+<ul class="simple">
+<li><p>BIFSPI_CSN</p></li>
+<li><p>BIFSPI_SCLK</p></li>
+<li><p>BIFSPI_MOSI</p></li>
+<li><p>BIFSPI_MISO</p></li>
+</ul>
+<p>pin 13上的ds配置寄存器会配置pin 13-14，包含以下pad：</p>
+<ul class="simple">
+<li><p>EMAC2_MDC</p></li>
+<li><p>EMAC2_MDIO</p></li>
+</ul>
+<p>pin 15上的ds配置寄存器会配置pin 15-17 &amp; 19-21，包含以下pad：</p>
+<ul class="simple">
+<li><p>EMAC2_TX_EN</p></li>
+<li><p>EMAC2_TX_D1</p></li>
+<li><p>EMAC2_TX_D0</p></li>
+<li><p>EMAC2_RX_D1</p></li>
+<li><p>EMAC2_RX_D0</p></li>
+<li><p>EMAC2_RX_DV</p></li>
+</ul>
+<p>pin 18上的ds配置寄存器只控制本身</p>
+<p>pin 22上的ds配置寄存器只控制本身</p>
+<p>pin 23上的ds配置寄存器会配置pin 23-24 &amp; 26-29 &amp; 31-32，包含以下pad：</p>
+<ul class="simple">
+<li><p>SPI2_CSN0</p></li>
+<li><p>SPI2_MOSI</p></li>
+<li><p>SPI2_MISO</p></li>
+<li><p>SPI2_CSN1</p></li>
+<li><p>SPI3_CSN0</p></li>
+<li><p>SPI3_MOSI</p></li>
+<li><p>SPI3_MISO</p></li>
+<li><p>SPI3_CSN1</p></li>
+</ul>
+<p>pin 25上的ds配置寄存器会配置pin 25 &amp; 30，包含以下pad：</p>
+<ul class="simple">
+<li><p>SPI2_SCLK</p></li>
+<li><p>SPI3_SCLK</p></li>
+</ul>
+<p>pin 33上的ds配置寄存器会配置pin 33-39，包含以下pad：</p>
+<ul class="simple">
+<li><p>PPS_IN0</p></li>
+<li><p>CAN0_TX</p></li>
+<li><p>CAN1_TX</p></li>
+<li><p>CAN2_TX</p></li>
+<li><p>CAN3_TX</p></li>
+<li><p>CAN4_TX</p></li>
+<li><p>CAN5_TX</p></li>
+</ul>
+<p>pin 40上的ds配置寄存器会配置pin 40-43 &amp; 46-50，包含以下pad：</p>
+<ul class="simple">
+<li><p>XSPI_MOSI_IO0</p></li>
+<li><p>XSPI_MISO_IO1</p></li>
+<li><p>XSPI_WP_IO2</p></li>
+<li><p>XSPI_HOLD_IO3</p></li>
+<li><p>XSPI_DQS</p></li>
+<li><p>XSPI_OCT_IO4</p></li>
+<li><p>XSPI_OCT_IO5</p></li>
+<li><p>XSPI_OCT_IO6</p></li>
+<li><p>XSPI_OCT_IO7</p></li>
+</ul>
+<p>pin 44上的ds配置寄存器会配置pin 44-45，包含以下pad：</p>
+<ul class="simple">
+<li><p>XSPI_SCLK</p></li>
+<li><p>XSPI_SCLK_INV</p></li>
+</ul>
+<p>pin 51上的ds配置寄存器会配置pin 51-53，包含以下pad：</p>
+<ul class="simple">
+<li><p>XSPI_CSN</p></li>
+<li><p>XSPI_RST_N</p></li>
+<li><p>XSPI_ECC_FAIL</p></li>
+</ul>
+<p>pin 57上的ds配置寄存器会配置pin 57-59 &amp; 63，包含以下pad：</p>
+<ul class="simple">
+<li><p>CAN0_RX</p></li>
+<li><p>CAN1_RX</p></li>
+<li><p>CAN2_RX</p></li>
+<li><p>CAN3_RX</p></li>
+</ul>
+<p>pin 60上的ds配置寄存器会配置pin 60-61，包含以下pad：</p>
+<ul class="simple">
+<li><p>CAN4_RX</p></li>
+<li><p>CAN5_RX</p></li>
+</ul>
+<p>pin 64上的ds配置寄存器会配置pin 64 &amp; 65，包含以下pad：</p>
+<ul class="simple">
+<li><p>FUSA_ERR0</p></li>
+<li><p>FUSA_ERR1</p></li>
+</ul>
+</section>
+<section id="pinschmitt-pin-schmitt">
+<h4 id="pinschmitt-pin-schmitt"><span class="section-number">3.11.5.6.1.2. </span>pin的Schmitt使能配置存在部分共用关系，如下文所述。（下文未提到的pin，因为没有对应的配置寄存器，因此无法使能Schmitt功能）：<a class="headerlink" href="#pinschmitt-pin-schmitt" title="Link to this heading">¶</a></h4>
+<p>pin 0上的Schmitt使能寄存器可使能控制pin 0-3，包含以下pad：</p>
+<ul class="simple">
+<li><p>I2C4_SCL</p></li>
+<li><p>I2C4_SDA</p></li>
+<li><p>I2C5_SCL</p></li>
+<li><p>I2C5_SDA</p></li>
+</ul>
+<p>pin 4-12上的Schmitt使能寄存器只控制本身</p>
+<p>pin 13上的Schmitt使能寄存器可使能控制pin 13-14，包含以下pad：</p>
+<ul class="simple">
+<li><p>EMAC2_MDC</p></li>
+<li><p>EMAC2_MDIO</p></li>
+</ul>
+<p>pin 15上的Schmitt使能寄存器可使能控制pin 15-17 &amp; 19-21，包含以下pad：</p>
+<ul class="simple">
+<li><p>EMAC2_TX_EN</p></li>
+<li><p>EMAC2_TX_D1</p></li>
+<li><p>EMAC2_TX_D0</p></li>
+<li><p>EMAC2_RX_D1</p></li>
+<li><p>EMAC2_RX_D0</p></li>
+<li><p>EMAC2_RX_DV</p></li>
+</ul>
+<p>pin 18上的Schmitt使能寄存器只控制本身</p>
+<p>pin 22-24上的Schmitt使能寄存器只控制本身</p>
+<p>pin 25上的Schmitt使能寄存器可使能控制pin 25 &amp; 30，包含以下pad：</p>
+<ul class="simple">
+<li><p>SPI2_SCLK</p></li>
+<li><p>SPI3_SCLK</p></li>
+</ul>
+<p>pin 26-29上的Schmitt使能寄存器只控制本身</p>
+<p>pin 31-39上的Schmitt使能寄存器只控制本身</p>
+<p>pin 40上的Schmitt使能寄存器可使能控制pin 40-43 &amp; 46-50，包含以下pad：</p>
+<ul class="simple">
+<li><p>XSPI_MOSI_IO0</p></li>
+<li><p>XSPI_MISO_IO1</p></li>
+<li><p>XSPI_WP_IO2</p></li>
+<li><p>XSPI_HOLD_IO3</p></li>
+<li><p>XSPI_DQS</p></li>
+<li><p>XSPI_OCT_IO4</p></li>
+<li><p>XSPI_OCT_IO5</p></li>
+<li><p>XSPI_OCT_IO6</p></li>
+<li><p>XSPI_OCT_IO7</p></li>
+</ul>
+<p>pin 44上的Schmitt使能寄存器可使能控制pin 44-45，包含以下pad：</p>
+<ul class="simple">
+<li><p>XSPI_SCLK</p></li>
+<li><p>XSPI_SCLK_INV</p></li>
+</ul>
+<p>pin 51上的Schmitt使能寄存器可使能控制pin 51-53，包含以下pad：</p>
+<ul class="simple">
+<li><p>XSPI_CSN</p></li>
+<li><p>XSPI_RST_N</p></li>
+<li><p>XSPI_ECC_FAIL</p></li>
+</ul>
+<p>pin 57-61上的Schmitt使能寄存器只控制本身</p>
+<p>pin 63-65上的Schmitt使能寄存器只控制本身</p>
+</section>
+<section id="pinslew-rate-pin">
+<h4 id="pinslew-rate-pin"><span class="section-number">3.11.5.6.1.3. </span>pin的Slew Rate(压摆率)配置存在部分共用关系，如下文所述。（下文未提到的pin，因为没有对应的配置寄存器，因此无法修改压摆率）：<a class="headerlink" href="#pinslew-rate-pin" title="Link to this heading">¶</a></h4>
+<p>pin 0上的压摆率配置寄存器会配置pin 0-3 包含以下pad：</p>
+<ul class="simple">
+<li><p>I2C4_SCL</p></li>
+<li><p>I2C4_SDA</p></li>
+<li><p>I2C5_SCL</p></li>
+<li><p>I2C5_SDA</p></li>
+</ul>
+<p>pin 4上的压摆率配置寄存器会配置pin 4-8 包含以下pad：</p>
+<ul class="simple">
+<li><p>JTG_TCK</p></li>
+<li><p>JTG_TRSTN</p></li>
+<li><p>JTG_TMS</p></li>
+<li><p>JTG_TDI</p></li>
+<li><p>JTG_TDO</p></li>
+</ul>
+<p>pin 9上的压摆率配置寄存器会配置pin 9-12 包含以下pad：</p>
+<ul class="simple">
+<li><p>BIFSPI_CSN</p></li>
+<li><p>BIFSPI_SCLK</p></li>
+<li><p>BIFSPI_MOSI</p></li>
+<li><p>BIFSPI_MISO</p></li>
+</ul>
+<p>pin 13上的压摆率配置寄存器会配置pin 13-14 包含以下pad：</p>
+<ul class="simple">
+<li><p>EMAC2_MDC</p></li>
+<li><p>EMAC2_MDIO</p></li>
+</ul>
+<p>pin 15上的压摆率配置寄存器会配置pin 15-17 &amp; 19-21 包含以下pad：</p>
+<ul class="simple">
+<li><p>EMAC2_TX_EN</p></li>
+<li><p>EMAC2_TX_D1</p></li>
+<li><p>EMAC2_TX_D0</p></li>
+<li><p>EMAC2_RX_D1</p></li>
+<li><p>EMAC2_RX_D0</p></li>
+<li><p>EMAC2_RX_DV</p></li>
+</ul>
+<p>pin 18上的压摆率配置寄存器只控制本身</p>
+<p>pin 51上的压摆率配置寄存器会配置pin 51-53 包含以下pad：</p>
+<ul class="simple">
+<li><p>XSPI_CSN</p></li>
+<li><p>XSPI_RST_N</p></li>
+<li><p>XSPI_ECC_FAIL</p></li>
+</ul>
+</section>
+</section>
+<section id="id5">
+<h3 id="id5"><span class="section-number">3.11.5.6.2. </span>映射表<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>下表提供Port Id和PinMux的映射关系，一个Pin最多可以复用为四种功能，且包含SDIO和GPIO两种类型。</p>
+<p>SDIO和GPIO为两种IO类型，主要差异在于可配置的驱动强度等级。SDIO有16挡驱动强度可供选择，GPIO有8挡驱动强度可供选择。</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Pin ID</p></th>
+<th class="head"><p>DIO port#channel</p></th>
+<th class="head"><p>Ball Name</p></th>
+<th class="head"><p>PinMode 0</p></th>
+<th class="head"><p>PinMode 1</p></th>
+<th class="head"><p>PinMode 2</p></th>
+<th class="head"><p>PinMode 3</p></th>
+<th class="head"><p>IO Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>0#0</p></td>
+<td><p>I2C4_SCL_FUNC</p></td>
+<td><p>I2C4_SCL</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>0#1</p></td>
+<td><p>I2C4_SDA_FUNC</p></td>
+<td><p>I2C4_SDA</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>0#2</p></td>
+<td><p>I2C5_SCL_FUNC</p></td>
+<td><p>I2C5_SCL</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>0#3</p></td>
+<td><p>I2C5_SDA_FUNC</p></td>
+<td><p>I2C5_SDA</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>0#4</p></td>
+<td><p>JTG_TCK_FUNC</p></td>
+<td><p>JTG_TCK</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>0#5</p></td>
+<td><p>JTG_TRSTN_FUNC</p></td>
+<td><p>JTG_TRSTN</p></td>
+<td><p>UART2_CTSN</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>0#6</p></td>
+<td><p>JTG_TMS_FUNC</p></td>
+<td><p>JTG_TMS</p></td>
+<td><p>UART2_RTSN</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p>0#7</p></td>
+<td><p>JTG_TDI_FUNC</p></td>
+<td><p>JTG_TDI</p></td>
+<td><p>UART2_RXD</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>0#8</p></td>
+<td><p>JTG_TDO_FUNC</p></td>
+<td><p>JTG_TDO</p></td>
+<td><p>UART2_TXD</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>9</p></td>
+<td><p>0#9</p></td>
+<td><p>BIFSPI_CSN_FUNC</p></td>
+<td><p>BIFSPI_CSN</p></td>
+<td><p>PMIC_ERR0</p></td>
+<td><p>BPU_JTG_TMS</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td><p>0#10</p></td>
+<td><p>BIFSPI_SCLK_FUNC</p></td>
+<td><p>BIFSPI_SCLK</p></td>
+<td><p>PMIC_ERR1</p></td>
+<td><p>BPU_JTG_TCK</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>11</p></td>
+<td><p>0#11</p></td>
+<td><p>BIFSPI_MOSI_FUNC</p></td>
+<td><p>BIFSPI_MOSI</p></td>
+<td><p>PMIC_ERR2</p></td>
+<td><p>BPU_JTG_TDI</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-even"><td><p>12</p></td>
+<td><p>0#12</p></td>
+<td><p>BIFSPI_MISO_FUNC</p></td>
+<td><p>BIFSPI_MISO</p></td>
+<td><p>PMIC_ERR3</p></td>
+<td><p>BPU_JTG_TDO</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>13</p></td>
+<td><p>0#13</p></td>
+<td><p>EMAC2_MDC_FUNC</p></td>
+<td><p>EMAC2_MDC</p></td>
+<td><p>Reserved</p></td>
+<td><p>TRC_CLK</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-even"><td><p>14</p></td>
+<td><p>0#14</p></td>
+<td><p>EMAC2_MDIO_FUNC</p></td>
+<td><p>EMAC2_MDIO</p></td>
+<td><p>Reserved</p></td>
+<td><p>TRC_DATA0</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>15</p></td>
+<td><p>0#15</p></td>
+<td><p>EMAC2_TX_EN_FUNC</p></td>
+<td><p>EMAC2_TX_EN</p></td>
+<td><p>Reserved</p></td>
+<td><p>TRC_DATA1</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-even"><td><p>16</p></td>
+<td><p>0#16</p></td>
+<td><p>EMAC2_TX_D1_FUNC</p></td>
+<td><p>EMAC2_TX_D1</p></td>
+<td><p>Reserved</p></td>
+<td><p>TRC_DATA2</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>17</p></td>
+<td><p>0#17</p></td>
+<td><p>EMAC2_TX_D0_FUNC</p></td>
+<td><p>EMAC2_TX_D0</p></td>
+<td><p>Reserved</p></td>
+<td><p>TRC_DATA3</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-even"><td><p>18</p></td>
+<td><p>0#18</p></td>
+<td><p>EMAC2_REF_CLK_FUNC</p></td>
+<td><p>EMAC2_REF_CLK</p></td>
+<td><p>Reserved</p></td>
+<td><p>TRC_DATA4</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>19</p></td>
+<td><p>0#19</p></td>
+<td><p>EMAC2_RX_D1_FUNC</p></td>
+<td><p>EMAC2_RX_D1</p></td>
+<td><p>Reserved</p></td>
+<td><p>TRC_DATA5</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-even"><td><p>20</p></td>
+<td><p>0#20</p></td>
+<td><p>EMAC2_RX_D0_FUNC</p></td>
+<td><p>EMAC2_RX_D0</p></td>
+<td><p>Reserved</p></td>
+<td><p>TRC_DATA6</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>21</p></td>
+<td><p>0#21</p></td>
+<td><p>EMAC2_RX_DV_FUNC</p></td>
+<td><p>EMAC2_RX_DV</p></td>
+<td><p>Reserved</p></td>
+<td><p>TRC_DATA7</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-even"><td><p>22</p></td>
+<td><p>0#22</p></td>
+<td><p>PWM0_FUNC</p></td>
+<td><p>PWM0_IO</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>23</p></td>
+<td><p>0#23</p></td>
+<td><p>SPI2_CSN0_FUNC</p></td>
+<td><p>SPI2_CSN0</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>24</p></td>
+<td><p>0#24</p></td>
+<td><p>SPI2_MOSI_FUNC</p></td>
+<td><p>SPI2_MOSI</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>25</p></td>
+<td><p>0#25</p></td>
+<td><p>SPI2_SCLK_FUNC</p></td>
+<td><p>SPI2_SCLK</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>26</p></td>
+<td><p>0#26</p></td>
+<td><p>SPI2_MISO_FUNC</p></td>
+<td><p>SPI2_MISO</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>27</p></td>
+<td><p>0#27</p></td>
+<td><p>SPI2_CSN1_FUNC</p></td>
+<td><p>SPI2_CSN1</p></td>
+<td><p>PWM1_IO</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>28</p></td>
+<td><p>0#28</p></td>
+<td><p>SPI3_CSN0_FUNC</p></td>
+<td><p>SPI3_CSN0</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>29</p></td>
+<td><p>0#29</p></td>
+<td><p>SPI3_MOSI_FUNC</p></td>
+<td><p>SPI3_MOSI</p></td>
+<td><p>TRNG_CLK1</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>30</p></td>
+<td><p>0#30</p></td>
+<td><p>SPI3_SCLK_FUNC</p></td>
+<td><p>SPI3_SCLK</p></td>
+<td><p>TRNG_CLK3</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>31</p></td>
+<td><p>0#31</p></td>
+<td><p>SPI3_MISO_FUNC</p></td>
+<td><p>SPI3_MISO</p></td>
+<td><p>TRNG_CLK2</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>32</p></td>
+<td><p>1#0</p></td>
+<td><p>SPI3_CSN1</p></td>
+<td><p>SPI3_CSN1</p></td>
+<td><p>PPS_IN1</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>33</p></td>
+<td><p>1#1</p></td>
+<td><p>PPS_IN0</p></td>
+<td><p>PPS_IN0</p></td>
+<td><p>PPS_OUT</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>34</p></td>
+<td><p>1#2</p></td>
+<td><p>CAN0_TX</p></td>
+<td><p>CAN0_TX</p></td>
+<td><p>UART1_TXD</p></td>
+<td><p>UART2_TXD</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>35</p></td>
+<td><p>1#3</p></td>
+<td><p>CAN1_TX</p></td>
+<td><p>CAN1_TX</p></td>
+<td><p>Reserved</p></td>
+<td><p>TRNG_OUT0</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>36</p></td>
+<td><p>1#4</p></td>
+<td><p>CAN2_TX</p></td>
+<td><p>CAN2_TX</p></td>
+<td><p>LIN0_TXD</p></td>
+<td><p>TRNG_OUT1</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>37</p></td>
+<td><p>1#5</p></td>
+<td><p>CAN3_TX</p></td>
+<td><p>CAN3_TX</p></td>
+<td><p>Reserved</p></td>
+<td><p>TRNG_OUT2</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>38</p></td>
+<td><p>1#6</p></td>
+<td><p>CAN4_TX</p></td>
+<td><p>CAN4_TX</p></td>
+<td><p>Reserved</p></td>
+<td><p>TRNG_OUT3</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>39</p></td>
+<td><p>1#7</p></td>
+<td><p>CAN5_TX</p></td>
+<td><p>CAN5_TX</p></td>
+<td><p>Reserved</p></td>
+<td><p>TRNG_CLK0</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>40</p></td>
+<td><p>1#8</p></td>
+<td><p>XSPI_MOSI_IO0</p></td>
+<td><p>XSPI_MOSI_IO0</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>41</p></td>
+<td><p>1#9</p></td>
+<td><p>XSPI_MISO_IO1</p></td>
+<td><p>XSPI_MISO_IO1</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>42</p></td>
+<td><p>1#10</p></td>
+<td><p>XSPI_WP_IO2</p></td>
+<td><p>XSPI_WP_IO2</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>43</p></td>
+<td><p>1#11</p></td>
+<td><p>XSPI_HOLD_IO3</p></td>
+<td><p>XSPI_HOLD_IO3</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>44</p></td>
+<td><p>1#12</p></td>
+<td><p>XSPI_SCLK</p></td>
+<td><p>XSPI_SCLK</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>45</p></td>
+<td><p>1#13</p></td>
+<td><p>XSPI_SCLK_INV</p></td>
+<td><p>XSPI_SCLK_INV</p></td>
+<td><p>Reserved</p></td>
+<td><p>TRC_CTL</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>46</p></td>
+<td><p>1#14</p></td>
+<td><p>XSPI_DQS</p></td>
+<td><p>XSPI_DQS</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>47</p></td>
+<td><p>1#15</p></td>
+<td><p>XSPI_OCT_IO4</p></td>
+<td><p>XSPI_OCT_IO4</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>48</p></td>
+<td><p>1#16</p></td>
+<td><p>XSPI_OCT_IO5</p></td>
+<td><p>XSPI_OCT_IO5</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>49</p></td>
+<td><p>1#17</p></td>
+<td><p>XSPI_OCT_IO6</p></td>
+<td><p>XSPI_OCT_IO6</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>50</p></td>
+<td><p>1#18</p></td>
+<td><p>XSPI_OCT_IO7</p></td>
+<td><p>XSPI_OCT_IO7</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>51</p></td>
+<td><p>1#19</p></td>
+<td><p>XSPI_CSN</p></td>
+<td><p>XSPI_CSN</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-even"><td><p>52</p></td>
+<td><p>1#20</p></td>
+<td><p>XSPI_RST_N</p></td>
+<td><p>XSPI_RST_N</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>53</p></td>
+<td><p>1#21</p></td>
+<td><p>XSPI_ECC_FAIL</p></td>
+<td><p>XSPI_ECC_FAIL</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO_MCU</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-even"><td><p>54</p></td>
+<td><p>XXXX</p></td>
+<td><p>CLKIN_40M</p></td>
+<td><p>CLKIN_40M</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>55</p></td>
+<td><p>XXXX</p></td>
+<td><p>HARD_RST_N</p></td>
+<td><p>HARD_RST_N</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-even"><td><p>56</p></td>
+<td><p>XXXX</p></td>
+<td><p>WAKEUP_IO</p></td>
+<td><p>WAKEUP_IO</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>GPIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>57</p></td>
+<td><p>2#0</p></td>
+<td><p>CAN0_RX</p></td>
+<td><p>CAN0_RX</p></td>
+<td><p>UART1_RXD</p></td>
+<td><p>UART2_RXD</p></td>
+<td><p>GPIO_AON</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>58</p></td>
+<td><p>2#1</p></td>
+<td><p>CAN1_RX</p></td>
+<td><p>CAN1_RX</p></td>
+<td><p>Reserved</p></td>
+<td><p>PIN_KEEP</p></td>
+<td><p>GPIO_AON</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>59</p></td>
+<td><p>2#2</p></td>
+<td><p>CAN2_RX</p></td>
+<td><p>CAN2_RX</p></td>
+<td><p>LIN0_RXD</p></td>
+<td><p>PIN_KEEP</p></td>
+<td><p>GPIO_AON</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>60</p></td>
+<td><p>2#3</p></td>
+<td><p>CAN4_RX</p></td>
+<td><p>CAN4_RX</p></td>
+<td><p>Reserved</p></td>
+<td><p>PIN_KEEP</p></td>
+<td><p>GPIO_AON</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>61</p></td>
+<td><p>2#4</p></td>
+<td><p>CAN5_RX</p></td>
+<td><p>CAN5_RX</p></td>
+<td><p>Reserved</p></td>
+<td><p>PIN_KEEP</p></td>
+<td><p>GPIO_AON</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>62</p></td>
+<td><p>XXXX</p></td>
+<td><p>VDD_MCU_EN</p></td>
+<td><p>VDD_MCU_EN</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>Reserved</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>63</p></td>
+<td><p>2#5</p></td>
+<td><p>CAN3_RX</p></td>
+<td><p>CAN3_RX</p></td>
+<td><p>Reserved</p></td>
+<td><p>PIN_KEEP</p></td>
+<td><p>GPIO_AON</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-even"><td><p>64</p></td>
+<td><p>2#6</p></td>
+<td><p>FUSA_ERR0</p></td>
+<td><p>FUSA_ERR0</p></td>
+<td><p>Reserved</p></td>
+<td><p>PIN_KEEP</p></td>
+<td><p>GPIO_AON</p></td>
+<td><p>SDIO</p></td>
+</tr>
+<tr class="row-odd"><td><p>65</p></td>
+<td><p>2#7</p></td>
+<td><p>FUSA_ERR1</p></td>
+<td><p>FUSA_ERR1</p></td>
+<td><p>Reserved</p></td>
+<td><p>PIN_KEEP</p></td>
+<td><p>GPIO_AON</p></td>
+<td><p>SDIO</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>PIN_KEEP模式下，pin会维持其切换到PIN_KEEP模式前的电平状态，不随外部变化，目前主要用于AON的power相关控制</p>
+</div>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_mcallcdd_port_3_api.html" title="3.11.4. 应用程序接口"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.11.4. </span>应用程序接口 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../spi/index.html" title="3.12. SPI用户手册"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.12. </span>SPI用户手册 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

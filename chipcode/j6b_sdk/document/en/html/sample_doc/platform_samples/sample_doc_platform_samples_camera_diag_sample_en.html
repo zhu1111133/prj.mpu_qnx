@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.2. camera diag sample</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="1.3. camera partial good and recovery sample" href="sample_doc_platform_samples_camera_partial_good_and_recovery_sample_en.html" />
+    <link rel="prev" title="1.1. camera sample" href="sample_doc_platform_samples_camera_sample_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#sample_doc/platform_samples/sample_doc_platform_samples_camera_diag_sample_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 1.2. camera diag sample </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Sample User Guide</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>Platform Sample</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Sample User Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. Platform Sample</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_sample_en.html" class="md-nav__link">1.1. camera sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.2. camera diag sample </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.2. camera diag sample</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-camera-diag-sample-en--page-root" class="md-nav__link">1.2. camera diag sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#function-overview" class="md-nav__link">1.2.1. Function Overview</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#software-architecture-description" class="md-nav__link">1.2.1.1. Software Architecture Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#diagnostic-function-description" class="md-nav__link">1.2.1.2. Diagnostic Function Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#code-location-and-directory-structure" class="md-nav__link">1.2.1.3. Code Location and Directory Structure</a>
+        </li>
+        <li class="md-nav__item"><a href="#api-process-description" class="md-nav__link">1.2.1.4. API Process Description</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#custom-development" class="md-nav__link">1.2.2. Custom Development</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#diagnose-compilation-configuration" class="md-nav__link">1.2.2.1. Diagnose Compilation Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#diagnostic-information-mapping" class="md-nav__link">1.2.2.2. Diagnostic Information Mapping</a>
+        </li>
+        <li class="md-nav__item"><a href="#diagnostic-information-processing" class="md-nav__link">1.2.2.3. Diagnostic Information Processing</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#test-usage" class="md-nav__link">1.2.3. Test Usage</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#diagnostic-switch" class="md-nav__link">1.2.3.1. Diagnostic Switch</a>
+        </li>
+        <li class="md-nav__item"><a href="#diagnostic-report-and-callback-switch" class="md-nav__link">1.2.3.2. Diagnostic Report and Callback Switch</a>
+        </li>
+        <li class="md-nav__item"><a href="#test-example" class="md-nav__link">1.2.3.3. Test Example</a>
+        </li>
+        <li class="md-nav__item"><a href="#notices" class="md-nav__link">1.2.3.4. Notices</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#function-overview" class="md-nav__link">1.2.1. Function Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#custom-development" class="md-nav__link">1.2.2. Custom Development</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#test-usage" class="md-nav__link">1.2.3. Test Usage</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_partial_good_and_recovery_sample_en.html" class="md-nav__link">1.3. camera partial good and recovery sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_sample_en.html" class="md-nav__link">1.4. gdc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_correctness_sample_en.html" class="md-nav__link">1.5. gdc correctness sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_scenario_sample_qnx_en.html" class="md-nav__link">1.6. vio scenario sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_full_link_sample_qnx_en.html" class="md-nav__link">1.7. vio full link sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_ipc_sample_en.html" class="md-nav__link">1.8. IPC Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_high_temperature_sample_en.html" class="md-nav__link">1.9. high temperature sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_diagnose_sample_qnx_en.html" class="md-nav__link">1.10. Diagnose Sample (Acore)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_camsys_en.html" class="md-nav__link">1.11. 4V surround view quick launch sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_construction_sample_en.html" class="md-nav__link">1.12. mcu construction sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_provision_sample_en.html" class="md-nav__link">1.13. MCU Provision Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_store_hsmlog_to_flash_en.html" class="md-nav__link">1.14. Store HSM log to flash Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_crypto_keystore_sample_en.html" class="md-nav__link">1.15. Crypto Keystore Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_display_sample_qnx_en.html" class="md-nav__link">1.16. display sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_pym_sample_en.html" class="md-nav__link">1.17. pym sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_isp_sample_qnx_en.html" class="md-nav__link">1.18. ISP Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_decoder_sample_en.html" class="md-nav__link">1.19. Codec Decoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_encoder_sample_en.html" class="md-nav__link">1.20. Codec Encoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_hbmem_sample_qnx_en.html" class="md-nav__link">1.21. Hbmem Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_can_sample_qnx_en.html" class="md-nav__link">1.22. Can Transfer Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_timesync_sample_qnx_en.html" class="md-nav__link">1.23. timesync sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vdsp_sample_en.html" class="md-nav__link">1.24. VDSP sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_safetylib_sample_qnx_en.html" class="md-nav__link">1.25. MCU SafetyLib sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_chip_log_sample_qnx_en.html" class="md-nav__link">1.26. Chip Log Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_power_control_qnx_en.html" class="md-nav__link">1.27. Power Management Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypto_sample_qnx_en.html" class="md-nav__link">1.28. Crypto Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_cert_sample_qnx_en.html" class="md-nav__link">1.29. Cert Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_secure_storage_sample_qnx_en.html" class="md-nav__link">1.30. Secure Storage Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypted_file_sample_qnx_en.html" class="md-nav__link">1.31. Crypted File Sample</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-camera-diag-sample-en--page-root" class="md-nav__link">1.2. camera diag sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#function-overview" class="md-nav__link">1.2.1. Function Overview</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#software-architecture-description" class="md-nav__link">1.2.1.1. Software Architecture Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#diagnostic-function-description" class="md-nav__link">1.2.1.2. Diagnostic Function Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#code-location-and-directory-structure" class="md-nav__link">1.2.1.3. Code Location and Directory Structure</a>
+        </li>
+        <li class="md-nav__item"><a href="#api-process-description" class="md-nav__link">1.2.1.4. API Process Description</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#custom-development" class="md-nav__link">1.2.2. Custom Development</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#diagnose-compilation-configuration" class="md-nav__link">1.2.2.1. Diagnose Compilation Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#diagnostic-information-mapping" class="md-nav__link">1.2.2.2. Diagnostic Information Mapping</a>
+        </li>
+        <li class="md-nav__item"><a href="#diagnostic-information-processing" class="md-nav__link">1.2.2.3. Diagnostic Information Processing</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#test-usage" class="md-nav__link">1.2.3. Test Usage</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#diagnostic-switch" class="md-nav__link">1.2.3.1. Diagnostic Switch</a>
+        </li>
+        <li class="md-nav__item"><a href="#diagnostic-report-and-callback-switch" class="md-nav__link">1.2.3.2. Diagnostic Report and Callback Switch</a>
+        </li>
+        <li class="md-nav__item"><a href="#test-example" class="md-nav__link">1.2.3.3. Test Example</a>
+        </li>
+        <li class="md-nav__item"><a href="#notices" class="md-nav__link">1.2.3.4. Notices</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="camera-diag-sample">
+<h1 id="sample-doc-platform-samples-sample-doc-platform-samples-camera-diag-sample-en--page-root"><span class="section-number">1.2. </span>camera diag sample<a class="headerlink" href="#sample-doc-platform-samples-sample-doc-platform-samples-camera-diag-sample-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="function-overview">
+<h2 id="function-overview"><span class="section-number">1.2.1. </span>Function Overview<a class="headerlink" href="#function-overview" title="Link to this heading">¶</a></h2>
+<p>The demo sample in this document primarily describes the current status of camera-related peripheral diagnostics and provides methods for custom implementation along with usage instructions.</p>
+<section id="software-architecture-description">
+<h3 id="software-architecture-description"><span class="section-number">1.2.1.1. </span>Software Architecture Description<a class="headerlink" href="#software-architecture-description" title="Link to this heading">¶</a></h3>
+<p>This sample is based on the currently implemented camera diagnostic architecture. The peripheral diagnostic function within libcam monitors the hardware status of peripherals and supports sending fault statuses to the MCU for processing, or notifying applications to handle them via event callbacks.
+If the diagnostic feature is enabled and the sending of diagnostic reports is activated, in <cite>libcam.so</cite>, the diagnostic sending API from <cite>libdiaglib.so</cite> will be referenced to send diagnostic information to the MCU, which will then process it on the MCU side.
+If an application registers a camera event callback function through the API, it will be notified via this callback when there is a change in the fault status, allowing the application to handle it.</p>
+<p><img alt="image0" src="../../_images/image139.png"/></p>
+<p>Camera peripheral diagnostic data pathway, by default, supports event callback notifications registered by applications, but does not send diagnostic reports to the MCU. This is provided as a sample, and users can customize it according to their actual project or application needs. This document provides the corresponding customization usage instructions.</p>
+</section>
+<section id="diagnostic-function-description">
+<h3 id="diagnostic-function-description"><span class="section-number">1.2.1.2. </span>Diagnostic Function Description<a class="headerlink" href="#diagnostic-function-description" title="Link to this heading">¶</a></h3>
+<p>The camera peripheral diagnostics are implemented within libcam, with default diagnostic functionalities for some Sensor/Serdes/Poc devices already in place. Internally, these diagnostic functions are predefined and uniquely identified by <cite>diag_id</cite>, whose value is determined by the implementation of the diagnostic function and the actual usage of the hardware. It can describe a specific failure of a designated peripheral hardware. For its definition, see: <a class="reference internal" href="../../j6_media_debug/camera/thematic/j6_media_debug_camera_thematic_diag_en.html#camera-diag-id"><span class="std std-ref">Diag id</span></a>.</p>
+<p>The camera peripheral diagnostics defined here are implemented as a framework in the main libcam library, with specific peripheral diagnostics customized and implemented by individual Sensor/Deserial sub-libraries: according to the requirements of the main framework and the description in the peripheral functional safety manual, define the diagnostic node and register it with the main framework. For the specific implementation and development of camera diagnostics, please refer to: <a class="reference internal" href="../../j6_media_debug/camera/thematic/j6_media_debug_camera_thematic_diag_en.html"><span class="doc">Camera Topic: Diagnostic Implementation and User Guide for Camera</span></a>.</p>
+<p>Users can customize and develop their own implementations based on actual application needs.</p>
+<ul class="simple">
+<li><p>Provides a switch for diagnostic functions, which is enabled by default and supports actively turning off the diagnostic function.</p></li>
+<li><p>There is an internal default mapping of diagnostic information, allowing for customization of diagnostic information mapping.</p></li>
+<li><p>Supports enabling or disabling send and callback functions through configuration.</p></li>
+</ul>
+</section>
+<section id="code-location-and-directory-structure">
+<h3 id="code-location-and-directory-structure"><span class="section-number">1.2.1.3. </span>Code Location and Directory Structure<a class="headerlink" href="#code-location-and-directory-structure" title="Link to this heading">¶</a></h3>
+<p>The location of the camera diagnostic code in this sample is as follows:</p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p></p></td>
+<td><p>Description</p></td>
+<td><p>Notes</p></td>
+</tr>
+<tr class="row-even"><td><p>sample</p></td>
+<td><p>camera diag</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Code location</p></td>
+<td><p>{sdk_dir}hbre/camsys/libcam/src/diag</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Code struct</p></td>
+<td><p>diag</p>
+<p>├── cam_diag.c</p>
+<p>├── cam_diag_list.c</p>
+<p>├── mon/</p>
+<p>└── report/</p>
+</td>
+<td><p>Camera diagnostic code</p>
+<p>Camera diagnostic main framework</p>
+<p>Implementation of diagnostic linked list</p>
+<p>Diagnostic monitoring function implementation subdirectory</p>
+<p>Subdirectory for implementing the diagnostic report function</p>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api-process-description">
+<h3 id="api-process-description"><span class="section-number">1.2.1.4. </span>API Process Description<a class="headerlink" href="#api-process-description" title="Link to this heading">¶</a></h3>
+<p>The following is the API call flow related to camera diagnostics:</p>
+<p><img alt="image1" src="../../_images/image226.png"/></p>
+<p>The <a class="reference internal" href="../../api/media_api/api_media_video_en.html#hb-cam-set-event-callback"><span class="std std-ref">hb_cam_set_event_callback</span></a> here is an optional call. If the application needs to handle camera diagnostic events, it can register the callback through this API after initialization. Subsequently, when a fault occurs or is resolved, the application will be notified via this callback for processing.</p>
+</section>
+</section>
+<section id="custom-development">
+<h2 id="custom-development"><span class="section-number">1.2.2. </span>Custom Development<a class="headerlink" href="#custom-development" title="Link to this heading">¶</a></h2>
+<p>The camera peripheral diagnostic function described in this document has been implemented in the libcam library and is enabled by default for compilation and integration. If there are specific customization requirements, please refer to the following for development.</p>
+<section id="diagnose-compilation-configuration">
+<h3 id="diagnose-compilation-configuration"><span class="section-number">1.2.2.1. </span>Diagnose Compilation Configuration<a class="headerlink" href="#diagnose-compilation-configuration" title="Link to this heading">¶</a></h3>
+<p>The camera peripheral diagnostic function is determined by the compilation configuration option <cite>HB_PKG_LIBCAM_DIAG</cite> in the <cite>Kconfig</cite> of <cite>libcam</cite> whether to be compiled and enabled. Its default value is <cite>y</cite>, for integrated use. If you need to disable this feature, you can follow the steps below:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># In the configuration file (this is the default; please select according to the actual project usage)：</span>
+<span class="c1"># device/horizon/j6/defconfig/j6b_debug_defconfig</span>
+<span class="c1"># The default is y, but it can be set to n to disable compilation and integration:</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HB_PKG_LIBCAM_DIAG</span><span class="o">=</span>n
+</pre></div>
+</div>
+<p>After disabling this diagnostic feature, the code in the libcam/src/diag directory will not be compiled and integrated into the libcam library. Disabling the diagnostic feature does not affect the normal data processing functions.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The camera’s self-recovery function depends on the diagnostic feature. If the diagnostic function is disabled, the self-recovery function will also be unavailable.，please refer to： <a class="reference internal" href="../../j6_media_debug/camera/thematic/j6_media_debug_camera_thematic_self_recovery_en.html"><span class="doc">Camera Topic: Self-Recovery Function User Manual</span></a>。</p>
+</div>
+<p>Here, the diagnostic report in libcam by default uses the diagnostic API for reporting diagnostic status. Therefore, if there is a compilation error during application integration, make sure to check the reference to the libdiaglib library.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">LIBS</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>-ldiaglib
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>More about Diagnosis API please refs to： <a class="reference internal" href="../../api/basic_api/api_basic_diagnosis_en.html"><span class="doc">Diagnostic API</span></a>。</p>
+</div>
+<p>The sending of the aforementioned diagnostic report can be disabled by configuring the macro <cite>CAM_CONFIG_LIBDIAG_EN</cite> in the header file <cite>libcam/src/inc/private/cam_config.h</cite>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* #define CAM_CONFIG_LIBDIAG_EN */</span>
+</pre></div>
+</div>
+<p>Comment out the definition of the macro <cite>CAM_CONFIG_LIBDIAG_EN</cite> to disable the diagnostic sending function. After disabling, diagnostic information will not be sent to the MCU and will instead be replaced by a line of print.</p>
+</section>
+<section id="diagnostic-information-mapping">
+<h3 id="diagnostic-information-mapping"><span class="section-number">1.2.2.2. </span>Diagnostic Information Mapping<a class="headerlink" href="#diagnostic-information-mapping" title="Link to this heading">¶</a></h3>
+<p>The camera diagnosis is uniquely defined internally by <cite>diag_id</cite>. When reporting to the MCU or user, it can be mapped according to actual needs and converted into <cite>module_id/event_id</cite> for reporting.</p>
+<p>Currently, there is a set of default mapping relationships. For details, see: <a class="reference internal" href="../../j6_media_debug/camera/thematic/j6_media_debug_camera_thematic_diag_en.html#camera-diag-mapping"><span class="std std-ref">Mapping Relationship in Diagnosis Report</span></a>.</p>
+<p>The default mapping relationship of this group consists of two parts, which can be modified according to actual needs: the BASE value of <cite>module_id</cite> defined by diagnostic type, is defined in <cite>libcam/src/diag/report/report.h</cite>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define CAM_DIAG_SERDES_BASE            0xC010u</span>
+<span class="cp">#define CAM_DIAG_SENSOR_BASE            0xC000u</span>
+<span class="cp">#define CAM_DIAG_POC_BASE               0xC020u</span>
+<span class="cp">#define CAM_DIAG_SER_BASE               0xC030u</span>
+<span class="cp">#define CAM_DIAG_TXS_BASE               0xC040u</span>
+</pre></div>
+</div>
+<p>To completely modify the mapping correspondence, you can also directly modify the implementation of the <cite>cam_diag_mapping()</cite> function within <cite>libcam/src/diag/report/report.c</cite>. The current default is:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">cam_diag_mapping</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">diag_id</span><span class="p">,</span><span class="w"> </span><span class="n">cam_diag_map_s</span><span class="w"> </span><span class="o">*</span><span class="n">map_info</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">spec_mapping</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">base_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">spec_mapping</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">vin_info</span><span class="p">(</span><span class="s">"use spec mapping function</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">RET_OK</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="cm">/* modify those mapping code if need */</span>
+<span class="w">        </span><span class="cm">/* user-defined mapping start */</span>
+<span class="w">        </span><span class="cm">/* here is default camera diag mapping: diag_id -&gt; module_id / event_id */</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">DIAG_DEVTYPE</span><span class="p">(</span><span class="n">diag_id</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">CAM_DES</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">base_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CAM_DIAG_SERDES_BASE</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">DIAG_DEVTYPE</span><span class="p">(</span><span class="n">diag_id</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">CAM_SNR</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">base_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CAM_DIAG_SENSOR_BASE</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">DIAG_DEVTYPE</span><span class="p">(</span><span class="n">diag_id</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">CAM_POC</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">base_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CAM_DIAG_POC_BASE</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">DIAG_DEVTYPE</span><span class="p">(</span><span class="n">diag_id</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">CAM_SER</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">base_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CAM_DIAG_SER_BASE</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">DIAG_DEVTYPE</span><span class="p">(</span><span class="n">diag_id</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">CAM_TXS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">base_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CAM_DIAG_TXS_BASE</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">vin_err</span><span class="p">(</span><span class="s">"invalid devtype %d, diag_id 0x%x</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">DIAG_DEVTYPE</span><span class="p">(</span><span class="n">diag_id</span><span class="p">),</span><span class="w"> </span><span class="n">diag_id</span><span class="p">);</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="n">HBN_STATUS_CAM_NOT_SUPPORT</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="c1">//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01</span>
+<span class="w">        </span><span class="n">map_info</span><span class="o">-&gt;</span><span class="n">module_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">base_id</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">DIAG_SUBTYPE</span><span class="p">(</span><span class="n">diag_id</span><span class="p">);</span>
+<span class="w">        </span><span class="c1">//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01</span>
+<span class="w">        </span><span class="n">map_info</span><span class="o">-&gt;</span><span class="n">event_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DIAG_DEVINDEX</span><span class="p">(</span><span class="n">diag_id</span><span class="p">);</span>
+<span class="w">        </span><span class="cm">/* user-defined mapping end */</span>
+
+<span class="w">        </span><span class="n">vin_info</span><span class="p">(</span><span class="s">"mapping: diag_id 0x%x -&gt; module_id 0x%04x, event_id 0x%04x</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
+<span class="w">                </span><span class="n">diag_id</span><span class="p">,</span><span class="w"> </span><span class="n">map_info</span><span class="o">-&gt;</span><span class="n">module_id</span><span class="p">,</span><span class="w"> </span><span class="n">map_info</span><span class="o">-&gt;</span><span class="n">event_id</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">RET_OK</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Here, you need to redefine the mapping relationship between <cite>diag_id</cite> and <cite>module_id/event_id</cite> according to the actual project requirements, and implement this conversion in the aforementioned function. Subsequent diagnostic sending and callbacks will then use the converted <cite>module_id/event_id</cite> for processing.</p>
+</section>
+<section id="diagnostic-information-processing">
+<h3 id="diagnostic-information-processing"><span class="section-number">1.2.2.3. </span>Diagnostic Information Processing<a class="headerlink" href="#diagnostic-information-processing" title="Link to this heading">¶</a></h3>
+<p>By default, the diagnostic event callback notification feature is supported. If processing is required, the application can register a callback function via <a class="reference internal" href="../../api/media_api/api_media_video_en.html#hb-cam-set-event-callback"><span class="std std-ref">hb_cam_set_event_callback</span></a>, and then handle the corresponding actions when a fault is diagnosed or recovered. An example is as follows:
+This callback function is registered per port, allowing different channels to use different callback handling functions. If a channel does not register this callback, it will not receive processing notifications.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">camera_diag_event_callback</span><span class="p">(</span><span class="n">cam_event_t</span><span class="o">*</span><span class="w"> </span><span class="n">fault_info</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fault_info</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">pr_err</span><span class="p">(</span><span class="s">"** camera event cb: fault_info NULL</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">pr_info</span><span class="p">(</span><span class="s">"** p%d %s event: module_id=0x%04x event_id=0x%04x status=%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
+<span class="w">                </span><span class="n">fault_info</span><span class="o">-&gt;</span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">fault_info</span><span class="o">-&gt;</span><span class="n">event_type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HB_CAM_EVENT_DIAG</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"diag"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"unknown"</span><span class="p">,</span>
+<span class="w">                </span><span class="n">fault_info</span><span class="o">-&gt;</span><span class="n">module_id</span><span class="p">,</span><span class="w"> </span><span class="n">fault_info</span><span class="o">-&gt;</span><span class="n">event_id</span><span class="p">,</span><span class="w"> </span><span class="n">fault_info</span><span class="o">-&gt;</span><span class="n">status</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">camera_diag_event_cb_init</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">cam_diag_event</span><span class="p">)</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">pr_info</span><span class="p">(</span><span class="s">"hb_cam_set_event_callback() ...</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">HB_VIO_PIPELINE_MAX</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">vflow_pipe_isvalid</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+<span class="w">                        </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">                </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_cam_set_event_callback</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">camera_diag_event_callback</span><span class="p">);</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">pr_err</span><span class="p">(</span><span class="s">"hb_cam_set_event_callback(%d) error %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">ret</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>If the diagnostic transmission function is enabled, the diagnostic information will be sent to the MCU side for processing when a fault occurs. In the transmitted message, the <cite>module_id</cite> and <cite>event_id</cite> are each filled with 2 bytes (LSB) of information in the payload, which can be used during processing.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Call_CustomSelfFaultHandle</span><span class="p">(</span><span class="n">uint16</span><span class="w"> </span><span class="n">ModuleId</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">EventId</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">EventLevel</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">EventState</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">Payload</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">PayloadLen</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="n">RetVal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Std_ReturnType</span><span class="p">)</span><span class="n">E_OK</span><span class="p">;</span>
+
+<span class="w">        </span><span class="cm">/* Here, the user parses the payload information */</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">RetVal</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The above is an example of the implementation on the MCU side. For more details, see: <a class="reference internal" href="../../j6_safety/stl/j6_safty_stl_handler_strategy_en.html"><span class="doc">J6X FUSA Error integration strategy</span></a>.</p>
+</section>
+</section>
+<section id="test-usage">
+<span id="id1"></span><h2 id="test-usage"><span class="section-number">1.2.3. </span>Test Usage<a class="headerlink" href="#test-usage" title="Link to this heading">¶</a></h2>
+<section id="diagnostic-switch">
+<h3 id="diagnostic-switch"><span class="section-number">1.2.3.1. </span>Diagnostic Switch<a class="headerlink" href="#diagnostic-switch" title="Link to this heading">¶</a></h3>
+<p>If the diagnostic function is integrated during compilation, it is enabled by default. If you want to actively turn off the diagnostic function at runtime, there are the following ways to do so:</p>
+<ul class="simple">
+<li><p>Configuration Method</p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"global"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"diag_disable"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Configuring Environment Variables Method</p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"global"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"env"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"CAM_DIAG_DISABLE"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Direct Environment Variable Method</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Execute before running. Diagnostic function: 0 – enabled by default, 1 – disabled</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">CAM_DIAG_DISABLE</span><span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+<p>The above methods can all be used to disable the diagnostic function, where the configuration method is mostly used for integration and solidification, and the environment variable method is more often used for temporary debugging. Please use according to your needs.</p>
+</section>
+<section id="diagnostic-report-and-callback-switch">
+<h3 id="diagnostic-report-and-callback-switch"><span class="section-number">1.2.3.2. </span>Diagnostic Report and Callback Switch<a class="headerlink" href="#diagnostic-report-and-callback-switch" title="Link to this heading">¶</a></h3>
+<p>With the diagnostic feature enabled, the handling of diagnostic reports supports reporting to the MCU and callback notifications to the application. By default, it does not report to the MCU but notifies via callback. If you want to modify this setting, there are the following methods:</p>
+<ul class="simple">
+<li><p>Configuring Environment Variables Method</p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"global"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"env"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"CAM_DIAG_REPORT"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Direct Environment Variable Method</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Execute before running. Select the diagnostic report mode (numeric): 0 – Not sent, recoverable (default),1 – Sent, recoverable,2 – Not sent, non-recoverable,3 – Sent, non-recoverable</span>
+
+<span class="nb">export</span><span class="w"> </span><span class="nv">CAM_DIAG_REPORT</span><span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+</section>
+<section id="test-example">
+<h3 id="test-example"><span class="section-number">1.2.3.3. </span>Test Example<a class="headerlink" href="#test-example" title="Link to this heading">¶</a></h3>
+<p>Here, the 1V test scenario 1V_OVX8B_RX0 is used as an example, with the E parameter enabling the callback test. For more scenarios, see: <a class="reference internal" href="sample_doc_platform_samples_camera_sample_en.html"><span class="doc">camera sample</span></a>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Enable or disable the corresponding report mode as needed,for example: 1 – Sent, recoverable：</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">CAM_DIAG_REPORT</span><span class="o">=</span><span class="m">1</span>
+<span class="c1"># then run the case：</span>
+/app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh<span class="w"> </span>evm_plus<span class="w"> </span>1V_IMX623_RX0<span class="w"> </span>E<span class="w"> </span>r100<span class="w"> </span>tb26
+<span class="c1"># or execute the bin:</span>
+/app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample<span class="w"> </span>-c<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_IMX623_RX0/hb_j6dev.json<span class="w"> </span>-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_IMX623_RX0/vpm_config.json<span class="w"> </span>-E<span class="w"> </span>-r<span class="w"> </span><span class="m">10</span><span class="w"> </span>-t<span class="w"> </span>b26
+</pre></div>
+</div>
+<p>During the execution of the above case, you can manipulate registers for error injection and clearing. This is just an example of one method. For more error injection methods, please refer to the peripheral vendor’s manual:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># error inject:</span>
+i2ctransfer<span class="w"> </span>-y<span class="w"> </span>-f<span class="w"> </span><span class="m">0</span><span class="w"> </span>w3@0x40<span class="w"> </span>0x00<span class="w"> </span>0x29<span class="w"> </span>0x10
+<span class="c1"># delay:</span>
+sleep<span class="w"> </span><span class="m">1</span>
+<span class="c1"># error fix:</span>
+i2ctransfer<span class="w"> </span>-y<span class="w"> </span>-f<span class="w"> </span><span class="m">0</span><span class="w"> </span>w3@0x40<span class="w"> </span>0x00<span class="w"> </span>0x29<span class="w"> </span>0x08
+</pre></div>
+</div>
+<p>The test log is as follows, showing several diagnostic event errors and recovery messages:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[camera_sample]:cam_cfg_file = /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_IMX623_RX0/hb_j6dev.json
+[camera_sample]:vio_cfg_file = /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_IMX623_RX0/vpm_config.json
+[camera_sample]:vflow_type = 0x4000000
+[camera_sample]:cam_diag_event = 1
+[camera_sample]:run_time = 100
+[camera_sample]:camera_sample start
+[camera_sample]:hb_vio_init(/app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_IMX623_RX0/vpm_config.json) ...
+[camera_sample]:hb_cam_init(0, /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_IMX623_RX0/hb_j6dev.json) ...
+[camera_sample]:  auto get 1 pipe mask 0x1 good 0xffffffff
+[camera_sample]:hb_cam_set_event_callback() ...
+[camera_sample]:hb_vio_start_pipeline(0) ...
+[camera_sample]:1 vflow_mask = 0x1...cam_goodmask = 0xffffffff, cam_resetmask = 0,reset_mask = 0
+[camera_sample]:thread cam0:CIM_ROI work
+[camera_sample]:camera flow0:t26-CIM_ROI frame 30: fps 30.00
+[camera_sample]:camera flow0:t26-CIM_ROI frame 60: fps 30.00
+[camera_sample]:camera flow0:t26-CIM_ROI frame 90: fps 30.00
+[camera_sample]:camera flow0:t26-CIM_ROI frame 120: fps 30.00
+[camera_sample]:camera flow0:t26-CIM_ROI frame 150: fps 30.00
+[camera_sample]:** p0 diag event: module_id=0xc011 event_id=0x0002 status=1
+[camera_sample]:** p0 diag event: module_id=0xc019 event_id=0x000f status=1
+[camera_sample]:** p0 diag event: module_id=0xc015 event_id=0x000f status=1
+[camera_sample]:** p0 diag event: module_id=0xc012 event_id=0x0002 status=1
+[camera_sample]:camera flow0:t26-CIM_ROI frame 180: fps 30.00
+[camera_sample]:camera flow0:t26-CIM_ROI frame 209: fps 29.00
+[camera_sample]:camera flow0:t26-CIM_ROI frame 238: fps 29.00
+[camera_sample]:** p0 diag event: module_id=0xc011 event_id=0x0002 status=0
+[camera_sample]:** p0 diag event: module_id=0xc019 event_id=0x000f status=0
+[camera_sample]:** p0 diag event: module_id=0xc015 event_id=0x000f status=0
+[camera_sample]:** p0 diag event: module_id=0xc012 event_id=0x0002 status=0
+[camera_sample]:camera flow0:t26-CIM_ROI frame 268: fps 30.00
+[camera_sample]:camera flow0:t26-CIM_ROI frame 298: fps 30.00
+[camera_sample]:camera flow0:t26-CIM_ROI frame 328: fps 30.00
+</pre></div>
+</div>
+<p>Also, there is relevant diagnostic and reporting information in <cite>slog2info | grep ALOG</cite> (corresponding to the Linux <cite>logcat</cite> command) (this is just an example; if there are changes in the log print information, it may not strictly correspond):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> ALOG: [I] [93404.875000][camera_diag_gpioe]:[gpioe_epoll_thread][409] egpio 490 status is 0
+ ALOG: [I] [93404.875000][camera_diag_mon]:[mon_report_status_changed][405] status_changed diag_id 0x3010ef, status 1,gpio 490, val0
+ ALOG: [I] [93404.875000][camera_diag_mon]:[mon_report_status_changed][405] status_changed diag_id 0x10f0ff, status 1,gpio 490, val0
+ ALOG: [I] [93404.976563][camera_diag_report]:[cam_diag_mapping][110] mapping: diag_id 0x102011 -&gt; module_id 0xc011, event_id 0x0002
+ ALOG: [I] [93404.976563][camera_diag_mon]:[mon_report_status_changed][396] status_changed diag_id 0x102011, status 2,bus 0, dev 0x2
+ ALOG: [I] [93404.976563][camera_diag_report]:[report_thread][193] &gt; module_id: 0xc011, event_id: 0x0002, status: 1 send call
+ ALOG: [W] [A][time_3 :93404 s, 976 ms] [U] stl_service Rcv_Occur_msg: 49169-2-NCF-Occur (65535, 65535, 65535)
+ ALOG: [I] [93404.976563][camera_diag_mon]:[mon_report_status_changed][396] status_changed diag_id 0x10f099, status 512,bus 0, dev 9
+ ALOG: [I] [93404.976563][camera_diag_report]:[cam_diag_mapping][110] mapping: diag_id 0x10f099 -&gt; module_id 0xc019, event_id 0x000f
+ ALOG: [I] [93404.976563][camera_diag_report]:[report_thread][193] &gt; module_id: 0xc019, event_id: 0x000f, status: 1 send call
+ ALOG: [W] [A][time_3 :93404 s, 976 ms] [U] stl_service Rcv_Occur_msg: 49177-15-NCF-Occur (65535, 65535, 65535)
+ ALOG: [I] [93404.976563][camera_diag_report]:[cam_diag_mapping][110] mapping: diag_id 0x10f055 -&gt; module_id 0xc015, event_id 0x000f
+ ALOG: [I] [93404.976563][camera_diag_mon]:[mon_report_status_changed][396] status_changed diag_id 0x10f055, status 32,bus 0, dev 01
+ ALOG: [I] [93404.976563][camera_diag_report]:[report_thread][193] &gt; module_id: 0xc015, event_id: 0x000f, status: 1 send call
+ ALOG: [W] [A][time_3 :93404 s, 977 ms] [U] stl_service Rcv_Occur_msg: 49173-15-NCF-Occur (65535, 65535, 65535)
+ ALOG: [I] [93404.976563][camera_diag_mon]:[mon_report_status_changed][396] status_changed diag_id 0x102022, status 4,bus 0, dev 0x0
+ ALOG: [I] [93404.976563][camera_diag_report]:[cam_diag_mapping][110] mapping: diag_id 0x102022 -&gt; module_id 0xc012, event_id 0x0002
+ ALOG: [I] [93404.976563][camera_diag_report]:[report_thread][193] &gt; module_id: 0xc012, event_id: 0x0002, status: 1 send call
+ ALOG: [W] [A][time_3 :93404 s, 979 ms] [U] stl_service Rcv_Occur_msg: 49170-2-NCF-Occur (65535, 65535, 65535)
+
+ ALOG: [I] [93406.789063][camera_diag_gpioe]:[gpioe_epoll_thread][409] egpio 490 status is 1
+ ALOG: [I] [93406.789063][camera_diag_mon]:[mon_report_status_changed][405] status_changed diag_id 0x10f0ff, status 0,gpio 490, val1
+ ALOG: [I] [93406.789063][camera_diag_mon]:[mon_report_status_changed][396] status_changed diag_id 0x102011, status 0,bus 0, dev 0x0
+ ALOG: [I] [93406.789063][camera_diag_report]:[cam_diag_mapping][110] mapping: diag_id 0x102011 -&gt; module_id 0xc011, event_id 0x0002
+ ALOG: [I] [93406.789063][camera_diag_report]:[report_thread][193] &gt; module_id: 0xc011, event_id: 0x0002, status: 0 send call
+ ALOG: [W] [A][time_7 :93406 s, 792 ms] [U] stl_service Rcv_Fixed_msg: 49169-2-NCF-Fixed (65535, 65535, 65535)
+ ALOG: [I] [93406.789063][camera_diag_report]:[cam_diag_mapping][110] mapping: diag_id 0x10f099 -&gt; module_id 0xc019, event_id 0x000f
+ ALOG: [I] [93406.789063][camera_diag_mon]:[mon_report_status_changed][396] status_changed diag_id 0x10f099, status 0,bus 0, dev 0x0
+ ALOG: [I] [93406.789063][camera_diag_report]:[report_thread][193] &gt; module_id: 0xc019, event_id: 0x000f, status: 0 send call
+ ALOG: [W] [A][time_7 :93406 s, 792 ms] [U] stl_service Rcv_Fixed_msg: 49177-15-NCF-Fixed (65535, 65535, 65535)
+ ALOG: [I] [93406.789063][camera_diag_report]:[cam_diag_mapping][110] mapping: diag_id 0x10f055 -&gt; module_id 0xc015, event_id 0x000f
+ ALOG: [I] [93406.789063][camera_diag_mon]:[mon_report_status_changed][396] status_changed diag_id 0x10f055, status 0,bus 0, dev 0x0
+ ALOG: [I] [93406.789063][camera_diag_report]:[report_thread][193] &gt; module_id: 0xc015, event_id: 0x000f, status: 0 send call
+ ALOG: [W] [A][time_7 :93406 s, 792 ms] [U] stl_service Rcv_Fixed_msg: 49173-15-NCF-Fixed (65535, 65535, 65535)
+ ALOG: [I] [93406.789063][camera_diag_mon]:[mon_report_status_changed][396] status_changed diag_id 0x102022, status 0,bus 0, dev 0x0
+ ALOG: [I] [93406.789063][camera_diag_report]:[cam_diag_mapping][110] mapping: diag_id 0x102022 -&gt; module_id 0xc012, event_id 0x0002
+ ALOG: [I] [93406.789063][camera_diag_report]:[report_thread][193] &gt; module_id: 0xc012, event_id: 0x0002, status: 0 send call
+ ALOG: [W] [A][time_7 :93406 s, 793 ms] [U] stl_service Rcv_Fixed_msg: 49170-2-NCF-Fixed (65535, 65535, 65535)
+...
+</pre></div>
+</div>
+<p>And corresponding diagnostic information is received in <cite>slog2info | grep -v ALOG</cite> (corresponding to the Linux <cite>dmesg</cite> command) (this is just an example; if there are changes in the log print information, it may not strictly correspond):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>fusa: [W|DIAG|diag.c+1098]: [A][time_4 :93404 s, 976 ms] [U] Rcv_Occur_msg: 49169-2-NCF-Occur (65535, 65535, 65535)payload(17 192 )
+fusa: [W|DIAG|diag_communication.c+117]: [A][time_6 :93404 s, 976 ms] [U] Ack from Rcore recv_Occur_msg: 49169-2-NCF-Occur (65535,)
+fusa: [D|DIAG|diag_communication.c+330]: [diag_ncf_event_ipc_send:330]hb_ipc_send succ! moduleid:49169, eventid:2
+fusa: [W|DIAG|diag.c+1098]: [A][time_4 :93404 s, 976 ms] [U] Rcv_Occur_msg: 49177-15-NCF-Occur (65535, 65535, 65535)payload(25 192)
+fusa: [W|DIAG|diag_communication.c+117]: [A][time_6 :93404 s, 978 ms] [U] Ack from Rcore recv_Occur_msg: 49177-15-NCF-Occur (65535)
+fusa: [D|DIAG|diag_communication.c+330]: [diag_ncf_event_ipc_send:330]hb_ipc_send succ! moduleid:49177, eventid:15
+fusa: [W|DIAG|diag.c+1098]: [A][time_4 :93404 s, 978 ms] [U] Rcv_Occur_msg: 49173-15-NCF-Occur (65535, 65535, 65535)payload(21 192)
+fusa: [W|DIAG|diag_communication.c+117]: [A][time_6 :93404 s, 980 ms] [U] Ack from Rcore recv_Occur_msg: 49173-15-NCF-Occur (65535)
+fusa: [D|DIAG|diag_communication.c+330]: [diag_ncf_event_ipc_send:330]hb_ipc_send succ! moduleid:49173, eventid:15
+fusa: [W|DIAG|diag.c+1098]: [A][time_4 :93404 s, 979 ms] [U] Rcv_Occur_msg: 49170-2-NCF-Occur (65535, 65535, 65535)payload(18 192 )
+fusa: [W|DIAG|diag_communication.c+117]: [A][time_6 :93404 s, 982 ms] [U] Ack from Rcore recv_Occur_msg: 49170-2-NCF-Occur (65535,)
+fusa: [D|DIAG|diag_communication.c+330]: [diag_ncf_event_ipc_send:330]hb_ipc_send succ! moduleid:49170, eventid:2
+fusa: [W|DIAG|diag.c+1098]: [A][time_8 :93406 s, 792 ms] [U] Rcv_Fixed_msg: 49169-2-NCF-Fixed (65535, 65535, 65535)payload(17 192 )
+fusa: [W|DIAG|diag_communication.c+117]: [A][time_10 :93406 s, 792 ms] [U] Ack from Rcore recv_Fixed_msg: 49169-2-NCF-Fixed (65535)
+fusa: [D|DIAG|diag_communication.c+330]: [diag_ncf_event_ipc_send:330]hb_ipc_send succ! moduleid:49169, eventid:2
+fusa: [W|DIAG|diag.c+1098]: [A][time_8 :93406 s, 792 ms] [U] Rcv_Fixed_msg: 49177-15-NCF-Fixed (65535, 65535, 65535)payload(25 192)
+fusa: [W|DIAG|diag_communication.c+117]: [A][time_10 :93406 s, 794 ms] [U] Ack from Rcore recv_Fixed_msg: 49177-15-NCF-Fixed (6553)
+fusa: [D|DIAG|diag_communication.c+330]: [diag_ncf_event_ipc_send:330]hb_ipc_send succ! moduleid:49177, eventid:15
+fusa: [W|DIAG|diag.c+1098]: [A][time_8 :93406 s, 792 ms] [U] Rcv_Fixed_msg: 49173-15-NCF-Fixed (65535, 65535, 65535)payload(21 192)
+fusa: [W|DIAG|diag_communication.c+117]: [A][time_10 :93406 s, 796 ms] [U] Ack from Rcore recv_Fixed_msg: 49173-15-NCF-Fixed (6553)
+fusa: [D|DIAG|diag_communication.c+330]: [diag_ncf_event_ipc_send:330]hb_ipc_send succ! moduleid:49173, eventid:15
+fusa: [W|DIAG|diag.c+1098]: [A][time_8 :93406 s, 793 ms] [U] Rcv_Fixed_msg: 49170-2-NCF-Fixed (65535, 65535, 65535)payload(18 192 )
+fusa: [W|DIAG|diag_communication.c+117]: [A][time_10 :93406 s, 798 ms] [U] Ack from Rcore recv_Fixed_msg: 49170-2-NCF-Fixed (65535)
+</pre></div>
+</div>
+<p>At the same time, the MCU side will receive the corresponding diagnostic report information (this is just an example; if there are changes in the log print information, it may not strictly correspond):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[092894.565341 0][M][time_5: 092889 s, 118 ms] Recv user ncf event: 49169-2-Occur (65535, 65535, 65535), Payload(17-192-02-00 00-00-00-00 00-00-00-00 00-00-00-00)
+[092894.567148 0]Customer handle(49169, 2, 2)
+[092894.567655 0][M][time_5: 092889 s, 118 ms] Recv user ncf event: 49177-15-Occur (65535, 65535, 65535), Payload(25-192-15-00 00-00-00-00 00-00-00-00 00-00-00-00)
+[092894.615512 0]Customer handle(49177, 15, 2)
+[092894.616032 0][M][time_5: 092889 s, 120 ms] Recv user ncf event: 49173-15-Occur (65535, 65535, 65535), Payload(21-192-15-00 00-00-00-00 00-00-00-00 00-00-00-00)
+[092894.617822 0]Customer handle(49173, 15, 2)
+[092894.665596 0][M][time_5: 092889 s, 121 ms] Recv user ncf event: 49170-2-Occur (65535, 65535, 65535), Payload(18-192-02-00 00-00-00-00 00-00-00-00 00-00-00-00)
+[092894.667405 0]Customer handle(49170, 2, 2)
+...
+[092897.224945 0]Customer handle(1, 2, 1)
+[092897.824788 0][M][time_9: 092892 s, 341 ms] Recv user ncf event: 49169-2-Fixed (65535, 65535, 65535), Payload(17-192-02-00 00-00-00-00 00-00-00-00 00-00-00-00)
+[092897.826571 0]Customer handle(49169, 2, 1)
+[092897.827081 0][M][time_9: 092892 s, 341 ms] Recv user ncf event: 49177-15-Fixed (65535, 65535, 65535), Payload(25-192-15-00 00-00-00-00 00-00-00-00 00-00-00-00)
+[092897.873790 0]Customer handle(49177, 15, 1)
+[092897.874309 0][M][time_9: 092892 s, 341 ms] Recv user ncf event: 49173-15-Fixed (65535, 65535, 65535), Payload(21-192-15-00 00-00-00-00 00-00-00-00 00-00-00-00)
+[092897.876100 0]Customer handle(49173, 15, 1)
+[092897.923964 0][M][time_9: 092892 s, 342 ms] Recv user ncf event: 49170-2-Fixed (65535, 65535, 65535), Payload(18-192-02-00 00-00-00-00 00-00-00-00 00-00-00-00)
+</pre></div>
+</div>
+</section>
+<section id="notices">
+<h3 id="notices"><span class="section-number">1.2.3.4. </span>Notices<a class="headerlink" href="#notices" title="Link to this heading">¶</a></h3>
+<p>The above example is merely a test case for single-channel access and injection testing on specific hardware, conducted under the assumption that diagnostic functions have already been implemented.
+For custom hardware and scenarios, it is necessary to configure according to the actual hardware and adapt the corresponding test injection commands for functional verification.</p>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="sample_doc_platform_samples_camera_sample_en.html" title="1.1. camera sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.1. </span>camera sample </span>
+              </div>
+            </a>
+          
+          
+            <a href="sample_doc_platform_samples_camera_partial_good_and_recovery_sample_en.html" title="1.3. camera partial good and recovery sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.3. </span>camera partial good and recovery sample </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

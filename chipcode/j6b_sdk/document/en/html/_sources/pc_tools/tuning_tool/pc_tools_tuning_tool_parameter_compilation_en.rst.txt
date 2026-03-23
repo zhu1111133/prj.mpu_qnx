@@ -1,0 +1,47 @@
+Compilation of Tuning Parameters
+===================================
+
+The compilation of tuning parameters involves converting the ISP's calibration parameters into a dynamic link library, facilitating the deployment of well-tuned parameters.
+The compilation method is divided into two processes: parameter saving and parameter compilation.
+
+Parameter Saving
+-------------------
+
+Open the control-tool utility and click on save static/dynamic calibration parameters to save the json file. The saving illustration is shown in the figure below.
+
+|image9|
+
+The saved json parameters are named static-calibrations.json and dynamic-calibrations.json by default. Since the default names are not easily recognizable, it is recommended to rename them in the format of module name + number of patterns + output mode + module manufacturer + dynamic/static.json.
+Customers can also name them according to their own preferences, but they must end with _dynamic.json or _static.json.
+
+Compilation Process
+------------------------
+
+Each version of the SDK provides a complete compilation tool. Execute 'make' in the directory hbre/camsys/libcam/src/tools/host_calibration/json2c to compile the j2cf tool, and then copy it to the directory hbre/camsys/libcam/src/tools/host_calibration/generate_lib.
+After configuring the environment variables, run the compilation command: bd sys "cd hbre/camsys/libcam/src/tools/host_calibration/generate_lib; make all", which will generate the dynamic link library \*.so, intermediate files \*.c, and backup files \*.tar.gz.
+The compiled files are illustrated in the figure below.
+
+|image10|
+
+Illustration of Compiled Files
+
+Parameter Deployment
+-----------------------
+
+After compilation, place the dynamic link library \*.so into the development board. When calib\_lname is not set or is empty, the system defaults to the tuning parameter library.
+If users need to use a custom tuning parameter library, modify the calib\_lname field in hb_j6dev.json, as shown in the figure.
+
+|image11|
+
+Illustration of Modifications for Parameter Deployment
+
+
+.. |image9| image:: media_en/image9.png
+   
+   
+.. |image10| image:: media_en/image10.png
+   
+   
+.. |image11| image:: media_en/image11.png
+   
+   

@@ -1,0 +1,19 @@
+.. generated toc file
+
+基础接口
+=========
+
+.. toctree::
+   :caption: Contents:
+
+   ./api_basic_overview.rst
+   ./api_basic_BPU_Platform_API.rst
+   ./api_basic_VDSP.rst
+   ./api_basic_Security_API.rst
+   ./api_basic_hbmem.rst
+   ./api_basic_ota.rst
+   ./api_basic_boardinfo.rst
+   ./api_basic_powerctl.rst
+   ./api_basic_timesynchal.rst
+   ./api_basic_ipcf/index.rst
+   ./api_basic_diagnosis.rst

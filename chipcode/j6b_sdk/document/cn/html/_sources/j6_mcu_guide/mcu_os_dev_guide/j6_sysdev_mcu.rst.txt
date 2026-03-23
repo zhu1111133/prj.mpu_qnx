@@ -1,0 +1,1175 @@
+.. _MCU最小系统开发:
+
+MCU最小系统开发
+===============
+
+
+MCU启动过程
+-------------------
+
+请参考 :doc:`MCU Boot模式 <../mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_bootmode>` 中的流程说明。
+
+启动代码说明
+------------
+MCU的启动主要代码为startup.s，负责MCU CPU必要的初始化。
+
+硬件注意事项
+~~~~~~~~~~~~~
+
+1. J6X上的MCU核是ARM R52+核，默认上电处于ARM状态；
+2. MCU的地址空间，包括GIC等寄存器区域，和ARM默认的MPU background region属性不同，需要重配，否则访问寄存器空间可能会导致异常；
+3. 支持单精度硬件浮点运算，不支持SIMD；
+
+功能说明
+~~~~~~~~~~~~~
+以GreenHills的启动代码为例，主要功能如下：
+
+1. 启动代码第一条指令是A32指令，然后通过跳转指令切换到T32指令：
+
+	.. code:: text
+
+		.section ".os_boot", "ax"
+		.arm
+
+		.global os_test_target_arm_start
+		.global os_test_target_thumb_start
+		.align   32 ; Necessary alignment seen on first hardware
+		os_test_target_arm_start:
+		ldr	lr, .L1
+		bx  lr
+		.L1:
+		.data.w os_test_target_thumb_start + 1
+
+2. 在做其他操作前，通过MPU配置后续可能用到的各个地址空间，在 MPU_Init这个标号：
+
+	.. code:: text
+
+		MPU_Init:
+			//.....其他省略
+
+			/* region 0:mcu internal gic & peripheral*/
+			/* Device memory attribute            */
+			ldr r0, =0                /* Region 7 */
+			mcr p15, 4, r0, c6, c2, 1 /* Write HPRSELR */
+			mcr p15, 0, r0, c6, c2, 1 /* Write PRSELR */
+
+			ldr r0, =0x10000000       /* Start address */
+			orr r0, r0, #0x13         /* SH=2, AP=1, XN=1*/
+			mcr p15, 4, r0, c6, c3, 0 /* Write HPRBAR */
+			mcr p15, 0, r0, c6, c3, 0 /* Write PRBAR */
+
+			ldr r0, =0x101FFFFF       /* End address */
+			sub r0, r0, #1
+			and r0, r0, #0xFFFFFFC0
+			orr r0, r0, #0x7          /* AttrIndex=3, Device memory, enable region */
+			mcr p15, 4, r0, c6, c3, 1 /* Write HPRLAR */
+			mcr p15, 0, r0, c6, c3, 1 /* Write PRLAR */
+
+			/* region 1: xSPI*/
+			/* Device memory attribute*/
+			ldr r0, =1               /* Region 11 */
+			mcr p15, 4, r0, c6, c2, 1 /* Write HPRSELR */
+			mcr p15, 0, r0, c6, c2, 1 /* Write PRSELR */
+
+			ldr r0, =0x18000000         /* Start address */
+			orr r0, r0, #0x13          /* SH=2, AP=1, XN=1*/
+			mcr p15, 4, r0, c6, c3, 0 /* Write HPRBAR */
+			mcr p15, 0, r0, c6, c3, 0 /* Write PRBAR */
+
+			ldr r0, =0x1FFFFFFF       /* End address */
+			and r0, r0, #0xFFFFFFC0
+			orr r0, r0, #0x7          /* AttrIndex=3, Device memory, enable region */
+			mcr p15, 4, r0, c6, c3, 1 /* Write HPRLAR */
+			mcr p15, 0, r0, c6, c3, 1 /* Write PRLAR */
+
+			//.....其他省略
+
+			/*---------------region 4 mcu sram, core stacks---------------*/
+			/* Normal Memory attribute */
+			ldr r0, =4                /* Region 5 */
+			mcr p15, 4, r0, c6, c2, 1 /* Write HPRSELR */
+			mcr p15, 0, r0, c6, c2, 1 /* Write PRSELR */
+
+			ldr r0, =__STACK_CORE00_START       /* Start address */
+			and r0, r0, #0xFFFFFFC0
+			orr r0, r0, #0x2          /* SH=0, AP=1, XN=0*/
+			mcr p15, 4, r0, c6, c3, 0 /* Write HPRBAR */
+			mcr p15, 0, r0, c6, c3, 0 /* Write PRBAR */
+
+			ldr r0, =__STACK_CORE10_END      /* End address */
+			sub r0, r0, #0x1
+			and r0, r0, #0xFFFFFFC0
+			orr r0, r0, #0x1          /* AttrIndex=0, cacheable, enable region */
+			mcr p15, 4, r0, c6, c3, 1 /* Write HPRLAR */
+			mcr p15, 0, r0, c6, c3, 1 /* Write PRLAR */
+
+			//.....其他省略
+
+3. MPU Region4开始是MCU sram/dram区域，根据实际使用情况切分。用户可以按照自己的需求，切分sram/dram，并配置各个切分区域的属性，比如Sharebility、Cacheability等，启动代码对这一部分的配置仅供参考。
+
+.. attention::
+
+	用户要根据自己项目上的要求，对MCU存放代码、数据等区域做细致的划分来符合自己项目上各种功能的访问要求，地平线文档中的内容只作为参考。
+	
+	如果客户镜像中各个Section的排布和地平线的版本不一样，那MPU的配置必须随之变更，否则系统可能会运行异常。
+
+4. 地平线版本中重要的MPU region说明如下：
+
+.. attention::
+
+    ARM R52的background region和地平线J6X芯片上实际实现的Memory Map是有差异的。
+
+    比如0x1000_0000在ARM的background region中默认是属于Normal Memory空间，但在J6X芯片上这段地址空间对应是GIC这种device类的寄存器空间。
+
+    所以，像这种芯片实际与background region有差异的区域，在进行访问之前，一定要通过MPU将Memory类型和J6X芯片实际实现保持一致，否则会导致访问异常。
+
+    这些区域都是MCU正常运行可能需要访问的空间，缺少这些空间的配置，可能会导致运行异常。
+
+    客户在自己的版本中请保持和地平线给的代码一样的地址空间属性配置。SRAM/DRAM区域，客户则可以根据自己项目的需求做不同的切分。
+
++------------+-------------+-------------+---------------+----------------------------+
+| MPU region | 起始地址    | 结束地址    | memory类型    | 说明                       |
++============+=============+=============+===============+============================+
+| 0          | 0x10000000  | 0x101FFFFF  | Device memory |MCU GIC寄存器所在地址空间， |
+|            |             |             |               |影响对GIC寄存器的访问       |
++------------+-------------+-------------+---------------+----------------------------+
+| 1          | 0x18000000  | 0x1FFFFFFF  | Device memory | XSPI所在地址空间，         |
+|            |             |             |               | 影响MCU对flash的使用       |
++------------+-------------+-------------+---------------+----------------------------+
+| 2          | 0x20000000  | 0x209FFFFF  | Device memory | MCU各种寄存器地址空间，    |
+|            |             |             |               | 影响对MCU寄存器的访问      |
++------------+-------------+-------------+---------------+----------------------------+
+| 3          | 0x21000000  | 0x2FFFFFFF  | Device memory |Acore寄存器区域             |
+|            |             |             |               |影响MCU对Acore寄存器的访问  |
++------------+-------------+-------------+---------------+----------------------------+
+
+5. 启动代码接下来做了enable_prefetch、enable_peri_secure、使能VFP、配置SYSCNT寄存器等操作，建议客户保留这些代码。
+
+6. 接下来是做栈的初始化，每个core都有自己的一段栈区域。启动代码初始化了R52+上abort、undefined、system mode的栈寄存器，并没有初始化配置irq、fiq、svc mode的栈寄存器。客户需要根据自己OS的情况，确定R52+各个模式的栈寄存器是否需要初始化:
+
+	.. code:: asm
+
+		dostack:
+			msr     sp_abt, r2                  ; Allow 256 bytes for abort stack
+			sub     r2, r2, #0x100
+
+			msr     sp_und, r2                  ; Allow 256 bytes for undef stack
+			sub     r2, r2, #0x100              ; prepare stack starting point for hyp context
+
+			mov     sp, r2                      ; set stack pointer for hyp
+
+.. attention::
+
+	栈的初始化，在地平线的示例代码中只初始化了abort、undefined、system mode这三个模式下的sp，如果客户的系统会用到其他的模式，那对应模式下sp初始化需要客户根据实际需求完成。
+
+7. 紧接着让当前core从hyper模式跳转到el1的system mode，对应关键代码在enter_el1_mode：
+
+	.. code:: asm
+
+		enter_el1_mode:
+			mrs     r0, cpsr    ; read cpsr
+			mov     r1, #0x3f
+			bfi     r0, r1, #0, #6 ; svc bits,AIF mask
+			msr     spsr_hyp, r0
+
+			// location to branch to when leaving hypervisor
+			adr     r0, continue_in_el1_mode
+			msr     elr_hyp, r0
+
+			mov     r0, r13
+			dsb
+			isb
+			eret
+
+			; note this must be 16byte boundray or cpu will run in problem
+			.balign 32
+		continue_in_el1_mode:
+			mov     r13, r0
+
+8. 之后对于主核，会跳转到zero_memory函数，对.bss这样段进行清零。对于从核，直接跳转到main。这个zero_memory函数在Target.c中，用户可以在里面添加对其他各种需要清零的区域进行操作的逻辑：
+
+.. code:: asm
+
+	finalize_crt0:
+		; Ensure all writes to system registers have taken place
+			dsb
+			isb
+
+		; Check if master core or slave core
+		cmp   r5, #0
+		beq   crt_start
+
+	.need main
+		b     main
+
+	crt_start:
+	.need zero_memory
+		bl    zero_memory  @zero all bss memory, only master core need do this
+		b     main
+
+	.end
+
+
+9. 主核启动后，就可以通过主核来启动从核，这个要符合一定的流程，详细解释在 :ref:`从核启动 <从核启动>` 章节。
+
+.. _从核启动:
+
+从核启动
+---------
+
+以J6B为例，一共有两个cluster，这两cluster上的核已经被硬件设置成lock-step模式，呈现出来软件可以看到就是两个核。这两个cluster不支持split使用。
+
+lock-step模式启动从核
+~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: c
+
+	void bootup_other_cluster(void)
+	{
+		uint32 i = 0;
+		uint32 flag = 0;
+
+		// 释放cluster1 reset
+		*(volatile uint32 *)(MCU_CLU_RST_CFG_REG) &= 0x01;
+		OS_DMB();
+		OS_ISB();
+
+		// cluster1 core的向量表设置
+		*(volatile uint32 *)(MCU_CLU1_C0_VECTOR_REG) = (uint32)&os_test_target_arm_start;
+		OS_DMB();
+		OS_ISB();
+
+		// 使能cluster1上两个core的wakeup_en
+		*(volatile uint32 *)(MCU_CLU1_C0_CFG_REG) |= 0x80;
+
+		OS_DMB();
+		OS_ISB();
+
+		// 使能cluster1上两个core的wakeup_req
+		*(volatile uint32 *)(MCU_CLU1_C0_CFG_REG) |= 0x01;
+
+		OS_DMB();
+		OS_ISB();
+
+		// 检查cluster1是不是在run mode
+		i = *(volatile uint32 *)(MCU_CORE_STATUS_REG);
+		while (flag == 0)
+		{
+			if ((i & 0x84) == 0x84)
+			{
+				flag = 1;
+			}
+			i = *(volatile uint32 *)(MCU_CORE_STATUS_REG);
+		}
+
+		// 释放cluster1上core的halt
+		*(volatile uint32 *)(MCU_CLU1_CFG_REG) &= ~(0x02);
+		OS_DMB();
+		OS_ISB();
+
+	}
+
+.. _MCU镜像layout:
+
+MCU镜像layout
+-------------
+
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| 区域名称            | 起始地址      | 占用大小        | 作用                                                                                     |    权限       |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| MCU_STACK           | 0x3FEAC000    | 32K             | MCU栈区域，每个核16K。实际版本中可能会变动                                               | Acore不可读写 |
+|                     |               |                 |                                                                                          |               |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| MCU_BSS             | 0x3FEB4000    | 720K            | MCU BSS数据区域。实际版本中可能会变动                                                    | Acore不可读写 |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| MCU_DATA            | 0x3FF68000    | 504K            | MCU DATA数据区域，有初始化值。                                                           | Acore只读     |
+|                     |               |                 | 修改请特别注意，参考：:ref:`链接脚本与yaml特殊地址说明 <链接脚本与yaml特殊地址说明>`     |               |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| LOG_SHARE_Reserved  | 0x3FFE6000    | 8K              | MCU log存放的空间，log会循环覆盖                                                         |Acore可读写    |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| CRYPTO_Reserved     | 0x3FFE8000    | 32K             | HSM、MCU crypto和fusa需要空间                                                            | Acore只读     |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| HSM_Reserved        | 0x3FFF0000    | 20K             | HSM和opentee镜像需要空间，给HSM核专用                                                    | Acore只读     |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| LOG_HSM_Reserved    | 0x3FFF5000    | 8K              | HSM log需要空间，log会循环覆盖                                                           | Acore只读     |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| AON_SRAM_Reserved   | 0x3FFF7000    | 32K             | 软件AON保留区域                                                                          | Acore可读写   |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| CUSTOMER_Reserved   | 0x3FFFF000    | 4K              | 用户预留                                                                                 | Acore只读     |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| FLASH_STARTUP       | 0x40000000    | 16K             | 启动代码位置，第一条指令一定要放在0x40000000.                                            | Acore只读     |
+|                     |               |                 | ，否则从SBL跳转到MCU镜像执行会异常                                                       |               |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| FIXVARADDR_Reserved | 0x40004000    | 24K             | 地平线发布的版本中用于debug的区域，                                                      | Acore只读     |
+|                     |               |                 | 比如linux侧通过设备节点获取mcu version功能。                                             |               |
+|                     |               |                 | 如果客户没有集成此类功能，该区域可以用作其他用途。                                       |               |
+|                     |               |                 | 该区域删除或者变更用途，会影响acore查询MCU版本号功能，                                   |               |
+|                     |               |                 | 具体请参考：                                                                             |               |
+|                     |               |                 | :ref:`检查MCU firmware的版本 <检查MCU firmware的版本>`                                   |               |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| FLASH               | 0x4000A000    | 6049K           | 代码使用的区域                                                                           | Acore只读     |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| APP_HEAP_Reserved   | 0x405F2400    | 32K             | 地平线发布的版本上层应用动态分配buffer需要的空间，                                       | Acore只读     |
+|                     |               |                 | 如果没有使用地平线给的上层应用，用户可以随意使用                                         |               |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| LOG_LEGACY_Reserved | 0x405FA400    | 8K              | 为兼容预留的区域，暂无实际用途                                                           | Acore只读     |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| SCMI_IPC_Reserved   | 0x405FC400    | 12K             | SCMI IPC通信需要的空间，用于buffer及关键数据                                             | Acore可读写   |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| PMCFG_Reserved      | 0x405FF400    | 2K              | partitionManagement预留数据区域，目前暂未使用                                            | Acore可读写   |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| REGMAP_Reserved     | 0x405FFC00    | 1K              | 和Acore握手数据，如果该区域被覆写，                                                      | Acore可读写   |
+|                     |               |                 | 会导致Acore侧regmap读写不采用mcu代理而是本地mmio的形式                                   |               |
+|                     |               |                 | ，但是由于开启firewall后acore无读写相关寄存器权限，                                      |               |
+|                     |               |                 | 将导致Acore出现SError                                                                    |               |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| IPC_Reserved        | 0x40600000    | 16384K          | IPC buffer及关键数据存储区域                                                             | Acore可读写   |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| XDOMAIN_A_Rserved   | 0x41600000    | 5120K           | 跨域空间A                                                                                | Acore只读     |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| XDOMAIN_B_Rserved   | 0x41B00000    | 5120K           | 跨域空间B                                                                                | Acore可读写   |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| OPTEE_Reserved      | 0x42000000    | 30720K          | optee使用空间                                                                            | Acore可读写   |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| CFG_REGION_Reserved | 0x43E00000    | 4K              | ddr信息使用空间                                                                          | Acore可读写   |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| SPL_DDR_Reserved    | 0x43E01000    | 1536K           | SPL使用空间                                                                              | Acore可读写   |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| OTAFLASH_Reserved   | 0x43F81000    | 3580K           | OTA临时使用空间                                                                          | Acore只读     |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+| IPC_OTA_Reserved    | 0x44300000    | 5120K           | OTA IPC使用空间                                                                          | Acore可读写   |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+---------------+
+
+
+
+.. note::
+
+	上述表格中列出的权限仅供参考。用户可以根据项目的需求更改。权限的配置在Target目录下Target.c文件的PreOS_Firewall_Config函数中。
+
+.. attention::
+	
+	0x40000000是代码起始地址，MCU镜像启动代码第一条指令(startup.s文件中)会放在该地址。请保证该位置为MCU启动第一条指令位置，否则从SBL跳转到MCU镜像运行时会有异常。如果想修改MCU镜像的启动第一条指令所在位置，需要同时修改SBL代码中跳转MCU运行的地址，编译出新的SBL镜像，再配合自己修改过MCU启动地址的镜像运行。
+
+.. attention::
+
+	如果需要改动MCU_DATA请特别注意，参考说明：:ref:`链接脚本与yaml特殊地址说明 <链接脚本与yaml特殊地址说明>`
+
+.. attention::
+
+	MCU无权限访问0x44800000之后的地址空间.
+
+下面是地平线版本中的链接文件，解释了链接脚本中提供的一些变量作用：
+
+.. code:: bash
+
+	MEMORY {
+		MCU_STACK           : org = 0x3FEAC000, len = 32K    # mcu stack
+		MCU_BSS             : org = 0x3FEB4000, len = 720K   # mcu bss
+		MCU_DATA            : org = 0x3FF68000, len = 504K   # mcu data
+		LOG_SHARE_Reserved  : org = 0x3FFE6000, len = 8K     # for log
+		CRYPTO_Reserved     : org = 0x3FFE8000, len = 32K    # hsm crypto
+		HSM_Reserved        : org = 0x3FFF0000, len = 20K    # for hsm
+		LOG_HSM_Reserved    : org = 0x3FFF5000, len = 8K     # for hsm log
+		AON_SRAM_Reserved   : org = 0x3FFF7000, len = 32K    # for aon use
+		CUSTOMER_Reserved   : org = 0x3FFFF000, len = 4K     # for customer use
+		FLASH_STARTUP       : org = 0x40000000, len = 16K    # startup code
+		FIXVARADDR_Reserved : org = 0x40004000, len = 24K    # for debug
+		FLASH               : org = 0x4000A000, len = 6049K  # OS/APP etc.
+		APP_HEAP_Reserved   : org = 0x405F2400, len = 32K    # for app malloc
+		LOG_LEGACY_Reserved : org = 0x405FA400, len = 8K     # for log
+		SCMI_IPC_Reserved   : org = 0x405FC400, len = 12K    # for scmi
+		PMCFG_Reserved      : org = 0x405FF400, len = 2K     # for partionmanagement
+		REGMAP_Reserved     : org = 0x405FFC00, len = 1K     # for regmap
+		IPC_Reserved        : org = 0x40600000, len = 16384K # for ipc/ota ipc
+		XDOMAIN_A_Rserved   : org = 0x41600000, len = 5120K  # cross domain A
+		XDOMAIN_B_Rserved   : org = 0x41B00000, len = 5120K  # cross domain B
+		OPTEE_Reserved      : org = 0x42000000, len = 30720K # for optee use
+		CFG_REGION_Reserved : org = 0x43E00000, len = 4K     # for spl info region
+		SPL_DDR_Reserved    : org = 0x43E01000, len = 1536K  # for spl use
+		OTAFLASH_Reserved   : org = 0x43F81000, len = 3580K  # for OTA temp use
+		IPC_OTA_Reserved    : org = 0x44300000, len = 5120K  # for OTA ipc use
+	}
+
+	SECTIONS {
+
+		.stack NOLOAD ALIGN(64) MIN_SIZE(16384) : {
+		*(.stack)
+		} > MCU_STACK
+
+		.stack_1 NOLOAD ALIGN(64) MIN_SIZE(16384): {
+			*(.stack_1)
+		} > .
+
+		__STACK_CORE00_START    =   ADDR(.stack ); # Physical core 0 Logical core 0
+		__STACK_CORE10_START    =   ADDR(.stack_1); # Physical core 1 Logical core 1
+		__STACK_CORE00_END      =   ENDADDR(.stack ); # Physical core 0 Logical core 0
+		__STACK_CORE10_END      =   ENDADDR(.stack_1); # Physical core 1 Logical core 1
+
+		.bss CLEAR NOLOAD ALIGN(64): {
+			*(.bss)
+			*(.os_bss)
+		} > MCU_BSS
+
+		.bss_0 CLEAR NOLOAD ALIGN(64): {
+			*(.bss_0)
+		} > .
+
+		.mcal_bss CLEAR NOLOAD ALIGN(64): {
+			*(.mcal_bss)
+		} > .
+
+		.mcal_shared_bss CLEAR NOLOAD ALIGN(64): {
+			*(.mcal_shared_bss)
+		} > .
+
+		.ipc_mdma : {
+			*(.ipc_mdma)
+		} > .
+
+		__BSS_START    =   ADDR(MCU_BSS);
+		__BSS_END      =   ENDADDR(.mcal_shared_bss);
+
+		.data_0 ALIGN(32): {
+			*(.data_0)
+		} > MCU_DATA
+
+		.data_1 : {
+			*(.data_1)
+		} > .
+
+		.global_data : {
+			*(.global_data)
+			*(.data)
+			*(.os_data)
+			*(.os_init_data)
+		} > .
+
+		.mcal_data : {
+			*(.mcal_data)
+		} > .
+
+		.mcal_shared_data : {
+			*(.mcal_shared_data)
+		} > .
+
+		__NOCACHE_SRAM_START =   ADDR(MCU_BSS);
+		__NOCACHE_SRAM_END   =   ENDADDR(CUSTOMER_Reserved);
+
+		.startup_text : {
+			*(.startup_text)
+			*(.os_boot)
+		} > FLASH_STARTUP
+
+		.varptrtab_rodata ALIGN(4) :
+		{
+			"*(SORT(.rodata_varptrtab))"
+		} > FIXVARADDR_Reserved
+
+		.shellCommand : {
+			*(shellCommand)
+		} > FLASH
+
+		.mcal_text : {
+			*(.mcal_text)
+		} > .
+
+		.mcal_const_cfg : {
+			*(.mcal_const_cfg)
+		} > .
+
+		.mcal_const : {
+			*(.mcal_const)
+		} > .
+
+		.os_text ALIGN(32): {
+			*(.os_text)
+			*(.os_cbk_code)			# Os Callbacks
+			*(.os_text)      		# OS code.
+			*(.os_init)
+		} > .
+
+		.os_vectors_0 : {
+			*(.os_vectors_0)
+			*(.interrupts)
+		} > .
+
+		.os_vectors_1 : {
+			*(.os_vectors_1)
+		} > .
+
+		.core_text_0 ALIGN(32): {
+			*(.os_text_core0)			# OS code for core 0.
+			*(.app_text)				# App code
+			*(.text)					# Application code
+			*(.core_text_0)
+		} > .
+
+		.core_text_1 : {
+			*(.os_text_core1)			# OS code for core 1.
+			*(.core_text_1)
+		} > .
+
+		.common_text : {
+			*(.common_text)
+		} > .
+
+		.const ALIGN(32): {
+			*(.const)
+			*(.rodata)
+			*(.os_init_const)
+			*(.os_const)
+			*(.os_const_core0)
+			*(.os_const_core1)
+		} > .
+
+		# GHS needed
+		.secinfo ALIGN(32): > .
+		.syscall ALIGN(32): > .
+		.intercall ALIGN(32): > .
+
+		.u_boot_list ALIGN(4): {
+			"*(SORT(.u_boot_list*))"
+			. = ALIGN(4);
+		} > .
+
+		__COMMON_RO_START     =   ADDR(.startup_text);
+		__COMMON_RO_END       =   ENDADDR(.u_boot_list);
+
+		// these are the placeholders
+		// to prevent mcu uexeceted use
+		.CRYPTO CLEAR NOLOAD: {
+			*(.crypto)
+		} > CRYPTO_Reserved
+
+		.HSM CLEAR NOLOAD: {
+			*(.hsm)
+		} > HSM_Reserved
+
+		.LOG_HSM CLEAR NOLOAD: {
+			*(.hsm)
+		} > LOG_HSM_Reserved
+
+		.AON_SRAM CLEAR NOLOAD: {
+			*(.aon_sram)
+		} > AON_SRAM_Reserved
+
+		.CUSTOMER CLEAR NOLOAD: {
+			*(.customer)
+		} > CUSTOMER_Reserved
+
+		.LOG_SHARE CLEAR NOLOAD: {
+			*(.log_share)
+		} > LOG_SHARE_Reserved
+
+		.LOG_LEGACY CLEAR NOLOAD: {
+			*(.log_legacy)
+		} > LOG_LEGACY_Reserved
+
+		.SCMI_IPC CLEAR NOLOAD ALIGN(4096): {
+			*(.scmi_ipc)
+		} > SCMI_IPC_Reserved
+
+		.PMCFG CLEAR NOLOAD: {
+			*(.pmcfg)
+		} > PMCFG_Reserved
+
+		.REGMAP CLEAR NOLOAD: {
+			*(.regmap)
+		} > REGMAP_Reserved
+
+		.IPC CLEAR NOLOAD: {
+			*(.ipc)
+		} > IPC_Reserved
+
+		.XDOMAIN_A CLEAR NOLOAD: {
+			*(.xdomain_a)
+		} > XDOMAIN_A_Rserved
+
+		.XDOMAIN_B CLEAR NOLOAD: {
+			*(.xdomain_b)
+		} > XDOMAIN_A_Rserved
+
+		.OTAFLASH CLEAR NOLOAD: {
+			*(.otaflash)
+		} > OTAFLASH_Reserved
+
+
+		__MCU_DDR_DATA_START    =   ADDR(APP_HEAP_Reserved);
+		__MCU_DDR_DATA_END      =   ENDADDR(XDOMAIN_B_Rserved);
+
+		__MCU_DDR_DATA_START_2  =   ADDR(SPL_DDR_Reserved);
+		__MCU_DDR_DATA_END_2    =   ENDADDR(IPC_OTA_Reserved);
+
+		__ghsbegin_heap         =   ADDR(APP_HEAP_Reserved);
+		__ghsend_heap           =   ENDADDR(APP_HEAP_Reserved);
+
+		__SCMI_IPC_START_ADDR   =   ADDR(SCMI_IPC_Reserved);
+	}
+
+
+.. attention::
+
+	在上述SRAM的排布中， 强烈建议客户不要修改SCMI_IPC_Reserved及其之后内存区域的地址。
+	这些区域是系统跨域共享数据会使用的关键位置，修改可能导致异常。
+
+SBL_Reserved区域在MCU镜像运行之后就可以随意使用。一些MCU镜像运行起来之后才会实际使用的空间，比如栈/堆等就可以利用这些区域。
+
+如果需要调整SRAM区域分配，请参考文档 :doc:`MCU SRAM调整指导 <j6_sysdev_mcu_7_sram_partition>` 。
+
+
+.. _MPU相关寄存器:
+
+Cache/MPU使用说明
+-----------------
+
+R52+上对于一段内存空间的instruction cache和data cache属性，受到多个MPU配置参数影响，本小节主要总\
+结都有哪些参数会对cache属性造成哪些影响。相关内容来自ARM文档，可至ARM官网查询更多细节。
+
+.. attention::
+
+	ARM官方文档： `Arm® Cortex®-R52+ Processor Technical Reference Manual <https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation>`_
+
+1. SCTLR寄存器
+
+SCTLR寄存器的第2位对应全局d-cache的配置，第12位对应全局i-cache的配置，配置为1使能cache。
+
+.. code:: bash
+
+	mrc p15, 0, r0, c1, c0, 0
+	orr r0, r0, #(0x1 << 12)    /*i-cache enable*/
+	orr r0, r0, #(0x1 << 2)     /*d-cache enable*/
+	mcr p15, 0, r0, c1, c0, 0
+
+2. PRBAR寄存器
+
+PRBAR(Protection Region Base Address Register)，即基地址设置寄存器，为32位寄存器。提供\
+直接(PRBARn)和间接(PRBAR)两种访问机制，其中间接访问需要PRSELR寄存器配合使用。
+
+**使用方法：**
+
+直接访问：
+
+.. code:: bash
+
+	MRC p15, 0, <Rt>, c6, c8+n[3:1], 4n[0] ; Read PRBARn into Rt
+	MCR p15, 0, <Rt>, c6, c8+n[3:1], 4*n[0] ; Write Rt into PRBARn
+
+间接访问：
+
+首先设置PRSELR寄存器：
+
+.. code:: bash
+
+	ldr r0, =0                /* Region 0 */
+	mcr p15, 0, r0, c6, c2, 1 /* Write PRSELR */
+
+接着写PRLAR寄存器：
+
+.. code:: bash
+
+	MRC p15, 0, <Rt>, c6, c3, 1 ; Read PRLAR into Rt
+	MCR p15, 0, <Rt>, c6, c3, 1 ; Write Rt to PRLAR
+
+**寄存器各位的定义**
+
++--------+---------+------------------------------------------------------------------+
+| Bits   | Name    | Function                                                         |
++========+=========+==================================================================+
+| [31:6] | BASE    | 对应区域开始地址的前26位，后6位地址默认为0，无法设置             |
++--------+---------+------------------------------------------------------------------+
+| [5]    | None    | 保留位                                                           |
++--------+---------+------------------------------------------------------------------+
+| [4:3]  | SH[1:0] | sharebility属性设置位                                            |
++--------+---------+------------------------------------------------------------------+
+| [2:1]  | AP[2:1] | 访问权限设置位                                                   |
++--------+---------+------------------------------------------------------------------+
+| [0]    | XN      | 是否永远不执行                                                   |
++--------+---------+------------------------------------------------------------------+
+
+Normal Memory下SH的编码含义
+
++---------+-----------------+---------------------------------------------------------+
+| SH[1:0] | Normal Memory   | Node                                                    |
++=========+=================+=========================================================+
+| 0b00    | Non-shareable   | 不可共享                                                |
++---------+-----------------+---------------------------------------------------------+
+| 0b01    | UNPREDICTABLE   | 保留位                                                  |
++---------+-----------------+---------------------------------------------------------+
+| 0b10    | Outer Shareable | 此内存可以被Inner Shareable和Outer Shareable域共享      |
++---------+-----------------+---------------------------------------------------------+
+| 0b11    | Inner Shareable | 只可以在此域共享                                        |
++---------+-----------------+---------------------------------------------------------+
+
+对于任何类型的Device memory或Normal Non-cacheable Memory，SH的字段被忽略。
+
+.. attention:: 对于d-cache，对应的内存属性只有配置为Non-shareable相应区域的d-cache才使能，否则其属性为Non-cacheable，这是R52内存的默认性质。
+
+3. PRLAR寄存器
+
+PRLAR(Protection Region Limit Address Register)，即限制地址设置寄存器，与PRBAR类似，也有直\
+接和间接访问两种方式访问机制。
+
+**使用方法：**
+
+直接访问：
+
+.. code:: bash
+
+	MRC p15, 0, <Rt>, c6, c8+n[3:1], 4n[0]+1 ; Read PRLARn into Rt
+	MCR p15, 0, <Rt>, c6, c8+n[3:1], 4*n[0]+1 ; Write Rt into PRLARn
+
+间接访问：
+
+首先设置PRSELR寄存器：
+
+.. code:: bash
+
+	ldr r0, =0                /* Region 0 */
+	mcr p15, 0, r0, c6, c2, 1 /* Write PRSELR */
+
+接着写PRLAR寄存器：
+
+.. code:: bash
+
+	MRC p15, 0, <Rt>, c6, c3, 1 ; Read PRLAR into Rt
+	MCR p15, 0, <Rt>, c6, c3, 1 ; Write Rt to PRLAR
+
+**寄存器各位的定义**
+
++--------+---------------+----------------------------------------------------------+
+| Bits   | Name          | Function                                                 |
++========+===============+==========================================================+
+| [31:6] | LIMIT         | 对应区域结束地址的前26位，后6位地址默认为1，无法设置     |
++--------+---------------+----------------------------------------------------------+
+| [5:4]  | None          | 保留位                                                   |
++--------+---------------+----------------------------------------------------------+
+| [3:1]  | AttrIndx[2:0] | 设置一个区域号，对应MAIRx寄存器的区域地址                |
++--------+---------------+----------------------------------------------------------+
+| [0]    | EN            | 区域使能位                                               |
++--------+---------------+----------------------------------------------------------+
+
+4. MAIR寄存器
+
+MAIR(Memory Attribute Indirection Register)，即内存属性间接设置寄存器，包括MAIR0与MAIR1，其位示意图为：
+
+.. image:: ./media/MAIR_bit_assignments.png
+
+**使用方法：**
+
+设置MAIR0：
+
+.. code:: bash
+
+	MRC p15, 0, <Rt>, c10, c2, 0 ; Read MAIR0 into Rt
+	MCR p15, 0, <Rt>, c10, c2, 0 ; Write Rt to MAIR0
+
+设置MAIR1：
+
+.. code:: bash
+
+	MRC p15, 0, <Rt>, c10, c2, 1 ; Read MAIR1 into Rt
+	MCR p15, 0, <Rt>, c10, c2, 1 ; Write Rt to MAIR1
+
+**Attr<n>[7:4]的定义**
+
++-------------------+----------------------------------------------------------------------+
+| Bits              | Name                                                                 |
++===================+======================================================================+
+| 0b0000            | Device memory. See The following table for the type of Device memory |
++-------------------+----------------------------------------------------------------------+
+| 0b00RW, RW not 00 | Normal Memory, Outer Write-Through transient                         |
++-------------------+----------------------------------------------------------------------+
+| 0b0100            | Normal Memory, Outer Non-Cacheable                                   |
++-------------------+----------------------------------------------------------------------+
+| 0b01RW, RW not 00 | Normal Memory, Outer Write-Back transient                            |
++-------------------+----------------------------------------------------------------------+
+| 0b10RW            | Normal Memory, Outer Write-Through non-transient.                    |
++-------------------+----------------------------------------------------------------------+
+| 0b11RW            | Normal Memory, Outer Write-Back non-transient                        |
++-------------------+----------------------------------------------------------------------+
+
+**Attr<n>[3:0]的定义**
+
++-------------------+---------------------------------------+----------------------------------------------------------+
+| Bits              | Description when Attr<n>[7:4] is 0000 | Description when Attr<n>[7:4] is not 0000                |
++===================+=======================================+==========================================================+
+| 0b0000            | Device-nGnRnE memory                  | UNPREDICTABLE                                            |
++-------------------+---------------------------------------+----------------------------------------------------------+
+| 0b00RW, RW not 00 | UNPREDICTABLE                         | Normal Memory, Inner Write-Through transient             |
++-------------------+---------------------------------------+----------------------------------------------------------+
+| 0b0100            | Device-nGnRnE memory                  | Normal Memory, Inner Non-Cacheable                       |
++-------------------+---------------------------------------+----------------------------------------------------------+
+| 0b01RW, RW not 00 | UNPREDICTABLE                         | Normal Memory, Inner Write-Back transient                |
++-------------------+---------------------------------------+----------------------------------------------------------+
+| 0b1000            | Device-nGnRnE memory                  | Normal Memory, Inner Write-Through non-transient (RW=00) |
++-------------------+---------------------------------------+----------------------------------------------------------+
+| 0b10RW, RW not 00 | UNPREDICTABLE                         | Normal Memory, Inner Write-Through non-transient         |
++-------------------+---------------------------------------+----------------------------------------------------------+
+| 0b1100            | Device-nGnRnE memory                  | Normal Memory, Inner Write-Back non-transient (RW=00)    |
++-------------------+---------------------------------------+----------------------------------------------------------+
+| 0b11RW, RW not 00 | UNPREDICTABLE                         | Normal Memory, Inner Write-Back non-transient            |
++-------------------+---------------------------------------+----------------------------------------------------------+
+
+.. attention:: 所有Cacheable时的内存配置都为Write-Through，不存在Write-Back属性，这是R52内存的默认性质。
+
+5. 将一段内存设置为Cacheable或Non-cacheable
+
+.. code:: bash
+
+    /*---------------SET MAIR/HMAIR-------------------*/
+    ldr r0, =0x44FF            /* attr0(FF): Normal Memory, write-back non-transient */
+                               /* attr1(44): Normal Memory, non-cacheable */
+                               /* attr2~3(00): Device-nGnRnE memory */
+    mcr p15, 4, r0, c10, c2, 0 /* Write HMAIR0 */
+    mcr p15, 0, r0, c10, c2, 0 /* Write MAIR0 */
+
+    ldr r0, =0x04              /* attr4~7(04/00): Device-nGnRnE memory */
+    mcr p15, 4, r0, c10, c2, 1 /* Write HMAIR1 */
+    mcr p15, 0, r0, c10, c2, 1 /* Write MAIR1 */
+
+以上代码将Attr0设置为Normal Memory, Write-Back non-transient，将Attr1设置为Normal Memory, Non-cacheable，其余区域设置为Device-nGnRnE memory。
+
+.. code:: bash
+
+    /*---------------region 2 mcu sram---------------*/
+    /* Normal Memory attribute */
+    ldr r0, =2                /* Region 2 */
+    mcr p15, 4, r0, c6, c2, 1 /* Write HPRSELR */
+    mcr p15, 0, r0, c6, c2, 1 /* Write PRSELR */
+
+    ldr r0, =__COMMON_TEXT_END/* Start address */
+    sub r0, r0, #0x1
+    add r0, r0, #0x40         /* Align it 64 bit*/
+    and r0, r0, #0xFFFFFFC0
+    orr r0, r0, #0x2          /* SH=0, AP=1, XN=0*/
+    mcr p15, 4, r0, c6, c3, 0 /* Write HPRBAR */
+    mcr p15, 0, r0, c6, c3, 0 /* Write PRBAR */
+
+    ldr r0, =__STACK_CORE00_START      /* End address */
+    sub r0, r0, #0x40         /* Align it 64 bit*/
+    and r0, r0, #0xFFFFFFC0
+    orr r0, r0, #0x3          /* AttrIndex=1, non-cacheable, enable region */
+    mcr p15, 4, r0, c6, c3, 1 /* Write HPRLAR */
+    mcr p15, 0, r0, c6, c3, 1 /* Write PRLAR */
+
+    /*---------------region 3 mcu sram---------------*/
+    /* Normal Memory attribute */
+    ldr r0, =3                /* Region 3 */
+    mcr p15, 4, r0, c6, c2, 1 /* Write HPRSELR */
+    mcr p15, 0, r0, c6, c2, 1 /* Write PRSELR */
+
+    ldr r0, =__STACK_CORE00_START       /* Start address */
+    and r0, r0, #0xFFFFFFC0
+    orr r0, r0, #0x2          /* SH=0, AP=1, XN=0*/
+    mcr p15, 4, r0, c6, c3, 0 /* Write HPRBAR */
+    mcr p15, 0, r0, c6, c3, 0 /* Write PRBAR */
+
+    ldr r0, =__STACK_CORE21_END      /* End address */
+    sub r0, r0, #0x1
+    and r0, r0, #0xFFFFFFC0
+    orr r0, r0, #0x1          /* AttrIndex=0, cacheable, enable region */
+    mcr p15, 4, r0, c6, c3, 1 /* Write HPRLAR */
+    mcr p15, 0, r0, c6, c3, 1 /* Write PRLAR */
+
+以上代码将Region2的属性设置为Non-shareable，并将属性对齐为Attr1的属性，因此是Non-cacheable的，该区\
+域任何情况下d-cache都为非使能状态，将Region3的属性设置为Non-shareable，并将属性对齐为Attr0的属性，当SCTLR寄\
+存器-cache对应的位（第2位）置1时，该区域对应的d-cache为使能状态。
+
+TCM使用说明
+-----------
+
+J6X上MCU各个Core都有一段TCM空间，以J6B来说，下面是这些TCM空间对应的物理地址：
+
++--------------+-------------------------+------+
+| TCM          | 外部访问地址            | size |
++==============+=========================+======+
+| clu0c0 ATCM  | 0x09000000              | 32KB |
++--------------+-------------------------+------+
+| clu0c0 BTCM  | 0x09100000              | 32KB |
++--------------+-------------------------+------+
+| clu1c0 ATCM  | 0x0A000000              | 32KB |
++--------------+-------------------------+------+
+| clu1c0 BTCM  | 0x0A100000              | 32KB |
++--------------+-------------------------+------+
+
+通常用户使用TCM会有各种不同的形式，我们这里用两种典型的情况来举例说明。
+
+在ARM R52+上，一个核看到自己能访问的TCM是由这三个寄存器决定的：IMP_ATCMREGIONR, IMP_BTCMREGIONR, IMP_CTCMREGIONR。
+
+如果这三个寄存器没配，那么J6X上的TCM要访问就只能通过物理地址访问。如果配置了这三个寄存器，那么Core访问自身的TCM就以寄存器配置的地址为准，可以和上面提到的TCM空间物理地址不同，相当于Core能通过这种私有的地址访问自己的TCM。
+
+比如对于Cluster0 Core0，假设配置了IMP_ATCMREGIONR寄存器设置ATCM是0x09200000，那么Core0访问0x09200000地址就是访问自己的ATCM。此时Cluster1 Core0还是可以通过访问0x09000000这个Core0的ATCM物理地址，访问的是Cluster0 Core0的ATCM区域。
+
+
+.. _TCM典型场景1:
+
+TCM典型场景1
+~~~~~~~~~~~~~~~~
+
+Core自身A、BTCM地址连续，每个Core看到的私有地址都相同，外设需要访问。涉及到的寄存器如下：
+
+.. code:: bash
+
+    # core0 TCM寄存器配置
+    ldr r0, =0x0900001B
+    mcr p15, 0, r0, c9, c1, 0 ; write IMP_ATCMREGIONR 32KB
+    ldr r0, =0x0900801B
+    mcr p15, 0, r0, c9, c1, 1 ; write IMP_BTCMREGIONR 32KB
+    ;disable ramproten
+    mrc p15, 1, r0, c9, c1, 2 ; IMP_MEMPROTCTLR
+    bic r0, r0, #0x1
+    mcr p15, 1, r0, c9, c1, 2 ;
+    ldr r0, =0x00000003
+    mcr p15, 0, r0, c11, c0, 0; write  IMP_SLAVEPCTLR enable unprivileged access
+
+    # core1 TCM寄存器配置
+    ldr r0, =0x0900001B
+    mcr p15, 0, r0, c9, c1, 0 ; write IMP_ATCMREGIONR 32KB
+    ldr r0, =0x0900801B
+    mcr p15, 0, r0, c9, c1, 1 ; write IMP_BTCMREGIONR 32KB
+    ;disable ramproten
+    mrc p15, 1, r0, c9, c1, 2 ; IMP_MEMPROTCTLR
+    bic r0, r0, #0x1
+    mcr p15, 1, r0, c9, c1, 2 ;
+    ldr r0, =0x00000003
+    mcr p15, 0, r0, c11, c0, 0; write  IMP_SLAVEPCTLR enable unprivileged access
+
+TCM典型场景2
+~~~~~~~~~~~~~~
+
+Core自身A、BTCM地址连续，每个Core看到的私有地址不相同，外设不需要访问。涉及到的寄存器如下：
+
+.. code:: bash
+
+    # core0 TCM寄存器配置
+    ldr r0, =0x0900001B
+    mcr p15, 0, r0, c9, c1, 0 ; write IMP_ATCMREGIONR 32KB
+    ldr r0, =0x0900801B
+    mcr p15, 0, r0, c9, c1, 1 ; write IMP_BTCMREGIONR 32KB
+    ;disable ramproten
+    mrc p15, 1, r0, c9, c1, 2 ; IMP_MEMPROTCTLR
+    bic r0, r0, #0x1
+    mcr p15, 1, r0, c9, c1, 2 ;
+
+    # core1 TCM寄存器配置
+    ldr r0, =0x0A00001B
+    mcr p15, 0, r0, c9, c1, 0 ; write IMP_ATCMREGIONR 32KB
+    ldr r0, =0x0A00801B
+    mcr p15, 0, r0, c9, c1, 1 ; write IMP_BTCMREGIONR 32KB
+    ;disable ramproten
+    mrc p15, 1, r0, c9, c1, 2 ; IMP_MEMPROTCTLR
+    bic r0, r0, #0x1
+    mcr p15, 1, r0, c9, c1, 2 ;
+
+上面的例子中，各TCM基址用户可根据自己的需求更改，只要不和MCU域的其他地址空间冲突即可。可以看到除了涉及各TCM寄存器，IMP_MEMPROTCTLR和IMP_SLAVEPCTLR也要根据情况配置。
+
+.. attention::
+
+	如果想带着RAM protection功能用TCM，那么对于TCM的访问是有特殊对齐需求的。简单来说就是BTCM在这种情况下，写必须是4字节对齐，ATCM必须是8字节对齐。详细信息请参考 `R52+ TRM文档 <https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation>`_ 的"Initialization"章节中TCM相关部分。
+
+.. attention::
+
+	记得增加各个Core A/BTCM配置地址对应的MPU region，将对应的地址在MPU region上配置成可读可写，否则MCU对TCM的访问会导致异常。
+
+.. attention::
+
+	非R52的一些硬件模块需要访问TCM，是需要给unprivileged access，请参考前文对示例代码 :ref:`TCM典型场景1 <TCM典型场景1>` 中的IMP_SLAVEPCTLR寄存器配置。
+
+TCM配置后，要让代码执行在TCM或者特定数据放到TCM中，就需要配置链接脚本以及在初始化时做相关的数据复制。链接脚本语法和工具链相关，数据复制和用户场景相关。需要客户对程序链接、加载原理方面有相关理解。
+
+下面给出一个基于GreenHills工具链的示例及说明，将ETH的代码/数据放到TCM中，仅供参考：
+
+1. 链接脚本需要增加ETH对应Memory Block：
+
+.. code:: bash
+
+	MEMORY {
+		....
+		ETH		: org = 0x4000A000, len = 32K	# for eth code/data in img
+		TCM		: org = 0x09000000, len = 32K   # for tcm
+		....
+	}
+
+2. 在链接脚本中指定ETH代码数据在SRAM中放在什么位置，生成的代码及数据在指令层面用什么TCM地址：
+
+.. code:: bash
+
+	# eth text/data start from 0x4000A000 sram space，as shown above ETH memory block
+	# 16K max
+	.eth_text : AT(0x4000A000) {
+		*(.eth_text)
+		*(.eth_const)
+	} > TCM # when toolchain generated code/data, it will use TCM memory block
+	.eth_data : AT(0x4000E000) {
+		*(.eth_data)
+	} > .
+	
+	# These linker variables are used for eth text/code copying when running
+	# Should copy SRAM data in eth_code_and_data space to tcmbase_addr sapce
+	# length is eth_code_and_data_len
+	# Customer need to complete the correspoing copy in the boot process,
+	# such as the position between core boot and StartOS
+	eth_code_and_data = ADDR(ETH);
+	provide(eth_code_and_data_len = sizeof(.eth_text) + sizeof(.eth_data));
+	tcmbase_addr = ADDR(TCM);
+
+之所以ETH代码、数据既有在SRAM中地址，又有在TCM中的地址，是因为：
+
+1. 实际运行时，ETH代码、数据都是从TCM中取的，所以需要将代码、数据的运行地址指定成TCM。
+
+2. MCU镜像是SBL先加载到SRAM中的，ETH代码、数据需要先在SRAM中存储着，这是工具链"AT"语法的作用。
+
+3. 当MCU镜像运行起来，对应Core还没有StartOS之前，将SRAM要放到TCM的数据做拷贝动作。拷贝做完，SRAM对应的空间就可以用作其他用途。
+
+
+核间中断使用说明
+------------------
+
+在J6X上，对于多Cluster的MCU，不同Cluster之间GICD是独立的，所以如果需要跨Cluster发中断，就需要通过SoC上的Int Router模块。如下是一个多Cluster的示意图：
+
+.. image:: ./media/j6b_int_router.png
+
+蓝色部分表示R52+上Arm的设置，绿色部分为Int router
+
+从上图可以看到，MCU这边有部分SPI(Shared Peripheral Interrupts)中断是接到Int Router上的，可以通过配置Int Router触发中断递给不同Cluster里的Core，从而达成核间中断的功能。
+
+以J6B为例, 我们预留了如下可软件触发的中断用于核间通信，对应中断及Int Router寄存器如下：
+
++--------------+--------------------------+
++ INT_ID       | INT_ROUTER_SW_TRIGx addr |
++==============+==========================+
++ 232          | 0x202A4000U/TRIG0        |
++--------------+--------------------------+
++ 233          | 0x202A4004U/TRIG1        |
++--------------+--------------------------+
+
+如果写1到TRIG0寄存器，就能触发INT 232，写0就会清除该中断。
+
+
+如下是配置和触发中断的代码示例：
+
+.. code:: c
+
+	#define OS_J6B_INT_ROUTER_SW_TRIG_INT0  *((volatile uint32 *)(0x202A4000))
+	#define OS_J6B_INT_ROUTER_SW_TRIG_INT0  *((volatile uint32 *)(0x202A4004))
+
+	void RaiseCrossCoreISR(int core) {
+	switch (core) {
+		case 0: /* Logical core 0, physical core 0, INTID232 */
+		OS_J6B_INT_ROUTER_SW_TRIG_INT0 = 0x1;
+		break;
+		case 1: /* Logical core 1, physical core 2, INTID233 */
+		OS_J6B_INT_ROUTER_SW_TRIG_INT1 = 0x1;
+		break;
+		default:
+		/* Core not in use */
+		break;
+	}
+	OS_DSB();
+	}
+
+	void ClearCrossCoreISR0(void) 
+	{
+	OS_J6B_INT_ROUTER_SW_TRIG_INT0 = 0x0;
+	OS_DSB();
+	}
+
+	void ClearCrossCoreISR1(void) 
+	{
+	OS_J6B_INT_ROUTER_SW_TRIG_INT1 = 0x0;
+	OS_DSB();
+	}
+
+定时器使用说明
+--------------
+
+Arm R52+ Timer使用
+~~~~~~~~~~~~~~~~~~
+
+R52+每个Core本身都有一个Generic Timer，针对于只需要一个定时器的场景，比如OS的调度Tick，建议使用该定时器便于提高代码可移植性。
+
+如下参考代码将会启动Generic Timer，并每隔1ms发出一个中断（其中syscnt clk频率参考：:ref:`参考时钟频率 <Clock Config>`）：
+
+.. code:: c
+
+	#define SYSCNT_BASE                     (0x20260000U) /**< May vary on different SoCs and needs to be confirmed */
+	#define SYSCNT                          ((SYSCNT_Type *)SYSCNT_BASE)
+	#define SYSCNT_CTRL_OSCON_MASK          (0x1U)
+	#define SYSCNT_CTRL_OSCON_SHIFT         (0U)
+	#define SYSCNT_CTRL_OSCON_WIDTH         (1U)
+	#define SYSCNT_CTRL_OSCON(x)            (((uint32_t)(((uint32_t)(x)) << SYSCNT_CTRL_OSCON_SHIFT)) & SYSCNT_CTRL_OSCON_MASK)
+	#define SYSCNT_CTRL_HALTONDEBUG_MASK    (0x2U)
+	#define SYSCNT_CTRL_HALTONDEBUG_SHIFT   (1U)
+	#define SYSCNT_CTRL_HALTONDEBUG_WIDTH   (1U)
+	#define SYSCNT_CTRL_HALTONDEBUG(x)      (((uint32_t)(((uint32_t)(x)) << SYSCNT_CTRL_OSCON_SHIFT)) & SYSCNT_CTRL_OSCON_MASK)
+	#define SOC_TYPE_SYSCNT_CLK             (1000000000U) /**< syscnt clk 1G Hz, May vary on different SoCs and needs to be confirmed */
+	#define SYSCNT_FID0_FREQUENCY           SOC_TYPE_SYSCNT_CLK
+	#define configTICK_RATE_HZ              ((1000U )) // every tick is 1ms
+	#define TICK_INTERVAL                   ((SYSCNT_FID0_FREQUENCY / configTICK_RATE_HZ ) - 1)
+
+	#define OS_CORE_ID_MASTER (0U)
+
+	/** SYSCNT - Register Layout Typedef */
+	typedef struct {
+		volatile uint32 SYSCNT_CTRL;    /**< SYSCNT Control Register, offset: 0x0 */
+		volatile uint32 SYSCNT_STAT;    /**< Oscillator Status Register, offset: 0x4 */
+		volatile uint32 SYSCNT_CNTCVL;  /**< Oscillator Status Register, offset: 0x4 */
+		volatile uint32 SYSCNT_CNTCVU;  /**< Oscillator Status Register, offset: 0x4 */
+		uint8 Reserved[16];
+		volatile uint32 SYSCNT_CNTFID0;
+	} SYSCNT_Type;
+
+	static inline uint64 SYSTIMER_Read_CNTPCT(void)
+	{
+		uint32 Rd, Rd2;
+		uint64 retVal;
+
+		__asm(" mrrc p15, 0, %0, %1, c14 ": "=r"(Rd), "=r"(Rd2): );
+		retVal = ((uint64)Rd2);
+		retVal = (retVal << 32);
+		retVal |= Rd;
+		return retVal;
+	}
+
+	static inline void SYSTIMER_Write_CNTP_CVAL(uint32 val, uint32 val2)
+	{
+		__asm(" mcrr p15, 2, %0, %1, c14 ": : "r"(val), "r"(val2));
+	}
+
+	static inline void SYSTIMER_Write_CNTP_CTL(uint32 val)
+	{
+		__asm(" mcr p15, 0, %0, c14, c2, 1 ": : "r"(val));
+	}
+
+	// Enable the core's generic timer
+	void InitAndRunGenericTimer(void)
+	{
+		uint32 val, val2;
+		uint64 cnt_val;
+
+		// syscnt is all core share, master core configure only
+        // OS API to get current coreid, needs to be confirmed with your os vendor*/
+		if (GetCoreID() == OS_CORE_ID_MASTER)
+		{
+			SYSCNT->SYSCNT_CNTFID0 = SYSCNT_FID0_FREQUENCY;
+			SYSCNT->SYSCNT_CTRL |= SYSCNT_CTRL_OSCON_MASK;
+		}
+		cnt_val = SYSTIMER_Read_CNTPCT();
+		cnt_val += (uint64)TICK_INTERVAL;
+		val = cnt_val;
+		val2 = (cnt_val >> 32);
+		SYSTIMER_Write_CNTP_CVAL(val, val2);
+		SYSTIMER_Write_CNTP_CTL(ENABLE);
+	}
+
+	// reload compare value
+	void ReloadGenericTimer(void)
+	{
+		uint64 cnt_val = SYSTIMER_Read_CNTPCT();
+		uint32 val, val2;
+		cnt_val += (uint64)TICK_INTERVAL;
+		val = cnt_val;
+		val2 = (cnt_val >> 32);
+		SYSTIMER_Write_CNTP_CVAL(val, val2);
+	}
+

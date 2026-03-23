@@ -1,0 +1,14 @@
+menu "librpmsg"
+
+config HB_PKG_LIBRPMSG
+    depends on HB_COMP_HBRE
+    select HB_PKG_LIBLOG
+    bool "Build package librpmsg"
+    default y
+
+config HB_PKG_LIBRPMSG_PATH
+    depends on HB_PKG_LIBRPMSG && !HB_PKG_LIBRPMSG_USE_REMOTE
+    string "Path to package librpmsg"
+    default "hbre/libipc/librpmsg"
+
+endmenu

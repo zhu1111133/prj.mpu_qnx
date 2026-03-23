@@ -1,0 +1,17 @@
+
+调试方法
+===============
+- 查看ISP工作状态：
+	``cat /proc/hb_isp``
+
+- 查看正在使用的tuning参数库：
+	``cat /sys/class/misc/ac_isp/param/calib_info``
+- 查看combine模式下状态：
+	切换显示的flow_id通路 ``echo * > /sys/class/misc/ac_isp/param/flow_id``
+
+	查看状态 ``cat /sys/class/misc/ac_isp/param/combine_perfor_info``
+- 查看当前log打印等级：
+	``cat /sys/class/misc/ac_isp/param/log_level``
+- 查看当前log打印模块：
+	``cat /sys/class/misc/ac_isp/param/log_mask``
+

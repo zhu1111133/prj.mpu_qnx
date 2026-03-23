@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.27. Power Management Sample</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="1.28. Crypto Sample" href="sample_doc_platform_samples_crypto_sample_qnx_en.html" />
+    <link rel="prev" title="1.26. Chip Log Sample" href="sample_doc_platform_samples_chip_log_sample_qnx_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#sample_doc/platform_samples/sample_doc_platform_samples_power_control_qnx_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 1.27. Power Management Sample </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Sample User Guide</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>Platform Sample</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Sample User Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. Platform Sample</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_sample_en.html" class="md-nav__link">1.1. camera sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_diag_sample_en.html" class="md-nav__link">1.2. camera diag sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_partial_good_and_recovery_sample_en.html" class="md-nav__link">1.3. camera partial good and recovery sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_sample_en.html" class="md-nav__link">1.4. gdc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_correctness_sample_en.html" class="md-nav__link">1.5. gdc correctness sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_scenario_sample_qnx_en.html" class="md-nav__link">1.6. vio scenario sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_full_link_sample_qnx_en.html" class="md-nav__link">1.7. vio full link sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_ipc_sample_en.html" class="md-nav__link">1.8. IPC Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_high_temperature_sample_en.html" class="md-nav__link">1.9. high temperature sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_diagnose_sample_qnx_en.html" class="md-nav__link">1.10. Diagnose Sample (Acore)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_camsys_en.html" class="md-nav__link">1.11. 4V surround view quick launch sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_construction_sample_en.html" class="md-nav__link">1.12. mcu construction sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_provision_sample_en.html" class="md-nav__link">1.13. MCU Provision Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_store_hsmlog_to_flash_en.html" class="md-nav__link">1.14. Store HSM log to flash Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_crypto_keystore_sample_en.html" class="md-nav__link">1.15. Crypto Keystore Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_display_sample_qnx_en.html" class="md-nav__link">1.16. display sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_pym_sample_en.html" class="md-nav__link">1.17. pym sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_isp_sample_qnx_en.html" class="md-nav__link">1.18. ISP Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_decoder_sample_en.html" class="md-nav__link">1.19. Codec Decoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_encoder_sample_en.html" class="md-nav__link">1.20. Codec Encoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_hbmem_sample_qnx_en.html" class="md-nav__link">1.21. Hbmem Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_can_sample_qnx_en.html" class="md-nav__link">1.22. Can Transfer Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_timesync_sample_qnx_en.html" class="md-nav__link">1.23. timesync sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vdsp_sample_en.html" class="md-nav__link">1.24. VDSP sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_safetylib_sample_qnx_en.html" class="md-nav__link">1.25. MCU SafetyLib sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_chip_log_sample_qnx_en.html" class="md-nav__link">1.26. Chip Log Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.27. Power Management Sample </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.27. Power Management Sample</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-power-control-qnx-en--page-root" class="md-nav__link">1.27. Power Management Sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#function-overview" class="md-nav__link">1.27.1. Function Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-code-for-main-domain-power-control-and-status-query" class="md-nav__link">1.27.2. Example Code for Main Domain Power Control and Status Query</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mcu-power-control-interface-and-commands-for-acore" class="md-nav__link">1.27.2.1. MCU Power Control Interface and Commands for Acore</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-bootflag-read-write-interface-and-commands" class="md-nav__link">1.27.2.2. MCU Bootflag Read/Write Interface and Commands</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-interface-and-commands-for-reading-acore-power-status" class="md-nav__link">1.27.2.3. MCU Interface and Commands for Reading Acore Power Status</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-full-power-down-example" class="md-nav__link">1.27.3. J6X full power-down example</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#full-power-down-interface-description" class="md-nav__link">1.27.3.1. Full power-down interface description</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#function-overview" class="md-nav__link">1.27.1. Function Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#example-code-for-main-domain-power-control-and-status-query" class="md-nav__link">1.27.2. Example Code for Main Domain Power Control and Status Query</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-full-power-down-example" class="md-nav__link">1.27.3. J6X full power-down example</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypto_sample_qnx_en.html" class="md-nav__link">1.28. Crypto Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_cert_sample_qnx_en.html" class="md-nav__link">1.29. Cert Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_secure_storage_sample_qnx_en.html" class="md-nav__link">1.30. Secure Storage Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypted_file_sample_qnx_en.html" class="md-nav__link">1.31. Crypted File Sample</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-power-control-qnx-en--page-root" class="md-nav__link">1.27. Power Management Sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#function-overview" class="md-nav__link">1.27.1. Function Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-code-for-main-domain-power-control-and-status-query" class="md-nav__link">1.27.2. Example Code for Main Domain Power Control and Status Query</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mcu-power-control-interface-and-commands-for-acore" class="md-nav__link">1.27.2.1. MCU Power Control Interface and Commands for Acore</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-bootflag-read-write-interface-and-commands" class="md-nav__link">1.27.2.2. MCU Bootflag Read/Write Interface and Commands</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-interface-and-commands-for-reading-acore-power-status" class="md-nav__link">1.27.2.3. MCU Interface and Commands for Reading Acore Power Status</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-full-power-down-example" class="md-nav__link">1.27.3. J6X full power-down example</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#full-power-down-interface-description" class="md-nav__link">1.27.3.1. Full power-down interface description</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="power-management-sample">
+<h1 id="sample-doc-platform-samples-sample-doc-platform-samples-power-control-qnx-en--page-root"><span class="section-number">1.27. </span>Power Management Sample<a class="headerlink" href="#sample-doc-platform-samples-sample-doc-platform-samples-power-control-qnx-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="function-overview">
+<h2 id="function-overview"><span class="section-number">1.27.1. </span>Function Overview<a class="headerlink" href="#function-overview" title="Link to this heading">¶</a></h2>
+<p>This document demonstrates, through examples, how to read and write boot flags via relevant interfaces, as well as how to control and query the power state of the main domain.</p>
+</section>
+<section id="example-code-for-main-domain-power-control-and-status-query">
+<h2 id="example-code-for-main-domain-power-control-and-status-query"><span class="section-number">1.27.2. </span>Example Code for Main Domain Power Control and Status Query<a class="headerlink" href="#example-code-for-main-domain-power-control-and-status-query" title="Link to this heading">¶</a></h2>
+<p>Please refer to the related code in <code class="docutils literal notranslate"><span class="pre">Service/Cmd_Utility/power_sample_cmd/src/PowerControl.c</span></code> of the release:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// PowerControl.c code</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"Os.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"Log.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"Pmu.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"Boot.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"Shell_Port.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"PowerControl.h"</span>
+
+<span class="c1">// Definition of main domain power status</span>
+<span class="cp">#define MAINDOMAIN_STATUS_UNINIT      (0U)</span>
+<span class="cp">#define MAINDOMAIN_STATUS_RUNNING     (1U)</span>
+<span class="cp">#define MAINDOMAIN_STATUS_PRESUSPEND  (2U)</span>
+<span class="cp">#define MAINDOMAIN_STATUS_SUSPEND     (3U)</span>
+<span class="cp">#define MAINDOMAIN_STATUS_PREPOWEROFF (4U)</span>
+<span class="cp">#define MAINDOMAIN_STATUS_POWEROFF    (5U)</span>
+<span class="cp">#define MAINDOMAIN_STATUS_MAX         (6U)</span>
+
+
+<span class="c1">// ..... other non-critical code omitted</span>
+
+<span class="c1">// The following command-line code mainly verifies Acore power control/status interfaces</span>
+<span class="k">extern</span><span class="w"> </span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Pmu_MainDomainStatusGet</span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="n">Status</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">testmainpower</span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="n">onoff</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">oldbootflag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">newbootflag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">mainstatus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">try_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">onoff</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Power down main domain</span>
+<span class="w">        </span><span class="n">hb_PM_RequestSt</span><span class="p">(</span><span class="n">MAINSTATE_OFF_ST</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Power up main domain</span>
+<span class="w">        </span><span class="n">hb_PM_RequestSt</span><span class="p">(</span><span class="n">MAINSTATE_ON_ST</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+
+<span class="w">    </span><span class="c1">// Power off the main domain</span>
+<span class="w">    </span><span class="c1">// Perform status queries for a period of time</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">onoff</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="p">(</span><span class="n">E_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Pmu_MainDomainStatusGet</span><span class="p">(</span><span class="o">&amp;</span><span class="n">mainstatus</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"get main power status :%d</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">mainstatus</span><span class="p">);</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mainstatus</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MAINDOMAIN_STATUS_POWEROFF</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"get main power status in power off</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                    </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"main power status in power off, try again</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"get main power status failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">try_time</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">try_time</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1000</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Power on the main domain</span>
+<span class="w">    </span><span class="c1">// Perform status queries for a period of time</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">onoff</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="p">(</span><span class="n">E_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Pmu_MainDomainStatusGet</span><span class="p">(</span><span class="o">&amp;</span><span class="n">mainstatus</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"get main power status :%d</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">mainstatus</span><span class="p">);</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mainstatus</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MAINDOMAIN_STATUS_RUNNING</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"get main power status in running</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                    </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"main power status in running, try again</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"get main power status failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">try_time</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">try_time</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1000</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Call relevant BootFlag interfaces</span>
+<span class="w">    </span><span class="c1">// Verify that boot flag read/write operations are functioning correctly</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Bl_MainDomainBootFlagGet</span><span class="p">(</span><span class="o">&amp;</span><span class="n">oldbootflag</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"get main boot flag done:%d</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">oldbootflag</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">newbootflag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MAINDOMAIN_BOOTFLAG_RESUME</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Bl_MainDomainBootFlagSet</span><span class="p">(</span><span class="n">newbootflag</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"set main boot flag done:%d</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">newbootflag</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"set main boot flag failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Bl_MainDomainBootFlagSet</span><span class="p">(</span><span class="n">oldbootflag</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"restore main boot flag done:%d</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">oldbootflag</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"restore main boot flag failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"get main boot flag failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">SHELL_EXPORT_CMD</span><span class="p">(</span>
+<span class="n">SHELL_CMD_PERMISSION</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">|</span><span class="n">SHELL_CMD_TYPE</span><span class="p">(</span><span class="n">SHELL_TYPE_CMD_FUNC</span><span class="p">)</span><span class="o">|</span><span class="n">SHELL_CMD_DISABLE_RETURN</span><span class="p">,</span>
+<span class="n">testmainpower</span><span class="p">,</span><span class="w"> </span><span class="n">testmainpower</span><span class="p">,</span><span class="w"> </span><span class="n">test</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="n">power</span><span class="w"> </span><span class="n">on</span><span class="o">/</span><span class="n">off</span><span class="p">);</span>
+<span class="cp">#if defined(__CC_ARM)</span>
+<span class="w">    </span><span class="cp">#pragma ghs reference shellCommandtestmainpower</span>
+<span class="cp">#endif</span>
+</pre></div>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>Note that screenshots in the following sections may vary slightly across different versions; as long as the key information matches, it is acceptable.
+Please further verify using the validation methods mentioned.</p>
+</div>
+<section id="mcu-power-control-interface-and-commands-for-acore">
+<h3 id="mcu-power-control-interface-and-commands-for-acore"><span class="section-number">1.27.2.1. </span>MCU Power Control Interface and Commands for Acore<a class="headerlink" href="#mcu-power-control-interface-and-commands-for-acore" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Required header file</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"Power_Manager_Cust.h"</span>
+
+<span class="c1">// Power off Acore</span>
+<span class="n">hb_PM_RequestSt</span><span class="p">(</span><span class="n">MAINSTATE_OFF_ST</span><span class="p">);</span>
+
+<span class="c1">// Power on Acore</span>
+<span class="n">hb_PM_RequestSt</span><span class="p">(</span><span class="n">MAINSTATE_ON_ST</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>In the Horizon release, the following commands can be used:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>testmainpower<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="c1"># Powers off Acore, and queries bootflag and power status</span>
+testmainpower<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="c1"># Powers on Acore, and queries bootflag and power status</span>
+</pre></div>
+</div>
+<p>Verification:</p>
+<ol class="arabic simple">
+<li><p>When powering off Acore, the MCU will output logs similar to:</p></li>
+</ol>
+<img alt="../../_images/power_off_main.png" src="../../_images/power_off_main.png"/>
+<p>At this point, the MCU operates normally, while Acore is powered off and thus the serial port cannot interact.</p>
+<ol class="arabic simple" start="2">
+<li><p>When powering on Acore, the MCU will generate extensive logs. After the MCU completes the related procedures, the following key log appears:</p></li>
+</ol>
+<img alt="../../_images/power_on_mcu.png" src="../../_images/power_on_mcu.png"/>
+<p>Meanwhile, Acore will boot into the system:</p>
+<img alt="../../_images/power_on_main_qnx.png" src="../../_images/power_on_main_qnx.png"/>
+<p>and normal command-line interaction becomes possible.</p>
+</section>
+<section id="mcu-bootflag-read-write-interface-and-commands">
+<h3 id="mcu-bootflag-read-write-interface-and-commands"><span class="section-number">1.27.2.2. </span>MCU Bootflag Read/Write Interface and Commands<a class="headerlink" href="#mcu-bootflag-read-write-interface-and-commands" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Required header file</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"Boot.h"</span>
+
+<span class="c1">// Set bootflag</span>
+<span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Bl_MainDomainBootFlagSet</span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="n">Flag</span><span class="p">);</span>
+
+<span class="c1">// Get bootflag</span>
+<span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Bl_MainDomainBootFlagGet</span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="n">Flag</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>In the Horizon release, the following commands can be used:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>testmainpower<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="c1"># Powers off Acore, and queries bootflag and power status</span>
+testmainpower<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="c1"># Powers on Acore, and queries bootflag and power status</span>
+</pre></div>
+</div>
+<p>Verification:</p>
+<img alt="../../_images/boot_flag.png" src="../../_images/boot_flag.png"/>
+<p>The example code attempts to read, modify, and restore the bootflag; the numbers shown correspond to specific boot flags, which can be referenced in the relevant header files.</p>
+</section>
+<section id="mcu-interface-and-commands-for-reading-acore-power-status">
+<h3 id="mcu-interface-and-commands-for-reading-acore-power-status"><span class="section-number">1.27.2.3. </span>MCU Interface and Commands for Reading Acore Power Status<a class="headerlink" href="#mcu-interface-and-commands-for-reading-acore-power-status" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Header files to be included</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"Pmu.h"</span>
+
+<span class="c1">// Get main power status</span>
+<span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Pmu_MainDomainStatusGet</span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="n">Status</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>In Horizon versions, the following command can be used:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>getmainstatus<span class="w"> </span><span class="c1"># Query main power status</span>
+</pre></div>
+</div>
+<p>Verification result:</p>
+<img alt="../../_images/main_power_status.png" src="../../_images/main_power_status.png"/>
+<p>The example code attempts to retrieve the status and prints the Acore power status obtained via the function.</p>
+</section>
+</section>
+<section id="j6x-full-power-down-example">
+<h2 id="j6x-full-power-down-example"><span class="section-number">1.27.3. </span>J6X full power-down example<a class="headerlink" href="#j6x-full-power-down-example" title="Link to this heading">¶</a></h2>
+<p>After calling the corresponding interface, both MCU and Acore are powered off, and neither command line remains accessible. To restart, a complete power cycle is required.</p>
+<section id="full-power-down-interface-description">
+<h3 id="full-power-down-interface-description"><span class="section-number">1.27.3.1. </span>Full power-down interface description<a class="headerlink" href="#full-power-down-interface-description" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Header files to be included</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"Power_Manager_Cust.h"</span>
+
+<span class="n">hb_PM_RequestSt</span><span class="p">(</span><span class="n">SYSSTATE_SHUTDOWN_ST</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="sample_doc_platform_samples_chip_log_sample_qnx_en.html" title="1.26. Chip Log Sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.26. </span>Chip Log Sample </span>
+              </div>
+            </a>
+          
+          
+            <a href="sample_doc_platform_samples_crypto_sample_qnx_en.html" title="1.28. Crypto Sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.28. </span>Crypto Sample </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

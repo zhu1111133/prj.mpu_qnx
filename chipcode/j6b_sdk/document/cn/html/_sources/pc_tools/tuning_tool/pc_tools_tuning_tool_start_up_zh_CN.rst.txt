@@ -1,0 +1,55 @@
+启动Tuning工具
+=================
+
+Tuning工具主要功能：
+
+a. 通过hbplayer查看J6发送至PC的实时数据流；
+
+b. 在网页使用control-tool调整ISP参数。
+
+数据流通路
+-------------
+
+数据流启动：
+
+a. 进入tuning 目录；
+
+.. code:: bash
+
+   cd /app/utils/tuning_tool/scripts
+
+b. 按照交互界面提示，执行启动脚本；
+
+.. code:: bash
+
+   run_tuning.sh
+
+
+c. 打开hbplayer工具，并设置网络地址（PC需要与板子可以ping通），点apply设置生效，并点connect则可以看到实时视频流。实时预览操作示意如图所示。
+
+|image2|
+
+YUV实时预览操作示意图
+
+d. 打开hbplayer工具，并设置pattern格式，点apply设置生效。勾选raw\_en并点raw\_l\_win则可以看到实时raw数据。实时预览raw数据操作示意如图所示。
+
+|image3|
+
+RAW实时预览操作示意图
+
+e. 正常显示数据流后可以保存一定数量的raw图和yuv图。输入raw\_num为大于1的数，点击save\_raw可以在指定的文件夹下保存raw\_num张raw图。同理，输入yuv\_num为大于1的数，点击save\_yuv可以在指定的文件夹下保存yuv\_num张yuv图。点击save\_bmp可以保存一张bmp图像，点击save\_jpg可以保存一张jpg图像。J6存储的raw数据在文件末尾包含ae信息，yuv数据信息在文件末尾会包含ae/awb信息。图像保存操作示意如图所示。
+
+|image4|
+
+图像保存操作示意图
+
+.. |image0| image:: media/image0.png
+
+.. |image1| image:: media/image1.png
+
+.. |image2| image:: media/image2.png
+
+.. |image3| image:: media/image3.png
+
+.. |image4| image:: media/image4.png
+

@@ -1,0 +1,13 @@
+.. generated toc file
+
+ADC User Manual
+================
+
+.. toctree::
+   :caption: Contents:
+
+   ./mcu_mcallcdd_adc_0_introduction_en.rst
+   ./mcu_mcallcdd_adc_1_overview_en.rst
+   ./mcu_mcallcdd_adc_2_configuration_en.rst
+   ./mcu_mcallcdd_adc_3_api_en.rst
+   ./mcu_mcallcdd_adc_4_integration_en.rst

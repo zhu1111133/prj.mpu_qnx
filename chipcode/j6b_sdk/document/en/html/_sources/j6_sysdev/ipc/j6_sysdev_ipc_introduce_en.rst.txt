@@ -1,0 +1,28 @@
+IPC Introduction
+===================================================
+
+The J6X IPC (Inter-Process Communication) module is designed for communication between multiple cores, supporting communication between both homogeneous and heterogeneous cores. On the software side, it manages shared memory based on ring buffer, while on the hardware side, it implements inter-core interrupts based on Mailbox. The IPCF features multiple channels, large data transfer capabilities, and is suitable for various platforms. RPMSG, based on an open-source protocol framework, supports inter-core communication between Acore and VDSP.
+
+IPCF Software and Hardware Component Diagram
+------------------------------------------------------------------------------------------------------------------------
+
+For inter-core communication between Acore and MCU, the Acore side mainly uses IPCFHAL, while the MCU side uses IPCF. IPCFHAL is a wrapper layer built on top of IPCF, designed to facilitate data transfer between user space and kernel space. Since Acore has multiple sets of IPC interfaces but MCU has only one, the MCU-side documentation uniformly refers to IPCF as IPC.
+
+.. image:: ./media_en/imagecpumcu_qnx.png
+   :align: center
+   :alt: 
+
+For inter-core communication between Acore and VDSP, both Acore and VDSP support the use of IPCFHAL.
+
+.. image:: ./media_en/imagecpuvdsp_qnx.png
+   :align: center
+   :alt: 
+
+RPMSG Software and Hardware Component Diagram
+------------------------------------------------------------------------------------
+
+For inter-core communication between Acore and VDSP, both Acore and VDSP support the use of RPMSG.
+
+.. image:: ./media_en/imagerpmsg_qnx.png
+   :align: center
+   :alt: 

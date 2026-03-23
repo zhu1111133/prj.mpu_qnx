@@ -1,0 +1,275 @@
+I2C Verification
+==============================
+
+The J6X chip developed by Horizon Robotics provides standard I2C buses. The I2C controller transfers data between devices connected to the bus via serial data (SDA) and serial clock (SCL) lines.
+
+Each device has a unique address and may function as a transmitter or a receiver depending on its capabilities.
+
+Key points during I2C chip bring-up:
+
+   1. Ensure the I2C device base address is set correctly to avoid conflicts with other devices.
+
+   2. Confirm the pinmux register is configured to I2C mode.
+
+   3. Verify the clock frequency and configure the DTS accordingly.
+
+   4. Check that pull-up resistors are properly connected on the SCL and SDA lines; some hardware might lack them.
+
+I2C controller supports the following features:
+
+- Three speed modes:
+
+   standard mode(0-100Kb/s)
+
+   fast mode(100-400Kb/s)
+
+   fast mode plus(400-1000Kb/s)
+
+- Master mode configuration
+
+- 7-bit addressing mode
+
+Acore Descriptions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Driver Framework**
+
+QNX provides an `i2c-master` driver framework. The J6X Acore I2C driver is implemented based on this framework.
+
+https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.custom_bsp/topic/i2c/i2c.html
+
+**Code Path**
+
+.. code:: bash
+
+   hardware/basesys-qnx/i2c/j6/devctl.c  #QNX i2c-master driver interface registration
+   hardware/basesys-qnx/i2c/j6/options.c #QNX i2c-master driver parameter parsing
+   hardware/basesys-qnx/i2c/j6/wait.c    #QNX i2c-master interrupt handling
+   hardware/basesys-qnx/i2c/j6/hobot-j6i2c.c        #I2C initialization and interface definition
+   hardware/basesys-qnx/i2c/j6/hobot-j6i2c-common.c #Common I2C interface
+   hardware/basesys-qnx/i2c/j6/hobot-j6i2c-master.c #I2C master control code
+
+
+**Base Address Description**
+
+
++-------+---------------+--------------+------+
+| Name  | Start Address | End Address  | Size |
++=======+===============+==============+======+
+|| i2c0 || 0x2500_1000  || 0x2500_1FFF || 4K  |
+|| i2c1 || 0x2500_2000  || 0x2500_2FFF || 4K  |
+|| i2c2 || 0x2500_3000  || 0x2500_3FFF || 4K  |
+|| i2c3 || 0x2500_4000  || 0x2500_4FFF || 4K  |
++-------+---------------+--------------+------+
+
+
+**DTS Device Node Configuration**
+
+.. code:: text
+
+
+   /*hbbin/qnxdts/hobot-j6b-soc.dtsi*/
+      i2c0: i2c0 {
+          status = "okay"; 
+          compatible = "snps,designware-i2c";
+          #address-cells = <1>;
+          #size-cells = <0>;
+          reg = <0x0 0x25001000 0x0 0x1000>;
+          interrupts = <GIC_SPI PERISYS_I2C_INTR_0 PERISYS_I2C_INTR_0_TRIG_TYPE>;
+          clocks = <&scmi_smc_clk CLK_IDX_I2C_CLK>;
+          clock-names = "apb_pclk";
+          clock-frequency = <400000>;
+          pinctrl-names = "default", "gpio";
+          pinctrl-0 = <&peri_i2c0>;
+          pinctrl-1 = <&peri_i2c0_gpio>;
+          scl-gpios = <&peri_gpio0 3 GPIO_ACTIVE_HIGH>;
+          sda-gpios = <&peri_gpio0 4 GPIO_ACTIVE_HIGH>;
+          i2c-gpios = <483 484>;
+          module-id = <ModuleId_I2c0>;
+          //i2c-sda-hold-time-ns = <300>;
+      };
+
+**I2C Usage**
+
+For I2C usage details, see the QNX official documentation. This document highlights the specific parts of the J6X I2C driver interface.
+Refer to the QNX documentation:
+https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.custom_bsp/topic/i2c/i2c_framework_Resmgr.html
+
+Or refer to the library source code:
+Path: hbre/camsys/libcam/src/common/camera_i2c.c
+
+Driver
+------------------------------
+
+Bus Speed Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The default I2C speed is 400 Kb/s. The supported speeds include 100 Kb/s, 400 Kb/s, and 1000 Kb/s.  
+You can change the speed by modifying the `clock-frequency` property of the corresponding I2C node in the DTS.
+
+User Space
+----------------------------
+
+Typically, I2C devices are controlled by kernel drivers, but you can also access all devices on the bus from user space. For example, you can access i2c0 via `/dev/i2c0`. 
+
+i2c-tools
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The i2c-tools is an open-source toolkit that has been cross-compiled and included in the J6X system software's rootfs. You can use it directly:
+
+-  i2cdetect: Lists I2C buses and all devices on each bus.
+
+-  i2cdump: Displays all register values of an I2C device.
+
+-  i2cget: Reads a specific register value of an I2C device.
+
+-  i2cset: Writes a specific register value to an I2C device.
+
+I2C Testing
+---------------------------------
+
+Check i2cdev Node
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can view the onboard I2C device nodes with the following command:
+
+.. code:: shell
+
+   root@hobot:/# ls /dev/i2c*
+   /dev/i2c0       /dev/i2c1       /dev/i2c3
+   /dev/i2c0_lock  /dev/i2c1_lock  /dev/i2c3_lock
+
+Test Steps
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Note that the results may vary between different boards; the following test log is for reference only.
+
+| Test command: i2cdetect
+| Test example as follows:
+
+.. code:: shell
+
+   root@hobot:~# i2cdetect -r -y 3
+        0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+   00:          -- -- -- -- -- -- -- -- -- -- -- -- --
+   10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+   20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+   30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+   40: 40 41 42 43 44 45 -- 47 -- -- -- -- -- 4d -- --
+   50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+   60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+   70: -- -- -- -- -- -- UU --
+
+| Test command: i2cset
+| Test example as follows: 
+
+.. code:: shell
+
+   root@hobot:~# i2cset -f -y 0 0x28 0x01 0x1e
+
+| Test command: i2cget
+| Test example as follows: 
+
+.. code:: shell
+
+   root@hobot:~# i2cget -f -y 0 0x28 0x01
+   0x1e
+
+MCU Descriptions
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Code Path**
+
+.. code:: bash
+
+   McalCdd/I2c/src/I2c.c   # Driver source code
+   McalCdd/I2c/src/I2c_Lld.c # Low-level driver source code
+   McalCdd/I2c/inc/I2c.h  # Driver header file
+   McalCdd/I2c/inc/I2c_Lld.h # Low-level driver header file
+   Config/McalCdd/gen_twobox_plus_evm_6b/I2c/src/I2c_PBcfg.c  # PB configuration source file (gen_twobox_plus_evm_6b as example; path varies by board type) 
+   Config/McalCdd/gen_twobox_plus_evm_6b/I2c/inc/I2c_PBcfg.h  # PB configuration header file
+
+**Base Address Description**
+
++-------+---------------+--------------+------+
+| Name  | Start Address | End Address  | Size |
++=======+===============+==============+======+
+|| i2c4 || 0x2043_0000  || 0x2043_FFFF || 64K |
+|| i2c5 || 0x2044_0000  || 0x2044_FFFF || 64K |
++-------+---------------+--------------+------+
+
+**I2C Usage**
+
+Driver-Level Configurations
+----------------------------------------------------------------
+The default I2C speed is 400 Kb/s. The supported speeds include 100 Kb/s, 400 Kb/s, and 1 M/s.  
+You can configure master/slave mode and speed in `I2c_PBcfg.c`.
+
+.. code:: bash
+
+   const I2c_ConfigType I2cConfig[2] =
+   {
+
+      {
+         6,
+         MASTER_MODE,   //Master mode, or can be configured as SLAVE_MODE
+         ADDRESS_7_BITS,
+         I2C_STANDARD_MODE, //Standard speed, can also be configured as I2C_FAST_MODE, etc.
+         0
+      },
+
+      {
+         7,
+         SLAVE_MODE,
+         ADDRESS_7_BITS,
+         I2C_FAST_MODE,
+         52 //If configured as slave mode, the slave address must be set for access by other masters
+      },
+
+   };
+
+
+User-Level Configurations
+----------------------------------------------------------------
+
+Note that the results may vary between different boards; the following test log is for reference only.
+
+For user operations, the MCU provides three commands: `i2cset`, `i2cget`, and `i2cdetect` for debugging and verifying I2C functionality.
+
+.. code:: shell
+
+   i2cdetect             CMD   --------  i2cdetect Channel
+   i2cget                CMD   --------  i2cget ch SlaveAddr Reg
+   i2cset                CMD   --------  i2cset ch SlaveAddr Reg Val
+
+| Test command: i2cdetect + channel name (4-5)
+| Test example as follows: 
+
+.. code:: shell
+
+   horizon:/$ i2cdetect 5
+        0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+   00:    -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   40: 40 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   70: -- -- -- -- -- -- -- --
+
+| Test command: i2cset + channel name (4-5) + slave address + register address + value to set
+| Test example as follows: 
+
+.. code:: shell
+
+   horizon:/$ i2cset 5 0x40 0x00 0xff
+
+| Test command: i2cget + channel name (4-5) + slave address + register address
+| Test example as follows: 
+
+.. code:: shell
+
+   horizon:/$ i2cget 5 0x40 0x00
+   ff
+

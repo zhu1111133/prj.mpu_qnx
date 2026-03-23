@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>2. 开发环境准备</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../_static/js/custom.js?v=41abb715"></script>
+    <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="3. Build与生成镜像" href="build/index.html" />
+    <link rel="prev" title="1. 概述" href="j6_sysdev_overview.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/j6_sysdev_development_environment" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 2. 开发环境准备 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_overview.html" class="md-nav__link">1. 概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 2. 开发环境准备 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">2. 开发环境准备</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-j6-sysdev-development-environment--page-root" class="md-nav__link">2. 开发环境准备</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#docker" class="md-nav__link">2.1. Docker 环境编译</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">2.1.1. Docker 宿主机环境准备</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">2.1.2. Docker 镜像准备</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">2.2. 本地环境编译</a>
+        </li>
+        <li class="md-nav__item"><a href="#qcc" class="md-nav__link">2.3. qcc工具链说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#gcc" class="md-nav__link">2.4. gcc工具链说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#appsdk" class="md-nav__link">2.5. AppSDK编译应用程序</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#docker" class="md-nav__link">2.1. Docker 环境编译</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">2.1.1. Docker 宿主机环境准备</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id3" class="md-nav__link">2.1.2. Docker 镜像准备</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id4" class="md-nav__link">2.2. 本地环境编译</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#qcc" class="md-nav__link">2.3. qcc工具链说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#gcc" class="md-nav__link">2.4. gcc工具链说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#appsdk" class="md-nav__link">2.5. AppSDK编译应用程序</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="build/index.html" class="md-nav__link">3. Build与生成镜像</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="download/index.html" class="md-nav__link">4. 刷写方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="ota/index.html" class="md-nav__link">6. OTA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="soc/index.html" class="md-nav__link">7. SOC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="lbus/index.html" class="md-nav__link">8. 低速总线</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="eth/index.html" class="md-nav__link">9. ETH</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="hbmem/index.html" class="md-nav__link">10. HBMEM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="ipc/index.html" class="md-nav__link">11. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="timesync/index.html" class="md-nav__link">12. 时间同步方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="bpu/index.html" class="md-nav__link">14. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="storage/index.html" class="md-nav__link">15. 存储</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="log/index.html" class="md-nav__link">16. Log系统介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="board_id/index.html" class="md-nav__link">18. Board ID</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-j6-sysdev-development-environment--page-root" class="md-nav__link">2. 开发环境准备</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#docker" class="md-nav__link">2.1. Docker 环境编译</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">2.1.1. Docker 宿主机环境准备</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">2.1.2. Docker 镜像准备</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">2.2. 本地环境编译</a>
+        </li>
+        <li class="md-nav__item"><a href="#qcc" class="md-nav__link">2.3. qcc工具链说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#gcc" class="md-nav__link">2.4. gcc工具链说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#appsdk" class="md-nav__link">2.5. AppSDK编译应用程序</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="j6-sysdev-j6-sysdev-development-environment--page-root"><span class="section-number">2. </span>开发环境准备<a class="headerlink" href="#j6-sysdev-j6-sysdev-development-environment--page-root" title="Link to this heading">¶</a></h1>
+<p>源码支持使用docker容器和本地环境进行编译和打包，工具链使用源码仓库中的，使用docker编译需准备运行docker容器的宿主机以及docker镜像。</p>
+<p>客户源码使用AppSDK编译应用程序时，可以使用AppSDK里面带的工具链。</p>
+<p>开发环境版本推荐：</p>
+<ul class="simple">
+<li><p>宿主机版本：&gt;= ubuntu22.04</p></li>
+<li><p>docker版本：&gt;= 24.0.0</p></li>
+</ul>
+<section id="docker">
+<h2 id="docker"><span class="section-number">2.1. </span>Docker 环境编译<a class="headerlink" href="#docker" title="Link to this heading">¶</a></h2>
+<section id="id2">
+<h3 id="id2"><span class="section-number">2.1.1. </span>Docker 宿主机环境准备<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>docker daemon需要运行在root模式下，不支持以rootless的模式运行。</p>
+</div>
+<p>以ubuntu22.04操作系统的宿主机为例，需更新apt源并安装相关工具：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>repo<span class="w"> </span>make<span class="w"> </span>gcc<span class="w"> </span>docker.io<span class="w"> </span>qemu-user-static
+</pre></div>
+</div>
+<p>将用户加入docker组:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span>xxxx
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h3 id="id3"><span class="section-number">2.1.2. </span>Docker 镜像准备<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>外部客户从SDK包中获取编译docker镜像包build_docker_image.tar，使用如下命令加载到docker中：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>load<span class="w"> </span>-i<span class="w"> </span>build_docker_image.tar
+</pre></div>
+</div>
+<p>使用docker images命令可以看到docker.hobot.cc/systemsoft/devenv/debian-12:latest已经载入。</p>
+</section>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">2.2. </span>本地环境编译<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>本地环境需要安装如下工具：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>--no-install-recommends<span class="w"> </span>gawk<span class="w"> </span><span class="se">\</span>
+vim<span class="w"> </span>checkpolicy<span class="w"> </span>mtools<span class="w"> </span>debootstrap<span class="w"> </span><span class="se">\</span>
+gcc-aarch64-linux-gnu<span class="w"> </span>g++-aarch64-linux-gnu<span class="w"> </span><span class="se">\</span>
+tzdata<span class="w"> </span>kmod<span class="w"> </span>git<span class="w"> </span>file<span class="w"> </span>wget<span class="w"> </span>cpio<span class="w"> </span>unzip<span class="w"> </span>p7zip-full<span class="w"> </span>jq<span class="w"> </span><span class="se">\</span>
+openssh-client<span class="w"> </span>openssh-server<span class="w"> </span>tree<span class="w"> </span>bc<span class="w"> </span>hashdeep<span class="w"> </span><span class="se">\</span>
+curl<span class="w"> </span>build-essential<span class="w"> </span>make<span class="w"> </span>cmake<span class="w"> </span>bison<span class="w"> </span>flex<span class="w"> </span>zlib1g-dev<span class="w"> </span>libssl-dev<span class="w"> </span>ccache<span class="w"> </span><span class="se">\</span>
+mtd-utils<span class="w"> </span>dosfstools<span class="w"> </span>pkg-config<span class="w"> </span>cryptsetup-bin<span class="w"> </span><span class="se">\</span>
+libncurses-dev<span class="w"> </span>libgmp-dev<span class="w"> </span>qemu-user-static<span class="w"> </span><span class="se">\</span>
+python3-dev<span class="w"> </span>python3<span class="w"> </span>python3-venv<span class="w"> </span>python3-pip<span class="w"> </span>python-is-python3<span class="w"> </span><span class="se">\</span>
+rsync<span class="w"> </span>lz4<span class="w"> </span>u-boot-tools<span class="w"> </span>device-tree-compiler<span class="w"> </span>libpcre3<span class="w"> </span>fakeroot<span class="w"> </span><span class="se">\</span>
+</pre></div>
+</div>
+<p>python环境需要python3.8以上，所需要的库如下：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cat<span class="w"> </span>requirements.txt
+<span class="nv">cffi</span><span class="o">==</span><span class="m">1</span>.15.1
+<span class="nv">cryptography</span><span class="o">==</span><span class="m">42</span>.0.8
+<span class="nv">progressbar</span><span class="o">==</span><span class="m">2</span>.5
+<span class="nv">pycparser</span><span class="o">==</span><span class="m">2</span>.21
+<span class="nv">pyelftools</span><span class="o">==</span><span class="m">0</span>.29
+<span class="nv">meson</span><span class="o">==</span><span class="m">0</span>.63.0
+<span class="nv">ninja</span><span class="o">==</span><span class="m">1</span>.11.1
+<span class="nv">GitPython</span><span class="o">==</span><span class="m">3</span>.1.41
+sel4-deps<span class="o">==</span><span class="m">0</span>.3.1
+<span class="nv">cmake</span><span class="o">==</span><span class="m">3</span>.24.3
+<span class="nv">fastecdsa</span><span class="o">==</span><span class="m">2</span>.3.2
+<span class="nv">pyOpenSSL</span><span class="o">==</span><span class="m">24</span>.2.1
+<span class="nv">zstandard</span><span class="o">==</span><span class="m">0</span>.23.0
+<span class="nv">bitstruct</span><span class="o">==</span><span class="m">8</span>.21.0
+docutils
+</pre></div>
+</div>
+<p>管理员在服务器搭建编译环境后，普通用户直接引用，管理员操作如下：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>mkdir<span class="w"> </span>/opt/build-python3-env
+sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">777</span><span class="w"> </span>-R<span class="w"> </span>/opt/build-python3-env
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w">  </span>/opt/build-python3-env
+<span class="nb">source</span><span class="w"> </span>/opt/build-python3-env/bin/activate
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+<p>普通用户操作如下：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rm<span class="w"> </span>-rf<span class="w"> </span>~/.local/build-python3-env
+ln<span class="w"> </span>-sf<span class="w"> </span>/opt/build-python3-env<span class="w"> </span>~/.local/
+</pre></div>
+</div>
+</section>
+<section id="qcc">
+<h2 id="qcc"><span class="section-number">2.3. </span>qcc工具链说明<a class="headerlink" href="#qcc" title="Link to this heading">¶</a></h2>
+<p>编译环境中绝大部分模块采用qnx提供的8.0.2编译工具链编译。请根据SDK中的Patchlist在黑莓的Software Center下载。</p>
+<p>注意：最新版本开启并行编译，需要将build_tools/Compiler/qnx800/qnxsdp-env.sh文件中的unset PYTHONPATH注释掉，否则qnx将破坏地平线build系统的python环境变量。</p>
+</section>
+<section id="gcc">
+<h2 id="gcc"><span class="section-number">2.4. </span>gcc工具链说明<a class="headerlink" href="#gcc" title="Link to this heading">¶</a></h2>
+<p>编译环境中部分模块，例如U-Boot用的工具链为gcc 12.2，arm官网下载地址：<a class="reference external" href="https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads">https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads</a>。</p>
+<p>arm官网的gcc工具链可以兼容很多服务器系统，我们的开发服务器为ubuntu系统，如果使用从debian中抽取的工具链会有稳定性问题。</p>
+</section>
+<section id="appsdk">
+<h2 id="appsdk"><span class="section-number">2.5. </span>AppSDK编译应用程序<a class="headerlink" href="#appsdk" title="Link to this heading">¶</a></h2>
+<p>以下是以Qnx8.0.2交叉编译工具链编译出来的AppSDK目录结构：</p>
+<blockquote>
+<div><p>├── Appsdk.7z</p>
+<p>├── bin</p>
+<p>├── include</p>
+<p>├── lib</p>
+<p>└── sbin</p>
+</div></blockquote>
+<p>其中Appsdk.7z为AppSDK的压缩包，bin存放二进制，sbin存放系统级别二进制，include存放头文件，lib存放动态库。</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_sysdev_overview.html" title="1. 概述"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1. </span>概述 </span>
+              </div>
+            </a>
+          
+          
+            <a href="build/index.html" title="3. Build与生成镜像"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3. </span>Build与生成镜像 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

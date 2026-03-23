@@ -1,0 +1,1910 @@
+{
+    "version": "0.1",
+    "sections": {
+        "TSELFTEST": {
+            "value": 0,
+            "commands": {
+                "FW_REVISION_N": {
+                    "default": "FIRMWARE_REVISION",
+                    "value": 0,
+                    "options": {},
+                    "dir": "GET"
+                }
+            }
+        },
+        "TGENERAL": {
+            "value": 1,
+            "commands": {
+                "CONTEXT_NUMBER": {
+                    "default": "FIRMWARE_CONTEXT_NUMBER",
+                    "value": 1,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "ACTIVE_FLOW_ID_CONTEXT": {
+                    "min": "0",
+                    "max": "255",
+                    "value": 252,
+                    "options": {},
+                    "dir": "SET/GET"
+                }
+            }
+        },
+        "TSENSOR": {
+            "value": 2,
+            "commands": {
+                "SENSOR_SUPPORTED_PRESETS": {
+                    "value": 3,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SENSOR_PRESET": {
+                    "value": 4,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SENSOR_WDR_MODE": {
+                    "default": "WDR_MODE_LINEAR",
+                    "value": 5,
+                    "options": {
+                        "WDR_MODE_LINEAR": {
+                            "value": 0
+                        },
+                        "WDR_MODE_NATIVE": {
+                            "value": 1
+                        },
+                        "WDR_MODE_FS_HDR": {
+                            "value": 2
+                        },
+                        "WDR_MODE_FS_LIN": {
+                            "value": 3
+                        }
+                    },
+                    "dir": "GET"
+                },
+                "SENSOR_STREAMING": {
+                    "min": "0",
+                    "max": "1",
+                    "value": 6,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SENSOR_EXPOSURES": {
+                    "value": 8,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SENSOR_FPS": {
+                    "value": 9,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SENSOR_WIDTH": {
+                    "value": 10,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SENSOR_HEIGHT": {
+                    "value": 11,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SENSOR_INFO_PRESET": {
+                    "value": 12,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SENSOR_INFO_WDR_MODE": {
+                    "default": "WDR_MODE_LINEAR",
+                    "value": 13,
+                    "options": {
+                        "WDR_MODE_LINEAR": {
+                            "value": 0
+                        },
+                        "WDR_MODE_NATIVE": {
+                            "value": 1
+                        },
+                        "WDR_MODE_FS_HDR": {
+                            "value": 2
+                        },
+                        "WDR_MODE_FS_LIN": {
+                            "value": 3
+                        }
+                    },
+                    "dir": "GET"
+                },
+                "SENSOR_INFO_FPS": {
+                    "value": 14,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SENSOR_INFO_WIDTH": {
+                    "value": 15,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SENSOR_INFO_HEIGHT": {
+                    "value": 16,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SENSOR_INFO_EXPOSURES": {
+                    "value": 17,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SENSOR_INFO_CHANNELS": {
+                    "value": 18,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SENSOR_INFO_DATA_WIDTH": {
+                    "value": 19,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SENSOR_INTEGRATION_TIME_MIN": {
+                    "value": 20,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SENSOR_INTEGRATION_TIME_LIMIT": {
+                    "value": 21,
+                    "options": {},
+                    "dir": "GET"
+                }
+            }
+        },
+        "TSYSTEM": {
+            "value": 3,
+            "commands": {
+                "SYSTEM_LOGGER_LEVEL": {
+                    "value": 22,
+                    "options": {
+                        "SYSTEM_LOGGER_DEBUG": {
+                            "value": 0
+                        },
+                        "SYSTEM_LOGGER_INFO": {
+                            "value": 1
+                        },
+                        "SYSTEM_LOGGER_NOTICE": {
+                            "value": 2
+                        },
+                        "SYSTEM_LOGGER_WARNING": {
+                            "value": 3
+                        },
+                        "SYSTEM_LOGGER_ERROR": {
+                            "value": 4
+                        },
+                        "SYSTEM_LOGGER_CRITICAL": {
+                            "value": 5
+                        },
+                        "SYSTEM_LOGGER_ALERT": {
+                            "value": 6
+                        },
+                        "SYSTEM_LOGGER_EMERG": {
+                            "value": 7
+                        },
+                        "SYSTEM_LOGGER_NOTHING": {
+                            "value": 8
+                        }
+                    },
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_LOGGER_MASK": {
+                    "value": 23,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "MCFE_USECASE": {
+                    "default": "NONE",
+                    "value": 24,
+                    "options": {
+                        "NONE": {
+                            "value": 0
+                        },
+                        "TDMF": {
+                            "value": 1
+                        },
+                        "M2M": {
+                            "value": 2
+                        }
+                    },
+                    "dir": "GET"
+                },
+                "CONTEXT_STATE": {
+                    "default": "CTX_STATE_UNKNOWN",
+                    "value": 25,
+                    "options": {
+                        "CTX_STATE_UNKNOWN": {
+                            "value": 0
+                        },
+                        "CTX_STATE_INIT": {
+                            "value": 1
+                        },
+                        "CTX_STATE_CONFIG": {
+                            "value": 2
+                        },
+                        "CTX_STATE_START": {
+                            "value": 3
+                        },
+                        "CTX_STATE_STOP": {
+                            "value": 4
+                        },
+                        "CTX_STATE_DEINIT": {
+                            "value": 5
+                        }
+                    },
+                    "dir": "GET"
+                },
+                "CMD_INTERFACE_MODE": {
+                    "default": "CMD_IF_MODE_ACTIVE",
+                    "value": 26,
+                    "options": {
+                        "CMD_IF_MODE_ACTIVE": {
+                            "value": 0
+                        },
+                        "CMD_IF_MODE_PASSIVE": {
+                            "value": 1
+                        }
+                    },
+                    "dir": "GET"
+                },
+                "V4L2_INTERFACE_MODE": {
+                    "default": "V4L2_INTERFACE_MODE_NONE",
+                    "value": 27,
+                    "options": {
+                        "V4L2_INTERFACE_MODE_NONE": {
+                            "value": 0
+                        },
+                        "V4L2_INTERFACE_MODE_CAPTURE": {
+                            "value": 1
+                        },
+                        "V4L2_INTERFACE_MODE_M2M": {
+                            "value": 2
+                        }
+                    },
+                    "dir": "GET"
+                },
+                "M2M_PROCESS_REQUEST": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 28,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "BUFFER_DATA_TYPE": {
+                    "value": 29,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "TEST_PATTERN_ENABLE_ID": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 30,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "TEST_PATTERN_MODE_ID": {
+                    "default": "TPG_V_BARS",
+                    "value": 31,
+                    "options": {
+                        "TPG_FLAT_FIELD": {
+                            "value": 0
+                        },
+                        "TPG_H_GRADIENT": {
+                            "value": 1
+                        },
+                        "TPG_V_GRADIENT": {
+                            "value": 2
+                        },
+                        "TPG_V_BARS": {
+                            "value": 3
+                        },
+                        "TPG_ARB_RECT": {
+                            "value": 4
+                        },
+                        "TPG_RANDOM": {
+                            "value": 5
+                        }
+                    },
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_FREEZE_FIRMWARE": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 32,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MANUAL_EXPOSURE": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 33,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MANUAL_MAX_INTEGRATION_TIME": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 34,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MANUAL_EXPOSURE_RATIO": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 35,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MANUAL_INTEGRATION_TIME": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 36,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MANUAL_SENSOR_ANALOG_GAIN": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 37,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MANUAL_SENSOR_DIGITAL_GAIN": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 38,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MANUAL_ISP_DIGITAL_GAIN": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 39,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+				"SYSTEM_MANUAL_IRIDIX_DIGITAL_GAIN": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 40,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MANUAL_DIRECTIONAL_SHARPENING": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 41,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MANUAL_UN_DIRECTIONAL_SHARPENING": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 42,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MANUAL_AWB": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 43,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_ANTIFLICKER_ENABLE": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 45,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MANUAL_SATURATION": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 46,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_EXPOSURE": {
+                    "default": "0",
+                    "value": 47,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_INTEGRATION_TIME_PRECISION": {
+                    "default": "0",
+                    "value": 48,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SYSTEM_EXPOSURE_RATIO": {
+                    "min": "0",
+                    "max": "256",
+                    "default": "SYSTEM_EXPOSURE_RATIO_DEFAULT",
+                    "value": 49,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MAX_EXPOSURE_RATIO": {
+                    "min": "0",
+                    "max": "256",
+                    "default": "0",
+                    "value": 50,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_INTEGRATION_TIME": {
+                    "min": "0",
+                    "max": "1000000",
+                    "default": "5000",
+                    "value": 51,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_LONG_INTEGRATION_TIME": {
+                    "default": "0",
+                    "value": 52,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SYSTEM_MIDDLE2_INTEGRATION_TIME": {
+                    "default": "0",
+                    "value": 53,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SYSTEM_MIDDLE_INTEGRATION_TIME": {
+                    "default": "0",
+                    "value": 54,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SYSTEM_SHORT_INTEGRATION_TIME": {
+                    "default": "0",
+                    "value": 55,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "SYSTEM_MAX_INTEGRATION_TIME": {
+                    "min": "0",
+                    "max": "1000000",
+                    "default": "5000",
+                    "value": 56,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_SENSOR_ANALOG_GAIN": {
+                    "min": "0",
+                    "max": "255",
+                    "default": "0",
+                    "value": 58,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MAX_SENSOR_ANALOG_GAIN": {
+                    "min": "0",
+                    "max": "255",
+                    "default": "0",
+                    "value": 59,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_SENSOR_DIGITAL_GAIN": {
+                    "min": "0",
+                    "max": "255",
+                    "default": "0",
+                    "value": 60,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MAX_SENSOR_DIGITAL_GAIN": {
+                    "min": "0",
+                    "max": "255",
+                    "default": "0",
+                    "value": 61,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_ISP_DIGITAL_GAIN": {
+                    "min": "0",
+                    "max": "255",
+                    "default": "0",
+                    "value": 62,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MAX_ISP_DIGITAL_GAIN": {
+                    "min": "0",
+                    "max": "255",
+                    "default": "0",
+                    "value": 63,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_DIRECTIONAL_SHARPENING_TARGET": {
+                    "min": "0",
+                    "max": "255",
+                    "default": "0",
+                    "value": 64,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_UN_DIRECTIONAL_SHARPENING_TARGET": {
+                    "min": "0",
+                    "max": "255",
+                    "default": "0",
+                    "value": 65,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_IRIDIX_STRENGTH_TARGET": {
+                    "min": "0",
+                    "max": "255",
+                    "default": "0",
+                    "value": 66,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MAXIMUM_IRIDIX_STRENGTH": {
+                    "min": "0",
+                    "max": "255",
+                    "default": "255",
+                    "value": 67,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_MINIMUM_IRIDIX_STRENGTH": {
+                    "min": "0",
+                    "max": "255",
+                    "default": "0",
+                    "value": 68,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_IRIDIX_DIGITAL_GAIN": {
+                    "min": "0",
+                    "max": "65535",
+                    "default": "256",
+                    "value": 69,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_SINTER_THRESHOLD_TARGET": {
+                    "min": "0",
+                    "max": "255",
+                    "default": "0",
+                    "value": 70,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_AWB_RED_GAIN_ACTUAL": {
+                    "min": "0",
+                    "max": "65535",
+                    "default": "256",
+                    "value": 128,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_AWB_BLUE_GAIN_ACTUAL": {
+                    "min": "0",
+                    "max": "65535",
+                    "default": "256",
+                    "value": 129,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_AWB_CCT": {
+                    "min": "0",
+                    "max": "65535",
+                    "default": "5000",
+                    "value": 73,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_SATURATION_TARGET": {
+                    "min": "0",
+                    "max": "255",
+                    "default": "0",
+                    "value": 74,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "SYSTEM_ANTI_FLICKER_FREQUENCY": {
+                    "min": "0",
+                    "max": "255",
+                    "default": "0",
+                    "value": 75,
+                    "options": {},
+                    "dir": "SET/GET"
+                }
+            }
+        },
+        "TIMAGE": {
+            "value": 4,
+            "commands": {
+                "IMAGE_CROP_ENABLE_ID": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 82,
+                    "options": {},
+                    "dir": "GET",
+                    "skip": true
+                },
+                "IMAGE_CROP_WIDTH_ID": {
+                    "min": "0",
+                    "max": "65535",
+                    "default": "0",
+                    "value": 83,
+                    "options": {},
+                    "dir": "GET",
+                    "skip": true
+                },
+                "IMAGE_CROP_HEIGHT_ID": {
+                    "min": "0",
+                    "max": "65535",
+                    "default": "0",
+                    "value": 84,
+                    "options": {},
+                    "dir": "GET",
+                    "skip": true
+                },
+                "IMAGE_CROP_XOFFSET_ID": {
+                    "min": "0",
+                    "max": "65535",
+                    "default": "0",
+                    "value": 85,
+                    "options": {},
+                    "dir": "GET",
+                    "skip": true
+                },
+                "IMAGE_CROP_YOFFSET_ID": {
+                    "min": "0",
+                    "max": "65535",
+                    "default": "0",
+                    "value": 86,
+                    "options": {},
+                    "dir": "GET",
+                    "skip": true
+                }
+            }
+        },
+        "TREGISTERS": {
+            "value": 5,
+            "commands": {
+                "REGISTERS_ADDRESS_ID": {
+                    "value": 97,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "REGISTERS_SIZE_ID": {
+                    "default": "32",
+                    "value": 98,
+                    "options": {
+                        "8": {
+                            "value": 8
+                        },
+                        "16": {
+                            "value": 16
+                        },
+                        "32": {
+                            "value": 32
+                        }
+                    },
+                    "dir": "SET/GET"
+                },
+                "REGISTERS_SOURCE_ID": {
+                    "value": 99,
+                    "options": {
+                        "SENSOR": {
+                            "value": 0
+                        },
+                        "LENS": {
+                            "value": 1
+                        },
+                        "ISP": {
+                            "value": 2
+                        },
+                        "MIPI": {
+                            "value": 3
+                        }
+                    },
+                    "dir": "SET/GET"
+                },
+                "REGISTERS_VALUE_ID": {
+                    "value": 100,
+                    "options": {},
+                    "dir": "SET/GET"
+                }
+            }
+        },
+        "TSTATUS": {
+            "value": 6,
+            "commands": {
+                "STATUS_INFO_EXPOSURE_LOG2_ID": {
+                    "value": 101,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "STATUS_INFO_LDR_GAIN_LOG2_ID": {
+                    "default": "0",
+                    "value": 102,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "STATUS_INFO_IRIDIX_CONTRAST": {
+                    "value": 103,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "STATUS_INFO_AE_HIST_MEAN": {
+                    "value": 104,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "STATUS_INFO_GAIN_ONES_ID": {
+                    "value": 105,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "STATUS_INFO_GAIN_LOG2_ID": {
+                    "value": 106,
+                    "options": {},
+                    "dir": "GET"
+                },
+                "STATUS_INFO_AWB_MIX_LIGHT_CONTRAST": {
+                    "value": 107,
+                    "options": {},
+                    "dir": "GET"
+                }
+            }
+        },
+        "TISP_MODULES": {
+            "value": 7,
+            "commands": {
+                "ISP_MODULES_MANUAL_IRIDIX": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 108,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "ISP_MODULES_MANUAL_SINTER": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 109,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "ISP_MODULES_MANUAL_FRAME_STITCH": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 110,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "ISP_MODULES_MANUAL_RAW_FRONTEND": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 111,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "ISP_MODULES_MANUAL_BLACK_LEVEL": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 112,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "ISP_MODULES_MANUAL_SHADING": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 113,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "ISP_MODULES_MANUAL_DEMOSAIC": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 114,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "ISP_MODULES_MANUAL_CNR": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 115,
+                    "options": {},
+                    "dir": "SET/GET"
+                },
+                "ISP_MODULES_FORCE_BIST_MISMATCH": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 116,
+                    "options": {},
+                    "dir": "SET/GET"
+                }
+            }
+        },
+		        "MSENSOR": {
+            "value": 10,
+            "commands": {
+                "MSENSOR_MAX_AGAIN": {
+                    "value": 118,
+                    "options": {},
+                    "dir": "GET",
+			"description": "Get sensor driver max analog gain."
+                },
+                "MSENSOR_MAX_DGAIN": {
+                    "value": 119,
+                    "options": {},
+                    "dir": "GET",
+			"description": "Get sensor driver max digital gain."
+                },
+                "MSENSOR_MIN_INTERTIME": {
+                    "value": 120,
+                    "options": {},
+                    "dir": "GET",
+			"description": "Get sensor driver min intertime."
+                },
+                "MSENSOR_MAX_INTERTIME": {
+                    "value": 121,
+                    "options": {},
+                    "dir": "GET",
+			"description": "Get sensor driver max intertime."
+                },
+                "MSENSOR_MAX_LONGTIME": {
+                    "value": 122,
+                    "options": {},
+                    "dir": "GET",
+			"description": "Get sensor driver max longtime."
+                },
+                "MSENSOR_LIMIT_INTERTIME": {
+                    "value": 123,
+                    "options": {},
+                    "dir": "GET",
+			"description": "Get sensor driver limit intertime."
+                },
+                "MSENSOR_LINES_PER_SECOND": {
+                    "value": 124,
+                    "options": {},
+                    "dir": "GET",
+			"description": "Get sensor driver lines per second."
+                }
+            }
+        },
+        "LOG_LIST": {
+            "value": 9,
+            "commands": {
+                "ALOG_LOGGER_LEVEL": {
+                    "default": "ALOG_LOGGER_NOTICE",
+                    "value": 241,
+                    "options": {
+                        "DEBUG": {
+                            "value": 0
+                        },
+                        "INFO": {
+                            "value": 1
+                        },
+                        "NOTICE": {
+                            "value": 2
+                        },
+                        "WARNING": {
+                            "value": 3
+                        },
+                        "ERROR": {
+                            "value": 4
+                        },
+                        "CRITICAL": {
+                            "value": 5
+                        },
+                        "ALERT": {
+                            "value": 6
+                        },
+                        "EMERG": {
+                            "value": 7
+                        },
+                        "NOTHING": {
+                            "value": 8
+                        }
+                    },
+                    "dir": "SET/GET",
+			"description": "Control the log level for current firmware. Values: {DEBUG} {INFO} {NOTICE} {WARNING} {ERROR} {CRITICAL} {ALERT} {EMERG} {NOTHING}"
+                },
+                "ALOG_LOGGER_MASK": {
+                    "value": 242,
+                    "options": {},
+                    "dir": "SET/GET",
+			"description": "Control the mask for module logs for current firmware: {GENERIC} {SENSOR} {CMOS} {GENERAL} {AE_MANUAL} {AWB_MANUAL} {please read logger_config}"
+                },
+                "ALOG_MODULE_FW_GENERIC": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "options": {},
+                    "dir": "SET/GET",
+                    "value": 209,
+			"description": "Get/Set LOG MODULE."
+                },
+                "ALOG_MODULE_MCFE": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 210,
+                    "options": {},
+                    "dir": "SET/GET",
+			"description": "Get/Set LOG MODULE."
+                },
+                "ALOG_MODULE_SBUF": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 211,
+                    "options": {},
+                    "dir": "SET/GET",
+			"description": "Get/Set LOG MODULE."
+                },
+                "ALOG_MODULE_CMOS": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 212,
+                    "options": {},
+                    "dir": "SET/GET",
+			"description": "Get/Set LOG MODULE."
+                },
+                "ALOG_MODULE_SENSOR": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 213,
+                    "options": {},
+                    "dir": "SET/GET",
+			"description": "Get/Set LOG MODULE."
+                },
+                "ALOG_MODULE_DECOMPANDER": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 214,
+                    "options": {},
+                    "dir": "SET/GET",
+			"description": "Get/Set LOG MODULE."
+                },
+                "ALOG_MODULE_AE_MANUAL": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 215,
+                    "options": {},
+                    "dir": "SET/GET",
+			"description": "Get/Set LOG MODULE."
+                },
+                "ALOG_MODULE_AWB_MANUAL": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 216,
+                    "options": {},
+                    "dir": "SET/GET",
+			"description": "Get/Set LOG MODULE."
+                },
+                "ALOG_MODULE_SHARPENING": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 217,
+                    "options": {},
+                    "dir": "SET/GET",
+			"description": "Get/Set LOG MODULE."
+                },
+                "ALOG_MODULE_MESH_SHADING": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 218,
+                    "options": {},
+                    "dir": "SET/GET",
+			"description": "Get/Set LOG MODULE."
+                },
+                "ALOG_MODULE_DEFECT_PIXEL": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 219,
+                    "options": {},
+                    "dir": "SET/GET",
+			"description": "Get/Set LOG MODULE."
+                },
+                "ALOG_MODULE_IRIDIX8_MANUAL": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 220,
+                    "options": {},
+                    "dir": "SET/GET",
+			"description": "Get/Set LOG MODULE."
+                },
+                "ALOG_MODULE_COLOR_MATRIX": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 221,
+                    "options": {},
+                    "dir": "SET/GET",
+			"description": "Get/Set LOG MODULE."
+                },
+                "ALOG_MODULE_NOISE_REDUCTION": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 222,
+                    "options": {},
+                    "dir": "SET/GET",
+			"description": "Get/Set LOG MODULE."
+                },
+                "ALOG_MODULE_OUTPUT_FORMATTER": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 223,
+                    "options": {},
+                    "dir": "SET/GET",
+			"description": "Get/Set LOG MODULE."
+                },
+                "ALOG_MODULE_SOC_SENSOR": {
+                    "min": "0",
+                    "max": "1",
+                    "default": "0",
+                    "value": 224,
+                    "options": {},
+                    "dir": "SET/GET",
+			"description": "Get/Set LOG MODULE."
+                }
+            }
+        }
+    },
+    "selfcheck": {
+        "FIRMWARE_ID": {
+            "value": "0x2048faf6"
+        }
+    },
+    "returns": {
+        "SUCCESS": {
+            "value": 0
+        },
+        "NOT_IMPLEMENTED": {
+            "value": 1
+        },
+        "NOT_SUPPORTED": {
+            "value": 2
+        },
+        "NOT_PERMITTED": {
+            "value": 3
+        },
+        "NOT_EXISTS": {
+            "value": 4
+        },
+        "FAIL": {
+            "value": 5
+        }
+    },
+    "errors": {
+        "ERR_UNKNOWN": {
+            "value": 0
+        },
+        "ERR_BAD_ARGUMENT": {
+            "value": 1
+        },
+        "ERR_WRONG_SIZE": {
+            "value": 2
+        }
+    },
+    "dirs": {
+        "set": {
+            "value": 0
+        },
+        "get": {
+            "value": 1
+        }
+    },
+    "static_calibrations": {
+        "CALIBRATION_LIGHT_SRC": {
+			"description": "Calibration rg bg values for extra light sources. Note: CWF lighting should be set as the first entire",
+            "value": 0
+        },
+        "CALIBRATION_AWB_WARMING_CCT": {
+			"description": "no description available",
+            "value": 50
+        },
+        "CALIBRATION_AWB_MIXED_LIGHT_PARAMETERS": {
+			"description": "awb mix light param: [0] enable/disable [1] lux low boundary for mix light lux range : range = {500: inf} [2] lux high boundary for mix light range : range = {500: inf} [3] contrast threshold for mix light: range = {200:2000} [4] BG threshold {255:400} [5] BG weight [6] rgHigh_LUT_max [7] rgHigh_LUT_min [8] print debug",
+            "value": 51
+        },
+		"CALIBRATION_AWB_SCENE_PRESETS": {
+			"description": "White Balance gain adjuster strength value for a sky scene for the RG, BG channels.",
+            "value": 40
+        },
+		"CALIBRATION_STATIC_WB": {
+			"description": "The calibration values for static white",
+            "value": 20
+        },
+        "CALIBRATION_RG_POS": {
+			"description": "The Red-Green position values",
+            "value": 1
+        },
+        "CALIBRATION_BG_POS": {
+			"description": "The Blue-Green position values",
+            "value": 2
+        },
+        "CALIBRATION_MESH_RGBG_WEIGHT": {
+			"description": "Calibration LUT for AWB weighting",
+            "value": 3
+        },
+        "CALIBRATION_MESH_LS_WEIGHT": {
+			"description": "Calibration LUT for extra light source weighting set in CALIBRATION_LIGHT_SRC",
+            "value": 4
+        },
+        "CALIBRATION_MESH_COLOR_TEMPERATURE": {
+			"description": "WB Calibration values for colour temperature estimations",
+            "value": 5
+        },
+        "CALIBRATION_WB_STRENGTH": {
+			"description": "White Balance gain adjuster strength value for a sky scene for the RG, BG channels.",
+            "value": 6
+        },
+        "CALIBRATION_SKY_LUX_TH": {
+			"description": "The lux threshold value for a sky scene",
+            "value": 7
+        },
+        "CALIBRATION_CT_RG_POS_CALC": {
+			"description": "LUT containing R:G calibration points of light sources used for calibration",
+            "value": 8
+        },
+        "CALIBRATION_CT_BG_POS_CALC": {
+			"description": "LUT containing B:G calibration points of light sources used for calibration",
+            "value": 9
+        },
+        "CALIBRATION_COLOR_TEMP": {
+			"description": "A table of values to set the temperature of particular light points set",
+            "value": 10
+        },
+        "CALIBRATION_CT65POS": {
+			"description": "The position in color_temp closest to 1e6/6500 in CALIBRATION_COLOR_TEMP",
+            "value": 11
+        },
+        "CALIBRATION_CT40POS": {
+			"description": "The position in color_temp closest to 1e6/4000 in CALIBRATION_COLOR_TEMP",
+            "value": 12
+        },
+        "CALIBRATION_CT30POS": {
+			"description": "The position in color_temp closest to 1e6/3000 in CALIBRATION_COLOR_TEMP",
+            "value": 13
+        },
+        "CALIBRATION_EVTOLUX_EV_LUT": {
+			"description": "Exposure values LUT corresponding to the lux values",
+            "value": 14
+        },
+        "CALIBRATION_EVTOLUX_LUX_LUT": {
+			"description": "Lux values LUT corresponding to the EV values",
+            "value": 15
+        },
+        "CALIBRATION_AWB_WARMING_LS_A": {
+			"description": "Calibration values for auto white balance under A lighting conditions",
+            "value": 33
+        },
+        "CALIBRATION_AWB_WARMING_LS_D50": {
+			"description": "Calibration values for auto white balance under D50 lighting conditions",
+            "value": 34
+        },
+        "CALIBRATION_AWB_WARMING_LS_D75": {
+			"description": "Calibration values for auto white balance under D75 lighting conditions",
+            "value": 35
+        },
+        "CALIBRATION_BLACK_LEVEL_R": {
+			"description": "Black level value of the Red (R) channel",
+            "value": 16
+        },
+        "CALIBRATION_BLACK_LEVEL_GR": {
+			"description": "Black level value of the Green (GR) channel",
+            "value": 17
+        },
+        "CALIBRATION_BLACK_LEVEL_GB": {
+			"description": "Black level value of the Green (GB) channel",
+            "value": 18
+        },
+        "CALIBRATION_BLACK_LEVEL_B": {
+			"description": "Black level value of the Blue (B) channel ",
+            "value": 19
+        },
+        "CALIBRATION_MT_ABSOLUTE_LS_A_CCM": {
+			"description": "Calibration values for Colour Correction Matrix under A lighting ",
+            "value": 21
+        },
+        "CALIBRATION_MT_ABSOLUTE_LS_D40_CCM": {
+			"description": "Calibration values for Colour Correction Matrix under D40 lighting ",
+            "value": 22
+        },
+        "CALIBRATION_MT_ABSOLUTE_LS_D50_CCM": {
+			"description": "Calibration values for Colour Correction Matrix under D50 lighting ",
+            "value": 23
+        },
+        "CALIBRATION_SHADING_LS_A_R": {
+			"description": "Shading value for red channel under A lighting conditions",
+            "value": 24
+        },
+        "CALIBRATION_SHADING_LS_A_G": {
+			"description": "Shading value for green channel under A lighting conditions",
+            "value": 25
+        },
+        "CALIBRATION_SHADING_LS_A_B": {
+			"description": "Shading value for blue channel under A lighting conditions",
+            "value": 26
+        },
+        "CALIBRATION_SHADING_LS_TL84_R": {
+			"description": "Shading value for red channel under TL84 lighting conditions",
+            "value": 27
+        },
+        "CALIBRATION_SHADING_LS_TL84_G": {
+			"description": "Shading value for green channel under TL84 lighting conditions",
+            "value": 28
+        },
+        "CALIBRATION_SHADING_LS_TL84_B": {
+			"description": "Shading value for blue channel under TL84 lighting conditions",
+            "value": 29
+        },
+        "CALIBRATION_SHADING_LS_D65_R": {
+			"description": "Shading value for red channel under D65 lighting conditions",
+            "value": 30
+        },
+        "CALIBRATION_SHADING_LS_D65_G": {
+			"description": "Shading value for green channel under D65 lighting conditions",
+            "value": 31
+        },
+        "CALIBRATION_SHADING_LS_D65_B": {
+			"description": "Shading value for blue channel under D65 lighting conditions",
+            "value": 32
+        },
+        "CALIBRATION_NOISE_PROFILE": {
+			"description": "The lookup table for noise profile calibrations",
+            "value": 36
+        },
+        "CALIBRATION_DEMOSAIC": {
+			"description": "The lookup table for demosaic calibrations ",
+            "value": 37
+        },
+        "CALIBRATION_GAMMA": {
+			"description": "The lookup table for gamma calibrations ",
+            "value": 38
+        },
+        "CALIBRATION_IRIDIX_ASYMMETRY": {
+			"description": "The lookup  table for an Iridix parameter",
+            "value": 39
+        },
+        "CALIBRATION_WDR_NP_LUT": {
+			"description": "Noise profile LUT used in WDR frame stitching",
+            "value": 41
+        },
+        "CALIBRATION_CA_FILTER_MEM": {
+			"description": "CAC filter memory",
+            "value": 42
+        },
+        "CALIBRATION_CA_CORRECTION": {
+			"description": "CA mesh configuration",
+            "value": 43
+        },
+        "CALIBRATION_CA_CORRECTION_MEM": {
+			"description": "CAC mesh memory",
+            "value": 44
+        },
+        "CALIBRATION_SHADING_RADIAL_R": {
+			"description": "The lookup table for Radial Shading R Channel",
+            "value": 45
+        },
+        "CALIBRATION_SHADING_RADIAL_G": {
+			"description": "The lookup table for Radial Shading G Channel",
+            "value": 46
+        },
+        "CALIBRATION_SHADING_RADIAL_B": {
+			"description": "The lookup table for Radial Shading B Channel",
+            "value": 47
+        },
+        "CALIBRATION_SHADING_RADIAL_CENTRE_AND_MULT": {
+			"description": "no description available",
+            "value": 48
+        },
+        "CALIBRATION_GAMMA_FE": {
+			"description": "CALIBRATION_GAMMA_FE --- only used for non linear non fs_line modes",
+            "value": 49
+        }
+    },
+    "dynamic_calibrations": {
+        "CALIBRATION_VERSION_INFO": {
+			"description": "calibration version, [0]: NA [1]: year [2]: month [3]: day",
+            "value": 164
+        },
+        "CALIBRATION_DP_SLOPE": {
+			"description": "The value of the Defect Pixel Slope",
+            "value": 66
+        },
+        "CALIBRATION_DP_THRESHOLD": {
+			"description": "The value of the Defect Pixel Threshold",
+            "value": 67
+        },
+        "CALIBRATION_EVTOLUX_PROBABILITY_ENABLE": {
+			"description": "The value to enable/ disable the use of lux probability in AWB calculations",
+            "value": 74
+        },
+        "CALIBRATION_AWB_AVG_COEF": {
+			"description": "Auto White Balance param. [0]: awb coef [1]: awb tolerance ",
+            "value": 75
+        },
+        "CALIBRATION_AWB_BG_MAX_GAIN": {
+			"description": "Maximum AWB bg gain according to total gain, normalized param use d50",
+            "value": 62
+        },
+		"CALIBRATION_ALGO_AWB_SKIP_PARAM": {
+			"description": "awb skip ctrl. [0]:skip enable [1]: diff th [2]: skip num",
+            "value": 165
+        },
+        "CALIBRATION_AWB_ZONE_WGHT_HOR": {
+			"description": "AWB Zone weight horizontal",
+            "value": 106
+        },
+        "CALIBRATION_AWB_ZONE_WGHT_VER": {
+			"description": "AWB Zone weight vertical",
+            "value": 107
+        },
+        "CALIBRATION_IRIDIX_AVG_COEF": {
+			"description": "The average coefficient value for Iridix",
+            "value": 76
+        },
+        "CALIBRATION_IRIDIX8_STRENGTH_DK_ENH_CONTROL": {
+			"description": "iridix8_strength_dk_enh_control: [0]dark_prc [1]bright_prc [2]min_dk: minimum dark enhancement [3]max_dk: maximum dark enhancement [4]pD_cut_min: minimum intensity cut for dark regions in which dk_enh will be applied [5]pD_cut_max: maximum intensity cut for dark regions in which dk_enh will be applied [6]dark contrast min [7]dark contrast max [8]min_str: iridix strength in percentage [9]max_str: iridix strength in percentage: 50 = 1x gain. 100 = 2x gain [10]dark_prc_gain_target: target in histogram ( percentage ) for dark_prc after iridix is applied [11]contrast_min: clip factor of strength for LDR scenes. [12]contrast_max: clip factor of strength for HDR scenes. [13]max iridix gain [14]print debug",
+            "value": 63
+        },
+        "CALIBRATION_IRIDIX8_EXTENDED_CONTROL": {
+			"description": "iridix8_extended_control: [0]filter_mux: Iridix algorithm: 0 - Iridix v7, 1 - Iridix v8 [1]svariance [2]bright_pr [3]contrast [4]Initial inroi strength value [5]Initial outroi strength value [6]variance intensity [7] variance space [8]WD Iridix gamma processing select: 0=pass through 1=gamma_dl 2=sqrt 3=gamma_lut. [9]EV Iridix gamma processing select: 0=pass through 1=gamma_dl 2=sqrt 3=gamma_lut. [10]slope min [11]slope max [12] ivariance  [13] luma_th [14] luma_slope [15] dark_enh",
+            "value": 64
+        },
+        "CALIBRATION_IRIDIX_STRENGTH_MAXIMUM": {
+			"description": "The Maximum Strength of Iridix ",
+            "value": 77
+        },
+        "CALIBRATION_IRIDIX_MIN_MAX_STR": {
+			"description": "The minimum value of strength of Iridix to be applied, value taken from within the range of [0:255]",
+            "value": 78
+        },
+        "CALIBRATION_IRIDIX_EV_LIM_FULL_STR": {
+			"description": "The EV minimum value, in terms of EV_log2",
+            "value": 79
+        },
+        "CALIBRATION_IRIDIX_EV_LIM_NO_STR": {
+			"description": "The EV maximum value, in terms of EV_log2",
+            "value": 80
+        },
+		"CALIBRATION_IRIDIX_WHITE_LEVEL": {
+			"description": "white level ctrl",
+            "value": 152
+        },
+		"CALIBRATION_IRIDIX_BRIGHT_PR": {
+			"description": "Iridix bright pr lut",
+            "value": 153
+        },
+		"CALIBRATION_IRIDIX_SVARIANCE": {
+			"description": "Iridix bright pr lut",
+            "value": 154
+        },
+		"CALIBRATION_IRIDIX_IVARIANCE": {
+			"description": "Iridix ivariance lut",
+            "value": 200
+        },
+		"CALIBRATION_IRIDIX_LUMA_SLOPE": {
+			"description": "Iridix luma slope lut",
+            "value": 201
+        },
+		"CALIBRATION_IRIDIX_LUMA_TH": {
+			"description": "Iridix luma th lut",
+            "value": 202
+        },
+        "CALIBRATION_CMOS_CONTROL": {
+			"description": "CMOS_CONTROL: [0] enable antiflicker [1] antiflicker frequency [2] manual integration time [3] manual sensor analog gain [4] manual sensor digital gain [5] manual isp digital gain [6] manual max integration time [7] manual exposure ratio [8] max integration time [9] max sensor AG [10] max sensor DG [11] max isp DG [12] max exposure ratio [13] integration time. [14] sensor analog gain. log2 fixed - 5 bits [15] sensor digital gain. log2 fixed - 5 bits [16] isp digital gain. log2 fixed - 5 bits [17] analog_gain_last_priority [18] analog_gain_reserve [19] isp_gain_reserve [20] sensor_awb_ctrl [21] min integration time [22] min sensor again [23] min sensor dgain [24] iridix_dgain_buf [25] min_gain_reserved",
+            "value": 65
+        },
+        "CALIBRATION_CMOS_EXP_PARTITION": {
+			"description": "CALIBRATION_CMOS_EXP_PARTITION: '0' represent exposure setting:'1' represent gain setting",
+            "value": 109
+        },
+        "CALIBRATION_AE_CORRECTION": {
+			"description": "Calibration values for the fine tuning parameter, which sets the correction value nodes",
+            "value": 81
+        },
+        "CALIBRATION_AE_EXPOSURE_CORRECTION": {
+			"description": "Calibration values for the fine tuning parameter, which sets the exposure value nodes",
+            "value": 82
+        },
+        "CALIBRATION_AE_CONTROL_HDR_TARGET": {
+			"description": "AE HDR target control. This target is modulated by totoal gain  ",
+            "value": 122
+        },
+        "CALIBRATION_AE_CONTROL": {
+			"description": "AE control: [0] - AE convergance [1] - LDR AE target -> this should match the 18% grey of teh output gamma[2] - AE tail weight [3] - WDR mode only: Max percentage of clipped pixels for long exposure: WDR mode only: 256 = 100% clipped pixels [4] - WDR mode only: Time filter for exposure ratio [5] - control for clipping: bright percentage of pixels that should be below hi_target_prc [6] - control for clipping: highlights percentage (hi_target_prc): target for tail of histogram [7] - 1:0 enable | disable iridix global gain. [8] AE tolerance [9] iridix-gain-gmax limit [257, 32767] [10] iridix-gain-max-limit coeff [0, 10]",
+            "value": 123
+        },
+        "CALIBRATION_AE_CONTROL_UPDATE": {
+			"description": "AE control: [0] - AE convergance [1] - LDR AE target -> this should match the 18% grey of teh output gamma[2] - AE tail weight [3] - WDR mode only: Max percentage of clipped pixels for long exposure: WDR mode only: 256 = 100% clipped pixels [4] - WDR mode only: Time filter for exposure ratio [5] - control for clipping: bright percentage of pixels that should be below hi_target_prc [6] - control for clipping: highlights percentage (hi_target_prc): target for tail of histogram [7] - iridix DG mode: 0: disable iridix DG 1:control iridix DG from iridix avg_coeff 2: control DG from AE 3: faster control of iridix DG from AE. [8] AE tolerance [9] ae convergence ratio when ae_mode == 1 [10] ae_mode: 0: huma viewing 1: computer vision [11] bright_clip_step: ae step when fully clipped at the maximum value  [12] dark_clip_step: ae step when fully clipped at the minimum value [13] iridix_dg_clear_step: ae frames within which convergence is sought when iridix_gdg_mode == 3  [14] dark_speed_up_factor: convergence speed-up factor in the dark region [15] dark_speed_up_thresh: convergence speed-up threshold in the dark region [16] bright_speed_up_factor: convergence speed-up factor in the bright region [17] bright_speed_up_thresh: convergence speed-up threshold in the bright region [18] hysteresis_n: size of rolling window used to for detecting exposure fluctuations [19] hysteresis_factor: scale factor controlling importance assigned to each oscillation [20] hysteresis_slope: scale factor controlling the degree of hysteresis [21] hysteresis_strength_factor: Adaptation scale factor controlling the Iridix strength. ",
+            "value": 203
+        },
+        "CALIBRATION_EXPOSURE_RATIO_ADJUSTMENT": {
+			"description": "Adjusts the amount of clipped pixles for long expusre",
+            "value": 56
+        },
+        "CALIBRATION_AE_ZONE_WGHT_HOR": {
+			"description": "AE Zone weight horizontal",
+            "value": 104
+        },
+        "CALIBRATION_AE_ZONE_WGHT_VER": {
+			"description": "AE Zone weight vertical",
+            "value": 105
+        },
+		"CALIBRATION_ALGO_AE_SKIP_PARAM": {
+			"description": "AE skip ctrl. [0]: skip enable [1]: exp diff th [2]: skip num",
+            "value": 166
+        },
+        "CALIBRATION_SINTER_STRENGTH_MC_CONTRAST": {
+			"description": "Adjusts sinter global thresh according to contrast of scnene calculated in iridix8",
+            "value": 57
+        },
+        "CALIBRATION_SINTER_PARAMS": {
+			"description": "sinter_params: [0]Int select",
+            "value": 59
+        },
+        "CALIBRATION_SINTER_RADIAL_LUT": {
+			"description": "The lookup table containing Radial Sinter values",
+            "value": 60
+        },
+        "CALIBRATION_SINTER_RADIAL_PARAMS": {
+			"description": "sinter_radial_params: [0]rm_enable [1]rm_centre_x [2]rm_centre_y [3]rm_off_centre_mult: round( ( 2 ^ 31 )/ ( ( rm_centre_x ^ 2 ) + ( rm_centre_y ^ 2 ) ) )",
+            "value": 61
+        },
+        "CALIBRATION_SINTER_STRENGTH": {
+			"description": "The lookup table for Sinter Strength calibrations ",
+            "value": 83
+        },
+        "CALIBRATION_SINTER_STRENGTH1": {
+			"description": "The lookup table for Sinter Strength1 calibrations ",
+            "value": 85
+        },
+        "CALIBRATION_SINTER_STRENGTH4": {
+			"description": "The lookup table for Sinter Strength4 calibrations ",
+            "value": 87
+        },
+        "CALIBRATION_SINTER_THRESH1": {
+			"description": "The lookup table for Sinter Thresh scale 1 calibrations ",
+            "value": 89
+        },
+        "CALIBRATION_SINTER_THRESH4": {
+			"description": "The lookup table for Sinter Thresh scale 4 calibrations ",
+            "value": 91
+        },
+        "CALIBRATION_SINTER_INTCONFIG": {
+			"description": "Modulates intensity - raw blending for sinter noise reduction",
+            "value": 116
+        },
+        "CALIBRATION_SHARP_ALT_D": {
+			"description": "The lookup table for Directional sharpening calibrations ",
+            "value": 93
+        },
+        "CALIBRATION_SHARP_ALT_UD": {
+			"description": "The lookup table for UD-Directional sharpening calibrations ",
+            "value": 95
+        },
+        "CALIBRATION_SHARP_ALT_DU": {
+			"description": "The lookup table for Un-Directional sharpening calibrations ",
+            "value": 97
+        },
+        "CALIBRATION_DEMOSAIC_UU_SLOPE": {
+			"description": "The lookup table for uu_shope calibrations ",
+            "value": 99
+        },
+        "CALIBRATION_MESH_SHADING_STRENGTH": {
+			"description": "The lookup table for Mesh Shading Strength",
+            "value": 101
+        },
+        "CALIBRATION_SATURATION_STRENGTH": {
+			"description": "The lookup table for Saturation Strength ",
+            "value": 102
+        },
+        "CALIBRATION_CCM_ONE_GAIN_THRESHOLD": {
+			"description": "The threshold value of the Colour Correction Matrix. [0]: use one ccm threshold; [1]: use low light ccm threshold; -one ccm-[0]-low light-[1]-high light-",
+            "value": 103
+        },
+        "CALIBRATION_MT_ABSOLUTE_DARK_LS_A_CCM": {
+			"description": "Calibration values for Colour Correction Matrix under A lighting in dark ",
+            "value": 167
+        },
+        "CALIBRATION_MT_ABSOLUTE_DARK_LS_D40_CCM": {
+			"description": "Calibration values for Colour Correction Matrix under D40 lighting in dark ",
+            "value": 168
+        },
+        "CALIBRATION_MT_ABSOLUTE_DARK_LS_D50_CCM": {
+			"description": "Calibration values for Colour Correction Matrix under D50 lighting in dark ",
+            "value": 169
+        },
+        "CALIBRATION_COMBINE_CTRL": {
+			"description": "Calibration values combine ctrl. [0]:ae stats bind [1]:ae data share [2]:awb stats bind [3]:awb data share [4]:iridix stats bind [5]:iridix data share [6]:gamma stats bind [7]:gamma data share [8]:sensor ae share [9]:sensor awb share",
+            "value": 170
+        },
+        "CALIBRATION_DEFECT_PIXEL": {
+			"description": "CALIBRATION_DEFECT_PIXEL",
+            "value": 110
+        },
+        "CALIBRATION_GAMMA_BE0": {
+			"description": "CALIBRATION_GAMMA_BE0/BE1 --- only used for non linear non fs_line modes",
+            "value": 111
+        },
+        "CALIBRATION_GAMMA_BE1": {
+			"description": "CALIBRATION_GAMMA_BE0/BE1 --- only used for non linear non fs_line modes",
+            "value": 112
+        },
+        "CALIBRATION_DECOMPANDER_CONTROL": {
+		"description": "decompander_control: [0]Enable input_formatter [1]Enable Histogram NEQ LUT [2]Histogram NEQ LUT position 0 = before histogram, 1 = before white balance [3]Enable gamma fe LUT [4]Enable gamma fe compander (SQ or DL) [5]Enable gamma be LUT [6]Enable gamma be compander (SQ or DL) [7]Linear Data Source",
+            "value": 113
+        },
+        "CALIBRATION_DEMOSAIC_CONFIG": {
+			"description": "demosaic_config: [0] AA Offset, Offset for angular blending threshold, default = 0x800 [1] AA Slope, Slope of angular blending threshold (4.4) [2] AA Thresh, Threshold for the range of angular blending [3] AC Offset, Offset for AC blending threshold (s2.9) [4] AC Slope, Slope of AC blending threshold (u2.6) [5] AC Thresh, Threshold for the range of AC blending in signed 2.9 format [6] FC Alias Slope, (strength) of false colour correction after blending with saturation value (u2.6) [7] FC Alias Thresh, Threshold of false colour correction after blending with saturation valuet (u0.8) [8] FC Slope, Slope (strength) of false color correction [9] lum_thresh, Luminance threshold for directional sharpening [10] min_d_strength, Min threshold for the directional L_L (s2.12) [11] min_ud_strength, Min threshold for the un-directional L_Lu (s2.12) [12] NP off, Noise profile black level offset [13] NP off reflect Defines how values below black level are obtained.0: Repeat the first table entry.1: Reflect the noise profile curve below black level. [14] np_offset Noise profile offset (u4.4) [15] sad_amp, Sad amplifier (u4.4) [16] Sat Offset, Offset for saturation blending threshold (s2.9) [17] Sat Slope, Slope of saturation blending threshold (u2.6) [18] Sat Thresh, Threshold for the range of saturation blending (s2.9) [19] UU Offset, Offset for undefined blending threshold [20] UU Thresh, Threshold for the range of undefined blending [21] VA Offset, Offset for VA blending threshold [22] VA Slope, Slope of VH-AA (VA) blending threshold (u4.4) [23] VA Thresh, Threshold for the range of VA blending [24] VH Offset, Offset for vertical/horizontal blending threshold [25] VH Slope, Slope of vertical/horizontal blending threshold (u4.4) [26] VH Thresh, Threshold for the range of vertical/horizontal blending [27] sharpen_alg_select",
+			"value": 130
+        },
+        "CALIBRATION_INPUT_FORMATTER": {
+		"description": "CALIBRATION INPUT FORMATTER: [0]Mode 3 = Companding curve with knee points. [1]input1 bitwidth select: 2 = 12 bits [2]input2 bitwidth select: Not used. [3]input3 bitwidth select: Not used. [4]input4 bitwidth select: Not used. [5]input1 alignment: 1 = MSB aligned. [6]input2 alignment: Not used. [7]input3 alignment: Not used. [8]input4 alignment: Not used. [9]Black level [10]knee_point0: 12 bit placed in to 16 MSB. [11]knee_point1: 12 bit placed in to 16 MSB. [12]knee_point2: 12 bit placed in to 16 MSB. [13]slope0: 16x    (1 * 16) [14]slope1: 1024x  (64 * 16) [15]slope2: 16384x (1024 * 16) [16]slope2: 16384x (1024 * 16)",
+            "value": 114
+        },
+        "CALIBRATION_NEQ_LUT": {
+			"description": "CALIBRATION CALIBRATION NEQ LUT {x, y} --> NEQ LUT is used and configured by decompander fsm. [0]x0, y0 [1]x1, y1 [2]x2, y2 [3]x3, y3 [4]x4, y4 [5]x5, y5 [6]x6, y6 [7]x7, y7 [8]x8, y8",
+            "value": 115
+        },
+        "CALIBRATION_RGB2RGB_HS_CONVERSION": {
+			"description": "RGB 2 RGB conversion coef for S/HS formats",
+            "value": 118
+        },
+        "CALIBRATION_RGB2RGB_HS_CONVERSION_B": {
+			"description": "RGB 2 RGB conversion coef for S/HS formats",
+            "value": 119
+        },
+        "CALIBRATION_RGB2RGB_S2_CONVERSION": {
+			"description": "RGB 2 RGB conversion coef for S* formats",
+            "value": 120
+        },
+        "CALIBRATION_RGB2RGB_S2_CONVERSION_B": {
+			"description": "RGB 2 RGB conversion coef for S* formats",
+            "value": 121
+        },
+        "CALIBRATION_COLOR_MATRIX_YUV_PRESETS": {
+			"description": "color_matrix_yuv: color matrix calibrations",
+            "value": 124
+        },
+        "CALIBRATION_COLOR_MATRIX_B_YUV_PRESETS": {
+			"description": "color_matrix_b_yuv: color matrix calibrations",
+            "value": 125
+        },
+        "CALIBRATION_COLOR_MATRIX_LUV_PRESETS": {
+			"description": "color_matrix_luv: color matrix calibrations",
+            "value": 126
+        },
+        "CALIBRATION_COLOR_MATRIX_B_LUV_PRESETS": {
+			"description": "color_matrix_b_luv: color matrix calibrations",
+            "value": 127
+        },
+        "CALIBRATION_IRIDIX_GTM_LUT_X": {
+			"description": "iridix_gtm_lut_x",
+            "value": 128
+        },
+        "CALIBRATION_IRIDIX_GTM_LUT_Y": {
+			"description": "iridix_gtm_lut_y",
+            "value": 129
+        },
+        "CALIBRATION_GAMMA_BLACK_LEVELS": {
+			"description": "gamma_black_levels: [0]FE Black level in / BE Black level out [1]FE Black level out / BE Black level in [2]Alpha, r0 only.",
+            "value": 131
+        },
+        "CALIBRATION_RAW_FRONTEND_CONFIG": {
+			"description": "RAW_FRONTEND_CONFIG: [0]dpdev threshold [1]dp line thresh [2]ge slope [3]ge sens [4]ge threshold [5]ge strength [6]Thresh Long [7]Thresh Short",
+            "value": 132
+        },
+        "CALIBRATION_NOISE_PROFILE_CONFIG": {
+			"description": " NOISE_PROFILE_CONFIG: [0] Thresh1 [1] Thresh2 [2] Thresh3 [3] Use exp mask [4] Hlog exp rat max Threshold for determining long/short exposure data [5] Hlog exp rat 0 1 max diff Threshold for determining long/short exposure data [6] Hlog exp rat 0 2 max diff Threshold for determining long/short exposure data [7] Hlog exp rat 0 3 max diff Threshold for determining long/short exposure data",
+            "value": 133
+        },
+        "CALIBRATION_STATISTICS_CONFIG": {
+			"description": "AWB static config: [0]:Black Level AWB [1]: White Level AWB [2]:1024bin hist pos {0:after wdr gain 1:after frame stitch 2:after gamma fe 3:after shading} [3]: awb hist pos {0:after demosaic 1:after ccm 2:after outputformat ccm 3:off} ",
+            "value": 135
+        },
+        "CALIBRATION_PF_RADIAL_LUT": {
+            "value": 137
+        },
+        "CALIBRATION_PF_RADIAL_PARAMS": {
+			"description": "pf param: [0]: use_color_corrected_rgb，[1]: hue_strength，[2]: sat_strength，[3]: luma_strength，[4]: purple_strength，[5]: saturation_strength，[6]: off_center_mult，[7]: center_x，[8]: center_y，[9]: sad_slope，[10]: sad_offset，[11]: sad_thresh，[12]: hue_low_slope，[13]: hue_low_offset，[14]: hue_low_thresh，[15]: hue_high_slope，[16]: hue_high_offset，[17]: hue_high_thresh，[18]: sat_low_slope，[19]: sat_low_offset，[20]: sat_low_thresh，[21]: sat_high_slope，[22]: sat_high_offset，[23]: sat_high_thresh，[24]: luma1_low_slope，[25]: luma1_low_offset，[26]: luma1_low_thresh，[27]: luma1_high_slope，[28]: luma1_high_offset，[29]: luma1_high_thresh，[30]: luma2_low_slope，[31]: luma2_low_offset，[32]: luma2_low_thresh，[33]: luma2_high_slope，[34]: luma2_high_offset，[35]: luma2_high_thresh，[36]: hsl_slope，[37]: hsl_offset，[38]: hsl_thresh",
+            "value": 138
+        },
+        "CALIBRATION_CNR_UV_DELTA_SLOPE": {
+			"description": "calibration cnr uv delta lut",
+            "value": 139
+        },
+        "CALIBRATION_CNR_UV_DELTA_OFFSET": {
+			"description": "calibration cnr uv delta lut",
+            "value": 199
+        },
+        "CALIBRATION_CNR_CONFIG": {
+			"description": "[0]:cnr_enable [1]:cnr_delta_factor [2]:cnr_uv_seg1_min [3]:cnr_uv_seg1_offset [4]:cnr_uv_seg1_slope [5]:cnr_uv_mean_offset [6]:cnr_uv_mean_slope [7]:cnr_uv_var_offset [8]:cnr_uv_var_slope [9]:cnr_uv_delta_offset [10]:cnr_uv_delta_slope [11]:pipeline_bypass_gamma_rgb_fwd_sq [12]:pipeline_bypass_gamma_rgb_rev_sq",
+            "value": 140
+        },
+        "CALIBRATION_NOISE_LEVEL_R_LUT": {
+            "value": 141
+        },
+        "CALIBRATION_NOISE_LEVEL_B_LUT": {
+            "value": 142
+        },
+		"CALIBRATION_AUTO_LEVEL_CONTROL": {
+			"description": "auto level func. [0]:black_per [1]:white_per [2]:black_min [3]:black_max [4]:white_prc_target [5]:avg_coeff [6]:module_enable [7]:gain max [8]:offset max",
+            "value": 143
+        },
+		"CALIBRATION_GAMMA_EV1": {
+			"description": "calibration gamma ev1 lut",
+            "value": 144
+        },
+		"CALIBRATION_GAMMA_EV2": {
+			"description": "calibration gamma ev2 lut",
+            "value": 145
+        },
+		"CALIBRATION_GAMMA_THRESHOLD": {
+			"description": "calibration dynamic gamma threshold, [0] ev1_threshold [1] ev2_threshold [2] dynamic_gamma_sw [4] exp th",
+            "value": 146
+        },
+		"CALIBRATION_IRIDIX_ASYMMETRY_EV1": {
+			"description": "calibration iridix ev1 lut",
+            "value": 147
+        },
+		"CALIBRATION_IRIDIX_ASYMMETRY_EV2": {
+			"description": "calibration iridix ev2 lut",
+            "value": 148
+        },
+		"CALIBRATION_IRIDIX_THRESHOLD": {
+			"description": "calibration dynamic iridix threshold, [0] ev1_threshold [1] ev2_threshold [2] dynamic_gamma_sw",
+            "value": 149
+        },
+		"CALIBRATION_OUTPUT_YUV_Y_LUT": {
+			"description": "yuv gamma: y channel",
+            "value": 150
+        },
+		"CALIBRATION_OUTPUT_YUV_UV_LUT": {
+			"description": "yuv gamma: uv channel",
+            "value": 151
+        },
+		"CALIBRATION_GRASS_REMOVE_PARAM": {
+			"description": "awb zone rmove params [0] lux_threshold",
+            "value": 155
+        },
+		"CALIBRATION_REMOVE_POINTS_RG": {
+			"description": "awb zones rm points rg",
+            "value": 156
+        },
+		"CALIBRATION_REMOVE_POINTS_BG": {
+			"description": "awb zones rm points bg",
+            "value": 157
+        },
+		"CALIBRATION_REMOVE_GROUP_PARAM": {
+			"description": "awb detect group param",
+            "value": 158
+        },
+		"CALIBRATION_MESH_SHADING_CFG": {
+			"description": "The mesh shading cfg. [0] mesh scale [0,7], [1] mesh width [0, 63], [2] mesh height [0, 63]",
+            "value": 159
+        },
+		"CALIBRATION_SHADING_TEMPER_THRESHOLD": {
+			"description": "shading temper threshold. [0]:low threshold [1]:medium/low threshold [2]:medium/high threshold [3]:high threshold; -a-[0]-a/tl84 blending-[1]-tl84-[2]-tl84/d50 blend-[3]-d50-",
+            "value": 160
+        },
+		"CALIBRATION_CCM_TEMPER_THRESHOLD": {
+			"description": "ccm temper threshold. [0]:medium/low threshold [1]:high/medium threshold; -a-[0]-d40-[1]-d50-",
+            "value": 161
+        },
+		"CALIBRATION_TUNING_CHANGE_PARAM": {
+			"description": "rgbir mode ctrl. [0]:ev1 [1]:ev_l_holg [2]:ev_h_hold [3]: frame_count",
+            "value": 162
+        },
+		"CALIBRATION_MODULE_BYPASS_PARAM": {
+			"description": "module bypass, value:[0,1]. [0]:ge [1]:dp [2]:dpc [3]:digital_gain [4]:fs_channel_switch [5]:sinter [6]:white_balance [7]:radial_shanding [8]:mesh_shading [9]:iridix [10]:demosaic [11]:digital_gain_iridix [12]:position_digital_gain [13]:cnr [14]:sensor_offset_wdr [15]:wdr_gain [16]: ca_correction [17]: pf; [18]: ccm",
+            "value": 163
+        },
+        "CALIBRATION_CIM_DEC_CONFIG": {
+			"description": "CIM DEC CFG. [0]:enable/disable, value:[0,1]; [1]:valid id, value:[0,32]; [2]:l_clip, value:[0, 2^20-1]; [4]:h_clip, value:[l_clip, 2^24-1];",
+            "value": 301
+        },
+        "CALIBRATION_CIM_DEC_LUT_IN": {
+			"description": "CIM DEC LUT IN. value:[0, 2^20-1]",
+            "value": 302
+        },
+        "CALIBRATION_CIM_DEC_LUT_OUT": {
+			"description": "CIM DEC LUT OUT. value:[0, 2^24-1]",
+            "value": 303
+        },
+        "CALIBRATION_CIM_DEC_SLOPE": {
+			"description": "CIM DEC LUT SLOPE. value:[0, 2^25]",
+            "value": 304
+        },
+        "CALIBRATION_CIM_CPD_CONFIG": {
+			"description": "CIM CPD CFG. [0]:enable/disable, value:[0,1]; [1]: valid id, value:[0, 32]; [2]: l_clip, value:[0, 2^20-1]; [4]:h_clip, value:[l_clip, 2^20-1];",
+            "value": 305
+        },
+        "CALIBRATION_CIM_CPD_LUT_IN": {
+			"description": "CIM CPD LUT IN. value:[0,2^24-1]",
+            "value": 306
+        },
+        "CALIBRATION_CIM_CPD_LUT_OUT": {
+			"description": "CIM CPD LUT OUT. value:[0,2^20-1]",
+            "value": 307
+        },
+        "CALIBRATION_CIM_CPD_SLOPE": {
+			"description": "CIM CPD LUT SLOPE. value:[0,2^25]",
+            "value": 308
+        },
+        "CALIBRATION_CIM_RGBIR_CONFIG_LUT": {
+			"description": "GRBIR CONFIG. [0]:remosaic_on, value:[0,1]; [1]:switch_mode, value:[0,3]; [2]:rgb_mode_irremove_on, value:[0,1]; [3]:green_grad_thre, value:[0,1048575];",
+            "value": 309
+        },
+        "CALIBRATION_CIM_RGBIR_IRREMOVE_LUT": {
+			"description": "GRBIR IRREMOVE CONFIG. [0]:irremove_global_rate, value:[0,256]; [1]:blending_rgb_rate, value:[0,256]; [2]:irremove_r_rate_l, value:[0,256]; [3]:irremove_r_rate_h, value:[0,256]; [4]:irremove_g_rate_l, value:[0,256]; [5]:irremove_g_rate_h, value:[0,256]; [6]:irremove_b_rate_l, value:[0,256]; [7]:irremove_b_rate_h, value:[0,256]; [8]:irremove_highlight_r_max, value:[0,2^20-1]; [9]:irremove_highlight_g_max, value:[0,2^20-1]; [10]:irremove_highlight_b_max, value:[0,2^20-1]; [11]:ir_mode_blending_weight, value:[0,256]; [12]:blending_rgb_cal_mode, value:[0,1];",
+            "value": 310
+        },
+        "CALIBRATION_CIM_RGBIR_BLENDING_LUT": {
+			"description": "GRBIR BLENDING CONFIG. [0]:blending_thres_l, value:[0, blending_thres_h]; [1]:blending_thres_h, value:[0, 2^20-1]; [2]:scale_rate_min, value:[0,scale_rate_max]; [3]:scale_rate_max, value:[0, 1792];",
+            "value": 311
+        },
+        "CALIBRATION_CIM_BLC_CONFIG_LUT": {
+			"description": "BLC CONFIG. [0]:blc_enable, value:[0,1]; [1]:blc_add_back_enable, value:[0,1];",
+            "value": 312
+        },
+        "CALIBRATION_CIM_BLC_R_LUT": {
+			"description": "BLC R channel LUT. '0': gain; '1': blc, value:[0,1048575]",
+            "value": 313
+        },
+        "CALIBRATION_CIM_BLC_GR_LUT": {
+			"description": "BLC GR channel LUT. '0': gain; '1': blc, value:[0,1048575]",
+            "value": 314
+        },
+        "CALIBRATION_CIM_BLC_GB_LUT": {
+			"description": "BLC GB channel LUT. '0': gain; '1': blc, value:[0,1048575]",
+            "value": 315
+        },
+        "CALIBRATION_CIM_BLC_B_LUT": {
+			"description": "BLC B channel LUT. '0': gain; '1': blc, value:[0,1048575]",
+            "value": 316
+        },
+        "CALIBRATION_CIM_BLC_IR_LUT": {
+			"description": "BLC IR channel LUT. '0': gain; '1': blc, value:[0,1048575]",
+            "value": 317
+        },
+        "CALIBRATION_CIM_DPC_CONFIG_LUT": {
+			"description": "DPC CONFIG. [0]:dpc_on, value:[0,1]; [1]:cluster_num_max, value:[0,1]; [2]:pred_hot_pixel_thr, value:[0,8191]; [3]:pred_cold_pixel_thr, value:[0,8191]; [4]:pred_g_range_len, value:[0,3]; [5]:pred_g_avg_max, value:[0,2^20-1]; [6]:pred_interp_diff_thres_g, value:[0,2^20-1]; [7]:pred_interp_diff_thres_rb, value:[0,2^20-1]; [8]:pred_diff_rb_thres, value:[0,2^20-1]; [9]:pred_diff_side_thres, value:[0,2^20-1]; [10]:direction_diff_thr, value:[0,2^20-1]; [11]:alpha_blending_manual_value, value:[0,65535]; ",
+            "value": 318
+        },
+        "CALIBRATION_CIM_DPC_RANGE_THRESHOLD_LUT": {
+			"description": "DPC RANGE THRESHOLD. [0]:pred_range_g_for_rb_l, value:[0,2^20-1]; [1]:pred_range_g_for_rb_h, value:[0,2^20-1]; [2]:pred_range_g_for_g_l, value:[0,2^20-1]; [3]:pred_range_g_for_g_h, value:[0,2^20-1]; [4]:pred_range_g_for_ir_l, value:[0,2^20-1]; [5]:pred_range_g_for_ir_h, value:[0,2^20-1]; ",
+            "value": 319
+        },
+        "CALIBRATION_CIM_DPC_DIFF_THRESHOLD_LUT": {
+			"description": "DPC DIFF THRESHOLD. [0]:pred_diff_rb_high_thr, value:[0,2^20-1]; [1]:pred_diff_rb_low_thr, value:[0,2^20-1]; [2]:pred_diff_g_high_thr, value:[0,2^20-1]; [3]:pred_diff_g_low_thr, value:[0,2^20-1]; [4]:pred_diff_ir_high_thr, value:[0,2^20-1]; [5]:pred_diff_ir_low_thr, value:[0,2^20-1];",
+            "value": 320
+        },
+        "CALIBRATION_YNR_CONFIG": {
+			"description": "YNR CFG. [0]:dnr_ctrl, value:[0,1]; [1]:tnr_ctrl, value:[0,1];",
+            "value": 401
+        },
+        "CALIBRATION_YNR_2DNR_Y_MATCH_DISTANCE_THRESHOLD": {
+			"description": "y match distance threshold. '0': gain; '1': threshold",
+            "value": 402
+        },
+        "CALIBRATION_YNR_2DNR_UV_MATCH_DISTANCE_THRESHOLD": {
+			"description": "uv match distance threshold. '0': gain; '1': threshold",
+            "value": 403
+        },
+        "CALIBRATION_YNR_2DNR_Y_SIGMA_GAIN": {
+			"description": "y sigma gain.",
+            "value": 404
+        },
+        "CALIBRATION_YNR_2DNR_Y_SIGMA_LUT": {
+			"description": "y sigama lut. size: n * 32",
+            "value": 405
+        },
+        "CALIBRATION_YNR_2DNR_UV_SIGMA_GAIN": {
+			"description": "uv sigma gain.",
+            "value": 406
+        },
+        "CALIBRATION_YNR_2DNR_UV_SIGMA_LUT": {
+			"description": "uv sigama lut. size: n * 16",
+            "value": 407
+        },
+        "CALIBRATION_YNR_3DNR_PIX_BLK_CTRL": {
+			"description": "pix blk ctrl. mode 0: mean cal; mode 1: pix cal; [0]: state [1]:mode_state_0; [2]:mode_state_1; [3]:l_hold [4]:gain [5]:h_hold",
+            "value": 408
+        },
+        "CALIBRATION_YNR_3DNR_BLK_UV_CTRL": {
+			"description": "pix bl uv ctrl. mode 0: gray; mode 1: rgb; [0]: state [1]:mode_state_0; [2]:mode_state_1; [3]:l_hold [4]:gain [5]:h_hold",
+            "value": 409
+        },
+        "CALIBRATION_YNR_3DNR_MD_MODE_CTRL": {
+			"description": "motion dectect ctrl. mode 0: pix base & blk base; mode 1: pix base; mode 2: blk base; mode 3: max(pix base, blk base); '0': gain; '1': md_mode",
+            "value": 410
+        },
+        "CALIBRATION_YNR_3DNR_MD_PIX_STRENGTH_CTRL": {
+			"description": "md pix base strength ctrl. '0': gain; '1': strength",
+            "value": 411
+        },
+        "CALIBRATION_YNR_3DNR_MD_BLK_STRENGTH_CTRL": {
+			"description": "md blk base strength ctrl. '0': gain; '1': strength",
+            "value": 412
+        },
+        "CALIBRATION_YNR_3DNR_BLK_BLEND_WT_CTRL": {
+			"description": "md blk blend wt ctrl. '0': gain; '1': strength",
+            "value": 413
+        },
+        "CALIBRATION_YNR_3DNR_TNR_MR_THRD_L_CTRL": {
+			"description": "mr thrd l ctrl. '0': gain; '1': strength",
+            "value": 414
+        },
+        "CALIBRATION_YNR_3DNR_TNR_MR_THRD_H_CTRL": {
+			"description": "mr thrd h ctrl. '0': gain; '1': strength",
+            "value": 415
+        },
+        "CALIBRATION_YNR_3DNR_MOTION_MAP_GAIN": {
+			"description": "motion map gain lut.",
+            "value": 416
+        },
+        "CALIBRATION_YNR_3DNR_MOTION_MAP_IN_LUT": {
+			"description": "motion map in lut. size: n*5",
+            "value": 417
+        },
+        "CALIBRATION_YNR_3DNR_MOTION_MAP_OUT_LUT": {
+			"description": "motion map out lut. size: n*5",
+            "value": 418
+        },
+        "CALIBRATION_YNR_3DNR_FRAME_DEVIATION_LUT": {
+			"description": "frame devitaion. value [1,5]",
+            "value": 419
+        }
+    },
+    "dynamic_state": {},
+    "file_transfer": {
+        "value": 2,
+        "types": {}
+    }
+}

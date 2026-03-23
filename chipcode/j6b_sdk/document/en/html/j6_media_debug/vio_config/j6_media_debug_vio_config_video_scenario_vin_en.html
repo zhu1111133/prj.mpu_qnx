@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>8.2. VIN Configuration</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="8.3. VPM Configuration" href="j6_media_debug_vio_config_video_scenario_vpm_en.html" />
+    <link rel="prev" title="8.1. Video Channel Overview" href="j6_media_debug_vio_config_video_scenario_overview_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_vin_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 8.2. VIN Configuration </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Media Module Debugging Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">8. </span>Video Channel Configuration Guide</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../camera/index.html" class="md-nav__link">1. Camera</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cim/index.html" class="md-nav__link">2. CIM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../isp/index.html" class="md-nav__link">3. ISP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../display/index.html" class="md-nav__link">4. IDE</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pym/index.html" class="md-nav__link">5. PYM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gdc/index.html" class="md-nav__link">6. GDC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../video/index.html" class="md-nav__link">7. Video Codec</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">8. Video Channel Configuration Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_vio_config_video_scenario_overview_en.html" class="md-nav__link">8.1. Video Channel Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 8.2. VIN Configuration </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">8.2. VIN Configuration</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-vin-en--page-root" class="md-nav__link">8.2. VIN Configuration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">8.2.1. Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#j5-vin-configuration" class="md-nav__link">8.2.2. J5 VIN Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-vin-configuration" class="md-nav__link">8.2.3. J6X VIN Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#j5-vs-j6x-main-differences" class="md-nav__link">8.2.4. J5 vs J6X Main Differences</a>
+        </li>
+        <li class="md-nav__item"><a href="#configuration-details" class="md-nav__link">8.2.5. Configuration Details</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#camera-configuration" class="md-nav__link">8.2.5.1. Camera Configuration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#general-configuration-optimization" class="md-nav__link">8.2.5.1.1. General Configuration Optimization</a>
+        </li>
+        <li class="md-nav__item"><a href="#config-index-configuration-optimization" class="md-nav__link">8.2.5.1.2. config_index Configuration Optimization</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#mipi-configuration" class="md-nav__link">8.2.5.2. MIPI Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#sensor-configuration" class="md-nav__link">8.2.5.3. Sensor Configuration</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#configuration-examples" class="md-nav__link">8.2.6. Configuration Examples</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#v-ovx8d" class="md-nav__link">8.2.6.1. 1V ovx8d</a>
+        </li>
+        <li class="md-nav__item"><a href="#v-isx031" class="md-nav__link">8.2.6.2. 4V isx031</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#camera-support-list" class="md-nav__link">8.2.7. Camera Support List</a>
+        </li>
+        <li class="md-nav__item"><a href="#appendix" class="md-nav__link">8.2.8. Appendix</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#overview" class="md-nav__link">8.2.1. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j5-vin-configuration" class="md-nav__link">8.2.2. J5 VIN Configuration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-vin-configuration" class="md-nav__link">8.2.3. J6X VIN Configuration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j5-vs-j6x-main-differences" class="md-nav__link">8.2.4. J5 vs J6X Main Differences</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#configuration-details" class="md-nav__link">8.2.5. Configuration Details</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#configuration-examples" class="md-nav__link">8.2.6. Configuration Examples</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#camera-support-list" class="md-nav__link">8.2.7. Camera Support List</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#appendix" class="md-nav__link">8.2.8. Appendix</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_vio_config_video_scenario_vpm_en.html" class="md-nav__link">8.3. VPM Configuration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_vio_config_video_scenario_idu_en.html" class="md-nav__link">8.4. IDU Configuration</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-vin-en--page-root" class="md-nav__link">8.2. VIN Configuration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">8.2.1. Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#j5-vin-configuration" class="md-nav__link">8.2.2. J5 VIN Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-vin-configuration" class="md-nav__link">8.2.3. J6X VIN Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#j5-vs-j6x-main-differences" class="md-nav__link">8.2.4. J5 vs J6X Main Differences</a>
+        </li>
+        <li class="md-nav__item"><a href="#configuration-details" class="md-nav__link">8.2.5. Configuration Details</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#camera-configuration" class="md-nav__link">8.2.5.1. Camera Configuration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#general-configuration-optimization" class="md-nav__link">8.2.5.1.1. General Configuration Optimization</a>
+        </li>
+        <li class="md-nav__item"><a href="#config-index-configuration-optimization" class="md-nav__link">8.2.5.1.2. config_index Configuration Optimization</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#mipi-configuration" class="md-nav__link">8.2.5.2. MIPI Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#sensor-configuration" class="md-nav__link">8.2.5.3. Sensor Configuration</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#configuration-examples" class="md-nav__link">8.2.6. Configuration Examples</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#v-ovx8d" class="md-nav__link">8.2.6.1. 1V ovx8d</a>
+        </li>
+        <li class="md-nav__item"><a href="#v-isx031" class="md-nav__link">8.2.6.2. 4V isx031</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#camera-support-list" class="md-nav__link">8.2.7. Camera Support List</a>
+        </li>
+        <li class="md-nav__item"><a href="#appendix" class="md-nav__link">8.2.8. Appendix</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="vin-configuration">
+<h1 id="j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-vin-en--page-root"><span class="section-number">8.2. </span>VIN Configuration<a class="headerlink" href="#j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-vin-en--page-root" title="Link to this heading">¶</a></h1>
+<p id="vin-config-description">The VIN (Video Input) module is responsible for the camera input functions, including Sensor/Serdes, MIPI, CIM, and synchronous LPWM, providing users with a unified API. The differences between each camera are configured through JSON to adapt to various connection scenarios.</p>
+<p>This chapter provides a detailed introduction to the JSON configuration used by VIN, including the general configuration of each module in the framework and the customized configuration implemented in each Sensor library, to facilitate user configuration (all are explicit configurations by default).</p>
+<section id="overview">
+<h2 id="overview"><span class="section-number">8.2.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>The J6X platform has restructured the camera library to some extent and encapsulated support for the JSON configuration method used in the original VAPI. The function <a class="reference internal" href="../../api/media_api/api_media_video_en.html#id3"><span class="std std-ref">hb_cam_init</span></a> remains available:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">hb_cam_init</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">cfg_index</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">cfg_file</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Based on previous usage patterns on the J5 platform (where cfg_index was generally only set to 0), the J6X platform no longer supports the optional cfg_index parameter during camera encapsulation. When used, it should still be set to 0, and the JSON has been simplified accordingly (multiple config_# options are no longer supported).</p>
+<dl class="simple" id="vio-camera-start-stop">
+<dt>There are also some differences in how cameras are used:</dt><dd><ul class="simple">
+<li><p>hb_cam_start/hb_cam_stop on J6X are now only used for starting/stopping the stream from sensor and are no longer mandatory APIs in the workflow.</p></li>
+<li><p>The original workflow is still supported, but the operation of starting the stream will be completed within hb_vio_start, making subsequent hb_cam_start calls have no practical operation.</p></li>
+<li><p>In a normal workflow, hb_cam_start/hb_cam_stop do not need to be called, and the system will still function properly.</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="j5-vin-configuration">
+<h2 id="j5-vin-configuration"><span class="section-number">8.2.2. </span>J5 VIN Configuration<a class="headerlink" href="#j5-vin-configuration" title="Link to this heading">¶</a></h2>
+<p>The J5 VIN setup involves three JSON files with the following structure:</p>
+<blockquote>
+<div><p><img alt="image3" src="../../_images/image43.png"/></p>
+</div></blockquote>
+<ul class="simple">
+<li><p>Camera Main Configuration: e.g., hb_j5dev.json.</p>
+<ul>
+<li><p>The hb_cam_init(cfg_index, cfg_file) interface is used:
+cfg_file specifies this JSON file. cfg_index specifies the config_# used.</p></li>
+<li><p>This serves as the main entry point for camera configuration, with all other module configurations based on it.</p></li>
+</ul>
+</li>
+<li><p>CIM Configuration: Specified by “data_path”, e.g., cim_config.json.</p>
+<ul>
+<li><p>Used to configure the CIM for a specified port.</p></li>
+</ul>
+</li>
+<li><p>MIPI Configuration: Specified by “config_path”, e.g., hb_mipi_xxx.json.</p>
+<ul>
+<li><p>Used to configure the MIPI for a specified port.</p></li>
+</ul>
+</li>
+</ul>
+<p>For a detailed explanation of configuration file parameters, please refer to the relevant sections in the J5 system software user manual.</p>
+</section>
+<section id="j6x-vin-configuration">
+<h2 id="j6x-vin-configuration"><span class="section-number">8.2.3. </span>J6X VIN Configuration<a class="headerlink" href="#j6x-vin-configuration" title="Link to this heading">¶</a></h2>
+<p>Basic Structure: The main design inherits from J5 but with some modifications:</p>
+<blockquote>
+<div><p><img alt="image4" src="../../_images/image53.png"/></p>
+</div></blockquote>
+<p>Configuration File Structure: All the main configuration supports direct text <cite>{}</cite> configurations or specifying a <cite>.json</cite> path.</p>
+<div class="highlight-JSON notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// "config_0" : {   // Optional, use of compatible</span>
+<span class="w">        </span><span class="nt">"global"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"global.json"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="nt">"..."</span>
+<span class="w">            </span><span class="nt">"env"</span><span class="p">:</span><span class="w"> </span><span class="s2">"env.json"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"deserial_0"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$/deserial.json"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="nt">"..."</span>
+<span class="w">            </span><span class="nt">"poc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"poc.json"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"mipi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mipi.json"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"deserial_param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deserial_param.json"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"deserial_..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w"> </span><span class="p">{</span><span class="s2">"..."</span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"port_0"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.json"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="nt">"..."</span>
+<span class="w">            </span><span class="nt">"mipi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mipi.json"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"sensor_param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor_param.json"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"port_..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w"> </span><span class="p">{</span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// }</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If using a specified JSON file, it supports absolute paths, relative paths, and paths configured via environment variables:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Paths starting with <code class="docutils literal notranslate"><span class="pre">/</span></code> are used as absolute paths.</p></li>
+<li><p>Paths starting with <code class="docutils literal notranslate"><span class="pre">./</span></code> are used as relative paths (relative to the camera JSON) and automatically stitched.</p></li>
+<li><p>Paths starting with <code class="docutils literal notranslate"><span class="pre">$/</span></code> automatically use the path specified in the environment variable <cite>CAM_CONFIG_PATH</cite> to replace $.</p></li>
+<li><p>Paths starting with <code class="docutils literal notranslate"><span class="pre">$XXX/</span></code> use the value of the environment variable <cite>XXX</cite> after the <cite>$</cite> symbol.</p></li>
+</ul>
+</div></blockquote>
+</div>
+</section>
+<section id="j5-vs-j6x-main-differences">
+<span id="j5-j6-cam-json-diff"></span><h2 id="j5-vs-j6x-main-differences"><span class="section-number">8.2.4. </span>J5 vs J6X Main Differences<a class="headerlink" href="#j5-vs-j6x-main-differences" title="Link to this heading">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Subfield</p></th>
+<th class="head"><p>J5 Camera JSON</p></th>
+<th class="head"><p>J6X Camera  JSON</p></th>
+<th class="head"><p>Remark</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>config_number</p>
+<p>config_x</p>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>Supports multiple <cite>config_x</cite> configurations.</p>
+<p>Selects the configuration using the <cite>cfg_index</cite> within the <cite>hb_cam_init(cfg_index, cfg_file)</cite>.</p>
+</td>
+<td><p>No longer supports <cite>config_x</cite> configurations by default, simplifying the structure.</p>
+<p>API inherit. By default, <cite>cfg_index</cite> only transmit <cite>0</cite>.</p>
+</td>
+<td><p>For testing, <cite>config_x</cite> support is retained and can be specified using the environment variable <cite>CAM_CONFIG_SELECT</cite>:</p>
+<p>Export CAM_CONFIG_SELECT=config_X</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>deserial_num</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>Requires specifying the total number of <cite>deserial_x</cite> configurations.</p></td>
+<td><p>No such configuration, do not need to specify, exist for use.</p></td>
+<td><p>If you want to disable a specific <cite>deserial_x</cite> configuration on J6X, you can delete or rename it.</p></td>
+</tr>
+<tr class="row-even"><td rowspan="10"><p>deserial_x</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>Support multiple deserial configurations</p></td>
+<td><p>Support multiple deserial configurations</p></td>
+<td><p>Same</p></td>
+</tr>
+<tr class="row-odd"><td><p>deserial_name</p>
+<p>deserial_addr</p>
+<p>gpio_mfp</p>
+<p>bus_timeout</p>
+<p>lane_mode</p>
+<p>lane_speed</p>
+<p>link_desp</p>
+<p>reset_delay</p>
+</td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Both J5 and J6X support the deserial name configuration, and it is largely inherited for use. </p>
+<p>The <cite>bus_timeout</cite> configuration must be set to 130ms or higher according to deserial hardware requirements to avoid bus lock-up issues due to excessively small configurations. </p>
+<p>When using multiple processes and channels, the <cite>link_desp</cite> configuration must be set. </p>
+<p>Describes the connection between multiple channels using a string array, e.g., </p>
+<p>This process is connected to Link A/B (this can be null, automatically retrieved by the system), with other processes connected to Link C/D for two <cite>ovx3c</cite> channels, where <cite>extra_mode</cite> is set to <cite>0</cite>,</p>
+<p>the configuration should be: [“”,””,”ovx3cstd:0@1”,”ovx3cstd:0@1”]  </p>
+<p>It also supports multi-process scenarios where all links can be configured together:      </p>
+<p>[“ovx3cstd:0@1”,”ovx3cstd:0@1”,”ovx3cstd:0@1”,”ovx3cstd:0@1”] </p>
+<p>J6X Additions:      </p>
+<p>lane_mode: Applicable for deserial models 96712/96724.   </p>
+<p>bit4 - Enables CPHY MODE.    </p>
+<p>bit3-0 - Specifies the number of lanes,       </p>
+<p>e.g., DPHY 4lane: 4.   </p>
+<p>CPHY 3trio: 19.</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>bus_type</p>
+<p>bus_num</p>
+</td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+<td><p>On J6X, there’s no need to configure <cite>bus_num</cite> in the camera configuration. It is dynamically obtained from <cite>vcon</cite> during attach operation.</p></td>
+</tr>
+<tr class="row-odd"><td><p>bus_select</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+<td><p>J6X supports a 2-to-1 bus selection, and by default, it doesn’t need configuration (<cite>0</cite> is the main bus).</p></td>
+</tr>
+<tr class="row-even"><td><p>link_map</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+<td><p>J6X allows configuring the binding relationship between the link and VC. If not configured, defaults are used.</p></td>
+</tr>
+<tr class="row-odd"><td><p>gpio_pin</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+<td><p>The GPIO pin configuration is no longer specified individually on J6X but is retrieved from <cite>vcon</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p>gpio_enable</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+<td><p>For GPIO usage, only the enable bit is configured on J6X.</p></td>
+</tr>
+<tr class="row-odd"><td><p>gpio_level</p></td>
+<td><p>Yes (array)</p></td>
+<td><p>Yes (bit mask)</p></td>
+<td><p>Describes the level of operation for GPIO.</p></td>
+</tr>
+<tr class="row-even"><td><p>mipi</p></td>
+<td><p>No</p></td>
+<td><p>Yes (optional)</p></td>
+<td><p>J6X introduces a MIPI configuration. If not configured, defaults are used.</p></td>
+</tr>
+<tr class="row-odd"><td><p>poc</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+<td><p>J6X adds a POC field to configure POC properties.</p></td>
+</tr>
+<tr class="row-even"><td><p>port_num
+port_mask</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>Requires specifying the total number of <cite>port_x</cite> and a valid mask.</p></td>
+<td><p>No such configuration, do not need to specify, exist for use.</p></td>
+<td><p>If you want to disable a specific <cite>port_x</cite> configuration on J6X, you can delete or rename it.</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="13"><p>port_x</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>Supports multiple sensor configurations</p></td>
+<td><p>Supports multiple sensor configurations</p></td>
+<td><p>Both J5 and J6X support multiple sensor configurations, and <cite>port_x</cite> is bound to the corresponding pipelinex.</p></td>
+</tr>
+<tr class="row-even"><td><p>sensor_name</p>
+<p>sensor_addr</p>
+<p>isp_addr</p>
+<p>eeprom_addr</p>
+<p>serial_addr</p>
+<p>sensor_mode</p>
+<p>sensor_clk</p>
+<p>bus_timeout</p>
+<p>fps</p>
+<p>width</p>
+<p>height</p>
+<p>format</p>
+<p>extra_mode</p>
+<p>config_index</p>
+<p>iparam_mode</p>
+<p>ts_compensate</p>
+</td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Same, and it is largely inherited for use.            </p>
+<p>The std driver library regulates config_index and extra_mode consistently.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>deserial_index</p>
+<p>deserial_port</p>
+</td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Same, used to specify the used deserial.</p></td>
+</tr>
+<tr class="row-even"><td><p>serial_addr1</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+<td><p>This field has been removed from J6X, where it was previously used to configure the POC address. Now, it is replaced by the <cite>poc_addr</cite> within the deserial configuration.</p></td>
+</tr>
+<tr class="row-odd"><td><p>bus_type</p>
+<p>bus_num</p>
+<p>entry_num</p>
+</td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+<td><p>There is no need to configure <cite>bus_num</cite> and <cite>entry_num</cite> on J6X, as these are dynamically obtained during attach operation via <cite>port_x</cite> and the pipelinex binding.</p></td>
+</tr>
+<tr class="row-even"><td><p>bus_select</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+<td><p>J6X supports a 2-to-1 bus selection, and by default, it doesn’t need configuration (<cite>0</cite> is the main bus).</p></td>
+</tr>
+<tr class="row-odd"><td><p>gpio_pin</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+<td><p>The GPIO pin configuration is no longer specified individually on J6X but is retrieved from <cite>vcon</cite>.</p></td>
+</tr>
+<tr class="row-even"><td><p>gpio_enable</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+<td><p>For GPIO usage, only the enable bit is configured on J6X.</p></td>
+</tr>
+<tr class="row-odd"><td><p>gpio_level</p></td>
+<td><p>Yes (array)</p></td>
+<td><p>Yes (bit mask)</p></td>
+<td><p>Describes the level of operation for GPIO.</p></td>
+</tr>
+<tr class="row-even"><td><p>calib_lname</p></td>
+<td><p>No</p></td>
+<td><p>Yes (optional)</p></td>
+<td><p>J6X has moved the sensor effect library configuration into the camera library. You can specify which effect library to use, and if not specified, the default from the sensor (std) library is used</p></td>
+</tr>
+<tr class="row-odd"><td><p>config_path</p></td>
+<td><p>Yes</p></td>
+<td><p>No (renamed to mipi)</p></td>
+<td><p>Specified by previous MIPI configuration file, and has been renamed to mipi on J6X.</p></td>
+</tr>
+<tr class="row-even"><td><p>data_path</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+<td><p>Specified by previous CIM configuration file, and the CIM has been moved to the <cite>vin_node</cite> under VPS on J6X.</p></td>
+</tr>
+<tr class="row-odd"><td><p>mipi</p></td>
+<td><p>No</p></td>
+<td><p>Yes (optional)</p></td>
+<td><p>J6X introduces a MIPI configuration. If not configured, defaults are used. If connected to a deserial, you can configure it within the deserial.</p></td>
+</tr>
+<tr class="row-even"><td><p>lpwm_num
+lpwm_x</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>Configures multiple <cite>lpwm</cite> settings.</p></td>
+<td><p>No such configuration, remove.</p></td>
+<td><p>The LPWM configuration has been moved to <cite>vin_node</cite> under VPS on J6X.</p></td>
+</tr>
+<tr class="row-odd"><td><p>global</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>No separate configuration section. Related settings are placed directly under <cite>config_x</cite>.</p></td>
+<td><p>A global configuration section has been added, which includes functionality and attribute
+settings, with additional environmental variable configuration under <cite>env</cite>.</p></td>
+<td><p>Part of configurations and function definitions are the same, but It’s just a separate place on J6X.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="configuration-details">
+<h2 id="configuration-details"><span class="section-number">8.2.5. </span>Configuration Details<a class="headerlink" href="#configuration-details" title="Link to this heading">¶</a></h2>
+<section id="camera-configuration">
+<h3 id="camera-configuration"><span class="section-number">8.2.5.1. </span>Camera Configuration<a class="headerlink" href="#camera-configuration" title="Link to this heading">¶</a></h3>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"global"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"init_in_seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// Initialization sequence: 0 - default parallel, 1 - sequential, 2 - deserial parallel, and serial with the sensor in deserial</span>
+<span class="w">        </span><span class="nt">"diag_disable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                  </span><span class="c1">// Disable diagnostics: 0 - enabled by default, 1 - disabled</span>
+<span class="w">        </span><span class="nt">"partial_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                </span><span class="c1">// Partial enable: 0 - default disabled (any failure returns failure), 1 - enabled (any success returns mask)</span>
+<span class="w">        </span><span class="nt">"recov_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                  </span><span class="c1">// Enable recovery feature: 0 - default disabled (no auto recovery), 1 - enabled</span>
+<span class="w">        </span><span class="nt">"recov_timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">// Recovery timeout: 0 - default (3000ms), n - time in ms</span>
+<span class="w">        </span><span class="nt">"recov_retry"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// Max recovery attempts: 0 - default (3 times), n - number of attempts</span>
+<span class="w">        </span><span class="nt">"env"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                            </span><span class="c1">// Environment variable configuration: configurable via JSON</span>
+<span class="w">            </span><span class="nt">"LOGLEVEL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4"</span><span class="p">,</span><span class="w">                </span><span class="c1">// Log level (system logcat): numeric</span>
+<span class="w">            </span><span class="nt">"CAM_LOGLEVEL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4"</span><span class="p">,</span><span class="w">            </span><span class="c1">// Log level (within libcam): numeric</span>
+<span class="w">            </span><span class="nt">"CAM_I2C_OP_DUMP"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">         </span><span class="c1">// I2C operation dump print: boolean.</span>
+<span class="w">            </span><span class="nt">"CAM_I2C_TIMEOUT"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">         </span><span class="c1">// I2C operation timeout in ms with default value 130: numeric.</span>
+<span class="w">            </span><span class="nt">"CAM_I2C_DUMMY"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">           </span><span class="c1">// I2C dummy operation configuration: numeric, bit0 - dummy device, bit1 - dummy lock.</span>
+<span class="w">            </span><span class="nt">"CAM_CONFIG_PATH"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/system/etc/cam"</span><span class="p">,</span><span class="w"> </span><span class="c1">// Default configuration path, `$` substituted.</span>
+<span class="w">            </span><span class="nt">"CAM_CTRL_DISABLE"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">        </span><span class="c1">// Disable user-layer 2A control: bitwise corresponding to the respective port.</span>
+<span class="w">            </span><span class="nt">"CAM_POWER_AUTO"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">          </span><span class="c1">// Automatically enable GPIO configurations related to power (if default gpio_enable is 0).</span>
+<span class="w">            </span><span class="nt">"CAM_POWER_CTRLF"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">         </span><span class="c1">// Gpio control power operation, force re-operation (default 0: No operation if it is already on).</span>
+<span class="w">            </span><span class="nt">"CAM_IPARAM_MODE"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">         </span><span class="c1">// The internal param mode global configuration, similar to iprarm_mode, affect all ports.</span>
+<span class="w">            </span><span class="nt">"CAM_DEBUG_LEVEL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">         </span><span class="c1">// DEBUG feature configuration: numeric, use bitwise switches (0 - disabled, 1 - enabled), default value 1.</span>
+<span class="w">            </span><span class="nt">"CAM_DIAG_DISABLE"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">        </span><span class="c1">// Diagnostic disable switch: numeric, similar to diag_disable configuration.</span>
+<span class="w">            </span><span class="nt">"CAM_DIAG_DEBUG"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">          </span><span class="c1">// Diagnostic log level (within diag): numeric, enables or disables diagnostic logging.</span>
+<span class="w">            </span><span class="nt">"CAM_DIAG_REPORT"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">         </span><span class="c1">// Diagnostic report mode: numeric. Default as 0 - no send but callback, 1 - send and callback, 2 - no send and no callback, 3 - send and no callback.</span>
+<span class="w">            </span><span class="nt">"CAM_CONFIG_NOCHECK"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">      </span><span class="c1">// Skip configuration content check: boolean.</span>
+<span class="w">            </span><span class="nt">"CAM_MODULE_NOCHECK"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">      </span><span class="c1">// Skip so library match check: boolean.</span>
+<span class="w">            </span><span class="nt">"CAM_CALVER_NOCHECK"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">      </span><span class="c1">// Skip effect library version match check: boolean.</span>
+<span class="w">            </span><span class="nt">"CAM_DRIVER_NODESERIAL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">   </span><span class="c1">// Run without deserial driver device: boolean</span>
+<span class="w">            </span><span class="nt">"CAM_DRIVER_NOSENSOR"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">     </span><span class="c1">// Run without sensor driver device: boolean.</span>
+<span class="w">            </span><span class="nt">"CAM_DRIVER_NOVERSION"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">    </span><span class="c1">// Skip ko version match check: boolean</span>
+<span class="w">            </span><span class="nt">"CAM_MIPI_TX_WITH_RX"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">     </span><span class="c1">// Use TX and RX simultaneously (not combined with txser): boolean.</span>
+<span class="w">            </span><span class="nt">"CAMENV_VPF_MIPI_VRATIO"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.5"</span><span class="w"> </span><span class="c1">// Default calculation parameter for MIPI configuration linelength: decimal.</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"deserial_0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                         </span><span class="c1">// First deserial configuration, corresponding to deserial_index=0.</span>
+<span class="w">        </span><span class="nt">"deserial_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"max96712"</span><span class="p">,</span><span class="w">        </span><span class="c1">// Deserial library name, corresponding to libmax96712.so.</span>
+<span class="w">        </span><span class="nt">"deserial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x29"</span><span class="p">,</span><span class="w">            </span><span class="c1">// Deserial address.</span>
+<span class="w">        </span><span class="nt">"gpio_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// GPIO enable mask, 0 - not used.</span>
+<span class="w">        </span><span class="nt">"gpio_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// GPIO level mask, each bit corresponds to one GPIO state in the enable mask.</span>
+<span class="w">        </span><span class="nt">"gpio_mfp"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w">                 </span><span class="c1">// MFP usage index configuration, supports reconfiguration for trig_pin/camerrr_pin/errb_pin/lock_pin.</span>
+<span class="w">        </span><span class="nt">"bus_select"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// I2C selection configuration: 0 - default main I2C, 1 - use the I2C of the second channel.</span>
+<span class="w">        </span><span class="nt">"bus_timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w">                 </span><span class="c1">// I2C timeout configuration: time in ms.</span>
+<span class="w">        </span><span class="nt">"lane_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                     </span><span class="c1">// Lane mode configuration, functionally defined within deserial.</span>
+<span class="w">        </span><span class="nt">"lane_speed"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// Lane speed configuration: speed in Mbps.</span>
+<span class="w">        </span><span class="nt">"link_map"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                      </span><span class="c1">// Link's CSI/VC map configuration, default 0x3210.</span>
+<span class="w">        </span><span class="nt">"link_desp"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"&lt;sensor_name&gt;:&lt;extra_mode&gt;@config_index"</span><span class="p">,</span><span class="w"> </span><span class="s2">".."</span><span class="p">,</span><span class="w"> </span><span class="s2">".."</span><span class="p">,</span><span class="w"> </span><span class="s2">".."</span><span class="p">],</span><span class="w"> </span><span class="c1">// emode_name descriptions of the sensor connected to the link, used in multi-process scenarios</span>
+<span class="w">        </span><span class="nt">"reset_delay"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// Reset delay time configuration: time in ms.</span>
+<span class="w">        </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                         </span><span class="c1">// Custom flag configuration.</span>
+<span class="w">        </span><span class="nt">"poc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                            </span><span class="c1">// POC configuration associated with the deserial.</span>
+<span class="w">            </span><span class="nt">"poc_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"max20087"</span><span class="p">,</span><span class="w">         </span><span class="c1">// POC library name, corresponding to libmax20087.so, if no POC library, leave unconfigured.</span>
+<span class="w">            </span><span class="nt">"poc_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x28"</span><span class="p">,</span><span class="w">             </span><span class="c1">// POC device address.</span>
+<span class="w">            </span><span class="nt">"gpio_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">               </span><span class="c1">// GPIO enable mask used for POC.</span>
+<span class="w">            </span><span class="nt">"gpio_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                </span><span class="c1">// GPIO level mask used for POC.</span>
+<span class="w">            </span><span class="nt">"poc_map"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// POC to deserial link mapping relationship, default 0x3210.</span>
+<span class="w">            </span><span class="nt">"power_delay"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">                </span><span class="c1">// POC operation delay time: time in ms.</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"mipi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                           </span><span class="c1">// MIPI configuration for the deserial, if not configured, parameters will be obtained by default. Set `"disable"` if MIPI is not used</span>
+<span class="w">            </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"deserial_..."</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                       </span><span class="c1">// "x"th deserial configuration, same as above.</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"port_0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                             </span><span class="c1">// Sensor configuration of the first channel, corresponding to pipeline0 in VPS.</span>
+<span class="w">        </span><span class="nt">"sensor_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ar0820std"</span><span class="p">,</span><span class="w">         </span><span class="c1">// Sensor library name, corresponding to libar0820std.so.</span>
+<span class="w">        </span><span class="nt">"sensor_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x10"</span><span class="p">,</span><span class="w">              </span><span class="c1">// Sensor address.</span>
+<span class="w">        </span><span class="nt">"isp_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x00"</span><span class="p">,</span><span class="w">                 </span><span class="c1">// ISP address within the sensor, leave unconfigured if none.</span>
+<span class="w">        </span><span class="nt">"eeprom_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x50"</span><span class="p">,</span><span class="w">              </span><span class="c1">// EEPROM (target) address within the sensor, leave unconfigured if none.</span>
+<span class="w">        </span><span class="nt">"serial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x40"</span><span class="p">,</span><span class="w">              </span><span class="c1">// Serial (target) address within the sensor, leave unconfigured if none.</span>
+<span class="w">        </span><span class="nt">"sensor_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">                   </span><span class="c1">// Sensor mode: 1 - linear, 5 - PWL.</span>
+<span class="w">        </span><span class="nt">"gpio_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// GPIO enable mask, 0 - not used.</span>
+<span class="w">        </span><span class="nt">"gpio_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// GPIO level mask, each bit corresponds to one GPIO state in the enable mask.</span>
+<span class="w">        </span><span class="nt">"bus_select"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// I2C selection configuration: 0 - default main I2C, 1 - use the I2C of the second channel.</span>
+<span class="w">        </span><span class="nt">"bus_timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w">                 </span><span class="c1">// I2C timeout configuration: time in ms.</span>
+<span class="w">        </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">                          </span><span class="c1">// Sensor frame rate configuration: FPS.</span>
+<span class="w">        </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">3840</span><span class="p">,</span><span class="w">                      </span><span class="c1">// Sensor resolution configuration: width in pixels.</span>
+<span class="w">        </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">2160</span><span class="p">,</span><span class="w">                     </span><span class="c1">// Sensor resolution configuration: height in lines.</span>
+<span class="w">        </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                        </span><span class="c1">// Sensor format configuration, leave unconfigured if no special requirements.</span>
+<span class="w">        </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                         </span><span class="c1">// Custom flag configuration.</span>
+<span class="w">        </span><span class="nt">"extra_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// Custom sensor configuration: module specific.</span>
+<span class="w">        </span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                  </span><span class="c1">// Custom sensor configuration: function index.</span>
+<span class="w">        </span><span class="nt">"deserial_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                </span><span class="c1">// Optional: specify the deserial to use, leave unconfigured if no deserial.</span>
+<span class="w">        </span><span class="nt">"deserial_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">// Optional: specify the link where the deserial resides, leave unconfigured if no deserial.</span>
+<span class="w">        </span><span class="nt">"calib_lname"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">                  </span><span class="c1">// Specify effect library files, leave unconfigured/empty - use default, "disable" - disable.</span>
+<span class="w">        </span><span class="nt">"mipi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                           </span><span class="c1">// MIPI configuration for the deserial, if not configured, parameters will be obtained by default. Set `"disable"` if MIPI is not used</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"port_1"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                             </span><span class="c1">// Sensor configuration of the second channel, same as above.</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"port_..."</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"txser_0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                            </span><span class="c1">// txser configuration of the first channel, only used in scenarios with combined TX and ser.</span>
+<span class="w">        </span><span class="nt">"deserial_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"max9295E"</span><span class="p">,</span><span class="w">        </span><span class="c1">// txser library name: corresponding to libmax9295E.so.</span>
+<span class="w">        </span><span class="nt">"deserial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x40"</span><span class="p">,</span><span class="w">            </span><span class="c1">// txser address: serializer device address.</span>
+<span class="w">        </span><span class="nt">"gpio_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// GPIO enable mask, 0 - not used.</span>
+<span class="w">        </span><span class="nt">"gpio_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// GPIO level mask, each bit corresponds to one GPIO state in the enable mask</span>
+<span class="w">        </span><span class="nt">"gpio_mfp"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w">                 </span><span class="c1">// MFP usage index configuration.</span>
+<span class="w">        </span><span class="nt">"bus_select"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// I2C selection configuration: 0 - default main I2C, 1 - use the I2C of the second channel.</span>
+<span class="w">        </span><span class="nt">"bus_timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w">                 </span><span class="c1">// I2C timeout configuration: time in ms.</span>
+<span class="w">        </span><span class="nt">"lane_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                     </span><span class="c1">// Lane mode configuration</span>
+<span class="w">        </span><span class="nt">"link_map"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                      </span><span class="c1">// Link's VC map configuration, default 0x3210.</span>
+<span class="w">        </span><span class="nt">"reset_delay"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// Reset delay time configuration: time in ms.</span>
+<span class="w">        </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                         </span><span class="c1">// Custom flag configuration.</span>
+<span class="w">        </span><span class="nt">"csi0_from"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                     </span><span class="c1">// csi0 binding for bypass, corresponding to port_x.</span>
+<span class="w">        </span><span class="nt">"csi1_from"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                     </span><span class="c1">// csi1 binding for bypass, corresponding to port_x.</span>
+<span class="w">        </span><span class="nt">"mipi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                           </span><span class="c1">// MIPI configuration for the txser, if not configured, parameters will be obtained by default. Set `"disable"` if MIPI is not used.</span>
+<span class="w">            </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"txser_..."</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                          </span><span class="c1">// txser configuration of the "n"th channel, same as above.</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<section id="general-configuration-optimization">
+<h4 id="general-configuration-optimization"><span class="section-number">8.2.5.1.1. </span>General Configuration Optimization<a class="headerlink" href="#general-configuration-optimization" title="Link to this heading">¶</a></h4>
+<p>In the general configuration settings, the values can be entered in both decimal and hexadecimal formats. For instance:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"gpio_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>It can also be configured as:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"gpio_enable"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0xF"</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>You can choose the format that best suits your needs.</p>
+</section>
+<section id="config-index-configuration-optimization">
+<h4 id="config-index-configuration-optimization"><span class="section-number">8.2.5.1.2. </span>config_index Configuration Optimization<a class="headerlink" href="#config-index-configuration-optimization" title="Link to this heading">¶</a></h4>
+<p>The general camera configurations described above includes a standardized approach for handling sensor-specific differences.In this approach, <cite>config_index</cite> uses bitwise flags to define functions, allowing individual features to be switched on or off. However, using bit-level calculations during configuration can be cumbersome, so the configuration method has been optimized to offer multiple options for easier configuration.</p>
+<ul class="simple">
+<li><p>Direct Numeric Configuration: Decimal (default)</p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">16896</span><span class="p">,</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Direct Numeric Configuration: Hexadecimal</p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x4200"</span><span class="p">,</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Field-by-Field Configuration: Independent switch</p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"trig_shutter_sync"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"pwl_24bit"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Field Selection by Name <strong>(simple and recommended)</strong></p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"trig_shutter_sync"</span><span class="p">,</span><span class="s2">"pwl_24bit"</span><span class="p">],</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Field Selection by Bit</p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">9</span><span class="p">,</span><span class="mi">14</span><span class="p">],</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="mipi-configuration">
+<h3 id="mipi-configuration"><span class="section-number">8.2.5.2. </span>MIPI Configuration<a class="headerlink" href="#mipi-configuration" title="Link to this heading">¶</a></h3>
+<p>MIPI settings can be configured directly by {} in the camera configuration file or specified via a separate <code class="docutils literal notranslate"><span class="pre">mipi.json</span></code> file. The J6X platform is fully compatible with MIPI configuration files from J5 and can use them directly.</p>
+<p>To accommodate a wider range of scenarios, new configuration options have been added:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"host"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">                 </span><span class="c1">// 1 - enable, 0 - disable (ignored in operation. If 0, the following settings are ignored)</span>
+<span class="w">        </span><span class="nt">"phy"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// PHY mode: 0 - DPHY, 1 - CPHY</span>
+<span class="w">        </span><span class="nt">"lane"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">                   </span><span class="c1">// DPHY in 4-lane mode</span>
+<span class="w">        </span><span class="nt">"datatype"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x2c"</span><span class="p">,</span><span class="w">          </span><span class="c1">// MIPI data type: 0x2C-RAW12</span>
+<span class="w">        </span><span class="nt">"mclk"</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span><span class="w">                  </span><span class="c1">// SENSOR_MCLK output: 24 - ignored ( useless on J6X, not necessary to configure)</span>
+<span class="w">        </span><span class="nt">"mipiclk"</span><span class="p">:</span><span class="w"> </span><span class="mi">4800</span><span class="p">,</span><span class="w">             </span><span class="c1">// Total MIPI transmission rate (all lanes): 4800Mbps -&gt; per lane rate is mipiclk/lane</span>
+<span class="w">        </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">                   </span><span class="c1">// Frames per second (for IPI configuration)</span>
+<span class="w">        </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">3840</span><span class="p">,</span><span class="w">               </span><span class="c1">// Image width in pixels (no corresponding HOST register)</span>
+<span class="w">        </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">2160</span><span class="p">,</span><span class="w">              </span><span class="c1">// Image height in lines (no corresponding HOST register)</span>
+<span class="w">        </span><span class="nt">"linelenth"</span><span class="p">:</span><span class="w"> </span><span class="mi">4440</span><span class="p">,</span><span class="w">           </span><span class="c1">// Total line length in pixels (including hblank, used for IPI configuration calculation)</span>
+<span class="w">        </span><span class="nt">"framelenth"</span><span class="p">:</span><span class="w"> </span><span class="mi">3003</span><span class="p">,</span><span class="w">          </span><span class="c1">// Total frame height in lines (including vblank, used for IPI configuration calculation)</span>
+<span class="w">        </span><span class="nt">"settle"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">// DPHY settle time configuration, adjust if PHY error occurs. J6 supports using the default value when a configuration of 0</span>
+<span class="w">        </span><span class="nt">"hsa"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// IPI HSA configuration, 0 - use the driver's default value (4)</span>
+<span class="w">        </span><span class="nt">"hbp"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// IPI HBP configuration, 0 - use the driver's calculated value</span>
+<span class="w">        </span><span class="nt">"hsd"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// IPI HSD configuration, 0 - use the driver's calculated value</span>
+<span class="w">        </span><span class="nt">"vc_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">                 </span><span class="c1">// Number of VC connections (using IPI), supports up to 4 channels of VC</span>
+<span class="w">        </span><span class="nt">"vc0_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">              </span><span class="c1">// VC0 bound to IPI1</span>
+<span class="w">        </span><span class="nt">"vc1_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">              </span><span class="c1">// VC1 bound to IPI2</span>
+<span class="w">        </span><span class="nt">"vc2_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">              </span><span class="c1">// VC2 bound to IPI3</span>
+<span class="w">        </span><span class="nt">"vc3_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">              </span><span class="c1">// VC3 bound to IPI4</span>
+<span class="w">        </span><span class="nt">"ppi_pg"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">// J6X new feature, ppi_pg generates pattern data. It requires clock input support. 1 - enable</span>
+<span class="w">        </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                   </span><span class="c1">// Debugging parameters, generally not configured</span>
+<span class="w">            </span><span class="nt">"stop_check_instart"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="c1">// param/stop_check_instart = 1</span>
+<span class="w">            </span><span class="nt">"dbg_value"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// param/dbg_value = 0</span>
+<span class="w">            </span><span class="s2">"..."</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"dev"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">                 </span><span class="c1">// 0 - disable, 1 - enable TX0, 2 - enable TX1</span>
+<span class="w">        </span><span class="nt">"lane"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">                   </span><span class="c1">// DPHY in 4-lane mode</span>
+<span class="w">        </span><span class="nt">"datatype"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x2c"</span><span class="p">,</span><span class="w">          </span><span class="c1">// MIPI data type: 0x2C-RAW12</span>
+<span class="w">        </span><span class="nt">"mclk"</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span><span class="w">                  </span><span class="c1">// SENSOR_MCLK output: 24 - ignored (useless on J6X, not necessary to configure)</span>
+<span class="w">        </span><span class="nt">"mipiclk"</span><span class="p">:</span><span class="w"> </span><span class="mi">4800</span><span class="p">,</span><span class="w">             </span><span class="c1">// Total MIPI transmission rate (all lanes): 4800Mbps -&gt; per lane rate is mipiclk/lane</span>
+<span class="w">        </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">                   </span><span class="c1">// Frames per second (for IPI configuration)</span>
+<span class="w">        </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">3840</span><span class="p">,</span><span class="w">               </span><span class="c1">// Image width in pixels (with corresponding DEV register)</span>
+<span class="w">        </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">2160</span><span class="p">,</span><span class="w">              </span><span class="c1">// Image height in lines (with corresponding DEV register)</span>
+<span class="w">        </span><span class="nt">"linelenth"</span><span class="p">:</span><span class="w"> </span><span class="mi">4440</span><span class="p">,</span><span class="w">           </span><span class="c1">// Total line length in pixels (including hblank, used for IPI configuration calculation)</span>
+<span class="w">        </span><span class="nt">"framelenth"</span><span class="p">:</span><span class="w"> </span><span class="mi">3003</span><span class="p">,</span><span class="w">          </span><span class="c1">// Total frame height in lines (including vblank, used for IPI configuration calculation)</span>
+<span class="w">        </span><span class="nt">"settle"</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w">                </span><span class="c1">// DPHY settle time configuration, adjust if PHY error occurs</span>
+<span class="w">        </span><span class="nt">"vpg"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// VPG mode: b0=0 - disable/b0=1 - enable, b1=0 - vertical bar/b1=1 - horizontal bar, b2=0 - ColorBar/b2=1 - BER, b7:3=VC</span>
+<span class="w">        </span><span class="nt">"ipi_lines"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">              </span><span class="c1">// Total IPI lines, 0 - use the driver's default value (vtotal), !0 - use configured value</span>
+<span class="w">        </span><span class="nt">"vc_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">                 </span><span class="c1">// Number of VC connections (using IPI), supports up to 4 channels of VC, bypass usually does not require configuration</span>
+<span class="w">        </span><span class="nt">"vc0_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">              </span><span class="c1">// VC0 bound to IPI1</span>
+<span class="w">        </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                   </span><span class="c1">// Debugging parameters, generally not configured</span>
+<span class="w">            </span><span class="s2">"..."</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the J6X camera library, MIPI attributes may be automatically retrieved by the system without configured. This automatic configuration follows these rules:</p>
+<ul>
+<li><p>With deserial</p>
+<blockquote>
+<div><ul>
+<li><p>Host is enabled by default, using 4-lane DPHY, with <code class="docutils literal notranslate"><span class="pre">"settle"</span></code> set to 0 by default.</p></li>
+<li><p>A single channel is set to 1.2Gbps, while multiple channels are set to 2Gbps.</p></li>
+<li><p>Parameters such as <cite>datatype</cite>, <cite>fps</cite>, <cite>width</cite>, and <cite>height</cite> are automatically retrieved and filled from sensor configurations.</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>For scenarios with different sensor formats, the <cite>param/ipi#_dt</cite> parameter will be used for automatic configuration.</p></li>
+<li><p>The <cite>link_map</cite> attribute is used to automatically map <code class="docutils literal notranslate"><span class="pre">vc</span></code> to <code class="docutils literal notranslate"><span class="pre">ipi</span></code>, typically VC0-IPI1, VC1-IPI2, … etc.</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Without deserial</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The sensor library must implement the <code class="docutils literal notranslate"><span class="pre">get_csi_attr</span></code> function for automatic adaptation.</p></li>
+<li><p>Otherwise, MIPI configuration is required.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>For fillback scenarios, MIPI can be disabled directly with the following configuration:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>“mipi”: “disable”</p></li>
+<li><p>Or simplified to: <code class="docutils literal notranslate"><span class="pre">"mipi"</span> <span class="pre">:</span> <span class="pre">{</span> <span class="pre">"host":</span> <span class="pre">{</span> <span class="pre">"enable":</span> <span class="pre">0</span> <span class="pre">}</span> <span class="pre">}</span></code></p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</div>
+</section>
+<section id="sensor-configuration">
+<h3 id="sensor-configuration"><span class="section-number">8.2.5.3. </span>Sensor Configuration<a class="headerlink" href="#sensor-configuration" title="Link to this heading">¶</a></h3>
+<p>The J6X Camera inherits most of its source code from J5 to support deserial/port libraries, meaning that configurations for deserializers and ports can be used directly. For specific differences, see <a class="reference internal" href="#j5-j6-cam-json-diff"><span class="std std-ref">J5 vs J6X Main Differences</span></a>.</p>
+</section>
+</section>
+<section id="configuration-examples">
+<h2 id="configuration-examples"><span class="section-number">8.2.6. </span>Configuration Examples<a class="headerlink" href="#configuration-examples" title="Link to this heading">¶</a></h2>
+<p>Various configuration cases are provided for reference in the project directory: <code class="docutils literal notranslate"><span class="pre">{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/camera_sample/cfg/</span></code> .</p>
+<section id="v-ovx8d">
+<h3 id="v-ovx8d"><span class="section-number">8.2.6.1. </span>1V ovx8d<a class="headerlink" href="#v-ovx8d" title="Link to this heading">¶</a></h3>
+<p>Single-channel 4K ovx8d configuration:<code class="docutils literal notranslate"><span class="pre">case_evm_plus/1V_OVX8D_RX0/hb_j6dev.json</span></code></p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"comment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1v raw12 3840x2160: ovx8d(lce fov120)"</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"deserial_0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                 </span><span class="nt">"deserial_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"max96718"</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"deserial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x28"</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"deserial_gpio"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                         </span><span class="nt">"camerr_pin"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">],</span>
+<span class="w">                         </span><span class="nt">"trig_pin"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">7</span><span class="p">]</span>
+<span class="w">                 </span><span class="p">},</span>
+<span class="w">                 </span><span class="nt">"poc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                         </span><span class="nt">"poc_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x29"</span><span class="p">,</span>
+<span class="w">                         </span><span class="nt">"poc_map"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x10"</span>
+<span class="w">                 </span><span class="p">}</span>
+<span class="w">         </span><span class="p">},</span>
+<span class="w">         </span><span class="nt">"port_0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                 </span><span class="nt">"sensor_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ovx8dstd"</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"serial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x40"</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"sensor_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x10"</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"eeprom_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x50"</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"sensor_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">3840</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">2160</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"extra_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">16384</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"deserial_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"deserial_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                 </span><span class="p">}</span>
+<span class="w">         </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="v-isx031">
+<h3 id="v-isx031"><span class="section-number">8.2.6.2. </span>4V isx031<a class="headerlink" href="#v-isx031" title="Link to this heading">¶</a></h3>
+<p>4-channel 1080p ixs031 configuration: <code class="docutils literal notranslate"><span class="pre">case_evm_plus/4V_4xISX031_RX4/hb_j6dev.json</span></code></p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"comment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4v yuv422 1920x1536: 4xisx031(longhorn fov200) -&gt; max96724 sub-board"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"deserial_0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"deserial_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"max96724"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x27"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_gpio"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"camerr_pin"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">],</span>
+<span class="w">                        </span><span class="nt">"trig_pin"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="w">                </span><span class="p">},</span>
+<span class="w">                </span><span class="nt">"poc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"poc_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x28"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"poc_map"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x2013"</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"port_0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"sensor_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"isx031std"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"serial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x41"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sensor_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x11"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sensor_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1536</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"extra_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"port_1"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"sensor_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"isx031std"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"serial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x42"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sensor_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x12"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sensor_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1536</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"extra_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"port_2"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"sensor_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"isx031std"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"serial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x43"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sensor_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x13"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sensor_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1536</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"extra_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"port_3"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"sensor_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"isx031std"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"serial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x44"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sensor_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x14"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sensor_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1536</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"extra_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="camera-support-list">
+<h2 id="camera-support-list"><span class="section-number">8.2.7. </span>Camera Support List<a class="headerlink" href="#camera-support-list" title="Link to this heading">¶</a></h2>
+<p>See <a class="reference internal" href="../camera/j6_media_debug_camera_user_guide_sensor_support_list_en.html#hb-cam-list"><span class="std std-ref">Module list</span></a>。</p>
+</section>
+<section id="appendix">
+<h2 id="appendix"><span class="section-number">8.2.8. </span>Appendix<a class="headerlink" href="#appendix" title="Link to this heading">¶</a></h2>
+<p>For reference on VPS-related configuration file parameters on J6X, see  <a class="reference internal" href="j6_media_debug_vio_config_video_scenario_vpm_en.html"><span class="doc">VPM Configuration</span></a>.</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_media_debug_vio_config_video_scenario_overview_en.html" title="8.1. Video Channel Overview"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">8.1. </span>Video Channel Overview </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_media_debug_vio_config_video_scenario_vpm_en.html" title="8.3. VPM Configuration"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">8.3. </span>VPM Configuration </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

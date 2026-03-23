@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.19.5. Integration Guide</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="3.20. RTC User Manual" href="../cdd_rtc/index.html" />
+    <link rel="prev" title="3.19.4. Application Programming Interface (API)" href="mcu_mcallcdd_uart_3_api_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_mcalcdd/cdd_uart/mcu_mcallcdd_uart_4_integration_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 3.19.5. Integration Guide </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.19. </span>UART User Manual</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_os_dev_guide/index.html" class="md-nav__link">1. MCU Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_intergration_en.html" class="md-nav__link">2. MCU Functional Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">3.1. ADC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../can_pro/index.html" class="md-nav__link">3.2. CAN_Pro User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto/index.html" class="md-nav__link">3.3. Crypto User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../dio/index.html" class="md-nav__link">3.4. DIO User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">3.5. ETH User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">3.6. Pwm User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">3.7. FLS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">3.8. GPT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../icu/index.html" class="md-nav__link">3.9. Icu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">3.10. Mcu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">3.11. PORT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">3.12. SPI User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">3.13. WDG User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">3.14. CPUSYS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_firewall/index.html" class="md-nav__link">3.16. Firewall User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3.19. UART User Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_uart_0_introduction_en.html" class="md-nav__link">3.19.1. Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_uart_1_overview_en.html" class="md-nav__link">3.19.2. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_uart_2_configuration_en.html" class="md-nav__link">3.19.3. Configuration Descriptions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_uart_3_api_en.html" class="md-nav__link">3.19.4. Application Programming Interface (API)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.19.5. Integration Guide </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.19.5. Integration Guide</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-cdd-uart-mcu-mcallcdd-uart-4-integration-en--page-root" class="md-nav__link">3.19.5. Integration Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#eb-configurations" class="md-nav__link">3.19.5.1. EB Configurations</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#general-page" class="md-nav__link">3.19.5.1.1. General Page</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#config-variant-post-build-variant-used" class="md-nav__link">3.19.5.1.1.1. Config Variant & Post Build Variant Used</a>
+        </li>
+        <li class="md-nav__item"><a href="#generalconfiguration" class="md-nav__link">3.19.5.1.1.2. GeneralConfiguration</a>
+        </li>
+        <li class="md-nav__item"><a href="#uartglobalconfig" class="md-nav__link">3.19.5.1.1.3. UartGlobalConfig</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#uartecucpartitionref-page" class="md-nav__link">3.19.5.1.2. UartEcucPartitionRef Page</a>
+        </li>
+        <li class="md-nav__item"><a href="#uartchannel-page" class="md-nav__link">3.19.5.1.3. UartChannel Page</a>
+        </li>
+        <li class="md-nav__item"><a href="#publishedinformation-page" class="md-nav__link">3.19.5.1.4. PublishedInformation Page</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#initialization-and-scheduling" class="md-nav__link">3.19.5.2. Initialization and Scheduling</a>
+        </li>
+        <li class="md-nav__item"><a href="#timing-diagrams" class="md-nav__link">3.19.5.3. Timing Diagrams</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#uart-task-timing" class="md-nav__link">3.19.5.3.1. UART Task Timing</a>
+        </li>
+        <li class="md-nav__item"><a href="#transfer-task-timing" class="md-nav__link">3.19.5.3.2. Transfer Task Timing</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.19.5.4. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.19.5.5. Multicore Support</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#limitations" class="md-nav__link">3.19.5.5.1. Limitations</a>
+        </li>
+        <li class="md-nav__item"><a href="#uart-interrupt-core-binding" class="md-nav__link">3.19.5.5.2. UART Interrupt Core Binding</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#uart-asynchronous-interrupt-mode-core-binding" class="md-nav__link">3.19.5.5.2.1. UART Asynchronous Interrupt Mode Core Binding</a>
+        </li>
+        <li class="md-nav__item"><a href="#uart-asynchronous-dma-mode-core-binding" class="md-nav__link">3.19.5.5.2.2. UART Asynchronous DMA Mode Core Binding</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#asynchronous-data-receive-notes" class="md-nav__link">3.19.5.6. Asynchronous Data Receive Notes</a>
+        </li>
+        <li class="md-nav__item"><a href="#asynchronous-data-transmit-notes" class="md-nav__link">3.19.5.7. Asynchronous Data Transmit Notes</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">3.20. RTC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">3.21. I2C User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">3.22. CRC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">3.23. J6 EB Installation Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_boot/index.html" class="md-nav__link">3.24. MCU Boot User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">3.26. OTA User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-cdd-uart-mcu-mcallcdd-uart-4-integration-en--page-root" class="md-nav__link">3.19.5. Integration Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#eb-configurations" class="md-nav__link">3.19.5.1. EB Configurations</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#general-page" class="md-nav__link">3.19.5.1.1. General Page</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#config-variant-post-build-variant-used" class="md-nav__link">3.19.5.1.1.1. Config Variant & Post Build Variant Used</a>
+        </li>
+        <li class="md-nav__item"><a href="#generalconfiguration" class="md-nav__link">3.19.5.1.1.2. GeneralConfiguration</a>
+        </li>
+        <li class="md-nav__item"><a href="#uartglobalconfig" class="md-nav__link">3.19.5.1.1.3. UartGlobalConfig</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#uartecucpartitionref-page" class="md-nav__link">3.19.5.1.2. UartEcucPartitionRef Page</a>
+        </li>
+        <li class="md-nav__item"><a href="#uartchannel-page" class="md-nav__link">3.19.5.1.3. UartChannel Page</a>
+        </li>
+        <li class="md-nav__item"><a href="#publishedinformation-page" class="md-nav__link">3.19.5.1.4. PublishedInformation Page</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#initialization-and-scheduling" class="md-nav__link">3.19.5.2. Initialization and Scheduling</a>
+        </li>
+        <li class="md-nav__item"><a href="#timing-diagrams" class="md-nav__link">3.19.5.3. Timing Diagrams</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#uart-task-timing" class="md-nav__link">3.19.5.3.1. UART Task Timing</a>
+        </li>
+        <li class="md-nav__item"><a href="#transfer-task-timing" class="md-nav__link">3.19.5.3.2. Transfer Task Timing</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.19.5.4. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.19.5.5. Multicore Support</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#limitations" class="md-nav__link">3.19.5.5.1. Limitations</a>
+        </li>
+        <li class="md-nav__item"><a href="#uart-interrupt-core-binding" class="md-nav__link">3.19.5.5.2. UART Interrupt Core Binding</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#uart-asynchronous-interrupt-mode-core-binding" class="md-nav__link">3.19.5.5.2.1. UART Asynchronous Interrupt Mode Core Binding</a>
+        </li>
+        <li class="md-nav__item"><a href="#uart-asynchronous-dma-mode-core-binding" class="md-nav__link">3.19.5.5.2.2. UART Asynchronous DMA Mode Core Binding</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#asynchronous-data-receive-notes" class="md-nav__link">3.19.5.6. Asynchronous Data Receive Notes</a>
+        </li>
+        <li class="md-nav__item"><a href="#asynchronous-data-transmit-notes" class="md-nav__link">3.19.5.7. Asynchronous Data Transmit Notes</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="integration-guide">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-cdd-uart-mcu-mcallcdd-uart-4-integration-en--page-root"><span class="section-number">3.19.5. </span>Integration Guide<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-cdd-uart-mcu-mcallcdd-uart-4-integration-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="eb-configurations">
+<h2 id="eb-configurations"><span class="section-number">3.19.5.1. </span>EB Configurations<a class="headerlink" href="#eb-configurations" title="Link to this heading">¶</a></h2>
+<section id="general-page">
+<h3 id="general-page"><span class="section-number">3.19.5.1.1. </span>General Page<a class="headerlink" href="#general-page" title="Link to this heading">¶</a></h3>
+<section id="config-variant-post-build-variant-used">
+<h4 id="config-variant-post-build-variant-used"><span class="section-number">3.19.5.1.1.1. </span>Config Variant &amp; Post Build Variant Used<a class="headerlink" href="#config-variant-post-build-variant-used" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>It specifies the stage of generating configuration files: pre-compilation, link-time, or post-compilation. Valid configuration items:</p></li>
+</ul>
+<ul class="simple">
+<li><p>Post Build Variant Used</p></li>
+<li><p>VariantLinkTime</p></li>
+</ul>
+<ul class="simple">
+<li><p>The following figure shows an example:</p></li>
+</ul>
+<img alt="../../../_images/EB_01.png" class="align-center" src="../../../_images/EB_01.png"/>
+</section>
+<section id="generalconfiguration">
+<h4 id="generalconfiguration"><span class="section-number">3.19.5.1.1.2. </span>GeneralConfiguration<a class="headerlink" href="#generalconfiguration" title="Link to this heading">¶</a></h4>
+<img alt="../../../_images/EB_02.png" class="align-center" src="../../../_images/EB_02.png"/>
+<ul class="simple">
+<li><p>UART Timeout Duration (0 -&gt; 4294967295): Represents the range for UART timeout.</p></li>
+<li><p>UART System Clk (0 -&gt; 4294967295): Specifies the clock frequency passed to the UART for baud rate calculation(The Uart module’s reference clock frequency is: <a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration_en.html#clock-config"><span class="std std-ref">Reference Clock Frequency</span></a>).</p></li>
+<li><p>UART DMA Enable: Enables or disables DMA functionality, affecting whether DMA-related functions are compiled.</p></li>
+<li><p>UART Enable User Mode Support: Enables user mode (reserved macro).</p></li>
+<li><p>UART Multicore Support: Enables multicore support.</p></li>
+<li><p>UART Development Error Detection: Enables error detection support.</p></li>
+<li><p>Disable UART Runtime Error Detection: Disables runtime error detection.</p></li>
+<li><p>Provide UART VersionInfo Api: Specifies whether to provide the UART version API.</p></li>
+<li><p>UART Callback Capability: Enables or disables callback functionality.</p></li>
+<li><p>UART Callback: Sets the name of the callback function.</p></li>
+</ul>
+<p>It is worth noting that the callback function set by UartCallback is invoked in an interrupt context; therefore, time-consuming user operations are not recommended within the callback function.</p>
+<p>In addition, the internal state of the UART module relies on interrupts for updates. As a result, repeatedly calling the Uart_StatusGet interface within the callback function will not correctly retrieve the UART’s internal state and may cause internal UART anomalies. This is a typical integration error.</p>
+</section>
+<section id="uartglobalconfig">
+<h4 id="uartglobalconfig"><span class="section-number">3.19.5.1.1.3. </span>UartGlobalConfig<a class="headerlink" href="#uartglobalconfig" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>Use the default configurations. The following figure shows an example:</p></li>
+</ul>
+<img alt="../../../_images/EB_03.png" class="align-center" src="../../../_images/EB_03.png"/>
+</section>
+</section>
+<section id="uartecucpartitionref-page">
+<h3 id="uartecucpartitionref-page"><span class="section-number">3.19.5.1.2. </span>UartEcucPartitionRef Page<a class="headerlink" href="#uartecucpartitionref-page" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/EB_04.png" class="align-center" src="../../../_images/EB_04.png"/>
+<ul class="simple">
+<li><p>UartEcucPartitionRef: Partition-related, multicore configuration needs, reference: <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration_en.html"><span class="doc">Resource/EcuC/Os User Manual</span></a>.</p></li>
+</ul>
+</section>
+<section id="uartchannel-page">
+<h3 id="uartchannel-page"><span class="section-number">3.19.5.1.3. </span>UartChannel Page<a class="headerlink" href="#uartchannel-page" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/EB_05.png" class="align-center" src="../../../_images/EB_05.png"/>
+<ul class="simple">
+<li><p>Name: UART configuration name.</p></li>
+<li><p>UART Channel ID: Identifier for the UART channel.</p></li>
+<li><p>UART Hardware channel: Represents the physical channel corresponding to a specific UART.</p></li>
+<li><p>UART Stop Bit Number: Configures the stop bits.</p></li>
+<li><p>UART Word Length: Configures the data bit.</p></li>
+<li><p>DesireBaudrate: Configures the baud rate.</p></li>
+<li><p>UART Parity Type:  Configures parity.</p></li>
+<li><p>UART Asynchronous Method: Selects between interrupt mode and DMA mode.</p></li>
+</ul>
+</section>
+<section id="publishedinformation-page">
+<h3 id="publishedinformation-page"><span class="section-number">3.19.5.1.4. </span>PublishedInformation Page<a class="headerlink" href="#publishedinformation-page" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/EB_06.png" class="align-center" src="../../../_images/EB_06.png"/>
+<ul class="simple">
+<li><p>UART version information descriptions.</p></li>
+</ul>
+</section>
+</section>
+<section id="initialization-and-scheduling">
+<h2 id="initialization-and-scheduling"><span class="section-number">3.19.5.2. </span>Initialization and Scheduling<a class="headerlink" href="#initialization-and-scheduling" title="Link to this heading">¶</a></h2>
+<p>The use of the UART hardware function relies on the initialization of the PORT module <cite>Port_Init()</cite> to complete the relevant configuration of the UART pins.</p>
+<p>The initialization function of the UART module itself is <cite>Uart_Init()</cite>.</p>
+</section>
+<section id="timing-diagrams">
+<h2 id="timing-diagrams"><span class="section-number">3.19.5.3. </span>Timing Diagrams<a class="headerlink" href="#timing-diagrams" title="Link to this heading">¶</a></h2>
+<p>The figures below illustrate the transfer timing for UART tasks.</p>
+<section id="uart-task-timing">
+<h3 id="uart-task-timing"><span class="section-number">3.19.5.3.1. </span>UART Task Timing<a class="headerlink" href="#uart-task-timing" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/EB_07.png" class="align-center" src="../../../_images/EB_07.png"/>
+</section>
+<section id="transfer-task-timing">
+<h3 id="transfer-task-timing"><span class="section-number">3.19.5.3.2. </span>Transfer Task Timing<a class="headerlink" href="#transfer-task-timing" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/EB_08.png" class="align-center" src="../../../_images/EB_08.png"/>
+</section>
+</section>
+<section id="memmap">
+<h2 id="memmap"><span class="section-number">3.19.5.4. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Section name</strong></p></td>
+<td><p><strong>Type of
+section</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>UART_START_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<td><p>Configuration
+Data</p></td>
+<td><p>Start of Memory Section
+for Config Data.</p></td>
+</tr>
+<tr class="row-odd"><td><p>UART_STOP_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<td><p>Configuration
+Data</p></td>
+<td><p>End of Memory Section
+for Config Data.</p></td>
+</tr>
+<tr class="row-even"><td><p>UART_START_SEC_CODE</p></td>
+<td><p>Code</p></td>
+<td><p>Start of memory Section
+for Code.</p></td>
+</tr>
+<tr class="row-odd"><td><p>UART_STOP_SEC_CODE</p></td>
+<td><p>Code</p></td>
+<td><p>End of memory Section
+for Code.</p></td>
+</tr>
+<tr class="row-even"><td><p>UART_START_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for variables,
+structures, arrays.
+These variables are
+initialized with zero
+after every reset.</p></td>
+</tr>
+<tr class="row-odd"><td><p>UART_STOP_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+</tr>
+<tr class="row-even"><td><p>UART_START_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<td><p>Constant</p></td>
+<td><p>Start of Memory Section
+for Constant Data.</p></td>
+</tr>
+<tr class="row-odd"><td><p>UART_STOP_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<td><p>Constant</p></td>
+<td><p>End of Memory Section
+for Constant Data.</p></td>
+</tr>
+<tr class="row-even"><td><p>UART_START_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for variables,
+structures, arrays.
+These variables are
+initialized with
+certain values after
+every reset.</p></td>
+</tr>
+<tr class="row-odd"><td><p>UART_STOP_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="multicore-support">
+<span id="uart-multicore-support"></span><h2 id="multicore-support"><span class="section-number">3.19.5.5. </span>Multicore Support<a class="headerlink" href="#multicore-support" title="Link to this heading">¶</a></h2>
+<section id="limitations">
+<h3 id="limitations"><span class="section-number">3.19.5.5.1. </span>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h3>
+<p>The use of the UART module in multicore environments comes with the following restrictions:</p>
+<ul class="simple">
+<li><p>The initialization function must be called only once, initializing all UART channels.</p></li>
+<li><p>A single UART channel can only be used on one core and cannot span across multiple cores.</p></li>
+<li><p>Different UART channels can be used independently on different cores.</p></li>
+<li><p>When using UART asynchronous interfaces, the corresponding UART or DMA interrupts must be bound to a specific core. Refer to the section <cite>UART Interrupt Core Binding</cite> for details.</p></li>
+<li><p>UART supports multi-core configuration under the AUTOSAR specification through the EcuC and Os modules of the EB tool.</p></li>
+</ul>
+</section>
+<section id="uart-interrupt-core-binding">
+<h3 id="uart-interrupt-core-binding"><span class="section-number">3.19.5.5.2. </span>UART Interrupt Core Binding<a class="headerlink" href="#uart-interrupt-core-binding" title="Link to this heading">¶</a></h3>
+<p>The UART asynchronous mode is divided into interrupt mode and DMA mode.
+The core binding methods for each are as follows: UART Asynchronous Interrupt Mode Core Binding and UART Asynchronous DMA Mode Core Binding.</p>
+<section id="uart-asynchronous-interrupt-mode-core-binding">
+<h4 id="uart-asynchronous-interrupt-mode-core-binding"><span class="section-number">3.19.5.5.2.1. </span>UART Asynchronous Interrupt Mode Core Binding<a class="headerlink" href="#uart-asynchronous-interrupt-mode-core-binding" title="Link to this heading">¶</a></h4>
+<p>In interrupt mode, the UART channel interrupts must be bound to a core in the OS configuration. For example:</p>
+<ul class="simple">
+<li><p>If <strong>Core0</strong> uses <strong>UART0</strong>, bind <cite>Uart0_Isr</cite> to <strong>Core0</strong> in the OS configuration.</p></li>
+<li><p>If <strong>Core1</strong> uses <strong>UART1</strong>, bind <cite>Uart1_Isr</cite> to <strong>Core1</strong> in the OS configuration.</p></li>
+</ul>
+<p>Then, integrate the corresponding UART interrupt processing function into the UART interrupt entry function:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">Uart0_Isr</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">UART_Lld_IRQHandler</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="n">ISR</span><span class="p">(</span><span class="n">Uart1_Isr</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">UART_Lld_IRQHandler</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>UART0 is by default used by the Shell and Log functions of the Service in the Horizon reference project, and has been bound to a core.</p>
+</div>
+</section>
+<section id="uart-asynchronous-dma-mode-core-binding">
+<h4 id="uart-asynchronous-dma-mode-core-binding"><span class="section-number">3.19.5.5.2.2. </span>UART Asynchronous DMA Mode Core Binding<a class="headerlink" href="#uart-asynchronous-dma-mode-core-binding" title="Link to this heading">¶</a></h4>
+<p>In DMA mode, all UART channels are fixed to use <cite>pdmach0</cite>. Thus, <cite>pdmach0_isr</cite> only needs to be bound to any core.</p>
+<p>Additionally, integrate the DMA interrupt processing function into the <cite>pdmach0</cite> interrupt handler:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">PDMA0_Ch0Isr</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Dma_IrqHandler</span><span class="p">(</span><span class="n">MCU_PDMA_UARTx</span><span class="p">);</span><span class="w"> </span><span class="c1">// Replace 'x' with the actual UART interface number being used</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>At this point, the core binding for the UART DMA interrupt mode is complete.</p>
+</section>
+</section>
+</section>
+<section id="asynchronous-data-receive-notes">
+<h2 id="asynchronous-data-receive-notes"><span class="section-number">3.19.5.6. </span>Asynchronous Data Receive Notes<a class="headerlink" href="#asynchronous-data-receive-notes" title="Link to this heading">¶</a></h2>
+<img alt="../../../_images/Uart_AsyncDataReceive.png" class="align-center" src="../../../_images/Uart_AsyncDataReceive.png"/>
+<p>Refer to Horizon sample code: mcu/samples/Uart_Async_Receive.</p>
+<ol class="arabic simple">
+<li><p>Uart_AsyncDataReceive() enables the UART receive interrupt and waits for data input.</p></li>
+<li><p>After receiving a segment of data continuously on the Rx signal line, if no new data arrives within 4 bits of communication duration, a Timeout interrupt is triggered, then executing the callback function.</p></li>
+<li><p>To acquire data continuously and completely, the user must call Uart_AsyncDataReceive() again after the previous data reception ends and before the next segment of data arrives.</p></li>
+<li><p>It is recommended to directly call Uart_AsyncDataReceive() within the callback function. The user only needs to ensure that the time elapsed from the UART interrupt trigger to the end of the callback execution is shorter than the data frame interval.</p></li>
+</ol>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>Since the execution occurs in an interrupt context, the system also expects the internal design of the callback function to consume as little time as possible.</p>
+</div>
+<ol class="arabic simple" start="5">
+<li><p>The parameter BufferSize of Uart_AsyncDataReceive must be larger than the data frame length, i.e., BufferSize &gt; max(n, m). Otherwise, data truncation may occur.</p></li>
+</ol>
+</section>
+<section id="asynchronous-data-transmit-notes">
+<h2 id="asynchronous-data-transmit-notes"><span class="section-number">3.19.5.7. </span>Asynchronous Data Transmit Notes<a class="headerlink" href="#asynchronous-data-transmit-notes" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Uart_AsyncDataTrans() enables the UART transmission empty interrupt and waits for data output.</p></li>
+<li><p>None data wrote to the Tx signal line triggers an idle interrupt, then data will be wrote in the interrupt handling function.</p></li>
+</ol>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>At the moment of idle interrupt pulling up, when synchronous data writing occurs, the interrupt signal will be pulled back, which may cause false interrupt problems.</p>
+<p>Therefore, it is not recommended for users to mix “synchronous sending” and “asynchronous sending” for the same UART resource.</p>
+</div>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_mcallcdd_uart_3_api_en.html" title="3.19.4. Application Programming Interface (API)"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.19.4. </span>Application Programming Interface (API) </span>
+              </div>
+            </a>
+          
+          
+            <a href="../cdd_rtc/index.html" title="3.20. RTC User Manual"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.20. </span>RTC User Manual </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

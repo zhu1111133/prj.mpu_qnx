@@ -1,0 +1,13 @@
+{
+	"ddrc_recovery": {
+		"components":["${TARGET_DEPLOY_DIR}/ddr/ddrc_init_r52.bin:1m"],
+		"post_cmd":[],
+		"fs_type": null,
+		"medium": "nor",
+		"load_addr": "0xcc5f000",
+		"entry_addr": "0xcc5f000",
+		"part_type": "PERMANENT",
+		"magic": "ddrc",
+		"size": "1m"
+	}
+}

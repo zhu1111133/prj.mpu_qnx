@@ -1,0 +1,8 @@
+MCU MCAL Ethernet Verification
+********************************************
+
+You can use the EB tool to configure the Ethernet driver.
+
+You can use the BSW configuration tool to set up the protocol stack.
+
+You can connect the MCU's Ethernet port to other network devices using a network cable.  If the MCU can be pinged, the Ethernet driver is correctly configured.

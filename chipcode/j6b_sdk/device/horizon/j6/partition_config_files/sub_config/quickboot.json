@@ -1,0 +1,11 @@
+{
+	"quickboot_common": {
+		"components":[],
+		"fs_type": null,
+		"medium": "emmc",
+		"ota_is_update": false,
+		"part_type": "PERMANENT",
+		"no_img": true,
+		"size": "1m"
+	}
+}

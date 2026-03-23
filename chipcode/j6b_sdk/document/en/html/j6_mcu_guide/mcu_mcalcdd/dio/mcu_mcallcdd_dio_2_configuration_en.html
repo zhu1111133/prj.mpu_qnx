@@ -1,0 +1,2549 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.4.3. Configuration Description</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="3.4.4. Application Programming Interface (API)" href="mcu_mcallcdd_dio_3_api_en.html" />
+    <link rel="prev" title="3.4.2. Overview" href="mcu_mcallcdd_dio_1_overview_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_mcalcdd/dio/mcu_mcallcdd_dio_2_configuration_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 3.4.3. Configuration Description </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.4. </span>DIO User Manual</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_os_dev_guide/index.html" class="md-nav__link">1. MCU Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_intergration_en.html" class="md-nav__link">2. MCU Functional Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">3.1. ADC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../can_pro/index.html" class="md-nav__link">3.2. CAN_Pro User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto/index.html" class="md-nav__link">3.3. Crypto User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3.4. DIO User Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_dio_0_introduction_en.html" class="md-nav__link">3.4.1. Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_dio_1_overview_en.html" class="md-nav__link">3.4.2. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.4.3. Configuration Description </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.4.3. Configuration Description</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-dio-mcu-mcallcdd-dio-2-configuration-en--page-root" class="md-nav__link">3.4.3. Configuration Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configuration-concept" class="md-nav__link">3.4.3.1. Configuration Concept</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configuration-classification" class="md-nav__link">3.4.3.1.1. Configuration Classification</a>
+        </li>
+        <li class="md-nav__item"><a href="#variants" class="md-nav__link">3.4.3.1.2. Variants</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#version-parameters" class="md-nav__link">3.4.3.2. Version Parameters</a>
+        </li>
+        <li class="md-nav__item"><a href="#eb-tresos-configuration" class="md-nav__link">3.4.3.3. EB Tresos Configuration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#container-diogeneral" class="md-nav__link">3.4.3.3.1. Container: DioGeneral</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-diodeverrordetect" class="md-nav__link">3.4.3.3.1.1. Parameter: DioDevErrorDetect</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-dioflipchannelapi" class="md-nav__link">3.4.3.3.1.2. Parameter: DioFlipChannelApi</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-diomaskedwriteportapi" class="md-nav__link">3.4.3.3.1.3. Parameter: DioMaskedWritePortApi</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-diosupportmulticore" class="md-nav__link">3.4.3.3.1.4. Parameter: DioSupportMulticore</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-dioversioninfoapi" class="md-nav__link">3.4.3.3.1.5. Parameter: DioVersionInfoApi</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-dioecucpartitionref" class="md-nav__link">3.4.3.3.1.6. Parameter: DioEcucPartitionRef</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-dioconfig" class="md-nav__link">3.4.3.3.2. Container: DioConfig</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#container-dioport" class="md-nav__link">3.4.3.3.2.1. Container: DioPort</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-dioportid" class="md-nav__link">3.4.3.3.2.1.1. Parameter: DioPortId</a>
+        </li>
+        <li class="md-nav__item"><a href="#container-diochannel" class="md-nav__link">3.4.3.3.2.1.2. Container: DioChannel</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-diochannelid" class="md-nav__link">3.4.3.3.2.1.2.1. Parameter: DioChannelId</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-diochannelecucpartitionref" class="md-nav__link">3.4.3.3.2.1.2.2. Parameter: DioChannelEcucPartitionRef</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-diochannelgroup" class="md-nav__link">3.4.3.3.2.1.3. Container: DioChannelGroup</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-diochannelgroupidentification" class="md-nav__link">3.4.3.3.2.1.3.1. Parameter: DioChannelGroupIdentification</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-dioportmask" class="md-nav__link">3.4.3.3.2.1.3.2. Parameter: DioPortMask</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-dioportoffset" class="md-nav__link">3.4.3.3.2.1.3.3. Parameter: DioPortOffset</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-diochannelgroupecucpartitionref" class="md-nav__link">3.4.3.3.2.1.3.4. Parameter: DioChannelGroupEcucPartitionRef</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-dioportecucpartitionref" class="md-nav__link">3.4.3.3.2.1.4. Parameter: DioPortEcucPartitionRef</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-commonpublishedinformation" class="md-nav__link">3.4.3.3.3. Container: CommonPublishedInformation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-ar-release-major-version" class="md-nav__link">3.4.3.3.3.1. Parameter: Ar Release Major Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-ar-release-minor-version" class="md-nav__link">3.4.3.3.3.2. Parameter: Ar Release Minor Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-ar-release-revision-version" class="md-nav__link">3.4.3.3.3.3. Parameter: Ar Release Revision Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-vendor-id" class="md-nav__link">3.4.3.3.3.4. Parameter: Vendor Id</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-module-id" class="md-nav__link">3.4.3.3.3.5. Parameter: Module Id</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-sw-major-version" class="md-nav__link">3.4.3.3.3.6. Parameter: Sw Major Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-sw-minor-version" class="md-nav__link">3.4.3.3.3.7. Parameter: Sw Minor Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-sw-patch-version" class="md-nav__link">3.4.3.3.3.8. Parameter: Sw Patch Version</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_dio_3_api_en.html" class="md-nav__link">3.4.4. Application Programming Interface (API)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_dio_4_integration_en.html" class="md-nav__link">3.4.5. Integration Guide</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">3.5. ETH User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">3.6. Pwm User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">3.7. FLS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">3.8. GPT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../icu/index.html" class="md-nav__link">3.9. Icu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">3.10. Mcu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">3.11. PORT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">3.12. SPI User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">3.13. WDG User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">3.14. CPUSYS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_firewall/index.html" class="md-nav__link">3.16. Firewall User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">3.19. UART User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">3.20. RTC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">3.21. I2C User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">3.22. CRC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">3.23. J6 EB Installation Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_boot/index.html" class="md-nav__link">3.24. MCU Boot User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">3.26. OTA User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-dio-mcu-mcallcdd-dio-2-configuration-en--page-root" class="md-nav__link">3.4.3. Configuration Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configuration-concept" class="md-nav__link">3.4.3.1. Configuration Concept</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configuration-classification" class="md-nav__link">3.4.3.1.1. Configuration Classification</a>
+        </li>
+        <li class="md-nav__item"><a href="#variants" class="md-nav__link">3.4.3.1.2. Variants</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#version-parameters" class="md-nav__link">3.4.3.2. Version Parameters</a>
+        </li>
+        <li class="md-nav__item"><a href="#eb-tresos-configuration" class="md-nav__link">3.4.3.3. EB Tresos Configuration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#container-diogeneral" class="md-nav__link">3.4.3.3.1. Container: DioGeneral</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-diodeverrordetect" class="md-nav__link">3.4.3.3.1.1. Parameter: DioDevErrorDetect</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-dioflipchannelapi" class="md-nav__link">3.4.3.3.1.2. Parameter: DioFlipChannelApi</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-diomaskedwriteportapi" class="md-nav__link">3.4.3.3.1.3. Parameter: DioMaskedWritePortApi</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-diosupportmulticore" class="md-nav__link">3.4.3.3.1.4. Parameter: DioSupportMulticore</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-dioversioninfoapi" class="md-nav__link">3.4.3.3.1.5. Parameter: DioVersionInfoApi</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-dioecucpartitionref" class="md-nav__link">3.4.3.3.1.6. Parameter: DioEcucPartitionRef</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-dioconfig" class="md-nav__link">3.4.3.3.2. Container: DioConfig</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#container-dioport" class="md-nav__link">3.4.3.3.2.1. Container: DioPort</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-dioportid" class="md-nav__link">3.4.3.3.2.1.1. Parameter: DioPortId</a>
+        </li>
+        <li class="md-nav__item"><a href="#container-diochannel" class="md-nav__link">3.4.3.3.2.1.2. Container: DioChannel</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-diochannelid" class="md-nav__link">3.4.3.3.2.1.2.1. Parameter: DioChannelId</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-diochannelecucpartitionref" class="md-nav__link">3.4.3.3.2.1.2.2. Parameter: DioChannelEcucPartitionRef</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-diochannelgroup" class="md-nav__link">3.4.3.3.2.1.3. Container: DioChannelGroup</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-diochannelgroupidentification" class="md-nav__link">3.4.3.3.2.1.3.1. Parameter: DioChannelGroupIdentification</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-dioportmask" class="md-nav__link">3.4.3.3.2.1.3.2. Parameter: DioPortMask</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-dioportoffset" class="md-nav__link">3.4.3.3.2.1.3.3. Parameter: DioPortOffset</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-diochannelgroupecucpartitionref" class="md-nav__link">3.4.3.3.2.1.3.4. Parameter: DioChannelGroupEcucPartitionRef</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-dioportecucpartitionref" class="md-nav__link">3.4.3.3.2.1.4. Parameter: DioPortEcucPartitionRef</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-commonpublishedinformation" class="md-nav__link">3.4.3.3.3. Container: CommonPublishedInformation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-ar-release-major-version" class="md-nav__link">3.4.3.3.3.1. Parameter: Ar Release Major Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-ar-release-minor-version" class="md-nav__link">3.4.3.3.3.2. Parameter: Ar Release Minor Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-ar-release-revision-version" class="md-nav__link">3.4.3.3.3.3. Parameter: Ar Release Revision Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-vendor-id" class="md-nav__link">3.4.3.3.3.4. Parameter: Vendor Id</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-module-id" class="md-nav__link">3.4.3.3.3.5. Parameter: Module Id</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-sw-major-version" class="md-nav__link">3.4.3.3.3.6. Parameter: Sw Major Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-sw-minor-version" class="md-nav__link">3.4.3.3.3.7. Parameter: Sw Minor Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-sw-patch-version" class="md-nav__link">3.4.3.3.3.8. Parameter: Sw Patch Version</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="configuration-description">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-dio-mcu-mcallcdd-dio-2-configuration-en--page-root"><span class="section-number">3.4.3. </span>Configuration Description<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-dio-mcu-mcallcdd-dio-2-configuration-en--page-root" title="Link to this heading">¶</a></h1>
+<p>This chapter describes all configuration parameters related to the DIO module, including those required by the AUTOSAR DIO module standard and additional configuration options provided by J6X chip features.</p>
+<section id="configuration-concept">
+<h2 id="configuration-concept"><span class="section-number">3.4.3.1. </span>Configuration Concept<a class="headerlink" href="#configuration-concept" title="Link to this heading">¶</a></h2>
+<section id="configuration-classification">
+<h3 id="configuration-classification"><span class="section-number">3.4.3.1.1. </span>Configuration Classification<a class="headerlink" href="#configuration-classification" title="Link to this heading">¶</a></h3>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pre-compile time</p></td>
+<td><p>All code and data is decided before the
+compiler runs.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Link time</p></td>
+<td><p>No data is added when compiling a code, the
+data is added from other modules by the linker
+during the linking phase.</p></td>
+</tr>
+<tr class="row-even"><td><p>Post-build time</p></td>
+<td><p>The data used in the code is not added to the
+code after the compilation and linking is
+completed, but the code point to a flash
+address by means of a pointer, and the data is
+usually provide during the manufacture process
+or at a later stage.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="variants">
+<h3 id="variants"><span class="section-number">3.4.3.1.2. </span>Variants<a class="headerlink" href="#variants" title="Link to this heading">¶</a></h3>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VARIANT-PRE-COMPILE</p></td>
+<td><p>This variant is only allowed to include
+parameters that are configured to be
+pre-compile time.</p></td>
+</tr>
+<tr class="row-odd"><td><p>VARIANT-LINK-TIME</p></td>
+<td><p>This variant is only allowed to include
+parameters that are configured as Pre-compile
+time and Link time.</p></td>
+</tr>
+<tr class="row-even"><td><p>VARIANT-POST-BUILD</p></td>
+<td><p>This variant is only allowed to include
+parameters that are configured as Pre-compile
+time, Link time and Post-build time.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="version-parameters">
+<h2 id="version-parameters"><span class="section-number">3.4.3.2. </span>Version Parameters<a class="headerlink" href="#version-parameters" title="Link to this heading">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>File</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DIO_VENDOR_ID</p></td>
+<td><p>Dio.c</p></td>
+<td><p>196</p></td>
+<td><p>Vendor Id according to AUTOSAR vendor list</p></td>
+</tr>
+<tr class="row-odd"><td><p>DIO_MODULE_ID</p></td>
+<td><p>Dio.c</p></td>
+<td><p>120</p></td>
+<td><p>Module Id according to AUTOSAR module list</p></td>
+</tr>
+<tr class="row-even"><td><p>DIO_AR_RELEASE_MAJOR_VERSION_C</p></td>
+<td><p>Dio.c</p></td>
+<td><p>4</p></td>
+<td><p>Major version number of AUTOSAR specification</p></td>
+</tr>
+<tr class="row-odd"><td><p>DIO_AR_RELEASE_MINOR_VERSION_C</p></td>
+<td><p>Dio.c</p></td>
+<td><p>4</p></td>
+<td><p>Minor version number of AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p>DIO_AR_RELEASE_REVISION_VERSION_C</p></td>
+<td><p>Dio.c</p></td>
+<td><p>0</p></td>
+<td><p>Revision version number of AUTOSAR specification</p></td>
+</tr>
+<tr class="row-odd"><td><p>DIO_SW_MAJOR_VERSION_C</p></td>
+<td><p>Dio.c</p></td>
+<td><p>1</p></td>
+<td><p>Major version number of this driver</p></td>
+</tr>
+<tr class="row-even"><td><p>DIO_SW_MINOR_VERSION_C</p></td>
+<td><p>Dio.c</p></td>
+<td><p>0</p></td>
+<td><p>Minor  version number of this driver</p></td>
+</tr>
+<tr class="row-odd"><td><p>DIO_SW_PATCH_VERSION_C</p></td>
+<td><p>Dio.c</p></td>
+<td><p>0</p></td>
+<td><p>Patch  version number of this driver</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="eb-tresos-configuration">
+<h2 id="eb-tresos-configuration"><span class="section-number">3.4.3.3. </span>EB Tresos Configuration<a class="headerlink" href="#eb-tresos-configuration" title="Link to this heading">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Module Name</strong></p></td>
+<td><p>Dio</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Module Description</strong></p></td>
+<td><p>Configuration of the Dio (Digital IO) module.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Post-Build Variant Support</strong></p></td>
+<td><p>FALSE</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Supported Config Variants</strong></p></td>
+<td><p>VARIANT-LINK-TIME, VARIANT-PRE-COMPILE</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Included Containers</strong></p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Container Name</strong></p></td>
+<td><p><strong>Multiplicity</strong></p></td>
+<td><p><strong>Scope / Dependency</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>DioConfig</strong></p></td>
+<td><p>1</p></td>
+<td><p>This container contains the configuration parameters and sub  containers of the AUTOSAR DIO module.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>DioGeneral</strong></p></td>
+<td><p>1</p></td>
+<td><p>General DIO module configuration parameters.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="container-diogeneral">
+<h3 id="container-diogeneral"><span class="section-number">3.4.3.3.1. </span>Container: DioGeneral<a class="headerlink" href="#container-diogeneral" title="Link to this heading">¶</a></h3>
+<p>This container contains all general configuration parameters of DIO module.</p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container
+Name</strong></p></td>
+<td><p>DioGeneral</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>General DIO module configuration parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="parameter-diodeverrordetect">
+<h4 id="parameter-diodeverrordetect"><span class="section-number">3.4.3.3.1.1. </span>Parameter: DioDevErrorDetect<a class="headerlink" href="#parameter-diodeverrordetect" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>DioDevErrorDetect</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Switches the development
+error detection and
+notification on or off.</p>
+<p>TRUE: detection and
+notification is enabled.</p>
+<p>FALSE: detection and
+notification is
+disabled.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE/FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-dioflipchannelapi">
+<h4 id="parameter-dioflipchannelapi"><span class="section-number">3.4.3.3.1.2. </span>Parameter: DioFlipChannelApi<a class="headerlink" href="#parameter-dioflipchannelapi" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>DioFlipChannelApi</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Adds / removes the
+service
+Dio_FlipChannel() from
+the code.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE/FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-diomaskedwriteportapi">
+<h4 id="parameter-diomaskedwriteportapi"><span class="section-number">3.4.3.3.1.3. </span>Parameter: DioMaskedWritePortApi<a class="headerlink" href="#parameter-diomaskedwriteportapi" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>DioMaskedWritePortApi</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Adds / removes the
+service
+Dio_MaskedWritePort()
+from the code.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE/FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-diosupportmulticore">
+<h4 id="parameter-diosupportmulticore"><span class="section-number">3.4.3.3.1.4. </span>Parameter: DioSupportMulticore<a class="headerlink" href="#parameter-diosupportmulticore" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>DioSupportMulticore</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Open or close macro
+switch for functions
+related to multicore.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>Horizon Robotics specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE/FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-dioversioninfoapi">
+<h4 id="parameter-dioversioninfoapi"><span class="section-number">3.4.3.3.1.5. </span>Parameter: DioVersionInfoApi<a class="headerlink" href="#parameter-dioversioninfoapi" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>DioVersionInfoApi</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Adds / removes the
+service Dio_
+GetVersionInfo() from
+the code.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE/FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-dioecucpartitionref">
+<h4 id="parameter-dioecucpartitionref"><span class="section-number">3.4.3.3.1.6. </span>Parameter: DioEcucPartitionRef<a class="headerlink" href="#parameter-dioecucpartitionref" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>DioEcucPartitionRef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Maps the DIO driver to
+zero or multiple ECUC
+partitions to make the
+module’s API available in
+this partition.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>0..*</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Reference to [
+EcucPartition ]</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE/FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Post-Build
+Variant
+Multiplicity</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Multiplicity
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="container-dioconfig">
+<h3 id="container-dioconfig"><span class="section-number">3.4.3.3.2. </span>Container: DioConfig<a class="headerlink" href="#container-dioconfig" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container
+Name</strong></p></td>
+<td><p>DioConfig</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This container contains the configuration
+parameters and sub containers of the AUTOSAR DIO
+module.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Included
+Containers</strong></p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Container
+Name</strong></p></td>
+<td><p><strong>Multiplicity</strong></p></td>
+<td><p><strong>Scope / Dependency</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>DioPort</p></td>
+<td><p>1..*</p></td>
+<td><p>Configuration of individual DIO
+ports, consisting of channels
+and possible channel groups.
+Note that this container
+definition does not explicitly
+define a symbolic name
+parameter. Instead, the
+container’s short name will be
+used in the Ecu Configuration
+Description to specify the
+symbolic name of the port.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="container-dioport">
+<h4 id="container-dioport"><span class="section-number">3.4.3.3.2.1. </span>Container: DioPort<a class="headerlink" href="#container-dioport" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container
+Name</strong></p></td>
+<td><p>DioPort</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Configuration of individual DIO ports, consisting
+of channels and possible channel groups. Note
+that this container definition does not
+explicitly define a symbolic name parameter.
+Instead, the container’s short name will be used
+in the Ecu Configuration Description to specify
+the symbolic name of the port.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Included
+Containers</strong></p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Container Name</strong></p></td>
+<td><p><strong>Multiplicity</strong></p></td>
+<td><p><strong>Scope / Dependency</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>DioChannel</p></td>
+<td><p>0..*</p></td>
+<td><p>Configuration of an individual DIO
+channel.</p></td>
+</tr>
+<tr class="row-even"><td><p>DioChannelGroup</p></td>
+<td><p>0..*</p></td>
+<td><p>Definition and configuration of DIO
+channel groups. A channel group
+represents several adjoining DIO
+channels represented by a logical
+group. Note that this container
+definition does not explicitly define
+a symbolic name parameter. Instead,
+the container’s short name will be
+used in the Ecu Configuration
+Description to specify the symbolic
+name of the channel group.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="parameter-dioportid">
+<h5 id="parameter-dioportid"><span class="section-number">3.4.3.3.2.1.1. </span>Parameter: DioPortId<a class="headerlink" href="#parameter-dioportid" title="Link to this heading">¶</a></h5>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>DioPortId</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Numeric identifier of
+the DIO port. Not all
+MCU ports may be used
+for DIO, thus there may
+be “gaps” in the list
+of all IDs. This value
+will be assigned to the
+DIO port symbolic name
+(i.e. the SHORT-NAME of
+the DioPort container).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 4294967295</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>–</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="container-diochannel">
+<h5 id="container-diochannel"><span class="section-number">3.4.3.3.2.1.2. </span>Container: DioChannel<a class="headerlink" href="#container-diochannel" title="Link to this heading">¶</a></h5>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container
+Name</strong></p></td>
+<td><p>DioChannel</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Channel Id of the DIO channel. This value will be
+assigned to the symbolic names.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="parameter-diochannelid">
+<h6 id="parameter-diochannelid"><span class="section-number">3.4.3.3.2.1.2.1. </span>Parameter: DioChannelId<a class="headerlink" href="#parameter-diochannelid" title="Link to this heading">¶</a></h6>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>DioChannelId</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Channel Id of the DIO
+channel. This value will
+be assigned to the
+symbolic names.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucIntegerParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 123</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>–</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-diochannelecucpartitionref">
+<h6 id="parameter-diochannelecucpartitionref"><span class="section-number">3.4.3.3.2.1.2.2. </span>Parameter: DioChannelEcucPartitionRef<a class="headerlink" href="#parameter-diochannelecucpartitionref" title="Link to this heading">¶</a></h6>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>DioChannelEcucPartitionRef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Maps a DIO channel to
+zero or multiple ECUC
+partitions. The ECUC
+partitions referenced
+are a subset of the ECUC
+partitions where the
+related DIO port is
+mapped to.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>0..*</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Reference to [ EcucPartition ]</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE/FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Post-Build
+Variant
+Multiplicity</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Multiplicity
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="container-diochannelgroup">
+<h5 id="container-diochannelgroup"><span class="section-number">3.4.3.3.2.1.3. </span>Container: DioChannelGroup<a class="headerlink" href="#container-diochannelgroup" title="Link to this heading">¶</a></h5>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container
+Name</strong></p></td>
+<td><p>DioChannelGroup</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Definition and configuration of DIO channel groups.
+A channel group represents several adjoining DIO
+channels represented by a logical group. Note that
+this container definition does not explicitly define
+a symbolic name parameter. Instead, the container’s
+short name will be used in the Ecu Configuration
+Description to specify the symbolic name of the
+channel group.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="parameter-diochannelgroupidentification">
+<h6 id="parameter-diochannelgroupidentification"><span class="section-number">3.4.3.3.2.1.3.1. </span>Parameter: DioChannelGroupIdentification<a class="headerlink" href="#parameter-diochannelgroupidentification" title="Link to this heading">¶</a></h6>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>DioChannelGroupIdentification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>The DIO channel group is
+identified in DIO API by
+a pointer to a data
+structure (of type
+Dio_ChannelGroupType).
+That data structure
+contains the channel
+group information. This
+parameter contains the
+code fragment that has
+to be inserted in the
+API call of the calling
+module to get the
+address of the variable
+in memory which holds
+the channel group
+information.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucStringParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 4294967295</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>–</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-dioportmask">
+<h6 id="parameter-dioportmask"><span class="section-number">3.4.3.3.2.1.3.2. </span>Parameter: DioPortMask<a class="headerlink" href="#parameter-dioportmask" title="Link to this heading">¶</a></h6>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>DioPortMask</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>This shall be the mask
+which defines the
+positions of the channel
+group. The channels
+shall consist of
+adjoining bits in the
+same port. The data type
+depends on the port
+width.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucIntegerParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 4294967295</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>–</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td><p>VARIANT-LINK-TIME</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-dioportoffset">
+<h6 id="parameter-dioportoffset"><span class="section-number">3.4.3.3.2.1.3.3. </span>Parameter: DioPortOffset<a class="headerlink" href="#parameter-dioportoffset" title="Link to this heading">¶</a></h6>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>DioPortOffset</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>The position of the
+Channel Group on the
+port, counted from the
+LSB. This value can be
+derived from
+DioPortMask.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucIntegerParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 31</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>–</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td><p>VARIANT-LINK-TIME</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-diochannelgroupecucpartitionref">
+<h6 id="parameter-diochannelgroupecucpartitionref"><span class="section-number">3.4.3.3.2.1.3.4. </span>Parameter: DioChannelGroupEcucPartitionRef<a class="headerlink" href="#parameter-diochannelgroupecucpartitionref" title="Link to this heading">¶</a></h6>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>DioChannelGroupEcucPartitionRef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Maps a DIO channel group
+to zero or multiple ECUC
+partitions. The ECUC
+partitions referenced
+are a subset of the ECUC
+partitions where the
+related DIO port is
+mapped to.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>0..*</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Reference to [
+EcucPartition ]</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE/FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Post-Build
+Variant
+Multiplicity</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Multiplicity
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="parameter-dioportecucpartitionref">
+<h5 id="parameter-dioportecucpartitionref"><span class="section-number">3.4.3.3.2.1.4. </span>Parameter: DioPortEcucPartitionRef<a class="headerlink" href="#parameter-dioportecucpartitionref" title="Link to this heading">¶</a></h5>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>DioPortEcucPartitionRef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Maps the DIO ports to
+zero or multiple ECUC
+partitions. The ECUC
+partitions referenced
+are a subset of the ECUC
+partitions where the DIO
+driver is mapped to.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>0..*</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Reference to [
+EcucPartition ]</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE/FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Post-Build
+Variant
+Multiplicity</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Multiplicity
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="container-commonpublishedinformation">
+<h3 id="container-commonpublishedinformation"><span class="section-number">3.4.3.3.3. </span>Container: CommonPublishedInformation<a class="headerlink" href="#container-commonpublishedinformation" title="Link to this heading">¶</a></h3>
+<section id="parameter-ar-release-major-version">
+<h4 id="parameter-ar-release-major-version"><span class="section-number">3.4.3.3.3.1. </span>Parameter: Ar Release Major Version<a class="headerlink" href="#parameter-ar-release-major-version" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>Ar Release Major Version</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Major version number of AUTOSAR specification on which the driver is based on.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0..255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-ar-release-minor-version">
+<h4 id="parameter-ar-release-minor-version"><span class="section-number">3.4.3.3.3.2. </span>Parameter: Ar Release Minor Version<a class="headerlink" href="#parameter-ar-release-minor-version" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>Ar Release Minor Version</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Minor version number of AUTOSAR specification on which the driver is based on.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0..255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-ar-release-revision-version">
+<h4 id="parameter-ar-release-revision-version"><span class="section-number">3.4.3.3.3.3. </span>Parameter: Ar Release Revision Version<a class="headerlink" href="#parameter-ar-release-revision-version" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>Ar Release Revision Version</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Revision version number of AUTOSAR specification on which the driver is based on.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0..255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-vendor-id">
+<h4 id="parameter-vendor-id"><span class="section-number">3.4.3.3.3.4. </span>Parameter: Vendor Id<a class="headerlink" href="#parameter-vendor-id" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>Vendor Id</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Vendor Id according to AUTOSAR vendor list</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0..255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>196</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-module-id">
+<h4 id="parameter-module-id"><span class="section-number">3.4.3.3.3.5. </span>Parameter: Module Id<a class="headerlink" href="#parameter-module-id" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>Module Id</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Module Id according to AUTOSAR module list</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0..255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>120</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-sw-major-version">
+<h4 id="parameter-sw-major-version"><span class="section-number">3.4.3.3.3.6. </span>Parameter: Sw Major Version<a class="headerlink" href="#parameter-sw-major-version" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>Sw Major Version</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Major version number of this driver</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0..255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-sw-minor-version">
+<h4 id="parameter-sw-minor-version"><span class="section-number">3.4.3.3.3.7. </span>Parameter: Sw Minor Version<a class="headerlink" href="#parameter-sw-minor-version" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>Sw Minor Version</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Minor version number of this driver</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0..255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-sw-patch-version">
+<h4 id="parameter-sw-patch-version"><span class="section-number">3.4.3.3.3.8. </span>Parameter: Sw Patch Version<a class="headerlink" href="#parameter-sw-patch-version" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>Sw Patch Version</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Patch version number of this driver</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0..255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_mcallcdd_dio_1_overview_en.html" title="3.4.2. Overview"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.4.2. </span>Overview </span>
+              </div>
+            </a>
+          
+          
+            <a href="mcu_mcallcdd_dio_3_api_en.html" title="3.4.4. Application Programming Interface (API)"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.4.4. </span>Application Programming Interface (API) </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

@@ -1,0 +1,249 @@
+J6X OTA 打包工具
+===================
+
+当前OTA包支持zip格式和img经zstd压缩后的tar格式，后缀分别为.zip和.zst.tar。
+.zst.tar能充分利用多线程，将img压缩成img.zst，缩短打包制作时间，同时利用tar格式支持索引。 此文档以zip格式为例。
+J6B只支持zip格式。
+
+
+OTA 打包工具介绍
+---------------------
+
+OTA打包工具位于"img_packages/ota_tools"路径下，使用前参考build章节获取shell环境变量。
+
+若未获取相关环境变量，且需zip格式，可手动指定（默认为tar格式）。
+
+
+.. code:: text
+
+    export OTA_COMPRESS_TYPE="zip" # zip格式
+
+
+.. code:: text
+
+     > tree
+        .
+        ├── core_utils.py        // 核心工具函数库，提供通用的工具函数
+        ├── gpt.conf             // GPT 配置文件，用于磁盘分区管理
+        ├── hdiffz               // 差分工具，用于生成文件差异
+        ├── hpatchz              // 差分工具，用于应用文件差异
+        ├── kconfiglib.py        // Kconfig 解析库，用于解析 Kconfig 配置文件
+        ├── mk_otapackage.py     // OTA 打包工具，用于生成 OTA 升级包
+        ├── ota_info.json        // OTA 信息配置文件，包含 OTA 包的相关信息
+        ├── ota_pack_tool.sh     // OTA 打包脚本，封装了 mk_otapackage.py 的功能
+        ├── ota_process          // OTA 升级过程中使用的二进制工具，包含在 OTA 包中
+        ├── ota_sign.py          // OTA 签名工具，用于对 OTA 包进行签名
+        ├── paral_build.py       // 并行构建工具，用于加速编译过程
+        ├── parse_env.py         // 环境变量解析工具，用于解析和设置环境变量
+        ├── part_env.json        // 分区环境配置文件，包含分区相关的环境信息
+        ├── part_ota_cmd.json    // 分区 OTA 命令配置文件，包含分区 OTA 操作的相关命令
+        ├── private_key.pem      // 私钥文件，用于 OTA 包的签名
+        └── zstd.py              // Zstandard 压缩工具，用于文件的压缩和解压缩
+
+
+一般使用ota_pack_tool.sh制作所需的OTA升级包，支持OTA升级包解包，解包后重打包，制作升级包以及制作差分包等。使用方法如下：
+
+.. code:: text
+
+    Usage: ./ota_pack_tool.sh -h...
+    ...
+
+
+ota_pack_tool.sh在使用时需要确保GPT_CONFIG环境变量设置正确，值为"img_packages"目录下的GPT json文件，如果没有设置，必须手动设置，示例如下：
+
+
+.. code:: text
+
+
+
+    export GPT_CONFIG=j6b-gpt.json
+
+OTA 升级包解包与重打包
+-----------------------
+
+
+升级包解包：
+
+.. code:: bash
+
+    mkdir -p ./out/ota_unpack
+    unzip xxx.zip -d ./out/ota_unpack
+    # 对于tar包，则依次使用tar -xf xx.zst.tar 和unzstd *.zst解压，将解压后的文件移动到out/ota_unpack目录
+
+
+升级包解包后，可以更新./out/ota_unpack下的镜像，重新制作OTA包，使用的OTA配置文件与ota_process
+均位于./out/ota_unpack。该方法无法修改OTA配置文件gpt.conf。
+
+升级包重打包：
+
+* 复用打包命令即可。
+* 例如：./ota_pack_tool.sh -c sys -d ./out/ota_unpack
+
+
+OTA 制作普通升级包
+-------------------
+
+
+
+可以制作app.zip，middleware.zip，系统升级包与全量升级包，MCU_ONLY包等。使用的分区表配置文件j6b-gpt.json与ota_process均位于ota_tools目录下，可根据实际需求修改分区表。
+
+.. code:: text
+
+    -c, -create <pack_type> -d <source_dir>
+        Generate OTA package by source dir or img_packages.
+        <pack_type>: middleware, app, sys, full ... etc.
+        <source_dir>: app and middleware require the fs dir or xxx.img, sys and full require img dir.
+        (e.g.)run "./ota_pack_tool.sh -c app -d /root/app/app.img"
+        (e.g.)run "./ota_pack_tool.sh -c sys -d /root/img_packages/"
+
+
+    # 将app.img生成app.zip
+    ./ota_pack_tool.sh -c app -d /root/app/app.img
+
+    # 将/root/img_packages/目录下的分区镜像制作成sys系统包（all_in_one.zip）
+    ./ota_pack_tool.sh -c sys -d /root/img_packages/
+
+    # 将/root/img_packages/目录下的分区镜像制作成full全量包（all_in_one_full.zip）
+    ./ota_pack_tool.sh -c full -d /root/img_packages/
+
+    # 将/root/img_packages/目录下的介质为norflash的镜像制作成MCU_ONLY包（mcu_all_in_one.zip）
+    ./ota_pack_tool.sh -c mcu -d /root/img_packages/
+
+    # 将/root/img_packages/目录下的介质为norflash的镜像制作成MCU_ONLY包（mcu_all_in_one_signed.zip）
+    ./ota_pack_tool.sh -c mcu_signed -d /root/img_packages/
+
+
+
+OTA 制作差分升级包
+-------------------
+
+可以制作app_inc.zip，middleware_inc.zip，系统差分包与全量差分包（只支持secure镜像）等。使用的OTA配置文件与ota_process均为--new指定的包解压所得。
+
+差分升级作用
+~~~~~~~~~~~~~~~~
+
+节省车机流量，并不节省升级时间。
+
+差分升级原理
+~~~~~~~~~~~~~~
+
+利用差分算法，得出新老镜像差分镜像，升级时差分还原到对向分区（flash介质的镜像不差分，其体积仅数MB，且flash读取慢）。差分库：hpatchz。支持的镜像：OTA镜像包中的所有非flash介质且大于10M的镜像。
+
+限制
+~~~~~~~~~~~
+
+只支持secure开发板，non-secure的镜像挂载时会改变读写属性，影响MD5码及校验，导致差分升级失败。实际上，非norflash介质的只读分区都可以，需要确保被刷写的分区，在启动后MD5码不变。
+
+.. code:: bash
+
+    -i, -inc <pack_type> -old <old_pkg> -new <new_pkg>
+        Create an incremental OTA package.
+        <pack_type>: sys, full, middleware, app ... etc.
+        <old_pkg>, <new_pkg>: ota pack, xxx.zip.
+        (e.g.)run "./ota_pack_tool.sh -inc app -old /old/app.zip -new /new/app.zip".
+
+    # 基于/old/app.zip制作/new/app.zip的差分包app_inc.zip
+    ./ota_pack_tool.sh -inc app -old /old/app.zip -new /new/app.zip
+
+    # 基于/old/all_in_one_full_signed.zip制作/new/all_in_one_full_signed.zip的差分包all_in_one_full_signed_inc.zip
+    ./ota_pack_tool.sh -inc full -old /old/all_in_one_full_signed.zip -new /new/all_in_one_full_signed.zip
+
+
+
+OTA 制作MCU_ONLY包
+-------------------
+
+名词解释：
+~~~~~~~~~~~
+* MCU镜像：泛指服务于MCU，储存介质为norflash的镜像，储存于flash中，如MCU.img，sbl.img，HSM，keyimage等。
+* A核镜像：泛指服务于A核，储存介质为emmc或ufs的镜像，储存于emmc或ufs中，如system.img, boot.img等。
+
+原理：
+~~~~~~~~~~~
+1. 增加打包指令：生成只含MCU镜像的OTA升级包。
+2. 升级时：OTA刷写MCU镜像到对向slot，OTA将未升级的A核镜像拷贝至对向slot。
+3. 升级失败：OTA自动切回到原始slot。
+
+具体方案：
+~~~~~~~~~~~
+只增加打包指令，不修改OTA代码。
+
+打包 MCU_ONLY 包：
+^^^^^^^^^^^^^^^^^^^^^^^^^
+1. ./ota_pack_tool.sh -c mcu -d /root/img_packages/，得到mcu_all_in_one.zip。
+2. ./ota_pack_tool.sh -c mcu_signed -d /root/img_packages/，得到mcu_all_in_one_signed.zip。
+3. mcu_all_in_one.zip加上"all_in_one"是为了匹配压缩包名称，利用do_system_img()进行压缩包升级。
+
+升级 MCU_ONLY 包：
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. 升级：与all_in_one_signed.zip相同，通过命令ota_tool -p xxx.zip来升级。
+2. 镜像匹配问题：OTA不负责，客户需自行确保当前slot的A核镜像与待升级MCU镜像匹配。
+3. 刷写MCU镜像后，OTA自动拷贝A核当前slot镜像到对向slot，预防对向slot A核镜像无法启动。
+
+升级失败时：
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+OTA自动切回到原始slot。
+
+
+OTA 制作无感升级包
+-------------------
+
+无感升级定义：
+~~~~~~~~~~~~~~
+可随时暂停或恢复升级。
+
+有感升级定义：
+~~~~~~~~~~~~~~
+无法随时暂停或恢复升级。
+
+新增OTA升级包：
+~~~~~~~~~~~~~~~~~~
+* mcu_all_in_one_non_pcv.zip
+* mcu_all_in_one_signed_non_pcv.zip
+* all_in_one_full_non_pcv.zip
+* all_in_one_full_signed_non_pcv.zip
+* all_in_one_full_signed_non_pcv_inc.zip
+
+
+
+无感升级原理：
+~~~~~~~~~~~~~~
+1. 无感升级： 安装包升级A核的A，B分区(emmc或UFS介质)，不切换slot，不拷贝未升级的分区。通过对ota_tool及ota_process进程发送STOP，CONT信号，实现pause，resume。
+2. 有感升级： 安装包升级MCU的A，B分区(norflash介质)及主备分区，设置slot切换标志位，不拷贝未升级的分区。MCU停止当前写入操作需要一定时间，故为有感。
+
+pause/resume操作：
+~~~~~~~~~~~~~~~~~~
+
+.. code:: bash
+
+    slay -s STOP $(pidin ar | awk '$2 == "ota_tool"' | awk '{print $1}')
+    slay -s STOP $(pidin ar | awk '$2 == "ota_process"' | awk '{print $1}')
+
+    slay -s CONT $(pidin ar | awk '$2 == "ota_tool"' | awk '{print $1}')
+    slay -s CONT $(pidin ar | awk '$2 == "ota_process"' | awk '{print $1}')
+
+
+查看OTA进程状态：
+~~~~~~~~~~~~~~~~~~
+
+.. code:: bash
+
+    pidin | grep [o]ta
+
+注意点：
+~~~~~~~~~~~
+如果有感升级被重启或直接终止，需要从头升级。
+
+
+示例：
+~~~~~~~~~~~~
+
+需要先升级无感包，再升级有感包，不支持与其他类型包混升。无感包可随时暂停或恢复升级。-k参数，代表不切slot为对向slot。
+
+.. code:: bash
+
+    ota_tool -k -n -p /map/all_in_one_full_signed_non_pcv.zip
+    ota_tool  -p   /map/mcu_all_in_one_signed_non_pcv.zip
+

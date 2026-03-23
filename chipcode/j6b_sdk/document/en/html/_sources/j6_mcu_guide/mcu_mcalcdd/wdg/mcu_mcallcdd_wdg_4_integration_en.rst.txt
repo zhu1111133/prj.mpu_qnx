@@ -1,0 +1,182 @@
+Integration Guide
+=====================================================================
+
+Configurations
+---------------------------------------------------------------------
+- WDG is independently configured for each instance, with a consistent configuration interface and configuration items, identified solely by labels (e.g., Wdg0, Wdg1, Wdg2).
+
+Reference Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+- In a single core scenario, only Core0 is available. Users can add the WDG instance module they need to use to the project, and configure parameters directly for each instance without enabling the binding option.
+
+1.General:
+
+.. image:: media_en/Wdg_SingleCoreGeneral.png
+    :align: center
+
+2.WdgSettingsConfig:
+
+.. image:: media_en/Wdg_SettingsConfig.png
+    :align: center
+
+3.Published Information:
+
+.. image:: media_en/Wdg_PublishInfo.png
+    :align: center
+
+
+- In a multicore scenario, users add the WDG instance module they need to use to the project, enable the binding option for each instance's configuration.
+
+- After binding cores is enabled, the configuration of CoreId for different instances needs to be referred to: :doc:`Integration Guide <../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration_en>`.
+
+.. image:: media_en/Wdg_Multicore.png
+    :align: center
+
+
+Initialization and Scheduling
+---------------------------------------------------------------------
+WDG uses initialization functions for initialization and does not involve scheduling.
+
+The Wdgx_Init function is the representation of the Wdg_Init standard interface on different instances.
+
+The following sequence diagram is from the AUTOSAR_SWS_WatchdogDriver.pdf.
+
+.. image:: media_en/image4.png
+    :align: center
+
+
+Sequence
+---------------------------------------------------------------------
+
+The following sequence diagram is from AUTOSAR_SWS_WatchdogDriver.pdf.
+
+WatchDog Refresh Trigger Conditions and Mode Switching
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media_en/image5.png
+    :align: center
+
+
+WatchDog Driver and Hardware Interaction
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media_en/image6.png
+    :align: center
+
+
+Memmap
+---------------------------------------------------------------------
++---------------------------------------+---------------+-------------------------+
+| **Section name**                      | **Type of     | **Description**         |
+|                                       | section**     |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | Start of Memory Section |
+| WDG_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration | for Config Data         |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | End of Memory Section   |
+| WDG_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data         |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+| WDG_START_SEC_CODE                    | Code          | Start of memory Section |
+|                                       |               | for Code                |
++---------------------------------------+---------------+-------------------------+
+| WDG_STOP_SEC_CODE                     | Code          | End of memory Section   |
+|                                       |               | for Code                |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| WDG_START_SEC_VAR_CLEARED_UNSPECIFIED |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with zero   |
+|                                       |               | after every reset.      |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| WDG_STOP_SEC_VAR_CLEARED_UNSPECIFIED  |               |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | Start of Memory Section |
+| WDG_START_SEC_VAR_CONST_UNSPECIFIED   |               | for Constant Data       |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | End of Memory Section   |
+| WDG_STOP_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data       |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| WDG_START_SEC_VAR_INIT_UNSPECIFIED    |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with        |
+|                                       |               | certain values after    |
+|                                       |               | every reset.            |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| WDG_STOP_SEC_VAR_INIT_UNSPECIFIED     |               |                         |
++---------------------------------------+---------------+-------------------------+
+
+Multicore Support
+---------------------------------------------------------------------
+WDG supports multicore deployment. After binding each Wd instance to the core, API calls such as Wdgx_Init/Wdgx_SetMode/Wdgx_SetTriggerCondition need to be made in the Task of the corresponding core.
+
+Other
+---------------------------------------------------------------------
+Hardware Features
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The WDG hardware supports both standard watchdog mode and window watchdog mode.
+
+The standard watchdog mode refers to setting a timeout period, and if the watchdog is not fed within this timeout, it will trigger a reset signal.
+
+The window watchdog is a special type of watchdog commonly used in functional safety products.
+
+-  Window refers to the fact that when the window mode is enabled, the original mechanism of reporting a reset signal after a single timeout is modified.
+
+-  Before the first timeout, there is a forbidden zone where feeding the watchdog is not allowed. Otherwise, it will report a reset signal.
+
+-  Between the first and second timeouts, there is an allowed zone where feeding the watchdog is permitted. If the watchdog is not fed before the timeout, it will report a reset signal.
+
+.. image:: ./media_en/image_hwtimeout.png
+   :align: center
+   :alt:
+
+The window watchdog supports two modes: one where the first timeout triggers an interrupt, and one where the first timeout does not trigger an interrupt. When the configuration options WdgEnableFlushByself, WdgWindowMode, and WdgInterruptMode are enabled, the user can configure and define the callback function for the first timeout interrupt to perform the required operations as needed.
+
+.. _config-details:
+
+Notes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The usage of WDG API and timing diagrams shall be consistent with those provided in the AUTOSAR documentation.
+
+Wdgx_SetTriggerCondition refreshes the timeout value in the software context.
+
+
+EB Configuration: WdgEnableFlushByself Enabled
+***************************************************************************************************
+The WDG API only implements the hardware functionality of WDG itself.
+
+1. The actual settable hardware timeout values for WDG are discrete, with available options being: 3, 6, 13, 26, 52, 104, 209, 419, 838, 1677, 3355, 6710, 13421, 26843, 53687, and 107375 (in milliseconds).
+
+2. Wdgx_SetTriggerCondition can be set to any value between 0 and 65535. The actual effective timeout will be the first available value that is greater than or equal to the set value. For example:
+
+ * Wdgx_SetTriggerCondition(50) will actually set the timeout to 52ms.
+
+ * Wdgx_SetTriggerCondition(0) means no hardware watchdog refresh will be triggered.
+
+ * Wdgx_SetTriggerCondition(50) means setting the WDG hardware timeout to 52ms and triggering one hardware refresh.
+
+3. After Wdgx_SetMode is called, the timeout value corresponding to the new mode does not take effect immediately. It only becomes effective after Wdgx_SetTriggerCondition is called once.
+
+
+EB Configuration: WdgEnableFlushByself Disabled
+***************************************************************************************************
+In addition to the WDG hardware functionality, the WDG API will also enable an additional Timer to assist with finer-grained timeout configuration.
+
+1. If Wdgx_SetTriggerCondition is set to 100ms, it means that failure to call Wdgx_SetTriggerCondition within 100ms will cause a WDG timeout.
+
+2. The WDG hardware mode and timeout value configured in EB will determine the GPT timer period. WDG will automatically trigger GPT to run and implement watchdog refresh in the GPT callback function.
+
+ * For non-window watchdog mode with timeout set to 20ms: GPT will perform a refresh when 0.5 * timeout (10ms) is reached, and update the remaining time set by SetTriggerCondition from 100ms to 90ms.
+
+ * For window watchdog mode with timeout set to 20ms: GPT will perform a refresh when 1.5 * timeout (30ms) is reached, and update the remaining time set by SetTriggerCondition from 100ms to 70ms.
+
+3. When the GPT callback function detects that the remaining time is less than the WDG hardware timeout, it means the next GPT interrupt won't be able to refresh in time, and GPT will stop running.
+
+
+Handling WatchDog timeout due to not being refreshed
+***************************************************************************************************
+When MCU SafetyLib is enabled, WDG timeout events will report FUSA errors. If SoC reset is required, it should be handled in the CustomHandler of the SafetyLib framework.

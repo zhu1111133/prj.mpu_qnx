@@ -1,0 +1,14 @@
+menu "devb"
+
+config HB_PKG_DEVB
+    depends on  HB_COMP_HARDWARE
+    select  HB_PKG_LIBFUSA
+    bool "Build devb driver"
+    default y
+
+config HB_PKG_DEVB_PATH
+    depends on HB_PKG_DEVB
+    string "Path to devb driver"
+    default "hardware/bsp-qnx/src/hardware/devb"
+
+endmenu

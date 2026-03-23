@@ -1,0 +1,331 @@
+# Board-level adaptation for eMMC chips
+
+The eMMC board-level adaptation testing primarily determines the SD delay and input delay values of the PHY in various modes through training, in order to achieve appropriate timing sequences and improve the stability of eMMC data sampling.
+
+- The host PHY has a delay adjustment mechanism that allows for phase shifting of input and output signals.
+
+- In low-speed modes (Legacy, HS, DDR), the clock rate is relatively low, the data width is wide, and the noise immunity is strong. Additionally, in the SOC design, the SD delay is already set to the optimal value (allowing the card to sample data at the midpoint when the clock rises). Backward adjustment of the delay may degrade signal quality; therefore, this part can be fixed to a default value of 0. The input delay can be obtained through training to configure an appropriate value (midpoint) into the device tree.
+
+- In high-speed modes (HS200, HS400), the clock rate is 200 MHz, and adjusting the SD delay and input delay can significantly alter the signal sampling timing. The principle of training is to fix the SD delay, and based on that, to obtain the optimal sampling timing by training the input delay each time it is started. The optimal SD delay may vary for different chip types, and this value is also obtained through training, but it only needs to be done once during the initial board-level adaptation for the chip.
+
+- Different models and manufacturers of eMMC chips have a significant impact on the parameters.
+
+- The impact of different boards on the parameters is relatively small (under the condition that the chip remains unchanged, the low-speed parameters are almost constant, while the high-speed parameters only exhibit slight fluctuations).
+
+  
+
+## SD Delay Configuration Rules
+
+SD delay refers to the delay of the signal data path from the chip's SOC (System on Chip) to the eMMC card relative to the sampling clock. Since the sampling clock is also sent from the chip's host side to the card side and is in the same direction as the signal, the default design value for SD delay typically satisfies the optimal sampling condition.
+
+| speed mode    | sdclk delay                                                  | Device tree configuration      |
+| ------------- | ------------------------------------------------------------ | ------------------------------ |
+| legacy        | 0（Fixed value）                                             | cdns,phy-dll-delay-sdclk       |
+| HS SDR（50M） | 0（Fixed value）                                             | cdns,phy-dll-delay-sdclk       |
+| HS DDR（50M） | 0（Fixed value）                                             | cdns,phy-dll-delay-sdclk       |
+| HS200         | Fixed value(configured during the initial training and added to the device tree, compatible with HS400) | cdns,phy-dll-delay-sdclk-hsmmc |
+| HS400         | Fixed value(configured during the initial training and added to the device tree, compatible with HS200) | cdns,phy-dll-delay-sdclk-hsmmc |
+
+## Input Delay Configuration Rules
+
+Input delay refers to the delay of the signal data path from the eMMC card side to the SOC (System on Chip) side relative to the sampling clock. Since the sampling clock is sent from the chip's host side to the card side and is in the opposite direction to the signal, it is relatively more affected by hardware factors. This effect is usually more pronounced in high-speed modes (for example, the eMMC protocol has a tuning mechanism designed for HS200).
+
+| speed mode    | input delay                                                  | Device tree configuration          |
+| ------------- | ------------------------------------------------------------ | ---------------------------------- |
+| legacy        | Fixed value(Initial training to obtain configuration and add it to the device tree) | cdns,phy-input-delay-legacy        |
+| HS SDR（50M） | Fixed value(Initial training to obtain configuration and add it to the device tree) | cdns,phy-input-delay-mmc-highspeed |
+| HS DDR（50M） | Fixed value(Initial training to obtain configuration and add it to the device tree) | cdns,phy-input-delay-mmc-ddr       |
+| HS200         | tuning(Configure fast tuning points here each time tuning starts) | hs200-tuning-point                 |
+| HS400         | training(Configure fast training points here each time training starts) | cdns,phy-dll-delay-strobe          |
+
+## Fast Training
+
+Due to the high-speed modes (HS200, HS400), each time the tuning and training process is initiated, it needs to traverse different PHY IO parameters. If parameter values that trigger read/write timeouts are encountered, it will significantly increase the startup time. Therefore, it is not suitable to go through the complete tuning and training process every time during startup. Generally, the PHY IO parameters corresponding to the same model of eMMC are basically the same across the same hardware board. Thus, the target IO parameter values can be obtained through pre-tuning and training. By configuring these parameters into the board-level information (device tree), the time for tuning and training can be reduced. Below is the flowchart for the fast training process:
+
+![](./media_en/emmc_fast_tuning.png)
+
+## Parameter adaptation process
+
+The parameter training for eMMC is mainly implemented in U-Boot. In U-Boot, you need to enable the MMC PHY support configuration in the defconfig and recompile the U-Boot image. After that, you can flash the image onto the board or start U-Boot via serial connection to begin the parameter testing.
+
+```
+CONFIG_MMC_SDHCI_HOBOT_PHY_SUPPORTS=y
+```
+
+U-Boot provides the following MMC commands for parameter testing:
+
+```
+Hobot$ hb_mmc 
+hb_mmc - Hobot MMC Tool
+
+Usage:
+hb_mmc training [mode] - set training mode for hb mmc phy
+  - hb_mmc training 0 ---set hb mmc training mode to none<not training>      #switch to close training
+  - hb_mmc training 1 ---set hb mmc training mode to raw<full training>      #switch to full training mode
+  - hb_mmc training 2 ---set hb mmc training mode to normal<input training>  #switch to only input training 
+  - hb_mmc training 3 ---set hb mmc training mode to fast<fast training>     #switch to fast training
+hb_mmc setdelay [mode] [value] - set mode phy delay value
+  - hb_mmc setdelay 0 [value] ---set hb mmc phy-input-delay-legacy to <value>#set legacy input delay(0,19)
+  - hb_mmc setdelay 1 [value] ---set hb mmc phy-input-delay-mmc-highspeed to <value>#set HS input delay(0,19)
+  - hb_mmc setdelay 2 [value] ---set hb mmc phy-input-delay-mmc-ddr to <value> #set HS-DDR input delay(0,19)
+  - hb_mmc setdelay 3 [value] ---set hb mmc phy-dll-delay-strobe to <value> #set HS400 input delay(0,127)
+  - hb_mmc setdelay 4 [value] ---set hb phy-dll-delay-sdclk to <value> #set low speed sd delay(0,127)
+  - hb_mmc setdelay 5 [value] ---set hb phy-dll-delay-sdclk-hsmmc to <value> #set high speed sd delay(0,127)
+
+```
+
+### Training to obtain the input delay of legacy mode
+
+In legacy mode, the clock is slow, and the data width is very wide. Adjusting the delay has a minimal impact on data sampling. A maximum of 20 points can be adjusted, and generally, all points can pass, so the default value of 0 is maintained.
+
+```
+Hobot$ mmc rescan 0  ##Force initialization to legacy mode
+sdhci_hobot_phy_input_training: test delay[0]: set delay ret[0], training ret[0]  ##A return value of 0 indicates success, while any other value indicates failure
+sdhci_hobot_phy_input_training: test delay[1]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[2]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[3]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[4]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[5]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[6]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[7]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[8]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[9]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[10]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[11]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[12]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[13]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[14]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[15]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[16]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[17]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[18]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[19]: set delay ret[0], training ret[0]
+mmc set read input delay=0(start_val=0, end_val=19)
+```
+
+### Training to obtain the input delay of HS mode
+
+In HS mode, the data width is also relatively wide, with a clock speed of 50MHz. A maximum of 20 points can be adjusted, and the best selected point is the midpoint of the maximum successful range. (In the example below, the final selection is 3.)
+
+```
+Hobot$ mmc rescan 3   ##Force initialization to HS mode
+sdhci_hobot_phy_input_training: test delay[0]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[1]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[2]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[3]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[4]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[5]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[6]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[7]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[8]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[9]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[10]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[11]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[12]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[13]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[14]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[15]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[16]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[17]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[18]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[19]: set delay ret[0], training ret[0]
+mmc set read input delay=3(start_val=0, end_val=6)
+```
+
+### Training to obtain the input delay of HS DDR mode
+
+In DDR mode, the data width is also relatively wide, with a clock speed of 50MHz. Adjusting the delay typically results in a pattern of four consecutive successes followed by four consecutive failures (a maximum of 20 points can be adjusted). The best selected point is the midpoint of the maximum successful range. (In the example below, the final selection is 1.)
+
+```
+Hobot$ mmc rescan 4   ##Force initialization to HS DDR mode
+sdhci_hobot_phy_input_training: test delay[0]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[1]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[2]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[3]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[4]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[5]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[6]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[7]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[8]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[9]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[10]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[11]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[12]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[13]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[14]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[15]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[16]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[17]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[18]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[19]: set delay ret[0], training ret[0]
+mmc set read input delay=1(start_val=0, end_val=3)
+```
+
+### Training to obtain the SD delay for HS 200
+
+- For HS 200, the SD delay can be adjusted up to 128 points.
+- Since HS 200 and HS 400 share the same SD delay, it is necessary to select the maximum compatible range that works for both modes and take the midpoint of that range.
+- In the logs below, the successful training range for HS 200 SD delay is (0–55) and (62–127).
+
+```
+Hobot$ mmc rescan 10
+sdhci_hobot_phy_hs200_training: test delay[0]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[1]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[2]: set delay ret[0], training ret[0]
+......
+......
+sdhci_hobot_phy_hs200_training: test delay[53]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[54]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[55]: set delay ret[0], training ret[0]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[56]: set delay ret[0], training ret[-5]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[57]: set delay ret[0], training ret[-5]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[58]: set delay ret[0], training ret[-5]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[59]: set delay ret[0], training ret[-5]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[60]: set delay ret[0], training ret[-5]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[61]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs200_training: test delay[62]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[63]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[64]: set delay ret[0], training ret[0]
+......
+......
+sdhci_hobot_phy_hs200_training: test delay[125]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[126]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[127]: set delay ret[0], training ret[0]
+```
+
+### Training to obtain the SD delay for HS 400
+
+- The input delay for HS 400 can be adjusted up to 128 points, and the SD delay for HS 400 can also be adjusted up to 128 points.
+- For the SD delay, since HS 200 and HS 400 share the same delay, it is necessary to select the maximum compatible range that works for both modes and take the midpoint of that range.
+- In the logs below, the successful training range for HS 400 SD delay is (0–56) and (126–127). Combining this with the training results for HS 200, the SD delay should select the midpoint of the range (0–55). In the example below, the final selection is 28.
+
+```
+Hobot$ mmc rescan 11
+sdhci_hobot_phy_hs400_training: test delay[0]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[1]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[2]: set delay ret[0], training ret[0]
+......
+......
+sdhci_hobot_phy_hs400_training: test delay[54]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[55]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[56]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[57]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs400_training: test delay[58]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs400_training: test delay[59]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs400_training: test delay[60]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs400_training: test delay[61]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs400_training: test delay[62]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_hs400_training: test delay[63]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_hs400_training: test delay[64]: set delay ret[0], training ret[-70]
+......
+......
+sdhci_hobot_phy_hs400_training: test delay[123]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_hs400_training: test delay[124]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_hs400_training: test delay[125]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_hs400_training: test delay[126]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[127]: set delay ret[0], training ret[0]
+```
+
+### Training to obtain the quick tuning point for HS 200
+
+- Through the previous process, the SD delay for both high-speed HS200 and HS400 modes has been determined. After fixing the SD delay, a suitable input delay can be obtained through training as the quick tuning parameter for HS200. According to the eMMC protocol, tuning supports adjusting up to 40 points. (In the example below, the final selection is 24.)
+- This quick tuning parameter is intended solely to accelerate the startup speed. If environmental issues such as high or low temperatures cause the quick tuning point to become invalid, the system will dynamically retrain to obtain a new value after the fast training fails.
+
+```
+Hobot$ hb_mmc setdelay 5 28   ## Set the high-speed SD delay to the previously obtained training value.
+hb_mmc: phy mode 5 set delay 28 success 
+Hobot$ hb_mmc training 2  ## Switch the training mode to perform only input training.
+hb_mmc:set phy training mode to 2 success
+```
+
+```
+Hobot$ mmc rescan 10
+sdhci_hobot_phy_hs200_tuning: test tuning value[0]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[1]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[2]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[3]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[4]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[5]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[6]: set value ret[0], tuning ret[-70]
+sdhci_hobot_phy_hs200_tuning: test tuning value[7]: set value ret[0], tuning ret[-70]
+sdhci_hobot_phy_hs200_tuning: test tuning value[8]: set value ret[0], tuning ret[-70]
+sdhci_hobot_phy_hs200_tuning: test tuning value[9]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[10]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[11]: set value ret[0], tuning ret[0]
+......
+......
+sdhci_hobot_phy_hs200_tuning: test tuning value[38]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[39]: set value ret[0], tuning ret[0]
+mmc set hs200 tuning value=24(start_val=9, end_val=39)
+```
+
+### Training to obtain the quick tuning point for HS 400
+
+- Following the process outlined for HS200, after configuring the SD delay and adjusting the training mode, a suitable input delay can be obtained through training as the quick training parameter for HS400. The training supports adjusting up to 128 points. (In the example below, the final selection is 26.)
+- The fast training points are solely intended to accelerate the startup speed. If environmental issues such as high or low temperatures cause the fast training points to become invalid, the system will dynamically retrain to obtain a new value after the fast training fails.
+
+```
+Hobot$ mmc rescan 11
+sdhci_hobot_phy_input_training: test delay[0]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[1]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[2]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[3]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[4]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[5]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[6]: set delay ret[0], training ret[0]
+......
+......
+sdhci_hobot_phy_input_training: test delay[48]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[49]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[50]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[51]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[52]: set delay ret[0], training ret[-70]
+......
+......
+sdhci_hobot_phy_input_training: test delay[126]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[127]: set delay ret[0], training ret[-70]
+mmc set read input delay=26(start_val=4, end_val=49)
+```
+
+## Drive strength configuration method
+The eMMC pin drive strength configuration is used to adjust the signal output capability to match different trace lengths and load conditions, improving signal integrity, reducing overshoot, crosstalk, and timing risks, and enhancing the stability and reliability of high-speed communication. The driver strength configuration is accomplished by modifying the DS_X value in the sdemmc_pins array under uboot.
+
+```
+// drivers/mmc/hobot_mmc_pinmux.h
+
+static const struct pinreg sdemmc_pins[] = {
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_5, SD_CLK_FUNC, SD_CLK_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_6, SD_CMD_FUNC, SD_CMD_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA0_FUNC, SD_DATA0_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA1_FUNC, SD_DATA1_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA2_FUNC, SD_DATA2_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA3_FUNC, SD_DATA3_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA4_FUNC, SD_DATA4_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA5_FUNC, SD_DATA5_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA6_FUNC, SD_DATA6_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA7_FUNC, SD_DATA7_CTRL),
+       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_8, SD_DATA_STRB_FUNC, SD_DATA_STRB_CTRL),
+};
+```
+
+## Example of parameter configuration items in the device tree
+
+By following the above steps, the PHY parameter values for each mode will be obtained. These values should then be configured in U-Boot and the kernel device tree's eMMC node to complete the board-level adaptation process for the entire eMMC parameters.
+
+```
+            cdns,phy-input-delay-legacy = <0>;                                    
+            cdns,phy-input-delay-mmc-highspeed = <3>;                               
+            cdns,phy-input-delay-mmc-ddr = <1>;                                     
+            cdns,phy-dll-delay-strobe = <26>;                                       
+            cdns,phy-dll-delay-sdclk = <0>;                                         
+            cdns,phy-dll-delay-sdclk-hsmmc = <28>;                                                           
+            hs200-fast-tuning;                                                      
+            hs200-tuning-point= <24>;  
+```
+

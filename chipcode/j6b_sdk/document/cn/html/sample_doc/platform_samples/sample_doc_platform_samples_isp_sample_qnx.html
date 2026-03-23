@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.20. isp sample</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="1.21. hbmem sample" href="sample_doc_platform_samples_hbmem_sample_qnx.html" />
+    <link rel="prev" title="1.19. pym sample" href="sample_doc_platform_samples_pym_sample_qnx.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#sample_doc/platform_samples/sample_doc_platform_samples_isp_sample_qnx" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.20. isp sample </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Sample用户手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>平台Sample</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Sample用户手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. 平台Sample</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_sample.html" class="md-nav__link">1.1. camera sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_diag_sample.html" class="md-nav__link">1.2. camera diag sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html" class="md-nav__link">1.3. camera partial good and recovery sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_sample.html" class="md-nav__link">1.4. gdc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_correctness_sample.html" class="md-nav__link">1.5. gdc correctness sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_decoder_sample.html" class="md-nav__link">1.6. Codec Decoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_encoder_sample.html" class="md-nav__link">1.7. Codec Encoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_scenario_sample_qnx.html" class="md-nav__link">1.8. vio scenario sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_full_link_sample_qnx.html" class="md-nav__link">1.9. vio full link sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_ipc_sample.html" class="md-nav__link">1.10. ipc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_high_temperature_sample.html" class="md-nav__link">1.11. high temperature sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_diagnose_sample_qnx.html" class="md-nav__link">1.12. Diagnose Sample(acore)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_camsys.html" class="md-nav__link">1.13. 4V surround view quick lunch sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_construction_sample.html" class="md-nav__link">1.14. mcu construction sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_crypto_keystore_sample.html" class="md-nav__link">1.15. Crypto Keystore Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_provision_sample.html" class="md-nav__link">1.16. MCU Provision Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html" class="md-nav__link">1.17. Store HSM log to flash Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_display_sample_qnx.html" class="md-nav__link">1.18. display sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_pym_sample_qnx.html" class="md-nav__link">1.19. pym sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.20. isp sample </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.20. isp sample</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-isp-sample-qnx--page-root" class="md-nav__link">1.20. isp sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.20.1. 功能概述</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.20.1.1. 软件架构说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.20.1.2. 代码位置</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.20.1.3. API流程说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.20.2. 编译</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.20.2.1. 编译环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.20.2.2. 编译说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.20.3. 运行</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.20.3.1. 支持平台</a>
+        </li>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.20.3.2. 板端部署及配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.20.3.3. 运行指南</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.20.3.3.1. 运行命令行说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.20.3.3.2. 运行方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.20.3.3.3. 运行结果说明</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">1.20.1. 功能概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id4" class="md-nav__link">1.20.2. 编译</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id7" class="md-nav__link">1.20.3. 运行</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_hbmem_sample_qnx.html" class="md-nav__link">1.21. hbmem sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_can_sample_qnx.html" class="md-nav__link">1.22. Can transfer sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_timesync_sample_qnx.html" class="md-nav__link">1.23. timesync sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vdsp_sample.html" class="md-nav__link">1.24. VDSP sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_safetylib_sample_qnx.html" class="md-nav__link">1.25. MCU SafetyLib Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_chip_log_sample_qnx.html" class="md-nav__link">1.26. Chip log sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_power_control_qnx.html" class="md-nav__link">1.27. Power Management Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypto_sample_qnx.html" class="md-nav__link">1.28. Crypto Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_cert_sample_qnx.html" class="md-nav__link">1.29. Cert Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_secure_storage_sample_qnx.html" class="md-nav__link">1.30. Secure Storage Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypted_file_sample_qnx.html" class="md-nav__link">1.31. crypted file sample</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-isp-sample-qnx--page-root" class="md-nav__link">1.20. isp sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.20.1. 功能概述</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.20.1.1. 软件架构说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.20.1.2. 代码位置</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.20.1.3. API流程说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.20.2. 编译</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.20.2.1. 编译环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.20.2.2. 编译说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.20.3. 运行</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.20.3.1. 支持平台</a>
+        </li>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.20.3.2. 板端部署及配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.20.3.3. 运行指南</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.20.3.3.1. 运行命令行说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.20.3.3.2. 运行方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.20.3.3.3. 运行结果说明</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="isp-sample">
+<h1 id="sample-doc-platform-samples-sample-doc-platform-samples-isp-sample-qnx--page-root"><span class="section-number">1.20. </span>isp sample<a class="headerlink" href="#sample-doc-platform-samples-sample-doc-platform-samples-isp-sample-qnx--page-root" title="Link to this heading">¶</a></h1>
+<section id="id1">
+<h2 id="id1"><span class="section-number">1.20.1. </span>功能概述<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>本文的demo sample实现ISP模块回灌功能，将raw图通过ISP处理后得到YUV图(支持NV12和NV16)，sample默认输出NV12格式。
+基本的回灌模式不加载效果库，可用来验证ISP通路性能，只支持raw12格式的raw图。
+dummy sensor回灌模式通过hb_dev.json指定效果库和raw格式，可用来验证ISP处理效果，支持raw8、raw12、raw16、raw24的raw图。
+sample支持帧率统计，默认100帧统计一次。</p>
+<section id="id2">
+<h3 id="id2"><span class="section-number">1.20.1.1. </span>软件架构说明<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>本文的demo sample采用回灌流程，即从系统存储中读取文件，作为ISP的输入图像。
+调用VIO API实现整个数据通路初始化并完成ISP处理。
+效果库通过sensor驱动加载，回灌关注效果时使用dummy sensor，不需要接模组。</p>
+<img alt="../../_images/isp_diagram.png" src="../../_images/isp_diagram.png"/>
+</section>
+<section id="id3">
+<h3 id="id3"><span class="section-number">1.20.1.2. </span>代码位置<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>本sample的代码位于工程目录：<code class="docutils literal notranslate"><span class="pre">{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/isp_sample</span></code>;</p>
+</section>
+<section id="api">
+<h3 id="api"><span class="section-number">1.20.1.3. </span>API流程说明<a class="headerlink" href="#api" title="Link to this heading">¶</a></h3>
+<p>API流程图如下：</p>
+<img alt="../../_images/isp_flowchart.png" src="../../_images/isp_flowchart.png"/>
+<p>hb_vio_get_data接口通过传入Data type获取对应buffer，支持单独获取raw、单独获取yuv、组合获取raw+yuv（组合获取时yuv数据在plane0和plane1，raw数据在plane2）。
+Data type需要与json文件中的isp_dma_output_format配置匹配，请参考: <a class="reference internal" href="../../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_vpm.html"><span class="doc">VPM配置</span></a>。</p>
+<p>代码主逻辑如下：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">isp_feedback_worker_func</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">work_count</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">hb_vio_buffer_t</span><span class="w"> </span><span class="n">fb_buf</span><span class="p">;</span>
+<span class="w">    </span><span class="n">hb_vio_buffer_t</span><span class="w"> </span><span class="n">buf</span><span class="p">;</span>
+<span class="w">    </span><span class="n">VIO_DATA_TYPE_E</span><span class="w"> </span><span class="n">data_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HB_VIO_ISP_YUV_DATA</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">yuv_file</span><span class="p">[</span><span class="mi">100</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_vio_get_data</span><span class="p">(</span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="n">HB_VIO_SIF_FEEDBACK_SRC_DATA</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">fb_buf</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">isp_print_err</span><span class="p">(</span><span class="s">"Pipe(%u)can't get fd src buffer, retry...</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pipe_id</span><span class="p">);</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_load_raw_flag</span><span class="p">[</span><span class="n">fb_buf</span><span class="p">.</span><span class="n">img_info</span><span class="p">.</span><span class="n">buf_index</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">load_file_2_buff_nosize</span><span class="p">(</span><span class="n">g_raw_file</span><span class="p">,</span><span class="w"> </span><span class="n">fb_buf</span><span class="p">.</span><span class="n">img_addr</span><span class="p">.</span><span class="n">addr</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">g_load_raw_flag</span><span class="p">[</span><span class="n">fb_buf</span><span class="p">.</span><span class="n">img_info</span><span class="p">.</span><span class="n">buf_index</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_vio_run_raw</span><span class="p">(</span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">fb_buf</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hb_vio_free_ispbuf</span><span class="p">(</span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">buf</span><span class="p">);</span>
+<span class="w">        </span><span class="n">isp_print_err</span><span class="p">(</span><span class="s">"pipe(%u)hb_vio_run_raw failed</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pipe_id</span><span class="p">);</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_vio_get_data</span><span class="p">(</span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="n">data_type</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">buf</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">isp_print_err</span><span class="p">(</span><span class="s">"Pipe(%u) HB_VIO_isp_ADV_DATA get failed</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pipe_id</span><span class="p">);</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_dump_count</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">work_count</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">snprintf</span><span class="p">(</span><span class="n">yuv_file</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">yuv_file</span><span class="p">),</span><span class="w"> </span><span class="s">"%dx%d_isp_index%04d.yuv"</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">.</span><span class="n">img_addr</span><span class="p">.</span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">.</span><span class="n">img_addr</span><span class="p">.</span><span class="n">height</span><span class="p">,</span>
+<span class="w">            </span><span class="n">work_count</span><span class="p">);</span>
+<span class="w">        </span><span class="n">dumpToFile2plane</span><span class="p">(</span><span class="n">yuv_file</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">.</span><span class="n">img_addr</span><span class="p">.</span><span class="n">addr</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">buf</span><span class="p">.</span><span class="n">img_addr</span><span class="p">.</span><span class="n">addr</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">buf</span><span class="p">.</span><span class="n">img_info</span><span class="p">.</span><span class="n">size</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                </span><span class="n">buf</span><span class="p">.</span><span class="n">img_info</span><span class="p">.</span><span class="n">size</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_vio_free_ispbuf</span><span class="p">(</span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">buf</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">isp_print_err</span><span class="p">(</span><span class="s">"pipe(%u)isp index%d buf%d free failed.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="n">work_count</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">.</span><span class="n">img_info</span><span class="p">.</span><span class="n">buf_index</span><span class="p">);</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="nl">err</span><span class="p">:</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">1.20.2. </span>编译<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<section id="id5">
+<h3 id="id5"><span class="section-number">1.20.2.1. </span>编译环境<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>本sample的编译环境使用SDK中的build工具，请参考： <a class="reference internal" href="../../j6_sysdev/build/j6_sysdev_build_qnx.html"><span class="doc">Build环境建立</span></a>。</p>
+</section>
+<section id="id6">
+<h3 id="id6"><span class="section-number">1.20.2.2. </span>编译说明<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p>本sample编译依赖VPS系统相关的头文件：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_vpm_data_info.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_vio_interface.h"</span>
+</pre></div>
+</div>
+<p>编译命令：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入SDK所在目录{sdk_dir}，并source构建环境（参见上）。</span>
+<span class="c1"># 编译本sample:</span>
+bdm<span class="w"> </span>libvio-isp-sample
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id7">
+<h2 id="id7"><span class="section-number">1.20.3. </span>运行<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<section id="id8">
+<h3 id="id8"><span class="section-number">1.20.3.1. </span>支持平台<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<p>J6B Evm</p>
+</section>
+<section id="id9">
+<h3 id="id9"><span class="section-number">1.20.3.2. </span>板端部署及配置<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<p>刷写系统软件镜像后，本sample的可执行文件位于板端：<code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E04_Module/isp_sample/bin/</span></code>;</p>
+<p>可能需要用到的资源：</p>
+<ul class="simple">
+<li><p>VPM配置文件 <code class="docutils literal notranslate"><span class="pre">vpm_config.json</span></code> CAM配置文件 <code class="docutils literal notranslate"><span class="pre">hb_j6dev.json</span></code> 位于板端：<code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E04_Module/isp_sample/cfg/</span></code>;</p></li>
+<li><p>参考输入raw图像位于板端：<code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E04_Module/isp_sample/res/</span></code>。</p></li>
+</ul>
+</section>
+<section id="id10">
+<h3 id="id10"><span class="section-number">1.20.3.3. </span>运行指南<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<section id="id11">
+<h4 id="id11"><span class="section-number">1.20.3.3.1. </span>运行命令行说明<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">isp_sample</span></code> ：应用程序名字。</p>
+<p>下面的表格是具体参数的说明：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>参数名</p></th>
+<th class="head"><p>用法</p></th>
+<th class="head"><p>是否必需</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>-v</p></td>
+<td><p>指定VPM的配置文件</p></td>
+<td><p>是</p></td>
+</tr>
+<tr class="row-odd"><td><p>-c</p></td>
+<td><p>指定CAM的配置文件</p></td>
+<td><p>否</p></td>
+</tr>
+<tr class="row-even"><td><p>-y</p></td>
+<td><p>指定输入的raw图像文件</p></td>
+<td><p>是</p></td>
+</tr>
+<tr class="row-odd"><td><p>-m</p></td>
+<td><p>指定pipeline id，按bit指定</p></td>
+<td><p>是</p></td>
+</tr>
+<tr class="row-even"><td><p>-l</p></td>
+<td><p>指定每个pipeline运行的循环次数</p></td>
+<td><p>是</p></td>
+</tr>
+<tr class="row-odd"><td><p>-d</p></td>
+<td><p>指定保存输出YUV图像文件次数</p></td>
+<td><p>否</p></td>
+</tr>
+</tbody>
+</table>
+<p>帮助菜单：</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>**********************show help**********************
+Usage: /app/sample/S83_Sample/S83E04_Module/isp_sample/bin/isp_sample
+-v --vpm_config_file          vpm_config.json
+-c --cam_config_file          hb_j6dev.json
+-y --raw_file                 input raw file
+-m --port_mask                every bit corresponds pipe id(ex: 3 means pipe 0 and pipe 1)
+-l --loop_count               loop count for every pipe running
+-d --dump_count               dump count
+Example:
+./isp_sample -v vpm_config.json -y 4k.raw -m 1 -l 1000 -d 0
+./isp_sample -v vpm_config.json -c hb_j6dev.json -y 4k.raw -m 1 -l 1000 -d 0
+********************show help end********************
+</pre></div>
+</div>
+</section>
+<section id="id12">
+<h4 id="id12"><span class="section-number">1.20.3.3.2. </span>运行方法<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h4>
+<p>回灌执行命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/isp_sample/bin/isp_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/isp_sample/cfg/1v_cpe0_ddr_isp0_4k/vpm_config.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/isp_sample/res/4k.raw<span class="w"> </span><span class="se">\</span>
+-l<span class="w"> </span><span class="m">1000</span><span class="w"> </span>-d<span class="w"> </span><span class="m">0</span><span class="w"> </span>-m<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>dummy回灌执行命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/isp_sample/bin/isp_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/isp_sample/cfg/1v_cpe0_ddr_isp0_4k_dummy/vpm_config.json<span class="w"> </span><span class="se">\</span>
+-c<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/isp_sample/cfg/1v_cpe0_ddr_isp0_4k_dummy/hb_j6dev.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/isp_sample/res/4k.raw<span class="w"> </span><span class="se">\</span>
+-l<span class="w"> </span><span class="m">1000</span><span class="w"> </span>-d<span class="w"> </span><span class="m">0</span><span class="w"> </span>-m<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+</section>
+<section id="id13">
+<h4 id="id13"><span class="section-number">1.20.3.3.3. </span>运行结果说明<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h4>
+<p>dump文件保存在执行目录，执行日志如下：</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[DBG] isp: pipe(0)Test isp work thread---running.
+[DBG] isp: pipe(0) isp feedback worker_thread Ready !
+[DBG] isp: file /app/sample/S83_Sample/S83E04_Module/isp_sample/res/4k.raw read size 12441600
+[DBG] isp: file /app/sample/S83_Sample/S83E04_Module/isp_sample/res/4k.raw read size 12441600
+[DBG] isp: file /app/sample/S83_Sample/S83E04_Module/isp_sample/res/4k.raw read size 12441600
+[INFO] isp: Pipe(0)Total time(15540)ms Average fps 128.700 = frame count 2000.0 in 15.540s.
+[DBG] isp: pipe(0) isp feedback worker thread quit !
+[DBG] isp: pipe(0)Test isp work thread---join done.
+</pre></div>
+</div>
+<p>运行结果显示：</p>
+<img alt="../../_images/tpg.png" src="../../_images/tpg.png"/>
+</section>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="sample_doc_platform_samples_pym_sample_qnx.html" title="1.19. pym sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.19. </span>pym sample </span>
+              </div>
+            </a>
+          
+          
+            <a href="sample_doc_platform_samples_hbmem_sample_qnx.html" title="1.21. hbmem sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.21. </span>hbmem sample </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

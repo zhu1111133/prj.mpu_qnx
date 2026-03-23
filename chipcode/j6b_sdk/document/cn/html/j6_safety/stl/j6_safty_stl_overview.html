@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.2. J6X STL整体介绍</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="1.3. J6X FuSa软件架构介绍" href="j6_safty_stl_architecture.html" />
+    <link rel="prev" title="1.1. 文档目的与范围" href="j6_safty_stl_purpose.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_safety/stl/j6_safty_stl_overview" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.2. J6X STL整体介绍 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X功能安全指导手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>STL</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. STL</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_stl_purpose.html" class="md-nav__link">1.1. 文档目的与范围</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.2. J6X STL整体介绍 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.2. J6X STL整体介绍</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-safety-stl-j6-safty-stl-overview--page-root" class="md-nav__link">1.2. J6X STL整体介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#j6x-safetylib" class="md-nav__link">1.2.1. J6X SafetyLib介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.2.2. 开发范围介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-soc" class="md-nav__link">1.2.3. J6X SoC安全设计目标</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-fusa-l3ss" class="md-nav__link">1.2.4. J6X FuSa L3SS监控概览</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.2.5. J6X SafetyLib软件开发环境</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-safetylib" class="md-nav__link">1.2.1. J6X SafetyLib介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">1.2.2. 开发范围介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-soc" class="md-nav__link">1.2.3. J6X SoC安全设计目标</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-fusa-l3ss" class="md-nav__link">1.2.4. J6X FuSa L3SS监控概览</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">1.2.5. J6X SafetyLib软件开发环境</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_stl_architecture.html" class="md-nav__link">1.3. J6X FuSa软件架构介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_stl_bootcheck.html" class="md-nav__link">1.4. J6X BOOT自检</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_main_stl.html" class="md-nav__link">1.5. J6X Main域STL功能和集成介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_mcu_stl.html" class="md-nav__link">1.6. J6X MCU域STL功能和集成介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_stl_handler_strategy.html" class="md-nav__link">1.7. J6X FuSa错误集成策略</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_stl_monitor.html" class="md-nav__link">1.8. J6X SoC内外部监控机制</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-safety-stl-j6-safty-stl-overview--page-root" class="md-nav__link">1.2. J6X STL整体介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#j6x-safetylib" class="md-nav__link">1.2.1. J6X SafetyLib介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.2.2. 开发范围介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-soc" class="md-nav__link">1.2.3. J6X SoC安全设计目标</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-fusa-l3ss" class="md-nav__link">1.2.4. J6X FuSa L3SS监控概览</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.2.5. J6X SafetyLib软件开发环境</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="j6x-stl">
+<h1 id="j6-safety-stl-j6-safty-stl-overview--page-root"><span class="section-number">1.2. </span>J6X STL整体介绍<a class="headerlink" href="#j6-safety-stl-j6-safty-stl-overview--page-root" title="Link to this heading">¶</a></h1>
+<p>J6X芯片基于Journey 6架构提供高性能计算能力，可应用于构建高级驾驶辅助系统 （ADAS）需要强大的异构计算性能的应用程序，以实现在特定 ODD（如高速公路、城市高速公路、和部分城市道路等）具有竞争力的系统安全方案。</p>
+<p>通过集成丰富且符合功能安全要求的深度学习引擎、通用计算处理器、图像信号处理器、专用硬件加速器（用于计算机视觉）和实时处理器，集成了新一代BPU Nash（大脑处理单元）AI引擎。
+除了提高主流卷积神经网络的性能外，这种新的BPU Nash 架构还针对高级 transformer 神经网络进行了优化，实现更高的性能。此外，J6芯片还集成了具有丰富专用资源的 ASIL-D MCU，包括实时计算、片上 SRAM、外设和 IO，可用于部署实时和安全相关应用，例如决策、控制和安全监控。</p>
+<section id="j6x-safetylib">
+<h2 id="j6x-safetylib"><span class="section-number">1.2.1. </span>J6X SafetyLib介绍<a class="headerlink" href="#j6x-safetylib" title="Link to this heading">¶</a></h2>
+<img alt="" class="align-center" src="../../_images/0d358d1c0a64fec4496ece5c9c2bde5b.png"/>
+<p>J6X Safety Test Library（以下简称J6X SafetyLib）用于实现J6X芯片的软件安全机制，包括SoC内部IP模块的测试和硬件安全机制的驱动等，用于帮助用户实现基于J6X平台的功能安全要求。</p>
+<p>SafetyLib安全库涵盖Main域和MCU域 2个安全域，Main域 SafetyLib作为ASIL-B SEooC（Safety Element out of context）进行设计开发，MCU域 SafetyLib作为ASIL-D SEooC（Safety Element out of context）进行设计开发。通过将SafetyLib集成到基于J6X的控制器中，
+单J6X控制器可达到ISO26262 ASIL-B的安全等级，其中单J6X控制器上MCU域可最高达到ASIL-D的安全等级。</p>
+<p>J6X SafetyLib软件的目标是实现J6X安全手册中所述的安全需求，主要包括J6X SoC安全概念中的安全要求分解到硬件和软件的安全需求和安全机制实现以及J6X SafetyLib软件的用户集成API和开发指导手册。</p>
+</section>
+<section id="id1">
+<h2 id="id1"><span class="section-number">1.2.2. </span>开发范围介绍<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>本手册开发范围主要包括主域功能安全开发，具体覆盖A核主核固件，BPU固件和VDSP固件上IP STL和监控软件开发；MCU域功能安全开发，覆盖MCU软件及HSM固件上的IP STL和监控软件开发。功能安全开发具体开发内容包括如下：</p>
+<p>A核软件上功能安全开发包括：</p>
+<ul class="simple">
+<li><p>自检： 软件开机注入自检，集成A核 Sbist测试库</p></li>
+<li><p>SoC故障收集和处理（FCHM）</p></li>
+<li><p>主域IP测试库（STL）和符合ASIL-B标准的STL包</p></li>
+<li><p>主域FuSa诊断软件框架</p></li>
+<li><p>Acore心跳监控机制和看门狗机制</p></li>
+</ul>
+<p>BPU 固件上功能安全开发包括：</p>
+<ul class="simple">
+<li><p>BPU IP测试库（STL）和符合ASIL-B标准的STL包</p></li>
+<li><p>BPU固件心跳监控机制和看门狗机制</p></li>
+</ul>
+<p>VDSP 固件上功能安全开发包括：</p>
+<ul class="simple">
+<li><p>VDSP IP测试库（STL）和符合ASIL-B标准的STL包</p></li>
+<li><p>VDSP固件心跳监控机制和看门狗机制</p></li>
+</ul>
+<p>MCU域上功能安全开发包括：</p>
+<ul class="simple">
+<li><p>自检： 软件开机注入自检，集成R52 Sbist测试库</p></li>
+<li><p>BIST测试：MBIST和LBIST，并配有自检控制单元（STCU）</p></li>
+<li><p>SoC故障收集和处理（FCHM）</p></li>
+<li><p>MCU上IP测试库（STL）和符合ASIL-D标准的STL包</p></li>
+<li><p>电源&amp;温度监控</p></li>
+<li><p>MCU域FuSa诊断软件框架</p></li>
+<li><p>MCU域心跳监控机制和看门狗机制</p></li>
+<li><p>防止内存和时间干扰的隔离由第三方Autosar支持</p></li>
+<li><p>端到端保护的安全通信保护由第三方Autosar支持</p></li>
+</ul>
+<p>HSM Firmware上功能安全开发包括：</p>
+<ul class="simple">
+<li><p>HSM IP测试库（STL）和符合ASIL-D标准的STL包</p></li>
+<li><p>通过安全启动过程确保启动安全，详情请参见 <a class="reference internal" href="../../j6_security/secure_boot/index.html"><span class="doc">安全启动</span></a></p></li>
+<li><p>HSM固件看门狗机制</p></li>
+</ul>
+</section>
+<section id="j6x-soc">
+<h2 id="j6x-soc"><span class="section-number">1.2.3. </span>J6X SoC安全设计目标<a class="headerlink" href="#j6x-soc" title="Link to this heading">¶</a></h2>
+<img alt="" class="align-center" src="../../_images/8343523f65014a613a6db47420c38288.png"/>
+<p>单J6X系统方案整体功能安全目标：ASIL-B。</p>
+<ul class="simple">
+<li><p>支持安全应用：主域应支持ASIL-B的上层应用执行，MCU域应支持最高ASIL-D的上层应用执行</p></li>
+<li><p>支持单芯片方案安全状态：支持故障静默，支持错误上报</p></li>
+<li><p>支持单芯片实现的硬件系统达到ASIL-B等级</p></li>
+<li><p>支持感知功能ASIL-B</p></li>
+<li><p>支持融合功能ASIL-B</p></li>
+<li><p>支持路径规划（planning）功能ASIL-B</p></li>
+<li><p>支持车辆控制功能ASIL-D</p></li>
+<li><p>支持单SoC芯片部分故障时进行功能降级</p></li>
+</ul>
+</section>
+<section id="j6x-fusa-l3ss">
+<h2 id="j6x-fusa-l3ss"><span class="section-number">1.2.4. </span>J6X FuSa L3SS监控概览<a class="headerlink" href="#j6x-fusa-l3ss" title="Link to this heading">¶</a></h2>
+<p>J6X 芯片的FuSa错误分为两类，包括致命错误（Critical Fault）和非致命错误（Non Critical Fault），所有J6X SoC IP的FuSa错误，可通过软件配置FCHM为CF错误或NCF错误。
+A-FCHM用于收集并处理Acore的NCF错误， R-FCHM用于收集和处理MCU的NCF错误、Acore的CF错误、MCU的CF错误。对于FCHM配置为CF错误，不管是Main域还是MCU域，FCHM FuSa错误信号都直接报到J6X 内置MCU侧的R-FCHM，由MCU域做错误处理和上报。 对于MCU域的NCF错误，FuSa错误也会上报给到MCU域上的L2_FCHM，再上报R-FCHM，最终产生Rcore中断，由MCU safetylib里IP STL模块做相应的中断处理和错误上报。
+外部PMIC可通过错误指示管脚和外部看门狗周期喂狗方式监控内置MCU上软硬件CF错误。</p>
+<img alt="" class="align-center" src="../../_images/FuSa_L3SS-en-qnx.png"/>
+<ul class="simple">
+<li><p>L1SS监控：负责OS驱动态和用户态的故障检测和诊断。它由运行在用户态的故障诊断服务和运行在驱动态的故障诊断驱动两部分组成；</p></li>
+<li><p>L2SS监控：运行在内置Lockstep的MCU安全岛上，负责主域OS整体状态监控与诊断；负责整个SoC致命硬件故障检测和错误恢复，以及汇总SoC上所有软硬件诊断错误，支持电压和温度监控；</p></li>
+<li><p>L3SS监控：支持通过重启SoC来恢复致命错误，同时支持外部看门狗来对内置MCU安全岛上软件运行状态进行监控；</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2 id="id2"><span class="section-number">1.2.5. </span>J6X SafetyLib软件开发环境<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Acore主开发平台/操作系统：QNX</p></li>
+<li><p>开发编译工具：QCC 8.0.2</p></li>
+<li><p>MCU主开发平台/操作系统：Autosar CP</p></li>
+<li><p>遵循开发标准/规范：使用标准C语言</p></li>
+</ul>
+<div class="admonition hint">
+<p class="admonition-title">提示</p>
+<p>开发环境以客户使用的实际环境为准。</p>
+</div>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_safty_stl_purpose.html" title="1.1. 文档目的与范围"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.1. </span>文档目的与范围 </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_safty_stl_architecture.html" title="1.3. J6X FuSa软件架构介绍"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.3. </span>J6X FuSa软件架构介绍 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

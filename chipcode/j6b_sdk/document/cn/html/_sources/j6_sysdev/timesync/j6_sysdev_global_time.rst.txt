@@ -1,0 +1,84 @@
+全局时间源配置
+=================
+
+.. _global_time:
+
+由于当前系统中存在多个 ``timeline``，比如SYSTIME、PHC、RTC等，而各个模块支持选择不同的 ``timeline`` 来打印各自的时间戳。为了统一各个模块的日志中时间戳的 ``timeline``，添加了一个 ``hb_systime`` 的模块，来统一系统各个模块的 ``timeline`` 的选择。该模块实现的具体功能如下：
+
+1. 解析DTS里默认的 ``timeline`` 的配置，如下：
+
+.. code::
+
+    globaltime: globaltime {
+			compatible = "hobot,globaltime";
+			globaltime = <1>;   /* 0-systime, 1-phc, 2-rtc */
+			phc-index = <1>;    /* phc index */
+			status = "okay";
+	};
+
+其中DTS中 ``globaltime`` 属性表示系统默认用的全局 ``timeline``，对应关系如下：
+
+.. code::
+
+    0:systime
+    1:phc
+    2:rtc
+
+如果 ``timeline`` 选中网卡PHC时间， 则通过 ``phc-index`` 属性进一步判断当前使用哪个网卡PHC的时间。对应关系例举如下，如有其他网卡，则以此类推：
+
+.. code::
+
+    0:phc0 
+    1:phc1
+
+
+2. 向应用层提供 ``/sys`` 接口用来设置或者获取当前系统全局的 ``timeline`` 的选择，命令如下：
+
+查看当前系统全局的 ``timeline`` 的配置：
+
+.. code::
+
+    cat /sys/devices/platform/soc/soc:globaltime/globaltime
+
+
+设置系统全局 ``timeline`` 的选项：
+
+.. code::
+
+    echo 0 >/sys/devices/platform/soc/soc:globaltime/globaltime
+    或
+    echo 1 >/sys/devices/platform/soc/soc:globaltime/globaltime
+    或
+    echo 2 >/sys/devices/platform/soc/soc:globaltime/globaltime
+
+
+3. 向应用层提供 ``/sys`` 接口用来设置或者获取当前选中的PHC编号
+
+查看当前选中的PHC编号：
+
+.. code::
+
+    cat /sys/devices/platform/soc/soc:globaltime/phcindex
+
+
+设置PHC编号：
+
+.. code::
+
+    echo 0 >/sys/devices/platform/soc/soc:globaltime/phcindex
+    或
+    echo 1 >/sys/devices/platform/soc/soc:globaltime/phcindex
+
+
+注意， ``phcindex`` 设置不要超过网卡实际数量。
+
+4. 向内核其他模块提供接口，查看当前系统用的哪个 ``timeline``，以及使用的是哪个PHC，如下：
+
+.. code::
+
+    int32_t hobot_get_global_time_type(uint32_t *global_time_type);
+
+    int32_t hobot_get_phc_index(uint32_t *phc_index);
+
+
+源码目录位于： ``hardware/basesys-qnx/global_time``。

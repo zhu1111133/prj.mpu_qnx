@@ -1,0 +1,131 @@
+Log System Partition Planning
+========================================================================
+
+.. _log_partition:
+
+Log Partition
+----------------------------------------------------------------------
+
+
++------------------+-----------------+-----------------------+------------------+-------------+------------+-------------------------------------------------+
+|                  |    Log Type     |   Storage Location    | Max Size per Log |    Logs     | Compressed |                     Content                     |
++==================+=================+=======================+==================+=============+============+=================================================+
+| Basic system log | kernel and ALOG | /log/kernel           | 2M               | 50          | No         | Log messages from the kernel, drivers, and ALOG |
++------------------+-----------------+-----------------------+------------------+-------------+------------+-------------------------------------------------+
+|                  | coredump        | /ota/coredump         | Not limited      | Not limited | No         | Log messages from application crashes           |
++------------------+-----------------+-----------------------+------------------+-------------+------------+-------------------------------------------------+
+|                  | remoteproc      | /log/dsp0             | 1M               | 30          | No         | Log output from DSP0 firmware                   |
++------------------+-----------------+-----------------------+------------------+-------------+------------+-------------------------------------------------+
+|                  |                 | /log/bl31             | 1M               | 30          | No         | Log output from BL31 firmware                   |
++------------------+-----------------+-----------------------+------------------+-------------+------------+-------------------------------------------------+
+|                  |                 | /log/mcu              | 2M               | 30          | No         | Log output from MCU firmware                    |
++------------------+-----------------+-----------------------+------------------+-------------+------------+-------------------------------------------------+
+|                  |                 | /log/bpu0             | 1M               | 30          | No         | Log output from BPU firmware                    |
++------------------+-----------------+-----------------------+------------------+-------------+------------+-------------------------------------------------+
+|                  |                 | /log/hsm              | 1M               | 30          | No         | Log output from HSM firmware                    |
++------------------+-----------------+-----------------------+------------------+-------------+------------+-------------------------------------------------+
+|                  |                 | /log/uboot            | 16KB             | 30          | No         | Log output from U-Boot                          |
++------------------+-----------------+-----------------------+------------------+-------------+------------+-------------------------------------------------+
+|                  | reset           | /log/reset_reason.txt | 1M               | 1           | No         | Records the reason for each system startup      |
++------------------+-----------------+-----------------------+------------------+-------------+------------+-------------------------------------------------+
+|                  |                 | /log/reset_count.txt  | 4KB              | 1           | No         | Records the number of system reboots            |
++------------------+-----------------+-----------------------+------------------+-------------+------------+-------------------------------------------------+
+
+Log Content
+--------------------------------------------------
+
+1. Kernel log
+
+   -  Kernel log: Transferred using slog2info to the /log/kernel directory.
+
+   -  Driver log: Dumped to the /log/kernel directory via slog2info.
+
+   -  ALOG log: Dumped to the /log/kernel directory via slog2info, with log messages tagged as "ALOG".
+
+2. Log of boot reason
+
+   -  reset-reason.txt Description:
+
+      -  poweroff: Power-on after 30s of complete power-off (requires longer off-time below -10°C)
+
+      -  hwreset: Reboot by pulling the reset pin
+
+      -  ddrtrainfail: Reboot due to DDR training failure
+
+      -  pmicwdt: Reboot due to PMIC watchdog
+
+      -  mreboot: Normal MCU reboot
+
+      -  mpanic: Reboot due to MCU panic
+
+      -  mwdt: Watchdog reset caused by system hang due to various reasons
+
+      -  mhlost: Reboot due to Acore heartbeat loss
+
+      -  mfchm: Reboot due to FCHM error software (related to FCHM configuration)
+
+      -  deepsleep: Reboot due to deep sleep
+
+      -  scpreboot: Normal reboot of SCP
+
+      -  scppanic: Reboot due to SCP panic
+
+      -  splreboot: Normal reboot of SPL
+
+      -  splpanic: Reboot due to SPL panic
+
+      -  freboot: Normal reboot of BL31
+
+      -  fpanic: Reboot due to BL31 panic
+
+      -  oreboot: Normal reboot of OP-TEE
+
+      -  opanic: Reboot due to OP-TEE panic
+
+      -  ureboot: Normal reboot of U-Boot
+
+      -  upanic: Reboot due to U-Boot panic
+
+      -  kreboot: Normal kernel reboot
+
+      -  kpanic: Reboot due to Kernel panic
+
+      -  lmbistfail: Reboot due to hardware BIST failure
+
+      -  sblpanic: Reboot due to SBL panic
+
+      -  fchmhard: Reboot due to FCHM hardware error
+
+      -  mbdiso: Reboot due to bdiso error
+
+      -  offsleep: Reboot due to Main off + MCU sleep
+
+      -  mainreboot: Main reboot
+
+      -  invalidtemp: Reboot due to abnormal temperature
+
+   -  reset_count.txt: The current system reboot count, which loops from 0 to 9999
+
+3. remoteproc log
+
+   -  dsp0: Log messages output by DSP0 firmware
+
+   -  bl31: Log messages output by BL31 firmware
+
+   -  mcu: Log messages output by MCU firmware
+
+   -  bpu0: Log messages output by BPU firmware
+
+   -  hsm: Log messages output by HSM firmware
+
+   -  uboot: Log messages output by U-Boot
+
+4. ALOG system
+
+   -  Log messages printed using the pr_* interfaces provided by the libalog library.
+
+   -  It is recommended that application software use the pr_* interfaces of the libalog library.
+
+5. Application crash log
+
+   -  coredump: Store memory snapshots when the process crashes, including information such as memory, register states, and runtime stack. It is recommended to disable this function during mass production.

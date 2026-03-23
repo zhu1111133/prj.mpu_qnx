@@ -1,0 +1,13 @@
+menu "hrut_mac"
+
+config HB_PKG_HRUT_MAC
+    select HB_PKG_QVEEPROM
+    bool "Build hrut_mac driver"
+    default y
+
+config HB_PKG_HRUT_MAC_PATH
+    depends on HB_PKG_HRUT_MAC
+    string "Path to hrut_mac driver"
+    default "hbre/hbutils/hrut_mac"
+
+endmenu

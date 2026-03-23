@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.2.5. Integration Guide</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="3.3. Crypto User Manual" href="../crypto/index.html" />
+    <link rel="prev" title="3.2.4. Application Programming Interface (API)" href="mcu_mcallcdd_can_3_api_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_mcalcdd/can_pro/mcu_mcallcdd_can_4_integration_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 3.2.5. Integration Guide </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.2. </span>CAN_Pro User Manual</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_os_dev_guide/index.html" class="md-nav__link">1. MCU Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_intergration_en.html" class="md-nav__link">2. MCU Functional Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">3.1. ADC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3.2. CAN_Pro User Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_can_0_introduction_en.html" class="md-nav__link">3.2.1. Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_can_1_overview_en.html" class="md-nav__link">3.2.2. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_can_2_configuration_en.html" class="md-nav__link">3.2.3. Configuration Descriptions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_can_3_api_en.html" class="md-nav__link">3.2.4. Application Programming Interface (API)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.2.5. Integration Guide </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.2.5. Integration Guide</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-can-pro-mcu-mcallcdd-can-4-integration-en--page-root" class="md-nav__link">3.2.5. Integration Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configurations" class="md-nav__link">3.2.5.1. Configurations</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#example-general" class="md-nav__link">3.2.5.1.1. Example: General</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#cangeneral" class="md-nav__link">3.2.5.1.1.1. CanGeneral：</a>
+        </li>
+        <li class="md-nav__item"><a href="#timestamp" class="md-nav__link">3.2.5.1.1.2. Timestamp：</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#example-cancontroller" class="md-nav__link">3.2.5.1.2. Example: CanController</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#controllergeneral" class="md-nav__link">3.2.5.1.2.1. ControllerGeneral</a>
+        </li>
+        <li class="md-nav__item"><a href="#busoff-recovery-process" class="md-nav__link">3.2.5.1.2.2. Busoff recovery process</a>
+        </li>
+        <li class="md-nav__item"><a href="#baud-rate" class="md-nav__link">3.2.5.1.2.3. Baud Rate</a>
+        </li>
+        <li class="md-nav__item"><a href="#baud-rate-parameters" class="md-nav__link">3.2.5.1.2.4. Baud Rate Parameters</a>
+        </li>
+        <li class="md-nav__item"><a href="#baud-rates-of-5m-and-above" class="md-nav__link">3.2.5.1.2.5. Baud Rates of 5M and Above</a>
+        </li>
+        <li class="md-nav__item"><a href="#activating-ramblock" class="md-nav__link">3.2.5.1.2.6. Activating RamBlock</a>
+        </li>
+        <li class="md-nav__item"><a href="#activating-fifo-and-configuring-fifo-filter-types-optional" class="md-nav__link">3.2.5.1.2.7. Activating FIFO and Configuring FIFO Filter Types (Optional)</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#example-canhardwareobject" class="md-nav__link">3.2.5.1.3. Example: CanHardwareObject</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#transmit-hth-receive-hrh-units" class="md-nav__link">3.2.5.1.3.1. Transmit (Hth)/Receive (Hrh) Units</a>
+        </li>
+        <li class="md-nav__item"><a href="#hrh-using-mailbox" class="md-nav__link">3.2.5.1.3.2. Hrh Using Mailbox</a>
+        </li>
+        <li class="md-nav__item"><a href="#hth-using-mailbox" class="md-nav__link">3.2.5.1.3.3. Hth Using Mailbox</a>
+        </li>
+        <li class="md-nav__item"><a href="#hrh-using-enhanced-fifo" class="md-nav__link">3.2.5.1.3.4. Hrh Using Enhanced FIFO</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#example-configuration-code" class="md-nav__link">3.2.5.1.4. Example: Configuration Code</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#initialization-and-scheduling" class="md-nav__link">3.2.5.2. Initialization and Scheduling</a>
+        </li>
+        <li class="md-nav__item"><a href="#timing-diagram" class="md-nav__link">3.2.5.3. Timing Diagram</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#transmission-request" class="md-nav__link">3.2.5.3.1. Transmission Request</a>
+        </li>
+        <li class="md-nav__item"><a href="#transmit-confirmation-interrupt-mode" class="md-nav__link">3.2.5.3.2. Transmit Confirmation (interrupt mode)</a>
+        </li>
+        <li class="md-nav__item"><a href="#receive-indication-interrupt-mode" class="md-nav__link">3.2.5.3.3. Receive Indication (interrupt mode)</a>
+        </li>
+        <li class="md-nav__item"><a href="#transmit-confirmation-polling-mode" class="md-nav__link">3.2.5.3.4. Transmit Confirmation (polling mode)</a>
+        </li>
+        <li class="md-nav__item"><a href="#receive-indication-polling-mode" class="md-nav__link">3.2.5.3.5. Receive Indication (polling mode)</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.2.5.4. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#multi-core-support" class="md-nav__link">3.2.5.5. Multi-Core Support</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#example-ecuc" class="md-nav__link">3.2.5.5.1. Example: EcuC</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-os" class="md-nav__link">3.2.5.5.2. Example: Os</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-cangeneral" class="md-nav__link">3.2.5.5.3. Example: CanGeneral</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-canecucpartitionref" class="md-nav__link">3.2.5.5.4. Example: CanEcucPartitionRef</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.2.5.5.5. Example: CanController</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.2.5.5.6. Example: Configuration Code</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#others" class="md-nav__link">3.2.5.6. Others</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto/index.html" class="md-nav__link">3.3. Crypto User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../dio/index.html" class="md-nav__link">3.4. DIO User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">3.5. ETH User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">3.6. Pwm User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">3.7. FLS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">3.8. GPT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../icu/index.html" class="md-nav__link">3.9. Icu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">3.10. Mcu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">3.11. PORT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">3.12. SPI User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">3.13. WDG User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">3.14. CPUSYS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_firewall/index.html" class="md-nav__link">3.16. Firewall User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">3.19. UART User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">3.20. RTC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">3.21. I2C User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">3.22. CRC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">3.23. J6 EB Installation Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_boot/index.html" class="md-nav__link">3.24. MCU Boot User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">3.26. OTA User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-can-pro-mcu-mcallcdd-can-4-integration-en--page-root" class="md-nav__link">3.2.5. Integration Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configurations" class="md-nav__link">3.2.5.1. Configurations</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#example-general" class="md-nav__link">3.2.5.1.1. Example: General</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#cangeneral" class="md-nav__link">3.2.5.1.1.1. CanGeneral：</a>
+        </li>
+        <li class="md-nav__item"><a href="#timestamp" class="md-nav__link">3.2.5.1.1.2. Timestamp：</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#example-cancontroller" class="md-nav__link">3.2.5.1.2. Example: CanController</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#controllergeneral" class="md-nav__link">3.2.5.1.2.1. ControllerGeneral</a>
+        </li>
+        <li class="md-nav__item"><a href="#busoff-recovery-process" class="md-nav__link">3.2.5.1.2.2. Busoff recovery process</a>
+        </li>
+        <li class="md-nav__item"><a href="#baud-rate" class="md-nav__link">3.2.5.1.2.3. Baud Rate</a>
+        </li>
+        <li class="md-nav__item"><a href="#baud-rate-parameters" class="md-nav__link">3.2.5.1.2.4. Baud Rate Parameters</a>
+        </li>
+        <li class="md-nav__item"><a href="#baud-rates-of-5m-and-above" class="md-nav__link">3.2.5.1.2.5. Baud Rates of 5M and Above</a>
+        </li>
+        <li class="md-nav__item"><a href="#activating-ramblock" class="md-nav__link">3.2.5.1.2.6. Activating RamBlock</a>
+        </li>
+        <li class="md-nav__item"><a href="#activating-fifo-and-configuring-fifo-filter-types-optional" class="md-nav__link">3.2.5.1.2.7. Activating FIFO and Configuring FIFO Filter Types (Optional)</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#example-canhardwareobject" class="md-nav__link">3.2.5.1.3. Example: CanHardwareObject</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#transmit-hth-receive-hrh-units" class="md-nav__link">3.2.5.1.3.1. Transmit (Hth)/Receive (Hrh) Units</a>
+        </li>
+        <li class="md-nav__item"><a href="#hrh-using-mailbox" class="md-nav__link">3.2.5.1.3.2. Hrh Using Mailbox</a>
+        </li>
+        <li class="md-nav__item"><a href="#hth-using-mailbox" class="md-nav__link">3.2.5.1.3.3. Hth Using Mailbox</a>
+        </li>
+        <li class="md-nav__item"><a href="#hrh-using-enhanced-fifo" class="md-nav__link">3.2.5.1.3.4. Hrh Using Enhanced FIFO</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#example-configuration-code" class="md-nav__link">3.2.5.1.4. Example: Configuration Code</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#initialization-and-scheduling" class="md-nav__link">3.2.5.2. Initialization and Scheduling</a>
+        </li>
+        <li class="md-nav__item"><a href="#timing-diagram" class="md-nav__link">3.2.5.3. Timing Diagram</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#transmission-request" class="md-nav__link">3.2.5.3.1. Transmission Request</a>
+        </li>
+        <li class="md-nav__item"><a href="#transmit-confirmation-interrupt-mode" class="md-nav__link">3.2.5.3.2. Transmit Confirmation (interrupt mode)</a>
+        </li>
+        <li class="md-nav__item"><a href="#receive-indication-interrupt-mode" class="md-nav__link">3.2.5.3.3. Receive Indication (interrupt mode)</a>
+        </li>
+        <li class="md-nav__item"><a href="#transmit-confirmation-polling-mode" class="md-nav__link">3.2.5.3.4. Transmit Confirmation (polling mode)</a>
+        </li>
+        <li class="md-nav__item"><a href="#receive-indication-polling-mode" class="md-nav__link">3.2.5.3.5. Receive Indication (polling mode)</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.2.5.4. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#multi-core-support" class="md-nav__link">3.2.5.5. Multi-Core Support</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#example-ecuc" class="md-nav__link">3.2.5.5.1. Example: EcuC</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-os" class="md-nav__link">3.2.5.5.2. Example: Os</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-cangeneral" class="md-nav__link">3.2.5.5.3. Example: CanGeneral</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-canecucpartitionref" class="md-nav__link">3.2.5.5.4. Example: CanEcucPartitionRef</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.2.5.5.5. Example: CanController</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.2.5.5.6. Example: Configuration Code</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#others" class="md-nav__link">3.2.5.6. Others</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="integration-guide">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-can-pro-mcu-mcallcdd-can-4-integration-en--page-root"><span class="section-number">3.2.5. </span>Integration Guide<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-can-pro-mcu-mcallcdd-can-4-integration-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="configurations">
+<h2 id="configurations"><span class="section-number">3.2.5.1. </span>Configurations<a class="headerlink" href="#configurations" title="Link to this heading">¶</a></h2>
+<section id="example-general">
+<h3 id="example-general"><span class="section-number">3.2.5.1.1. </span>Example: General<a class="headerlink" href="#example-general" title="Link to this heading">¶</a></h3>
+<section id="cangeneral">
+<h4 id="cangeneral"><span class="section-number">3.2.5.1.1.1. </span>CanGeneral：<a class="headerlink" href="#cangeneral" title="Link to this heading">¶</a></h4>
+<p>Enable or disable corresponding features in the CAN driver by selecting or deselecting functions in <cite>CanGeneral</cite>.</p>
+<img alt="../../../_images/image21.png" class="align-center" src="../../../_images/image21.png"/>
+</section>
+<section id="timestamp">
+<h4 id="timestamp"><span class="section-number">3.2.5.1.1.2. </span>Timestamp：<a class="headerlink" href="#timestamp" title="Link to this heading">¶</a></h4>
+<p>CAN supports configuring CanTimeStamp. After enabling CanTimeStamp, configure the Can High Resolution Timestamp Source and the callback functions CanRxTimestampNotification and CanTxTimestampNotification.</p>
+<img alt="../../../_images/can_timestamp.png" class="align-center" src="../../../_images/can_timestamp.png"/>
+</section>
+</section>
+<section id="example-cancontroller">
+<h3 id="example-cancontroller"><span class="section-number">3.2.5.1.2. </span>Example: CanController<a class="headerlink" href="#example-cancontroller" title="Link to this heading">¶</a></h3>
+<p>Set the symbolic name of the <cite>CanController</cite> in the configuration file through the <cite>Name</cite> parameter. Configure general controller settings, baud rate parameters, RAM block, and FIFO.</p>
+<section id="controllergeneral">
+<h4 id="controllergeneral"><span class="section-number">3.2.5.1.2.1. </span>ControllerGeneral<a class="headerlink" href="#controllergeneral" title="Link to this heading">¶</a></h4>
+<img alt="../../../_images/image31.png" class="align-center" src="../../../_images/image31.png"/>
+<img alt="../../../_images/image4.png" class="align-center" src="../../../_images/image4.png"/>
+<ul class="simple">
+<li><p>Select the hardware CAN channel for the current configuration.</p></li>
+<li><p>Set the processing mode to <strong>Polling</strong> or <strong>Interrupt</strong>.</p></li>
+<li><p>Enable or disable various feature options.</p></li>
+<li><p>Configure the reference clock for the CAN module. The CAN module’s reference clock frequency is: <a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration_en.html#clock-config"><span class="std std-ref">Reference Clock Frequency</span></a>.</p></li>
+</ul>
+</section>
+<section id="busoff-recovery-process">
+<h4 id="busoff-recovery-process"><span class="section-number">3.2.5.1.2.2. </span>Busoff recovery process<a class="headerlink" href="#busoff-recovery-process" title="Link to this heading">¶</a></h4>
+<img alt="../../../_images/can_busoff.png" class="align-center" src="../../../_images/can_busoff.png"/>
+<p>If you need can busoff recovery process, you need to configure Can Auto BusOff Recovery。</p>
+</section>
+<section id="baud-rate">
+<h4 id="baud-rate"><span class="section-number">3.2.5.1.2.3. </span>Baud Rate<a class="headerlink" href="#baud-rate" title="Link to this heading">¶</a></h4>
+<p>Each controller can configure multiple optional baud rate combinations.</p>
+<img alt="../../../_images/image5.png" class="align-center" src="../../../_images/image5.png"/>
+<p>The default parameters for static initialization are selected through the configuration options:</p>
+<img alt="../../../_images/image6.png" class="align-center" src="../../../_images/image6.png"/>
+</section>
+<section id="baud-rate-parameters">
+<h4 id="baud-rate-parameters"><span class="section-number">3.2.5.1.2.4. </span>Baud Rate Parameters<a class="headerlink" href="#baud-rate-parameters" title="Link to this heading">¶</a></h4>
+<p>CAN Configuration Example (500K, 80% Sampling Point):</p>
+<img alt="../../../_images/image71.png" class="align-center" src="../../../_images/image71.png"/>
+<p>Disable FD-related parameters. Adjust frequency dividers and parameters based on clock and baud rate configurations.
+CANFD Configuration Example (500k + 2M, 80% Sampling Point):</p>
+<img alt="../../../_images/image81.png" class="align-center" src="../../../_images/image81.png"/>
+<p>Activate FD-related parameters. Adjust frequency dividers and parameters accordingly. If <cite>CANFD</cite> dividers are not configured, the arbitration field divider coefficient will be used by default.</p>
+</section>
+<section id="baud-rates-of-5m-and-above">
+<h4 id="baud-rates-of-5m-and-above"><span class="section-number">3.2.5.1.2.5. </span>Baud Rates of 5M and Above<a class="headerlink" href="#baud-rates-of-5m-and-above" title="Link to this heading">¶</a></h4>
+<p>When configuring a baud rate of 5M or above, you need to configure compensation parameters. For example:</p>
+<img alt="../../../_images/image91.png" class="align-center" src="../../../_images/image91.png"/>
+<p>Compensation Parameter Calculation Formula:
+TDC offset = (PropSeg + Seg1 + 1) * Fd Prescaler</p>
+</section>
+<section id="activating-ramblock">
+<h4 id="activating-ramblock"><span class="section-number">3.2.5.1.2.6. </span>Activating RamBlock<a class="headerlink" href="#activating-ramblock" title="Link to this heading">¶</a></h4>
+<p>CANFD requires <cite>CanRamBlock</cite> configuration. In FIFO mode, this configuration item does not affect depth.
+- RAM blocks can have different layouts (8/16/32/64 bytes).
+- The number of Mailboxes per RAM block can be calculated using the formula: 512 / (8 + layout).</p>
+<ol class="arabic simple">
+<li><p>For an 8-byte block layout, 32 Mailboxes are available.</p></li>
+<li><p>For a 16-byte block layout, 21 Mailboxes are available.</p></li>
+<li><p>For a 32-byte block layout, 12 Mailboxes are available.</p></li>
+<li><p>For a 64-byte block layout, 7 Mailboxes are available.</p></li>
+</ol>
+<p>Hardware Object Constraints:
+- CAN0~CAN3 hardware objects can only associate with Block0~3.
+- CAN4~CAN9 hardware objects can associate with Block0~7, with Block0~3 freely configurable and Block4~7 fixed to a 64-byte payload.
+The total number of Mailboxes across all blocks cannot exceed <strong>128</strong>.</p>
+<img alt="../../../_images/image10.png" class="align-center" src="../../../_images/image10.png"/>
+</section>
+<section id="activating-fifo-and-configuring-fifo-filter-types-optional">
+<h4 id="activating-fifo-and-configuring-fifo-filter-types-optional"><span class="section-number">3.2.5.1.2.7. </span>Activating FIFO and Configuring FIFO Filter Types (Optional)<a class="headerlink" href="#activating-fifo-and-configuring-fifo-filter-types-optional" title="Link to this heading">¶</a></h4>
+<p>Enhanced FIFO must be used if the controller employs FIFO.
+For example:</p>
+<img alt="../../../_images/image11.png" class="align-center" src="../../../_images/image11.png"/>
+<p>Each controller can configure up to 128 filters for standard frames and 64 filters for extended frames. If the Rx of the same controller uses both Mailbox and Enhanced FIFO, then for filters that meet both requirements, Enhanced FIFO takes priority over Mailbox. The selectable filter types are as follows:</p>
+<p>MASK_FILTER_SCHEME: Specifies an ID and configures a MASK to ignore specific bits.</p>
+<p>RANGE_FILTER_SCHEME: Filters based on an ID range.</p>
+<p>TWO_FILTER_SCHEME: Filters based on two specific IDs.</p>
+<img alt="../../../_images/image121.png" class="align-center" src="../../../_images/image121.png"/>
+<p><strong>RANGE_FILTER_SCHEME</strong></p>
+<p>When selecting RANGE_FILTER_SCHEME, at least two pairs of filters need to be configured, with one representing the low end of the ID range and the other representing the high end.
+In actual operation, the driver will sequentially check each configured pair. If the received ID is not within the range of a given pair, it will proceed to check the range of the next pair, continuing until all filter pairs have been checked.
+As shown in the example above, the first ID filter pair covers the range 0x0~0x7FF (regardless of CAN or CANFD), encompassing all normal communication ID ranges for standard frames. Therefore, it will not proceed to check 0x600~0x7FF.</p>
+<p><strong>TWO_FILTER_SCHEME</strong></p>
+<p>When selecting TWO_FILTER_SCHEME, at least two pairs of filters need to be configured, each specifying an individual ID to be filtered.
+As shown in the example above, the configuration ensures only frames with IDs 0x0, 0x600, and 0x7FF are received.</p>
+</section>
+</section>
+<section id="example-canhardwareobject">
+<h3 id="example-canhardwareobject"><span class="section-number">3.2.5.1.3. </span>Example: CanHardwareObject<a class="headerlink" href="#example-canhardwareobject" title="Link to this heading">¶</a></h3>
+<section id="transmit-hth-receive-hrh-units">
+<h4 id="transmit-hth-receive-hrh-units"><span class="section-number">3.2.5.1.3.1. </span>Transmit (Hth)/Receive (Hrh) Units<a class="headerlink" href="#transmit-hth-receive-hrh-units" title="Link to this heading">¶</a></h4>
+<img alt="../../../_images/image13.png" class="align-center" src="../../../_images/image13.png"/>
+<p>The same CAN channel can configure one or more Hrh/Hth.
+Each Hrh/Hth configuration must reference the corresponding controller.
+The Default Baudrate configured in CanController determines whether the channel is CAN or CANFD.
+The Tx ObjectID of all controllers must be configured after the Rx ObjectID.</p>
+</section>
+<section id="hrh-using-mailbox">
+<h4 id="hrh-using-mailbox"><span class="section-number">3.2.5.1.3.2. </span>Hrh Using Mailbox<a class="headerlink" href="#hrh-using-mailbox" title="Link to this heading">¶</a></h4>
+<p>If Hrh uses a Mailbox, the type must be set to FULL, and the Count must be configured as 1:</p>
+<img alt="../../../_images/image14.png" class="align-center" src="../../../_images/image14.png"/>
+<p>A filter must also be configured for Hrh. Otherwise, any ID message will preempt the use of that Mailbox. For example:</p>
+<img alt="../../../_images/image15.png" class="align-center" src="../../../_images/image15.png"/>
+<p>If all Rx messages use the Mailbox method, the Enhance FIFO feature must be disabled:</p>
+<img alt="../../../_images/image16.png" class="align-center" src="../../../_images/image16.png"/>
+</section>
+<section id="hth-using-mailbox">
+<h4 id="hth-using-mailbox"><span class="section-number">3.2.5.1.3.3. </span>Hth Using Mailbox<a class="headerlink" href="#hth-using-mailbox" title="Link to this heading">¶</a></h4>
+<p>If Hth uses a Mailbox, the type can be configured as FULL/BASIC. When set to FULL, the Count can only be configured as 1.
+When set to BASIC, the Count is limited by the maximum number of Mailboxes available in the configured block.
+When the Count is configured to be greater than 1, the Can Multiplexed Transmission option in CanGeneral must be enabled.
+In addition, when a Mailbox is configured for transmission, no filter configuration is required.</p>
+<img alt="../../../_images/image17.png" class="align-center" src="../../../_images/image17.png"/>
+</section>
+<section id="hrh-using-enhanced-fifo">
+<h4 id="hrh-using-enhanced-fifo"><span class="section-number">3.2.5.1.3.4. </span>Hrh Using Enhanced FIFO<a class="headerlink" href="#hrh-using-enhanced-fifo" title="Link to this heading">¶</a></h4>
+<p>When Enhanced RxFIFO is enabled, the first Hrh of each controller will be automatically recognized as using FIFO resources. The FIFO depth is associated with the CAN hardware channel used by the corresponding controller.
+FIFO resources cannot be split among multiple Hrhs. They can only be allocated to one Hrh.</p>
+<ul class="simple">
+<li><p>CAN0~CAN2 FIFO Depth: 64 bytes * 8</p></li>
+<li><p>CAN3~CAN5 FIFO Depth: 64 bytes * 32</p></li>
+</ul>
+<p>For details on configuring filters, see <a class="reference internal" href="#activating-fifo-and-configuring-fifo-filter-types-optional">Activating FIFO and Configuring FIFO Filter Types (Optional)</a>.</p>
+<img alt="../../../_images/image18.png" class="align-center" src="../../../_images/image18.png"/>
+</section>
+</section>
+<section id="example-configuration-code">
+<h3 id="example-configuration-code"><span class="section-number">3.2.5.1.4. </span>Example: Configuration Code<a class="headerlink" href="#example-configuration-code" title="Link to this heading">¶</a></h3>
+<p>MCU-specific CAN channels and HardwareObject symbol names are defined in the <strong>Can_Cfg.h</strong> generated file.
+The following code snippet shows examples of the MCU-specific symbol names for CAN channels and HardwareObjects:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/*=================================================================================================</span>
+<span class="cm">*                                      DEFINES AND MACROS</span>
+<span class="cm">=================================================================================================*/</span>
+<span class="cm">/**</span>
+<span class="cm">*   @brief      Symbolic Name generated for Can Controller</span>
+<span class="cm">*/</span>
+<span class="cp">#define CanController_0    ((uint8)0U)</span>
+<span class="cp">#define CanController_1    ((uint8)1U)</span>
+<span class="cp">#define CanController_2    ((uint8)2U)</span>
+<span class="cp">#define CanController_3    ((uint8)3U)</span>
+<span class="cp">#define CanController_4    ((uint8)4U)</span>
+<span class="cp">#define CanController_5    ((uint8)5U)</span>
+<span class="cp">#define CanController_6    ((uint8)6U)</span>
+<span class="cp">#define CanController_7    ((uint8)7U)</span>
+<span class="cp">#define CanController_8    ((uint8)8U)</span>
+<span class="cp">#define CanController_9    ((uint8)9U)</span>
+
+<span class="cm">/**</span>
+<span class="cm">*   @brief      Symbolic Name generated for Can HardwareObject</span>
+<span class="cm">*/</span>
+<span class="cp">#define Can0_Rx    ((Can_HwHandleType)0U)</span>
+<span class="cp">#define Can1_Rx    ((Can_HwHandleType)1U)</span>
+<span class="cp">#define Can2_Rx    ((Can_HwHandleType)2U)</span>
+<span class="cp">#define Can3_Rx    ((Can_HwHandleType)3U)</span>
+<span class="cp">#define Can4_Rx    ((Can_HwHandleType)4U)</span>
+<span class="cp">#define Can5_Rx    ((Can_HwHandleType)5U)</span>
+<span class="cp">#define Can6_Rx    ((Can_HwHandleType)6U)</span>
+<span class="cp">#define Can7_Rx    ((Can_HwHandleType)7U)</span>
+<span class="cp">#define Can8_Rx    ((Can_HwHandleType)8U)</span>
+<span class="cp">#define Can9_Rx    ((Can_HwHandleType)9U)</span>
+<span class="cp">#define Can0_Tx_BL0    ((Can_HwHandleType)10U)</span>
+<span class="cp">#define Can1_Tx_BL0    ((Can_HwHandleType)11U)</span>
+<span class="cp">#define Can2_Tx_BL0    ((Can_HwHandleType)12U)</span>
+<span class="p">......</span>
+</pre></div>
+</div>
+<p>The configuration set for all CAN modules is defined in the <strong>Can_PBcfg.c</strong> generated file and can be used externally with an <cite>extern</cite> declaration.
+The following code snippet shows the MCU-specific symbol names for the complete configuration set of the CAN module:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/*==================================================================================================</span>
+<span class="cm">*                                      GLOBAL CONSTANTS</span>
+<span class="cm">==================================================================================================*/</span>
+<span class="cm">/**</span>
+<span class="cm">*   @brief  Top level structure contain all Can driver Config</span>
+<span class="cm">*/</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">Can_ConfigType</span><span class="w"> </span><span class="n">Can_Config</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/* Configuration Core ID */</span>
+<span class="w">    </span><span class="p">(</span><span class="n">uint32</span><span class="p">)</span><span class="mi">0U</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* The HTH first Index after Hrh consecutive */</span>
+<span class="w">    </span><span class="p">(</span><span class="n">Can_HwHandleType</span><span class="p">)</span><span class="mi">10U</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* Mapping Controller ID to Controller Hw Offset */</span>
+<span class="w">    </span><span class="n">Can_aCtrlOffsetToCtrlIDMap</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* Mapping Controller ID to Hardware Object ID */</span>
+<span class="w">    </span><span class="n">Can_aHwObjIDToCtrlIDMap</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* Pointer point to Can Hw Object Config */</span>
+<span class="w">    </span><span class="n">Can_aHwObjectConfig</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* Array of Pointer to Controller information have aligned by Controller ID */</span>
+<span class="w">    </span><span class="n">Can_apController</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="initialization-and-scheduling">
+<h2 id="initialization-and-scheduling"><span class="section-number">3.2.5.2. </span>Initialization and Scheduling<a class="headerlink" href="#initialization-and-scheduling" title="Link to this heading">¶</a></h2>
+<p>General I/O pin initialization is outside the scope of the CAN driver and should be completed by the Port driver.
+The CAN driver should be used after the Port driver is initialized.
+CAN driver initialization function: <cite>Can_Init(…)</cite>. When using polling mode, the following scheduling functions are needed: <cite>Can_MainFunction_Write()</cite> and <cite>Can_MainFunction_Read()</cite>.</p>
+</section>
+<section id="timing-diagram">
+<h2 id="timing-diagram"><span class="section-number">3.2.5.3. </span>Timing Diagram<a class="headerlink" href="#timing-diagram" title="Link to this heading">¶</a></h2>
+<p>The diagram illustrates the sequence for calling <cite>Can_Write()</cite>, <cite>CanIf_TxConfirmation()</cite> and <cite>CanIf_RxIndication()</cite> in interrupt mode, <cite>CanIf_TxConfirmation()</cite> and <cite>CanIf_RxIndication()</cite> in polling mode. It demonstrates the interaction between the upper module and the CAN driver.
+The sequence is based on the <strong>AUTOSAR_SWS_CANInterface.pdf</strong>.</p>
+<section id="transmission-request">
+<h3 id="transmission-request"><span class="section-number">3.2.5.3.1. </span>Transmission Request<a class="headerlink" href="#transmission-request" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/image211.png" class="align-center" src="../../../_images/image211.png"/>
+</section>
+<section id="transmit-confirmation-interrupt-mode">
+<h3 id="transmit-confirmation-interrupt-mode"><span class="section-number">3.2.5.3.2. </span>Transmit Confirmation (interrupt mode)<a class="headerlink" href="#transmit-confirmation-interrupt-mode" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/image22.png" class="align-center" src="../../../_images/image22.png"/>
+</section>
+<section id="receive-indication-interrupt-mode">
+<h3 id="receive-indication-interrupt-mode"><span class="section-number">3.2.5.3.3. </span>Receive Indication (interrupt mode)<a class="headerlink" href="#receive-indication-interrupt-mode" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/image23.png" class="align-center" src="../../../_images/image23.png"/>
+</section>
+<section id="transmit-confirmation-polling-mode">
+<h3 id="transmit-confirmation-polling-mode"><span class="section-number">3.2.5.3.4. </span>Transmit Confirmation (polling mode)<a class="headerlink" href="#transmit-confirmation-polling-mode" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/image24.png" class="align-center" src="../../../_images/image24.png"/>
+</section>
+<section id="receive-indication-polling-mode">
+<h3 id="receive-indication-polling-mode"><span class="section-number">3.2.5.3.5. </span>Receive Indication (polling mode)<a class="headerlink" href="#receive-indication-polling-mode" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/image25.png" class="align-center" src="../../../_images/image25.png"/>
+</section>
+</section>
+<section id="memmap">
+<h2 id="memmap"><span class="section-number">3.2.5.4. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Section name</strong></p></td>
+<td><p><strong>Type of
+section</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>CAN_START_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<td><p>Configuration
+Data</p></td>
+<td><p>Start of Memory Section
+for Config Data.</p></td>
+</tr>
+<tr class="row-odd"><td><p>CAN_STOP_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<td><p>Configuration
+Data</p></td>
+<td><p>End of Memory Section
+for Config Data.</p></td>
+</tr>
+<tr class="row-even"><td><p>CAN_START_SEC_CODE</p></td>
+<td><p>Code</p></td>
+<td><p>Start of memory Section
+for Code.</p></td>
+</tr>
+<tr class="row-odd"><td><p>CAN_STOP_SEC_CODE</p></td>
+<td><p>Code</p></td>
+<td><p>End of memory Section
+for Code.</p></td>
+</tr>
+<tr class="row-even"><td><p>CAN_START_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for variables,
+structures, arrays.
+These variables are
+initialized with zero
+after every reset.</p></td>
+</tr>
+<tr class="row-odd"><td><p>CAN_STOP_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+</tr>
+<tr class="row-even"><td><p>CAN_START_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<td><p>Constant</p></td>
+<td><p>Start of Memory Section
+for Constant Data.</p></td>
+</tr>
+<tr class="row-odd"><td><p>CAN_STOP_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<td><p>Constant</p></td>
+<td><p>End of Memory Section
+for Constant Data.</p></td>
+</tr>
+<tr class="row-even"><td><p>CAN_START_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for variables,
+structures, arrays.
+These variables are
+initialized with
+certain values after
+every reset.</p></td>
+</tr>
+<tr class="row-odd"><td><p>CAN_STOP_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="multi-core-support">
+<h2 id="multi-core-support"><span class="section-number">3.2.5.5. </span>Multi-Core Support<a class="headerlink" href="#multi-core-support" title="Link to this heading">¶</a></h2>
+<p>CAN implements <strong>Type II “Autosar4.4 MCAL Multi-core Allocation”</strong> with HW units as mappable elements. For details, see AUTOSAR_EXP_BSWDistributionGuide.</p>
+<ol class="arabic simple">
+<li><p>CAN and its mappable elements can be assigned to zero, one, or multiple ECUC partitions via CanEcucPartitionRef.
+- If CAN is mapped to zero ECUC partitions, its behavior will revert to a single-core implementation.
+- If CAN is mapped to one or more ECUC partitions, the following multicore assumptions are enforced: It is assumed that <strong>EcucCoreID</strong> is defined in a compact/continuous sequence starting from zero. The number of <strong>EcucPartitions</strong> determines the size of internal CAN arrays, and <strong>EcucCoreID</strong> is used to index these variables.</p></li>
+<li><p>It is assumed that each core is assigned an EcucPartition. Within the CAN driver, the module references the configuration using the core ID returned by the GetCoreID API.</p></li>
+<li><p>CAN assumes initialization is executed on each core, and Can_Init() is called separately for each core using a different configuration structure. For Type II CAN initialization, the upper layer is expected to pass the correct initialization pointer for the partition using the driver. For example: EcucPartition_1** is assigned to CoreID1. The Can_Init function will be called with the <strong>Can_Config_EcucPartition_1</strong> configuration structure on Core 1.</p></li>
+<li><p>If DET error reporting is enabled, CAN checks whether the requested resource is available on the current core during each API call.</p></li>
+<li><p>CAN requires relevant variables in the NonCacheable MemMap to be allocated appropriately to avoid data corruption in a multicore context.</p></li>
+<li><p>CAN assumes the EXCLUSIVE AREAS implemented by the RTE module are core-perception only. The module ensures data integrity by separating mappable elements for different cores, then exclusive areas will be implemented in a blocking manner across multicore scopes (e.g., spinlocks), which may impact driver performance on two cores, even if they access separate hardware elements.</p></li>
+</ol>
+<section id="example-ecuc">
+<h3 id="example-ecuc"><span class="section-number">3.2.5.5.1. </span>Example: EcuC<a class="headerlink" href="#example-ecuc" title="Link to this heading">¶</a></h3>
+<p>When using CAN in a multicore environment:</p>
+<ul class="simple">
+<li><p>Define the core IDs used in the <strong>EcucHardware</strong> under the EcuC module, as shown in the figure below:</p></li>
+</ul>
+<img alt="../../../_images/image26.png" class="align-center" src="../../../_images/image26.png"/>
+<ul class="simple">
+<li><p>Create multiple <strong>EcucPartitions</strong> to associate with each core ID, as shown in the figure below:</p></li>
+</ul>
+<img alt="../../../_images/image27.png" class="align-center" src="../../../_images/image27.png"/>
+</section>
+<section id="example-os">
+<h3 id="example-os"><span class="section-number">3.2.5.5.2. </span>Example: Os<a class="headerlink" href="#example-os" title="Link to this heading">¶</a></h3>
+<p>When using CAN with multiple cores, the OS module needs to be imported.</p>
+<p>Add OsApplication to the OsApplication class under the Os module, as shown in the image below：</p>
+<img alt="../../../_images/os1.png" class="align-center" src="../../../_images/os1.png"/>
+<p>And add the applications that need to be deployed in OsApplication, as shown in the image below:</p>
+<img alt="../../../_images/os2.png" class="align-center" src="../../../_images/os2.png"/>
+<p>Configure the mapping relationship between EcucPartition and EcucCore in the application, as shown in the figure below:</p>
+<img alt="../../../_images/os3.png" class="align-center" src="../../../_images/os3.png"/>
+</section>
+<section id="example-cangeneral">
+<h3 id="example-cangeneral"><span class="section-number">3.2.5.5.3. </span>Example: CanGeneral<a class="headerlink" href="#example-cangeneral" title="Link to this heading">¶</a></h3>
+<p>To enable CAN’s multicore support function, check the option <strong>CAN Multicore Support</strong>  in CanGeneral, as shown in the figure below:</p>
+<img alt="../../../_images/image28.png" class="align-center" src="../../../_images/image28.png"/>
+</section>
+<section id="example-canecucpartitionref">
+<h3 id="example-canecucpartitionref"><span class="section-number">3.2.5.5.4. </span>Example: CanEcucPartitionRef<a class="headerlink" href="#example-canecucpartitionref" title="Link to this heading">¶</a></h3>
+<p>To bind CAN channels to different cores, the partition configuration used needs to be further associated in CanEcucPartitionRef.
+If the associated configuration is not used, the tool will report an error. The following figure shows that the CAN channel is only bound to core0 and core1:</p>
+<img alt="../../../_images/image291.png" class="align-center" src="../../../_images/image291.png"/>
+</section>
+<section id="id1">
+<h3 id="id1"><span class="section-number">3.2.5.5.5. </span>Example: CanController<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>In the CanController configuration, enable the <strong>Can Controller Ecuc Partition Ref</strong> option and associate the appropriate partition configuration to bind the CAN channel to the corresponding core, as shown in the figure below:</p>
+<img alt="../../../_images/image30.png" class="align-center" src="../../../_images/image30.png"/>
+</section>
+<section id="id2">
+<h3 id="id2"><span class="section-number">3.2.5.5.6. </span>Example: Configuration Code<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>The MCU-specific CAN channel and HardwareObject symbolic names are defined in the generated file <cite>Can_Cfg.h</cite>.
+The following code snippet shows an example of MCU-specific symbolic names for CAN channels and HardwareObjects:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/*=================================================================================================</span>
+<span class="cm">*                                      DEFINES AND MACROS</span>
+<span class="cm">=================================================================================================*/</span>
+<span class="cm">/**</span>
+<span class="cm">*   @brief      Symbolic Name generated for Can Controller</span>
+<span class="cm">*/</span>
+<span class="cp">#define CanController_0    ((uint8)0U)</span>
+<span class="cp">#define CanController_1    ((uint8)1U)</span>
+<span class="cp">#define CanController_2    ((uint8)2U)</span>
+<span class="cp">#define CanController_3    ((uint8)3U)</span>
+<span class="cp">#define CanController_4    ((uint8)4U)</span>
+<span class="cp">#define CanController_5    ((uint8)5U)</span>
+<span class="cp">#define CanController_6    ((uint8)6U)</span>
+<span class="cp">#define CanController_7    ((uint8)7U)</span>
+<span class="cp">#define CanController_8    ((uint8)8U)</span>
+<span class="cp">#define CanController_9    ((uint8)9U)</span>
+
+<span class="cm">/**</span>
+<span class="cm">*   @brief      Symbolic Name generated for Can HardwareObject</span>
+<span class="cm">*/</span>
+<span class="cp">#define Can0_Rx    ((Can_HwHandleType)0U)</span>
+<span class="cp">#define Can1_Rx    ((Can_HwHandleType)1U)</span>
+<span class="cp">#define Can2_Rx    ((Can_HwHandleType)2U)</span>
+<span class="cp">#define Can3_Rx    ((Can_HwHandleType)3U)</span>
+<span class="cp">#define Can4_Rx    ((Can_HwHandleType)4U)</span>
+<span class="cp">#define Can5_Rx    ((Can_HwHandleType)5U)</span>
+<span class="cp">#define Can6_Rx    ((Can_HwHandleType)6U)</span>
+<span class="cp">#define Can7_Rx    ((Can_HwHandleType)7U)</span>
+<span class="cp">#define Can8_Rx    ((Can_HwHandleType)8U)</span>
+<span class="cp">#define Can9_Rx    ((Can_HwHandleType)9U)</span>
+<span class="cp">#define Can0_Tx_BL0    ((Can_HwHandleType)10U)</span>
+<span class="cp">#define Can1_Tx_BL0    ((Can_HwHandleType)11U)</span>
+<span class="cp">#define Can2_Tx_BL0    ((Can_HwHandleType)12U)</span>
+<span class="p">......</span>
+</pre></div>
+</div>
+<p>The configuration sets for different ECUC partitions in the CAN module are defined in the <strong>Can_PBcfg.c</strong> generated file and can be used externally via <cite>extern</cite> declaration.
+The corresponding CAN initialization, read, write, and other operations must also be executed on the configured core.
+The following code snippet shows the MCU-specific symbol names for all configuration sets of the CAN module:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
+<span class="cm">*   @brief  Can Controller pointer structure of EcucPartition_0</span>
+<span class="cm">*/</span>
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Can_ControllerConfigType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Can_apController_EcucPartition_0</span><span class="p">[</span><span class="n">CAN_CONTROLLER_CONFIG_COUNT</span><span class="p">]</span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">Can_aControllerConfig</span><span class="p">[</span><span class="mi">0U</span><span class="p">],</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">Can_aControllerConfig</span><span class="p">[</span><span class="mi">1U</span><span class="p">],</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">Can_aControllerConfig</span><span class="p">[</span><span class="mi">2U</span><span class="p">],</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">Can_aControllerConfig</span><span class="p">[</span><span class="mi">3U</span><span class="p">],</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">Can_aControllerConfig</span><span class="p">[</span><span class="mi">4U</span><span class="p">],</span>
+<span class="w">    </span><span class="n">NULL_PTR</span><span class="p">,</span>
+<span class="w">    </span><span class="n">NULL_PTR</span><span class="p">,</span>
+<span class="w">    </span><span class="n">NULL_PTR</span><span class="p">,</span>
+<span class="w">    </span><span class="n">NULL_PTR</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">Can_aControllerConfig</span><span class="p">[</span><span class="mi">9U</span><span class="p">]</span>
+<span class="p">};</span>
+<span class="cm">/**</span>
+<span class="cm">*   @brief  Can Controller pointer structure of EcucPartition_1</span>
+<span class="cm">*/</span>
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Can_ControllerConfigType</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Can_apController_EcucPartition_1</span><span class="p">[</span><span class="n">CAN_CONTROLLER_CONFIG_COUNT</span><span class="p">]</span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">NULL_PTR</span><span class="p">,</span>
+<span class="w">    </span><span class="n">NULL_PTR</span><span class="p">,</span>
+<span class="w">    </span><span class="n">NULL_PTR</span><span class="p">,</span>
+<span class="w">    </span><span class="n">NULL_PTR</span><span class="p">,</span>
+<span class="w">    </span><span class="n">NULL_PTR</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">Can_aControllerConfig</span><span class="p">[</span><span class="mi">5U</span><span class="p">],</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">Can_aControllerConfig</span><span class="p">[</span><span class="mi">6U</span><span class="p">],</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">Can_aControllerConfig</span><span class="p">[</span><span class="mi">7U</span><span class="p">],</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">Can_aControllerConfig</span><span class="p">[</span><span class="mi">8U</span><span class="p">],</span>
+<span class="w">    </span><span class="n">NULL_PTR</span>
+<span class="p">};</span>
+<span class="cm">/*==================================================================================================</span>
+<span class="cm">*                                      GLOBAL CONSTANTS</span>
+<span class="cm">==================================================================================================*/</span>
+<span class="cm">/**</span>
+<span class="cm">*   @brief  Can driver Configuration</span>
+<span class="cm">*/</span>
+
+<span class="c1">//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02</span>
+<span class="k">const</span><span class="w"> </span><span class="n">Can_ConfigType</span><span class="w"> </span><span class="n">Can_Config_EcucPartition_0</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/* Configuration Core ID */</span>
+<span class="w">    </span><span class="p">(</span><span class="n">uint32</span><span class="p">)</span><span class="mi">0U</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* The first HTH Index */</span>
+<span class="w">    </span><span class="p">(</span><span class="n">Can_HwHandleType</span><span class="p">)</span><span class="mi">10U</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* Mapping configured Controller ID to Hw Offset */</span>
+<span class="w">    </span><span class="n">Can_aCtrlOffsetToCtrlIDMap</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* Mapping HwObject ID to Controller ID */</span>
+<span class="w">    </span><span class="n">Can_aHwObjIDToCtrlIDMap</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* Point to Can HwObject Config */</span>
+<span class="w">    </span><span class="n">Can_aHwObjectConfig</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* Pointer to controller config that are assigned to the partition */</span>
+<span class="w">    </span><span class="n">Can_apController_EcucPartition_0</span>
+<span class="p">};</span>
+<span class="c1">//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02</span>
+<span class="k">const</span><span class="w"> </span><span class="n">Can_ConfigType</span><span class="w"> </span><span class="n">Can_Config_EcucPartition_1</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/* Configuration Core ID */</span>
+<span class="w">    </span><span class="p">(</span><span class="n">uint32</span><span class="p">)</span><span class="mi">1U</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* The first HTH Index */</span>
+<span class="w">    </span><span class="p">(</span><span class="n">Can_HwHandleType</span><span class="p">)</span><span class="mi">10U</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* Mapping configured Controller ID to Hw Offset */</span>
+<span class="w">    </span><span class="n">Can_aCtrlOffsetToCtrlIDMap</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* Mapping HwObject ID to Controller ID */</span>
+<span class="w">    </span><span class="n">Can_aHwObjIDToCtrlIDMap</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* Point to Can HwObject Config */</span>
+<span class="w">    </span><span class="n">Can_aHwObjectConfig</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/* Pointer to controller config that are assigned to the partition */</span>
+<span class="w">    </span><span class="n">Can_apController_EcucPartition_1</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="others">
+<h2 id="others"><span class="section-number">3.2.5.6. </span>Others<a class="headerlink" href="#others" title="Link to this heading">¶</a></h2>
+<p>None.</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_mcallcdd_can_3_api_en.html" title="3.2.4. Application Programming Interface (API)"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.2.4. </span>Application Programming Interface (API) </span>
+              </div>
+            </a>
+          
+          
+            <a href="../crypto/index.html" title="3.3. Crypto User Manual"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.3. </span>Crypto User Manual </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

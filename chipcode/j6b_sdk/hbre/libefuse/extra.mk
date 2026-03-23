@@ -1,0 +1,7 @@
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/src
+
+EXTRA_INCVPATH += $(PROJECT_ROOT)/include/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/src
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../external/optee_client/public/
+
+PUBLIC_INCVPATH += $(PROJECT_ROOT)/include

@@ -1,0 +1,4 @@
+menu "Drivers"
+    source "drivers/ddr/Kconfig"
+    source "drivers/interface/Kconfig"
+endmenu

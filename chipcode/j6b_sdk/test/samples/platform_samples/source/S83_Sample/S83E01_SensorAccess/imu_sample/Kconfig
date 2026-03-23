@@ -1,0 +1,16 @@
+menu "imu-sample"
+
+config HB_PKG_IMU_SAMPLE
+    depends on HB_COMP_SAMPLE
+    select HB_PKG_LIBLOG
+    bool "Build imu sample"
+    default y
+
+config HB_PKG_IMU_SAMPLE_PATH
+    depends on HB_PKG_IMU_SAMPLE
+    string "Path to imu sample"
+    default "test/samples/platform_samples/source/S83_Sample/S83E01_SensorAccess/imu_sample/"
+
+endmenu
+
+

@@ -1,0 +1,68 @@
+MCU Software Framework
+====================================================================
+
+The J6X MCU software framework follows the AUTOSAR standard, as shown in the figure below:
+
+.. image:: ./media_en/software_block_diagram.png
+
+* Application
+
+This layer contains various application software components.
+
+* RTE (Run-Time Environment)
+
+The RTE serves as the interface between the application layer and the basic software layer, responsible for managing and scheduling communication between software components.
+
+* Service && Autosar OS
+
+Encapsulate the services provided by the lower layers for use by the application layer. For example, communication services, storage services, OS (operating system) services, etc.
+
+* ECU Abstraction (ECU Abstraction Layer)
+
+The lower-layer driver implementation details are shielded, and a unified API interface is exposed to the upper layer to implement functions. This layer abstracts specific hardware details from the MCAL layer and provides APIs for accessing both external and internal drivers.
+
+* MCAL (MicroController Abstraction Layer)
+
+The abstraction and encapsulation of the MCU chip primarily involve implementing MCU peripheral drivers, such as I/O drivers, Flash drivers, CAN drivers, watchdog drivers, timer drivers, and so on.
+
+*  CDD (Complex Device Drivers)
+
+Complex drivers are drivers that are not standardized by AUTOSAR, such as IPC drivers, CRC drivers, and so on.
+
+*  Safety Service
+
+The cluster0 Core0 of the MCU, as the safety core of the entire J6X SoC, is responsible for monitoring tasks related to Fusa Safety for the entire J6X chip and handling critical faults. The MCU integrates safety-related tasks, enabling the invocation of various fusa-related driver modules to achieve Fusa Safety monitoring for both the MCU domain and the entire J6X system. The Safety Service provides CF/NCF fault handling processes, supports fault information reporting, offers a fault injection and power-on self-test framework, and monitors the status of key FCHM registers.
+
+* HouseKeeping Services:
+
+Including the CAN Data Forwarding, OTA Burning, and Partition Management components:
+
+CAN Data Forwarding Component: During system operation, Acore requires a significant amount of CAN data for its computation tasks. Therefore, the CAN data received by the MCU needs to be forwarded to Acore.
+
+Partition Management Component: It is capable of configuring the registers required for Acore business operations. It involves both static and dynamic configurations. Static configuration typically refers to configuring relevant registers once before the Acore startup.
+Dynamic configuration mainly refers to configuring in real-time based on Acore's instructions after it has started.
+
+OTA Component: During the OTA upgrade, relevant data needs to be written to the Flash. An OTA service is established on the MCU to receive the data sent from Acore. After the data is verified, the old data in the Flash is erased, and the new data is written.
+
+* Bootloader Services
+
+The MCU Boot is mainly responsible for loading and starting the MCU image through the SBL, as well as loading the SPL image by the MCU image to boot Acore. It supports both Serial Boot and Flash Boot. Serial Boot is used for debugging purposes, while Flash Boot is used in production scenarios.
+
+* Power Services
+
+It provides power management services, mainly consisting of the following four modules:
+
+Scmi Service: A high-priority task within the MCU domain that provides SCMI services to the Acore. When the Acore initiates an SCMI request, this service handles the protocol parsing and processing.
+
+Pwr_State: A low-priority task within the MCU domain that manages the transitions of various power state machine processes.
+
+Pmic Drv: The MCU domain's PMIC driver, responsible for controlling the power supply to the chip and peripherals.
+
+Ipc: The inter-core communication module that enables communication between the MCU and Acore through IPC.
+
+* MCAL Configuration Tool
+
+The EB Tresos configuration tool enables users to configure MCAL and CDD drivers by importing configuration plugins through the EB Tresos tool.
+
+
+

@@ -1,0 +1,407 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Horizon Robotics J6E IPC device tree source
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+#include "include/hobot_j6b_ipc.h"
+#include "include/uio_diag_id.h"
+#include "hobot-j6b-irq.dtsi"
+
+// /dts-v1/;
+/ {
+	reserved_memory: reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		ipc_oth_ddr_reserved: ipc_oth_ddr_reserved@B4000000 {
+			compatible = "ipc_oth_ddr";
+			reg = <0x0 IPC_DDR_OTH_START_ADDR 0x0 IPC_DDR_OTH_SIZE>;
+			no-map;
+			status = "okay";
+		};
+	};
+	soc {
+		ipc_sram_reserved: ipc_sram_reserved {
+			compatible = "ipc_sram";
+			reg = <0x0 IPC_DDR_MCU_START_ADDR 0x0 IPC_DDR_MCU_SIZE>;
+			status = "okay";
+		};
+
+		mailbox0: mailbox0@25870000 {
+			status = "okay";
+			#mbox-cells = <3>;
+			compatible = "hobot,hobot-pl320";
+			reg = <0 0x25870000 0 0x1000>;
+			ipcm_id = /bits/ 8 <0>;
+			fusa-module-index = /bits/ 16 <ModuleId_Mailbox3>;
+			num_mbox_chan = /bits/ 8 <16>;
+			num_local_irq = /bits/ 8 <16>;
+			int_id = /bits/ 8 <16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31>;
+			interrupts = 	<GIC_SPI NOCSYS_IPC0_INTR_16 NOCSYS_IPC0_INTR_16_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC0_INTR_17 NOCSYS_IPC0_INTR_17_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC0_INTR_18 NOCSYS_IPC0_INTR_18_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC0_INTR_19 NOCSYS_IPC0_INTR_19_TRIG_TYPE>, //1
+					<GIC_SPI NOCSYS_IPC0_INTR_20 NOCSYS_IPC0_INTR_20_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC0_INTR_21 NOCSYS_IPC0_INTR_21_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC0_INTR_22 NOCSYS_IPC0_INTR_22_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC0_INTR_23 NOCSYS_IPC0_INTR_23_TRIG_TYPE>, //2
+					<GIC_SPI NOCSYS_IPC0_INTR_24 NOCSYS_IPC0_INTR_24_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC0_INTR_25 NOCSYS_IPC0_INTR_25_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC0_INTR_26 NOCSYS_IPC0_INTR_26_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC0_INTR_27 NOCSYS_IPC0_INTR_27_TRIG_TYPE>, //3
+					<GIC_SPI NOCSYS_IPC0_INTR_28 NOCSYS_IPC0_INTR_28_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC0_INTR_29 NOCSYS_IPC0_INTR_29_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC0_INTR_30 NOCSYS_IPC0_INTR_30_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC0_INTR_31 NOCSYS_IPC0_INTR_31_TRIG_TYPE>; //4
+		};
+		mailbox1: mailbox1@25880000 {
+			status = "okay";
+			#mbox-cells = <3>;
+			compatible = "hobot,hobot-pl320";
+			reg = <0 0x25880000 0 0x1000>;
+			ipcm_id = /bits/ 8 <1>;
+			fusa-module-index = /bits/ 16 <ModuleId_Mailbox4>;
+			num_mbox_chan = /bits/ 8 <8>;
+			num_local_irq = /bits/ 8 <8>;
+			int_id = /bits/ 8 <8 9 10 11 12 13 14 15>;
+			interrupts = 	<GIC_SPI NOCSYS_IPC1_INTR_8 NOCSYS_IPC1_INTR_8_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC1_INTR_9 NOCSYS_IPC1_INTR_9_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC1_INTR_10 NOCSYS_IPC1_INTR_10_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC1_INTR_11 NOCSYS_IPC1_INTR_11_TRIG_TYPE>, //1
+					<GIC_SPI NOCSYS_IPC1_INTR_12 NOCSYS_IPC1_INTR_12_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC1_INTR_13 NOCSYS_IPC1_INTR_13_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC1_INTR_14 NOCSYS_IPC1_INTR_14_TRIG_TYPE>,
+					<GIC_SPI NOCSYS_IPC1_INTR_15 NOCSYS_IPC1_INTR_15_TRIG_TYPE>; //2
+		};
+		mailbox2: mailbox2@22109000 {
+			status = "okay";
+			#mbox-cells = <3>;
+			compatible = "hobot,hobot-pl320";
+			reg = <0 0x22109000 0 0x1000>;
+			ipcm_id = /bits/ 8 <2>;
+			fusa-module-index = /bits/ 16 <ModuleId_Mailbox5>;
+			num_mbox_chan = /bits/ 8 <1>;
+			num_local_irq = /bits/ 8 <1>;
+			int_id = /bits/ 8 <0>;
+			interrupts = <GIC_SPI BPUSYS_BPU30_INFORM_BETWEEN_HOST_INTR_0 BPUSYS_BPU30_INFORM_BETWEEN_HOST_INTR_0_TRIG_TYPE>;
+		};
+		/*Used by CANHAL*/
+		ipc_instance0: ipc_instance0 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			/***********[mbox]---[chan]----[tx]----[rx]***********/
+			mboxes = <&mailbox0	0	16	0>;
+			instance = <0>;
+			data_local_addr = /bits/ 64 <IPC_INS0_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS0_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS0_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS0_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Used by PNC*/
+		ipc_instance1: ipc_instance1 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox0 1 17 1>;
+			instance = <1>;
+			data_local_addr = /bits/ 64 <IPC_INS1_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS1_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS1_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS1_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Used by testcase*/
+		ipc_instance2: ipc_instance2 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox0 2 18 2>;
+			instance = <2>;
+			data_local_addr = /bits/ 64 <IPC_INS2_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS2_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS2_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS2_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Used by testcase*/
+		ipc_instance3: ipc_instance3 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox0 3 19 3>;
+			instance = <3>;
+			data_local_addr = /bits/ 64 <IPC_INS3_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS3_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS3_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS3_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Not used, User can apply for it*/
+		ipc_instance4: ipc_instance4 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox0 4 20 4>;
+			instance = <4>;
+			data_local_addr = /bits/ 64 <IPC_INS4_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS4_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS4_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS4_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Used by testcase*/
+		ipc_instance5: ipc_instance5 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox0 5 21 22>;
+			instance = <5>;
+			data_local_addr = /bits/ 64 <IPC_DEF_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_DEF_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_DEF_CTRL_LOCAL>;//move to ddr memory
+			ctrl_remote_addr = /bits/ 64 <IPC_DEF_CTRL_REMOTE>;//move to ddr memory
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Used by testcase*/
+		ipc_instance6: ipc_instance6 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox0 6 22 21>;
+			instance = <6>;
+			data_local_addr = /bits/ 64 <IPC_DEF_DATA_REMOTE>;
+			data_remote_addr = /bits/ 64 <IPC_DEF_DATA_LOCAL>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_DEF_CTRL_REMOTE>;//move to ddr memory
+			ctrl_remote_addr = /bits/ 64 <IPC_DEF_CTRL_LOCAL>;//move to ddr memory
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Not used, User can apply for it*/
+		ipc_instance7: ipc_instance7 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox0 7 23 7>;
+			instance = <7>;
+			data_local_addr = /bits/ 64 <IPC_INS7_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS7_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS7_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS7_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Not used, User can apply for it*/
+		ipc_instance8: ipc_instance8 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox0 8 24 8>;
+			instance = <8>;
+			data_local_addr = /bits/ 64 <IPC_INS8_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS8_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS8_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS8_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Used by DiagTROS*/
+		ipc_instance9: ipc_instance9 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox0 9 25 9>;
+			instance = <9>;
+			data_local_addr = /bits/ 64 <IPC_INS9_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS9_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS9_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS9_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Used by TimeSync*/
+		ipc_instance10: ipc_instance10 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox0 10 26 10>;
+			instance = <10>;
+			data_local_addr = /bits/ 64 <IPC_INS10_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS10_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS10_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS10_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Used by OTA*/
+		ipc_instance11: ipc_instance11 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox0 11 27 11>;
+			instance = <11>;
+			data_local_addr = /bits/ 64 <IPC_INS11_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS11_DATA_REMOTE>;
+			data_size = <IPC_INS11_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS11_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS11_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Used by QGA*/
+		ipc_instance12: ipc_instance12 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox0 12 28 12>;
+			instance = <12>;
+			data_local_addr = /bits/ 64 <IPC_INS12_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS12_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS12_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS12_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Used by DiagHeartBeat*/
+		ipc_instance13: ipc_instance13 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox0 13 29 13>;
+			instance = <13>;
+			data_local_addr = /bits/ 64 <IPC_INS13_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS13_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS13_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS13_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Used by DiagEvent*/
+		ipc_instance14: ipc_instance14 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox0 14 30 14>;
+			instance = <14>;
+			data_local_addr = /bits/ 64 <IPC_INS14_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS14_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS14_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS14_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Reserved*/
+		ipc_instance15: ipc_instance15 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox0 15 31 15>;
+			instance = <15>;
+			data_local_addr = /bits/ 64 <IPC_INS15_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS15_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS15_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS15_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Not used, User can apply for it*/
+		ipc_instance22: ipc_instance22 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox1 2 10 2>;
+			instance = <22>;
+			data_local_addr = /bits/ 64 <IPC_INS22_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS22_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS22_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS22_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Not used, User can apply for it*/
+		ipc_instance23: ipc_instance23 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox1 3 11 3>;
+			instance = <23>;
+			data_local_addr = /bits/ 64 <IPC_INS23_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS23_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS23_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS23_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		/*Not used, User can apply for it*/
+		ipc_instance24: ipc_instance24 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox1 4 12 4>;
+			instance = <24>;
+			data_local_addr = /bits/ 64 <IPC_INS24_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_INS24_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_INS24_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_INS24_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		ipc_instance32: ipc_instance32 {
+			status = "okay";
+			compatible = "hobot,hobot-ipc";
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox2 0 0 6>;
+			instance = <32>;
+			data_local_addr = /bits/ 64 <IPC_DEF_DATA_LOCAL>;
+			data_remote_addr = /bits/ 64 <IPC_DEF_DATA_REMOTE>;
+			data_size = <IPC_SINGLE_DATA_SIZE>;
+			ctrl_local_addr = /bits/ 64 <IPC_DEF_CTRL_LOCAL>;
+			ctrl_remote_addr = /bits/ 64 <IPC_DEF_CTRL_REMOTE>;
+			ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+		};
+		ipcfhal_cfg: ipcfhal_cfg {
+			status = "okay";
+			compatible = "hobot,hobot-ipcfhal";
+			/****************instance--num_chans--num_bufs--buf_size****************/
+			ipc-ins = <&ipc_instance0	8	8	0x2000>,
+				  <&ipc_instance1	8	8	0x1000>,
+				  <&ipc_instance2	8	8	0x1000>,
+				  <&ipc_instance3	8	8	0x1000>,
+				  <&ipc_instance4	8	8	0x1000>,
+				  <&ipc_instance5	8	8	0x1000>,
+				  <&ipc_instance6	8	8	0x1000>,
+				  <&ipc_instance7	8	8	0x1000>,
+				  <&ipc_instance8	8	8	0x1000>,
+				  <&ipc_instance9	8	8	0x1000>,
+				  <&ipc_instance10	1	5	0x200>,
+				  <&ipc_instance22	8	8	0x1000>,
+				  <&ipc_instance23	8	8	0x1000>,
+				  <&ipc_instance24	8	8	0x1000>;
+		};
+		hwspinlock0: hwspinlock0@25860000 {
+			status = "okay";
+			compatible = "hobot,hobot-hwspinlock";
+			reg = <0x0 0x25860000 0x0 0x1000>;
+			hwspinlock_instance_id = <0>;
+			#hwlock-cells = <1>;
+			fusa-module-index = /bits/ 16 <ModuleId_Hwspinlock1>;
+		};
+		rpmsg_char: rpmsg_char {
+			compatible = "hobot,rpmsg-char";
+			nr-server = <5>;
+			server-list-string =	"dcore0_rpmsg_bpu",
+						"dcore0_acore_diag_errcode",
+						"dcore0_acore_heart",
+						"dcore0_rpmsg_op",
+						"dcore0_device_op";
+		};
+	};
+};

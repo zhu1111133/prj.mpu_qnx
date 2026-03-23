@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.26.4. OTA Custom Feature Addition</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="3.26.5. Custom Flash write protection function added" href="mcu_service_ota_4_flash_write_protection_en.html" />
+    <link rel="prev" title="3.26.3. Integration Guide" href="mcu_service_ota_2_integration_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_mcalcdd/ota/mcu_service_ota_3_user_function_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 3.26.4. OTA Custom Feature Addition </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.26. </span>OTA User Manual</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_os_dev_guide/index.html" class="md-nav__link">1. MCU Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_intergration_en.html" class="md-nav__link">2. MCU Functional Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">3.1. ADC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../can_pro/index.html" class="md-nav__link">3.2. CAN_Pro User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto/index.html" class="md-nav__link">3.3. Crypto User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../dio/index.html" class="md-nav__link">3.4. DIO User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">3.5. ETH User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">3.6. Pwm User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">3.7. FLS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">3.8. GPT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../icu/index.html" class="md-nav__link">3.9. Icu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">3.10. Mcu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">3.11. PORT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">3.12. SPI User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">3.13. WDG User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">3.14. CPUSYS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_firewall/index.html" class="md-nav__link">3.16. Firewall User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">3.19. UART User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">3.20. RTC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">3.21. I2C User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">3.22. CRC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">3.23. J6 EB Installation Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_boot/index.html" class="md-nav__link">3.24. MCU Boot User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3.26. OTA User Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_service_ota_0_overview_en.html" class="md-nav__link">3.26.1. Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_service_ota_1_introduction_en.html" class="md-nav__link">3.26.2. OTA Main Function Process Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_service_ota_2_integration_en.html" class="md-nav__link">3.26.3. Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.26.4. OTA Custom Feature Addition </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.26.4. OTA Custom Feature Addition</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-3-user-function-en--page-root" class="md-nav__link">3.26.4. OTA Custom Feature Addition</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#callback-function-description" class="md-nav__link">3.26.4.1. Callback Function Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#start-ota-callback" class="md-nav__link">3.26.4.1.1. start_ota_callback</a>
+        </li>
+        <li class="md-nav__item"><a href="#abandon-ota-callback" class="md-nav__link">3.26.4.1.2. abandon_ota_callback</a>
+        </li>
+        <li class="md-nav__item"><a href="#post-ota-callback" class="md-nav__link">3.26.4.1.3. post_ota_callback</a>
+        </li>
+        <li class="md-nav__item"><a href="#pre-reboot-callback" class="md-nav__link">3.26.4.1.4. pre_reboot_callback</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#process-of-acore-controlling-the-mcu-ota" class="md-nav__link">3.26.4.2. Process of Acore Controlling the MCU OTA</a>
+        </li>
+        <li class="md-nav__item"><a href="#user-defined-feature-addition" class="md-nav__link">3.26.4.3. User-Defined Feature Addition</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_service_ota_4_flash_write_protection_en.html" class="md-nav__link">3.26.5. Custom Flash write protection function added</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-3-user-function-en--page-root" class="md-nav__link">3.26.4. OTA Custom Feature Addition</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#callback-function-description" class="md-nav__link">3.26.4.1. Callback Function Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#start-ota-callback" class="md-nav__link">3.26.4.1.1. start_ota_callback</a>
+        </li>
+        <li class="md-nav__item"><a href="#abandon-ota-callback" class="md-nav__link">3.26.4.1.2. abandon_ota_callback</a>
+        </li>
+        <li class="md-nav__item"><a href="#post-ota-callback" class="md-nav__link">3.26.4.1.3. post_ota_callback</a>
+        </li>
+        <li class="md-nav__item"><a href="#pre-reboot-callback" class="md-nav__link">3.26.4.1.4. pre_reboot_callback</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#process-of-acore-controlling-the-mcu-ota" class="md-nav__link">3.26.4.2. Process of Acore Controlling the MCU OTA</a>
+        </li>
+        <li class="md-nav__item"><a href="#user-defined-feature-addition" class="md-nav__link">3.26.4.3. User-Defined Feature Addition</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="ota-custom-feature-addition">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-3-user-function-en--page-root"><span class="section-number">3.26.4. </span>OTA Custom Feature Addition<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-ota-mcu-service-ota-3-user-function-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="callback-function-description">
+<h2 id="callback-function-description"><span class="section-number">3.26.4.1. </span>Callback Function Description<a class="headerlink" href="#callback-function-description" title="Link to this heading">¶</a></h2>
+<p>In order to support the customer-side custom feature requirements at key process nodes throughout the OTA process, the following four callback functions have been added.</p>
+<p>Return Value Description</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">E_Ret_Success</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">,</span>
+<span class="w">    </span><span class="n">E_Ret_Fail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1U</span><span class="p">,</span>
+<span class="w">    </span><span class="n">E_Ret_Pending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2U</span><span class="p">,</span>
+<span class="p">}</span><span class="w"> </span><span class="n">Ota_ReturnType</span><span class="p">;</span>
+</pre></div>
+</div>
+<section id="start-ota-callback">
+<h3 id="start-ota-callback"><span class="section-number">3.26.4.1.1. </span>start_ota_callback<a class="headerlink" href="#start-ota-callback" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>callback
+Name</strong></p></td>
+<td colspan="2"><p>start_ota_callback</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Syntax</strong></p></td>
+<td colspan="2"><p>Ota_ReturnType start_ota_callback(void)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parameters(out)</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Return value</strong></p></td>
+<td><p>E_Ret_Success</p></td>
+<td><p>Function execution completed, and succeeded.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>E_Ret_Fail</p></td>
+<td><p>Function execution completed, but failed.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>E_Ret_Pending</p></td>
+<td><p>If an asynchronous operation in the function has not been completed, this value will be returned. The callback function will continue to be invoked in the next periodic task cycle.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="2"><p>The callback function triggered at the start of the OTA process, which can be customized and implemented by users. This callback supports asynchronous function calls.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="abandon-ota-callback">
+<h3 id="abandon-ota-callback"><span class="section-number">3.26.4.1.2. </span>abandon_ota_callback<a class="headerlink" href="#abandon-ota-callback" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>callback
+Name</strong></p></td>
+<td colspan="2"><p>abandon_ota_callback</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Syntax</strong></p></td>
+<td colspan="2"><p>Ota_ReturnType abandon_ota_callback(void)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parameters(out)</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Return value</strong></p></td>
+<td><p>E_Ret_Success</p></td>
+<td><p>Function execution completed, and succeeded.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>E_Ret_Fail</p></td>
+<td><p>Function execution completed, but failed.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>E_Ret_Pending</p></td>
+<td><p>If an asynchronous operation in the function has not been completed, this value will be returned. The callback function will continue to be invoked in the next periodic task cycle.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="2"><p>The callback function triggered when OTA fails, which can be customized and implemented by users. This callback supports asynchronous function calls.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="post-ota-callback">
+<h3 id="post-ota-callback"><span class="section-number">3.26.4.1.3. </span>post_ota_callback<a class="headerlink" href="#post-ota-callback" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>callback
+Name</strong></p></td>
+<td colspan="2"><p>post_ota_callback</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Syntax</strong></p></td>
+<td colspan="2"><p>Ota_ReturnType post_ota_callback(void)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parameters(out)</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Return value</strong></p></td>
+<td><p>E_Ret_Success</p></td>
+<td><p>Function execution completed, and succeeded.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>E_Ret_Fail</p></td>
+<td><p>Function execution completed, but failed.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>E_Ret_Pending</p></td>
+<td><p>If an asynchronous operation in the function has not been completed, this value will be returned. The callback function will continue to be invoked in the next periodic task cycle.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="2"><p>The callback function triggered after the image update operation is completed, which can be customized and implemented by users. This callback supports asynchronous function calls.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pre-reboot-callback">
+<h3 id="pre-reboot-callback"><span class="section-number">3.26.4.1.4. </span>pre_reboot_callback<a class="headerlink" href="#pre-reboot-callback" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>callback
+Name</strong></p></td>
+<td colspan="2"><p>pre_reboot_callback</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Syntax</strong></p></td>
+<td colspan="2"><p>Ota_ReturnType pre_reboot_callback(void)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parameters(out)</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Return value</strong></p></td>
+<td><p>E_Ret_Success</p></td>
+<td><p>Function execution completed, and succeeded.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>E_Ret_Fail</p></td>
+<td><p>Function execution completed, but failed.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>E_Ret_Pending</p></td>
+<td><p>If an asynchronous operation in the function has not been completed, this value will be returned. The callback function will continue to be invoked in the next periodic task cycle.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="2"><p>The callback function that is called after the OTA is successful, before the reboot. The specific features can be customized and added by users. This callback supports asynchronous function calls.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="process-of-acore-controlling-the-mcu-ota">
+<h2 id="process-of-acore-controlling-the-mcu-ota"><span class="section-number">3.26.4.2. </span>Process of Acore Controlling the MCU OTA<a class="headerlink" href="#process-of-acore-controlling-the-mcu-ota" title="Link to this heading">¶</a></h2>
+<p>The overall process of Acore controlling the MCU OTA is as follows:</p>
+<img alt="../../../_images/image51.png" class="align-center" src="../../../_images/image51.png"/>
+<ul class="simple">
+<li><p>When the OTA process begins, Acore sends the start_ota command to the MCU, and the MCU will call the start_ota_callback.</p></li>
+<li><p>If an exception occurs during the OTA process, Acore receives the exception return packet and sends abandon_ota command to the MCU. The MCU will call the abandon_ota_callback.</p></li>
+<li><p>After all OTA image update operations are completed, Acore sends the post_ota command to the MCU, and the MCU will call the post_ota_callback.</p></li>
+<li><p>When all OTA operations are finished, before rebooting, Acore sends the pre_reboot command to the MCU, and the MCU will call the pre_reboot_callback. After execution is completed, it returns a success command to Acore. Acore will only perform the reboot operation after receiving the successful response.</p></li>
+</ul>
+</section>
+<section id="user-defined-feature-addition">
+<h2 id="user-defined-feature-addition"><span class="section-number">3.26.4.3. </span>User-Defined Feature Addition<a class="headerlink" href="#user-defined-feature-addition" title="Link to this heading">¶</a></h2>
+<p>For user-defined features, simply implement the corresponding features in the callback functions mentioned above. The relevant code file is located in Service/HouseKeeping/OtaFlash/src/OtaFlash_UserFun.c.</p>
+<ul class="simple">
+<li><p>For synchronous operations, the callback function should execute and return the result directly.</p></li>
+<li><p>For asynchronous operations, the callback function also supports this. In the example code below, taking the asynchronous Fls_Read operation as an example, if the Fls_Read operation is not completed, the function can return the E_Ret_Pending status. The callback will be called again during the next periodic task when OtaFlash_MainFunction is called, until the callback function returns E_Ret_Success or E_Ret_Fail.</p></li>
+</ul>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">Ota_ReturnType</span><span class="w"> </span><span class="nf">post_ota_callback</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">readflashstatus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FALSE</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">readflashstatus</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FALSE</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">//Example code, Flash read operation, asynchronous operation</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Fls_Read</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">E_OK</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">E_Ret_Pending</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">//Obtain the execution result of the asynchronous function. If it is in BUSY state, return Pending directly.</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">MEMIF_IDLE</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Fls_GetStatus</span><span class="p">())</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">readflashstatus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TRUE</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_Ret_Pending</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">readflashstatus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FALSE</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Verify_Info</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">TRUE</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_Ret_Success</span><span class="p">;</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_Ret_Fail</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_service_ota_2_integration_en.html" title="3.26.3. Integration Guide"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.26.3. </span>Integration Guide </span>
+              </div>
+            </a>
+          
+          
+            <a href="mcu_service_ota_4_flash_write_protection_en.html" title="3.26.5. Custom Flash write protection function added"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.26.5. </span>Custom Flash write protection function added </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

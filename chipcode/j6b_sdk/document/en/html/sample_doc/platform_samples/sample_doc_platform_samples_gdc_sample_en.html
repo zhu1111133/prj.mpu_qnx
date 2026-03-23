@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.4. gdc sample</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="1.5. gdc correctness sample" href="sample_doc_platform_samples_gdc_correctness_sample_en.html" />
+    <link rel="prev" title="1.3. camera partial good and recovery sample" href="sample_doc_platform_samples_camera_partial_good_and_recovery_sample_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#sample_doc/platform_samples/sample_doc_platform_samples_gdc_sample_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 1.4. gdc sample </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Sample User Guide</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>Platform Sample</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Sample User Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. Platform Sample</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_sample_en.html" class="md-nav__link">1.1. camera sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_diag_sample_en.html" class="md-nav__link">1.2. camera diag sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_partial_good_and_recovery_sample_en.html" class="md-nav__link">1.3. camera partial good and recovery sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.4. gdc sample </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.4. gdc sample</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-gdc-sample-en--page-root" class="md-nav__link">1.4. gdc sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">1.4.1. Overview</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#software-architecture-description" class="md-nav__link">1.4.1.1. Software Architecture Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#code-location-and-directory-structure" class="md-nav__link">1.4.1.2. Code Location and Directory Structure</a>
+        </li>
+        <li class="md-nav__item"><a href="#api-workflow" class="md-nav__link">1.4.1.3. API Workflow</a>
+        </li>
+        <li class="md-nav__item"><a href="#custom-coordinate-point-generation" class="md-nav__link">1.4.1.4. Custom Coordinate Point Generation</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">1.4.2. Compilation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#compilation-environment" class="md-nav__link">1.4.2.1. Compilation Environment</a>
+        </li>
+        <li class="md-nav__item"><a href="#compilation-instruction" class="md-nav__link">1.4.2.2. Compilation Instruction</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#execution" class="md-nav__link">1.4.3. Execution</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#platform-support-explanation" class="md-nav__link">1.4.3.1. Platform Support Explanation</a>
+        </li>
+        <li class="md-nav__item"><a href="#deployment-and-configuration-on-the-board" class="md-nav__link">1.4.3.2. Deployment and Configuration on the Board</a>
+        </li>
+        <li class="md-nav__item"><a href="#operation-guide" class="md-nav__link">1.4.3.3. Operation Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#operation-method" class="md-nav__link">1.4.3.3.1. Operation Method</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-description" class="md-nav__link">1.4.3.3.2. Parameter Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#explanation-of-the-running-result" class="md-nav__link">1.4.3.3.3. Explanation of the Running Result</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#overview" class="md-nav__link">1.4.1. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#compilation" class="md-nav__link">1.4.2. Compilation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#execution" class="md-nav__link">1.4.3. Execution</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_correctness_sample_en.html" class="md-nav__link">1.5. gdc correctness sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_scenario_sample_qnx_en.html" class="md-nav__link">1.6. vio scenario sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_full_link_sample_qnx_en.html" class="md-nav__link">1.7. vio full link sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_ipc_sample_en.html" class="md-nav__link">1.8. IPC Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_high_temperature_sample_en.html" class="md-nav__link">1.9. high temperature sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_diagnose_sample_qnx_en.html" class="md-nav__link">1.10. Diagnose Sample (Acore)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_camsys_en.html" class="md-nav__link">1.11. 4V surround view quick launch sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_construction_sample_en.html" class="md-nav__link">1.12. mcu construction sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_provision_sample_en.html" class="md-nav__link">1.13. MCU Provision Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_store_hsmlog_to_flash_en.html" class="md-nav__link">1.14. Store HSM log to flash Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_crypto_keystore_sample_en.html" class="md-nav__link">1.15. Crypto Keystore Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_display_sample_qnx_en.html" class="md-nav__link">1.16. display sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_pym_sample_en.html" class="md-nav__link">1.17. pym sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_isp_sample_qnx_en.html" class="md-nav__link">1.18. ISP Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_decoder_sample_en.html" class="md-nav__link">1.19. Codec Decoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_encoder_sample_en.html" class="md-nav__link">1.20. Codec Encoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_hbmem_sample_qnx_en.html" class="md-nav__link">1.21. Hbmem Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_can_sample_qnx_en.html" class="md-nav__link">1.22. Can Transfer Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_timesync_sample_qnx_en.html" class="md-nav__link">1.23. timesync sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vdsp_sample_en.html" class="md-nav__link">1.24. VDSP sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_safetylib_sample_qnx_en.html" class="md-nav__link">1.25. MCU SafetyLib sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_chip_log_sample_qnx_en.html" class="md-nav__link">1.26. Chip Log Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_power_control_qnx_en.html" class="md-nav__link">1.27. Power Management Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypto_sample_qnx_en.html" class="md-nav__link">1.28. Crypto Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_cert_sample_qnx_en.html" class="md-nav__link">1.29. Cert Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_secure_storage_sample_qnx_en.html" class="md-nav__link">1.30. Secure Storage Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypted_file_sample_qnx_en.html" class="md-nav__link">1.31. Crypted File Sample</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-gdc-sample-en--page-root" class="md-nav__link">1.4. gdc sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">1.4.1. Overview</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#software-architecture-description" class="md-nav__link">1.4.1.1. Software Architecture Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#code-location-and-directory-structure" class="md-nav__link">1.4.1.2. Code Location and Directory Structure</a>
+        </li>
+        <li class="md-nav__item"><a href="#api-workflow" class="md-nav__link">1.4.1.3. API Workflow</a>
+        </li>
+        <li class="md-nav__item"><a href="#custom-coordinate-point-generation" class="md-nav__link">1.4.1.4. Custom Coordinate Point Generation</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">1.4.2. Compilation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#compilation-environment" class="md-nav__link">1.4.2.1. Compilation Environment</a>
+        </li>
+        <li class="md-nav__item"><a href="#compilation-instruction" class="md-nav__link">1.4.2.2. Compilation Instruction</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#execution" class="md-nav__link">1.4.3. Execution</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#platform-support-explanation" class="md-nav__link">1.4.3.1. Platform Support Explanation</a>
+        </li>
+        <li class="md-nav__item"><a href="#deployment-and-configuration-on-the-board" class="md-nav__link">1.4.3.2. Deployment and Configuration on the Board</a>
+        </li>
+        <li class="md-nav__item"><a href="#operation-guide" class="md-nav__link">1.4.3.3. Operation Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#operation-method" class="md-nav__link">1.4.3.3.1. Operation Method</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-description" class="md-nav__link">1.4.3.3.2. Parameter Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#explanation-of-the-running-result" class="md-nav__link">1.4.3.3.3. Explanation of the Running Result</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="gdc-sample">
+<h1 id="sample-doc-platform-samples-sample-doc-platform-samples-gdc-sample-en--page-root"><span class="section-number">1.4. </span>gdc sample<a class="headerlink" href="#sample-doc-platform-samples-sample-doc-platform-samples-gdc-sample-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="overview">
+<h2 id="overview"><span class="section-number">1.4.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>This sample uses GDC module to transform the view angle,
+correct the distortion and rotate the image at the specified angle (0, 90, 180, 270).</p>
+<section id="software-architecture-description">
+<h3 id="software-architecture-description"><span class="section-number">1.4.1.1. </span>Software Architecture Description<a class="headerlink" href="#software-architecture-description" title="Link to this heading">¶</a></h3>
+<p>This sample adopts the feedback method, which involves reading files from the system storage and using them as input images for GDC.</p>
+<p>This sample calculates GDC coordinate points to generate a binary file dependent on <code class="docutils literal notranslate"><span class="pre">libgdcbin.so</span></code>, and uses VIO API to implement the entire data path, completing the GDC processing.</p>
+<p>The software control diagram is as follows:</p>
+<img alt="../../_images/software_arch2.png" src="../../_images/software_arch2.png"/>
+</section>
+<section id="code-location-and-directory-structure">
+<h3 id="code-location-and-directory-structure"><span class="section-number">1.4.1.2. </span>Code Location and Directory Structure<a class="headerlink" href="#code-location-and-directory-structure" title="Link to this heading">¶</a></h3>
+<p>The code for this sample is located in the project directory:
+<code class="docutils literal notranslate"><span class="pre">{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_sample</span></code>;</p>
+<p>The root directory contains <code class="docutils literal notranslate"><span class="pre">Kconfig</span></code> and <code class="docutils literal notranslate"><span class="pre">Makefile</span></code> for external interfaces.
+<code class="docutils literal notranslate"><span class="pre">Kconfig</span></code> is used to control whether this sample is included in the overall compilation.
+The cfg directory contains VPM config files used in this sample,
+and the res directory contains resource files such as YUV files, GDC config files, and config.txt.
+<code class="docutils literal notranslate"><span class="pre">Makefile</span></code> in the src directory is used for compiling the files within that directory.</p>
+<p><code class="docutils literal notranslate"><span class="pre">gdc_sample.c</span></code> is the file where the main function is located.</p>
+</section>
+<section id="api-workflow">
+<h3 id="api-workflow"><span class="section-number">1.4.1.3. </span>API Workflow<a class="headerlink" href="#api-workflow" title="Link to this heading">¶</a></h3>
+<p>The API workflow diagram is as follows:</p>
+<img alt="../../_images/gdc_feedback_flowchart1.png" src="../../_images/gdc_feedback_flowchart1.png"/>
+</section>
+<section id="custom-coordinate-point-generation">
+<h3 id="custom-coordinate-point-generation"><span class="section-number">1.4.1.4. </span>Custom Coordinate Point Generation<a class="headerlink" href="#custom-coordinate-point-generation" title="Link to this heading">¶</a></h3>
+<p>When using the custom mode, custom coordinate points need to be provided for GDC. During GDC initialization stage, these points will be read based on the file path filled in the json.
+These custom coordinate points can be generated using OpenCV. The key function is cv::initUndistortRectifyMap. The description of this function can be found on the OpenCV official website or other public websites, which will not be introduced in this article.
+Regarding how to generate custom coordinate points using OpenCV, you can refer to the content related to GDC_OPENCV_GENERATE_CONFIG in <a class="reference internal" href="sample_doc_platform_samples_gdc_correctness_sample_en.html"><span class="doc">gdc correctness sample</span></a> .</p>
+</section>
+</section>
+<section id="compilation">
+<h2 id="compilation"><span class="section-number">1.4.2. </span>Compilation<a class="headerlink" href="#compilation" title="Link to this heading">¶</a></h2>
+<section id="compilation-environment">
+<h3 id="compilation-environment"><span class="section-number">1.4.2.1. </span>Compilation Environment<a class="headerlink" href="#compilation-environment" title="Link to this heading">¶</a></h3>
+<p>The compilation environment for this sample uses the build tool in the SDK. Please refer to: <a class="reference internal" href="../../j6_sysdev/build/j6_sysdev_build_qnx_en.html#build-environment-setup"><span class="std std-ref">Build Environment Setup</span></a>.</p>
+</section>
+<section id="compilation-instruction">
+<h3 id="compilation-instruction"><span class="section-number">1.4.2.2. </span>Compilation Instruction<a class="headerlink" href="#compilation-instruction" title="Link to this heading">¶</a></h3>
+<p>Compilation of this sample depends on header files related to the VPS system:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_vin_data_info.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_vpm_data_info.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_vio_interface.h"</span>
+</pre></div>
+</div>
+<p>The following libraries are required for compilation:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">LIBS</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="o">-</span><span class="n">lvio</span><span class="w"> </span><span class="o">-</span><span class="n">lpthread</span><span class="w"> </span><span class="o">-</span><span class="n">lalog</span><span class="w"> </span><span class="o">-</span><span class="n">lhbmem</span><span class="w"> </span><span class="o">-</span><span class="n">lgdcbin</span>
+</pre></div>
+</div>
+<p>Compilation Command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Navigate to the SDK directory {sdk_dir} and source the build environment (refer to above).</span>
+<span class="c1"># Compile this sample:</span>
+bdm<span class="w"> </span>libvio-gdc-sample
+<span class="c1"># Output files:</span>
+<span class="o">{</span>sdk_dir<span class="o">}</span>/out/debug-qnx-64/target/deploy/app/sample/S83_Sample/S83E04_Module/gdc_sample
+</pre></div>
+</div>
+</section>
+</section>
+<section id="execution">
+<h2 id="execution"><span class="section-number">1.4.3. </span>Execution<a class="headerlink" href="#execution" title="Link to this heading">¶</a></h2>
+<section id="platform-support-explanation">
+<h3 id="platform-support-explanation"><span class="section-number">1.4.3.1. </span>Platform Support Explanation<a class="headerlink" href="#platform-support-explanation" title="Link to this heading">¶</a></h3>
+<p>J6B Evm</p>
+</section>
+<section id="deployment-and-configuration-on-the-board">
+<h3 id="deployment-and-configuration-on-the-board"><span class="section-number">1.4.3.2. </span>Deployment and Configuration on the Board<a class="headerlink" href="#deployment-and-configuration-on-the-board" title="Link to this heading">¶</a></h3>
+<p>After flashing the system software image, the executable file of this sample is located at:
+<code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample</span></code>;</p>
+<p>The required VPM configuration file <code class="docutils literal notranslate"><span class="pre">vpm_config.json</span></code> is located at:
+<code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/</span></code>,
+GDC configuration file <code class="docutils literal notranslate"><span class="pre">layout.json</span></code> and the input YUV image is located at:
+<code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/</span></code>.</p>
+<p>Users can also modify the above configuration files after changing the permissions of the
+<code class="docutils literal notranslate"><span class="pre">/app</span></code> partition to read-write using the command
+<code class="docutils literal notranslate"><span class="pre">mount</span> <span class="pre">-uw</span> <span class="pre">/app/</span></code> .</p>
+</section>
+<section id="operation-guide">
+<h3 id="operation-guide"><span class="section-number">1.4.3.3. </span>Operation Guide<a class="headerlink" href="#operation-guide" title="Link to this heading">¶</a></h3>
+<section id="operation-method">
+<h4 id="operation-method"><span class="section-number">1.4.3.3.1. </span>Operation Method<a class="headerlink" href="#operation-method" title="Link to this heading">¶</a></h4>
+<p>This sample demonstrates two transformation modes:
+affine mode (linear transformation) and custom mode (user-customized transformation with a customizable grid for transformation).</p>
+<p>For affine mode with a 0-degree rotation, execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span><span class="m">0</span>
+</pre></div>
+</div>
+<p>For affine mode with a 0-degree rotation, y_plane pixel format set to 1 (10bit), execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config_y10bit.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_y10.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span><span class="m">0</span>
+</pre></div>
+</div>
+<p>For affine mode with a 0-degree rotation, y_plane pixel format set to 2 (12bit), execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config_y12bit.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_y12.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span><span class="m">0</span>
+</pre></div>
+</div>
+<p>For affine mode with a 90-degree rotation, execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p_rotate_90/vpm_config.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_90_affine.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span><span class="m">90</span>
+</pre></div>
+</div>
+<p>For affine mode with a 90-degree rotation, y_plane pixel format set to 1 (10bit), execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p_rotate_90/vpm_config_y10bit.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_90_affine.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_y10.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span><span class="m">90</span>
+</pre></div>
+</div>
+<p>For affine mode with a 90-degree rotation, y_plane pixel format set to 2 (12bit), execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p_rotate_90/vpm_config_y12bit.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_90_affine.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_y12.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span><span class="m">90</span>
+</pre></div>
+</div>
+<p>For affine mode with a 180-degree rotation, execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_180_affine.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span><span class="m">180</span>
+</pre></div>
+</div>
+<p>For affine mode with a 180-degree rotation, y_plane pixel format set to 1 (10bit), execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config_y10bit.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_180_affine.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_y10.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span><span class="m">180</span>
+</pre></div>
+</div>
+<p>For affine mode with a 180-degree rotation, y_plane pixel format set to 2 (12bit), execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config_y12bit.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_180_affine.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_y12.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span><span class="m">180</span>
+</pre></div>
+</div>
+<p>For affine mode with a 270-degree rotation, execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p_rotate_90/vpm_config.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_270_affine.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span><span class="m">270</span>
+</pre></div>
+</div>
+<p>For affine mode with a 270-degree rotation, y_plane pixel format set to 1 (10bit), execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p_rotate_90/vpm_config_y10bit.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_270_affine.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_y10.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span><span class="m">270</span>
+</pre></div>
+</div>
+<p>For affine mode with a 270-degree rotation, y_plane pixel format set to 2 (12bit), execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p_rotate_90/vpm_config_y12bit.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_270_affine.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_y12.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span><span class="m">270</span>
+</pre></div>
+</div>
+<p>For custom mode corrects the front-view distorted image, execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_720p/vpm_config_560x258.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_0_layout.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_0.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>For custom mode corrects the right-view distorted image, execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_720p/vpm_config_272x516.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_2_layout.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_2.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>For custom mode corrects the rear-view distorted image, execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_720p/vpm_config_560x258.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_1_layout.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_1.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>For custom mode corrects the left-view distorted image, execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_720p/vpm_config_272x516.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_3_layout.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_3.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>In particular, for J6B memory out-of-bounds detection, use vpm_config with a buffer smaller than the input/output size in gdc_config, execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_720p/vpm_config_272x516.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_270_affine.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_3.yuv
+</pre></div>
+</div>
+</section>
+<section id="parameter-description">
+<h4 id="parameter-description"><span class="section-number">1.4.3.3.2. </span>Parameter Description<a class="headerlink" href="#parameter-description" title="Link to this heading">¶</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">gdc_sample</span></code>: The name of the application.</p>
+<p>The following table provides explanations for specific parameters:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Mandatory</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>-v</p></td>
+<td><p>Specifying the VPM configuration file</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>-g</p></td>
+<td><p>Specifying the GDC configuration file</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>-p</p></td>
+<td><p>Specifying the pipeline id</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>-y</p></td>
+<td><p>Specifying the input YUV image</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>-l</p></td>
+<td><p>Specifying loop numbers of each pipeline</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p>-s</p></td>
+<td><p>Specifying whether to save the output YUV image file, 0: No, 1: Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p>-d</p></td>
+<td><p>Specifying the degree of rotation</p></td>
+<td><p>No</p></td>
+</tr>
+</tbody>
+</table>
+<p>For example, for affine mode with a 0-degree rotation,
+execute the following command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config.json<span class="w"> </span><span class="se">\</span>
+-g<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json<span class="w"> </span><span class="se">\</span>
+-y<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv<span class="w"> </span>-p<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span><span class="m">0</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-v</span></code> parameter <code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config.json</span></code> specifies the location of the VPM configuration file. The specific configurations inside the JSON file can be referred to in <a class="reference internal" href="../../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_vpm_en.html#vps-config-description"><span class="std std-ref">VPM Configuration</span></a> .</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-g</span></code> parameter <code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json</span></code> specifies the location of the GDC configuration file. The specific configurations inside the JSON file can be referred to in <a class="reference internal" href="../../pc_tools/gdc_gui_tool/j6_media_debug_gdc_GDC_GUI_TOOL_debug_en.html#config-file-introduct"><span class="std std-ref">Configuration File Description and Effects</span></a> .</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-p</span></code> parameter set to 0 enables data flow for pipe0.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-y</span></code> parameter <code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv</span></code> specifies the input YUV image.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-l</span></code> parameter set to 1 specifies that the number of loops to run is 1.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-s</span></code> parameter set to 1 specifies that the output YUV image file should be saved in the current directory.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-d</span></code> parameter set to 0 specifies that the degree of rotation is 0.</p></li>
+</ul>
+<p>Help menu:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>**********************show help**********************
+Usage: ./gdc_sample
+-v --vpm_config_file          vpm.json
+-g --gdc_config_file          gdc.json
+-p --cam_default_pipe         configure the default pipeline id
+-y --input_yuv_img_file       input yuv420sp file
+-l --loop_count               loop count for every pipe running
+-s --save_to_yuvfile          0: off, 1: save 1 yuv file
+-d --degree_config            degree of rotation
+Example:
+./gdc_sample -v vpm.json -g gdc.json -y 1080p.yuv -p 0 -l 10 -s 1 -d 0
+
+********************show help end********************
+</pre></div>
+</div>
+</section>
+<section id="explanation-of-the-running-result">
+<h4 id="explanation-of-the-running-result"><span class="section-number">1.4.3.3.3. </span>Explanation of the Running Result<a class="headerlink" href="#explanation-of-the-running-result" title="Link to this heading">¶</a></h4>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<div class="line-block">
+<div class="line">When the y_plane pixel format is 1 or 2,</div>
+<div class="line">sample will dump two images when saving the image. One is the original image,</div>
+<div class="line">and the other is converted from the original image. Its y_plane is the normal 8-bit.</div>
+<div class="line">This image can be viewed through a regular image browser,</div>
+<div class="line">and the effect is roughly the same as that of the same group of samples. It will not be shown below.</div>
+</div>
+</div>
+<p>In affine mode, the input original image is as follows:</p>
+<img alt="../../_images/affine_orin.png" src="../../_images/affine_orin.png"/>
+<p>The result of executing affine mode with a 0-degree rotation is as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>gdc<span class="w"> </span>gen<span class="w"> </span>cfg_buf<span class="w"> </span>5d3ff52010,<span class="w"> </span>size<span class="w"> </span><span class="m">7756</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>pipe<span class="o">(</span><span class="m">0</span><span class="o">)</span><span class="w"> </span>cfg_buf<span class="o">(</span>5d3ff52010<span class="o">)</span><span class="w"> </span>size<span class="o">(</span><span class="m">7756</span><span class="o">)</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>pipe<span class="o">(</span><span class="m">0</span><span class="o">)</span>gdc<span class="w"> </span>bin<span class="w"> </span>update<span class="w"> </span><span class="k">done</span>.File<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json<span class="w"> </span>size<span class="w"> </span><span class="m">7756</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span><span class="o">(</span>read_yuv420_file<span class="o">)</span>:file<span class="w"> </span>read<span class="o">(</span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv<span class="o">)</span>,<span class="w"> </span>y_size<span class="o">(</span><span class="m">2073600</span><span class="o">)</span>,<span class="w"> </span>uv_size<span class="o">(</span><span class="m">1036800</span><span class="o">)</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>filedump<span class="o">(</span>./gdc_out_1920x1080_1.yuv,<span class="w"> </span>size<span class="o">(</span><span class="m">2073600</span><span class="o">)</span><span class="w"> </span>is<span class="w"> </span>successed
+</pre></div>
+</div>
+<p>The output image is gdc_out_1920x1080_1.yuv:</p>
+<img alt="../../_images/affine_0_output.png" src="../../_images/affine_0_output.png"/>
+<p>The result of executing affine mode with a 90-degree rotation is as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>gdc<span class="w"> </span>gen<span class="w"> </span>cfg_buf<span class="w"> </span>442db55010,<span class="w"> </span>size<span class="w"> </span><span class="m">8020</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>pipe<span class="o">(</span><span class="m">0</span><span class="o">)</span><span class="w"> </span>cfg_buf<span class="o">(</span>442db55010<span class="o">)</span><span class="w"> </span>size<span class="o">(</span><span class="m">8020</span><span class="o">)</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>pipe<span class="o">(</span><span class="m">0</span><span class="o">)</span>gdc<span class="w"> </span>bin<span class="w"> </span>update<span class="w"> </span><span class="k">done</span>.File<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_90_affine.json<span class="w"> </span>size<span class="w"> </span><span class="m">8020</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span><span class="o">(</span>read_yuv420_file<span class="o">)</span>:file<span class="w"> </span>read<span class="o">(</span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv<span class="o">)</span>,<span class="w"> </span>y_size<span class="o">(</span><span class="m">2073600</span><span class="o">)</span>,<span class="w"> </span>uv_size<span class="o">(</span><span class="m">1036800</span><span class="o">)</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>filedump<span class="o">(</span>./gdc_out_1088x1920_1.yuv,<span class="w"> </span>size<span class="o">(</span><span class="m">2088960</span><span class="o">)</span><span class="w"> </span>is<span class="w"> </span>successed
+</pre></div>
+</div>
+<p>The output image is gdc_out_1088x1920_1.yuv:</p>
+<img alt="../../_images/affine_90_output.png" src="../../_images/affine_90_output.png"/>
+<p>Attention: After rotating a 1920x1080 image with a width of 1080,
+the buffer allocation and settings will align this size to 16, making it 1088.
+Therefore, the green border on the right side of the image is a normal phenomenon.</p>
+<p>The result of executing affine mode with a 180-degree rotation is as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>gdc<span class="w"> </span>gen<span class="w"> </span>cfg_buf<span class="w"> </span>227a885010,<span class="w"> </span>size<span class="w"> </span><span class="m">7756</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>pipe<span class="o">(</span><span class="m">0</span><span class="o">)</span><span class="w"> </span>cfg_buf<span class="o">(</span>227a885010<span class="o">)</span><span class="w"> </span>size<span class="o">(</span><span class="m">7756</span><span class="o">)</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>pipe<span class="o">(</span><span class="m">0</span><span class="o">)</span>gdc<span class="w"> </span>bin<span class="w"> </span>update<span class="w"> </span><span class="k">done</span>.File<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_180_affine.json<span class="w"> </span>size<span class="w"> </span><span class="m">7756</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span><span class="o">(</span>read_yuv420_file<span class="o">)</span>:file<span class="w"> </span>read<span class="o">(</span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv<span class="o">)</span>,<span class="w"> </span>y_size<span class="o">(</span><span class="m">2073600</span><span class="o">)</span>,<span class="w"> </span>uv_size<span class="o">(</span><span class="m">1036800</span><span class="o">)</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>filedump<span class="o">(</span>./gdc_out_1920x1080_1.yuv,<span class="w"> </span>size<span class="o">(</span><span class="m">2073600</span><span class="o">)</span><span class="w"> </span>is<span class="w"> </span>successed
+</pre></div>
+</div>
+<p>The output image is gdc_out_1920x1080_1.yuv:</p>
+<img alt="../../_images/affine_180_output.png" src="../../_images/affine_180_output.png"/>
+<p>The result of executing affine mode with a 270-degree rotation is as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>gdc<span class="w"> </span>gen<span class="w"> </span>cfg_buf<span class="w"> </span>1fd5f61010,<span class="w"> </span>size<span class="w"> </span><span class="m">7996</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>pipe<span class="o">(</span><span class="m">0</span><span class="o">)</span><span class="w"> </span>cfg_buf<span class="o">(</span>1fd5f61010<span class="o">)</span><span class="w"> </span>size<span class="o">(</span><span class="m">7996</span><span class="o">)</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>pipe<span class="o">(</span><span class="m">0</span><span class="o">)</span>gdc<span class="w"> </span>bin<span class="w"> </span>update<span class="w"> </span><span class="k">done</span>.File<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_270_affine.json<span class="w"> </span>size<span class="w"> </span><span class="m">7996</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span><span class="o">(</span>read_yuv420_file<span class="o">)</span>:file<span class="w"> </span>read<span class="o">(</span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv<span class="o">)</span>,<span class="w"> </span>y_size<span class="o">(</span><span class="m">2073600</span><span class="o">)</span>,<span class="w"> </span>uv_size<span class="o">(</span><span class="m">1036800</span><span class="o">)</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>filedump<span class="o">(</span>./gdc_out_1088x1920_1.yuv,<span class="w"> </span>size<span class="o">(</span><span class="m">2088960</span><span class="o">)</span><span class="w"> </span>is<span class="w"> </span>successed
+</pre></div>
+</div>
+<p>The output image is gdc_out_1088x1920_1.yuv:</p>
+<img alt="../../_images/affine_270_output.png" src="../../_images/affine_270_output.png"/>
+<p>The result of executing custom mode corrects the front-view distorted image is as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>gdc<span class="w"> </span>gen<span class="w"> </span>cfg_buf<span class="w"> </span>2d800db010,<span class="w"> </span>size<span class="w"> </span><span class="m">6628</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>pipe<span class="o">(</span><span class="m">0</span><span class="o">)</span><span class="w"> </span>cfg_buf<span class="o">(</span>2d800db010<span class="o">)</span><span class="w"> </span>size<span class="o">(</span><span class="m">6628</span><span class="o">)</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>pipe<span class="o">(</span><span class="m">0</span><span class="o">)</span>gdc<span class="w"> </span>bin<span class="w"> </span>update<span class="w"> </span><span class="k">done</span>.File<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_0_layout.json<span class="w"> </span>size<span class="w"> </span><span class="m">6628</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span><span class="o">(</span>read_yuv420_file<span class="o">)</span>:file<span class="w"> </span>read<span class="o">(</span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_0.yuv<span class="o">)</span>,<span class="w"> </span>y_size<span class="o">(</span><span class="m">921600</span><span class="o">)</span>,<span class="w"> </span>uv_size<span class="o">(</span><span class="m">460800</span><span class="o">)</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>filedump<span class="o">(</span>./gdc_out_560x258_1.yuv,<span class="w"> </span>size<span class="o">(</span><span class="m">144480</span><span class="o">)</span><span class="w"> </span>is<span class="w"> </span>successed
+</pre></div>
+</div>
+<p>The input image:</p>
+<img alt="../../_images/custom_0_orin.png" src="../../_images/custom_0_orin.png"/>
+<p>The output image is gdc_out_560x258_1.yuv:</p>
+<img alt="../../_images/custom_0_output.png" src="../../_images/custom_0_output.png"/>
+<p>The result of executing custom mode corrects the right-view distorted image is as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>gdc<span class="w"> </span>gen<span class="w"> </span>cfg_buf<span class="w"> </span>1aeba89010,<span class="w"> </span>size<span class="w"> </span><span class="m">6556</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>pipe<span class="o">(</span><span class="m">0</span><span class="o">)</span><span class="w"> </span>cfg_buf<span class="o">(</span>1aeba89010<span class="o">)</span><span class="w"> </span>size<span class="o">(</span><span class="m">6556</span><span class="o">)</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>pipe<span class="o">(</span><span class="m">0</span><span class="o">)</span>gdc<span class="w"> </span>bin<span class="w"> </span>update<span class="w"> </span><span class="k">done</span>.File<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_2_layout.json<span class="w"> </span>size<span class="w"> </span><span class="m">6556</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span><span class="o">(</span>read_yuv420_file<span class="o">)</span>:file<span class="w"> </span>read<span class="o">(</span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_2.yuv<span class="o">)</span>,<span class="w"> </span>y_size<span class="o">(</span><span class="m">921600</span><span class="o">)</span>,<span class="w"> </span>uv_size<span class="o">(</span><span class="m">460800</span><span class="o">)</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>filedump<span class="o">(</span>./gdc_out_272x516_1.yuv,<span class="w"> </span>size<span class="o">(</span><span class="m">140352</span><span class="o">)</span><span class="w"> </span>is<span class="w"> </span>successed
+</pre></div>
+</div>
+<p>The input image:</p>
+<img alt="../../_images/custom_90_orin.png" src="../../_images/custom_90_orin.png"/>
+<p>The output image is gdc_out_272x516_1.yuv:</p>
+<img alt="../../_images/custom_90_output.png" src="../../_images/custom_90_output.png"/>
+<p>The result of executing custom mode corrects the rear-view distorted image is as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>gdc<span class="w"> </span>gen<span class="w"> </span>cfg_buf<span class="w"> </span>1aeba89010,<span class="w"> </span>size<span class="w"> </span><span class="m">6556</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>pipe<span class="o">(</span><span class="m">0</span><span class="o">)</span><span class="w"> </span>cfg_buf<span class="o">(</span>1aeba89010<span class="o">)</span><span class="w"> </span>size<span class="o">(</span><span class="m">6556</span><span class="o">)</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>pipe<span class="o">(</span><span class="m">0</span><span class="o">)</span>gdc<span class="w"> </span>bin<span class="w"> </span>update<span class="w"> </span><span class="k">done</span>.File<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_2_layout.json<span class="w"> </span>size<span class="w"> </span><span class="m">6556</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span><span class="o">(</span>read_yuv420_file<span class="o">)</span>:file<span class="w"> </span>read<span class="o">(</span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_2.yuv<span class="o">)</span>,<span class="w"> </span>y_size<span class="o">(</span><span class="m">921600</span><span class="o">)</span>,<span class="w"> </span>uv_size<span class="o">(</span><span class="m">460800</span><span class="o">)</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>filedump<span class="o">(</span>./gdc_out_272x516_1.yuv,<span class="w"> </span>size<span class="o">(</span><span class="m">140352</span><span class="o">)</span><span class="w"> </span>is<span class="w"> </span>successed
+</pre></div>
+</div>
+<p>The input image:</p>
+<img alt="../../_images/custom_180_orin.png" src="../../_images/custom_180_orin.png"/>
+<p>The output image is gdc_out_560x258_1.yuv:</p>
+<img alt="../../_images/custom_180_output.png" src="../../_images/custom_180_output.png"/>
+<p>The result of executing custom mode corrects the left-view distorted image is as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>gdc<span class="w"> </span>gen<span class="w"> </span>cfg_buf<span class="w"> </span><span class="m">2701390010</span>,<span class="w"> </span>size<span class="w"> </span><span class="m">6676</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>pipe<span class="o">(</span><span class="m">0</span><span class="o">)</span><span class="w"> </span>cfg_buf<span class="o">(</span><span class="m">2701390010</span><span class="o">)</span><span class="w"> </span>size<span class="o">(</span><span class="m">6676</span><span class="o">)</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>pipe<span class="o">(</span><span class="m">0</span><span class="o">)</span>gdc<span class="w"> </span>bin<span class="w"> </span>update<span class="w"> </span><span class="k">done</span>.File<span class="w"> </span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_3_layout.json<span class="w"> </span>size<span class="w"> </span><span class="m">6676</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span><span class="o">(</span>read_yuv420_file<span class="o">)</span>:file<span class="w"> </span>read<span class="o">(</span>/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_3.yuv<span class="o">)</span>,<span class="w"> </span>y_size<span class="o">(</span><span class="m">921600</span><span class="o">)</span>,<span class="w"> </span>uv_size<span class="o">(</span><span class="m">460800</span><span class="o">)</span>
+<span class="o">[</span>DBG<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>filedump<span class="o">(</span>./gdc_out_272x516_1.yuv,<span class="w"> </span>size<span class="o">(</span><span class="m">140352</span><span class="o">)</span><span class="w"> </span>is<span class="w"> </span>successed
+</pre></div>
+</div>
+<p>The input image:</p>
+<img alt="../../_images/custom_270_orin.png" src="../../_images/custom_270_orin.png"/>
+<p>The output image is gdc_out_272x516_1.yuv:</p>
+<img alt="../../_images/custom_270_output.png" src="../../_images/custom_270_output.png"/>
+<p>J6B memory out-of-bounds detection, execution result:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>ERR<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>buffer<span class="w"> </span>size<span class="w"> </span>is<span class="w"> </span>less<span class="w"> </span>than<span class="w"> </span>gdcbin<span class="w"> </span>required<span class="w"> </span>size,<span class="w"> </span>ibuf<span class="w"> </span>size:<span class="w"> </span>1280x720,<span class="w"> </span>buf_num:<span class="w"> </span><span class="m">8</span><span class="p">;</span><span class="w"> </span>obuf<span class="w"> </span>size:<span class="w"> </span>272x516,<span class="w"> </span>buf_num:<span class="w"> </span><span class="m">8</span><span class="p">;</span><span class="w"> </span>gdcbin<span class="w"> </span>ibuf<span class="w"> </span>size:<span class="w"> </span>1920x1080,<span class="w"> </span>obuf<span class="w"> </span>size:<span class="w"> </span>1080x1920.<span class="o">[</span>ERR<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>gdc_cfg_bin_gen<span class="w"> </span>failed<span class="w"> </span>with<span class="w"> </span><span class="k">return</span><span class="w"> </span>value<span class="w"> </span>-1,<span class="w"> </span>config<span class="w"> </span>buffer<span class="w"> </span>address<span class="w"> </span><span class="m">0</span>.
+<span class="o">[</span>ERR<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>gdc_cfg_bin_update<span class="w"> </span>err
+<span class="o">[</span>ERR<span class="o">]</span><span class="w"> </span>gdc:<span class="w"> </span>gdc<span class="w"> </span><span class="nb">test</span><span class="w"> </span>err!test<span class="w"> </span><span class="nv">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>,<span class="w"> </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-1
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="sample_doc_platform_samples_camera_partial_good_and_recovery_sample_en.html" title="1.3. camera partial good and recovery sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.3. </span>camera partial good and recovery sample </span>
+              </div>
+            </a>
+          
+          
+            <a href="sample_doc_platform_samples_gdc_correctness_sample_en.html" title="1.5. gdc correctness sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.5. </span>gdc correctness sample </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

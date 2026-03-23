@@ -1,0 +1,28 @@
+OUT_DIR = ${MODULE_OUT_DIR}/src/flash_cmd
+
+.PHONY: build install clean
+
+KEY_PATH = ${PART_SIGN_KEY}
+IMAGE_DIR = ${PRODUCT_IMAGE_DIR}
+PARTITION_FILE = ${GPT_CONFIG}
+
+build:
+	$(Q)mkdir -p ${OUT_DIR}
+	${SRC_PATH}/src/flash_cmd/flash_write_cmd.py \
+		${KEY_PATH} \
+		${IMAGE_DIR} \
+		${PARTITION_FILE} \
+		${OUT_DIR}
+
+install:
+ifeq ($(HB_PKG_OTAUPDATE_RUNTIME_DEB), y)
+	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/hobot/share/ota
+	install $(OUT_DIR)/* ${MODULE_RUNTIME_DIR}/usr/hobot/share/ota
+endif
+ifeq ($(HB_PKG_OTAUPDATE_DEV_DEB), y)
+	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/share/ota
+	install $(OUT_DIR)/* ${MODULE_DEV_DIR}/usr/hobot/share/ota
+endif
+
+clean:
+	rm -f $(OUT_DIR)/*

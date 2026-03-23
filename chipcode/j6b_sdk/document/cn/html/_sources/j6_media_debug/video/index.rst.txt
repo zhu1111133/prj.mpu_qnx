@@ -1,0 +1,13 @@
+.. generated toc file
+
+CODEC
+======
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6_media_debug_codec_debug_hw_overview.rst
+   ./j6_media_debug_codec_debug_sw_function.rst
+   ./j6_media_debug_codec_debug_dbg_method.rst
+   ./j6_media_debug_codec_debug_scene.rst
+   ./j6_media_debug_codec_debug_FAQ.rst

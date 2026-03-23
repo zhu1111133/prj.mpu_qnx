@@ -1,0 +1,325 @@
+#ifndef HOBOT_YNR_HW_REG_H
+#define HOBOT_YNR_HW_REG_H
+#include "vio_hw_common_api.h"
+
+/**
+ * Maximum number of shadow register sets
+ */
+#define YNR_SHADOW_MAX_NUM		8u
+
+/**
+ * @enum ynr_com_reg
+ * Common registers for YNR channels.
+ * @NO{S09E01C01}
+ */
+enum ynr_com_reg {
+	YNR_CTRL,
+	YNR_FRAME_TAG,
+	YNR_INT_CTRL,
+	YNR_INT,
+	YNR_FRAME_END_CFG,
+	YNR_TIME_OUT,
+
+	YNR_CRC_CTRL,
+	YNR_CRC_INIT_VAL0,
+	YNR_CRC_INIT_VAL1,
+	YNR_CRC_INIT_VAL2,
+	YNR_CRC_XOR_VAL,
+	YNR_CRC_RESULT0,
+	YNR_CRC_RESULT1,
+	YNR_CRC_RESULT2,
+	YNR_CRC_RESULT3,
+	YNR_CRC_RESULT4,
+	YNR_CRC_RESULT5,
+	YNR_CRC_IN_VAL0,
+	YNR_CRC_IN_VAL1,
+	YNR_CRC_IN_VAL2,
+	YNR_CRC_IN_VAL3,
+	NUM_OF_YNR_COM_REG,
+};
+
+/**
+ * @enum ynr_shd_reg
+ * Shadow register of YNR channel.
+ * @NO{S09E01C01}
+ */
+enum ynr_shd_reg {
+	CH_IMG_SIZE,
+	CH_NR2D_EN_CTRL,
+	CH_NR2D_LUT_CTRL0,
+	CH_NR2D_LUT_CTRL1,
+	CH_NR2D_LUT_CTRL2,
+	CH_NR2D_LUT_CTRL3,
+	CH_NR2D_LUT_CTRL4,
+	CH_NR2D_LUT_CTRL5,
+	CH_NR2D_LUT_CTRL6,
+	CH_NR2D_LUT_CTRL7,
+	CH_NR2D_LUT_CTRL8,
+	CH_NR2D_LUT_CTRL9,
+	CH_NR2D_LUT_CTRL10,
+	CH_NR2D_LUT_CTRL11,
+	CH_NR2D_LUT_CTRL12,
+	CH_NR2D_LUT_CTRL13,
+	CH_NR2D_LUT_CTRL14,
+	CH_NR2D_LUT_CTRL15,
+	CH_NR2D_LUT_CTRL16,
+	CH_NR2D_LUT_CTRL17,
+	CH_NR2D_LUT_CTRL18,
+	CH_NR2D_LUT_CTRL19,
+	CH_NR2D_LUT_CTRL20,
+	CH_NR2D_LUT_CTRL21,
+	CH_NR2D_LUT_CTRL22,
+	CH_NR2D_LUT_CTRL23,
+	CH_NR2D_LUT_CTRL24,
+	CH_NR2D_LUT_CTRL25,
+	CH_NR2D_LUT_CTRL26,
+	CH_NR2D_LUT_CTRL27,
+	CH_NR2D_LUT_CTRL28,
+	CH_NR2D_LUT_CTRL29,
+	CH_NR2D_LUT_CTRL30,
+	CH_NR2D_LUT_CTRL31,
+	CH_NR2D_LUT_CTRL32,
+	CH_NR2D_LUT_CTRL33,
+	CH_NR2D_LUT_CTRL34,
+	CH_NR2D_LUT_CTRL35,
+	CH_NR2D_DIST_THD,
+	CH_NR3D_EN_CTRL,
+	CH_NR3D_MD_CTRL,
+	CH_NR3D_MR_CTRL,
+	CH_NR3D_LUT_CTRL0,
+	CH_NR3D_LUT_CTRL1,
+	CH_NR3D_LUT_CTRL2,
+	CH_NR3D_LUT_CTRL3,
+	CH_NR3D_LUT_CTRL4,
+	CH_YNR_BASE_ADDR_0,
+	CH_YNR_BASE_ADDR_1,
+	CH_YNR_BASE_ADDR_2,
+	CH_YNR_BASE_ADDR_3,
+	CH_YNR_BASE_ADDR_4,
+	CH_YNR_BASE_ADDR_5,
+	CH_YNR_BASE_ADDR_6,
+	CH_YNR_BASE_ADDR_7,
+	CH_YNR_STRIDE_LEN_0,
+	CH_YNR_STRIDE_LEN_1,
+	CH_YNR_STRIDE_LEN_2,
+	CH_YNR_STRIDE_LEN_3,
+	NUM_OF_YNR_SHD_REG,
+};
+
+/**
+ * @enum ynr_int_ctrl_field
+ * YNR initialization control register field.
+ * @NO{S09E01C01}
+ */
+enum ynr_int_ctrl_field{
+	YNR_FRAME_START_INT_EN,
+	YNR_FRAME_END_INT_EN,
+	YNR_FRAME_DROP_INT_EN,
+	YNR_TIME_OUT_INT_EN,
+	NR2D_WIDTH_ERR_INT_EN,
+	NR2D_HEIGHT_ERR_INT_EN,
+	NR3D_WIDTH_ERR_INT_EN,
+	NR3D_HEIGHT_ERR_INT_EN,
+	YNR_DMA_WCH_FRAME_DONE_0_INT_EN,
+	YNR_DMA_WCH_FRAME_DONE_1_INT_EN,
+	YNR_DMA_WCH_FRAME_DONE_2_INT_EN,
+	YNR_DMA_RCH_FRAME_DONE_0_INT_EN,
+	YNR_DMA_RCH_FRAME_DONE_1_INT_EN,
+	YNR_DMA_RCH_FRAME_DONE_2_INT_EN,
+	YNR_DMA_RCH_FRAME_DONE_3_INT_EN,
+	YNR_DMA_RCH_FRAME_DONE_4_INT_EN,
+	YNR_DMA_FRAME_DROP_DONE_0_INT_EN,
+	YNR_DMA_FRAME_DROP_DONE_1_INT_EN,
+	YNR_DMA_FRAME_DROP_DONE_2_INT_EN,
+	YNR_DMA_FRAME_DROP_DONE_3_INT_EN,
+	YNR_DMA_FRAME_DROP_DONE_4_INT_EN,
+	YNR_DMA_FRAME_DROP_DONE_5_INT_EN,
+	YNR_DMA_FRAME_DROP_DONE_6_INT_EN,
+	YNR_DMA_FRAME_DROP_DONE_7_INT_EN,
+};
+
+/* #define YNR_INT_ENABLE_VAL (BIT(YNR_FRAME_START_INT_EN) | BIT(YNR_FRAME_END_INT_EN) | BIT(YNR_FRAME_DROP_INT_EN) |\
+						BIT(YNR_TIME_OUT_INT_EN) | BIT(NR2D_WIDTH_ERR_INT_EN) | BIT(NR2D_HEIGHT_ERR_INT_EN) |\
+						BIT(NR3D_WIDTH_ERR_INT_EN) | BIT(NR3D_HEIGHT_ERR_INT_EN) | BIT(YNR_DMA_WCH_FRAME_DONE_0_INT_EN) |\
+						BIT(YNR_DMA_WCH_FRAME_DONE_1_INT_EN) | BIT(YNR_DMA_WCH_FRAME_DONE_2_INT_EN))
+*/
+/**
+ * YNR frame done mask
+ */
+#define YNR_FRAME_DONE_MASK (BIT(YNR_FRAME_END_INT_EN) | BIT(YNR_DMA_WCH_FRAME_DONE_0_INT_EN) |\
+						BIT(YNR_DMA_WCH_FRAME_DONE_1_INT_EN) | BIT(YNR_DMA_WCH_FRAME_DONE_2_INT_EN))
+/**
+ * YNR error IRQ mask
+ */
+#define YNR_ERROR_IRQ_MASK (BIT(YNR_FRAME_DROP_INT_EN) | BIT(YNR_TIME_OUT_INT_EN))
+/**
+ * YNR size error IRQ mask
+ */
+#define YNR_SIZE_ERROR_IRQ_MASK (BIT(NR2D_WIDTH_ERR_INT_EN) | BIT(NR2D_HEIGHT_ERR_INT_EN) |\
+								BIT(NR3D_WIDTH_ERR_INT_EN) | BIT(NR3D_HEIGHT_ERR_INT_EN))
+/**
+ * YNR interrupt enable mask
+ */
+#define YNR_INT_ENABLE_VAL (BIT(YNR_FRAME_START_INT_EN) | BIT(YNR_FRAME_END_INT_EN) | BIT(YNR_FRAME_DROP_INT_EN) |\
+						BIT(NR2D_WIDTH_ERR_INT_EN) | BIT(NR2D_HEIGHT_ERR_INT_EN) | BIT(NR3D_WIDTH_ERR_INT_EN) |\
+						BIT(NR3D_HEIGHT_ERR_INT_EN) | BIT(YNR_DMA_WCH_FRAME_DONE_0_INT_EN) |\
+						BIT(YNR_DMA_WCH_FRAME_DONE_1_INT_EN) | BIT(YNR_DMA_WCH_FRAME_DONE_2_INT_EN))
+#if defined(YNR_IRQ_OPTIMIZE) && defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+#define YNR_INT_ENABLE_VAL_IRQ_OPTIMIZE (BIT(YNR_FRAME_DROP_INT_EN) |\
+						BIT(NR2D_WIDTH_ERR_INT_EN) | BIT(NR2D_HEIGHT_ERR_INT_EN) | BIT(NR3D_WIDTH_ERR_INT_EN) |\
+						BIT(NR3D_HEIGHT_ERR_INT_EN) | BIT(YNR_DMA_WCH_FRAME_DONE_0_INT_EN) |\
+						BIT(YNR_DMA_WCH_FRAME_DONE_1_INT_EN) | BIT(YNR_DMA_WCH_FRAME_DONE_2_INT_EN))
+#endif
+/**
+ * @enum ynr_com_reg_field
+ * YNR public register field.
+ * @NO{S09E01C01}
+ */
+enum ynr_com_reg_field{
+	//YNR_CTRL
+	YNR_VBNK_MIN,
+	YNR_HBNK_MIN,
+	YNR_FRAME_TAG_CTRL,
+	YNR_FRAME_TAG_CTRL_EN,
+	YNR_OFFLINE_MODE_TRIG,
+	YNR_FORCE_FRAME_DROP,
+	YNR_SHD_REG_READY,
+	YNR_HW_FRAME_DROP_EN,
+	YNR_ALL_CG_EN,
+	YNR_OFFLINE_MODE,
+
+	////YNR_INT_CTRL
+	CTRL_YNR_DMA_FRAME_DROP_DONE_7_INT_EN,
+	CTRL_YNR_DMA_FRAME_DROP_DONE_6_INT_EN,
+	CTRL_YNR_DMA_FRAME_DROP_DONE_5_INT_EN,
+	CTRL_YNR_DMA_FRAME_DROP_DONE_4_INT_EN,
+	CTRL_YNR_DMA_FRAME_DROP_DONE_3_INT_EN,
+	CTRL_YNR_DMA_FRAME_DROP_DONE_2_INT_EN,
+	CTRL_YNR_DMA_FRAME_DROP_DONE_1_INT_EN,
+	CTRL_YNR_DMA_FRAME_DROP_DONE_0_INT_EN,
+	CTRL_YNR_DMA_RCH_FRAME_DONE_4_INT_EN,
+	CTRL_YNR_DMA_RCH_FRAME_DONE_3_INT_EN,
+	CTRL_YNR_DMA_RCH_FRAME_DONE_2_INT_EN,
+	CTRL_YNR_DMA_RCH_FRAME_DONE_1_INT_EN,
+	CTRL_YNR_DMA_RCH_FRAME_DONE_0_INT_EN,
+	CTRL_YNR_DMA_WCH_FRAME_DONE_2_INT_EN,
+	CTRL_YNR_DMA_WCH_FRAME_DONE_1_INT_EN,
+	CTRL_YNR_DMA_WCH_FRAME_DONE_0_INT_EN,
+	CTRL_NR3D_HEIGHT_ERR_INT_EN,
+	CTRL_NR3D_WIDTH_ERR_INT_EN,
+	CTRL_NR2D_HEIGHT_ERR_INT_EN,
+	CTRL_NR2D_WIDTH_ERR_INT_EN,
+	CTRL_YNR_TIME_OUT_INT_EN,
+	CTRL_YNR_FRAME_DROP_INT_EN,
+	CTRL_YNR_FRAME_END_INT_EN,
+	CTRL_YNR_FRAME_START_INT_EN,
+
+	//YNR_INT
+	YNR_DMA_FRAME_DROP_DONE_7_INT,
+	YNR_DMA_FRAME_DROP_DONE_6_INT,
+	YNR_DMA_FRAME_DROP_DONE_5_INT,
+	YNR_DMA_FRAME_DROP_DONE_4_INT,
+	YNR_DMA_FRAME_DROP_DONE_3_INT,
+	YNR_DMA_FRAME_DROP_DONE_2_INT,
+	YNR_DMA_FRAME_DROP_DONE_1_INT,
+	YNR_DMA_FRAME_DROP_DONE_0_INT,
+	YNR_DMA_RCH_FRAME_DONE_4_INT,
+	YNR_DMA_RCH_FRAME_DONE_3_INT,
+	YNR_DMA_RCH_FRAME_DONE_2_INT,
+	YNR_DMA_RCH_FRAME_DONE_1_INT,
+	YNR_DMA_RCH_FRAME_DONE_0_INT,
+	YNR_DMA_WCH_FRAME_DONE_2_INT,
+	YNR_DMA_WCH_FRAME_DONE_1_INT,
+	YNR_DMA_WCH_FRAME_DONE_0_INT,
+	NR3D_HEIGHT_ERR_INT,
+	NR3D_WIDTH_ERR_INT,
+	NR2D_HEIGHT_ERR_INT,
+	NR2D_WIDTH_ERR_INT,
+	YNR_TIME_OUT_INT,
+	YNR_FRAME_DROP_INT,
+	YNR_FRAME_END_INT,
+	YNR_FRAME_START_INT,
+
+	//YNR_FRAME_END_CFG
+	YNR_FRAME_END_INT_LINE_CFG,
+
+	//YNR_CRC_CTRL
+	YNR_CRC_INTERLEAVE_SEL_BLK,
+	YNR_CRC_INTERLEAVE_SEL_UV,
+	YNR_CRC_INTERLEAVE_SEL_Y,
+	YNR_CRC_INIT_SEL,
+	YNR_CRC_OUT_XOR_EN,
+	NUM_OF_YNR_COM_FIELD,
+
+};
+
+/**
+ * @enum ynr_shd_reg_field
+ * YNR shadow register field.
+ * @NO{S09E01C01}
+ */
+enum ynr_shd_reg_field{
+	//CH_IMG_SIZE
+	CH_IMG_WIDTH,
+	CH_IMG_HEIGHT,
+
+	//CH_NR2D_EN_CTRL
+	NR2D_EN,
+
+	//CH_NR3D_EN_CTRL
+	NR3D_FIRST_FRAME,
+	NR3D_PIX_OUT_DMA_BYPS,
+	NR3D_DEBUG_MODE,
+	NR3D_DEBUG_EN,
+	NR3D_FORCE_EN,
+	NR3D_BLK_UVD_EN,
+	NR3D_PIX_BLK_EN,
+	NR3D_EN,
+
+	//CH_YNR_STRIDE_LEN_0
+	NR3D_DMA_WCH_STRIDE_LEN_0,
+	NR3D_DMA_WCH_STRIDE_LEN_1,
+
+	//CH_YNR_STRIDE_LEN_1
+	NR3D_DMA_WCH_STRIDE_LEN_2,
+	NR3D_DMA_RCH_STRIDE_LEN_0,
+
+	//CH_YNR_STRIDE_LEN_2
+	NR3D_DMA_RCH_STRIDE_LEN_1,
+	NR3D_DMA_RCH_STRIDE_LEN_2,
+
+	//CH_YNR_STRIDE_LEN_3
+	NR3D_DMA_RCH_STRIDE_LEN_3,
+	NR3D_DMA_RCH_STRIDE_LEN_4,
+
+	NUM_OF_YNR_SHD_FIELD,
+};
+
+u32 ynr_hw_get_irq_status(void __iomem *base_addr);
+void ynr_hw_set_irq_en(void __iomem *base_addr, u32 en_val);
+void ynr_hw_clear_irq_status(void __iomem *base_addr, u32 status);
+void ynr_hw_set_base_ctrl(void __iomem *base_addr, u32 mode, u32 vbnk, u32 hbnk);
+void ynr_hw_set_shd_ready(void __iomem *base_addr, u32 ready);
+void ynr_hw_set_shd_idx(void __iomem *base_addr, u32 shd_idx);
+u32 ynr_hw_get_src_tag(void __iomem *base_addr);
+void ynr_hw_set_triger_start(void __iomem *base_addr);
+void ynr_hw_set_timeout(void __iomem *base_addr, u32 timeout);
+void ynr_fifo_dma_ch_en(void __iomem *base_addr, uint32_t enable);
+void ynr_hw_set_timeout_irq_en(void __iomem *base_addr, u32 enable);
+void ynr_hw_force_drop(void __iomem *base_addr);
+void ynr_hw_reset_mask_irq(void __iomem *base_addr, u32 enable);
+u32 ynr_hw_get_int_ctrl_status(void __iomem *base_addr);
+
+u32 ynr_hw_get_shd_nr3d_status(void __iomem *base_addr, u32 shd_idx);
+void ynr_hw_shd_mod_en(void __iomem *base_addr, u32 shd_idx, u32 nr2d_en, u32 nr3d_en);
+void ynr_hw_set_img_size(void __iomem *base_addr, u32 shd_idx, u32 width, u32 height);
+void ynr_hw_shd_first_frame(void __iomem *base_addr, u32 shd_idx);
+void ynr_hw_shd_cfg_refbuf(void __iomem *base_addr, u32 shd_idx, u32 y_addr, u32 uv_addr, u32 y_stride, u32 uv_stride);
+void ynr_hw_shd_cfg_outbuf(void __iomem *base_addr, u32 shd_idx, u32 y_addr, u32 uv_addr, u32 y_stride, u32 uv_stride);
+void ynr_hw_shd_cfg_inbuf(void __iomem *base_addr, u32 shd_idx, u32 y_addr, u32 uv_addr, u32 y_stride, u32 uv_stride);
+void ynr_hw_shd_cfg_outblkbuf(void __iomem *base_addr, u32 shd_idx, u32 addr, u32 stride);
+void ynr_hw_shd_cfg_inblkbuf(void __iomem *base_addr, u32 shd_idx, u32 addr, u32 stride);
+void ynr_hw_shd_flush_lut(void __iomem *base_addr, u32 shd_idx, u32 *data, u32 m_choose);
+
+void ynr_hw_dump(void __iomem *base_addr);
+#endif

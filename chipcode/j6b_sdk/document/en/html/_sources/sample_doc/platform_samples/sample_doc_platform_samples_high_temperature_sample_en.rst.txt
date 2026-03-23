@@ -1,0 +1,175 @@
+high temperature sample
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Function Overview
+------------------
+
+This document demonstrates temperature polling and high-temperature anomaly handling through a demo sample.
+
+Software Architecture Description
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The PVT Architecture diagram is as follows:
+
+
+
+The MCU will monitor sensors in periodic service, for:
+    1 temperature sensor in the Noc System;
+    2 temperature sensors in the MCU System.
+
+.. image:: media_en/high_temperature_sample/J6B_PVT.png
+    :align: center
+
+
+
+
+Code Location and Directory Structure
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The sample code under: ``mcu/samples/Pvt/src/``;
+
+The directory structure is as follows:
+
+.. code-block:: bash
+
+    src/
+    ├── Pvt_Test.c
+
+
+Build Dependency
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+Interfaces related to Pvt and Power need to be invoked:
+
+.. code:: c
+
+    #include "Pvt.h"
+    #include "SystemPower.h"
+
+
+API Process Description
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+API flow chart is as follows:
+
+.. image:: media_en/high_temperature_sample/image1.png
+
+Code main logic:
+
+
+
+
+.. code:: c
+
+    #define Ts_Num              (3U)
+    #define Ts_AlarmLine        (120000U)
+
+    Pvt_Lld_SensorType Ts_IdArray[Ts_Num] =
+    {
+        PVT_CMN_PVTC1_T1_SENSOR,
+        PVT_MCU_PVTC1_T1_SENSOR,
+        PVT_MCU_PVTC1_T2_SENSOR
+    };
+
+
+.. code:: c
+
+    void Pvt_CheckTs(void)
+    {
+        uint32 Index;
+        Pvt_SensorValueType Data;
+        Std_ReturnType ReturnValue = (Std_ReturnType)E_NOT_OK;
+
+        for (Index = 0U; Index < Ts_Num; Index++)
+        {
+            ReturnValue = Pvt_ReadSensor(Ts_IdArray[Index], &Data);
+
+            if (ReturnValue == E_NOT_OK)
+            {
+                continue;
+            }
+            if (Data >= Ts_AlarmLine) //Attention symbol.
+            {
+                LogNotice("Over Temperature Alarm: %d Celsius\r\n", Data / 1000);
+                SysPower_InvalidTempHandle(); //Over temperature protection, #include "SystemPower.h" required.
+                break;
+            }
+        }
+    }
+
+    // 100ms check
+    void Os_Entry_Core0_Task_100ms(void)
+    {
+        Pvt_CheckTs();
+    }
+
+
+Compilation
+-----------
+
+
+EVM onebox product as sample, add path in product-evm-onebox.yaml:
+
+.. code:: c
+
+    BuildPath:
+        ...
+        - samples/Pvt
+        ...
+
+Build Command:
+
+.. code:: c
+
+    python build_autosar.py product evm onebox j6b
+
+
+
+Running
+-----------
+
+Supported Platforms
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+
+
+EVM onebox/plus
+
+
+
+Board-Side Deployment and Configuration
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+After flashing the system software image, the MCU side executes periodic polling by default.
+
+Operation Guide
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+• To modify the polling interval: Place Pvt_CheckTs into Tasks of other cycles.
+
+• To adjust monitored temperature thresholds: Modify the temperature values in Pvt_CheckTs (unit: m°C).
+
+• To add low-temperature anomaly handling: Implement low-temperature judgment logic in Pvt_CheckTs by replicating the high-temperature decision structure.
+
+.. code:: c
+
+    #define Ts_AlarmLine        (120000U)
+    #define Ts_AlarmLine2       (-40000U) //Add low temperature limit
+
+    void Pvt_CheckTs(void)
+    {
+        ...
+        if (Data >= Ts_AlarmLine) //High temperature handle
+        {
+            LogNotice("Over Temperature Alarm: %d Celsius\r\n", Data / 1000);
+            SysPower_InvalidTempHandle();
+            break;
+        }
+        else if (Data <= Ts_AlarmLine2) //Add low temperature handle
+        {
+            LogNotice("Under Temperature Alarm: %d Celsius\r\n", Data / 1000);
+            SysPower_InvalidTempHandle();
+            break;
+        }
+        ...
+    }

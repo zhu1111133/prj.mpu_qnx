@@ -1,0 +1,10 @@
+{
+	"comment": "deserial max9296 sub board",
+	"deserial_name": "max9296",
+	"deserial_addr": "0x48",
+	"deserial_gpio": {
+		"camerr_pin": [10, 9, 8, 7],
+		"trig_pin": [5]
+	}
+}
+

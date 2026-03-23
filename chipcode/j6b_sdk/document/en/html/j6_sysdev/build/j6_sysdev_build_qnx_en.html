@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.1. Build Types</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="4. Flashing Solutions" href="../download/index.html" />
+    <link rel="prev" title="3. Building and Image Generation" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/build/j6_sysdev_build_qnx_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 3.1. Build Types </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3. </span>Building and Image Generation</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_overview_en.html" class="md-nav__link">1. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_development_environment_en.html" class="md-nav__link">2. Development Environment Preparation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3. Building and Image Generation</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.1. Build Types </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.1. Build Types</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-build-j6-sysdev-build-qnx-en--page-root" class="md-nav__link">3.1. Build Types</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#debug" class="md-nav__link">3.1.1. Debug</a>
+        </li>
+        <li class="md-nav__item"><a href="#release" class="md-nav__link">3.1.2. Release</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#build-environment-setup" class="md-nav__link">3.2. Build Environment Setup</a>
+        </li>
+        <li class="md-nav__item"><a href="#build-command-support" class="md-nav__link">3.3. Build Command Support</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#build" class="md-nav__link">3.3.1. Build</a>
+        </li>
+        <li class="md-nav__item"><a href="#packaging" class="md-nav__link">3.3.2. Packaging</a>
+        </li>
+        <li class="md-nav__item"><a href="#create-ota-package" class="md-nav__link">3.3.3. Create OTA Package</a>
+        </li>
+        <li class="md-nav__item"><a href="#other-common-commands" class="md-nav__link">3.3.4. Other Common Commands</a>
+        </li>
+        <li class="md-nav__item"><a href="#executing-commands-in-docker-environment" class="md-nav__link">3.3.5. Executing Commands in Docker Environment</a>
+        </li>
+        <li class="md-nav__item"><a href="#executing-commands-in-local-environment" class="md-nav__link">3.3.6. Executing Commands in Local Environment</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#environment-variable-configuration" class="md-nav__link">3.4. Environment Variable Configuration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#introduction-to-environment-variable-configuration" class="md-nav__link">3.4.1. Introduction to Environment Variable Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#environment-variable-export" class="md-nav__link">3.4.2. Environment Variable Export</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#image-partition-configuration" class="md-nav__link">3.5. Image Partition Configuration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configuration-file-description" class="md-nav__link">3.5.1. Configuration File Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#partition-table" class="md-nav__link">3.5.2. Partition Table</a>
+        </li>
+        <li class="md-nav__item"><a href="#partition-modification-instructions" class="md-nav__link">3.5.3. Partition Modification Instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#support-for-different-contents-in-mcu-a-and-mcu-b-partitions-in-flash-images" class="md-nav__link">3.5.4. Support for different contents in mcu_a and mcu_b Partitions in Flash Images</a>
+        </li>
+        <li class="md-nav__item"><a href="#recovery-partition-configuration" class="md-nav__link">3.5.5. Recovery Partition Configuration</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#source-code-integration" class="md-nav__link">3.6. Source Code Integration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview-of-the-build-system-scheduling" class="md-nav__link">3.6.1. Overview of the Build System Scheduling</a>
+        </li>
+        <li class="md-nav__item"><a href="#introduction-to-the-build-entry-file" class="md-nav__link">3.6.2. Introduction to the Build Entry File</a>
+        </li>
+        <li class="md-nav__item"><a href="#how-to-add-a-module-to-the-build-system" class="md-nav__link">3.6.3. How to Add a Module to the Build System</a>
+        </li>
+        <li class="md-nav__item"><a href="#installation-instructions-for-services-tools-libraries-header-files-and-configurations" class="md-nav__link">3.6.4. Installation Instructions for Services, Tools, Libraries, Header Files, and Configurations</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#how-to-use-build" class="md-nav__link">3.7. How to Use Build</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#adding-version-information" class="md-nav__link">3.7.1. Adding Version Information</a>
+        </li>
+        <li class="md-nav__item"><a href="#complete-build-output" class="md-nav__link">3.7.2. Complete Build Output</a>
+        </li>
+        <li class="md-nav__item"><a href="#keys-within-the-build-system" class="md-nav__link">3.7.3. Keys within the Build System</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota-package-output" class="md-nav__link">3.7.4. OTA Package Output</a>
+        </li>
+        <li class="md-nav__item"><a href="#remote-encryption-signing-migration" class="md-nav__link">3.7.5. Remote encryption & signing migration</a>
+        </li>
+        <li class="md-nav__item"><a href="#hpack-tool-usage" class="md-nav__link">3.7.6. Hpack Tool Usage</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#build-faqs" class="md-nav__link">3.8. Build FAQs</a>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#debug" class="md-nav__link">3.1.1. Debug</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#release" class="md-nav__link">3.1.2. Release</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#build-environment-setup" class="md-nav__link">3.2. Build Environment Setup</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#build-command-support" class="md-nav__link">3.3. Build Command Support</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#build" class="md-nav__link">3.3.1. Build</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#packaging" class="md-nav__link">3.3.2. Packaging</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#create-ota-package" class="md-nav__link">3.3.3. Create OTA Package</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#other-common-commands" class="md-nav__link">3.3.4. Other Common Commands</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#executing-commands-in-docker-environment" class="md-nav__link">3.3.5. Executing Commands in Docker Environment</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#executing-commands-in-local-environment" class="md-nav__link">3.3.6. Executing Commands in Local Environment</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#environment-variable-configuration" class="md-nav__link">3.4. Environment Variable Configuration</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#introduction-to-environment-variable-configuration" class="md-nav__link">3.4.1. Introduction to Environment Variable Configuration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#environment-variable-export" class="md-nav__link">3.4.2. Environment Variable Export</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#image-partition-configuration" class="md-nav__link">3.5. Image Partition Configuration</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#configuration-file-description" class="md-nav__link">3.5.1. Configuration File Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#partition-table" class="md-nav__link">3.5.2. Partition Table</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#partition-modification-instructions" class="md-nav__link">3.5.3. Partition Modification Instructions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#support-for-different-contents-in-mcu-a-and-mcu-b-partitions-in-flash-images" class="md-nav__link">3.5.4. Support for different contents in mcu_a and mcu_b Partitions in Flash Images</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#recovery-partition-configuration" class="md-nav__link">3.5.5. Recovery Partition Configuration</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#source-code-integration" class="md-nav__link">3.6. Source Code Integration</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#overview-of-the-build-system-scheduling" class="md-nav__link">3.6.1. Overview of the Build System Scheduling</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#introduction-to-the-build-entry-file" class="md-nav__link">3.6.2. Introduction to the Build Entry File</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#how-to-add-a-module-to-the-build-system" class="md-nav__link">3.6.3. How to Add a Module to the Build System</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#installation-instructions-for-services-tools-libraries-header-files-and-configurations" class="md-nav__link">3.6.4. Installation Instructions for Services, Tools, Libraries, Header Files, and Configurations</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#how-to-use-build" class="md-nav__link">3.7. How to Use Build</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#adding-version-information" class="md-nav__link">3.7.1. Adding Version Information</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#complete-build-output" class="md-nav__link">3.7.2. Complete Build Output</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#keys-within-the-build-system" class="md-nav__link">3.7.3. Keys within the Build System</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#ota-package-output" class="md-nav__link">3.7.4. OTA Package Output</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#remote-encryption-signing-migration" class="md-nav__link">3.7.5. Remote encryption & signing migration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#hpack-tool-usage" class="md-nav__link">3.7.6. Hpack Tool Usage</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#build-faqs" class="md-nav__link">3.8. Build FAQs</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../download/index.html" class="md-nav__link">4. Flashing Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lbus/index.html" class="md-nav__link">8. Low-speed Bus</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../timesync/index.html" class="md-nav__link">12. Time Sync Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../storage/index.html" class="md-nav__link">15. Storage</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">16. Log System Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc introduce</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-build-j6-sysdev-build-qnx-en--page-root" class="md-nav__link">3.1. Build Types</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#debug" class="md-nav__link">3.1.1. Debug</a>
+        </li>
+        <li class="md-nav__item"><a href="#release" class="md-nav__link">3.1.2. Release</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#build-environment-setup" class="md-nav__link">3.2. Build Environment Setup</a>
+        </li>
+        <li class="md-nav__item"><a href="#build-command-support" class="md-nav__link">3.3. Build Command Support</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#build" class="md-nav__link">3.3.1. Build</a>
+        </li>
+        <li class="md-nav__item"><a href="#packaging" class="md-nav__link">3.3.2. Packaging</a>
+        </li>
+        <li class="md-nav__item"><a href="#create-ota-package" class="md-nav__link">3.3.3. Create OTA Package</a>
+        </li>
+        <li class="md-nav__item"><a href="#other-common-commands" class="md-nav__link">3.3.4. Other Common Commands</a>
+        </li>
+        <li class="md-nav__item"><a href="#executing-commands-in-docker-environment" class="md-nav__link">3.3.5. Executing Commands in Docker Environment</a>
+        </li>
+        <li class="md-nav__item"><a href="#executing-commands-in-local-environment" class="md-nav__link">3.3.6. Executing Commands in Local Environment</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#environment-variable-configuration" class="md-nav__link">3.4. Environment Variable Configuration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#introduction-to-environment-variable-configuration" class="md-nav__link">3.4.1. Introduction to Environment Variable Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#environment-variable-export" class="md-nav__link">3.4.2. Environment Variable Export</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#image-partition-configuration" class="md-nav__link">3.5. Image Partition Configuration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configuration-file-description" class="md-nav__link">3.5.1. Configuration File Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#partition-table" class="md-nav__link">3.5.2. Partition Table</a>
+        </li>
+        <li class="md-nav__item"><a href="#partition-modification-instructions" class="md-nav__link">3.5.3. Partition Modification Instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#support-for-different-contents-in-mcu-a-and-mcu-b-partitions-in-flash-images" class="md-nav__link">3.5.4. Support for different contents in mcu_a and mcu_b Partitions in Flash Images</a>
+        </li>
+        <li class="md-nav__item"><a href="#recovery-partition-configuration" class="md-nav__link">3.5.5. Recovery Partition Configuration</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#source-code-integration" class="md-nav__link">3.6. Source Code Integration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview-of-the-build-system-scheduling" class="md-nav__link">3.6.1. Overview of the Build System Scheduling</a>
+        </li>
+        <li class="md-nav__item"><a href="#introduction-to-the-build-entry-file" class="md-nav__link">3.6.2. Introduction to the Build Entry File</a>
+        </li>
+        <li class="md-nav__item"><a href="#how-to-add-a-module-to-the-build-system" class="md-nav__link">3.6.3. How to Add a Module to the Build System</a>
+        </li>
+        <li class="md-nav__item"><a href="#installation-instructions-for-services-tools-libraries-header-files-and-configurations" class="md-nav__link">3.6.4. Installation Instructions for Services, Tools, Libraries, Header Files, and Configurations</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#how-to-use-build" class="md-nav__link">3.7. How to Use Build</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#adding-version-information" class="md-nav__link">3.7.1. Adding Version Information</a>
+        </li>
+        <li class="md-nav__item"><a href="#complete-build-output" class="md-nav__link">3.7.2. Complete Build Output</a>
+        </li>
+        <li class="md-nav__item"><a href="#keys-within-the-build-system" class="md-nav__link">3.7.3. Keys within the Build System</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota-package-output" class="md-nav__link">3.7.4. OTA Package Output</a>
+        </li>
+        <li class="md-nav__item"><a href="#remote-encryption-signing-migration" class="md-nav__link">3.7.5. Remote encryption & signing migration</a>
+        </li>
+        <li class="md-nav__item"><a href="#hpack-tool-usage" class="md-nav__link">3.7.6. Hpack Tool Usage</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#build-faqs" class="md-nav__link">3.8. Build FAQs</a>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="build-types">
+<h1 id="j6-sysdev-build-j6-sysdev-build-qnx-en--page-root"><span class="section-number">3.1. </span>Build Types<a class="headerlink" href="#j6-sysdev-build-j6-sysdev-build-qnx-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="debug">
+<h2 id="debug"><span class="section-number">3.1.1. </span>Debug<a class="headerlink" href="#debug" title="Link to this heading">¶</a></h2>
+<p>This build type is intended for debugging purposes. Compared to the release version, it includes more debugging-related content, mainly reflected in the following aspects:</p>
+<ol class="arabic simple">
+<li><p>More extensive log output to facilitate issue diagnosis.</p></li>
+<li><p>The compiled ELF file contains more debugging information for easier troubleshooting.</p></li>
+<li><p>Supports the /userdata/init.sh auto-start script.</p></li>
+<li><p>Supports the /app/init.sh auto-start script.</p></li>
+</ol>
+</section>
+<section id="release">
+<h2 id="release"><span class="section-number">3.1.2. </span>Release<a class="headerlink" href="#release" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Less log output and faster startup speed.</p></li>
+<li><p>U-Boot log output is disabled by default. To enable it, press and hold Enter during startup to enter U-Boot, then execute “setenv silent; saveenv” to display U-Boot logs during the boot process.</p></li>
+<li><p>The compiled ELF file contains less debugging information.</p></li>
+<li><p>Supports the /app/init.sh auto-start script.</p></li>
+</ol>
+</section>
+</section>
+<section id="build-environment-setup">
+<span id="id1"></span><h1 id="build-environment-setup"><span class="section-number">3.2. </span>Build Environment Setup<a class="headerlink" href="#build-environment-setup" title="Link to this heading">¶</a></h1>
+<p>After setting up the development environment as described in <a class="reference internal" href="../j6_sysdev_development_environment_en.html"><span class="doc">Development Environment Preparation</span></a>, download the code to development environment. You can then perform a full build using the following methods.</p>
+<p><strong>Integrate the .config file:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>source build_tools/Compiler/qnx800/qnxsdp-env.sh
+
+make lunch
+
+make[3]: Nothing to be done for 'config'.
+You're in configuration
+Lunch menu...pick a combo:
+J6
+        1 ---&gt; j6b_debug_defconfig
+        2 ---&gt; j6b_release_defconfig
+
+Which would you like?  1
+
+You select CHIP=J6B Config=j6b_debug_defconfig
+#
+# configuration written to /home/users/xxx/qnx/out/.config
+#
+</pre></div>
+</div>
+<p><strong>Configure environment variables:</strong></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>envsetup.sh
+<span class="o">=========================================</span>
+<span class="nv">BOARD_CONFIG</span><span class="o">=</span><span class="s2">"j6b_debug_defconfig"</span>
+<span class="nv">ARCH</span><span class="o">=</span><span class="s2">"arm64"</span>
+<span class="nv">CROSS_COMPILE</span><span class="o">=</span><span class="s2">"/home/users/xxx/qnx/out/host/toolchain//arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-"</span>
+<span class="nv">HR_TARGET_VENDOR</span><span class="o">=</span><span class="s2">"horizon"</span>
+<span class="nv">HR_TARGET_PROJECT</span><span class="o">=</span><span class="s2">"j6b"</span>
+<span class="nv">HR_TARGET_MODE</span><span class="o">=</span><span class="s2">"debug"</span>
+<span class="nv">HR_TARGET_BIT</span><span class="o">=</span><span class="s2">"64"</span>
+<span class="o">=========================================</span>
+Shortcut<span class="w"> </span>commands:
+<span class="w">        </span>build.sh<span class="w"> </span>docker:<span class="w"> </span>bd,<span class="w"> </span>bdall,<span class="w"> </span><span class="nv">bdm</span>
+<span class="o">=========================================</span>
+</pre></div>
+</div>
+<p><strong>Run the build command:</strong></p>
+<p>Docker build</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bdall
+</pre></div>
+</div>
+<p>Non-Docker build</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>all
+</pre></div>
+</div>
+<p>The generated files are located in the <code class="docutils literal notranslate"><span class="pre">./out/debug-qnx-64/target/product/img_packages</span></code> directory.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ol class="arabic simple">
+<li><p>The non-interactive command to select a project without using <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">lunch</span></code> is <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">CHIP_DIR=j6</span> <span class="pre">j6b_release_defconfig</span></code>.</p></li>
+<li><p>It is recommended to use the menu name when selecting with <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">lunch</span></code> to prevent changes in the numbers. When using <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">lunch</span></code> interactively, pay attention to ensure consistency between <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">lunch</span> <span class="pre">&lt;number&gt;</span></code> and the corresponding menu name.</p></li>
+<li><p>Besides <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">lunch</span></code>, you can also use <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">menuconfig</span></code> to manually modify configurations and generate the required environment variables.</p></li>
+</ol>
+<img alt="" class="align-center" src="../../_images/make_menuconfig.png"/>
+<ol class="arabic simple" start="4">
+<li><p>The j6b_release_defconfig used in <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">lunch</span></code> is copied from the “.config” file generated by modifying the corresponding configuration in <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">menuconfig</span></code>.</p></li>
+<li><p>Environment variables modified directly using export will not take effect inside Docker. For special settings, you can modify them through <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">menuconfig</span></code> or by directly editing the generated “.config” file.</p></li>
+<li><p>After modifying the “.config” file, if you perform <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">lunch</span></code> or <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">envsetup.sh</span></code> again, the changes made to the “.config” file will become invalid.</p></li>
+</ol>
+</div>
+</section>
+<section id="build-command-support">
+<span id="id2"></span><h1 id="build-command-support"><span class="section-number">3.3. </span>Build Command Support<a class="headerlink" href="#build-command-support" title="Link to this heading">¶</a></h1>
+<p>The following commands all require integrating the .config file and setting environment variables. The command line format is:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>envsetup.sh<span class="w"> </span>lunch
+</pre></div>
+</div>
+<section id="build">
+<h2 id="build"><span class="section-number">3.3.1. </span>Build<a class="headerlink" href="#build" title="Link to this heading">¶</a></h2>
+<p><strong>1. Build all modules</strong></p>
+<p>Build all modules, package the compiled files, and generate images for each partition. This is the most commonly used build command.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bdall<span class="w">          </span><span class="c1"># Build with Docker</span>
+./build.sh<span class="w"> </span>all<span class="w"> </span><span class="c1"># Build in local environment</span>
+</pre></div>
+</div>
+<p><strong>2. Build all modules and generate disk images</strong></p>
+<p>Build all modules, package the compiled files, generate images for each partition, and simultaneously generate full-package images such as flash_disk and emmc_disk.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bddisk<span class="w">           </span><span class="c1"># Build with Docker</span>
+./build.sh<span class="w"> </span>disk<span class="w">  </span><span class="c1"># Build in local environment</span>
+</pre></div>
+</div>
+<p><strong>3. Print all buildable modules</strong></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>print_mod<span class="w"> </span>all<span class="w">           </span><span class="c1"># Build with Docker</span>
+./build.sh<span class="w"> </span>print_mod<span class="w"> </span>all<span class="w">   </span><span class="c1"># Build in local environment</span>
+</pre></div>
+</div>
+<p><strong>4. Build a single independent module and its dependencies</strong></p>
+<p>“Independent modules” refer to modules integrated into the build via Kconfig outside of the kernel and hobot-drivers, such as otaupdate under hbre.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bdm<span class="w"> </span>&lt;module_name&gt;<span class="w">                 </span><span class="c1"># Build with Docker</span>
+./build.sh<span class="w"> </span>module<span class="w"> </span>&lt;module_name&gt;<span class="w">   </span><span class="c1"># Build in local environment</span>
+
+<span class="c1"># For example, otaupdate</span>
+bdm<span class="w"> </span>otaupdate<span class="w">                     </span><span class="c1"># Build with Docker</span>
+./build.sh<span class="w"> </span>module<span class="w">  </span>otaupdate<span class="w">      </span><span class="c1"># Build in local environment</span>
+</pre></div>
+</div>
+<p><strong>5. Clean module output</strong></p>
+<p>Call the clean interface of each module to perform cleanup.</p>
+<p>Clean a single module:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>clean<span class="w"> </span>&lt;module_name&gt;<span class="w">                </span><span class="c1"># Build with Docker</span>
+./build.sh<span class="w"> </span>clean<span class="w"> </span>&lt;module_name&gt;<span class="w">        </span><span class="c1"># Build in local environment</span>
+</pre></div>
+</div>
+<p><strong>6. Clean the out directory</strong></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>clean_out
+</pre></div>
+</div>
+</section>
+<section id="packaging">
+<span id="package"></span><h2 id="packaging"><span class="section-number">3.3.2. </span>Packaging<a class="headerlink" href="#packaging" title="Link to this heading">¶</a></h2>
+<p><strong>1. Package all partition images</strong></p>
+<p>Package all partition images. All modules must be built first.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>img<span class="w"> </span>all<span class="w">            </span><span class="c1"># Build with Docker</span>
+./build.sh<span class="w"> </span>img<span class="w"> </span>all<span class="w">    </span><span class="c1"># Build in local environment</span>
+</pre></div>
+</div>
+<p><strong>2. Package a single partition image</strong></p>
+<p>Package a single partition image. The corresponding partition’s modules must be built first.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>img<span class="w"> </span>&lt;part_name&gt;<span class="w">           </span><span class="c1"># Build with Docker</span>
+./build.sh<span class="w"> </span>img<span class="w"> </span>&lt;part_name&gt;<span class="w">   </span><span class="c1"># Build in local environment</span>
+
+<span class="c1"># For example, U-Boot</span>
+bd<span class="w"> </span>img<span class="w"> </span>uboot_a<span class="w">                 </span><span class="c1"># Build with Docker</span>
+./build.sh<span class="w"> </span>img<span class="w"> </span>uboot_a<span class="w">         </span><span class="c1"># Build in local environment</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ol class="arabic simple">
+<li><p>It is recommended to use this in a fully built environment for debugging purposes.</p></li>
+<li><p>Use the actual partition name with the suffix of the first partition name for that partition. For example, partitions A and B require adding an _a suffix.</p></li>
+</ol>
+</div>
+<p><strong>3. Package all disk images</strong></p>
+<p>To generate partition images and full-package images such as flash_disk and emmc_disk, all partition images must be built and packaged first.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bdall
+bd<span class="w"> </span>img<span class="w"> </span>disk
+or
+./build.sh<span class="w"> </span>all
+./build.sh<span class="w"> </span>img<span class="w"> </span>disk
+</pre></div>
+</div>
+<p><strong>4. Package a single disk image</strong></p>
+<p>After full build, package the flash_disk image. The base files needed by the flash_disk image are located in the hbbin module. If modifications are made, compile hbbin first, then process and package the image.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bdm<span class="w"> </span>hbbin
+bd<span class="w"> </span>img<span class="w"> </span>flash_disk
+or
+./build.sh<span class="w"> </span>module<span class="w"> </span>hbbin
+./build.sh<span class="w"> </span>img<span class="w"> </span>flash_disk
+</pre></div>
+</div>
+<p>To package the emmc_disk image, all partition images must be built and packaged first.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bddisk
+bd<span class="w"> </span>img<span class="w"> </span>disk_emmc_normal
+or
+./build.sh<span class="w"> </span>disk
+./build.sh<span class="w"> </span>img<span class="w"> </span>disk_emmc_normal
+</pre></div>
+</div>
+<p><strong>5. Package map and app_param images into disk</strong></p>
+<p>The build system supports packaging specific files into the app_param and map images.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mf">1.</span> <span class="n">After</span> <span class="n">make</span> <span class="n">lunch</span><span class="p">,</span> <span class="n">run</span> <span class="n">source</span> <span class="n">envsetup</span><span class="o">.</span><span class="n">sh</span><span class="o">.</span>
+<span class="mf">2.</span> <span class="n">Run</span> <span class="o">./</span><span class="n">build</span><span class="o">.</span><span class="n">sh</span> <span class="nb">all</span> <span class="k">for</span> <span class="n">a</span> <span class="n">full</span> <span class="n">build</span><span class="o">.</span>
+<span class="mf">3.</span> <span class="n">Create</span> <span class="n">app_param</span> <span class="ow">and</span> <span class="nb">map</span> <span class="n">folders</span> <span class="n">under</span> <span class="o">./</span><span class="n">out</span><span class="o">/</span><span class="n">debug</span><span class="o">-</span><span class="n">qnx</span><span class="o">-</span><span class="mi">64</span><span class="o">/</span><span class="n">target</span><span class="o">/</span><span class="n">deploy</span><span class="o">/</span><span class="p">,</span> <span class="ow">and</span> <span class="n">place</span> <span class="n">the</span> <span class="n">target</span> <span class="n">files</span> <span class="n">into</span> <span class="n">these</span> <span class="n">two</span> <span class="n">folders</span><span class="o">.</span>
+<span class="mf">4.</span> <span class="n">Run</span> <span class="o">./</span><span class="n">build</span><span class="o">.</span><span class="n">sh</span> <span class="nb">all</span> <span class="k">for</span> <span class="n">a</span> <span class="n">full</span> <span class="n">build</span><span class="o">.</span>
+<span class="mf">5.</span> <span class="n">Run</span> <span class="o">./</span><span class="n">build</span><span class="o">.</span><span class="n">sh</span> <span class="n">disk</span> <span class="n">to</span> <span class="n">generate</span> <span class="n">emmc</span> <span class="n">disk</span> <span class="n">images</span> <span class="ow">and</span> <span class="n">flash</span> <span class="n">them</span> <span class="n">onto</span> <span class="n">the</span> <span class="n">device</span> <span class="n">using</span> <span class="n">a</span> <span class="n">programmer</span><span class="o">.</span>
+</pre></div>
+</div>
+</section>
+<section id="create-ota-package">
+<h2 id="create-ota-package"><span class="section-number">3.3.3. </span>Create OTA Package<a class="headerlink" href="#create-ota-package" title="Link to this heading">¶</a></h2>
+<p><strong>1. Create an OTA Package</strong></p>
+<p>To create an OTA update package, you must first build all modules and generate all partition images. The generated files will be located in the <code class="docutils literal notranslate"><span class="pre">./out/release-qnx-64/target/product/ota_packages/</span></code> directory.</p>
+<p>OTA packages can be generated as full packages, system packages, or app packages.</p>
+<p>To create a full package or a system package:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>otapackage<span class="w"> </span>all
+or
+./build.sh<span class="w"> </span>otapackage<span class="w"> </span>all
+</pre></div>
+</div>
+<p>To create an app package:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>otapackage<span class="w"> </span>app
+or
+./build.sh<span class="w"> </span>otapackage<span class="w"> </span>app
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If a specific module is modified after a full build, you can compile that module separately, then build its corresponding image. For example, for MCU, the steps are as follows:</p>
+<ol class="arabic simple">
+<li><p>Create the MCU.bin binary file.</p></li>
+<li><p>Place MCU.bin into the corresponding MCU binary directory or package under hbbin/mcubin, for example: hbbin/mcubin/mcu_product_debug/J6_MCU.zip.</p></li>
+<li><p>Run bdm hbbin to compile the module before building the image. This command copies the binary file into the build directory.</p></li>
+<li><p>Run bd img flash_disk to package MCU.bin into the MCU.img image.</p></li>
+<li><p>Run bd otapackage all to create the OTA package.</p></li>
+</ol>
+</div>
+</section>
+<section id="other-common-commands">
+<h2 id="other-common-commands"><span class="section-number">3.3.4. </span>Other Common Commands<a class="headerlink" href="#other-common-commands" title="Link to this heading">¶</a></h2>
+<p><strong>1. Print build logs</strong></p>
+<p>View the build log of a specific module:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>print_log<span class="w"> </span>&lt;module_name&gt;
+./build.sh<span class="w"> </span>print_log<span class="w"> </span>&lt;module_name&gt;
+</pre></div>
+</div>
+<p>View the image packaging log:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>print_log<span class="w"> </span>package
+or
+./build.sh<span class="w"> </span>print_log<span class="w"> </span>package
+</pre></div>
+</div>
+<p><strong>2. Create AppSDK</strong></p>
+<p>To create the AppSDK, all modules must be built first. The generated files will be located in the directory <code class="docutils literal notranslate"><span class="pre">./out/release-qnx-64/target/product/AppSDK/</span></code>.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bdsdk<span class="w"> </span>appsdk
+or
+./build.sh<span class="w"> </span>sdk<span class="w"> </span>appsdk
+</pre></div>
+</div>
+</section>
+<section id="executing-commands-in-docker-environment">
+<h2 id="executing-commands-in-docker-environment"><span class="section-number">3.3.5. </span>Executing Commands in Docker Environment<a class="headerlink" href="#executing-commands-in-docker-environment" title="Link to this heading">¶</a></h2>
+<p>The build system supports executing commands within a Docker environment.</p>
+<p><strong>1. Execute specific commands using Docker</strong></p>
+<p>Run specific commands inside the Docker environment:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>sys<span class="w"> </span>&lt;cmd&gt;
+</pre></div>
+</div>
+<p>For permission issues or special needs, you can enter and operate inside the Docker environment.</p>
+</section>
+<section id="executing-commands-in-local-environment">
+<h2 id="executing-commands-in-local-environment"><span class="section-number">3.3.6. </span>Executing Commands in Local Environment<a class="headerlink" href="#executing-commands-in-local-environment" title="Link to this heading">¶</a></h2>
+<p>The build system also supports executing commands in the local environment.</p>
+<p><strong>1. Execute specific commands using local environment</strong></p>
+<p>Run specific commands in the local environment:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>./build.sh<span class="w"> </span>module<span class="w"> </span>&lt;module_name&gt;
+</pre></div>
+</div>
+</section>
+</section>
+<section id="environment-variable-configuration">
+<h1 id="environment-variable-configuration"><span class="section-number">3.4. </span>Environment Variable Configuration<a class="headerlink" href="#environment-variable-configuration" title="Link to this heading">¶</a></h1>
+<section id="introduction-to-environment-variable-configuration">
+<h2 id="introduction-to-environment-variable-configuration"><span class="section-number">3.4.1. </span>Introduction to Environment Variable Configuration<a class="headerlink" href="#introduction-to-environment-variable-configuration" title="Link to this heading">¶</a></h2>
+<p>Build parameters are stored as environment variables. In the current build system, environment variable configuration is implemented using the Kbuild tool. The source code of the Kbuild tool is located in the root directory at <code class="docutils literal notranslate"><span class="pre">./build_tools/kbuild_tools</span></code>.</p>
+<p>Each time environment variables are configured, the host toolchain is first used to compile the conf and mconf of the Kbuild tool. We have modified the Kbuild tool’s source code so that the data format in the generated “.config” file by Kbuild is:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">var_name</span><span class="o">=</span>var_value
+</pre></div>
+</div>
+<p>The Kconfig files for the Kbuild tool are located in the root directory at <code class="docutils literal notranslate"><span class="pre">./device/horizon/j6/kconfigs</span></code>. The configured files include:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>.
+├──<span class="w"> </span>board_Kconfig<span class="w">        </span><span class="c1"># Board-level environment variable configuration file</span>
+├──<span class="w"> </span>out_dir_Kconfig<span class="w">      </span><span class="c1"># Output directory configuration</span>
+├──<span class="w"> </span>package_Kconfig<span class="w">      </span><span class="c1"># Module build configuration</span>
+├──<span class="w"> </span>partition_Kconfig<span class="w">    </span><span class="c1"># Partition configuration</span>
+├──<span class="w"> </span>project_Kconfig<span class="w">      </span><span class="c1"># Project configuration</span>
+├──<span class="w"> </span>sample_Kconfig<span class="w">       </span><span class="c1"># Sample build configuration</span>
+├──<span class="w"> </span>src_dir_Kconfig<span class="w">      </span><span class="c1"># Source code directory configuration</span>
+└──<span class="w"> </span>toolchain_Kconfig<span class="w">    </span><span class="c1"># Toolchain information configuration</span>
+</pre></div>
+</div>
+<p>Each module included in the overall build requires a Kconfig file to represent its configuration. The Kconfig for the hbre module is referenced via source in the package_Kconfig file, and the Kconfig for the sample module is referenced via source in the sample_Kconfig file. For example:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>menu<span class="w"> </span><span class="s2">"hbre"</span>
+
+config<span class="w"> </span>HB_COMP_HBRE
+<span class="w">    </span>bool<span class="w"> </span><span class="s2">"Build all packages in component hbre"</span>
+<span class="w">    </span>default<span class="w"> </span>y
+
+<span class="nb">source</span><span class="w"> </span><span class="s2">"hbre/secure_storage/Kconfig"</span>
+
+<span class="nb">source</span><span class="w"> </span><span class="s2">"hbre/otaupdate/Kconfig"</span>
+
+<span class="nb">source</span><span class="w"> </span><span class="s2">"hbre/boot-utils/hb-init-scripts/Kconfig"</span>
+
+<span class="nb">source</span><span class="w"> </span><span class="s2">"hbre/boot-utils/hb-configs/Kconfig"</span>
+
+<span class="nb">source</span><span class="w"> </span><span class="s2">"hbre/otaupdate/Kconfig"</span>
+
+<span class="nb">source</span><span class="w"> </span><span class="s2">"hbre/libhbmem/Kconfig"</span>
+
+***
+</pre></div>
+</div>
+</section>
+<section id="environment-variable-export">
+<h2 id="environment-variable-export"><span class="section-number">3.4.2. </span>Environment Variable Export<a class="headerlink" href="#environment-variable-export" title="Link to this heading">¶</a></h2>
+<p><strong>make lunch</strong></p>
+<p>The make lunch command lists all configuration files under <code class="docutils literal notranslate"><span class="pre">./device/horizon/j6/defconfig</span></code>. Each configuration file is followed by a number, and you can select a configuration file by entering its corresponding number to generate the .config file.</p>
+<p><strong>make CHIP_DIR=&lt;chip&gt;_&lt;xxx&gt;_defconfig</strong></p>
+<p>This command allows specifying the chip and configuration filename, which references <code class="docutils literal notranslate"><span class="pre">./device/horizon/j6/defconfig/&lt;chip&gt;_&lt;xxx&gt;_defconfig</span></code> to generate the corresponding .config file. Users can freely modify the build parameters in the configuration file.</p>
+<p><strong>make menuconfig</strong></p>
+<p>This command opens the .config file generated by the above two commands and allows you to modify the values of some default environment variables through a graphical interface.</p>
+<p>The above commands only configure environment variables. To export them, you need to run the command <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">envsetup.sh</span></code> separately.</p>
+</section>
+</section>
+<section id="image-partition-configuration">
+<span id="id3"></span><h1 id="image-partition-configuration"><span class="section-number">3.5. </span>Image Partition Configuration<a class="headerlink" href="#image-partition-configuration" title="Link to this heading">¶</a></h1>
+<section id="configuration-file-description">
+<h2 id="configuration-file-description"><span class="section-number">3.5.1. </span>Configuration File Description<a class="headerlink" href="#configuration-file-description" title="Link to this heading">¶</a></h2>
+<p>The configuration file is: device/horizon/j6/partition_config_files/j6b-gpt.json</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"global"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"antirollbackUpdate_host"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"antirollbackUpdate_hsm"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ab_sync"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"backup_dir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/userdata/ota/backup"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"AB_part_a"</span><span class="p">:</span><span class="w"> </span><span class="s2">"_a"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"AB_part_b"</span><span class="p">:</span><span class="w"> </span><span class="s2">"_b"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"BAK_part_bak"</span><span class="p">:</span><span class="w"> </span><span class="s2">"_bak"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"fpt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fpt_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"IVF"</span><span class="p">:</span><span class="w"> </span><span class="s2">"IVF_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"HB_APDP"</span><span class="p">:</span><span class="s2">"HB_APDP_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"keystorage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"keystorage_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"HSM_FW"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HSM_FW_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"keyimage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"keyimage_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"SBL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SBL_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"spl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spl_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"MCU"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MCU_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"noota"</span><span class="p">:</span><span class="w"> </span><span class="s2">"noota_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"recovery"</span><span class="p">:</span><span class="w"> </span><span class="s2">"recovery_common"</span><span class="p">,</span>
+
+<span class="w">    </span><span class="nt">"veeprom"</span><span class="p">:</span><span class="w"> </span><span class="s2">"veeprom_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ubootenv"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ubootenv_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"acore_cfg"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acore_cfg_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"bl31"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bl31_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"optee"</span><span class="p">:</span><span class="w"> </span><span class="s2">"optee_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"uboot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"uboot_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"vbmeta"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vbmeta_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"boot"</span><span class="p">:</span><span class="w"> </span><span class="s2">"boot_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"system_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"basesystem"</span><span class="p">:</span><span class="w"> </span><span class="s2">"basesystem_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"app"</span><span class="p">:</span><span class="w"> </span><span class="s2">"app_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ota"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ota_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"log"</span><span class="p">:</span><span class="w"> </span><span class="s2">"log_common"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"userdata"</span><span class="p">:</span><span class="w"> </span><span class="s2">"userdata_common"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The overall partition table configuration is divided into global shared configuration and individual partition configuration. The global shared configuration is placed under the “global”, which applies to all partitions.</p>
+<p><strong>Supported global parameters:</strong></p>
+<ul class="simple">
+<li><p>antirollbackUpdate_host: Whether to update the host’s anti-rollback version, true or false</p></li>
+<li><p>antirollbackUpdate_hsm: Whether to update the HSM’s anti-rollback version, true or false</p></li>
+<li><p>ab_sync: Whether OTA updates the AB partitions synchronously, true or false</p></li>
+<li><p>backup_dir: HSM backup directory</p></li>
+<li><p>AB_part_a: Suffix for the A partition of the AB partition</p></li>
+<li><p>AB_part_b: Suffix for the B partition of the AB partition</p></li>
+<li><p>BAK_part_bak: Suffix for the backup partition</p></li>
+</ul>
+<p>Individual partition configurations use the format “partition name”: “partition configuration type”, allowing you to select different partition configuration types as needed.
+For example, the boot partition requires adding its description first in the global partition configuration, then creating boot.json under <code class="docutils literal notranslate"><span class="pre">device/horizon/j6/partition_config_files/sub_config</span></code>, where  boot_common is defined.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"boot_common"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"components"</span><span class="p">:[</span>
+<span class="w">            </span><span class="s2">"${TARGET_DEPLOY_DIR}/boot/:60m"</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"pre_cmd"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">"make -C ${HR_TOP_DIR} links"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"make -C ${HR_TOP_DIR} images"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"[ -d ${TARGET_DEPLOY_DIR}/boot ] || mkdir -p ${TARGET_DEPLOY_DIR}/boot"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"cp ${SRC_HARDWARE_DIR}/minsys-qnx/images/ifs-hobot-j6b.bin ${TARGET_DEPLOY_DIR}/boot/"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"[ -d ${TARGET_DEPLOY_DIR}/boot/hobot ] || mkdir -p ${TARGET_DEPLOY_DIR}/boot/hobot"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"cp ${OUTPUT_BUILD_DIR}/hbbin/qnxdts/* ${TARGET_DEPLOY_DIR}/boot/hobot"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"cp -r ${HR_TOP_DIR}/device/horizon/j6/extqnx/ ${TARGET_DEPLOY_DIR}/boot/"</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"post_cmd"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">"pack_avb_img.sh boot boot"</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"fs_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ext4"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"medium"</span><span class="p">:</span><span class="w"> </span><span class="s2">"emmc"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ota_is_update"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ota_update_mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"image"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"part_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AB"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"part_type_guid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C12A7328-F81F-11D2-BA4B-00A0C93EC93B"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"60m"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Supported partition parameters:</strong></p>
+<ul class="simple">
+<li><p>depends: Specifies the partition dependency relationships, indicating which partitions must be created before the current partition can be generated. The value is a list of dependent partition names.</p></li>
+<li><p>components: Specifies the contents to be included in the current partition. These can be paths to sub-images or directories. Directories will be formatted as file systems. Currently supported file systems are ext4 and fat16. A colon (:) after the path indicates the size occupied by that part within the partition. Multiple sub-images are allowed, and it is recommended to place them in the corresponding partition directory under  <code class="docutils literal notranslate"><span class="pre">out/xxx/deploy</span></code>.</p></li>
+<li><p>components_nose: Components for non-secure boot images.</p></li>
+<li><p>pre_cmd: Commands to execute before creating the image based on the components.</p></li>
+<li><p>post_cmd: Commands to execute after creating the image based on the components.</p></li>
+<li><p>fs_type: Image type; supported types include None, ext4, fat16, and misc.</p></li>
+<li><p>medium: The storage medium where the image resides, e.g., emmc or nor.</p></li>
+<li><p>ota_is_update: Whether the partition is included in the full OTA package.</p></li>
+<li><p>ota_update_mode: OTA upgrade mode for the partition; image for full image update (default), image_diff for differential image update.</p></li>
+<li><p>is_rootfss: Whether the partition is the rootfs partition.</p></li>
+<li><p>part_type: Partition type; currently supports AB, BAK, and PERMANENT.</p></li>
+<li><p>size: Size of the partition. Units can be k, m, or g.</p></li>
+<li><p>magic: Partition magic number, effective only for partition images with flash image headers.</p></li>
+<li><p>have_anti_ver: Whether the current partition image contains an anti-rollback version, true or false.</p></li>
+<li><p>load_addr: Load address of the image, only effective for partition images with flash image headers.</p></li>
+<li><p>entry_addr: Entry address of the image, only effective for partition images with flash image headers.</p></li>
+<li><p>nose_support: Support for non-secure boot images.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ol class="arabic simple">
+<li><p>The partition order in the JSON file corresponds to the actual partition table order.</p></li>
+<li><p>Partition sizes must be set according to the alignment requirements of the storage medium’s sectors.</p></li>
+</ol>
+</div>
+</section>
+<section id="partition-table">
+<h2 id="partition-table"><span class="section-number">3.5.2. </span>Partition Table<a class="headerlink" href="#partition-table" title="Link to this heading">¶</a></h2>
+<p id="section-fpt">The partition table is divided into the flash partition table and the eMMC partition table.</p>
+<p><strong>Flash Partition Table</strong></p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>No.</strong></p></th>
+<th class="head"><p><strong>Partition Name</strong></p></th>
+<th class="head"><p><strong>Sub-Partition</strong></p></th>
+<th class="head"><p><strong>Start Address</strong></p></th>
+<th class="head"><p><strong>Size</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>fpt</p></td>
+<td></td>
+<td><p>0</p></td>
+<td><p>32K</p></td>
+<td><p>Contains multiple sub-partitions: hsm, xspi, key, ivt_host, and others.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p>IVT0_HSM</p></td>
+<td><p>0</p></td>
+<td><p>4K</p></td>
+<td><p>Stores IVT for HSM.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>IVT1_HSM</p></td>
+<td><p>0x1000</p></td>
+<td><p>4K</p></td>
+<td><p>Stores IVT for HSM.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p>IVT2_HSM</p></td>
+<td><p>0x2000</p></td>
+<td><p>4K</p></td>
+<td><p>Stores IVT for HSM.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>IVT3_HSM</p></td>
+<td><p>0x3000</p></td>
+<td><p>4K</p></td>
+<td><p>Stores IVT for HSM.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p>flash_key</p></td>
+<td><p>0x4000</p></td>
+<td><p>256B</p></td>
+<td><p>Stores the public key for flash programming verification.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>flash_key_bak</p></td>
+<td><p>0x4100</p></td>
+<td><p>256B</p></td>
+<td><p>Stores the public key for flash programming verification.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p>IVT_HOST_a</p></td>
+<td><p>0x4200</p></td>
+<td><p>512B</p></td>
+<td><p>IVT a partition image info for Host.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>IVT_HOST_b</p></td>
+<td><p>0x4400</p></td>
+<td><p>512B</p></td>
+<td><p>IVT b partition image info for Host.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p>IVT_HOST_R</p></td>
+<td><p>0x4600</p></td>
+<td><p>512B</p></td>
+<td><p>IVT recovery partition image info for Host.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>IVT_HSM_RAW</p></td>
+<td><p>0x4800</p></td>
+<td><p>128B</p></td>
+<td><p>Plaintext copy of the IVT_HSM partition image. This image exists only in the non-secure version.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p>IVT_HSM_RAW_bak</p></td>
+<td><p>0x4880</p></td>
+<td><p>128B</p></td>
+<td><p>Plaintext copy of the IVT_HSM_bak partition image. This image exists only in the non-secure version.</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>IVF</p></td>
+<td></td>
+<td><p>0x8000</p></td>
+<td><p>32K</p></td>
+<td><p>Stores jump information and other related data.</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>IVF_bak</p></td>
+<td></td>
+<td><p>0x10000</p></td>
+<td><p>32K</p></td>
+<td><p>Stores jump information and other related data.</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>HB_APDP</p></td>
+<td></td>
+<td><p>0x18000</p></td>
+<td><p>32K</p></td>
+<td><p>Partition for customer debug switches, providing controls to enable or disable various debugging mechanisms.</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>keystorage</p></td>
+<td></td>
+<td><p>0x20000</p></td>
+<td><p>32K</p></td>
+<td><p>Stores user keys.</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>HSM_FW_a</p></td>
+<td></td>
+<td><p>0x28000</p></td>
+<td><p>384K</p></td>
+<td><p>HSM runtime image, partition A.</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p>HSM_FW_b</p></td>
+<td></td>
+<td><p>0x88000</p></td>
+<td><p>384K</p></td>
+<td><p>HSM runtime image, partition B.</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>keyimage_a</p></td>
+<td></td>
+<td><p>0xE8000</p></td>
+<td><p>32K</p></td>
+<td><p>Image storing user keys, with the keys imported into the HSM at startup; partition A.</p></td>
+</tr>
+<tr class="row-odd"><td><p>9</p></td>
+<td><p>keyimage_b</p></td>
+<td></td>
+<td><p>0xF0000</p></td>
+<td><p>32K</p></td>
+<td><p>Image storing user keys, with the keys imported into the HSM at startup; partition B.</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td><p>SBL_a</p></td>
+<td></td>
+<td><p>0xF8000</p></td>
+<td><p>768K</p></td>
+<td><p>Boot image running on the MCU, responsible for loading AUTOSAR and Acore images.</p></td>
+</tr>
+<tr class="row-odd"><td><p>11</p></td>
+<td><p>SBL_b</p></td>
+<td></td>
+<td><p>0x1B8000</p></td>
+<td><p>768K</p></td>
+<td><p>Boot image running on the MCU, responsible for loading AUTOSAR and Acore images.</p></td>
+</tr>
+<tr class="row-even"><td><p>12</p></td>
+<td><p>spl_a</p></td>
+<td></td>
+<td><p>0x278000</p></td>
+<td><p>384K</p></td>
+<td><p>SPL partition, storing the Acore boot image, which includes DDR-related images during boot.</p></td>
+</tr>
+<tr class="row-odd"><td><p>13</p></td>
+<td><p>spl_b</p></td>
+<td></td>
+<td><p>0x2D8000</p></td>
+<td><p>384K</p></td>
+<td><p>SPL partition, storing the Acore boot image, which includes DDR-related images during boot.</p></td>
+</tr>
+<tr class="row-even"><td><p>14</p></td>
+<td><p>MCU_a</p></td>
+<td></td>
+<td><p>0x338000</p></td>
+<td><p>5.5M</p></td>
+<td><p>MCU image, customized and developed by the customer.</p></td>
+</tr>
+<tr class="row-odd"><td><p>15</p></td>
+<td><p>MCU_b</p></td>
+<td></td>
+<td><p>0x8B8000</p></td>
+<td><p>5.5M</p></td>
+<td><p>MCU image, customized and developed by the customer.</p></td>
+</tr>
+<tr class="row-even"><td><p>16</p></td>
+<td><p>noota</p></td>
+<td></td>
+<td><p>0xE38000</p></td>
+<td><p>1824K</p></td>
+<td><p>This area is visible to the MCU but not to Acore, and it is excluded from OTA updates.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p>Board_Config</p></td>
+<td><p>0xE38000</p></td>
+<td><p>32K</p></td>
+<td><p>Stores board ID, code table type, and other related information.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>Board_Config_bak</p></td>
+<td><p>0xE40000</p></td>
+<td><p>32K</p></td>
+<td><p>Stores board ID, code table type, and other related information.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p>XSPICP_a</p></td>
+<td><p>0xE48000</p></td>
+<td><p>32K</p></td>
+<td><p>Stores XSPI parameters.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>XSPICP_bak</p></td>
+<td><p>0xE50000</p></td>
+<td><p>32K</p></td>
+<td><p>Stores XSPI parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p>quickboot</p></td>
+<td><p>0xE58000</p></td>
+<td><p>32K</p></td>
+<td><p>DDR tuning high-speed parameters.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>hsm_log_hr</p></td>
+<td><p>0xE60000</p></td>
+<td><p>128K</p></td>
+<td><p>Stores internal HSM logs.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p>hsm_log_cus</p></td>
+<td><p>0xE80000</p></td>
+<td><p>128K</p></td>
+<td><p>Stores customer HSM logs.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>Reserved</p></td>
+<td><p>0xEA0000</p></td>
+<td><p>1408K</p></td>
+<td><p>The area reserved for customer use.</p></td>
+</tr>
+<tr class="row-odd"><td><p>17</p></td>
+<td><p>recovery</p></td>
+<td></td>
+<td><p>0x1000000</p></td>
+<td><p>7200K</p></td>
+<td><p>Recovery partition.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>keyimage_r</p></td>
+<td><p>0x1000000</p></td>
+<td><p>32K</p></td>
+<td><p>Image storing user keys, with the keys imported into the HSM at startup; partition A.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p>SBL_r</p></td>
+<td><p>0x1008000</p></td>
+<td><p>768K</p></td>
+<td><p>Boot image running on the MCU, responsible for loading AUTOSAR and Acore images.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>HSM_FW_r</p></td>
+<td><p>0x10C8000</p></td>
+<td><p>384K</p></td>
+<td><p>HSM runtime image, partition A.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p></p></td>
+<td><p>spl_r</p></td>
+<td><p>0x1128000</p></td>
+<td><p>384K</p></td>
+<td><p>SPL partition, storing the Acore boot image, which includes DDR-related images during boot.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>MCU_r</p></td>
+<td><p>0x1188000</p></td>
+<td><p>5.5M</p></td>
+<td><p>MCU image, customized and developed by the customer.</p></td>
+</tr>
+<tr class="row-odd"><td><p>18</p></td>
+<td><p>recovery</p></td>
+<td></td>
+<td><p>0x1708000</p></td>
+<td><p>9184K</p></td>
+<td><p>This area is visible to the MCU but not to Acore, and it is excluded from OTA updates.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>EMMC Partition Table</strong></p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>No.</strong></p></th>
+<th class="head"><p><strong>Partition Name</strong></p></th>
+<th class="head"><p><strong>Size</strong></p></th>
+<th class="head"><p><strong>File System</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>gpt</p></td>
+<td><p>512K</p></td>
+<td><p>none</p></td>
+<td><p>Common partition table header (emmc–512k)</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>veeprom</p></td>
+<td><p>1M</p></td>
+<td><p>none</p></td>
+<td><p>Partition for storing system configuration (such as OTA flags, network settings, etc.).</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>ubootenv</p></td>
+<td><p>1M</p></td>
+<td><p>none</p></td>
+<td><p>U-Boot environment variable configuration partition.</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>acore_cfg_a</p></td>
+<td><p>2M</p></td>
+<td><p>none</p></td>
+<td><p>Acore configuration.</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>acore_cfg_b</p></td>
+<td><p>2M</p></td>
+<td><p>none</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>bl31_a</p></td>
+<td><p>2M</p></td>
+<td><p>none</p></td>
+<td><p>Arm Trusted Environment Firmware.</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>bl31_b</p></td>
+<td><p>2M</p></td>
+<td><p>none</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>optee_a</p></td>
+<td><p>8M</p></td>
+<td><p>none</p></td>
+<td><p>Open Portable Trusted Execution Environment.</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>optee_b</p></td>
+<td><p>8M</p></td>
+<td><p>none</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>uboot_a</p></td>
+<td><p>8M</p></td>
+<td><p>none</p></td>
+<td><p>U-Boot.</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>uboot_b</p></td>
+<td><p>8M</p></td>
+<td><p>none</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>vbmeta_a</p></td>
+<td><p>1M</p></td>
+<td><p>none</p></td>
+<td><p>Signed image used for system AVB boot verification.</p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td><p>vbmeta_b</p></td>
+<td><p>1M</p></td>
+<td><p>none</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>14</p></td>
+<td><p>boot_a</p></td>
+<td><p>60M</p></td>
+<td><p>IFS</p></td>
+<td><p>Kernel image (image + dtb) and initramfs.</p></td>
+</tr>
+<tr class="row-even"><td><p>15</p></td>
+<td><p>boot_b</p></td>
+<td><p>60M</p></td>
+<td><p>IFS</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>16</p></td>
+<td><p>system_a</p></td>
+<td><p>300M</p></td>
+<td><p>QNX6FS</p></td>
+<td><p>Libraries, commands, and other components required for system operation (rootfs).</p></td>
+</tr>
+<tr class="row-even"><td><p>17</p></td>
+<td><p>system_b</p></td>
+<td><p>300M</p></td>
+<td><p>QNX6FS</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>18</p></td>
+<td><p>basesystem_a</p></td>
+<td><p>20M</p></td>
+<td><p>QNX6FS</p></td>
+<td><p>Partition for HOBOT tools and libraries, mounted at /usr/hobot.</p></td>
+</tr>
+<tr class="row-even"><td><p>19</p></td>
+<td><p>basesystem_b</p></td>
+<td><p>20M</p></td>
+<td><p>QNX6FS</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>20</p></td>
+<td><p>app_a</p></td>
+<td><p>2048M</p></td>
+<td><p>QNX6FS</p></td>
+<td><p>App.</p></td>
+</tr>
+<tr class="row-even"><td><p>21</p></td>
+<td><p>app_b</p></td>
+<td><p>2048M</p></td>
+<td><p>QNX6FS</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>22</p></td>
+<td><p>ota</p></td>
+<td><p>1536M</p></td>
+<td><p>none</p></td>
+<td><p>Stores OTA update cache packages.</p></td>
+</tr>
+<tr class="row-even"><td><p>23</p></td>
+<td><p>log</p></td>
+<td><p>512M</p></td>
+<td><p>none</p></td>
+<td><p>Stores log files.</p></td>
+</tr>
+<tr class="row-odd"><td><p>24</p></td>
+<td><p>userdata</p></td>
+<td><p>128M</p></td>
+<td><p>none</p></td>
+<td><p>Stores user data.The specific size is determined based on the actual grain size of the eMMC, with GPT extension handled by U-Boot.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="partition-modification-instructions">
+<h2 id="partition-modification-instructions"><span class="section-number">3.5.3. </span>Partition Modification Instructions<a class="headerlink" href="#partition-modification-instructions" title="Link to this heading">¶</a></h2>
+<p>J6X supports changing partitions on eMMC by adding, deleting, or modifying the corresponding partition fields in the partition configuration. For flash partitions, please contact Horizon if changes are required.</p>
+<p>When modifying partitions on eMMC, please note the following:</p>
+<ul>
+<li><p>Boot partitions: Partitions before the system partition in the partition table (including the system partition) are boot partitions and should generally not be modified. Developers who are familiar with the J6X boot process may attempt modifications, but Horizon does not provide technical support for such changes.</p></li>
+<li><p>App partition: This partition is generally used to store applications and should only be resized in principle. Deleting this partition may cause the OTA app function to become unavailable.</p></li>
+<li><p>Log partition: By default, J6X uses the log partition to store logs. If developers delete this partition, the runtime system configuration must be adjusted to select a new log storage directory.</p></li>
+<li><p>OTA partition: By default, J6X uses the OTA partition to perform OTA upgrade operations. If developers delete this partition, the runtime system configuration must be adjusted to specify a new OTA working directory.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">OTA_DEPLOY_DIR</span><span class="o">=</span>/ota<span class="w">   </span><span class="c1">###Specify the OTA working directory, for example, change to /userdata/ota.</span>
+<span class="nv">LOG_DEPLOY_DIR</span><span class="o">=</span>/log<span class="w">   </span><span class="c1">###Specify the log working directory, for example, change to /userdata/log.</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="support-for-different-contents-in-mcu-a-and-mcu-b-partitions-in-flash-images">
+<h2 id="support-for-different-contents-in-mcu-a-and-mcu-b-partitions-in-flash-images"><span class="section-number">3.5.4. </span>Support for different contents in mcu_a and mcu_b Partitions in Flash Images<a class="headerlink" href="#support-for-different-contents-in-mcu-a-and-mcu-b-partitions-in-flash-images" title="Link to this heading">¶</a></h2>
+<p>The build system supports storing different MCU images in the mcu_a and mcu_b partitions of the flash image. Place the MCU binary files into the hbbin/mcubin directory and configure MCU.json as follows:</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># device/horizon/j6/partition_config_files/sub_config/MCU.json</span>
+<span class="w">  </span><span class="s2">"MCU_common"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">      </span><span class="s2">"components"</span>:<span class="o">[]</span>,
+<span class="w">      </span><span class="s2">"raw_img_list"</span>:<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SRC_HBBIN_DIR</span><span class="si">}</span><span class="s2">/mcubin/j6b_mcubin.json"</span>,
+<span class="w">      </span><span class="s2">"post_cmd"</span>:<span class="o">[</span>
+<span class="w">          </span><span class="s2">"pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"</span>
+<span class="w">      </span><span class="o">]</span>,
+<span class="w">      </span><span class="s2">"medium"</span>:<span class="w"> </span><span class="s2">"nor"</span>,
+<span class="w">      </span><span class="s2">"load_addr"</span>:<span class="w"> </span><span class="s2">"0x40000000"</span>,
+<span class="w">      </span><span class="s2">"entry_addr"</span>:<span class="w"> </span><span class="s2">"0x40000000"</span>,
+<span class="w">      </span><span class="s2">"ota_is_update"</span>:<span class="w"> </span>true,
+<span class="w">      </span><span class="s2">"ota_update_mode"</span>:<span class="w"> </span><span class="s2">"image"</span>,
+<span class="w">      </span><span class="s2">"part_type"</span>:<span class="w"> </span><span class="s2">"AB"</span>,
+<span class="w">      </span><span class="s2">"multi_img"</span>:<span class="w"> </span>true,
+<span class="w">      </span><span class="s2">"magic"</span>:<span class="w"> </span><span class="s2">"MSOS"</span>,
+<span class="w">      </span><span class="s2">"size"</span>:<span class="w"> </span><span class="s2">"5632k"</span>
+<span class="w">  </span><span class="o">}</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>Please note that if only the image with the _a suffix or only the image with the _b suffix is configured, the compilation will fail. Additionally, if the MCU file does not have an _a or _b suffix, the compiled flash image will have identical contents in both the MCU A and B partitions. The images without the _a and _b suffixes are intended for OTA usage. Otherwise, the OTA packaging process will fail to match the MCU image.</p>
+</section>
+<section id="recovery-partition-configuration">
+<span id="id4"></span><h2 id="recovery-partition-configuration"><span class="section-number">3.5.5. </span>Recovery Partition Configuration<a class="headerlink" href="#recovery-partition-configuration" title="Link to this heading">¶</a></h2>
+<p>The binary files in the recovery partition can differ from those in the primary partition. Taking the MCU as an example, the MCU binary files in the recovery partition are as follows:</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># device/horizon/j6/partition_config_files/sub_config/MCU_r.json</span>
+<span class="s2">"raw_img_list"</span>:<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SRC_HBBIN_DIR</span><span class="si">}</span><span class="s2">/mcubin/j6b_mcubin_r.json"</span>,
+...
+</pre></div>
+</div>
+</div></blockquote>
+<p>The MCU binary files in the primary partition are as follows:</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># device/horizon/j6/partition_config_files/sub_config/MCU.json</span>
+<span class="s2">"raw_img_list"</span>:<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SRC_HBBIN_DIR</span><span class="si">}</span><span class="s2">/mcubin/j6b_mcubin.json"</span>,
+...
+</pre></div>
+</div>
+</div></blockquote>
+<p>Note that the suffix of the MCU image in the recovery partition is the same as that in the primary partition to ensure matching when packaging the disk image.</p>
+<p>To build the recovery partition image, use the following commands:</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>img<span class="w"> </span>recovery<span class="w">             </span><span class="c1"># Build with Docker</span>
+./build.sh<span class="w"> </span>img<span class="w"> </span>recovery<span class="w">     </span><span class="c1"># Local build</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>When building the flash_disk, the recovery images in flash are automatically built. For emmc recovery images, they need to be built separately using the commands above.</p>
+<p>Building the flash_disk image is as follows. It will automatically build the recovery image in flash:</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>img<span class="w"> </span>flash_disk<span class="w">             </span><span class="c1"># Build with Docker</span>
+./build.sh<span class="w"> </span>img<span class="w"> </span>flash_disk<span class="w">     </span><span class="c1"># Local build</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+<section id="source-code-integration">
+<h1 id="source-code-integration"><span class="section-number">3.6. </span>Source Code Integration<a class="headerlink" href="#source-code-integration" title="Link to this heading">¶</a></h1>
+<section id="overview-of-the-build-system-scheduling">
+<h2 id="overview-of-the-build-system-scheduling"><span class="section-number">3.6.1. </span>Overview of the Build System Scheduling<a class="headerlink" href="#overview-of-the-build-system-scheduling" title="Link to this heading">¶</a></h2>
+<p>The overall build scheduling is managed by the script “paral_build.py”. This script identifies module dependencies, forms parallel build tasks, and creates and executes build processes based on the number of CPUs available in the current system.</p>
+<p>The build entry points for modules support the following two types of files:</p>
+<ol class="arabic simple">
+<li><p>build.sh: This has higher priority and is used as the default build entry.</p></li>
+<li><p>Makefile: If no build.sh is found in the code directory, the Makefile is used as the build entry point. The default build target is “all”, meaning that at the start of the build, the default command is “make -C &lt;module dir&gt; all”.</p></li>
+</ol>
+</section>
+<section id="introduction-to-the-build-entry-file">
+<h2 id="introduction-to-the-build-entry-file"><span class="section-number">3.6.2. </span>Introduction to the Build Entry File<a class="headerlink" href="#introduction-to-the-build-entry-file" title="Link to this heading">¶</a></h2>
+<p>Requirement: The build entry point should be able to directly generate all outputs of the module and install them into the specified directory.</p>
+<p><strong>1. Add code</strong></p>
+<blockquote>
+<div><p>As shown below, add the simplest source file and header file.</p>
+</div></blockquote>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>.
+├── demo.c
+└── demo.h
+</pre></div>
+</div>
+<p><strong>2. Create CPU-level build directory</strong></p>
+<p>First, specify the compiler environment variables.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">source</span> <span class="n">build_tools</span><span class="o">/</span><span class="n">Compiler</span><span class="o">/</span><span class="n">qnx800</span><span class="o">/</span><span class="n">qnxsdp</span><span class="o">-</span><span class="n">env</span><span class="o">.</span><span class="n">sh</span>
+</pre></div>
+</div>
+<p>Run the following commands to create the directory.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create directory</span>
+<span class="n">addvariant</span> <span class="o">-</span><span class="n">i</span> <span class="n">CPU</span>
+<span class="c1"># Executable</span>
+<span class="n">addvariant</span> <span class="n">aarch64</span> <span class="n">le</span>
+<span class="c1"># Dynamic Library</span>
+<span class="n">addvariant</span> <span class="n">aarch64</span> <span class="n">so</span><span class="o">.</span><span class="n">le</span>
+<span class="c1"># Static library</span>
+<span class="n">addvariant</span> <span class="n">aarch64</span> <span class="n">a</span>
+</pre></div>
+</div>
+<p>The current directory structure is as follows.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>├── aarch64
+│   ├── le
+│   │   └── Makefile
+│   └── Makefile
+├── common.mk
+├── demo.c
+├── demo.h
+└── Makefile
+</pre></div>
+</div>
+<p><strong>3. Modify the Makefile</strong></p>
+<p>Create and edit extra.mk to add or remove SRCPATH and INCPATH.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># extra.mk
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../apbtimer/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../helper/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../osal/qnx/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../hbre/libhbmem/inc/
+</pre></div>
+</div>
+<p>Add include ../../extra.mk in le/Makefile.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">include</span> <span class="o">../../</span><span class="n">extra</span><span class="o">.</span><span class="n">mk</span>
+<span class="n">include</span> <span class="o">../../</span><span class="n">common</span><span class="o">.</span><span class="n">mk</span>
+</pre></div>
+</div>
+<p><strong>3. Add demo.use</strong></p>
+<p>It can contain command descriptions and may be left empty initially. The final directory structure will look like this. Running make in this directory will start the build process.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>.
+├── aarch64
+│   ├── le
+│   │   ├── demo.dep
+│   │   ├── demo.o
+│   │   ├── demo_test
+│   │   └── Makefile
+│   └── Makefile
+├── common.mk
+├── demo.c
+├── demo.h
+├── demo_test.use
+├── extra.mk
+└── Makefile
+</pre></div>
+</div>
+</section>
+<section id="how-to-add-a-module-to-the-build-system">
+<h2 id="how-to-add-a-module-to-the-build-system"><span class="section-number">3.6.3. </span>How to Add a Module to the Build System<a class="headerlink" href="#how-to-add-a-module-to-the-build-system" title="Link to this heading">¶</a></h2>
+<p>If you want to add environment variable configuration items for Kbuild, first determine the attributes of the environment variables to be added, then add them to the corresponding files. Adding environment variable configuration items requires familiarity with Kbuild syntax.</p>
+<p>For example, in hbre/otapackage, otapackage imports the Kconfig via "source "hbre/otaupdate/Kconfig"" in package_Kconfig. The content of the Kconfig is as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>menu<span class="w"> </span><span class="s2">"otaupdate"</span>
+
+config<span class="w"> </span>HB_PKG_OTAUPDATE
+<span class="w">    </span>depends<span class="w"> </span>on<span class="w"> </span>HB_COMP_HBRE
+<span class="w">    </span><span class="k">select</span><span class="w"> </span>HB_PKG_LIBLOG
+<span class="w">    </span><span class="k">select</span><span class="w"> </span>HB_PKG_EXTERNAL
+<span class="w">    </span><span class="k">select</span><span class="w"> </span>HB_PKG_BOARDINFO
+<span class="w">    </span>bool<span class="w"> </span><span class="s2">"Build package otaupdate"</span>
+<span class="w">    </span>default<span class="w"> </span>y
+
+config<span class="w"> </span>HB_PKG_OTAUPDATE_PATH
+<span class="w">    </span>depends<span class="w"> </span>on<span class="w"> </span>HB_PKG_OTAUPDATE
+<span class="w">    </span>string<span class="w"> </span><span class="s2">"Path to package otaupdate"</span>
+<span class="w">    </span>default<span class="w"> </span><span class="s2">"hbre/otaupdate"</span>
+
+endmenu
+</pre></div>
+</div>
+</section>
+<section id="installation-instructions-for-services-tools-libraries-header-files-and-configurations">
+<h2 id="installation-instructions-for-services-tools-libraries-header-files-and-configurations"><span class="section-number">3.6.4. </span>Installation Instructions for Services, Tools, Libraries, Header Files, and Configurations<a class="headerlink" href="#installation-instructions-for-services-tools-libraries-header-files-and-configurations" title="Link to this heading">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Content</strong></p></th>
+<th class="head"><p><strong>Installation Path</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Common libraries depended on by the software</p></td>
+<td><p>/system</p></td>
+</tr>
+<tr class="row-odd"><td><p>Software-related configuration files</p></td>
+<td><p>/usr/hobot/etc</p></td>
+</tr>
+<tr class="row-even"><td><p>Services and commands of self-developed software/tools</p></td>
+<td><p>/usr/hobot/bin</p></td>
+</tr>
+<tr class="row-odd"><td><p>Self-developed libraries/toolchains for software</p></td>
+<td><p>/usr/hobot/lib</p></td>
+</tr>
+<tr class="row-even"><td><p>Camera sensor drivers</p></td>
+<td><p>/usr/hobot/lib/sensor</p></td>
+</tr>
+<tr class="row-odd"><td><p>Software header files (dev library)</p></td>
+<td><p>/usr/hobot/include</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="how-to-use-build">
+<h1 id="how-to-use-build"><span class="section-number">3.7. </span>How to Use Build<a class="headerlink" href="#how-to-use-build" title="Link to this heading">¶</a></h1>
+<section id="adding-version-information">
+<h2 id="adding-version-information"><span class="section-number">3.7.1. </span>Adding Version Information<a class="headerlink" href="#adding-version-information" title="Link to this heading">¶</a></h2>
+<p>During the build process, to facilitate tracing the software version, you can specify the version information in the following format:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># xxxxx release 20240422-180059</span>
+
+<span class="si">${</span><span class="nv">TAG_NAME</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">HR_TARGET_MODE</span><span class="si">}</span><span class="w"> </span><span class="k">$(</span>date<span class="w"> </span><span class="s1">'+%Y%m%d-%H%M%S'</span><span class="k">)</span>
+</pre></div>
+</div>
+<p>Firstly define TAG_NAME in project_Kconfig and then assign values to the relevant environment variables in the configuration file, for example, in j6b_release_defconfig:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">TAG_NAME</span><span class="o">=</span>xxxxx
+</pre></div>
+</div>
+<p>It can be executed on the board side. Use the following command to check:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>cat<span class="w"> </span>/etc/version
+
+xxxxx<span class="w"> </span>release<span class="w"> </span><span class="m">20240422</span>-180059
+</pre></div>
+</div>
+</section>
+<section id="complete-build-output">
+<h2 id="complete-build-output"><span class="section-number">3.7.2. </span>Complete Build Output<a class="headerlink" href="#complete-build-output" title="Link to this heading">¶</a></h2>
+<p>Currently, the files generated by build through <code class="docutils literal notranslate"><span class="pre">bdall</span></code> are located at <code class="docutils literal notranslate"><span class="pre">out/release-qnx-64/target/product/img_packages</span></code>.</p>
+</section>
+<section id="keys-within-the-build-system">
+<h2 id="keys-within-the-build-system"><span class="section-number">3.7.3. </span>Keys within the Build System<a class="headerlink" href="#keys-within-the-build-system" title="Link to this heading">¶</a></h2>
+<p>Some keys exist both within the build system and in keyimage/efuse/code segments.</p>
+<p>The build system requires the use of keys from keyimage or eFuse to encrypt or sign packages (i.e., some keys in the build system are the same as those in keyimage or eFuse). The keys are listed below; key_dir is device/horizon/j6/secure_keys_files.</p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>Key</p></td>
+<td><p>Key in build system</p></td>
+<td><p>Key in keyimage/efuse</p></td>
+<td><p>Storage</p></td>
+<td><p>Replacement method</p></td>
+</tr>
+<tr class="row-even"><td><p>Encrypt keyimage
+(lc &gt;= ohp)(ktk)</p></td>
+<td><p>key_dir/keyimage/header_keyimage_aes128_ohp.key</p></td>
+<td><p>key_dir/efuse/efuse_keyregion.json: part of ktk</p></td>
+<td><p>eFuse</p></td>
+<td><p>Must be replaced with customer’s
+own key</p></td>
+</tr>
+<tr class="row-odd"><td><p>Encrypt keyimage
+(lc &lt; ohp)(all0)</p></td>
+<td><p>key_dir/keyimage/header_keyimage_aes128.key</p></td>
+<td><p>NA</p></td>
+<td><p>keyimage
+partition</p></td>
+<td><p>No need to replace; after life-
+cycle is upgraded to ohp, ktk-
+encrypted keyimage is used</p></td>
+</tr>
+<tr class="row-even"><td><p>Encrypt keyimage
+(recovery)
+(all0)</p></td>
+<td><p>key_dir/keyimage/header_keyimage_r_aes128.key</p></td>
+<td><p>NA</p></td>
+<td><p>keyimage
+partition</p></td>
+<td><p>Keys in recovery keyimage must
+differ from those in main/backup
+partitions, otherwise key leak
+risk exists</p></td>
+</tr>
+<tr class="row-odd"><td><p>Encrypt/decrypt
+sbl</p></td>
+<td><p>key_dir/sbl/header_sbl_aes256.key</p></td>
+<td><p>key_dir/keyimage/sym/AES_256_for_sbl_in_keyimage.txt</p></td>
+<td><p>keyimage
+partition</p></td>
+<td><p>Replace target key file</p></td>
+</tr>
+<tr class="row-even"><td><p>SBL verify next
+image signature</p></td>
+<td><p>key_dir/ia_p256_private.pem</p></td>
+<td><p>key_dir/keyimage/ecc/EC_P256_for_host_secureboot_verity.pem</p></td>
+<td><p>keyimage
+partition</p></td>
+<td><p>Replace target key file</p></td>
+</tr>
+<tr class="row-odd"><td><p>SPL verify next
+image signature</p></td>
+<td><p>key_dir/spl_rsa_common_img_priv.pem</p></td>
+<td><p>NA</p></td>
+<td><p>SPL code
+segment</p></td>
+<td><p>Replace target key file</p></td>
+</tr>
+<tr class="row-even"><td><p>OTA block sign</p></td>
+<td><p>key_dir/ota/ota_p256_private.pem</p></td>
+<td><p>NA</p></td>
+<td><p>FPT partition
+(flash_key
+2nd partition)</p></td>
+<td><p>Replace target key file</p></td>
+</tr>
+<tr class="row-odd"><td><p>Module sign</p></td>
+<td><p>key_dir/module_signature.pem</p></td>
+<td><p>NA</p></td>
+<td><p>kernel</p></td>
+<td><p>Replace target key file</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ota-package-output">
+<h2 id="ota-package-output"><span class="section-number">3.7.4. </span>OTA Package Output<a class="headerlink" href="#ota-package-output" title="Link to this heading">¶</a></h2>
+<p>Currently, the OTA-related files generated by the build through <code class="docutils literal notranslate"><span class="pre">bd</span> <span class="pre">otapackage</span> <span class="pre">all</span></code> are located at: <code class="docutils literal notranslate"><span class="pre">out/release-qnx-64/target/product/ota_packages</span></code>.</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Filename</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>all_in_one.zip</p></td>
+<td><p>Contains mcu nor flash unencrypted OTA image + Acore OTA system image, excluding app.</p></td>
+</tr>
+<tr class="row-odd"><td><p>all_in_one_signed.zip</p></td>
+<td><p>Contains mcu nor flash encrypted OTA image + Acore OTA system image, excluding app.</p></td>
+</tr>
+<tr class="row-even"><td><p>all_in_one_full.zip</p></td>
+<td><p>Contains mcu nor flash unencrypted OTA image + Acore OTA system image, including app.</p></td>
+</tr>
+<tr class="row-odd"><td><p>all_in_one_full_signed.zip</p></td>
+<td><p>Contains mcu nor flash encrypted OTA image + Acore OTA system image, including app.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="remote-encryption-signing-migration">
+<h2 id="remote-encryption-signing-migration"><span class="section-number">3.7.5. </span>Remote encryption &amp; signing migration<a class="headerlink" href="#remote-encryption-signing-migration" title="Link to this heading">¶</a></h2>
+<p>By default the build system performs local encryption and signing. To support remote encryption/signing, adapt as follows:</p>
+<p><strong>1. Collect programs that must run in the cloud</strong></p>
+<p>The cloud-side programs must provide:</p>
+<ul class="simple">
+<li><p>hpack key-derivation tool</p></li>
+<li><p>eFuse map generator</p></li>
+<li><p>keyimage.bin generator &amp; encryption tool</p></li>
+<li><p>fpt generator</p></li>
+</ul>
+<p>After executing the complete compilation command (with the recovery feature enabled), you can collect the programs that need to be executed on the remote server by running the following command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span>make<span class="w"> </span>menuconfig<span class="w">  </span><span class="c1"># Enable PART_RECOVERY_ENABLE</span>
+user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>envsetup.sh
+user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span>bdall
+user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span>hb_sec_pack.sh
+/home/user.name/work/dev-j6
+pack<span class="w"> </span>/home/user.name/work/dev-j6/out/debug-gcc_12.2.0-64/target/product/sec_pack.tar.gz<span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+<p>Extract the security package <code class="docutils literal notranslate"><span class="pre">/home/user.name/work/dev-j6/out/debug-gcc_12.2.0-64/target/product/sec_pack.tar.gz</span></code> on the remote server and integrate with the remote-service API.</p>
+<p>To use the package, install the full build environment (see <a class="reference internal" href="../j6_sysdev_development_environment_en.html"><span class="doc">Development Environment Setup</span></a>) plus:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>install<span class="w"> </span>xxd<span class="w"> </span>bsdextrautils
+</pre></div>
+</div>
+<p>Content of the security package:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="p">|</span>--<span class="w"> </span>config
+<span class="p">|</span><span class="w">   </span><span class="p">|</span>--<span class="w"> </span>j6b-gpt-recovery.json
+<span class="p">|</span><span class="w">   </span><span class="sb">`</span>--<span class="w"> </span>j6b-gpt.json
+<span class="p">|</span>--<span class="w"> </span>efusemap_parse_tool
+<span class="p">|</span>--<span class="w"> </span>fpt
+<span class="p">|</span>--<span class="w"> </span>hb_kms.sh
+<span class="p">|</span>--<span class="w"> </span>hsm
+<span class="p">|</span>--<span class="w"> </span>keyimage_tools
+<span class="p">|</span>--<span class="w"> </span>nor_img
+<span class="p">|</span><span class="w">   </span><span class="p">|</span>--<span class="w"> </span>hb_sec
+<span class="p">|</span><span class="w">   </span><span class="p">|</span>--<span class="w"> </span>pack_flash_img.py
+<span class="p">|</span><span class="w">   </span><span class="p">|</span>--<span class="w"> </span>pack_flash_img.sh
+<span class="p">|</span><span class="w">   </span><span class="p">|</span>--<span class="w"> </span>parse_env.py
+<span class="p">|</span><span class="w">   </span><span class="sb">`</span>--<span class="w"> </span>part_env.json
+<span class="sb">`</span>--<span class="w"> </span>secure_keys_files
+</pre></div>
+</div>
+<p>Content of the security package:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@1c6715ac98ff:/opt#<span class="w"> </span>mkdir<span class="w"> </span>sec
+root@1c6715ac98ff:/opt#<span class="w"> </span>tar<span class="w"> </span>-xf<span class="w"> </span>sec_pack.tar.gz<span class="w"> </span>-C<span class="w"> </span>sec/
+root@1c6715ac98ff:/opt#<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>sec
+root@1c6715ac98ff:/opt/sec#<span class="w"> </span>./hb_kms.sh<span class="w"> </span><span class="nb">help</span>
+hb_kms.sh<span class="w"> </span>hsm<span class="w">                  </span><span class="c1"># invalid cmd</span>
+hb_kms.sh<span class="w"> </span>efuse<span class="w">                </span><span class="c1"># generate eFuse binary</span>
+hb_kms.sh<span class="w"> </span>keyimage<span class="w"> </span><span class="o">[</span>part_conf<span class="o">]</span><span class="w"> </span><span class="c1"># generate &amp; encrypt keyimage</span>
+hb_kms.sh<span class="w"> </span>fpt<span class="w"> </span><span class="o">[</span>fpt_conf<span class="o">]</span><span class="w">       </span><span class="c1"># generate fpt</span>
+hb_kms.sh<span class="w"> </span>nor_header<span class="w"> </span><span class="o">{</span>part_conf<span class="o">}</span><span class="w"> </span><span class="o">{</span>img_name<span class="o">}</span><span class="w"> </span><span class="c1"># package nor img</span>
+hb_kms.sh<span class="w"> </span><span class="nb">help</span>
+</pre></div>
+</div>
+<p>For infrequently changed images, keep a locally encrypted/signed copy instead of calling the remote API every time.</p>
+<p><strong>2. Write a local library that calls the remote encryption/signing API</strong></p>
+<p>The local encryption/signing library is <code class="docutils literal notranslate"><span class="pre">build_tools/hobot_tools/secure_tools/hb_sec/hb_sec.py</span></code>. Create a new library (e.g. <code class="docutils literal notranslate"><span class="pre">hb_sec_new.py</span></code>) in the same directory that calls the remote API, then set:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>class<span class="w"> </span>ota_pkg_sec<span class="o">(</span>object<span class="o">)</span>:
+def<span class="w"> </span>__init__<span class="o">(</span>self,<span class="w"> </span>key_path<span class="o">)</span>:
+<span class="w">    </span><span class="c1"># init for remote api init</span>
+
+def<span class="w"> </span>sign<span class="o">(</span>self,<span class="w"> </span>data_hash<span class="o">)</span>:
+<span class="w">    </span><span class="c1"># ota package sign api</span>
+<span class="w">    </span><span class="c1"># call remote api to sign ota HASH data, return signature</span>
+</pre></div>
+</div>
+<p><strong>3. Local modifications</strong></p>
+<p>Because flash images need headers, some images require adjustments.</p>
+<ol class="arabic simple">
+<li><p>Change the flash-image header function to call the remote server:</p></li>
+</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># build_tools/hobot_tools/core/pack_flash_img.sh</span>
+<span class="k">function</span><span class="w"> </span>add_header<span class="o">()</span>
+<span class="o">{</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">part_conf</span><span class="o">=</span><span class="nv">$1</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">img_name</span><span class="o">=</span><span class="nv">$2</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>x<span class="s2">"</span><span class="si">${</span><span class="nv">REMOTE_SECURE_SCRIPT_PATH</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span>x<span class="s2">""</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="k">then</span>
+<span class="w">        </span><span class="c1"># call remote api</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span>python3<span class="w"> </span><span class="si">${</span><span class="nv">SRC_SECURE_TOOLS_DIR</span><span class="si">}</span>/pack_flash_img.py<span class="w"> </span>add_header<span class="w"> </span><span class="se">\</span>
+<span class="w">            </span>--image<span class="w"> </span><span class="si">${</span><span class="nv">img_name</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">            </span>--part_file<span class="w"> </span><span class="si">${</span><span class="nv">part_conf</span><span class="si">}</span>
+<span class="w">    </span><span class="k">fi</span>
+
+<span class="o">}</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>For images already headed (fpt, HSM_FW, misc, keyimage), add checks to avoid duplicate headers.</p></li>
+</ol>
+</section>
+<section id="hpack-tool-usage">
+<span id="id5"></span><h2 id="hpack-tool-usage"><span class="section-number">3.7.6. </span>Hpack Tool Usage<a class="headerlink" href="#hpack-tool-usage" title="Link to this heading">¶</a></h2>
+<p>hpack is used in <a class="reference internal" href="../../j6_security/ivt_xspicp/j6_ivt_xspicp_en.html"><span class="doc">IVT/HSCP Packing Tool Steps</span></a>.</p>
+<p><strong>1. hpack Environment Preparation</strong></p>
+<p>The hpack tool script is written in Python 3 and requires the following Python 3 libraries to be installed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip3<span class="w"> </span>install<span class="w"> </span><span class="nv">fastecdsa</span><span class="o">==</span><span class="m">2</span>.3.2<span class="w"> </span><span class="nv">cryptography</span><span class="o">==</span><span class="m">44</span>.0.2<span class="w"> </span><span class="nv">bitstruct</span><span class="o">==</span><span class="m">8</span>.21.0
+</pre></div>
+</div>
+<p><strong>2. hpack introduction</strong></p>
+<p>The hpack tool is divided into scripts and configuration files; the configuration files use the JSON format. The tool supports key derivation, encryption, signing, image packaging, and other functions.</p>
+<p>Taking fpt as an example, the directory layout is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hbbin/fpt/hpack/
+├── configs
+│   ├── common.json
+│   └── fpt_gd25.json
+├── mk_pkg.sh
+└── scripts
+    └── hb_pack.py
+
+2 directories, 3 files
+</pre></div>
+</div>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>File name</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>common.json</p></td>
+<td><p>Common config: key-derivation params, original derivation keys, image structure info</p></td>
+</tr>
+<tr class="row-odd"><td><p>fpt_gd25.json</p></td>
+<td><p>Image-packing info: cipher, key name, output name, output dir, non-zero members</p></td>
+</tr>
+<tr class="row-even"><td><p>mk_pkg.sh</p></td>
+<td><p>Wrapper script that calls hb_pack.py</p></td>
+</tr>
+<tr class="row-odd"><td><p>hb_pack.py</p></td>
+<td><p>Packing script: derives keys then packs image using fpt_gd25.json</p></td>
+</tr>
+</tbody>
+</table>
+<p>In common.json customers only need to care about the “keys” section:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"keys"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"testkey"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"keydata"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"fips"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"hck4"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a1990c1d57ad8377a0b9b188dc0bdd1b"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"hck6"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dbbca4af781269a19fd764bd1d63fcaf"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"efusekey"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"keyfile"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"fips"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"hrk"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${HPACK_KEY_PATH}/keys/efusekey/efuse_hrk.key"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"hck"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${HPACK_KEY_PATH}/keys/efusekey/efuse_hck.key"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<p>“keys” supports two sub-members: “testkey” and “efusekey”. Each supports three sub-members: “type” and “fips”:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Attr</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>type</p></td>
+<td><p>“keydata” = keys are inline; “keyfile” = keys are files. When “keydata”, hpack will NOT derive the keys in fips</p></td>
+</tr>
+<tr class="row-odd"><td><p>fips</p></td>
+<td><p>AES key-derivation &amp; encryption keys. “keyfile” = original key name + file path; “keydata” = derived key name + value</p></td>
+</tr>
+</tbody>
+</table>
+<p>fpt_gd25.json contains packing info. Excerpt for ivt:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"ivt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"enc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gcm_enc"</span><span class="p">,</span><span class="w">                </span><span class="c1">// security API: cmac, gcm_enc, sign</span>
+<span class="w">        </span><span class="nt">"iv"</span><span class="p">:</span><span class="w"> </span><span class="s2">"common"</span><span class="p">,</span><span class="w">                  </span><span class="c1">// iv type (unused)</span>
+<span class="w">        </span><span class="nt">"raw_img"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">                 </span><span class="c1">// raw binary (usually compiler output)</span>
+<span class="w">        </span><span class="nt">"base_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ivt"</span><span class="p">,</span><span class="w">              </span><span class="c1">// base name of output image</span>
+<span class="w">        </span><span class="nt">"out_dir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${TARGET_DEPLOY_DIR}/fpt"</span><span class="w"> </span><span class="c1">// output dir; TARGET_DEPLOY_DIR is set during A-core build</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"keys"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"nose"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nose"</span><span class="p">,</span><span class="w">               </span><span class="c1">// key name; "nose" = no encrypt/sign</span>
+<span class="w">            </span><span class="nt">"dir_suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">            </span><span class="c1">// output dir suffix</span>
+<span class="w">            </span><span class="nt">"img_suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"_nose.pkg"</span><span class="w">    </span><span class="c1">// output file suffix</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"L2"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hck4"</span><span class="p">,</span><span class="w">               </span><span class="c1">// key name; here uses derived key hck4</span>
+<span class="w">            </span><span class="nt">"dir_suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"img_suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"_se.pkg"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ivt"</span><span class="p">,</span><span class="w">                     </span><span class="c1">// structure name (find all-zero template in common.json layout)</span>
+<span class="w">    </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                            </span><span class="c1">// non-zero members only</span>
+<span class="w">        </span><span class="nt">"tag"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TAG_IVT"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"fpt_magic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x1fab"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"fpt_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x0001"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<p>“info” holds common info per cipher key; “keys” holds key-specific info.</p>
+<p>hb_pack.py entry point; show help:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py
+USAGE:
+<span class="w">    </span><span class="m">1</span>:<span class="w"> </span>hb_pack.py<span class="w"> </span>pkgs<span class="w"> </span><span class="o">{</span>imgs<span class="o">}</span><span class="w"> </span><span class="o">{</span>config_file<span class="o">}</span><span class="w"> </span><span class="o">[</span>key_flags<span class="o">]</span><span class="w"> </span><span class="o">[</span>key_type<span class="o">]</span>
+<span class="w">    </span>imgs:<span class="w"> </span><span class="s1">'ivt'</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>img_lists<span class="w"> </span><span class="k">in</span><span class="w"> </span>conf_file,<span class="w"> </span>or<span class="w"> </span><span class="s1">'all'</span><span class="w"> </span>to<span class="w"> </span>pkg<span class="w"> </span>all<span class="w"> </span>img
+<span class="w">    </span>config_file:<span class="w"> </span>pkg<span class="w"> </span>file
+<span class="w">    </span>key_flags:<span class="w"> </span><span class="o">[</span>efusekey<span class="p">|</span>testkey<span class="o">]</span><span class="w"> </span>default<span class="w"> </span>is<span class="w"> </span>efusekey
+<span class="w">    </span>key_type:<span class="w"> </span><span class="o">[</span>fips<span class="p">|</span>oscca<span class="o">]</span><span class="w"> </span>default<span class="w"> </span>is<span class="w"> </span>fips
+USAGE:
+<span class="w">    </span><span class="m">2</span>:<span class="w"> </span>hb_pack.py<span class="w"> </span>add_mac:L0:fpt<span class="w"> </span><span class="o">{</span>img_path<span class="o">}</span><span class="w"> </span><span class="o">{</span>config_file<span class="o">}</span><span class="w">  </span><span class="c1"># append MAC to fpt for lifecycle 0</span>
+USAGE:
+<span class="w">    </span><span class="m">3</span>:<span class="w"> </span>hb_pack.py<span class="w"> </span>add_mac:L2:fpt<span class="w"> </span><span class="o">{</span>img_path<span class="o">}</span><span class="w"> </span><span class="o">{</span>config_file<span class="o">}</span><span class="w">  </span><span class="c1"># append MAC to fpt for lifecycle 2</span>
+</pre></div>
+</div>
+<p><strong>3. hpack tolls usage</strong></p>
+<p>Usually just run the wrapped mk_pkg.sh. In the fpt/hpack directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>./mk_pkg.sh<span class="w"> </span>gd25
+dict_keys<span class="o">([</span><span class="s1">'ivt'</span>,<span class="w"> </span><span class="s1">'hscp'</span><span class="o">])</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg<span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+<p>Direct hb_pack.py examples:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">HPACK_KEY_PATH</span><span class="o">=</span><span class="si">${</span><span class="nv">PART_CRYPT_KEY_PATH</span><span class="si">}</span>/hpack/
+$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py<span class="w"> </span>pkgs<span class="w"> </span>all<span class="w"> </span>configs/fpt_gd25.json
+dict_keys<span class="o">([</span><span class="s1">'ivt'</span>,<span class="w"> </span><span class="s1">'hscp'</span><span class="o">])</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg<span class="w"> </span><span class="k">done</span>
+
+$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py<span class="w"> </span>pkgs<span class="w"> </span>all<span class="w"> </span>configs/fpt_gd25.json<span class="w"> </span>testkey<span class="w"> </span>oscca
+dict_keys<span class="o">([</span><span class="s1">'ivt'</span>,<span class="w"> </span><span class="s1">'hscp'</span><span class="o">])</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg<span class="w"> </span><span class="k">done</span>
+
+$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py<span class="w"> </span>pkgs<span class="w"> </span>ivt<span class="w"> </span>configs/fpt_gd25.json
+<span class="o">[</span><span class="s1">'ivt'</span><span class="o">]</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg<span class="w"> </span><span class="k">done</span>
+
+$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py<span class="w"> </span>pkgs<span class="w"> </span>hscp<span class="w"> </span>configs/fpt_gd25.json
+<span class="o">[</span><span class="s1">'hscp'</span><span class="o">]</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se_L0.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg<span class="w"> </span><span class="k">done</span>
+
+$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py<span class="w"> </span>add_mac:L2:fpt<span class="w"> </span><span class="si">${</span><span class="nv">TARGET_DEPLOY_DIR</span><span class="si">}</span>/fpt/fpt.bin<span class="w"> </span>configs/fpt_gd25.json
+$
+</pre></div>
+</div>
+</section>
+</section>
+<section id="build-faqs">
+<h1 id="build-faqs"><span class="section-number">3.8. </span>Build FAQs<a class="headerlink" href="#build-faqs" title="Link to this heading">¶</a></h1>
+<p><strong>Docker Permission Issues</strong></p>
+<p>When stopping Docker builds using ctrl-c or when build errors occur, file permission issues may arise. You can restore permissions by running any command in the Docker environment:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>sys<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span><span class="m">11135925</span><span class="w"> </span>xxxxxx
+</pre></div>
+</div>
+<p>Here, xxx is the directory or file name.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>For special needs, you can enter the Docker environment to perform operations.</p></li>
+</ul>
+</div>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="3. Building and Image Generation"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3. </span>Building and Image Generation </span>
+              </div>
+            </a>
+          
+          
+            <a href="../download/index.html" title="4. Flashing Solutions"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">4. </span>Flashing Solutions </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

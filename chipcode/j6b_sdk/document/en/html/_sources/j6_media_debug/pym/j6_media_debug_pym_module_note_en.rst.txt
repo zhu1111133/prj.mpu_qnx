@@ -1,0 +1,23 @@
+Important Notes
+==============================
+The differences between the PYM module in the J6X and its predecessor in the J5 include:
+
+- A new data type, ``pym_buffer_v3_s`` has been introduced for retrieving PYM data. The previously used ``pym_buffer_v2_s`` from J5 is still defined in the external header files but is no longer used.
+
+.. code:: c
+
+    /**
+    * @struct pym_buffer_v3_s
+    * @brief Define the descriptor of pym v3 buffer.
+    * @NO{S09E06C01U}
+    */
+    typedef struct pym_buffer_v3_s {
+        image_info_t pym_img_info; /**< pym image information struct */
+        address_info_t ds_out[HB_VIO_PYM_DS_LAYER]; /**< pym ds layer struct */
+    } pym_buffer_v3_t;
+
+- A new enumeration type, ``HB_VIO_PYM_DATA_V3``, has been added. While ``HB_VIO_PYM_DATA_V2`` and ``HB_VIO_PYM_COMMON_DATA`` remain in the system, they cannot be used.
+
+- A new enumeration type, ``HB_VIO_PYM_V3_IMG_INFO``, has been introduced to retrieve PYM parameter information. The previous ``HB_VIO_PYM_V2_IMG_INFO`` is still present but is not usable.
+
+- The PYM module only supports DS (downsampling) output and does not support other layers.

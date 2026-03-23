@@ -1,0 +1,86 @@
+Fastboot(UDP)
+--------------
+
+Entry Method
+^^^^^^^^^^^^^^^^
+
+.. _kernel内-1:
+
+Kernel
+""""""""""""""""
+
+.. code:: shell
+
+        reboot
+
+Press Enter to enter U-Boot
+
+.. _uboot内-1:
+
+U-Boot
+""""""""""""""""
+
+.. code:: shell
+
+        fastboot udp
+
+Usage
+^^^^^^^^^^^
+
+Enter Fastboot mode on the development board using the method above, and connect the board to the PC via Ethernet, use Fastboot to flash images.
+
+Board Terminal Command
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Configure board IP:
+
+.. code:: shell
+
+        setenv ipaddr xx.xx.xx.xx
+        setenv gatewayip xx.xx.xx.xx
+        setenv netmask xx.xx.xx.x
+        saveenv
+
+View eMMC partition table:
+
+.. code:: shell
+
+        mmc part
+
+
+View NOR Flash partition table:
+
+.. code:: shell
+
+        mtd list
+
+PC Terminal Command
+^^^^^^^^^^^^^^^^^^^^^^
+
+You can operate individual partitions. In the following commands, "xx.xx.xx.xx" refers to the board's IP address.
+
+Update NOR Flash related partitions:
+
+.. code:: shell
+
+        fastboot -s udp:xx.xx.xx.xx:5554 oem interface:mtd
+
+Update eMMC related partitions:
+
+.. code:: shell
+
+        fastboot -s udp:xx.xx.xx.xx:5554 oem interface:blk
+        fastboot -s udp:xx.xx.xx.xx:5554 oem bootdevice:mmc
+
+
+Command to flash a single partition:
+
+.. code:: shell
+
+        fastboot -s udp:xx.xx.xx.xx:5554 flash -S 32M [part] [file]
+
+Where ``part`` is the partition name and ``file`` is the file to be flashed:
+
+.. code:: shell
+
+        fastboot -s udp:xx.xx.xx.xx:5554 flash -S 32M system_a system.img

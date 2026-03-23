@@ -1,0 +1,15 @@
+menu "scmi"
+
+config HB_PKG_SCMI
+    depends on HB_COMP_HARDWARE
+    select HB_PKG_LIBOF
+    select HB_PKG_LIBMISCFS
+    bool "Build package scmi"
+    default y
+
+config HB_PKG_SCMI_PATH
+    depends on HB_PKG_SCMI
+    string "Path to scmi driver"
+    default "hardware/basesys-qnx/scmi"
+
+endmenu

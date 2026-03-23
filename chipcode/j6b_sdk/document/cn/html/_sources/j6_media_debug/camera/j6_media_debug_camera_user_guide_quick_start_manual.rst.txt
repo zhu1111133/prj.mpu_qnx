@@ -1,0 +1,16 @@
+快速接入配置
+===============
+
+J6平台支持实现了不同的sensor库，用于多颗模组的接入，可供直接使用。
+
+在使用时，除标准的 :ref:`Camera配置说明 <vin_config>` 外，sensor还有各自的自定义配置，用于适配不同模组与使用场景，各sensor库的自定义配置主要有2项：
+
+- config_index
+
+- extra_mode
+
+在主架构中，只定义了以上两个配置项可通过json解析获取，并直接传递给sensor库使用，此处std驱动库对其定义进行了约束。期望后续模组点亮可按标准化实现，以降低学习使用与沟通成本，详见 :ref:`统一Sensor库实现 <sensore_lib_realization>` 。
+
+
+在系统测试目录内置了部分默认配置，用于camera接入测试直接使用，该配置可直接运行使用，供测试参考，详见: :doc:`camera sample <../../sample_doc/platform_samples/sample_doc_platform_samples_camera_sample>`。
+

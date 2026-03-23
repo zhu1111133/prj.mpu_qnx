@@ -1,0 +1,27 @@
+FAQ 001: Which features should be avoided during mass production?
+=======================================================================
+
+Due to limitations of the QNX system and certain debugging functionalities, the software packages provided by Horizon include the following features. These features are not used by default in Horizon's underlying software and are intended solely for performance testing or debugging purposes. They must not be used in mass production environments. If their use in mass production is necessary, a strict assessment of potential open-source compliance and security vulnerability risks must be conducted.
+
+.. list-table:: List of features to avoid
+   :widths: auto
+   :header-rows: 0
+
+   * - devmem
+   * - i2ctools
+   * - memtester
+   * - hbplayer
+   * - For other QNX-provided tools, refer to QNX documentation
+
+
+FAQ 002: How can system memory bandwidth usage be optimized?
+==============================================================
+
+To maximize system bandwidth utilization, it is strongly recommended that all memory accesses be performed with cache.
+
+
+FAQ 003: Why might example logs in documentation differ from actual outputs on the development board?
+=======================================================================================================
+
+Example outputs in some documentation may include software version numbers and hardware configuration details. These are for reference only and are not guaranteed to exactly match the specific details of customers' actual hardware boards.
+

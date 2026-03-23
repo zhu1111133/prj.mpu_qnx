@@ -1,0 +1,2047 @@
+显示输出系统
+===============
+
+显示子系统说明
+-----------------
+
+Display子系统由硬件子系统和软件子系统构成，主要会封装底层Display硬件资源，为上层提供图像合成和显示能力。本章节主要说明Display系统的libidu动态库（源码路径：hbre/libdisp），提供一套接口供用户自定义实现显示模块的初始化、配置、显示等功能。
+
+显示子系统API
+----------------
+
+hb_disp_init_dev_cfg
+~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_init_dev_cfg(uint32_t disp_id, const char \*cfg_file)
+
+【参数描述】
+
+- [IN] const char \*cfg_file：显示系统配置文件。
+
+
+- [IN] uint32_t disp_id：显示模块硬件号（0）。
+
+
+【返回值】
+
+- 成功：正常为SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+初始化DISP模块，根据配置文件配置指定DISP模块各图层和输出通道，建议优先使用该接口进行初始化。
+
+
+
+
+
+
+
+.. _hb_disp_init_dev_cfg:
+
+【示例代码】
+
+
+.. code:: shell
+
+    #include "idu_interface.h"
+    int main(int argc, char *argv[])
+    {
+        int ret = 0;
+        char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"
+
+        ret = hb_disp_init_dev_cfg(0, idu_cfg_file);
+        if (ret < 0) {
+            printf("display init fail\n");
+            return ret;
+        }
+        ret = hb_disp_start_id(0);
+        if (ret < 0) {
+            printf("display start fail, do deinit.\n");
+            hb_disp_close_id(0);
+            return ret;
+        }
+        hb_disp_stop_id(0);
+        hb_disp_close_id(0);
+        return 0;
+    }
+
+
+
+hb_disp_init_cfg
+~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_init_cfg(const char \*cfg_file)
+
+【参数描述】
+
+- [IN] const char \*cfg_file：显示系统配置文件。
+
+【返回值】
+
+- 成功：正常为SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+初始化DISP0模块，根据配置文件配置各图层和输出通道。
+
+
+
+
+
+
+
+.. _hb_disp_init_cfg:
+
+【示例代码】
+
+
+.. code:: shell
+
+    #include "idu_interface.h"
+    int main(int argc, char *argv[])
+    {
+        int ret = 0;
+        char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"
+
+        ret = hb_disp_init_cfg(idu_cfg_file);
+        if (ret < 0) {
+            printf("display init fail\n");
+            return ret;
+        }
+        ret = hb_disp_start();
+        if (ret < 0) {
+            printf("display start fail, do deinit.\n");
+            hb_disp_close();
+            return ret;
+        }
+        hb_disp_stop();
+        hb_disp_close();
+        return 0;
+    }
+
+
+
+hb_disp_start
+~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_start(void)
+
+【参数描述】
+
+- 无
+
+【返回值】
+
+- 成功：正常为SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+启动DISP0模块。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_init_cfg <hb_disp_init_cfg>`。
+
+hb_disp_start_id
+~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_start_id(uint32_t disp_id)
+
+【参数描述】
+
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
+
+【返回值】
+
+- 成功：正常为SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+启动指定DISP模块。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_init_dev_cfg <hb_disp_init_dev_cfg>`。
+
+hb_disp_stop
+~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_stop(void)
+
+【参数描述】
+
+- 无
+
+【返回值】
+
+- 成功：正常为SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+停止DISP0模块。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_init_cfg <hb_disp_init_cfg>`。
+
+hb_disp_stop_id
+~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_stop_id(uint8_t disp_id)
+
+【参数描述】
+
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
+
+【返回值】
+
+- 成功：正常为SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+停止指定DISP模块。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_init_dev_cfg <hb_disp_init_dev_cfg>`。
+
+hb_disp_close
+~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_close(void)
+
+【参数描述】
+
+- 无
+
+【返回值】
+
+- 成功：正常为SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+释放初始化中申请的DISP0各种资源，关闭打开的设备文件。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_init_cfg <hb_disp_init_cfg>`。
+
+hb_disp_close_id
+~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_close_id(uint32_t disp_id)
+
+【参数描述】
+
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
+
+【返回值】
+
+- 成功：正常为SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+释放初始化中申请的各种资源，关闭打开的设备文件。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_init_dev_cfg <hb_disp_init_dev_cfg>`。
+
+hb_disp_layer_on
+~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_layer_on(uint32_t layer_number)
+
+【参数描述】
+
+- [IN] uint32_t layer_number：要使能的层号（0）。
+
+
+【返回值】
+
+- 成功：正常为SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+
+DISP0使能图层控制（0为YUV图层）。
+
+
+
+
+
+
+.. _hb_disp_layer_on:
+
+【示例代码】
+
+
+.. code:: shell
+
+        #include "idu_interface.h"
+        #define TEST_YUVIMAGE1_PATH "./800_400yuv8.yuv"
+        uint32_t get_file( const char *path, char **buff )
+        {
+            FILE *file = NULL;
+            struct stat statbuf;
+            file = fopen(path, "r");
+            if ( NULL == file )
+                return -1;
+            stat(path, &statbuf);
+            if ( 0 == statbuf.st_size ) {
+                fclose(file);
+                return -1;
+            }
+            *buff = (char *)malloc(statbuf.st_size);
+            if ( NULL == *buff ) {
+                fclose(file);
+                return 0;
+            }
+            fread(*buff, statbuf.st_size, 1, file);
+            fclose(file);
+            return statbuf.st_size;
+        }
+        int main(int argc, char *argv[])
+        {
+            int ret;
+            hb_mem_graphic_buf_t buffer;
+            channel_base_cfg_t ichn_cfg[IDU_ICHN_NUM] = {0, };
+            hb_mem_graphic_buf_t out_buf = { 0 };
+            int64_t alloc_flags = 0;
+            char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"
+
+            alloc_flags = HB_MEM_USAGE_MAP_INITIALIZED | HB_MEM_USAGE_PRIV_HEAP_2_RESERVERD | HB_MEM_USAGE_CPU_READ_OFTEN |
+                    HB_MEM_USAGE_CPU_WRITE_OFTEN | HB_MEM_USAGE_HW_DISPLAY | HB_MEM_USAGE_GRAPHIC_CONTIGUOUS_BUF;
+
+            ret = hb_disp_init_dev_cfg(0, idu_cfg_file);
+            if (ret < 0) {
+                printf("display init fail\n");
+                return -1;
+            }
+
+            ret = hb_disp_get_channel_cfg_id(0, &ichn_cfg[0], 0);
+            if (ret) {
+                printf("failed to get channel%d config[%d]", 0, ret);
+                goto err;
+            }
+
+            ret = hb_mem_alloc_graph_buf(ichn_cfg[0].width, ichn_cfg[0].height, ichn_cfg[0].format, alloc_flags, 0, 0, &buffer);
+            if (ret < 0) {
+                printf("hb_mem_alloc_graph_buf ret %d failed \n", ret);
+                goto err;
+            }
+
+            ret = hb_disp_start_id(0);
+            if (ret < 0) {
+                printf("display start fail, do display deinit.\n");
+                goto err;
+            }
+            ret = hb_disp_layer_on(0);
+            if (ret < 0) {
+                printf("display layer on 0 fail, do display deinit.\n");
+                goto err;
+            }
+
+            ret = hb_disp_set_layer_cfg(0, 800, 400, 50, 50);
+            if (ret < 0) {
+                printf("display layer cfg 0 fail, do display deinit.\n");
+                goto err;
+            }
+
+            ret = hb_disp_layer_off(2);
+            if (ret < 0) {
+                printf("display layer off 2 fail, do display deinit.\n");
+                goto err;
+            }
+            get_file( TEST_YUVIMAGE1_PATH, buffer.virt_addr[0]);
+
+            ret = hb_disp_check_video_bufaddr_valid(buffer.size, 0);
+            if (ret) {
+                printf ("app: unmatch framesize with layer config!\n");
+                goto err;
+            }
+
+            ret = hb_disp_get_disp_done_sync_id(0, 1);
+            if (ret) {
+                printf("failed to wait idu%d vsync [%d]", 0, ret);
+                goto err;
+            }
+
+            ret = hb_disp_set_video_bufaddr(0, buffer.virt_addr[0], NULL);
+            if (ret) {
+                printf("hb set video bufaddr error!!!!\n");
+                goto err;
+            }
+
+            ret = hb_disp_get_capture_buf_id(0, 30000, &out_buf);
+            if (ret) {
+                printf("failed to get idu%d output buffer[%d]", 0, ret);
+                goto err;
+            }
+            /* do something */
+            ret = hb_disp_release_capture_buf_id(0, &out_buf);
+            if (ret) {
+                printf("failed to release idu%d output buffer[%d]", 0, ret);
+                goto err;
+            }
+
+            hb_disp_stop();
+            hb_disp_close();
+            return 0;
+        err:
+            hb_disp_close();
+            return -1;
+      }
+
+
+
+hb_disp_layer_on_id
+~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_layer_on_id(uint32_t layer_number, uint32_t disp_id)
+
+【参数描述】
+
+
+- [IN] uint32_t layer_number：要使能的层号（0）。
+
+
+- [IN] uint32_t disp_id： 要操作的显示模块硬件编号。
+
+【返回值】
+
+- 成功：正常为SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+
+使能图层控制（0为YUV图层）。
+
+
+
+
+
+
+.. _hb_disp_layer_on_id:
+
+【示例代码】
+
+
+.. code:: shell
+
+        #include "idu_interface.h"
+        #define TEST_YUVIMAGE1_PATH "./400_240yuv8.yuv"
+        uint32_t get_file( const char *path, char **buff )
+        {
+            FILE *file = NULL;
+            struct stat statbuf;
+            file = fopen(path, "r");
+            if ( NULL == file )
+                return -1;
+            stat(path, &statbuf);
+            if ( 0 == statbuf.st_size ) {
+                fclose(file);
+                return -1;
+            }
+            *buff = (char *)malloc(statbuf.st_size);
+            if ( NULL == *buff ) {
+                fclose(file);
+                return 0;
+            }
+            fread(*buff, statbuf.st_size, 1, file);
+            fclose(file);
+            return statbuf.st_size;
+        }
+        int main(int argc, char *argv[])
+        {
+            int ret;
+            hb_mem_graphic_buf_t buffer;
+            channel_base_cfg_t ichn_cfg[IDU_ICHN_NUM] = {0, };
+            hb_mem_graphic_buf_t out_buf = { 0 };
+            int64_t alloc_flags = 0;
+            char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"
+
+            alloc_flags = HB_MEM_USAGE_MAP_INITIALIZED | HB_MEM_USAGE_PRIV_HEAP_2_RESERVERD | HB_MEM_USAGE_CPU_READ_OFTEN |
+                    HB_MEM_USAGE_CPU_WRITE_OFTEN | HB_MEM_USAGE_HW_DISPLAY | HB_MEM_USAGE_GRAPHIC_CONTIGUOUS_BUF;
+
+            ret = hb_disp_init_dev_cfg(0, idu_cfg_file);
+            if (ret < 0) {
+                printf("display init fail\n");
+                return -1;
+            }
+
+            ret = hb_disp_get_channel_cfg_id(0, &ichn_cfg[0], 0);
+            if (ret) {
+                printf("failed to get channel%d config[%d]", 0, ret);
+                goto err;
+            }
+
+            ret = hb_mem_alloc_graph_buf(ichn_cfg[0].width, ichn_cfg[0].height, ichn_cfg[0].format, alloc_flags, 0, 0, &buffer);
+            if (ret < 0) {
+                printf("hb_mem_alloc_graph_buf ret %d failed \n", ret);
+                goto err;
+            }
+
+            ret = hb_disp_start_id(0);
+            if (ret < 0) {
+                printf("display start fail, do display deinit.\n");
+                goto err;
+            }
+            ret = hb_disp_layer_on_id(0, 0);
+            if (ret < 0) {
+                printf("display layer on 0 fail, do display deinit.\n");
+                goto err;
+            }
+
+            ret = hb_disp_set_layer_cfg_id(0, 800, 400, 50, 50, 0);
+            if (ret < 0) {
+                printf("display layer cfg 0 fail, do display deinit.\n");
+                goto err;
+            }
+
+            ret = hb_disp_layer_off_id(2, 0);
+            if (ret < 0) {
+                printf("display layer off 2 fail, do display deinit.\n");
+                goto err;
+            }
+            get_file( TEST_YUVIMAGE1_PATH, buffer.virt_addr[0]);
+
+            ret = hb_disp_check_video_bufaddr_valid(buffer.size, 0);
+            if (ret) {
+                printf ("app: unmatch framesize with layer config!\n");
+                goto err;
+            }
+
+            ret = hb_disp_get_disp_done_sync_id(0, 1);
+            if (ret) {
+                printf("failed to wait idu%d vsync [%d]", 0, ret);
+                goto err;
+            }
+
+            ret = hb_disp_set_video_bufaddr_id(0, 0, buffer.virt_addr[0], NULL);
+            if (ret) {
+                printf("hb set video bufaddr error!!!!\n");
+                goto err;
+            }
+
+            ret = hb_disp_get_capture_buf_id(0, 30000, &out_buf);
+            if (ret) {
+                printf("failed to get idu%d output buffer[%d]", 0, ret);
+                goto err;
+            }
+            /* do something */
+            ret = hb_disp_release_capture_buf_id(0, &out_buf);
+            if (ret) {
+                printf("failed to release idu%d output buffer[%d]", 0, ret);
+                goto err;
+            }
+
+            hb_disp_stop();
+            hb_disp_close();
+            return 0;
+        err:
+            hb_disp_close();
+            return -1;
+      }
+
+
+
+hb_disp_layer_off
+~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_layer_off(uint32_t layer_number)
+
+【参数描述】
+
+
+- [IN] uint32_t layer_number：要关闭的层号（0）。
+
+
+【返回值】
+
+- 成功：正常为SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+
+DISP0关闭图层控制（0为YUV图层）。
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_layer_on <hb_disp_layer_on>`。
+
+hb_disp_layer_off_id
+~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_layer_off_id(uint32_t layer_number, uint32_t disp_id)
+
+【参数描述】
+
+
+- [IN] uint32_t layer_number：要关闭的层号（0）。
+
+
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
+
+【返回值】
+
+- 成功：正常为SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+
+关闭图层控制（0为YUV图层）。
+
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_layer_on_id <hb_disp_layer_on_id>`。
+
+
+hb_disp_get_output_cfg
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_get_output_cfg(output_cfg_t \*cfg)
+
+【参数描述】
+
+- [OUT] output_cfg_t \*cfg：输出配置的结构体指针。
+
+【返回值】
+
+- 成功：正常为HB_DISP_SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+获取DISP0当前显示子系统的输出配置。
+
+
+
+
+
+
+
+.. _hb_disp_get_output_cfg:
+
+【示例代码】
+
+
+.. code:: shell
+
+        #include "idu_interface.h"
+        #define TEST_YUVIMAGE1_PATH "./400_240yuv8.yuv"
+        #define TEST_YUVIMAGE2_PATH "./800_480yuv8.yuv"
+        uint32_t get_file( const char *path, char **buff )
+        {
+            FILE *file = NULL;
+            struct stat statbuf;
+            file = fopen(path, "r");
+            if ( NULL == file )
+                return -1;
+            stat(path, &statbuf);
+            if ( 0 == statbuf.st_size ) {
+                fclose(file);
+                return -1;
+            }
+            *buff = (char *)malloc(statbuf.st_size);
+            if ( NULL == *buff ) {
+                fclose(file);
+                return 0;
+            }
+            fread(*buff, statbuf.st_size, 1, file);
+            fclose(file);
+            return statbuf.st_size;
+        }
+        int main(int argc, char *argv[])
+        {
+            int ret;
+            char* framebuf[2];
+            int framesize[2];
+            float gamma_cfg = 0.0;
+            channel_base_cfg_t chn0_cfg = {0};
+            output_cfg_t out_cfg = {0};
+            upsacling_cfg_t upscale_cfg = {0};
+            upsacling_cfg_t get_upscale_cfg = {0};
+            char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"
+
+            ret = hb_disp_init_dev_cfg(0, idu_cfg_file);
+            if (ret < 0) {
+                printf("display init fail\n");
+                return -1;
+            }
+
+            ret = hb_disp_get_output_cfg(&out_cfg);
+            if (ret < 0) {
+                printf("get out cfg fail\n");
+                goto err;
+            }
+
+            out_cfg.bt601_709_sel = 1;
+
+            ret = hb_disp_set_output_cfg(&out_cfg);
+            if (ret < 0) {
+                printf("set out cfg fail\n");
+                goto err;
+            }
+
+            out_cfg.timing.pix_rate = 148500;
+            ret = hb_disp_set_timing(&out_cfg.timing);
+            if (ret < 0) {
+                printf("set timing cfg fail\n");
+                goto err;
+            }
+
+            ret = hb_disp_get_channel_cfg(0, &chn0_cfg);
+            if (ret < 0) {
+                printf("channel 0 get fail\n");
+                goto err;
+            }
+
+            chn0_cfg.rotation = 1;
+
+            ret = hb_disp_set_channel_cfg(0, &chn0_cfg);
+            if (ret < 0) {
+                printf("channel 0 set fail\n");
+                goto err;
+            }
+
+            ret = hb_disp_out_upscale(800, 480, 1920, 1080);
+            if (ret < 0) {
+                printf("display out upscale fail, do display deinit.\n");
+                goto err;
+            }
+
+            upscale_cfg.enable = 1;
+            upscale_cfg.layer_no = 0;
+            upscale_cfg.src_width = 800;
+            upscale_cfg.src_height = 400;
+            upscale_cfg.tgt_width = 1600;
+            upscale_cfg.tgt_height = 800;
+
+            ret = hb_disp_set_upscaling_cfg(&upscale_cfg);
+            if (ret < 0) {
+                printf("display set upscaling cfg fail, do display deinit.\n");
+                goto err;
+            }
+
+            ret = hb_disp_get_upscaling_cfg(&upscale_cfg);
+            if (ret < 0) {
+                printf("display set upscaling cfg fail, do display deinit.\n");
+                goto err;
+            }
+
+
+            ret = hb_disp_set_gamma_cfg(1.0);
+            if (ret < 0) {
+                printf("display set gamma fail, do display deinit.\n");
+                goto err;
+            }
+            ret = hb_disp_start();
+            if (ret < 0) {
+                printf("display start fail, do display deinit.\n");
+                goto err;
+            }
+            ret = hb_disp_layer_on(0);
+            if (ret < 0) {
+                printf("display layer on 0 fail, do display deinit.\n");
+                goto err;
+            }
+
+            get_file( TEST_YUVIMAGE1_PATH, buffer.virt_addr[0]);
+
+            ret = hb_disp_check_video_bufaddr_valid(buffer.size, 0);
+            if (ret) {
+                printf ("app: unmatch framesize with layer config!\n");
+                goto err;
+            }
+
+            ret = hb_disp_set_video_bufaddr_id(0, 0, buffer.virt_addr[0], NULL);
+            if (ret) {
+                printf("hb set video bufaddr error!!!!\n");
+                goto err;
+            }
+
+            ret = hb_disp_get_gamma_cfg(&gamma_cfg);
+            if (ret < 0) {
+                printf("display get gamma fail, do display deinit.\n");
+                goto err;
+            }
+
+            hb_disp_stop();
+            return 0;
+        err:
+            hb_disp_close();
+            return -1;
+        }
+
+
+hb_disp_get_output_cfg_id
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_get_output_cfg_id(output_cfg_t \*cfg, uint32_t disp_id)
+
+【参数描述】
+
+- [OUT] output_cfg_t \*cfg：输出配置的结构体指针。
+
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
+
+【返回值】
+
+- 成功：正常为HB_DISP_SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+获取当前显示子系统的输出配置。
+
+
+
+
+
+
+
+.. _hb_disp_get_output_cfg_id:
+
+【示例代码】
+
+
+.. code:: shell
+
+        #include "idu_interface.h"
+        #define TEST_YUVIMAGE1_PATH "./400_240yuv8.yuv"
+        #define TEST_YUVIMAGE2_PATH "./800_480yuv8.yuv"
+        uint32_t get_file( const char *path, char **buff )
+        {
+            FILE *file = NULL;
+            struct stat statbuf;
+            file = fopen(path, "r");
+            if ( NULL == file )
+                return -1;
+            stat(path, &statbuf);
+            if ( 0 == statbuf.st_size ) {
+                fclose(file);
+                return -1;
+            }
+            *buff = (char *)malloc(statbuf.st_size);
+            if ( NULL == *buff ) {
+                fclose(file);
+                return 0;
+            }
+            fread(*buff, statbuf.st_size, 1, file);
+            fclose(file);
+            return statbuf.st_size;
+        }
+        int main(int argc, char *argv[])
+        {
+            int ret;
+            char* framebuf[2];
+            int framesize[2];
+            float gamma_cfg = 0.0;
+            channel_base_cfg_t chn0_cfg = {0};
+            output_cfg_t out_cfg = {0};
+            upsacling_cfg_t upscale_cfg = {0};
+            upsacling_cfg_t get_upscale_cfg = {0};
+            char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"
+
+            ret = hb_disp_init_dev_cfg(0, idu_cfg_file);
+            if (ret < 0) {
+                printf("display init fail\n");
+                return -1;
+            }
+
+            ret = hb_disp_get_output_cfg_id(&out_cfg, 0);
+            if (ret < 0) {
+                printf("get out cfg fail\n");
+                goto err;
+            }
+
+            out_cfg.bt601_709_sel = 1;
+
+            ret = hb_disp_set_output_cfg_id(&out_cfg, 0);
+            if (ret < 0) {
+                printf("set out cfg fail\n");
+                goto err;
+            }
+
+            out_cfg.timing.pix_rate = 148500;
+            ret = hb_disp_set_timing_id(&out_cfg.timing, 0);
+            if (ret < 0) {
+                printf("set timing cfg fail\n");
+                goto err;
+            }
+
+            ret = hb_disp_get_channel_cfg_id(0, &chn0_cfg, 0);
+            if (ret < 0) {
+                printf("channel 0 get fail\n");
+                goto err;
+            }
+
+            chn0_cfg.rotation = 1;
+
+            ret = hb_disp_set_channel_cfg_id(0, &chn0_cfg, 0);
+            if (ret < 0) {
+                printf("channel 0 set fail\n");
+                goto err;
+            }
+
+            ret = hb_disp_out_upscale_id(800, 480, 1920, 1080, 0);
+            if (ret < 0) {
+                printf("display out upscale fail, do display deinit.\n");
+                goto err;
+            }
+
+            upscale_cfg.enable = 1;
+            upscale_cfg.layer_no = 0;
+            upscale_cfg.src_width = 800;
+            upscale_cfg.src_height = 400;
+            upscale_cfg.tgt_width = 1600;
+            upscale_cfg.tgt_height = 800;
+
+            ret = hb_disp_set_upscaling_cfg_id(&upscale_cfg, 0);
+            if (ret < 0) {
+                printf("display set upscaling cfg fail, do display deinit.\n");
+                goto err;
+            }
+
+            ret = hb_disp_get_upscaling_cfg_id(&upscale_cfg, 0);
+            if (ret < 0) {
+                printf("display set upscaling cfg fail, do display deinit.\n");
+                goto err;
+            }
+
+
+            ret = hb_disp_set_gamma_cfg_id(1.0, 0);
+            if (ret < 0) {
+                printf("display set gamma fail, do display deinit.\n");
+                goto err;
+            }
+            ret = hb_disp_start_id(0);
+            if (ret < 0) {
+                printf("display start fail, do display deinit.\n");
+                goto err;
+            }
+            ret = hb_disp_layer_on_id(0, 0);
+            if (ret < 0) {
+                printf("display layer on 0 fail, do display deinit.\n");
+                goto err;
+            }
+
+            get_file( TEST_YUVIMAGE1_PATH, buffer.virt_addr[0]);
+
+            ret = hb_disp_check_video_bufaddr_valid_id(buffer.size, 0, 0);
+            if (ret) {
+                printf ("app: unmatch framesize with layer config!\n");
+                goto err;
+            }
+
+            ret = hb_disp_set_video_bufaddr_id(0, 0, buffer.virt_addr[0], NULL);
+            if (ret) {
+                printf("hb set video bufaddr error!!!!\n");
+                goto err;
+            }
+
+            ret = hb_disp_get_gamma_cfg_id(&gamma_cfg, 0);
+            if (ret < 0) {
+                printf("display get gamma fail, do display deinit.\n");
+                goto err;
+            }
+
+            hb_disp_stop_id(0);
+            return 0;
+        err:
+            hb_disp_close_id(0);
+            return -1;
+        }
+
+
+
+hb_disp_set_output_cfg
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_set_output_cfg(output_cfg_t \*cfg)
+
+【参数描述】
+
+- [IN] output_cfg_t \*cfg：要配置的输出结构体指针。
+
+【返回值】
+
+- 成功：正常为HB_DISP_SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+配置DISP0的输出配置，该接口只能在start之前调用。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_get_output_cfg <hb_disp_get_output_cfg>`。
+
+hb_disp_set_output_cfg_id
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_set_output_cfg_id(const output_cfg_t \*cfg, uint32_t
+disp_id)
+
+【参数描述】
+
+- [IN] const output_cfg_t \*cfg：要配置的输出结构体指针。
+
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
+
+【返回值】
+
+- 成功：正常为HB_DISP_SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+配置显示模块的输出配置，该接口只能在start之前调用。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_get_output_cfg_id <hb_disp_get_output_cfg_id>`。
+
+
+hb_disp_get_channel_cfg
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_get_channel_cfg(uint32_t chn, channel_base_cfg_t \*cfg)
+
+【参数描述】
+
+- [OUT] channel_base_cfg_t \*cfg：要获取的通道配置结构体指针。
+
+- [IN] uint32_t chn：显示图层（0，1，2，3，4，5）。
+
+【返回值】
+
+- 成功：正常为HB_DISP_SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+获取DISP0某个图层的配置。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_get_output_cfg <hb_disp_get_output_cfg>`。
+
+hb_disp_get_channel_cfg_id
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_get_channel_cfg_id(uint32_t chn, channel_base_cfg_t
+\*cfg, uint32_t disp_id)
+
+【参数描述】
+
+- [OUT] channel_base_cfg_t \*cfg：要获取的通道配置结构体指针。
+
+
+- [IN] uint32_t chn：显示图层（0）。
+
+
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
+
+【返回值】
+
+- 成功：正常为HB_DISP_SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+获取显示某个图层的配置。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_get_output_cfg_id <hb_disp_get_output_cfg_id>`。
+
+hb_disp_set_channel_cfg
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_set_channel_cfg(uint32_t chn, const channel_base_cfg_t
+\*cfg)
+
+【参数描述】
+
+- [IN] const channel_base_cfg_t \*cfg：要配置的通道配置结构体指针。
+
+
+- [IN] uint32_t chn：显示图层（0）。
+
+
+【返回值】
+
+- 成功：正常为HB_DISP_SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+配置DISP0某个图层。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_get_output_cfg <hb_disp_get_output_cfg>`。
+
+hb_disp_set_channel_cfg_id
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_set_channel_cfg_id(uint32_t chn, const
+channel_base_cfg_t \*cfg, uint32_t disp_id)
+
+【参数描述】
+
+- [IN] const channel_base_cfg_t \*cfg：要配置的通道配置结构体指针。
+
+
+- [IN] uint32_t chn：显示图层（0）。
+
+
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
+
+【返回值】
+
+- 成功：正常为HB_DISP_SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+配置显示某个图层。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_get_output_cfg_id <hb_disp_get_output_cfg_id>`。
+
+hb_disp_set_layer_cfg
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_set_layer_cfg(uint32_t layer_no, uint32_t width,
+uint32_t height, uint32_t x_pos, uint32_t y_pos)
+
+【参数描述】
+
+
+- [IN] uint32_t layer_no：显示图层（0）。
+
+
+- [IN] uint32_t width：输入图像的宽度（参数范围：(0,3840]; width*height <= 3840*2160）。
+
+- [IN] uint32_t height：输入图像的高度（参数范围：(0,2160]; width*height <= 3840*2160）。
+
+- [IN] uint32_t x_pos：显示图像相对于panel左上角的横向偏移（参数范围：(0,3840]）。
+
+- [IN] uint32_t y_pos：显示图像相对于panel左上角的纵向偏移（参数范围：(0,2160]）。
+
+【返回值】
+
+- 成功：正常为HB_DISP_SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+配置DISP0某个图层的基本配置，包括输入图像的宽高以及要显示的位置。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_layer_on <hb_disp_layer_on>`。
+
+hb_disp_set_layer_cfg_id
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_set_layer_cfg_id(uint32_t layer_no, uint32_t width,
+uint32_t height, uint32_t x_pos, uint32_t y_pos, uint32_t disp_id)
+
+【参数描述】
+
+
+- [IN] uint32_t layer_no：显示图层（0）。
+
+
+- [IN] uint32_t width：输入图像的宽度（参数范围：(0,3840]; width*height <= 3840*2160）。
+
+- [IN] uint32_t height：输入图像的高度（参数范围：(0,2160]; width*height <= 3840*2160）。
+
+- [IN] uint32_t x_pos：显示图像相对于panel左上角的横向偏移（参数范围：(0,3840]）。
+
+- [IN] uint32_t y_pos：显示图像相对于panel左上角的纵向偏移（参数范围：(0,2160]）。
+
+- [IN] uint8_t disp_id： 要操作的显示模块硬件编号
+
+【返回值】
+
+- 成功：正常为HB_DISP_SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+配置某个图层的基本配置，包括输入图像的宽高以及要显示的位置。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_layer_on_id <hb_disp_layer_on_id>`。
+
+hb_disp_set_video_bufaddr
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_set_video_bufaddr(uint32_t layer_no, void \*addr_y, void \*addr_c)
+
+【参数描述】
+
+- [IN] uint32_t layer_no：显示图层编号。
+
+- [IN] void \*addr_y：显示的图像的y地址，需要传递hbmem graphic buffer的虚拟地址
+
+- [IN] void \*addr_c：无需设置，该地址可传NULL。
+
+【返回值】
+
+- 成功：正常为HB_DISP_SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+设置DISP0要显示的视频或图像的地址。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_layer_on <hb_disp_layer_on>`。
+
+hb_disp_set_video_bufaddr_id
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_set_video_bufaddr_id(uint32_t disp_id, uint32_t layer_no， void \*addr_y, void \*addr_c)
+
+【参数描述】
+
+- [IN] uint32_t disp_id：要操作的显示模块编号。
+
+- [IN] uint32_t layer_no：显示图层编号。
+
+- [IN] void \*addr_y：显示的图像的y地址，需要传递hbmem graphic buffer的虚拟地址。
+
+- [IN] void \*addr_c：无需设置，该地址可传NULL。
+
+【返回值】
+
+- 成功：正常为HB_DISP_SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+设置要显示的视频或图像的地址。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_layer_on_id <hb_disp_layer_on_id>`。
+
+hb_disp_check_video_bufaddr_valid
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_check_video_bufaddr_valid(size_t graphic_size, uint32_t
+disp_layer_no)
+
+【参数描述】
+
+- [IN] size_t graphic_size：用户读入图像的大小。
+
+
+- [IN] uint32_t disp_layer_no：显示图层（0）。
+
+
+【返回值】
+
+- 成功：正常为HB_DISP_SUCCESS 0。
+
+- 失败：-HB_DISP_CHN_SIZE_LARGE_THAN_IMAGE_SIZE 表示用户要显示的图像大小大于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会导致系统崩溃。
+
+- 失败：-HB_DISP_CHN_SIZE_SMALL_THAN_IMAGE_SIZE 表示用户要显示的图像大小小于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会显示异常，但不会使系统崩溃。
+
+【功能描述】
+
+检查用户想要显示的图像与DISP0当前图层通道的配置是否匹配，如果用户不确定是否匹配的情况下需要在调用hb_set_video_bufaddr之前调用下该函数进行检查，然后根据返回值进行相应的操作，要显示图像与图层通道的配置完全匹配时返回0，可正确显示图像。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_layer_on <hb_disp_layer_on>`。
+
+hb_disp_check_video_bufaddr_valid_id
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_check_video_bufaddr_valid_id(size_t graphic_size,
+uint32_t disp_layer_no, uint8_t disp_id)
+
+【参数描述】
+
+- [IN] size_t graphic_size：用户读入图像的大小。
+
+
+- [IN] uint32_t disp_layer_no：显示图层（0）。
+
+
+- [IN] uint8_t disp_id：要操作的显示模块硬件编号。
+
+【返回值】
+
+- 成功：正常为HB_DISP_SUCCESS 0。
+
+- 失败：-HB_DISP_CHN_SIZE_LARGE_THAN_IMAGE_SIZE 表示用户要显示的图像大小大于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会导致系统崩溃。
+
+- 失败：-HB_DISP_CHN_SIZE_SMALL_THAN_IMAGE_SIZE 表示用户要显示的图像大小小于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会显示异常，但不会使系统崩溃。
+
+【功能描述】
+
+检查用户想要显示的图像与当前图层通道的配置是否匹配，如果用户不确定是否匹配的情况下需要在调用hb_set_video_bufaddr之前调用下该函数进行检查，然后根据返回值进行相应的操作，要显示图像与图层通道的配置完全匹配时返回0，可正确显示图像。
+
+【示例代码】参考 :ref:`hb_disp_layer_on_id <hb_disp_layer_on_id>`。
+
+
+
+
+
+
+
+hb_disp_set_timing
+~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_set_timing(struct disp_timing \*user_timing)
+
+【参数描述】
+
+- [IN] struct disp_timing \*user_timing：要设置的时序结构体指针。
+
+【返回值】
+
+- 成功：正常为HB_DISP_SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+设置显示模块DISP0的时序参数，该接口只能在start之前调用。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_get_output_cfg <hb_disp_get_output_cfg>`。
+
+hb_disp_set_timing_id
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_set_timing_id(struct disp_timing \*user_timing, uint32_t
+disp_id)
+
+【参数描述】
+
+- [IN] struct disp_timing \*user_timing：要设置的时序结构体指针。
+
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
+
+【返回值】
+
+- 成功：正常为HB_DISP_SUCCESS 0。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+设置显示模块时序参数，该接口只能在start之前调用。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_get_output_cfg_id <hb_disp_get_output_cfg_id>`。
+
+
+hb_disp_get_display_done
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_get_display_done(void)
+
+【参数描述】
+
+- 无
+
+【返回值】
+
+- 成功：返回0（未完成），返回1（完成）。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+获取DISP0当前帧显示是否完成。
+
+【示例代码】参考 :ref:`hb_disp_get_output_cfg <hb_disp_get_output_cfg>`。
+
+
+hb_disp_get_display_done_id
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_get_display_done_id(uint32_t disp_id)
+
+【参数描述】
+
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
+
+【返回值】
+
+- 成功：返回0（未完成），返回1（完成）。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+获取当前帧显示是否完成。
+
+【示例代码】参考 :ref:`hb_disp_set_disp_oneshot_trigger_id <hb_disp_set_disp_oneshot_trigger_id>`。
+
+
+
+
+hb_disp_get_disp_done_sync_id
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_get_disp_done_sync_id(uint32_t disp_id, uint64_t rel_seq)
+
+【参数描述】
+
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
+
+- [IN] uint64_t rel_seq：等待vsync个数。
+
+【返回值】
+
+- 成功：返回0（成功等待vsync同步信号），返回负值（未等到完成信号）。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+阻塞方式等待vsync同步。
+
+【示例代码】参考 :ref:`hb_disp_layer_on_id <hb_disp_layer_on_id>`。
+
+
+
+hb_disp_get_video_display_done
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_get_video_display_done(uint32_t video_layer)
+
+【参数描述】
+
+- [IN] uint32_t video_layer：要查看状态的图层编号。
+
+【返回值】
+
+- 成功：返回0（未完成），返回1（完成）。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+获取DISP0当前帧显示是否完成。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_set_disp_oneshot_trigger_id <hb_disp_set_disp_oneshot_trigger_id>`。
+
+hb_disp_get_video_display_done_id
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_get_video_display_done_id(uint32_t video_layer, uint32_t disp_id)
+
+【参数描述】
+
+- [IN] uint32_t video_layer：要查看状态的图层编号。
+- [IN] uint32_t disp_id： 要操作的显示模块硬件编号。
+
+【返回值】
+
+- 成功：返回0（未完成），返回1（完成）。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+获取当前帧显示是否完成。
+
+
+
+
+
+
+
+【示例代码】参考 :ref:`hb_disp_set_disp_oneshot_trigger_id <hb_disp_set_disp_oneshot_trigger_id>`。
+
+
+
+hb_disp_set_disp_oneshot_trigger_id
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_disp_set_disp_oneshot_trigger_id(uint32_t disp_id)
+
+【参数描述】
+
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
+
+【返回值】
+
+- 成功：返回0（未完成），返回1（完成）。
+
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
+
+【功能描述】
+
+单次触发显示模块输出一帧图像。
+
+
+
+
+
+
+
+.. _hb_disp_set_disp_oneshot_trigger_id:
+
+【示例代码】
+
+
+.. code:: shell
+
+    #include "idu_interface.h"
+    int main(int argc, char *argv[])
+    {
+        int ret = 0;
+        uint32_t disp_done = 0;
+        char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"
+
+        ret = hb_disp_init_dev_cfg(0, idu_cfg_file);
+        if (ret < 0) {
+            printf("display init fail\n");
+            return ret;
+        }
+        ret = hb_disp_start_id(0);
+        if (ret < 0) {
+            printf("display start fail, do deinit.\n");
+            hb_disp_close_id(0);
+            return ret;
+        }
+        ret = hb_disp_set_disp_oneshot_trigger_id(0);
+        if (ret) {
+            printf("failed to set idu%d oneshot[%d]", 0, ret);
+            hb_disp_close_id(0);
+            return ret;
+        }
+
+        do {
+            disp_done = hb_disp_get_display_done_id(0);
+        }while (disp_done == 0);
+
+        ret = hb_disp_set_disp_oneshot_trigger_id(0);
+        if (ret) {
+            printf("failed to set idu%d oneshot[%d]", 0, ret);
+            hb_disp_close_id(0);
+            return ret;
+        }
+
+        do {
+            disp_done = hb_disp_get_video_display_done_id(0);
+        }while (disp_done == 0);
+
+        ret = hb_disp_set_disp_oneshot_trigger_id(0);
+        if (ret) {
+            printf("failed to set idu%d oneshot[%d]", 0, ret);
+            hb_disp_close_id(0);
+            return ret;
+        }
+
+        do {
+            disp_done = hb_disp_get_video_display_done(0);
+        }while (disp_done == 0);
+
+        hb_disp_stop_id(0);
+        hb_disp_close_id(0);
+        return 0;
+    }
+
+
+.. _display_return:
+
+显示子系统返回值说明
+-----------------------
+
+.. code:: c
+
+        #define HB_DISP_INVALID_CHN_FMT (10004)
+        #define HB_DISP_OPEN_DEVICE_FAIL (10005)
+        #define HB_DISP_CLOSE_DEVICE_FAIL (10006)
+        #define HB_DISP_NOT_INIT (10000)
+        #define HB_DISP_INPUT_POINTER_NULL (10001)
+        #define HB_DISP_GET_OUT_CFG_FAIL (10007)
+        #define HB_DISP_SET_OUT_CFG_FAIL (10008)
+        #define HB_DISP_INVALID_PAR_RANGE (10002)
+        #define HB_DISP_INVALID_CHN_NO (10009)
+        #define HB_DISP_SET_GAMMA_CFG_FAIL (10010)
+        #define HB_DISP_SET_UPSCALE_CFG_FAIL (10011)
+        #define HB_DISP_SET_CHN_CFG_FAIL (10012)
+        #define HB_DISP_INVALID_DISP_ID (10003)
+        #define HB_DISP_ALREADY_INIT (10013)
+        #define HB_DISP_INIT_DEV_FAIL (10014)
+        #define HB_DISP_PARSER_CFG_FILE_FAIL (10015)
+        #define HB_DISP_GET_FRAME_SIZE_FAIL (10016)
+        #define HB_DISP_SET_TIMING_FAIL (10017)
+        #define HB_DISP_START_FAIL (10018)
+        #define HB_DISP_STOP_FAIL (10019)
+        #define HB_DISP_GET_STOP_CNT_FAIL (10020)
+        #define HB_DISP_GET_START_CNT_FAIL (10021)
+        #define HB_DISP_LAYER_ON_FAIL (10022)
+        #define HB_DISP_LAYER_OFF_FAIL (10023)
+        #define HB_DISP_GET_DISP_DONE_FAIL (10024)
+        #define HB_DISP_SET_DISP_ADDR_FAIL (10025)
+        #define HB_DISP_OPEN_CFG_FILE_FAIL (10026)
+        #define HB_DISP_GET_DEV_INFO_FAIL (10027)
+        #define HB_DISP_CHECK_DEV_MODE_FAIL (10028)
+        #define HB_DISP_SET_PIX_CLK_FAIL (10029)
+        #define HB_DISP_SET_IPI_CLK_FAIL (10030)
+        #define HB_DISP_INIT_LAYER_CFG_FAIL (10031)
+        #define HB_DISP_CHN_SIZE_LARGE_THAN_IMAGE_SIZE (10035)
+        #define HB_DISP_CHN_SIZE_SMALL_THAN_IMAGE_SIZE (10036)
+        #define HB_DISP_INVALID_BUF_VADDR (10037)
+        #define HB_DISP_SET_ONE_FRAME_TIME_FAIL (10038)
+        #define HB_DISP_DLOPEN_LIBRARY_FAIL (10039)
+        #define HB_DISP_DEINIT_FAIL (10040)
+        #define HB_DISP_GET_FRAME_FAIL (10041)
+        #define HB_DISP_PUT_FRAME_FAIL (10042)
+        #define HB_DISP_SUCCESS ((int32_t)0)
+        #define HB_DISP_FAILED ((int32_t)1)
+.. _display_param_info:
+
+显示子系统参数说明
+---------------------
+
+用户配置显示时序结构体定义：
+
+.. code:: c
+
+        typedef struct disp_timing_s {
+                uint32_t hbp; /* horizon back porch, range:[0,0x3ff] */
+                uint32_t hfp; /* horizon front porch, range:[0,0x3ff] */
+                uint32_t hs; /* horizon sync width, range:[0,0x3ff] */
+                uint32_t vbp; /* vertical back porch, range:[0,0x3ff] */
+                uint32_t vfp; /* vertical front porch, range:[0,0x3ff] */
+                uint32_t vs; /* vertical sync width, range:[0,0x3ff] */
+                uint32_t vfp_cnt; /* Compatible parameter, no practical effect */
+                uint32_t pix_rate; /* idu pixel clock rate(KHz) */
+        } disp_timing_t;
+
+显示物理地址结构体配置说明：
+
+.. code:: c
+
+        typedef struct channel_base_cfg_s {
+                uint32_t channel; /* 图层编号：0*/
+                uint32_t enable; /* 图层是否使能，0禁止，1使能 */
+                uint32_t pri; /* 图层优先级配置，0*/
+                uint32_t width; /* 输入图像宽度 , range: (0,3840] && width*height <= 3840*2160 */
+                uint32_t height; /* 输入图像高度 , range: (0,2160] && width*height <= 3840*2160 */
+                uint32_t xposition; /* 图像显示的坐上角位置相对于panel左上角的水平距离 range: (0,3840] */
+                uint32_t yposition; /* 图像显示的坐上角位置相对于panel左上角的垂直距离 range: (0,2160] */
+                uint32_t format; /* 输入图像的格式，配置参考hbmem枚举mem_pixel_format_t */
+                uint32_t alpha; /* Compatible parameter, J6B no practical effect */
+        #ifdef CONFIG_HOBOT_CHIP_J6X
+                uint32_t keycolor_low; /* Compatible parameter, J6B no practical effect */
+                uint32_t keycolor_hig;/* Compatible parameter, J6B no practical effect */
+        #elif CONFIG_HOBOT_CHIP_J5
+                uint32_t keycolor;
+        #endif
+                uint32_t alpha_sel; /* Compatible parameter, no practical effect */
+                uint32_t ov_en; /* Compatible parameter, J6B no practical effect */
+                uint32_t ov_mode; /* Compatible parameter, J6B no practical effect */
+                uint32_t alpha_en; /* Compatible parameter, J6B no practical effect */
+                uint32_t global_alpha; /* Compatible parameter, no practical effect */
+                uint32_t crop_x; /* 图像crop起始位置相对于原图左上角的水平距离 range: (0,width]*/
+                uint32_t crop_y; /* 图像crop起始位置相对于原图左上角的垂直距离 range: (0,height]*/
+                uint32_t crop_width; /* 图像crop的宽度 range: (0,3840]*/
+                uint32_t crop_height; /* 图像crop的高度 range: (0,2160]*/
+                uint32_t rotation;  /* 图像flip参数 0: 禁止，1: flip*/
+        #ifdef CONFIG_HOBOT_CHIP_J6X
+                uint32_t up_scaling_enable; /* Compatible parameter, J6B no practical effect */
+                uint32_t dst_width; /* Compatible parameter, J6B no practical effect */
+                uint32_t dst_height; /* Compatible parameter, J6B no practical effect */
+        #endif
+
+                uint32_t argb_endian_sel; /* Compatible parameter, J6B no practical effect */
+                uint32_t rgb565_convert_sel; /* Compatible parameter, J6B no practical effect */
+                uint32_t palette[PALETTE_SIZE]; /* Compatible parameter, J6B no practical effect */
+        } channel_base_cfg_t;
+
+输出效果结构体1说明：
+
+.. code:: c
+
+        typedef struct type_ppcon1_cfg_s {
+                uint32_t dithering_flag; /* Compatible parameter, J6B no practical effect */
+                uint32_t dithering_en; /* dithering是否使能，0禁止，1使能 */
+                uint32_t gamma_en; /* Compatible parameter, J6B no practical effect */
+                uint32_t hue_en; /* Compatible parameter, J6B no practical effect */
+                uint32_t sat_en; /* Compatible parameter, J6B no practical effect */
+                uint32_t con_en; /* Compatible parameter, J6B no practical effect */
+                uint32_t bright_en; /* Compatible parameter, J6B no practical effect */
+                uint32_t theta_sign; /* Compatible parameter, J6B no practical effect */
+                uint32_t contrast; /* Compatible parameter, J6B no practical effect */
+        } ppcon1_cfg_t;
+
+输出效果结构体2说明：
+
+.. code:: c
+
+        typedef struct type_ppcon2_cfg_s {
+                uint32_t theta_abs; /* Compatible parameter, J6B no practical effect */
+                uint32_t saturation; /* Compatible parameter, J6B no practical effect */
+                uint32_t off_contrast; /* Compatible parameter, J6B no practical effect */
+                uint32_t off_bright; /* Compatible parameter, J6B no practical effect */
+                float gamma_value /* Compatible parameter, J6B no practical effect */
+        } ppcon2_cfg_t;
+
+输出配置结构体说明：
+
+.. code:: c
+
+        typedef struct output_cfg_s {
+                uint32_t      enable; /* IDU输出使能 */
+                uint32_t      out_sel; /* IDU输出通道选择 0: MIPI CSI*/
+                uint32_t      width; /* 显示设备宽度, rang [0, 3840] && width * height <= 3840 * 2160 */
+                uint32_t      height; /* 显示设备高度, rang [0, 2160] && width * height <= 3840 * 2160 */
+                uint32_t      bgmode; /* Compatible parameter, J6B no practical effect */
+                uint32_t      bgcolor; /* Compatible parameter, J6B no practical effect */
+                uint32_t      out_format; /* IDU输出格式， 6：YUV444 */
+                uint32_t      oneshot_en; /* oneshot模式使能 */
+                uint32_t      bt601_709_sel; /* Compatible parameter, J6B no practical effect */
+                ppcon1_cfg_t  ppcon1; /* Compatible parameter, J6B no practical effect */
+                ppcon2_cfg_t  ppcon2; /* Compatible parameter, J6B no practical effect */
+                gamma_cfg_t gamma_cfg; /* Compatible parameter, J6B no practical effect */
+                disp_timing_t timing; /* 显示时序配置结构体 */
+                struct csi_dev_channel_cfg_s csi_tx_cfg; /* MIPI CSI TX 配置结构体 */
+                struct dsi_channel_cfg_s dsi_cfg; /* Compatible parameter, J6B no practical effect */
+                struct writeback_channel_cfg_s wb_cfg; /* Compatible parameter, J6B no practical effect */
+        } output_cfg_t;
+
+MIPI CSI TX 配置结构体：
+
+.. code:: c
+
+        typedef struct csi_dev_channel_cfg_s {
+                uint16_t enable;    /* MIPI CSI TX输出使能 */
+                uint16_t lanes; /* lane数量 */
+                uint16_t fps; /* 帧率 */
+                uint32_t datatype; /* MIPI CSI datatype 2: YUV422_8，5: RGB888 */
+                uint32_t bpp; /* 像素所占bit数 */
+                uint16_t mipiclk; /* MIPICLK units: Mbps*/
+                uint16_t width; /* 宽度 */
+                uint16_t height; /* 高度 */
+                uint16_t linelenth; /* linelenth = hdisplay+hbp+hfp+hs，用于vpg模式参数计算 */
+                uint16_t framelenth; /* framelenth = vdisplay+vbp+vfp+vs，用于vpg模式参数计算 */
+                uint16_t settle; /* Compatible parameter, no practical effect */
+                uint16_t vpg; /* vpg模式使能 */
+                uint16_t ipi_lines; /* ipi_lines = vtotal */
+                uint16_t channel_num; /* ipi channel，J6X系列仅支持配置1 */
+                uint8_t lpclk_mode; /* LPCLK配置，默认1 */
+                uint8_t vpg_mode; /* VPG模式，默认0 */
+                uint8_t vpg_hsyncpkt_en; /* VPG模式HSYNC PKG使能，默认0 */
+        } csi_dev_channel_cfg_t;
+
+.. _idu_config_description:
+
+显示子系统配置文件说明
+-------------------------
+
+
+配置文件中带IDU节点的编号，可以调用hb_disp_init_dev_cfg指定设备编号进行初始化，也可以调用hb_disp_init_cfg初始化所有设备，示例如下：
+
+
+
+.. code:: c
+
+        {
+            "idu0": /* idu硬件通路编号 */
+            {
+                "channel0_config": /* YUV通道0配置 */
+                {
+                    "ch_en": 1, /* 通道使能 */
+                    "pri": 0, /* 通道叠加优先级，默认按照通道编号设置即可 */
+                    "src_width": 1920, /* 输入图像宽度 */
+                    "src_height": 1080, /* 输入图像高度 */
+                    "format": 8, /* 输入像素格式，参考hbmem像素格式枚举 */
+                    "xpos": 0, /* 图像显示的坐上角位置相对于panel左上角的水平距离 range: (0,3840] */
+                    "ypos": 0, /* 图像显示的坐上角位置相对于panel左上角的垂直距离 range: (0,2160] */
+                    "crop_x": 0, /* 图像crop起始位置相对于原图左上角的水平距离 range: (0,src_width]*/
+                    "crop_y": 0, /* 图像crop起始位置相对于原图左上角的垂直距离 range: (0,src_height]*/
+                    "crop_width": 1920, /* 图像crop的宽度 range: (0,src_width]*/
+                    "crop_height": 1080, /* 图像crop的高度 range: (0,src_height]*/
+                    "rotation": 1 /* 图像flip*/
+                },
+                "timing_config":
+                {
+                    "hbp": 950, /* horizon back porch, range:[0,0x3ff] */
+                    "hfp": 1000, /* horizon front porch, range:[0,0x3ff] */
+                    "hs": 5, /* horizon sync width, range:[0,0x3ff] */
+                    "vbp": 31, /* vertical back porch, range:[0,0x3ff] */
+                    "vfp": 205, /* vertical front porch, range:[0,0x3ff] */
+                    "vs": 5, /* vertical sync width, range:[0,0x3ff] */
+                    "pixel_rate": 500000 /* idu pixel clock rate(KHz) 固定500MHz */
+                },
+                "outputconfig":
+                {
+                    "output_mode": 0, /* IDU输出通道选择 0: MIPI CSI，1: MIPI DSI */
+                    "enable": 1, /* IDU输出使能 */
+                    "panel_width": 1920, /* 显示设备宽度, rang [0, 3840] && width * height <= 3840 * 2160 */
+                    "panel_height": 1080,  /* 显示设备高度, rang [0, 2160] && width * height <= 3840 * 2160 */
+                    "out_format": 0, /* Compatible parameter, no practical effect */
+                    "dithering_en": 0, /* dithering是否使能，0禁止，1使能 */
+                    "one_shot": 0, /* oneshot使能 */
+                    "monitor_enable": 1,  /* 数据流监控使能 */
+                    "monitor_frame_cnt": 10, /* 数据流监控帧数 */
+                    "csi_tx_channel":
+                    {
+                        "enable": 0, /* MIPI CSI TX输出使能 */
+                        "lanes": 2, /* lane数量 */
+                        "fps": 30, /* 帧率 */
+                        "datatype": 2, /* MIPI CSI datatype 2: YUV422_8，5: RGB888 */
+                        "mipiclk": 2500, /* MIPICLK units: Mbps*/
+                        "width": 1920, /* 宽度 */
+                        "height": 1080, /* 高度 */
+                        "linelenth": 3875, /* linelenth = hdisplay+hbp+hfp+hs，用于vpg模式参数计算 */
+                        "framelenth": 1321, /* framelenth = vdisplay+vbp+vfp+vs，用于vpg模式参数计算 */
+                        "ipi_lines": 1321, /* ipi_lines = vtotal */
+                        "settle": 0, /* Compatible parameter, no practical effect */
+                        "vpg": 0, /* vpg模式使能 */
+                        "channel_num": 1, /* ipi channel，J6X系列仅支持配置1 */
+                        "lpclk_mode": 1, /* LPCLK配置，默认1 */
+                        "vpg_mode": 0, /* VPG模式，默认0 */
+                        "vpg_hsyncpkt_en": 0, /* VPG模式HSYNC PKG使能，默认0 */
+                        "bypass_en": 0, /* Compatible parameter, no practical effect */
+                        "bypass_sel": 0 /* Compatible parameter, no practical effect */
+                    },
+                    "board": { /* 子板配置 */
+                        "board_type": 0, /* 子板类型，0:无子板；1:serdes；5:txser */
+                        "config": "/tmp/idu/case/vnode/serdes/max96717_yuv422_B2Z.json" /* 子板配置文件 */
+                    }
+                }
+            }
+        }
+
+子板配置文件说明：
+
+.. code:: c
+
+    {
+        "port_number": 1,    /* 通道数 */
+        "interface_type": 3,   /* 接口类型 */
+        "bus_num": [0, 0],    /* i2c总线编号 */
+        "port_0":    /* port0配置 */
+        {
+            "width": 1920, /* 宽度 */
+            "height": 1080, /* 高度 */
+            "fps": 30, /* 帧率 */
+            "format": "yuv422"  /* 像素格式 */
+        },
+        "serial": /* 加串器配置 */
+        {
+            "serial_addr": "0x0c",    /* 加串器i2c地址 */
+            "serial_name": "ds981",   /* 加串器名称 */
+            "work_mode": 4   /* 工作模式 */
+        }
+    }
+
+

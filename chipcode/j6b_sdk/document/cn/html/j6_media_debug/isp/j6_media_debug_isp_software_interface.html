@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.2. ISP软件功能</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="3.3. 应用场景" href="j6_media_debug_isp_application_scenario_scheme.html" />
+    <link rel="prev" title="3.1. ISP模块概述" href="j6_media_debug_isp_module_description.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_media_debug/isp/j6_media_debug_isp_software_interface" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 3.2. ISP软件功能 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X图像媒体模块调试手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3. </span>ISP</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../camera/index.html" class="md-nav__link">1. Camera</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cim/index.html" class="md-nav__link">2. CIM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3. ISP</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_isp_module_description.html" class="md-nav__link">3.1. ISP模块概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.2. ISP软件功能 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.2. ISP软件功能</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-isp-j6-media-debug-isp-software-interface--page-root" class="md-nav__link">3.2. ISP软件功能</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.2.1. ISP软件系统整体框架</a>
+        </li>
+        <li class="md-nav__item"><a href="#isptop-overview" class="md-nav__link">3.2.2. ISP软件top overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.2.3. ISP系统工作流程</a>
+        </li>
+        <li class="md-nav__item"><a href="#ispapi" class="md-nav__link">3.2.4. ISP软件API使用流程</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.2.5. ISP软件基本功能</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.2.5.1. 支持ISP多通道配置和数据流控制</a>
+        </li>
+        <li class="md-nav__item"><a href="#tuning" class="md-nav__link">3.2.5.2. 支持在线tuning</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.2.5.3. 支持tuning参数部署与生效</a>
+        </li>
+        <li class="md-nav__item"><a href="#a" class="md-nav__link">3.2.5.4. 支持2A图像功能调节</a>
+        </li>
+        <li class="md-nav__item"><a href="#auto-manual-2a" class="md-nav__link">3.2.5.5. 支持Auto/manual 2A</a>
+        </li>
+        <li class="md-nav__item"><a href="#ae-awb-info" class="md-nav__link">3.2.5.6. 支持AE/AWB info设置与获取</a>
+        </li>
+        <li class="md-nav__item"><a href="#raw" class="md-nav__link">3.2.5.7. 支持raw数据回灌</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.2.5.8. 支持获取多类型ISP输出的图像数据</a>
+        </li>
+        <li class="md-nav__item"><a href="#ispraw" class="md-nav__link">3.2.5.9. ISP支持RAW输出位置配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">3.2.5.10. 支持获取ISP相关统计数据</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.2.5.11. 提供丰富的对外ISP软件API接口</a>
+        </li>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.2.5.12. 支持动态获取ISP工作信息</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">3.2.1. ISP软件系统整体框架</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#isptop-overview" class="md-nav__link">3.2.2. ISP软件top overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">3.2.3. ISP系统工作流程</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#ispapi" class="md-nav__link">3.2.4. ISP软件API使用流程</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id3" class="md-nav__link">3.2.5. ISP软件基本功能</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_isp_application_scenario_scheme.html" class="md-nav__link">3.3. 应用场景</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_isp_module_debug.html" class="md-nav__link">3.4. 调试方法</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../display/index.html" class="md-nav__link">4. IDE</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pym/index.html" class="md-nav__link">5. PYM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gdc/index.html" class="md-nav__link">6. GDC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../video/index.html" class="md-nav__link">7. CODEC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../vio_config/index.html" class="md-nav__link">8. 视频通路配置指南</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-isp-j6-media-debug-isp-software-interface--page-root" class="md-nav__link">3.2. ISP软件功能</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.2.1. ISP软件系统整体框架</a>
+        </li>
+        <li class="md-nav__item"><a href="#isptop-overview" class="md-nav__link">3.2.2. ISP软件top overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.2.3. ISP系统工作流程</a>
+        </li>
+        <li class="md-nav__item"><a href="#ispapi" class="md-nav__link">3.2.4. ISP软件API使用流程</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.2.5. ISP软件基本功能</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.2.5.1. 支持ISP多通道配置和数据流控制</a>
+        </li>
+        <li class="md-nav__item"><a href="#tuning" class="md-nav__link">3.2.5.2. 支持在线tuning</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.2.5.3. 支持tuning参数部署与生效</a>
+        </li>
+        <li class="md-nav__item"><a href="#a" class="md-nav__link">3.2.5.4. 支持2A图像功能调节</a>
+        </li>
+        <li class="md-nav__item"><a href="#auto-manual-2a" class="md-nav__link">3.2.5.5. 支持Auto/manual 2A</a>
+        </li>
+        <li class="md-nav__item"><a href="#ae-awb-info" class="md-nav__link">3.2.5.6. 支持AE/AWB info设置与获取</a>
+        </li>
+        <li class="md-nav__item"><a href="#raw" class="md-nav__link">3.2.5.7. 支持raw数据回灌</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.2.5.8. 支持获取多类型ISP输出的图像数据</a>
+        </li>
+        <li class="md-nav__item"><a href="#ispraw" class="md-nav__link">3.2.5.9. ISP支持RAW输出位置配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">3.2.5.10. 支持获取ISP相关统计数据</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.2.5.11. 提供丰富的对外ISP软件API接口</a>
+        </li>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.2.5.12. 支持动态获取ISP工作信息</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="isp">
+<h1 id="j6-media-debug-isp-j6-media-debug-isp-software-interface--page-root"><span class="section-number">3.2. </span>ISP软件功能<a class="headerlink" href="#j6-media-debug-isp-j6-media-debug-isp-software-interface--page-root" title="Link to this heading">¶</a></h1>
+<section id="id1">
+<h2 id="id1"><span class="section-number">3.2.1. </span>ISP软件系统整体框架<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>如下图所示，ISP软件框架包括：</p>
+<ul class="simple">
+<li><p>ISP Driver：实现对hardware的访问、多路调度管理、中断处理、buffer管理、Calibration加载、Sensor回调、fsm处理、Tuning tool connection、ISP工作线程、ISP回灌与dump、功能安全、ISP debug等。</p></li>
+<li><p>ISP HAL：实现ISP API、2A Lib、Calibration Lib、Tuning server等。</p></li>
+<li><p>ISP User：通过使用VPF Lib，实现user app对ISP API的调用，为用户提供对ISP 的控制与数据流初始化。</p></li>
+<li><p>Tuning tool：Tuning tool包括Control Tool、Calibration Tool、Hobotplayer。</p></li>
+</ul>
+<img alt="../../_images/ISP_IMAGE2.png" src="../../_images/ISP_IMAGE2.png"/>
+</section>
+<section id="isptop-overview">
+<h2 id="isptop-overview"><span class="section-number">3.2.2. </span>ISP软件top overview<a class="headerlink" href="#isptop-overview" title="Link to this heading">¶</a></h2>
+<p>如下图所示：</p>
+<ul>
+<li><p>PC端运行Hobotplayer、Control Tool、Calibration tool。</p>
+<p>其中，Hobotplayer通过VPS Streaming获取数据流，实现在线显示、snapshot、统计数据分析等功能。
+Control tool通过Tuning package访问Tuning server，实现对ISP的在线调试。</p>
+</li>
+<li><p>板端运行VPS Streaming、Tuning package等应用。</p></li>
+<li><p>ISP software为VPS Streaming、Tuning package提供ISP各项tuning所需功能。</p></li>
+</ul>
+<img alt="../../_images/ISP_IMAGE3.png" src="../../_images/ISP_IMAGE3.png"/>
+</section>
+<section id="id2">
+<h2 id="id2"><span class="section-number">3.2.3. </span>ISP系统工作流程<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>如下图所示：</p>
+<ul>
+<li><p>数据流：以单路online数据举例。</p>
+<p>Sensor-&gt;MIPI RX-&gt;CIM-&gt;ISP-&gt;PYM。</p>
+</li>
+<li><p>控制流：</p>
+<ul class="simple">
+<li><p>Tuning Tool提供对Sensor和ISP的访问。</p></li>
+<li><p>ISP SW与CIM、PYM提供frame id &amp; timestamps的传递、以及多路对应参数的同步切换。</p></li>
+<li><p>ISP SW为user app提供访问接口。</p></li>
+</ul>
+</li>
+</ul>
+<img alt="../../_images/ISP_IMAGE4.png" src="../../_images/ISP_IMAGE4.png"/>
+</section>
+<section id="ispapi">
+<h2 id="ispapi"><span class="section-number">3.2.4. </span>ISP软件API使用流程<a class="headerlink" href="#ispapi" title="Link to this heading">¶</a></h2>
+<p>如下图所示：</p>
+<ul class="simple">
+<li><p>ISP API为用户应用提供接口，实现用户应用对ISP的访问与控制。</p></li>
+<li><p>对外API的访问与数据流控制进程可以分离，方便用户多进程访问。</p></li>
+</ul>
+<img alt="../../_images/ISP_IMAGE5.png" src="../../_images/ISP_IMAGE5.png"/>
+</section>
+<section id="id3">
+<h2 id="id3"><span class="section-number">3.2.5. </span>ISP软件基本功能<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<section id="id4">
+<h3 id="id4"><span class="section-number">3.2.5.1. </span>支持ISP多通道配置和数据流控制<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>ISP支持修改配置json文件来选择不同的通道和数据流控制。</p>
+<p>其中主要的json参数为：</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>"isp_node0": {
+    "hw_id": 0,
+    "slot_id": 0,
+    "sched_mode": 1,
+    "hdr_mode": 1,
+    "width": 3840,
+    "height": 2160,
+    "frame_rate": 30,
+    "input_crop_enable": 0,
+    "input_crop_x": 0,
+    "input_crop_y": 0,
+    "input_crop_width": 0,
+    "input_crop_height": 0,
+    "output_crop_enable": 0,
+    "output_crop_x": 0,
+    "output_crop_y": 0,
+    "output_crop_width": 0,
+    "output_crop_height": 0,
+    "isp_stream_output": 0,
+    "isp_dma_output_format": 9,
+    "isp_algo_state": 1,
+    "buf_num": 3
+}
+</pre></div>
+</div>
+<ul>
+<li><dl class="simple">
+<dt>hw_id/slot_id：</dt><dd><dl class="simple">
+<dt>（1）CIM直连ISP：</dt><dd><p>hw_id需要与cim的rx_index一一对应。
+在sched_mode配置为1的情况下，CIM online ISP slot_id取值0 ~ 3，与cim vc_index一一对应。
+在sched_mode配置为2的情况下，slot_id固定为0，cim vc_index可视Sensor实际接入情况设置为0 ~ 3。</p>
+</dd>
+<dt>（2）CIM DDR连接ISP：</dt><dd><p>hw_id无限制，可视Sensor实际接入情况和项目需要选择hw_id。
+slot id只需从4开始到11即可。
+注意：在多路压力场景下，采用CIM DDR的连接方式情况时，大分辨率的Sensor通路连接尽量选择slot id取值较小的ISP通道上，可保证对Sensor实时控制。</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>sched mode：</dt><dd><p>ISP的工作模式，1-表示manual，软件调度的方式；2-表示passthru模式，全online独占ISP的工作模式。</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>width/height/frame_rate：</dt><dd><p>保持跟Sensor输出的一致即可，其中frame_rate无实际效果。</p>
+</dd>
+</dl>
+</li>
+<li><dl>
+<dt>input_crop_enable/input_crop_x/input_crop_y/input_crop_width/input_crop_height：</dt><dd><p>input crop只有online输入才能支持。</p>
+<p>enable后，x/y代表的是起始点，width/height代表的是尺寸。</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>output_crop_enable/output_crop_x/output_crop_y/output_crop_width/output_crop_height：</dt><dd><p>output crop所有工作模式和工作通路均可支持。</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>isp_algo_state：</dt><dd><p>该参数为2a的开关参数。</p>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="tuning">
+<h3 id="tuning"><span class="section-number">3.2.5.2. </span>支持在线tuning<a class="headerlink" href="#tuning" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p>提供PC工具Control tool在线调试tuning参数，需要在板端手动把服务跑起来。多路调试时，通过设置Control tool中ACTIVE_FLOW_ID_CONTEXT的value，实现各路分别调试。</p></li>
+<li><img alt="../../_images/ISP_IMAGE7.png" src="../../_images/ISP_IMAGE7.png"/>
+</li>
+</ul>
+</section>
+<section id="id5">
+<h3 id="id5"><span class="section-number">3.2.5.3. </span>支持tuning参数部署与生效<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>调试生成*_dynamic.json和*_static.json（Calibration_tool标定生成）参数。</p></li>
+<li><p>编译生成tuning参数库*.so文件，放到板端 <code class="docutils literal notranslate"><span class="pre">/usr/hobot/lib/sensor</span></code> 目录。</p></li>
+<li><p>启动数据流时camera驱动会自动加载模组对应的tuning参数库文件。</p></li>
+<li><p>若用户期望替换参数库，在camera配置文件中修改对应的配置即可。</p></li>
+<li><p>用户可以通过 <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/sys/class/misc/ac_isp/param/calib_info</span></code> 查看不同flow使用的tuning参数库。</p></li>
+</ul>
+</section>
+<section id="a">
+<h3 id="a"><span class="section-number">3.2.5.4. </span>支持2A图像功能调节<a class="headerlink" href="#a" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>2A指的是AE（自动曝光）和AWB（自动白平衡）。</p></li>
+<li><p>AE使用的统计数据是1024bin直方图，目前默认获取AE统计数据的节点在Gamma_fe_sqrt模块后。硬件上将统计区域分成不同zone（最多支持225块，默认15x15），支持用户通过tuning参数对每个zone设置不同的权重。</p></li>
+<li><p>AWB使用的统计数据将统计区域分成不同的zone（最多支持225块，默认15x15），每个zone分别统计的R/G和B/G，目前默认获取AWB统计数据的节点在Demosaic模块后。</p></li>
+</ul>
+</section>
+<section id="auto-manual-2a">
+<h3 id="auto-manual-2a"><span class="section-number">3.2.5.5. </span>支持Auto/manual 2A<a class="headerlink" href="#auto-manual-2a" title="Link to this heading">¶</a></h3>
+<p>ISP提供2种方式进行manual 2A:</p>
+<ul>
+<li><p>Tuning时，可使用Control tool通过manual 2A的方式手动设置2A参数与Sensor联调。</p></li>
+<li><dl>
+<dt>系统开发时，可通过组合API的方式进行调节：</dt><dd><p>首先通过hb_isp_pause_algo，将ISP算法2A更新关闭。</p>
+<p>通过hb_isp_set_ae_info/hb_isp_set_awb_info对需要更改的2A参数进行设置。</p>
+<p>通过hb_isp_get_ae_info/hb_isp_get_awb_info对设置的参数进行验证是否生效。</p>
+<p>最后通过hb_isp_run_algo，将ISP算法的2A更新再次打开。</p>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="ae-awb-info">
+<h3 id="ae-awb-info"><span class="section-number">3.2.5.6. </span>支持AE/AWB info设置与获取<a class="headerlink" href="#ae-awb-info" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p>支持通过API获取/设置AE控制信息和AWB控制信息，2组api为hb_isp_set_ae_info/hb_isp_get_ae_info，hb_isp_set_awb_info/hb_isp_get_awb_info。</p></li>
+<li><p>AE控制信息包括isp_gain、sensor_again、sensor_dgain、system_exposure、ae_exposure、cur_lux。</p>
+<blockquote>
+<div><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">ae_info_s</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">ae_exposure</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">again</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">dgain</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">ispgain</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">sys_exposure</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">status_info_exp_log2</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">cur_lux</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">ae_info_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<ul class="simple">
+<li><p>isp_gain表示isp的数字增益。</p></li>
+<li><p>sensor_again表示Sensor的模拟增益。</p></li>
+<li><p>sensor_dgain表示Sensor的数字增益。</p></li>
+<li><p>ae_exposure表示曝光时间，单位us，在驱动中会适配Sensor转化成曝光行。</p></li>
+<li><p>sys_exposure表示系统曝光量，是gain和exposure经过内部转换所得。</p></li>
+<li><p>status_info_exp_log2表示ev值。</p></li>
+<li><p>cur_lux是当前的照度情况，lux通过根据事先标定的ev与lux的关系，获取当前状态下的照度信息lux(cur_lux只支持获取，不支持设置，在manual 2A状态下的cur_lux值不可靠)。</p></li>
+</ul>
+</li>
+<li><p>AWB控制信息包括awb_red_gain、awb_blue_gain、awb_cct。</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">awb_info_s</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">rgain</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">bgain</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">cct</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">awb_info_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>awb_red_gain表示rgain。</p></li>
+<li><p>awb_blue_gain表示bgain。</p></li>
+<li><p>awb_cct表示色温。</p></li>
+<li><p>由于AWB同时调节Sensor和isp参数会异常，所以会在其他tuning参数中指定调节的是Sensor的awb参数还是isp的awb参数。</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="raw">
+<h3 id="raw"><span class="section-number">3.2.5.7. </span>支持raw数据回灌<a class="headerlink" href="#raw" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>在ISP的调试过程中有各种raw图回灌的需求，根据现有需求，提供了3种回灌方式。</p></li>
+<li><p>Sensor info回灌：</p>
+<ul>
+<li><p>将Sensor特性参数下发到ISP驱动，回灌时从采集的第一帧开始连续灌raw，开启2A，之后进行收敛，每一帧都可以完全还原通路场景。</p></li>
+<li><p>优点是可以百分百还原，可以tuning。</p></li>
+<li><p>缺点是需要从采集的第一帧开始回灌。</p></li>
+</ul>
+</li>
+<li><p>Ae info回灌：</p>
+<ul>
+<li><p>将Sensor所有参数设置好，把2A设置成Manual模式，开始连续灌raw和AE参数。之后进行收敛，在一段时间后可以基本还原场景，不能达到百分百还原。</p></li>
+<li><p>优点是还原度高，可以tuning，不依赖第一帧。</p></li>
+<li><p>缺点是不能百分百还原，30帧之前还原度较低。</p></li>
+</ul>
+</li>
+<li><p>Context回灌：</p>
+<ul>
+<li><p>不依赖任何2A配置和效果库，在采集时把ISP所有寄存器dump下来，回灌context数据后灌raw图，单帧可以百分百还原（passthru模式不保证MD5）。</p></li>
+<li><p>优点是单帧回灌就可以实现百分百还原，可以查看子pipeline寄存器状态。</p></li>
+<li><p>缺点是不可tuning；采集时需要消耗CPU来进行context存储。</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id6">
+<h3 id="id6"><span class="section-number">3.2.5.8. </span>支持获取多类型ISP输出的图像数据<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p>ISP支持设置不同的ISP的online output和axi output。</p>
+<ul>
+<li><p>其中online output通过json字段“isp_stream_output”进行开关，J6B中的output format为YUV422。</p></li>
+<li><p>使用的json字段为“isp_dma_output_format”，支持的配置信息如下：</p>
+<blockquote>
+<div><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">tag_isp_axi_output_mode_e</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_DISABLE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_RGB888</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_RAW8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_RAW10</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_RAW12</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_RAW16</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_RAW24</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_YUV444</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_YUV422</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="cm">/* yuv422 */</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_YUV420</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="cm">/* yuv420 */</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_IR8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_YUV420_RAW12</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="cm">/* yuv420 &amp; raw12 */</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_YUV422_RAW12</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="cm">/* yuv422 &amp; raw12 */</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_YUV420_RAW16</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="cm">/* yuv420 &amp; raw16 */</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_YUV422_RAW16</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="cm">/* yuv422 &amp; raw16 */</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_RAW16_LSB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="cm">/* raw16 lsb */</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_YUV420_RAW16_LSB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="cm">/* yuv420 &amp; raw16 lsb */</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_YUV422_RAW16_LSB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="cm">/* yuv422 &amp; raw16 lsb */</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_YUV420_10_8_8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_YUV420_12_8_8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_YUV422_10_8_8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_YUV422_12_8_8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">21</span><span class="p">,</span>
+
+<span class="w">        </span><span class="n">AXI_OUTPUT_MODE_BUTT</span>
+<span class="p">}</span><span class="w"> </span><span class="n">isp_axi_output_mode_e</span><span class="p">;</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><dl class="simple">
+<dt>当online output即isp_stream_output为1时，axi的output yuv的格式需要一一对应，比如：</dt><dd><p>isp_stream_output为1，axi的yuv输出只能为YUV422系列。</p>
+</dd>
+</dl>
+</li>
+<li><p>如需获取ISP的output，需要通过如下接口：</p>
+<ul class="simple">
+<li><p>hb_vio_get_data(pipe_id, data_type, &amp;buf)，其中data_type = HB_VIO_ISP_YUV_DATA；</p></li>
+<li><p>ISP的axi output数据为3个plane，Y+UV plane，如配置raw output，raw数据会放置在第三个plane；</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="ispraw">
+<h3 id="ispraw"><span class="section-number">3.2.5.9. </span>ISP支持RAW输出位置配置<a class="headerlink" href="#ispraw" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p>ISP支持RAW输出位置选择，使用的json字段为“output_raw_level”</p>
+<ul>
+<li><p>支持的配置信息如下：</p>
+<blockquote>
+<div><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">enum_isp_output_mode_e</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_SENSOR_DATA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="cm">/* the raw data after companded Sensor data, it means the unprocessed raw data from Sensor */</span>
+<span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_FRAME_STITCH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="cm">/* the raw data after frame stitch */</span>
+<span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_GAMMA_FE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="cm">/* the raw data after post gamma fe companding curve*/</span>
+<span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_TONE_MAPPED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="cm">/* the raw data after tone mapped*/</span>
+<span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_POST_GAMMA_FE_LUT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="cm">/* the raw data after post gamma fe lockup table*/</span>
+<span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_POST_SHADING</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="cm">/* the raw data after post shading*/</span>
+<span class="w">        </span><span class="n">ISP_OUTPUT_RAW_LEVEL_BUTT</span>
+<span class="p">}</span><span class="w"> </span><span class="n">isp_output_raw_level_e</span><span class="p">;</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>由于硬件设计的原因，ISP_OUTPUT_RAW_LEVEL_FRAME_STITCH  暂不支持。</p></li>
+<li><p>根据架构图可知，每个点的bit位宽是不一样的，因此该功能结合isp_axi_output_mode_e一同使用，参数使用不对时，接口报错，导致程序无法运行。</p>
+<ul class="simple">
+<li><p>isp_output_raw_level_e = 0的时候，尺寸根据Sensor的支持，不做校验。</p></li>
+<li><p>isp_output_raw_level_e = 2/3的时候，只支持16bit raw的，因此isp_axi_output_mode_e 需要设置为带raw16的参数。</p></li>
+<li><p>isp_output_raw_level_e = 4/5的时候，只支持24bit raw的，因此isp_axi_output_mode_e 需要设置为带raw24的参数。</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id7">
+<h3 id="id7"><span class="section-number">3.2.5.10. </span>支持获取ISP相关统计数据<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p>ISP支持通过配置json文件打开统计数据的buffer轮转功能，从而给上层提供获取统计数据的能力。</p></li>
+<li><p>使用的json字段为isp_sw_ctrl，默认值为7，默认ae/awb/ae5bin，由于ctx数据对性能损失较大，因此默认关闭。</p>
+<blockquote>
+<div><div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">isp_sw_ctrl_s</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">ae_stat_buf_en</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">awb_stat_buf_en</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">ae5bin_stat_buf_en</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">ctx_buf_en</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">isp_sw_ctrl_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>开关打开后，则可通过对外的api进行获取：</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">extern</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">hb_isp_get_ae_statistics</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">pipeline_id</span><span class="p">,</span><span class="w"> </span><span class="n">isp_statistics_t</span><span class="w"> </span><span class="o">*</span><span class="n">ae_statistics</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">time_out</span><span class="p">)</span>
+<span class="k">extern</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">hb_isp_release_ae_statistics</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">pipeline_id</span><span class="p">,</span><span class="w"> </span><span class="n">isp_statistics_t</span><span class="w"> </span><span class="o">*</span><span class="n">ae_statistics</span><span class="p">)</span>
+<span class="k">extern</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">hb_isp_get_awb_statistics</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">pipeline_id</span><span class="p">,</span><span class="w"> </span><span class="n">isp_statistics_t</span><span class="w"> </span><span class="o">*</span><span class="n">awb_statistics</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">time_out</span><span class="p">)</span>
+<span class="k">extern</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">hb_isp_release_awb_statistics</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">pipeline_id</span><span class="p">,</span><span class="w"> </span><span class="n">isp_statistics_t</span><span class="w"> </span><span class="o">*</span><span class="n">awb_statistics</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>具体使用上的细节请参考 <a class="reference internal" href="../../api/media_api/api_media_video.html#isp-api"><span class="std std-ref">ISP 应用处理接口</span></a> 。</p></li>
+</ul>
+</section>
+<section id="id8">
+<h3 id="id8"><span class="section-number">3.2.5.11. </span>提供丰富的对外ISP软件API接口<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<p>ISP除了提供2a相关的对外api还提供了一些功能api，2种api配合使用，丰富ISP的对外能力。</p>
+<ul class="simple">
+<li><p>hb_isp_run_algo/hb_isp_pause_algo，ISP提供该接口进行对2A算法的开关控制，用户可通过该接口实现对2A参数的手动输入控制和自动控制的切换。</p></li>
+<li><p>hb_isp_set_module_control/hb_isp_get_module_control：该组接口主要用于调试，可通过接口实现对ISP pipeline的子模块进行bypass操作。</p></li>
+<li><p>hb_isp_command：该接口可实现对ISP的功能调度，具体的command可参考代码。</p></li>
+<li><p>hb_isp_get_version：用于获取ISP驱动，2a和Calibration的版本。</p></li>
+<li><p>hb_isp_set_hist_thresh_info/hb_isp_get_hist_thresh_info/hb_isp_get_zone_info：ae5bin相关的接口配置。</p></li>
+<li><p>hb_isp_set_calibration_param/hb_isp_get_calibration_param/hb_isp_set_command_param/hb_isp_get_command_param/
+hb_isp_get_command_range/hb_isp_get_hardware_param/hb_isp_set_hardware_param/hb_isp_get_hardware_range：自动化tuning的接口。
+通过这组接口可实现自动化tuning。</p></li>
+</ul>
+</section>
+<section id="id9">
+<h3 id="id9"><span class="section-number">3.2.5.12. </span>支持动态获取ISP工作信息<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p>ISP提供丰富的调试和debug能力，其中最主要的是通过 <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/proc/hb_isp</span></code> 查看ISP的通路。</p></li>
+<li><p>设备节点的信息如下：</p></li>
+<li><img alt="../../_images/ISP_IMAGE8.png" src="../../_images/ISP_IMAGE8.png"/>
+</li>
+<li><p>首先展示的是全局信息，包含当前工作的通路、工作模式以及safety slot的工作状态。</p></li>
+<li><p>然后会依次展开ISP所支持的12路信息，slot id分别从0到11。</p></li>
+<li><p>以slot 0为例，包含flowid，iova地址及物理地址，位宽，output个数，尺寸，连接方式，输入输出帧数以及帧率等信息。</p></li>
+<li><img alt="../../_images/ISP_IMAGE9.png" src="../../_images/ISP_IMAGE9.png"/>
+</li>
+</ul>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_media_debug_isp_module_description.html" title="3.1. ISP模块概述"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.1. </span>ISP模块概述 </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_media_debug_isp_application_scenario_scheme.html" title="3.3. 应用场景"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.3. </span>应用场景 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

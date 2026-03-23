@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>8.3. VPM Configuration</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="8.4. IDU Configuration" href="j6_media_debug_vio_config_video_scenario_idu_en.html" />
+    <link rel="prev" title="8.2. VIN Configuration" href="j6_media_debug_vio_config_video_scenario_vin_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_vpm_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 8.3. VPM Configuration </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Media Module Debugging Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">8. </span>Video Channel Configuration Guide</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../camera/index.html" class="md-nav__link">1. Camera</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cim/index.html" class="md-nav__link">2. CIM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../isp/index.html" class="md-nav__link">3. ISP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../display/index.html" class="md-nav__link">4. IDE</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pym/index.html" class="md-nav__link">5. PYM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gdc/index.html" class="md-nav__link">6. GDC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../video/index.html" class="md-nav__link">7. Video Codec</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">8. Video Channel Configuration Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_vio_config_video_scenario_overview_en.html" class="md-nav__link">8.1. Video Channel Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_vio_config_video_scenario_vin_en.html" class="md-nav__link">8.2. VIN Configuration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 8.3. VPM Configuration </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">8.3. VPM Configuration</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-vpm-en--page-root" class="md-nav__link">8.3. VPM Configuration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#comparison-with-j5-configuration-framework" class="md-nav__link">8.3.1. Comparison with J5 Configuration Framework</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#j5-configuration-framework" class="md-nav__link">8.3.1.1. J5 Configuration Framework</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-configuration-framework" class="md-nav__link">8.3.1.2. J6X Configuration Framework</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#vps-channel-configuration" class="md-nav__link">8.3.2. VPS Channel Configuration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#key-parameters" class="md-nav__link">8.3.2.1. Key Parameters</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#typical-binding-relationships" class="md-nav__link">8.3.2.1.1. Typical Binding Relationships</a>
+        </li>
+        <li class="md-nav__item"><a href="#isp-module-id" class="md-nav__link">8.3.2.1.2. ISP Module ID</a>
+        </li>
+        <li class="md-nav__item"><a href="#isp-scheduling-mode" class="md-nav__link">8.3.2.1.3. ISP Scheduling Mode</a>
+        </li>
+        <li class="md-nav__item"><a href="#isp-work-mode" class="md-nav__link">8.3.2.1.4. ISP Work Mode</a>
+        </li>
+        <li class="md-nav__item"><a href="#isp-master-slave-mode" class="md-nav__link">8.3.2.1.5. ISP Master-Slave Mode</a>
+        </li>
+        <li class="md-nav__item"><a href="#isp-output-format" class="md-nav__link">8.3.2.1.6. ISP Output Format</a>
+        </li>
+        <li class="md-nav__item"><a href="#isp-buffer-count" class="md-nav__link">8.3.2.1.7. ISP Buffer Count</a>
+        </li>
+        <li class="md-nav__item"><a href="#pym-mode" class="md-nav__link">8.3.2.1.8. PYM Mode</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#appendix" class="md-nav__link">8.3.3. Appendix</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#comparison-with-j5-configuration-framework" class="md-nav__link">8.3.1. Comparison with J5 Configuration Framework</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#vps-channel-configuration" class="md-nav__link">8.3.2. VPS Channel Configuration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#appendix" class="md-nav__link">8.3.3. Appendix</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_vio_config_video_scenario_idu_en.html" class="md-nav__link">8.4. IDU Configuration</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-vpm-en--page-root" class="md-nav__link">8.3. VPM Configuration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#comparison-with-j5-configuration-framework" class="md-nav__link">8.3.1. Comparison with J5 Configuration Framework</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#j5-configuration-framework" class="md-nav__link">8.3.1.1. J5 Configuration Framework</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-configuration-framework" class="md-nav__link">8.3.1.2. J6X Configuration Framework</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#vps-channel-configuration" class="md-nav__link">8.3.2. VPS Channel Configuration</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#key-parameters" class="md-nav__link">8.3.2.1. Key Parameters</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#typical-binding-relationships" class="md-nav__link">8.3.2.1.1. Typical Binding Relationships</a>
+        </li>
+        <li class="md-nav__item"><a href="#isp-module-id" class="md-nav__link">8.3.2.1.2. ISP Module ID</a>
+        </li>
+        <li class="md-nav__item"><a href="#isp-scheduling-mode" class="md-nav__link">8.3.2.1.3. ISP Scheduling Mode</a>
+        </li>
+        <li class="md-nav__item"><a href="#isp-work-mode" class="md-nav__link">8.3.2.1.4. ISP Work Mode</a>
+        </li>
+        <li class="md-nav__item"><a href="#isp-master-slave-mode" class="md-nav__link">8.3.2.1.5. ISP Master-Slave Mode</a>
+        </li>
+        <li class="md-nav__item"><a href="#isp-output-format" class="md-nav__link">8.3.2.1.6. ISP Output Format</a>
+        </li>
+        <li class="md-nav__item"><a href="#isp-buffer-count" class="md-nav__link">8.3.2.1.7. ISP Buffer Count</a>
+        </li>
+        <li class="md-nav__item"><a href="#pym-mode" class="md-nav__link">8.3.2.1.8. PYM Mode</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#appendix" class="md-nav__link">8.3.3. Appendix</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="vpm-configuration">
+<h1 id="j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-vpm-en--page-root"><span class="section-number">8.3. </span>VPM Configuration<a class="headerlink" href="#j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-vpm-en--page-root" title="Link to this heading">¶</a></h1>
+<p id="vps-config-description">The video channel is mainly covered by the VIN/VPM (which includes ISP data functionality) modules. Previous chapter describes hardware channel configurations for the VIN, and this chapter focuses on hardware configurations for the VPM, which mainly includes modules like ISP (data functionality), PYM, and GDC.</p>
+<section id="comparison-with-j5-configuration-framework">
+<h2 id="comparison-with-j5-configuration-framework"><span class="section-number">8.3.1. </span>Comparison with J5 Configuration Framework<a class="headerlink" href="#comparison-with-j5-configuration-framework" title="Link to this heading">¶</a></h2>
+<section id="j5-configuration-framework">
+<h3 id="j5-configuration-framework"><span class="section-number">8.3.1.1. </span>J5 Configuration Framework<a class="headerlink" href="#j5-configuration-framework" title="Link to this heading">¶</a></h3>
+<p>In J5, the VPM configuration involves two files: <code class="docutils literal notranslate"><span class="pre">vpm_config.json</span></code> and <code class="docutils literal notranslate"><span class="pre">cim_config.json</span></code>. An example of the content is as follows:</p>
+<ul class="simple">
+<li><p>J5 vpm_config.json:</p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"pipeline0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"isp"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="s2">"..."</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="nt">"pym"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="s2">"..."</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"gdc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="s2">"..."</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>J5 cim_config.json:</p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"pipeline0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"cim"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="s2">"..."</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"cim_dma"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="s2">"..."</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="j6x-configuration-framework">
+<h3 id="j6x-configuration-framework"><span class="section-number">8.3.1.2. </span>J6X Configuration Framework<a class="headerlink" href="#j6x-configuration-framework" title="Link to this heading">¶</a></h3>
+<p>In J6X, there is only <code class="docutils literal notranslate"><span class="pre">vpm_config.json</span></code>, which includes the CIM configuration as well. An example of the content is as follows:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"pipeline0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"bind"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">         </span><span class="p">{</span>
+<span class="w">               </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vin_node0"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"src_out_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="s2">"isp_node0"</span><span class="p">,</span>
+<span class="w">               </span><span class="nt">"dst_input_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="p">},</span>
+<span class="w">      </span><span class="s2">"..."</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"vin_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"cim"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s2">"..."</span>
+<span class="w">         </span><span class="p">}</span>
+<span class="w">         </span><span class="s2">"..."</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"isp_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="s2">"..."</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"pym_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="s2">"..."</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"gdc_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="s2">"..."</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The modules within the channel are represented as nodes, including vin, isp, pym, gdc, etc.</p>
+<p>If binding is needed between nodes, it must be described in the bind configuration. The bind function indicates a strong connection between modules. If modules are connected offline, their buffers are not visible at the user layer.</p>
+</section>
+</section>
+<section id="vps-channel-configuration">
+<span id="id1"></span><h2 id="vps-channel-configuration"><span class="section-number">8.3.2. </span>VPS Channel Configuration<a class="headerlink" href="#vps-channel-configuration" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Main VPM configuration, e.g., vpm_config.json</p>
+<ul>
+<li><p>The interface hb_vio_init( const char *cfg_file) (refer to <a class="reference internal" href="../../api/media_api/api_media_video_en.html#hb-vio-init"><span class="std std-ref">hb_vio_init</span></a> ) uses cfg_file to specify this JSON file.</p></li>
+<li><p>This configuration is the main entry point for VPM. Modules such as ISP, PYM, and GDC are configured based on this file.</p></li>
+</ul>
+</li>
+<li><p>Pipeline configuration: This configuration specifies a particular data pipeline#. It includes settings for ISP, PYM, YNR, and GDC modules. For multi-channel data configurations, use multiple pipeline# configurations with different pipe IDs.</p></li>
+</ul>
+<p>The following provides an example configuration:</p>
+<p>The channel is cim-&gt;online-&gt;isp-&gt;online-&gt;pym:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"pipeline0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"bind"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">                           </span><span class="c1">// Define data binding relationships between modules in the pipeline.</span>
+<span class="w">         </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vin_node0"</span><span class="p">,</span><span class="w">        </span><span class="c1">// Source node to be bound.</span>
+<span class="w">            </span><span class="nt">"src_out_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">         </span><span class="c1">// Output channel of the source node to be bound:</span>
+<span class="w">                                                </span><span class="c1">// 0: Main channel DMA output.</span>
+<span class="w">                                                </span><span class="c1">// 1: Online hardware output.</span>
+<span class="w">                                                </span><span class="c1">// 3 ~ X: Arranged according to actual IP output DDR capability.</span>
+<span class="w">            </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="s2">"isp_node0"</span><span class="p">,</span><span class="w">   </span><span class="c1">// Target node to be bound</span>
+<span class="w">            </span><span class="nt">"dst_input_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">        </span><span class="c1">// Input channel of the target node to be bound, currently all are 0.</span>
+<span class="w">         </span><span class="p">},</span>
+<span class="w">         </span><span class="p">{</span>
+<span class="w">             </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"isp_node0"</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"src_out_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pym_node0"</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">"dst_input_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="p">}</span>
+<span class="w">      </span><span class="p">],</span><span class="w">                                  </span><span class="c1">// pipeline0 runs with vflow data stream: cim-&gt;online-&gt;isp-&gt;online-&gt;pym.</span>
+<span class="w">      </span><span class="nt">"vin_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                      </span><span class="c1">// CIM module configuration.</span>
+<span class="w">         </span><span class="nt">"cim"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"input"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                    </span><span class="c1">// Input configuration, two types: MIPI and DDR feedback.</span>
+<span class="w">               </span><span class="nt">"mipi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                  </span><span class="c1">// CIM MIPI input configuration, if needed.</span>
+<span class="w">                  </span><span class="nt">"enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">            </span><span class="c1">// Enable MIPI input.</span>
+<span class="w">                  </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">           </span><span class="c1">// Image width.</span>
+<span class="w">                  </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">          </span><span class="c1">// Image height.</span>
+<span class="w">                  </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">44</span><span class="p">,</span><span class="w">           </span><span class="c1">// Image input format, 44: RAW, 30: YUV.</span>
+<span class="w">                  </span><span class="nt">"vc_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// CIM virtual channel, CIM0 IPI index (0 ~ 1), CIM4 IPI index (0 ~ 3).</span>
+<span class="w">                  </span><span class="nt">"rx_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// CIM hardware ID, CPE0 is 0, CPELite is 4.</span>
+<span class="w">                  </span><span class="nt">"y_uv_swap"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">         </span><span class="c1">// Y, UV swap format.</span>
+<span class="w">                  </span><span class="nt">"function"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                     </span><span class="nt">"enable_frame_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">   </span><span class="c1">// Enable frame ID control count, 1: Enable, 0: Disable. The frame ID is enabled by default.</span>
+<span class="w">                     </span><span class="nt">"set_init_frame_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="c1">// Start counting frame ID from this value.</span>
+<span class="w">                     </span><span class="nt">"enable_pattern"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">// Whether to enable test pattern mode:</span>
+<span class="w">                                                </span><span class="c1">// 1: CIM generates data itself.</span>
+<span class="w">                                                </span><span class="c1">// (Choose one among MIPI `enable`, `enable_pattern`, and `rdma_en`)</span>
+<span class="w">                     </span><span class="nt">"skip_frame"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">     </span><span class="c1">// Frame skipping mode, 0: Disable, 1: Software frame skipping, 2: Skip first N frames, 4: Software sync frame extraction (requires sensor input sync to enable this feature).</span>
+<span class="w">                     </span><span class="nt">"input_fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">     </span><span class="c1">// Input frame rate, configure when software frame skipping is enabled. Actual output frame rate: sensor frame rate * output frame rate / input frame rate.</span>
+<span class="w">                     </span><span class="nt">"output_fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w">    </span><span class="c1">// Output frame rate, configure when software frame skipping is enabled. Actual output frame rate: sensor frame rate * output frame rate / input frame rate.</span>
+<span class="w">                     </span><span class="nt">"skip_nums"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">      </span><span class="c1">// Number of frames to skip, configure when frame skipping mode is set to skip first N frames.</span>
+<span class="w">                     </span><span class="nt">"lpwm_trig_sel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">   </span><span class="c1">// The LPWM channel used by the current CIM channel, LPWM hardware timestamp, and hardware frame extraction dependency.</span>
+<span class="w">                  </span><span class="p">}</span>
+<span class="w">               </span><span class="p">},</span>
+<span class="w">               </span><span class="nt">"ddr_in"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                </span><span class="c1">// CIM DDR input configuration, if needed.</span>
+<span class="w">                  </span><span class="nt">"rdma_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">           </span><span class="c1">// Enable feedback.</span>
+<span class="w">                  </span><span class="nt">"wstride"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">           </span><span class="c1">// Input image stride (recommended not to configure or set to 0, automatically calculated internally).</span>
+<span class="w">                  </span><span class="nt">"pack_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">          </span><span class="c1">// Enable pack, defaults to pack if not configured.</span>
+<span class="w">               </span><span class="p">}</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"output"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                   </span><span class="c1">// Output configuration, can output to DDR, ISP, PYM.</span>
+<span class="w">               </span><span class="nt">"cim_isp"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">               </span><span class="c1">// DDR main channel configuration.</span>
+<span class="w">                  </span><span class="nt">"cim_isp_flyby"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">     </span><span class="c1">// Direct connection to ISP, 1: CIM online to ISP, 0: DDR to ISP.</span>
+<span class="w">                  </span><span class="nt">"ddr_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">        </span><span class="c1">// DDR to ISP, 1: DDR to ISP; J6B CIM0 IPI0 (other IPIs work) main channel cannot write to DDR, ROI channel can be used to write to DDR</span>
+<span class="w">                  </span><span class="nt">"buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">           </span><span class="c1">// Number of output buffers.</span>
+<span class="w">                  </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">44</span><span class="p">,</span><span class="w">           </span><span class="c1">// Image output format, e.g., 44: RAW12, 30: YUV-8b.</span>
+<span class="w">                  </span><span class="nt">"wstride"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">         </span><span class="c1">// Output image stride (set to 0 for automatic 16-alignment, configure 32-alignment if bound to ISP).</span>
+<span class="w">                  </span><span class="nt">"pack_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">         </span><span class="c1">// Enable pack, defaults to pack if not configured.</span>
+<span class="w">                  </span><span class="nt">"roi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                </span><span class="c1">// ROI data configuration, if needed.</span>
+<span class="w">                     </span><span class="nt">"roi_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">         </span><span class="c1">// Enable ROI data, 0: Disable, 1: Enable.</span>
+<span class="w">                     </span><span class="nt">"roi_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// Starting x coordinate of ROI output crop.</span>
+<span class="w">                     </span><span class="nt">"roi_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// Starting y coordinate of ROI output crop.</span>
+<span class="w">                     </span><span class="nt">"roi_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">    </span><span class="c1">// ROI output width.</span>
+<span class="w">                     </span><span class="nt">"roi_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="w">    </span><span class="c1">// ROI output height.</span>
+<span class="w">                  </span><span class="p">},</span>
+<span class="w">                  </span><span class="nt">"rawds"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">              </span><span class="c1">// RAW domain scaling configuration.</span>
+<span class="w">                     </span><span class="nt">"rawds_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">       </span><span class="c1">// Enable RAW domain scaling, 1: Enable, 0: Disable.</span>
+<span class="w">                     </span><span class="nt">"rawds_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">      </span><span class="c1">// RAWDS weight coefficient mode, 0: 9331 mode, 1: 4444 mode.</span>
+<span class="w">                  </span><span class="p">}</span>
+<span class="w">               </span><span class="p">},</span>
+<span class="w">               </span><span class="nt">"cim_pym"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                  </span><span class="nt">"cim_pym_flyby"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">         </span><span class="c1">// Direct connection to PYM, 1: Online direct connection, 0: Offline.</span>
+<span class="w">               </span><span class="p">},</span>
+<span class="w">               </span><span class="nt">"roi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                      </span><span class="c1">// ROI channel configuration, if needed.</span>
+<span class="w">                  </span><span class="nt">"roi_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">               </span><span class="c1">// Enable ROI data, 0: Disable, 1: Enable.</span>
+<span class="w">                  </span><span class="nt">"roi_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w">               </span><span class="c1">// Starting x coordinate of ROI output crop. (4-byte aligned）</span>
+<span class="w">                  </span><span class="nt">"roi_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w">               </span><span class="c1">// Starting y coordinate of ROI output crop.</span>
+<span class="w">                  </span><span class="nt">"roi_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">          </span><span class="c1">// ROI output width.</span>
+<span class="w">                  </span><span class="nt">"roi_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">         </span><span class="c1">// ROI output height.</span>
+<span class="w">                  </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">              </span><span class="c1">// Image output format, e.g., 44: RAW12, 30: YUV-8b.</span>
+<span class="w">                  </span><span class="nt">"wstride"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">            </span><span class="c1">// Embedded ROI stride (recommended not to configure or set to 0, automatically calculated internally).</span>
+<span class="w">                  </span><span class="nt">"pack_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">            </span><span class="c1">// Enable pack, defaults to pack if not configured.</span>
+<span class="w">               </span><span class="p">},</span>
+<span class="w">               </span><span class="nt">"emb"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                      </span><span class="c1">// Embedded data configuration, if needed.</span>
+<span class="w">                  </span><span class="nt">"roi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                     </span><span class="nt">"roi_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">            </span><span class="c1">// Enable embedded ROI, 0: Disable, 1: Enable.</span>
+<span class="w">                     </span><span class="nt">"roi_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">           </span><span class="c1">// Starting x coordinate of embedded ROI output crop.</span>
+<span class="w">                     </span><span class="nt">"roi_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">           </span><span class="c1">// Starting y coordinate of embedded ROI output crop.</span>
+<span class="w">                     </span><span class="nt">"roi_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">       </span><span class="c1">// Embedded ROI output width.</span>
+<span class="w">                     </span><span class="nt">"roi_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="w">       </span><span class="c1">// Embedded ROI output height.</span>
+<span class="w">                  </span><span class="p">},</span>
+<span class="w">                  </span><span class="nt">"emb_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">               </span><span class="c1">// Enable embedded data, 0: Disable, 1: Enable.</span>
+<span class="w">                  </span><span class="nt">"embeded_dependence"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">   </span><span class="c1">// Control whether EMB is embedded in the image or on a separate MIPI channel, 1: Embedded in image, 0: Separate MIPI channel.</span>
+<span class="w">                  </span><span class="nt">"embeded_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">      </span><span class="c1">// Embedded data width.</span>
+<span class="w">                  </span><span class="nt">"embeded_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">       </span><span class="c1">// Embedded data height.</span>
+<span class="w">                  </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">              </span><span class="c1">// Embedded data format, e.g., 44: RAW12, 30: YUV-8b.</span>
+<span class="w">                  </span><span class="nt">"wstride"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">            </span><span class="c1">// Embedded data stride (recommended not to configure or set to 0, automatically calculated internally).</span>
+<span class="w">                  </span><span class="nt">"pack_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">            </span><span class="c1">// Enable pack, defaults to pack if not configured.</span>
+<span class="w">               </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="nt">"vcon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/app/testcase/S09_VPS/testsuite/cfg/j6x_cfg/1v_cpe0_tp_cim0_ddr_roi_4k/vcon.json"</span><span class="p">,</span><span class="w">  </span><span class="c1">// When the file name length is less than 256 characters, a relative path may be used, and it will be resolved relative to the directory of the main JSON file.</span>
+<span class="w">            </span><span class="nt">"lpwm"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/app/testcase/S09_VPS/testsuite/cfg/j6x_cfg/1v_cpe0_tp_cim0_ddr_roi_4k/lpwm.json"</span><span class="w">   </span><span class="c1">// When the file name length is less than 256 characters, a relative path may be used, and it will be resolved relative to the directory of the main JSON file.</span>
+<span class="w">         </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"isp_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"hw_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                      </span><span class="c1">// ISP hardware module ID：J6B (0)</span>
+<span class="w">         </span><span class="nt">"slot_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// ISP hardware channel ID, range:</span>
+<span class="w">                                                </span><span class="c1">// When `sched_mode` is set to 1: CIM online ISP (0 ~ 3) corresponds one-to-one with CIM `vc_index`. CIM DDR ISP (4 ~ 11).</span>
+<span class="w">                                                </span><span class="c1">// When `sched_mode` is set to 2: `slot_id` is fixed at 0, CIM `vc_index` can be set from 0 ~ 3 based on actual sensor connection.</span>
+<span class="w">         </span><span class="nt">"sched_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">                 </span><span class="c1">// ISP scheduling mode:</span>
+<span class="w">                                                </span><span class="c1">// 1: Manual mode (multi-channel input requires ISP manual mode).</span>
+<span class="w">                                                </span><span class="c1">// 2: Passthrough mode (only single-channel CIM input is supported).</span>
+<span class="w">         </span><span class="nt">"hdr_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">                   </span><span class="c1">// Enable HDR mode: 0 - linear, 1 - native (PWL).</span>
+<span class="w">         </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">                    </span><span class="c1">// ISP input width.</span>
+<span class="w">         </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">                   </span><span class="c1">// ISP input height.</span>
+<span class="w">         </span><span class="nt">"frame_rate"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">                </span><span class="c1">// Expected sensor frame rate, used for ISP proc information debugging.</span>
+<span class="w">         </span><span class="nt">"input_crop_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// Enable ISP input crop.</span>
+<span class="w">         </span><span class="nt">"input_crop_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">               </span><span class="c1">// Starting x coordinate of ISP input crop.</span>
+<span class="w">         </span><span class="nt">"input_crop_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">               </span><span class="c1">// Starting y coordinate of ISP input crop.</span>
+<span class="w">         </span><span class="nt">"input_crop_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">           </span><span class="c1">// Width of ISP input crop.</span>
+<span class="w">         </span><span class="nt">"input_crop_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// Height of ISP input crop.</span>
+<span class="w">         </span><span class="nt">"output_crop_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">         </span><span class="c1">// Enable ISP output crop.</span>
+<span class="w">         </span><span class="nt">"output_crop_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">              </span><span class="c1">// Starting x coordinate of ISP output crop.</span>
+<span class="w">         </span><span class="nt">"output_crop_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">              </span><span class="c1">// Starting y coordinate of ISP output crop.</span>
+<span class="w">         </span><span class="nt">"output_crop_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// Width of ISP output crop.</span>
+<span class="w">         </span><span class="nt">"output_crop_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">         </span><span class="c1">// Height of ISP output crop.</span>
+<span class="w">         </span><span class="nt">"in_buf_noclean"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">              </span><span class="c1">// Default value is 1. 0: The input buffer will perform a flush cache operation. 1: The input buffer will not perform a flush cache operation.</span>
+<span class="w">         </span><span class="nt">"out_buf_noinvalid"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">           </span><span class="c1">// Default value is 1. 0: The output buffer will perform an invalid cache operation. 1: The output buffer will not perform an invalid cache operation.</span>
+<span class="w">         </span><span class="nt">"out_buf_noncached"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">           </span><span class="c1">// Default value is 0. 0: Output buffer does not enable non-cache memory allocation, actual type is cache. 1: Output buffer enables non-cache memory allocation, actual type is non-cache.</span>
+<span class="w">         </span><span class="nt">"in_buf_noncached"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">            </span><span class="c1">// Default value is 0; 0: Input buffer (generally feedback buffer) does not enable non-cache memory allocation, actual type is cache. 1: Input buffer enables non-cache memory allocation, actual type is non-cache.</span>
+<span class="w">         </span><span class="nt">"isp_stream_output"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">          </span><span class="c1">// Enable ISP online output to PYM (in J5 it's called isp_stream_output_format):</span>
+<span class="w">                                                </span><span class="c1">// 0: Disable, not online to PYM.</span>
+<span class="w">                                                </span><span class="c1">// 1: Online to PYM (HW0: output format yuv422. HW1: output format yuv420).</span>
+<span class="w">         </span><span class="nt">"isp_dma_output_format"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">      </span><span class="c1">// ISP DMA output format, see the ISP Output Format section below.</span>
+<span class="w">                                             </span><span class="c1">// When isp_stream_output is enabled,</span>
+<span class="w">                                             </span><span class="c1">// the yuv format of isp_dma_output_format must match that of online to PYM,</span>
+<span class="w">                                             </span><span class="c1">// i.e., HW0 can only output yuv422, HW1 can only output yuv420, and this does not affect the RAW data output.</span>
+<span class="w">         </span><span class="nt">"isp_algo_state"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">             </span><span class="c1">// Enable ISP 2A algorithm, 1: enable, 0: disable.</span>
+<span class="w">         </span><span class="nt">"buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// Number of ISP DMA output buffers.</span>
+<span class="w">                                             </span><span class="c1">// Configured when isp_dma_output_format is not 0. Generally, 6 buffers are recommended.</span>
+<span class="w">         </span><span class="nt">"fb_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">// Hidden attribute, default value is 3, number of ISP input buffers for feedback scenarios.This is only valid when slot_id&gt;=4.</span>
+<span class="w">         </span><span class="nt">"isp_sw_ctrl"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">                </span><span class="c1">// Hidden attribute, default value is 7, bit0-ae_stat_buf_en, bit1-awb_stat_buf_en, bit2-ae5bin_stat_buf_en, bit3-ctx_buf_en.</span>
+<span class="w">         </span><span class="nt">"ae_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">                 </span><span class="c1">// Hidden attribufe，default value is 4，effective range is 2-64. This is only valid when the corresponding bit of isp_sw_ctrl is enabled.</span>
+<span class="w">         </span><span class="nt">"awb_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">                </span><span class="c1">// Hidden attribufe，default value is 4，effective range is 2-64. This is only valid when the corresponding bit of isp_sw_ctrl is enabled.</span>
+<span class="w">         </span><span class="nt">"ae5bin_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">             </span><span class="c1">// Hidden attribufe，default value is 4，effective range is 2-64. This is only valid when the corresponding bit of isp_sw_ctrl is enabled.</span>
+<span class="w">         </span><span class="nt">"ctx_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w">               </span><span class="c1">// Hidden attribufe，default value is 12，effective range is 2-64. This is only valid when the corresponding bit of isp_sw_ctrl is enabled.</span>
+<span class="w">         </span><span class="nt">"output_raw_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">           </span><span class="c1">// Hidden attribute, default value is 0. Configure to choose the position of RAW output based on the output format. Different positions correspond to different bit widths.</span>
+<span class="w">         </span><span class="nt">"work_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                  </span><span class="c1">// ISP working mode, hidden attribute, 0 by default:</span>
+<span class="w">                                                </span><span class="c1">// 0: Normal mode, used in sensor scenarios, ISP feedback scenarios, and dummy sensor scenarios.</span>
+<span class="w">                                                </span><span class="c1">// 1: isp_tpg mode, ISP uses its own TPG.</span>
+<span class="w">                                                </span><span class="c1">// 2: cim_tpg mode, uses CIM's TPG and only indicates the ISP's buffer request. TPG-related configurations depend on CIM configurations.</span>
+<span class="w">         </span><span class="nt">"isp_combine_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">           </span><span class="c1">// ISP master-slave mode setting:</span>
+<span class="w">                                                </span><span class="c1">// 0: (ISP_CHANNEL_MODE_NORMAL), current ISP mode is normal.</span>
+<span class="w">                                                </span><span class="c1">// 1: (ISP_CHANNEL_MODE_MASTER), current ISP mode is master.</span>
+<span class="w">                                                </span><span class="c1">// 2: (ISP_CHANNEL_MODE_SLAVE), current ISP mode is slave.</span>
+<span class="w">         </span><span class="nt">"isp_bind_hw_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">             </span><span class="c1">// Bind channel of ISP master-slave mode.</span>
+<span class="w">         </span><span class="nt">"isp_bind_slot_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">           </span><span class="c1">// Bind channel of ISP master-slave mode.</span>
+<span class="w">                                             </span><span class="c1">// When isp_combine_mode=0, "isp_bind_hw_id" and "isp_bind_slot_id" have no practical significance.</span>
+<span class="w">                                             </span><span class="c1">// When isp_combine_mode=1, "isp_bind_hw_id" and "isp_bind_slot_id" means the hw_id and slot_id of the slave device.</span>
+<span class="w">                                             </span><span class="c1">// When isp_combine_mode=2, "isp_bind_hw_id" and "isp_bind_slot_id" means hw_id and slot_id of the master device.</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"pym_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"common"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"hw_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// PYM hardware module ID：J6B (0, 4).</span>
+<span class="w">            </span><span class="nt">"pym_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">                </span><span class="c1">// PYM working mode,</span>
+<span class="w">                                                </span><span class="c1">// 1: Manual mode, online link, the previous module is software-triggered.</span>
+<span class="w">                                                </span><span class="c1">// 2: Single-channel online (hardware direct connection from previous module to PYM) mode.</span>
+<span class="w">                                                </span><span class="c1">// 3: Offline mode (Input: YUV420SP, Output: YUV420SP).</span>
+<span class="w">            </span><span class="nt">"slot_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">//PYM hardware channel ID [0–7]. In TDMF mode, it must be consistent with the ISP slot ID. For other modes, this field is optional; however, TDMF mode is currently not supported.</span>
+<span class="w">            </span><span class="nt">"output_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">          </span><span class="c1">// Number of output buffers. In PYM offline mode, the number of feedback buffers is allocated according to this number by default.</span>
+<span class="w">            </span><span class="nt">"in_buf_noclean"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// Default value is 1. 0: The input buffer will perform a flush cache operation. 1: The input buffer will not perform a flush cache operation.</span>
+<span class="w">            </span><span class="nt">"out_buf_noinvalid"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">       </span><span class="c1">// Default value is 1. 0: The output buffer will perform an invalid cache operation. 1: The output buffer will not perform an invalid cache operation.</span>
+<span class="w">            </span><span class="nt">"out_buf_noncached"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">       </span><span class="c1">// Default value is 0. 0: Output buffer does not enable non-cache memory allocation, actual type is cache. 1: Output buffer enables non-cache memory allocation, actual type is non-cache.</span>
+<span class="w">            </span><span class="nt">"in_buf_noncached"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">        </span><span class="c1">// Default value is 0; 0: Input buffer (generally feedback buffer) does not enable non-cache memory allocation, actual type is cache. 1: Input buffer enables non-cache memory allocation, actual type is non-cache.</span>
+<span class="w">            </span><span class="nt">"pingpong_ring"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">           </span><span class="c1">// Default value is 0. 0: The underlying buffer will not be reserved and it will pause output after use. 1: The underlying buffer will reserve 2 buffers for rotation.</span>
+<span class="w">            </span><span class="nt">"layer_num_trans_next"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">     </span><span class="c1">// The layer index transmitted to the subsequent module. For example, 0 represents the 0th layer of DS, and 1 represents the 1st layer of DS.</span>
+<span class="w">            </span><span class="nt">"timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="w">               </span><span class="c1">// The timeout for retrieving PYM data, in milliseconds. If not configured, the default is 4000ms.</span>
+<span class="w">         </span><span class="p">},</span>
+<span class="w">         </span><span class="nt">"chn"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"src_in_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">         </span><span class="c1">// Input width ( Min 32), must be an even number, and this requirement applies to the following dimensions as well.</span>
+<span class="w">            </span><span class="nt">"src_in_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span><span class="w">        </span><span class="c1">// Height of original image input (Min 32).</span>
+<span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                  </span><span class="c1">// PYM layer format, default is 0</span>
+<span class="w">                                          </span><span class="c1">// 0: yuv_8bit</span>
+<span class="w">                                          </span><span class="c1">// 1: yuv_10bit</span>
+<span class="w">                                          </span><span class="c1">// 2: yuv_12bit</span>
+<span class="w">                                          </span><span class="c1">// When set to 1 or 2, ensure that the y_stride of both input and output is at least twice the width.</span>
+<span class="w">            </span><span class="nt">"src_in_stride_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">      </span><span class="c1">// Input stride, must be 16-bit aligned.</span>
+<span class="w">            </span><span class="nt">"src_in_stride_uv"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">     </span><span class="c1">// Input stride, must be 16-bit aligned.</span>
+<span class="w">            </span><span class="nt">"bl_max_layer_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">         </span><span class="c1">// When selecting BL layers in DS, this value must be greater than the selected layer number.</span>
+<span class="w">                                          </span><span class="c1">// pym0: 4 bl layers，5 ds layers</span>
+<span class="w">                                          </span><span class="c1">// pym4：3 bl layers, 3 ds layers</span>
+<span class="w">            </span><span class="nt">"ds_roi_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">31</span><span class="p">,</span><span class="w">              </span><span class="c1">// Enable DS layer output, a total of 6 layers. Enabled by bit position.</span>
+<span class="w">            </span><span class="nt">"ds_roi_uv_bypass"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">        </span><span class="c1">// Enable DS layer UV plane output bypass, and enabled by bit position.</span>
+<span class="w">            </span><span class="nt">"ds_roi"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">               </span><span class="p">{</span>
+<span class="w">                  </span><span class="nt">"ds_roi_layer"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">         </span><span class="c1">// When selecting the source layer, it can only be set to 0. When selecting BL layers, pym0 supports layers 0~3.</span>
+<span class="w">                  </span><span class="nt">"ds_roi_sel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">           </span><span class="c1">// Select the data source of the source layer: 0 - source layer, 1 - BL layer.</span>
+<span class="w">                  </span><span class="nt">"ds_roi_start_top"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">     </span><span class="c1">// Limited to the maximum width of the selected input layer.</span>
+<span class="w">                  </span><span class="nt">"ds_roi_start_left"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">    </span><span class="c1">// Limited to the maximum height of the selected input layer.</span>
+<span class="w">                  </span><span class="nt">"ds_roi_region_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">  </span><span class="c1">// Limited to the maximum width of the selected input layer.</span>
+<span class="w">                  </span><span class="nt">"ds_roi_region_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span><span class="w"> </span><span class="c1">// Limited to the maximum height of the selected input layer.</span>
+<span class="w">                  </span><span class="nt">"ds_roi_wstride_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">  </span><span class="c1">// Output stride must be 16-bit aligned and cannot be smaller than ds_roi_out_width.</span>
+<span class="w">                  </span><span class="nt">"ds_roi_wstride_uv"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="c1">// Output stride must be 16-bit aligned and cannot be smaller than ds_roi_out_width.</span>
+<span class="w">                  </span><span class="nt">"ds_roi_out_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span><span class="w">  </span><span class="c1">// The downscale ratio is [1,1/2) of region_height.</span>
+<span class="w">                  </span><span class="nt">"ds_roi_out_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="w">  </span><span class="c1">// The downscale ratio is [1,1/2) of region_width.</span>
+<span class="w">               </span><span class="p">},</span>
+<span class="w">               </span><span class="p">{</span>
+<span class="w">                  </span><span class="nt">"ds_roi_layer"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_sel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_start_top"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_start_left"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_region_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">960</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_region_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">540</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_wstride_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">960</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_wstride_uv"</span><span class="p">:</span><span class="w"> </span><span class="mi">960</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_out_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">960</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_out_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">540</span>
+<span class="w">               </span><span class="p">},</span>
+<span class="w">               </span><span class="p">{</span>
+<span class="w">                  </span><span class="nt">"ds_roi_layer"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_sel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_start_top"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_start_left"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_region_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_region_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">270</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_wstride_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_wstride_uv"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_out_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_out_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">270</span>
+<span class="w">               </span><span class="p">},</span>
+<span class="w">               </span><span class="p">{</span>
+<span class="w">                  </span><span class="nt">"ds_roi_layer"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_sel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_start_top"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_start_left"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_region_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">240</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_region_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">134</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_wstride_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">240</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_wstride_uv"</span><span class="p">:</span><span class="w"> </span><span class="mi">240</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_out_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">240</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_out_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">134</span>
+<span class="w">               </span><span class="p">},</span>
+<span class="w">               </span><span class="p">{</span>
+<span class="w">                  </span><span class="nt">"ds_roi_layer"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_sel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_start_top"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_start_left"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_region_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_region_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">66</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_wstride_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">128</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_wstride_uv"</span><span class="p">:</span><span class="w"> </span><span class="mi">128</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_out_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_out_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">66</span>
+<span class="w">               </span><span class="p">},</span>
+<span class="w">               </span><span class="p">{</span>
+<span class="w">                  </span><span class="nt">"ds_roi_layer"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_sel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_start_top"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_start_left"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_region_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_region_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_wstride_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_wstride_uv"</span><span class="p">:</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_out_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span>
+<span class="w">                  </span><span class="nt">"ds_roi_out_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">32</span>
+<span class="w">               </span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">         </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"gdc_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"hw_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                      </span><span class="c1">// GDC hardware module ID, default is 0</span>
+<span class="w">         </span><span class="nt">"input_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">              </span><span class="c1">// Width of GDC input image, must be 16-bit aligned.</span>
+<span class="w">         </span><span class="nt">"input_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">             </span><span class="c1">// height of GDC input image.</span>
+<span class="w">         </span><span class="nt">"output_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span><span class="w">             </span><span class="c1">// Width of GDC output image.</span>
+<span class="w">         </span><span class="nt">"output_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span><span class="w">            </span><span class="c1">// height of GDC output image.</span>
+<span class="w">          </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// GDC image format, default is 0.</span>
+<span class="w">                                          </span><span class="c1">// 0 yuv_8bit,</span>
+<span class="w">                                          </span><span class="c1">// 1 yuv_10bit,</span>
+<span class="w">                                          </span><span class="c1">// 2 yuv_12bit;</span>
+<span class="w">         </span><span class="nt">"buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w">                    </span><span class="c1">// Number of GDC output buffers.</span>
+<span class="w">         </span><span class="nt">"fb_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="w">                  </span><span class="c1">// Number of GDC input buffers.</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <cite>vc_index</cite> in CIM JSON file and the <cite>deserial_port</cite> of the port node in VIN configuration file <cite>hb_j6dev.json</cite> have the following mapping relationship:</p>
+<ol class="arabic simple">
+<li><p>When a single RX fully connects 4 channels, the <cite>vc_index</cite> must correspond one-to-one with the <cite>deserial_port</cite>.</p></li>
+<li><p>When a single RX does not fully connect 4 channels, the <cite>vc_index</cite> must start from 0 and increment sequentially. For example, when only 2 channels are connected, the <cite>vc_index</cite> will be 0 and 1. If the <cite>deserial_port</cite> is not continuous, mapping is needed. The mapping relationship should align with the sequential increment, such as <cite>deserial_port</cite> being 2 and 3, so <cite>vc_index</cite> is 0 and 1, with a mapping relationship of 0-2 and 1-3.</p></li>
+</ol>
+</div>
+<p>The channel involves GDC’s two output bindings to IDU’s two YUV image layers input.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"pipeline0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"bind"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">         </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gdc_node0"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"src_out_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idu_node0"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"dst_input_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">        </span><span class="c1">// IDU input channel 0</span>
+<span class="w">         </span><span class="p">}</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"gdc_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"input_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"input_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"output_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"output_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"fb_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"idu_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"idu_node_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"cfg_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idu_config.json"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="nt">"pipeline1"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"bind"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">         </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gdc_node0"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"src_out_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idu_node0"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"dst_input_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">         </span><span class="c1">// IDU input channel 1</span>
+<span class="w">         </span><span class="p">}</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"gdc_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"input_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"input_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"output_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"output_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"fb_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"idu_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"idu_node_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"cfg_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idu_config.json"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<section id="key-parameters">
+<h3 id="key-parameters"><span class="section-number">8.3.2.1. </span>Key Parameters<a class="headerlink" href="#key-parameters" title="Link to this heading">¶</a></h3>
+<section id="typical-binding-relationships">
+<h4 id="typical-binding-relationships"><span class="section-number">8.3.2.1.1. </span>Typical Binding Relationships<a class="headerlink" href="#typical-binding-relationships" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>IP</p></th>
+<th class="head"><p>Bind Method</p></th>
+<th class="head"><p>Bound to Next Module (typical)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td rowspan="2"><p>CIM</p></td>
+<td><p>online</p></td>
+<td><p>PYM/ISP</p></td>
+</tr>
+<tr class="row-odd"><td><p>offline</p></td>
+<td><p>ISP/PYM</p></td>
+</tr>
+<tr class="row-even"><td rowspan="2"><p>ISP</p></td>
+<td><p>online</p></td>
+<td><p>PYM</p></td>
+</tr>
+<tr class="row-odd"><td><p>offline</p></td>
+<td><p>PYM/GDC</p></td>
+</tr>
+<tr class="row-even"><td rowspan="2"><p>PYM</p></td>
+<td><p>online</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-odd"><td><p>offline</p></td>
+<td><p>GDC/IDU</p></td>
+</tr>
+<tr class="row-even"><td><p>GDC</p></td>
+<td><p>offline</p></td>
+<td><p>PYM/IDU</p></td>
+</tr>
+<tr class="row-odd"><td><p>IDU</p></td>
+<td><p>offline</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-even"><td><p>CODEC</p></td>
+<td><p>offline</p></td>
+<td><p>NA</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="isp-module-id">
+<h4 id="isp-module-id"><span class="section-number">8.3.2.1.2. </span>ISP Module ID<a class="headerlink" href="#isp-module-id" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>ISP Module Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Hardware Module ID (“hw_id”)</p></td>
+<td><p>ISP hardware module ID: J6B (0).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Software Module ID (“slot_id”)</p></td>
+<td><p>ISP channel ID: CIM online ISP (0 ~ 3), CIM DDR ISP (4 ~ 11).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="isp-scheduling-mode">
+<h4 id="isp-scheduling-mode"><span class="section-number">8.3.2.1.3. </span>ISP Scheduling Mode<a class="headerlink" href="#isp-scheduling-mode" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>ISP Scheduling Mode (“sched_mode”)</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1 (ISP_DEV_WORK_MODE_MANUAL)</p></td>
+<td><p>Usable in single/multi-channel mode. ISP and PYM will synchronize and switch settings (supports different resolutions for each data channel).</p></td>
+</tr>
+<tr class="row-odd"><td><p>2 (ISP_DEV_WORK_MODE_PASS_THRU)</p></td>
+<td><p>Hardware pass-through mode (data connection from the ISP previous module does not go through DDR), only usable in single-channel mode.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The  <cite>sched_mode</cite> affects the entire ISP hardware settings. When different data channels share the same ISP hardware, the same mode should be set. Different ISP hardware can be assigned different <cite>sched_mode</cite> modes.</p>
+</div>
+</section>
+<section id="isp-work-mode">
+<h4 id="isp-work-mode"><span class="section-number">8.3.2.1.4. </span>ISP Work Mode<a class="headerlink" href="#isp-work-mode" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>ISP Work Mode (“work_mode”)</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0 (ISP_WORK_MODE_NOMAL)</p></td>
+<td><p>Normal mode: does not actively request RAW buffers, does not enable internal TPG. In the sensor callback, RAW data is retrieved from the sensor, and a buffer is requested. Suitable for sensor channel scenarios, dummy sensor channel scenarios, and ISP feedback scenarios.</p></td>
+</tr>
+<tr class="row-odd"><td><p>1 (ISP_WORK_MODE_TPG)</p></td>
+<td><p>ISP_TPG mode: actively requests RAW buffers and starts ISP internal TPG. Defaults to RAW12, modification not supported.</p></td>
+</tr>
+<tr class="row-even"><td><p>2 (ISP_WORK_MODE_CIM_TPG)</p></td>
+<td><p>CIM_TPG mode: actively requests RAW buffers, defaults to RAW12, modification not supported. This mode only indicates the working mode of the ISP itself. Additional CIM attributes need to be configured when using CIM TPG.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The  <cite>work_mode</cite> is a hidden attribute, only needing configuration in TPG scenarios. The default is 0 if not configured.</p>
+</div>
+</section>
+<section id="isp-master-slave-mode">
+<h4 id="isp-master-slave-mode"><span class="section-number">8.3.2.1.5. </span>ISP Master-Slave Mode<a class="headerlink" href="#isp-master-slave-mode" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>ISP Master-Slave Mode (“isp_combine_mode”)</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0 (ISP_CHANNEL_MODE_NORMAL)</p></td>
+<td><p>Normal mode: does not share AE/AWB parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p>1 (ISP_CHANNEL_MODE_MASTER)</p></td>
+<td><p>Master mode: shares its AE/AWB parameters with slave devices.</p></td>
+</tr>
+<tr class="row-even"><td><p>2 (ISP_CHANNEL_MODE_SLAVE)</p></td>
+<td><p>Slave mode: receives AE/AWB parameters from the master device and controls its current channel accordingly.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="isp-output-format">
+<h4 id="isp-output-format"><span class="section-number">8.3.2.1.6. </span>ISP Output Format<a class="headerlink" href="#isp-output-format" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Hardware Direct Connection Enable of ISP Next Module (“isp_stream_output”)</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0 (STREAM_OUTPUT_MODE_DISABLE)</p></td>
+<td><p>Disables hardware direct connection output of ISP next module (data sent to DDR).</p></td>
+</tr>
+<tr class="row-odd"><td><p>1 (STREAM_OUTPUT_MODE_ENABLE)</p></td>
+<td><p>Enables hardware direct connection output of ISP next module (OTF), can only output YUV422 formats.</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>ISP Output Format (“isp_dma_output_format”)</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0 (AXI_OUTPUT_MODE_DISABLE)</p></td>
+<td><p>Disables ISP data output.</p></td>
+</tr>
+<tr class="row-odd"><td><p>1 (AXI_OUTPUT_MODE_RGB888)</p></td>
+<td><p>Output in RGB888 mode.</p></td>
+</tr>
+<tr class="row-even"><td><p>2 (AXI_OUTPUT_MODE_RAW8)</p></td>
+<td><p>Output in RAW8 format.</p></td>
+</tr>
+<tr class="row-odd"><td><p>3 (AXI_OUTPUT_MODE_RAW10)</p></td>
+<td><p>Output in RAW10 format.</p></td>
+</tr>
+<tr class="row-even"><td><p>4 (AXI_OUTPUT_MODE_RAW12)</p></td>
+<td><p>Output in RAW12 format.</p></td>
+</tr>
+<tr class="row-odd"><td><p>5 (AXI_OUTPUT_MODE_RAW16)</p></td>
+<td><p>Output in RAW16 format.</p></td>
+</tr>
+<tr class="row-even"><td><p>6 (AXI_OUTPUT_MODE_RAW24)</p></td>
+<td><p>Output in RAW24 format.</p></td>
+</tr>
+<tr class="row-odd"><td><p>7 (AXI_OUTPUT_MODE_YUV444)</p></td>
+<td><p>Output in YUV444 format (NV24).</p></td>
+</tr>
+<tr class="row-even"><td><p>8 (AXI_OUTPUT_MODE_YUV422)</p></td>
+<td><p>Output in YUV422 format (NV16).</p></td>
+</tr>
+<tr class="row-odd"><td><p>9 (AXI_OUTPUT_MODE_YUV420)</p></td>
+<td><p>Output in YUV420 format (NV12).</p></td>
+</tr>
+<tr class="row-even"><td><p>10 (AXI_OUTPUT_MODE_IR8)</p></td>
+<td><p>Output in IR8 format (Note: This type is currently unsupported).</p></td>
+</tr>
+<tr class="row-odd"><td><p>11 (AXI_OUTPUT_MODE_YUV420_RAW12)</p></td>
+<td><p>Outputs YUV420 + RAW12 data simultaneously (RAW data placed in the last plane of the buffer structure, see buffer structure information for details).</p></td>
+</tr>
+<tr class="row-even"><td><p>12 (AXI_OUTPUT_MODE_YUV422_RAW12)</p></td>
+<td><p>Outputs YUV422 + RAW12 data simultaneously.</p></td>
+</tr>
+<tr class="row-odd"><td><p>13 (AXI_OUTPUT_MODE_YUV420_RAW16)</p></td>
+<td><p>Outputs YUV420 + RAW16 data simultaneously.</p></td>
+</tr>
+<tr class="row-even"><td><p>14 (AXI_OUTPUT_MODE_YUV422_RAW16)</p></td>
+<td><p>Outputs YUV422 + RAW16 data simultaneously.</p></td>
+</tr>
+<tr class="row-odd"><td><p>15 (AXI_OUTPUT_MODE_RAW16_LSB)</p></td>
+<td><p>RAW16 data format is zero-padded with high bits and aligned with low bits for valid data.</p></td>
+</tr>
+<tr class="row-even"><td><p>16 (AXI_OUTPUT_MODE_YUV420_RAW16_LSB)</p></td>
+<td><p>Simultaneously output YUV420 and RAW16, where the RAW16 data format is zero-padded with high bits and aligned with low bits for valid data.</p></td>
+</tr>
+<tr class="row-odd"><td><p>17 (AXI_OUTPUT_MODE_YUV422_RAW16_LSB)</p></td>
+<td><p>Simultaneously output YUV422 and RAW16, where the RAW16 data format is zero-padded with high bits and aligned with low bits for valid data.</p></td>
+</tr>
+<tr class="row-even"><td><p>18 (AXI_OUTPUT_MODE_YUV420_10_8_8)</p></td>
+<td><p>Output in YUV420_10_8_8 format.</p></td>
+</tr>
+<tr class="row-odd"><td><p>19 (AXI_OUTPUT_MODE_YUV420_12_8_8)</p></td>
+<td><p>Output in YUV420_12_8_8 format.</p></td>
+</tr>
+<tr class="row-even"><td><p>20 (AXI_OUTPUT_MODE_YUV422_10_8_8)</p></td>
+<td><p>Output in YUV422_10_8_8 format.</p></td>
+</tr>
+<tr class="row-odd"><td><p>21 (AXI_OUTPUT_MODE_YUV422_12_8_8)</p></td>
+<td><p>Output in YUV422_12_8_8 format.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ol class="arabic simple">
+<li><p>When <cite>stream_output_mode_disable</cite> is turned off and directly connected to output, <cite>isp_dma_output_format</cite> is not restricted.</p></li>
+<li><p>For YUV and RAW data combined output types, RAW data is placed in the last plane of the corresponding data structure.</p></li>
+<li><p>When output crop is enabled (output crop enable = 1), output formats that include RAW data are not supported.</p></li>
+</ol>
+</div>
+</section>
+<section id="isp-buffer-count">
+<h4 id="isp-buffer-count"><span class="section-number">8.3.2.1.7. </span>ISP Buffer Count<a class="headerlink" href="#isp-buffer-count" title="Link to this heading">¶</a></h4>
+<ol class="loweralpha simple">
+<li><p>The online mode input buffer are not configurable and are fixed at 2;</p></li>
+<li><p>The offline mode input buffer are requested by CIM;</p></li>
+<li><p>Passthru mode does not require input buffer;</p></li>
+<li><p>The output buffer are configurable.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For offline configurations, three RAW24 buffers are requested by default for feedback scenario. If there is no need for feedback, it is recommended to actively configure the fb_buf_num value to 0 to optimize memory usage.</p>
+</div>
+</section>
+<section id="pym-mode">
+<h4 id="pym-mode"><span class="section-number">8.3.2.1.8. </span>PYM Mode<a class="headerlink" href="#pym-mode" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>PYM Mode</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1 (PYM_MANUAL_MODE)</p></td>
+<td><p>ISP Manual linkage mode (single or multi-channel)ISP-PYM collaborative switching configuration, supports different output sizes for each data channel (Note: Preferred for multi-channel configuration).</p></td>
+</tr>
+<tr class="row-odd"><td><p>2 (PYM_OTF_MODE)</p></td>
+<td><p>Single-channel online (ISP-PYM hardware direct connection) mode (can only be used in single-channel ISP PASS_THRU mode or CIM direct connection to PYM).</p></td>
+</tr>
+<tr class="row-even"><td><p>3 (PYM_M2M_MODE)</p></td>
+<td><p>Offline mode (Input: YUV420SP, Output: YUV420SP).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="appendix">
+<h2 id="appendix"><span class="section-number">8.3.3. </span>Appendix<a class="headerlink" href="#appendix" title="Link to this heading">¶</a></h2>
+<p>For J6X camera related configuration file parameters, see <a class="reference internal" href="j6_media_debug_vio_config_video_scenario_vin_en.html#vin-config-description"><span class="std std-ref">VIN Configuration</span></a>.</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_media_debug_vio_config_video_scenario_vin_en.html" title="8.2. VIN Configuration"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">8.2. </span>VIN Configuration </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_media_debug_vio_config_video_scenario_idu_en.html" title="8.4. IDU Configuration"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">8.4. </span>IDU Configuration </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

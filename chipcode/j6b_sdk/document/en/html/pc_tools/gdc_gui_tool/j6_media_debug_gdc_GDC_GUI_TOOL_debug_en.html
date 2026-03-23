@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>2.1. GDC GUI TOOL</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="3. VDSP Cadence Tool" href="../vdsp_cadence_tool/index.html" />
+    <link rel="prev" title="2. GDC GUI Tool User Guide" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#pc_tools/gdc_gui_tool/j6_media_debug_gdc_GDC_GUI_TOOL_debug_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 2.1. GDC GUI TOOL </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Platform PC Tools User Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">2. </span>GDC GUI Tool User Guide</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../tuning_tool/index.html" class="md-nav__link">1. Camera Tuning Tool</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">2. GDC GUI Tool User Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 2.1. GDC GUI TOOL </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">2.1. GDC GUI TOOL</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#pc-tools-gdc-gui-tool-j6-media-debug-gdc-gdc-gui-tool-debug-en--page-root" class="md-nav__link">2.1. GDC GUI TOOL</a>
+        </li>
+        <li class="md-nav__item"><a href="#tool-acquisition" class="md-nav__link">2.2. Tool acquisition</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#gdc-tool-startup" class="md-nav__link">2.2.1. GDC Tool Startup</a>
+        </li>
+        <li class="md-nav__item"><a href="#transformation-modes-in-gui-tool" class="md-nav__link">2.2.2. Transformation Modes in GUI TOOL</a>
+        </li>
+        <li class="md-nav__item"><a href="#effect-of-basic-parameters-for-transformation-modes" class="md-nav__link">2.2.3. Effect of Basic Parameters for Transformation Modes</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#pan-debugging-effect" class="md-nav__link">2.2.3.1. Pan Debugging Effect</a>
+        </li>
+        <li class="md-nav__item"><a href="#tilt-debugging-effect" class="md-nav__link">2.2.3.2. Tilt Debugging Effect</a>
+        </li>
+        <li class="md-nav__item"><a href="#zoom-debugging-effect" class="md-nav__link">2.2.3.3. Zoom Debugging Effect</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#affine" class="md-nav__link">2.2.4. Affine</a>
+        </li>
+        <li class="md-nav__item"><a href="#equisolid" class="md-nav__link">2.2.5. Equisolid</a>
+        </li>
+        <li class="md-nav__item"><a href="#equisolid-cylinder" class="md-nav__link">2.2.6. Equisolid (Cylinder)</a>
+        </li>
+        <li class="md-nav__item"><a href="#equidistant" class="md-nav__link">2.2.7. Equidistant</a>
+        </li>
+        <li class="md-nav__item"><a href="#custom" class="md-nav__link">2.2.8. Custom</a>
+        </li>
+        <li class="md-nav__item"><a href="#keystone-dewarping" class="md-nav__link">2.2.9. Keystone+Dewarping</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#configuration-file-description-and-effects" class="md-nav__link">2.3. Configuration File Description and Effects</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#affine-1" class="md-nav__link">2.3.1. Affine</a>
+        </li>
+        <li class="md-nav__item"><a href="#equisolid-1" class="md-nav__link">2.3.2. Equisolid</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">2.3.3. Equisolid (Cylinder)</a>
+        </li>
+        <li class="md-nav__item"><a href="#equidistant-1" class="md-nav__link">2.3.4. Equidistant</a>
+        </li>
+        <li class="md-nav__item"><a href="#custom-1" class="md-nav__link">2.3.5. Custom</a>
+        </li>
+        <li class="md-nav__item"><a href="#keystonedewarping-1" class="md-nav__link">2.3.6. Keystone+Dewarping</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#tool-acquisition" class="md-nav__link">2.2. Tool acquisition</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#gdc-tool-startup" class="md-nav__link">2.2.1. GDC Tool Startup</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#transformation-modes-in-gui-tool" class="md-nav__link">2.2.2. Transformation Modes in GUI TOOL</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#effect-of-basic-parameters-for-transformation-modes" class="md-nav__link">2.2.3. Effect of Basic Parameters for Transformation Modes</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#affine" class="md-nav__link">2.2.4. Affine</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#equisolid" class="md-nav__link">2.2.5. Equisolid</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#equisolid-cylinder" class="md-nav__link">2.2.6. Equisolid (Cylinder)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#equidistant" class="md-nav__link">2.2.7. Equidistant</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#custom" class="md-nav__link">2.2.8. Custom</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#keystone-dewarping" class="md-nav__link">2.2.9. Keystone+Dewarping</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#configuration-file-description-and-effects" class="md-nav__link">2.3. Configuration File Description and Effects</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#affine-1" class="md-nav__link">2.3.1. Affine</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#equisolid-1" class="md-nav__link">2.3.2. Equisolid</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id3" class="md-nav__link">2.3.3. Equisolid (Cylinder)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#equidistant-1" class="md-nav__link">2.3.4. Equidistant</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#custom-1" class="md-nav__link">2.3.5. Custom</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#keystonedewarping-1" class="md-nav__link">2.3.6. Keystone+Dewarping</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../vdsp_cadence_tool/index.html" class="md-nav__link">3. VDSP Cadence Tool</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#pc-tools-gdc-gui-tool-j6-media-debug-gdc-gdc-gui-tool-debug-en--page-root" class="md-nav__link">2.1. GDC GUI TOOL</a>
+        </li>
+        <li class="md-nav__item"><a href="#tool-acquisition" class="md-nav__link">2.2. Tool acquisition</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#gdc-tool-startup" class="md-nav__link">2.2.1. GDC Tool Startup</a>
+        </li>
+        <li class="md-nav__item"><a href="#transformation-modes-in-gui-tool" class="md-nav__link">2.2.2. Transformation Modes in GUI TOOL</a>
+        </li>
+        <li class="md-nav__item"><a href="#effect-of-basic-parameters-for-transformation-modes" class="md-nav__link">2.2.3. Effect of Basic Parameters for Transformation Modes</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#pan-debugging-effect" class="md-nav__link">2.2.3.1. Pan Debugging Effect</a>
+        </li>
+        <li class="md-nav__item"><a href="#tilt-debugging-effect" class="md-nav__link">2.2.3.2. Tilt Debugging Effect</a>
+        </li>
+        <li class="md-nav__item"><a href="#zoom-debugging-effect" class="md-nav__link">2.2.3.3. Zoom Debugging Effect</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#affine" class="md-nav__link">2.2.4. Affine</a>
+        </li>
+        <li class="md-nav__item"><a href="#equisolid" class="md-nav__link">2.2.5. Equisolid</a>
+        </li>
+        <li class="md-nav__item"><a href="#equisolid-cylinder" class="md-nav__link">2.2.6. Equisolid (Cylinder)</a>
+        </li>
+        <li class="md-nav__item"><a href="#equidistant" class="md-nav__link">2.2.7. Equidistant</a>
+        </li>
+        <li class="md-nav__item"><a href="#custom" class="md-nav__link">2.2.8. Custom</a>
+        </li>
+        <li class="md-nav__item"><a href="#keystone-dewarping" class="md-nav__link">2.2.9. Keystone+Dewarping</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#configuration-file-description-and-effects" class="md-nav__link">2.3. Configuration File Description and Effects</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#affine-1" class="md-nav__link">2.3.1. Affine</a>
+        </li>
+        <li class="md-nav__item"><a href="#equisolid-1" class="md-nav__link">2.3.2. Equisolid</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">2.3.3. Equisolid (Cylinder)</a>
+        </li>
+        <li class="md-nav__item"><a href="#equidistant-1" class="md-nav__link">2.3.4. Equidistant</a>
+        </li>
+        <li class="md-nav__item"><a href="#custom-1" class="md-nav__link">2.3.5. Custom</a>
+        </li>
+        <li class="md-nav__item"><a href="#keystonedewarping-1" class="md-nav__link">2.3.6. Keystone+Dewarping</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="gdc-gui-tool">
+<h1 id="pc-tools-gdc-gui-tool-j6-media-debug-gdc-gdc-gui-tool-debug-en--page-root"><span class="section-number">2.1. </span>GDC GUI TOOL<a class="headerlink" href="#pc-tools-gdc-gui-tool-j6-media-debug-gdc-gdc-gui-tool-debug-en--page-root" title="Link to this heading">¶</a></h1>
+<p>GDC GUI Tool is a tool that can simulate processing effects on a PC. Users can prepare images in JPG format and load them into the GDC tool for offline correction. After correction, you can directly save config.bin files for hardware correction, or save layout.json files to generate config.bin for hardware correction.</p>
+</section>
+<section id="tool-acquisition">
+<h1 id="tool-acquisition"><span class="section-number">2.2. </span>Tool acquisition<a class="headerlink" href="#tool-acquisition" title="Link to this heading">¶</a></h1>
+<p>Please contact the Horizon sales service staff to obtain the toolkit.</p>
+<section id="gdc-tool-startup">
+<h2 id="gdc-tool-startup"><span class="section-number">2.2.1. </span>GDC Tool Startup<a class="headerlink" href="#gdc-tool-startup" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Windows</p></li>
+</ol>
+<p>Installation Environment: Install Node.js first. Refer to the official website for installation instructions.</p>
+<p>Installation Dependency: In the Windows command line, go to the directory of the tool file (e.g., gdc-tool-gui-xxxx-windows) released by GDC and run npm install --production.</p>
+<p>Application Startup: In the Windows command line, go to the file directory (e.g., gdc-tool-gui-xxxx-windows), run node app.js, and access <a class="reference external" href="http://localhost:3000/">http://localhost:3000/</a>using Chrome browser.</p>
+<ol class="arabic simple" start="2">
+<li><p>Linux</p></li>
+</ol>
+<p>Installation Environment: apt install nodejs</p>
+<p>Installation Dependency: In the file directory, run npm install --production.</p>
+<p>Application Startup: Run node app.js and access <a class="reference external" href="http://localhost:3000/">http://localhost:3000/</a>.</p>
+</section>
+<section id="transformation-modes-in-gui-tool">
+<h2 id="transformation-modes-in-gui-tool"><span class="section-number">2.2.2. </span>Transformation Modes in GUI TOOL<a class="headerlink" href="#transformation-modes-in-gui-tool" title="Link to this heading">¶</a></h2>
+<p>There are six transformation modes in GUI TOOL: Affine, Equisolid, Equisolid (cylinder), Equidistant, Custom, and Keystone+dewarping. For the corresponding relationships between these modes and the transformation modes in the software, refer to transformation_t of Software Functions in GDC.</p>
+<p>The following table shows the function of each transformation mode.</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Transformation Mode</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Affine</p></td>
+<td><p>A linear transformation that provides simple image rotation without distortion correction.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Equisolid</p></td>
+<td><p>Panoramic transformation with maximum transformation gird.</p></td>
+</tr>
+<tr class="row-even"><td><p>Equisolid(cylinder)</p></td>
+<td><p>Cylinder transformation.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Equidistant</p></td>
+<td><p>Equidistant transformation that maintains the equal distance after transformation.</p></td>
+</tr>
+<tr class="row-even"><td><p>Custom</p></td>
+<td><p>User-defined transformation.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Keystone+dewarping</p></td>
+<td><p>Compared with Equidistant, dewarp_keystone has two additional parameters: trapezoid_left_angle and trapezoid_right_angle. By default, these two parameters are set to 90°, and the effect is the same as that of Equidistant.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="effect-of-basic-parameters-for-transformation-modes">
+<h2 id="effect-of-basic-parameters-for-transformation-modes"><span class="section-number">2.2.3. </span>Effect of Basic Parameters for Transformation Modes<a class="headerlink" href="#effect-of-basic-parameters-for-transformation-modes" title="Link to this heading">¶</a></h2>
+<p>All transformation types have the following three commonly used parameters: pan, tilt, and zoom.</p>
+<p>Example: Equidistant transformation with the input/output resolution of 1280x720.</p>
+<p>Note 1: In the following output images, the blue rectangle indicates that only the special parameter is set to that value, while other parameters in the transformation remain their default values.</p>
+<p>Note 2: *(a, b) indicates an interval range, i.e., a value greater than a and less than b.</p>
+<section id="pan-debugging-effect">
+<h3 id="pan-debugging-effect"><span class="section-number">2.2.3.1. </span>Pan Debugging Effect<a class="headerlink" href="#pan-debugging-effect" title="Link to this heading">¶</a></h3>
+<p>In the horizontal direction (-1280, +1280), the transformation grid is offset by the given number of pixels, as shown in the following figure:</p>
+<p><img alt="image0" src="../../_images/3-1.png"/></p>
+</section>
+<section id="tilt-debugging-effect">
+<h3 id="tilt-debugging-effect"><span class="section-number">2.2.3.2. </span>Tilt Debugging Effect<a class="headerlink" href="#tilt-debugging-effect" title="Link to this heading">¶</a></h3>
+<p>In the vertical direction (-720, +720), the transformation grid is offset by the given number of pixels, as shown in the following figure:</p>
+<p><img alt="image1" src="../../_images/3-2.png"/></p>
+</section>
+<section id="zoom-debugging-effect">
+<h3 id="zoom-debugging-effect"><span class="section-number">2.2.3.3. </span>Zoom Debugging Effect<a class="headerlink" href="#zoom-debugging-effect" title="Link to this heading">¶</a></h3>
+<p>The output of the transformation is scaled by the provided factor (0, +∞), as shown in the following figure:</p>
+<p><img alt="image2" src="../../_images/3-3.png"/></p>
+</section>
+</section>
+<section id="affine">
+<h2 id="affine"><span class="section-number">2.2.4. </span>Affine<a class="headerlink" href="#affine" title="Link to this heading">¶</a></h2>
+<p>[Function Description]</p>
+<p>Provides linear transformation.</p>
+<p><img alt="image3" src="../../_images/3-4.png"/></p>
+<p>[Required Members]</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Member</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>int32_t pan</p></td>
+<td><p>0 by default with no modification</p></td>
+</tr>
+<tr class="row-odd"><td><p>int32_t tilt</p></td>
+<td><p>0 by default with no modification</p></td>
+</tr>
+<tr class="row-even"><td><p>double zoom</p></td>
+<td><p>Scales the transformation output by the provided factor</p></td>
+</tr>
+<tr class="row-odd"><td><p>double angle(rotation)</p></td>
+<td><p>0/90/180/270</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>The width of the input and output sizes should be aligned to 16 bytes.</p>
+</div>
+</section>
+<section id="equisolid">
+<h2 id="equisolid"><span class="section-number">2.2.5. </span>Equisolid<a class="headerlink" href="#equisolid" title="Link to this heading">¶</a></h2>
+<p>[Function Description]</p>
+<p>This transformation provides the equisolid (panoramic) correction and displays the result as a projection on a plane.</p>
+<p><img alt="image4" src="../../_images/3-5.png"/></p>
+<p>[Member Description]</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Member</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>int32_t pan</p></td>
+<td><p>0 by default with no modification</p></td>
+</tr>
+<tr class="row-odd"><td><p>int32_t tilt</p></td>
+<td><p>0 by default with no modification</p></td>
+</tr>
+<tr class="row-even"><td><p>double zoom</p></td>
+<td><p>Scales the transformation output by the provided factor</p></td>
+</tr>
+<tr class="row-odd"><td><p>double strength(Strength X)</p></td>
+<td><p>Transformation strength along the X-axis (non-negative parameter)</p></td>
+</tr>
+<tr class="row-even"><td><p>double strengthY(Strength y)</p></td>
+<td><p>Transformation strength along the Y-axis (non-negative parameter)</p></td>
+</tr>
+<tr class="row-odd"><td><p>double angle(rotation)</p></td>
+<td><p>0/90/180/270</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>The width of the input and output sizes should be aligned to 16 bytes.</p>
+</div>
+<p>Debugging effect of Strength X, the transformation strength along the X-axis, with a value range of (0, +∞), as shown in the following figure:</p>
+<p><img alt="image5" src="../../_images/3-6.png"/></p>
+<p>Debugging effect of Strength Y, the transformation strength along the Y-axis, with a value range of (0, +∞), as shown in the following figure:</p>
+<p><img alt="image6" src="../../_images/3-7.png"/></p>
+<p>Debugging effect of rotation, with a value range of (-180, 180), as shown in the following figure:</p>
+<p><img alt="image7" src="../../_images/3-8.png"/></p>
+</section>
+<section id="equisolid-cylinder">
+<h2 id="equisolid-cylinder"><span class="section-number">2.2.6. </span>Equisolid (Cylinder)<a class="headerlink" href="#equisolid-cylinder" title="Link to this heading">¶</a></h2>
+<p>[Function Description]</p>
+<p>This transformation provides the equisolid correction by projecting the resulting image from a complete fisheye frame onto a cylindrical panorama.</p>
+<p><img alt="image8" src="../../_images/3-9.png"/></p>
+<p>[Member Description]</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Member</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>int32_t pan</p></td>
+<td><p>0 by default with no modification</p></td>
+</tr>
+<tr class="row-odd"><td><p>int32_t tilt</p></td>
+<td><p>0 by default with no modification</p></td>
+</tr>
+<tr class="row-even"><td><p>double zoom</p></td>
+<td><p>Scales the transformation output by the provided factor</p></td>
+</tr>
+<tr class="row-odd"><td><p>double strength</p></td>
+<td><p>Transformation strength</p></td>
+</tr>
+<tr class="row-even"><td><p>double angle(rotation)</p></td>
+<td><p>0/90/180/270</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>The width of the input and output sizes should be aligned to 16 bytes.</p>
+</div>
+<p>Debugging effect of strength, the transformation strength with a value range of (0, +∞), as shown in the following figure:</p>
+<p><img alt="image9" src="../../_images/3-10.png"/></p>
+<p>Debugging effect of rotation, with a value range of (-180, +180), as shown in the following figure:</p>
+<p><img alt="image10" src="../../_images/3-11.png"/></p>
+</section>
+<section id="equidistant">
+<h2 id="equidistant"><span class="section-number">2.2.7. </span>Equidistant<a class="headerlink" href="#equidistant" title="Link to this heading">¶</a></h2>
+<p>[Function Description]</p>
+<p>Equidistant transformation includes several parameters that allow it to provide a range of different target planes for projection. This allows users to freely select the desired area of the fisheye frame to be transformed.</p>
+<p><img alt="image11" src="../../_images/3-12.png"/></p>
+<p>[Member Description]</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Member</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>int32_t pan</p></td>
+<td><p>Offset transformation grid in the horizontal direction by the given number of pixels.</p></td>
+</tr>
+<tr class="row-odd"><td><p>int32_t
+tilt</p></td>
+<td><p>Offset transformation grid in the vertical direction by the given number of pixels.</p></td>
+</tr>
+<tr class="row-even"><td><p>double zoom</p></td>
+<td><p>Scales the transformation output by the provided factor.</p></td>
+</tr>
+<tr class="row-odd"><td><p>double
+angle(rotation)</p></td>
+<td><p>The angle of image rotation.</p></td>
+</tr>
+<tr class="row-even"><td><p>double
+elevation</p></td>
+<td><p>Defines the elevation angle of the projection axis, with a range of 0 to 90.</p></td>
+</tr>
+<tr class="row-odd"><td><p>double
+azimuth</p></td>
+<td><p>Defines the azimuth angle of the projection axis. If the elevation parameter is set to 0, the azimuth will have no visible effect.</p></td>
+</tr>
+<tr class="row-even"><td><p>int32_t
+keep_ratio</p></td>
+<td><p>When the “Keep Ratio” parameter is enabled, the FOV (Field of View) height parameter is ignored and its value is automatically calculated to maintain the same stretching strength in both horizontal and vertical directions.</p></td>
+</tr>
+<tr class="row-odd"><td><p>double
+FOV_h</p></td>
+<td><p>Describes the size of the output view field in the horizontal dimension in degrees, with a valid range of 0 to 180.</p></td>
+</tr>
+<tr class="row-even"><td><p>double
+FOV_w</p></td>
+<td><p>Describes the size of the output view field in the vertical dimension in degrees, with a valid range of 0 to 180.</p></td>
+</tr>
+<tr class="row-odd"><td><p>double
+cylindricity_y</p></td>
+<td><p>Describes the degree of sphericity of the target projection along the Y-axis, with a value range of 0 to 1, where 1 indicates a sphere. If this value is set to 1 and the cylindricity X value is set to 0, the projection will form a cylinder along the Y-axis.</p></td>
+</tr>
+<tr class="row-even"><td><p>double
+cylindricity_x</p></td>
+<td><p>Describes the degree of sphericity of the target projection along the X-axis, with a value range of 0 to 1, where 1 indicates a sphere. If this value is set to 1 and the cylindricity Y value is set to 0, the projection will form a cylinder along the X-axis.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>The width of the input and output sizes should be aligned to 16 bytes.</p>
+<p>The normal FOV is about 90°. For the transformation with cylindricity (see below) equal to “0”, a value of 180° for FOV width and height will cause the image to be stretched infinitely.</p>
+<p>If both the cylindricity_x and cylindricity_y values are set to 1, the projection will be spherical. If both are set to 0, the transformation will be rectangular.</p>
+</div>
+<p>Elevation debugging effect:</p>
+<p><img alt="image12" src="../../_images/3-13.png"/></p>
+<p>Azimuth debugging effect:</p>
+<p><img alt="image13" src="../../_images/3-14.png"/></p>
+<p>Rotation debugging effect:</p>
+<p><img alt="image14" src="../../_images/3-15.png"/></p>
+<p>cylindricity_x debugging effect:</p>
+<p>Describes the sphericity degree of the target projection along the X-axis, with a value range of 0 to 1, where 1 indicates a sphere. If this value is set to 1 and the the cylindricity Y value is set to 0, the projection will form a cylinder along the X-axis, as shown in the following figure:</p>
+<p><img alt="image15" src="../../_images/3-16.png"/></p>
+<p>cylindricity_y debugging effect:</p>
+<p>Describes the sphericity degree of the target projection along the Y-axis, with a value range of 0 to 1, where 1 indicates a sphere. If this value is set to 1 and the the cylindricity X value is set to 0, the projection will form a cylinder along the Y-axis, as shown in the following figure:</p>
+<p><img alt="image16" src="../../_images/3-17.png"/></p>
+</section>
+<section id="custom">
+<h2 id="custom"><span class="section-number">2.2.8. </span>Custom<a class="headerlink" href="#custom" title="Link to this heading">¶</a></h2>
+<p>[Function Description]</p>
+<p>With the custom transformation, each polygon in the input image is transformed into a square. In other words, any four adjacent input points of any shape will become a square after the transformation, as shown in the following figure. However, the shape and position of the polygon will change after the transformation.</p>
+<p><img alt="image17" src="../../_images/3-18.png"/></p>
+<p>They are used for transformations that cannot be described by any provided transformation. To correct any arbitrary distortion, a special calibration file must be provided to the GDC tool, as shown in the following config0.txt:</p>
+<p><img alt="image18" src="../../_images/3-19.png"/></p>
+<p>[Member Description]</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Member</p></th>
+<th class="head"></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>int32_t</p></td>
+<td><p>pan</p></td>
+<td><p>Offset transformation grid in the horizontal direction by the given number of pixels</p></td>
+</tr>
+<tr class="row-odd"><td><p>int32_t</p></td>
+<td><p>tilt</p></td>
+<td><p>Offset transformation grid in the vertical direction by the given number of pixels</p></td>
+</tr>
+<tr class="row-even"><td><p>double zoom</p></td>
+<td></td>
+<td><p>Scales the transformation output by the provided factor</p></td>
+</tr>
+<tr class="row-odd"><td><p>char</p></td>
+<td><p>custom_file[128]</p></td>
+<td><p>Name of the config.txt file</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Description of config.txt:</strong></p>
+<p>The Config file follows the following rules:</p>
+<ol class="arabic simple">
+<li><p>The first line enables full tile in pixel calculations, 1 for enable and 0 for disable.</p></li>
+<li><p>The second line specifies the number of pixels to skip if full tile is enabled. These values should be greater than 0. The smaller the number, the slower the performance of libgdc. (Slower performance means that the config.bin is larger and libgdc takes longer to generate config.bin).</p></li>
+<li><p>The third line indicates the number of calibration points in the vertical and horizontal directions. 324 refers to 324 calibration points in the vertical direction, and 96 refers to 96 calibration points in the horizontal direction.</p></li>
+<li><p>The fourth line, 161 and 47, is the center point of the selected region, usually the vertical calibration point (Y/ 2-1) and the horizontal calibration point (X/2-1).</p></li>
+</ol>
+<p>For example, in the image below, the fifth to ninth lines represent the coordinate values of the calibration points in the source image, with the format of Y:X. In this example, there are a total of 324 x 96 calibration points.</p>
+<p><img alt="image19" src="../../_images/3-20.png"/></p>
+<p>If you are using OpenCV for modeling and generating the config.txt file, to maintain consistent data accuracy with an error margin of less than 0.1 pixels, it is recommended to add 1 to both the width and height. The corresponding formulas for calculating the center point are ((Y-1)/2) for the vertical calibration point and ((X-1)/2) for the horizontal calibration point.</p>
+<p>For example, if there are originally 1080 calibration points in the vertical direction and 1920 calibration points in the horizontal direction, adding 1 to each will result in 1081 and 1921 calibration points, respectively. The corresponding center points will be 540.0 and 960.0, as shown below:</p>
+<p><img alt="image35" src="../../_images/3-36.png"/></p>
+<ol class="arabic simple" start="5">
+<li><p>The resolution of the output image depends on the number of calibration points since they need to be equidistant.</p></li>
+</ol>
+<p><img alt="image20" src="../../_images/3-21.png"/></p>
+<p>For example, if the width of the output image is 100, the height is calculated as follows: 100/Height = (96-1)/(324-1), height = 340</p>
+<p>The following image is a simpler example showing the transformation of a 3x3 coordinate point:</p>
+<p><img alt="image21" src="../../_images/3-22.png"/></p>
+<p>GDC custom mode requires the coordinates of input points:</p>
+<ol class="arabic simple">
+<li><p>They must be positive integers or floats.</p></li>
+<li><p>Try to keep smooth transitions among sampling points within the same row. If the transition between two points changes sharply, the spline accuracy will not be enough to deal with it.</p></li>
+<li><p>The sampling points in adjacent rows cannot be duplicated.</p></li>
+<li><p>Four sampling points cannot form a triangle. Try to avoid overlapping coordinates between adjacent points.</p></li>
+<li><p>If the sampling accuracy is insufficient (which may cause aliasing, distortion, etc.): a. Use floating point coordinates; b. Increase the number of sampling points.</p></li>
+<li><p>The minimum supported output size is 100x100.</p></li>
+</ol>
+</section>
+<section id="keystone-dewarping">
+<h2 id="keystone-dewarping"><span class="section-number">2.2.9. </span>Keystone+Dewarping<a class="headerlink" href="#keystone-dewarping" title="Link to this heading">¶</a></h2>
+<p>[Function Description]</p>
+<p>First perform the Keystone transformation and then the Equidistant transformation. Keystone distortion occurs when an image is projected onto an inclined surface, resulting in the image no longer being rectangular but trapezoidal. The distortion parameters include the left base angle of the trapezoid and the right base angle of the trapezoid. The remaining parameters are the same as those for the Equidistant transformation.</p>
+<p><img alt="image22" src="../../_images/3-23.png"/></p>
+<p>[Member Description]</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Member</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>int32_t pan</p></td>
+<td><p>Offset transformation grid in the horizontal direction by the given number of pixels.</p></td>
+</tr>
+<tr class="row-odd"><td><p>int32_t
+tilt</p></td>
+<td><p>Offset transformation grid in the vertical direction by the given number of pixels.</p></td>
+</tr>
+<tr class="row-even"><td><p>double zoom</p></td>
+<td><p>Scales the transformation output by the provided factor.</p></td>
+</tr>
+<tr class="row-odd"><td><p>double
+angle(rotation)</p></td>
+<td><p>The angle of image rotation.</p></td>
+</tr>
+<tr class="row-even"><td><p>double
+elevation</p></td>
+<td><p>Defines the elevation angle of the projection axis, with a range of 0 to 90.</p></td>
+</tr>
+<tr class="row-odd"><td><p>double
+azimuth</p></td>
+<td><p>Defines the azimuth angle of the projection axis. If the elevation parameter is set to 0, the azimuth will have no visible effect.</p></td>
+</tr>
+<tr class="row-even"><td><p>int32_t
+keep_ratio</p></td>
+<td><p>When the “Keep Ratio” parameter is enabled, the FOV height parameter is ignored and its value is automatically calculated to maintain the same stretching strength in both horizontal and vertical directions.</p></td>
+</tr>
+<tr class="row-odd"><td><p>double
+FOV_h</p></td>
+<td><p>Describes the size of the output view field in the horizontal dimension in degrees, with a valid range of 0 to 180.</p></td>
+</tr>
+<tr class="row-even"><td><p>double
+FOV_w</p></td>
+<td><p>Describes the size of the output view field in the vertical dimension in degrees, with a valid range of 0 to 180.</p></td>
+</tr>
+<tr class="row-odd"><td><p>double
+cylindricity_y</p></td>
+<td><p>Describes the degree of sphericity of the target projection along the Y-axis, with a value range of 0 to 1, where 1 indicates a sphere. If this value is set to 1 and the cylindricity X value is set to 0, the projection will form a cylinder along the Y-axis.</p></td>
+</tr>
+<tr class="row-even"><td><p>double
+cylindricity_x</p></td>
+<td><p>Describes the degree of sphericity of the target projection along the X-axis, with a value range of 0 to 1, where 1 indicates a sphere. If this value is set to 1 and the cylindricity Y value is set to 0, the projection will form a cylinder along the X-axis.</p></td>
+</tr>
+<tr class="row-odd"><td><p>double
+trapezoid_left_angle</p></td>
+<td><p>Default: 90; Range: 0.1 to 90;
+In the transformation grid, the angle of the left boundary relative to the bottom boundary. Refer to the actual effect.</p></td>
+</tr>
+<tr class="row-even"><td><p>double
+trapezoid_right_angle</p></td>
+<td><p>Default: 90; Range: 0.1 to 90;
+In the transformation grid, the angle of the right boundary relative to the bottom boundary. Refer to the actual effect.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="configuration-file-description-and-effects">
+<span id="config-file-introduct"></span><h1 id="configuration-file-description-and-effects"><span class="section-number">2.3. </span>Configuration File Description and Effects<a class="headerlink" href="#configuration-file-description-and-effects" title="Link to this heading">¶</a></h1>
+<p>The configuration file can be generated by the GDC GUI tool and saved as layout.json. Different transformation modes have different parameters. The keystone+dewarping mode and custom mode are used as examples to explain the configuration parameters.</p>
+<p><strong>Keystone+Dewarping Mode</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="m">1</span>.<span class="w"> </span><span class="o">{</span>
+
+<span class="m">2</span>.<span class="w"> </span><span class="s2">"inputRes"</span>:<span class="w"> </span><span class="o">[</span>
+
+<span class="m">3</span>.<span class="w">     </span><span class="m">1920</span>,<span class="w"> </span>--Width<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>input<span class="w"> </span>image<span class="w"> </span>size
+
+<span class="m">4</span>.<span class="w">     </span><span class="m">1080</span><span class="w"> </span>--Height<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>input<span class="w"> </span>image<span class="w"> </span>size
+
+<span class="m">5</span>.<span class="w"> </span><span class="o">]</span>,
+
+<span class="m">6</span>.<span class="w"> </span><span class="s2">"param"</span>:<span class="w"> </span><span class="o">{</span>
+
+<span class="m">7</span>.<span class="w">     </span><span class="s2">"fov"</span>:<span class="w"> </span><span class="m">180</span>,<span class="w"> </span>--FOV<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>input<span class="w"> </span>image
+
+<span class="m">8</span>.<span class="w">     </span><span class="s2">"diameter"</span>:<span class="w"> </span><span class="m">1080</span>,<span class="w"> </span>--Diameter<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>input<span class="w"> </span>image,<span class="w"> </span>which<span class="w"> </span>can<span class="w"> </span>control<span class="w"> </span>the<span class="w"> </span>overall<span class="w"> </span>size<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>transformation<span class="w"> </span>grid
+
+<span class="m">9</span>.<span class="w">     </span><span class="s2">"offsetX"</span>:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>--Horizontal<span class="w"> </span>offset<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>transformation<span class="w"> </span>grid
+
+<span class="m">10</span>.<span class="w">    </span><span class="s2">"offsetY"</span>:<span class="w"> </span><span class="m">0</span><span class="w"> </span>--Vertical<span class="w"> </span>offset<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>transformation<span class="w"> </span>grid
+
+<span class="m">11</span>.<span class="w"> </span><span class="o">}</span>,
+
+<span class="m">12</span>.<span class="w"> </span><span class="s2">"outputRes"</span>:<span class="w"> </span><span class="o">[</span>
+
+<span class="m">13</span>.<span class="w">    </span><span class="m">1920</span>,<span class="w"> </span>--Width<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>image<span class="w"> </span>size
+
+<span class="m">14</span>.<span class="w">    </span><span class="m">1080</span><span class="w"> </span>--Height<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>image<span class="w"> </span>size
+
+<span class="m">15</span>.<span class="w"> </span><span class="o">]</span>,
+
+<span class="m">16</span>.<span class="w"> </span><span class="s2">"transformations"</span>:<span class="w"> </span><span class="o">[</span>
+
+<span class="m">17</span>.<span class="w"> </span><span class="o">{</span>
+
+<span class="m">18</span>.<span class="w">    </span><span class="s2">"transformation"</span>:<span class="w"> </span><span class="s2">"Dewarp_keystone"</span>,<span class="w"> </span>--Transformation<span class="w"> </span>mode
+
+<span class="m">19</span>.<span class="w">    </span><span class="s2">"position"</span>:<span class="w"> </span><span class="o">[</span><span class="w"> </span>--ROI<span class="w"> </span>area<span class="w"> </span>settings<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>image
+
+<span class="m">20</span>.<span class="w">    </span><span class="m">0</span>,<span class="w"> </span>--Horizontal<span class="w"> </span>offset<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>ROI<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>image
+
+<span class="m">21</span>.<span class="w">    </span><span class="m">0</span>,<span class="w"> </span>--Vertical<span class="w"> </span>offset<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>ROI<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>image
+
+<span class="m">22</span>.<span class="w">    </span><span class="m">1920</span>,<span class="w"> </span>--Width<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>ROI<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>image
+
+<span class="m">23</span>.<span class="w">    </span><span class="m">1080</span><span class="w"> </span>--Height<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>ROI<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>image
+
+<span class="m">24</span>.<span class="w"> </span><span class="o">]</span>,
+
+<span class="m">25</span>.<span class="w"> </span><span class="s2">"param"</span>:<span class="w"> </span><span class="o">{</span>
+
+<span class="m">26</span>.<span class="w">    </span><span class="s2">"left_base_angle"</span>:<span class="w"> </span><span class="m">90</span>,<span class="w"> </span>--Default:<span class="w"> </span><span class="m">90</span><span class="p">;</span><span class="w"> </span>Range:<span class="w"> </span><span class="m">0</span>.1<span class="w"> </span>to<span class="w"> </span><span class="m">90</span><span class="p">;</span><span class="w"> </span>Angle<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>left<span class="w"> </span>boundary<span class="w"> </span>relative<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>bottom<span class="w"> </span>boundary<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>transformation<span class="w"> </span>grid
+
+<span class="m">27</span>.<span class="w">    </span><span class="s2">"right_base_angle"</span>:<span class="w"> </span><span class="m">90</span>,<span class="w"> </span>--Default:<span class="w"> </span><span class="m">90</span><span class="p">;</span><span class="w"> </span>Range:<span class="w"> </span><span class="m">0</span>.1<span class="w"> </span>to<span class="w"> </span><span class="m">90</span><span class="p">;</span><span class="w"> </span>Angle<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>right<span class="w"> </span>boundary<span class="w"> </span>relative<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>bottom<span class="w"> </span>boundary<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>transformation<span class="w"> </span>grid
+
+<span class="m">28</span>.<span class="w">    </span><span class="s2">"azimuth"</span>:<span class="w"> </span><span class="m">90</span>,
+--Defines<span class="w"> </span>the<span class="w"> </span>azimuth<span class="w"> </span>angle<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>projection<span class="w"> </span>axis.<span class="w"> </span>If<span class="w"> </span>the<span class="w"> </span>elevation<span class="w"> </span>parameter<span class="w"> </span>is<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>the<span class="w"> </span>azimuth<span class="w"> </span>angle<span class="w"> </span>will<span class="w"> </span>have<span class="w"> </span>no<span class="w"> </span>visible<span class="w"> </span>effect
+
+<span class="m">29</span>.<span class="w">    </span><span class="s2">"elevation"</span>:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>--Defines<span class="w"> </span>the<span class="w"> </span>elevation<span class="w"> </span>angle<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>projection<span class="w"> </span>axis,<span class="w"> </span>with<span class="w"> </span>a<span class="w"> </span>range<span class="w"> </span>of<span class="w"> </span><span class="m">0</span><span class="w"> </span>to<span class="w"> </span><span class="m">90</span>
+
+<span class="m">30</span>.<span class="w">    </span><span class="s2">"rotation"</span>:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>--Angle<span class="w"> </span>by<span class="w"> </span>which<span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>image<span class="w"> </span>needs<span class="w"> </span>to<span class="w"> </span>be<span class="w"> </span>rotated
+
+<span class="m">31</span>.<span class="w">    </span><span class="s2">"fovWidth"</span>:<span class="w"> </span><span class="m">90</span>,
+--Describes<span class="w"> </span>the<span class="w"> </span>size<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>view<span class="w"> </span>field<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>horizontal<span class="w"> </span>dimension<span class="w"> </span><span class="o">(</span><span class="k">in</span><span class="w"> </span>degrees<span class="o">)</span>.<span class="w"> </span>The<span class="w"> </span>larger<span class="w"> </span>the<span class="w"> </span>value,<span class="w"> </span>the<span class="w"> </span>wider<span class="w"> </span>the<span class="w"> </span>transformation<span class="w"> </span>grid<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>horizontal<span class="w"> </span>direction,<span class="w"> </span>with<span class="w"> </span>a<span class="w"> </span>valid<span class="w"> </span>range<span class="w"> </span>of<span class="w"> </span><span class="m">0</span><span class="w"> </span>to<span class="w"> </span><span class="m">180</span>
+
+<span class="m">32</span>.<span class="w">    </span><span class="s2">"fovHeight"</span>:<span class="w"> </span><span class="m">90</span>,
+--Describes<span class="w"> </span>the<span class="w"> </span>size<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>view<span class="w"> </span>field<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>vertical<span class="w"> </span>dimension<span class="w"> </span><span class="o">(</span><span class="k">in</span><span class="w"> </span>degrees<span class="o">)</span>.<span class="w"> </span>The<span class="w"> </span>larger<span class="w"> </span>the<span class="w"> </span>value,<span class="w"> </span>the<span class="w"> </span>wider<span class="w"> </span>the<span class="w"> </span>transformation<span class="w"> </span>grid<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>vertical<span class="w"> </span>direction,<span class="w"> </span>with<span class="w"> </span>a<span class="w"> </span>valid<span class="w"> </span>range<span class="w"> </span>of<span class="w"> </span><span class="m">0</span><span class="w"> </span>to<span class="w"> </span><span class="m">180</span>
+
+<span class="m">33</span>.<span class="w">    </span><span class="s2">"keepRatio"</span>:<span class="w"> </span><span class="m">0</span>,
+--When<span class="w"> </span>the<span class="w"> </span><span class="s2">"Keep Ratio"</span><span class="w"> </span>parameter<span class="w"> </span>is<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>the<span class="w"> </span>fovHeight<span class="w"> </span>parameter<span class="w"> </span>is<span class="w"> </span>ignored,<span class="w"> </span>and<span class="w"> </span>its<span class="w"> </span>value<span class="w"> </span>is<span class="w"> </span>automatically<span class="w"> </span>calculated<span class="w"> </span>to<span class="w"> </span>maintain<span class="w"> </span>the<span class="w"> </span>same<span class="w"> </span>stretching<span class="w"> </span>strength<span class="w"> </span><span class="k">in</span><span class="w"> </span>both<span class="w"> </span>horizontal<span class="w"> </span>and<span class="w"> </span>vertical<span class="w"> </span>directions
+
+<span class="m">34</span>.<span class="w">    </span><span class="s2">"cylindricityX"</span>:<span class="w"> </span><span class="m">1</span>,
+--Describes<span class="w"> </span>the<span class="w"> </span>degree<span class="w"> </span>of<span class="w"> </span>sphericity<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>target<span class="w"> </span>projection<span class="w"> </span>along<span class="w"> </span>the<span class="w"> </span>X-axis,<span class="w"> </span>with<span class="w"> </span>a<span class="w"> </span>value<span class="w"> </span>range<span class="w"> </span>of<span class="w"> </span><span class="m">0</span><span class="w"> </span>to<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>where<span class="w"> </span><span class="m">1</span><span class="w"> </span>indicates<span class="w"> </span>a<span class="w"> </span>sphere.<span class="w"> </span>If<span class="w"> </span>this<span class="w"> </span>value<span class="w"> </span>is<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span><span class="m">1</span><span class="w"> </span>and<span class="w"> </span>the<span class="w"> </span>cylindricity<span class="w"> </span>Y<span class="w"> </span>value<span class="w"> </span>is<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>the<span class="w"> </span>projection<span class="w"> </span>will<span class="w"> </span>form<span class="w"> </span>a<span class="w"> </span>cylinder<span class="w"> </span>along<span class="w"> </span>the<span class="w"> </span>X-axis
+
+<span class="m">35</span>.<span class="w">    </span><span class="s2">"cylindricityY"</span>:<span class="w"> </span><span class="m">1</span>
+--Describes<span class="w"> </span>the<span class="w"> </span>degree<span class="w"> </span>of<span class="w"> </span>sphericity<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>target<span class="w"> </span>projection<span class="w"> </span>along<span class="w"> </span>the<span class="w"> </span>X-axis,<span class="w"> </span>with<span class="w"> </span>a<span class="w"> </span>value<span class="w"> </span>range<span class="w"> </span>of<span class="w"> </span><span class="m">0</span><span class="w"> </span>to<span class="w"> </span><span class="m">1</span>,<span class="w"> </span>where<span class="w"> </span><span class="m">1</span><span class="w"> </span>indicates<span class="w"> </span>a<span class="w"> </span>sphere.<span class="w"> </span>If<span class="w"> </span>this<span class="w"> </span>value<span class="w"> </span>is<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span><span class="m">1</span><span class="w"> </span>and<span class="w"> </span>the<span class="w"> </span>cylindricity<span class="w"> </span>Y<span class="w"> </span>value<span class="w"> </span>is<span class="w"> </span><span class="nb">set</span><span class="w"> </span>to<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>the<span class="w"> </span>projection<span class="w"> </span>will<span class="w"> </span>form<span class="w"> </span>a<span class="w"> </span>cylinder<span class="w"> </span>along<span class="w"> </span>the<span class="w"> </span>X-axis
+
+<span class="m">36</span>.<span class="w"> </span><span class="o">}</span>,
+
+<span class="m">37</span>.<span class="w"> </span><span class="s2">"ptz"</span>:<span class="w"> </span><span class="o">[</span>
+
+<span class="m">38</span>.<span class="w">    </span><span class="m">0</span>,<span class="w"> </span>--pan<span class="w"> </span>parameter
+
+<span class="m">39</span>.<span class="w">    </span><span class="m">0</span>,<span class="w"> </span>--tilt<span class="w"> </span>parameter
+
+<span class="m">40</span>.<span class="w">    </span><span class="m">1</span><span class="w"> </span>--zoom<span class="w"> </span>parameter
+
+<span class="m">41</span>.<span class="w"> </span><span class="o">]</span>,
+
+<span class="m">42</span>.<span class="w"> </span><span class="s2">"roi"</span>:<span class="w"> </span><span class="o">{</span><span class="w"> </span>--ROI<span class="w"> </span>area<span class="w"> </span>settings<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>input<span class="w"> </span>image
+
+<span class="m">43</span>.<span class="w">    </span><span class="s2">"x"</span>:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>--Horizontal<span class="w"> </span>offset<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>ROI<span class="w"> </span>area<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>input<span class="w"> </span>image
+
+<span class="m">44</span>.<span class="w">    </span><span class="s2">"y"</span>:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>--Vertical<span class="w"> </span>offset<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>ROI<span class="w"> </span>area<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>input<span class="w"> </span>image
+
+<span class="m">45</span>.<span class="w">    </span><span class="s2">"w"</span>:<span class="w"> </span><span class="m">1920</span>,<span class="w"> </span>--Width<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>ROI<span class="w"> </span>area<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>input<span class="w"> </span>image
+
+<span class="m">46</span>.<span class="w">    </span><span class="s2">"h"</span>:<span class="w"> </span><span class="m">1080</span><span class="w"> </span>--Height<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>ROI<span class="w"> </span>area<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>input<span class="w"> </span>image
+
+<span class="m">47</span>.<span class="w"> </span><span class="o">}</span>
+
+<span class="m">48</span>.<span class="w"> </span><span class="o">}</span>
+
+<span class="m">49</span>.<span class="w"> </span><span class="o">]</span>,
+
+<span class="m">50</span>.<span class="w"> </span><span class="s2">"mode"</span>:<span class="w"> </span><span class="s2">"semiplanar420"</span>,<span class="w"> </span>--Processed<span class="w"> </span>format<span class="w"> </span>settings
+
+<span class="m">51</span>.<span class="w"> </span><span class="s2">"eccMode"</span>:<span class="w"> </span><span class="s2">"eccDisabled"</span>,<span class="w"> </span>--Processed<span class="w"> </span>ECC<span class="w"> </span>mode
+
+<span class="m">52</span>.<span class="w"> </span><span class="s2">"colourspace"</span>:<span class="w"> </span><span class="s2">"yuv"</span><span class="w"> </span>--Processed<span class="w"> </span>data<span class="w"> </span>format
+
+<span class="m">53</span>.<span class="w"> </span><span class="o">}</span>
+</pre></div>
+</div>
+<p><strong>Custom Mode</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="m">1</span>.<span class="w"> </span><span class="o">{</span>
+
+<span class="m">2</span>.<span class="w"> </span><span class="s2">"inputRes"</span>:<span class="w"> </span><span class="o">[</span>
+
+<span class="m">3</span>.<span class="w">     </span><span class="m">1920</span>,<span class="w"> </span>--Width<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>input<span class="w"> </span>image<span class="w"> </span>size
+
+<span class="m">4</span>.<span class="w">     </span><span class="m">1440</span><span class="w"> </span>--Height<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>input<span class="w"> </span>image<span class="w"> </span>size
+
+<span class="m">5</span>.<span class="w"> </span><span class="o">]</span>,
+
+<span class="m">6</span>.<span class="w"> </span><span class="s2">"param"</span>:<span class="w"> </span><span class="o">{</span>
+
+<span class="m">7</span>.<span class="w">     </span><span class="s2">"fov"</span>:<span class="w"> </span><span class="m">192</span>,<span class="w"> </span>--FOV<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>input<span class="w"> </span>image
+
+<span class="m">8</span>.<span class="w">     </span><span class="s2">"diameter"</span>:<span class="w"> </span><span class="m">1440</span>,<span class="w"> </span>--Diameter<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>input<span class="w"> </span>image,<span class="w"> </span>which<span class="w"> </span>can<span class="w"> </span>control<span class="w"> </span>the<span class="w"> </span>overall<span class="w"> </span>size<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>transformation<span class="w"> </span>grid
+
+<span class="m">9</span>.<span class="w">     </span><span class="s2">"offsetX"</span>:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>--Horizontal<span class="w"> </span>offset<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>transformation<span class="w"> </span>grid
+
+<span class="m">10</span>.<span class="w">    </span><span class="s2">"offsetY"</span>:<span class="w"> </span><span class="m">0</span><span class="w"> </span>--Vertical<span class="w"> </span>offset<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>transformation<span class="w"> </span>grid
+
+<span class="m">11</span>.<span class="w"> </span><span class="o">}</span>,
+
+<span class="m">12</span>.<span class="w"> </span><span class="s2">"outputRes"</span>:<span class="w"> </span><span class="o">[</span>
+
+<span class="m">13</span>.<span class="w">    </span><span class="m">896</span>,<span class="w"> </span>--Width<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>image<span class="w"> </span>size
+
+<span class="m">14</span>.<span class="w">    </span><span class="m">312</span><span class="w"> </span>--Height<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>image<span class="w"> </span>size
+
+<span class="m">15</span>.<span class="w"> </span><span class="o">]</span>,
+
+<span class="m">16</span>.<span class="w"> </span><span class="s2">"transformations"</span>:<span class="w"> </span><span class="o">[</span>
+
+<span class="m">17</span>.<span class="w"> </span><span class="o">{</span>
+
+<span class="m">18</span>.<span class="w">    </span><span class="s2">"transformation"</span>:<span class="w"> </span><span class="s2">"Custom"</span>,<span class="w"> </span>--Transformation<span class="w"> </span>mode
+
+<span class="m">19</span>.<span class="w">    </span><span class="s2">"position"</span>:<span class="w"> </span><span class="o">[</span><span class="w"> </span>--ROI<span class="w"> </span>area<span class="w"> </span>settings<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>image
+
+<span class="m">20</span>.<span class="w">            </span><span class="m">0</span>,<span class="w"> </span>--Horizontal<span class="w"> </span>offset<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>ROI<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>image
+
+<span class="m">21</span>.<span class="w">            </span><span class="m">0</span>,<span class="w"> </span>--Vertical<span class="w"> </span>offset<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>ROI<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>image
+
+<span class="m">22</span>.<span class="w">            </span><span class="m">1920</span>,<span class="w"> </span>--Width<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>ROI<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>image
+
+<span class="m">23</span>.<span class="w">            </span><span class="m">1080</span><span class="w"> </span>--Height<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>ROI<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>output<span class="w"> </span>image
+
+<span class="m">24</span>.<span class="w"> </span><span class="o">]</span>,
+
+<span class="m">25</span>.<span class="w"> </span><span class="s2">"ptz"</span>:<span class="w"> </span><span class="o">[</span>
+
+<span class="m">26</span>.<span class="w">     </span><span class="m">0</span>,<span class="w"> </span>--pan<span class="w"> </span>parameter
+
+<span class="m">27</span>.<span class="w">     </span><span class="m">0</span>,<span class="w"> </span>--tilt<span class="w"> </span>parameter
+
+<span class="m">28</span>.<span class="w">     </span><span class="m">1</span><span class="w"> </span>--zoom<span class="w"> </span>parameter
+
+<span class="m">29</span>.<span class="w"> </span><span class="o">]</span>,
+
+<span class="m">30</span>.<span class="w"> </span><span class="s2">"roi"</span>:<span class="w"> </span><span class="o">{</span><span class="w"> </span>--Invalid<span class="w"> </span><span class="k">in</span><span class="w"> </span>custom<span class="w"> </span>mode
+
+<span class="m">31</span>.<span class="w">     </span><span class="s2">"x"</span>:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>--Invalid<span class="w"> </span><span class="k">in</span><span class="w"> </span>custom<span class="w"> </span>mode
+
+<span class="m">32</span>.<span class="w">     </span><span class="s2">"y"</span>:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>--Invalid<span class="w"> </span><span class="k">in</span><span class="w"> </span>custom<span class="w"> </span>mode
+
+<span class="m">33</span>.<span class="w">     </span><span class="s2">"w"</span>:<span class="w"> </span><span class="m">896</span>,<span class="w"> </span>--Invalid<span class="w"> </span><span class="k">in</span><span class="w"> </span>custom<span class="w"> </span>mode
+
+<span class="m">34</span>.<span class="w">     </span><span class="s2">"h"</span>:<span class="w"> </span><span class="m">312</span><span class="w"> </span>--Invalid<span class="w"> </span><span class="k">in</span><span class="w"> </span>custom<span class="w"> </span>mode
+
+<span class="m">35</span>.<span class="w"> </span><span class="o">}</span>,
+
+<span class="m">36</span>.<span class="w"> </span><span class="s2">"param"</span>:<span class="w"> </span><span class="o">{</span>
+
+<span class="m">37</span>.<span class="w">     </span><span class="s2">"customTransformation"</span>:<span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_0_gdc.txt"</span>
+--The<span class="w"> </span>path<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>coordinate<span class="w"> </span>point<span class="w"> </span>file<span class="w"> </span>on<span class="w"> </span>the<span class="w"> </span>board.
+
+<span class="m">38</span>.<span class="w"> </span><span class="o">}</span>
+
+<span class="m">39</span>.<span class="w"> </span><span class="o">}</span>
+
+<span class="m">40</span>.<span class="w"> </span><span class="o">]</span>,
+
+<span class="m">41</span>.<span class="w"> </span><span class="s2">"mode"</span>:<span class="w"> </span><span class="s2">"semiplanar420"</span>,<span class="w"> </span>--Processed<span class="w"> </span>format<span class="w"> </span>settings
+
+<span class="m">42</span>.<span class="w"> </span><span class="s2">"eccMode"</span>:<span class="w"> </span><span class="s2">"eccDisabled"</span>,<span class="w"> </span>--Processed<span class="w"> </span>ECC<span class="w"> </span>mode
+
+<span class="m">43</span>.<span class="w"> </span><span class="s2">"colourspace"</span>:<span class="w"> </span><span class="s2">"yuv"</span><span class="w"> </span>--Processed<span class="w"> </span>data<span class="w"> </span>format
+
+<span class="m">44</span>.<span class="w"> </span><span class="o">}</span>
+</pre></div>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<ol class="arabic simple">
+<li><p>For the J6 ECC mode, “ecc is disable” is always entered. The ECC mode can be enabled in the GUI, but it has no actual effect.</p></li>
+<li><p>When using decimal parameters, ensure that the accuracy is at least eight decimal places after floating-point operations to avoid generating inconsistent binary files.</p></li>
+<li><p>When the user fills in data structures or JSON, the provided information should include all items from various mode examples.</p></li>
+<li><p>In non-custom mode, the ROI parameter in the configuration file represents the ROI of the input image.</p></li>
+<li><p>The position parameter in the configuration file represents the ROI of the output image.</p></li>
+</ol>
+</div>
+<p>The following are examples of each mode and their corresponding input and output effects.</p>
+<section id="affine-1">
+<span id="id1"></span><h2 id="affine-1"><span class="section-number">2.3.1. </span>Affine<a class="headerlink" href="#affine-1" title="Link to this heading">¶</a></h2>
+<p>The content of the configuration file is as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"inputRes"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">        </span><span class="m">1920</span>,
+<span class="w">        </span><span class="m">1080</span>
+<span class="w">    </span><span class="o">]</span>,
+<span class="w">    </span><span class="s2">"param"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="s2">"fov"</span>:<span class="w"> </span><span class="m">160</span>,
+<span class="w">        </span><span class="s2">"diameter"</span>:<span class="w"> </span><span class="m">1080</span>,
+<span class="w">        </span><span class="s2">"offsetX"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">        </span><span class="s2">"offsetY"</span>:<span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span><span class="s2">"outputRes"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">        </span><span class="m">1920</span>,
+<span class="w">        </span><span class="m">1080</span>
+<span class="w">    </span><span class="o">]</span>,
+<span class="w">    </span><span class="s2">"transformations"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">        </span><span class="o">{</span>
+<span class="w">            </span><span class="s2">"transformation"</span>:<span class="w"> </span><span class="s2">"Affine"</span>,
+<span class="w">            </span><span class="s2">"position"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">1920</span>,
+<span class="w">                </span><span class="m">1080</span>
+<span class="w">            </span><span class="o">]</span>,
+<span class="w">            </span><span class="s2">"param"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span><span class="s2">"rotation"</span>:<span class="w"> </span><span class="m">0</span>
+<span class="w">            </span><span class="o">}</span>,
+<span class="w">            </span><span class="s2">"ptz"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">1</span>
+<span class="w">            </span><span class="o">]</span>,
+<span class="w">            </span><span class="s2">"roi"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span><span class="s2">"x"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"y"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"w"</span>:<span class="w"> </span><span class="m">1920</span>,
+<span class="w">                </span><span class="s2">"h"</span>:<span class="w"> </span><span class="m">1080</span>
+<span class="w">            </span><span class="o">}</span>
+<span class="w">        </span><span class="o">}</span>
+<span class="w">    </span><span class="o">]</span>,
+<span class="w">    </span><span class="s2">"mode"</span>:<span class="w"> </span><span class="s2">"semiplanar420"</span>,
+<span class="w">    </span><span class="s2">"eccMode"</span>:<span class="w"> </span><span class="s2">"eccDisabled"</span>,
+<span class="w">    </span><span class="s2">"colourspace"</span>:<span class="w"> </span><span class="s2">"yuv"</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+<p>The input image with the transformation grid is as follows:</p>
+<p><img alt="image23" src="../../_images/3-24.png"/></p>
+<p>The output image is as follows:</p>
+<p><img alt="image24" src="../../_images/3-25.png"/></p>
+</section>
+<section id="equisolid-1">
+<span id="id2"></span><h2 id="equisolid-1"><span class="section-number">2.3.2. </span>Equisolid<a class="headerlink" href="#equisolid-1" title="Link to this heading">¶</a></h2>
+<p>The content of the configuration file is as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"inputRes"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">        </span><span class="m">1920</span>,
+<span class="w">        </span><span class="m">1080</span>
+<span class="w">    </span><span class="o">]</span>,
+<span class="w">    </span><span class="s2">"param"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="s2">"fov"</span>:<span class="w"> </span><span class="m">160</span>,
+<span class="w">        </span><span class="s2">"diameter"</span>:<span class="w"> </span><span class="m">1080</span>,
+<span class="w">        </span><span class="s2">"offsetX"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">        </span><span class="s2">"offsetY"</span>:<span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span><span class="s2">"outputRes"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">        </span><span class="m">1920</span>,
+<span class="w">        </span><span class="m">1080</span>
+<span class="w">    </span><span class="o">]</span>,
+<span class="w">    </span><span class="s2">"transformations"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">        </span><span class="o">{</span>
+<span class="w">            </span><span class="s2">"transformation"</span>:<span class="w"> </span><span class="s2">"Panoramic"</span>,
+<span class="w">            </span><span class="s2">"position"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">1920</span>,
+<span class="w">                </span><span class="m">1080</span>
+<span class="w">            </span><span class="o">]</span>,
+<span class="w">            </span><span class="s2">"param"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span><span class="s2">"strength"</span>:<span class="w"> </span><span class="m">1</span>,
+<span class="w">                </span><span class="s2">"strengthY"</span>:<span class="w"> </span><span class="m">1</span>,
+<span class="w">                </span><span class="s2">"rotation"</span>:<span class="w"> </span><span class="m">0</span>
+<span class="w">            </span><span class="o">}</span>,
+<span class="w">            </span><span class="s2">"ptz"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">1</span>
+<span class="w">            </span><span class="o">]</span>,
+<span class="w">            </span><span class="s2">"roi"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span><span class="s2">"x"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"y"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"w"</span>:<span class="w"> </span><span class="m">1920</span>,
+<span class="w">                </span><span class="s2">"h"</span>:<span class="w"> </span><span class="m">1080</span>
+<span class="w">            </span><span class="o">}</span>
+<span class="w">        </span><span class="o">}</span>
+<span class="w">    </span><span class="o">]</span>,
+<span class="w">    </span><span class="s2">"mode"</span>:<span class="w"> </span><span class="s2">"semiplanar420"</span>,
+<span class="w">    </span><span class="s2">"eccMode"</span>:<span class="w"> </span><span class="s2">"eccDisabled"</span>,
+<span class="w">    </span><span class="s2">"colourspace"</span>:<span class="w"> </span><span class="s2">"yuv"</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+<p>The input image with the transformation grid is as follows:</p>
+<p><img alt="image25" src="../../_images/3-26.png"/></p>
+<p>The output image is as follows:</p>
+<p><img alt="image26" src="../../_images/3-27.png"/></p>
+</section>
+<section id="id3">
+<h2 id="id3"><span class="section-number">2.3.3. </span>Equisolid (Cylinder)<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>The content of the configuration file is as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
+<span class="w">     </span><span class="s2">"inputRes"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">         </span><span class="m">1342</span>,
+<span class="w">         </span><span class="m">1342</span>
+<span class="w">     </span><span class="o">]</span>,
+<span class="w">     </span><span class="s2">"param"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">         </span><span class="s2">"fov"</span>:<span class="w"> </span><span class="m">180</span>,
+<span class="w">         </span><span class="s2">"diameter"</span>:<span class="w"> </span><span class="m">1342</span>,
+<span class="w">         </span><span class="s2">"offsetX"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">         </span><span class="s2">"offsetY"</span>:<span class="w"> </span><span class="m">0</span>
+<span class="w">     </span><span class="o">}</span>,
+<span class="w">     </span><span class="s2">"outputRes"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">         </span><span class="m">1920</span>,
+<span class="w">         </span><span class="m">1080</span>
+<span class="w">     </span><span class="o">]</span>,
+<span class="w">     </span><span class="s2">"transformations"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">         </span><span class="o">{</span>
+<span class="w">             </span><span class="s2">"transformation"</span>:<span class="w"> </span><span class="s2">"Stereographic"</span>,
+<span class="w">             </span><span class="s2">"position"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">                 </span><span class="m">0</span>,
+<span class="w">                 </span><span class="m">0</span>,
+<span class="w">                 </span><span class="m">1920</span>,
+<span class="w">                 </span><span class="m">1080</span>
+<span class="w">             </span><span class="o">]</span>,
+<span class="w">             </span><span class="s2">"param"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                 </span><span class="s2">"strength"</span>:<span class="w"> </span><span class="m">1</span>,
+<span class="w">                 </span><span class="s2">"rotation"</span>:<span class="w"> </span><span class="m">0</span>
+<span class="w">             </span><span class="o">}</span>,
+<span class="w">             </span><span class="s2">"ptz"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">                 </span><span class="m">0</span>,
+<span class="w">                 </span><span class="m">0</span>,
+<span class="w">                 </span><span class="m">1</span>
+<span class="w">             </span><span class="o">]</span>,
+<span class="w">             </span><span class="s2">"roi"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                 </span><span class="s2">"x"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                 </span><span class="s2">"y"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                 </span><span class="s2">"w"</span>:<span class="w"> </span><span class="m">1342</span>,
+<span class="w">                 </span><span class="s2">"h"</span>:<span class="w"> </span><span class="m">1342</span>
+<span class="w">             </span><span class="o">}</span>
+<span class="w">         </span><span class="o">}</span>
+<span class="w">     </span><span class="o">]</span>,
+<span class="w">     </span><span class="s2">"mode"</span>:<span class="w"> </span><span class="s2">"semiplanar420"</span>,
+<span class="w">     </span><span class="s2">"eccMode"</span>:<span class="w"> </span><span class="s2">"eccDisabled"</span>,
+<span class="w">     </span><span class="s2">"colourspace"</span>:<span class="w"> </span><span class="s2">"yuv"</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+<p>The input image with the transformation grid is as follows:</p>
+<p><img alt="image27" src="../../_images/3-28.png"/></p>
+<p>The output image is as follows:</p>
+<p><img alt="image28" src="../../_images/3-29.png"/></p>
+</section>
+<section id="equidistant-1">
+<span id="id4"></span><h2 id="equidistant-1"><span class="section-number">2.3.4. </span>Equidistant<a class="headerlink" href="#equidistant-1" title="Link to this heading">¶</a></h2>
+<p>The content of the configuration file is as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"inputRes"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">        </span><span class="m">1920</span>,
+<span class="w">        </span><span class="m">1080</span>
+<span class="w">    </span><span class="o">]</span>,
+<span class="w">    </span><span class="s2">"param"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="s2">"fov"</span>:<span class="w"> </span><span class="m">160</span>,
+<span class="w">        </span><span class="s2">"diameter"</span>:<span class="w"> </span><span class="m">1080</span>,
+<span class="w">        </span><span class="s2">"offsetX"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">        </span><span class="s2">"offsetY"</span>:<span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span><span class="s2">"outputRes"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">        </span><span class="m">1920</span>,
+<span class="w">        </span><span class="m">1080</span>
+<span class="w">    </span><span class="o">]</span>,
+<span class="w">    </span><span class="s2">"transformations"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">        </span><span class="o">{</span>
+<span class="w">            </span><span class="s2">"transformation"</span>:<span class="w"> </span><span class="s2">"Universal"</span>,
+<span class="w">            </span><span class="s2">"position"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">1920</span>,
+<span class="w">                </span><span class="m">1080</span>
+<span class="w">            </span><span class="o">]</span>,
+<span class="w">            </span><span class="s2">"param"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span><span class="s2">"azimuth"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"elevation"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"rotation"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"fovWidth"</span>:<span class="w"> </span><span class="m">90</span>,
+<span class="w">                </span><span class="s2">"fovHeight"</span>:<span class="w"> </span><span class="m">90</span>,
+<span class="w">                </span><span class="s2">"keepRatio"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"cylindricityX"</span>:<span class="w"> </span><span class="m">1</span>,
+<span class="w">                </span><span class="s2">"cylindricityY"</span>:<span class="w"> </span><span class="m">1</span>
+<span class="w">            </span><span class="o">}</span>,
+<span class="w">            </span><span class="s2">"ptz"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">1</span>
+<span class="w">            </span><span class="o">]</span>,
+<span class="w">            </span><span class="s2">"roi"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span><span class="s2">"x"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"y"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"w"</span>:<span class="w"> </span><span class="m">1920</span>,
+<span class="w">                </span><span class="s2">"h"</span>:<span class="w"> </span><span class="m">1080</span>
+<span class="w">            </span><span class="o">}</span>
+<span class="w">        </span><span class="o">}</span>
+<span class="w">    </span><span class="o">]</span>,
+<span class="w">    </span><span class="s2">"mode"</span>:<span class="w"> </span><span class="s2">"semiplanar420"</span>,
+<span class="w">    </span><span class="s2">"eccMode"</span>:<span class="w"> </span><span class="s2">"eccDisabled"</span>,
+<span class="w">    </span><span class="s2">"colourspace"</span>:<span class="w"> </span><span class="s2">"yuv"</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+<p>The input image with the transformation grid is as follows:</p>
+<p><img alt="image29" src="../../_images/3-30.png"/></p>
+<p>The output image is as follows:</p>
+<p><img alt="image30" src="../../_images/3-31.png"/></p>
+</section>
+<section id="custom-1">
+<span id="id5"></span><h2 id="custom-1"><span class="section-number">2.3.5. </span>Custom<a class="headerlink" href="#custom-1" title="Link to this heading">¶</a></h2>
+<p>Input: 1280x720, Output: 560x258. The content of the configuration file is as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"inputRes"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">        </span><span class="m">1280</span>,
+<span class="w">        </span><span class="m">720</span>
+<span class="w">    </span><span class="o">]</span>,
+<span class="w">    </span><span class="s2">"param"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="s2">"fov"</span>:<span class="w"> </span><span class="m">192</span>,
+<span class="w">        </span><span class="s2">"diameter"</span>:<span class="w"> </span><span class="m">720</span>,
+<span class="w">        </span><span class="s2">"offsetX"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">        </span><span class="s2">"offsetY"</span>:<span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span><span class="s2">"outputRes"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">        </span><span class="m">560</span>,
+<span class="w">        </span><span class="m">258</span>
+<span class="w">    </span><span class="o">]</span>,
+<span class="w">    </span><span class="s2">"transformations"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">        </span><span class="o">{</span>
+<span class="w">            </span><span class="s2">"transformation"</span>:<span class="w"> </span><span class="s2">"Custom"</span>,
+<span class="w">            </span><span class="s2">"position"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">560</span>,
+<span class="w">                </span><span class="m">258</span>
+<span class="w">            </span><span class="o">]</span>,
+<span class="w">            </span><span class="s2">"ptz"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">1</span>
+<span class="w">            </span><span class="o">]</span>,
+<span class="w">            </span><span class="s2">"roi"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span><span class="s2">"x"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"y"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"w"</span>:<span class="w"> </span><span class="m">560</span>,
+<span class="w">                </span><span class="s2">"h"</span>:<span class="w"> </span><span class="m">258</span>
+<span class="w">            </span><span class="o">}</span>,
+<span class="w">            </span><span class="s2">"param"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span><span class="s2">"customTransformation"</span>:<span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_0_gdc_config_3.1.txt"</span>
+<span class="w">            </span><span class="o">}</span>
+<span class="w">        </span><span class="o">}</span>
+<span class="w">    </span><span class="o">]</span>,
+<span class="w">    </span><span class="s2">"mode"</span>:<span class="w"> </span><span class="s2">"semiplanar420"</span>,
+<span class="w">    </span><span class="s2">"eccMode"</span>:<span class="w"> </span><span class="s2">"eccDisabled"</span>,
+<span class="w">    </span><span class="s2">"colourspace"</span>:<span class="w"> </span><span class="s2">"yuv"</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+<p>It needs to be used together with the config.txt file, as shown in the configuration file above: <code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_0_gdc_config_3.1.txt</span></code> (which can be found on the board).</p>
+<p>The input image with the transformation grid is as follows:</p>
+<p><img alt="image31" src="../../_images/3-32.png"/></p>
+<p>The output image is as follows:</p>
+<p><img alt="image32" src="../../_images/3-33.png"/></p>
+</section>
+<section id="keystonedewarping-1">
+<span id="id6"></span><h2 id="keystonedewarping-1"><span class="section-number">2.3.6. </span>Keystone+Dewarping<a class="headerlink" href="#keystonedewarping-1" title="Link to this heading">¶</a></h2>
+<p>The content of the configuration file is as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"inputRes"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">        </span><span class="m">1920</span>,
+<span class="w">        </span><span class="m">1080</span>
+<span class="w">    </span><span class="o">]</span>,
+<span class="w">    </span><span class="s2">"param"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="s2">"fov"</span>:<span class="w"> </span><span class="m">180</span>,
+<span class="w">        </span><span class="s2">"diameter"</span>:<span class="w"> </span><span class="m">1080</span>,
+<span class="w">        </span><span class="s2">"offsetX"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">        </span><span class="s2">"offsetY"</span>:<span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="o">}</span>,
+<span class="w">    </span><span class="s2">"outputRes"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">        </span><span class="m">1920</span>,
+<span class="w">        </span><span class="m">1080</span>
+<span class="w">    </span><span class="o">]</span>,
+<span class="w">    </span><span class="s2">"transformations"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">        </span><span class="o">{</span>
+<span class="w">            </span><span class="s2">"transformation"</span>:<span class="w"> </span><span class="s2">"Dewarp_keystone"</span>,
+<span class="w">            </span><span class="s2">"position"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">1920</span>,
+<span class="w">                </span><span class="m">1080</span>
+<span class="w">            </span><span class="o">]</span>,
+<span class="w">            </span><span class="s2">"param"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span><span class="s2">"left_base_angle"</span>:<span class="w"> </span><span class="m">90</span>,
+<span class="w">                </span><span class="s2">"right_base_angle"</span>:<span class="w"> </span><span class="m">90</span>,
+<span class="w">                </span><span class="s2">"azimuth"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"elevation"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"rotation"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"fovWidth"</span>:<span class="w"> </span><span class="m">90</span>,
+<span class="w">                </span><span class="s2">"fovHeight"</span>:<span class="w"> </span><span class="m">90</span>,
+<span class="w">                </span><span class="s2">"keepRatio"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"cylindricityX"</span>:<span class="w"> </span><span class="m">1</span>,
+<span class="w">                </span><span class="s2">"cylindricityY"</span>:<span class="w"> </span><span class="m">1</span>
+<span class="w">            </span><span class="o">}</span>,
+<span class="w">            </span><span class="s2">"ptz"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">0</span>,
+<span class="w">                </span><span class="m">1</span>
+<span class="w">            </span><span class="o">]</span>,
+<span class="w">            </span><span class="s2">"roi"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span><span class="s2">"x"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"y"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"w"</span>:<span class="w"> </span><span class="m">1920</span>,
+<span class="w">                </span><span class="s2">"h"</span>:<span class="w"> </span><span class="m">1080</span>
+<span class="w">            </span><span class="o">}</span>
+<span class="w">        </span><span class="o">}</span>
+<span class="w">    </span><span class="o">]</span>,
+<span class="w">    </span><span class="s2">"mode"</span>:<span class="w"> </span><span class="s2">"semiplanar420"</span>,
+<span class="w">    </span><span class="s2">"eccMode"</span>:<span class="w"> </span><span class="s2">"eccDisabled"</span>,
+<span class="w">    </span><span class="s2">"colourspace"</span>:<span class="w"> </span><span class="s2">"yuv"</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+<p>The input image with the transformation grid is as follows:</p>
+<p><img alt="image33" src="../../_images/3-34.png"/></p>
+<p>The output image is as follows:</p>
+<p><img alt="image34" src="../../_images/3-35.png"/></p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="2. GDC GUI Tool User Guide"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">2. </span>GDC GUI Tool User Guide </span>
+              </div>
+            </a>
+          
+          
+            <a href="../vdsp_cadence_tool/index.html" title="3. VDSP Cadence Tool"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3. </span>VDSP Cadence Tool </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

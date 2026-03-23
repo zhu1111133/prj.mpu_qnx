@@ -1,0 +1,76 @@
+Build系统建立一个board支持
+*****************************
+
+目前J6X编译系统使用 ``make lunch and source envsetup.sh`` 进行编译环境初始化。如果新单板需要增加其单独的编译设备，可以参照已有配置，然后对部分点进行适配修改。
+
+目前已有设备如下，其中 ``common`` 下为通用的配置文件， ``j6`` 下为该硬件类型特性配置文件：
+
+.. code:: bash
+
+    .
+    └── device
+        ├── common
+        └── horizon
+            └── j6
+                ├── defconfig
+                ├── extqnx
+                ├── kconfigs
+                └── partition_config_files
+
+以matrix为例，如下：
+
+1. 新增 ``device/horizon/j6/defconfig/j6b_debug_defconfig``，里面包含很多编译宏的定义，部分内容如下：
+
+.. code:: bash
+
+	#
+	# project information configuration
+	#
+	export HORIZON=y
+	export J6B=y
+	export HR_TARGET_VENDOR="horizon"
+	export HR_TARGET_PROJECT="j6b"
+	export HR_CHIP_DIR="j6"
+	export HR_BASE_BOARD_TYPE="matrix"
+
+
+2.修改 ``device/horizon/j6/extqnx/extqnx.conf`` 镜像加载配置文件，文件头和新增的镜像加载选项如下：
+
+.. code:: bash
+
+	## /boot/extqnx/extqnx.conf
+	##
+
+	default CHIP-BASE-kernel   #extqnx文件头
+	menu title U-Boot menu
+	prompt 0
+	timeout 50
+	label j6b-evm-onebox-kernel
+	    kernel /ifs-hobot-j6b.bin
+	    fdt /hobot/hobot-j6b-evm-onebox.dtb
+
+其中extqnx文件头中的CHIP和BASE分别由 ``device/horizon/j6/defconfig/`` 目录下的 ``defconfig`` 配置文件中的HR_TARGET_PROJECT和HR_BASE_BOARD_TYPE决定，也可以增加HR_SUB_BOARD_TYPE来修饰BASE
+
+
+3. ``device/horizon/j6/kconfigs/`` 目录下存放的是Kconfig信息，是 ``make menuconfig`` 时读取的信息，和kernel的kconfig类似，动态配置用，相对应的 ``device/horizon/j6/defconfig/`` 中的是静态的默认配置。如下：
+
+.. code:: bash
+
+	kconfigs/
+        ├── board_Kconfig
+        ├── hardware_Kconfig
+        ├── out_dir_Kconfig
+        ├── package_Kconfig
+        ├── package_Kconfig.qnx
+        ├── partition_Kconfig
+        ├── project_Kconfig
+        ├── sample_Kconfig
+        ├── sample_Kconfig.qnx
+        ├── src_dir_Kconfig
+        └── toolchain_Kconfig
+
+
+
+4.修改设备对应的 ``gpt.json``，位于 ``$TOPDIR/device/horizon/j6/partition_config_files/`` 目录下，并在json内通过key去查找在sub_config下的具体配置，决定分区表分配，参考 :ref:`分区表的修改`。
+
+5.修改 ``hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh``，增加或删除需要变化的分区。

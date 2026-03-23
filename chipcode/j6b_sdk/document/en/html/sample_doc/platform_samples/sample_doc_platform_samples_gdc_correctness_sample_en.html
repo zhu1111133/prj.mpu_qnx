@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.5. gdc correctness sample</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="1.6. vio scenario sample" href="sample_doc_platform_samples_vio_scenario_sample_qnx_en.html" />
+    <link rel="prev" title="1.4. gdc sample" href="sample_doc_platform_samples_gdc_sample_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#sample_doc/platform_samples/sample_doc_platform_samples_gdc_correctness_sample_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 1.5. gdc correctness sample </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Sample User Guide</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>Platform Sample</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Sample User Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. Platform Sample</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_sample_en.html" class="md-nav__link">1.1. camera sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_diag_sample_en.html" class="md-nav__link">1.2. camera diag sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_partial_good_and_recovery_sample_en.html" class="md-nav__link">1.3. camera partial good and recovery sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_sample_en.html" class="md-nav__link">1.4. gdc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.5. gdc correctness sample </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.5. gdc correctness sample</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-gdc-correctness-sample-en--page-root" class="md-nav__link">1.5. gdc correctness sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">1.5.1. Overview</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#software-architecture-description" class="md-nav__link">1.5.1.1. Software Architecture Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#code-location-and-directory-structure" class="md-nav__link">1.5.1.2. Code Location and Directory Structure</a>
+        </li>
+        <li class="md-nav__item"><a href="#api-flow-description" class="md-nav__link">1.5.1.3. API Flow Description</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">1.5.2. Compilation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#compilation-environment" class="md-nav__link">1.5.2.1. Compilation Environment</a>
+        </li>
+        <li class="md-nav__item"><a href="#compilation-instructions" class="md-nav__link">1.5.2.2. Compilation Instructions</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#running-instructions" class="md-nav__link">1.5.3. Running Instructions</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#supported-platforms" class="md-nav__link">1.5.3.1. Supported Platforms</a>
+        </li>
+        <li class="md-nav__item"><a href="#board-deployment-and-configuration" class="md-nav__link">1.5.3.2. Board Deployment and Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-guide" class="md-nav__link">1.5.3.3. Running Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#prerequisites" class="md-nav__link">1.5.3.3.1. Prerequisites</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-method" class="md-nav__link">1.5.3.3.2. Running Method</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mode-0-gdc-opencv-generate-config" class="md-nav__link">1.5.3.3.2.1. mode 0 GDC_OPENCV_GENERATE_CONFIG</a>
+        </li>
+        <li class="md-nav__item"><a href="#mode-1-gdc-feedback-compare-with-opencv" class="md-nav__link">1.5.3.3.2.2. mode 1 GDC_FEEDBACK_COMPARE_WITH_OPENCV</a>
+        </li>
+        <li class="md-nav__item"><a href="#mode-2-gdc-feedback-compare-with-opencv-adv" class="md-nav__link">1.5.3.3.2.3. mode 2 GDC_FEEDBACK_COMPARE_WITH_OPENCV_ADV</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#command-line-usage-description" class="md-nav__link">1.5.3.3.3. Command Line Usage Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#gdc-feedback" class="md-nav__link">1.5.3.3.3.1. gdc_feedback</a>
+        </li>
+        <li class="md-nav__item"><a href="#gdc-opencv" class="md-nav__link">1.5.3.3.3.2. gdc_opencv</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#running-result-description" class="md-nav__link">1.5.3.3.4. Running Result Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#consistency-check-between-gdc-and-opencv-processing-results" class="md-nav__link">1.5.3.3.4.1. Consistency Check Between GDC and OpenCV Processing Results</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.5.3.3.4.2. mode 0 GDC_OPENCV_GENERATE_CONFIG</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.5.3.3.4.3. mode 1 GDC_FEEDBACK_COMPARE_WITH_OPENCV</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.5.3.3.4.4. mode 2 GDC_FEEDBACK_COMPARE_WITH_OPENCV_ADV</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#overview" class="md-nav__link">1.5.1. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#compilation" class="md-nav__link">1.5.2. Compilation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#running-instructions" class="md-nav__link">1.5.3. Running Instructions</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_scenario_sample_qnx_en.html" class="md-nav__link">1.6. vio scenario sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_full_link_sample_qnx_en.html" class="md-nav__link">1.7. vio full link sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_ipc_sample_en.html" class="md-nav__link">1.8. IPC Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_high_temperature_sample_en.html" class="md-nav__link">1.9. high temperature sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_diagnose_sample_qnx_en.html" class="md-nav__link">1.10. Diagnose Sample (Acore)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_camsys_en.html" class="md-nav__link">1.11. 4V surround view quick launch sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_construction_sample_en.html" class="md-nav__link">1.12. mcu construction sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_provision_sample_en.html" class="md-nav__link">1.13. MCU Provision Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_store_hsmlog_to_flash_en.html" class="md-nav__link">1.14. Store HSM log to flash Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_crypto_keystore_sample_en.html" class="md-nav__link">1.15. Crypto Keystore Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_display_sample_qnx_en.html" class="md-nav__link">1.16. display sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_pym_sample_en.html" class="md-nav__link">1.17. pym sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_isp_sample_qnx_en.html" class="md-nav__link">1.18. ISP Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_decoder_sample_en.html" class="md-nav__link">1.19. Codec Decoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_encoder_sample_en.html" class="md-nav__link">1.20. Codec Encoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_hbmem_sample_qnx_en.html" class="md-nav__link">1.21. Hbmem Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_can_sample_qnx_en.html" class="md-nav__link">1.22. Can Transfer Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_timesync_sample_qnx_en.html" class="md-nav__link">1.23. timesync sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vdsp_sample_en.html" class="md-nav__link">1.24. VDSP sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_safetylib_sample_qnx_en.html" class="md-nav__link">1.25. MCU SafetyLib sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_chip_log_sample_qnx_en.html" class="md-nav__link">1.26. Chip Log Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_power_control_qnx_en.html" class="md-nav__link">1.27. Power Management Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypto_sample_qnx_en.html" class="md-nav__link">1.28. Crypto Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_cert_sample_qnx_en.html" class="md-nav__link">1.29. Cert Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_secure_storage_sample_qnx_en.html" class="md-nav__link">1.30. Secure Storage Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypted_file_sample_qnx_en.html" class="md-nav__link">1.31. Crypted File Sample</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-gdc-correctness-sample-en--page-root" class="md-nav__link">1.5. gdc correctness sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">1.5.1. Overview</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#software-architecture-description" class="md-nav__link">1.5.1.1. Software Architecture Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#code-location-and-directory-structure" class="md-nav__link">1.5.1.2. Code Location and Directory Structure</a>
+        </li>
+        <li class="md-nav__item"><a href="#api-flow-description" class="md-nav__link">1.5.1.3. API Flow Description</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">1.5.2. Compilation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#compilation-environment" class="md-nav__link">1.5.2.1. Compilation Environment</a>
+        </li>
+        <li class="md-nav__item"><a href="#compilation-instructions" class="md-nav__link">1.5.2.2. Compilation Instructions</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#running-instructions" class="md-nav__link">1.5.3. Running Instructions</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#supported-platforms" class="md-nav__link">1.5.3.1. Supported Platforms</a>
+        </li>
+        <li class="md-nav__item"><a href="#board-deployment-and-configuration" class="md-nav__link">1.5.3.2. Board Deployment and Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-guide" class="md-nav__link">1.5.3.3. Running Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#prerequisites" class="md-nav__link">1.5.3.3.1. Prerequisites</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-method" class="md-nav__link">1.5.3.3.2. Running Method</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mode-0-gdc-opencv-generate-config" class="md-nav__link">1.5.3.3.2.1. mode 0 GDC_OPENCV_GENERATE_CONFIG</a>
+        </li>
+        <li class="md-nav__item"><a href="#mode-1-gdc-feedback-compare-with-opencv" class="md-nav__link">1.5.3.3.2.2. mode 1 GDC_FEEDBACK_COMPARE_WITH_OPENCV</a>
+        </li>
+        <li class="md-nav__item"><a href="#mode-2-gdc-feedback-compare-with-opencv-adv" class="md-nav__link">1.5.3.3.2.3. mode 2 GDC_FEEDBACK_COMPARE_WITH_OPENCV_ADV</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#command-line-usage-description" class="md-nav__link">1.5.3.3.3. Command Line Usage Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#gdc-feedback" class="md-nav__link">1.5.3.3.3.1. gdc_feedback</a>
+        </li>
+        <li class="md-nav__item"><a href="#gdc-opencv" class="md-nav__link">1.5.3.3.3.2. gdc_opencv</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#running-result-description" class="md-nav__link">1.5.3.3.4. Running Result Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#consistency-check-between-gdc-and-opencv-processing-results" class="md-nav__link">1.5.3.3.4.1. Consistency Check Between GDC and OpenCV Processing Results</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.5.3.3.4.2. mode 0 GDC_OPENCV_GENERATE_CONFIG</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.5.3.3.4.3. mode 1 GDC_FEEDBACK_COMPARE_WITH_OPENCV</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.5.3.3.4.4. mode 2 GDC_FEEDBACK_COMPARE_WITH_OPENCV_ADV</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="gdc-correctness-sample">
+<h1 id="sample-doc-platform-samples-sample-doc-platform-samples-gdc-correctness-sample-en--page-root"><span class="section-number">1.5. </span>gdc correctness sample<a class="headerlink" href="#sample-doc-platform-samples-sample-doc-platform-samples-gdc-correctness-sample-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="overview">
+<h2 id="overview"><span class="section-number">1.5.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>This sample evaluates the accuracy of distortion correction processing in the GDC module.</p>
+<p>The sample compares the output from the GDC hardware module with the correction results from OpenCV to verify consistency, helping users align the GDC software processing results. Users can choose whether to adopt the reference integration as needed.</p>
+<section id="software-architecture-description">
+<h3 id="software-architecture-description"><span class="section-number">1.5.1.1. </span>Software Architecture Description<a class="headerlink" href="#software-architecture-description" title="Link to this heading">¶</a></h3>
+<p>This sample adopts a feedback process, where images are read from system storage and used as input images for the GDC module.
+It relies on <code class="docutils literal notranslate"><span class="pre">libgdcbin.so.1</span></code> and <code class="docutils literal notranslate"><span class="pre">libvio.so.1</span></code> to perform GDC processing.
+On the other hand, it relies on <code class="docutils literal notranslate"><span class="pre">libopencv_world.so</span></code> to process the same input images used in the GDC feedback process. The output is then compared with the GDC output to verify the correctness of the GDC processing.</p>
+<p>The software control diagram is shown below:</p>
+<img alt="../../_images/software_arch1.png" src="../../_images/software_arch1.png"/>
+</section>
+<section id="code-location-and-directory-structure">
+<h3 id="code-location-and-directory-structure"><span class="section-number">1.5.1.2. </span>Code Location and Directory Structure<a class="headerlink" href="#code-location-and-directory-structure" title="Link to this heading">¶</a></h3>
+<p>The code for this sample is located in the project directory: <code class="docutils literal notranslate"><span class="pre">{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample</span></code>.</p>
+<p>The root directory contains <code class="docutils literal notranslate"><span class="pre">Kconfig</span></code> and the external interface <code class="docutils literal notranslate"><span class="pre">build.sh</span></code>. <code class="docutils literal notranslate"><span class="pre">Kconfig</span></code> is used to control whether this sample is included in the overall compilation.The CMakeLists.txt file in the gdc_feedback directory is used for compilation within the gdc_feedback directory, and the same applies to the gdc_opencv directory.The res directory contains configuration and resource files, such as YUV images, GDC configuration files, and GDC coordinate point text files.This sample involves two binary files: <code class="docutils literal notranslate"><span class="pre">main_gdc_feedback.c</span></code>, which contains the main entry point for GDC feedback processing, and <code class="docutils literal notranslate"><span class="pre">main_gdc_opencv.cpp</span></code>, which contains the main entry point for OpenCV processing.</p>
+</section>
+<section id="api-flow-description">
+<h3 id="api-flow-description"><span class="section-number">1.5.1.3. </span>API Flow Description<a class="headerlink" href="#api-flow-description" title="Link to this heading">¶</a></h3>
+<p>The API flow chart is as follows:</p>
+<blockquote>
+<div><img alt="../../_images/gdc_feedback_flowchart.png" src="../../_images/gdc_feedback_flowchart.png"/>
+</div></blockquote>
+</section>
+</section>
+<section id="compilation">
+<h2 id="compilation"><span class="section-number">1.5.2. </span>Compilation<a class="headerlink" href="#compilation" title="Link to this heading">¶</a></h2>
+<section id="compilation-environment">
+<h3 id="compilation-environment"><span class="section-number">1.5.2.1. </span>Compilation Environment<a class="headerlink" href="#compilation-environment" title="Link to this heading">¶</a></h3>
+<p>The compilation environment for this sample uses the build tools from the SDK. Please refer to: <a class="reference internal" href="../../j6_sysdev/build/j6_sysdev_build_qnx_en.html#build-environment-setup"><span class="std std-ref">Build Environment Setup</span></a>.</p>
+</section>
+<section id="compilation-instructions">
+<h3 id="compilation-instructions"><span class="section-number">1.5.2.2. </span>Compilation Instructions<a class="headerlink" href="#compilation-instructions" title="Link to this heading">¶</a></h3>
+<p>This sample’s compilation depends on VPS system-related header files:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_vin_data_info.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_vpm_data_info.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_vio_interface.h"</span>
+</pre></div>
+</div>
+<p>The libraries required for compilation are as follows:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">target_link_libraries</span><span class="p">(</span><span class="n">$</span><span class="p">{</span><span class="n">PROJECT_NAME</span><span class="p">}</span>
+<span class="n">gdcbin</span><span class="w"> </span><span class="n">vpf</span><span class="w"> </span><span class="n">cam</span><span class="w"> </span><span class="n">hbmem</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="n">cjson</span><span class="w"> </span><span class="n">dl</span><span class="w"> </span><span class="n">pthread</span><span class="w"> </span><span class="n">vio</span><span class="w"> </span><span class="n">alog</span><span class="w"> </span><span class="n">hbplayer</span><span class="w"> </span><span class="p">)</span>
+<span class="n">target_link_libraries</span><span class="p">(</span><span class="n">$</span><span class="p">{</span><span class="n">PROJECT_NAME</span><span class="p">}</span><span class="w"> </span><span class="n">$</span><span class="p">{</span><span class="n">OpenCV_LIBS</span><span class="p">}</span><span class="w"> </span><span class="n">pthread</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Compilation commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Go to the SDK root directory {sdk_dir} and source the build environment (see above).</span>
+<span class="c1"># Compile this sample:</span>
+bdm<span class="w"> </span>gdc-correctness-sample
+<span class="c1"># Output the file:</span>
+<span class="o">{</span>sdk_dir<span class="o">}</span>/out/debug-qnx-64/target/deploy/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample
+</pre></div>
+</div>
+</section>
+</section>
+<section id="running-instructions">
+<h2 id="running-instructions"><span class="section-number">1.5.3. </span>Running Instructions<a class="headerlink" href="#running-instructions" title="Link to this heading">¶</a></h2>
+<section id="supported-platforms">
+<h3 id="supported-platforms"><span class="section-number">1.5.3.1. </span>Supported Platforms<a class="headerlink" href="#supported-platforms" title="Link to this heading">¶</a></h3>
+<p>J6B Evm</p>
+</section>
+<section id="board-deployment-and-configuration">
+<h3 id="board-deployment-and-configuration"><span class="section-number">1.5.3.2. </span>Board Deployment and Configuration<a class="headerlink" href="#board-deployment-and-configuration" title="Link to this heading">¶</a></h3>
+<p>After flashing the system software image, the executable file of this sample is located on the board at:
+<code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/</span></code></p>
+<p>The required VPM configuration file <code class="docutils literal notranslate"><span class="pre">vpm_config.json</span></code> is located on the board at:
+<code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/res/</span></code>
+The GDC configuration file <code class="docutils literal notranslate"><span class="pre">layout.json</span></code> and the reference input YUV images are located on the board at:
+<code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/res/</span></code>
+Users can also modify these files by changing the <code class="docutils literal notranslate"><span class="pre">/app</span></code> partition to read-write using the command
+<code class="docutils literal notranslate"><span class="pre">mount</span> <span class="pre">-uw</span> <span class="pre">/app/</span></code>.</p>
+</section>
+<section id="running-guide">
+<h3 id="running-guide"><span class="section-number">1.5.3.3. </span>Running Guide<a class="headerlink" href="#running-guide" title="Link to this heading">¶</a></h3>
+<section id="prerequisites">
+<h4 id="prerequisites"><span class="section-number">1.5.3.3.1. </span>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h4>
+<p>The test scripts in this sample and the main path environment variables used in the examples below are:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span>/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/lib/:<span class="nv">$LD_LIBRARY_PATH</span>
+<span class="nv">TEST_BIN_DIR</span><span class="o">=</span>/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample
+<span class="nv">CFG_DIR</span><span class="o">=</span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/res/
+</pre></div>
+</div>
+<p>If the script is not run and commands are executed directly, the necessary settings must be configured before execution.</p>
+<p>The gdc_opencv supports three modes, which can be specified via the -m parameter: mode 0, mode 1, and mode 2. mode 0 is mainly used to generate custom coordinate point files required by the hardware GDC.
+mode 1 outputs results through OpenCV software to verify the correctness of the GDC hardware module’s processing results.
+mode 2 is almost identical to mode 1 and fully compatible when running commands independently. Compared to mode 1, mode 2 additionally implements image scaling via OpenCV software to facilitate comparison when the GDC hardware module output image resolution is modified.</p>
+</section>
+<section id="running-method">
+<h4 id="running-method"><span class="section-number">1.5.3.3.2. </span>Running Method<a class="headerlink" href="#running-method" title="Link to this heading">¶</a></h4>
+<section id="mode-0-gdc-opencv-generate-config">
+<h5 id="mode-0-gdc-opencv-generate-config"><span class="section-number">1.5.3.3.2.1. </span>mode 0 GDC_OPENCV_GENERATE_CONFIG<a class="headerlink" href="#mode-0-gdc-opencv-generate-config" title="Link to this heading">¶</a></h5>
+<p>Scenario 1:</p>
+<p>Generate GDC custom coordinate point files and output OpenCV remap images.</p>
+<p>This scenario can be executed directly using the script:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/gdc_test_case.sh<span class="w"> </span>GDC_OPENCV_GENERATE_CONFIG
+</pre></div>
+</div>
+<p>Or by running the complete test command directly:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_opencv<span class="w"> </span>-m<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/calib_near.yml<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/custom_config_0_0.txt<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When the GDC hardware module calculates the fitted coordinates, there is no direct correspondence in the custom coordinates for scale and zoom operations, so bilinear interpolation is required.
+It is recommended that in custom mode, the map point size be set to output width plus 1 and height plus 1. Therefore, in this sample, the number of horizontal and vertical calibration points in the coordinate file is automatically set to width+1 and height+1 by default.</p>
+</div>
+<p>Scenario 2:</p>
+<p>Based on Scenario 1, there is no need to perform distortion correction on the specified image while generating the custom coordinate point file. Simply remove the -y parameter from Scenario 1. This scenario can be executed by modifying the corresponding command in the script or by running the complete test command directly:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_opencv<span class="w"> </span>-m<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/calib_near.yml<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/custom_config_0_0.txt
+</pre></div>
+</div>
+<p>Scenario 3:</p>
+<p>Based on Scenario 1, explicitly configure full tile enablement or skip pixel count by using -f 1 -k 60,60.
+This scenario can be executed by modifying the corresponding command in the script or by running the complete test command directly:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_opencv<span class="w"> </span>-m<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/calib_near.yml<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-f<span class="w"> </span><span class="m">1</span><span class="w"> </span>-k<span class="w"> </span><span class="m">60</span>,60<span class="w"> </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/custom_config_0_1.txt<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv
+</pre></div>
+</div>
+<p>Scenario 4:</p>
+<p>Based on Scenario 1, specify the crop_roi using -r 500,500,960,540 to freely crop the image, split it into multiple parts, and perform GDC processing on each separately. This scenario can be executed by modifying the corresponding command in the script or by running the complete test command directly:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_opencv<span class="w"> </span>-m<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/calib_near.yml<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-r<span class="w"> </span><span class="m">500</span>,500,960,540<span class="w"> </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/custom_config_0_1.txt<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv
+</pre></div>
+</div>
+</section>
+<section id="mode-1-gdc-feedback-compare-with-opencv">
+<h5 id="mode-1-gdc-feedback-compare-with-opencv"><span class="section-number">1.5.3.3.2.2. </span>mode 1 GDC_FEEDBACK_COMPARE_WITH_OPENCV<a class="headerlink" href="#mode-1-gdc-feedback-compare-with-opencv" title="Link to this heading">¶</a></h5>
+<p>The output from the OpenCV software is used to verify the correctness of the GDC hardware module’s processing results.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/gdc_test_case.sh<span class="w"> </span>GDC_FEEDBACK_COMPARE_WITH_OPENCV
+</pre></div>
+</div>
+<p>In the provided test script, the command executed in mode 1 can be divided into the following two functional steps:</p>
+<p>STEP1 GDC Hardware Module:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>-v<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/vpm_config.json<span class="w"> </span>specifies<span class="w"> </span>the<span class="w"> </span>VPM<span class="w"> </span>configuration<span class="w"> </span>file
+-g<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/layout.json<span class="w"> </span>specifies<span class="w"> </span>the<span class="w"> </span>GDC<span class="w"> </span>configuration<span class="w"> </span>file
+-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv<span class="w"> </span>specifies<span class="w"> </span>the<span class="w"> </span>GDC<span class="w"> </span>input<span class="w"> </span>file
+-I<span class="w"> </span>1920x1080<span class="w"> </span>specifies<span class="w"> </span>the<span class="w"> </span>input<span class="w"> </span>image<span class="w"> </span>size<span class="w"> </span><span class="k">for</span><span class="w"> </span>GDC
+The<span class="w"> </span>layout.json<span class="w"> </span>sets<span class="w"> </span>the<span class="w"> </span>path<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>custom<span class="w"> </span>map<span class="w"> </span>coordinate<span class="w"> </span>file,<span class="w"> </span>which<span class="w"> </span>is<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>perform<span class="w"> </span>distortion<span class="w"> </span>correction<span class="w"> </span>on<span class="w"> </span>the<span class="w"> </span><span class="nb">local</span><span class="w"> </span>YUV<span class="w"> </span>raw<span class="w"> </span>image<span class="w"> </span>via<span class="w"> </span>the<span class="w"> </span>GDC<span class="w"> </span>hardware<span class="w"> </span>module.
+-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>enables<span class="w"> </span>saving<span class="w"> </span>the<span class="w"> </span>image<span class="w"> </span>locally.<span class="w"> </span>Setting<span class="w"> </span>this<span class="w"> </span>to<span class="w"> </span><span class="m">0</span><span class="w"> </span>disables<span class="w"> </span>saving,<span class="w"> </span><span class="k">while</span><span class="w"> </span>setting<span class="w"> </span>it<span class="w"> </span>to<span class="w"> </span>a<span class="w"> </span>non-zero<span class="w"> </span>value<span class="w"> </span>enables<span class="w"> </span>saving<span class="w"> </span>the<span class="w"> </span>specified<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>images.<span class="w"> </span>In<span class="w"> </span>this<span class="w"> </span>sample,<span class="w"> </span>setting<span class="w"> </span>it<span class="w"> </span>to<span class="w"> </span><span class="m">1</span><span class="w"> </span>saves<span class="w"> </span>one<span class="w"> </span>GDC<span class="w"> </span>hardware<span class="w"> </span>module<span class="w"> </span>output<span class="w"> </span>image<span class="p">;</span><span class="w"> </span>other<span class="w"> </span>values<span class="w"> </span>are<span class="w"> </span>not<span class="w"> </span>supported.
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_feedback<span class="w"> </span>-v<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/vpm_config.json<span class="w"> </span>-g<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/layout.json<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-s<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>STEP2 opencv:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>-m<span class="w"> </span><span class="m">1</span><span class="w"> </span>specifies<span class="w"> </span>the<span class="w"> </span>gdc_opencv<span class="w"> </span>working<span class="w"> </span>mode<span class="w"> </span><span class="k">for</span><span class="w"> </span>verifying<span class="w"> </span>the<span class="w"> </span>correctness<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>processing<span class="w"> </span>results.
+-c<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/custom_config_0_0.txt<span class="w"> </span>specifies<span class="w"> </span>the<span class="w"> </span>custom<span class="w"> </span>coordinate<span class="w"> </span>file
+-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv<span class="w"> </span>specifies<span class="w"> </span>the<span class="w"> </span>GDC<span class="w"> </span>input<span class="w"> </span>file
+-I<span class="w"> </span>1920x1080<span class="w"> </span>specifies<span class="w"> </span>the<span class="w"> </span>size<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>input<span class="w"> </span>image<span class="w"> </span><span class="k">for</span><span class="w"> </span>GDC
+This<span class="w"> </span>step<span class="w"> </span>performs<span class="w"> </span>distortion<span class="w"> </span>correction<span class="w"> </span>on<span class="w"> </span>the<span class="w"> </span><span class="nb">local</span><span class="w"> </span>YUV<span class="w"> </span>raw<span class="w"> </span>image<span class="w"> </span>via<span class="w"> </span>software<span class="w"> </span>and<span class="w"> </span>calculates<span class="w"> </span>the<span class="w"> </span>SSIM<span class="w"> </span><span class="o">(</span>Structural<span class="w"> </span>Similarity<span class="w"> </span>Index<span class="o">)</span><span class="w"> </span>against<span class="w"> </span>the<span class="w"> </span>GDC<span class="w"> </span>hardware<span class="w"> </span>module<span class="err">'</span>s<span class="w"> </span>corrected<span class="w"> </span>image.
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_opencv<span class="w"> </span>-m<span class="w"> </span><span class="m">1</span><span class="w"> </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/custom_config_0_0.txt<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv<span class="w"> </span>-I<span class="w"> </span>1920x1080
+</pre></div>
+</div>
+</section>
+<section id="mode-2-gdc-feedback-compare-with-opencv-adv">
+<h5 id="mode-2-gdc-feedback-compare-with-opencv-adv"><span class="section-number">1.5.3.3.2.3. </span>mode 2 GDC_FEEDBACK_COMPARE_WITH_OPENCV_ADV<a class="headerlink" href="#mode-2-gdc-feedback-compare-with-opencv-adv" title="Link to this heading">¶</a></h5>
+<p>mode 2 is almost identical to mode 1 and fully compatible when running commands independently. Compared to mode 1, mode 2 additionally implements image scaling via OpenCV software to facilitate comparison when the GDC hardware module output image resolution is modified.</p>
+<p>Scenario 1:</p>
+<p>Keep the input image unchanged and modify the output resolution in layout.json and vpm_config.json (e.g., scale to 960x540). After distortion correction by the GDC hardware module, an image of size 960x540 is generated.
+This sample provides corresponding configuration files for this mode as a reference, which can be used directly:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_feedback<span class="w"> </span>-v<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/vpm_config_960x540.json<span class="w"> </span>-g<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/layout_960x540.json<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-s<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>Scenario 2:</p>
+<p>In Scenario 1, the entire image resolution is modified via scaling. In mode 0, Scenario 4, the corresponding custom coordinate file is generated using crop_roi, allowing the GDC hardware module and OpenCV to crop a local region of the image. However, the output size must also be specified using -O 960x540 to inform OpenCV of the desired cropped dimensions.
+After updating the custom coordinate point file path in layout.json for the GDC hardware module, the following command is still used:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_feedback<span class="w"> </span>-v<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/vpm_config_960x540.json<span class="w"> </span>-g<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/layout_960x540_crop.json<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-s<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>OpenCV specifies the output size through -O 960x540:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_opencv<span class="w"> </span>-m<span class="w"> </span><span class="m">2</span><span class="w"> </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/custom_config_0_1.txt<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-O<span class="w"> </span>960x540
+</pre></div>
+</div>
+</section>
+</section>
+<section id="command-line-usage-description">
+<h4 id="command-line-usage-description"><span class="section-number">1.5.3.3.3. </span>Command Line Usage Description<a class="headerlink" href="#command-line-usage-description" title="Link to this heading">¶</a></h4>
+<p>This sample involves two applications, gdc_feedback and gdc_opencv, which are introduced separately:</p>
+<section id="gdc-feedback">
+<h5 id="gdc-feedback"><span class="section-number">1.5.3.3.3.1. </span>gdc_feedback<a class="headerlink" href="#gdc-feedback" title="Link to this heading">¶</a></h5>
+<p><code class="docutils literal notranslate"><span class="pre">gdc_feedback</span></code>: the name of the application.</p>
+<p>You can directly run without parameters to view the explanations of specific parameters (except for s and h, all others are necessary parameters):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>**************show help of gdc_feedback**************
+Usage: ./gdc_feedback
+  -v --vpm_config_file          vpm.json
+  -g --gdc_config_file          gdc.json
+  -y --input_yuv_img_file       input yuv420sp file
+  -I --input_yuv_img_size       yuv img size, eg., 1920x1080
+  -s --save_to_yuvfile          0: off, 1: save 1 yuv file
+  -h                            help
+Example:
+   ./gdc_feedback -v vpm.json -g gdc.json -y 1080p.yuv -I 1920x1080 -h -s 1
+
+********************show help end********************
+</pre></div>
+</div>
+<p>For example, in the mode 1 scenario, execute the command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_feedback<span class="w"> </span>-v<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/vpm_config.json<span class="w"> </span>-g<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/layout.json<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-s<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">-v</span></code> parameter <code class="docutils literal notranslate"><span class="pre">${CFG_DIR}/vpm_config.json</span></code> specifies the location of the VPM configuration file. For detailed configuration inside the JSON, refer to <a class="reference internal" href="../../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_vpm_en.html#vps-config-description"><span class="std std-ref">VPS Configuration File Description</span></a>.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">-g</span></code> parameter <code class="docutils literal notranslate"><span class="pre">${CFG_DIR}/layout.json</span></code> specifies the location of the GDC configuration file. For detailed configuration inside the JSON, refer to <a class="reference internal" href="../../pc_tools/gdc_gui_tool/j6_media_debug_gdc_GDC_GUI_TOOL_debug_en.html#config-file-introduct"><span class="std std-ref">GDC Configuration File Description</span></a>.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">-y</span></code> parameter <code class="docutils literal notranslate"><span class="pre">${CFG_DIR}/1920x1080.yuv</span></code> specifies the input YUV image file.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">-I</span></code> parameter specifies the input image size.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">-s</span></code> parameter set to 1 means the output YUV image file is saved in the current directory.</p></li>
+</ul>
+</section>
+<section id="gdc-opencv">
+<h5 id="gdc-opencv"><span class="section-number">1.5.3.3.3.2. </span>gdc_opencv<a class="headerlink" href="#gdc-opencv" title="Link to this heading">¶</a></h5>
+<p><code class="docutils literal notranslate"><span class="pre">gdc_opencv</span></code>: the name of the application.</p>
+<p>You can directly run without parameters to view the explanations of specific parameters (where m, I, and c are the necessary parameters):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>***************show help of gdc_opencv***************
+Usage: ./gdc_opencv
+  -m --gdc_opencv_mode        gdc_opencv_mode
+           0: GDC_OPENCV_GENERATE_CONFIG,            OpenCV use input ymlfile to generate custom GDC mapping config
+           1: GDC_FEEDBACK_COMPARE_WITH_OPENCV       OpenCV compare output img with GDC
+           2: GDC_FEEDBACK_COMPARE_WITH_OPENCV_ADV   add support for image downsizing or cropping based on Mode 1
+  -y --input_yuv_img_file     input yuv420sp file
+  -I --input_yuv_img_size     input yuv img size, eg., -I 1920x1080
+  -l --yml_file_path          input camera parameter yaml file, only supported in Mode 0
+  -c --mapping_config_file    custom GDC mapping config, target output config.txt file for Mode 0, input config.txt file for Mode 1 and 2
+  -O --output_yuv_img_size    GDC output buf size, mandatory for Mode 2, eg., -O 1920x1080
+  -r --config_crop_roi        ROI to crop custom GDC mapping config, cv::Rect roi(x, y, w, h), only supported in Mode 0, eg., -r 0,0,960,540
+  -f --full_tile_calc         1: enable or 2: disable full tile calculation in pixels, only supported in Mode 0, default is 1
+  -k --pixels_to_skip         specify the number of pixels to skip, only supported in Mode 0, default is 50,50, eg., -k 50,50
+  -t --ssim_threshold         judgment is inconsistent when ssim is below the threshold, only supported in Mode 1 and 2, default is 0.85
+Example:
+   ./gdc_opencv -m 0 -l calib_near.yml -I 1920x1080 -c custom_config_0_0.txt
+   ./gdc_opencv -m 0 -l calib_near.yml -I 1920x1080 -r 500,500,960,540 -c custom_config_0_1.txt -y 1920x1080.yuv
+   ./gdc_opencv -m 1 -c custom_config_0_0.txt -y 1920x1080.yuv -I 1920x1080
+   ./gdc_opencv -m 2 -c custom_config_0_0.txt -y 1920x1080.yuv -I 1920x1080 -O 960x540
+
+********************show help end********************
+</pre></div>
+</div>
+<p>For example, in mode 0 Scenario 4, execute the command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_opencv<span class="w"> </span>-m<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/calib_near.yml<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-r<span class="w"> </span><span class="m">500</span>,500,960,540<span class="w"> </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/custom_config_0_1.txt<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">-m</span></code> parameter <code class="docutils literal notranslate"><span class="pre">0</span></code> indicates that the OpenCV working mode is used to generate the GDC custom coordinate point file.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">-l</span></code> parameter <code class="docutils literal notranslate"><span class="pre">${CFG_DIR}/calib_near.yml</span></code> represents the camera parameter file corresponding to the input image.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">-I</span></code> parameter <code class="docutils literal notranslate"><span class="pre">1920x1080</span></code> specifies the input YUV image size.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">-r</span></code> parameter <code class="docutils literal notranslate"><span class="pre">500,500,960,540</span></code> specifies the cropping region of the input image.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">-c</span></code> parameter <code class="docutils literal notranslate"><span class="pre">${CFG_DIR}/custom_config_0_1.txt</span></code> specifies the GDC custom coordinate point file.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">-y</span></code> parameter <code class="docutils literal notranslate"><span class="pre">${CFG_DIR}/1920x1080.yuv</span></code> specifies the input image location.</p></li>
+</ul>
+</section>
+</section>
+<section id="running-result-description">
+<h4 id="running-result-description"><span class="section-number">1.5.3.3.4. </span>Running Result Description<a class="headerlink" href="#running-result-description" title="Link to this heading">¶</a></h4>
+<section id="consistency-check-between-gdc-and-opencv-processing-results">
+<h5 id="consistency-check-between-gdc-and-opencv-processing-results"><span class="section-number">1.5.3.3.4.1. </span>Consistency Check Between GDC and OpenCV Processing Results<a class="headerlink" href="#consistency-check-between-gdc-and-opencv-processing-results" title="Link to this heading">¶</a></h5>
+<p>The OpenCV-processed image is used as the reference. The difference between the image processed by GDC and the image processed by OpenCV is calculated through SSIM. By default, a value greater than or equal to 0.85 indicates that the processing is consistent and meets the expected result, while a value less than 0.85 indicates inconsistency and does not meet the expected result.</p>
+<p>If the results are inconsistent, output similar to the following will be printed:</p>
+<blockquote>
+<div><img alt="../../_images/notyizhi.png" src="../../_images/notyizhi.png"/>
+</div></blockquote>
+<p>If the results are consistent, output similar to the following will be printed:</p>
+<blockquote>
+<div><img alt="../../_images/yizhi.png" src="../../_images/yizhi.png"/>
+</div></blockquote>
+</section>
+<section id="id1">
+<h5 id="id1"><span class="section-number">1.5.3.3.4.2. </span>mode 0 GDC_OPENCV_GENERATE_CONFIG<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h5>
+<p>Scenario 1:</p>
+<p>This scenario can be executed directly using the script:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/gdc_test_case.sh<span class="w"> </span>GDC_OPENCV_GENERATE_CONFIG
+</pre></div>
+</div>
+<p>Execution result image:</p>
+<blockquote>
+<div><img alt="../../_images/mode0_script.png" src="../../_images/mode0_script.png"/>
+</div></blockquote>
+<p>Distortion-corrected image output by OpenCV (gdc_opencv.jpg):</p>
+<blockquote>
+<div><img alt="../../_images/mode0_opencv.png" src="../../_images/mode0_opencv.png"/>
+</div></blockquote>
+<p>Alternatively, the complete test command can be used directly:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_opencv<span class="w"> </span>-m<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/calib_near.yml<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/custom_config_0_0.txt<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv
+</pre></div>
+</div>
+<p>Execution result image:</p>
+<blockquote>
+<div><img alt="../../_images/mode0_cmd.png" src="../../_images/mode0_cmd.png"/>
+</div></blockquote>
+<p>Scenario 2:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_opencv<span class="w"> </span>-m<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/calib_near.yml<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/custom_config_0_0.txt
+</pre></div>
+</div>
+<p>Execution result image:</p>
+<blockquote>
+<div><img alt="../../_images/mode0_cmd2.png" src="../../_images/mode0_cmd2.png"/>
+</div></blockquote>
+<p>Scenario 3:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_opencv<span class="w"> </span>-m<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/calib_near.yml<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-f<span class="w"> </span><span class="m">1</span><span class="w"> </span>-k<span class="w"> </span><span class="m">60</span>,60<span class="w"> </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/custom_config_0_1.txt<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv
+</pre></div>
+</div>
+<p>Execution result image:</p>
+<blockquote>
+<div><img alt="../../_images/mode0_cmd3.png" src="../../_images/mode0_cmd3.png"/>
+</div></blockquote>
+<p>Scenario 4:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_opencv<span class="w"> </span>-m<span class="w"> </span><span class="m">0</span><span class="w"> </span>-l<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/calib_near.yml<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-r<span class="w"> </span><span class="m">500</span>,500,960,540<span class="w"> </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/custom_config_0_1.txt<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv
+</pre></div>
+</div>
+<p>Execution result image:</p>
+<blockquote>
+<div><img alt="../../_images/mode0_cmd4.png" src="../../_images/mode0_cmd4.png"/>
+</div></blockquote>
+</section>
+<section id="id2">
+<h5 id="id2"><span class="section-number">1.5.3.3.4.3. </span>mode 1 GDC_FEEDBACK_COMPARE_WITH_OPENCV<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h5>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/gdc_test_case.sh<span class="w"> </span>GDC_FEEDBACK_COMPARE_WITH_OPENCV
+</pre></div>
+</div>
+<p>Execution result image:</p>
+<blockquote>
+<div><img alt="../../_images/mode1_script_normal.png" src="../../_images/mode1_script_normal.png"/>
+</div></blockquote>
+<p>In the provided test script, the command executed in mode 1 can be divided into the following two functional steps:</p>
+<p>STEP1 GDC Hardware Module:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_feedback<span class="w"> </span>-v<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/vpm_config.json<span class="w"> </span>-g<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/layout.json<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-s<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>Execution result image:</p>
+<blockquote>
+<div><img alt="../../_images/mode1_cmd_normal_step1.png" src="../../_images/mode1_cmd_normal_step1.png"/>
+</div></blockquote>
+<p>STEP2 opencv:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_opencv<span class="w"> </span>-m<span class="w"> </span><span class="m">1</span><span class="w"> </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/custom_config_0_0.txt<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv<span class="w"> </span>-I<span class="w"> </span>1920x1080
+</pre></div>
+</div>
+<p>Execution result image:</p>
+<blockquote>
+<div><img alt="../../_images/mode1_cmd_normal_step2.png" src="../../_images/mode1_cmd_normal_step2.png"/>
+</div></blockquote>
+<p>Abnormal Scenario Test 1</p>
+<p>The center point coordinates in the custom file are modified or set incorrectly for some reason, for example: ${CFG_DIR}/custom_config_0_0.txt: 540.0 960.0 -&gt; 420.0 60.0</p>
+<p>Execution result image:</p>
+<blockquote>
+<div><img alt="../../_images/mode1_exception1.png" src="../../_images/mode1_exception1.png"/>
+</div></blockquote>
+<p>It can be observed that the output image from the GDC hardware module is indeed abnormal:</p>
+<blockquote>
+<div><img alt="../../_images/mode1_exception1_picture.png" src="../../_images/mode1_exception1_picture.png"/>
+</div></blockquote>
+<p>Abnormal Scenario Test 2</p>
+<p>The “transformation” and “position” settings in ${CFG_DIR}/layout.json are incorrect, 1920x1080-&gt;1280x720:</p>
+<blockquote>
+<div><img alt="../../_images/mode1_exception2_layout.png" src="../../_images/mode1_exception2_layout.png"/>
+</div></blockquote>
+<p>The execution result is as follows: no GDC hardware error is reported, but the output image from the GDC hardware module is determined to be abnormal, and a warning message is displayed.</p>
+<blockquote>
+<div><img alt="../../_images/mode1_exception2.png" src="../../_images/mode1_exception2.png"/>
+</div></blockquote>
+<p>It can be observed that the output image from the GDC hardware module is indeed abnormal:</p>
+<blockquote>
+<div><img alt="../../_images/mode1_exception2_picture.png" src="../../_images/mode1_exception2_picture.png"/>
+</div></blockquote>
+<p>Abnormal Scenario Test 3</p>
+<p>The input resolution and ROI settings in ${CFG_DIR}/layout.json are incorrect, 1920x1080-&gt;1280x720:</p>
+<blockquote>
+<div><img alt="../../_images/mode1_exception3_layout.png" src="../../_images/mode1_exception3_layout.png"/>
+</div></blockquote>
+<p>The execution result is as follows: no GDC hardware error is reported, but the output image from the GDC hardware module is determined to be abnormal, and a warning message is displayed.</p>
+<blockquote>
+<div><img alt="../../_images/mode1_exception3.png" src="../../_images/mode1_exception3.png"/>
+</div></blockquote>
+<p>It can be observed that the output image from the GDC hardware module is indeed abnormal:</p>
+<blockquote>
+<div><img alt="../../_images/mode1_exception3_picture.png" src="../../_images/mode1_exception3_picture.png"/>
+</div></blockquote>
+<p>Abnormal Scenario Test 4</p>
+<p>The input resolution setting in ${CFG_DIR}/vpm_config.json is incorrect, 1920x1080-&gt;2160x1088:</p>
+<blockquote>
+<div><img alt="../../_images/mode1_exception4_vpm.png" src="../../_images/mode1_exception4_vpm.png"/>
+</div></blockquote>
+<p>The execution result is as follows: no GDC hardware error is reported, but the output image from the GDC hardware module is determined to be abnormal, and a warning message is displayed.</p>
+<blockquote>
+<div><img alt="../../_images/mode1_exception4.png" src="../../_images/mode1_exception4.png"/>
+</div></blockquote>
+<p>It can be observed that the output image from the GDC hardware module is indeed abnormal:</p>
+<blockquote>
+<div><img alt="../../_images/mode1_exception4_picture.png" src="../../_images/mode1_exception4_picture.png"/>
+</div></blockquote>
+</section>
+<section id="id3">
+<h5 id="id3"><span class="section-number">1.5.3.3.4.4. </span>mode 2 GDC_FEEDBACK_COMPARE_WITH_OPENCV_ADV<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h5>
+<p>Scenario 1:</p>
+<p>The input image remains unchanged. By modifying the output resolution in layout.json and vpm_config.json, for example, scaling to 960x540, the image undergoes distortion correction through the GDC hardware module, resulting in an image sized 960x540. This sample provides corresponding reference configuration files for this mode, which can be used directly:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_feedback<span class="w"> </span>-v<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/vpm_config_960x540.json<span class="w"> </span>-g<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/layout_960x540.json<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-s<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>Execution result image:</p>
+<blockquote>
+<div><img alt="../../_images/mode2_step1_cmd.png" src="../../_images/mode2_step1_cmd.png"/>
+</div></blockquote>
+<p>At this time, gdc_opencv needs to specify the output size through -O 960x540 and use custom resizing to scale the output image to the corresponding size, so it can be compared with the gdc_out_960x540_0.yuv produced by the GDC hardware module.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_opencv<span class="w"> </span>-m<span class="w"> </span><span class="m">2</span><span class="w"> </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/custom_config_0_0.txt<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-O<span class="w"> </span>960x540
+</pre></div>
+</div>
+<p>Execution result image:</p>
+<blockquote>
+<div><img alt="../../_images/mode2_step2_cmd.png" src="../../_images/mode2_step2_cmd.png"/>
+</div></blockquote>
+<p>Besides running the two commands separately, you can also directly use:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/gdc_test_case.sh<span class="w"> </span>GDC_FEEDBACK_COMPARE_WITH_OPENCV_ADV
+</pre></div>
+</div>
+<p>Execution result image:</p>
+<blockquote>
+<div><img alt="../../_images/mode2_1_script.png" src="../../_images/mode2_1_script.png"/>
+</div></blockquote>
+<p>GDC output image:</p>
+<blockquote>
+<div><img alt="../../_images/mode2_1_gdc.png" src="../../_images/mode2_1_gdc.png"/>
+</div></blockquote>
+<p>OpenCV output image:</p>
+<blockquote>
+<div><img alt="../../_images/mode2_1_opencv.png" src="../../_images/mode2_1_opencv.png"/>
+</div></blockquote>
+<p>Scenario 2:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_feedback<span class="w"> </span>-v<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/vpm_config_960x540.json<span class="w"> </span>-g<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/layout_960x540_crop.json<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-s<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>Execution result image:</p>
+<blockquote>
+<div><img alt="../../_images/mode2_2_step1_cmd.png" src="../../_images/mode2_2_step1_cmd.png"/>
+</div></blockquote>
+<p>OpenCV specifies the output size through -O 960x540:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="si">${</span><span class="nv">TEST_BIN_DIR</span><span class="si">}</span>/gdc_opencv<span class="w"> </span>-m<span class="w"> </span><span class="m">2</span><span class="w"> </span>-c<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/custom_config_0_1.txt<span class="w"> </span>-y<span class="w"> </span><span class="si">${</span><span class="nv">CFG_DIR</span><span class="si">}</span>/1920x1080.yuv<span class="w"> </span>-I<span class="w"> </span>1920x1080<span class="w"> </span>-O<span class="w"> </span>960x540
+</pre></div>
+</div>
+<p>Execution result image:</p>
+<blockquote>
+<div><img alt="../../_images/mode2_2_step2_cmd.png" src="../../_images/mode2_2_step2_cmd.png"/>
+</div></blockquote>
+<p>GDC output image:</p>
+<blockquote>
+<div><img alt="../../_images/mode2_2_gdc.png" src="../../_images/mode2_2_gdc.png"/>
+</div></blockquote>
+<p>OpenCV output image:</p>
+<blockquote>
+<div><img alt="../../_images/mode2_2_opencv.png" src="../../_images/mode2_2_opencv.png"/>
+</div></blockquote>
+</section>
+</section>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="sample_doc_platform_samples_gdc_sample_en.html" title="1.4. gdc sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.4. </span>gdc sample </span>
+              </div>
+            </a>
+          
+          
+            <a href="sample_doc_platform_samples_vio_scenario_sample_qnx_en.html" title="1.6. vio scenario sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.6. </span>vio scenario sample </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

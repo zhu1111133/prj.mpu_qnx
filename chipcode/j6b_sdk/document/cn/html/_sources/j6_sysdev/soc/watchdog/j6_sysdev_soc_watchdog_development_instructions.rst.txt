@@ -1,0 +1,237 @@
+开发指南
+============
+
+用户开发
+------------
+
+WDT支持在用户态通过ioctl接口对Watchdog进行操作，使用方式如下。
+首先需要引用头文件：
+
+.. code::
+
+   #include "hb_wdt_ioctl.h"
+
+.. _hb_wdt_start:
+
+HB_WDT_START
+^^^^^^^^^^^^^^^^^^
+
+.. code::
+
+   int flags = 0;
+   ret = ioctl(fd, HB_WDT_START, &flags);
+
+【功能描述】
+
+ 开启看门狗
+
+【参数描述】
+
+-  [IN] fd：WDT文件描述符
+
+-  [IN] HB_WDT_START：WDT START的ioctl宏
+
+-  [OUT] flags：标记信息
+
+【返回值】
+
+-  0: 成功
+
+-  小于0: 失败
+
+【兼容性】
+
+ 硬件：J6X
+
+.. _hb_wdt_restart:
+
+HB_WDT_RESTART
+^^^^^^^^^^^^^^^^^^
+
+.. code::
+
+   int flags = 0;
+   ret = ioctl(fd, HB_WDT_RESTART, &flags);
+
+【功能描述】
+
+ 对看门狗进行喂狗操作
+
+【参数描述】
+
+-  [IN] fd：WDT文件描述符
+
+-  [IN] HB_WDT_RESTART：WDT RESTART的ioctl宏
+
+-  [OUT] flags：标记信息
+
+【返回值】
+
+-  0: 成功
+
+-  小于0: 失败
+
+【兼容性】
+
+ 硬件：J6X
+
+.. _hb_wdt_pause:
+
+HB_WDT_PAUSE
+^^^^^^^^^^^^^^^^^^
+
+.. code::
+
+   int flags = 0;
+   ret = ioctl(fd, HB_WDT_PAUSE, &flags);
+
+【功能描述】
+
+ 暂停看门狗
+
+【参数描述】
+
+-  [IN] fd：WDT文件描述符
+
+-  [IN] HB_WDT_PAUSE：WDT PAUSE的ioctl宏
+
+-  [OUT] flags：标记信息
+
+【返回值】
+
+-  0: 成功
+
+-  小于0: 失败
+
+【兼容性】
+
+ 硬件：J6X
+
+.. _hb_wdt_proceed:
+
+HB_WDT_PROCEED
+^^^^^^^^^^^^^^^^^^
+
+.. code::
+
+   int flags = 0;
+   ret = ioctl(fd, HB_WDT_PROCEED, &flags);
+
+【功能描述】
+
+ 在暂停看门狗后使看门狗继续运行
+
+【参数描述】
+
+-  [IN] fd：WDT文件描述符
+
+-  [IN] HB_WDT_PROCEED：WDT PROCEED的ioctl宏
+
+-  [OUT] flags：标记信息
+
+【返回值】
+
+-  0: 成功
+
+-  小于0: 失败
+
+【兼容性】
+
+ 硬件：J6X
+
+.. _hb_wdt_settimeout:
+
+HB_WDT_SETTIMEOUT
+^^^^^^^^^^^^^^^^^^
+
+.. code::
+
+   int flags = 50;// Input: timeout value in milliseconds (e.g., 50)
+   ret = ioctl(fd, HB_WDT_SETTIMEOUT, &flags);
+
+【功能描述】
+
+ 设置看门狗的超时时间，单位为ms
+
+【参数描述】
+
+-  [IN] fd：WDT文件描述符
+
+-  [IN] HB_WDT_SETTIMEOUT：WDT SETTIMEOUT的ioctl宏
+
+-  [IN] flags：设置的timeout值，单位为ms
+
+【返回值】
+
+-  0: 成功
+
+-  小于0: 失败
+
+【兼容性】
+
+ 硬件：J6X
+
+.. _hb_wdt_gettimeout:
+
+HB_WDT_GETTIMEOUT
+^^^^^^^^^^^^^^^^^^
+
+.. code::
+
+   int flags = 0;
+   ret = ioctl(fd, HB_WDT_GETTIMEOUT, &flags);
+
+【功能描述】
+
+ 获取看门狗的超时时间，单位为ms
+
+【参数描述】
+
+-  [IN] fd：WDT文件描述符
+
+-  [IN] HB_WDT_GETTIMEOUT：WDT GETTIMEOUT的ioctl宏
+
+-  [OUT] flags：获取的看门狗的超时时间，单位为ms
+
+【返回值】
+
+-  0: 成功
+
+-  小于0: 失败
+
+【兼容性】
+
+ 硬件：J6X
+
+.. _hb_wdt_gettimeleft:
+
+HB_WDT_GETTIMELEFT
+^^^^^^^^^^^^^^^^^^
+
+.. code::
+
+   int flags = 0;
+   ret = ioctl(fd, HB_WDT_GETTIMELEFT, &flags);
+
+【功能描述】
+
+ 获取看门狗的本次喂狗周期的剩余超时时间，单位为ms
+
+【参数描述】
+
+-  [IN] fd：WDT文件描述符
+
+-  [IN] HB_WDT_GETTIMELEFT：WDT GETTIMELEFT的ioctl宏
+
+-  [OUT] flags：获取的看门狗的本次喂狗周期的剩余超时时间，单位为ms
+
+【返回值】
+
+-  0: 成功
+
+-  小于0: 失败
+
+【兼容性】
+
+ 硬件：J6X
+

@@ -1,0 +1,234 @@
+J6X OTA Upgrade Endpoint Introduction
+=====================================
+
+J6X provides libupdate.so externally, which contains the APIs required for upgrades. For API definitions, please refer to :doc:`J6X OTA API Introduction <../../api/basic_api/api_basic_ota_en>`.
+
+ota_tool Usage
+-------------------------
+
+`ota_tool` is a utility that implements the `libupdate.so` API, used to manually initiate OTA upgrades on the board. ota_tool can serve as a sample reference during OTA Service development. The code is located at hbre/otaupdate/src/ota_tool.
+
+.. code:: text
+
+   ota_tool Usage:
+      -v, --version                      get this library's version,
+                                             system version,
+      -b, --boot                         check ota update status when boot.
+      -s, --setpartition [partition]     set A/B slot partition, 0--A; 1--B.
+      -g, --getpartition                 get A/B slot partition, 0--A; 1--B.
+      -p, --package [package_path]       specify the path of package, the package paths can be relative or absolute, it's length must be smaller than 64 bytes.
+      -n, --noreboot                     request ota without reboot.
+      -c, --checksign                    signature check.
+      -i, --signature                    signature information file.
+      -k, --skip_set_partition           skipping setting partition to the opposite.
+      -h, --help                         Display this help screen.
+
+Before using `ota_tool` for an upgrade, the OTA upgrade package must be uploaded to the board.
+
+Parameter descriptions:
+
+-  -h displays help information
+
+-  -v retrieves the libupdate.so version, current system software version
+
+-  -b checks the OTA update status upon boot (this is automatically triggered after system startup; users need not concern themselves with it)
+
+-  -s sets the next boot A/B slot
+
+-  -g retrieves the current A/B slot
+
+-  -p specifies the upgrade package
+
+-  -n prevents automatic reboot after a successful upgrade
+
+-  -c enables signature verification
+
+-  -i specifies the signature file (must follow -p)
+
+-  -k skips switching partitions
+
+Example:
+
+.. code:: c
+
+   ota_tool -p all_in_one_full.zip
+
+ota_tool Implementation
+---------------------------
+
+ota_tool is implemented in C, with source code contained in a single file, `otainterface.c`.
+It implements functions such as retrieving the system software version, checking upgrade results, setting/getting ab slots, performing OTA upgrades, forced upgrades, and OTA package signature verification.
+
+If the -c parameter is provided, the specified signature file is used to verify the upgrade package's signature.
+
+Finally, `ota_update_all_img` is called to start the upgrade.
+
+ota_update_all_img
+~~~~~~~~~~~~~~~~~~
+
+.. code:: c
+
+   static int32_t ota_update_all_img(const char *zip_path)
+   {
+   	int32_t progress = 0;
+
+   	uint8_t		    slot = 0;
+   	uint8_t		    next_slot = 0;
+   	int32_t		    ret = 0;
+   	ota_update_result_e result = 0;
+   	char		    part_name[ARRAY_32] = { 0 };
+
+   	ret = otaGetPartition(&slot);
+   	if (ret < 0) {
+   		return ret;
+   	}
+
+   	if (slot == 2) {
+   		next_slot = 0;
+   		printf("The slot [%d] to be burned\n", next_slot);
+   	} else {
+   		next_slot = 1 - slot;
+   		printf("The slot [%d] to be burned\n", next_slot);
+   	}
+
+   	ret = otaInitLib();
+   	if (ret < 0) {
+   		printf("error:init failed!\n");
+   		return ret;
+   	}
+
+   	ret = otaRequestStart(zip_path, OTA_TOOL);
+   	if (ret < 0) {
+   		printf("error: start ota update failed!\n");
+   		ret = -1;
+   		goto err;
+   	}
+   	while (otaGetResult() != OTA_UPGRADE_SUCCESS && otaGetResult() != OTA_UPGRADE_FAILED) {
+   		progress = otaGetProgress();
+   		result = otaGetResult();
+   		otaGetUpdatingImageName(part_name, sizeof(part_name));
+
+   		if (result == UPGRADE_FAILED) {
+   			printf("error: ota update failed!\n");
+   			ret = -1;
+   			break;
+   		}
+   		OTA_show_Process_Bar(part_name, progress,
+   				     "OTA is upgrading ...");
+   		usleep(100 * 1000);
+   	}
+
+   err:
+   	if (otaGetResult() == OTA_UPGRADE_SUCCESS) {
+   		ret = otaSetPartition(next_slot);
+   		if (ret < 0) {
+   			printf("error: set partition failed!\n");
+   			return ret;
+   		}
+   		if (g_is_reboot == true) {
+   			printf("reboot system!\n");
+   			ota_system_exe("reboot");
+   		} else {
+   			printf("ota update success and waiting for reboot!\n");
+   		}
+   	}
+   	otaDeinitLib();
+
+   	return ret;
+   }
+
+1. Call `otaGetPartition` to retrieve the current AB slot
+
+2. Call `otaInitLib` to initialize libupdate.so
+
+3. Call `otaRequestStart` with the upgrade package and owner (OTA_TOOL) to start the upgrade
+
+4. Wait until `otaGetResult` returns `OTA_UPGRADE_SUCCESS` or `OTA_UPGRADE_FAILED`. During the wait, call `otaGetProgress`, `otaGetResult`, and `otaGetUpdatingImageName` to obtain upgrade progress, result, and the image being upgraded, and call `OTA_show_Process_Bar` to display this information on the console
+
+5. If the upgrade result `otaGetResult` is `OTA_UPGRADE_SUCCESS`, consider the upgrade successful, call `otaSetPartition` to set the ab slot to the opposite slot, then reboot the SOC
+
+.. image:: media_en/otatool-ota_update_all_img.png
+   :align: center
+   :alt: Framework
+
+After the upgrade process completes and the system reboots, `ota_tool -b` should be executed to verify the upgrade result and perform subsequent operations.
+
+ota_boot_check
+~~~~~~~~~~~~~~
+
+After J6 boots, a `hobot-otatool.service` service is started, which calls `ota_tool -b`. This option checks whether the file `/ota/ota_tool_force_upgrade` exists. If it exists, the upgrade process is entered (this process will re-invoke the upgrade command). If the file does not exist, the upgrade verification process `ota_boot_check` is entered.
+
+.. code:: c
+
+   int32_t ota_boot_check(void)
+   {
+   	int32_t		      ret = 0;
+   	enum ota_update_owner owner = 0;
+
+   	if ((ret = otaInitLib()) != 0) {
+   		printf("error: init failed!\n");
+   		goto exit;
+   	}
+
+   	if ((ret = otaGetOwnerFlag(&owner)) != 0) {
+   		printf("error: Get owner flag failed!\n");
+   		goto exit;
+   	}
+
+   	if (owner == NORMAL_BOOT) {
+   		printf("Normal boot\n");
+   		if ((ret = otaMarkOTASuccessful()) != 0) {
+   			printf("error: mark boot success failed\n");
+   		}
+   		return ret;
+   	}
+
+   	if (owner != OTA_TOOL) {
+   		printf("ota_tool is not owner, owner is [%d]\n", owner);
+   		return 0;
+   	}
+
+   	if ((ret = otaCheckUpdate()) != 0) {
+   		printf("error: boot check failed\n");
+   		goto exit;
+   	}
+
+   	if ((ret = otaMarkOTASuccessful()) != 0) {
+   		printf("error: mark boot success failed\n");
+   		goto exit;
+   	}
+
+   	if ((ret = otaPartitionSync()) != 0) {
+   		printf("error: partition sync failed\n");
+   		goto exit;
+   	}
+
+   	ret = otaDeinitLib();
+
+   exit:
+   	otaClearFlags();
+   	return ret;
+   }
+
+1. Call `otaInitLib`
+
+2. Call `otaGetOwnerFlag` to retrieve the upgrade owner
+
+3. If the owner is `NORMAL_BOOT`, call `otaMarkOTASuccessful` to mark boot success, then exit
+
+4. If the owner is not `OTA_TOOL`, exit normally
+
+5. Call `otaCheckUpdate` to retrieve the upgrade result. If the upgrade result is abnormal, call `otaClearFlags` to clear the OTA flag and terminate the OTA process
+
+6. Call `otaMarkOTASuccessful` to mark boot success
+
+7. Call `otaPartitionSync` to synchronize AB partitions
+
+.. image:: media_en/otatool-ota_boot_check.png
+   :align: center
+   :alt: Framework
+
+
+OTA Abnormal Scenarios such as Power Loss and Restart
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Only normal booting is guaranteed; OTA must be restarted from the beginning.

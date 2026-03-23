@@ -1,0 +1,14 @@
+Hobot Resource Manager GPIO Driver.
+
+Syntax
+%C [options]
+
+Options:
+    -t	test different interfaces.
+	-g	gpio number.
+	-v	This field has different meanings for different interfaces. For details, see the help information.	
+	
+
+Examples:
+    ./gpio_j6_test -h, get help info.
+

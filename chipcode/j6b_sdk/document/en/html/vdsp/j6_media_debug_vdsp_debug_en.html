@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3. Debugging Guide</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../_static/js/custom.js?v=41abb715"></script>
+    <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4. FAQ" href="j6_media_debug_vdsp_faq_en.html" />
+    <link rel="prev" title="2. Simulation Environment and Hardware Performance" href="j6_media_debug_vdsp_sim_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#vdsp/j6_media_debug_vdsp_debug_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 3. Debugging Guide </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link">J6X VDSP (Vector Digital Signal Processor)</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_vdsp_develop_en.html" class="md-nav__link">1. Development Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_vdsp_sim_en.html" class="md-nav__link">2. Simulation Environment and Hardware Performance</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3. Debugging Guide </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3. Debugging Guide</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#vdsp-j6-media-debug-vdsp-debug-en--page-root" class="md-nav__link">3. Debugging Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#viewing-logs" class="md-nav__link">3.1. Viewing Logs</a>
+        </li>
+        <li class="md-nav__item"><a href="#viewing-thread-status" class="md-nav__link">3.2. Viewing Thread Status</a>
+        </li>
+        <li class="md-nav__item"><a href="#viewing-coredump" class="md-nav__link">3.3. Viewing coredump</a>
+        </li>
+        <li class="md-nav__item"><a href="#stack-usage-check" class="md-nav__link">3.4. Stack Usage Check</a>
+        </li>
+        <li class="md-nav__item"><a href="#mpu-configuration" class="md-nav__link">3.5. MPU Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#operator-development" class="md-nav__link">3.6. Operator Development</a>
+        </li>
+        <li class="md-nav__item"><a href="#cadence-documentation-path" class="md-nav__link">3.7. Cadence Documentation Path</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#viewing-logs" class="md-nav__link">3.1. Viewing Logs</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#viewing-thread-status" class="md-nav__link">3.2. Viewing Thread Status</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#viewing-coredump" class="md-nav__link">3.3. Viewing coredump</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#stack-usage-check" class="md-nav__link">3.4. Stack Usage Check</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#mpu-configuration" class="md-nav__link">3.5. MPU Configuration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#operator-development" class="md-nav__link">3.6. Operator Development</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#cadence-documentation-path" class="md-nav__link">3.7. Cadence Documentation Path</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_vdsp_faq_en.html" class="md-nav__link">4. FAQ</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#vdsp-j6-media-debug-vdsp-debug-en--page-root" class="md-nav__link">3. Debugging Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#viewing-logs" class="md-nav__link">3.1. Viewing Logs</a>
+        </li>
+        <li class="md-nav__item"><a href="#viewing-thread-status" class="md-nav__link">3.2. Viewing Thread Status</a>
+        </li>
+        <li class="md-nav__item"><a href="#viewing-coredump" class="md-nav__link">3.3. Viewing coredump</a>
+        </li>
+        <li class="md-nav__item"><a href="#stack-usage-check" class="md-nav__link">3.4. Stack Usage Check</a>
+        </li>
+        <li class="md-nav__item"><a href="#mpu-configuration" class="md-nav__link">3.5. MPU Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#operator-development" class="md-nav__link">3.6. Operator Development</a>
+        </li>
+        <li class="md-nav__item"><a href="#cadence-documentation-path" class="md-nav__link">3.7. Cadence Documentation Path</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="debugging-guide">
+<span id="header-vdsp-debug"></span><h1 id="vdsp-j6-media-debug-vdsp-debug-en--page-root"><span class="section-number">3. </span>Debugging Guide<a class="headerlink" href="#vdsp-j6-media-debug-vdsp-debug-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="viewing-logs">
+<h2 id="viewing-logs"><span class="section-number">3.1. </span>Viewing Logs<a class="headerlink" href="#viewing-logs" title="Link to this heading">¶</a></h2>
+<p>The logs of VDSP FW are not output to the serial port by default. Users can configure the startup parameters through the command line to choose whether to output logs to the serial port. Configuration command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># enabled VDSP fw log to uart</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"uartlog.state=1"</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/module/hobot_remoteproc/parameters/bootargs
+<span class="c1"># disabled VDSP fw log to uart</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"uartlog.state=0"</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/module/hobot_remoteproc/parameters/bootargs
+</pre></div>
+</div>
+<p>It should be noted that the VDSP FW shares a serial port with other modules, such as BL31 and optee.
+If the VDSP FW outputs too many logs, it may block the log output of these modules and cause a watchdog.</p>
+<p>If there is no available serial port, users can log in to the board via SSH and the hrut_remoteproc_log service will be started by default in the background:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#hrut_remoteproc_log --help can be used to view the parameter meanings and instructions</span>
+<span class="c1">#Default startup command executed at boot for J6X VDSP0, log path: /log/dsp0/message</span>
+hrut_remoteproc_log<span class="w"> </span>-b<span class="w"> </span>/sys/class/remoteproc/remoteproc1/log<span class="w"> </span>-f<span class="w"> </span>/log/dsp0/message<span class="w"> </span>-r<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-n<span class="w"> </span><span class="m">200</span>
+</pre></div>
+</div>
+<p>VDSP FW logs are written into share memory and stored in the file system by the CPU-side log service process. Therefore, users can view the logs in the following paths, but it should be noted that these logs are not real-time.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#J6X VDSP0 log paths:</span>
+/log/dsp0/message,
+/log/dsp0/archive/
+<span class="c1">#message is a temporary file that will be written to the archive/ directory when it is full. When the files in that directory reach a certain quantity, they will be compressed and moved to the tar_log/ directory.</span>
+</pre></div>
+</div>
+</section>
+<section id="viewing-thread-status">
+<h2 id="viewing-thread-status"><span class="section-number">3.2. </span>Viewing Thread Status<a class="headerlink" href="#viewing-thread-status" title="Link to this heading">¶</a></h2>
+<p>You can view the thread status of the VDSP side in the serial port using the following command. It should be noted that the statistics and output of the following data may affect the performance of VDSP.</p>
+<p>Usage: First, enable #define THREAD_STACK_CHECK (1) in the code, and then enable stack tracking before the newly started thread, as shown below:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">(</span>void<span class="o">)</span>hb_enable_stack_track<span class="o">(</span>dev_thread_stack,<span class="w"> </span>sizeof<span class="o">(</span>dev_thread_stack<span class="o">)</span>/sizeof<span class="o">(</span>dev_thread_stack<span class="o">[</span><span class="m">0</span><span class="o">]))</span><span class="p">;</span>
+<span class="c1">#J6X VDSP0:</span>
+<span class="nb">echo</span><span class="w"> </span>on<span class="w"> </span>&gt;<span class="w"> </span>/sys/devices/virtual/misc/vdsp0/vdsp_ctrl/dspthread
+<span class="nb">echo</span><span class="w"> </span>off<span class="w"> </span>&gt;<span class="w"> </span>/sys/devices/virtual/misc/vdsp0/vdsp_ctrl/dspthread
+</pre></div>
+</div>
+</section>
+<section id="viewing-coredump">
+<h2 id="viewing-coredump"><span class="section-number">3.3. </span>Viewing coredump<a class="headerlink" href="#viewing-coredump" title="Link to this heading">¶</a></h2>
+<p>The system software initialization related to coredump mainly consists of two parts: exception registration and watchdog enabling.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>hb_wdt_on<span class="o">()</span><span class="p">;</span>
+hb_enable_coredump<span class="o">()</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Currently, XOS can handle the following types of exceptions:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/*<span class="w">  </span>EXCCAUSE<span class="w"> </span>register<span class="w"> </span>values:<span class="w">  </span>*/
+/*<span class="w">  </span>General<span class="w"> </span>Exception<span class="w"> </span>causes<span class="w"> </span><span class="o">(</span>Bits<span class="w"> </span><span class="m">3</span>:0<span class="w"> </span>of<span class="w"> </span>EXCCAUSE<span class="w"> </span>register<span class="o">)</span><span class="w">  </span>*/
+
+/*<span class="w"> </span>No<span class="w"> </span>exception<span class="w"> </span>*/
+<span class="c1">#define EXCCAUSE_NONE                   UINT32_C(0)</span>
+/*<span class="w"> </span>Instruction<span class="w"> </span>usage<span class="w"> </span>*/
+<span class="c1">#define EXCCAUSE_INSTRUCTION            UINT32_C(1)</span>
+/*<span class="w"> </span>Addressing<span class="w"> </span>usage<span class="w"> </span>*/
+<span class="c1">#define EXCCAUSE_ADDRESS                UINT32_C(2)</span>
+/*<span class="w"> </span>External<span class="w"> </span>causes<span class="w"> </span>*/
+<span class="c1">#define EXCCAUSE_EXTERNAL               UINT32_C(3)</span>
+/*<span class="w"> </span>Debug<span class="w"> </span>exception<span class="w"> </span>*/
+<span class="c1">#define EXCCAUSE_DEBUG                  UINT32_C(4)</span>
+/*<span class="w"> </span>Syscall<span class="w"> </span>exception<span class="w"> </span>*/
+<span class="c1">#define EXCCAUSE_SYSCALL                UINT32_C(5)</span>
+/*<span class="w"> </span>Hardware<span class="w"> </span>failure<span class="w"> </span>*/
+<span class="c1">#define EXCCAUSE_HARDWARE               UINT32_C(6)</span>
+/*<span class="w"> </span>Memory<span class="w"> </span>management<span class="w"> </span>*/
+<span class="c1">#define EXCCAUSE_MEMORY                 UINT32_C(7)</span>
+/*<span class="w"> </span>Coprocessor<span class="w"> </span>*/
+<span class="c1">#define EXCCAUSE_CP_DISABLED            UINT32_C(8)</span>
+/*<span class="w">  </span>Reserved<span class="w"> </span><span class="m">9</span>-15<span class="w">  </span>*/
+</pre></div>
+</div>
+<p>Exception handlers should not be registered on V130(Vision_130) for exception reasons 4 (Debug Exception), 5 (SYSCALL Exception), or 8 (Coprocessor Exception), as these are reserved for system use.
+It should be noted that: 9-15 are reserved types and should also be skipped.</p>
+<p>Offline debugging method:
+When VDSP encounters a coredump, Acore will write all possible memory spaces (dram0/dram1/reserved ddr) used by VDSP into the specified file system, with the following path: (The V130 does not have iram, ignore it)</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#vdsp0</span>
+/log/coredump/
+</pre></div>
+</div>
+<p>Create a new restore.script.sh script, and set the paths of the memory dump files according to the actual project’s storage path. Copy the obtained CPU registers to the corresponding locations in the script, as shown below:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>import<span class="w"> </span>thread_aware_rtos
+python<span class="w"> </span>thread_aware_rtos.k.rtos_support.dump_analysis_mode<span class="w"> </span><span class="o">=</span><span class="w"> </span>True
+b<span class="w"> </span>main
+run
+
+restore<span class="w"> </span>vdsp0_ddr_1970-01-07-00-31-06.hex<span class="w"> </span>binary<span class="w"> </span>0xB2400000
+restore<span class="w"> </span>vdsp0_dram0_1970-01-07-00-31-06.hex<span class="w"> </span>binary<span class="w"> </span>0x23000000
+restore<span class="w"> </span>vdsp0_dram1_1970-01-07-00-31-06.hex<span class="w"> </span>binary<span class="w"> </span>0x23080000
+
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb2432d4e
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e9a0
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x2
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e840
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x18
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e97c
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar6</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e9d0
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xfffffffe
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb2432e32
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar9</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e990
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar10</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x47
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar11</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e840
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar12</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x0
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar13</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e858
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar14</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e820
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar15</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x8
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar16</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb244eb38
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar17</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e6e0
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar18</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x47
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar19</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb240cbd0
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar20</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xffffffff
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar21</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x0
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar22</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb244f84c
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar23</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xff
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar24</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x7244a475
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar25</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246e9d0
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar26</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246ea00
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar27</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x6d3da
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar28</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x100
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar29</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb246ea40
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar30</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb244f84c
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ar31</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x10
+<span class="nb">set</span><span class="w"> </span><span class="nv">$ps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x60020
+<span class="nb">set</span><span class="w"> </span><span class="nv">$windowstart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x45
+<span class="nb">set</span><span class="w"> </span><span class="nv">$windowbase</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x2
+<span class="nb">set</span><span class="w"> </span><span class="nv">$pc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xb2432ae7
+
+python<span class="w"> </span>thread_aware_rtos.k.rtos_support.XOS_initialized<span class="w"> </span><span class="o">=</span><span class="w"> </span>True
+</pre></div>
+</div>
+<p>Open the xt-gdb command line (either using Xplorer or command line mode).
+If the execution environment lacks dependencies, install the dependencies based on the error message. After the preparation is completed, perform the following operations in order:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>xt-gdb<span class="w"> </span>vdsp0<span class="w"> </span><span class="o">(</span>Target<span class="w"> </span>executable<span class="w"> </span>file<span class="o">)</span>
+<span class="o">(</span>xt-gdb<span class="o">)</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="nb">source</span><span class="w"> </span>restore.script.sh
+ctrl+c<span class="w"> </span>//Cancel<span class="w"> </span>execution
+<span class="o">(</span>xt-gdb<span class="o">)</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>stepi
+<span class="o">(</span>xt-gdb<span class="o">)</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>info<span class="w"> </span>threads
+<span class="o">(</span>xt-gdb<span class="o">)</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>bt
+</pre></div>
+</div>
+<p>The backtrace debugging information will be displayed as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">(</span>xt-gdb<span class="o">)</span><span class="w"> </span>bt
+<span class="c1">#0  _RMCDump () at /vdsp/bsp_project/coredump/RegDump.S:90</span>
+<span class="c1">#1  0xf0050192 in Exc_Dump_Regs () at bsp_project/coredump/Exc_Dump_Regs.c:110</span>
+<span class="c1">#2  0xf00502a8 in default_exchandler (frame=0xf3fddf10) at bsp_project/coredump/coredump.c:125</span>
+<span class="c1">#3  0x0808100f in _GeneralException (cause=..., exccause=...) at ./xos_vectors_xea3_v2.S</span>
+<span class="c1">#4  0xf00504b8 in hb_platform_init () at bsp_project/driver/devcontrol/devcontrol.c:152</span>
+<span class="c1">#5  0xf0030306 in main (argc=1, argv=0xf0073704) at main.c:68</span>
+</pre></div>
+</div>
+</section>
+<section id="stack-usage-check">
+<h2 id="stack-usage-check"><span class="section-number">3.4. </span>Stack Usage Check<a class="headerlink" href="#stack-usage-check" title="Link to this heading">¶</a></h2>
+<p>For details on stack usage, it is recommended to refer to the Xtensa® XOS Reference Manual Reference Manual: &lt;VDSP Installation Path&gt;/xtensa/XtDevTools/downloads/&lt;version&gt;/docs/xos_rm.pdf.</p>
+</section>
+<section id="mpu-configuration">
+<h2 id="mpu-configuration"><span class="section-number">3.5. </span>MPU Configuration<a class="headerlink" href="#mpu-configuration" title="Link to this heading">¶</a></h2>
+<p>Currently, the deployed MPU serves two main purposes. First, it is used to restrict the range of addresses accessed by VDSP. If the access exceeds the range allowed by the MPU, a coredump error will occur. Second, it can be used to configure the attributes of address segments. For detailed information, please refer to the Xtensa® System Software Reference Manual: &lt;VDSP Installation Path&gt;/xtensa/XtDevTools/downloads/&lt;version&gt;/docs/xos_rm.pdf.</p>
+<p>The VDSP address mapping and MPU protection section are shown in the figure below. Accessing an address range protected by the MPU will trigger a coredump error.</p>
+<img alt="" class="align-center" src="../_images/image_2.png"/>
+<p>The error log is shown in the figure below. The error address is 0x0, indicating access to a prohibited address.</p>
+<img alt="" class="align-center" src="../_images/image_3.png"/>
+<p>Currently, the VDSP address attribute configuration mainly consists of three parts:</p>
+<ol class="arabic simple">
+<li><p>Attribute configuration for the ION space: XTHAL_MEM_WRITEBACK</p></li>
+<li><p>Attribute configuration for the two share memory regions: XTHAL_MEM_NON_CACHEABLE</p></li>
+<li><p>Attribute configuration for all other segments except (1) and (2): XTHAL_MEM_WRITEBACK</p></li>
+</ol>
+</section>
+<section id="operator-development">
+<h2 id="operator-development"><span class="section-number">3.6. </span>Operator Development<a class="headerlink" href="#operator-development" title="Link to this heading">¶</a></h2>
+<p>For operator development, please refer to the following link: <a class="reference external" href="http://j6.doc.oe.hobot.cc/en/guide/ucp/plugin/dsp_develop/dsp_intro.html">http://j6.doc.oe.hobot.cc/en/guide/ucp/plugin/dsp_develop/dsp_intro.html</a></p>
+<p>Alternatively, refer to: <a class="reference internal" href="../sample_doc/platform_samples/sample_doc_platform_samples_vdsp_sample_en.html"><span class="doc">VDSP Sample</span></a></p>
+</section>
+<section id="cadence-documentation-path">
+<h2 id="cadence-documentation-path"><span class="section-number">3.7. </span>Cadence Documentation Path<a class="headerlink" href="#cadence-documentation-path" title="Link to this heading">¶</a></h2>
+<p>After installing Xplorer, you can view the downloaded documentation at the following path: &lt;VDSP Installation Path&gt;/xtensa/XtDevTools/downloads/RI-2023.11/docs.</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_media_debug_vdsp_sim_en.html" title="2. Simulation Environment and Hardware Performance"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">2. </span>Simulation Environment and Hardware Performance </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_media_debug_vdsp_faq_en.html" title="4. FAQ"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">4. </span>FAQ </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

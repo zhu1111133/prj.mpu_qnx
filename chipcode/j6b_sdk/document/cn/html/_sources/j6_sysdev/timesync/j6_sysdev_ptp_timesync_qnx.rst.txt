@@ -1,0 +1,302 @@
+ptp时间同步
+=========================
+
+功能
+~~~~~~~
+
+该软件包含两个程序： ``ptp4l`` 和 ``ptpd2``。这两个软件结合使用，就可以实现从master获取时间，同步J6X的PHC时间和QNX系统时间。
+
+ptp4l使用方法
+~~~~~~~~~~~~~~~~
+
+命令行参数
+^^^^^^^^^^^^^^^^^^^
+
+``ptp4l`` 支持gPTP功能，主要作为master功能使用。
+
+可以通过 ``ptp4l -h`` 查看帮助信息：
+
+.. code:: shell
+
+    root@:~# /app/sample/S83_Sample/S83E10_Timesync/timesync_sample/third_party/bin/ptp4l -h
+
+    usage: ptp4l [options]
+
+     Delay Mechanism
+
+     -A        Auto, starting with E2E
+     -E        E2E, delay request-response (default)
+     -P        P2P, peer delay mechanism
+
+     Network Transport
+
+     -2        IEEE 802.3
+     -4        UDP IPV4 (default)
+     -6        UDP IPV6
+
+     Time Stamping
+
+     -H        HARDWARE (default)
+     -S        SOFTWARE
+     -L        LEGACY HW
+
+     Other Options
+
+     -f [file] read configuration from 'file'
+     -i [dev]  interface device to use, for example 'eth0'
+               (may be specified multiple times)
+     -p [dev]  Clock device to use, default auto
+               (ignored for SOFTWARE/LEGACY HW time stamping)
+     -d [pps dev]  eth pps device to use
+     -s        slave only mode (overrides configuration file)
+     -l [num]  set the logging level to 'num'
+     -m        print messages to stdout
+     -q        do not print messages to the syslog
+     -v        prints the software version and exits
+     -h        prints this message and exits
+
+配置文件的使用
+^^^^^^^^^^^^^^^^^^^
+
+``ptp4l`` 可以通过-f参数指定配置文件。
+
+配置文件按段划分，空行和#开头的行会被忽略。
+
+有三种段类型：
+
+1. [global]段，用来配置program选项，clock选项，默认port选项。
+
+2. port段使用被配置的网口的名字，如[eth0]段，其配置的选项会覆盖[global]段中默认port选项。port段可以为空内容，作用只是指定网口，这样命令行中不必使用-i选项。
+
+3. [unicast\_master\_table]段，配置单播table。
+
+配置文件的详细信息可以参考：https://linuxptp.nwtime.org/documentation/ptp4l/
+
+automotive配置示例
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+automotive-master.cfg：
+
+.. code:: shell
+
+    #
+    # Automotive Profile example configuration for master containing those
+    # attributes which differ from the defaults.  See the file, default.cfg, for
+    # the complete list of available options.
+    #
+    [global]
+    # Options carried over from gPTP.
+    gmCapable       1
+    priority1       248
+    priority2       248
+    logSyncInterval     -3
+    syncReceiptTimeout  3
+    neighborPropDelayThresh 800
+    min_neighbor_prop_delay -20000000
+    assume_two_step     1
+    path_trace_enabled  1
+    follow_up_info      1
+    transportSpecific   0x1
+    ptp_dst_mac     01:80:C2:00:00:0E
+    network_transport   L2
+    delay_mechanism     P2P
+    #
+    # Automotive Profile specific options
+    #
+    BMCA            noop
+    masterOnly      1
+    inhibit_announce    1
+    asCapable               true
+    inhibit_delay_req       1
+
+ptpd2使用方法
+~~~~~~~~~~~~~~~~
+
+命令行参数
+^^^^^^^^^^^^^^^^^^^
+
+``ptpd2`` 支持gPTP功能，主要作为slave功能使用，从master获取时间，同步J6X的PHC时间和系统时间。
+
+可以通过 ``use ptpd2`` 查看帮助信息（以下仅列出关键参数说明）：
+
+.. code:: shell
+
+    root@hobot:/# use ptpd2
+    ptpd2(8)                Precision Time Protocol daemon                ptpd2(8)
+    
+    
+    
+    NAME
+           ptpd2 - Precision Time Protocol daemon (1588-2008)
+    
+    SYNOPSIS
+           ptpd2 [ -?hH ] [ -e SETTING ] [ -kvOLAl ] [ -smMyEPanCV ] [ -c FILE ] [
+           -R DIR ] [ -f FILE ] [ -S FILE ] [ -d DOMAIN ] [ -u ADDRESS ] [ -r NUM-
+           BER ] -i INTERFACE
+    
+    
+    BASIC DAEMON OPTIONS
+           -c --config-file PATH
+                  Path to configuration file (see ptpd2 -H)
+    
+           -v --version
+                  Print version string and exit
+    
+           -h --help
+                  Show help screen
+    
+           -f --log-file PATH
+                  Path to log file (also global:logfile)
+    
+           -S --statistics-file PATH
+                  Path to statistics file (also global:statistics_file)
+    
+    BASIC PTP PROTOCOL OPTIONS
+           -i --interface DEV
+                  REQUIRED:Interface to use - eth0, etc (also ptpengine:interface)
+    
+           -d --domain NUMBER
+                  PTP domain number to become part of (also ptpengine:domain)
+    
+           -s --slaveonly
+                  Slave only mode (also ptpengine:preset=slaveonly)
+    
+           -m --masterslave
+                  Full  IEEE  1588  implementation: master, slave when not best GM
+                  (also ptpengine:preset=masterslave)
+    
+           -M --masteronly
+                  Master only mode: passive when not best GM (also  ptpengine:pre-
+                  set=masteronly)
+    
+           -E --e2e
+                  End to end delay mechanism (also ptpengine:delay_mechanism=E2E)
+    
+           -P --p2p
+                  Peer  to  peer  delay  mechanism  (also   ptpengine:delay_mecha-
+                  nism=P2P)
+    
+           -n --clock:no_adjust
+                  Do not adjust the clock (also clock:no_adjust)
+    
+           -D<DD...> --debug
+                  Debug level (also global:debug_level) - only  if  compiled  with
+                  RUNTIME_DEBUG
+    
+           -C --foreground
+                  Don't run in background (also global:foreground=Y)
+    
+           -V --verbose
+                  Run in foreground, log all the messages to standard output (also
+                  global:verbose_foreground=Y)
+    
+           -T --dot2as
+                  Enable 802.1AS support
+    
+           -X NUMBER
+                  Correction (ns) to add to offset when stepping the clock
+    
+           -J NUMBER
+                  Maximum offset in ns before stepping the clock
+    
+           -Q --sw-timestamps-only
+                  Only use SW timestamping. Will not attempt to init HW timestamp-
+                  ing.
+    
+           -o --servo-optimization
+                  Enable experimental servo optimizations. HW support required.
+    
+           -x --extra-opts STRING[,STRING]
+                  Various configuration parameters using suboptions:
+    
+                   noSysClkAdj
+                          Disable adjustments to the system clock.
+    
+                   noPTPClkAdj
+                          Disable  adjustments  to  the  PTP  clock with supported
+                          hardware.
+    
+                   noSetPTPTimeFromSys
+                          Disable initialization of the PTP clock from the  system
+                          clock with supported hardware.
+    
+                   <FILENAME>
+                          The  path  and filename to an .ini file. The ini file is
+                          for configuring extra features added to ptpd2.
+    
+    
+    
+    version 2.3.1                     June, 2015                          ptpd2(8)
+    
+综合示例
+~~~~~~~~~~~~~~~~
+
+命令行参数
+^^^^^^^^^^^^^
+
+下面示范如何通过 ``ptpd2``，将master的网卡时间同步到slave的网卡时间和系统时间。用户需要保证master设备和slave设备之间网络连通。
+
+
+Master端执行如下命令:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E10_Timesync/timesync_sample/third_party/bin/ptp4l -P -2 -H -i dwceqos1 -m -l 7
+
+
+
+Slave端执行如下命令:
+
+.. code:: shell
+
+    ptpd2 -sCPTVi dwceqos1
+
+Log示例
+^^^^^^^^^^^^^
+
+Slave端log:
+
+.. code:: shell
+
+    1970-01-01 00:06:15.833521 ptpd2[339983].startup (info)      (___) Configuration OK
+    1970-01-01 00:06:15.834214 ptpd2[339983].startup (info)      (___) Successfully acquired lock on /dev/shmem/ptpd2.pid
+    1970-01-01 00:06:15.834493 ptpd2[339983].startup (notice)    (___) PTPDv2 started successfully on dwceqos1 using "slaveonly" preset (PID 339983)
+    1970-01-01 00:06:15.834737 ptpd2[339983].startup (info)      (___) TimingService.PTP0: PTP service init
+    Timestamp, State, Clock ID, One Way Delay, Offset From Master, Slave to Master, Master to Slave, Observed Drift, Last packet Received
+    1970-01-01 00:06:15.834940, init,
+    1970-01-01 00:06:15.835930 ptpd2[339983].dwceqos1 (notice)    (init) Checking for HW support
+    1970-01-01 00:06:15.836126 ptpd2[339983].dwceqos1 (notice)    (init) netInitTimestamping: hw time support - 1
+    1970-01-01 00:06:15.838005 ptpd2[339983].dwceqos1 (notice)    (init) setPtpTimeFromSystem to TAI: 375s 836303200ns
+    1970-01-01 00:06:15.838293 ptpd2[339983].dwceqos1 (warning)   (init) netShutdown
+    1970-01-01 00:06:15.839415 ptpd2[339983].dwceqos1 (notice)    (init) Checking for HW support
+    1970-01-01 00:06:15.839600 ptpd2[339983].dwceqos1 (notice)    (init) netInitTimestamping: hw time support - 1
+    1970-01-01 00:06:15.839770 ptpd2[339983].dwceqos1 (info)      (init) Observed_drift loaded from kernel: 0 ppb
+    1970-01-01 00:06:15.941108 ptpd2[339983].dwceqos1 (notice)    (lstn_init) Now in state: PTP_LISTENING
+    1970-01-01 00:06:16.255971, lstn_init,  1
+    1970-01-01 00:06:16.943693 ptpd2[339983].dwceqos1 (info)      (lstn_init) New best master selected: 5e7e4ffffe16fd78(unknown)/1
+    1970-01-01 00:06:16.943804 ptpd2[339983].dwceqos1 (notice)    (slv) Now in state: PTP_SLAVE, Best master: 5e7e4ffffe16fd78(unknown)/1 (IPv4:192.168.1.12)
+    1970-01-01 00:06:20.266670, slv, 5e7e4ffffe16fd78(unknown)/1,  0.000000000,  0.000000000,  0.000000000,  0.000000000, 0.000000000, I
+    1970-01-01 00:06:16.944033 ptpd2[339983].dwceqos1 (notice)    (slv) Received first Sync from Master
+    1970-01-01 00:06:20.268106, slv, 5e7e4ffffe16fd78(unknown)/1,  0.000000000, -1706319165.816774703,  0.000000000, -1706319165.816774703, 0.000000000, S
+    1970-01-01 00:06:16.944289 ptpd2[339983].dwceqos1 (critical)  (slv) Offset from master above 1 second or maximum offset. Clock will step.
+    2024-01-27 01:39:06.086187 ptpd2[339983].dwceqos1 (warning)   (slv) Stepped the system clock to 1706319546.86185343
+    2024-01-27 01:39:06.092749, flt,
+    2024-01-27 01:39:06.092836, init,
+
+
+Master端log:
+
+.. code:: shell
+
+    ptp4l[3469.136]: config item /var/run/ptp4l.inhibit_delay_req is 1
+    ptp4l[3469.136]: config item (null).uds_address is '/var/run/ptp4l'
+    ptp4l[3469.136]: port 0: INITIALIZING to LISTENING on INIT_COMPLETE
+    ptp4l[3469.136]: config item (null).slaveOnly is 0
+    ptp4l[3469.136]: port 1: received link status notification
+    ptp4l[3469.136]: interface index 2 is up
+    ptp4l[3469.261]: port 1: master sync timeout
+    ptp4l[3469.386]: port 1: master sync timeout
+    ptp4l[3469.511]: port 1: master sync timeout
+    ptp4l[3469.636]: port 1: master sync timeout
+    ptp4l[3469.761]: port 1: master sync timeout
+    ptp4l[3469.886]: port 1: master sync timeout

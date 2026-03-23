@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# Makefile for Hobot pps drivers
+#
+#ccflags-y += -I${srctree}/drivers/mmc/core -I ${srctree}/drivers/mmc/host
+
+obj-$(CONFIG_HOBOT_PPS_CLIENT)	      +=       hobot-pps.o

@@ -1,0 +1,44 @@
+概览
+=====================================================================
+
+假设和限制
+---------------------------------------------------------------------
+- AUTOSAR操作系统已初始化并处于运行状态
+
+依赖
+---------------------------------------------------------------------
+- STARTUP: 在初始化MCU驱动程序之前, 必须执行MCU的基本初始化。
+- OS: 操作系统模块用于获取模块所在运行核等信息。
+- RESOURCE: RESOURCE模块用于选择微控制器衍生产品。
+- COMMON: COMMON模块包含所有MCAL模块所需的通用文件和定义。
+- DET: DET模块DIO模块错误的监测与上报。
+
+文件结构
+---------------------------------------------------------------------
+
+文件列表
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+- McalCdd\\Mcu\\inc\\Mcu.h
+- McalCdd\\Mcu\\src\\Mcu.c
+- Config\\McalCdd\\gen_xxx\\Mcu\\inc\\Mcu_Cfg.h
+- Config\\McalCdd\\gen_xxx\\Mcu\\inc\\Mcu_PBcfg.h
+- Config\\McalCdd\\gen_xxx\\Mcu\\src\\Mcu_Cfg.c
+- Config\\McalCdd\\gen_xxx\\Mcu\\src\\Mcu_PBcfg.c
+- Platform\\Compiler\\Std_Types.h
+- Common\\Stubs\\Det\\inc\\Det.h
+- McalCdd\\Common\\ModuleDef\\inc\\ModuleDef.h
+
+文件关系图
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media/overview1.png
+    :align: center
+
+描述
+---------------------------------------------------------------------
+
+MCU驱动程序为MCAL层提供MCU初始化、下电、复位及特定功能支持。  
+
+MCU驱动程序直接访问微控制器硬件，位于微控制器抽象层(MCAL)。
+
+.. image:: media/overview.png
+    :align: center

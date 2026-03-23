@@ -1,0 +1,3603 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.13.3. 配置说明</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="3.13.4. 应用程序接口" href="mcu_mcallcdd_wdg_3_api.html" />
+    <link rel="prev" title="3.13.2. 概览" href="mcu_mcallcdd_wdg_1_overview.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_mcalcdd/wdg/mcu_mcallcdd_wdg_2_configuration" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 3.13.3. 配置说明 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU指导手册</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE开发手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.13. </span>WDG用户手册</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X MCU指导手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_os_dev_guide/index.html" class="md-nav__link">1. MCU系统开发指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_intergration.html" class="md-nav__link">2. MCU功能集成指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE开发手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">3.1. ADC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../can_pro/index.html" class="md-nav__link">3.2. CAN_Pro用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto/index.html" class="md-nav__link">3.3. Crypto用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../dio/index.html" class="md-nav__link">3.4. DIO用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">3.5. ETH用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">3.6. PWM用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">3.7. FLS用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">3.8. GPT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../icu/index.html" class="md-nav__link">3.9. ICU用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">3.10. MCU用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">3.11. PORT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">3.12. SPI用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3.13. WDG用户手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_wdg_0_introduction.html" class="md-nav__link">3.13.1. 简介</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_wdg_1_overview.html" class="md-nav__link">3.13.2. 概览</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.13.3. 配置说明 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.13.3. 配置说明</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-wdg-mcu-mcallcdd-wdg-2-configuration--page-root" class="md-nav__link">3.13.3. 配置说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.13.3.1. 配置概念</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.13.3.1.1. 配置类</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.13.3.1.2. 变体</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.13.3.2. 版本参数</a>
+        </li>
+        <li class="md-nav__item"><a href="#eb-tresos" class="md-nav__link">3.13.3.3. EB Tresos配置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#wdgdemeventparameterrefs" class="md-nav__link">3.13.3.3.1. 容器: WdgDemEventParameterRefs</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#wdg-e-disable-rejected" class="md-nav__link">3.13.3.3.1.1. 参数: WDG_E_DISABLE_REJECTED</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdg-e-mode-failed" class="md-nav__link">3.13.3.3.1.2. 参数: WDG_E_MODE_FAILED</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdggeneral" class="md-nav__link">3.13.3.3.1.3. 容器: WdgGeneral</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgdeverrordetect" class="md-nav__link">3.13.3.3.1.4. 参数: WdgDevErrorDetect</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdginstancebindtocore" class="md-nav__link">3.13.3.3.1.5. 参数: WdgInstanceBindToCore</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgdisableallowed" class="md-nav__link">3.13.3.3.1.6. 参数: WdgDisableAllowed</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgindex" class="md-nav__link">3.13.3.3.1.7. 参数: WdgIndex</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdginitialtimeout" class="md-nav__link">3.13.3.3.1.8. 参数: WdgInitialTimeout</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgmaxtimeout" class="md-nav__link">3.13.3.3.1.9. 参数: WdgMaxTimeout</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgrunarea" class="md-nav__link">3.13.3.3.1.10. 参数: WdgRunArea</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgtriggerlocation" class="md-nav__link">3.13.3.3.1.11. 参数: WdgTriggerLocation</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgversioninfoapi" class="md-nav__link">3.13.3.3.1.12. 参数: WdgVersionInfoApi</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgecucpartitionref" class="md-nav__link">3.13.3.3.1.13. 参数: WdgEcucPartitionRef</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgdemreporterror" class="md-nav__link">3.13.3.3.1.14. 参数: WdgDemReportError</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgenableflushbyself" class="md-nav__link">3.13.3.3.1.15. 参数: WdgEnableFlushByself</a>
+        </li>
+        <li class="md-nav__item"><a href="#gptsourceclock" class="md-nav__link">3.13.3.3.1.16. 参数: GptSourceClock</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgenablemonitortask" class="md-nav__link">3.13.3.3.1.17. 参数: WdgEnableMonitorTask</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgenabledebugmode" class="md-nav__link">3.13.3.3.1.18. 参数: WdgEnableDebugMode</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#wdgsettingsconfig" class="md-nav__link">3.13.3.3.2. 容器: WdgSettingsConfig</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#wdginstanceinitialtimeout" class="md-nav__link">3.13.3.3.2.1. 参数: WdgInstanceInitialTimeout</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdginstancemaxtimeout" class="md-nav__link">3.13.3.3.2.2. 参数: WdgInstanceMaxTimeout</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdginstancecallbacknotification" class="md-nav__link">3.13.3.3.2.3. 参数: WdgInstanceCallbackNotification</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdginstancedefaultmode" class="md-nav__link">3.13.3.3.2.4. 参数: WdgInstanceDefaultMode</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgwindowmode" class="md-nav__link">3.13.3.3.2.5. 参数: WdgWindowMode</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdginterruptmode" class="md-nav__link">3.13.3.3.2.6. 参数: WdgInterruptMode</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgsettingsslow" class="md-nav__link">3.13.3.3.2.7. 容器: WdgSettingsSlow</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgsettingsfast" class="md-nav__link">3.13.3.3.2.8. 容器: WdgSettingsFast</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgsettingsoff" class="md-nav__link">3.13.3.3.2.9. 容器: WdgSettingsOff</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgexternalconfiguration" class="md-nav__link">3.13.3.3.2.10. 容器: WdgExternalConfiguration</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#commonpublishedinformation" class="md-nav__link">3.13.3.3.3. 容器: CommonPublishedInformation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ar-release-major-version" class="md-nav__link">3.13.3.3.3.1. Ar Release Major Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#ar-release-minor-version" class="md-nav__link">3.13.3.3.3.2. Ar Release Minor Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#ar-release-revision-version" class="md-nav__link">3.13.3.3.3.3. Ar Release Revision Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#vendor-id" class="md-nav__link">3.13.3.3.3.4. Vendor Id</a>
+        </li>
+        <li class="md-nav__item"><a href="#module-id" class="md-nav__link">3.13.3.3.3.5. Module Id</a>
+        </li>
+        <li class="md-nav__item"><a href="#sw-major-version" class="md-nav__link">3.13.3.3.3.6. Sw Major Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#sw-minor-version" class="md-nav__link">3.13.3.3.3.7. Sw Minor Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#sw-patch-version" class="md-nav__link">3.13.3.3.3.8. Sw Patch Version</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_wdg_3_api.html" class="md-nav__link">3.13.4. 应用程序接口</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_wdg_4_integration.html" class="md-nav__link">3.13.5. 集成指导</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">3.14. CPUSYS用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_firewall/index.html" class="md-nav__link">3.16. Firewall用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">3.19. UART用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">3.20. RTC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">3.21. I2C用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">3.22. CRC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">3.23. J6 EB 安装指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_boot/index.html" class="md-nav__link">3.24. MCU Boot 用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power_management/index.html" class="md-nav__link">3.25. 电源管理用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">3.26. OTA用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log 用户手册</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-wdg-mcu-mcallcdd-wdg-2-configuration--page-root" class="md-nav__link">3.13.3. 配置说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.13.3.1. 配置概念</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.13.3.1.1. 配置类</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.13.3.1.2. 变体</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.13.3.2. 版本参数</a>
+        </li>
+        <li class="md-nav__item"><a href="#eb-tresos" class="md-nav__link">3.13.3.3. EB Tresos配置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#wdgdemeventparameterrefs" class="md-nav__link">3.13.3.3.1. 容器: WdgDemEventParameterRefs</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#wdg-e-disable-rejected" class="md-nav__link">3.13.3.3.1.1. 参数: WDG_E_DISABLE_REJECTED</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdg-e-mode-failed" class="md-nav__link">3.13.3.3.1.2. 参数: WDG_E_MODE_FAILED</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdggeneral" class="md-nav__link">3.13.3.3.1.3. 容器: WdgGeneral</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgdeverrordetect" class="md-nav__link">3.13.3.3.1.4. 参数: WdgDevErrorDetect</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdginstancebindtocore" class="md-nav__link">3.13.3.3.1.5. 参数: WdgInstanceBindToCore</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgdisableallowed" class="md-nav__link">3.13.3.3.1.6. 参数: WdgDisableAllowed</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgindex" class="md-nav__link">3.13.3.3.1.7. 参数: WdgIndex</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdginitialtimeout" class="md-nav__link">3.13.3.3.1.8. 参数: WdgInitialTimeout</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgmaxtimeout" class="md-nav__link">3.13.3.3.1.9. 参数: WdgMaxTimeout</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgrunarea" class="md-nav__link">3.13.3.3.1.10. 参数: WdgRunArea</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgtriggerlocation" class="md-nav__link">3.13.3.3.1.11. 参数: WdgTriggerLocation</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgversioninfoapi" class="md-nav__link">3.13.3.3.1.12. 参数: WdgVersionInfoApi</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgecucpartitionref" class="md-nav__link">3.13.3.3.1.13. 参数: WdgEcucPartitionRef</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgdemreporterror" class="md-nav__link">3.13.3.3.1.14. 参数: WdgDemReportError</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgenableflushbyself" class="md-nav__link">3.13.3.3.1.15. 参数: WdgEnableFlushByself</a>
+        </li>
+        <li class="md-nav__item"><a href="#gptsourceclock" class="md-nav__link">3.13.3.3.1.16. 参数: GptSourceClock</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgenablemonitortask" class="md-nav__link">3.13.3.3.1.17. 参数: WdgEnableMonitorTask</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgenabledebugmode" class="md-nav__link">3.13.3.3.1.18. 参数: WdgEnableDebugMode</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#wdgsettingsconfig" class="md-nav__link">3.13.3.3.2. 容器: WdgSettingsConfig</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#wdginstanceinitialtimeout" class="md-nav__link">3.13.3.3.2.1. 参数: WdgInstanceInitialTimeout</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdginstancemaxtimeout" class="md-nav__link">3.13.3.3.2.2. 参数: WdgInstanceMaxTimeout</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdginstancecallbacknotification" class="md-nav__link">3.13.3.3.2.3. 参数: WdgInstanceCallbackNotification</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdginstancedefaultmode" class="md-nav__link">3.13.3.3.2.4. 参数: WdgInstanceDefaultMode</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgwindowmode" class="md-nav__link">3.13.3.3.2.5. 参数: WdgWindowMode</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdginterruptmode" class="md-nav__link">3.13.3.3.2.6. 参数: WdgInterruptMode</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgsettingsslow" class="md-nav__link">3.13.3.3.2.7. 容器: WdgSettingsSlow</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgsettingsfast" class="md-nav__link">3.13.3.3.2.8. 容器: WdgSettingsFast</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgsettingsoff" class="md-nav__link">3.13.3.3.2.9. 容器: WdgSettingsOff</a>
+        </li>
+        <li class="md-nav__item"><a href="#wdgexternalconfiguration" class="md-nav__link">3.13.3.3.2.10. 容器: WdgExternalConfiguration</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#commonpublishedinformation" class="md-nav__link">3.13.3.3.3. 容器: CommonPublishedInformation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ar-release-major-version" class="md-nav__link">3.13.3.3.3.1. Ar Release Major Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#ar-release-minor-version" class="md-nav__link">3.13.3.3.3.2. Ar Release Minor Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#ar-release-revision-version" class="md-nav__link">3.13.3.3.3.3. Ar Release Revision Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#vendor-id" class="md-nav__link">3.13.3.3.3.4. Vendor Id</a>
+        </li>
+        <li class="md-nav__item"><a href="#module-id" class="md-nav__link">3.13.3.3.3.5. Module Id</a>
+        </li>
+        <li class="md-nav__item"><a href="#sw-major-version" class="md-nav__link">3.13.3.3.3.6. Sw Major Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#sw-minor-version" class="md-nav__link">3.13.3.3.3.7. Sw Minor Version</a>
+        </li>
+        <li class="md-nav__item"><a href="#sw-patch-version" class="md-nav__link">3.13.3.3.3.8. Sw Patch Version</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-wdg-mcu-mcallcdd-wdg-2-configuration--page-root"><span class="section-number">3.13.3. </span>配置说明<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-wdg-mcu-mcallcdd-wdg-2-configuration--page-root" title="Link to this heading">¶</a></h1>
+<p>本章节描述WDG模块相关的所有配置参数，包括AUTOSAR WDG模块标准文档要求的以及J6X芯片特性提供的配置选项。</p>
+<p>Wdg_Cfg_Defines.h主要包括了所有功能的宏开关，Wdg_Cfg.h、Wdgx_PBcfg.h和Wdgx_PBcfg.c包含定义的符号名字和内容。</p>
+<section id="id2">
+<h2 id="id2"><span class="section-number">3.13.3.1. </span>配置概念<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<h3 id="id3"><span class="section-number">3.13.3.1.1. </span>配置类<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Item</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Pre-compile
+time</p></td>
+<td><p>All code and data is decided before the
+compiler runs.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Link time</p></td>
+<td><p>No data is added when compiling a code, the
+data is added from other modules by the linker
+during the linking phase.</p></td>
+</tr>
+<tr class="row-even"><td><p>Post-build
+time</p></td>
+<td><p>The data used in the code is not added to the
+code after the compilation and linking is
+completed, but the code point to a flash
+address by means of a pointer, and the data is
+usually provided during the manufacture process
+or at a later stage.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h3 id="id4"><span class="section-number">3.13.3.1.2. </span>变体<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Item</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>VARIANT-PRE-COMPILE</p></td>
+<td><p>This variant is only allowed to include
+parameters that are configured to be
+pre-compile time.</p></td>
+</tr>
+<tr class="row-odd"><td><p>VARIANT-LINK-TIME</p></td>
+<td><p>This variant is only allowed to include
+parameters that are configured as Pre-compile
+time and Link time.</p></td>
+</tr>
+<tr class="row-even"><td><p>VARIANT-POST-BUILD</p></td>
+<td><p>This variant is only allowed to include
+parameters that are configured as Pre-compile
+time, Link time and Post-build time.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id5">
+<h2 id="id5"><span class="section-number">3.13.3.2. </span>版本参数<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Item</strong></p></td>
+<td><p><strong>File</strong></p></td>
+<td><p><strong>Value</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>WDGx_VENDOR_ID</p></td>
+<td><p>Wdgx.h</p></td>
+<td><p>196</p></td>
+<td><p>Vendor Id according to
+AUTOSAR vendor list</p></td>
+</tr>
+<tr class="row-odd"><td><p>WDGx_MODULE_ID</p></td>
+<td><p>Wdgx.h</p></td>
+<td><p>102</p></td>
+<td><p>Module Id according to
+AUTOSAR module list</p></td>
+</tr>
+<tr class="row-even"><td><p>WDGx_AR_RELEASE_MAJOR_VERSION</p></td>
+<td><p>Wdgx.h</p></td>
+<td><p>4</p></td>
+<td><p>Major version number of
+AUTOSAR specification</p></td>
+</tr>
+<tr class="row-odd"><td><p>WDGx_AR_RELEASE_MINOR_VERSION</p></td>
+<td><p>Wdgx.h</p></td>
+<td><p>4</p></td>
+<td><p>Minor version number of
+AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p>WDGx_AR_RELEASE_REVISION_VERSION</p></td>
+<td><p>Wdgx.h</p></td>
+<td><p>0</p></td>
+<td><p>Revision version number of
+AUTOSAR specification</p></td>
+</tr>
+<tr class="row-odd"><td><p>WDGx_SW_MAJOR_VERSION</p></td>
+<td><p>Wdgx.h</p></td>
+<td><p>1</p></td>
+<td><p>Major version number of
+this driver</p></td>
+</tr>
+<tr class="row-even"><td><p>WDGx_SW_MINOR_VERSION</p></td>
+<td><p>Wdgx.h</p></td>
+<td><p>0</p></td>
+<td><p>Minor version number of
+this driver</p></td>
+</tr>
+<tr class="row-odd"><td><p>WDGx_SW_PATCH_VERSION</p></td>
+<td><p>Wdgx.h</p></td>
+<td><p>0</p></td>
+<td><p>Patch version number of
+this driver</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="eb-tresos">
+<h2 id="eb-tresos"><span class="section-number">3.13.3.3. </span>EB Tresos配置<a class="headerlink" href="#eb-tresos" title="Link to this heading">¶</a></h2>
+<p>本章内容根据WDG模块选择了一些参数。
+实际内容根据相应模块的EB配置参数进行了补充。</p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Module Name</strong></p></td>
+<td><p>Wdg</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Module
+Description</strong></p></td>
+<td><p>Configuration of the
+WDG(Watchdog)
+module.</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Post-Build
+Variant
+Support</strong></p></td>
+<td><p>TRUE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Supported
+Config
+Variants</strong></p></td>
+<td><p>VARIANT-LINK-TIME,
+VARIANT-POST-BUILD,
+VARIANT-PRE-COMPILE</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Included
+Containers</strong></p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Container Name</strong></p></td>
+<td><p><strong>Multiplicity</strong></p></td>
+<td><p><strong>Scope / Dependency</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>WdgDemEventParameterRefs</p></td>
+<td colspan="2"><dl>
+<dt>0 .. 1             | Container for the references to</dt><dd><div class="line-block">
+<div class="line">DemEventParameter elements which</div>
+<div class="line">shall be invoked using the API</div>
+<div class="line">Dem_SetEventStatus in case the</div>
+<div class="line">corresponding error occurs. The</div>
+<div class="line">EventId is taken from the referenced</div>
+<div class="line">DemEventParameter’s DemEventId</div>
+<div class="line">symbolic value. The standardized</div>
+<div class="line">errors are provided in this container</div>
+<div class="line">and can be extended by</div>
+<div class="line">vendor-specific error references.</div>
+</div>
+</dd>
+</dl>
+</td>
+</tr>
+<tr class="row-even"><td><p>WdgGeneral</p></td>
+<td><p>1</p></td>
+<td><p>All general parameters of the
+watchdog driver are collected here.</p></td>
+</tr>
+<tr class="row-odd"><td><p>WdgPublishedInformation</p></td>
+<td><p>1</p></td>
+<td><p>Container holding all WDG specific
+published information parameters.</p></td>
+</tr>
+<tr class="row-even"><td><p>WdgSettingsConfig</p></td>
+<td><p>1</p></td>
+<td><p>Configuration items for the different
+watchdog settings, including those
+for external watchdog hardware.</p>
+<p>Note: All postbuild parameters are
+handled via this container.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<section id="wdgdemeventparameterrefs">
+<h3 id="wdgdemeventparameterrefs"><span class="section-number">3.13.3.3.1. </span>容器: WdgDemEventParameterRefs<a class="headerlink" href="#wdgdemeventparameterrefs" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container
+Name</strong></p></td>
+<td><p>WdgDemEventParameterRefs</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Container for the references to DemEventParameter
+elements which shall be invoked using the API
+Dem_SetEventStatus in case the corresponding error
+occurs. The EventId is taken from the referenced
+DemEventParameter’s DemEventId symbolic value. The
+standardized errors are provided in this container
+and can be extended by vendor-specific error
+references.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td><p>–</p></td>
+</tr>
+</tbody>
+</table>
+<section id="wdg-e-disable-rejected">
+<h4 id="wdg-e-disable-rejected"><span class="section-number">3.13.3.3.1.1. </span>参数: WDG_E_DISABLE_REJECTED<a class="headerlink" href="#wdg-e-disable-rejected" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WDG_E_DISABLE_REJECTED</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Reference to the
+DemEventParameter which
+shall be issued when the
+error “Initialization or
+mode switch failed
+because it would disable
+the watchdog” has
+occurred. All instances should be same.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Symbolic name reference
+to [ DemEventParameter ]</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdg-e-mode-failed">
+<h4 id="wdg-e-mode-failed"><span class="section-number">3.13.3.3.1.2. </span>参数: WDG_E_MODE_FAILED<a class="headerlink" href="#wdg-e-mode-failed" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WDG_E_MODE_FAILED</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Reference to the
+DemEventParameter which
+shall be issued when the
+error “Setting a
+watchdog mode failed
+(during initialization
+or mode switch)” has
+occurred. All instances should be same.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Symbolic name reference
+to [ DemEventParameter ]</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdggeneral">
+<h4 id="wdggeneral"><span class="section-number">3.13.3.3.1.3. </span>容器: WdgGeneral<a class="headerlink" href="#wdggeneral" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container
+Name</strong></p></td>
+<td><p>WdgGeneral</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>All general parameters of the watchdog driver are
+collected here.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td><p>–</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgdeverrordetect">
+<h4 id="wdgdeverrordetect"><span class="section-number">3.13.3.3.1.4. </span>参数: WdgDevErrorDetect<a class="headerlink" href="#wdgdeverrordetect" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgDevErrorDetect</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Switches the development
+error detection and
+notification on or off.
+All instances should be same.</p>
+<p>TRUE: detection and
+notification is enabled.</p>
+<p>FALSE: detection and
+notification is
+disabled.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE or FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdginstancebindtocore">
+<h4 id="wdginstancebindtocore"><span class="section-number">3.13.3.3.1.5. </span>参数: WdgInstanceBindToCore<a class="headerlink" href="#wdginstancebindtocore" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgInstanceBindToCore</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Switches if this WDG instance
+should bind to core and choose
+which core to run in.
+All instances should be same true or false.</p>
+<p>TRUE: (Recommended) User must choose
+which core should this WDG instance run in.</p>
+<p>FALSE: This WDG instance will run in
+a free way without core restriction.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>Horizon specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE or FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucEnumrationParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0~x</p></td>
+<td></td>
+<td><p>x determined
+by MCU RTE
+core nums</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgdisableallowed">
+<h4 id="wdgdisableallowed"><span class="section-number">3.13.3.3.1.6. </span>参数: WdgDisableAllowed<a class="headerlink" href="#wdgdisableallowed" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgDisableAllowed</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Compile switch to allow
+or forbid disabling the
+watchdog driver during
+runtime. All instances should be same</p>
+<p>True: Disabling the
+watchdog driver at
+runtime is allowed.
+False: Disabling the
+watchdog driver at
+runtime is not allowed.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE or FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>–</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>Safety relevant compile
+switch, this has to be
+in accordance with the
+corresponding settings
+for the watchdog
+manager.</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgindex">
+<h4 id="wdgindex"><span class="section-number">3.13.3.3.1.7. </span>参数: WdgIndex<a class="headerlink" href="#wdgindex" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgIndex</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Specifies the InstanceId
+of this module instance.
+If only one instance is
+present it shall have
+the Id 0.
+Not used in our
+configuration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucIntegerParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 255</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>–</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdginitialtimeout">
+<h4 id="wdginitialtimeout"><span class="section-number">3.13.3.3.1.8. </span>参数: WdgInitialTimeout<a class="headerlink" href="#wdginitialtimeout" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgInitialTimeout</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>The initial timeout
+(sec) for the trigger
+condition to be
+initialized during Init
+function. It shall be
+not larger than
+WdgMaxTimeout.
+Not used in our
+configuration.
+We use
+WdgInstanceInitialTimeout
+configuration to realize
+similar functions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucFloatParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 65.535(s)</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>–</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgmaxtimeout">
+<h4 id="wdgmaxtimeout"><span class="section-number">3.13.3.3.1.9. </span>参数: WdgMaxTimeout<a class="headerlink" href="#wdgmaxtimeout" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgMaxTimeout</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>The maximum timeout
+(sec) to which the
+watchdog trigger
+condition can be
+initialized.
+Not used in our
+configuration.
+We use
+WdgInstanceMaxTimeout
+configuration
+to realize
+similar functions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucFloatParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 65.535(s)</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>–</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgrunarea">
+<h4 id="wdgrunarea"><span class="section-number">3.13.3.3.1.10. </span>参数: WdgRunArea<a class="headerlink" href="#wdgrunarea" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgRunArea</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Represents the watchdog
+driver execution area is
+either from ROM(Flash)
+or RAM as required with
+the particular
+microcontroller.
+Not used in our
+configuration.
+We only run in ram area.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucEnumerationParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>RAM or ROM</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Post-Build
+Variant
+Multiplicity</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgtriggerlocation">
+<h4 id="wdgtriggerlocation"><span class="section-number">3.13.3.3.1.11. </span>参数: WdgTriggerLocation<a class="headerlink" href="#wdgtriggerlocation" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgTriggerLocation</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Location (memory
+address) of the watchdog
+trigger routine.
+Not used in our
+configuration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucFunctionNameDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>–</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Post-Build
+Variant
+Multiplicity</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>Only relevant if
+provided by hardware and
+needed by the system.</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgversioninfoapi">
+<h4 id="wdgversioninfoapi"><span class="section-number">3.13.3.3.1.12. </span>参数: WdgVersionInfoApi<a class="headerlink" href="#wdgversioninfoapi" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgVersionInfoApi</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Compile switch to enable
+or disable the version
+information API</p>
+<p>True: API enabled</p>
+<p>False: API disabled</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE or FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgecucpartitionref">
+<h4 id="wdgecucpartitionref"><span class="section-number">3.13.3.3.1.13. </span>参数: WdgEcucPartitionRef<a class="headerlink" href="#wdgecucpartitionref" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgEcucPartitionRef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Maps the WDG driver to
+zero or one ECUC
+partitions to make the
+modules API available in
+this partition.
+Not used in our
+configuration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Post-Build
+Variant
+Multiplicity</strong></p></td>
+<td><p>TRUE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>TRUE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Multiplicity
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>ECU</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgdemreporterror">
+<h4 id="wdgdemreporterror"><span class="section-number">3.13.3.3.1.14. </span>参数: WdgDemReportError<a class="headerlink" href="#wdgdemreporterror" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgDemReportError</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Switches the Dem Error
+Reporting on or off.
+All instances should be same.</p>
+<p>TRUE:  Dem Error Report
+is enabled.</p>
+<p>FALSE:  Dem Error Report
+is disabled.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>Horizon Robotics
+specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE or FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgenableflushbyself">
+<h4 id="wdgenableflushbyself"><span class="section-number">3.13.3.3.1.15. </span>参数: WdgEnableFlushByself<a class="headerlink" href="#wdgenableflushbyself" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgEnableFlushByself</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Decide whether to use
+the timing time of the
+Gpt module or the
+timeout time of the WDG
+hardware itself as the
+time for
+Wdg_SetTriggerCondition
+flush.</p>
+<p>TRUE: Use the timeout
+time of the WDG hardware
+to flush.</p>
+<p>FALSE: Use the timing
+time of the Gpt module
+to flush.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>Horizon Robotics
+specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE or FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="gptsourceclock">
+<h4 id="gptsourceclock"><span class="section-number">3.13.3.3.1.16. </span>参数: GptSourceClock<a class="headerlink" href="#gptsourceclock" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>GptSourceClock</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>The Gpt Source Clock
+Frequency(kHz) used
+for WDG.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>Horizon Robotics
+specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucFloatParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>–</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>40.0</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgenablemonitortask">
+<h4 id="wdgenablemonitortask"><span class="section-number">3.13.3.3.1.17. </span>参数: WdgEnableMonitorTask<a class="headerlink" href="#wdgenablemonitortask" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgEnableMonitorTask</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Decide whether WDG
+Monitor Task is enabled.</p>
+<p>TRUE: WDG Monitor Task
+is enabled.</p>
+<p>FALSE: WDG Monitor Task
+is disabled.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>Horizon Robotics
+specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE or FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgenabledebugmode">
+<h4 id="wdgenabledebugmode"><span class="section-number">3.13.3.3.1.18. </span>参数: WdgEnableDebugMode<a class="headerlink" href="#wdgenabledebugmode" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgEnableDebugMode</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Decide whether WDG
+Debug mode is enabled.</p>
+<p>TRUE: WDG Debug mode
+is enabled.</p>
+<p>FALSE: WDG Debug mode
+is disabled.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>Horizon Robotics
+specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE or FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="wdgsettingsconfig">
+<h3 id="wdgsettingsconfig"><span class="section-number">3.13.3.3.2. </span>容器: WdgSettingsConfig<a class="headerlink" href="#wdgsettingsconfig" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container
+Name</strong></p></td>
+<td><p>WdgSettingsConfig</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Configuration items for the different watchdog
+settings, including those for external watchdog
+hardware. Note: All postbuild parameters are handled
+via this container.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td><p>–</p></td>
+</tr>
+</tbody>
+</table>
+<section id="wdginstanceinitialtimeout">
+<h4 id="wdginstanceinitialtimeout"><span class="section-number">3.13.3.3.2.1. </span>参数: WdgInstanceInitialTimeout<a class="headerlink" href="#wdginstanceinitialtimeout" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgInstanceInitialTimeout</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>The initial timeout
+(sec) for the trigger
+condition to be
+initialized during Init
+function for specific
+WDG instance. It shall be
+not larger than
+WdgInstanceMaxTimeout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>Horizon Robotics
+specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucFloatParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 65.535(s)</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>5.0</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdginstancemaxtimeout">
+<h4 id="wdginstancemaxtimeout"><span class="section-number">3.13.3.3.2.2. </span>参数: WdgInstanceMaxTimeout<a class="headerlink" href="#wdginstancemaxtimeout" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgInstanceMaxTimeout</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>The maximum timeout
+(sec) to which the
+watchdog trigger
+condition can be
+initialized.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>Horizon Robotics
+specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucFloatParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 65.535(s)</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>65.535</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdginstancecallbacknotification">
+<h4 id="wdginstancecallbacknotification"><span class="section-number">3.13.3.3.2.3. </span>参数: WdgInstanceCallbackNotification<a class="headerlink" href="#wdginstancecallbacknotification" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td colspan="3"><p>WdgInstanceCallbackNotification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="5"><p>WdgInstanceCallbackNotification
+is only usable when
+WdgEnableFlushByself,
+WdgWindowMode and
+WdgInterruptMode are all
+enabled. Users can customize
+the name and content of this
+callback function, which will
+be called when the WDG triggers
+an interrupt for the first
+timeout.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td colspan="3"><p>Horizon Robotics
+specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td colspan="3"><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td colspan="3"><p>EcucFunctionNameDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td colspan="3"><p>–</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td colspan="3"><p>NULL_PTR</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td colspan="3"><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td colspan="4"><p>Pre-compile time</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td colspan="4"><p>Link time</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td colspan="4"><p>Post-build time</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td colspan="4"><p>Local</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td colspan="4"><p>None</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdginstancedefaultmode">
+<h4 id="wdginstancedefaultmode"><span class="section-number">3.13.3.3.2.4. </span>参数: WdgInstanceDefaultMode<a class="headerlink" href="#wdginstancedefaultmode" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgInstanceDefaultMode</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Default mode for
+watchdog driver
+initialization.</p>
+<p>ImplementationType:
+WdgIf_ModeType</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucEnumerationParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>WDGIF_FAST_MODE
+WDGIF_SLOW_MODE
+WDGIF_OFF_MODE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>WDGIF_SLOW_MODE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>X</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>X</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>“Off” mode only possible
+if disabling the
+watchdog driver is
+allowed.</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgwindowmode">
+<h4 id="wdgwindowmode"><span class="section-number">3.13.3.3.2.5. </span>参数: WdgWindowMode<a class="headerlink" href="#wdgwindowmode" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgWindowMode</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Decide whether WDG
+hardware setting is
+window mode or normal
+mode.</p>
+<p>TRUE: WDG hardware
+setting is window mode.</p>
+<p>FALSE: WDG hardware
+setting is normal mode.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>Horizon Robotics
+specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE or FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdginterruptmode">
+<h4 id="wdginterruptmode"><span class="section-number">3.13.3.3.2.6. </span>参数: WdgInterruptMode<a class="headerlink" href="#wdginterruptmode" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgInterruptMode</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>WdgInterruptMode is only
+usable when WdgWindowMode      |
+is enabled, it decides
+that when first timeout
+comes in window mode,
+whether to trigger an
+interrupt.</p>
+<p>TRUE: Trigger an
+interrupt when first
+timeout comes in window
+mode.</p>
+<p>FALSE: Do not trigger an
+interrupt when first
+timeout comes in window
+mode.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>Horizon Robotics
+specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE or FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgsettingsslow">
+<h4 id="wdgsettingsslow"><span class="section-number">3.13.3.3.2.7. </span>容器: WdgSettingsSlow<a class="headerlink" href="#wdgsettingsslow" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container
+Name</strong></p></td>
+<td><p>WdgSettingsSlow</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Hardware dependent settings for
+the watchdog driver’s “slow” mode.
+The difference in the hardware settings
+between slow mode and fast mode should only
+be WdgTimeoutPeriod.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td><p>–</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgTimeoutPeriod</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>WDG hardware timeout
+period.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>Horizon Robotics
+specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucFloatParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 65.535(s)</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>0.2</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgsettingsfast">
+<h4 id="wdgsettingsfast"><span class="section-number">3.13.3.3.2.8. </span>容器: WdgSettingsFast<a class="headerlink" href="#wdgsettingsfast" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container
+Name</strong></p></td>
+<td><p>WdgSettingsFast</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Hardware dependent settings for the
+watchdog driver’s “fast” mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td><p>–</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgTimeoutPeriod</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>WDG hardware timeout
+period.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>Horizon Robotics
+specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Type</strong></p></td>
+<td><p>EcucFloatParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 65.535(s)</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>0.1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgsettingsoff">
+<h4 id="wdgsettingsoff"><span class="section-number">3.13.3.3.2.9. </span>容器: WdgSettingsOff<a class="headerlink" href="#wdgsettingsoff" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container
+Name</strong></p></td>
+<td><p>WdgSettingsOff</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Hardware dependent settings for the
+watchdog driver’s “off” mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td><p>–</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="wdgexternalconfiguration">
+<h4 id="wdgexternalconfiguration"><span class="section-number">3.13.3.3.2.10. </span>容器: WdgExternalConfiguration<a class="headerlink" href="#wdgexternalconfiguration" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container
+Name</strong></p></td>
+<td><p>WdgExternalConfiguration</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Configuration items for an external watchdog
+hardware</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td><p>–</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>WdgExternalContainerRef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Reference to either:
+a DioChannelGroup
+container in case
+is connected via DIO
+pins,</p>
+<p>an
+SpiSequenceConfiguration
+container in case the
+watchdog hardware is
+accessed via SPI.</p>
+<p>Not used in our
+configuration.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Post-Build
+Variant
+Multiplicity</strong></p></td>
+<td><p>TRUE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>TRUE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Multiplicity
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>All Variants</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="commonpublishedinformation">
+<h3 id="commonpublishedinformation"><span class="section-number">3.13.3.3.3. </span>容器: CommonPublishedInformation<a class="headerlink" href="#commonpublishedinformation" title="Link to this heading">¶</a></h3>
+<section id="ar-release-major-version">
+<h4 id="ar-release-major-version"><span class="section-number">3.13.3.3.3.1. </span>Ar Release Major Version<a class="headerlink" href="#ar-release-major-version" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>Ar Release Major Version</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Major version number of
+AUTOSAR specification on
+which the driver is
+based on.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 255</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>4</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ar-release-minor-version">
+<h4 id="ar-release-minor-version"><span class="section-number">3.13.3.3.3.2. </span>Ar Release Minor Version<a class="headerlink" href="#ar-release-minor-version" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>Ar Release Minor Version</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Minor version number of
+AUTOSAR specification on
+which the driver is
+based on.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 255</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>4</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ar-release-revision-version">
+<h4 id="ar-release-revision-version"><span class="section-number">3.13.3.3.3.3. </span>Ar Release Revision Version<a class="headerlink" href="#ar-release-revision-version" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>Ar Release Revision
+Version</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Revision version number
+of AUTOSAR specification
+on which the driver is
+based on.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 255</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+Value</strong></p></td>
+<td><p>0</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="vendor-id">
+<h4 id="vendor-id"><span class="section-number">3.13.3.3.3.4. </span>Vendor Id<a class="headerlink" href="#vendor-id" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>Vendor Id</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Vendor Id according to AUTOSAR vendor
+list</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>196</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="module-id">
+<h4 id="module-id"><span class="section-number">3.13.3.3.3.5. </span>Module Id<a class="headerlink" href="#module-id" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>Module Id</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Module Id according to AUTOSAR module
+list</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>102</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sw-major-version">
+<h4 id="sw-major-version"><span class="section-number">3.13.3.3.3.6. </span>Sw Major Version<a class="headerlink" href="#sw-major-version" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>Sw Major Version</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Major version number of this driver</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sw-minor-version">
+<h4 id="sw-minor-version"><span class="section-number">3.13.3.3.3.7. </span>Sw Minor Version<a class="headerlink" href="#sw-minor-version" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>Sw Minor Version</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Minor version number of this driver</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sw-patch-version">
+<h4 id="sw-patch-version"><span class="section-number">3.13.3.3.3.8. </span>Sw Patch Version<a class="headerlink" href="#sw-patch-version" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>Sw Patch Version</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Patch version number of this driver</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_mcallcdd_wdg_1_overview.html" title="3.13.2. 概览"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.13.2. </span>概览 </span>
+              </div>
+            </a>
+          
+          
+            <a href="mcu_mcallcdd_wdg_3_api.html" title="3.13.4. 应用程序接口"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.13.4. </span>应用程序接口 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

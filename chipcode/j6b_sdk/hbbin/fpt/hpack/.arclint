@@ -1,0 +1,19 @@
+{
+    "linters": {
+        "c": {
+            "type": "horizon-cpplint",
+            "severity": {
+                "whitespace/tab": "disabled",
+                "whitespace/comments": "disabled",
+                "whitespace/empty_conditional_body": "disabled",
+                "readability/casting": "disabled",
+                "runtime/int": "disabled",
+                "build/include_subdir": "disabled"
+            },
+            "flags": ["--extensions=h,c", "--linelength=120"],
+            "include": ["(\\.h$)", "(\\.c$)"],
+            "exclude": ["(^tools/)", "(^utils/benchmark/)","(^include/soc/sigi[ep]*/r0p[0-9]*/auto_reg/)",
+            "(^tests/sigi/vdsp/stl/)","(^tests/sigi/vdsp/saHistogramKernels)"]
+        }
+    }
+}

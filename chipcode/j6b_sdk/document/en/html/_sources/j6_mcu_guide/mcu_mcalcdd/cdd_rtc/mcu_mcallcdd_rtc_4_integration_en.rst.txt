@@ -1,0 +1,31 @@
+Integration Guide
+=====================================================================
+
+Example Description
+---------------------------------------------------------------------
+
+Example 1:
+
+Read RTC time through the RTC interface.
+
+.. code:: c
+
+    Rtc_BinaryTime RtcBinTime;
+    Rtc_ReadBinTime(0, &RtcBinTime);
+
+Example 2:
+
+Set RTC time through the RTC interface.
+
+.. code:: c
+
+    Rtc_BinaryTime RtcBinTime;
+    RtcBinTime.sec = 1000;
+    RtcBinTime.nsec = 1000;
+    Rtc_SoftTimeSet (0, &RtcBinTime);
+
+
+Multicore Support
+---------------------------------------------------------------------
+
+RTC has only one instance and can be used on different cores. There is no additional configurations.

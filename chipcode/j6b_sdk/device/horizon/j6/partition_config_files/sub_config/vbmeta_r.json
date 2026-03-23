@@ -1,0 +1,15 @@
+{
+	"vbmeta_recovery": {
+		"components":[],
+		"depends": ["boot_r"],
+		"pre_cmd": [
+			"pack_avb_img.sh vbmeta vbmeta_r"
+		],
+		"fs_type": null,
+		"medium": "emmc",
+		"have_anti_ver": true,
+		"ota_update_mode": "image",
+		"part_type": "PERMANENT",
+		"size": "1m"
+	}
+}

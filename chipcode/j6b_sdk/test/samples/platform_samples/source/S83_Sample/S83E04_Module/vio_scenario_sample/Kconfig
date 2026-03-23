@@ -1,0 +1,15 @@
+menu "libvio-scenario-sample"
+
+config HB_PKG_LIBVIO_SCENARIO_SAMPLE
+    depends on HB_COMP_SAMPLE
+    select HB_PKG_LIBVIO
+    select HB_PKG_LIBHBPLAYER
+    bool "Build libvio scenario sample"
+    default y
+
+config HB_PKG_LIBVIO_SCENARIO_SAMPLE_PATH
+    depends on HB_PKG_LIBVIO_SCENARIO_SAMPLE
+    string "Path to libvio scenario sample"
+    default "test/samples/platform_samples/source/S83_Sample/S83E04_Module/vio_scenario_sample/"
+
+endmenu

@@ -1,0 +1,16 @@
+menu "service"
+
+config HB_PKG_SERVICE
+    depends on HB_COMP_HBRE
+    select HB_PKG_EXTERNAL
+    select HB_PKG_HSM_CRYPTO
+    select HB_PKG_LIBPERSISTENCY
+    select HB_PKG_LIBSECURE_STORAGE
+    bool "Build service driver"
+    default y
+
+config HB_PKG_SERVICE_PATH
+    depends on HB_PKG_SERVICE
+    string "Path to service driver"
+    default "hbre/secure_storage/src/service"
+endmenu

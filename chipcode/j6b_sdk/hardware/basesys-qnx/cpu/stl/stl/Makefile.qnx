@@ -1,0 +1,12 @@
+LIST=CPU
+EXCLUDE_OBJS=diag_kernel.o
+
+$(info MY_VAR = $(EXCLUDE_OBJS))
+
+ifndef QRECURSE
+QRECURSE=recurse.mk
+ifdef QCONFIG
+QRDIR=$(dir $(QCONFIG))
+endif
+endif
+include $(QRDIR)$(QRECURSE)

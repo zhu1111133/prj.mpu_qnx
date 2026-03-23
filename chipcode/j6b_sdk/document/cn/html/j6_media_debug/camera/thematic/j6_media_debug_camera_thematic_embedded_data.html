@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.6.2. Camera专题: EMB DATA接收解析</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="1.6.3. Camera专题: 多路Camera同步" href="j6_media_debug_camera_thematic_synchronization.html" />
+    <link rel="prev" title="1.6.1. Camera专题: 接入方案及限制说明" href="j6_media_debug_camera_thematic_schemes_and_restrictions.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_media_debug/camera/thematic/j6_media_debug_camera_thematic_embedded_data" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.6.2. Camera专题: EMB DATA接收解析 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X图像媒体模块调试手册</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">1. </span>Camera</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1.6. </span>功能专题</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">1. Camera</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_introduction.html" class="md-nav__link">1.1. 前言</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_sensor_support_list.html" class="md-nav__link">1.2. 支持模组列表</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_quick_start_manual.html" class="md-nav__link">1.3. 快速接入配置</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../development/index.html" class="md-nav__link">1.4. Sensor接入开发</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_debug_configuration.html" class="md-nav__link">1.5. 调试配置说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1.6. 功能专题</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_thematic_schemes_and_restrictions.html" class="md-nav__link">1.6.1. Camera专题: 接入方案及限制说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.6.2. Camera专题: EMB DATA接收解析 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.6.2. Camera专题: EMB DATA接收解析</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-camera-thematic-j6-media-debug-camera-thematic-embedded-data--page-root" class="md-nav__link">1.6.2. Camera专题: EMB DATA接收解析</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.6.2.1. 简述</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.6.2.2. 硬件支持</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#j6eemb" class="md-nav__link">1.6.2.2.1. J6接入EEMB</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mipiipiemb" class="md-nav__link">1.6.2.2.1.1. MIPI内IPI的EMB支持</a>
+        </li>
+        <li class="md-nav__item"><a href="#raw-emb" class="md-nav__link">1.6.2.2.1.2. RAW+EMB</a>
+        </li>
+        <li class="md-nav__item"><a href="#yuv-emb" class="md-nav__link">1.6.2.2.1.3. YUV+EMB</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#j6iemb" class="md-nav__link">1.6.2.2.2. J6接入IEMB</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.6.2.3. 软件方案</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.6.2.3.1. 接入方案</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#eemb" class="md-nav__link">1.6.2.3.1.1. EEMB接入</a>
+        </li>
+        <li class="md-nav__item"><a href="#iemb" class="md-nav__link">1.6.2.3.1.2. IEMB接入</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#embdt-0x2c" class="md-nav__link">1.6.2.3.1.2.1. EMB数据DT: 0x2C</a>
+        </li>
+        <li class="md-nav__item"><a href="#iembdt-0x1e" class="md-nav__link">1.6.2.3.1.2.2. IEMB数据DT: 0x1E</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.6.2.3.2. 解析方案</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.6.2.3.3. 使用方式</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.6.2.3.4. API说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.6.2.3.5. API使用</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#embinfo-hb-cam-emb-info" class="md-nav__link">1.6.2.3.5.1. 直接获取EMB结果INFO: HB_CAM_EMB_INFO</a>
+        </li>
+        <li class="md-nav__item"><a href="#datainfo-hb-cam-emb-data" class="md-nav__link">1.6.2.3.5.2. 先获取DATA再解析结果INFO: HB_CAM_EMB_DATA</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.6.2.4. 实现示例</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#eemb-ar0820-raw12" class="md-nav__link">1.6.2.4.1. EEMB: AR0820 RAW12</a>
+        </li>
+        <li class="md-nav__item"><a href="#iemb-isx021-bypass-yuv422" class="md-nav__link">1.6.2.4.2. IEMB: ISX021(bypass) YUV422</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.6.2.4.2.1. IEMB数据内容</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.6.2.4.2.2. 接入配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.6.2.4.2.3. 解析实现</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.6.2.5. 总结</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_thematic_synchronization.html" class="md-nav__link">1.6.3. Camera专题: 多路Camera同步</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_thematic_diag.html" class="md-nav__link">1.6.4. Camera专题: 诊断实现与使用说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_thematic_self_recovery.html" class="md-nav__link">1.6.5. Camera专题: 自恢复功能使用说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_thematic_partial_good.html" class="md-nav__link">1.6.6. Camera专题: 带故障启动使用说明</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_faq.html" class="md-nav__link">1.7. FAQ</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../cim/index.html" class="md-nav__link">2. CIM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../isp/index.html" class="md-nav__link">3. ISP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../display/index.html" class="md-nav__link">4. IDE</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pym/index.html" class="md-nav__link">5. PYM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../gdc/index.html" class="md-nav__link">6. GDC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../video/index.html" class="md-nav__link">7. CODEC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vio_config/index.html" class="md-nav__link">8. 视频通路配置指南</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-camera-thematic-j6-media-debug-camera-thematic-embedded-data--page-root" class="md-nav__link">1.6.2. Camera专题: EMB DATA接收解析</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.6.2.1. 简述</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.6.2.2. 硬件支持</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#j6eemb" class="md-nav__link">1.6.2.2.1. J6接入EEMB</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mipiipiemb" class="md-nav__link">1.6.2.2.1.1. MIPI内IPI的EMB支持</a>
+        </li>
+        <li class="md-nav__item"><a href="#raw-emb" class="md-nav__link">1.6.2.2.1.2. RAW+EMB</a>
+        </li>
+        <li class="md-nav__item"><a href="#yuv-emb" class="md-nav__link">1.6.2.2.1.3. YUV+EMB</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#j6iemb" class="md-nav__link">1.6.2.2.2. J6接入IEMB</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.6.2.3. 软件方案</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.6.2.3.1. 接入方案</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#eemb" class="md-nav__link">1.6.2.3.1.1. EEMB接入</a>
+        </li>
+        <li class="md-nav__item"><a href="#iemb" class="md-nav__link">1.6.2.3.1.2. IEMB接入</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#embdt-0x2c" class="md-nav__link">1.6.2.3.1.2.1. EMB数据DT: 0x2C</a>
+        </li>
+        <li class="md-nav__item"><a href="#iembdt-0x1e" class="md-nav__link">1.6.2.3.1.2.2. IEMB数据DT: 0x1E</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.6.2.3.2. 解析方案</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.6.2.3.3. 使用方式</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.6.2.3.4. API说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.6.2.3.5. API使用</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#embinfo-hb-cam-emb-info" class="md-nav__link">1.6.2.3.5.1. 直接获取EMB结果INFO: HB_CAM_EMB_INFO</a>
+        </li>
+        <li class="md-nav__item"><a href="#datainfo-hb-cam-emb-data" class="md-nav__link">1.6.2.3.5.2. 先获取DATA再解析结果INFO: HB_CAM_EMB_DATA</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.6.2.4. 实现示例</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#eemb-ar0820-raw12" class="md-nav__link">1.6.2.4.1. EEMB: AR0820 RAW12</a>
+        </li>
+        <li class="md-nav__item"><a href="#iemb-isx021-bypass-yuv422" class="md-nav__link">1.6.2.4.2. IEMB: ISX021(bypass) YUV422</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.6.2.4.2.1. IEMB数据内容</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.6.2.4.2.2. 接入配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.6.2.4.2.3. 解析实现</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.6.2.5. 总结</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="camera-emb-data">
+<h1 id="j6-media-debug-camera-thematic-j6-media-debug-camera-thematic-embedded-data--page-root"><span class="section-number">1.6.2. </span>Camera专题: EMB DATA接收解析<a class="headerlink" href="#j6-media-debug-camera-thematic-j6-media-debug-camera-thematic-embedded-data--page-root" title="Link to this heading">¶</a></h1>
+<section id="id1">
+<span id="id2"></span><h2 id="id1"><span class="section-number">1.6.2.1. </span>简述<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>对于部分sensor，除视频流数据输出外，一般还支持EMB DATA数据输出功能，可将当前帧的AE/AWB及诊断相关信息发送给SOC处理。</p>
+<p>此处EMB DATA的概念实际是引用的MIPI CSI协议中的Embedded Data数据格式: 0x12。</p>
+<p><img alt="image10" src="../../../_images/image118.png"/></p>
+<p>其本义为MIPI协议中嵌入在数据行头部或尾部的N(&gt;=0)行的0x12类型的数据，如下：</p>
+<p><img alt="image11" src="../../../_images/image126.png"/></p>
+<p>除上述本义的EMB DATA外，还引申出图像数据内嵌的EMB DATA数据，差异是该几行数据所用的数据格式不是0x12，而是使用与图像数据同样的格式(如: RAW12-0x2C,YUV422-0x1E)，该类数据可以被当做图像数据接入(分辨率会多几行)再解析使用。</p>
+<p>为描述方便并做区分，以下将原生EMB DATA(与图像格式分开，为0x12)称为 <strong>EEMB</strong> (Extra Embedded data)，将内嵌EMB DATA(与图像数据格式相同)称为 <strong>IEMB</strong> (Internal Embedded data)。</p>
+<p>J6要接入EMB DATA数据的场景，对于该原生0x12类型的EEMB，CIM可支持直接接入，对于图像嵌入的IEMB，则需一定的裁剪配置。</p>
+</section>
+<section id="id3">
+<h2 id="id3"><span class="section-number">1.6.2.2. </span>硬件支持<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<section id="j6eemb">
+<h3 id="j6eemb"><span class="section-number">1.6.2.2.1. </span>J6接入EEMB<a class="headerlink" href="#j6eemb" title="Link to this heading">¶</a></h3>
+<p>与图像数据同类型的IEMB，需按图像数据接入， <strong>不适用此类情况</strong> ，以下仅列出0x12类型EEMB接入，在J6上支持的方案。</p>
+<p>CIM模块对IEMB数据接入支持，同时对于真正意义的EEMB(0x12类型)也可支持。</p>
+<p>其中每路RAW使用1个通道，每路YUV使用2个通道(Y+UV)。</p>
+<section id="mipiipiemb">
+<h4 id="mipiipiemb"><span class="section-number">1.6.2.2.1.1. </span>MIPI内IPI的EMB支持<a class="headerlink" href="#mipiipiemb" title="Link to this heading">¶</a></h4>
+<p>对于MIPI RX模块而言，其本身是支持IPI内嵌DATA与EMB DATA的，其内有一个专门的pin ipi_embedded用于指示当前传输的数据是否有EEMB(0x12)类似数据，如下：</p>
+<p><img alt="image15" src="../../../_images/image154.png"/></p>
+<p>对于RX的IPI配置，其通过datatype寄存器的bit8使能，如下：</p>
+<p><img alt="image16" src="../../../_images/image164.png"/></p>
+<p>对于MIPI RX而言，在使能上述配置(datatype.bit8=1)之后，才会解析0x12数据类型，并将其从指定的IPI通道输出给后级CIM模块内接入。</p>
+<p>对于不同的数据类型，其后级CIM模块内的接收处理有所不同，在接收EEMB时也有所差异。</p>
+</section>
+<section id="raw-emb">
+<h4 id="raw-emb"><span class="section-number">1.6.2.2.1.2. </span>RAW+EMB<a class="headerlink" href="#raw-emb" title="Link to this heading">¶</a></h4>
+<p>RAW数据只使用1个通道，CIM中有一个独立的EMB通道可用来收取EMB数据，因此对于RAW+EMB，CIM可同时收取。</p>
+<ul class="simple">
+<li><p>限制：</p>
+<ul>
+<li><p>EMB格式仅支持0x12。</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="yuv-emb">
+<h4 id="yuv-emb"><span class="section-number">1.6.2.2.1.3. </span>YUV+EMB<a class="headerlink" href="#yuv-emb" title="Link to this heading">¶</a></h4>
+<p>YUV与EMB同时接入时，情况与上述RAW+EMB基本相同，EMB使用独立通道。</p>
+<p>YUV数据本身就要使用2个通道，因此单表IPI不支持同时存储YUV+EMB。</p>
+<p>但可以通过2路IPI接收该数据(相当于MIPI多拷贝了一份给到CIM)，再分别接收YUV与EMB。</p>
+<p>YUV+EMB，单IPI无法接收。</p>
+<p>可通过多IPI分别接收YUV与EMB，但要占用2路IPI，1个RX最多只能接2路。</p>
+<ul class="simple">
+<li><p>限制:</p>
+<ul>
+<li><p>同上RAW+EMB。</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section id="j6iemb">
+<h3 id="j6iemb"><span class="section-number">1.6.2.2.2. </span>J6接入IEMB<a class="headerlink" href="#j6iemb" title="Link to this heading">¶</a></h3>
+<p>对于与图像数据同类型的IEMB数据，当图像数据接入(分辨率多几行)，理论上只要图像数据能无损接入到J6的DDR内，之后应该就可以进行拆解并解析使用。</p>
+<p>CIM模块本身具有ROI裁剪模块，可以指定行首或行尾数据裁剪输出，作为EMB数据接入使用。</p>
+</section>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">1.6.2.3. </span>软件方案<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<section id="id5">
+<h3 id="id5"><span class="section-number">1.6.2.3.1. </span>接入方案<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>对于EMB DATA接入，按其数据类型划分，有以下：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>类型</p></th>
+<th class="head"><p>场景</p></th>
+<th class="head"><p>数据格式</p></th>
+<th class="head"><p>EMB格式</p></th>
+<th class="head"><p>EMB位置</p></th>
+<th class="head"><p>接入情况</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RAW</p></td>
+<td><p>EEMB:</p>
+<p>RAW+EMB</p>
+</td>
+<td><p>0x2C: RAW12</p></td>
+<td><p>0x12: EMB</p></td>
+<td><p>行首/行尾 n行</p></td>
+<td><p>CIM支持</p></td>
+<td><p>目前支持:</p>
+<p>hb_cam_get_data(HB_CAM_EMB_DATA)</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>IEMB:
+RAW&amp;EMB</p></td>
+<td><p>0x2C: RAW12</p></td>
+<td><p>0x2C: RAW12</p></td>
+<td><p>行首/行尾 n行</p></td>
+<td><p>CIM 支持(RAW中提取)</p></td>
+<td><p>目前不支持CIM中提取EMB:</p>
+<p>在RAW数据中</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>YUV</p></td>
+<td><p>EEMB:</p>
+<p>YUV+EMB</p>
+</td>
+<td><p>0x1E: YUV422</p></td>
+<td><p>0x12: EMB</p></td>
+<td><p>行首/行尾 n行</p></td>
+<td><p>CIM部分支持(消耗IPI)</p></td>
+<td><p>目前支持: 但最多2路</p>
+<p>hb_cam_get_data(HB_CAM_EMB_DATA)</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>IEMB:</p>
+<p>YUV&amp;EMB</p>
+</td>
+<td><p>0x1E: YUV422</p></td>
+<td><p>0x1E: YUV422</p></td>
+<td><p>行首/行尾 n行</p></td>
+<td><p>CIM/PYM支持(YUV中提取)</p>
+<p><strong>只有EMB在奇数行会保留UV</strong></p>
+</td>
+<td><p>目前已支持CIM中提取EMB:</p>
+<p>在YUV数据中</p>
+</td>
+</tr>
+</tbody>
+</table>
+<section id="eemb">
+<h4 id="eemb"><span class="section-number">1.6.2.3.1.1. </span>EEMB接入<a class="headerlink" href="#eemb" title="Link to this heading">¶</a></h4>
+<p>对于原生0x12数据类型的EEMB接入，其直接通过配置MIPI RX使能embedded_data，之后需从CIM中获取EMB数据使用。</p>
+<p>对于RAW+EMB，有如下：</p>
+<p><img alt="image19" src="../../../_images/image19.jpeg"/></p>
+<p>对于YUV+EMB，有如下：需消耗额外的IPI才可接入。</p>
+<p><img alt="image20" src="../../../_images/image20.jpeg"/></p>
+<p>其中EEMB(0x12)部分的数据通路接入如下：最终通过ioctl方式从CIM获取EMB数据帧使用。</p>
+<p><img alt="image21" src="../../../_images/image2110.png"/></p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>对于EEMB方式，可通过RX接入CIM的EMB通道实现，可通过各RX接入使用。</p>
+</div>
+</section>
+<section id="iemb">
+<h4 id="iemb"><span class="section-number">1.6.2.3.1.2. </span>IEMB接入<a class="headerlink" href="#iemb" title="Link to this heading">¶</a></h4>
+<p>对于嵌入数据内的IEMB数据，其通路有如下：</p>
+<p><img alt="image22" src="../../../_images/image22.jpeg"/></p>
+<p>此处接入时当作有效数据接入，因此需要下DDR的模块驱动(此处为CIM)进行数据拆解，将指定行的数据单独拷贝出来作为EMB数据使用，之后管理buffer向上提供使用接口。</p>
+<p><img alt="image23" src="../../../_images/image233.png"/></p>
+<section id="embdt-0x2c">
+<h5 id="embdt-0x2c"><span class="section-number">1.6.2.3.1.2.1. </span>EMB数据DT: 0x2C<a class="headerlink" href="#embdt-0x2c" title="Link to this heading">¶</a></h5>
+<p>对于RAW类型的DATA，内嵌EMB信息，其RAW数据可直接通过CIM下到DDR后获取，因此理论上可完成截取并组成EMB数据，供统一接口使用。</p>
+<p>但目前未有实际项目需求，暂未实现。</p>
+</section>
+<section id="iembdt-0x1e">
+<h5 id="iembdt-0x1e"><span class="section-number">1.6.2.3.1.2.2. </span>IEMB数据DT: 0x1E<a class="headerlink" href="#iembdt-0x1e" title="Link to this heading">¶</a></h5>
+<p>此IEMB数据类型为0x1E，被当做图像数据接入。</p>
+<p>通过 <strong>RX</strong> 接入，只能进 <strong>CIM</strong> 处理，对于YUV数据，CIM内的处理有如下：</p>
+<p><img alt="image24" src="../../../_images/image241.png"/></p>
+<ul class="simple">
+<li><p>环视YUV422进RX/CIM，到DDR已成YUV420SP， <strong>原始UV丢失</strong>。</p></li>
+<li><p>IEMB发送按UYVU排布，部分信息存储在UV内， <strong>信息可能会丢失</strong> 。</p></li>
+<li><p>CIM的YUV422-&gt;YUV420SP，其实现为隔行取UV：</p></li>
+<li><p>0 - 2 - 4 - … 行的UV使用 -&gt; <strong>上述首行IEMB的UV信息会保留</strong>。</p></li>
+<li><p>1 - 3 - 5 - … 行的UV丢弃。</p></li>
+</ul>
+<p>因此对于位于首行的YUV内嵌IEMB，可支持CIM解析接入使用。</p>
+</section>
+</section>
+</section>
+<section id="id6">
+<h3 id="id6"><span class="section-number">1.6.2.3.2. </span>解析方案<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p>由于EMB数据的排布与格式都为sensor定制，因此需在sensor库中增加一个API，用于实现对EMB的解析。</p>
+<p>该API及EMB数据结构的定义如下: 位于 hbre/camsys/libvio/include。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">参见</span><span class="p">:</span> <span class="n">inc</span><span class="o">/</span><span class="n">hb_vin_data_info</span><span class="o">.</span><span class="n">h</span>
+<span class="n">typedef</span> <span class="n">enum</span> <span class="n">CAM_DATA_TYPE_S</span> <span class="p">{</span>
+    <span class="n">HB_CAM_RAW_DATA</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">HB_CAM_YUV_DATA</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">HB_CAM_EMB_DATA</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="n">HB_CAM_EMB_INFO</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+<span class="p">}</span> <span class="n">CAM_DATA_TYPE_E</span><span class="p">;</span>
+<span class="c1">#define MAX_COMBINE_FRAME (4)</span>
+<span class="c1">#define MAX_TEMPERATURE_NUM (2)</span>
+<span class="n">typedef</span> <span class="n">struct</span> <span class="n">embed_data_cust_info_s</span> <span class="p">{</span>
+    <span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="n">name</span><span class="p">;</span>
+    <span class="n">uint32_t</span> <span class="n">size</span><span class="p">;</span>
+    <span class="n">void</span> <span class="o">*</span><span class="n">info</span><span class="p">;</span>
+<span class="p">}</span> <span class="n">embed_data_cust_info_t</span><span class="p">;</span>
+<span class="n">typedef</span> <span class="n">struct</span> <span class="p">{</span>
+    <span class="n">uint32_t</span> <span class="n">port</span><span class="p">;</span>
+    <span class="n">uint32_t</span> <span class="n">dev_port</span><span class="p">;</span>
+    <span class="n">uint32_t</span> <span class="n">frame_count</span><span class="p">;</span>
+    <span class="n">uint32_t</span> <span class="n">line</span><span class="p">[</span><span class="n">MAX_COMBINE_FRAME</span><span class="p">];</span>
+<span class="c1">#if 0</span>
+    <span class="n">uint32_t</span> <span class="n">again</span><span class="p">[</span><span class="n">MAX_COMBINE_FRAME</span><span class="p">];</span>
+    <span class="n">uint32_t</span> <span class="n">dgain</span><span class="p">[</span><span class="n">MAX_COMBINE_FRAME</span><span class="p">];</span>
+    <span class="n">uint32_t</span> <span class="n">rgain</span><span class="p">[</span><span class="n">MAX_COMBINE_FRAME</span><span class="p">];</span>
+    <span class="n">uint32_t</span> <span class="n">bgain</span><span class="p">[</span><span class="n">MAX_COMBINE_FRAME</span><span class="p">];</span>
+    <span class="n">uint32_t</span> <span class="n">grgain</span><span class="p">[</span><span class="n">MAX_COMBINE_FRAME</span><span class="p">];</span>
+    <span class="n">uint32_t</span> <span class="n">gbgain</span><span class="p">[</span><span class="n">MAX_COMBINE_FRAME</span><span class="p">];</span>
+    <span class="n">uint32_t</span> <span class="n">vts</span><span class="p">;</span>
+    <span class="n">uint32_t</span> <span class="n">hts</span><span class="p">;</span>
+<span class="c1">#endif</span>
+    <span class="n">uint32_t</span> <span class="n">height</span><span class="p">;</span>
+    <span class="n">uint32_t</span> <span class="n">width</span><span class="p">;</span>
+    <span class="n">uint32_t</span> <span class="n">exposure</span><span class="p">;</span> <span class="o">//</span> <span class="n">us</span>
+    <span class="n">int32_t</span> <span class="n">temperature</span><span class="p">;</span>
+    <span class="n">uint32_t</span> <span class="n">check_state</span><span class="p">;</span>
+    <span class="n">uint32_t</span> <span class="n">num_exp</span><span class="p">;</span>
+    <span class="n">uint32_t</span> <span class="n">exposures</span><span class="p">[</span><span class="n">MAX_COMBINE_FRAME</span><span class="p">];</span>
+    <span class="n">uint32_t</span> <span class="n">num_temp</span><span class="p">;</span>
+    <span class="n">int32_t</span> <span class="n">temperatures</span><span class="p">[</span><span class="n">MAX_TEMPERATURE_NUM</span><span class="p">];</span>
+    <span class="n">uint32_t</span> <span class="n">frame_id</span><span class="p">;</span>
+    <span class="n">uint64_t</span> <span class="n">time_stamp</span><span class="p">;</span><span class="o">//</span><span class="n">HW</span> <span class="n">time</span> <span class="n">stamp</span>
+    <span class="n">struct</span> <span class="n">timeval</span> <span class="n">tv</span><span class="p">;</span><span class="o">//</span><span class="n">system</span> <span class="n">time</span> <span class="n">of</span> <span class="n">hal</span> <span class="n">get</span> <span class="n">buf</span>
+    <span class="n">int32_t</span> <span class="n">reserved</span><span class="p">[</span><span class="mi">16</span><span class="p">];</span>
+    <span class="n">struct</span> <span class="n">embed_data_cust_info_s</span> <span class="n">cust</span><span class="p">;</span>
+<span class="p">}</span> <span class="n">embed_data_info_t</span><span class="p">;</span>
+<span class="o">//</span> <span class="n">参见</span><span class="p">:</span> <span class="n">inc</span><span class="o">/</span><span class="n">cam_common</span><span class="o">.</span><span class="n">h</span>
+<span class="n">typedef</span> <span class="n">struct</span> <span class="p">{</span>
+    <span class="o">...</span>
+    <span class="nb">int</span> <span class="p">(</span><span class="o">*</span><span class="n">parse_embed_data</span><span class="p">)(</span><span class="n">sensor_info_t</span> <span class="o">*</span><span class="n">sensor_info</span><span class="p">,</span> <span class="n">char</span><span class="o">*</span> <span class="n">raw_data</span><span class="p">,</span> <span class="n">embed_data_info_t</span><span class="o">*</span> <span class="n">embed_data</span><span class="p">);</span>
+<span class="p">}</span> <span class="n">sensor_module_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>VIO部分要封装为: hb_cam_xx 的API使用。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">extern</span> <span class="nb">int</span> <span class="n">hb_cam_parse_embed_data</span><span class="p">(</span><span class="n">uint32_t</span> <span class="n">port</span><span class="p">,</span> <span class="n">char</span><span class="o">*</span> <span class="n">raw_data</span><span class="p">,</span> <span class="n">embed_data_info_t</span> <span class="o">*</span><span class="n">embed_data</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>此处不同的sensor的EMB信息结构有所有不同，因此每个sensor要解析EMB信息结构，都需要进行自定义实现，其主要功能：</p>
+<ul class="simple">
+<li><p>解码EMB源数据，按sensor手册排布，解出sensor的相关信息：帧计数、曝光、温度等。</p></li>
+<li><p>将sensor的自定义信息转换为通用的embed_data_info_t结构，输出给用户使用。</p></li>
+</ul>
+<p>具体实现参考下文中的实现示例。</p>
+</div>
+</section>
+<section id="id7">
+<h3 id="id7"><span class="section-number">1.6.2.3.3. </span>使用方式<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<p>此处EMB数据的接收与解析其实是2个部分：</p>
+<p>接收部分:
+从sensor(经SerDes后)输出到MIPI，最终通过CIM将其下到DDR，通过ioctl方式获取EMB帧。</p>
+<p>解析部分:
+从CIM的buff管理中获取EMB类型的源数据，调用sensor自定义解析函数，获取结构化数据。</p>
+<p>由于接收与解析都在VIO lib内实现，同时用户最终关心的数据为解析后的结构化数据，因此为使用方便，可将上述2个步骤聚合成一个操作，在hb_cam_get_data中增加EMB_STRUCT类型，直接完成获取结构数据的实现。</p>
+</section>
+<section id="api">
+<h3 id="api"><span class="section-number">1.6.2.3.4. </span>API说明<a class="headerlink" href="#api" title="Link to this heading">¶</a></h3>
+<p>VIO API封装: hbre/camsys/libvio/include/hb_vio_interface.h</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/**</span>
+<span class="o">*</span> <span class="n">hb_cam_get_data</span> <span class="p">:</span> <span class="n">get</span> <span class="n">cam</span> <span class="n">data</span> <span class="n">info</span><span class="o">.</span>
+<span class="o">*</span> <span class="nd">@port</span><span class="p">:</span> <span class="n">cam</span> <span class="n">port</span><span class="p">,</span> <span class="n">which</span> <span class="n">cam</span> <span class="n">you</span> <span class="n">want</span> <span class="n">to</span> <span class="n">choose</span><span class="p">;</span>
+<span class="o">*</span> <span class="nd">@data_type</span><span class="p">:</span> <span class="n">data</span> <span class="nb">type</span><span class="p">,</span> <span class="n">raw</span><span class="o">/</span><span class="n">yuv</span> <span class="n">etc</span><span class="o">.</span>
+<span class="o">*</span> <span class="nd">@data</span><span class="p">:</span> <span class="n">cam</span> <span class="n">image</span><span class="p">(</span><span class="kn">from</span><span class="w"> </span><span class="nn">cim</span><span class="o">/</span><span class="n">CIM</span><span class="p">)</span>
+<span class="o">*/</span>
+<span class="n">int32_t</span> <span class="n">hb_cam_get_data</span><span class="p">(</span><span class="n">uint32_t</span> <span class="n">port</span><span class="p">,</span> <span class="n">CAM_DATA_TYPE_E</span> <span class="n">data_type</span><span class="p">,</span> <span class="n">void</span><span class="o">*</span> <span class="n">data</span><span class="p">);</span>
+<span class="o">/**</span>
+<span class="o">*</span> <span class="n">hb_cam_free_data</span> <span class="p">:</span> <span class="n">free</span> <span class="n">cam</span> <span class="n">data</span> <span class="n">info</span><span class="o">.</span>
+<span class="o">*</span> <span class="nd">@port</span><span class="p">:</span> <span class="n">cam</span> <span class="n">port</span><span class="p">,</span> <span class="n">which</span> <span class="n">cam</span> <span class="n">you</span> <span class="n">want</span> <span class="n">to</span> <span class="n">choose</span><span class="p">;</span>
+<span class="o">*</span> <span class="nd">@data_type</span><span class="p">:</span> <span class="n">data</span> <span class="nb">type</span><span class="p">,</span> <span class="n">raw</span><span class="o">/</span><span class="n">yuv</span> <span class="n">etc</span><span class="o">.</span>
+<span class="o">*</span> <span class="nd">@data</span><span class="p">:</span> <span class="n">cam</span> <span class="n">image</span><span class="p">(</span><span class="kn">from</span><span class="w"> </span><span class="nn">cim</span><span class="o">/</span><span class="n">CIM</span><span class="p">)</span>
+<span class="o">*/</span>
+<span class="n">int32_t</span> <span class="n">hb_cam_free_data</span><span class="p">(</span><span class="n">uint32_t</span> <span class="n">port</span><span class="p">,</span> <span class="n">CAM_DATA_TYPE_E</span> <span class="n">data_type</span><span class="p">,</span> <span class="n">void</span><span class="o">*</span> <span class="n">data</span><span class="p">);</span>
+<span class="o">/**</span>
+<span class="o">*</span> <span class="n">hb_cam_parse_embed_data</span><span class="p">:</span> <span class="n">parse</span> <span class="n">embed</span> <span class="n">raw</span> <span class="n">data</span> <span class="n">to</span> <span class="n">info</span> <span class="n">struct</span><span class="o">.</span>
+<span class="o">*</span> <span class="nd">@port</span><span class="p">:</span> <span class="n">cam</span> <span class="n">port</span><span class="p">,</span> <span class="n">which</span> <span class="n">cam</span> <span class="n">you</span> <span class="n">want</span> <span class="n">to</span> <span class="n">choose</span><span class="p">;</span>
+<span class="o">*</span> <span class="n">param</span><span class="p">[</span><span class="ow">in</span><span class="p">]</span> <span class="n">embed_raw</span><span class="p">:</span> <span class="n">embed</span> <span class="n">raw</span> <span class="n">data</span><span class="p">(</span><span class="kn">from</span><span class="w"> </span><span class="nn">cim</span><span class="o">/</span><span class="n">CIM</span><span class="p">)</span><span class="o">.</span>
+<span class="o">*</span> <span class="n">param</span><span class="p">[</span><span class="n">out</span><span class="p">]</span> <span class="n">embed_info</span><span class="p">:</span> <span class="n">embed</span> <span class="n">info</span> <span class="n">struct</span> <span class="n">to</span> <span class="n">parsed</span>
+<span class="o">*/</span>
+<span class="n">int32_t</span> <span class="n">hb_cam_parse_embed_data</span><span class="p">(</span><span class="n">uint32_t</span> <span class="n">port</span><span class="p">,</span> <span class="n">char</span><span class="o">*</span> <span class="n">embed_raw</span><span class="p">,</span> <span class="n">struct</span> <span class="n">embed_data_info_s</span> <span class="o">*</span><span class="n">embed_info</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h3 id="id8"><span class="section-number">1.6.2.3.5. </span>API使用<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<p>根据上述使用方式的不同，可有以下2种使用：</p>
+<section id="embinfo-hb-cam-emb-info">
+<h4 id="embinfo-hb-cam-emb-info"><span class="section-number">1.6.2.3.5.1. </span>直接获取EMB结果INFO: HB_CAM_EMB_INFO<a class="headerlink" href="#embinfo-hb-cam-emb-info" title="Link to this heading">¶</a></h4>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">define</span> <span class="n">emb</span> <span class="n">info</span> <span class="n">struct</span> <span class="o">*/</span>
+<span class="n">int32_t</span> <span class="n">ret</span><span class="p">;</span>
+<span class="n">embed_data_info_t</span> <span class="n">embed_info</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="o">/*</span> <span class="k">if</span> <span class="n">need</span> <span class="n">emb</span> <span class="n">cust</span> <span class="n">info</span><span class="p">:</span> <span class="n">isx021</span> <span class="o">*/</span>
+<span class="n">embed_isx021_info_t</span> <span class="n">isx021_info</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="n">embed_info</span><span class="o">.</span><span class="n">cust</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="n">sizeof</span><span class="p">(</span><span class="n">embed_isx021_info_t</span><span class="p">);</span>
+<span class="n">embed_info</span><span class="o">.</span><span class="n">cust</span><span class="o">.</span><span class="n">info</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">isx021_info</span><span class="p">;</span>
+<span class="o">/*</span> <span class="n">get</span> <span class="n">emb</span> <span class="n">info</span> <span class="o">*/</span>
+<span class="n">ret</span> <span class="o">=</span> <span class="n">hb_cam_get_data</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">HB_CAM_EMB_INFO</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">embed_info</span><span class="p">);</span>
+<span class="k">if</span> <span class="p">(</span><span class="n">ret</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="n">printf</span><span class="p">(</span><span class="s2">"hb_cam_get_data pipe</span><span class="si">%d</span><span class="s2"> EMB INFO failed </span><span class="si">%d</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="n">ret</span><span class="p">);</span>
+    <span class="k">return</span> <span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="o">/*</span> <span class="n">use</span> <span class="n">emb</span> <span class="n">info</span> <span class="o">*/</span>
+<span class="n">embed_info</span><span class="o">.</span><span class="n">port</span>
+<span class="n">embed_info</span><span class="o">.</span><span class="n">dev_port</span>
+<span class="o">...</span>
+<span class="n">embed_info</span><span class="o">.</span><span class="n">exposure</span>
+<span class="n">embed_info</span><span class="o">.</span><span class="n">temperature</span>
+<span class="o">...</span>
+<span class="o">/*</span> <span class="n">use</span> <span class="n">emb</span> <span class="n">cust</span> <span class="n">info</span> <span class="k">if</span> <span class="n">need</span> <span class="o">*/</span>
+<span class="n">embed_isx021_info_t</span> <span class="o">*</span><span class="n">isx021_info</span> <span class="o">=</span> <span class="p">(</span><span class="n">embed_isx021_info_t</span> <span class="o">*</span><span class="p">)</span><span class="o">&amp;</span><span class="n">embed_info</span><span class="o">.</span><span class="n">cust</span><span class="o">.</span><span class="n">info</span><span class="p">;</span>
+<span class="o">/*</span> <span class="n">free</span> <span class="n">emb</span> <span class="n">info</span> <span class="o">*/</span>
+<span class="n">ret</span> <span class="o">=</span> <span class="n">hb_cam_free_data</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">HB_CAM_EMB_INFO</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">embed_info</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>若无特别要求，如需要拿到EMB的原始数据，建议为上述直接获取EMB_INFO的方式使用。</p>
+</div>
+</section>
+<section id="datainfo-hb-cam-emb-data">
+<h4 id="datainfo-hb-cam-emb-data"><span class="section-number">1.6.2.3.5.2. </span>先获取DATA再解析结果INFO: HB_CAM_EMB_DATA<a class="headerlink" href="#datainfo-hb-cam-emb-data" title="Link to this heading">¶</a></h4>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">define</span> <span class="n">emb</span> <span class="n">info</span> <span class="n">struct</span> <span class="o">*/</span>
+<span class="n">int32_t</span> <span class="n">ret</span><span class="p">;</span>
+<span class="n">hb_vio_buffer_t</span> <span class="n">embed_data</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="n">embed_data_info_t</span> <span class="n">embed_info</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="o">/*</span> <span class="n">get</span> <span class="n">emb</span> <span class="n">info</span> <span class="o">*/</span>
+<span class="n">ret</span> <span class="o">=</span> <span class="n">hb_cam_get_data</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">HB_CAM_EMB_DATA</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">embed_data</span><span class="p">);</span>
+<span class="k">if</span> <span class="p">(</span><span class="n">ret</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="n">printf</span><span class="p">(</span><span class="s2">"hb_cam_get_data pipe</span><span class="si">%d</span><span class="s2"> EMB DATA failed </span><span class="si">%d</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="n">ret</span><span class="p">);</span>
+    <span class="k">return</span> <span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="o">/*</span> <span class="k">if</span> <span class="n">need</span> <span class="n">emb</span> <span class="n">cust</span> <span class="n">info</span><span class="p">:</span> <span class="n">isx021</span> <span class="o">*/</span>
+<span class="n">embed_isx021_info_t</span> <span class="n">isx021_info</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="n">embed_info</span><span class="o">.</span><span class="n">cust</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="n">sizeof</span><span class="p">(</span><span class="n">embed_isx021_info_t</span><span class="p">);</span>
+<span class="n">embed_info</span><span class="o">.</span><span class="n">cust</span><span class="o">.</span><span class="n">info</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">isx021_info</span><span class="p">;</span>
+<span class="o">/*</span> <span class="n">parse</span> <span class="n">emb</span> <span class="n">data</span> <span class="n">to</span> <span class="n">info</span> <span class="o">*/</span>
+<span class="n">ret</span> <span class="o">=</span> <span class="n">hb_cam_parse_embed_data</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">embed_data</span><span class="o">.</span><span class="n">img_addr</span><span class="o">.</span><span class="n">addr</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">&amp;</span><span class="n">embed_info</span><span class="p">);</span>
+<span class="k">if</span> <span class="p">(</span><span class="n">ret</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="n">printf</span><span class="p">(</span><span class="s2">"hb_cam_parse_embed_data pipe</span><span class="si">%d</span><span class="s2"> EMB INFO failed </span><span class="si">%d</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">pipe</span><span class="p">,</span> <span class="n">ret</span><span class="p">);</span>
+    <span class="n">hb_cam_free_data</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">HB_CAM_EMB_DATA</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">embed_data</span><span class="p">);</span>
+    <span class="k">return</span> <span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="o">/*</span> <span class="n">use</span> <span class="n">emb</span> <span class="n">info</span> <span class="o">*/</span>
+<span class="n">embed_info</span><span class="o">.</span><span class="n">port</span>
+<span class="n">embed_info</span><span class="o">.</span><span class="n">dev_port</span>
+<span class="o">...</span>
+<span class="n">embed_info</span><span class="o">.</span><span class="n">exposure</span>
+<span class="n">embed_info</span><span class="o">.</span><span class="n">temperature</span>
+<span class="o">...</span>
+<span class="o">/*</span> <span class="n">use</span> <span class="n">emb</span> <span class="n">cust</span> <span class="n">info</span> <span class="k">if</span> <span class="n">need</span> <span class="o">*/</span>
+<span class="n">isx021_info</span><span class="o">.</span><span class="n">DataCountInfo</span>
+<span class="o">...</span>
+<span class="o">/*</span> <span class="n">free</span> <span class="n">emb</span> <span class="n">data</span> <span class="o">*/</span>
+<span class="n">ret</span> <span class="o">=</span> <span class="n">hb_cam_free_data</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">HB_CAM_EMB_DATA</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">embed_data</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>该操作方式调用2个API，分步实现。</p>
+<p>可以作为用户自定义IEMB接入方式的参考: 获取图像数据后，截取指定的行组成EMB数据源，之后调用sensor的解析函数，完成自定义IEMB接入解析的功能。</p>
+</div>
+</section>
+</section>
+</section>
+<section id="id9">
+<h2 id="id9"><span class="section-number">1.6.2.4. </span>实现示例<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
+<section id="eemb-ar0820-raw12">
+<h3 id="eemb-ar0820-raw12"><span class="section-number">1.6.2.4.1. </span>EEMB: AR0820 RAW12<a class="headerlink" href="#eemb-ar0820-raw12" title="Link to this heading">¶</a></h3>
+<p>关于AR0820的EMB DATA，其有说明如下：</p>
+<p><img alt="image27" src="../../../_images/image272.png"/></p>
+<p>EMB DATA信息结构如下：</p>
+<p><img alt="image28" src="../../../_images/image282.png"/></p>
+<p>其sensor侧配置如下：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">参见</span><span class="p">:</span> <span class="n">utility</span><span class="o">/</span><span class="n">sensor</span><span class="o">/</span><span class="n">inc</span><span class="o">/</span><span class="n">ar0820_setting</span><span class="o">.</span><span class="n">h</span>
+<span class="n">uint8_t</span> <span class="n">ar0820_enalbe_embedded</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="mh">0x05</span><span class="p">,</span> <span class="mh">0x30</span><span class="p">,</span> <span class="mh">0x30</span><span class="p">,</span> <span class="mh">0x64</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="n">uint8_t</span> <span class="n">ar0820_datatype_raw16</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="mh">0x05</span><span class="p">,</span> <span class="mh">0x30</span><span class="p">,</span> <span class="mh">0x30</span><span class="p">,</span> <span class="mh">0x36</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0x08</span><span class="p">,</span>
+    <span class="mh">0x05</span><span class="p">,</span> <span class="mh">0x30</span><span class="p">,</span> <span class="mh">0x31</span><span class="p">,</span> <span class="mh">0xac</span><span class="p">,</span> <span class="mh">0x10</span><span class="p">,</span> <span class="mh">0x10</span><span class="p">,</span>
+    <span class="mh">0x05</span><span class="p">,</span> <span class="mh">0x30</span><span class="p">,</span> <span class="mh">0x33</span><span class="p">,</span> <span class="mh">0x42</span><span class="p">,</span> <span class="mh">0x12</span><span class="p">,</span> <span class="mh">0x2e</span><span class="p">,</span>
+    <span class="mh">0x05</span><span class="p">,</span> <span class="mh">0x30</span><span class="p">,</span> <span class="mh">0x30</span><span class="p">,</span> <span class="mh">0x0c</span><span class="p">,</span> <span class="mh">0x17</span><span class="p">,</span> <span class="mh">0x20</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>对于不同的数据格式，其EMB数据根据输出的数据类型有不同的排布：</p>
+<p><img alt="image29" src="../../../_images/image293.png"/></p>
+<p>对于此类EEMB的接入方式，其有独立的EMB(0x12)数据类型，在配置SerDes时注意：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">参见</span><span class="p">:</span> <span class="n">sensor</span><span class="o">/</span><span class="n">ar0820</span><span class="o">/</span><span class="n">inc</span><span class="o">/</span><span class="n">ar0820_setting</span><span class="o">.</span><span class="n">h</span>
+<span class="n">uint8_t</span> <span class="n">weisen_max9296_max9295_init_setting_raw12_emb</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="o">//</span> <span class="n">reset</span> <span class="mi">0820</span>
+<span class="c1">#ifndef POC_RETRY_POLICY</span>
+    <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x50</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span>
+    <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0xff</span><span class="p">,</span>
+    <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x50</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="mh">0x1f</span><span class="p">,</span>
+    <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0xff</span><span class="p">,</span>
+<span class="c1">#endif</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0x10</span><span class="p">,</span> <span class="mh">0xf1</span><span class="p">,</span>
+    <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0xff</span><span class="p">,</span>
+    <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0xff</span><span class="p">,</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x02</span><span class="p">,</span> <span class="mh">0x10</span><span class="p">,</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x02</span><span class="p">,</span> <span class="mh">0x10</span><span class="p">,</span>
+    <span class="o">//</span> <span class="n">MAX9295</span> <span class="o">-</span> <span class="n">Serializer</span> <span class="n">config</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x11</span><span class="p">,</span> <span class="mh">0x60</span><span class="p">,</span> <span class="o">//</span> <span class="n">start</span> <span class="n">y</span><span class="o">/</span><span class="n">z</span> <span class="kn">from</span><span class="w"> </span><span class="nn">B</span><span class="p">,</span><span class="mi">60</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x08</span><span class="p">,</span> <span class="mh">0x66</span><span class="p">,</span> <span class="o">//</span> <span class="n">y</span><span class="o">/</span><span class="n">z</span> <span class="n">selected</span> <span class="n">B</span><span class="p">,</span><span class="mi">66</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0x02</span><span class="p">,</span> <span class="mh">0x63</span><span class="p">,</span> <span class="o">//</span> <span class="n">Video</span> <span class="n">transmit</span> <span class="n">enable</span> <span class="n">Y</span><span class="o">+</span><span class="n">Z</span><span class="p">,</span><span class="mi">63</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x0b</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="o">//</span> <span class="n">y</span><span class="p">:</span> <span class="n">vc0</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x0c</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x16</span><span class="p">,</span> <span class="mh">0x6c</span><span class="p">,</span> <span class="o">//</span> <span class="n">y</span><span class="p">:</span> <span class="n">raw12</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x0d</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="o">//</span> <span class="n">z</span><span class="p">:</span> <span class="n">vc0</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x0e</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x18</span><span class="p">,</span> <span class="mh">0x52</span><span class="p">,</span> <span class="o">//</span> <span class="n">z</span><span class="p">:</span> <span class="n">emb</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x1e</span><span class="p">,</span> <span class="mh">0x2c</span><span class="p">,</span> <span class="o">//</span> <span class="n">z</span><span class="p">:</span> <span class="n">soft</span> <span class="n">bpp</span><span class="p">:</span> <span class="mi">12</span><span class="n">bitS</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x02</span><span class="p">,</span> <span class="mh">0xD6</span><span class="p">,</span> <span class="mh">0x80</span><span class="p">,</span>
+    <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0x20</span><span class="p">,</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x02</span><span class="p">,</span> <span class="mh">0xD6</span><span class="p">,</span> <span class="mh">0x9C</span><span class="p">,</span>
+    <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0x20</span><span class="p">,</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0x54</span><span class="p">,</span> <span class="mh">0x80</span><span class="p">,</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xc4</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0x58</span><span class="p">,</span> <span class="mh">0x80</span><span class="p">,</span>
+    <span class="o">//</span> <span class="n">MAX9296</span> <span class="o">-</span> <span class="n">Deserializer</span> <span class="n">config</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x13</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x30</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x14</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span> <span class="o">//</span> <span class="n">y</span><span class="p">:</span> <span class="n">vc0</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x15</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="o">//</span> <span class="n">z</span><span class="p">:</span> <span class="n">vc1</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x16</span><span class="p">,</span> <span class="mh">0x80</span><span class="p">,</span> <span class="o">//</span> <span class="n">y</span> <span class="n">dt</span><span class="p">:</span> <span class="mh">0x2c</span><span class="p">(</span><span class="mi">10</span> <span class="mi">1100</span><span class="p">)</span> <span class="p">(</span><span class="mi">10</span><span class="o">|</span><span class="mi">000000</span><span class="p">)</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x17</span><span class="p">,</span> <span class="mh">0x4C</span><span class="p">,</span> <span class="o">//</span> <span class="n">z</span> <span class="n">dt</span><span class="p">:</span> <span class="mh">0x12</span><span class="p">(</span><span class="mi">0100</span> <span class="mi">10</span><span class="p">)</span> <span class="p">(</span><span class="mi">0100</span><span class="o">|</span><span class="mi">1100</span><span class="p">)</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x18</span><span class="p">,</span> <span class="mh">0x02</span><span class="p">,</span> <span class="o">//</span> <span class="p">(</span><span class="mi">000000</span><span class="o">|</span><span class="mi">10</span><span class="p">)</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x19</span><span class="p">,</span> <span class="mh">0x4c</span><span class="p">,</span> <span class="o">//</span> <span class="n">y</span> <span class="n">bpp</span><span class="p">:</span> <span class="mh">0xc</span><span class="p">(</span><span class="mi">01100</span><span class="p">)</span> <span class="p">(</span><span class="mi">010</span><span class="o">|</span><span class="mi">01100</span><span class="p">)</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x1A</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span> <span class="o">//</span> <span class="n">z</span> <span class="n">bpp</span><span class="p">:</span> <span class="mh">0x8</span><span class="p">(</span><span class="mi">010</span> <span class="mi">00</span><span class="p">)</span> <span class="p">(</span> <span class="mi">00000</span><span class="o">|</span><span class="mi">00</span><span class="p">)</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x1C</span><span class="p">,</span> <span class="mh">0x40</span><span class="p">,</span> <span class="o">//</span> <span class="n">z</span><span class="p">:</span> <span class="n">process</span> <span class="n">bpp8</span> <span class="k">as</span> <span class="mi">16</span><span class="n">bit</span> <span class="n">color</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0x51</span><span class="p">,</span> <span class="mh">0x81</span><span class="p">,</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0x52</span><span class="p">,</span> <span class="mh">0x82</span><span class="p">,</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x1D</span><span class="p">,</span> <span class="mh">0xAC</span><span class="p">,</span> <span class="o">//</span> <span class="n">y</span><span class="p">:</span> <span class="n">soft</span> <span class="n">override</span><span class="o">.</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x20</span><span class="p">,</span> <span class="mh">0x6c</span><span class="p">,</span> <span class="o">//</span> <span class="n">z</span><span class="p">:</span> <span class="n">soft</span> <span class="n">overfide</span><span class="p">,</span> <span class="n">Port</span> <span class="n">A</span> <span class="mf">1.2</span><span class="n">G</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x23</span><span class="p">,</span> <span class="mh">0x2c</span><span class="p">,</span> <span class="o">//</span> <span class="n">PortB</span><span class="p">:</span> <span class="mf">1.2</span><span class="n">G</span>
+    <span class="o">//</span> <span class="n">y</span> <span class="nb">map</span> <span class="n">to</span> <span class="n">vc0</span> <span class="n">of</span> <span class="n">PortA</span><span class="o">.</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x4B</span><span class="p">,</span> <span class="mh">0x07</span><span class="p">,</span> <span class="o">//</span> <span class="n">Enable</span> <span class="mi">3</span> <span class="n">Mappings</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x6D</span><span class="p">,</span> <span class="mh">0x15</span><span class="p">,</span> <span class="o">//</span> <span class="n">Destination</span> <span class="n">Controller</span> <span class="o">=</span> <span class="n">Controller</span> <span class="mf">1.</span> <span class="n">Controller</span> <span class="mi">1</span> <span class="n">sends</span> <span class="n">data</span> <span class="n">to</span> <span class="n">MIPI</span> <span class="n">Port</span> <span class="n">A</span>
+    <span class="o">//</span> <span class="n">For</span> <span class="n">the</span> <span class="n">following</span> <span class="n">MSB</span> <span class="mi">2</span> <span class="n">bits</span> <span class="o">=</span> <span class="n">VC</span><span class="p">,</span> <span class="n">LSB</span> <span class="mi">6</span> <span class="n">bits</span> <span class="o">=</span><span class="n">DT</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x4D</span><span class="p">,</span> <span class="mh">0x2c</span><span class="p">,</span> <span class="o">//</span> <span class="n">SRC</span> <span class="mb">0b00101100</span><span class="p">,</span> <span class="n">DT</span> <span class="o">=</span> <span class="mh">0x2C</span> <span class="n">VC</span><span class="o">=</span><span class="mi">0</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x4E</span><span class="p">,</span> <span class="mh">0x2c</span><span class="p">,</span> <span class="o">//</span> <span class="n">DEST</span> <span class="mb">0b00101100</span><span class="p">,</span> <span class="n">DT</span> <span class="o">=</span> <span class="mh">0x2C</span> <span class="n">VC</span><span class="o">=</span><span class="mi">0</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x4F</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span> <span class="o">//</span> <span class="n">SRC</span> <span class="n">DT</span> <span class="o">=</span> <span class="n">Frame</span> <span class="n">Start</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x50</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span> <span class="o">//</span> <span class="n">DEST</span> <span class="n">DT</span> <span class="o">=</span> <span class="n">Frame</span> <span class="n">Start</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x51</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="o">//</span> <span class="n">SRC</span> <span class="n">DT</span> <span class="o">=</span> <span class="n">Frame</span> <span class="n">End</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x52</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="o">//</span> <span class="n">DEST</span> <span class="n">DT</span> <span class="o">=</span> <span class="n">Frame</span> <span class="n">End</span>
+    <span class="o">//</span> <span class="n">z</span> <span class="nb">map</span> <span class="n">to</span> <span class="n">vc0</span> <span class="n">of</span> <span class="n">PortA</span><span class="o">.</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x8B</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="o">//</span> <span class="n">Enable</span> <span class="mi">1</span> <span class="n">Mappings</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0xAD</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">,</span> <span class="o">//</span> <span class="n">Destination</span> <span class="n">Controller</span> <span class="o">=</span> <span class="n">Controller</span> <span class="mf">1.</span> <span class="n">Controller</span> <span class="mi">2</span> <span class="n">sends</span> <span class="n">data</span> <span class="n">to</span> <span class="n">MIPI</span> <span class="n">Port</span> <span class="n">A</span>
+    <span class="o">//</span> <span class="n">For</span> <span class="n">the</span> <span class="n">following</span> <span class="n">MSB</span> <span class="mi">2</span> <span class="n">bits</span> <span class="o">=</span> <span class="n">VC</span><span class="p">,</span> <span class="n">LSB</span> <span class="mi">6</span> <span class="n">bits</span> <span class="o">=</span> <span class="n">DT</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x8D</span><span class="p">,</span> <span class="mh">0x52</span><span class="p">,</span> <span class="o">//</span> <span class="n">SRC</span> <span class="mb">0b01010010</span><span class="p">,</span> <span class="n">DT</span> <span class="o">=</span> <span class="mh">0x12</span> <span class="n">VC</span><span class="o">=</span><span class="mi">1</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x8E</span><span class="p">,</span> <span class="mh">0x12</span><span class="p">,</span> <span class="o">//</span> <span class="n">DEST</span> <span class="mb">0b00010010</span><span class="p">,</span> <span class="n">DT</span> <span class="o">=</span> <span class="mh">0x12</span> <span class="n">VC</span><span class="o">=</span><span class="mi">0</span>
+    <span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x90</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x25</span><span class="p">,</span> <span class="mh">0x80</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>对于美信SerDes，其内有不同的Pipe与数据类型：</p>
+<ul class="simple">
+<li><p>加串器中需使能0x12数据类型的接收。</p></li>
+<li><p>接收端需使能此0x12类型的EMB数据接收。</p></li>
+</ul>
+<p>对于此类EEMB的数据接收，其mipi配置可通过datatype.bit8使能，若使用std中的标准config_index中的EMB配置，可不用配置:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{
+     "mipi": {
+             "host": {
+                     "datatype": "0x12c"
+             }
+     }
+}
+</pre></div>
+</div>
+<p>同时CIM需对应配置: emb_en及相应的宽高配置。</p>
+<p>参见:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{
+     "cim": {
+         "output": {
+                     "emb": {
+                             "format": 44,
+                             "emb_en": 1,
+                             "embeded_width": 3840,
+                             "embeded_height": 2
+                     }
+             }
+     }
+}
+</pre></div>
+</div>
+</section>
+<section id="iemb-isx021-bypass-yuv422">
+<h3 id="iemb-isx021-bypass-yuv422"><span class="section-number">1.6.2.4.2. </span>IEMB: ISX021(bypass) YUV422<a class="headerlink" href="#iemb-isx021-bypass-yuv422" title="Link to this heading">¶</a></h3>
+<p>对于如下接入场景，bypass来的ISX021接入，其图像分辨率为1920x1280，数据类型为YUV422(0x1E)，并嵌有一行同图像数据类型的EMB数据，即YUV422(0x1E)图像类型的数据有1920x1281。</p>
+<p><img alt="image30" src="../../../_images/image301.png"/></p>
+<p>此处需将该1920x1281行数据全部接入，并将其首行IEMB数据拆成EMB DATA获取，并进行解析使用。</p>
+<section id="id10">
+<h4 id="id10"><span class="section-number">1.6.2.4.2.1. </span>IEMB数据内容<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h4>
+<p>ISX021的数据输出格式为YUV422(YCbCr)，同时有information输出功能，其数据排布使用UYVY格式。</p>
+<ul class="simple">
+<li><p>将EMB格式配成0x1E，当做 <strong>图像数据</strong> 输出: 1920x1281。</p></li>
+<li><p>EMB有效数据600B， <strong>位于首行</strong>。</p></li>
+<li><p>EMB数据直接按字节排布: <strong>UYVU</strong>…。</p></li>
+<li><p>更具体的信息内容请参考sensor的手册资料。</p></li>
+</ul>
+</section>
+<section id="id11">
+<h4 id="id11"><span class="section-number">1.6.2.4.2.2. </span>接入配置<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h4>
+<p>此处应该是直接将4路的YUV422(0x1E)数据通过MIPI的4路VC，直接bypass输出到J6。</p>
+<p>J6收到的数据就是sensor发出的，且接入格式只有数据模式，因此SerDes等配置全都不用特别修改，使用原配置0x1E类型转发(SerDes配置中无分辨率信息)即可。</p>
+<p>之后需要在CIM的配置中，使用其分辨率为1920x1281，使之正确接收，不报CIM  size error，同时使能IEMB接入功能，将其首行从数据中解出后备用。</p>
+<p>再之后从PYM配置中通过原图crop功能，将其首行裁掉，只使用真正图像的1920x1280数据。</p>
+</section>
+<section id="id12">
+<h4 id="id12"><span class="section-number">1.6.2.4.2.3. </span>解析实现<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h4>
+<p>参见hbre/camsys/libcam/src/sensor/dummy/dummy_utility.c内的实现，调用关系有:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hb_cam_parse_embed_data()
+   hb_vin_parse_embed_data()
+      sensor(dummy).parse_embed_data = sensor_parse_embed_data()
+         isx021: isx021_parse_embed_data()
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>const dummy_emb_t dummy_emb_list[] = {
+    { "isx021", ISX021_EMB_VALID_SIZE, sizeof(embed_isx021_info_t), isx021_parse_embed_data },
+};
+#define DUMMY_EMB_NUM (sizeof(dummy_emb_list)/sizeof(dummy_emb_list[0]))
+static int32_t sensor_parse_embed_data(sensor_info_t *sensor_info, char* embed_raw, embed_data_info_t* embed_info)
+{
+    int32_t i, ret;
+    int32_t param_index = (sensor_info-&gt;format &gt;&gt; 16) &amp; 0xFF;
+    const dummy_emb_t *emb;
+    if (param_index &gt;= DUMMY_EMB_NUM) {
+    vin_err("index %d emb not support\n", param_index);
+    return -HB_CAM_EMB_INFO_FAIL;
+    }
+    emb = &amp;dummy_emb_list[param_index];
+    if ((emb-&gt;name == NULL) || (emb-&gt;parse_embed_data == NULL)) {
+        vin_err("index %d emb invalid\n", param_index);
+        return -HB_CAM_EMB_INFO_FAIL;
+    }
+    for (i = 0; i &lt; emb-&gt;raw_size; i+=8) {
+        vin_dbg("p%ds%d %s E%03d: 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x 0x%02x\n",
+        sensor_info-&gt;port, sensor_info-&gt;dev_port, emb-&gt;name, i + 1,
+        embed_raw[i], embed_raw[i+1], embed_raw[i+2], embed_raw[i+3],
+        embed_raw[i+4], embed_raw[i+5], embed_raw[i+6], embed_raw[i+7]);
+    }
+    ret = emb-&gt;parse_embed_data(sensor_info, embed_raw, embed_info, emb);
+    return ret;
+}
+sensor_module_t dummy = {
+    .module = "dummy",
+    // ...
+    .parse_embed_data = sensor_parse_embed_data,
+};
+</pre></div>
+</div>
+<p>对于此类嵌入数据类型的IEMB，其serdes及MIPI配置不用特别配置，但CIM需相应配置，使能解析:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{
+     "cim": {
+             "output": {
+                     "emb": {
+                             "format": 30,
+                             "emb_en": 1,
+                             "embeded_dependence": 1,
+                             "embeded_width": 1920,
+                             "embeded_height": 1
+                     }
+             }
+     }
+}
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="id13">
+<h2 id="id13"><span class="section-number">1.6.2.5. </span>总结<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h2>
+<p>sensor输出的EMB DATA信息的接收与解析，涉及以下工作：</p>
+<ul>
+<li><p>硬件设计连接，通过RX接入，通过CIM接收EMB。</p></li>
+<li><p>确认要接入的EMB的类型：IEMB or EEMB?</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>IEMB: 嵌入图像数据类型的EMB。</p></li>
+<li><p>EEMB: 原生数据类型(0x12)的EMB。</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>点亮配置，使能EMB接入:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>IEMB: SerDes无需特别配置，比图像数据多几行。</p></li>
+<li><p>EEMB: 需配置SerDes，使能0x12数据类型的传输。</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>接收配置: MIPI配置与CIM的配置。</p></li>
+<li><p>CIM接收截取: 目前已支持YUV422类型IEMB数据截取。</p></li>
+<li><p>若有RAW数据类型的截取需要，需修改驱动实现。</p></li>
+<li><p>EMB解析实现: 根据sensor手册，编写sensor库的EMB解析函数。</p></li>
+<li><p>实现 parse_embed_data()，将其解析成统一化的embed_data_info_t结构。</p></li>
+</ul>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_media_debug_camera_thematic_schemes_and_restrictions.html" title="1.6.1. Camera专题: 接入方案及限制说明"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.6.1. </span>Camera专题: 接入方案及限制说明 </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_media_debug_camera_thematic_synchronization.html" title="1.6.3. Camera专题: 多路Camera同步"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.6.3. </span>Camera专题: 多路Camera同步 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

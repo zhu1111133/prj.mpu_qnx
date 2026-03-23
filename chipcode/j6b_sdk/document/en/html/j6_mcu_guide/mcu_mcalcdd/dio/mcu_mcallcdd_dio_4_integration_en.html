@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.4.5. Integration Guide</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="3.5. ETH User Manual" href="../eth/index.html" />
+    <link rel="prev" title="3.4.4. Application Programming Interface (API)" href="mcu_mcallcdd_dio_3_api_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_mcalcdd/dio/mcu_mcallcdd_dio_4_integration_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 3.4.5. Integration Guide </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.4. </span>DIO User Manual</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_os_dev_guide/index.html" class="md-nav__link">1. MCU Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_intergration_en.html" class="md-nav__link">2. MCU Functional Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">3.1. ADC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../can_pro/index.html" class="md-nav__link">3.2. CAN_Pro User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto/index.html" class="md-nav__link">3.3. Crypto User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3.4. DIO User Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_dio_0_introduction_en.html" class="md-nav__link">3.4.1. Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_dio_1_overview_en.html" class="md-nav__link">3.4.2. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_dio_2_configuration_en.html" class="md-nav__link">3.4.3. Configuration Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_dio_3_api_en.html" class="md-nav__link">3.4.4. Application Programming Interface (API)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.4.5. Integration Guide </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.4.5. Integration Guide</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-dio-mcu-mcallcdd-dio-4-integration-en--page-root" class="md-nav__link">3.4.5. Integration Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configurations" class="md-nav__link">3.4.5.1. Configurations</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#how-to-configure-a-dio-port-channel-and-channel-group" class="md-nav__link">3.4.5.1.1. How to configure a DIO Port, Channel, and Channel Group</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#initialization-and-scheduling" class="md-nav__link">3.4.5.2. Initialization and Scheduling</a>
+        </li>
+        <li class="md-nav__item"><a href="#timing-diagram" class="md-nav__link">3.4.5.3. Timing Diagram</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#read-i-o-channel-1" class="md-nav__link">3.4.5.3.1. Read I/O Channel-1</a>
+        </li>
+        <li class="md-nav__item"><a href="#read-i-o-channel-2" class="md-nav__link">3.4.5.3.2. Read I/O Channel-2</a>
+        </li>
+        <li class="md-nav__item"><a href="#write-i-o-channel-1" class="md-nav__link">3.4.5.3.3. Write I/O Channel-1</a>
+        </li>
+        <li class="md-nav__item"><a href="#write-i-o-channel-2" class="md-nav__link">3.4.5.3.4. Write I/O Channel-2</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.4.5.4. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.4.5.5. MultiCore Support</a>
+        </li>
+        <li class="md-nav__item"><a href="#others" class="md-nav__link">3.4.5.6. Others</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">3.5. ETH User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">3.6. Pwm User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">3.7. FLS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">3.8. GPT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../icu/index.html" class="md-nav__link">3.9. Icu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">3.10. Mcu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">3.11. PORT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">3.12. SPI User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">3.13. WDG User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">3.14. CPUSYS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_firewall/index.html" class="md-nav__link">3.16. Firewall User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">3.19. UART User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">3.20. RTC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">3.21. I2C User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">3.22. CRC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">3.23. J6 EB Installation Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_boot/index.html" class="md-nav__link">3.24. MCU Boot User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">3.26. OTA User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-dio-mcu-mcallcdd-dio-4-integration-en--page-root" class="md-nav__link">3.4.5. Integration Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configurations" class="md-nav__link">3.4.5.1. Configurations</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#how-to-configure-a-dio-port-channel-and-channel-group" class="md-nav__link">3.4.5.1.1. How to configure a DIO Port, Channel, and Channel Group</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#initialization-and-scheduling" class="md-nav__link">3.4.5.2. Initialization and Scheduling</a>
+        </li>
+        <li class="md-nav__item"><a href="#timing-diagram" class="md-nav__link">3.4.5.3. Timing Diagram</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#read-i-o-channel-1" class="md-nav__link">3.4.5.3.1. Read I/O Channel-1</a>
+        </li>
+        <li class="md-nav__item"><a href="#read-i-o-channel-2" class="md-nav__link">3.4.5.3.2. Read I/O Channel-2</a>
+        </li>
+        <li class="md-nav__item"><a href="#write-i-o-channel-1" class="md-nav__link">3.4.5.3.3. Write I/O Channel-1</a>
+        </li>
+        <li class="md-nav__item"><a href="#write-i-o-channel-2" class="md-nav__link">3.4.5.3.4. Write I/O Channel-2</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.4.5.4. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.4.5.5. MultiCore Support</a>
+        </li>
+        <li class="md-nav__item"><a href="#others" class="md-nav__link">3.4.5.6. Others</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="integration-guide">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-dio-mcu-mcallcdd-dio-4-integration-en--page-root"><span class="section-number">3.4.5. </span>Integration Guide<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-dio-mcu-mcallcdd-dio-4-integration-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="configurations">
+<h2 id="configurations"><span class="section-number">3.4.5.1. </span>Configurations<a class="headerlink" href="#configurations" title="Link to this heading">¶</a></h2>
+<section id="how-to-configure-a-dio-port-channel-and-channel-group">
+<h3 id="how-to-configure-a-dio-port-channel-and-channel-group"><span class="section-number">3.4.5.1.1. </span>How to configure a DIO Port, Channel, and Channel Group<a class="headerlink" href="#how-to-configure-a-dio-port-channel-and-channel-group" title="Link to this heading">¶</a></h3>
+<p>Click the <strong>+</strong> button in the upper-right corner (as shown in the figure) to add a DioPort sub-item. You can edit the symbolic name and ID of the DioPort on this page or the sub-item page.</p>
+<img alt="../../../_images/image99.png" class="align-center" src="../../../_images/image99.png"/>
+<p>Double-click the corresponding Index of the DioPort to enter its sub-page.</p>
+<p>Navigate to the DioChannel tab. Click the <strong>+</strong> button in the upper-right corner (as shown in the figure) to add a DioChannel sub-item. You can edit the symbolic name and ID of the DioChannel on this page or its sub-item page.</p>
+<img alt="../../../_images/image103.png" class="align-center" src="../../../_images/image103.png"/>
+<p>Go to the DioChannelGroup tab. Click the <strong>+</strong> button in the upper-right corner to add a DioChannelGroup sub-item. You can edit the symbolic name, ID, Offset, Bit Number, and Mask for the DioChannelGroup on this page or its sub-item page.</p>
+<p>Only Offset and Bit Number are required for the channel group configuration. The Mask can be automatically generated by clicking the pencil icon next to the configuration item, which turns into a calculator icon. Click the calculator icon to auto-generate the Mask.</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>According to the AUTOSAR standards, a DIO channel group only supports configuration for adjacent channels within the same port.</p>
+</div>
+<img alt="../../../_images/image115.png" class="align-center" src="../../../_images/image115.png"/>
+<img alt="../../../_images/image123.png" class="align-center" src="../../../_images/image123.png"/>
+</section>
+</section>
+<section id="initialization-and-scheduling">
+<h2 id="initialization-and-scheduling"><span class="section-number">3.4.5.2. </span>Initialization and Scheduling<a class="headerlink" href="#initialization-and-scheduling" title="Link to this heading">¶</a></h2>
+<p>Initialization: General I/O pin initialization is not part of the DIO module.
+Port initialization should be handled by the Port Driver,The DIO driver should be used only after the Port Driver is initialized.
+The DIO module does not have any functions requiring scheduling.</p>
+</section>
+<section id="timing-diagram">
+<h2 id="timing-diagram"><span class="section-number">3.4.5.3. </span>Timing Diagram<a class="headerlink" href="#timing-diagram" title="Link to this heading">¶</a></h2>
+<p>The following figure illustrates the sequence of calling Dio_ReadChannel() and Dio_WriteChannel() services under normal operation and with DET enabled. If DET is enabled and no errors occur, refer to the normal operation flowchart.</p>
+<p>The sequence diagram is from AUTOSAR_SWS_DIODriver.pdf:</p>
+<section id="read-i-o-channel-1">
+<h3 id="read-i-o-channel-1"><span class="section-number">3.4.5.3.1. </span>Read I/O Channel-1<a class="headerlink" href="#read-i-o-channel-1" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/image313.png" class="align-center" src="../../../_images/image313.png"/>
+</section>
+<section id="read-i-o-channel-2">
+<h3 id="read-i-o-channel-2"><span class="section-number">3.4.5.3.2. </span>Read I/O Channel-2<a class="headerlink" href="#read-i-o-channel-2" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/image46.png" class="align-center" src="../../../_images/image46.png"/>
+</section>
+<section id="write-i-o-channel-1">
+<h3 id="write-i-o-channel-1"><span class="section-number">3.4.5.3.3. </span>Write I/O Channel-1<a class="headerlink" href="#write-i-o-channel-1" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/image55.png" class="align-center" src="../../../_images/image55.png"/>
+</section>
+<section id="write-i-o-channel-2">
+<h3 id="write-i-o-channel-2"><span class="section-number">3.4.5.3.4. </span>Write I/O Channel-2<a class="headerlink" href="#write-i-o-channel-2" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/image62.png" class="align-center" src="../../../_images/image62.png"/>
+</section>
+</section>
+<section id="memmap">
+<h2 id="memmap"><span class="section-number">3.4.5.4. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Section name</p></th>
+<th class="head"><p>Type of section</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DIO_START_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<td><p>Configuration Data</p></td>
+<td><p>Start of Memory Section for Config Data.</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>DIO_STOP_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<td><p>Configuration Data</p></td>
+<td><p>End of Memory Section for Config Data.</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>DIO_START_SEC_CODE</p></td>
+<td><p>Code</p></td>
+<td><p>Start of memory Section for Code.</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>DIO_STOP_SEC_CODE</p></td>
+<td><p>Code</p></td>
+<td><p>End of memory Section for Code.</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>DIO_START_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for variables,structures, arrays. Thesevariables are initializedwith zero after everyreset.</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>DIO_STOP_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>DIO_START_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<td><p>Constant</p></td>
+<td><p>Start of Memory Section for Constant Data.</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>DIO_STOP_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<td><p>Constant</p></td>
+<td><p>End of Memory Section for Constant Data.</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>DIO_START_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for variables,structures, arrays. Thesevariables are initializedwith certain values afterevery reset.</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>DIO_STOP_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="multicore-support">
+<h2 id="multicore-support"><span class="section-number">3.4.5.5. </span>MultiCore Support<a class="headerlink" href="#multicore-support" title="Link to this heading">¶</a></h2>
+<p>The DIO module supports multi-core configurations, which can be achieved by configuring the DioEcucPartitionRef to map the pins to an Ecuc Partition:</p>
+<ul class="simple">
+<li><p>Within the module, the Core ID returned by API Dio_GetCoreID() will be used to return the ID of the running core.</p></li>
+<li><p>If DET error reporting is enabled, the module checks whether the current resource is available on the core.</p></li>
+</ul>
+<p>Configuration Requirements for MultiCore Support:</p>
+<ul class="simple">
+<li><p>Enable the macro DIO_SUPPORT_MULTICORE.</p></li>
+<li><p>Reference at least one Ecuc Partition in the DioEcucPartitionRef list.</p></li>
+</ul>
+<p>When DIO is used in a multi-core environment, the Os module needs to be imported.
+In the OsApplication of the Os module, add OsApplication as shown in the following figure.</p>
+<img alt="../../../_images/os11.png" class="align-center" src="../../../_images/os11.png"/>
+<p>And add the Application that needs to be deployed in OsApplication, as shown in the following figure.</p>
+<img alt="../../../_images/os21.png" class="align-center" src="../../../_images/os21.png"/>
+<p>In the Application, configure the mapping relationship between EcucPartition and EcucCore, as shown in the following figure.</p>
+<img alt="../../../_images/os31.png" class="align-center" src="../../../_images/os31.png"/>
+<p>To configure the Ecuc Partition, you need to add the Partition at the following location in the Ecuc module.</p>
+<img alt="../../../_images/image201.png" class="align-center" src="../../../_images/image201.png"/>
+<p>Add the corresponding Partition in DioEcucPartitionRef within the DIO module. The following figure shows Partition 0 and Partition 2 added.</p>
+<img alt="../../../_images/image215.png" class="align-center" src="../../../_images/image215.png"/>
+</section>
+<section id="others">
+<span id="dio-correspondence-relationship"></span><h2 id="others"><span class="section-number">3.4.5.6. </span>Others<a class="headerlink" href="#others" title="Link to this heading">¶</a></h2>
+<p>The table below shows the correspondence between DIO port, DIO channel and the hardware Pad Name.</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>DIO port#channel</p></th>
+<th class="head"><p>name</p></th>
+<th class="head"><p>DIO port#channel</p></th>
+<th class="head"><p>name</p></th>
+<th class="head"><p>DIO port#channel</p></th>
+<th class="head"><p>name</p></th>
+<th class="head"><p>DIO port#channel</p></th>
+<th class="head"><p>name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0#0</p></td>
+<td><p>I2C4_SCL_FUNC</p></td>
+<td><p>1#0</p></td>
+<td><p>SPI3_CSN1_FUNC</p></td>
+<td><p>2#0</p></td>
+<td><p>CAN0_RX_FUNC</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0#1</p></td>
+<td><p>I2C4_SDA_FUNC</p></td>
+<td><p>1#1</p></td>
+<td><p>PPS_IN0_FUNC</p></td>
+<td><p>2#1</p></td>
+<td><p>CAN1_RX_FUNC</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0#2</p></td>
+<td><p>I2C5_SCL_FUNC</p></td>
+<td><p>1#2</p></td>
+<td><p>CAN0_TX_FUNC</p></td>
+<td><p>2#2</p></td>
+<td><p>CAN2_RX_FUNC</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0#3</p></td>
+<td><p>I2C5_SDA_FUNC</p></td>
+<td><p>1#3</p></td>
+<td><p>CAN1_TX_FUNC</p></td>
+<td><p>2#3</p></td>
+<td><p>CAN4_RX_FUNC</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0#4</p></td>
+<td><p>JTG_TCK_FUNC</p></td>
+<td><p>1#4</p></td>
+<td><p>CAN2_TX_FUNC</p></td>
+<td><p>2#4</p></td>
+<td><p>CAN5_RX_FUNC</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0#5</p></td>
+<td><p>JTG_TRSTN_FUNC</p></td>
+<td><p>1#5</p></td>
+<td><p>CAN3_TX_FUNC</p></td>
+<td><p>2#5</p></td>
+<td><p>CAN3_RX_FUNC</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0#6</p></td>
+<td><p>JTG_TMS_FUNC</p></td>
+<td><p>1#6</p></td>
+<td><p>CAN4_TX_FUNC</p></td>
+<td><p>2#6</p></td>
+<td><p>FUSA_ERR0_FUNC</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0#7</p></td>
+<td><p>JTG_TDI_FUNC</p></td>
+<td><p>1#7</p></td>
+<td><p>CAN5_TX_FUNC</p></td>
+<td><p>2#7</p></td>
+<td><p>FUSA_ERR1_FUNC</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0#8</p></td>
+<td><p>JTG_TDO_FUNC</p></td>
+<td><p>1#8</p></td>
+<td><p>XSPI_MOSI_IO0_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0#9</p></td>
+<td><p>BIFSPI_CSN_FUNC</p></td>
+<td><p>1#9</p></td>
+<td><p>XSPI_MISO_IO1_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0#10</p></td>
+<td><p>BIFSPI_SCLK_FUNC</p></td>
+<td><p>1#10</p></td>
+<td><p>XSPI_WP_IO2_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0#11</p></td>
+<td><p>BIFSPI_MOSI_FUNC</p></td>
+<td><p>1#11</p></td>
+<td><p>XSPI_HOLD_IO3_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0#12</p></td>
+<td><p>BIFSPI_MISO_FUNC</p></td>
+<td><p>1#12</p></td>
+<td><p>XSPI_SCLK_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0#13</p></td>
+<td><p>EMAC2_MDC_FUNC</p></td>
+<td><p>1#13</p></td>
+<td><p>XSPI_SCLK_INV_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0#14</p></td>
+<td><p>EMAC2_MDIO_FUNC</p></td>
+<td><p>1#14</p></td>
+<td><p>XSPI_DQS_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0#15</p></td>
+<td><p>EMAC2_TX_EN_FUNC</p></td>
+<td><p>1#15</p></td>
+<td><p>XSPI_OCT_IO4_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0#16</p></td>
+<td><p>EMAC2_TX_D1_FUNC</p></td>
+<td><p>1#16</p></td>
+<td><p>XSPI_OCT_IO5_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0#17</p></td>
+<td><p>EMAC2_TX_D0_FUNC</p></td>
+<td><p>1#17</p></td>
+<td><p>XSPI_OCT_IO6_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0#18</p></td>
+<td><p>EMAC2_REF_CLK_FUNC</p></td>
+<td><p>1#18</p></td>
+<td><p>XSPI_OCT_IO7_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0#19</p></td>
+<td><p>EMAC2_RX_D1_FUNC</p></td>
+<td><p>1#19</p></td>
+<td><p>XSPI_CSN_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0#20</p></td>
+<td><p>EMAC2_RX_D0_FUNC</p></td>
+<td><p>1#20</p></td>
+<td><p>XSPI_RST_N_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0#21</p></td>
+<td><p>EMAC2_RX_DV_FUNC</p></td>
+<td><p>1#21</p></td>
+<td><p>XSPI_ECC_FAIL_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0#22</p></td>
+<td><p>PWM0_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0#23</p></td>
+<td><p>SPI2_CSN0_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0#24</p></td>
+<td><p>SPI2_MOSI_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0#25</p></td>
+<td><p>SPI2_SCLK_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0#26</p></td>
+<td><p>SPI2_MISO_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0#27</p></td>
+<td><p>SPI2_CSN1_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0#28</p></td>
+<td><p>SPI3_CSN0_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0#29</p></td>
+<td><p>SPI3_MOSI_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>0#30</p></td>
+<td><p>SPI3_SCLK_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>0#31</p></td>
+<td><p>SPI3_MISO_FUNC</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_mcallcdd_dio_3_api_en.html" title="3.4.4. Application Programming Interface (API)"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.4.4. </span>Application Programming Interface (API) </span>
+              </div>
+            </a>
+          
+          
+            <a href="../eth/index.html" title="3.5. ETH User Manual"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.5. </span>ETH User Manual </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

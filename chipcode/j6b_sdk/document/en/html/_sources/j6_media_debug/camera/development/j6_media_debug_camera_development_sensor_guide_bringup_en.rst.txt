@@ -1,0 +1,1979 @@
+Module Bringup
+===========================
+
+The above are the preliminary preparations for connecting the sensor and bringing it up. This section focuses on the specific operation of connection and debugging.
+
+The goal of this section is to connect and debug a new module, and obtain the correct RAW/YUV image, as follows.
+
+Assuming the new module is called **demoSnr**, a new driver library: **libdemoSnr.so**, needs to be implemented.
+
+If the new module requires the use of the deserializer **demoDes**, a new DES library: **libdemoDes.so**, also needs to be implemented.
+
+If a deserializer that has already been added to the library, such as max9296 or max96712, is used, this step can be skipped.
+
+Due to architectural reasons, the current driver implementation is mainly performed in the sensor library, and the DES library only provides basic functionality. The following text provides a brief description.
+
+Adapt the MIPI configuration file: **hb_mipi_demoSnr_<fmt>_<fps>fps_<res>P.json**.
+
+- <fmt>: the format for connection, such as yuv422, raw12
+
+- <fps>: the frame rate for connection, such as 30
+
+- <res>: the resolution for connection, such as 2160, 1080, 1280
+
+The connection test runs normally, with no errors in MIPI/CIM, and the image can be output normally (the quality is not currently being focused on).
+
+Hardware Information Retrieval
+-------------------------------------------------------
+
+Before bringing up the module, it is important to confirm the hardware-related information, including the bringup environment and the module.
+
+Board-level Hardware Information
+```````````````````````````````````````````````````````````
+
+**RX/I2C Matching Relationship**
+
+First, gather the environmental hardware information, such as the following on J6B Plus Evm:
+
+========== ============ ================= ========== ================ ==========================
+**RXx**    **I2C**      **DES**           **CSI**    **Connecter**    **Remark**
+========== ============ ================= ========== ================ ==========================
+RX0        I2C0         MAX96718(0x28)    A          2 channels       DPHY
+RX4        I2C1         MAX96724(0x27)    A          4 channels       DPHY
+========== ============ ================= ========== ================ ==========================
+
+
+..
+
+.. note::
+   In the following text, we will assume the example of connecting the camera to RX0 (I2C0) on the J6B Plus Evm. Please make the appropriate configurations based on the actual hardware. The main affected configuration items are:
+
+   **RX** configuration: in the cam json: **rx_index** in the CIM json.
+   
+   **Link in DES** configuration: in the cam json: deserial_port under port_# and **vc_index** in the CIM json.
+
+..
+
+**GPIO Connection and Status**
+
+There is a GPIO connection between the DES and J6X. Before debugging, it is necessary to confirm the status of certain GPIO, as follows:
+
+DES's **PWDNB**: should be set to 1 to make it work.
+
+POC's **EN** (if applicable): should be set to 1 to provide power to the sensor.
+
+For the index corresponding to each GPIO on the J6X, refer to the GPIO-related documentation: :doc:`GPIO Usage <../../../j6_sysdev/soc/gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en>`.
+
+..
+
+The GPIO can be operated by command:
+
+::
+
+    # Out GPIO: GPIO480,500,503,480 pull high
+    root@hobot:/#  gpio_debug -g 480 0 1                                                                                                                            
+    GPIO 480 configured: direction=output, value=1
+    root@hobot:/#  gpio_debug -g 500 0 1
+    GPIO 456 configured: direction=output, value=1
+    root@hobot:/#  gpio_debug -g 503 0 1
+    GPIO 503 configured: direction=output, value=1
+    root@hobot:/#  gpio_debug -g 491 0 1
+    GPIO 491 configured: direction=output, value=1
+
+.. _hardware_info:
+
+Module Hardware Information
+```````````````````````````````````````````````````
+
+Before bringing up the module, it is necessary to obtain the module's specification document from the module manufacturer (or supplier) to obtain the following key information of interest for bringing up:
+
+=================== =================================== ===================================== ===================================================================== =============================================================
+Type                Information                         Example                               Description                                                           Remark
+=================== =================================== ===================================== ===================================================================== =============================================================
+   key component    Camera module vendor                SUNNY                                 Module manufacturer                                                   Used as an internal code identifier
+\                   **Sensor model vendor**             **Onsemi AR0820**                     **Sensor manufacturer and model**                                     **Library name is generally based on the sensor**
+\                   **SER serializer model**            **MAX96717**                          **Serializer chip model**                                             **Confirm the deserializer used and related configurations**
+\                   Others                              xxx.pdf                               Specification document for the camera                                 Provide document if possible
+   sensor           **Resolution**                      **3840*2160**                         **Resolution to be used for bringing up target**                      **Should match the configuration**
+\                   **Frame rate**                      **30fps**                             **Frame rate to be used for bringing up target**                      **Should match the configuration**
+\                   **Data type**                       **RAW12**                             **Data type to be used for bringing up target**                       **Required for SerDes and MIPI configuration**
+\                   **CFA**                             **RGGB**                              **Actual pattern output by the sensor**                               **Required for ISP adaptation**
+\                   **HDR mode**                        **HDR3 PWL12**                        **Whether HDR is supported and in what way**                          **Required for bringing up and tuning configurations**
+\                   Others                              1/2 inch, etc.                        Other information                                                     Not relevant for bringup
+   lens             FOV                                 HFOV: 120 / VFOV: 43.9 / DFOV: 127    Actual FOV of the module                                              Tuning menu adaptation
+\                   Others                              5.07,%3mm, etc.                       Other information                                                     Not relevant for bringup
+   PCB              Power supply range                  7-16V                                 Power supply supported by the module                                  Determine if the board-level hardware is compatible
+\                   Typical power supply                12V                                   Typical power supply used                                             POC adaptation
+\                   **Crystal clock (Sensor)**          **25MHz**                             **Clock input of the sensor**                                         **Required for sensor internal PLL configuration**
+\                   Crystal clock (SER)                 25MHz                                 Clock input of the SER                                                Used internally in the SER, not critical
+\                   **Sensor to SER MIPI**              **D0~D3 - D0~D3**                     **MIPI connection between the sensor and SER**                        **Mainly concerned with whether remapping is required**
+
+                                                        **CLK - CLK**
+\                   **LINK PHY**                        **GMSL2 6Gbps**                       **Default speed of the SER**                                          **Link adaptation between the SER and DES**
+\                   **I2C address information**         **Sensor: 0x20**                      **I2C address for device access**                                     **Required for debugging configuration**
+
+                                                        **SER: 0x80**
+
+                                                        **EEPROM: 0xA0**
+\                   **GPIO connections**                **SER MFP0 - Sensor SYS_CHECK**       **GPIO connections between the SER and sensor**                       **Some operations may require:**
+
+                                                        **SER MFP1 - Sensor TEMP**                                                                                  **SENSOR reset;**
+
+                                                        **SER MFP2 - Sensor FSYNC**                                                                                 **Exposure sync;**
+
+                                                        **SER MFP8 - Sensor RESET**
+
+                                                        **SER MFP9 - Sensor I2C-SDA**
+
+                                                        **SER MFP10 - Sensor I2C-SCL**
+\                   Others                              xxx.pdf                               Camera schematic                                                      Provide document if possible
+   Mech             Camera dimensions                   30*67*42 mm                           Mechanical structure dimensions                                       Required for installation, not relevant for bringup
+\                   Others                              xxx.pdf                               Mechanical design document                                            Provide document if possible
+   Docs             Sensor user manual                  xxx_user_guide.pdf                    User manual, describes how to use                                     Preferably available
+\                   **Sensor register manual**          **xxx_datasheet.pdf**                 **Register manual, specific functionality**                           **Must be available**
+\                   SerDes manual                       xxx.pdf                               SerDes register manual, etc.                                          Required for new SerDes
+
+                                                                                                                                                                    Preferably available for existing SerDes
+   Demo             **Sensor configuration**            **ar0820_hdr3_30fps.txt**             **Configuration for bringing up the target mode frame rate**          **Must be available**
+\                   SerDes configuration                max96717_max9296_cfg.txt              Reference configuration for the actual SerDes used                    Preferably available
+=================== =================================== ===================================== ===================================================================== =============================================================
+
+..
+
+This is an example information table that can be sent to the supplier for them to complete:
+
+.. tip::
+   The above information is the first step in the bringup process, and accurate matching information needs to be obtained from the supplier.
+
+   Before actual bringup, the project can send the requirements to the supplier in accordance with the above instructions for preparation.
+
+
+..
+
+Hardware Status Confirmation
+```````````````````````````````````````````````````````
+
+After obtaining the above hardware information, prepare for debugging by setting up the environment:
+
+- Connect the hardware
+
+The following uses RX0 (MAX96718-LinkA) on the J6B Plus Evm上RX0, connected to the OVX8D module, as an example:
+
+Please refer to the specific hardware and module requirements to complete the actual connection.
+
+- Confirm the status
+
+After the connection is completed, scan the devices on the I2C bus to check if they are functioning properly:
+
+::
+
+   # Scan devices on the bus: I2C0
+
+   i2cdetect -y -r 0
+
+   # The following devices should be detected: 0x28-MAX96718, 0x29-MAX20087(POC)
+
+        0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+   00:          -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   20: -- -- -- -- -- -- -- -- 28 29 -- -- -- -- -- -- 
+   30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   70: -- -- -- -- -- -- -- --
+
+..
+
+If the DES does not recognize, check if the **PWDNB** status has been set to 1. You can refer to the GPIO section above.
+
+If SER and Sensor cannot be recognized, first check if POC power supply is normal. If it is not normal, please check the hardware.
+
+::
+
+   # To check the Camera voltage on POC(MAX20087) on I2C0:
+
+   bus=0; i2cset -y -f $bus 0x29 0x01 0x9f; i2cget -y -f $bus 0x29 0x06 >/dev/null; echo "POC Camera = $((`i2cget -y -f $bus 0x29 0x06` * 70))mV"
+
+   # The normal voltage is approximately 12V (refer to board-level hardware design). The output will be as follows:
+
+   POC Camera = 11620mV
+
+..
+
+If the Camera voltage is normal, check if the **EN** status of POC has been set to 1. You can refer to the GPIO section above.
+
+If the power supply is normal and SER and Sensor are still not recognized, you need to confirm **if the Link rate matches**:
+
+Mismatched rates cannot establish a proper Link Lock, which means I2C access will not be possible. You can modify the DES rate adaptation through registers.
+
+::
+
+   # If the Link of MAX96718(0x28) on I2C0 is configured as 3Gbps:
+
+   i2ctransfer -y -f 0 w3@0x28 0x00 0x01 0x01
+   i2ctransfer -y -f 0 w3@0x28 0x00 0x04 0x01
+
+   # If the Link of MAX9296(0x48) on I2C0 on other hardware is configured as 3Gbps:
+
+   i2ctransfer -y -f 0 w3@0x48 0x00 0x01 0x01
+
+
+..
+
+After this, SER should be recognized normally. If the Sensor still cannot be recognized at this point, check if there is a need to **pull up the RESET signal**:
+
+::
+
+   # If MAX9295A's MFP8(0x2D6) is connected to the RESET of the SENSOR, manually pull it high:
+
+   i2ctransfer -y -f 0 w3@0x40 0x02 0xd6 0x10
+
+   # Alternatively, to manually pull it low for verification:
+   i2ctransfer -y -f 0 w3@0x40 0x02 0xd6 0x00
+
+
+..
+
+If everything is normal, at this point, you can manually read and write to the Sensor registers (refer to the specific Sensor manual for instructions).
+
+::
+
+   # To write 0x0002 to the register 0x5240 of OVX8D (0x36):
+
+   i2ctransfer -y -f 0 w4@0x36 0x52 0x04 0x00 0x02
+
+   # To read the value:
+
+   i2ctransfer -y -f 0 w2@0x36 0x52 0x04 r2
+
+   # The value should be the same as the one written:
+
+   0x00 0x02
+
+..
+
+At this point, the hardware status is mainly okay, and you can proceed with the encoding debugging.
+
+
+.. note::
+   The above steps are the general confirmation steps before debugging the Sensor. In reality, there may be some differences in the confirmation process based on the specific board.
+   
+   However, it is highly recommended to perform these confirmation steps beforehand to avoid any unexpected issues during subsequent debugging and having to go back to check the hardware.
+ 
+
+..
+
+Preparing Configuration Sequence
+------------------------------------------------------------
+
+Before starting the encoding debugging, it is necessary to prepare the configuration sequence to be used.
+
+Sensor Configuration
+`````````````````````````````````````````````````
+
+In the module information obtained above, there is a section regarding the Demo configuration, which needs to be provided by the vendor.
+
+They generally provide a txt document containing the configuration sequence, which consists of register operations, as follows:
+
+::
+
+   [demoSnr 4exp 30fps 3848x2168]
+
+   REG= 0x301A, 0x0059 // RESET_REGISTER
+
+   DELAY= 200
+
+   REG= 0x301A, 0x0058 // RESET_REGISTER
+
+   REG= 0x2512, 0x8000 // SEQ_CTRL_PORT
+
+   ...
+
+   REG= 0x301A, 0x0058 // RESET_REGISTER
+
+   DELAY= 100
+
+   REG= 0x3064, 0x0000 // SMIA_TEST
+
+   REG= 0x301A, 0x005C // RESET_REGISTER
+
+
+..
+
+The configuration sequence mainly includes the address of the configuration register, the register value, and any required timing delays.
+
+The above configuration sequence needs to be manually converted into a configuration array in C code for ease of use in subsequent encoding. Below is an example:
+
+::
+
+   uint8_t demoSnr_hdr_4exp_30fps_init_setting[] = {
+   
+       // Sensor demoSnr config
+   
+       0x05, 0x30, 0x30, 0x1A, 0x00, 0x59, // RESET_REGISTER
+   
+       // 0x05, 0x30, 0x30, 0x1A, 0x00, 0x58, // RESET_REGISTER
+   
+       0x00, 0xC8,
+   
+       0x05, 0x30, 0x30, 0x1A, 0x00, 0x58, // RESET_REGISTER
+   
+       0x05, 0x30, 0x25, 0x12, 0x80, 0x00, // SEQ_CTRL_PORT
+   
+       // ...
+   
+       0x05, 0x30, 0x30, 0x1A, 0x00, 0x58, // RESET_REGISTER
+   
+       0x00, 0x64,
+   
+       0x05, 0x30, 0x30, 0x64, 0x00, 0x00, // SMIA_TEST
+   
+       0x05, 0x30, 0x30, 0x1A, 0x00, 0x58, // RESET_REGISTER
+   
+   };
+   
+   uint8_t demoSnr_stream_on_setting[] = {
+   
+       0x05, 0x30, 0x30, 0x1a, 0x00, 0x5c,
+   
+   };
+
+
+..
+
+**Note**:
+
+The Demo configuration provided by the vendor may include both initialization and stream-on directly after initialization. It is important to separate them as follows:
+
+- Initialization section: This section is only for initializing the configuration. Once initialization is complete, the MIPI should be in LP state with no streaming.
+
+- Stream-on section: This section should only be executed after actively starting the streaming process. After starting, the MIPI interface is switched to HS state and start outputting images.
+
+
+.. note::
+   It is a common mistake to have streaming directly after initialization. Please pay extra attention to this.
+   
+   The reason for the timing requirement mentioned is that the MIPI RX module requires the DPHY to be in a stable LP state during initialization. After MIPI initialization is completed, streaming can be started and the MIPI will work properly to receive data.
+
+
+SerDes Configuration
+`````````````````````````````````````````````````````
+
+In addition to the sensor configuration, the SerDes also needs to be configured. Here is a simple configuration example (The following is provided as a configuration example. If using the std library, the SerDes configuration can reuse the existing implementation without the need for separate adaptation):
+
+::
+
+   uint8_t demoSnr_demoDes_demoSer_init_setting[] = {
+   
+       // The following is an example configuration of max9296+max96717.
+   
+       0x03, 0x50, 0x01, 0x00, // POC: power off.
+   
+       0x00, 0x32, // delay 50ms.
+   
+       0x03, 0x50, 0x01, 0x1f, // POC: power on.
+   
+       0x00, 0x32, // delay 50ms.
+   
+       0x04, 0x90, 0x00, 0x10, 0xf1, // DES: reset chip.
+   
+       0x00, 0x32, // delay 100ms.
+   
+       0x00, 0x32,
+   
+       // MAX96717 - Serializer config
+   
+       0x04, 0xc4, 0x00, 0x10, 0x15, // Auto Link.
+   
+       // ...
+   
+       // MAX9296 - Deserializer config
+   
+       0x04, 0x90, 0x03, 0x13, 0x00,
+   
+       // ...
+   
+       0x04, 0x90, 0x03, 0x23, 0x2C, // MIPI CSI Port B 1.2G
+   
+       0x04, 0x90, 0x03, 0x25, 0x80,
+   
+   };
+   
+   uint8_t demoDes_demoSer_stream_on[] = {
+   
+       // ...
+   
+   };
+
+
+.. note::
+   The above is just pseudocode. The actual configuration can be obtained from the vendor as mentioned earlier or refer to the SerDes manufacturer's provided Demo configuration and data manual for the configuration.
+
+
+..
+
+Regarding the configuration of the SerDes, it is not detailed in this document. Please refer to the existing sensor library implementation and SerDes manual for more information.
+
+Encoding Implementation of Sensor Library
+-----------------------------------------------------------------------
+
+This is where the actual encoding debugging work starts, and the working directory is located in the Camera lib( **hbre/camsys/libcam**).
+
+Sensor Library Standard API
+``````````````````````````````````````````````````````
+
+Based on the current Camera lib architecture, the sensor library is a structured so library, and each sensor library needs to implement the corresponding functional API according to the framework requirements. It is then embedded in the Camera lib and called using dlopen.
+
+Definition of Sensor Driver Library API: hbre/camsys/libcam/src/inc/develop/camera_mod_sensor.h
+
+::
+
+	typedef struct sensor_module_s {
+		CAMERA_MODULE_HEADER;
+		int32_t (*init)(sensor_info_t *sensor_info);
+		int32_t (*deinit)(sensor_info_t *sensor_info);
+		int32_t (*start)(sensor_info_t *sensor_info);
+		int32_t (*stop)(sensor_info_t *sensor_info);
+	#ifdef CAM_CONFIG_INFO_LEGACY_COMPATIBLE
+		int32_t (*power_on)(sensor_info_t *sensor_info);
+		int32_t (*power_off)(sensor_info_t *sensor_info);
+		int32_t (*power_reset)(sensor_info_t *sensor_info);
+		int32_t (*extern_isp_poweron)(sensor_info_t *sensor_info);
+		int32_t (*extern_isp_poweroff)(sensor_info_t *sensor_info);
+		int32_t (*extern_isp_reset)(sensor_info_t *sensor_info);
+		int32_t (*spi_read)(sensor_info_t *sensor_info,  uint32_t reg_addr, char *buffer, uint32_t sizee);
+		int32_t (*spi_write)(sensor_info_t *sensor_info, uint32_t reg_addr, char *buffer, uint32_t sizee);
+	#endif
+		int32_t (*set_awb)(int32_t i2c_bus, int32_t sensor_addr, float rg_gain, float b_gain);
+		int32_t (*set_ex_gain)( int32_t i2c_bus, int32_t sensor_addr, uint32_t exposure_setting,
+				uint32_t gain_setting_0, uint16_t gain_setting_1);
+		int32_t (*dynamic_switch_fps)(sensor_info_t *sensor_info, uint32_t fps);
+		int32_t (*ae_share_init)(uint32_t flag);
+	#ifdef CAM_CONFIG_INFO_LEGACY_COMPATIBLE
+		int32_t (*get_vts)(sensor_info_t *sensor_info, uint32_t *vts);
+		int32_t (*get_hts)(sensor_info_t *sensor_info, uint32_t *hts);
+		int32_t (*set_vts)(sensor_info_t *sensor_info, uint32_t *vts);
+		int32_t (*set_hts)(sensor_info_t *sensor_info, uint32_t *hts);
+	#endif
+		int32_t (*get_sns_params)(sensor_info_t *sensor_info, cam_parameter_t *sp, uint8_t type);
+		int32_t (*start_control)(hal_control_info_t *info);
+		int32_t (*end_control)(hal_control_info_t *info);
+		int32_t (*aexp_gain_control)(hal_control_info_t *info, uint32_t mode,
+				uint32_t *again, uint32_t *dgain, uint32_t gain_num);
+		int32_t (*aexp_line_control)(hal_control_info_t *info, uint32_t mode, uint32_t *line, uint32_t line_num);
+		int32_t (*aexp_line_gain_control)(hal_control_info_t *info, uint32_t mode, uint32_t *line,
+				uint32_t line_num, uint32_t *again, uint32_t *dgain, uint32_t gain_num);
+		int32_t (*awb_control)(hal_control_info_t *info, uint32_t mode, uint32_t rgain,
+				uint32_t bgain, uint32_t grgain, uint32_t gbgain);
+		int32_t (*awb_cct_control)(hal_control_info_t *info, uint32_t mode, uint32_t rgain,
+				uint32_t bgain, uint32_t grgain, uint32_t gbgain, uint32_t temper);
+		int32_t (*af_control)(hal_control_info_t *info, uint32_t mode, uint32_t pos);
+		int32_t (*zoom_control)(hal_control_info_t *info, uint32_t mode, uint32_t pos);
+		int32_t (*userspace_control)(uint32_t port, uint32_t *enable);
+		int32_t (*stream_off)(sensor_info_t *sensor_info);
+		int32_t (*stream_on)(sensor_info_t *sensor_info);
+		int32_t (*parse_embed_data)(sensor_info_t *sensor_info, char* embed_raw, embed_data_info_t* embed_info);
+		int32_t (*hotplug_init)(sensor_info_t *sensor_info);
+		int32_t (*diag_nodes_init)(sensor_info_t *sensor_info);
+		int32_t (*get_csi_attr)(sensor_info_t *sensor_info, csi_attr_t *csi_attr);
+	} sensor_module_t;
+
+..
+
+The APIs that need to be implemented include:
+
+======================= ======================= =============================================== =========================================================== =======================================================================================================================================
+Function                API Function            Function Description                            Note                                                        Remark
+======================= ======================= =============================================== =========================================================== =======================================================================================================================================
+Module Name             CAMERA_MODULE_HEADER    Module header, containing the name string       Corresponds to the Sensor:                                  Used to differentiate different Sensors
+
+                                                                                                demoSnr <--> libdemoSnr.so                                  Also used as the Camera print TAG
+Mandatory               **init**                Initialization                                  Initialization includes:                                    After initialization, the MIPI should be in LP state with no streaming; for DES multi-channel, DES is generally only initialized once.
+
+                                                                                                Sensor/SerDes configuration;
+
+                                                                                                Sensor driver tuning parameters are sent down;
+\                       **start**               Data start: start streaming                     Data output on the sensor's stream-on channel               After start, the MIPI should start entering HS state
+\                       **stop**                Data stop: stop streaming                       No data on the stream-off channel                           After stop, there should be no data sent on the channel
+\                       **deinit**              Reset and exit                                  Release sensor resources and exit                           After deinitialization, it should be able to re-initialization without any exceptions
+Suggested               power_on                Sensor power on                                 Usually implemented as GPIO power on                        Not required
+\                       power_off               Sensor power off                                Usually implemented as GPIO power off                       Not required
+\                       power_reset             Sensor reset                                    Implements sensor reset operation                           Not required
+Tuning Adaptation       ae_share_init           Implemented if shared AE is supported           Called during initialization, enabling shared AE            Depending on the sensor, usually not needed
+
+(Application layer)
+\                       aexp_gain_control       AE control: GAIN                                Implements AE control through gain control                  Custom tuning of the sensor needs to be implemented
+\                       aexp_line_control       AE control: LINE                                Implements AE control through exposure control              Custom tuning of the sensor needs to be implemented
+\                       aexp_line_gain_control  AE control: LINE+GAIN                           Implements AE control through gain + exposure control       Custom tuning of the sensor needs to be implemented
+\                       awb_control             AWB control                                     Implements AWB control functionality                        Custom tuning of the sensor needs to be implemented
+\                       awb_cct_control         CCT control                                     Implements CCT control functionality                        Custom tuning of the sensor needs to be implemented
+\                       af_control              AF control                                      Implements AF control functionality                         Custom tuning of the sensor needs to be implemented
+\                       zoom_control            ZOOM control                                    Implements ZOOM control functionality                       Custom tuning of the sensor needs to be implemented
+\                       userspace_control       User space tuning enable                        Indicates which controls need to be done in the user space  Custom tuning of the sensor needs to be implemented
+API support             set_awb                 hb_vin_set_awb_data                             Sets AWB                                                    Implemented when there is an API requirement, typically not needed
+
+(Optional)
+\                       set_ex_gain             hb_vin_set_ex_gain                              Sets GAIN                                                   Implemented when there is an API requirement, typically not needed
+\                       dynamic_switch_fps      hb_vin_dynamic_switch_fps                       Dynamic frame rate switching                                Implemented when there is an API requirement, typically not needed
+\                       get_sns_params          hb_vin_get_sns_info                             Gets sensor parameter information                           Implemented when there is an API requirement, typically not needed
+\                       extern_isp_poweron      hb_vin_extern_isp_poweron                       Sensor's built-in ISP power on                              Implemented when there is an API requirement, typically not needed
+\                       extern_isp_poweroff     hb_vin_extern_isp_poweroff                      Sensor's built-in ISP power off                             Implemented when there is an API requirement, typically not needed
+\                       extern_isp_reset        hb_vin_extern_isp_reset                         Sensor's built-in ISP reset                                 Implemented when there is an API requirement, typically not needed
+\                       spi_read                hb_vin_spi_block_read                           SPI bus read data                                           Implemented when there is an API requirement, typically not needed
+\                       spi_write               hb_vin_spi_block_write                          SPI bus write data                                          Implemented when there is an API requirement, typically not needed
+Reserved                stream_off              Sensor only stops streaming                     Reserved for recovery mechanism usage                       Not used
+\                       stream_on               Sensor only starts streaming                    Reserved for recovery mechanism usage                       Not used
+\                       get_vts                 Gets VTS value                                  Not used                                                    Not used
+\                       get_hts                 Gets HTS value                                  Not used                                                    Not used
+\                       set_vts                 Sets VTS value                                  Not used                                                    Not used
+\                       set_hts                 Sets VTS value                                  Not used                                                    Not used
+======================= ======================= =============================================== =========================================================== =======================================================================================================================================
+
+.. note::
+   The above is a customization of the tuning-related control implementation for the "tuning adaptation" type API within the Sensor library.
+   
+   Currently, there are two types of adaptation support for ISP tuning within Camera:
+   
+   - Regular AE/AWB control methods implemented by the sensor driver layer using a unified mechanism.
+   
+      - The sensor library only needs to send the configuration structure (tuning_data) defined by this mechanism.
+   
+      - Examples of implementation to refer to are: ar0820std,ar0233std.
+   
+   - For calculations and control that require special treatment and cannot use the built-in mechanism of the sensor driver, it is implemented using customized APIs within the sensor library.
+   
+      - The sensor library also sends some ISP configurations, but does not need to send tuning control configurations.
+   
+      - The sensor library needs to enable application layer control mechanisms through userspace_control and then implement specific control APIs.
+   
+      - Examples of implementation to refer to are: ovx8bstd,ovx3cstd.
+
+
+Creating a Sensor Library
+`````````````````````````````````````````````
+
+Based on the previous information, a minimal sensor library only needs to implement the four required basic APIs mentioned above.
+
+Follow the steps below to add the simplest implementation:
+
+sensor library: libdemoSnr.so -- hbre/camsys/libcam/src/sensor/demoSnr/demoSnr_utility.c
+
+::
+
+   NAME= demoSnr
+
+   DES= demoDes
+
+   CNAME=`echo ${NAME} |tr a-z A-Z\`
+
+   cat <<EOF > utility/sensor/inc/${NAME}_setting.h
+
+   /***************************************************************************
+   
+   * COPYRIGHT NOTICE
+   
+   * Copyright 2019 Horizon Robotics, Inc.
+   
+   * All rights reserved.
+   
+   ***************************************************************************/
+   
+   #ifndef UTILITY_SENSOR_INC_${CNAME}_SETTING_H_
+   
+   #define UTILITY_SENSOR_INC_${CNAME}_SETTING_H_
+   
+   #ifdef __cplusplus
+   
+   extern "C" {
+   
+   #endif
+   
+       static uint32_t $ {
+           NAME
+       }
+       _init_setting[] = {
+   
+           // setting to add.
+   
+       };
+   
+       static uint32_t ${NAME}_stream_on_setting[] = {
+   
+           // setting to add.
+   
+       };
+   
+       static uint32_t ${NAME}_stream_off_setting[] = {
+   
+           // setting to add.
+   
+       };
+   
+       static uint32_t ${DES} _init_setting[] = {
+   
+           // setting to add.
+   
+       };
+   
+       static uint32_t ${DES} _stream_on_setting[] = {
+   
+           // setting to add.
+   
+       };
+   
+   #ifdef __cplusplus
+   
+   }
+   
+   #endif
+   
+   #endif // UTILITY_SENSOR_INC_${CNAME}_SETTING_H_
+   
+   EOF
+   
+   cat <<EOF > utility/sensor/${NAME}_utility.c
+   
+       /***************************************************************************
+   
+       * COPYRIGHT NOTICE
+   
+       * Copyright 2019 Horizon Robotics.
+   
+       * All rights reserved.
+   
+       ***************************************************************************/
+   
+   #define pr_fmt(fmt) "[${NAME}]:" fmt
+   
+   #include <string.h>
+   
+   #include "inc/hb_vin.h"
+   
+   #include "hb_i2c.h"
+   
+   #include "hb_cam_utility.h"
+   
+   #include "inc/${NAME}_setting.h"
+   
+   #include "inc/sensor_effect_common.h"
+   
+       /* deserial & serial init setting */
+   
+       static int32_t sensor_des_init(sensor_info_t *sensor_info)
+   
+   {
+   
+       int32_t ret = RET_OK;
+   
+       deserial_info_t *des = (deserial_info_t *)(sensor_info->deserial_info);
+   
+       int32_t setting_size = 0;
+   
+       vin_info("init %s[%d] %d@0x%02x\n", des->deserial_name,
+   
+                sensor_info->deserial_index, des->bus_num, des->deserial_addr);
+   
+       setting_size = sizeof(${DES} _init_setting)/sizeof(uint32_t)/2;
+   
+       ret = vin_write_array(sensor_info->bus_num, des->deserial_addr, REG16_VAL8,
+   
+                             setting_size, ${DES} _init_setting);
+   
+       if(ret < 0) {
+   
+           vin_err("init %s[%d] failed %d\n", des->deserial_name,
+   
+                   sensor_info->deserial_index, ret);
+   
+           return ret;
+   
+       }
+   
+       return ret;
+   
+   }
+   
+   /* deserial & serial stream on setting */
+   
+   static int32_t sensor_des_start(sensor_info_t *sensor_info)
+   
+   {
+   
+       int32_t ret = RET_OK;
+   
+       deserial_info_t *des = (deserial_info_t *)(sensor_info->deserial_info);
+   
+       int32_t setting_size = 0;
+   
+       vin_info("start %s[%d]\n", des->deserial_name, sensor_info->deserial_index);
+   
+       setting_size = sizeof(${DES} _stream_on_setting)/sizeof(uint32_t)/2;
+   
+       ret = vin_write_array(sensor_info->bus_num, des->deserial_addr, REG16_VAL8,
+   
+                             setting_size, ${DES} _stream_on_setting);
+   
+       if(ret < 0) {
+   
+           vin_err("start %s[%d] failed %d\n", des->deserial_name,
+   
+                   sensor_info->deserial_index, ret);
+   
+           return ret;
+   
+       }
+   
+       return ret;
+   
+   }
+   
+   /* serial init setting */
+   
+   static int32_t sensor_setting_init(sensor_info_t *sensor_info)
+   
+   {
+   
+       int32_t ret = RET_OK;
+   
+       int32_t setting_size = 0;
+   
+       vin_info("init %s %d@0x%02x\n", sensor_info->sensor_name,
+   
+                sensor_info->bus_num, sensor_info->sensor_addr);
+   
+       setting_size = sizeof(${NAME}_init_setting)/sizeof(uint32_t)/2;
+   
+       ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, REG16_VAL16,
+   
+                             setting_size, ${NAME}_init_setting);
+   
+       if(ret < 0) {
+   
+           vin_err("init %s failed %d\n", sensor_info->sensor_name, ret);
+   
+           return ret;
+   
+       }
+   
+       return ret;
+   
+   }
+   
+   /* sensor calib data init:
+   common */
+   
+   void sensor_common_data_init(sensor_info_t *sensor_info,
+   
+                                sensor_turning_data_t *turning_data)
+   
+   {
+   
+       turning_data->bus_num = sensor_info->bus_num;
+   
+       turning_data->bus_type = sensor_info->bus_type;
+   
+       turning_data->port = sensor_info->port;
+   
+       turning_data->reg_width = sensor_info->reg_width;
+   
+       turning_data->mode = sensor_info->sensor_mode;
+   
+       turning_data->sensor_addr = sensor_info->sensor_addr;
+   
+       strncpy(turning_data->sensor_name, sensor_info->sensor_name,
+   
+               sizeof(turning_data->sensor_name));
+   
+       return;
+   
+   }
+   
+   /* sensor calib data init */
+   
+   static int32_t sensor_calib_data_init(sensor_info_t *sensor_info)
+   
+   {
+   
+       int32_t ret = RET_OK;
+   
+       char str[24] = {0};
+   
+       sensor_turning_data_t turning_data;
+   
+       if (sensor_info->dev_port < 0) {
+   
+           vin_info("%s ignoee dev_port,return ok\n", __func__);
+   
+           return RET_OK;
+   
+       }
+   
+       snprintf(str, sizeof(str), "/dev/port_%d", sensor_info->dev_port);
+   
+       if(sensor_info->sen_devfd <= 0) {
+   
+           if ((sensor_info->sen_devfd = open(str, O_RDWR)) < 0) {
+   
+               vin_err("port%d: %s open failed %d\n", sensor_info->port,
+   
+                       str, sensor_info->sen_devfd);
+   
+               return -RET_ERROR;
+   
+           }
+   
+       }
+   
+       memset(&turning_data, 0, sizeof(sensor_turning_data_t));
+   
+       sensor_common_data_init(sensor_info, &turning_data);
+   
+       // turning_data to fill .
+   
+       ret = ioctl(sensor_info->sen_devfd, SENSOR_TURNING_PARAM, &turning_data);
+   
+       if (ret < 0) {
+   
+           vin_err("sensor_%d ioctl failed %d\n", sensor_info->dev_port, ret);
+   
+           return -RET_ERROR;
+   
+       }
+   
+       return ret;
+   
+   }
+   
+   /* serial stream on setting */
+   
+   static int32_t sensor_stream_on(sensor_info_t *sensor_info)
+   
+   {
+   
+       int32_t ret = RET_OK;
+   
+       int32_t setting_size = 0;
+   
+       vin_info("start %s\n", sensor_info->sensor_name);
+   
+       setting_size = sizeof(${NAME}_stream_on_setting)/sizeof(uint32_t)/2;
+   
+       ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, REG16_VAL16,
+   
+                             setting_size, ${NAME}_stream_on_setting);
+   
+       if(ret < 0) {
+   
+           vin_err("start %s[%d] failed %d\n", sensor_info->sensor_name, ret);
+   
+           return ret;
+   
+       }
+   
+       return ret;
+   
+   }
+   
+   /* serial stream off setting */
+   
+   static int32_t sensor_stream_off(sensor_info_t *sensor_info)
+   
+   {
+   
+       int32_t ret = RET_OK;
+   
+       int32_t setting_size = 0;
+   
+       vin_info("stop %s\n", sensor_info->sensor_name);
+   
+       setting_size = sizeof(${NAME}_stream_off_setting)/sizeof(uint32_t)/2;
+   
+       ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, REG16_VAL16,
+   
+                             setting_size, ${NAME}_stream_off_setting);
+   
+       if(ret < 0) {
+   
+           vin_err("stop %s[%d] failed %d\n", sensor_info->sensor_name, ret);
+   
+           return ret;
+   
+       }
+   
+       return ret;
+   
+   }
+   
+   /* api:
+   sensor init */
+   
+   static int32_t sensor_init (sensor_info_t *sensor_info)
+   
+   {
+   
+       int32_t ret = RET_OK, req;
+   
+       deserial_info_t *des = (deserial_info_t *)(sensor_info->deserial_info);
+   
+       vin_info("init sensor%d: %s\n", sensor_info->port, sensor_info->sensor_name);
+   
+       if (des) {
+   
+           req = hb_vin_mipi_pre_request(sensor_info->entry_num, 0, 0);
+   
+           if (req == 0) {
+   
+               ret = sensor_des_init(sensor_info);
+   
+               hb_vin_mipi_pre_result(sensor_info->entry_num, 0, ret);
+   
+               if (ret < 0) {
+   
+                   vin_err("sensor_des_init failed %d\n", ret);
+   
+                   return ret;
+   
+               }
+   
+           }
+   
+       }
+   
+       ret = sensor_setting_init(sensor_info);
+   
+       if (ret < 0) {
+   
+           vin_err("sensor_setting_init failed %d\n", ret);
+   
+       }
+   
+       ret = sensor_calib_data_init(sensor_info);
+   
+       if (ret < 0) {
+   
+           vin_err("sensor_calib_data_init failed %d\n", ret);
+   
+       }
+   
+       return ret;
+   
+   }
+   
+   /* api:
+   sensor deinit */
+   
+   static int32_t sensor_deinit (sensor_info_t *sensor_info)
+   
+   {
+   
+       if (sensor_info->dev_port >= 0 && sensor_info->sen_devfd > 0) {
+   
+           close(sensor_info->sen_devfd);
+   
+           sensor_info->sen_devfd = -1;
+   
+       }
+   
+       return RET_OK;
+   
+   }
+   
+   /* api:
+   sensor stop */
+   
+   static int32_t sensor_stop (sensor_info_t *sensor_info)
+   
+   {
+   
+       int32_t ret = RET_OK;
+   
+       ret = sensor_stream_off(sensor_info);
+   
+       if (ret < 0) {
+   
+           vin_err("sensor_stream_off failed %d\n", ret);
+   
+           return ret;
+   
+       }
+   
+       return ret;
+   
+   }
+   
+   /* api:
+   sensor start */
+   
+   static int32_t sensor_start (sensor_info_t *sensor_info)
+   
+   {
+   
+       int32_t ret = RET_OK, req;
+   
+       deserial_info_t *des = (deserial_info_t *)(sensor_info->deserial_info);
+   
+       if (des) {
+   
+           req = hb_vin_mipi_pre_request(sensor_info->entry_num, 1, 0);
+   
+           if (req == 0) {
+   
+               ret = sensor_des_start(sensor_info);
+   
+               hb_vin_mipi_pre_result(sensor_info->entry_num, 1, ret);
+   
+               if (ret < 0) {
+   
+                   vin_err("sensor_des_start failed %d\n", ret);
+   
+                   return ret;
+   
+               }
+   
+           }
+   
+       }
+   
+       ret = sensor_stream_on(sensor_info);
+   
+       if (ret < 0) {
+   
+           vin_err("sensor_stream_on failed %d\n", ret);
+   
+           return ret;
+   
+       }
+   
+       return ret;
+   
+   }
+   
+   /* sensor moudle */
+   SENSOR_MODULE_($NAME); 
+   sensor_module_t $NAME = {
+   
+       .module = SENSOR_MNAME($NAME),
+   
+       .init = sensor_init,
+   
+       .deinit = sensor_deinit,
+   
+       .start = sensor_start,
+   
+       .stop = sensor_stop,
+   
+   };
+
+   EOF
+
+
+.. note::
+   The above is an executable script that can be used to quickly build a sensor library, which can be modified by NAME.
+   
+   NAME=demoSnr
+   
+   DES=demoDes
+   
+   The DES represents the name of the DES device being used. If an existing one is being used, you can directly use the existing name, such as max9296.
+   
+   For printing in the Camera lib, use vin_xxx() to differentiate the printed information from different modules.
+
+
+..
+
+If it is a new DES, you will also need to create a deserial library:
+
+deserial library: libdemoDes.so -- hbre/camsys/libcam/src/deserial/demoDes/demoDes_utility.c
+
+::
+
+   DES=demoDes
+
+   cat <<EOF > utility/deserial/${DES}/${DES}_utility.c
+
+   /***************************************************************************
+   
+   * COPYRIGHT NOTICE
+   
+   * Copyright 2019 Horizon Robotics.
+   
+   * All rights reserved.
+   
+   ***************************************************************************/
+   
+   #define pr_fmt(fmt) "[${DES}]:[%s][%d]" fmt, __func__, __LINE__
+   
+   #include "hb_cam_utility.h"
+   
+   #define DES_RESET_DELAY 2000
+   
+   static int32_t deserializer_deinit(deserial_info_t *des_info)
+   
+   {
+   
+       int32_t ret = RET_OK;
+   
+       // to do
+   
+       return ret;
+   
+   }
+   
+   static int32_t deserializer_init(deserial_info_t *des_info)
+   
+   {
+   
+       int32_t ret = RET_OK;
+   
+       // to do
+   
+       return ret;
+   
+   }
+   
+   static int32_t deserializer_stream_on(deserial_info_t *des_info, uint32_t port)
+   
+   {
+   
+       int32_t ret = RET_OK;
+   
+       // to do
+   
+       return ret;
+   
+   }
+   
+   static int32_t deserializer_stream_off(deserial_info_t *des_info, uint32_t port)
+   
+   {
+   
+       int32_t ret = RET_OK;
+   
+       // to do
+   
+       return ret;
+   
+   }
+   
+   static int32_t deserializer_start_physical(const deserial_info_t *des_info)
+   
+   {
+   
+       int32_t ret = RET_OK;
+   
+       // to do
+   
+       return ret;
+   
+   }
+   
+   static int32_t deserializer_reset(const deserial_info_t *des_info)
+   
+   {
+   
+       int32_t ret = RET_OK;
+   
+       uint32_t gpio;
+   
+       if(des_info->power_mode == 0u)
+   
+           return ret;
+   
+       for(gpio = 0u; gpio < des_info->gpio_num; gpio++) {
+   
+           if(des_info->gpio_pin[gpio] >=0) {
+   
+               ret = vin_power_ctrl(des_info->gpio_pin[gpio],
+   
+                                    des_info->gpio_level[gpio]);
+   
+               if(ret < 0) {
+   
+                   vin_err("vin_power_ctrl fail gpio %d\n", gpio);
+   
+                   return -RET_ERROR;
+   
+               }
+   
+           }
+   
+       }
+   
+       (void)usleep(DES_RESET_DELAY);
+   
+       for(gpio = 0u; gpio < des_info->gpio_num; gpio++) {
+   
+           if(des_info->gpio_pin[gpio] >= 0) {
+   
+               ret = vin_power_ctrl(des_info->gpio_pin[gpio],
+   
+                                    1 - des_info->gpio_level[gpio]);
+   
+               if(ret < 0) {
+   
+                   vin_err("vin_power_ctrl fail gpio %d\n", gpio);
+   
+                   return -RET_ERROR;
+   
+               }
+   
+           }
+   
+       }
+   
+       return ret;
+   
+   }
+   
+   DESERIAL_MODULE_(${DES});
+   deserial_module_t ${DES} = {
+   
+       .module = DESERIAL_MNAME(${DES}),
+   
+       .init = deserializer_init,
+   
+       .stream_on = deserializer_stream_on,
+   
+       .stream_off = deserializer_stream_off,
+   
+       .start_physical = deserializer_start_physical,
+   
+       .deinit = deserializer_deinit,
+   
+       .reset = deserializer_reset,
+   
+   };
+   EOF
+
+
+..
+
+The main configuration is currently in the sensor library. The following is mainly described by sensor library as the main body.
+
+.. note::
+   If the aforementioned DES library is not newly added, it is not necessary.
+
+
+Implementing Configuration Filling
+```````````````````````````````````````````````````````````````````````````
+
+The generated source code files for libdemoSnr.so include:
+
+- hbre/camsys/libcam/src/sensor/demoSnr/inc/demoSnr_setting.h
+
+- hbre/camsys/libcam/src/sensor/demoSnr/demoSnr_utility.c
+
+The .h file contains the configuration sequence, while the .c file contains the implementation of the sensor library and the implementation of actual configuration using the provided settings. Here, you need to fill in the corresponding configuration arrays based on the actual sensor and SerDes configuration prepared earlier, and then use them in the corresponding API implementations in .c file.
+
+.. note::
+   In the above example, the configuration is stored as a uint32_t array and then written using the vin_write_array() function.
+   
+   However, this format and usage are not strictly required. You can define and use the configuration sequence based on the actual requirements. You can refer to the existing implementations such as libar0820.so, lib0233.so, etc.
+
+
+Basic Process Requirements
+````````````````````````````````````````````````
+
+The following diagram shows the position of the four basic APIs of the sensor implementation in the entire Camera lib process:
+
+|image30|
+
+
+The main process requirements to pay attention to here are:
+
+- Almost all required initialization configurations should be completed within the initialization process. **At the end of the initialization process, the stream should be off** to ensure that MIPI is in LP state.
+
+- After Sensor initialization, there should be an initialization process for MIPI RX. This process will use **check stop** to check the DPHY status and will report an error if the aforementioned init is incorrect.
+
+- The start process should include the **Stream-on Operation**, (which may involve turning on/off switches on the sensor/serdes). Ultimately, HS output should be implemented on MIPI.
+
+- After Sensor start, there should be a start process for MIPI RX. This process will use **check hs** to check the stream-on status and will report an error if no stream is detected.
+
+- Before Sensor stop, a wait fe process using CIM should be performed. The stop process should **stop the stream as soon as possible** after waiting for fe.
+
+- **The deinit process should release the resources** obtained during initialization to ensure that a subsequent init can be performed normally.
+
+Implementing Extended Functionality
+```````````````````````````````````````````````````
+
+After implementing the four basic APIs, you can start the connection and debugging process.
+
+Once the verification process confirms that RAW data can be obtained successfully, you can proceed to implement additional extended functionality APIs.
+
+::
+
+   int32_t sensor_poweron(sensor_info_t *sensor_info)
+   
+   {
+   
+       int32_t gpio, ret = RET_OK;
+   
+       if(sensor_info->power_mode == 0)
+   
+           for(gpio = 0; gpio < sensor_info->gpio_num; gpio++) {
+   
+               if(sensor_info->gpio_pin[gpio] != -1) {
+   
+                   ret = vin_power_ctrl(sensor_info->gpio_pin[gpio],
+   
+                                        sensor_info->gpio_level[gpio]);
+   
+                   usleep(sensor_info->power_delay *1000);
+   
+                   ret |= vin_power_ctrl(sensor_info->gpio_pin[gpio],
+   
+                                          1-sensor_info->gpio_level[gpio]);
+   
+                   if(ret < 0) {
+   
+                       vin_err("vin_power_ctrl fail\n");
+   
+                       return -HB_CAM_SENSOR_POWERON_FAIL;
+   
+                   }
+   
+                   usleep(100*1000);
+   
+               }
+   
+           }
+   
+   }
+   
+   return ret;
+   
+   }
+   
+   int32_t sensor_poweroff(sensor_info_t *sensor_info)
+   
+   {
+   
+       int32_t gpio, ret = RET_OK;
+   
+       if(sensor_info->power_mode) {
+   
+           for(gpio = 0; gpio < sensor_info->gpio_num; gpio++) {
+   
+               if(sensor_info->gpio_pin[gpio] != -1) {
+   
+                   ret = vin_power_ctrl(sensor_info->gpio_pin[gpio],
+   
+                                        sensor_info->gpio_level[gpio]);
+   
+                   if(ret < 0) {
+   
+                       vin_err("vin_power_ctrl fail\n");
+   
+                       return -HB_CAM_SENSOR_POWEROFF_FAIL;
+   
+                   }
+   
+               }
+   
+           }
+   
+       }
+   
+       return ret;
+   
+   }
+   
+   /* sensor moudle */
+   
+   sensor_module_t demoSnr = {
+   
+       .module = "demoSnr",
+   
+       // ...
+   
+       .power_on = sensor_poweron,
+   
+       .power_off = sensor_poweroff,
+   
+   };
+
+
+.. note::
+   There are other optional sensor APIs available to support providing general-purpose APIs to the external. You can refer to existing sensor libraries for implementation guidance.
+
+
+..
+
+Compilation and Output of .so File
+````````````````````````````````````````````````
+
+The default build system in the current Camera library compiles based on the naming rules of the sensor library's subdirectory files, and can automatically handle the compilation and output.
+
+<sensor>/\*.c -> lib<sensor>.so
+
+::
+
+   # Preparing the environment (Choose lunch as needed):
+
+   source envsetup.sh
+
+   bdm libcamm
+
+   # The output sensor library:
+
+   ls install/aarch64le/hobot/lib/sensor/*.so
+
+   # The output deserial library:
+
+   ls install/aarch64le/hobot/lib/sensor/*.so
+
+   # They will also be automatically deployed to the temporary directory:
+   
+   ls out/debug-qnx-64/target/deploy/basesystem/lib/sensor/
+
+
+   # For actual board-level deployment:
+
+   ls /usr/hobot/lib/sensor/
+
+
+
+..
+
+Preparing Case Configuration
+-------------------------------------------------------
+
+Once the sensor library is coded and compiled, it can be deployed on the board for debugging.
+
+For debugging, it is necessary to prepare the VIO configuration file required by the debugging tool.
+
+.. note::
+   The following configuration is for illustration purposes only and will not be explained in detail. For information about configuration file, please refer to :doc:`VIN Configuration <../../vio_config/j6_media_debug_vio_config_video_scenario_vin_en>`.
+
+
+hb_j6dev.json
+````````````````
+
+Here is an example for connecting 1-channel demoSnr (0x36, SER: 0x40) to demoDes (0x28) via RX0 (I2C0) on the board.
+
+::
+
+   {
+   	"comment": "demoSnr rggb 3840x2160 pwl raw12 30fps on host0 demoDes",
+   	"deserial_0": {
+   		"deserial_name": "demoDes",
+   		"deserial_addr": "0x28",
+		"poc": {
+			"poc_addr": "0x29",
+			"poc_map": "0x10"
+		}
+   	},
+   	"port_number": 1,
+   	"port_0": {
+		"sensor_name": "demoSnr",
+   		"serial_addr": "0x40",
+   		"sensor_addr": "0x36",
+   		"extra_mode": 0,
+   		"config_index": 0,
+   		"sensor_mode": 3,
+		"width": 3840,
+		"height": 2160,
+   		"fps": 30,
+   		"deserial_index": 0,
+   		"deserial_port": 0
+   	}
+   }
+
+.. note::
+   In the usage of generating libdemoSnr.so and libdemoDes.so mentioned above, they are specified through the following configurations:
+   
+   - "deserial_name":"demoDes", -> libdemoDes.so
+   
+   - "sensor_name":"demoSnr", -> libdemoSnr.so
+
+
+vpm_config.json
+```````````````````````````````````````````````````
+
+   This will not be detailed here. The internal configuration mainly focuses on the following parameters.
+
+.. note::
+   If different RX access is used, the corresponding RX configuration is:
+   
+   - "rx_index": 0, -> RX0
+   
+   - "vc_index": 0, -> VC0(IPI0)
+
+
+MIPI Configuration
+````````````````````````````````````````````````````
+
+MIPI configuration is not required by default, as it will be automatically generated based on the connection method. However, if it is not recognized or if special configurations are needed, it can also be manually configured, such as placing it directly in deserial_0.
+
+::
+
+   {
+    "deserial_0": {
+        ...
+        "mipi": {
+        	"host": {
+        		"enable": 1,
+        		"lane": 4,
+        		"datatype": "0x2c",
+        		"mclk": 24,
+        		"mipiclk": 4800,
+        		"fps": 30,
+        		"width": 3840,
+        		"height": 2160,
+        		"linelenth": 4440,
+        		"framelenth": 3003,
+        		"settle": 40,
+        		"hsa": 0,
+        		"hbp": 0,
+        		"hsd": 0,
+        		"vc_num": 2,
+        		"vc0_index": 0,
+        		"vc1_index": 1
+        	},
+        	"dev": {
+        		"enable": 0,
+        		"vpg": 0,
+        		"ipi_lines": 0
+        	}
+        }
+    }
+   }
+
+Or specify it through a separate JSON:
+   
+::
+
+   {
+    "deserial_0": {
+       ...
+   	   "mipi": "mipi_config.json"
+    }
+   }
+
+
+.. note::
+   For debugging purposes, when there is no bypass requirement, the enable configuration under dev can be set to 0, which means it is not enabled.
+
+
+Debugging and Verification
+---------------------------------------------------
+
+First, place the libdemoSnr.so and libdemoDes.so generated by the compilation into **/usr/hobot/lib/sensor** on the board.
+
+By default, after debugging is completed and submitted, it will be compiled into an image and updated on the board for use.
+
+Cam_test for Debugging Access Only
+```````````````````````````````````````````````````````````````````
+
+Prepare the JSON files mentioned above:
+
+- hb_j6dev.json -- camera configuration, in the current directory.
+
+- vpm_config.json -- vpm configuration, in the current directory.
+
+::
+
+   # Specify the execution of the default configuration in the current directory:
+
+   /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh
+
+.. note::
+   After executing the generated demo library, the following message will be printed:
+   
+   hb_cam_start(0) failed -2000.
+   
+   The demo is a simple API process adaptation and does not have the actual Sensor and SerDes configurations filled. It means that the sensor is not configured and starting streaming, resulting in this error message: **MIPI check HS (stream-on) error**.
+   
+   To ensure that this error is not reported during Sensor debugging, follow these steps:
+   
+   - In the INIT phase, stop the stream to let the MIPI in LP state.
+   
+   - In the START phase, start the stream to let the MIPI in HS state.
+
+
+Tuning_tool for Effect Verification
+````````````````````````````````````````````````````````````````````````````````
+
+After successful raw data connection, you can use the tuning_tool to perform ISP tuning adaptation and effect verification.
+
+
+Vio_scenario_sample for Full-Channel Verification
+```````````````````````````````````````````````````````````
+
+Refer to the existing case: 
+
+::
+
+  /app/sample/S83_Sample/S83E04_Module/vio_scenario_sample/bin/vio_scenario_sample \
+  -v /app/sample/S83_Sample/S83E04_Module/vio_scenario_sample/cfg/Scenario_1V_cpe0_sen_cim0_isp0_pym0_mode2_sample/vpm_config.json \
+  -c /app/sample/S83_Sample/S83E04_Module/vio_scenario_sample/cfg/case_j6evm/1V_OVX8D_RX0/hb_j6dev.json -m 1 -l 1000 -s 10
+
+Debugging Methods
+---------------------------------------
+
+During the debugging process, the driver provides some print information and debug nodes for debugging purposes.
+
+MIPI Configuration and Status
+`````````````````````````````````````````````````````````````
+
+After the test or application program is running normally, you can use the sysfs nodes to view the actual configuration and running status information:
+
+::
+
+   # To view the actual running configuration of RX0 (other RX paths correspond to mipi_host#):
+
+   cat /sys/class/vps/mipi_host0/status/cfg
+
+   # If it is not in use:
+
+   not inited
+
+   # If it has been initialized:
+
+   lane : 4
+
+   datatype : 0x2c
+
+   fps : 30
+
+   mclk : 24 -> ignore
+
+   mipiclk : 4800 Mbps -> 1200Mbps/lane
+
+   width : 3840
+
+   height : 2160
+
+   linelenth : 4440
+
+   framelenth : 3003
+
+   settle : 40
+
+   hsaTime : 4
+
+   hbpTime : 4
+
+   hsdTime : 18
+
+   channel_num : 2
+
+   channel_sel[0] : 0
+
+   channel_sel[1] : 1
+
+   channel_sel[2] : 0
+
+   channel_sel[3] : 0
+   
+
+.. note::
+   The above command is used to view the actual configuration in the current driver, which is configured by the mipi json in libvin.
+   
+   This command is primarily used to confirm whether the actual running configuration matches the expected configuration (to check if the wrong mipi json is used).
+   
+   For specific configuration details, refer to :ref:`Camera Configuration <vin_config>`.
+
+
+..
+
+You can also view the error categories and counts for the RX's running (the count will be reset after reinitialization):
+
+::
+
+   # To view the error counts for RX0:
+
+   cat /sys/class/vps/mipi_host0/status/icnt
+
+   # They should all be 0 if everything is normal.
+
+   st_main : 0
+
+   phy_fatal : 0
+
+   pkt_fatal : 0
+
+   frm_fatal : 0
+
+   bndry_frm_fatal: 0
+
+   seq_frm_fatal : 0
+
+   crc_frm_fatal : 0
+
+   pld_crc_fatal : 0
+
+   data_id : 0
+
+   ecc_corrected : 0
+
+   phy : 0
+
+   pkt : 0
+
+   line : 0
+
+   ipi : 0
+
+   ipi2 : 0
+
+   ipi3 : 0
+
+   ipi4 : 0
+
+   ap_generic : 0
+
+   ap_ipi : 0
+
+   ap_ipi2 : 0
+
+   ap_ipi3 : 0
+
+   ap_ipi4 : 0
+
+   # To limit the error interrupt to 10 in order to avoid excessive error prints, you can modify it through sysfs:
+
+   echo 0xffffffff > /sys/class/vps/mipi_host0/param/irq_cnt
+
+
+.. note::
+   Under normal conditions, there should be no error interrupts generated by the MIPI RX. The icnt count mentioned above should be 0.
+
+
+..
+
+You can also directly view the dmesg and interrupt information.
+
+::
+
+   # To view the prints from the MIPI driver, focusing on any relevant fatal error prints:
+
+   dmesg |grep mipi
+
+CIM Interrupt Monitoring
+```````````````````````````````````````````````
+
+For the MIPI RX module on J6, it does not have FS/FE interrupts on its own. Therefore, you need to use the FS/FE of CIM/CIMDMA to determine if there is a normal data stream coming in.
+
+::
+
+   # To view the prints using dmesg:( need adjust loglevel of cim interrupt)
+
+   dmesg |grep cim_isr
+
+.. note::
+   The values fs: 0x1 and fe: 0x1, mentioned above correspond to the bits in the IPI. The relationship is as follows:
+   
+   0x01 - b0: CIM0.IPI0 -- RX0.IPI1
+   
+   0x02 - b1: CIM0.IPI1 -- RX0.IPI2
+   
+   0x04 - b2: CIM0.IPI2 -- RX0.IPI3
+   
+   0x08 - b3: CIM0.IPI3 -- RX0.IPI4
+
+..
+
+The CIM interrupt prints, indicating the presence of a data stream, are an important indicator and can be used as a **preferred debugging method**.
+
+.. note::
+   This debugging method is primarily used to confirm whether the sensor has a normal data stream input. If the FS/FE is normal, then the front-end can be confirmed as normal:
+   
+   - The sensor is outputting a normal data stream.
+   
+   - The VC/DT configuration for MIPI and CIM is correct.
+
+
+..
+
+CIM Receiver Status
+``````````````````````````````````````````
+
+If there are errors reported by CIM upon connection, it may appear as follows:
+
+::
+
+   [29243.678578] cim ipi0 height error
+
+   [29243.710421] cim ipi0 width error
+
+
+..
+
+In this scenario, it is likely that the actual output resolution of the sensor is different from the target resolution configured in CIM/CIMDMA.
+
+In such cases, you should check the sensor's output resolution configuration. You can use CIM's register dump functionality to verify it:
+
+::
+
+   # To view the resolution configuration for CIM0 (specific IPIx):
+
+    dmesg -c && cat /sys/devices/platform/soc/cim0/regdump && dmesg |grep DUMP |grep IMG |grep IPI
+
+   # To view the resolution configuration for CIM4 (specific IPIx):
+
+    dmesg -c && cat /sys/devices/platform/soc/cim4/regdump && dmesg |grep DUMP |grep IMG |grep IPI
+
+   # Resolution configuration with IPI:
+
+    [I|VPF|vio_hw_common_api.c+261]: [DUMP] reg:[IPI_IMG_SIZE][0x0004], value:[0x07800500] --> cim0-IPI0: 0x780->1920, 0x500->1280
+
+..
+
+The above is the configuration of height/width in the CIM configuration JSON file, which can be modified after confirming the sensor output.
+
+If it's not possible to directly confirm the sensor output, you can use the debug registers of CIM to assist in confirmation.
+
+::
+
+   # To view the IPI receiver status for CIM0 (specific IPIx):
+   
+   dmesg -c && cat /sys/devices/platform/soc/cim0/regdump && dmesg -w |grep DUMP |grep DBG |grep IPI
+
+   # To view the IPI receiver status for CIM4 (specific IPIx):
+   
+   dmesg -c && cat /sys/devices/platform/soc/cim4/regdump && dmesg -w |grep DUMP |grep DBG |grep IPI
+
+   # Receiver status with IPI:
+
+   [I|VPF|vio_hw_common_api.c+261]: [DUMP] reg:[IPI_DBG][0x0078], value:[0x07800500] --> cim0-IPI0: 0x780->1920, 0x500->1280
+
+.. note::
+   The DBG value provided is an instantaneous state and may not accurately reflect the actual received resolution. However, it can be used as a reference:
+
+   - Multiple readings can help identify the maximum width and height to confirm the actual output from the sensor.
+
+   - For configurations where the resolution does not match, you may need to modify the sensor's output resolution or adjust the resolution adaptation in CIM.
+   
+
+..
+
+ISP Status Check
+```````````````````````````````````````````````
+
+For scenarios where an ISP device is used, you can confirm whether the sensor connection is functioning properly by checking the ISP status.
+
+ISP provide nodes for viewing the running status, which can be used for debugging purposes.
+
+::
+
+   # ISP0 status check: 10 pipes
+
+   cat /proc/hb_isp
+
+   # View the frame rate information for ISP0: Focus on 10s/input_frame and 10s/mcbe_frame
+
+   cat /proc/hb_isp |grep mcbe -A 2
+
+
+.. note::
+   Each ISP has 10 ctx, that are configured using ctx_id in vmp_config.json. There is a certain correspondence with CIM:
+   
+   0~1 -- Online channels of CIM, selected by isp_ch0~isp_ch1 configuration in CIM, and selected by VPM configuration.
+   
+   2~9 -- Offline channels of CIM, selected by ctx_id in the VPM configuration.
+
+   10~11 -- Not used; no need to pay attention.
+
+FPS Statistics
+```````````````````````````````````````````````
+
+The image data stream from the sensor output to the internal VPS. Each device node provides frame rate statistics functionality.
+
+For debugging the sensor connection, it is important to focus on the frame rate information provided by CIM:
+
+::
+
+   # Frame rate information:
+
+   cat /sys/class/vps/flow/fps
+
+.. note::
+   Frame rate information is mainly used to confirm whether the sensor output frame rate is normal or to debug different frame rate outputs from the sensor.
+
+
+Logcat Check
+````````````````````````````````````````````````
+
+By default, the Camera subsystem adopts alog for printout output, which allows printing output at different log levels. You can use logcat to view the logs.
+
+For logging within each module in Camera, the convention is to use vin_xxx() for printing, and you can use different log levels based on your specific needs.
+
+=========== ============ =============== ==================
+LOGLEVEL    LEVEL        Print Message   Remark
+=========== ============ =============== ==================
+1           VIN_ERR      vin_err()       Error message
+2           VIN_WARN     vin_warn()      Warning message
+3           VIN_INFO     vin_info()      General message
+4           VIN_DEBUG    vin_dbg()       Debugging message
+=========== ============ =============== ==================
+
+..
+
+During debugging, the default log level used is INFO. However, you can modify the log level by setting an environment variable before running the program, and then view the logs again.
+
+::
+
+   # Change LOGLEVEL to 4:
+
+   export LOGLEVEL=4
+
+   # ChangeCAM_LOGLEVEL to 4: only valid in libcam
+
+   export CAM_LOGLEVEL=4
+
+   # Run the testing command or script:
+
+   ...
+
+    # View log information:(slog2info as same as dmesg)
+
+    slog2info | grep ALOG
+
+     # Collect logcat information to file: logcat.txt
+
+    slog2info -w > /log/logcat.txt
+
+.. note::
+   For the programs that have been executed, their log information will be automatically saved in the following directory, which can be used to check historical issues:
+   
+   /log/kernel
+
+..
+
+SerDes Register Viewing
+```````````````````````````````````````````````
+
+SerDes provides certain status registers for viewing status information, which can help locate fault or abnormal points, such as:
+
+- **SER: MAX9295A (such as: I2C1: 0x40)**
+
+::
+
+   # Ready-to-use command line (can be modified according to actual needs with bus/dev and regs):
+   bus=1; dev=0x40; regs="0x13 0x1b 0x1d 0x1f 0x22 0x102 0x10a 0x112 0x11a";
+
+   for r in $regs; do echo "i2c$bus@$dev: $r = \`i2ctransfer -y -f $bus w2@$dev $(($r >> 8)) $(($r & 0xff)) r1 \`"; done
+
+
+..
+
+- **DES: MAX9296A (such as: I2C1: 0x48)**
+
+::
+
+   # Ready-to-use command line (can be modified according to actual needs with bus/dev and regs):
+
+   bus=1; dev=0x48; regs="0x13 0x1b 0x1d 0x1f 0x22 0x23 0x108 0x11a 0x12c 0x13e 0x1dc 0x1fc 0x21c 0x23c 0x55c 0x55d 0x55e 0x55f";
+
+   for r in $regs; do echo "i2c$bus@$dev: $r = \`i2ctransfer -y -f $bus w2@$dev $(($r >> 8)) $(($r & 0xff)) r1 \`"; done
+
+..
+
+For the meaning of the registers and more information, refer to the SerDes related manual documentation.
+
+
+.. |image29| image:: media_en/image31.png
+
+.. |image30| image:: media_en/image32.jpeg

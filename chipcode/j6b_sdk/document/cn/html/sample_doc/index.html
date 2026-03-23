@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>J6X Sample用户手册</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../_static/js/custom.js?v=41abb715"></script>
+    <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="1. 平台Sample" href="platform_samples/index.html" />
+    <link rel="prev" title="3.1. Xplorer工程导入指导" href="../pc_tools/vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#sample_doc/index" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> J6X Sample用户手册 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> J6X Sample用户手册 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">J6X Sample用户手册</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+  <ul class="md-nav__list" data-md-scrollfix="">
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="platform_samples/index.html" class="md-nav__link">1. 平台Sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+  <ul class="md-nav__list" data-md-scrollfix="">
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="j6x-sample">
+<h1 id="sample-doc-index--page-root">J6X Sample用户手册<a class="headerlink" href="#sample-doc-index--page-root" title="Link to this heading">¶</a></h1>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="platform_samples/index.html">1. 平台Sample</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html">1.1. camera sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#id1">1.1.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#id2">1.1.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#id3">1.1.1.2. 硬件数据流说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#id4">1.1.1.3. 代码位置与目录结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#api">1.1.1.4. API流程说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#id5">1.1.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#id6">1.1.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#id7">1.1.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#id8">1.1.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#id9">1.1.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#id10">1.1.3.2. 硬件环境搭建</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#id11">1.1.3.3. 运行指南</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#id12">1.1.3.4. 运行参数说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#id13">1.1.3.5. 运行结果说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#id14">1.1.3.6. 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#id15">1.1.4. 更多</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#dump">1.1.4.1. dump图像</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#hbplayer">1.1.4.2. hbplayer显示</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#id16">1.1.4.3. 典型通路测试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_sample.html#bypass">1.1.4.4. Bypass测试</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_diag_sample.html">1.2. camera diag sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_diag_sample.html#id1">1.2.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_diag_sample.html#id2">1.2.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_diag_sample.html#id3">1.2.1.2. 诊断功能说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_diag_sample.html#id4">1.2.1.3. 代码位置与目录结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_diag_sample.html#api">1.2.1.4. API流程说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_diag_sample.html#id5">1.2.2. 定制开发</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_diag_sample.html#id6">1.2.2.1. 诊断编译配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_diag_sample.html#id7">1.2.2.2. 诊断信息映射</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_diag_sample.html#id8">1.2.2.3. 诊断信息处理</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_diag_sample.html#id9">1.2.3. 测试使用</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_diag_sample.html#id11">1.2.3.1. 诊断开关</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_diag_sample.html#id12">1.2.3.2. 诊断报告与回调开关</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_diag_sample.html#id13">1.2.3.3. 测试示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_diag_sample.html#id14">1.2.3.4. 注意事项</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html">1.3. camera partial good and recovery sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id1">1.3.1. 功能概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#camerapartial-good">1.3.2. camera带故障启动即partial good场景</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id2">1.3.2.1. 通用配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id3">1.3.2.2. 对外接口变化说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id4">1.3.2.3. 运行指南</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id5">1.3.2.4. 运行结果说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#camera">1.3.3. camera带故障启动，运行期间替换故障模组进行自恢复</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id6">1.3.3.1. 通用配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id7">1.3.3.2. 对外接口变化说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id8">1.3.3.3. 运行指南</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id9">1.3.3.4. 运行结果说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id10">1.3.4. camera正常启动，运行期间遇到链路连接中断后的自恢复</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id11">1.3.4.1. 通用配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id12">1.3.4.2. 功能接口变化说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id13">1.3.4.3. 运行指南</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id14">1.3.4.4. 运行结果说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id15">1.3.4.5. 测试方法</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id16">1.3.4.6. 不修改通用配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id17">1.3.4.7. 参考实现</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html#id18">1.3.4.8. 运行结果说明</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_sample.html">1.4. gdc sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_sample.html#id1">1.4.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_sample.html#id2">1.4.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_sample.html#id3">1.4.1.2. 代码位置及目录结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_sample.html#api">1.4.1.3. API流程说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_sample.html#custom">1.4.1.4. custom坐标点生成</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_sample.html#id4">1.4.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_sample.html#id5">1.4.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_sample.html#id6">1.4.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_sample.html#id7">1.4.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_sample.html#id8">1.4.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_sample.html#id9">1.4.3.2. 板端部署及配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_sample.html#id10">1.4.3.3. 运行指南</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_sample.html#id11">1.4.3.3.1. 运行方法</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_sample.html#id12">1.4.3.3.2. 运行命令行说明</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_sample.html#id13">1.4.3.3.3. 运行结果说明</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html">1.5. gdc correctness sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id1">1.5.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id2">1.5.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id3">1.5.1.2. 代码位置及目录结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#api">1.5.1.3. API流程说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id4">1.5.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id5">1.5.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id6">1.5.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id7">1.5.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id8">1.5.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id9">1.5.3.2. 板端部署及配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id10">1.5.3.3. 运行指南</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id11">1.5.3.3.1. 前置说明</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id12">1.5.3.3.2. 运行方法</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#mode-0-gdc-opencv-generate-config">1.5.3.3.2.1. mode 0 GDC_OPENCV_GENERATE_CONFIG</a></li>
+<li class="toctree-l6"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#mode-1-gdc-feedback-compare-with-opencv">1.5.3.3.2.2. mode 1 GDC_FEEDBACK_COMPARE_WITH_OPENCV</a></li>
+<li class="toctree-l6"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#mode-2-gdc-feedback-compare-with-opencv-adv">1.5.3.3.2.3. mode 2 GDC_FEEDBACK_COMPARE_WITH_OPENCV_ADV</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id13">1.5.3.3.3. 运行命令行说明</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#gdc-feedback">1.5.3.3.3.1. gdc_feedback</a></li>
+<li class="toctree-l6"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#gdc-opencv">1.5.3.3.3.2. gdc_opencv</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id14">1.5.3.3.4. 运行结果说明</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#gdcopencv">1.5.3.3.4.1. gdc和opencv处理结果对比一致性判断说明</a></li>
+<li class="toctree-l6"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id15">1.5.3.3.4.2. mode 0 GDC_OPENCV_GENERATE_CONFIG</a></li>
+<li class="toctree-l6"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id16">1.5.3.3.4.3. mode 1 GDC_FEEDBACK_COMPARE_WITH_OPENCV</a></li>
+<li class="toctree-l6"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_gdc_correctness_sample.html#id17">1.5.3.3.4.4. mode 2 GDC_FEEDBACK_COMPARE_WITH_OPENCV_ADV</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_decoder_sample.html">1.6. Codec Decoder Sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_decoder_sample.html#id1">1.6.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_decoder_sample.html#id2">1.6.1.1. 软件架构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_decoder_sample.html#id3">1.6.1.2. 硬件数据流说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_decoder_sample.html#id4">1.6.1.3. 代码位置及目录结构</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_decoder_sample.html#id5">1.6.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_decoder_sample.html#id6">1.6.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_decoder_sample.html#id7">1.6.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_decoder_sample.html#id8">1.6.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_decoder_sample.html#id9">1.6.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_decoder_sample.html#id10">1.6.3.2. 板端部署及配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_decoder_sample.html#id11">1.6.3.3. 使用指南</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_decoder_sample.html#id12">1.6.3.3.1. 运行参数说明</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_decoder_sample.html#id13">1.6.3.3.2. 帮助菜单</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_decoder_sample.html#id14">1.6.3.3.3. 运行方法</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_decoder_sample.html#id15">1.6.3.3.4. 运行结果说明</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_encoder_sample.html">1.7. Codec Encoder Sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_encoder_sample.html#id1">1.7.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_encoder_sample.html#id2">1.7.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_encoder_sample.html#id3">1.7.1.2. 硬件数据流说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_encoder_sample.html#id4">1.7.1.3. 代码位置及目录结构</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_encoder_sample.html#id5">1.7.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_encoder_sample.html#id6">1.7.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_encoder_sample.html#id7">1.7.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_encoder_sample.html#id8">1.7.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_encoder_sample.html#id9">1.7.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_encoder_sample.html#id10">1.7.3.2. 板端部署及配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_encoder_sample.html#id11">1.7.3.3. 使用指南</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_encoder_sample.html#id12">1.7.3.3.1. 运行参数说明</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_encoder_sample.html#id13">1.7.3.3.2. 帮助菜单</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_encoder_sample.html#id14">1.7.3.3.3. 运行方法</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_codec_encoder_sample.html#id15">1.7.3.3.4. 运行结果说明</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html">1.8. vio scenario sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id1">1.8.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id2">1.8.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id3">1.8.1.2. 硬件数据流说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id4">1.8.1.3. 代码位置及目录结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#api">1.8.1.4. API流程说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id5">1.8.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id6">1.8.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id7">1.8.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id8">1.8.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id9">1.8.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id10">1.8.3.2. 硬件环境搭建</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id11">1.8.3.3. 板端部署及配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id12">1.8.3.4. 运行指南</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id13">1.8.3.4.1. 运行方法</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id14">1.8.3.4.2. 运行命令行说明</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id15">1.8.3.4.3. 运行结果说明</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id16">1.8.3.4.4. 运行可变更说明</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#id17">1.8.3.4.4.1. 帧率变更</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html#hbplayer-vio-scenario">1.8.3.4.5. 看图结果</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html">1.9. vio full link sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#id1">1.9.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#id2">1.9.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#id3">1.9.1.2. 硬件数据流说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#id4">1.9.1.3. 代码位置及目录结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#api">1.9.1.4. API流程说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#id5">1.9.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#id6">1.9.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#id7">1.9.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#id8">1.9.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#id9">1.9.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#id10">1.9.3.2. 硬件环境搭建</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#id11">1.9.3.3. 板端部署及配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#id12">1.9.3.4. 运行指南</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#id13">1.9.3.4.1. 运行方法</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#id14">1.9.3.4.2. 运行命令行说明</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#id15">1.9.3.4.3. 运行结果说明</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx.html#id16">1.9.3.4.4. 看图结果</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html">1.10. ipc sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id1">1.10.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id2">1.10.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id3">1.10.1.2. 硬件数据流说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id4">1.10.1.3. 代码位置与目录结构</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#acoresample">1.10.1.3.1. Acore侧Sample代码位置与目录结构</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#mcusample">1.10.1.3.2. MCU侧Sample代码位置与目录结构</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#api">1.10.1.4. API流程说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id5">1.10.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id6">1.10.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id7">1.10.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id8">1.10.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id9">1.10.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id10">1.10.3.2. 硬件环境搭建</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id11">1.10.3.3. 运行指南</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id12">1.10.3.4. 运行参数说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id13">1.10.3.5. 运行结果说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id14">1.10.3.6. 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id15">1.10.4. 更多</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id16">1.10.4.1. 通路配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_ipc_sample.html#id17">1.10.4.2. 增加通路方式</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_high_temperature_sample.html">1.11. high temperature sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_high_temperature_sample.html#id1">1.11.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_high_temperature_sample.html#id2">1.11.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_high_temperature_sample.html#id3">1.11.1.2. 代码位置及目录结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_high_temperature_sample.html#id4">1.11.1.3. 编译依赖说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_high_temperature_sample.html#api">1.11.1.4. API流程说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_high_temperature_sample.html#id5">1.11.2. 编译</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_high_temperature_sample.html#id6">1.11.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_high_temperature_sample.html#id7">1.11.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_high_temperature_sample.html#id8">1.11.3.2. 板端部署及配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_high_temperature_sample.html#id9">1.11.3.3. 运行指南</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_diagnose_sample_qnx.html">1.12. Diagnose Sample(acore)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_diagnose_sample_qnx.html#id1">1.12.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_diagnose_sample_qnx.html#id2">1.12.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_diagnose_sample_qnx.html#id3">1.12.1.2. 代码位置及目录结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_diagnose_sample_qnx.html#api">1.12.1.3. API流程说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_diagnose_sample_qnx.html#id4">1.12.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_diagnose_sample_qnx.html#id5">1.12.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_diagnose_sample_qnx.html#id6">1.12.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_diagnose_sample_qnx.html#id7">1.12.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_diagnose_sample_qnx.html#id8">1.12.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_diagnose_sample_qnx.html#id9">1.12.3.2. 板端部署及配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_diagnose_sample_qnx.html#id10">1.12.3.3. 运行指南</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_diagnose_sample_qnx.html#id11">1.12.3.3.1. 运行方法</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_diagnose_sample_qnx.html#id12">1.12.3.3.2. 运行命令行说明</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_diagnose_sample_qnx.html#id13">1.12.3.3.3. 运行结果说明</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_camsys.html">1.13. 4V surround view quick lunch sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_camsys.html#id1">1.13.1. 功能概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_camsys.html#mcu">1.13.2. mcu编译</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_camsys.html#soc">1.13.3. soc侧配置修改</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_camsys.html#id2">1.13.4. mcu侧运行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_camsys.html#id3">1.13.5. soc侧运行</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_construction_sample.html">1.14. mcu construction sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_construction_sample.html#id1">1.14.1. 功能概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_construction_sample.html#id2">1.14.2. 代码目录结构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_construction_sample.html#id3">1.14.3. 编译</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html">1.15. Crypto Keystore Sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#id1">1.15.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#id2">1.15.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#id3">1.15.1.2. 硬件数据流说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#id4">1.15.1.3. 代码位置与目录结构</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#acoresample">1.15.1.3.1. Acore侧sample代码位置与目录结构</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#mcusample">1.15.1.3.2. MCU侧sample代码位置与目录结构</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#api">1.15.1.4. API流程说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#id5">1.15.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#id6">1.15.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#id7">1.15.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#id8">1.15.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#id9">1.15.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#id10">1.15.3.2. 硬件环境搭建</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#id11">1.15.3.3. 运行指南</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#id12">1.15.3.4. 运行参数说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#id13">1.15.3.5. 运行结果说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#id14">1.15.3.6. 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_crypto_keystore_sample.html#id15">1.15.4. 更多</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html">1.16. MCU Provision Sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#id1">1.16.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#id2">1.16.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#id3">1.16.1.2. 硬件数据流说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#id4">1.16.1.3. 代码位置与目录结构</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#mcusample">1.16.1.3.1. MCU侧sample代码位置与目录结构</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#api">1.16.1.4. API流程说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#id5">1.16.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#id6">1.16.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#id7">1.16.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#id8">1.16.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#id9">1.16.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#id10">1.16.3.2. 硬件环境搭建</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#id11">1.16.3.3. 运行指南</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#id12">1.16.3.4. 运行结果说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#id13">1.16.3.5. 注意事项</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#efuse">1.16.3.6. eFuse电源控制</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#id14">1.16.4. 更多</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html">1.17. Store HSM log to flash Sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html#id1">1.17.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html#id2">1.17.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html#id3">1.17.1.2. 硬件数据流说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html#id4">1.17.1.3. 代码位置与目录结构</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html#mcusample">1.17.1.3.1. MCU侧Sample代码位置与目录结构</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html#api">1.17.1.4. API流程说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html#flash-layout">1.17.1.5. flash layout</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html#id5">1.17.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html#id6">1.17.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html#id7">1.17.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html#id8">1.17.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html#id9">1.17.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html#id10">1.17.3.2. 运行指南</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html#id11">1.17.3.3. 运行结果说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html#id12">1.17.3.4. 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html#id13">1.17.4. 更多</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_display_sample_qnx.html">1.18. display sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_display_sample_qnx.html#id1">1.18.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_display_sample_qnx.html#id2">1.18.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_display_sample_qnx.html#id3">1.18.1.2. 硬件数据流说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_display_sample_qnx.html#id4">1.18.1.3. 代码位置与目录结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_display_sample_qnx.html#api">1.18.1.4. API流程说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_display_sample_qnx.html#id5">1.18.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_display_sample_qnx.html#id6">1.18.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_display_sample_qnx.html#id7">1.18.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_display_sample_qnx.html#id8">1.18.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_display_sample_qnx.html#id10">1.18.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_display_sample_qnx.html#id11">1.18.3.2. 硬件环境搭建</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_display_sample_qnx.html#id12">1.18.3.3. 板端部署及配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_display_sample_qnx.html#id13">1.18.3.4. 运行指南</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_display_sample_qnx.html#id14">1.18.3.5. 运行参数说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_display_sample_qnx.html#id15">1.18.3.6. 运行结果说明</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_pym_sample_qnx.html">1.19. pym sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_pym_sample_qnx.html#id1">1.19.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_pym_sample_qnx.html#id2">1.19.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_pym_sample_qnx.html#id3">1.19.1.2. 代码位置及目录结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_pym_sample_qnx.html#api">1.19.1.3. API流程说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_pym_sample_qnx.html#id4">1.19.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_pym_sample_qnx.html#id5">1.19.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_pym_sample_qnx.html#id6">1.19.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_pym_sample_qnx.html#id7">1.19.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_pym_sample_qnx.html#id8">1.19.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_pym_sample_qnx.html#id9">1.19.3.2. 板端部署及配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_pym_sample_qnx.html#id10">1.19.3.3. 运行指南</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_pym_sample_qnx.html#id11">1.19.3.3.1. 运行命令行说明</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_pym_sample_qnx.html#id12">1.19.3.3.2. 运行方法</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_pym_sample_qnx.html#id13">1.19.3.3.3. 运行结果说明</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_pym_sample_qnx.html#id14">1.19.3.3.4. 运行可变更说明</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_isp_sample_qnx.html">1.20. isp sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_isp_sample_qnx.html#id1">1.20.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_isp_sample_qnx.html#id2">1.20.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_isp_sample_qnx.html#id3">1.20.1.2. 代码位置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_isp_sample_qnx.html#api">1.20.1.3. API流程说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_isp_sample_qnx.html#id4">1.20.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_isp_sample_qnx.html#id5">1.20.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_isp_sample_qnx.html#id6">1.20.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_isp_sample_qnx.html#id7">1.20.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_isp_sample_qnx.html#id8">1.20.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_isp_sample_qnx.html#id9">1.20.3.2. 板端部署及配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_isp_sample_qnx.html#id10">1.20.3.3. 运行指南</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_isp_sample_qnx.html#id11">1.20.3.3.1. 运行命令行说明</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_isp_sample_qnx.html#id12">1.20.3.3.2. 运行方法</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_isp_sample_qnx.html#id13">1.20.3.3.3. 运行结果说明</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_hbmem_sample_qnx.html">1.21. hbmem sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_hbmem_sample_qnx.html#id1">1.21.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_hbmem_sample_qnx.html#id2">1.21.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_hbmem_sample_qnx.html#id3">1.21.1.2. 代码位置及目录结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_hbmem_sample_qnx.html#api">1.21.1.3. API流程说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_hbmem_sample_qnx.html#id4">1.21.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_hbmem_sample_qnx.html#id5">1.21.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_hbmem_sample_qnx.html#id6">1.21.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_hbmem_sample_qnx.html#id7">1.21.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_hbmem_sample_qnx.html#id8">1.21.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_hbmem_sample_qnx.html#id9">1.21.3.2. 运行指南</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_hbmem_sample_qnx.html#id10">1.21.3.3. 运行参数说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_hbmem_sample_qnx.html#id11">1.21.3.4. 测试结果说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_hbmem_sample_qnx.html#id12">1.21.3.5. 运行结果展示</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html">1.22. Can transfer sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#id1">1.22.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#id2">1.22.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#id3">1.22.1.2. 代码位置与目录结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#api">1.22.1.3. API说明</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#caninit">1.22.1.3.1. canInit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#candeinit">1.22.1.3.2. canDeInit</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#canrecvmsgraw">1.22.1.3.3. canRecvMsgRaw</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#cansendmsgraw">1.22.1.3.4. canSendMsgRaw</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#canrecvmsgframe">1.22.1.3.5. canRecvMsgFrame</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#cansendmsgframe">1.22.1.3.6. canSendMsgFrame</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#canhal-api-error-code">1.22.1.3.7. CanHal API Error code</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#id4">1.22.1.4. API流程说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#id5">1.22.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#id6">1.22.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#id7">1.22.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#id8">1.22.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#id9">1.22.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#id10">1.22.3.2. 板端部署及配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#id11">1.22.3.3. 运行指南</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#id12">1.22.3.3.1. 运行方法</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#id13">1.22.3.3.2. 运行结果说明</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_can_sample_qnx.html#id14">1.22.3.3.3. 注意事项</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html">1.23. timesync sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id1">1.23.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id2">1.23.1.1. 软件架构说明</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#mcu">1.23.1.1.1. 时间源接入MCU的单时间域方案</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#acore">1.23.1.1.2. 时间源接入Acore的单时间域方案</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id3">1.23.1.1.3. 时间源接入MCU的双时间域方案</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id4">1.23.1.2. 代码位置及目录结构</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id5">1.23.2. Acore编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id6">1.23.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id7">1.23.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id8">1.23.3. MCU编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id9">1.23.3.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id10">1.23.3.2. 编译说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id11">1.23.3.3. 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id12">1.23.4. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id13">1.23.4.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id14">1.23.4.2. 板端部署及配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id15">1.23.4.3. 运行指南</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id16">1.23.4.3.1. 时间源接入MCU的单时间域方案</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id17">1.23.4.3.2. 时间源接入Acore的单时间域方案</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_timesync_sample_qnx.html#id18">1.23.4.3.3. 时间源接入MCU的双时间域方案</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vdsp_sample.html">1.24. VDSP sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vdsp_sample.html#id1">1.24.1. 功能概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vdsp_sample.html#id2">1.24.2. 软件架构说明</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vdsp_sample.html#arm">1.24.2.1. ARM侧开发流程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vdsp_sample.html#vdsp">1.24.2.2. VDSP侧开发流程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vdsp_sample.html#id3">1.24.2.3. 本用例流程说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vdsp_sample.html#id4">1.24.2.4. 代码位置与目录结构</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vdsp_sample.html#id5">1.24.3. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vdsp_sample.html#id6">1.24.3.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vdsp_sample.html#id7">1.24.3.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vdsp_sample.html#id8">1.24.4. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vdsp_sample.html#id9">1.24.4.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vdsp_sample.html#id10">1.24.4.2. 硬件环境搭建</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vdsp_sample.html#id11">1.24.4.3. 运行指南</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vdsp_sample.html#id12">1.24.4.4. 运行参数说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_vdsp_sample.html#id13">1.24.4.5. 运行结果说明</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_safetylib_sample_qnx.html">1.25. MCU SafetyLib Sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_safetylib_sample_qnx.html#id1">1.25.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_safetylib_sample_qnx.html#id2">1.25.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_safetylib_sample_qnx.html#id3">1.25.1.2. 代码位置与目录结构</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_safetylib_sample_qnx.html#id4">1.25.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_safetylib_sample_qnx.html#id5">1.25.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_safetylib_sample_qnx.html#id6">1.25.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_safetylib_sample_qnx.html#id7">1.25.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_safetylib_sample_qnx.html#id8">1.25.3.1. 硬件环境搭建</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_safetylib_sample_qnx.html#id9">1.25.3.2. 运行指南</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_safetylib_sample_qnx.html#id10">1.25.3.3. 运行结果说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_safetylib_sample_qnx.html#id11">1.25.3.4. 运行参数说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_safetylib_sample_qnx.html#id12">1.25.3.5. 注意事项</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_chip_log_sample_qnx.html">1.26. Chip log sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_chip_log_sample_qnx.html#id1">1.26.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_chip_log_sample_qnx.html#id2">1.26.1.1. 模式说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_chip_log_sample_qnx.html#id3">1.26.1.2. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_chip_log_sample_qnx.html#id4">1.26.1.3. 代码位置与目录结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_chip_log_sample_qnx.html#api">1.26.1.4. API流程说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_chip_log_sample_qnx.html#id5">1.26.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_chip_log_sample_qnx.html#id6">1.26.2.1. 编译环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_chip_log_sample_qnx.html#id7">1.26.2.2. 编译说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_chip_log_sample_qnx.html#id8">1.26.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_chip_log_sample_qnx.html#id9">1.26.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_chip_log_sample_qnx.html#id10">1.26.3.2. 板端部署及配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_chip_log_sample_qnx.html#id11">1.26.3.3. 运行指南</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_chip_log_sample_qnx.html#id12">1.26.3.3.1. 运行方法</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_chip_log_sample_qnx.html#id13">1.26.3.3.2. 运行结果说明</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_power_control_qnx.html">1.27. Power Management Sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_power_control_qnx.html#id1">1.27.1. 功能概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_power_control_qnx.html#main">1.27.2. main域上下电及状态查询示例代码</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_power_control_qnx.html#mcuacore">1.27.2.1. MCU对Acore进行上下电接口及命令说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_power_control_qnx.html#mcubootflag">1.27.2.2. MCU读写bootflag接口及命令说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_power_control_qnx.html#mcuacore-power">1.27.2.3. MCU获取Acore power状态接口及命令说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_power_control_qnx.html#j6x">1.27.3. J6X全部下电示例</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_power_control_qnx.html#id2">1.27.3.1. 全部下电接口说明</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypto_sample_qnx.html">1.28. Crypto Sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypto_sample_qnx.html#id1">1.28.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypto_sample_qnx.html#id2">1.28.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypto_sample_qnx.html#id3">1.28.1.2. 代码位置及目录结构</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypto_sample_qnx.html#id4">1.28.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypto_sample_qnx.html#id5">1.28.2.1. 编译环境</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypto_sample_qnx.html#id6">1.28.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypto_sample_qnx.html#id7">1.28.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypto_sample_qnx.html#id8">1.28.3.2. 运行指南</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypto_sample_qnx.html#id9">1.28.3.2.1. 运行环境搭建</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypto_sample_qnx.html#sample">1.28.3.2.2. 执行sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypto_sample_qnx.html#id10">1.28.3.2.3. 执行结果</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_cert_sample_qnx.html">1.29. Cert Sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_cert_sample_qnx.html#id1">1.29.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_cert_sample_qnx.html#id2">1.29.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_cert_sample_qnx.html#id3">1.29.1.2. 软件流程说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_cert_sample_qnx.html#id4">1.29.1.3. 代码位置及目录结构</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_cert_sample_qnx.html#id5">1.29.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_cert_sample_qnx.html#id6">1.29.2.1. 编译环境</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_cert_sample_qnx.html#id7">1.29.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_cert_sample_qnx.html#id8">1.29.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_cert_sample_qnx.html#id9">1.29.3.2. 运行指南</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_cert_sample_qnx.html#id10">1.29.3.2.1. 运行环境搭建</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_cert_sample_qnx.html#sample">1.29.3.2.2. 执行sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_cert_sample_qnx.html#id11">1.29.3.2.3. 执行结果</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_secure_storage_sample_qnx.html">1.30. Secure Storage Sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_secure_storage_sample_qnx.html#id1">1.30.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_secure_storage_sample_qnx.html#id2">1.30.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_secure_storage_sample_qnx.html#id3">1.30.1.2. 代码位置及目录结构</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_secure_storage_sample_qnx.html#id4">1.30.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_secure_storage_sample_qnx.html#id5">1.30.2.1. 编译环境</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_secure_storage_sample_qnx.html#id6">1.30.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_secure_storage_sample_qnx.html#id7">1.30.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_secure_storage_sample_qnx.html#id8">1.30.3.2. 运行指南</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_secure_storage_sample_qnx.html#id9">1.30.3.2.1. 运行环境搭建</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_secure_storage_sample_qnx.html#sample">1.30.3.2.2. 执行sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_secure_storage_sample_qnx.html#id10">1.30.3.2.3. 执行结果</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypted_file_sample_qnx.html">1.31. crypted file sample</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypted_file_sample_qnx.html#id1">1.31.1. 功能概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypted_file_sample_qnx.html#id2">1.31.1.1. 软件架构说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypted_file_sample_qnx.html#id3">1.31.1.2. 代码位置及目录结构</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypted_file_sample_qnx.html#id4">1.31.2. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypted_file_sample_qnx.html#id5">1.31.2.1. 编译环境</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypted_file_sample_qnx.html#id6">1.31.3. 运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypted_file_sample_qnx.html#id7">1.31.3.1. 支持平台</a></li>
+<li class="toctree-l4"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypted_file_sample_qnx.html#id8">1.31.3.2. 运行指南</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypted_file_sample_qnx.html#id9">1.31.3.2.1. 运行环境搭建</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypted_file_sample_qnx.html#sample">1.31.3.2.2. 执行sample</a></li>
+<li class="toctree-l5"><a class="reference internal" href="platform_samples/sample_doc_platform_samples_crypted_file_sample_qnx.html#id10">1.31.3.2.3. 执行结果</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="../pc_tools/vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html" title="3.1. Xplorer工程导入指导"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.1. </span>Xplorer工程导入指导 </span>
+              </div>
+            </a>
+          
+          
+            <a href="platform_samples/index.html" title="1. 平台Sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1. </span>平台Sample </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

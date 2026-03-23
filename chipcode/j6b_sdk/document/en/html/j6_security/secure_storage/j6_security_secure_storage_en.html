@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>4.1. Introduction</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="5. FBE File Encryption" href="../fbe/index.html" />
+    <link rel="prev" title="4. Secure Storage" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_security/secure_storage/j6_security_secure_storage_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 4.1. Introduction </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Information Security Guidance Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">4. </span>Secure Storage</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../security_intergration_en.html" class="md-nav__link">1. Security Feature Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cybersecurity/index.html" class="md-nav__link">2. Information Security overall</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../tee/index.html" class="md-nav__link">3. OP-TEE Development and User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">4. Secure Storage</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 4.1. Introduction </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">4.1. Introduction</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-security-secure-storage-j6-security-secure-storage-en--page-root" class="md-nav__link">4.1. Introduction</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">4.1.1. Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#terminology-and-abbreviations" class="md-nav__link">4.1.2. Terminology and Abbreviations</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#solution-description" class="md-nav__link">4.2. Solution Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#j6x-overall-information-security-architecture" class="md-nav__link">4.2.1. J6X Overall Information Security Architecture</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#acore-secure-storage-solution" class="md-nav__link">4.3. Acore Secure Storage Solution</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overall-solution" class="md-nav__link">4.3.1. Overall Solution</a>
+        </li>
+        <li class="md-nav__item"><a href="#key-storage-and-subsequent-key-import-scheme" class="md-nav__link">4.3.2. Key Storage and Subsequent Key Import Scheme</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-secure-save-ta" class="md-nav__link">4.3.3. hb_secure_save TA</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#plaintext-direct-import" class="md-nav__link">4.3.3.1. Plaintext Direct Import</a>
+        </li>
+        <li class="md-nav__item"><a href="#hsm-key-export-and-subsequent-import" class="md-nav__link">4.3.3.2. HSM Key Export and Subsequent Import</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#op-tee-secure-storage-solution" class="md-nav__link">4.3.4. OP-TEE Secure Storage Solution</a>
+        </li>
+        <li class="md-nav__item"><a href="#encrypted-keys-and-unique-key-per-device" class="md-nav__link">4.3.5. Encrypted Keys and Unique Key per Device</a>
+        </li>
+        <li class="md-nav__item"><a href="#secure-storage-api" class="md-nav__link">4.3.6. Secure Storage API</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#libsecure-storage-library-interface" class="md-nav__link">4.3.6.1. libsecure_storage Library Interface</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#common-key-import-methods" class="md-nav__link">4.3.7. Common Key Import Methods</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#keyimage" class="md-nav__link">4.4. keyimage</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#definition" class="md-nav__link">4.4.1. Definition</a>
+        </li>
+        <li class="md-nav__item"><a href="#packaging" class="md-nav__link">4.4.2. Packaging</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#software-package-introduction" class="md-nav__link">4.4.2.1. Software Package Introduction</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#keyimage-bin-header" class="md-nav__link">4.4.2.1.1. keyimage.bin.header</a>
+        </li>
+        <li class="md-nav__item"><a href="#keymaterial-header" class="md-nav__link">4.4.2.1.2. keymaterial.header</a>
+        </li>
+        <li class="md-nav__item"><a href="#keyimage-img-header" class="md-nav__link">4.4.2.1.3. keyimage.img.header</a>
+        </li>
+        <li class="md-nav__item"><a href="#keyimage-img-encryption" class="md-nav__link">4.4.2.1.4. keyimage.img encryption</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#key-update" class="md-nav__link">4.4.2.2. Key Update</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#key-replacement" class="md-nav__link">4.4.2.2.1. Key Replacement</a>
+        </li>
+        <li class="md-nav__item"><a href="#adding-new-keys" class="md-nav__link">4.4.2.2.2. Adding New Keys</a>
+        </li>
+        <li class="md-nav__item"><a href="#ktk-management" class="md-nav__link">4.4.2.2.3. KTK Management</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#packaging-commands" class="md-nav__link">4.4.2.3. Packaging Commands</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#upgrade" class="md-nav__link">4.4.3. Upgrade</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#secure-storage-and-lifecycle" class="md-nav__link">4.5. Secure Storage and Lifecycle</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#rpmb-and-lifecycle" class="md-nav__link">4.5.1. RPMB and Lifecycle</a>
+        </li>
+        <li class="md-nav__item"><a href="#op-tee-s-ree-fs-and-lifecycle" class="md-nav__link">4.5.2. OP-TEE’s REE FS and Lifecycle</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#overview" class="md-nav__link">4.1.1. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#terminology-and-abbreviations" class="md-nav__link">4.1.2. Terminology and Abbreviations</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#solution-description" class="md-nav__link">4.2. Solution Description</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-overall-information-security-architecture" class="md-nav__link">4.2.1. J6X Overall Information Security Architecture</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#acore-secure-storage-solution" class="md-nav__link">4.3. Acore Secure Storage Solution</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#overall-solution" class="md-nav__link">4.3.1. Overall Solution</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#key-storage-and-subsequent-key-import-scheme" class="md-nav__link">4.3.2. Key Storage and Subsequent Key Import Scheme</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#hb-secure-save-ta" class="md-nav__link">4.3.3. hb_secure_save TA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#op-tee-secure-storage-solution" class="md-nav__link">4.3.4. OP-TEE Secure Storage Solution</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#encrypted-keys-and-unique-key-per-device" class="md-nav__link">4.3.5. Encrypted Keys and Unique Key per Device</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#secure-storage-api" class="md-nav__link">4.3.6. Secure Storage API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#common-key-import-methods" class="md-nav__link">4.3.7. Common Key Import Methods</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#keyimage" class="md-nav__link">4.4. keyimage</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#definition" class="md-nav__link">4.4.1. Definition</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#packaging" class="md-nav__link">4.4.2. Packaging</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#upgrade" class="md-nav__link">4.4.3. Upgrade</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#secure-storage-and-lifecycle" class="md-nav__link">4.5. Secure Storage and Lifecycle</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#rpmb-and-lifecycle" class="md-nav__link">4.5.1. RPMB and Lifecycle</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#op-tee-s-ree-fs-and-lifecycle" class="md-nav__link">4.5.2. OP-TEE’s REE FS and Lifecycle</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fbe/index.html" class="md-nav__link">5. FBE File Encryption</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto_algo/index.html" class="md-nav__link">6. Cryptography Algorithm</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../Security_Policies/index.html" class="md-nav__link">7. Security Policy</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_boot/index.html" class="md-nav__link">8. Secure Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../efuse/index.html" class="md-nav__link">9. eFuse</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../provision/index.html" class="md-nav__link">10. provision_tool User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lifecycle/index.html" class="md-nav__link">11. Lifecycle</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../key_manager/index.html" class="md-nav__link">12. key manager</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hsm_log/index.html" class="md-nav__link">13. HSM log</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../optee_log/index.html" class="md-nav__link">14. OP-TEE log</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">15. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">16. Secure Debug</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_app/index.html" class="md-nav__link">17. Secure App Description</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-security-secure-storage-j6-security-secure-storage-en--page-root" class="md-nav__link">4.1. Introduction</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">4.1.1. Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#terminology-and-abbreviations" class="md-nav__link">4.1.2. Terminology and Abbreviations</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#solution-description" class="md-nav__link">4.2. Solution Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#j6x-overall-information-security-architecture" class="md-nav__link">4.2.1. J6X Overall Information Security Architecture</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#acore-secure-storage-solution" class="md-nav__link">4.3. Acore Secure Storage Solution</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overall-solution" class="md-nav__link">4.3.1. Overall Solution</a>
+        </li>
+        <li class="md-nav__item"><a href="#key-storage-and-subsequent-key-import-scheme" class="md-nav__link">4.3.2. Key Storage and Subsequent Key Import Scheme</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-secure-save-ta" class="md-nav__link">4.3.3. hb_secure_save TA</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#plaintext-direct-import" class="md-nav__link">4.3.3.1. Plaintext Direct Import</a>
+        </li>
+        <li class="md-nav__item"><a href="#hsm-key-export-and-subsequent-import" class="md-nav__link">4.3.3.2. HSM Key Export and Subsequent Import</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#op-tee-secure-storage-solution" class="md-nav__link">4.3.4. OP-TEE Secure Storage Solution</a>
+        </li>
+        <li class="md-nav__item"><a href="#encrypted-keys-and-unique-key-per-device" class="md-nav__link">4.3.5. Encrypted Keys and Unique Key per Device</a>
+        </li>
+        <li class="md-nav__item"><a href="#secure-storage-api" class="md-nav__link">4.3.6. Secure Storage API</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#libsecure-storage-library-interface" class="md-nav__link">4.3.6.1. libsecure_storage Library Interface</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#common-key-import-methods" class="md-nav__link">4.3.7. Common Key Import Methods</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#keyimage" class="md-nav__link">4.4. keyimage</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#definition" class="md-nav__link">4.4.1. Definition</a>
+        </li>
+        <li class="md-nav__item"><a href="#packaging" class="md-nav__link">4.4.2. Packaging</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#software-package-introduction" class="md-nav__link">4.4.2.1. Software Package Introduction</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#keyimage-bin-header" class="md-nav__link">4.4.2.1.1. keyimage.bin.header</a>
+        </li>
+        <li class="md-nav__item"><a href="#keymaterial-header" class="md-nav__link">4.4.2.1.2. keymaterial.header</a>
+        </li>
+        <li class="md-nav__item"><a href="#keyimage-img-header" class="md-nav__link">4.4.2.1.3. keyimage.img.header</a>
+        </li>
+        <li class="md-nav__item"><a href="#keyimage-img-encryption" class="md-nav__link">4.4.2.1.4. keyimage.img encryption</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#key-update" class="md-nav__link">4.4.2.2. Key Update</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#key-replacement" class="md-nav__link">4.4.2.2.1. Key Replacement</a>
+        </li>
+        <li class="md-nav__item"><a href="#adding-new-keys" class="md-nav__link">4.4.2.2.2. Adding New Keys</a>
+        </li>
+        <li class="md-nav__item"><a href="#ktk-management" class="md-nav__link">4.4.2.2.3. KTK Management</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#packaging-commands" class="md-nav__link">4.4.2.3. Packaging Commands</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#upgrade" class="md-nav__link">4.4.3. Upgrade</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#secure-storage-and-lifecycle" class="md-nav__link">4.5. Secure Storage and Lifecycle</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#rpmb-and-lifecycle" class="md-nav__link">4.5.1. RPMB and Lifecycle</a>
+        </li>
+        <li class="md-nav__item"><a href="#op-tee-s-ree-fs-and-lifecycle" class="md-nav__link">4.5.2. OP-TEE’s REE FS and Lifecycle</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="introduction">
+<h1 id="j6-security-secure-storage-j6-security-secure-storage-en--page-root"><span class="section-number">4.1. </span>Introduction<a class="headerlink" href="#j6-security-secure-storage-j6-security-secure-storage-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="overview">
+<h2 id="overview"><span class="section-number">4.1.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>This document mainly introduces the usage of the J6X secure storage solution, focusing on an overall introduction to the secure storage schemes on the Acore side based on RPMB and on the MCU side based on keyimage. It emphasizes how to adapt this solution into customer designs, including the use of interface libraries, key updates and replacements.</p>
+</section>
+<section id="terminology-and-abbreviations">
+<h2 id="terminology-and-abbreviations"><span class="section-number">4.1.2. </span>Terminology and Abbreviations<a class="headerlink" href="#terminology-and-abbreviations" title="Link to this heading">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Term/Acronym</p></th>
+<th class="head"><p>Definition &amp; Abbreviated Terms</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>TEE</p></td>
+<td><p>Trust Execution Environment</p></td>
+</tr>
+<tr class="row-odd"><td><p>REE</p></td>
+<td><p>Rich Execution Environment</p></td>
+</tr>
+<tr class="row-even"><td><p>HSM</p></td>
+<td><p>Hardware Security Module</p></td>
+</tr>
+<tr class="row-odd"><td><p>EL0</p></td>
+<td><p>Exception Level 0</p></td>
+</tr>
+<tr class="row-even"><td><p>SMC</p></td>
+<td><p>Secure Monitor Call</p></td>
+</tr>
+<tr class="row-odd"><td><p>CA</p></td>
+<td><p>Client Application</p></td>
+</tr>
+<tr class="row-even"><td><p>TA</p></td>
+<td><p>Trusted Application</p></td>
+</tr>
+<tr class="row-odd"><td><p>PTA</p></td>
+<td><p>Pseudo Trusted Application</p></td>
+</tr>
+<tr class="row-even"><td><p>AES</p></td>
+<td><p>Advanced Encryption Standard</p></td>
+</tr>
+<tr class="row-odd"><td><p>TRNG</p></td>
+<td><p>True Random Number Generator</p></td>
+</tr>
+<tr class="row-even"><td><p>ECB</p></td>
+<td><p>Electronic Codebook</p></td>
+</tr>
+<tr class="row-odd"><td><p>CBC</p></td>
+<td><p>Cipher Block Chaining</p></td>
+</tr>
+<tr class="row-even"><td><p>CTR</p></td>
+<td><p>Counter</p></td>
+</tr>
+<tr class="row-odd"><td><p>CFB</p></td>
+<td><p>Cipher Feedback</p></td>
+</tr>
+<tr class="row-even"><td><p>OFB</p></td>
+<td><p>Output Feedback</p></td>
+</tr>
+<tr class="row-odd"><td><p>GCM</p></td>
+<td><p>Galois/Counter Mode</p></td>
+</tr>
+<tr class="row-even"><td><p>PKCS</p></td>
+<td><p>The Public-Key Cryptography Standards</p></td>
+</tr>
+<tr class="row-odd"><td><p>AEAD</p></td>
+<td><p>Authenticated Encryption with Associated Data</p></td>
+</tr>
+<tr class="row-even"><td><p>ECC</p></td>
+<td><p>Elliptic Curve Cryptography</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="solution-description">
+<h1 id="solution-description"><span class="section-number">4.2. </span>Solution Description<a class="headerlink" href="#solution-description" title="Link to this heading">¶</a></h1>
+<section id="j6x-overall-information-security-architecture">
+<h2 id="j6x-overall-information-security-architecture"><span class="section-number">4.2.1. </span>J6X Overall Information Security Architecture<a class="headerlink" href="#j6x-overall-information-security-architecture" title="Link to this heading">¶</a></h2>
+<img alt="" class="img-zoomable align-center" src="../../_images/image126.png"/>
+<p>On the Acore side, secure storage is provided to external users via a library in REE, allowing customers to directly use secure storage, encryption/decryption, and other information security-related interfaces.</p>
+<p>On the Acore side, a Trusted Application (TA) for secure storage is provided in SEL0. Customers do not need secondary development. However, customers may also customize their own TA to achieve specific functionalities.</p>
+<p>On the MCU side, AutoSar standard interfaces are supported.</p>
+<p>On the MCU side, secure storage is implemented via keyimage. Currently, keyimage can only be updated via OTA and does not support dynamic storage or key updates during MCU runtime.</p>
+</section>
+</section>
+<section id="acore-secure-storage-solution">
+<h1 id="acore-secure-storage-solution"><span class="section-number">4.3. </span>Acore Secure Storage Solution<a class="headerlink" href="#acore-secure-storage-solution" title="Link to this heading">¶</a></h1>
+<section id="overall-solution">
+<h2 id="overall-solution"><span class="section-number">4.3.1. </span>Overall Solution<a class="headerlink" href="#overall-solution" title="Link to this heading">¶</a></h2>
+<p>The J6X Acore secure storage solution provides APIs through the libsecure_storage library to achieve functions such as key injection, export, and generation. Plaintext keys are stored in HSM or OP-TEE. Users can perform cryptographic operations using the OpenSSL interface by referencing keys via key ID.</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image220.png"/>
+<p>Detailed explanation:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Function</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Instruction</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>libsecure_storage</p></td>
+<td><p>Secure storage external interface</p></td>
+<td><p>Key generation, destruction, import, export, etc.</p></td>
+<td><p>Users can refer to <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html#securestorage-api"><span class="std std-ref">SecureStorage API</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>openssl</p></td>
+<td><p>Cryptographic algorithm external interface</p></td>
+<td><p>AES, SM4, RSA, ECC, etc.</p></td>
+<td><p>Users can refer to the official OpenSSL documentation</p></td>
+</tr>
+<tr class="row-even"><td><p>libhb_crypto</p></td>
+<td><p>Cryptographic algorithm external interface (not supported by OpenSSL)</p></td>
+<td><p>ECIES/GMAC.</p></td>
+<td><p>Users can refer to <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html#hb-crypto-api"><span class="std std-ref">hb_crypto API</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>hb_secure_save TA</p></td>
+<td><p>Secure storage TA, including customized functionalities</p></td>
+<td><p>Customized TA for user business.</p></td>
+<td><p>Users can use it directly, or add their own customized services based on it</p></td>
+</tr>
+<tr class="row-even"><td><p>hb_secure_storage TA</p></td>
+<td><p>Secure storage TA, providing basic file read and write operations</p></td>
+<td><p>Basic operations for secure storage file systems.</p></td>
+<td><p>Users can use it directly, usually without modification</p></td>
+</tr>
+<tr class="row-odd"><td><p>Keymanager pta</p></td>
+<td></td>
+<td><p>Key management PTA, not open to the public.</p></td>
+<td><p>Users do not need to modify</p></td>
+</tr>
+<tr class="row-even"><td><p>Keymanager driver</p></td>
+<td></td>
+<td><p>OP-TEE kernel code, not open to the public.</p></td>
+<td><p>Users do not need to modify</p></td>
+</tr>
+<tr class="row-odd"><td><p>Crypto driver</p></td>
+<td></td>
+<td><p>OP-TEE kernel code, not open to the public.</p></td>
+<td><p>Users do not need to modify</p></td>
+</tr>
+</tbody>
+</table>
+<p>For example:</p>
+<p>Key storage process: The hb_secure_save TA decrypts and verifies the signature of the key. After verification, the key is stored into RPMB via the hb_secure_storage TA. Users only need to be aware of this; the secure storage API has already implemented this process internally.</p>
+<p>Key import process: After J6X boots up, the hb_secure_storage TA reads the key from RPMB, then the hb_secure_save TA injects the key into the HSM and returns the keyid. Users only need to be aware of this; the secure storage API has already implemented this process internally.</p>
+</section>
+<section id="key-storage-and-subsequent-key-import-scheme">
+<h2 id="key-storage-and-subsequent-key-import-scheme"><span class="section-number">4.3.2. </span>Key Storage and Subsequent Key Import Scheme<a class="headerlink" href="#key-storage-and-subsequent-key-import-scheme" title="Link to this heading">¶</a></h2>
+<p>J6X supports using secure storage for keys, capable of storing keys in RPMB or REE FS used by OP-TEE, and importing keys stored in RPMB or REE FS into the HSM. The following details the interface implementation, which users only need to understand and do not need to re-develop.</p>
+<p>The hb_st_key_store interface supports saving keys to RPMB or REE FS used by OP-TEE. For interface details, refer to <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html#hb-st-key-store"><span class="std std-ref">hb_st_key_store</span></a>. When saving keys to RPMB or REE FS used by OP-TEE, the key content can be either plaintext or ciphertext and may include signature data. These contents are encrypted with KEK and then saved into RPMB or REE FS used by OP-TEE. The header information during saving must mark the encryption and signature status for proper processing when importing into the HSM.</p>
+<p>The hb_st_key_import interface supports importing keys saved in RPMB or REE FS used by OP-TEE into the HSM. For interface details, refer to <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html#hb-st-key-import"><span class="std std-ref">hb_st_key_import</span></a>. During the import process into the HSM, the data is first decrypted using KEK. Then, based on the flag information in the header, the key content is processed accordingly before being imported into the HSM.</p>
+<p>The workflow is illustrated below:</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image145.png"/>
+</section>
+<section id="hb-secure-save-ta">
+<h2 id="hb-secure-save-ta"><span class="section-number">4.3.3. </span>hb_secure_save TA<a class="headerlink" href="#hb-secure-save-ta" title="Link to this heading">¶</a></h2>
+<p>Users can flexibly customize the hb_secure_save TA according to their specific business requirements. Currently, the following key import methods are supported by hb_secure_save TA.</p>
+<section id="plaintext-direct-import">
+<h3 id="plaintext-direct-import"><span class="section-number">4.3.3.1. </span>Plaintext Direct Import<a class="headerlink" href="#plaintext-direct-import" title="Link to this heading">¶</a></h3>
+<p>The hb_secure_save TA supports importing keys in plaintext format. For plaintext keys imported from user space, they are directly imported into the HSM. For plaintext content that was saved to RPMB or REE FS used by OP-TEE via the key saving interface and then imported, after being read from RPMB or REE FS used by OP-TEE, KEK decryption is performed first, and then the resulting plaintext is imported into the HSM.</p>
+</section>
+<section id="hsm-key-export-and-subsequent-import">
+<h3 id="hsm-key-export-and-subsequent-import"><span class="section-number">4.3.3.2. </span>HSM Key Export and Subsequent Import<a class="headerlink" href="#hsm-key-export-and-subsequent-import" title="Link to this heading">¶</a></h3>
+<p>The following describes the process implemented in the hb_secure_save TA for exporting keys used in HSM from the HSM, and then re-importing them back into the HSM.</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image127.png"/>
+<p>Detailed explanation:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Key Type</p></th>
+<th class="head"><p>Key Function</p></th>
+<th class="head"><p>Source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Kek</p></td>
+<td><p>AES</p></td>
+<td><p>Encrypts keys exported internally by OP-TEE</p></td>
+<td><p>Derived from HSM</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="op-tee-secure-storage-solution">
+<h2 id="op-tee-secure-storage-solution"><span class="section-number">4.3.4. </span>OP-TEE Secure Storage Solution<a class="headerlink" href="#op-tee-secure-storage-solution" title="Link to this heading">¶</a></h2>
+<p>Usage Note: J6X directly adopts the open-source OP-TEE secure storage solution. Users only need to understand it and do not need secondary development.</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image411.png"/>
+</section>
+<section id="encrypted-keys-and-unique-key-per-device">
+<h2 id="encrypted-keys-and-unique-key-per-device"><span class="section-number">4.3.5. </span>Encrypted Keys and Unique Key per Device<a class="headerlink" href="#encrypted-keys-and-unique-key-per-device" title="Link to this heading">¶</a></h2>
+<p>Usage Note: If users adopt Horizon’s solution, they only need to understand this part and do not need secondary development.</p>
+<p>To ensure key uniqueness and security, plaintext keys are generally not used in actual products due to the risk of leakage. During mass production, an HSM module is typically used together with chip-unique information such as unique ID to derive a key, which is then written into the EMMC RPMB partition on the production line. Keys generated in this manner have the following characteristics:</p>
+<ol class="arabic simple">
+<li><p>Unique Key per Device: The key is derived by the HSM using the HUK (Hardware Unique Key) combined with unique ID and other information, ensuring each chip has a different key.</p></li>
+<li><p>Encrypted Nature: The derived key is not stored directly on the chip’s host side. Instead, it is re-derived by the HSM when needed. This ensures external attackers cannot directly obtain the key information.</p></li>
+</ol>
+<img alt="" class="img-zoomable align-center" src="../../_images/image510.png"/>
+</section>
+<section id="secure-storage-api">
+<h2 id="secure-storage-api"><span class="section-number">4.3.6. </span>Secure Storage API<a class="headerlink" href="#secure-storage-api" title="Link to this heading">¶</a></h2>
+<section id="libsecure-storage-library-interface">
+<h3 id="libsecure-storage-library-interface"><span class="section-number">4.3.6.1. </span>libsecure_storage Library Interface<a class="headerlink" href="#libsecure-storage-library-interface" title="Link to this heading">¶</a></h3>
+<p>See: J6X Platform Low-level Software Interface Manual <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html#securestorage-api"><span class="std std-ref">SecureStorage API</span></a>.</p>
+</section>
+</section>
+<section id="common-key-import-methods">
+<h2 id="common-key-import-methods"><span class="section-number">4.3.7. </span>Common Key Import Methods<a class="headerlink" href="#common-key-import-methods" title="Link to this heading">¶</a></h2>
+<p>Below are common methods for saving keys to RPMB and then importing them into HSM.</p>
+<ol class="arabic simple">
+<li><p>The user calls Horizon’s provided key storage interface with the plaintext key as a parameter to save the key into the RPMB partition. After device reboot, the key will not be lost.</p></li>
+</ol>
+<p>Note: This step can only be implemented during the provisioning process, meaning that the plaintext key is exposed in the REE only during provisioning. In subsequent processes, only the ciphertext of the key is used, and the REE cannot read out the plaintext key.</p>
+<ol class="arabic simple" start="2">
+<li><p>Each time the device restarts, the user calls Horizon’s provided interface to import the key from RPMB into the HSM and obtain the keyid.</p></li>
+<li><p>The user performs operations using the keyid.</p></li>
+</ol>
+<p>This solution is relatively simple to maintain, requiring only REE security during the provisioning process. Afterward, the key will never appear in plaintext form within the REE.</p>
+</section>
+</section>
+<section id="keyimage">
+<span id="id1"></span><h1 id="keyimage"><span class="section-number">4.4. </span>keyimage<a class="headerlink" href="#keyimage" title="Link to this heading">¶</a></h1>
+<section id="definition">
+<h2 id="definition"><span class="section-number">4.4.1. </span>Definition<a class="headerlink" href="#definition" title="Link to this heading">¶</a></h2>
+<p>In the J6X flash partition, a dedicated keyimage partition is allocated for storing user keys.
+Currently, the keyimage contains the following keys.</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>NO.</p></th>
+<th class="head"><p>Belongs to</p></th>
+<th class="head"><p>KeyType</p></th>
+<th class="head"><p>KeySize(bit)</p></th>
+<th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>keyimage</p></td>
+<td><p>ecdsa-p256 certificate</p></td>
+<td><p>ecdsa-p256</p></td>
+<td><p>Secure debug</p></td>
+<td><p>Used for secure debug. It can be ignored if not needed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>keyimage</p></td>
+<td><p>ecdsa-p256 public key</p></td>
+<td><p>ecdsa-p256</p></td>
+<td><p>Secure boot</p></td>
+<td><p>During the secure boot process, the SBL uses this key to verify the signature of the next-level image.</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>keyimage</p></td>
+<td><p>ecdsa-p256 public key</p></td>
+<td><p>256</p></td>
+<td><p>NA</p></td>
+<td><p>NA, not used yet.</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>keyimage</p></td>
+<td><p>RSA public key</p></td>
+<td><p>2048</p></td>
+<td><p>Load OP-TEE TA</p></td>
+<td><p>The signature generation/verification key for the TA.</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>keyimage</p></td>
+<td><p>AES256</p></td>
+<td><p>256</p></td>
+<td><p>Load OP-TEE TA</p></td>
+<td><p>The encryption/decryption key for the TA.</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>keyimage</p></td>
+<td><p>AES256</p></td>
+<td><p>256</p></td>
+<td><p>provision tool</p></td>
+<td><p>Encrypts and decrypts efuse_map.bin.</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>keyimage</p></td>
+<td><p>RSA public key</p></td>
+<td><p>3072</p></td>
+<td><p>NA</p></td>
+<td><p>Used for keyimage testing, with no functional dependencies. It can be deleted or replaced.</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>keyimage</p></td>
+<td><p>ecdsa-p256 public key</p></td>
+<td><p>ecdsa-p256</p></td>
+<td><p>NA</p></td>
+<td><p>Used for keyimage testing, with no functional dependencies. It can be deleted or replaced.</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>keyimage</p></td>
+<td><p>RSA private key</p></td>
+<td><p>4096</p></td>
+<td><p>NA</p></td>
+<td><p>Used for keyimage testing, no functional dependency, can be deleted or replaced.</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>keyimage</p></td>
+<td><p>AES</p></td>
+<td><p>256</p></td>
+<td><p>NA</p></td>
+<td><p>Used for keyimage testing, no functional dependency, can be deleted or replaced.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The keys in the above keyimage are stored in the <code class="docutils literal notranslate"><span class="pre">device/horizon/${HR_CHIP_DIR}/secure_keys_files</span></code> directory of the SDK software package.</p>
+</section>
+<section id="packaging">
+<h2 id="packaging"><span class="section-number">4.4.2. </span>Packaging<a class="headerlink" href="#packaging" title="Link to this heading">¶</a></h2>
+<p>In the SDK released by Horizon, there is a DEMO for packaging keyimage.</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image76.png"/>
+<section id="software-package-introduction">
+<h3 id="software-package-introduction"><span class="section-number">4.4.2.1. </span>Software Package Introduction<a class="headerlink" href="#software-package-introduction" title="Link to this heading">¶</a></h3>
+<section id="keyimage-bin-header">
+<h4 id="keyimage-bin-header"><span class="section-number">4.4.2.1.1. </span>keyimage.bin.header<a class="headerlink" href="#keyimage-bin-header" title="Link to this heading">¶</a></h4>
+<p>Header information of keyimage.bin, which can be configured via the JSON file in build_tools. In general, customers can directly use the default configuration.</p>
+<p>The keyimage.bin header information is automatically generated during the keyimage_tool compilation process.</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Address offset</p></th>
+<th class="head"><p>Size(bytes)</p></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>C0h</p></td>
+<td><p>4</p></td>
+<td><p>Magic</p></td>
+<td><p>0x51525354</p></td>
+</tr>
+<tr class="row-odd"><td><p>C4h</p></td>
+<td><p>4</p></td>
+<td><p>Key Count</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p>C8h</p></td>
+<td><p>4</p></td>
+<td><p>KeyMaterial Header Offset</p></td>
+<td><p>E0h</p></td>
+</tr>
+<tr class="row-odd"><td><p>CCh</p></td>
+<td><p>4</p></td>
+<td><p>KeyMaterial Header Len</p></td>
+<td><p>32</p></td>
+</tr>
+<tr class="row-even"><td><p>D0h</p></td>
+<td><p>16</p></td>
+<td><p>Reserve</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Total</p></td>
+<td><p>32</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>E0h</p></td>
+<td><p>KeyMaterial Header</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="keymaterial-header">
+<h4 id="keymaterial-header"><span class="section-number">4.4.2.1.2. </span>keymaterial.header<a class="headerlink" href="#keymaterial-header" title="Link to this heading">¶</a></h4>
+<p>Header information of keyimage.bin, which can be configured via the JSON file in build_tools. In general, customers can directly use the default configuration.</p>
+<p>Automatically generated during the keyimage_tool compilation process.</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Address offset</p></th>
+<th class="head"><p>Size(bytes)</p></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>E0h</p></td>
+<td><p>4</p></td>
+<td><p>KeyNo</p></td>
+<td><p>1,2,3</p></td>
+</tr>
+<tr class="row-odd"><td><p>E4h</p></td>
+<td><p>4</p></td>
+<td><p>KeyVersion</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>E8h</p></td>
+<td><p>1</p></td>
+<td><p>KeyType</p></td>
+<td><p>Hsm_KeyType</p></td>
+</tr>
+<tr class="row-odd"><td><p>E9h</p></td>
+<td><p>1</p></td>
+<td><p>CurveType</p></td>
+<td><p>Hsm_EccCurveType</p></td>
+</tr>
+<tr class="row-even"><td><p>Eah</p></td>
+<td><p>2</p></td>
+<td><p>KeyBitLen</p></td>
+<td><p>KeyBitLen</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ech</p></td>
+<td><p>2</p></td>
+<td><p>KeyElmLen[0]</p></td>
+<td><p>RSA_N/ECC_PUB/Symmetric</p></td>
+</tr>
+<tr class="row-even"><td><p>EEh</p></td>
+<td><p>2</p></td>
+<td><p>KeyElmLen[1]</p></td>
+<td><p>RSA_E/ECC_PRIV</p></td>
+</tr>
+<tr class="row-odd"><td><p>F0h</p></td>
+<td><p>2</p></td>
+<td><p>KeyElmLen[2]</p></td>
+<td><p>RSA_P/Q/DP/DQ/QINV</p></td>
+</tr>
+<tr class="row-even"><td><p>F2h</p></td>
+<td><p>2</p></td>
+<td><p>KeyUsage</p></td>
+<td><p>Hsm_KeyUsageType</p></td>
+</tr>
+<tr class="row-odd"><td><p>F4h</p></td>
+<td><p>2</p></td>
+<td><p>KeyFlags</p></td>
+<td><p>Hsm_KeyFlagType</p></td>
+</tr>
+<tr class="row-even"><td><p>F6h</p></td>
+<td><p>2</p></td>
+<td><p>KeyOwner</p></td>
+<td><p>Hsm_CoreTypeType</p></td>
+</tr>
+<tr class="row-odd"><td><p>F8h</p></td>
+<td><p>8</p></td>
+<td><p>Reserve</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>Total</p></td>
+<td><p>32</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>100h</p></td>
+<td><p>KeyMaterial</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="keyimage-img-header">
+<h4 id="keyimage-img-header"><span class="section-number">4.4.2.1.3. </span>keyimage.img.header<a class="headerlink" href="#keyimage-img-header" title="Link to this heading">¶</a></h4>
+<p>Can be directly generated using Horizon SDK’s build system, no modification required.</p>
+</section>
+<section id="keyimage-img-encryption">
+<h4 id="keyimage-img-encryption"><span class="section-number">4.4.2.1.4. </span>keyimage.img encryption<a class="headerlink" href="#keyimage-img-encryption" title="Link to this heading">¶</a></h4>
+<p>The output image of keyimage.img is ciphertext encrypted by ktk (using AES-GCM algorithm). See <a class="reference internal" href="#ktkmanage"><span class="std std-ref">ktk management</span></a> section for details on ktk.</p>
+<p>Note: keyimage encryption is automatically completed during the packaging process and does not require customer modification, but customers must manage the ktk key.</p>
+<p>Customers need to replace the ktk key in the SDK package with their own key.</p>
+<p>The customer needs to burn the ktk key into the corresponding customer eFuse bank.</p>
+<p>Note: There is also a keyimage image in the recovery partition, When the lifecycle is less than OHP, keyimage image needs to be encrypted with a 0 key, and when the lifecycle is greater than or equal to OHP, keyimage image needs to be encrypted with a HUK2 key. To ensure the security of the keys in the official keyimage, the key content in the recovery keyimage must be different from that in the official keyimage.</p>
+</section>
+</section>
+<section id="key-update">
+<h3 id="key-update"><span class="section-number">4.4.2.2. </span>Key Update<a class="headerlink" href="#key-update" title="Link to this heading">¶</a></h3>
+<section id="key-replacement">
+<span id="keychange"></span><h4 id="key-replacement"><span class="section-number">4.4.2.2.1. </span>Key Replacement<a class="headerlink" href="#key-replacement" title="Link to this heading">¶</a></h4>
+<p>The current keyimage contains 10 keys, of which 5 are enabled and need to be replaced by the user’s own keys. The remaining 5 keys are marked as NA (not used) and do not need to be replaced.</p>
+<p>Replacement method: During the software package build process, users can directly replace the key files described in keyimage_tools, as follows.</p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>Example: Replace the public key for the signature verification TA.
+Users can replace the following key file with their own key file:
+device/horizon/${HR_CHIP_DIR}/secure_keys_files/keyimage/rsa/RSA_2048_pub_for_ta_verify.pem</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="adding-new-keys">
+<h4 id="adding-new-keys"><span class="section-number">4.4.2.2.2. </span>Adding New Keys<a class="headerlink" href="#adding-new-keys" title="Link to this heading">¶</a></h4>
+<p>If users need to add new keys, they can do so by modifying the key_image.json file.</p>
+<ol class="arabic simple">
+<li><p>Modify the following field: “KeyCount”: “0xa”, where 0xa indicates that the current keyimage contains 10 keys.</p></li>
+</ol>
+<img alt="" class="img-zoomable align-center" src="../../_images/image135.png"/>
+<ol class="arabic simple" start="2">
+<li><p>In the key_image.json file, configurations such as “key_material_header_element_1” can be referenced in the Key Attributes section of the <a class="reference internal" href="../key_manager/index.html"><span class="doc">key_manager</span></a>.</p></li>
+</ol>
+<img alt="" class="img-zoomable align-center" src="../../_images/image914.png"/>
+</section>
+<section id="ktk-management">
+<span id="ktkmanage"></span><h4 id="ktk-management"><span class="section-number">4.4.2.2.3. </span>KTK Management<a class="headerlink" href="#ktk-management" title="Link to this heading">¶</a></h4>
+<p>KTK Definition: Customer Keyimage Transport Key.</p>
+<p>KTK Purpose: Since the keyimage.img package contains user keys, it requires confidentiality protection.
+The J6X keyimage solution uses KTK to provide confidentiality protection for keyimage.img within the software package.</p>
+</section>
+</section>
+<section id="packaging-commands">
+<h3 id="packaging-commands"><span class="section-number">4.4.2.3. </span>Packaging Commands<a class="headerlink" href="#packaging-commands" title="Link to this heading">¶</a></h3>
+<p>After completing the key replacement, follow the steps below in the  <code class="docutils literal notranslate"><span class="pre">build_tools/hobot_tools/keyimage_tools</span></code> directory to repack:</p>
+<p>Compile keyimage.bin.
+Two JSON configurations are provided by default: key_image_j6pb.json.</p>
+<p>Build Command: ./key_image.sh debug key_image_j6pb.json</p>
+<p>Generated Image: keyimage.bin</p>
+<p>Replace the keyimage.bin file in hbbin/keyimage with the newly generated keyimage.bin.
+Replace hbbin/keyimage/fips/keyimage.bin.</p>
+<p>Repackage the J6X image to generate keyimage.img.</p>
+</section>
+</section>
+<section id="upgrade">
+<h2 id="upgrade"><span class="section-number">4.4.3. </span>Upgrade<a class="headerlink" href="#upgrade" title="Link to this heading">¶</a></h2>
+<p>Keyimage upgrade introduction. This section is for informational purposes only. Users can directly reuse Horizon’s solution without modifying software, only replacing the keys involved in <a class="reference internal" href="#keychange"><span class="std std-ref">key replacement</span></a>.</p>
+<p>It is worth noting that for the first production line upgrade on bare boards, Horizon’s provision_tool must be used to upgrade both keyimage and KTK. Subsequent upgrades can be performed via OTA.</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image1110.png"/>
+</section>
+</section>
+<section id="secure-storage-and-lifecycle">
+<h1 id="secure-storage-and-lifecycle"><span class="section-number">4.5. </span>Secure Storage and Lifecycle<a class="headerlink" href="#secure-storage-and-lifecycle" title="Link to this heading">¶</a></h1>
+<p>When Lifecycle is upgraded from below OHP to OHP, the HUK is also programmed simultaneously. Most of the keys used internally during OP-TEE operation are derived from the HUK, so upgrading the Lifecycle affects the functionality of secure storage.</p>
+<section id="rpmb-and-lifecycle">
+<h2 id="rpmb-and-lifecycle"><span class="section-number">4.5.1. </span>RPMB and Lifecycle<a class="headerlink" href="#rpmb-and-lifecycle" title="Link to this heading">¶</a></h2>
+<p>Since the key used to access RPMB is derived from the HUK, and the key for accessing RPMB can only be written to RPMB once, a virtual RPMB is used when Lifecycle is below OHP or during provision autosense testing, to prevent incorrect keys from being written to RPMB. After a reboot, any information stored in the virtual RPMB will be lost.</p>
+</section>
+<section id="op-tee-s-ree-fs-and-lifecycle">
+<h2 id="op-tee-s-ree-fs-and-lifecycle"><span class="section-number">4.5.2. </span>OP-TEE’s REE FS and Lifecycle<a class="headerlink" href="#op-tee-s-ree-fs-and-lifecycle" title="Link to this heading">¶</a></h2>
+<p>Since the key used to read data from the REE FS used by OP-TEE is derived from the HUK, after provisioning completes and the HUK changes, the data in the REE FS used by OP-TEE becomes unreadable. Therefore, any data that needs to be persistently stored in the REE FS used by OP-TEE must be saved only after reaching OHP.</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="4. Secure Storage"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">4. </span>Secure Storage </span>
+              </div>
+            </a>
+          
+          
+            <a href="../fbe/index.html" title="5. FBE File Encryption"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">5. </span>FBE File Encryption </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

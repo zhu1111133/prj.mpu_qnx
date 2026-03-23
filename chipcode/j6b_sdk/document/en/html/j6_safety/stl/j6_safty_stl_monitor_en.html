@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.8. J6X SoC Internal and External Monitoring Mechanisms</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="J6X Information Security Guidance Manual" href="../../j6_security/index.html" />
+    <link rel="prev" title="1.7. J6X FuSa Error Integration Strategy" href="j6_safty_stl_handler_strategy_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_safety/stl/j6_safty_stl_monitor_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 1.8. J6X SoC Internal and External Monitoring Mechanisms </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Function Safety User Guide Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>STL</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. STL</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_stl_purpose_en.html" class="md-nav__link">1.1. Document Purpose and Scope</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_stl_overview_en.html" class="md-nav__link">1.2. J6X STL Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_stl_architecture_en.html" class="md-nav__link">1.3. J6X FuSa Software Architecture</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_stl_bootcheck_en.html" class="md-nav__link">1.4. J6X BOOT Self-Test</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_main_stl_en.html" class="md-nav__link">1.5. J6X Main Domain STL Function and Integration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_mcu_stl_en.html" class="md-nav__link">1.6. J6X MCU Domain STL Function and Integration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_stl_handler_strategy_en.html" class="md-nav__link">1.7. J6X FuSa Error Integration Strategy</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.8. J6X SoC Internal and External Monitoring Mechanisms </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.8. J6X SoC Internal and External Monitoring Mechanisms</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-safety-stl-j6-safty-stl-monitor-en--page-root" class="md-nav__link">1.8. J6X SoC Internal and External Monitoring Mechanisms</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#monitoring-mechanism-block-diagram" class="md-nav__link">1.8.1. Monitoring Mechanism Block Diagram</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-internal-monitoring" class="md-nav__link">1.8.2. J6X Internal Monitoring</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#watchdog-monitoring" class="md-nav__link">1.8.2.1. Watchdog Monitoring</a>
+        </li>
+        <li class="md-nav__item"><a href="#heartbeat-monitoring" class="md-nav__link">1.8.2.2. Heartbeat Monitoring</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-external-monitoring" class="md-nav__link">1.8.3. J6X External Monitoring</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hardware-block-diagram" class="md-nav__link">1.8.3.1. Hardware Block Diagram</a>
+        </li>
+        <li class="md-nav__item"><a href="#error-pin-monitoring" class="md-nav__link">1.8.3.2. Error PIN Monitoring</a>
+        </li>
+        <li class="md-nav__item"><a href="#external-pmic-wwdt-monitoring" class="md-nav__link">1.8.3.3. External PMIC WWDT Monitoring</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-reset-solution" class="md-nav__link">1.8.4. J6X Reset Solution</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#soc-reset-software-design" class="md-nav__link">1.8.4.1. SoC Reset Software Design</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#monitoring-mechanism-block-diagram" class="md-nav__link">1.8.1. Monitoring Mechanism Block Diagram</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-internal-monitoring" class="md-nav__link">1.8.2. J6X Internal Monitoring</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-external-monitoring" class="md-nav__link">1.8.3. J6X External Monitoring</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-reset-solution" class="md-nav__link">1.8.4. J6X Reset Solution</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-safety-stl-j6-safty-stl-monitor-en--page-root" class="md-nav__link">1.8. J6X SoC Internal and External Monitoring Mechanisms</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#monitoring-mechanism-block-diagram" class="md-nav__link">1.8.1. Monitoring Mechanism Block Diagram</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-internal-monitoring" class="md-nav__link">1.8.2. J6X Internal Monitoring</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#watchdog-monitoring" class="md-nav__link">1.8.2.1. Watchdog Monitoring</a>
+        </li>
+        <li class="md-nav__item"><a href="#heartbeat-monitoring" class="md-nav__link">1.8.2.2. Heartbeat Monitoring</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-external-monitoring" class="md-nav__link">1.8.3. J6X External Monitoring</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hardware-block-diagram" class="md-nav__link">1.8.3.1. Hardware Block Diagram</a>
+        </li>
+        <li class="md-nav__item"><a href="#error-pin-monitoring" class="md-nav__link">1.8.3.2. Error PIN Monitoring</a>
+        </li>
+        <li class="md-nav__item"><a href="#external-pmic-wwdt-monitoring" class="md-nav__link">1.8.3.3. External PMIC WWDT Monitoring</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-reset-solution" class="md-nav__link">1.8.4. J6X Reset Solution</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#soc-reset-software-design" class="md-nav__link">1.8.4.1. SoC Reset Software Design</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="j6x-soc-internal-and-external-monitoring-mechanisms">
+<h1 id="j6-safety-stl-j6-safty-stl-monitor-en--page-root"><span class="section-number">1.8. </span>J6X SoC Internal and External Monitoring Mechanisms<a class="headerlink" href="#j6-safety-stl-j6-safty-stl-monitor-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="monitoring-mechanism-block-diagram">
+<h2 id="monitoring-mechanism-block-diagram"><span class="section-number">1.8.1. </span>Monitoring Mechanism Block Diagram<a class="headerlink" href="#monitoring-mechanism-block-diagram" title="Link to this heading">¶</a></h2>
+<p>The J6X SoC monitoring mechanism needs to monitor the operating status of the internal system, including:</p>
+<ol class="arabic simple">
+<li><p>Monitoring the software operation status within J6X Acore.</p></li>
+<li><p>Monitoring the software operation status within J6X VDSP.</p></li>
+<li><p>Monitoring the software operation status within J6X BPU.</p></li>
+</ol>
+<p>The hardware block diagram is as follows:</p>
+<img alt="" class="align-center" src="../../_images/6-1-Monitor.jpg"/>
+<p>The J6X Acore sends heartbeat and diagnostic information to the J6X MCU. If the MCU detects an abnormal heartbeat from the Acore, it is determined that the Acore has failed. Meanwhile, the Acore’s software operation is monitored by the WDT (Watchdog Timer). If an abnormal watchdog feeding is detected, the Acore is also considered faulty.</p>
+<p>The J6X VDSP sends heartbeat information to the J6X Acore. If the Acore detects an abnormal heartbeat from the VDSP, it is determined that the VDSP has failed. Meanwhile, the VDSP’s software operation is monitored by the WDT. If an abnormal watchdog feeding is detected, the VDSP is also considered faulty.</p>
+<p>The J6X BPU sends heartbeat information to the J6X Acore. If the Acore detects an abnormal heartbeat from the BPU, it is determined that the BPU has failed. Meanwhile, the BPU’s software operation is monitored by the WDT. If an abnormal watchdog feeding is detected, the BPU is also considered faulty.</p>
+</section>
+<section id="j6x-internal-monitoring">
+<h2 id="j6x-internal-monitoring"><span class="section-number">1.8.2. </span>J6X Internal Monitoring<a class="headerlink" href="#j6x-internal-monitoring" title="Link to this heading">¶</a></h2>
+<section id="watchdog-monitoring">
+<h3 id="watchdog-monitoring"><span class="section-number">1.8.2.1. </span>Watchdog Monitoring<a class="headerlink" href="#watchdog-monitoring" title="Link to this heading">¶</a></h3>
+<p>Watchdog0 is enabled by default to monitor the corresponding QNX process scheduling. The wdtkick process is scheduled to kick the watchdog every 5000 ms. If the scheduling and execution are not performed for more than 20648 ms, a watchdog timeout will be triggered, followed by a system restart controlled by the MCU.</p>
+</section>
+<section id="heartbeat-monitoring">
+<h3 id="heartbeat-monitoring"><span class="section-number">1.8.2.2. </span>Heartbeat Monitoring<a class="headerlink" href="#heartbeat-monitoring" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>Acore Heartbeat Monitoring</p></li>
+</ol>
+<p>The J6X MCU monitors the Acore using a heartbeat mechanism. If the MCU detects an abnormal heartbeat, it considers the Acore to be malfunctioning. Subsequently, it attempts to trigger the J6X Acore to print backtrace call stack information for problem localization, while the MCU controls the system restart. The monitoring frequency and timeout handling for Acore heartbeat monitoring are as follows:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Monitored Object</p></th>
+<th class="head"><p>Monitoring Frequency</p></th>
+<th class="head"><p>Timeout Handling</p></th>
+<th class="head"><p>Default Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Driver-layer Heartbeat</p></td>
+<td><p>20ms*50</p></td>
+<td><p>MCU restarts the J6X SoC</p></td>
+<td><p>Enabled</p></td>
+</tr>
+</tbody>
+</table>
+<p>The Acore heartbeat monitoring process is illustrated below:</p>
+<img alt="" class="align-center" src="../../_images/6-2-2-1-AcoreHeartbeat_qnx.jpg"/>
+<p>Notes:</p>
+<p>① When an Acore heartbeat anomaly occurs, the J6X MCU controls the SoC restart.
+② Driver-layer interrupt heartbeat monitoring and Watchdog monitoring provide a dual safeguard for J6X Acore timeout monitoring. The two mechanisms operate in a logical OR relationship: if either or both detect an abnormality, the J6X Acore is considered to have an IRQ exception.</p>
+<ol class="arabic simple" start="2">
+<li><p>VDSP Heartbeat Monitoring</p></li>
+</ol>
+<p>The J6X Acore monitors the VDSP using a heartbeat mechanism. If the Acore detects an abnormal VDSP heartbeat, the VDSP is considered to be malfunctioning, and a fault report is generated. The monitoring object and timeout handling for VDSP heartbeat monitoring are as follows:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Monitored Object</p></th>
+<th class="head"><p>Timeout Handling</p></th>
+<th class="head"><p>Default Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VDSP Heartbeat</p></td>
+<td><p>Acore restarts VDSP</p></td>
+<td><p>Enabled</p></td>
+</tr>
+<tr class="row-odd"><td><p>VDSP WWDT</p></td>
+<td><p>Acore restarts VDSP</p></td>
+<td><p>Enabled</p></td>
+</tr>
+</tbody>
+</table>
+<p>The VDSP heartbeat monitoring process is illustrated in the following figure:</p>
+<img alt="" class="align-center" src="../../_images/vdsp_heartbeat_qnx.png"/>
+<p>For the steps to enable, please refer to <a class="reference internal" href="../../vdsp/j6_media_debug_vdsp_develop_en.html#vdsp-develop-heartbeat-usage"><span class="std std-ref">Operating VDSP via Function Interfaces</span></a>.</p>
+<ol class="arabic simple" start="3">
+<li><p>BPU Heartbeat Monitoring</p></li>
+</ol>
+<p>The BPU driver on the J6X Acore side uses a heartbeat mechanism to monitor the APM. If the BPU driver detects an abnormal heartbeat update, it considers the APM to be malfunctioning. The Acore BPU driver will control the restart of the APM by reloading their images, and it will trigger a FuSa error and report the fault information. The monitoring and timeout handling for BPU heartbeat monitoring are as follows:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Monitored Object</p></th>
+<th class="head"><p>Timeout Handling</p></th>
+<th class="head"><p>Default Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>BPU APM Heartbeat</p></td>
+<td><p>Acore restarts BPU</p></td>
+<td><p>Enabled</p></td>
+</tr>
+<tr class="row-odd"><td><p>RISCV APM WWDT Timeout</p></td>
+<td><p>Acore restarts BPU</p></td>
+<td><p>Enabled</p></td>
+</tr>
+</tbody>
+</table>
+<p>The BPU heartbeat monitoring process is illustrated in the following figure:</p>
+<img alt="" class="align-center" src="../../_images/bpu_heartbeat_j6b_en.jpg"/>
+</section>
+</section>
+<section id="j6x-external-monitoring">
+<h2 id="j6x-external-monitoring"><span class="section-number">1.8.3. </span>J6X External Monitoring<a class="headerlink" href="#j6x-external-monitoring" title="Link to this heading">¶</a></h2>
+<section id="hardware-block-diagram">
+<h3 id="hardware-block-diagram"><span class="section-number">1.8.3.1. </span>Hardware Block Diagram<a class="headerlink" href="#hardware-block-diagram" title="Link to this heading">¶</a></h3>
+<img alt="" class="align-center" src="../../_images/PmicMon.jpg"/>
+<p>The functions of each signal are as follows:</p>
+<ol class="arabic simple">
+<li><p>SDA/SCL: I2C communication interface. J6X configures and retrieves PMIC status through I2C. It is also used as the watchdog feeding interface.</p></li>
+<li><p>FCCU1/FCCU2: Error PIN inputs from the J6X SoC used to monitor its status. When an anomaly occurs in the J6X, the FCCU1/FCCU2 output an abnormal level, which are detected by the PMIC to trigger predefined handling.</p></li>
+<li><p>FS0B: PMIC fault status output pin, connected to the J6X’s PMIC ERRx pin. When an internal PMIC error occurs, FS0B is pulled low to notify the J6X.</p></li>
+<li><p>RSTB: PMIC output pin connected to the J6X Hard RST pin. When the PMIC detects a critical fault, such as an FCCU error or a watchdog feeding failure, it pulls RSTB low to reset the J6X.</p></li>
+</ol>
+<p>Note: The FS0B pin is by default connected to the PMIC ERRx pin and is dedicated for PMIC error. Do not configure it for any other function.</p>
+</section>
+<section id="error-pin-monitoring">
+<h3 id="error-pin-monitoring"><span class="section-number">1.8.3.2. </span>Error PIN Monitoring<a class="headerlink" href="#error-pin-monitoring" title="Link to this heading">¶</a></h3>
+<p>The J6X outputs two Error PINs to the external PMIC, named EOUT0 and EOUT1. When a fatal fault occurs on the J6X, the Error PINs change their levels. The external PMIC detects the abnormal signals and performs predefined actions, such as pulling the chip’s hard reset pin. The configuration states of the Error PINs are as follows:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Configuration Type</p></th>
+<th class="head"><p>Normal Mode</p></th>
+<th class="head"><p>Fault Mode</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2’b00 (default)</p></td>
+<td><p>EOUT0=1
+EOUT1=0</p></td>
+<td><p>EOUT0=0
+EOUT1=1</p></td>
+<td><p>Inverse Mode</p></td>
+</tr>
+<tr class="row-odd"><td><p>2’b01</p></td>
+<td><p>EOUT0=1
+EOUT1=1</p></td>
+<td><p>EOUT0=0
+EOUT1=0</p></td>
+<td><p>Same Value Mode</p></td>
+</tr>
+<tr class="row-even"><td><p>2’b10, 2’b11</p></td>
+<td><p>EOUT0=1
+EOUT1=0</p></td>
+<td><p>EOUT0=0
+EOUT1=1</p></td>
+<td><p>Forced Mode</p></td>
+</tr>
+</tbody>
+</table>
+<p>The SoC Error PIN will be asserted under the following conditions:</p>
+<ol class="arabic simple">
+<li><p>SoC LBIST or MBIST failure during startup.</p></li>
+<li><p>A severe FCHM error occurs and the Error PIN output is enabled (currently, no FCHM CF errors are configured to enable the Error PIN output by default).</p></li>
+<li><p>A severe fault bypassing the SoC FCHM occurs due to hardware design. The chip enables the Error PIN output by default. For specific fault information, refer to the following list:</p></li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 4.3%"/>
+<col style="width: 26.1%"/>
+<col style="width: 17.4%"/>
+<col style="width: 52.2%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>No.</p></th>
+<th class="head"><p>IP</p></th>
+<th class="head"><p>Chip Default Status</p></th>
+<th class="head"><p>Error Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Hardware bist</p></td>
+<td><p>Enable</p></td>
+<td><p>MCU LBIST/MBIST failure/MCU reset signal check fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>MCU CMM(cmm_top_1)</p></td>
+<td><p>Enable</p></td>
+<td><p>clock frequency beyond up/below limit</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>MCU SYSREG</p></td>
+<td><p>Enable</p></td>
+<td><p>MCU PERI registers parity fault</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>MCU SYSREG</p></td>
+<td><p>Enable</p></td>
+<td><p>MCU registers parity fault</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>MCU CMM(CMM1)</p></td>
+<td><p>Enable</p></td>
+<td><p>clock frequency beyond up limit</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>MCU CMM(CMM0)</p></td>
+<td><p>Enable</p></td>
+<td><p>clock frequency beyond up limit</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>MCU CMM(CMM1)</p></td>
+<td><p>Enable</p></td>
+<td><p>apb clock is hang</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>MCU CMM(CMM0)</p></td>
+<td><p>Enable</p></td>
+<td><p>apb clock is hang</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>MCU PLL</p></td>
+<td><p>Enable</p></td>
+<td><p>MCU PLL/clk_rf register parity fault</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>MCU Clock</p></td>
+<td><p>Enable</p></td>
+<td><p>MCU PERI CLK register parity fault</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>MCU Clock</p></td>
+<td><p>Enable</p></td>
+<td><p>MCU CLK register parity fault</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>MCU ADC</p></td>
+<td><p>Enable</p></td>
+<td><p>Voltage sampling value beyond/below limit (HW Alarm limit)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="external-pmic-wwdt-monitoring">
+<h3 id="external-pmic-wwdt-monitoring"><span class="section-number">1.8.3.3. </span>External PMIC WWDT Monitoring<a class="headerlink" href="#external-pmic-wwdt-monitoring" title="Link to this heading">¶</a></h3>
+<p>The external PMIC of the J6X includes a Watchdog module, which is configured in window mode by default. The J6X MCU-side driver communicates with the external PMIC via the I2C/SPI interface to configure and feed the watchdog. When the PMIC watchdog times out or is not fed within the valid window, the PMIC records an abnormal count. Once the accumulated abnormal count reaches the preset threshold, the PMIC considers that the J6X has encountered an exception, and it will either send an error signal to the J6X or pull the hard reset pin to reset the J6X chip.</p>
+<img alt="" class="align-center" src="../../_images/PmicWdg.jpg"/>
+</section>
+</section>
+<section id="j6x-reset-solution">
+<h2 id="j6x-reset-solution"><span class="section-number">1.8.4. </span>J6X Reset Solution<a class="headerlink" href="#j6x-reset-solution" title="Link to this heading">¶</a></h2>
+<section id="soc-reset-software-design">
+<h3 id="soc-reset-software-design"><span class="section-number">1.8.4.1. </span>SoC Reset Software Design<a class="headerlink" href="#soc-reset-software-design" title="Link to this heading">¶</a></h3>
+<p><strong>(1) Normal SoC Reset</strong></p>
+<dl class="simple">
+<dt>The OS triggers a full system reboot via the reboot command. The call process is as follows:</dt><dd><ul class="simple">
+<li><p>The reboot command invokes the driver’s reboot system call through the systemd process.</p></li>
+<li><p>The reboot syscall sends a full system reboot command to the ATF firmware via SMC.</p></li>
+<li><p>After receiving the reboot command, the ATF firmware sends a full system reboot command to the MCU-side SCMI server via SCMI.</p></li>
+<li><p>Once the MCU-side SCMI server receives the SCMI command, it saves the reboot reason and calls the underlying driver interface Mcu_PerformReset to complete the system reboot.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>(2) Abnormal SoC Reset</strong></p>
+<p>When the MCU-side diagnostic system SafetyLib detects a CF error and a full system reboot is required, it first saves the reboot reason and then calls the underlying driver interface Mcu_PerformReset to perform the reboot.</p>
+<p>Please refer to the detailed processing procedure <a class="reference internal" href="../../j6_mcu_guide/mcu_mcalcdd/power_management/index.html"><span class="doc">Power Management User Manual</span></a></p>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_safty_stl_handler_strategy_en.html" title="1.7. J6X FuSa Error Integration Strategy"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.7. </span>J6X FuSa Error Integration Strategy </span>
+              </div>
+            </a>
+          
+          
+            <a href="../../j6_security/index.html" title="J6X Information Security Guidance Manual"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> J6X Information Security Guidance Manual </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

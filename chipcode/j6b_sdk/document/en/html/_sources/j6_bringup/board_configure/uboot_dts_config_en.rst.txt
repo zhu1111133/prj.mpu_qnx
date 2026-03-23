@@ -1,0 +1,11 @@
+U-Boot DTS Definition And Adaptation
+*****************************************
+
+The reference configuration for U-Boot DTS is located at ``$TOPDIR/uboot/arch/arm/dts/hobot-[chip]-[board].dts``.
+
+.. note::
+
+	1. ``$TOPDIR`` is an environment variable indicating the SDK root directory.
+	2. chip: chip type.
+	3. board: board type.
+

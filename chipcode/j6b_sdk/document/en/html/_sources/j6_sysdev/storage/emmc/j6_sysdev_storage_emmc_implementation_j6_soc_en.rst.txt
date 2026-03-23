@@ -1,0 +1,4 @@
+J6X SOC Implementation
+=======================================
+
+The J6X SOC integrates an MMC controller that supports up to 8 lines, with a typical configuration used to connect eMMC.

@@ -1,0 +1,24 @@
+Boot Strap Check
+*************************
+
+J6B Strap Pin function definitions are as follows:
+
+bit[13-12]: <reserved>
+
+bit[11]: <reserved>, this pin must be pulled down.
+
+bit[10]: <Log_Control>: ROM code print output [1'b0: Log info is on, 1'b1: Log info is off]
+
+bit[9]: <Serial_Speed>: ROM code UART1/CAN1 speed config [1'b0: UART1 115200, CAN1 500K, 1'b1: UART1 921600, CAN1 1M]
+
+bit[8-7]: <reserved>
+
+bit[6]: <Flash_Reset_Type>: NOR Flash reset type [1'b0: Flash SW reset, 1'b1: Flash HW reset]
+
+bit[5]: <reserved>
+
+bit[4-3]: <Boot_Mode>: boot mode [2'b0x: Bootmode1.x, 2'b10: Bootmode3.x, 2'b11: invalid]
+
+bit[2:1]: <Boot_Device>: boot device [2'b00: NOR Flash, 2'b01: Serial, 2'b10: eMMC, 2'b11: Nand Flash]
+
+bit[0]: <Serial_Device>: interface when Serial boot [1'b0: UART1, 1'b1: CAN1]

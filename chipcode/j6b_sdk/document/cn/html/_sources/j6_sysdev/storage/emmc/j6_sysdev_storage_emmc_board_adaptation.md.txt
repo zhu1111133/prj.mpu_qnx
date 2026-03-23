@@ -1,0 +1,331 @@
+# eMMC 颗粒板级适配
+
+eMMC板级适配测试主要通过training来确定如下各个模式下phy的sd delay和input delay值，以获得合适的timing时序，提高eMMC数据采样的稳定性。
+
+- host phy 拥有调整delay机制，可以对输入和输出信号进行调相。
+
+- 低速（legacy，HS，DDR）模式的clk速率较低，数据宽度较宽，抗干扰性强。且soc设计上sd delay已经处于最佳值（能让卡在clk上升沿采数据时处于数据的中间），向后调delay会降低信号质量，故该部分可以固定用默认值0。对于input delay可以用training的方式获取一个合适的值（中间值）配置到设备树中。
+
+- 高速（HS200，HS400）模式的clk速率为200M，调整sd delay和input delay能显著改变信号采样时序。training原则是固定sd delay，并在此基础上每次启动通过training input delay来获得最佳的采样时序。不同颗粒的最佳sd delay可能不同，这个值也通过training获得，但只需在颗粒板级首次适配时做一次。
+
+- 不同型号厂商的eMMC颗粒对于参数影响较大。
+
+- 不同板子对于参数的影响较小（实测颗粒不变情况下，低速参数几乎不变，高速参数仅有小幅波动）。
+
+  
+
+## sd delay配置规则
+
+sd delay：指芯片soc侧发送到eMMC卡侧的信号数据通路相对于采样时钟的延时。由于采样时钟也是从芯片host侧发送到卡侧，与信号同源同向，故一般设计的默认值sd delay就满足最佳采样值。
+
+| 速度模式      | sdclk delay                                     | 设备树配置项                   |
+| ------------- | ----------------------------------------------- | ------------------------------ |
+| legacy        | 0（固定值）                                     | cdns,phy-dll-delay-sdclk       |
+| HS SDR（50M） | 0（固定值）                                     | cdns,phy-dll-delay-sdclk       |
+| HS DDR（50M） | 0（固定值）                                     | cdns,phy-dll-delay-sdclk       |
+| HS200         | 定值（首次training并配置到设备树中，兼容HS400） | cdns,phy-dll-delay-sdclk-hsmmc |
+| HS400         | 定值（首次training并配置到设备树中，兼容HS200） | cdns,phy-dll-delay-sdclk-hsmmc |
+
+## input delay 配置规则
+
+input delay：指eMMC卡侧发送到芯片soc侧的信号数据通路相对于采样时钟的延时。由于采样时钟是从芯片host侧发送到卡侧，与信号不同源不同向，故受硬件影响相对较大。通常对高速模式影响比较明显（例如emmc协议在HS200上还设计了tuning机制）。
+
+| 速度模式      | input delay                                         | 设备树配置项                       |
+| ------------- | --------------------------------------------------- | ---------------------------------- |
+| legacy        | 定值（首次training获取配置到设备树中）              | cdns,phy-input-delay-legacy        |
+| HS SDR（50M） | 定值（首次training获取配置到设备树中）              | cdns,phy-input-delay-mmc-highspeed |
+| HS DDR（50M） | 定值（首次training获取配置到设备树中）              | cdns,phy-input-delay-mmc-ddr       |
+| HS200         | tuning（每次启动tuning，此处配置快速tuning点）      | hs200-tuning-point                 |
+| HS400         | training（每次启动training，此处配置快速training点） | cdns,phy-dll-delay-strobe          |
+
+## 快速training
+
+由于高速模式（HS200,HS400)每次启动tuning & training 流程需要遍历不同的phy io参数，如果碰到触发读写timeout的参数值，则会大大增加启动时间消耗，故不适合每次启动的时候都走完整的tuning & training 流程。一般同一个型号的emmc对应的phy io参数在同一款硬件板上基本相同，故可以通过预tuning & training 的方式得到目标io参数值。通过配置参数到板级信息（设备树）中，可以缩减tuning & training 的时间。以下是快速training流程图：
+
+![](./media/emmc_fast_tuning.png)
+
+## 参数适配流程
+
+eMMC的参数training主要在uboot中实现。在uboot的defconfig打开MMC phy support配置并重新编译uboot镜像，然后将镜像刷到板子上或者serial方式启动到uboot即可开始参数测试。
+
+```
+CONFIG_MMC_SDHCI_HOBOT_PHY_SUPPORTS=y
+```
+
+uboot提供如下MMC指令用于参数测试：
+
+```
+Hobot$ hb_mmc 
+hb_mmc - Hobot MMC Tool
+
+Usage:
+hb_mmc training [mode] - set training mode for hb mmc phy
+  - hb_mmc training 0 ---set hb mmc training mode to none<not training>      #关闭training
+  - hb_mmc training 1 ---set hb mmc training mode to raw<full training>      #完整training
+  - hb_mmc training 2 ---set hb mmc training mode to normal<input training>  #仅测试input training 
+  - hb_mmc training 3 ---set hb mmc training mode to fast<fast training>     #切换为fast training
+hb_mmc setdelay [mode] [value] - set mode phy delay value
+  - hb_mmc setdelay 0 [value] ---set hb mmc phy-input-delay-legacy to <value>#设置legacy input delay(0,19)
+  - hb_mmc setdelay 1 [value] ---set hb mmc phy-input-delay-mmc-highspeed to <value>#设置HS input delay(0,19)
+  - hb_mmc setdelay 2 [value] ---set hb mmc phy-input-delay-mmc-ddr to <value> #设置HS-DDR input delay(0,19)
+  - hb_mmc setdelay 3 [value] ---set hb mmc phy-dll-delay-strobe to <value> #设置HS400 input delay(0,127)
+  - hb_mmc setdelay 4 [value] ---set hb phy-dll-delay-sdclk to <value> #设置低速sd delay(0,127)
+  - hb_mmc setdelay 5 [value] ---set hb phy-dll-delay-sdclk-hsmmc to <value> #设置高速sd delay(0,127)
+
+```
+
+### training获取legacy mode 的input delay
+
+legacy模式clk很慢，数据宽度非常宽，调整delay对数据采样影响很小。最多可调20个点位，一般所有的点位都能pass，故维持默认值0。
+
+```
+Hobot$ mmc rescan 0  ##强制初始化为legacy模式
+sdhci_hobot_phy_input_training: test delay[0]: set delay ret[0], training ret[0]  ##ret为0代表成功，其它表示失败
+sdhci_hobot_phy_input_training: test delay[1]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[2]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[3]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[4]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[5]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[6]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[7]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[8]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[9]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[10]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[11]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[12]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[13]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[14]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[15]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[16]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[17]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[18]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[19]: set delay ret[0], training ret[0]
+mmc set read input delay=0(start_val=0, end_val=19)
+```
+
+### training获取HS mode的input delay
+
+HS模式数据宽度也相对较宽，时钟是50MHZ，最多可调20个点位，最佳选取点是最大成功范围的中间值（下面的示例最终选取3）。
+
+```
+Hobot$ mmc rescan 3   ##强制初始化为HS模式
+sdhci_hobot_phy_input_training: test delay[0]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[1]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[2]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[3]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[4]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[5]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[6]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[7]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[8]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[9]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[10]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[11]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[12]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[13]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[14]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[15]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[16]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[17]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[18]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[19]: set delay ret[0], training ret[0]
+mmc set read input delay=3(start_val=0, end_val=6)
+```
+
+### training获取HS DDR mode的input delay
+
+DDR模式数据宽度也相对较宽，时钟是50MHZ，调整delay一般会交替出现连续4个成功和连续4个失败（最多可调20个点位）。最佳选取点是最大成功范围的中间值（下面的示例最终选取1）。
+
+```
+Hobot$ mmc rescan 4   ##强制初始化为HS DDR模式
+sdhci_hobot_phy_input_training: test delay[0]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[1]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[2]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[3]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[4]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[5]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[6]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[7]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[8]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[9]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[10]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[11]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[12]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[13]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[14]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[15]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[16]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[17]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[18]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[19]: set delay ret[0], training ret[0]
+mmc set read input delay=1(start_val=0, end_val=3)
+```
+
+### training获取HS 200的sd delay
+
+- hs 200的sd delay 最多可以调整128个点位
+- 对于sd delay， 由于hs200与hs400共用，故需要选择在这两种模式下都兼容的最大区间，并取其中间值
+- 下述日志中hs200 sd delay的training成功区间为（0～55）（62～127）
+
+```
+Hobot$ mmc rescan 10
+sdhci_hobot_phy_hs200_training: test delay[0]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[1]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[2]: set delay ret[0], training ret[0]
+......
+......
+sdhci_hobot_phy_hs200_training: test delay[53]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[54]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[55]: set delay ret[0], training ret[0]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[56]: set delay ret[0], training ret[-5]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[57]: set delay ret[0], training ret[-5]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[58]: set delay ret[0], training ret[-5]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[59]: set delay ret[0], training ret[-5]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[60]: set delay ret[0], training ret[-5]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[61]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs200_training: test delay[62]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[63]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[64]: set delay ret[0], training ret[0]
+......
+......
+sdhci_hobot_phy_hs200_training: test delay[125]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[126]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[127]: set delay ret[0], training ret[0]
+```
+
+### training获取HS 400的sd delay
+
+- hs400 的input delay最多可调128个点位，hs 400的sd delay 也最多可以调整128个点位
+- 对于sd delay，由于hs200与hs400共用，故需要选择在这两种模式下都兼容的最大区间，并取其中间值
+- 下述日志中hs400 sd delay的training成功区间为（0～56）（126～127），结合hs200的training结果，sd delay应该选取区间（0～55）的中间值（下面的示例最终选取28）
+
+```
+Hobot$ mmc rescan 11
+sdhci_hobot_phy_hs400_training: test delay[0]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[1]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[2]: set delay ret[0], training ret[0]
+......
+......
+sdhci_hobot_phy_hs400_training: test delay[54]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[55]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[56]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[57]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs400_training: test delay[58]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs400_training: test delay[59]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs400_training: test delay[60]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs400_training: test delay[61]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs400_training: test delay[62]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_hs400_training: test delay[63]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_hs400_training: test delay[64]: set delay ret[0], training ret[-70]
+......
+......
+sdhci_hobot_phy_hs400_training: test delay[123]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_hs400_training: test delay[124]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_hs400_training: test delay[125]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_hs400_training: test delay[126]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[127]: set delay ret[0], training ret[0]
+```
+
+### training获取HS 200的快速tuning point
+
+- 通过之前的流程已经确定了高速HS200和HS400模式下的sd delay，在固定sd delay之后，可以再通过training来获取一个合适的input delay作为HS200的快速tuning参数。tuning 按照emmc协议，最多支持调整40个点位。（下面的示例最终选取24）
+- 此快速tuning参数只是为了加快启动速度，如果因为高低温等环境问题导致快速tuning point点失效，系统会在fast training失败后动态重新training出来一个值
+
+```
+Hobot$ hb_mmc setdelay 5 28   ## 设置高速sd delay为之前的training值
+hb_mmc: phy mode 5 set delay 28 success 
+Hobot$ hb_mmc training 2  ## 切换training模式为仅做input training
+hb_mmc:set phy training mode to 2 success
+```
+
+```
+Hobot$ mmc rescan 10
+sdhci_hobot_phy_hs200_tuning: test tuning value[0]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[1]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[2]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[3]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[4]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[5]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[6]: set value ret[0], tuning ret[-70]
+sdhci_hobot_phy_hs200_tuning: test tuning value[7]: set value ret[0], tuning ret[-70]
+sdhci_hobot_phy_hs200_tuning: test tuning value[8]: set value ret[0], tuning ret[-70]
+sdhci_hobot_phy_hs200_tuning: test tuning value[9]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[10]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[11]: set value ret[0], tuning ret[0]
+......
+......
+sdhci_hobot_phy_hs200_tuning: test tuning value[38]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[39]: set value ret[0], tuning ret[0]
+mmc set hs200 tuning value=24(start_val=9, end_val=39)
+```
+
+### training获取HS 400的快速tuning point
+
+- 参照上述HS200的流程，配置sd delay和调整training模式后，可以再通过training来获取一个合适的input delay作为HS400的快速training参数。training最多支持调整128个点位。（下面的示例最终选取26）
+- fast training点只是为了加快启动速度，如果因为高低温等环境问题导致快速training point点失效，系统会在fast training失败后动态重新training出来一个值
+
+```
+Hobot$ mmc rescan 11
+sdhci_hobot_phy_input_training: test delay[0]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[1]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[2]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[3]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[4]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[5]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[6]: set delay ret[0], training ret[0]
+......
+......
+sdhci_hobot_phy_input_training: test delay[48]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[49]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[50]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[51]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[52]: set delay ret[0], training ret[-70]
+......
+......
+sdhci_hobot_phy_input_training: test delay[126]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[127]: set delay ret[0], training ret[-70]
+mmc set read input delay=26(start_val=4, end_val=49)
+```
+
+## 驱动强度配置方法
+eMMC管脚驱动强度配置用于调节信号输出能力，匹配不同走线长度和负载条件，改善信号完整性，降低过冲、串扰和时序风险，提升高速通信的稳定性与可靠性。通过修改uboot下sdemmc_pins数组的DS_X来完成驱动强度配置。
+
+```
+// drivers/mmc/hobot_mmc_pinmux.h
+
+static const struct pinreg sdemmc_pins[] = {
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_5, SD_CLK_FUNC, SD_CLK_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_6, SD_CMD_FUNC, SD_CMD_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA0_FUNC, SD_DATA0_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA1_FUNC, SD_DATA1_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA2_FUNC, SD_DATA2_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA3_FUNC, SD_DATA3_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA4_FUNC, SD_DATA4_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA5_FUNC, SD_DATA5_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA6_FUNC, SD_DATA6_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA7_FUNC, SD_DATA7_CTRL),
+       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_8, SD_DATA_STRB_FUNC, SD_DATA_STRB_CTRL),
+};
+```
+
+## 设备树中参数配置项示例
+
+通过上述步骤最终会获取到各个模式下的phy参数值，将其配置到uboot和内核设备树eMMC节点中完成整个eMMC参数的板级适配过程。
+
+```
+            cdns,phy-input-delay-legacy = <0>;                                    
+            cdns,phy-input-delay-mmc-highspeed = <3>;                               
+            cdns,phy-input-delay-mmc-ddr = <1>;                                     
+            cdns,phy-dll-delay-strobe = <26>;                                       
+            cdns,phy-dll-delay-sdclk = <0>;                                         
+            cdns,phy-dll-delay-sdclk-hsmmc = <28>;                                                           
+            hs200-fast-tuning;                                                      
+            hs200-tuning-point= <24>;  
+```
+

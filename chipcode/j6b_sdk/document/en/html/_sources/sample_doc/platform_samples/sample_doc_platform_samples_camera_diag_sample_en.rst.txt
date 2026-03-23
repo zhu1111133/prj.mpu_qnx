@@ -1,0 +1,457 @@
+camera diag sample
+^^^^^^^^^^^^^^^^^^
+
+Function Overview
+----------------------
+
+The demo sample in this document primarily describes the current status of camera-related peripheral diagnostics and provides methods for custom implementation along with usage instructions.
+
+Software Architecture Description
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+This sample is based on the currently implemented camera diagnostic architecture. The peripheral diagnostic function within libcam monitors the hardware status of peripherals and supports sending fault statuses to the MCU for processing, or notifying applications to handle them via event callbacks.
+If the diagnostic feature is enabled and the sending of diagnostic reports is activated, in `libcam.so`, the diagnostic sending API from `libdiaglib.so` will be referenced to send diagnostic information to the MCU, which will then process it on the MCU side.
+If an application registers a camera event callback function through the API, it will be notified via this callback when there is a change in the fault status, allowing the application to handle it.
+
+|image0|
+
+Camera peripheral diagnostic data pathway, by default, supports event callback notifications registered by applications, but does not send diagnostic reports to the MCU. This is provided as a sample, and users can customize it according to their actual project or application needs. This document provides the corresponding customization usage instructions.
+
+Diagnostic Function Description
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The camera peripheral diagnostics are implemented within libcam, with default diagnostic functionalities for some Sensor/Serdes/Poc devices already in place. Internally, these diagnostic functions are predefined and uniquely identified by `diag_id`, whose value is determined by the implementation of the diagnostic function and the actual usage of the hardware. It can describe a specific failure of a designated peripheral hardware. For its definition, see: :ref:`Diag id <camera_diag_id>`.
+
+The camera peripheral diagnostics defined here are implemented as a framework in the main libcam library, with specific peripheral diagnostics customized and implemented by individual Sensor/Deserial sub-libraries: according to the requirements of the main framework and the description in the peripheral functional safety manual, define the diagnostic node and register it with the main framework. For the specific implementation and development of camera diagnostics, please refer to: :doc:`Camera Topic: Diagnostic Implementation and User Guide for Camera <../../j6_media_debug/camera/thematic/j6_media_debug_camera_thematic_diag_en>`.
+
+Users can customize and develop their own implementations based on actual application needs.
+
+- Provides a switch for diagnostic functions, which is enabled by default and supports actively turning off the diagnostic function.
+- There is an internal default mapping of diagnostic information, allowing for customization of diagnostic information mapping.
+- Supports enabling or disabling send and callback functions through configuration.
+
+Code Location and Directory Structure
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The location of the camera diagnostic code in this sample is as follows:
+
+============= ===================================================================================== ===========================================
+\             Description                                                                           Notes
+sample        camera diag
+Code location {sdk_dir}hbre/camsys/libcam/src/diag                                                     
+Code struct   diag                                                                                  Camera diagnostic code
+
+              ├── cam_diag.c                                                                        Camera diagnostic main framework
+
+              ├── cam_diag_list.c                                                                   Implementation of diagnostic linked list
+
+              ├── mon/                                                                              Diagnostic monitoring function implementation subdirectory
+
+              └── report/                                                                           Subdirectory for implementing the diagnostic report function
+============= ===================================================================================== ===========================================
+
+API Process Description
+>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The following is the API call flow related to camera diagnostics:
+
+|image1|
+
+The :ref:`hb_cam_set_event_callback <hb_cam_set_event_callback>` here is an optional call. If the application needs to handle camera diagnostic events, it can register the callback through this API after initialization. Subsequently, when a fault occurs or is resolved, the application will be notified via this callback for processing.
+
+Custom Development
+--------------------
+
+The camera peripheral diagnostic function described in this document has been implemented in the libcam library and is enabled by default for compilation and integration. If there are specific customization requirements, please refer to the following for development.
+
+Diagnose Compilation Configuration
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The camera peripheral diagnostic function is determined by the compilation configuration option `HB_PKG_LIBCAM_DIAG` in the `Kconfig` of `libcam` whether to be compiled and enabled. Its default value is `y`, for integrated use. If you need to disable this feature, you can follow the steps below:
+
+.. code:: bash
+
+    # In the configuration file (this is the default; please select according to the actual project usage)：
+    # device/horizon/j6/defconfig/j6b_debug_defconfig
+    # The default is y, but it can be set to n to disable compilation and integration:
+    export HB_PKG_LIBCAM_DIAG=n
+
+After disabling this diagnostic feature, the code in the libcam/src/diag directory will not be compiled and integrated into the libcam library. Disabling the diagnostic feature does not affect the normal data processing functions.
+
+
+.. note::
+
+    The camera’s self-recovery function depends on the diagnostic feature. If the diagnostic function is disabled, the self-recovery function will also be unavailable.，please refer to： :doc:`Camera Topic: Self-Recovery Function User Manual <../../j6_media_debug/camera/thematic/j6_media_debug_camera_thematic_self_recovery_en>`。
+
+Here, the diagnostic report in libcam by default uses the diagnostic API for reporting diagnostic status. Therefore, if there is a compilation error during application integration, make sure to check the reference to the libdiaglib library.
+
+.. code:: bash
+
+    LIBS += -ldiaglib
+
+.. note::
+    More about Diagnosis API please refs to： :doc:`Diagnostic API <../../api/basic_api/api_basic_diagnosis_en>`。
+
+The sending of the aforementioned diagnostic report can be disabled by configuring the macro `CAM_CONFIG_LIBDIAG_EN` in the header file `libcam/src/inc/private/cam_config.h`:
+
+.. code:: c
+
+    /* #define CAM_CONFIG_LIBDIAG_EN */
+
+Comment out the definition of the macro `CAM_CONFIG_LIBDIAG_EN` to disable the diagnostic sending function. After disabling, diagnostic information will not be sent to the MCU and will instead be replaced by a line of print.
+
+Diagnostic Information Mapping
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The camera diagnosis is uniquely defined internally by `diag_id`. When reporting to the MCU or user, it can be mapped according to actual needs and converted into `module_id/event_id` for reporting.
+
+Currently, there is a set of default mapping relationships. For details, see: :ref:`Mapping Relationship in Diagnosis Report <camera_diag_mapping>`.
+
+The default mapping relationship of this group consists of two parts, which can be modified according to actual needs: the BASE value of `module_id` defined by diagnostic type, is defined in `libcam/src/diag/report/report.h`:
+
+.. code:: c
+
+    #define CAM_DIAG_SERDES_BASE            0xC010u
+    #define CAM_DIAG_SENSOR_BASE            0xC000u
+    #define CAM_DIAG_POC_BASE               0xC020u
+    #define CAM_DIAG_SER_BASE               0xC030u
+    #define CAM_DIAG_TXS_BASE               0xC040u
+
+
+To completely modify the mapping correspondence, you can also directly modify the implementation of the `cam_diag_mapping()` function within `libcam/src/diag/report/report.c`. The current default is:
+
+.. code:: c
+
+    int32_t cam_diag_mapping(uint32_t diag_id, cam_diag_map_s *map_info, void *spec_mapping)
+    {
+            uint16_t base_id = 0;
+    
+            if (spec_mapping != NULL) {
+                    vin_info("use spec mapping function\n");
+                    return RET_OK;
+            }
+    
+            /* modify those mapping code if need */
+            /* user-defined mapping start */
+            /* here is default camera diag mapping: diag_id -> module_id / event_id */
+            if (DIAG_DEVTYPE(diag_id) == (uint32_t)CAM_DES) {
+                    base_id = CAM_DIAG_SERDES_BASE;
+            } else if (DIAG_DEVTYPE(diag_id) == (uint32_t)CAM_SNR) {
+                    base_id = CAM_DIAG_SENSOR_BASE;
+            } else if (DIAG_DEVTYPE(diag_id) == (uint32_t)CAM_POC) {
+                    base_id = CAM_DIAG_POC_BASE;
+            } else if (DIAG_DEVTYPE(diag_id) == (uint32_t)CAM_SER) {
+                    base_id = CAM_DIAG_SER_BASE;
+            } else if (DIAG_DEVTYPE(diag_id) == (uint32_t)CAM_TXS) {
+                    base_id = CAM_DIAG_TXS_BASE;
+            } else {
+                    vin_err("invalid devtype %d, diag_id 0x%x\n",
+                            DIAG_DEVTYPE(diag_id), diag_id);
+                    return -HBN_STATUS_CAM_NOT_SUPPORT;
+            }
+            //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
+            map_info->module_id = base_id + DIAG_SUBTYPE(diag_id);
+            //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
+            map_info->event_id = DIAG_DEVINDEX(diag_id);
+            /* user-defined mapping end */
+    
+            vin_info("mapping: diag_id 0x%x -> module_id 0x%04x, event_id 0x%04x\n",
+                    diag_id, map_info->module_id, map_info->event_id);
+            return RET_OK;
+    }
+
+Here, you need to redefine the mapping relationship between `diag_id` and `module_id/event_id` according to the actual project requirements, and implement this conversion in the aforementioned function. Subsequent diagnostic sending and callbacks will then use the converted `module_id/event_id` for processing.
+
+
+
+Diagnostic Information Processing
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+By default, the diagnostic event callback notification feature is supported. If processing is required, the application can register a callback function via :ref:`hb_cam_set_event_callback <hb_cam_set_event_callback>`, and then handle the corresponding actions when a fault is diagnosed or recovered. An example is as follows:
+This callback function is registered per port, allowing different channels to use different callback handling functions. If a channel does not register this callback, it will not receive processing notifications.
+
+.. code:: c
+
+    static void camera_diag_event_callback(cam_event_t* fault_info)
+    {
+            if (fault_info == NULL) {
+                    pr_err("** camera event cb: fault_info NULL\n");
+                    return;
+            }
+            pr_info("** p%d %s event: module_id=0x%04x event_id=0x%04x status=%d\n",
+                    fault_info->port, (fault_info->event_type == HB_CAM_EVENT_DIAG) ? "diag" : "unknown",
+                    fault_info->module_id, fault_info->event_id, fault_info->status);
+    }
+    
+    static int32_t camera_diag_event_cb_init(void)
+    {
+            int32_t ret;
+            uint32_t i;
+    
+            if (!cam_diag_event)
+                    return 0;
+    
+            pr_info("hb_cam_set_event_callback() ...\n");
+            for (i = 0; i < HB_VIO_PIPELINE_MAX; i++) {
+                    if (!vflow_pipe_isvalid(i))
+                            continue;
+                    ret = hb_cam_set_event_callback(i, camera_diag_event_callback);
+                    if (ret < 0) {
+                            pr_err("hb_cam_set_event_callback(%d) error %d\n", i, ret);
+                            return ret;
+                    }
+            }
+    
+            return ret;
+    }
+
+If the diagnostic transmission function is enabled, the diagnostic information will be sent to the MCU side for processing when a fault occurs. In the transmitted message, the `module_id` and `event_id` are each filled with 2 bytes (LSB) of information in the payload, which can be used during processing.
+
+.. code:: c
+
+    static Std_ReturnType Call_CustomSelfFaultHandle(uint16 ModuleId, uint16 EventId, uint16 EventLevel, uint16 EventState, uint8 *Payload, uint16 PayloadLen)
+    {
+            Std_ReturnType RetVal = (Std_ReturnType)E_OK;
+    
+            /* Here, the user parses the payload information */
+    
+            return RetVal;
+    }
+
+The above is an example of the implementation on the MCU side. For more details, see: :doc:`J6X FUSA Error integration strategy <../../j6_safety/stl/j6_safty_stl_handler_strategy_en>`.
+
+.. _Test Usage:
+
+Test Usage
+------------
+
+
+Diagnostic Switch
+>>>>>>>>>>>>>>>>>>>
+
+
+If the diagnostic function is integrated during compilation, it is enabled by default. If you want to actively turn off the diagnostic function at runtime, there are the following ways to do so:
+
+- Configuration Method
+
+.. code:: json
+
+    {
+    	"global": {
+    		"diag_disable": 1
+    	}
+    }
+
+- Configuring Environment Variables Method
+
+.. code:: json
+
+    {
+    	"global": {
+    		"env": {
+    			"CAM_DIAG_DISABLE": "1"
+    		}
+    	}
+    }
+
+- Direct Environment Variable Method
+
+.. code:: bash
+
+    # Execute before running. Diagnostic function: 0 – enabled by default, 1 – disabled
+    export CAM_DIAG_DISABLE=1
+
+The above methods can all be used to disable the diagnostic function, where the configuration method is mostly used for integration and solidification, and the environment variable method is more often used for temporary debugging. Please use according to your needs.
+
+Diagnostic Report and Callback Switch
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+With the diagnostic feature enabled, the handling of diagnostic reports supports reporting to the MCU and callback notifications to the application. By default, it does not report to the MCU but notifies via callback. If you want to modify this setting, there are the following methods:
+
+- Configuring Environment Variables Method
+
+.. code:: json
+
+    {
+    	"global": {
+    		"env": {
+    			"CAM_DIAG_REPORT": "1"
+    		}
+    	}
+    }
+
+- Direct Environment Variable Method
+
+.. code:: bash
+
+    # Execute before running. Select the diagnostic report mode (numeric): 0 – Not sent, recoverable (default),1 – Sent, recoverable,2 – Not sent, non-recoverable,3 – Sent, non-recoverable
+    
+    export CAM_DIAG_REPORT=1
+
+Test Example
+>>>>>>>>>>>>>>>>>>
+
+Here, the 1V test scenario 1V_OVX8B_RX0 is used as an example, with the E parameter enabling the callback test. For more scenarios, see: :doc:`camera sample <./sample_doc_platform_samples_camera_sample_en>`.
+
+.. code:: bash
+
+    # Enable or disable the corresponding report mode as needed,for example: 1 – Sent, recoverable：
+    export CAM_DIAG_REPORT=1
+    # then run the case：
+    /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 1V_IMX623_RX0 E r100 tb26
+    # or execute the bin:
+    /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_IMX623_RX0/hb_j6dev.json -v /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_IMX623_RX0/vpm_config.json -E -r 10 -t b26
+
+During the execution of the above case, you can manipulate registers for error injection and clearing. This is just an example of one method. For more error injection methods, please refer to the peripheral vendor's manual:
+
+.. code:: bash
+
+    # error inject:
+    i2ctransfer -y -f 0 w3@0x40 0x00 0x29 0x10
+    # delay:
+    sleep 1
+    # error fix:
+    i2ctransfer -y -f 0 w3@0x40 0x00 0x29 0x08
+
+The test log is as follows, showing several diagnostic event errors and recovery messages:
+
+.. code:: text
+
+    [camera_sample]:cam_cfg_file = /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_IMX623_RX0/hb_j6dev.json
+    [camera_sample]:vio_cfg_file = /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_IMX623_RX0/vpm_config.json
+    [camera_sample]:vflow_type = 0x4000000
+    [camera_sample]:cam_diag_event = 1
+    [camera_sample]:run_time = 100
+    [camera_sample]:camera_sample start
+    [camera_sample]:hb_vio_init(/app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_IMX623_RX0/vpm_config.json) ...
+    [camera_sample]:hb_cam_init(0, /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_IMX623_RX0/hb_j6dev.json) ...
+    [camera_sample]:  auto get 1 pipe mask 0x1 good 0xffffffff
+    [camera_sample]:hb_cam_set_event_callback() ...
+    [camera_sample]:hb_vio_start_pipeline(0) ...
+    [camera_sample]:1 vflow_mask = 0x1...cam_goodmask = 0xffffffff, cam_resetmask = 0,reset_mask = 0
+    [camera_sample]:thread cam0:CIM_ROI work
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 30: fps 30.00
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 60: fps 30.00
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 90: fps 30.00
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 120: fps 30.00
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 150: fps 30.00
+    [camera_sample]:** p0 diag event: module_id=0xc011 event_id=0x0002 status=1
+    [camera_sample]:** p0 diag event: module_id=0xc019 event_id=0x000f status=1
+    [camera_sample]:** p0 diag event: module_id=0xc015 event_id=0x000f status=1
+    [camera_sample]:** p0 diag event: module_id=0xc012 event_id=0x0002 status=1
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 180: fps 30.00
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 209: fps 29.00
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 238: fps 29.00
+    [camera_sample]:** p0 diag event: module_id=0xc011 event_id=0x0002 status=0
+    [camera_sample]:** p0 diag event: module_id=0xc019 event_id=0x000f status=0
+    [camera_sample]:** p0 diag event: module_id=0xc015 event_id=0x000f status=0
+    [camera_sample]:** p0 diag event: module_id=0xc012 event_id=0x0002 status=0
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 268: fps 30.00
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 298: fps 30.00
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 328: fps 30.00 
+
+Also, there is relevant diagnostic and reporting information in `slog2info | grep ALOG` (corresponding to the Linux `logcat` command) (this is just an example; if there are changes in the log print information, it may not strictly correspond):
+
+.. code:: text
+
+    ALOG: [I] [93404.875000][camera_diag_gpioe]:[gpioe_epoll_thread][409] egpio 490 status is 0
+    ALOG: [I] [93404.875000][camera_diag_mon]:[mon_report_status_changed][405] status_changed diag_id 0x3010ef, status 1,gpio 490, val0
+    ALOG: [I] [93404.875000][camera_diag_mon]:[mon_report_status_changed][405] status_changed diag_id 0x10f0ff, status 1,gpio 490, val0
+    ALOG: [I] [93404.976563][camera_diag_report]:[cam_diag_mapping][110] mapping: diag_id 0x102011 -> module_id 0xc011, event_id 0x0002
+    ALOG: [I] [93404.976563][camera_diag_mon]:[mon_report_status_changed][396] status_changed diag_id 0x102011, status 2,bus 0, dev 0x2
+    ALOG: [I] [93404.976563][camera_diag_report]:[report_thread][193] > module_id: 0xc011, event_id: 0x0002, status: 1 send call
+    ALOG: [W] [A][time_3 :93404 s, 976 ms] [U] stl_service Rcv_Occur_msg: 49169-2-NCF-Occur (65535, 65535, 65535) 
+    ALOG: [I] [93404.976563][camera_diag_mon]:[mon_report_status_changed][396] status_changed diag_id 0x10f099, status 512,bus 0, dev 9
+    ALOG: [I] [93404.976563][camera_diag_report]:[cam_diag_mapping][110] mapping: diag_id 0x10f099 -> module_id 0xc019, event_id 0x000f
+    ALOG: [I] [93404.976563][camera_diag_report]:[report_thread][193] > module_id: 0xc019, event_id: 0x000f, status: 1 send call
+    ALOG: [W] [A][time_3 :93404 s, 976 ms] [U] stl_service Rcv_Occur_msg: 49177-15-NCF-Occur (65535, 65535, 65535) 
+    ALOG: [I] [93404.976563][camera_diag_report]:[cam_diag_mapping][110] mapping: diag_id 0x10f055 -> module_id 0xc015, event_id 0x000f
+    ALOG: [I] [93404.976563][camera_diag_mon]:[mon_report_status_changed][396] status_changed diag_id 0x10f055, status 32,bus 0, dev 01
+    ALOG: [I] [93404.976563][camera_diag_report]:[report_thread][193] > module_id: 0xc015, event_id: 0x000f, status: 1 send call
+    ALOG: [W] [A][time_3 :93404 s, 977 ms] [U] stl_service Rcv_Occur_msg: 49173-15-NCF-Occur (65535, 65535, 65535) 
+    ALOG: [I] [93404.976563][camera_diag_mon]:[mon_report_status_changed][396] status_changed diag_id 0x102022, status 4,bus 0, dev 0x0
+    ALOG: [I] [93404.976563][camera_diag_report]:[cam_diag_mapping][110] mapping: diag_id 0x102022 -> module_id 0xc012, event_id 0x0002
+    ALOG: [I] [93404.976563][camera_diag_report]:[report_thread][193] > module_id: 0xc012, event_id: 0x0002, status: 1 send call
+    ALOG: [W] [A][time_3 :93404 s, 979 ms] [U] stl_service Rcv_Occur_msg: 49170-2-NCF-Occur (65535, 65535, 65535) 
+    
+    ALOG: [I] [93406.789063][camera_diag_gpioe]:[gpioe_epoll_thread][409] egpio 490 status is 1
+    ALOG: [I] [93406.789063][camera_diag_mon]:[mon_report_status_changed][405] status_changed diag_id 0x10f0ff, status 0,gpio 490, val1
+    ALOG: [I] [93406.789063][camera_diag_mon]:[mon_report_status_changed][396] status_changed diag_id 0x102011, status 0,bus 0, dev 0x0
+    ALOG: [I] [93406.789063][camera_diag_report]:[cam_diag_mapping][110] mapping: diag_id 0x102011 -> module_id 0xc011, event_id 0x0002
+    ALOG: [I] [93406.789063][camera_diag_report]:[report_thread][193] > module_id: 0xc011, event_id: 0x0002, status: 0 send call
+    ALOG: [W] [A][time_7 :93406 s, 792 ms] [U] stl_service Rcv_Fixed_msg: 49169-2-NCF-Fixed (65535, 65535, 65535) 
+    ALOG: [I] [93406.789063][camera_diag_report]:[cam_diag_mapping][110] mapping: diag_id 0x10f099 -> module_id 0xc019, event_id 0x000f
+    ALOG: [I] [93406.789063][camera_diag_mon]:[mon_report_status_changed][396] status_changed diag_id 0x10f099, status 0,bus 0, dev 0x0
+    ALOG: [I] [93406.789063][camera_diag_report]:[report_thread][193] > module_id: 0xc019, event_id: 0x000f, status: 0 send call
+    ALOG: [W] [A][time_7 :93406 s, 792 ms] [U] stl_service Rcv_Fixed_msg: 49177-15-NCF-Fixed (65535, 65535, 65535) 
+    ALOG: [I] [93406.789063][camera_diag_report]:[cam_diag_mapping][110] mapping: diag_id 0x10f055 -> module_id 0xc015, event_id 0x000f
+    ALOG: [I] [93406.789063][camera_diag_mon]:[mon_report_status_changed][396] status_changed diag_id 0x10f055, status 0,bus 0, dev 0x0
+    ALOG: [I] [93406.789063][camera_diag_report]:[report_thread][193] > module_id: 0xc015, event_id: 0x000f, status: 0 send call
+    ALOG: [W] [A][time_7 :93406 s, 792 ms] [U] stl_service Rcv_Fixed_msg: 49173-15-NCF-Fixed (65535, 65535, 65535) 
+    ALOG: [I] [93406.789063][camera_diag_mon]:[mon_report_status_changed][396] status_changed diag_id 0x102022, status 0,bus 0, dev 0x0
+    ALOG: [I] [93406.789063][camera_diag_report]:[cam_diag_mapping][110] mapping: diag_id 0x102022 -> module_id 0xc012, event_id 0x0002
+    ALOG: [I] [93406.789063][camera_diag_report]:[report_thread][193] > module_id: 0xc012, event_id: 0x0002, status: 0 send call
+    ALOG: [W] [A][time_7 :93406 s, 793 ms] [U] stl_service Rcv_Fixed_msg: 49170-2-NCF-Fixed (65535, 65535, 65535) 
+   ...
+
+
+And corresponding diagnostic information is received in `slog2info | grep -v ALOG` (corresponding to the Linux `dmesg` command) (this is just an example; if there are changes in the log print information, it may not strictly correspond):
+
+.. code:: text
+
+    fusa: [W|DIAG|diag.c+1098]: [A][time_4 :93404 s, 976 ms] [U] Rcv_Occur_msg: 49169-2-NCF-Occur (65535, 65535, 65535)payload(17 192 )
+    fusa: [W|DIAG|diag_communication.c+117]: [A][time_6 :93404 s, 976 ms] [U] Ack from Rcore recv_Occur_msg: 49169-2-NCF-Occur (65535,)
+    fusa: [D|DIAG|diag_communication.c+330]: [diag_ncf_event_ipc_send:330]hb_ipc_send succ! moduleid:49169, eventid:2
+    fusa: [W|DIAG|diag.c+1098]: [A][time_4 :93404 s, 976 ms] [U] Rcv_Occur_msg: 49177-15-NCF-Occur (65535, 65535, 65535)payload(25 192)
+    fusa: [W|DIAG|diag_communication.c+117]: [A][time_6 :93404 s, 978 ms] [U] Ack from Rcore recv_Occur_msg: 49177-15-NCF-Occur (65535)
+    fusa: [D|DIAG|diag_communication.c+330]: [diag_ncf_event_ipc_send:330]hb_ipc_send succ! moduleid:49177, eventid:15
+    fusa: [W|DIAG|diag.c+1098]: [A][time_4 :93404 s, 978 ms] [U] Rcv_Occur_msg: 49173-15-NCF-Occur (65535, 65535, 65535)payload(21 192)
+    fusa: [W|DIAG|diag_communication.c+117]: [A][time_6 :93404 s, 980 ms] [U] Ack from Rcore recv_Occur_msg: 49173-15-NCF-Occur (65535)
+    fusa: [D|DIAG|diag_communication.c+330]: [diag_ncf_event_ipc_send:330]hb_ipc_send succ! moduleid:49173, eventid:15
+    fusa: [W|DIAG|diag.c+1098]: [A][time_4 :93404 s, 979 ms] [U] Rcv_Occur_msg: 49170-2-NCF-Occur (65535, 65535, 65535)payload(18 192 )
+    fusa: [W|DIAG|diag_communication.c+117]: [A][time_6 :93404 s, 982 ms] [U] Ack from Rcore recv_Occur_msg: 49170-2-NCF-Occur (65535,)
+    fusa: [D|DIAG|diag_communication.c+330]: [diag_ncf_event_ipc_send:330]hb_ipc_send succ! moduleid:49170, eventid:2   
+    fusa: [W|DIAG|diag.c+1098]: [A][time_8 :93406 s, 792 ms] [U] Rcv_Fixed_msg: 49169-2-NCF-Fixed (65535, 65535, 65535)payload(17 192 )
+    fusa: [W|DIAG|diag_communication.c+117]: [A][time_10 :93406 s, 792 ms] [U] Ack from Rcore recv_Fixed_msg: 49169-2-NCF-Fixed (65535)
+    fusa: [D|DIAG|diag_communication.c+330]: [diag_ncf_event_ipc_send:330]hb_ipc_send succ! moduleid:49169, eventid:2
+    fusa: [W|DIAG|diag.c+1098]: [A][time_8 :93406 s, 792 ms] [U] Rcv_Fixed_msg: 49177-15-NCF-Fixed (65535, 65535, 65535)payload(25 192)
+    fusa: [W|DIAG|diag_communication.c+117]: [A][time_10 :93406 s, 794 ms] [U] Ack from Rcore recv_Fixed_msg: 49177-15-NCF-Fixed (6553)
+    fusa: [D|DIAG|diag_communication.c+330]: [diag_ncf_event_ipc_send:330]hb_ipc_send succ! moduleid:49177, eventid:15
+    fusa: [W|DIAG|diag.c+1098]: [A][time_8 :93406 s, 792 ms] [U] Rcv_Fixed_msg: 49173-15-NCF-Fixed (65535, 65535, 65535)payload(21 192)
+    fusa: [W|DIAG|diag_communication.c+117]: [A][time_10 :93406 s, 796 ms] [U] Ack from Rcore recv_Fixed_msg: 49173-15-NCF-Fixed (6553)
+    fusa: [D|DIAG|diag_communication.c+330]: [diag_ncf_event_ipc_send:330]hb_ipc_send succ! moduleid:49173, eventid:15
+    fusa: [W|DIAG|diag.c+1098]: [A][time_8 :93406 s, 793 ms] [U] Rcv_Fixed_msg: 49170-2-NCF-Fixed (65535, 65535, 65535)payload(18 192 )
+    fusa: [W|DIAG|diag_communication.c+117]: [A][time_10 :93406 s, 798 ms] [U] Ack from Rcore recv_Fixed_msg: 49170-2-NCF-Fixed (65535)   
+
+At the same time, the MCU side will receive the corresponding diagnostic report information (this is just an example; if there are changes in the log print information, it may not strictly correspond):
+
+.. code:: text
+
+    [092894.565341 0][M][time_5: 092889 s, 118 ms] Recv user ncf event: 49169-2-Occur (65535, 65535, 65535), Payload(17-192-02-00 00-00-00-00 00-00-00-00 00-00-00-00)
+    [092894.567148 0]Customer handle(49169, 2, 2)
+    [092894.567655 0][M][time_5: 092889 s, 118 ms] Recv user ncf event: 49177-15-Occur (65535, 65535, 65535), Payload(25-192-15-00 00-00-00-00 00-00-00-00 00-00-00-00)
+    [092894.615512 0]Customer handle(49177, 15, 2)
+    [092894.616032 0][M][time_5: 092889 s, 120 ms] Recv user ncf event: 49173-15-Occur (65535, 65535, 65535), Payload(21-192-15-00 00-00-00-00 00-00-00-00 00-00-00-00)
+    [092894.617822 0]Customer handle(49173, 15, 2)
+    [092894.665596 0][M][time_5: 092889 s, 121 ms] Recv user ncf event: 49170-2-Occur (65535, 65535, 65535), Payload(18-192-02-00 00-00-00-00 00-00-00-00 00-00-00-00)
+    [092894.667405 0]Customer handle(49170, 2, 2)
+    ...
+    [092897.224945 0]Customer handle(1, 2, 1)
+    [092897.824788 0][M][time_9: 092892 s, 341 ms] Recv user ncf event: 49169-2-Fixed (65535, 65535, 65535), Payload(17-192-02-00 00-00-00-00 00-00-00-00 00-00-00-00)
+    [092897.826571 0]Customer handle(49169, 2, 1)
+    [092897.827081 0][M][time_9: 092892 s, 341 ms] Recv user ncf event: 49177-15-Fixed (65535, 65535, 65535), Payload(25-192-15-00 00-00-00-00 00-00-00-00 00-00-00-00)
+    [092897.873790 0]Customer handle(49177, 15, 1)
+    [092897.874309 0][M][time_9: 092892 s, 341 ms] Recv user ncf event: 49173-15-Fixed (65535, 65535, 65535), Payload(21-192-15-00 00-00-00-00 00-00-00-00 00-00-00-00)
+    [092897.876100 0]Customer handle(49173, 15, 1)
+    [092897.923964 0][M][time_9: 092892 s, 342 ms] Recv user ncf event: 49170-2-Fixed (65535, 65535, 65535), Payload(18-192-02-00 00-00-00-00 00-00-00-00 00-00-00-00)
+
+Notices
+>>>>>>>>
+
+The above example is merely a test case for single-channel access and injection testing on specific hardware, conducted under the assumption that diagnostic functions have already been implemented.
+For custom hardware and scenarios, it is necessary to configure according to the actual hardware and adapt the corresponding test injection commands for functional verification.
+
+
+.. |image0| image:: media_en/camera_diag_sample/image1.png
+   
+.. |image1| image:: media_en/camera_diag_sample/image2.png

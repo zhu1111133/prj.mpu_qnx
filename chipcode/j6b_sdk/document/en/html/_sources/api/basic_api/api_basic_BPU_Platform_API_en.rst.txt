@@ -1,0 +1,260 @@
+BPU Platform API
+======================================
+
+Header File: hb_bpu.h
+
+Library: libbpu.so
+
+BPU Control API Data Description
+------------------------------------------
+
+BPU Core Type Definitions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: c
+
+    typedef enum {
+        CORE_TYPE_UNKNOWN,
+        CORE_TYPE_4PE,
+        CORE_TYPE_1PE,
+        CORE_TYPE_2PE,
+        CORE_TYPE_ANY,
+        CORE_TYPE_INVALID,
+    } hb_bpu_core_type_t;
+
++-----------------------+-----------------------------------------------+
+| **Data Item**         | **Description**                               |
++-----------------------+-----------------------------------------------+
+| **CORE_TYPE_UNKNOWN** | **Unknown BPU CORE**                          |
++-----------------------+-----------------------------------------------+
+| **CORE_TYPE_4PE**     | **4PE type BPU CORE**                         |
++-----------------------+-----------------------------------------------+
+| **CORE_TYPE_1PE**     | **1PE type BPU CORE**                         |
++-----------------------+-----------------------------------------------+
+| **CORE_TYPE_2PE**     | **2PE type BPU CORE**                         |
++-----------------------+-----------------------------------------------+
+| **CORE_TYPE_ANY**     | **Generic type BPU CORE                       |
+|                       | (BPU CORE type is not distinguished on J6)**  |
++-----------------------+-----------------------------------------------+
+| **CORE_TYPE_INVALID** | **Invalid type BPU CORE**                     |
++-----------------------+-----------------------------------------------+
+
+.. _macro_define:
+
+Control Macro Definitions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+#define BPU_HIGHEST_FRQ 0
+
+#define BPU_POWER_OFF 0
+
+#define BPU_POWER_ON 1
+
+#define BPU_CLK_OFF 0
+
+#define BPU_CLK_ON 1
+
+BPU Control API
+--------------------------
+
+The BPU Control API provides functions to turn the BPU clock on/off and power on/off.
+
+hb_bpu_set_clk
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[Function Declaration]
+
+hb_bpu_err_t hb_bpu_set_clk(uint32_t core_index, uint64_t val);
+
+[Feature Description]
+
+Turn the BPU clock on/off.
+
+[Parameter Description]
+
+- [IN] uint32_t core_index: Valid BPU Core index, range: 0 to BPU Core Num.
+
+- [IN] uint64_t val: Refer to :ref:`Control Macro Definitions <macro_define>`.
+
+  - BPU_CLK_OFF	–	turn off BPU clock.
+
+  - BPU_CLK_ON	–	turn on BPU clock.
+
+
+[Return Value]
+
+- Success: 0.
+
+- Failure: Other values, refer to :ref:`BPU API Return Values <BPU_API_return_value>`.
+
+..
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+    int32_t ret;
+    hb_bpu_core_t core;
+    ret = hb_bpu_core_open(&core, 0x1, 0);
+    if (ret < 0) {
+        printf("BPU Core[0] open failed ret = %d\n", ret);
+        return ret;
+    }
+    ret = hb_bpu_set_clk(0, BPU_CLK_OFF);
+    if (ret < 0) {
+        printf("BPU Core[0] set clock status failed\n");
+        hb_bpu_core_close(core);
+        return ret;
+    }
+    hb_bpu_core_close(core);
+    return 0;
+
+hb_bpu_set_power
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[Function Declaration]
+
+hb_bpu_err_t hb_bpu_set_power(uint32_t core_index, uint32_t status);
+
+[Feature Description]
+
+Turn BPU power on/off.
+
+[Parameter Description]
+
+- [IN] uint32_t core_index: Valid BPU Core index, range: 0 to BPU Core Num.
+
+- [IN] uint32_t status: Refer to :ref:`Control Macro Definitions <macro_define>`.
+
+  - BPU_POWER_OFF – power off BPU.
+
+  - BPU_POWER_ON  – power on BPU.
+
+..
+
+[Return Value]
+
+- Success: 0.
+
+- Failure: Other values, refer to :ref:`BPU API Return Values <BPU_API_return_value>`.
+
+..
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+    int32_t ret;
+    hb_bpu_core_t core;
+    ret = hb_bpu_core_open(&core, 0x1, 0);
+    if (ret < 0) {
+        printf("BPU Core[0] open failed ret = %d\n", ret);
+        return ret;
+    }
+    ret = hb_bpu_set_power(0, BPU_POWER_OFF);
+    if (ret < 0) {
+        printf("BPU Core[0] set power status failed\n");
+        hb_bpu_core_close(core);
+        return ret;
+    }
+    hb_bpu_core_close(core);
+    return 0;
+
+hb_bpu_get_power
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[Function Declaration]
+
+hb_bpu_err_t hb_bpu_get_power(uint32_t core_index, uint32_t \*status);
+
+[Feature Description]
+
+Get the power status of the BPU.
+
+[Parameter Description]
+
+- [IN] uint32_t core_index: Valid BPU Core index, range: 0 to BPU Core Num.
+
+- [OUT] uint32_t \*status: Pointer to the retrieved BPU power status, refer to :ref:`Control Macro Definitions <macro_define>`.
+
+  - BPU_POWER_OFF – power off BPU.
+
+  - BPU_POWER_ON – power on BPU.
+
+..
+
+[Return Value]
+
+- Success: 0.
+
+- Failure: Other values, refer to :ref:`BPU API Return Values <BPU_API_return_value>`.
+
+..
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+    int32_t ret;
+    uint32_t status;
+    hb_bpu_core_t core;
+    ret = hb_bpu_core_open(&core, 0x1, 0);
+    if (ret < 0) {
+        printf("BPU Core[0] open failed ret = %d\n", ret);
+        return ret;
+    }
+    ret = hb_bpu_get_power(0, &status);
+    if (ret != 0) {
+        printf("BPU Core[0] get power status failed\n");
+        hb_bpu_core_close(core);
+        return ret;
+    }
+    printf("BPU Core[0] power status is %d\n", status);
+    hb_bpu_core_close(core);
+    return 0;
+
+
+.. _BPU_API_return_value:
+
+BPU API Return Values
+--------------------------------
+
+Control-related return value definitions: 
+
+#define BPU_OK 0 //Operation successful.
+
+#define BPU_NO_CORE -1 //No corresponding BPU Core.
+
+#define BPU_INVAL -2 //Invalid data.
+
+#define BPU_NOMEM -3 //Memory error.
+
+#define BPU_TIMEOUT -4 //Timeout error.
+
+#define BPU_NODATA -5 //No data error.
+
+#define BPU_NOGRP -6 //Nonexistent group.
+
+#define BPU_NOTSPT -7 //Not supported.
+
+#define BPU_NOPERMISSION -8 //No permission.
+
+#define BPU_BUSY -9 //Busy error.
+
+#define BPU_CANCEL -10 //Canceled.
+
+#define BPU_UNKNOW -11 //Unknown error.
+
+#define	BPU_IOCTL -12 //ioctl error.

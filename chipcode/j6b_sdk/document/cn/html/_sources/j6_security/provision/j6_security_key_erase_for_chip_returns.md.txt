@@ -1,0 +1,83 @@
+# J6X 芯片客退流程中的密钥处理
+
+当芯片进入客退流程的时候，按照信息安全的要求需要擦除eFuse上的客户密钥，防止密钥信息泄漏。J6X参照以下流程来进行密钥擦除：
+
+## 生成鉴权文件
+
+鉴权准备工作需要在安全环境下操作，防止KTK和gmac泄漏。
+
+- 使用板子上烧写的用户KTK密钥替换如下python脚本的key字段（需要在安全环境下操作，避免泄漏密钥和gmac）；
+- 如果需要修改IV和Nonce，gmac校验时用到的IV和Nonce跟provision_tool代码里用的是配套的，那么provision_tool代码里面的IV和Nonce也要变更，并重新生成provision_tool；
+
+```
+from cryptography.hazmat.backends import default_backend                         
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes     
+                                                                                 
+def calculate_gmac(key, iv, data):                                               
+        cipher = Cipher(algorithms.AES(key), modes.GCM(iv), backend=default_backend())
+        encryptor = cipher.encryptor()                                           
+                                                                                 
+        encryptor.authenticate_additional_data(data)                             
+        encryptor.finalize()                                                     
+        return encryptor.tag                                                     
+                                                                                 
+key = b'\x00\x01\x02\x03\x00\x01\x02\x03\x00\x01\x02\x03\x00\x01\x02\x03' （示例）                                                                                                
+iv = b'\xd6\x9b\xca\xee\xc3\x92\xaf\x9a\x54\x86\xde\xee'                            
+nonce = b'\xe2\xc0\xc2\x75\x67\x86\x38\xdc\x47\x42\x4f\x9c\xb4\xa3\xe0\x44\xe2\xc0\xc2\x75\x67\x86\x38\xdc\x47\x42\x4f\x9c\xb4\xa3\xe0\x44'
+                                                                                 
+gmac_tag = calculate_gmac(key, iv, nonce)                                           
+print("GMAC:", gmac_tag.hex()) 
+```
+
+在provision_tool代码中用到的IV和Nonce：
+
+```
+//${sdk_dir}/tools/misc_tools/provision_tool/provision_tool/src/provision_tool.c
+static uint8_t hsm_debug_ktk_iv[] = {0xd6,0x9b,0xca,0xee,0xc3,0x92,0xaf,0x9a,0x54,0x86,0xde,0xee};
+static uint8_t hsm_debug_nonce[] =  {0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44,                            	0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44};
+
+```
+
+- 执行python脚本，获取gmac值；
+
+  ```
+  python3 gmac_test.py
+  GMAC: 12345678123456781234567812345678（示例）
+  ```
+
+- 将该gmac值转换二进制文件上传到板子上，通过如下方法生成用于鉴权的gmac文件；
+
+  ```
+  echo "12345678123456781234567812345678" | xxd -r -p > debug_auth.bin
+  ```
+
+## 密钥擦除
+
+- 板子上执行provision指令擦除密钥；
+
+  ```
+  provision_tool --destroy_key ./debug_auth.bin
+  ```
+
+- 如果成功，串口会打印destroy key成功；
+
+  ```
+  hb efuse destroy key succeed
+  ```
+
+- /log/hsm/message下面也会有HSM相关打印；
+
+  ```
+  [HSM:1970:1:1:0:0:0:0] [Hsmprov_Destroy_Key, 331]HSM_Efuse_DestroyKeys success
+  ```
+
+## 注意事项
+
+芯片擦除密钥后将无法启动，请确保芯片执行过provision流程，Lifecycle处于OHP，且以下动作已完成！
+（如果没有做过provision，eFuse不包含密钥敏感信息，无需擦除）
+
+1. 确认板级调试动作已完成；
+2. 做过ABA测试确认问题跟随芯片；
+3. 已与地平线沟通确认擦除密钥相关使用说明；
+4. 如果要客退的芯片无法正常启动到linux系统，请联系地平线处理
+   - 指通过flash方式无法启动，或者通过修改软件规避错误，通过UART方式也无法启动系统

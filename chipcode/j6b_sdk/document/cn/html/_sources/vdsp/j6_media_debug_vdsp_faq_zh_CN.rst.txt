@@ -1,0 +1,219 @@
+.. _header_vdsp_faq:
+
+FAQ
+======
+
+
+
+VDSP侧耗时统计方式有哪些？
+----------------------------
+
+用户可使用gettimeofday()直接获取时间，也可通过XT_RSR_CCOUNT()获取count个数来换算时间，前者需要包含#include
+<sys/time.h>头文件。建议使用后者来统计时间，更精确，且不建议在耗时要求较高的场景下打印日志。
+
+此外用户还可参考Xtensa® Software Development Toolkit User's Guide：
+
+.. code:: text
+
+   <VDSP安装路径>/xtensa/XtDevTools/downloads/<version>/docs/sw_dev_toolkit_ug.pdf
+
+
+LSP如何修改？
+---------------
+
+（1）拷贝一份模板lsp
+
+（2）编辑memmap.xmm
+
+
+（3）重新生成memmap，执行命令：xt-genldscripts -b custom_lsp/v130-min-rt/
+
+
+
+CPU侧start加载和stop卸载FW时提示不成功？
+------------------------------------------
+
+可能是stop时服务根本没启动，或者start时服务已启动。
+
+
+
+VDSP侧如何增加用户线程？
+--------------------------
+
+目前在main.c中默认启动两个线程，如下所示：
+
+.. code:: C
+
+   ret = xos_thread_create(&dev_thread_tcb, 0, dev_thread_func, 0, "dev_control", dev_thread_stack, STACK_SIZE_1, 8, 0, 0);
+   ret = xos_thread_create(&stl_thread_tcb, 0, stl_thread_func, 0, "stl_poll", stl_thread_stack, STACK_SIZE_1, 7, 0, 0);
+
+其中dev_thread_func用于vdsp的默认初始化和用户信息交互，用户信息交互包括日志等级设置、注入测试、休眠等，stl_thread_func用于功能安全的监测，该线程会轮询硬件状态，并在异常时上报给acore信息，因此用户可保留这两个线程，并启动所需的业务线程，如下所示：
+
+.. code:: C
+
+    ret = xos_thread_create(&work_thread_tcb, 0, thread_work_start, 0, "start_work", thread_stack, STACK_SIZE_1, 7, 0, 0);
+
+
+
+VDSP侧如何获取设备id？
+------------------------
+
+可以使用xthal_get_prid()。
+
+
+
+VDSP侧idma使用哪个库？
+------------------------
+
+.. image:: ./media/image_5.png
+   :align: center 
+   :alt: 
+
+请使用libidma-os或者libidma-debug-os，因为我们使用xos。
+
+
+
+int64_t/uint64_t/float类型的变量打印出错？
+----------------------------------------------
+
+如果int64_t/uint64_t/float定义的变量在打印时输出异常的值，而在使用时（如进行大小比较等操作）是正常的。
+
+这是因为xtensa/xtutil.h头文件会将printf、vsnprintf等函数替换为xt_printf，xt_vsnprintf，用户需要将xtutil.h头文件注释掉，使用原生的printf、vsnprintf接口。
+
+注意，标准C库的printf等函数，无法在中断handler中使用，否则会卡死。
+
+
+
+VDSP在运行过程中出现卡住问题
+-------------------------------
+
+需要排查变量指针的地址是否是对齐：
+
+（1）（int64_t \*）类型的变量指针的地址需要八字节对齐
+
+（2）（int32_t \*）类型的变量指针的地址需要四字节对齐
+
+（3）（int16_t \*）类型的变量指针的地址需要二字节对齐
+
+确认在中断handler是否使用了标准C库的printf等函数，目前中断handler不支持使用。
+
+
+
+使用sim软仿时出现seg段溢出问题（以VQ8为例）
+--------------------------------------------------
+
+需要更改sim的xmm文件，路径：xtensa/XtDevTools/install/builds/RI-2023.11-win32/Vision_Q8/xtensa-elf/lib/sim/memmap.xmm，
+将相应的溢出段的值改大，在xplorer下打开cmd：
+
+.. image:: ./media/image_6.png
+   :align: center 
+   :alt: 
+
+进到xtensa-elf/lib路径下：
+
+.. image:: ./media/image_7.png
+   :align: center 
+   :alt:  
+
+执行xt-genldscripts -b sim，如下提示表明成功：
+
+.. image:: ./media/image_8.png
+   :align: center 
+   :alt:  
+
+再次编译vdsp工程，进行sim软仿。
+
+
+
+Idma搬运过程中出现异常停止问题
+---------------------------------
+
+出现此情况可以查看idma init函数中，是否有设置运行时间，置0可以关闭时间限制：
+
+.. image:: ./media/image_9.png
+   :align: center 
+   :alt:  
+
+
+
+在windows环境编译出的镜像提示dcore0_rpmsg_op server not start
+-----------------------------------------------------------------
+
+需要手动在Build Properties中添加CONFIG_TEST_CASE：
+
+.. image:: ./media/image_10.png
+   :align: center 
+   :alt: 
+
+
+在总线程个数大于32的运行环境下，线程状态查看功能不生效
+---------------------------------------------------------------------
+
+这是由于线程dump功能实现时，默认定义存放线程信息的数组大小为32；
+可以通过加大数组大小来支持大于32个线程状态查看。
+
+
+如下所示将支持最多64线程状态查看功能：
+
+.. code:: C
+
+   static int32_t cycle_check(void * arg, int32_t unused)
+   {
+	   const int32_t countMax = 64;
+
+
+VDSP退出流程相关的适配说明
+--------------------------------
+
+系统中依赖dev_control和stl_poll两个线程正常运行，用户通过enable宏CONFIG_PLATFORM_INIT_BUILTIN_THREADS
+来控制由hb_platform_init函数启动，如果用户没有enable就需要创建相应的线程，同时用户线程需遵循下述的流程：
+
+（1）在用户任务循环线程中添加退出判断的逻辑：调用函数hb_is_thread_stop，返回1表示需要立即退出线程
+
+
+
+VDSP log使用场景限制
+--------------------------------
+
+（1）当前中断handler不支持直接或间接使用标准C库的printf，如果使用会出现VDSP挂死和FUSA上报
+
+
+
+VDSP编译注意事项
+-------------------------------------------
+
+（1）需要定义平台宏，不同平台对应的宏包括：CONFIG_ARCH_HOBOT_SOC_SIGIE、CONFIG_ARCH_HOBOT_SOC_SIGIP、CONFIG_ARCH_HOBOT_SOC_SIGIB
+
+（2）默认支持不同的VDSP CORE可加载同一个FW，同时就不需要定义CONFIG_VDSP宏（CONFIG_VDSP0/CONFIG_VDSP1不再被使用）
+
+
+安全下电和休眠流程
+--------------------------
+
+（1）在安全下电和休眠流程的处理流程中，驱动会检查VDSP Firmware状态并确保已经进入停止状态后才继续相应的动作；同时建议在APP中实现VDSP退出流程
+
+（2）VDSP停止时如果业务还在交互，可能会有残留中断通知到Acore，Acore若检测到非预期中断会报错并上报FuSa。
+
+
+DDR开启Inline-ECC时VDSP使用限制
+----------------------------------------
+
+   （1）VDSP高频大量的打印日志会增大DDR访问压力，建议单条日志不要太长。
+
+   （2）VDSP访问DDR地址空间，建议开启Data-Cached。
+
+   （3）VDSP若需要访问DDR Non-Cached地址空间，不要有大量数据连续访问，会增大DDR访问压力，若访问DDR Non-Cached数据量较大，建议使用Cadence提供的64位指令。具体可参考Xtensa® All Instructions：<VDSP安装路径>/xtensa/XtDevTools/downloads/RJ-2025.5/builds/v130_real_config_linux_with_stl/RJ-2025.5-linux/v130_real_config/html/ISA/OldISAhtml/all.html。
+
+
+VDSP 内存申请使用建议
+--------------------------------
+
+（1）当前用户可以通过libhbmem的对外接口申请内存，然后利用VDSP的map接口映射之后给vdsp fw使用。但是在该场景下APP异常退出时可能会出现import失败的log，但不影响VDSP正常的功能。主要原因为：APP退出时通过libhbmem的内存回收可能先于import操作。
+
+（2）建议用户通过Libvdsp的对外接口申请内存使用。
+
+VDSP 退出、重启情况下的异常日志说明
+--------------------------------------
+
+（1）在重启或者退出流程中，可能有非预期的资源行为会导致出现异常打印，在没有影响到业务流程的情况下这种异常打印可以不用关注。
+

@@ -1,0 +1,148 @@
+
+# This is the top-level Makefile for all source packages.
+# It makes all the code in the "src" directory, then installs it
+# in the "install" directory, then makes the images in
+# the images directory (if present).
+
+ROOT_DIR := $(notdir $(CURDIR))
+
+ifndef QCONFIG
+QCONFIG=qconfig.mk
+endif
+include $(QCONFIG)
+unexport ROOT_DIR
+
+LATE_DIRS=test
+
+.PHONY: all install clean links make_links dummy images prebuilt binaries menuconfig lunch save help
+
+# Expands to a single newline character
+define NEWLINE
+
+
+endef
+
+IMAGES=hardware/minsys-qnx/images
+SUFFIXES := .mk
+CCOPTS=-g
+all: install
+	@echo done
+
+subdirs:=$(subst /Makefile,,$(wildcard $(HR_TOP_DIR)/*/[Mm]akefile))
+subdirs:=$(filter-out $(HR_TOP_DIR)/vdsp_fw, $(subdirs))
+clean:
+	$(foreach dir,$(subdirs), \
+    $(if $(filter optee,$(notdir $(dir))),, $(MAKE) -C$(dir) clean) $(NEWLINE))
+	-$(RM_HOST) -r install/*
+
+install: $(if $(wildcard prebuilt/*),prebuilt)
+	$(MAKE) -Chardware/minsys-qnx/startup hinstall
+	# keep this order
+ifneq ($(wildcard external),)
+	$(MAKE) -Cexternal/ install
+endif
+	$(MAKE) -Chbre/ install
+	$(MAKE) -Chardware/ install
+	$(MAKE) -Ctools/ install
+ifneq ($(wildcard vdsp_fw),)
+	$(MAKE) -Cvdsp_fw/ install
+endif
+ifeq ($(TESTCASE),)
+ifneq ($(wildcard test/qualitytest),)
+	$(MAKE) -Ctest/ install
+endif
+endif
+
+
+#
+# Have to invoke "make_links" target because the first make expands
+# the $(wildcard ...) too soon - we might not have copied things into
+# the "install" tree yet.
+#
+links:
+	$(MAKE) make_links
+
+make_links:
+	$(foreach file,$(wildcard install/*/boot/build/*),cd $(IMAGES);$(LN_HOST) ../$(file) $(notdir $(file));cd ..; )
+
+images:
+	$(MAKE) -C$(IMAGES)
+
+prebuilt:
+	mkdir -p install
+	cp -rf prebuilt/* install
+
+export HR_TOP_DIR=$(shell pwd)
+
+SHELL := /bin/bash
+CHIP_DIR =
+
+KBUILD_SRC_DIR = ${HR_TOP_DIR}/build_tools/kbuild_tools
+KBUILD_OUT_DIR = ${HR_TOP_DIR}/out/host/kbuild_tools
+conf = ${KBUILD_OUT_DIR}/scripts/kconfig/conf
+mconf = ${KBUILD_OUT_DIR}/scripts/kconfig/mconf
+
+lunch_script = ${KBUILD_SRC_DIR}/lunch.sh
+kconfig = ${HR_TOP_DIR}/device/common/kconfig_files/Kconfig
+vendor_dir = ${HR_TOP_DIR}/device/horizon
+chip_defconfig = ${vendor_dir}/${CHIP_DIR}/defconfig/
+
+cur_board_config = ${HR_TOP_DIR}/out/.config
+
+BoardConfig =
+save_target = ${chip_defconfig}/$(NAME)
+
+lunch:$(conf)
+	@echo "You're in configuration"
+	@echo "Lunch menu...pick a combo:"
+	@source $(lunch_script); \
+	echo ; \
+	echo "You select CHIP=$$(echo $$REL_CHIP | tr '[a-z]' '[A-Z]') Config=$${BoardConfig}"; \
+	$< --defconfig=${vendor_dir}/$${CHIP_DIR}/defconfig/$${BoardConfig} $(kconfig) && \
+	echo "export BOARD_CONFIG=\"$${BoardConfig}\"" >> ${cur_board_config}
+
+gen_kconfigs:
+	@${KBUILD_SRC_DIR}/gen_kconfigs.sh
+
+check_defconfig_path:
+ifeq ($(wildcard ${chip_defconfig}),)
+	$(info Usage: make CHIP_DIR=<chip dir name> <defconfig name>)
+	$(info Path: ${chip_defconfig} Not found!)
+	$(error Please provide correct CHIP_DIR!)
+endif
+
+$(conf): gen_kconfigs
+	@mkdir -p ${KBUILD_OUT_DIR}
+	make -C ${KBUILD_SRC_DIR}/src O=${KBUILD_OUT_DIR} config
+
+$(mconf): gen_kconfigs
+	@mkdir -p ${KBUILD_OUT_DIR}
+	make -C ${KBUILD_SRC_DIR}/src O=${KBUILD_OUT_DIR} menuconfig
+
+menuconfig:$(mconf)
+	@$< $(kconfig)
+	@echo "export BOARD_CONFIG=\".config (from make menuconfig)\"" >> ${cur_board_config}
+
+%defconfig: check_defconfig_path $(conf)
+	@echo "Building .config from $(CHIP_DIR)/defconfig/$@"
+	$(conf) --defconfig=${chip_defconfig}/$@ $(kconfig)
+	@echo "export BOARD_CONFIG=\"$@\"" >> ${cur_board_config}
+
+save:
+ifeq (${NAME},)
+	$(error Please provide NAME with make CHIP_DIR=<chip dir name> NAME=<target defconfig name> save)
+endif
+ifeq (${CHIP_DIR},)
+	$(error Please provide CHIP_DIR with make CHIP_DIR=<chip dir name> NAME=<target defconfig name> save)
+endif
+ifneq ($(wildcard $(cur_board_config)),)
+	@cp -a $(cur_board_config) $(save_target)
+	@sed -i '/export BOARD_CONFIG/d' $(save_target)
+	@echo "save $(cur_board_config) to $(save_target)"
+endif
+
+help:
+	@echo "Select Configuration: make or make lunch"
+	@echo "Specify Configuration: make CHIP_DIR=<chip dir name> <defconfig name>"
+	@echo "Save Configuration: make save CHIP_DIR=<chip dir name> NAME=<config name>"
+	@echo "Clean Configuration: make clean"

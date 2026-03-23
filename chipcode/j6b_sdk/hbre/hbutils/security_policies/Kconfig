@@ -1,0 +1,13 @@
+menu "security_policies"
+
+config HB_PKG_SECURITY_POLICIES
+    depends on HB_COMP_HBRE
+    bool "Build security_policies"
+    default y
+
+config HB_PKG_SECURITY_POLICIES_PATH
+    depends on HB_PKG_SECURITY_POLICIES
+    string "Path to security_policies"
+    default "hbre/hbutils/security_policies"
+
+endmenu

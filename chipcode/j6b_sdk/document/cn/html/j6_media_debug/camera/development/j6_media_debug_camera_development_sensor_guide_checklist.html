@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.4.7. CheckList</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="1.5. 调试配置说明" href="../j6_media_debug_camera_user_guide_debug_configuration.html" />
+    <link rel="prev" title="1.4.6. 更多功能支持" href="j6_media_debug_camera_development_sensor_guide_support_more.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_media_debug/camera/development/j6_media_debug_camera_development_sensor_guide_checklist" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.4.7. CheckList </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X图像媒体模块调试手册</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">1. </span>Camera</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1.4. </span>Sensor接入开发</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">1. Camera</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_introduction.html" class="md-nav__link">1.1. 前言</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_sensor_support_list.html" class="md-nav__link">1.2. 支持模组列表</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_quick_start_manual.html" class="md-nav__link">1.3. 快速接入配置</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1.4. Sensor接入开发</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_introduction.html" class="md-nav__link">1.4.1. 前言</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_background_knowledge.html" class="md-nav__link">1.4.2. 背景知识</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_debug_tools.html" class="md-nav__link">1.4.3. 调试工具</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_bringup.html" class="md-nav__link">1.4.4. 模组点亮</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_tuning_adaptation.html" class="md-nav__link">1.4.5. tuning适配</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_support_more.html" class="md-nav__link">1.4.6. 更多功能支持</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.4.7. CheckList </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.4.7. CheckList</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+  <ul class="md-nav__list" data-md-scrollfix="">
+  </ul>
+</nav>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_debug_configuration.html" class="md-nav__link">1.5. 调试配置说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../thematic/index.html" class="md-nav__link">1.6. 功能专题</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_faq.html" class="md-nav__link">1.7. FAQ</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../cim/index.html" class="md-nav__link">2. CIM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../isp/index.html" class="md-nav__link">3. ISP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../display/index.html" class="md-nav__link">4. IDE</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pym/index.html" class="md-nav__link">5. PYM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../gdc/index.html" class="md-nav__link">6. GDC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../video/index.html" class="md-nav__link">7. CODEC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vio_config/index.html" class="md-nav__link">8. 视频通路配置指南</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+  <ul class="md-nav__list" data-md-scrollfix="">
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="checklist">
+<h1 id="j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-checklist--page-root"><span class="section-number">1.4.7. </span>CheckList<a class="headerlink" href="#j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-checklist--page-root" title="Link to this heading">¶</a></h1>
+<p>在Sensor点亮调试阶段，可参考之前的历史经验，对实现的Sensor库先做Check，避免出现已知的问题，提高代码质量。</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Check point</p></th>
+<th class="head"><p>说明</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>1</strong></p></td>
+<td><p><strong>Sensor库实现</strong></p></td>
+<td></td>
+<td><p><strong>Sensor库编写时需要注意</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>1.1</p></td>
+<td><p>新增sensor库，应规范使用 <strong>config_index</strong> 与 <strong>extra_mode</strong>;</p></td>
+<td><p>为规范sensor设计，自定义配置:</p>
+<p>extra_mode: 不同模组的区分;</p>
+<p>config_index: 不同功能属性掩码;</p>
+</td>
+<td><p><strong>要求</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>1.2</p></td>
+<td><p>对于 <strong>json中配置</strong> 传入的定制参数，需进行 <strong>检查</strong> ，不支持的配置报错;</p></td>
+<td><p>避免配置有问题，带错运行;</p></td>
+<td><p>建议</p></td>
+</tr>
+<tr class="row-odd"><td><p>1.3</p></td>
+<td><p>对Sensor定制配置功能的修改或增加需同步 <strong>更新配置说明文档</strong>:</p></td>
+<td><p>主要: config_index,extra_mode;</p>
+<p>代码与文档同步，方便用户使用;</p>
+</td>
+<td><p><strong>要求</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>1.4</p></td>
+<td><p>实现或修改时需考虑 <strong>多路接入</strong> 的情况;</p></td>
+<td><p>不能假定该模组只接入1路，以适配多种应用场景;</p></td>
+<td><p><strong>要求</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>1.5</p></td>
+<td><p>对于多路接入，还需考虑 <strong>多进程使用</strong> 的情况，尽量使用Sensor开关流;</p></td>
+<td><p>多路多进程场景使用时，接入同一DES时开关流要避免互相影响;</p></td>
+<td><p>建议</p></td>
+</tr>
+<tr class="row-even"><td><p>1.6</p></td>
+<td><p>stop的实现内， <strong>关流动作要尽量靠前</strong> ，尽快完成;</p></td>
+<td><p>对于不能保证完整关流的Sensor，FE后关流机制将依赖此实现;</p></td>
+<td><p><strong>要求</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>1.7</p></td>
+<td><p>不能使用 <strong>sensor_info-&gt;port</strong> 作为配置差异的判据;</p></td>
+<td><p>port即pipeline，若无特别要求，sensor应可接入任意pipe;</p></td>
+<td><p><strong>强制</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>1.8</p></td>
+<td><p>对于有POC的硬件，建议在init前用POC做 <strong>断电再上电</strong> 的上电复位操作;</p></td>
+<td><p>解除历史影响，确保本次init在确定的干净状态下进行，保证正常启动;</p></td>
+<td><p>建议</p></td>
+</tr>
+<tr class="row-odd"><td><p>1.9</p></td>
+<td><p>对于有RESET连接的Sensor，建议通过SER的GPIO做 <strong>硬复位</strong> 操作;</p></td>
+<td><p>避免部分Sensor上电复位有可能的时序问题导致概率性启动异常;</p></td>
+<td><p>建议</p></td>
+</tr>
+<tr class="row-even"><td><p>1.10</p></td>
+<td><p>对 <strong>deserial_info</strong> 结构指针的使用前需判断 <strong>是否为NULL</strong>;</p></td>
+<td><p>该指针由json中指定，未指定DES时可能为NULL，应避免coredump;</p></td>
+<td><p><strong>强制</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>1.11</p></td>
+<td><p>对i2c的写入操作，要检查返回值， <strong>异常报错</strong> ，并建议 <strong>增加retry机制</strong>;</p></td>
+<td><p>错误必须有效识别报出，偶发的写操作异常可通过retry保证功能;</p></td>
+<td><p><strong>要求</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>1.12</p></td>
+<td><p>统一使用 <strong>vin_pr</strong> ，并以 <strong>sensor名</strong> 做pr_fmt的 <strong>TAG</strong> ，log按需要 <strong>分级打印</strong>;</p></td>
+<td><p>有效分辨不同Sensor库的信息，同时可按调试需要打印不同等级log</p></td>
+<td><p><strong>要求</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>1.13</p></td>
+<td><p>对于有 <strong>同DES分进程</strong> 使用的场景，sensor库需尽量 <strong>规避互相影响</strong> ;</p></td>
+<td><p>同DES不同Link的的影响: 拔除时可能影响出流,独立启停可能断帧报错</p></td>
+<td><p><strong>要求</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>1.14</p></td>
+<td><p>若库仍有线程在运行，退出时注意 <strong>保证线程正常退出</strong> ，避免异常;</p></td>
+<td><p>若线程未退出，而库被关闭，会导致应用coredump，整体异常</p></td>
+<td><p><strong>强制</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>1.15</p></td>
+<td><p>对于 <strong>同DES双CSI</strong> 使用场景,PRE操作应同一顺序， <strong>避免互锁</strong> ;</p></td>
+<td><p>同DES只初始化一次，若要双CSI使用，2次PRE若交叉有低概率互锁卡住</p></td>
+<td><p><strong>强制</strong></p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>2</strong></p></td>
+<td><p><strong>SerDes配置</strong></p></td>
+<td></td>
+<td><p><strong>部分SerDes配置时需注意</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>2.1</p></td>
+<td><p>DES配置中建议配置 <strong>忽略第一帧</strong>:</p>
+<p>max9296: 0x325.b7=1;</p>
+<p>max96712: 0x435.b3-0&gt;=1;</p>
+</td>
+<td><p>部分Sensor可能会出现首帧异常，可通过DES将其过滤;</p></td>
+<td><p>建议</p></td>
+</tr>
+<tr class="row-odd"><td><p>2.2</p></td>
+<td><p>DES的 <strong>不同Link</strong> 上的配置差异可使用现有的 <strong>deserial_port</strong> 以区分;</p></td>
+<td><p>已有公用配置参数，要求正确配置，避免引入不必要的定制配置;</p></td>
+<td><p><strong>要求</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>2.3</p></td>
+<td><p>DES的 <strong>Link reset</strong> 要有足够的延时，建议为 <strong>100ms</strong>;</p></td>
+<td><p>SerDes之间Link重新建立链接需要一定的时间，避免不稳定出异常;</p></td>
+<td><p><strong>要求</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>2.4</p></td>
+<td><p><strong>MAX96717(F)LDO配置</strong> 项(0x10.bit2/0x12.bit4)，要根据硬件设计配置;</p></td>
+<td><p>错误配置可能导致0x1d=0x20 VDD overflow的报错;</p></td>
+<td><p><strong>要求</strong></p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>3</strong></p></td>
+<td><p><strong>MIPI配置</strong></p></td>
+<td></td>
+<td><p><strong>MIPI配置时需注意</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>3.1</p></td>
+<td><p>mipi的 <strong>mipiclk</strong> 配置尽量与实际MIPI速率适配(有DES则为DES的输出);</p></td>
+<td><p>避免引入频率与配置不适配的问题，同时便于查看确认;</p></td>
+<td><p><strong>要求</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>3.2</p></td>
+<td><p>若确认无多路接入的可能， <strong>vc_num</strong> 设成 <strong>需要的最大值</strong> 即可，不必为4;</p></td>
+<td><p>确认不用的IPI可不使能，避免增加无用的功耗;</p></td>
+<td><p>建议</p></td>
+</tr>
+<tr class="row-even"><td><p>3.3</p></td>
+<td><p>若无特别需要，建议VC与IPI关系关系为默认: <strong>vc0~3_index=0~3</strong>;</p></td>
+<td><p>此默认对应关系，在使用与理解上更顺畅，降低沟通成本;</p></td>
+<td><p><strong>要求</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">小技巧</p>
+<p>在接入Sensor调试及修改时，都请按上述check list做一次相关部分的检查，确认不存在已知的上述问题。</p>
+</div>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_media_debug_camera_development_sensor_guide_support_more.html" title="1.4.6. 更多功能支持"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.4.6. </span>更多功能支持 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../j6_media_debug_camera_user_guide_debug_configuration.html" title="1.5. 调试配置说明"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.5. </span>调试配置说明 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

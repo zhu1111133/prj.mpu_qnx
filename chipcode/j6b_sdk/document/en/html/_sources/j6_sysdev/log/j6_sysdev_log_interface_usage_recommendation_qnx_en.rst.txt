@@ -1,0 +1,63 @@
+Recommended Log Interfaces
+======================================================
+
+Kernel
+------------------------------------
+
+1. It is recommended to use the following interfaces in drivers: dev_err, dev_warn, dev_info, and dev_dbg.
+
+2. In cases where there is no device structure, use the following interfaces: osal_pr_error, osal_pr_warn, osal_pr_info, and osal_pr_debug.
+
+Applications
+--------------------------------------
+
+1. It is recommended to use the pr interface, which supports the following log levels: pr_verbose, pr_debug, pr_info, pr_warn, pr_err, pr_fatal, pr_verbose_with_tag, pr_debug_with_tag, pr_info_with_tag, pr_warn_with_tag, pr_err_with_tag, and pr_fatal_with_tag.
+
+2. When using pr\* interfaces, each module can print its own module name in the log output by defining the LOG_TAG macro. This can be passed through the Makefile (e.g., -DLOG_TAG=camera) or declared at the beginning of the source code.
+
+3. When using pr\*_tag interfaces, each module can print its own module name through the first parameter when outputting logs.
+
+5. Here is the code example and test results:
+
+   .. code:: c
+
+      //aarch64-unknown-nto-qnx8.0.0-gcc logtest.c -o logtest -L . -lalog -I include/
+      #define LOG_TAG "alog_test"
+      #include <stdio.h>
+      #include <logging.h>
+
+      int main(int argc, char **argv)
+      {
+         pr_verbose("*ALOG test start*\n");
+         pr_debug("********1********\n");
+         pr_info("********2********\n");
+         pr_warn("********3********\n");
+         pr_err("********4********\n");
+         pr_verbose("*ALOG test end***\n");
+         return 0;
+      }
+
+   .. code:: bash
+
+      # Test Results:
+      root@hobot:/# ./logtest
+
+      # No filter set:
+      root@hobot:/# slog2info
+      Jan 01 03:21:56.602               logtest.26992717                  low      0  ALOG: [V] alog_test*ALOG test start*
+      Jan 01 03:21:56.602               logtest.26992717                  low      0  qh: slog2 config: 'high:min_sev=warning;flags:discard_newline' (env var)
+      Jan 01 03:21:56.602               logtest.26992717                  low      0  ALOG: [D] alog_test********1********
+      Jan 01 03:21:56.602               logtest.26992717                  low      0  ALOG: [I] alog_test********2********
+      Jan 01 03:21:56.602               logtest.26992717                 high*     0  ALOG: [W] alog_test********3********
+      Jan 01 03:21:56.602               logtest.26992717                 high      0  ALOG: [E] alog_test********4********
+      Jan 01 03:21:56.602               logtest.26992717                  low      0  ALOG: [V] alog_test*ALOG test end***
+
+MCU
+--------------------------------------
+
+1. It is recommended to use the LogSync interface directly.
+
+DSP
+--------------------------------------
+
+1. It is recommended to use the following interfaces: DSP_ERR, DSP_WARN, DSP_INFO, and DSP_DBG.

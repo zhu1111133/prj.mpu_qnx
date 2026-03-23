@@ -1,0 +1,6 @@
+ETH参考文档
+------------------
+
+QNX ETH驱动由黑莓开发提供，详情请参考：
+
+`QNX Networking Stack <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.io_sock/topic/about.html>`_。

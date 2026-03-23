@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Hobot remoteproc drivers
+#
+
+comment "Hobot Remoteproc Drivers"
+
+menu "remoteproc"
+
+config HB_PKG_REMOTEPROC
+    depends on HB_COMP_HARDWARE
+    select HB_PKG_LIBMISCFS
+    select HB_PKG_LIBOF
+    select HB_PKG_LIBFUSA
+    select HB_PKG_LIBINTERRUPT
+    select HB_PKG_ION_CLIENT
+    select HB_PKG_REGMAP
+    select HB_PKG_LIBHBPOWERCTL
+    select HB_PKG_DYNAMIC_DEBUG
+    bool "Build Remoteproc Driver"
+    default y
+
+config HB_PKG_REMOTEPROC_PATH
+    depends on HB_PKG_REMOTEPROC
+    string "Path to remoteproc driver"
+    default "hardware/basesys-common/remoteproc"
+
+endmenu

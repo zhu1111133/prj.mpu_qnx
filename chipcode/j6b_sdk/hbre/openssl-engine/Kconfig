@@ -1,0 +1,43 @@
+menu "openssl-engine"
+
+config HB_PKG_OPENSSL_ENGINE
+    depends on HB_COMP_HBRE
+    select HB_PKG_LIBSSL
+    select HB_PKG_OPTEE_CLIENT_DEV
+    select HB_PKG_LIBLOG
+	select HB_PKG_SECURE_STORAGE
+    bool "Build hobot openssl engine library"
+    default y 
+
+config HB_PKG_OPENSSL_ENGINE_USE_REMOTE
+    depends on HB_PKG_OPENSSL_ENGINE
+    bool "Using remote packages"
+    default n
+
+config HB_PKG_OPENSSL_ENGINE_VERSION
+    depends on HB_PKG_OPENSSL_ENGINE
+    string "deb version"
+    default "1.0.0"
+
+config HB_PKG_OPENSSL_ENGINE_DEV_DEB
+    depends on HB_PKG_OPENSSL_ENGINE && !HB_PKG_OPENSSL_ENGINE_USE_REMOTE
+    bool "dev-deb"
+    default y
+
+config HB_PKG_OPENSSL_ENGINE_RUNTIME_DEB
+    depends on HB_PKG_OPENSSL_ENGINE && !HB_PKG_OPENSSL_ENGINE_USE_REMOTE
+    bool "runtime-deb"
+    default y
+
+config HB_PKG_OPENSSL_ENGINE_SRC_TAR
+    depends on HB_PKG_OPENSSL_ENGINE && !HB_PKG_OPENSSL_ENGINE_USE_REMOTE
+    bool "src-tar"
+    default y
+
+config HB_PKG_OPENSSL_ENGINE_PATH
+    depends on HB_PKG_OPENSSL_ENGINE && !HB_PKG_OPENSSL_ENGINE_USE_REMOTE
+    string "Path to package openssl-engine"
+    default "hbre/openssl-engine"
+
+endmenu
+

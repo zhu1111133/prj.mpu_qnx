@@ -1,0 +1,167 @@
+摄像头使用方法
+=================
+
+本文档主要描述J6X开发板上摄像头通路的基本功能验证方法。
+
+J6B Evm硬件
+---------------
+
+图像传感器接口
+^^^^^^^^^^^^^^^
+
+此处以J6B Plus Evm硬件为目标开发板，MIPI HOST（RX）对外接口共2个，每个接口上连接有不同的I2C总线，如下：
+
+============ =========== =================================
+MIPI_RX#接口 I2C总线     备注
+============ =========== =================================
+MIPI_RX0     I2C0        MAX96718，DPHY最多4lane
+MIPI_RX4     I2C1        MAX96724，DPHY最多4lane
+============ =========== =================================
+
+该J6B Plus Evm硬件上各RX固定连接相应的解串器，非子板形式，其基本信息如下：
+
+========= =================== =========== =====  ==== ==== ======
+MIPI_RX   解串器              描述        BUS    ADDR POC  备注
+========= =================== =========== =====  ==== ==== ======
+RX0       MAX96718            DPHY，4lane 0      0x28 0x29 1路I2C
+RX4       MAX96724            DPHY，4lane 1      0x27 0x28 1路I2C
+========= =================== =========== =====  ==== ==== ======
+
+|image22|
+
+测试摄像头
+----------
+
+此处以几颗OV模组为接入使用示例，介绍摄像头接入与测试方法。
+
+OVX8D
+^^^^^
+
+此处以1颗OVX8D接入为例（请按case要求插入对应Link端口）。
+
+OVX8D Fov120模组：
+
+|image23|
+
+IMX623
+^^^^^^
+此处以多路IMX623接入为例（请按case要求插入对应Link端口）。
+
+IMX623 Fov60模组：
+
+|image24|
+
+ISX031
+^^^^^^
+
+此处以4路ISX031接入为例（请按case要求插入对应Link端口）。
+
+ISX031 Fov200模组：
+
+|image25|
+
+
+测试连接说明
+------------
+
+本文档中的测试都使用上述摄像头模组，并通过以下方式连接：
+
+|image27|
+
+接入通路验证方法说明
+--------------------
+
+基础数据通路可使用camera sample工具进行测试，其部署于开发板内位于：
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/
+        # 测试入口脚本：
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh
+
+.. note::
+
+        外设相关Case使用需要检查实际硬件环境与Case接入配置是否一致，如所用的RX与rx_index配置，所接的LINK与deserial_port配置等。
+
+
+单路8M（OVX8D）接入通路验证
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+该通路验证用于验证单路OVX8D接入RX0，RAW数据从CIM下ROI DDR，所用CASE：
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_OVX8D_RX0/
+
+测试执行脚本：
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 1V_OVX8D_RX0 tb26
+
+单路2M（IMX623）接入通路验证
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+该通路验证用于验证单路IMX623接入RX0，RAW数据从CIM下ROI DDR，所用CASE：
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_IMX623_RX0/
+
+测试执行脚本：
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 1V_IMX623_RX0 tb26
+
+1路8M（OVX8D）+ 1路2M（IMX623）接入通路验证
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+该通路验证用于验证1路OVX8D加1路IMX623接入RX0，RAW数据从CIM下ROI DDR，所用CASE：
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/2V_1xOVX8D_1xIMX623_RX0/
+
+测试执行脚本：
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 2V_1xOVX8D_1xIMX623_RX0 tb26
+
+4路2M（ISX031）接入通路验证
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+该通路验证用于验证4路ISX031接入RX4，YUV数据从CIM下DDR，所用CASE：
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4
+        # 带同步功能：
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_SYNC_RX4
+
+测试执行脚本：
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 4V_4xISX031_RX4 tb25
+        # 带同步功能：
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 4V_4xISX031_SYNC_RX4 tb25
+
+
+全数据通路验证方法说明
+----------------------
+
+上述基础通路验证使用的是camera sample工具的基本功能，仅能验证到图像RAW数据输出到DDR，若要使用其更多功能，可参考: :doc:`camera sample <../sample_doc/platform_samples/sample_doc_platform_samples_camera_sample>`，全数据通路可参考: :doc:`vio scenario sample <../sample_doc/platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx>`。
+
+.. |image22| image:: ./media/image23_6b.png
+   
+.. |image23| image:: ./media/image24_6b.png
+
+.. |image24| image:: ./media/image25_6b.png
+
+.. |image25| image:: ./media/image26_6b.png
+
+.. |image27| image:: ./media/image28_6b.png
+   
+   

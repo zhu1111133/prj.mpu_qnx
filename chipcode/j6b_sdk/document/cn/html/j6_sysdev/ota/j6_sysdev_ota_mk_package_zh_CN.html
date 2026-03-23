@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>6.3. J6X OTA 打包工具</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="6.4. OTA 升级包介绍" href="j6_sysdev_ota_package_zh_CN.html" />
+    <link rel="prev" title="6.2. 系统分区" href="j6_sysdev_ota_partition_table_zh_CN.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/ota/j6_sysdev_ota_mk_package_zh_CN" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 6.3. J6X OTA 打包工具 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">6. </span>OTA</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_overview.html" class="md-nav__link">1. 概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_development_environment.html" class="md-nav__link">2. 开发环境准备</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../build/index.html" class="md-nav__link">3. Build与生成镜像</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../download/index.html" class="md-nav__link">4. 刷写方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">6. OTA</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_ota_introduction_zh_CN.html" class="md-nav__link">6.1. J6X OTA简介</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_ota_partition_table_zh_CN.html" class="md-nav__link">6.2. 系统分区</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 6.3. J6X OTA 打包工具 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">6.3. J6X OTA 打包工具</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-ota-j6-sysdev-ota-mk-package-zh-cn--page-root" class="md-nav__link">6.3. J6X OTA 打包工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ota" class="md-nav__link">6.3.1. OTA 打包工具介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">6.3.2. OTA 升级包解包与重打包</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">6.3.3. OTA 制作普通升级包</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">6.3.4. OTA 制作差分升级包</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">6.3.4.1. 差分升级作用</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">6.3.4.2. 差分升级原理</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">6.3.4.3. 限制</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ota-mcu-only" class="md-nav__link">6.3.5. OTA 制作MCU_ONLY包</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">6.3.5.1. 名词解释：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">6.3.5.2. 原理：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">6.3.5.3. 具体方案：</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mcu-only" class="md-nav__link">6.3.5.3.1. 打包 MCU_ONLY 包：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">6.3.5.3.2. 升级 MCU_ONLY 包：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">6.3.5.3.3. 升级失败时：</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">6.3.6. OTA 制作无感升级包</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">6.3.6.1. 无感升级定义：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">6.3.6.2. 有感升级定义：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">6.3.6.3. 新增OTA升级包：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">6.3.6.4. 无感升级原理：</a>
+        </li>
+        <li class="md-nav__item"><a href="#pause-resume" class="md-nav__link">6.3.6.5. pause/resume操作：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">6.3.6.6. 查看OTA进程状态：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id18" class="md-nav__link">6.3.6.7. 注意点：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id19" class="md-nav__link">6.3.6.8. 示例：</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#ota" class="md-nav__link">6.3.1. OTA 打包工具介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">6.3.2. OTA 升级包解包与重打包</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">6.3.3. OTA 制作普通升级包</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id3" class="md-nav__link">6.3.4. OTA 制作差分升级包</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#ota-mcu-only" class="md-nav__link">6.3.5. OTA 制作MCU_ONLY包</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id12" class="md-nav__link">6.3.6. OTA 制作无感升级包</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_ota_package_zh_CN.html" class="md-nav__link">6.4. OTA 升级包介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_ota_implementation_detail_zh_CN.html" class="md-nav__link">6.5. J6X OTA 实现详解</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_ota_upgrade_part_zh_CN.html" class="md-nav__link">6.6. J6X OTA升级端介绍</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lbus/index.html" class="md-nav__link">8. 低速总线</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../timesync/index.html" class="md-nav__link">12. 时间同步方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../storage/index.html" class="md-nav__link">15. 存储</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">16. Log系统介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-ota-j6-sysdev-ota-mk-package-zh-cn--page-root" class="md-nav__link">6.3. J6X OTA 打包工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ota" class="md-nav__link">6.3.1. OTA 打包工具介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">6.3.2. OTA 升级包解包与重打包</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">6.3.3. OTA 制作普通升级包</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">6.3.4. OTA 制作差分升级包</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">6.3.4.1. 差分升级作用</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">6.3.4.2. 差分升级原理</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">6.3.4.3. 限制</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ota-mcu-only" class="md-nav__link">6.3.5. OTA 制作MCU_ONLY包</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">6.3.5.1. 名词解释：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">6.3.5.2. 原理：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">6.3.5.3. 具体方案：</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mcu-only" class="md-nav__link">6.3.5.3.1. 打包 MCU_ONLY 包：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">6.3.5.3.2. 升级 MCU_ONLY 包：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">6.3.5.3.3. 升级失败时：</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">6.3.6. OTA 制作无感升级包</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">6.3.6.1. 无感升级定义：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">6.3.6.2. 有感升级定义：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">6.3.6.3. 新增OTA升级包：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">6.3.6.4. 无感升级原理：</a>
+        </li>
+        <li class="md-nav__item"><a href="#pause-resume" class="md-nav__link">6.3.6.5. pause/resume操作：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">6.3.6.6. 查看OTA进程状态：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id18" class="md-nav__link">6.3.6.7. 注意点：</a>
+        </li>
+        <li class="md-nav__item"><a href="#id19" class="md-nav__link">6.3.6.8. 示例：</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="j6x-ota">
+<h1 id="j6-sysdev-ota-j6-sysdev-ota-mk-package-zh-cn--page-root"><span class="section-number">6.3. </span>J6X OTA 打包工具<a class="headerlink" href="#j6-sysdev-ota-j6-sysdev-ota-mk-package-zh-cn--page-root" title="Link to this heading">¶</a></h1>
+<p>当前OTA包支持zip格式和img经zstd压缩后的tar格式，后缀分别为.zip和.zst.tar。
+.zst.tar能充分利用多线程，将img压缩成img.zst，缩短打包制作时间，同时利用tar格式支持索引。 此文档以zip格式为例。
+J6B只支持zip格式。</p>
+<section id="ota">
+<h2 id="ota"><span class="section-number">6.3.1. </span>OTA 打包工具介绍<a class="headerlink" href="#ota" title="Link to this heading">¶</a></h2>
+<p>OTA打包工具位于”img_packages/ota_tools”路径下，使用前参考build章节获取shell环境变量。</p>
+<p>若未获取相关环境变量，且需zip格式，可手动指定（默认为tar格式）。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>export OTA_COMPRESS_TYPE="zip" # zip格式
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&gt; tree
+   .
+   ├── core_utils.py        // 核心工具函数库，提供通用的工具函数
+   ├── gpt.conf             // GPT 配置文件，用于磁盘分区管理
+   ├── hdiffz               // 差分工具，用于生成文件差异
+   ├── hpatchz              // 差分工具，用于应用文件差异
+   ├── kconfiglib.py        // Kconfig 解析库，用于解析 Kconfig 配置文件
+   ├── mk_otapackage.py     // OTA 打包工具，用于生成 OTA 升级包
+   ├── ota_info.json        // OTA 信息配置文件，包含 OTA 包的相关信息
+   ├── ota_pack_tool.sh     // OTA 打包脚本，封装了 mk_otapackage.py 的功能
+   ├── ota_process          // OTA 升级过程中使用的二进制工具，包含在 OTA 包中
+   ├── ota_sign.py          // OTA 签名工具，用于对 OTA 包进行签名
+   ├── paral_build.py       // 并行构建工具，用于加速编译过程
+   ├── parse_env.py         // 环境变量解析工具，用于解析和设置环境变量
+   ├── part_env.json        // 分区环境配置文件，包含分区相关的环境信息
+   ├── part_ota_cmd.json    // 分区 OTA 命令配置文件，包含分区 OTA 操作的相关命令
+   ├── private_key.pem      // 私钥文件，用于 OTA 包的签名
+   └── zstd.py              // Zstandard 压缩工具，用于文件的压缩和解压缩
+</pre></div>
+</div>
+<p>一般使用ota_pack_tool.sh制作所需的OTA升级包，支持OTA升级包解包，解包后重打包，制作升级包以及制作差分包等。使用方法如下：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Usage: ./ota_pack_tool.sh -h...
+...
+</pre></div>
+</div>
+<p>ota_pack_tool.sh在使用时需要确保GPT_CONFIG环境变量设置正确，值为”img_packages”目录下的GPT json文件，如果没有设置，必须手动设置，示例如下：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>export GPT_CONFIG=j6b-gpt.json
+</pre></div>
+</div>
+</section>
+<section id="id1">
+<h2 id="id1"><span class="section-number">6.3.2. </span>OTA 升级包解包与重打包<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>升级包解包：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>./out/ota_unpack
+unzip<span class="w"> </span>xxx.zip<span class="w"> </span>-d<span class="w"> </span>./out/ota_unpack
+<span class="c1"># 对于tar包，则依次使用tar -xf xx.zst.tar 和unzstd *.zst解压，将解压后的文件移动到out/ota_unpack目录</span>
+</pre></div>
+</div>
+<p>升级包解包后，可以更新./out/ota_unpack下的镜像，重新制作OTA包，使用的OTA配置文件与ota_process
+均位于./out/ota_unpack。该方法无法修改OTA配置文件gpt.conf。</p>
+<p>升级包重打包：</p>
+<ul class="simple">
+<li><p>复用打包命令即可。</p></li>
+<li><p>例如：./ota_pack_tool.sh -c sys -d ./out/ota_unpack</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2 id="id2"><span class="section-number">6.3.3. </span>OTA 制作普通升级包<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>可以制作app.zip，middleware.zip，系统升级包与全量升级包，MCU_ONLY包等。使用的分区表配置文件j6b-gpt.json与ota_process均位于ota_tools目录下，可根据实际需求修改分区表。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-c, -create &lt;pack_type&gt; -d &lt;source_dir&gt;
+    Generate OTA package by source dir or img_packages.
+    &lt;pack_type&gt;: middleware, app, sys, full ... etc.
+    &lt;source_dir&gt;: app and middleware require the fs dir or xxx.img, sys and full require img dir.
+    (e.g.)run "./ota_pack_tool.sh -c app -d /root/app/app.img"
+    (e.g.)run "./ota_pack_tool.sh -c sys -d /root/img_packages/"
+
+
+# 将app.img生成app.zip
+./ota_pack_tool.sh -c app -d /root/app/app.img
+
+# 将/root/img_packages/目录下的分区镜像制作成sys系统包（all_in_one.zip）
+./ota_pack_tool.sh -c sys -d /root/img_packages/
+
+# 将/root/img_packages/目录下的分区镜像制作成full全量包（all_in_one_full.zip）
+./ota_pack_tool.sh -c full -d /root/img_packages/
+
+# 将/root/img_packages/目录下的介质为norflash的镜像制作成MCU_ONLY包（mcu_all_in_one.zip）
+./ota_pack_tool.sh -c mcu -d /root/img_packages/
+
+# 将/root/img_packages/目录下的介质为norflash的镜像制作成MCU_ONLY包（mcu_all_in_one_signed.zip）
+./ota_pack_tool.sh -c mcu_signed -d /root/img_packages/
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2 id="id3"><span class="section-number">6.3.4. </span>OTA 制作差分升级包<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>可以制作app_inc.zip，middleware_inc.zip，系统差分包与全量差分包（只支持secure镜像）等。使用的OTA配置文件与ota_process均为–new指定的包解压所得。</p>
+<section id="id4">
+<h3 id="id4"><span class="section-number">6.3.4.1. </span>差分升级作用<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>节省车机流量，并不节省升级时间。</p>
+</section>
+<section id="id5">
+<h3 id="id5"><span class="section-number">6.3.4.2. </span>差分升级原理<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>利用差分算法，得出新老镜像差分镜像，升级时差分还原到对向分区（flash介质的镜像不差分，其体积仅数MB，且flash读取慢）。差分库：hpatchz。支持的镜像：OTA镜像包中的所有非flash介质且大于10M的镜像。</p>
+</section>
+<section id="id6">
+<h3 id="id6"><span class="section-number">6.3.4.3. </span>限制<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p>只支持secure开发板，non-secure的镜像挂载时会改变读写属性，影响MD5码及校验，导致差分升级失败。实际上，非norflash介质的只读分区都可以，需要确保被刷写的分区，在启动后MD5码不变。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>-i,<span class="w"> </span>-inc<span class="w"> </span>&lt;pack_type&gt;<span class="w"> </span>-old<span class="w"> </span>&lt;old_pkg&gt;<span class="w"> </span>-new<span class="w"> </span>&lt;new_pkg&gt;
+<span class="w">    </span>Create<span class="w"> </span>an<span class="w"> </span>incremental<span class="w"> </span>OTA<span class="w"> </span>package.
+<span class="w">    </span>&lt;pack_type&gt;:<span class="w"> </span>sys,<span class="w"> </span>full,<span class="w"> </span>middleware,<span class="w"> </span>app<span class="w"> </span>...<span class="w"> </span>etc.
+<span class="w">    </span>&lt;old_pkg&gt;,<span class="w"> </span>&lt;new_pkg&gt;:<span class="w"> </span>ota<span class="w"> </span>pack,<span class="w"> </span>xxx.zip.
+<span class="w">    </span><span class="o">(</span>e.g.<span class="o">)</span>run<span class="w"> </span><span class="s2">"./ota_pack_tool.sh -inc app -old /old/app.zip -new /new/app.zip"</span>.
+
+<span class="c1"># 基于/old/app.zip制作/new/app.zip的差分包app_inc.zip</span>
+./ota_pack_tool.sh<span class="w"> </span>-inc<span class="w"> </span>app<span class="w"> </span>-old<span class="w"> </span>/old/app.zip<span class="w"> </span>-new<span class="w"> </span>/new/app.zip
+
+<span class="c1"># 基于/old/all_in_one_full_signed.zip制作/new/all_in_one_full_signed.zip的差分包all_in_one_full_signed_inc.zip</span>
+./ota_pack_tool.sh<span class="w"> </span>-inc<span class="w"> </span>full<span class="w"> </span>-old<span class="w"> </span>/old/all_in_one_full_signed.zip<span class="w"> </span>-new<span class="w"> </span>/new/all_in_one_full_signed.zip
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ota-mcu-only">
+<h2 id="ota-mcu-only"><span class="section-number">6.3.5. </span>OTA 制作MCU_ONLY包<a class="headerlink" href="#ota-mcu-only" title="Link to this heading">¶</a></h2>
+<section id="id7">
+<h3 id="id7"><span class="section-number">6.3.5.1. </span>名词解释：<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>MCU镜像：泛指服务于MCU，储存介质为norflash的镜像，储存于flash中，如MCU.img，sbl.img，HSM，keyimage等。</p></li>
+<li><p>A核镜像：泛指服务于A核，储存介质为emmc或ufs的镜像，储存于emmc或ufs中，如system.img, boot.img等。</p></li>
+</ul>
+</section>
+<section id="id8">
+<h3 id="id8"><span class="section-number">6.3.5.2. </span>原理：<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>增加打包指令：生成只含MCU镜像的OTA升级包。</p></li>
+<li><p>升级时：OTA刷写MCU镜像到对向slot，OTA将未升级的A核镜像拷贝至对向slot。</p></li>
+<li><p>升级失败：OTA自动切回到原始slot。</p></li>
+</ol>
+</section>
+<section id="id9">
+<h3 id="id9"><span class="section-number">6.3.5.3. </span>具体方案：<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<p>只增加打包指令，不修改OTA代码。</p>
+<section id="mcu-only">
+<h4 id="mcu-only"><span class="section-number">6.3.5.3.1. </span>打包 MCU_ONLY 包：<a class="headerlink" href="#mcu-only" title="Link to this heading">¶</a></h4>
+<ol class="arabic simple">
+<li><p>./ota_pack_tool.sh -c mcu -d /root/img_packages/，得到mcu_all_in_one.zip。</p></li>
+<li><p>./ota_pack_tool.sh -c mcu_signed -d /root/img_packages/，得到mcu_all_in_one_signed.zip。</p></li>
+<li><p>mcu_all_in_one.zip加上”all_in_one”是为了匹配压缩包名称，利用do_system_img()进行压缩包升级。</p></li>
+</ol>
+</section>
+<section id="id10">
+<h4 id="id10"><span class="section-number">6.3.5.3.2. </span>升级 MCU_ONLY 包：<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h4>
+<ol class="arabic simple">
+<li><p>升级：与all_in_one_signed.zip相同，通过命令ota_tool -p xxx.zip来升级。</p></li>
+<li><p>镜像匹配问题：OTA不负责，客户需自行确保当前slot的A核镜像与待升级MCU镜像匹配。</p></li>
+<li><p>刷写MCU镜像后，OTA自动拷贝A核当前slot镜像到对向slot，预防对向slot A核镜像无法启动。</p></li>
+</ol>
+</section>
+<section id="id11">
+<h4 id="id11"><span class="section-number">6.3.5.3.3. </span>升级失败时：<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h4>
+<p>OTA自动切回到原始slot。</p>
+</section>
+</section>
+</section>
+<section id="id12">
+<h2 id="id12"><span class="section-number">6.3.6. </span>OTA 制作无感升级包<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h2>
+<section id="id13">
+<h3 id="id13"><span class="section-number">6.3.6.1. </span>无感升级定义：<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<p>可随时暂停或恢复升级。</p>
+</section>
+<section id="id14">
+<h3 id="id14"><span class="section-number">6.3.6.2. </span>有感升级定义：<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<p>无法随时暂停或恢复升级。</p>
+</section>
+<section id="id15">
+<h3 id="id15"><span class="section-number">6.3.6.3. </span>新增OTA升级包：<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>mcu_all_in_one_non_pcv.zip</p></li>
+<li><p>mcu_all_in_one_signed_non_pcv.zip</p></li>
+<li><p>all_in_one_full_non_pcv.zip</p></li>
+<li><p>all_in_one_full_signed_non_pcv.zip</p></li>
+<li><p>all_in_one_full_signed_non_pcv_inc.zip</p></li>
+</ul>
+</section>
+<section id="id16">
+<h3 id="id16"><span class="section-number">6.3.6.4. </span>无感升级原理：<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>无感升级： 安装包升级A核的A，B分区(emmc或UFS介质)，不切换slot，不拷贝未升级的分区。通过对ota_tool及ota_process进程发送STOP，CONT信号，实现pause，resume。</p></li>
+<li><p>有感升级： 安装包升级MCU的A，B分区(norflash介质)及主备分区，设置slot切换标志位，不拷贝未升级的分区。MCU停止当前写入操作需要一定时间，故为有感。</p></li>
+</ol>
+</section>
+<section id="pause-resume">
+<h3 id="pause-resume"><span class="section-number">6.3.6.5. </span>pause/resume操作：<a class="headerlink" href="#pause-resume" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>slay<span class="w"> </span>-s<span class="w"> </span>STOP<span class="w"> </span><span class="k">$(</span>pidin<span class="w"> </span>ar<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'$2 == "ota_tool"'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $1}'</span><span class="k">)</span>
+slay<span class="w"> </span>-s<span class="w"> </span>STOP<span class="w"> </span><span class="k">$(</span>pidin<span class="w"> </span>ar<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'$2 == "ota_process"'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $1}'</span><span class="k">)</span>
+
+slay<span class="w"> </span>-s<span class="w"> </span>CONT<span class="w"> </span><span class="k">$(</span>pidin<span class="w"> </span>ar<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'$2 == "ota_tool"'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $1}'</span><span class="k">)</span>
+slay<span class="w"> </span>-s<span class="w"> </span>CONT<span class="w"> </span><span class="k">$(</span>pidin<span class="w"> </span>ar<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'$2 == "ota_process"'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $1}'</span><span class="k">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id17">
+<h3 id="id17"><span class="section-number">6.3.6.6. </span>查看OTA进程状态：<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pidin<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="o">[</span>o<span class="o">]</span>ta
+</pre></div>
+</div>
+</section>
+<section id="id18">
+<h3 id="id18"><span class="section-number">6.3.6.7. </span>注意点：<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
+<p>如果有感升级被重启或直接终止，需要从头升级。</p>
+</section>
+<section id="id19">
+<h3 id="id19"><span class="section-number">6.3.6.8. </span>示例：<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h3>
+<p>需要先升级无感包，再升级有感包，不支持与其他类型包混升。无感包可随时暂停或恢复升级。-k参数，代表不切slot为对向slot。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ota_tool<span class="w"> </span>-k<span class="w"> </span>-n<span class="w"> </span>-p<span class="w"> </span>/map/all_in_one_full_signed_non_pcv.zip
+ota_tool<span class="w">  </span>-p<span class="w">   </span>/map/mcu_all_in_one_signed_non_pcv.zip
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_sysdev_ota_partition_table_zh_CN.html" title="6.2. 系统分区"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">6.2. </span>系统分区 </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_sysdev_ota_package_zh_CN.html" title="6.4. OTA 升级包介绍"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">6.4. </span>OTA 升级包介绍 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

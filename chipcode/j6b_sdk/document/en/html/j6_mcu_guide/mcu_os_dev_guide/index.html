@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1. MCU Development Manual</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="1.1. MCU Code Compilation Guide" href="j6_sysdev_mcu_0_build_en.html" />
+    <link rel="prev" title="J6X MCU Guide" href="../index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_os_dev_guide/index" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 1. MCU Development Manual </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X MCU Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1. MCU Development Manual </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1. MCU Development Manual</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+  <ul class="md-nav__list" data-md-scrollfix="">
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_0_build_en.html" class="md-nav__link">1.1. MCU Code Compilation Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_1_img_download_en.html" class="md-nav__link">1.2. MCU Image Flashing Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_1_1_img_secure_download_en.html" class="md-nav__link">1.3. MCU Image Flashing Guide in Secure Mode</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_2_debugger_en.html" class="md-nav__link">1.4. MCU Debugger Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_en.html" class="md-nav__link">1.5. MCU Minimum System Development</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_4_lite_integration_en.html" class="md-nav__link">1.6. MCU Lite Image Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_5_software_framework_en.html" class="md-nav__link">1.7. MCU Software Framework</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_6_flash_partition_en.html" class="md-nav__link">1.8. Flash Partition Table</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_7_sram_partition_en.html" class="md-nav__link">1.9. MCU SRAM Adjustment Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_8_flash_usage_en.html" class="md-nav__link">1.10. J6X Flash Usage Summary</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_mcu_irq_table_en.html" class="md-nav__link">1.11. MCU Interrupt IDs and Module Assignments</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_intergration_en.html" class="md-nav__link">2. MCU Functional Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+  <ul class="md-nav__list" data-md-scrollfix="">
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="mcu-development-manual">
+<h1 id="j6-mcu-guide-mcu-os-dev-guide-index--page-root"><span class="section-number">1. </span>MCU Development Manual<a class="headerlink" href="#j6-mcu-guide-mcu-os-dev-guide-index--page-root" title="Link to this heading">¶</a></h1>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_mcu_0_build_en.html">1.1. MCU Code Compilation Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_0_build_en.html#basic-information">1.1.1. Basic Information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_0_build_en.html#mcu-compilation-environment-installation-description">1.1.2. MCU Compilation Environment Installation Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_0_build_en.html#mcu-build-system-overview">1.1.3. MCU Build System Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_0_build_en.html#building-an-mcu-image">1.1.3.1. Building an MCU Image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_0_build_en.html#adding-modifying-mcu-image-compilation">1.1.3.2. Adding/Modifying MCU Image Compilation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_0_build_en.html#mcu-integration-overview">1.1.4. MCU Integration Overview</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html">1.2. MCU Image Flashing Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html#notes-for-updating-images-after-changing-the-mcu-boot-key">1.2.1. Notes for Updating Images After Changing the MCU Boot Key</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html#keyimage">1.2.1.1. KeyImage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html#sbl">1.2.1.2. SBL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html#mcu">1.2.1.3. MCU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html#flash-image-programming">1.2.1.4. FLASH Image Programming</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html#notes-for-usb-flashing-after-using-the-key-injection-feature">1.2.2. Notes for USB Flashing after Using the Key Injection Feature</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html#programming-images-to-norflash-using-the-lauterbach-debugger">1.2.3. Programming Images to NorFlash Using the Lauterbach Debugger</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html#command-usage-description">1.2.3.1. Command Usage Description</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html#detailed-description-of-working-modes">1.2.3.2. Detailed Description of Working Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_1_img_download_en.html#common-usage-scenarios">1.2.3.3. Common Usage Scenarios</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_mcu_1_1_img_secure_download_en.html">1.3. MCU Image Flashing Guide in Secure Mode</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_1_1_img_secure_download_en.html#flashing-the-mcu-image-using-the-dd-command">1.3.1. Flashing the MCU Image Using the dd Command</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_mcu_2_debugger_en.html">1.4. MCU Debugger Description</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_2_debugger_en.html#debugger-connection-after-mcu-is-running">1.4.1. Debugger Connection After MCU is Running</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_2_debugger_en.html#debugger-directly-boots-mcu-and-debugs-the-mcu">1.4.2. Debugger Directly Boots MCU and Debugs the MCU</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_mcu_en.html">1.5. MCU Minimum System Development</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_en.html#mcu-boot-process">1.5.1. MCU Boot Process</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_en.html#startup-code-description">1.5.2. Startup Code Description</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_en.html#hardware-precautions">1.5.2.1. Hardware Precautions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_en.html#function-description">1.5.2.2. Function Description</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_en.html#secondary-core-startup">1.5.3. Secondary Core Startup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_en.html#secondary-core-startup-in-lock-step-mode">1.5.3.1. Secondary Core Startup in Lock-Step Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_en.html#mcu-image-layout">1.5.4. MCU Image Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_en.html#cache-mpu-usage-instructions">1.5.5. Cache/MPU Usage Instructions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_en.html#tcm-usage-instructions">1.5.6. TCM Usage Instructions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_en.html#tcm-typical-scenario-1">1.5.6.1. TCM typical scenario 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_en.html#tcm-typical-scenario-2">1.5.6.2. TCM typical scenario 2</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_en.html#inter-core-interrupt-usage-instructions">1.5.7. Inter-Core Interrupt Usage Instructions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_en.html#timer-usage-instructions">1.5.8. Timer Usage Instructions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_en.html#arm-r52-timer-usage">1.5.8.1. Arm R52+ Timer Usage</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html">1.6. MCU Lite Image Description</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#compilation-description">1.6.1. Compilation Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#existing-function-description">1.6.2. Existing Function Description</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#basic-peripheral-related-functions">1.6.2.1. Basic Peripheral Related Functions:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#firewall-related-functions">1.6.2.2. Firewall Related Functions:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#crypto-related-functions">1.6.2.3. Crypto Related Functions:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#ipc-related-functions-used-by-ota">1.6.2.4. IPC-related Functions Used by OTA:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#ota-related-functions">1.6.2.5. OTA Related Functions:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#mcu-initialization-related-functions">1.6.2.6. MCU Initialization Related Functions:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#shell-related-functions">1.6.2.7. Shell Related Functions:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#acoreboot-related-functions">1.6.2.8. Acoreboot Related Functions:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#housekeeping">1.6.2.9. HouseKeeping服务：</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#adding-new-functionality">1.6.3. Adding New Functionality</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#add-files-to-the-compilation-path">1.6.3.1. Add files to the compilation path</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_4_lite_integration_en.html#add-other-functions">1.6.3.2. Add other functions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_mcu_5_software_framework_en.html">1.7. MCU Software Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_mcu_6_flash_partition_en.html">1.8. Flash Partition Table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html">1.9. MCU SRAM Adjustment Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html#sram-functions">1.9.1. SRAM Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html#sram-region-adjustment">1.9.2. SRAM Region Adjustment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html#linker-script-and-yaml-special-address">1.9.2.1. Linker script and yaml special address</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html#sbl-region-adjustment">1.9.2.2. SBL Region Adjustment</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html#sbl-linker-file-modification">1.9.2.2.1. SBL Linker File Modification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html#sbl-build-related-file-modification">1.9.2.2.2. SBL Build-Related File Modification</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html#log-region-adjustment">1.9.2.3. LOG Region Adjustment</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html#log-code-modification">1.9.2.3.1. Log Code Modification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html#shell-code-modification">1.9.2.3.2. Shell Code Modification</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html">1.10. J6X Flash Usage Summary</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#upgrade-related">1.10.1. Upgrade-related</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#startup-phase">1.10.1.1. Startup Phase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#image-upgrade">1.10.1.2. Image Upgrade</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#partition-synchronization">1.10.1.3. Partition Synchronization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#boot-related">1.10.2. Boot-related</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#crypto-related">1.10.3. Crypto-related</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#hsm-related">1.10.4. HSM-related</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#main-domain-related">1.10.5. Main Domain-related</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_mcu_8_flash_usage_en.html#ota-tool">1.10.5.1. ota_tool</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_sysdev_mcu_irq_table_en.html">1.11. MCU Interrupt IDs and Module Assignments</a></li>
+</ul>
+</div>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="../index.html" title="J6X MCU Guide"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> J6X MCU Guide </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_sysdev_mcu_0_build_en.html" title="1.1. MCU Code Compilation Guide"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.1. </span>MCU Code Compilation Guide </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

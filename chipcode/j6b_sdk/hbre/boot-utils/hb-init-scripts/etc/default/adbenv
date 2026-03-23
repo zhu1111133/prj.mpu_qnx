@@ -1,0 +1,8 @@
+SHELL=/bin/bash
+LANGUAGE=en_US.UTF-8
+LANG=en_US.UTF-8
+LOGLEVEL=5
+TZ=CST-08:00
+TERM=xterm-256color
+HOME=/root
+USER=root

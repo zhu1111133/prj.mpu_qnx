@@ -1,0 +1,234 @@
+.. _header_vdsp_debug:
+
+调试指南
+===========
+
+
+
+日志查看
+-----------
+
+VDSP FW的日志默认不输出到串口中，用户可以通过命令行配置启动参数选择是否输出日志到串口。配置命令：
+
+.. code:: shell
+
+   # enabled VDSP fw log to uart
+   echo "uartlog.state=1" > /sys/module/hobot_remoteproc/parameters/bootargs
+   # disabled VDSP fw log to uart
+   echo "uartlog.state=0" > /sys/module/hobot_remoteproc/parameters/bootargs
+
+需要注意的是VDSP FW与其他模块共用一个串口，如BL31、optee，若VDSP FW输出日志太多，可能会阻塞这些模块的日志输出，引起watchdog。
+
+当没有串口可用的情况下，用户可通过ssh登录板子，后台默认会启动hrut_remoteproc_log服务：
+
+.. code:: shell
+
+   #hrut_remoteproc_log --help 可以查看参数含义和使用说明
+   #J6X VDSP0 默认开机执行的启动命令，日志保存路径：/log/dsp0/message
+   hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc1/log -f /log/dsp0/message -r 2048 -n 200
+
+VDSP FW的日志会写入共享内存中，由CPU侧log服务进程存入文件系统中。因此用户可查看以下路径下的文件查看日志，但是需要注意的是这里的日志并不是实时的。
+
+.. code:: shell
+
+   #J6X VDSP0的日志路径：
+   /log/dsp0/message,
+   /log/dsp0/archive/
+   #message是临时文件，存满之后会写入到archive/目录下，当该目录下的文件达到一定数量后，会被压缩放到tar_log/目录下
+
+
+线程状态查看
+---------------
+
+通过以下命令可在串口中查看VDSP侧的线程状态。需要注意的是以下数据的统计和输出可能会影响VDSP的性能。
+
+使用方法：首先需要代码中使能#define THREAD_STACK_CHECK
+(1)，其次需要启动的线程前使能栈跟踪，如下所示：
+
+.. code:: shell
+
+   (void)hb_enable_stack_track(dev_thread_stack, sizeof(dev_thread_stack)/sizeof(dev_thread_stack[0]));
+   #J6X VDSP0：
+   echo on > /sys/devices/virtual/misc/vdsp0/vdsp_ctrl/dspthread
+   echo off > /sys/devices/virtual/misc/vdsp0/vdsp_ctrl/dspthread
+
+
+coredump查看
+---------------
+
+和coredump相关的系统软件初始化主要有两部分：注册异常和使能看门狗。
+
+.. code:: shell
+
+   hb_wdt_on();
+   hb_enable_coredump();
+
+目前xos能够处理的异常类型如下：
+
+.. code:: shell
+
+	/*  EXCCAUSE register values:  */
+	/*  General Exception causes (Bits 3:0 of EXCCAUSE register)  */
+
+	/* No exception */
+	#define EXCCAUSE_NONE                   UINT32_C(0)
+	/* Instruction usage */
+	#define EXCCAUSE_INSTRUCTION            UINT32_C(1)
+	/* Addressing usage */
+	#define EXCCAUSE_ADDRESS                UINT32_C(2)
+	/* External causes */
+	#define EXCCAUSE_EXTERNAL               UINT32_C(3)
+	/* Debug exception */
+	#define EXCCAUSE_DEBUG                  UINT32_C(4)
+	/* Syscall exception */
+	#define EXCCAUSE_SYSCALL                UINT32_C(5)
+	/* Hardware failure */
+	#define EXCCAUSE_HARDWARE               UINT32_C(6)
+	/* Memory management */
+	#define EXCCAUSE_MEMORY                 UINT32_C(7)
+	/* Coprocessor */
+	#define EXCCAUSE_CP_DISABLED            UINT32_C(8)
+	/*  Reserved 9-15  */
+
+不应在 V130(Vision_130) 上为异常原因 4（调试异常）/5（SYSCALL 异常）/8（协处理器异常）注册异常处理程序，为系统预留使用。
+需要注意的是：9-15 为预留类型，也需要略过不注册。
+
+离线调试方法如下：
+VDSP发生coredump时，Acore会把VDSP所有可能使用的memory空间(dram0/dram1/reserved
+ddr)全部写入指定的文件系统中，路径如下：（V130 没有iram， 可以忽略）
+
+.. code:: shell
+
+   #vdsp0
+   /log/coredump/
+
+
+
+新建restore.script.sh脚本，将memory
+dump文件的路径根据实际项目的存放路径设置，把得到的CPU寄存器复制到该脚本对应处，如下所示：
+
+.. code:: shell
+
+
+
+	python import thread_aware_rtos
+	python thread_aware_rtos.k.rtos_support.dump_analysis_mode = True
+	b main
+	run
+
+	restore vdsp0_ddr_1970-01-07-00-31-06.hex binary 0xB2400000
+	restore vdsp0_dram0_1970-01-07-00-31-06.hex binary 0x23000000
+	restore vdsp0_dram1_1970-01-07-00-31-06.hex binary 0x23080000
+
+	set $ar0 = 0xb2432d4e
+	set $ar1 = 0xb246e9a0
+	set $ar2 = 0x2
+	set $ar3 = 0xb246e840
+	set $ar4 = 0x18
+	set $ar5 = 0xb246e97c
+	set $ar6 = 0xb246e9d0
+	set $ar7 = 0xfffffffe
+	set $ar8 = 0xb2432e32
+	set $ar9 = 0xb246e990
+	set $ar10 = 0x47
+	set $ar11 = 0xb246e840
+	set $ar12 = 0x0
+	set $ar13 = 0xb246e858
+	set $ar14 = 0xb246e820
+	set $ar15 = 0x8
+	set $ar16 = 0xb244eb38
+	set $ar17 = 0xb246e6e0
+	set $ar18 = 0x47
+	set $ar19 = 0xb240cbd0
+	set $ar20 = 0xffffffff
+	set $ar21 = 0x0
+	set $ar22 = 0xb244f84c
+	set $ar23 = 0xff
+	set $ar24 = 0x7244a475
+	set $ar25 = 0xb246e9d0
+	set $ar26 = 0xb246ea00
+	set $ar27 = 0x6d3da
+	set $ar28 = 0x100
+	set $ar29 = 0xb246ea40
+	set $ar30 = 0xb244f84c
+	set $ar31 = 0x10
+	set $ps = 0x60020
+	set $windowstart = 0x45
+	set $windowbase = 0x2
+	set $pc = 0xb2432ae7
+
+	python thread_aware_rtos.k.rtos_support.XOS_initialized = True
+
+
+打开xt-gdb命令行(xplorer或者命令行模式均可)，如果执行环境缺少依赖，根据报错信息安装依赖。准备完成后，按照顺序执行如下操作：
+
+.. code:: shell
+
+   xt-gdb vdsp0 (可执行文件的目标文件)
+   (xt-gdb) >> source restore.script.sh
+   ctrl+c //取消运行
+   (xt-gdb) >> stepi
+   (xt-gdb) >> info threads  
+   (xt-gdb) >> bt 
+
+backtrace调试信息显示如下：
+
+.. code:: shell
+
+	(xt-gdb) bt
+	#0  _RMCDump () at /vdsp/bsp_project/coredump/RegDump.S:90
+	#1  0xf0050192 in Exc_Dump_Regs () at bsp_project/coredump/Exc_Dump_Regs.c:110
+	#2  0xf00502a8 in default_exchandler (frame=0xf3fddf10) at bsp_project/coredump/coredump.c:125
+	#3  0x0808100f in _GeneralException (cause=..., exccause=...) at ./xos_vectors_xea3_v2.S
+	#4  0xf00504b8 in hb_platform_init () at bsp_project/driver/devcontrol/devcontrol.c:152
+	#5  0xf0030306 in main (argc=1, argv=0xf0073704) at main.c:68
+
+
+Stack usage查看
+------------------
+
+Stack usage的说明建议阅读Xtensa® XOS Reference Manual Reference Manual：<VDSP安装路径>/xtensa/XtDevTools/downloads/<version>/docs/xos_rm.pdf。
+
+
+
+MPU配置
+----------
+
+目前部署的MPU主要两个作用，一是用来限制VDSP访问地址的范围，访问超过MPU允许的范围会报coredump错误，第二个作用是可以配置地址段的属性，详细介绍请参考Xtensa® System Software Reference Manual：<VDSP安装路径>/xtensa/XtDevTools/downloads/<version>/docs/xos_rm.pdf。
+
+VDSP地址映射以及MPU保护部分如下图所示，访问MPU保护地址范围会报coredump错误。
+
+.. image:: ./media/image_2.png
+   :align: center 
+   :alt:  
+
+报错log如下图所示，错误地址为0x0，表示访问了不允许访问的地址：
+
+.. image:: ./media/image_3.png
+   :align: center 
+   :alt:  
+
+目前对于VDSP地址的属性配置，主要包括三个部分：
+
+（1）对于ION空间的属性配置： XTHAL_MEM_WRITEBACK
+
+（2）对于两个共享内存区域的属性配置：XTHAL_MEM_NON_CACHEABLE
+
+（3）对于除（1）（2）外其他段的属性配置：XTHAL_MEM_WRITEBACK
+
+
+
+算子开发
+-----------
+
+算子开发相关参考: http://j6.doc.oe.hobot.cc/guide/ucp/plugin/dsp_develop/dsp_intro.html，
+
+或者参考： :doc:`VDSP sample <../sample_doc/platform_samples/sample_doc_platform_samples_vdsp_sample>`。
+
+
+Cadence文档路径位置
+----------------------
+
+安装Xplorer后，可通过如下位置<VDSP安装路径>/xtensa/XtDevTools/downloads/RI-2023.11/docs查看已下载的文档路径。
+
+

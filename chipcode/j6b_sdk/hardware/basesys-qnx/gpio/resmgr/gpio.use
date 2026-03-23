@@ -1,0 +1,13 @@
+GPIO driver
+
+Syntax
+%C [options] &
+
+Options:
+    -V      Driver version  
+    -v      Verbose level (default 0)
+
+Examples:
+
+    # Start GPIO
+    gpio_jplus &

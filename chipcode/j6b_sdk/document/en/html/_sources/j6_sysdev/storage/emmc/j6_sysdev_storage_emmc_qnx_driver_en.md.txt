@@ -1,0 +1,66 @@
+# How to use eMMC in QNX
+
+The J6X QNX system natively supports eMMC drivers. We can initialize eMMC and load the eMMC partitions using the following command.
+
+```
+devb-sdmmc-hobotj6x sdio addr=0x2500e200,irq=132,emmc blk naming=0#@ &
+
+##sdio configuration
+addr=addr         The address of the interface
+irq=req           The interrupt used by the controller
+emmc              eMMC device is connected to the interface
+##blk configuration
+blk               Open the blk dev support
+##naming
+naming=0#@        Set the partition name with GPT part name
+
+```
+
+For usage instructions regarding the devb-sdmmc-hobotj6x program, please refer to ~/hardware/bsp-qnx/src/hardware/devb/sdmmc/devb-sdmmc.use in the QNX source code.
+
+
+- Modification of Drive Strength​
+
+  Before QNX uses the eMMC, U‑Boot has already initialized the eMMC and configured the drive strength. When a change to the drive strength is required, you can directly modify the relevant drive‑strength settings in the U‑Boot eMMC pinmux driver.
+
+  Code location: uboot/drivers/mmc/hobot_mmc_pinmux.h
+
+  Drive‑strength definitions:
+
+  ```
+  #define DS_0  0
+  #define DS_1  1
+  #define DS_2  2
+  #define DS_3  3
+  #define DS_4  4
+  #define DS_5  5
+  #define DS_6  6
+  #define DS_7  7
+  #define DS_8  8
+  #define DS_9  9
+  #define DS_10 10
+  #define DS_11 11
+  #define DS_12 12
+  #define DS_13 13
+  #define DS_14 14
+  #define DS_15 15
+  ```
+
+  Example configuration:
+
+  ```
+  #if defined(CONFIG_HOBOT_J6B)
+  static const struct pinreg sdemmc_pins[] = {
+         PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_8, SD_CLK_FUNC, SD_CLK_CTRL),
+         PINREG(FUNC_0, OFF, ON, OFF, ON, DS_8, SD_CMD_FUNC, SD_CMD_CTRL),
+         PINREG(FUNC_0, OFF, ON, OFF, ON, DS_8, SD_DATA0_FUNC, SD_DATA0_CTRL),
+         PINREG(FUNC_0, OFF, ON, OFF, ON, DS_8, SD_DATA1_FUNC, SD_DATA1_CTRL),
+         PINREG(FUNC_0, OFF, ON, OFF, ON, DS_8, SD_DATA2_FUNC, SD_DATA2_CTRL),
+         PINREG(FUNC_0, OFF, ON, OFF, ON, DS_8, SD_DATA3_FUNC, SD_DATA3_CTRL),
+         PINREG(FUNC_0, OFF, ON, OFF, ON, DS_8, SD_DATA4_FUNC, SD_DATA4_CTRL),
+         PINREG(FUNC_0, OFF, ON, OFF, ON, DS_8, SD_DATA5_FUNC, SD_DATA5_CTRL),
+         PINREG(FUNC_0, OFF, ON, OFF, ON, DS_8, SD_DATA6_FUNC, SD_DATA6_CTRL),
+         PINREG(FUNC_0, OFF, ON, OFF, ON, DS_8, SD_DATA7_FUNC, SD_DATA7_CTRL),
+         PINREG(FUNC_0, OFF, OFF, ON, ON, DS_8, SD_DATA_STRB_FUNC, SD_DATA_STRB_CTRL),
+  };
+  ```

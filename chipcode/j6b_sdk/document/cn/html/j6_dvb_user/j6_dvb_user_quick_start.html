@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1. 快速部署指南</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../_static/js/custom.js?v=41abb715"></script>
+    <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="2. 镜像烧写工具使用" href="j6_dvb_user_image_burning/index.html" />
+    <link rel="prev" title="J6X开发板用户手册" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_dvb_user/j6_dvb_user_quick_start" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1. 快速部署指南 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link">J6X开发板用户手册</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">J6X开发板用户手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1. 快速部署指南 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1. 快速部署指南</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-dvb-user-j6-dvb-user-quick-start--page-root" class="md-nav__link">1. 快速部署指南</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#pc" class="md-nav__link">1.1. PC环境搭建</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.1.1. 串口/网口连接软件</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.1.2. 地平线烧写工具</a>
+        </li>
+        <li class="md-nav__item"><a href="#tftp" class="md-nav__link">1.1.3. TFTP服务器建立及文件传输</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#windows-tftp" class="md-nav__link">1.1.3.1. Windows TFTP服务器</a>
+        </li>
+        <li class="md-nav__item"><a href="#linux-tftp" class="md-nav__link">1.1.3.2. Linux TFTP服务器</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.1.3.3. 板端通过TFTP下载</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#u-boot" class="md-nav__link">1.1.3.3.1. U-Boot命令行</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#nfs" class="md-nav__link">1.1.4. NFS服务器建立及文件传输</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#windows-nfs" class="md-nav__link">1.1.4.1. Windows NFS服务器</a>
+        </li>
+        <li class="md-nav__item"><a href="#linux-nfs" class="md-nav__link">1.1.4.2. Linux NFS服务器</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.1.4.3. 板端挂载NFS服务器</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#j6x" class="md-nav__link">1.2. J6X平台简介</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.2.1. 硬件环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#software-env" class="md-nav__link">1.2.2. 软件环境</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.2.2.1. 软件目录结构</a>
+        </li>
+        <li class="md-nav__item"><a href="#acore" class="md-nav__link">1.2.2.2. ACORE镜像编译环境搭建</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">1.2.2.3. VDSP镜像编译环境搭建</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#pc" class="md-nav__link">1.1. PC环境搭建</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">1.1.1. 串口/网口连接软件</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id3" class="md-nav__link">1.1.2. 地平线烧写工具</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#tftp" class="md-nav__link">1.1.3. TFTP服务器建立及文件传输</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#nfs" class="md-nav__link">1.1.4. NFS服务器建立及文件传输</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x" class="md-nav__link">1.2. J6X平台简介</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id6" class="md-nav__link">1.2.1. 硬件环境</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#software-env" class="md-nav__link">1.2.2. 软件环境</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_dvb_user_image_burning/index.html" class="md-nav__link">2. 镜像烧写工具使用</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="boot_checking/index.html" class="md-nav__link">3. 系统启动检查</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_dvb_user_multi_console.html" class="md-nav__link">4. 多路控制台支持</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_dvb_user_camera_usage.html" class="md-nav__link">5. 摄像头使用方法</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-dvb-user-j6-dvb-user-quick-start--page-root" class="md-nav__link">1. 快速部署指南</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#pc" class="md-nav__link">1.1. PC环境搭建</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.1.1. 串口/网口连接软件</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.1.2. 地平线烧写工具</a>
+        </li>
+        <li class="md-nav__item"><a href="#tftp" class="md-nav__link">1.1.3. TFTP服务器建立及文件传输</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#windows-tftp" class="md-nav__link">1.1.3.1. Windows TFTP服务器</a>
+        </li>
+        <li class="md-nav__item"><a href="#linux-tftp" class="md-nav__link">1.1.3.2. Linux TFTP服务器</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.1.3.3. 板端通过TFTP下载</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#u-boot" class="md-nav__link">1.1.3.3.1. U-Boot命令行</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#nfs" class="md-nav__link">1.1.4. NFS服务器建立及文件传输</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#windows-nfs" class="md-nav__link">1.1.4.1. Windows NFS服务器</a>
+        </li>
+        <li class="md-nav__item"><a href="#linux-nfs" class="md-nav__link">1.1.4.2. Linux NFS服务器</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.1.4.3. 板端挂载NFS服务器</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#j6x" class="md-nav__link">1.2. J6X平台简介</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.2.1. 硬件环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#software-env" class="md-nav__link">1.2.2. 软件环境</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.2.2.1. 软件目录结构</a>
+        </li>
+        <li class="md-nav__item"><a href="#acore" class="md-nav__link">1.2.2.2. ACORE镜像编译环境搭建</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp" class="md-nav__link">1.2.2.3. VDSP镜像编译环境搭建</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="j6-dvb-user-j6-dvb-user-quick-start--page-root"><span class="section-number">1. </span>快速部署指南<a class="headerlink" href="#j6-dvb-user-j6-dvb-user-quick-start--page-root" title="Link to this heading">¶</a></h1>
+<p>快速部署指南将会介绍部分开发板及产品的快速部署步骤，细节请参考以下章节。</p>
+<section id="pc">
+<h2 id="pc"><span class="section-number">1.1. </span>PC环境搭建<a class="headerlink" href="#pc" title="Link to this heading">¶</a></h2>
+<section id="id2">
+<h3 id="id2"><span class="section-number">1.1.1. </span>串口/网口连接软件<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>PC 需配备支持以下两种通讯方式的软件，以实现与开发板的连接：</p>
+<ul class="simple">
+<li><p>通过 USB 与开发板串口通讯；</p></li>
+<li><p>通过网口以 SSH 协议与开发板通讯。</p></li>
+</ul>
+<p>当使用Windows通过串口连接J6X开发板时，需要注意如下事项：</p>
+<ol class="arabic simple">
+<li><p>安装对应驱动，驱动下载链接：<a class="reference external" href="http://www.ftdichip.cn/Drivers/VCP.htm">http://www.ftdichip.cn/Drivers/VCP.htm</a>。</p></li>
+<li><p>驱动安装后识别出的四个COM口，选择顺序从一开始，第三个COM口是ACORE，第四个COM口是MCU。</p></li>
+<li><p>串口波特率：921600。</p></li>
+</ol>
+</section>
+<section id="id3">
+<h3 id="id3"><span class="section-number">1.1.2. </span>地平线烧写工具<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>地平线烧写工具将用于给开发板上的核心板烧写系统。具体细节请参考 <a class="reference internal" href="j6_dvb_user_image_burning/index.html"><span class="doc">镜像烧写工具使用</span></a> 。</p>
+</section>
+<section id="tftp">
+<h3 id="tftp"><span class="section-number">1.1.3. </span>TFTP服务器建立及文件传输<a class="headerlink" href="#tftp" title="Link to this heading">¶</a></h3>
+<section id="windows-tftp">
+<h4 id="windows-tftp"><span class="section-number">1.1.3.1. </span>Windows TFTP服务器<a class="headerlink" href="#windows-tftp" title="Link to this heading">¶</a></h4>
+<p>使用”tftp_win32”或任意Windows下的tftp服务器程序。</p>
+</section>
+<section id="linux-tftp">
+<h4 id="linux-tftp"><span class="section-number">1.1.3.2. </span>Linux TFTP服务器<a class="headerlink" href="#linux-tftp" title="Link to this heading">¶</a></h4>
+<p>安装tftp程序，并创建目录。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>tftpd-hpa
+sudo<span class="w"> </span>mkdir<span class="w"> </span>/tftpboot
+</pre></div>
+</div>
+<p>编辑tftpd-hpa设置。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>vi<span class="w"> </span>/etc/default/tftpd-hpa
+</pre></div>
+</div>
+<p>进入vi编辑界面后，将以下内容键入文件，服务器根文件夹将会被设置为：“/tftpboot”。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">TFTP_USERNAME</span><span class="o">=</span><span class="s2">"tftp"</span>
+<span class="nv">TFTP_DIRECTORY</span><span class="o">=</span><span class="s2">"/tftpboot"</span>
+<span class="nv">TFTP_ADDRESS</span><span class="o">=</span><span class="s2">"[::]:69"</span>
+<span class="nv">TFTP_OPTIONS</span><span class="o">=</span><span class="s2">"-l -c -s"</span>
+</pre></div>
+</div>
+<p>PC端ip设为xx.xx.xx.xx，最好和板子配置为同一网段：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ifconfig<span class="w"> </span><span class="o">{</span>eth_device<span class="o">}</span><span class="w"> </span>xx.xx.xx.xx
+</pre></div>
+</div>
+<p>重启tftp服务器并应用配置：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>service<span class="w"> </span>tftpd-hpa<span class="w"> </span>restart
+</pre></div>
+</div>
+<p>请将内核镜像放入/tftpboot目录。</p>
+</section>
+<section id="id4">
+<h4 id="id4"><span class="section-number">1.1.3.3. </span>板端通过TFTP下载<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h4>
+<section id="u-boot">
+<h5 id="u-boot"><span class="section-number">1.1.3.3.1. </span>U-Boot命令行<a class="headerlink" href="#u-boot" title="Link to this heading">¶</a></h5>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenv<span class="w"> </span>serverip<span class="w"> </span>xx.xx.xx.xx<span class="w"> </span><span class="c1">#PC端ip</span>
+setenv<span class="w"> </span>ipaddr<span class="w"> </span>xx.xx.xx.xx<span class="w"> </span><span class="c1">#与PC同网段ip</span>
+setenv<span class="w"> </span>gatewayip<span class="w"> </span>xx.xx.xx.1<span class="w"> </span><span class="c1">#ip地址对应的网关</span>
+tftpboot<span class="w"> </span>&lt;target<span class="w"> </span>addr&gt;<span class="w"> </span>&lt;relative<span class="w"> </span>file<span class="w"> </span>path&gt;
+</pre></div>
+</div>
+<p>在有些网络情况下，需要设置mac地址，可以通过下面命令进行设置：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>env<span class="w"> </span>del<span class="w"> </span>-f<span class="w"> </span>ethaddr<span class="w"> </span><span class="c1"># 删除ethaddr环境变量</span>
+setenv<span class="w"> </span>ethaddr<span class="w"> </span>xx:xx:xx:xx:xx:xx<span class="w">  </span><span class="c1"># 设置ethaddr环境变量</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="nfs">
+<h3 id="nfs"><span class="section-number">1.1.4. </span>NFS服务器建立及文件传输<a class="headerlink" href="#nfs" title="Link to this heading">¶</a></h3>
+<section id="windows-nfs">
+<h4 id="windows-nfs"><span class="section-number">1.1.4.1. </span>Windows NFS服务器<a class="headerlink" href="#windows-nfs" title="Link to this heading">¶</a></h4>
+<p>可以在PC内使用任意NFS服务程序。</p>
+</section>
+<section id="linux-nfs">
+<h4 id="linux-nfs"><span class="section-number">1.1.4.2. </span>Linux NFS服务器<a class="headerlink" href="#linux-nfs" title="Link to this heading">¶</a></h4>
+<p>安装NFS：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>nfs-kernel-server
+</pre></div>
+</div>
+<p>配置NFS：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
+mkdir<span class="w"> </span>nfs
+sudo<span class="w"> </span>vim<span class="w"> </span>/etc/exports
+/home/<span class="nv">$USER</span>/nfs<span class="w"> </span>xx.xx.*.*<span class="o">(</span>sync,rw,no_root_squash<span class="o">)</span>
+sudo<span class="w"> </span>exportfs<span class="w"> </span>-a
+</pre></div>
+</div>
+<p>重启rpcbind服务：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>service<span class="w"> </span>rpcbind<span class="w"> </span>restart
+</pre></div>
+</div>
+<p>重启NFS服务：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>service<span class="w"> </span>nfs-kernel-server<span class="w"> </span>restart
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h4 id="id5"><span class="section-number">1.1.4.3. </span>板端挂载NFS服务器<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
+<p>配置ip，假设启用的网络设备是dwceqos1，具体使用的网络设备需要结合实际使用的网络配置：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ifconfig<span class="w"> </span>dwceqos1<span class="w"> </span>inet<span class="w"> </span>xx.xx.xx.xx<span class="w"> </span>netmask<span class="w"> </span>xx.xx.xx.xx
+</pre></div>
+</div>
+<p>在有些网络情况下需要配置mac地址，配置方法如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ifconfig<span class="w"> </span>dwceqos1<span class="w"> </span>down
+ifconfig<span class="w"> </span>dwceqos1<span class="w"> </span>ether<span class="w"> </span>xx:xx:xx:xx:xx:xx
+ifconfig<span class="w"> </span>dwceqos1<span class="w"> </span>up
+</pre></div>
+</div>
+<p>挂载PC服务器文件夹于指定文件夹，比如“/map/nfs”：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>/map/nfs
+fs-nfs3<span class="w"> </span>xx.xx.xx.xx:/home/<span class="nv">$USER</span>/nfs<span class="w"> </span>/map/nfs
+</pre></div>
+</div>
+<p>挂载成功后，PC上nfs文件夹内文件可以直接在板端进行读取/写入/执行等操作（配置权限后）。</p>
+</section>
+</section>
+</section>
+<section id="j6x">
+<h2 id="j6x"><span class="section-number">1.2. </span>J6X平台简介<a class="headerlink" href="#j6x" title="Link to this heading">¶</a></h2>
+<section id="id6">
+<h3 id="id6"><span class="section-number">1.2.1. </span>硬件环境<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p>Main域：</p>
+<ul class="simple">
+<li><p>支持2路MIPI CSI RX接口</p></li>
+<li><p>支持1路MIPI CSI TX接口</p></li>
+<li><p>支持4路I2C接口</p></li>
+<li><p>支持1路UART接口</p></li>
+<li><p>支持2路1Gb Ethernet接口，支持TSN（时间敏感网络）</p></li>
+<li><p>支持4路LPWM接口，用于曝光同步</p></li>
+<li><p>支持1路EMMC接口</p></li>
+<li><p>支持32bit LPDDR5/4/4x memory接口</p></li>
+</ul>
+<p>MCU域：</p>
+<ul class="simple">
+<li><p>支持1路1Gb Ethernet接口</p></li>
+<li><p>支持2路SPI master接口</p></li>
+<li><p>支持6路CAN-FD接口</p></li>
+<li><p>支持2路I2C接口</p></li>
+<li><p>支持2路UART接口</p></li>
+<li><p>支持1路LIN接口</p></li>
+<li><p>支持9路ADC接口</p></li>
+<li><p>支持1路xSPI接口连接NOR Flash</p></li>
+</ul>
+</section>
+<section id="software-env">
+<span id="id7"></span><h3 id="software-env"><span class="section-number">1.2.2. </span>软件环境<a class="headerlink" href="#software-env" title="Link to this heading">¶</a></h3>
+<p>以下3小节分别介绍了软件目录结构、ACORE和VDSP编译环境的搭建，具体编译方法请参考 <a class="reference internal" href="../j6_sysdev/build/index.html"><span class="doc">Build与生成镜像</span></a> 。</p>
+<section id="id8">
+<h4 id="id8"><span class="section-number">1.2.2.1. </span>软件目录结构<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h4>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>软件目录名</strong></p></td>
+<td><p><strong>目录说明</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>build_tools</p></td>
+<td><p>编译工具目录</p></td>
+</tr>
+<tr class="row-odd"><td><p>build_tools/hobot_tools</p></td>
+<td><p>horizon工具目录</p></td>
+</tr>
+<tr class="row-even"><td><p>build_tools/kbuild_tools</p></td>
+<td><p>kbuild工具目录</p></td>
+</tr>
+<tr class="row-odd"><td><p>document</p></td>
+<td><p>芯片开发文档</p></td>
+</tr>
+<tr class="row-even"><td><p>device</p></td>
+<td><p>编译配置目录</p></td>
+</tr>
+<tr class="row-odd"><td><p>device/common</p></td>
+<td><p>通用配置目录</p></td>
+</tr>
+<tr class="row-even"><td><p>device/horizon</p></td>
+<td><p>项目配置目录</p></td>
+</tr>
+<tr class="row-odd"><td><p>external</p></td>
+<td><p>第三方执行程序源代码目录</p></td>
+</tr>
+<tr class="row-even"><td><p>hbbin</p></td>
+<td><p>非开源二进制文件</p></td>
+</tr>
+<tr class="row-odd"><td><p>hbre</p></td>
+<td><p>存放应用态工程</p></td>
+</tr>
+<tr class="row-even"><td><p>hardware</p></td>
+<td><p>驱动目录</p></td>
+</tr>
+<tr class="row-odd"><td><p>prebuilt</p></td>
+<td><p>第三方工具和库</p></td>
+</tr>
+<tr class="row-even"><td><p>uboot</p></td>
+<td><p>SPL和U-Boot源代码目录</p></td>
+</tr>
+<tr class="row-odd"><td><p>test</p></td>
+<td><p>sample程序</p></td>
+</tr>
+<tr class="row-even"><td><p>tools</p></td>
+<td><p>地平线自研工具目录</p></td>
+</tr>
+<tr class="row-odd"><td><p>vdsp_fw</p></td>
+<td><p>vdsp_fw模块源码</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="acore">
+<h4 id="acore"><span class="section-number">1.2.2.2. </span>ACORE镜像编译环境搭建<a class="headerlink" href="#acore" title="Link to this heading">¶</a></h4>
+<p>开始编译前需要配置好QNX license和工具链，比如执行：source build_tools/Compiler/qnx800/qnxsdp-env.sh。</p>
+<p>进入代码根目录，执行make lunch命令，选择合适的选项，再执行source envsetup.sh命令。</p>
+<p>docker编译</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>user.name@hz-server-1:~/work/J6/soc$<span class="w"> </span>bdall
+</pre></div>
+</div>
+<p>非docker编译</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>user.name@hz-server-1:~/work/J6/soc$<span class="w"> </span>./build.sh<span class="w"> </span>all
+</pre></div>
+</div>
+</section>
+<section id="vdsp">
+<h4 id="vdsp"><span class="section-number">1.2.2.3. </span>VDSP镜像编译环境搭建<a class="headerlink" href="#vdsp" title="Link to this heading">¶</a></h4>
+<p>VDSP需要在安装了Cadence VDSP License/xplorer/VDSP
+配置核的PC上进行编译，具体编译命令如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>vdsp_fw
+bash<span class="w"> </span>make.sh
+</pre></div>
+</div>
+<span class="target" id="section-9"></span></section>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="J6X开发板用户手册"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> J6X开发板用户手册 </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_dvb_user_image_burning/index.html" title="2. 镜像烧写工具使用"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">2. </span>镜像烧写工具使用 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

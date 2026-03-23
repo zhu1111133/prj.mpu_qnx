@@ -1,0 +1,357 @@
+Integration Guide
+=====================================================================
+* GPIO mode supports the following scenarios:
+
+    * Rising edge detection
+
+    * Falling edge detection
+
+    * Dual-edge detection
+
+    * Edge counting (requires interrupts, counts from 0 to 4294967295 in a loop)
+
+* PWM mode supports the following scenarios:
+
+    * Edge timestamp measurement (DMA mode requires 64-byte alignment of the buffer's first address)
+
+    * Duty cycle and period measurement
+
+    * Edge counting (requires no interrupts, counts from 0 to 65535 in a loop)
+
+* Measuring PWM duty cycle requires reading the level status in an interrupt to determine the edge type. Therefore, the ICU interrupt must respond promptly; otherwise, the edge type may be incorrectly determined, resulting in an inverted duty cycle measurement.
+
+* PWM measurement period, duty cycle, and timestamp units are all tick counts. The Pwm module's reference clock frequency is: :ref:`Reference Clock Frequency <Clock Config>`.
+
+
+
+.. code:: c
+
+    Tick frequency = clock source frequency / division factor
+    j6b: clock source frequency = 200M
+
+
+The division factor is configured in EB. The division factor = the configured division factor + 1:
+
+.. image:: media_en/clock_div.png 
+    :align: center
+
+
+EB Configuration
+---------------------------------------------------------------------
+
+IcuGeneral
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media_en/icu_eb_cfg_0.png
+    :align: center
+
+IcuDevErrorDetect: Whether to enable the Det Error Detect function.
+
+IcuDebounceEnable: In GPIO mode, controls whether to enable the Debounce function.
+
+
+IcuConfigSet
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media_en/icu_eb_cfg_1.png
+    :align: center
+
+IcuMaxChannel: The maximum number of channels configured, equal to the number of channels configured in the IcuChannel module.
+
+
+IcuOptionalApis
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media_en/icu_eb_cfg_2.png
+    :align: center
+
+AUTOSAR_ECUC standard configuration, controls whether related APIs are enabled.
+
+IcuAutosarExt
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media_en/icu_eb_cfg_3.png
+    :align: center
+
+IcuGetInputLevelApi: Whether to enable the API related to getting the input pin level.
+
+
+IcuPwm
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Used to configure the input capture function in PWM mode.
+
+.. image:: media_en/icu_eb_cfg_j6b_4.png
+    :align: center
+
+Mcu Core Type: Select the chip type.
+
+Pwm Module Id: Select the PWM module ID. PWM channels in the same module share one interrupt.
+
+Icu operation core Id: The core where the PWM module is located.
+
+.. image:: media_en/icu_eb_cfg_5.png
+    :align: center
+
+Pwm Channel: Select the channel number.
+
+Update Timestamp In Interrupt: When capturing edge timestamps, select whether to read the timestamp via interrupt.
+
+Channel Time Stamp buffer Type: When capturing edge timestamps and reading timestamps via interrupt, select the buffer type. ICU_LINEAR_BUFFER: Stops collecting after the buffer is full. ICU_CIRCULAR_BUFFER: Circular mode, after the buffer is full, writing restarts from the beginning.
+
+Channel DMA Enable: When capturing edge timestamps, select whether to read the timestamp via DMA.
+
+Channel Edge Mode: When capturing edge timestamps or the number of edges, select the edge type.
+
+Channel Interrupt: Controls whether to enable the channel interrupt. Channel Measure Type: When using the measurement function, select the parameter to be measured: period, duty cycle, or high/low level duration.
+
+Channel Interrupt Notification Enable: Controls whether the interrupt mode callback function is enabled.
+
+Interrupt Notification Callback function: Interrupt mode callback function.
+
+Channel DMA Complete Notification Enable: Controls whether the DMA mode callback function is enabled.
+
+DMA complete Callback function: DMA mode callback function.
+
+Channel Glitch Filter Threshold: Controls the hardware filter threshold, in PWM ticks.
+
+Glitch Filter Enable: Controls whether the hardware filter is enabled.
+
+Channel Clock Division Ratio: PWM channel clock division ratio. Division ratio = configured division ratio + 1.  Clock source frequency reference: :ref:`Reference Clock Frequency <Clock Config>`.
+
+
+IcuGpio
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Used to configure the input capture function in GPIO mode.
+
+.. image:: media_en/icu_eb_cfg_j6b_6.png
+    :align: center
+
+MCU Core Type: Select the chip type.
+
+GPIO Module ID: Select the GPIO module ID. GPIO channels within the same module share one interrupt.
+
+GPIO operation core ID: The core where the GPIO module is located.
+
+.. image:: media_en/icu_eb_cfg_7.png
+    :align: center
+
+GPIO Edge Select: The type of edge to be captured.
+
+GPIO Channel ID: Select the GPIO channel under the current GPIO module.
+
+GPIO Notification Interrupt Enable: Controls whether to enable the channel callback function.
+
+GPIO Notification Callback function: Configure the channel callback function name.
+
+IcuChannel
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Configure the IcuChannel, selecting the corresponding PWM channel or GPIO channel.
+
+.. image:: media_en/icu_eb_cfg_8.png
+    :align: center
+
+
+Sequence
+---------------------------------------------------------------------
+Some sequenc diagrams using the ICU module are shown below:
+
+The following sequence diagrams are from AUTOSAR_SWS_IcuDriver.pdf.
+
+**Icu_Init**
+
+|init|
+
+**Icu_DeInit**
+
+|deinit|
+
+**Icu_SetActivationCondition**
+
+|setactivation|
+
+**Icu_DisableNotification**
+
+|disablenotification|
+
+**Icu_EnableNotification**
+
+|enablenotification|
+
+|setactivation1|
+
+**Icu_GetInputState**
+
+|getinputstate|
+
+**Icu Timestamping**
+
+|starttimestamp|
+
+|timestamps|
+
+**Icu Edge Counting**
+
+|enableedgecount|
+
+**Icu_GetTimeElapsed**
+
+|gettimeelapsed|
+
+**Icu_GetDutyCycleValues**
+
+|gettimeelapsed1|
+
+
+Memmap
+---------------------------------------------------------------------
++----------------------------------------+---------------+-------------------------+
+| **Section name**                       | **Type of     | **Description**         |
+|                                        | section**     |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        |               | Start of Memory Section |
+| ICU_START_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data         |
+|                                        | Data          |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        |               | End of Memory Section   |
+| ICU_STOP_SEC_CONFIG_DATA_UNSPECIFIED   | Configuration | for Config Data         |
+|                                        | Data          |                         |
++----------------------------------------+---------------+-------------------------+
+| ICU_START_SEC_CODE                     | Code          | Start of memory Section |
+|                                        |               | for Code                |
++----------------------------------------+---------------+-------------------------+
+| ICU_STOP_SEC_CODE                      | Code          | End of memory Section   |
+|                                        |               | for Code                |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | Used for variables,     |
+| ICU_START_SEC_VAR_CLEARED_UNSPECIFIED  |               | structures, arrays.     |
+|                                        |               | These variables are     |
+|                                        |               | initialized with zero   |
+|                                        |               | after every reset.      |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | End of above section.   |
+| ICU_STOP_SEC_VAR_CLEARED_UNSPECIFIED   |               |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        | Constant      | Start of Memory Section |
+| ICU_START_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data       |
++----------------------------------------+---------------+-------------------------+
+|                                        | Constant      | End of Memory Section   |
+| ICU_STOP_SEC_VAR_CONST_UNSPECIFIED     |               | for Constant Data       |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | Used for variables,     |
+| ICU_START_SEC_VAR_INIT_UNSPECIFIED     |               | structures, arrays.     |
+|                                        |               | These variables are     |
+|                                        |               | initialized with        |
+|                                        |               | certain values after    |
+|                                        |               | every reset.            |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | End of above section.   |
+| ICU_STOP_SEC_VAR_INIT_UNSPECIFIED      |               |                         |
++----------------------------------------+---------------+-------------------------+
+
+IRQ
+---------------------------------------------------------------------
+
+
+
++-----------------------+-----------+-------------------+
+|  **ISR Function**     |  **IRQ**  | **Description**   |
++-----------------------+-----------+-------------------+
+|   Gpio0_ExtIsr        |   55      |    Gpio Mode      |
++-----------------------+-----------+-------------------+
+|   Gpio1_ExtIsr        |   56      |    Gpio Mode      |
++-----------------------+-----------+-------------------+
+|   Gpio2_ExtIsr        |   171     |    Gpio Mode      |
++-----------------------+-----------+-------------------+
+|  Icu_Lld_Pwm0Isr      |   78      |    Pwm Mode       |
++-----------------------+-----------+-------------------+
+
+.. attention::
+
+    In PWM mode, there are two types of interrupt handling functions: Icu_PwmxIsr and Icu_PwmxChIsr, where x represents the PWM IP number. Icu_PwmxIsr handles interrupts for all channels of the IP, while Icu_PwmxChIsr handles interrupts for a specific channel. 
+
+    If all PWM channels of the same IP do not have output and only the input function is used, then Icu_PwmxIsr is applicable. 
+
+    If some PWM channels on the same IP are used for PWM output and others for ICU input, then Icu_PwmxChIsr is applicable to avoid conflicts with the PWM output channels.  Note that the function parameter for Icu_PwmxChIsr is the hardware channel number.
+
+
+.. _ICU Multicore Cfg:
+
+Multicore Support
+---------------------------------------------------------------------
+
+Limitations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* For J6B, there are three GPIO banks: GPIO0, GPIO1, and GPIO_AON. I/O pins within the same GPIO bank can only be assigned to a single core and cannot be shared across cores.
+
+* PWM channels corresponding to the same PWM IP can only be bound to a single core and cannot be shared across cores.
+
+* Each core can independently execute Icu_Init and Icu_DeInit interfaces without affecting other cores.
+
+* When binding a specific ICU channel to a core, ensure that the corresponding interrupt is also assigned to the same core.
+
+* Users can configure ICU channels to run on different cores using the EB configuration tool.
+
+ICU Interrupt Core Binding Instructions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following figure illustrates an ICU interrupt core binding method based on the OS configuration tool, which customers can use as a reference:  
+
+.. image:: media_en/Icu_muticore1.png
+    :align: center
+
+ICU Multicore EB Configuration Method
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+ICU supports configuring different GPIO groups or PWM IPs to specific cores using the EB tool. The configuration method is shown in the figure below: 
+
+.. image:: media_en/Icu_muticore2.png
+    :align: center
+
+* In the figure, Gpio Module Id represents the GPIO group.
+
+* In the figure, Gpio Operation core Id represents the MCU core assigned to run the specified GPIO group.
+
+Other
+---------------------------------------------------------------------
+None.
+
+.. |init| image:: media_en/init.png
+   
+   
+.. |deinit| image:: media_en/deinit.png
+   
+   
+.. |setactivation| image:: media_en/setactivation.png
+   
+   
+.. |disablenotification| image:: media_en/disablenotification.png
+   
+   
+.. |enablenotification| image:: media_en/enablenotification.png
+   
+   
+.. |setactivation1| image:: media_en/setactivation1.png
+   
+   
+.. |getinputstate| image:: media_en/getinputstate.png
+   
+   
+.. |starttimestamp| image:: media_en/starttimestamp.png
+   
+   
+.. |timestamps| image:: media_en/timestamps.png
+   
+   
+.. |enableedgecount| image:: media_en/enableedgecount.png
+   
+   
+.. |gettimeelapsed| image:: media_en/gettimeelapsed.png
+   
+   
+.. |gettimeelapsed1| image:: media_en/gettimeelapsed1.png
+   
+   

@@ -1,0 +1,237 @@
+Power Management Sample
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Function Overview
+--------------------
+
+This document demonstrates, through examples, how to read and write boot flags via relevant interfaces, as well as how to control and query the power state of the main domain.
+
+Example Code for Main Domain Power Control and Status Query
+---------------------------------------------------------------
+
+Please refer to the related code in ``Service/Cmd_Utility/power_sample_cmd/src/PowerControl.c`` of the release:
+
+.. code:: c
+
+    // PowerControl.c code
+    #include "Os.h"
+    #include "Log.h"
+    #include "Pmu.h"
+    #include "Boot.h"
+    #include "Shell_Port.h"
+    #include "PowerControl.h"
+
+    // Definition of main domain power status
+    #define MAINDOMAIN_STATUS_UNINIT      (0U)
+    #define MAINDOMAIN_STATUS_RUNNING     (1U)
+    #define MAINDOMAIN_STATUS_PRESUSPEND  (2U)
+    #define MAINDOMAIN_STATUS_SUSPEND     (3U)
+    #define MAINDOMAIN_STATUS_PREPOWEROFF (4U)
+    #define MAINDOMAIN_STATUS_POWEROFF    (5U)
+    #define MAINDOMAIN_STATUS_MAX         (6U)
+
+
+    // ..... other non-critical code omitted
+
+    // The following command-line code mainly verifies Acore power control/status interfaces
+    extern Std_ReturnType Pmu_MainDomainStatusGet(uint32 *Status);
+    int testmainpower(uint32 onoff)
+    {
+        uint32 oldbootflag = 0;
+        uint32 newbootflag = 0;
+        uint32 mainstatus = 0;
+        uint32 try_time = 0;
+
+
+        if (onoff == 0) {
+            // Power down main domain
+            hb_PM_RequestSt(MAINSTATE_OFF_ST);
+        } else {
+            // Power up main domain
+            hb_PM_RequestSt(MAINSTATE_ON_ST);
+        }
+
+
+        // Power off the main domain
+        // Perform status queries for a period of time
+        if (onoff == 0) {
+            do {
+                if(E_OK == Pmu_MainDomainStatusGet(&mainstatus)) {
+                        LogSync("get main power status :%d\r\n", mainstatus);
+                        if (mainstatus == MAINDOMAIN_STATUS_POWEROFF) {
+                        LogSync("get main power status in power off\r\n");
+                        break;
+                    } else {
+                        LogSync("main power status in power off, try again\r\n");
+                    }
+                } else {
+                    LogSync("get main power status failed\r\n");
+                }
+                try_time++;
+            }while (try_time < 1000);
+        }
+
+        // Power on the main domain
+        // Perform status queries for a period of time
+        if (onoff == 1) {
+            do {
+                if(E_OK == Pmu_MainDomainStatusGet(&mainstatus)) {
+                        LogSync("get main power status :%d\r\n", mainstatus);
+                        if (mainstatus == MAINDOMAIN_STATUS_RUNNING) {
+                        LogSync("get main power status in running\r\n");
+                        break;
+                    } else {
+                        LogSync("main power status in running, try again\r\n");
+                    }
+                } else {
+                    LogSync("get main power status failed\r\n");
+                }
+                try_time++;
+            }while (try_time < 1000);
+        }
+
+        // Call relevant BootFlag interfaces
+        // Verify that boot flag read/write operations are functioning correctly
+        if (E_OK == Bl_MainDomainBootFlagGet(&oldbootflag)) {
+            LogSync("get main boot flag done:%d\r\n", oldbootflag);
+
+            newbootflag = MAINDOMAIN_BOOTFLAG_RESUME;
+            if (E_OK == Bl_MainDomainBootFlagSet(newbootflag)) {
+                LogSync("set main boot flag done:%d\r\n", newbootflag);
+            } else {
+                LogSync("set main boot flag failed\r\n");
+            }
+        }
+
+            if (E_OK == Bl_MainDomainBootFlagSet(oldbootflag)) {
+                LogSync("restore main boot flag done:%d\r\n", oldbootflag);
+            } else {
+                LogSync("restore main boot flag failed\r\n");
+            }
+        } else {
+            LogSync("get main boot flag failed\r\n");
+        }
+
+        return 0;
+    }
+    SHELL_EXPORT_CMD(
+    SHELL_CMD_PERMISSION(0)|SHELL_CMD_TYPE(SHELL_TYPE_CMD_FUNC)|SHELL_CMD_DISABLE_RETURN,
+    testmainpower, testmainpower, test main power on/off);
+    #if defined(__CC_ARM)
+        #pragma ghs reference shellCommandtestmainpower
+    #endif
+
+.. attention::
+
+    Note that screenshots in the following sections may vary slightly across different versions; as long as the key information matches, it is acceptable.
+    Please further verify using the validation methods mentioned.
+
+MCU Power Control Interface and Commands for Acore
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+.. code:: c
+
+    // Required header file
+    #include "Power_Manager_Cust.h"
+
+    // Power off Acore
+    hb_PM_RequestSt(MAINSTATE_OFF_ST);
+
+    // Power on Acore
+    hb_PM_RequestSt(MAINSTATE_ON_ST);
+
+
+
+In the Horizon release, the following commands can be used:
+
+.. code:: bash
+
+    testmainpower 0 # Powers off Acore, and queries bootflag and power status
+    testmainpower 1 # Powers on Acore, and queries bootflag and power status
+
+Verification:
+
+1. When powering off Acore, the MCU will output logs similar to:
+
+.. image:: ./media_en/power_control/power_off_main.png
+
+At this point, the MCU operates normally, while Acore is powered off and thus the serial port cannot interact.
+
+2. When powering on Acore, the MCU will generate extensive logs. After the MCU completes the related procedures, the following key log appears:
+
+.. image:: ./media_en/power_control/power_on_mcu.png
+
+Meanwhile, Acore will boot into the system:
+
+.. image:: ./media_en/power_control/power_on_main_qnx.png
+
+and normal command-line interaction becomes possible.
+
+MCU Bootflag Read/Write Interface and Commands
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: c
+
+    // Required header file
+    #include "Boot.h"
+
+    // Set bootflag
+    Std_ReturnType Bl_MainDomainBootFlagSet(uint32 Flag);
+
+    // Get bootflag
+    Std_ReturnType Bl_MainDomainBootFlagGet(uint32 *Flag);
+
+In the Horizon release, the following commands can be used:
+
+.. code:: bash
+
+    testmainpower 0 # Powers off Acore, and queries bootflag and power status
+    testmainpower 1 # Powers on Acore, and queries bootflag and power status
+
+Verification:
+
+.. image:: ./media_en/power_control/boot_flag.png
+
+The example code attempts to read, modify, and restore the bootflag; the numbers shown correspond to specific boot flags, which can be referenced in the relevant header files.
+
+MCU Interface and Commands for Reading Acore Power Status
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: c
+
+    // Header files to be included
+    #include "Pmu.h"
+
+    // Get main power status
+    Std_ReturnType Pmu_MainDomainStatusGet(uint32 *Status);
+
+In Horizon versions, the following command can be used:
+
+.. code:: bash
+
+    getmainstatus # Query main power status
+
+Verification result:
+
+.. image:: ./media_en/power_control/main_power_status.png
+
+The example code attempts to retrieve the status and prints the Acore power status obtained via the function.
+
+J6X full power-down example
+------------------------------
+
+After calling the corresponding interface, both MCU and Acore are powered off, and neither command line remains accessible. To restart, a complete power cycle is required.
+
+Full power-down interface description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+.. code:: c
+
+    // Header files to be included
+    #include "Power_Manager_Cust.h"
+
+    hb_PM_RequestSt(SYSSTATE_SHUTDOWN_ST);
+
+

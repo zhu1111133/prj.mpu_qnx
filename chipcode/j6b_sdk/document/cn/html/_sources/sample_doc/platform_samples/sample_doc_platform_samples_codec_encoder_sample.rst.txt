@@ -1,0 +1,210 @@
+Codec Encoder Sample
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+功能概述
+----------
+编码YUV图像，生成H264/H265视频。
+
+软件架构说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+采用MediaCodec的poll模式来解耦输入和输出，可使编码帧率性能达到最优。
+在主线程中灌YUV数据：取出一个空的input buffer，配置YUV数据的地址信息（如phys addr），再queue input buffer并通知编码器处理该帧数据；
+另一个线程取输出码流：通过select接收硬件编码完成通知，取出一个硬件填满输出码流的output buffer，将编码结果写到文件中后归还output buffer。
+
+.. image:: media/encoder2.png
+
+硬件数据流说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+.. image:: media/encoder1_j6b.png
+
+代码位置及目录结构
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+sample代码位置在工程目录{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/codec_sample。
+
+目录结构如下：
+
+.. code:: shell
+
+        .
+        ├── Kconfig
+        ├── Makefile
+        ├── codec_sample.sh
+        ├── src
+        │   ├── Makefile
+        │   ├── sample.c
+        │   ├── sample_common.c
+        │   ├── sample.h
+        │   ├── sample_vdec.c
+        │   └── sample_venc.c
+        ├── decoder_resoure_prepare.sh
+        ├── encoder_resoure_prepare.sh
+        ├── res
+        │   ├── input_1920x1080_nv12.h265
+        │   ├── input_3840x2160_nv12.h264
+        │   ├── input_1920x1088_nv12.jpg
+        │   └── input_1920x1300_nv12.yuv
+        └── ...
+
+根目录包含Kconfig、codec_sample.sh和外部接口的Makefile，Kconfig用于控制该demo是否加入整体编译，codec_sample.sh提供几种编解码执行脚本。
+
+src目录下的Makefile用于src目录下的编译。src目录下的sample.c是main入口的所在文件，sample_common.c包含了一些共用的api，sample_venc.c包含编码相关函数，sample_vdec.c包含解码相关函数。
+
+编译
+----
+
+编译环境
+>>>>>>>>
+
+本sample的编译环境使用SDK中的build工具，请参考: :ref:`Build 环境建立 <Build 环境建立>` 。
+
+编译说明
+>>>>>>>>
+
+本sample主要依赖libmm提供的API头文件：
+
+.. code:: c
+
+        #include "hb_media_codec.h"
+        #include "hb_media_error.h"
+
+
+编译依赖的库有如下：
+
+.. code:: makefile
+
+        LIBS += -lpthread -ldl -lhbmem -lalog  -lmultimedia
+        LIBS += -lavformat -lavcodec -lavutil -lswresample
+
+编译命令:
+
+.. code:: bash
+
+        # 进入SDK所在目录{sdk_dir},并source构建环境（参考上文）。
+        # 编译此sample:
+        bdm libmm-sample
+        # 输出文件:
+        {sdk_dir}/out/debug-qnx-64/build/test/samples/platform_samples/source/S83_Sample/S83E04_Module/codec_sample
+
+运行
+---------------
+
+支持平台
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+J6B Evm
+
+板端部署及配置
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+刷写系统软件镜像后，本sample的可执行文件位于板端：``/app/sample/S83_Sample/S83E04_Module/codec_sample/bin/``。
+
+可能需要用到的资源：
+
+- 执行脚本 ``codec_sample.sh`` 位于板端：``/app/sample/S83_Sample/S83E04_Module/codec_sample/bin/``。
+
+- 输入YUV图像可使用脚本或者用户自行准备。
+
+
+使用指南
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+运行参数说明
+"""""""""""""""""
+
+``codec_sample`` ： 应用程序名字。
+
+
+下面的表格是具体参数的说明：
+
+================ ================================================================================= ================
+	参数名           								用法											 是否必需
+================ ================================================================================= ================
+  -m				编码或解码，默认编码， 0： encoder 1： decoder                                      否
+  -c				编解码器类型，默认h264， 0：h264 1：h265								否
+  -w                图像宽度，默认3840                                                                  否
+  -h                图像高度，默认2160                                                                  否
+  -p				编解码图像格式，默认nv12， 0：yuv420p 1：nv12 2：nv21                               否
+  -n				测试线程数量，默认1个                                                               否
+  -i                输入文件的路径，默认./input_${w}x${h}_${pixfmt}<_thread_idx>.yuv                    是
+  -o                输出文件的路径，默认./output_${w}x${h}_${pixfmt}<_thread_idx>.{code_type}           否
+  -u                指定硬件核单元，默认0                                                               否
+  -H                打印帮助信息                                                                        否
+================ ================================================================================= ================
+
+
+帮助菜单
+"""""""""""""""""
+
+.. code:: shell
+
+	Usage: ./codec_sample
+	  -m --samplemode sample mode, default encoder, {0-encoder, 1-decoder}
+	  -c --codecid codec id, default h264, {0-h264, 1-h265}
+	  -w --width width, default 3840
+	  -h --height height, default 2160
+	  -p --pixfmt pix fmt, default nv12, {0-yuv420p, 1-nv12, ..}
+	  -n --threadnum test thread number, default 1
+	  -i --inputfile input file name, default ./input_${w}x${h}_${pixfmt}<_thread_idx>.yuv
+	  -o --outputfile output file name, default ./output_${w}x${h}_${pixfmt}<_thread_idx>.{code_type}
+	  -u --core unit, default 0
+	  -H --help print usage
+
+运行方法
+"""""""""""""""""
+
+输入源准备：
+
+执行如下脚本，此脚本的作用是把测试用的源文件拷贝到目标路径下，然后用-i指定文件路径。
+
+.. code:: shell
+
+        cd /ota/ ; /app/sample/S83_Sample/S83E04_Module/codec_sample/bin/encoder_resoure_prepare.sh
+
+用户也可以不执行脚本，自行准备源文件，然后用-i指定文件路径。
+
+编码一路 3840x2160 的YUV图像序列，生成H264视频码流。
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E04_Module/codec_sample/bin/codec_sample -i ./input_3840x2160_nv12.yuv
+
+编码一路 1920x1080 的YUV图像序列，生成H265视频码流。
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E04_Module/codec_sample/bin/codec_sample -c 1 -w 1920 -h 1080 -i ./input_1920x1080_nv12.yuv
+
+
+编码两路 3840x2160 的YUV图像序列，生成H265视频。
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E04_Module/codec_sample/bin/codec_sample -c 1 -n 2 -i ./input_3840x2160_nv12.yuv
+
+编码四路 1920x1080 的YUV图像序列，生成H265视频。
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E04_Module/codec_sample/bin/codec_sample -c 1 -w 1920 -h 1080 -n 4 -i ./input_1920x1080_nv12.yuv
+
+VPU CROP读入并编码：将1920x1300（图像尺寸不满足对齐要求）输入按{x=200, y=300, w=1280, h=720}大小读入数据并编码生成H265视频。
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E04_Module/codec_sample/bin/codec_sample -c 1 -w 1920 -h 1300 -i ./input_1920x1300_nv12.yuv
+
+
+
+
+运行结果说明
+"""""""""""""""""
+
+如下图所示为运行成功：
+
+.. image:: media/encoder3.png
+
+查看生成的H264/H265是否正常：
+
+.. image:: media/encoder4.png
+

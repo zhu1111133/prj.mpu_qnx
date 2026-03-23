@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>12.1. 整体介绍</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="13. Hsm log介绍" href="../hsm_log/index.html" />
+    <link rel="prev" title="12. 密钥管理介绍" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_security/key_manager/j6_key_manager" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 12.1. 整体介绍 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X信息安全指导手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">12. </span>密钥管理介绍</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../security_intergration.html" class="md-nav__link">1. Security功能集成指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cybersecurity/index.html" class="md-nav__link">2. 信息安全整体介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../tee/index.html" class="md-nav__link">3. OP-TEE开发使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_storage/index.html" class="md-nav__link">4. 安全存储</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fbe/index.html" class="md-nav__link">5. FBE文件加密</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto_algo/index.html" class="md-nav__link">6. 密码学算法</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../Security_Policies/index.html" class="md-nav__link">7. Security Policy</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_boot/index.html" class="md-nav__link">8. 安全启动</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../efuse/index.html" class="md-nav__link">9. eFuse介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../provision/index.html" class="md-nav__link">10. provision_tool使用说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lifecycle/index.html" class="md-nav__link">11. Lifecycle介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">12. 密钥管理介绍</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 12.1. 整体介绍 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">12.1. 整体介绍</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-security-key-manager-j6-key-manager--page-root" class="md-nav__link">12.1. 整体介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">12.1.1. 简介</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">12.2. 所有密钥列表</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">12.2.1. 通用密钥列表</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">12.2.2. 派生密钥列表</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">12.3. 密钥属性</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">12.3.1. 密钥类型</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">12.3.2. 密钥权限管理</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#keyusage" class="md-nav__link">12.3.2.1. 使用场景</a>
+        </li>
+        <li class="md-nav__item"><a href="#keyflag" class="md-nav__link">12.3.2.2. 密钥权限标志位</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">12.3.3. 密钥归属</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#key-slot" class="md-nav__link">12.4. Key slot使用情况介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#flashkey" class="md-nav__link">12.5. flashkey替换步骤说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#securebootkey" class="md-nav__link">12.6. secureboot各阶段镜像key替换步骤说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ivt" class="md-nav__link">12.6.1. IVT</a>
+        </li>
+        <li class="md-nav__item"><a href="#hscp" class="md-nav__link">12.6.2. HSCP</a>
+        </li>
+        <li class="md-nav__item"><a href="#fpt" class="md-nav__link">12.6.3. FPT</a>
+        </li>
+        <li class="md-nav__item"><a href="#hsm-fw" class="md-nav__link">12.6.4. HSM_FW</a>
+        </li>
+        <li class="md-nav__item"><a href="#keyimage" class="md-nav__link">12.6.5. KeyImage</a>
+        </li>
+        <li class="md-nav__item"><a href="#sbl" class="md-nav__link">12.6.6. SBL</a>
+        </li>
+        <li class="md-nav__item"><a href="#noria" class="md-nav__link">12.6.7. nor镜像IA签名</a>
+        </li>
+        <li class="md-nav__item"><a href="#blockkey" class="md-nav__link">12.6.8. block镜像签名验签key</a>
+        </li>
+        <li class="md-nav__item"><a href="#avbkey" class="md-nav__link">12.6.9. AVB镜像签名验签key</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ota-key" class="md-nav__link">12.7. OTA key替换步骤说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#norotakey" class="md-nav__link">12.7.1. nor镜像的OTA签名验签key替换说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#otakey" class="md-nav__link">12.7.2. OTA整包签名验签key替换说明</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">12.1.1. 简介</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id3" class="md-nav__link">12.2. 所有密钥列表</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id4" class="md-nav__link">12.2.1. 通用密钥列表</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id5" class="md-nav__link">12.2.2. 派生密钥列表</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id6" class="md-nav__link">12.3. 密钥属性</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id7" class="md-nav__link">12.3.1. 密钥类型</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id8" class="md-nav__link">12.3.2. 密钥权限管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id11" class="md-nav__link">12.3.3. 密钥归属</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#key-slot" class="md-nav__link">12.4. Key slot使用情况介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#flashkey" class="md-nav__link">12.5. flashkey替换步骤说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#securebootkey" class="md-nav__link">12.6. secureboot各阶段镜像key替换步骤说明</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#ivt" class="md-nav__link">12.6.1. IVT</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#hscp" class="md-nav__link">12.6.2. HSCP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#fpt" class="md-nav__link">12.6.3. FPT</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#hsm-fw" class="md-nav__link">12.6.4. HSM_FW</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#keyimage" class="md-nav__link">12.6.5. KeyImage</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#sbl" class="md-nav__link">12.6.6. SBL</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#noria" class="md-nav__link">12.6.7. nor镜像IA签名</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#blockkey" class="md-nav__link">12.6.8. block镜像签名验签key</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#avbkey" class="md-nav__link">12.6.9. AVB镜像签名验签key</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#ota-key" class="md-nav__link">12.7. OTA key替换步骤说明</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#norotakey" class="md-nav__link">12.7.1. nor镜像的OTA签名验签key替换说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#otakey" class="md-nav__link">12.7.2. OTA整包签名验签key替换说明</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hsm_log/index.html" class="md-nav__link">13. Hsm log介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../optee_log/index.html" class="md-nav__link">14. OP-TEE log介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">15. IVT和XSPICP打包方法</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">16. Secure Debug</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_app/index.html" class="md-nav__link">17. Secure App说明</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-security-key-manager-j6-key-manager--page-root" class="md-nav__link">12.1. 整体介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">12.1.1. 简介</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">12.2. 所有密钥列表</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">12.2.1. 通用密钥列表</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">12.2.2. 派生密钥列表</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">12.3. 密钥属性</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">12.3.1. 密钥类型</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">12.3.2. 密钥权限管理</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#keyusage" class="md-nav__link">12.3.2.1. 使用场景</a>
+        </li>
+        <li class="md-nav__item"><a href="#keyflag" class="md-nav__link">12.3.2.2. 密钥权限标志位</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">12.3.3. 密钥归属</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#key-slot" class="md-nav__link">12.4. Key slot使用情况介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#flashkey" class="md-nav__link">12.5. flashkey替换步骤说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#securebootkey" class="md-nav__link">12.6. secureboot各阶段镜像key替换步骤说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ivt" class="md-nav__link">12.6.1. IVT</a>
+        </li>
+        <li class="md-nav__item"><a href="#hscp" class="md-nav__link">12.6.2. HSCP</a>
+        </li>
+        <li class="md-nav__item"><a href="#fpt" class="md-nav__link">12.6.3. FPT</a>
+        </li>
+        <li class="md-nav__item"><a href="#hsm-fw" class="md-nav__link">12.6.4. HSM_FW</a>
+        </li>
+        <li class="md-nav__item"><a href="#keyimage" class="md-nav__link">12.6.5. KeyImage</a>
+        </li>
+        <li class="md-nav__item"><a href="#sbl" class="md-nav__link">12.6.6. SBL</a>
+        </li>
+        <li class="md-nav__item"><a href="#noria" class="md-nav__link">12.6.7. nor镜像IA签名</a>
+        </li>
+        <li class="md-nav__item"><a href="#blockkey" class="md-nav__link">12.6.8. block镜像签名验签key</a>
+        </li>
+        <li class="md-nav__item"><a href="#avbkey" class="md-nav__link">12.6.9. AVB镜像签名验签key</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ota-key" class="md-nav__link">12.7. OTA key替换步骤说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#norotakey" class="md-nav__link">12.7.1. nor镜像的OTA签名验签key替换说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#otakey" class="md-nav__link">12.7.2. OTA整包签名验签key替换说明</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="j6-security-key-manager-j6-key-manager--page-root"><span class="section-number">12.1. </span>整体介绍<a class="headerlink" href="#j6-security-key-manager-j6-key-manager--page-root" title="Link to this heading">¶</a></h1>
+<section id="id2">
+<h2 id="id2"><span class="section-number">12.1.1. </span>简介<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>基于软件SDK的目录树定义如下。</p>
+<table>
+<colgroup>
+<col style="width: 8.3%"/>
+<col style="width: 16.7%"/>
+<col style="width: 16.7%"/>
+<col style="width: 16.7%"/>
+<col style="width: 16.7%"/>
+<col style="width: 25.0%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>密钥类别</p></th>
+<th class="head"><p>存储介质</p></th>
+<th class="head"><p>存储位置</p></th>
+<th class="head"><p>SDK存放路径</p></th>
+<th class="head"><p>替换方法</p></th>
+<th class="head"><p>升级方式</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>eFuse</p></td>
+<td><p>eFuse</p></td>
+<td><p>eFuse</p></td>
+<td><p>密钥保存路径为：eFuseFile</p></td>
+<td><p>替换efuse_keyregion.json指定的密钥内容</p></td>
+<td><p>provision_tool升级，只能升级一次</p></td>
+</tr>
+<tr class="row-odd"><td><p>keyimage</p></td>
+<td><p>flash</p></td>
+<td><p>keyimage分区</p></td>
+<td><p>KimgDir/key_image.json</p></td>
+<td><p>替换key_image.json中指定的密钥文件</p></td>
+<td><p>OTA升级，次数无限制</p></td>
+</tr>
+<tr class="row-even"><td><p>flash_key</p></td>
+<td><p>flash</p></td>
+<td><p>fpt分区</p></td>
+<td><p>BdDir/ota/ota_p256_public.pem</p></td>
+<td><p>替换ota_p256_public.pem</p></td>
+<td><p>fastboot升级，次数无限制</p></td>
+</tr>
+<tr class="row-odd"><td><p>code key</p></td>
+<td><p>emmc</p></td>
+<td><p>U-Boot、OP-TEE源码</p></td>
+<td><p>uboot/;optee/</p></td>
+<td><p>直接更改源码里的定义密钥内容</p></td>
+<td><p>OTA升级，次数无限制</p></td>
+</tr>
+<tr class="row-even"><td><p>build系统</p></td>
+<td><p>NA</p></td>
+<td><p>NA</p></td>
+<td><p>BdDir/</p></td>
+<td><p>替换keys/目录下的密钥文件</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-odd"><td><p>派生密钥</p></td>
+<td><p>SRAM</p></td>
+<td><p>HSM/OP-TEE</p></td>
+<td><p>NA</p></td>
+<td><p>NA</p></td>
+<td><p>NA</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># eFuse 密钥保存路径为：eFuseFile</span>
+<span class="nv">eFuseFile</span><span class="o">={</span>sdk_dir<span class="o">}</span>/device/horizon/j6/secure_keys_files/efuse/efuse_keyregion.json
+<span class="c1"># keyimage代码保存路径：KimgDir</span>
+<span class="nv">KimgDir</span><span class="o">={</span>sdk_dir<span class="o">}</span>/build_tools/hobot_tools/keyimage_tools/
+<span class="c1"># keyimage密钥保存路径：KmDir</span>
+<span class="nv">KmDir</span><span class="o">={</span>sdk_dir<span class="o">}</span>/device/horizon/j6/secure_keys_files/keyimage/
+<span class="c1"># build系统中密钥保存路径：BdDir</span>
+<span class="nv">BdDir</span><span class="o">={</span>sdk_dir<span class="o">}</span>/device/horizon/j6/secure_keys_files/
+<span class="c1"># provision eFuse map：eFuseMapDir</span>
+<span class="nv">eFuseMapDir</span><span class="o">={</span>sdk_dir<span class="o">}</span>/tools/misc_tools/provision_tool/efusemap_parse_tool
+</pre></div>
+</div>
+<p>值得注意的是，派生密钥是一类特殊的密钥，这类密钥是HSM每次启动过程自动派生出来保存在SRAM上的，后文会有更详细介绍。</p>
+</section>
+</section>
+<section id="id3">
+<h1 id="id3"><span class="section-number">12.2. </span>所有密钥列表<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h1>
+<section id="id4">
+<h2 id="id4"><span class="section-number">12.2.1. </span>通用密钥列表<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>相同的对称密钥可能对应不同的使用场景，因此归属不同的密钥类别，比如有的密钥既属于build系统密钥，用于镜像加密，又属于keyimage密钥，用于secureboot时解密镜像。非对称密钥的公、私钥对也可能对应不同的使用场景，因此公、私钥归属不同的密钥类别，比如私钥属于build系统密钥，用于镜像签名，而公钥属于keyimage密钥，用于secureboot时验签镜像。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>同一把（或同一对）密钥归属不同密钥类别的情况如下：
+<span class="m">2</span>.aes128.repeat:既属于eFuse类密钥，用于OTA时解密keyimage，又属于build系统密钥，用于加密keyimage。
+<span class="m">1</span>.eccp256:既属于keyimage密钥，用于secureboot时验签autosar/SPL镜像，又属于build系统密钥，用于签名autosar/SPL。
+<span class="m">1</span>.rsa2048:既属于keyimage密钥，用于加载TA时验签TA文件，又属于code<span class="w"> </span>key，用于签名TA。
+<span class="m">2</span>.aes256.repeat:既属于keyimage密钥，用于加载TA时解密TA文件，又属于code<span class="w"> </span>key，用于加密TA。
+<span class="m">3</span>.aes256.repeat:既属于keyimage密钥，用于provision时解密efuse_map.bin，又属于code<span class="w"> </span>key，用于加密efuse_map.bin。
+<span class="m">1</span>.rsa4096:既属于code<span class="w"> </span>key，用于SPL验签下一级镜像，又属于build系统密钥，用于签名U-Boot、OP-TEE等。
+<span class="m">2</span>.eccp256:既属于flash<span class="w"> </span>key，用于OTA时对软件包验签，又属于build系统密钥，用于OTA软件包签名。
+</pre></div>
+</div>
+<table>
+<colgroup>
+<col style="width: 7.1%"/>
+<col style="width: 21.4%"/>
+<col style="width: 14.3%"/>
+<col style="width: 14.3%"/>
+<col style="width: 14.3%"/>
+<col style="width: 14.3%"/>
+<col style="width: 14.3%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>序号</p></th>
+<th class="head"><p>名称及含义</p></th>
+<th class="head"><p>密钥类别</p></th>
+<th class="head"><p>密钥位置</p></th>
+<th class="head"><p>使用场景</p></th>
+<th class="head"><p>替换方法</p></th>
+<th class="head"><p>关联密钥位置</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>1.aes128：表示第1把aes128类型的密钥，HUK部分密钥（128bit），存放于build系统中唯一位置</p></td>
+<td><p>eFuse</p></td>
+<td><p>eFuseFile</p></td>
+<td><p>HSM启动：基于HUK密钥派生huk2/huk3</p></td>
+<td><p>使用provision灌装工具替换</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>2.aes128.repeat：表示第2把aes128类型的密钥，KTK部分密钥（128bit），重复存放于build系统中不同位置</p></td>
+<td><p>eFuse</p></td>
+<td><p>eFuseFile</p></td>
+<td><p>OTA：解密Keyimage</p></td>
+<td><p>使用provision灌装工具替换</p></td>
+<td><p>BdDir/keyimage/header_keyimage_aes128_ohp.key</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>3.aes128：表示第3把aes128类型的密钥，secure_csight_auth_passwd(128bit)，且存放于build系统中唯一位置</p></td>
+<td><p>eFuse</p></td>
+<td><p>eFuseFile</p></td>
+<td><p>Secure debug：debug权限鉴权</p></td>
+<td><p>使用provision灌装工具替换</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>1.ecc.x509 ：表示第1把ECC类型的X509证书</p></td>
+<td><p>keyimage</p></td>
+<td><p>KmDir/ca/CERT_EC_P256_ROOT_for_host.der</p></td>
+<td><p>Secure debug：debug权限鉴权</p></td>
+<td><p>替换目标密钥文件</p></td>
+<td><p>客户服务器</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>1.eccp256.pub：表示第1把eccp256类型公钥</p></td>
+<td><p>keyimage</p></td>
+<td><p>KmDir/ecc/EC_P256_for_host_secureboot_verity_pub.pem</p></td>
+<td><p>Secure boot：sbl使用该公钥对下一级镜像进行验签</p></td>
+<td><p>替换目标私钥文件</p></td>
+<td><p>BdDir/ia_p256_private.pem</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>2.eccp256.na：表示第3把eccp256类型密钥</p></td>
+<td><p>keyimage</p></td>
+<td><p>KmDir/ecc/EC_P256_for_hsm_keyimage_verity_pub.pem</p></td>
+<td><p>NA：暂未使用，可以删除</p></td>
+<td><p>NA</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>1.rsa2048.pub：表示第1把rsa2048类型公钥，且私钥还存放于OP-TEE code中</p></td>
+<td><p>keyimage</p></td>
+<td><p>KmDir/rsa/RSA_2048_pub_for_ta_verify.pem</p></td>
+<td><p>Load TA：验签TA</p></td>
+<td><p>替换目标私钥文件</p></td>
+<td><p>optee/keys/default_ta.pem</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>2.aes256.repeat：表示第2把aes256类型的密钥，且重复存放于build系统中不同位置</p></td>
+<td><p>keyimage</p></td>
+<td><p>KmDir/sym/AES_256_for_loadta_in_keyimage.txt</p></td>
+<td><p>Load  TA：解密TA</p></td>
+<td><p>替换目标密钥文件</p></td>
+<td><p>optee/ta/arch/arm/link.mk</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>3.aes256.repeat：表示第3把aes256类型的密钥，且重复存放于build系统中不同位置</p></td>
+<td><p>keyimage</p></td>
+<td><p>KmDir/sym/AES_256_for_efusemap_in_keyimage.txt</p></td>
+<td><p>Provision：解密efuse_map.bin</p></td>
+<td><p>替换目标密钥文件</p></td>
+<td><p>eFuseMapDir/efusemap_pack.py</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>3.aes256.repeat：表示第3把aes256类型的密钥，且重复存放于build系统中不同位置</p></td>
+<td><p>code key</p></td>
+<td><p>eFuseMapDir/efusemap_pack.py</p></td>
+<td><p>build：加密efuse_map.bin</p></td>
+<td><p>替换目标密钥</p></td>
+<td><p>KmDir/sym/AES_256_for_efusemap_in_keyimage.txt</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>2.aes256.repeat：表示第2把aes256类型的密钥，且重复存放于build系统中不同位置</p></td>
+<td><p>code key</p></td>
+<td><p>optee/ta/arch/arm/link.mk</p></td>
+<td><p>Load TA：TA加密</p></td>
+<td><p>替换目标密钥</p></td>
+<td><p>KmDir/sym/AES_256_for_loadta_in_keyimage.txt</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>1.rsa2048.priv：表示第1把rsa2048类型私钥，且私钥还存放于build系统中</p></td>
+<td><p>code key</p></td>
+<td><p>BdDir/optee/default_ta.pem</p></td>
+<td><p>Load TA：TA签名</p></td>
+<td><p>替换目标密钥</p></td>
+<td><p>KmDir/rsa/RSA_2048_pub_for_ta_verify.pem</p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td><p>1.rsa4096.pub：表示第1把rsa4096类型的公钥，且私钥存放于build系统中不同位置</p></td>
+<td><p>code key</p></td>
+<td><p>uboot/common/spl/hb_sec_boot.c</p></td>
+<td><p>Secure boot:SPL验签下一级镜像签名</p></td>
+<td><p>替换目标密钥</p></td>
+<td><p>BdDir/spl_rsa_common_img_priv.pem</p></td>
+</tr>
+<tr class="row-odd"><td><p>14</p></td>
+<td><p>2.aes128.repeat：表示第2把aes128类型的密钥，且重复存放于build系统中不同位置</p></td>
+<td><p>build系统</p></td>
+<td><p>BdDir/keyimage/header_keyimage_aes128_ohp.key</p></td>
+<td><p>加密OTA软件包中的keyimage(lc&gt;=ohp)</p></td>
+<td><p>NA(不能替换)</p></td>
+<td><p>eFuseFile</p></td>
+</tr>
+<tr class="row-even"><td><p>15</p></td>
+<td><p>4.aes128.0：表示第4把aes128类型的全0密钥</p></td>
+<td><p>build系统</p></td>
+<td><p>BdDir/keyimage/header_keyimage_aes128.key</p></td>
+<td><p>build：加密 OTA软件包中keyimage (lc&lt;ohp)（全0）</p></td>
+<td><p>NA(不能替换)</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-odd"><td><p>16</p></td>
+<td><p>5.aes128.0：表示第5把aes128类型的全0密钥</p></td>
+<td><p>build系统</p></td>
+<td><p>BdDir/keyimage/header_keyimage_r_aes128.key</p></td>
+<td><p>build：加密recovery软件里的keyimage（全0）</p></td>
+<td><p>替换目标密钥文件</p></td>
+<td><p>recovery中的keyimage里包含的密钥一定是要和主备分区中的key做区分，否则会有密钥泄露的风险</p></td>
+</tr>
+<tr class="row-even"><td><p>17</p></td>
+<td><p>1.eccp256.priv：表示第1把eccp256类型私钥</p></td>
+<td><p>build系统</p></td>
+<td><p>BdDir/ia_p256_private.pem</p></td>
+<td><p>build：签名autosar/SPL</p></td>
+<td><p>替换目标密钥文件</p></td>
+<td><p>KmDir/ecc/EC_P256_for_host_secureboot_verity.pem</p></td>
+</tr>
+<tr class="row-odd"><td><p>18</p></td>
+<td><p>1.rsa4096.priv：表示第1把rsa4096类型的私钥，且公钥存放于build系统中不同位置</p></td>
+<td><p>build系统</p></td>
+<td><p>BdDir/spl_rsa_common_img_priv.pem</p></td>
+<td><p>build：签名U-Boot/OP-TEE等</p></td>
+<td><p>替换目标密钥文件</p></td>
+<td><p>uboot/common/spl/hb_sec_boot.c</p></td>
+</tr>
+<tr class="row-even"><td><p>19</p></td>
+<td><p>2.eccp256.priv：表示第2把eccp256类型私钥</p></td>
+<td><p>build系统</p></td>
+<td><p>BdDir/ota/ota_p256_private.pem</p></td>
+<td><p>build：签名OTA软件包</p></td>
+<td><p>替换目标密钥文件</p></td>
+<td><p>BdDir/ota/ota_p256_public.pem</p></td>
+</tr>
+<tr class="row-odd"><td><p>20</p></td>
+<td><p>2.x509.cert：表示第2把x509类型证书</p></td>
+<td><p>build系统</p></td>
+<td><p>BdDir/module_signature.x509</p></td>
+<td><p>Linux ko模块验签</p></td>
+<td><p>替换目标密钥文件</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-even"><td><p>21</p></td>
+<td><p>2.x509.priv：表示第2把x509类型证书私钥</p></td>
+<td><p>build系统</p></td>
+<td><p>BdDir/module_signature.pem</p></td>
+<td><p>Linux ko模块签名</p></td>
+<td><p>替换目标密钥文件</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-odd"><td><p>22</p></td>
+<td><p>2.eccp256.pub：表示第2把eccp256类型公钥</p></td>
+<td><p>flash key</p></td>
+<td><p>BdDir/ota/ota_p256_public.pem</p></td>
+<td><p>OTA：验签OTA软件包</p></td>
+<td><p>替换目标密钥文件</p></td>
+<td><p>BdDir/ota/ota_p256_private.pem</p></td>
+</tr>
+</tbody>
+</table>
+<p>综上，考虑到不需要替换的密钥以及同一把（或同一对）密钥存放于两个位置的情况，客户实际需要替换的密钥为15把，其中3个Aes128、4个Aes256、2对ecc-p256、1对rsa4096、1对rsa2048、2个x509证书。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>值得注意的是:
+<span class="m">1</span>.客户可以根据自身需求调整密钥个数。
+<span class="m">2</span>.recovery中的keyimage里包含的密钥一定是要和主备分区中的key做区分，否则会有密钥泄露的风险。
+</pre></div>
+</div>
+<p>eFuse密钥替换、灌装可以参考 <a class="reference internal" href="../provision/j6_security_provision-tool.html"><span class="doc">provision_tool功能简介</span></a> 。</p>
+<p>keyimage密钥替换可以参考 <a class="reference internal" href="../secure_storage/j6_security_secure_storage_zh_CN.html"><span class="doc">安全存储</span></a> 。</p>
+</section>
+<section id="id5">
+<h2 id="id5"><span class="section-number">12.2.2. </span>派生密钥列表<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>派生的密钥不需要客户替换，由HSM自动派生，客户了解即可。</p>
+<table>
+<colgroup>
+<col style="width: 7.7%"/>
+<col style="width: 7.7%"/>
+<col style="width: 23.1%"/>
+<col style="width: 23.1%"/>
+<col style="width: 15.4%"/>
+<col style="width: 23.1%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>名称</p></th>
+<th class="head"><p>密钥长度</p></th>
+<th class="head"><p>描述信息</p></th>
+<th class="head"><p>使用场景</p></th>
+<th class="head"><p>派生因子</p></th>
+<th class="head"><p>派生方式</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>root-huk</p></td>
+<td><p>128</p></td>
+<td><p>客户定义，并使用provision_tool工具烧录到eFuse，HSM之外不可见</p></td>
+<td><p>作为派生密钥的根</p></td>
+<td><p>NA</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-odd"><td><p>huk2</p></td>
+<td><p>128</p></td>
+<td><p>bootrom中派生，HSM之外不可见，不落盘</p></td>
+<td><p>OTA过程用huk2重加密keyimage</p></td>
+<td><p>root-huk</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-even"><td><p>rpmb-huk</p></td>
+<td><p>128</p></td>
+<td><p>HSM_FW中派生，明文导出到TEE，不落盘，一机一密</p></td>
+<td><p>OP-TEE中Rpmb安全存储的根密钥</p></td>
+<td><p>root-huk，uid，iv</p></td>
+<td><p>使用AES-CBC算法和PBKDF2方式派生</p></td>
+</tr>
+<tr class="row-odd"><td><p>tee-kek</p></td>
+<td><p>256</p></td>
+<td><p>HSM_FW中派生，明文导出到TEE，不落盘，一机一密</p></td>
+<td><p>OP-TEE中密钥管理模块的根密钥</p></td>
+<td><p>root-huk，uid，iv</p></td>
+<td><p>使用AES-CBC算法和PBKDF2方式派生</p></td>
+</tr>
+<tr class="row-even"><td><p>fbe key</p></td>
+<td><p>256</p></td>
+<td><p>OP-TEE中派生，TEE中明文，不落盘，一机一密</p></td>
+<td><p>fbe功能的密钥</p></td>
+<td><p>tee-kek，passwd，salt</p></td>
+<td><p>使用PBKDF2方式派生后，再用AES-ECB算法加密</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id6">
+<h1 id="id6"><span class="section-number">12.3. </span>密钥属性<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h1>
+<p>本章节介绍 {sdk_dir}/build_tools/hobot_tools/keyimage_tools/key_image.json 中密钥属性配置，如安全启动过程加密镜像的密钥：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="s2">"key_material_header_element_1"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"KeyNo"</span>:<span class="w"> </span><span class="s2">"0x1"</span>,<span class="w">       </span>--从1开始按序填写即可。
+<span class="w">    </span><span class="s2">"KeyVersion"</span>:<span class="w"> </span><span class="s2">"0x0"</span>,<span class="w">  </span>--暂未启用，默认0即可。
+<span class="w">    </span><span class="s2">"KeyType"</span>:<span class="w"> </span><span class="s2">"0x23"</span>,<span class="w">    </span>--密钥类型，参考下面密钥类型章节介绍。
+<span class="w">    </span><span class="s2">"CurveType"</span>:<span class="w"> </span><span class="s2">"0x0"</span>,<span class="w">   </span>--曲线类型，参考下面密钥类型章节介绍。
+<span class="w">    </span><span class="s2">"KeyBitLen"</span>:<span class="w"> </span><span class="s2">"0x100"</span>,<span class="w"> </span>--密钥长度，填写对应密钥长度即可。
+<span class="w">    </span><span class="s2">"KeyElmLen0"</span>:<span class="w"> </span><span class="s2">"0x0"</span>,<span class="w">  </span>--默认0即可。
+<span class="w">    </span><span class="s2">"KeyElmLen1"</span>:<span class="w"> </span><span class="s2">"0x0"</span>,<span class="w">  </span>--默认0即可。
+<span class="w">    </span><span class="s2">"KeyElmLen2"</span>:<span class="w"> </span><span class="s2">"0x0"</span>,<span class="w">  </span>--默认0即可。
+<span class="w">    </span><span class="s2">"KeyUsage"</span>:<span class="w"> </span><span class="s2">"0x2"</span>,<span class="w">    </span>--参考下面密钥权限管理的使用场景章节介绍。
+<span class="w">    </span><span class="s2">"KeyFlags"</span>:<span class="w"> </span><span class="s2">"0xca"</span>,<span class="w">   </span>--参考下面密钥权限管理的密钥权限标志位章节介绍。
+<span class="w">    </span><span class="s2">"KeyOwner"</span>:<span class="w"> </span><span class="s2">"0x2"</span>,<span class="w">    </span>--密钥所属coreid，参考下面密钥归属章节介绍。
+<span class="w">    </span><span class="s2">"Reserve"</span>:<span class="w"> </span><span class="s2">"0x0"</span>,<span class="w">     </span>--默认0即可。
+<span class="w">    </span><span class="s2">"KeyFileName"</span>:<span class="w"> </span><span class="s2">"sym/AES_256_for_sbl_in_keyimage.txt"</span>,<span class="w"> </span>--密钥文件保存位置。
+<span class="w">    </span><span class="s2">"KeyTypeName"</span>:<span class="w"> </span><span class="s2">"AES"</span><span class="w">  </span>--密钥类型字符串，参考下面密钥类型章节介绍。
+<span class="o">}</span>
+</pre></div>
+</div>
+<section id="id7">
+<h2 id="id7"><span class="section-number">12.3.1. </span>密钥类型<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<p>密钥类型KeyType定义如下表：</p>
+<table>
+<colgroup>
+<col style="width: 8.3%"/>
+<col style="width: 8.3%"/>
+<col style="width: 16.7%"/>
+<col style="width: 16.7%"/>
+<col style="width: 50.0%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>密钥类型名</p></th>
+<th class="head"><p>密钥类型</p></th>
+<th class="head"><p>曲线类型</p></th>
+<th class="head"><p>密钥长度</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AES</p></td>
+<td><p>35</p></td>
+<td><p>NA</p></td>
+<td><p>128/192/256</p></td>
+<td><p>支持128bit、192bit、256bit 密钥。</p></td>
+</tr>
+<tr class="row-odd"><td><p>SM4</p></td>
+<td><p>36</p></td>
+<td><p>NA</p></td>
+<td><p>128</p></td>
+<td><p>支持128bit密钥。</p></td>
+</tr>
+<tr class="row-even"><td><p>RSA</p></td>
+<td><p>6</p></td>
+<td><p>NA</p></td>
+<td><p>2048/3072/4096</p></td>
+<td><p>支持2048bit、3072bit、4096bit 密钥。</p></td>
+</tr>
+<tr class="row-odd"><td><p>RSA_PUB</p></td>
+<td><p>7</p></td>
+<td><p>NA</p></td>
+<td><p>2048/3072/4096</p></td>
+<td><p>RSA公钥，支持2048bit、3072bit、4096bit 密钥。</p></td>
+</tr>
+<tr class="row-even"><td><p>ECDSA</p></td>
+<td><p>1</p></td>
+<td><p>10/11/12</p></td>
+<td><p>256/384/521</p></td>
+<td><p>10：表示P256；11：表示P384；12：表示P521。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ECDSA_PUB</p></td>
+<td><p>2</p></td>
+<td><p>10/11/12</p></td>
+<td><p>256/384/521</p></td>
+<td><p>ECC公钥，10：表示P256；11：表示P384；12：表示P521。</p></td>
+</tr>
+<tr class="row-even"><td><p>CERT</p></td>
+<td><p>50</p></td>
+<td><p>NA</p></td>
+<td><p>8192</p></td>
+<td><p>X.509证书，当前只支持1个证书，仅用于secure debug鉴权使用。</p></td>
+</tr>
+</tbody>
+</table>
+<p>注意：当前版本的keyimage中仅支持：AES、SM4、ECDSA-P256、ECDSA私钥、RSA私钥、ECDSA公钥和RSA公钥类型，客户如果需要添加其他类型，地平线会提供支持。</p>
+</section>
+<section id="id8">
+<h2 id="id8"><span class="section-number">12.3.2. </span>密钥权限管理<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<p>密钥权限管理通过使用场景和权限标志位一起配合完成。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>例如：安全启动过程加密镜像的密钥：
+<span class="s2">"key_material_header_element_1"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"KeyNo"</span>:<span class="w"> </span><span class="s2">"0x1"</span>,
+<span class="w">    </span><span class="s2">"KeyVersion"</span>:<span class="w"> </span><span class="s2">"0x0"</span>,
+<span class="w">    </span><span class="s2">"KeyType"</span>:<span class="w"> </span><span class="s2">"0x23"</span>,
+<span class="w">    </span><span class="s2">"CurveType"</span>:<span class="w"> </span><span class="s2">"0x0"</span>,
+<span class="w">    </span><span class="s2">"KeyBitLen"</span>:<span class="w"> </span><span class="s2">"0x100"</span>,
+<span class="w">    </span><span class="s2">"KeyElmLen0"</span>:<span class="w"> </span><span class="s2">"0x0"</span>,
+<span class="w">    </span><span class="s2">"KeyElmLen1"</span>:<span class="w"> </span><span class="s2">"0x0"</span>,
+<span class="w">    </span><span class="s2">"KeyElmLen2"</span>:<span class="w"> </span><span class="s2">"0x0"</span>,
+<span class="w">    </span><span class="s2">"KeyUsage"</span>:<span class="w"> </span><span class="s2">"0x2"</span>,
+<span class="w">    </span><span class="s2">"KeyFlags"</span>:<span class="w"> </span><span class="s2">"0xca"</span>,
+<span class="w">    </span><span class="s2">"KeyOwner"</span>:<span class="w"> </span><span class="s2">"0x2"</span>,
+<span class="w">    </span><span class="s2">"Reserve"</span>:<span class="w"> </span><span class="s2">"0x0"</span>,
+<span class="w">    </span><span class="s2">"KeyFileName"</span>:<span class="w"> </span><span class="s2">"sym/AES_256_for_sbl_in_keyimage.txt"</span>,
+<span class="w">    </span><span class="s2">"KeyTypeName"</span>:<span class="w"> </span><span class="s2">"AES"</span>
+<span class="o">}</span>
+sbl_key使用场景（KeyUsage<span class="o">=</span><span class="m">2</span>）：启动Sbl<span class="o">(</span>取值2，见下表<span class="o">)</span>。
+sbl_key密钥权限标志位（KeyFlags<span class="o">=</span>0xca）：加密<span class="o">(</span>取值1<span class="w"> </span>&lt;&lt;<span class="w"> </span><span class="m">0</span>，见下表<span class="o">)</span>。
+注意：可以通过使用场景和密钥权限标志位，获取该密钥在HSM对应的keyid。
+</pre></div>
+</div>
+<section id="keyusage">
+<span id="id9"></span><h3 id="keyusage"><span class="section-number">12.3.2.1. </span>使用场景<a class="headerlink" href="#keyusage" title="Link to this heading">¶</a></h3>
+<p>单个密钥对应的使用场景KeyUsage是唯一的，建议客户新添加到keyimage的密钥，KeyUsage字段的取值从0x20开始。</p>
+<table>
+<colgroup>
+<col style="width: 25.0%"/>
+<col style="width: 16.7%"/>
+<col style="width: 58.3%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>使用场景</p></th>
+<th class="head"><p>取值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>一般用途</p></td>
+<td><p>0</p></td>
+<td><p>默认用途：未特别指定即为默认值。</p></td>
+</tr>
+<tr class="row-odd"><td><p>升级keyimage</p></td>
+<td><p>1</p></td>
+<td><p>NA。</p></td>
+</tr>
+<tr class="row-even"><td><p>安全启动：启动SBL</p></td>
+<td><p>2</p></td>
+<td><p>用于启动SBL镜像。</p></td>
+</tr>
+<tr class="row-odd"><td><p>安全启动：启动SPL</p></td>
+<td><p>3</p></td>
+<td><p>用于启动Acore镜像。</p></td>
+</tr>
+<tr class="row-even"><td><p>安全启动：启动OP-TEE</p></td>
+<td><p>4</p></td>
+<td><p>NA。</p></td>
+</tr>
+<tr class="row-odd"><td><p>安全启动：启动U-Boot</p></td>
+<td><p>6</p></td>
+<td><p>NA。</p></td>
+</tr>
+<tr class="row-even"><td><p>模型保护</p></td>
+<td><p>7</p></td>
+<td><p>NA。</p></td>
+</tr>
+<tr class="row-odd"><td><p>TA加载</p></td>
+<td><p>8</p></td>
+<td><p>用于TA加载时的验签、解密。</p></td>
+</tr>
+<tr class="row-even"><td><p>Acore Secure storage</p></td>
+<td><p>9</p></td>
+<td><p>用于Acore 安全存储功能。</p></td>
+</tr>
+<tr class="row-odd"><td><p>secure debug</p></td>
+<td><p>10</p></td>
+<td><p>用于开启host debug权限。</p></td>
+</tr>
+<tr class="row-even"><td><p>provision灌装</p></td>
+<td><p>11</p></td>
+<td><p>用于加密efuse_map.bin。</p></td>
+</tr>
+<tr class="row-odd"><td><p>mcu密钥注入</p></td>
+<td><p>12</p></td>
+<td><p>用于mcu侧密钥加密(aes-gcm)存储到key storage。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="keyflag">
+<span id="id10"></span><h3 id="keyflag"><span class="section-number">12.3.2.2. </span>密钥权限标志位<a class="headerlink" href="#keyflag" title="Link to this heading">¶</a></h3>
+<p>单个密钥权限标志KeyFlags支持“|”操作，如：“加密的标志位|解密的标志位”，表示该密钥既用于加密，又用于解密。</p>
+<table>
+<colgroup>
+<col style="width: 33.3%"/>
+<col style="width: 16.7%"/>
+<col style="width: 50.0%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>权限标志位(16bit)</p></th>
+<th class="head"><p>取值(16bit)</p></th>
+<th class="head"><p>密钥权限描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>加密的标志位</p></td>
+<td><p>1 &lt;&lt; 0</p></td>
+<td><p>表示该密钥可以用于加密。</p></td>
+</tr>
+<tr class="row-odd"><td><p>解密的标志位</p></td>
+<td><p>1 &lt;&lt; 1</p></td>
+<td><p>表示该密钥可以用于解密。</p></td>
+</tr>
+<tr class="row-even"><td><p>签名的标志位</p></td>
+<td><p>1 &lt;&lt; 2</p></td>
+<td><p>表示该密钥可以用于签名。</p></td>
+</tr>
+<tr class="row-odd"><td><p>验签的标志位</p></td>
+<td><p>1 &lt;&lt; 3</p></td>
+<td><p>表示该密钥可以用于验签。</p></td>
+</tr>
+<tr class="row-even"><td><p>密钥协商的标志位</p></td>
+<td><p>1 &lt;&lt; 4</p></td>
+<td><p>表示该密钥可以用于密钥协商。</p></td>
+</tr>
+<tr class="row-odd"><td><p>密钥派生的标志位</p></td>
+<td><p>1 &lt;&lt; 5</p></td>
+<td><p>表示该密钥可以用于密钥派生。</p></td>
+</tr>
+<tr class="row-even"><td><p>使用范围标志位</p></td>
+<td><p>1 &lt;&lt; 6</p></td>
+<td><p>NA：默认置位0。</p></td>
+</tr>
+<tr class="row-odd"><td><p>写保护标志位</p></td>
+<td><p>1 &lt;&lt; 7</p></td>
+<td><p>表示该密钥不允许更新。</p></td>
+</tr>
+<tr class="row-even"><td><p>调试标志位</p></td>
+<td><p>1 &lt;&lt; 8</p></td>
+<td><p>NA：默认置位0。</p></td>
+</tr>
+<tr class="row-odd"><td><p>运行导出的标志位</p></td>
+<td><p>1 &lt;&lt; 9</p></td>
+<td><p>表示该密钥可以导出HSM。</p></td>
+</tr>
+<tr class="row-even"><td><p>mac算法标志位</p></td>
+<td><p>1 &lt;&lt; 10</p></td>
+<td><p>表示该密钥可以用于计算mac。</p></td>
+</tr>
+<tr class="row-odd"><td><p>Reserved</p></td>
+<td><p>bit11-bit15</p></td>
+<td><p>预留位。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id11">
+<h2 id="id11"><span class="section-number">12.3.3. </span>密钥归属<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
+<p>密钥归属KeyOwner表示密钥所属Core。</p>
+<table>
+<colgroup>
+<col style="width: 20.0%"/>
+<col style="width: 20.0%"/>
+<col style="width: 60.0%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>处理器</p></th>
+<th class="head"><p>密钥所有者</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HSM</p></td>
+<td><p>1</p></td>
+<td><p>属于HSM的密钥</p></td>
+</tr>
+<tr class="row-odd"><td><p>MCU</p></td>
+<td><p>2</p></td>
+<td><p>属于MCU的密钥</p></td>
+</tr>
+<tr class="row-even"><td><p>Acore</p></td>
+<td><p>4</p></td>
+<td><p>属于Main Acore的密钥</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="key-slot">
+<h1 id="key-slot"><span class="section-number">12.4. </span>Key slot使用情况介绍<a class="headerlink" href="#key-slot" title="Link to this heading">¶</a></h1>
+<table>
+<colgroup>
+<col style="width: 14.3%"/>
+<col style="width: 14.3%"/>
+<col style="width: 14.3%"/>
+<col style="width: 14.3%"/>
+<col style="width: 14.3%"/>
+<col style="width: 14.3%"/>
+<col style="width: 14.3%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>key slot类型</p></th>
+<th class="head"><p>最大密钥长度</p></th>
+<th class="head"><p>总数</p></th>
+<th class="head"><p>空闲</p></th>
+<th class="head"><p>固定占用数</p></th>
+<th class="head"><p>keyimage占用</p></th>
+<th class="head"><p>其他占用</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>symmetric</p></td>
+<td><p>512bit</p></td>
+<td><p>92</p></td>
+<td><p>67</p></td>
+<td><p>14</p></td>
+<td><p>6</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p>rsa</p></td>
+<td><p>4096bit</p></td>
+<td><p>8</p></td>
+<td><p>4</p></td>
+<td><p>0</p></td>
+<td><p>2</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p>ecc</p></td>
+<td><p>521bit</p></td>
+<td><p>32</p></td>
+<td><p>28</p></td>
+<td><p>0</p></td>
+<td><p>3</p></td>
+<td><p>1</p></td>
+</tr>
+</tbody>
+</table>
+<p>其他占用中密钥描述如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="m">1</span>.其他占用中的5个对称密钥，包括1个rpmb密钥，1个OP-TEE根密钥和securestorage服务使用的3个密钥。
+<span class="m">2</span>.其他占用中的2个rsa密钥，包括2个securestorage服务使用的密钥。
+<span class="m">3</span>.其他占用中的1个ecc密钥，包括1个OTA服务使用的密钥。
+<span class="m">4</span>.注意：securestorage服务的密钥，客户可以根据需求决定是否使用。
+<span class="m">5</span>.注意：slot（0-13）为固定占用，其中Host侧使用slot<span class="o">=</span>7做IVT解密。
+</pre></div>
+</div>
+</section>
+<section id="flashkey">
+<span id="flashkey-config"></span><h1 id="flashkey"><span class="section-number">12.5. </span>flashkey替换步骤说明<a class="headerlink" href="#flashkey" title="Link to this heading">¶</a></h1>
+<ol class="arabic simple">
+<li><p>通过以下命令生成flashkey的公钥和私钥</p></li>
+</ol>
+<p>通过下面的openssl命令生成OTA的公钥和私钥，并替换 <code class="docutils literal notranslate"><span class="pre">{BdDir}/ota</span></code> 目录下同名文件。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>openssl<span class="w"> </span>ecparam<span class="w"> </span>-genkey<span class="w"> </span>-name<span class="w"> </span>P-256<span class="w"> </span>-noout<span class="w"> </span>-out<span class="w"> </span>ota_p256_private.pem<span class="w">    </span><span class="c1">#生成私钥</span>
+openssl<span class="w"> </span>pkey<span class="w"> </span>-in<span class="w"> </span>ota_p256_private.pem<span class="w"> </span>-out<span class="w"> </span>ota_p256_public.pem<span class="w"> </span>-pubout<span class="w">  </span><span class="c1">#生成公钥</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>生成flash_key.pkg文件</p></li>
+</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="o">{</span>sdk_dir<span class="o">}</span>/build_tools/hobot_tools/flashkey_tools
+./flashkeypack.py<span class="w"> </span>j6_image_layout_flash_key.xml
+</pre></div>
+</div>
+<p>在 <code class="docutils literal notranslate"><span class="pre">{sdk_dir}/build_tools/hobot_tools/flashkey_tools</span></code> 目录下通过上述命令会生成 <code class="docutils literal notranslate"><span class="pre">flash_key.pkg</span></code> 文件。</p>
+<ol class="arabic simple" start="3">
+<li><p>替换flash_key.pkg文件</p></li>
+</ol>
+<p>用生成的 <code class="docutils literal notranslate"><span class="pre">flash_key.pkg</span></code> 替换 <code class="docutils literal notranslate"><span class="pre">{sdk_dir}/hbbin/fpt/flash_key.pkg</span></code> 。</p>
+</section>
+<section id="securebootkey">
+<h1 id="securebootkey"><span class="section-number">12.6. </span>secureboot各阶段镜像key替换步骤说明<a class="headerlink" href="#securebootkey" title="Link to this heading">¶</a></h1>
+<p>secureboot流程中涉及到很多镜像，这些镜像又对应着加密解密或者签名验签key，下面以secureboot流程中涉及到的镜像为分类介绍其对应key的替换方法。</p>
+<section id="ivt">
+<span id="ivt-key-config"></span><h2 id="ivt"><span class="section-number">12.6.1. </span>IVT<a class="headerlink" href="#ivt" title="Link to this heading">¶</a></h2>
+<p>IVT使用的是hck的派生key – hck4，加密IVT使用的hck的存放路径是 <code class="docutils literal notranslate"><span class="pre">{BdDir}/hpack/keys/efusekey/efuse_hck.key</span></code> ，解密IVT使用eFuse中的hck派生key，对应eFuse中的 <code class="docutils literal notranslate"><span class="pre">HCKRegion</span></code> 字段，具体细节参考 <a class="reference internal" href="../provision/j6_security_provision-tool.html"><span class="doc">provision_tool功能简介</span></a> 。</p>
+<p><code class="docutils literal notranslate"><span class="pre">{BdDir}/hpack/keys/efusekey/efuse_hck.key</span></code> 替换方法如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="o">{</span>BdDir<span class="o">}</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"e41d e384 0bd9 f973 244f 0b7b 535d 01c7"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>xxd<span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span>&gt;<span class="w"> </span>hpack/keys/efusekey/efuse_hck.key
+</pre></div>
+</div>
+<p>eFuse map文件是 <code class="docutils literal notranslate"><span class="pre">{eFuseFile}</span></code> ，替换 <code class="docutils literal notranslate"><span class="pre">HCKRegion</span></code> 字段如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>..
+<span class="o">]</span>,
+<span class="s2">"HCKRegion"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">    </span><span class="o">{</span>
+<span class="w">        </span><span class="s2">"RegionName_Comment"</span><span class="w"> </span>:<span class="w"> </span><span class="s2">"Hck, type must be KeyRaw, keylen 16bytes"</span>,
+<span class="w">        </span><span class="s2">"RegionType"</span><span class="w"> </span>:<span class="w"> </span><span class="s2">"KeyStr"</span><span class="w"> </span>,
+<span class="w">        </span><span class="s2">"KeyStr"</span><span class="w"> </span>:<span class="w"> </span><span class="s2">"0x84, 0xe3, 0x1d, 0xe4, 0x73, 0xf9, 0xd9, 0x0b, 0x7b, 0x0b, 0x4f, 0x24, 0xc7, 0x01, 0x5d, 0x53"</span>,
+<span class="w">        </span><span class="s2">"Lock"</span><span class="w"> </span>:<span class="w"> </span><span class="nb">false</span>
+<span class="w">    </span><span class="o">}</span>
+<span class="o">]</span>
+..
+</pre></div>
+</div>
+</section>
+<section id="hscp">
+<h2 id="hscp"><span class="section-number">12.6.2. </span>HSCP<a class="headerlink" href="#hscp" title="Link to this heading">¶</a></h2>
+<p>参考 <a class="reference internal" href="#ivt-key-config"><span class="std std-ref">IVT</span></a> 。</p>
+</section>
+<section id="fpt">
+<h2 id="fpt"><span class="section-number">12.6.3. </span>FPT<a class="headerlink" href="#fpt" title="Link to this heading">¶</a></h2>
+<p>参考 <a class="reference internal" href="#ivt-key-config"><span class="std std-ref">IVT</span></a> 。</p>
+</section>
+<section id="hsm-fw">
+<span id="hsmfw-key-config"></span><h2 id="hsm-fw"><span class="section-number">12.6.4. </span>HSM_FW<a class="headerlink" href="#hsm-fw" title="Link to this heading">¶</a></h2>
+<p>HSM_FW在lifecycle 小于OHP时使用hck派生key – hck6，hck的替换流程参考 <a class="reference internal" href="#ivt-key-config"><span class="std std-ref">IVT</span></a> ；OHP阶段使用hrk派生key – hrk2，打包镜像使用的hrk文件的存放路径是 <code class="docutils literal notranslate"><span class="pre">{BdDir}/hpack/keys/efusekey/efuse_hrk.key</span></code> ，对应eFuse中的 <code class="docutils literal notranslate"><span class="pre">HRKRegion</span></code> 字段也需要替换，具体细节参考 <a class="reference internal" href="../provision/j6_security_provision-tool.html"><span class="doc">provision_tool功能简介</span></a> 。</p>
+<p><code class="docutils literal notranslate"><span class="pre">{BdDir}/hpack/keys/efusekey/efuse_hrk.key</span></code> 替换方法如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="o">{</span>BdDir<span class="o">}</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"f0b3 64d1 69fe 01a3 f0e4 388a 2af8 3cd9 65ef 17a0 b14a ab0e 2dd9 7018 d0eb 2e36"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>xxd<span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span>&gt;<span class="w">  </span>hpack/keys/efusekey/efuse_hrk.key
+</pre></div>
+</div>
+<p>eFuse map文件是 <code class="docutils literal notranslate"><span class="pre">{eFuseFile}</span></code> ，替换 <code class="docutils literal notranslate"><span class="pre">HRKRegion</span></code> 字段如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>..
+<span class="o">]</span>,
+<span class="s2">"HRKRegion"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">    </span><span class="o">{</span>
+<span class="w">        </span><span class="s2">"RegionName_Comment"</span><span class="w"> </span>:<span class="w"> </span><span class="s2">"Hrk, type must be KeyRaw, keylen 32bytes"</span>,
+<span class="w">        </span><span class="s2">"RegionType"</span><span class="w"> </span>:<span class="w"> </span><span class="s2">"KeyStr"</span><span class="w"> </span>,
+<span class="w">        </span><span class="s2">"KeyStr"</span><span class="w"> </span>:<span class="w"> </span><span class="s2">"0xd1, 0x64, 0xb3, 0xf0, 0xa3, 0x01, 0xfe, 0x69, 0x8a, 0x38, 0xe4, 0xf0, 0xd9, 0x3c, 0xf8, 0x2a, 0xa0, 0x17, 0xef, 0x65, 0x0e, 0xab, 0x4a, 0xb1, 0x18, 0x70, 0xd9, 0x2d, 0x36, 0x2e, 0xeb, 0xd0"</span>,
+<span class="w">        </span><span class="s2">"Lock"</span><span class="w"> </span>:<span class="w"> </span><span class="nb">false</span>
+<span class="w">    </span><span class="o">}</span>
+<span class="o">]</span>
+..
+</pre></div>
+</div>
+</section>
+<section id="keyimage">
+<span id="keyimage-key-config"></span><h2 id="keyimage"><span class="section-number">12.6.5. </span>KeyImage<a class="headerlink" href="#keyimage" title="Link to this heading">¶</a></h2>
+<p>keyimage在lifecycle小于OHP时镜像加载和打包都使用0key；在OHP阶段时，镜像加载用HUK2，镜像打包使用KTK，对应的key文件是 <code class="docutils literal notranslate"><span class="pre">{BdDir}/keyimage/header_keyimage_aes128_ohp.key</span></code>, 修改时相应eFuse中的KTK也要替换，具体细节参考 <a class="reference internal" href="../provision/j6_security_provision-tool.html"><span class="doc">provision_tool功能简介</span></a> 。</p>
+<p><code class="docutils literal notranslate"><span class="pre">{BdDir}keyimage/header_keyimage_aes128_ohp.key</span></code> 替换方法如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="o">{</span>BdDir<span class="o">}</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"de846547430d3946ef6b336a7265acce"</span><span class="w"> </span>&gt;<span class="w">  </span>keyimage/header_keyimage_aes128_ohp.key
+</pre></div>
+</div>
+<p>eFuse map文件是 <code class="docutils literal notranslate"><span class="pre">{eFuseFile}</span></code> ，替换字段如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>..
+<span class="o">{</span>
+<span class="w">    </span><span class="s2">"RegionName_Comment"</span><span class="w"> </span>:<span class="w"> </span><span class="s2">"KTK, type must be KeyRaw, keylen 32bytes"</span><span class="w"> </span>,
+<span class="w">    </span><span class="s2">"RegionNum"</span><span class="w"> </span>:<span class="w"> </span><span class="m">2</span>,
+<span class="w">    </span><span class="s2">"RegionType"</span><span class="w"> </span>:<span class="w"> </span><span class="s2">"KeyStr"</span><span class="w"> </span>,
+<span class="w">    </span><span class="s2">"KeyStr"</span><span class="w"> </span>:<span class="w"> </span><span class="s2">"0x47, 0x65, 0x84, 0xde, 0x46, 0x39, 0x0d, 0x43, 0x6a, 0x33, 0x6b, 0xef, 0xce, 0xac, 0x65, 0x72"</span>,
+<span class="w">    </span><span class="s2">"Lock"</span><span class="w"> </span>:<span class="w"> </span><span class="nb">false</span>
+<span class="o">}</span>,
+..
+</pre></div>
+</div>
+</section>
+<section id="sbl">
+<h2 id="sbl"><span class="section-number">12.6.6. </span>SBL<a class="headerlink" href="#sbl" title="Link to this heading">¶</a></h2>
+<p>加载SBL使用的key与加载keyimage时使用的key一致，参考 <a class="reference internal" href="#keyimage-key-config"><span class="std std-ref">keyimage</span></a> 。</p>
+</section>
+<section id="noria">
+<h2 id="noria"><span class="section-number">12.6.7. </span>nor镜像IA签名<a class="headerlink" href="#noria" title="Link to this heading">¶</a></h2>
+<p>SBL在加载MCU、MCU_r、SPL、SPL_r时会做完整性校验，使用的key是HUK4，打包时用的key是KTK，在 <code class="docutils literal notranslate"><span class="pre">{BdDir}/keyimage/header_keyimage_aes128_ohp.key</span></code></p>
+</section>
+<section id="blockkey">
+<h2 id="blockkey"><span class="section-number">12.6.8. </span>block镜像签名验签key<a class="headerlink" href="#blockkey" title="Link to this heading">¶</a></h2>
+<p>block镜像就是emmc分区中非AVB分区的镜像，包括Acore_cfg、BL31、OP-TEE、U-Boot这些镜像，密钥替换参考 <a class="reference internal" href="../secure_boot/j6_security_secure_boot_introduction_zh_CN.html#id14"><span class="std std-ref">安全启动实现</span></a> 。</p>
+</section>
+<section id="avbkey">
+<h2 id="avbkey"><span class="section-number">12.6.9. </span>AVB镜像签名验签key<a class="headerlink" href="#avbkey" title="Link to this heading">¶</a></h2>
+<p>AVB镜像包括vbmeta、boot、system、basesystem等，密钥替换参考 <a class="reference internal" href="../secure_boot/j6_security_secure_boot_introduction_zh_CN.html#id20"><span class="std std-ref">安全启动实现</span></a> 。</p>
+</section>
+</section>
+<section id="ota-key">
+<h1 id="ota-key"><span class="section-number">12.7. </span>OTA key替换步骤说明<a class="headerlink" href="#ota-key" title="Link to this heading">¶</a></h1>
+<p>OTA key包括nor镜像的签名验签key和OTA整包签名验签key。</p>
+<section id="norotakey">
+<h2 id="norotakey"><span class="section-number">12.7.1. </span>nor镜像的OTA签名验签key替换说明<a class="headerlink" href="#norotakey" title="Link to this heading">¶</a></h2>
+<p>nor镜像OTA验签用的公钥放在fpt镜像的flash_key分区中，私钥和公钥的替换参考 <a class="reference internal" href="#flashkey-config"><span class="std std-ref">flashkey替换步骤说明</span></a></p>
+</section>
+<section id="otakey">
+<h2 id="otakey"><span class="section-number">12.7.2. </span>OTA整包签名验签key替换说明<a class="headerlink" href="#otakey" title="Link to this heading">¶</a></h2>
+<p>secureboot板子的OTA整包签名私钥使用的是 <code class="docutils literal notranslate"><span class="pre">{BdDir}/ota/private_key.pem</span></code>，公钥在 <code class="docutils literal notranslate"><span class="pre">{BdDir}/ota/public_key.pem</span></code> ，替换方法如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="o">{</span>BdDir<span class="o">}</span>
+openssl<span class="w"> </span>genpkey<span class="w"> </span>-algorithm<span class="w"> </span>RSA<span class="w"> </span>-pkeyopt<span class="w"> </span>rsa_keygen_bits:4096<span class="w"> </span>-out<span class="w"> </span>ota/private_key.pem
+openssl<span class="w"> </span>rsa<span class="w"> </span>-in<span class="w"> </span>ota/private_key.pem<span class="w"> </span>-pubout<span class="w"> </span>-out<span class="w"> </span>ota/public_key.pem
+</pre></div>
+</div>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="12. 密钥管理介绍"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">12. </span>密钥管理介绍 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../hsm_log/index.html" title="13. Hsm log介绍"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">13. </span>Hsm log介绍 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

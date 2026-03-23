@@ -1,0 +1,121 @@
+J6X电源状态
+=================================
+
+J6X芯片电源域
+-------------------------
+
+J6X内部有AON、MCU和Main域三个电源域。其中AON为非下电状态需要一直供电的电源域，MCU电源域用于给HSM和MCU及其内部IP供电，Main域给其他部分供电。
+
+J6X电源状态列表
+-------------------------
+
+J6X目前实现了Off，MCU only，Working 三种电源状态，详细说明如下：
+
++------------+-----------------------+-----+-----+------+---------+
+| 电源状态   | 描述                  | AON | MCU | Main | DDR颗粒 |
++------------+-----------------------+-----+-----+------+---------+
+| Off        | 芯片完全下电          | Off | Off | Off  | Off     |
++------------+-----------------------+-----+-----+------+---------+
+| MCU only   | MCU Rcore正常工作     | On  | On  | Off  | Off     |
++------------+-----------------------+-----+-----+------+---------+
+| Working    | 正常工作模式          | On  | On  | On   | On      |
++------------+-----------------------+-----+-----+------+---------+
+
+J6X电源状态迁移表
+-------------------------
+
++-------------------+--------+----------+---------+
+| Current state(行) |        |          |         |
+| ->end state（列） | Off    | MCU only | Working |
++-------------------+--------+----------+---------+
+| Off               | UND    | C1       | C1+C4   |
++-------------------+--------+----------+---------+
+| MCU only          | C2     | UND      | C4      |
++-------------------+--------+----------+---------+
+| Working           | UND    | C9       | UND     |
++-------------------+--------+----------+---------+
+
+- Cx：状态迁移向量编号。
+- UND：代表该状态迁移向量未定。
+
+J6X电源状态迁移说明
+-------------------------
+
+C1 (Off->MCU only)
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- 说明：系统从完全断电状态启动到只有MCU only状态。
+- 过程：
+
+  1. KL15等触发VR5510上电流程，VR5510按照OTP设计，给AON及MCU域供电。
+  2. Romcode引导HSM以及SBL。
+  3. SBL引导AUTOSAR，至此SOC处于MCU only状态。
+
+- API方法：无。
+
+C2 (MCU only->Off)
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- 说明：系统从MCU only状态跳转到Off状态。
+- 过程：
+
+  1. 此时Main域已经完全下电，包括外部DDR颗粒。
+  2. TJA1145进入低功耗模式，配置成功后，INH引脚会转换为高阻态，并被板级下拉电阻拉低。
+  3. VR5510检测到POWERON1引脚拉低，按照OTP设定的流程完成下电。
+
+- API方法： ``SysPower_Shutdown``。
+
+C4 (MCU only->Working)
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- 说明：系统从仅MCU域工作到全域启动，包括冷启动和resume流程。
+- 过程：
+
+  1. 通过GPIO给Main域的PMIC上电。
+  2. 配置Acore启动地址（SPL地址）。
+  3. SPL启动后，根据标志决定是冷启动流程还是恢复流程，如果是冷启动，则初始化DDR后引导BL31即可；如果是恢复状态，则将DDR从自恢复状态恢复到正常工作状态，并跳转到之前保存到AON SRAM区域的Acore地址即可。
+
+- API方法： ``Pmu_PerformMainDoMainOn``。
+
+
+C9 (Working->MCU only)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- 说明：系统从正常工作状态到仅MCU工作状态，此状态为Main域下电状态，DDR颗粒下电状态。
+- 过程：
+
+  1. MCU通过IPC通知Main域下电。（可选）
+
+  2. Acore走下电流程，期间通过hb_powman框架通知各组件完成准备动作。
+
+
+  3. Acore通过SCMI发送CMD到MCU侧发起下电流程。
+  4. MCU给Acore所有相关PMU下电。
+  5. MCU给Acore所有相关PMIC下电。
+
+- API方法：
+
+  1. shell： ``reboot osoff``。
+  2. MCU通知Main域下电： ``SysPower_MainStateSwitchNotify``。
+  3. MCU直接给Main域下电： ``Pmu_PerformMainDoMainOff``。
+
+
+.. important::
+
+  hb_powman框架通过INET Socket实现各client与server之间的通信，故需要放开对应的网络端口权限，目前默认使用端口定义如下：
+
+  文件路径： ``hbre/power-ctl/src/hb_powman/os/qnx/connect.c``
+
+  .. code:: c
+
+    #define HB_POWMAN_SERVER_IP   ("127.0.0.1")
+    #define HB_POWMAN_SERVER_PORT (50000)
+    #define HB_POWMAN_SERVER_PATH ("127.0.0.1:50000")
+
+
+
+.. MCU API接口请参考 :doc:`应用程序接口 <../../j6_mcu_guide/mcu_mcalcdd/power_management/power_management_1_api>`
+
+MCU sample请参考 :doc:`电源管理使用示例 <../../sample_doc/platform_samples/sample_doc_platform_samples_power_control_qnx>`
+
+.. MCU 电源管理相关说明请参考 :doc:`MCU侧电源管理说明 <../../../j6_mcu_guide/mcu_mcalcdd/power_management/power_management_0_introduction>`

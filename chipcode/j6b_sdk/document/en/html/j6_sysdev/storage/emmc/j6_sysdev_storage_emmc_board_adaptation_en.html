@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>15.2.7. Board-level adaptation for eMMC chips</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="15.3. Flash" href="../norflash/index.html" />
+    <link rel="prev" title="15.2.6. eMMC Reliability Assessment (Lifetime Analysis)" href="j6_sysdev_storage_emmc_lifecycle_reliability_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/storage/emmc/j6_sysdev_storage_emmc_board_adaptation_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 15.2.7. Board-level adaptation for eMMC chips </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">15. </span>Storage</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">15.2. </span>eMMC</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev_overview_en.html" class="md-nav__link">1. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev_development_environment_en.html" class="md-nav__link">2. Development Environment Preparation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../build/index.html" class="md-nav__link">3. Building and Image Generation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../download/index.html" class="md-nav__link">4. Flashing Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../ota/index.html" class="md-nav__link">6. OTA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../soc/index.html" class="md-nav__link">7. SOC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../lbus/index.html" class="md-nav__link">8. Low-speed Bus</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../eth/index.html" class="md-nav__link">9. ETH</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../ipc/index.html" class="md-nav__link">11. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../timesync/index.html" class="md-nav__link">12. Time Sync Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../bpu/index.html" class="md-nav__link">14. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">15. Storage</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../ddr/index.html" class="md-nav__link">15.1. DDR</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">15.2. eMMC</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_storage_emmc_controller_introduce_en.html" class="md-nav__link">15.2.1. Controller Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_storage_emmc_implementation_j6_soc_en.html" class="md-nav__link">15.2.2. J6X SOC Implementation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_storage_emmc_qnx_driver_en.html" class="md-nav__link">15.2.3. How to use eMMC in QNX</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_storage_emmc_filesystem_support_en.html" class="md-nav__link">15.2.4. File System Support</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_storage_emmc_add_new_device_en.html" class="md-nav__link">15.2.5. Adaptation to New eMMC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_storage_emmc_lifecycle_reliability_en.html" class="md-nav__link">15.2.6. eMMC Reliability Assessment (Lifetime Analysis)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 15.2.7. Board-level adaptation for eMMC chips </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">15.2.7. Board-level adaptation for eMMC chips</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-board-adaptation-en--page-root" class="md-nav__link">15.2.7. Board-level adaptation for eMMC chips</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sd-delay-configuration-rules" class="md-nav__link">15.2.7.1. SD Delay Configuration Rules</a>
+        </li>
+        <li class="md-nav__item"><a href="#input-delay-configuration-rules" class="md-nav__link">15.2.7.2. Input Delay Configuration Rules</a>
+        </li>
+        <li class="md-nav__item"><a href="#fast-training" class="md-nav__link">15.2.7.3. Fast Training</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-adaptation-process" class="md-nav__link">15.2.7.4. Parameter adaptation process</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#training-to-obtain-the-input-delay-of-legacy-mode" class="md-nav__link">15.2.7.4.1. Training to obtain the input delay of legacy mode</a>
+        </li>
+        <li class="md-nav__item"><a href="#training-to-obtain-the-input-delay-of-hs-mode" class="md-nav__link">15.2.7.4.2. Training to obtain the input delay of HS mode</a>
+        </li>
+        <li class="md-nav__item"><a href="#training-to-obtain-the-input-delay-of-hs-ddr-mode" class="md-nav__link">15.2.7.4.3. Training to obtain the input delay of HS DDR mode</a>
+        </li>
+        <li class="md-nav__item"><a href="#training-to-obtain-the-sd-delay-for-hs-200" class="md-nav__link">15.2.7.4.4. Training to obtain the SD delay for HS 200</a>
+        </li>
+        <li class="md-nav__item"><a href="#training-to-obtain-the-sd-delay-for-hs-400" class="md-nav__link">15.2.7.4.5. Training to obtain the SD delay for HS 400</a>
+        </li>
+        <li class="md-nav__item"><a href="#training-to-obtain-the-quick-tuning-point-for-hs-200" class="md-nav__link">15.2.7.4.6. Training to obtain the quick tuning point for HS 200</a>
+        </li>
+        <li class="md-nav__item"><a href="#training-to-obtain-the-quick-tuning-point-for-hs-400" class="md-nav__link">15.2.7.4.7. Training to obtain the quick tuning point for HS 400</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#drive-strength-configuration-method" class="md-nav__link">15.2.7.5. Drive strength configuration method</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-of-parameter-configuration-items-in-the-device-tree" class="md-nav__link">15.2.7.6. Example of parameter configuration items in the device tree</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../norflash/index.html" class="md-nav__link">15.3. Flash</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../flash/index.html" class="md-nav__link">15.4. User Guide for Virtual xSPI NOR Flash</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../log/index.html" class="md-nav__link">16. Log System Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../initrc/index.html" class="md-nav__link">17. Initrc introduce</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-board-adaptation-en--page-root" class="md-nav__link">15.2.7. Board-level adaptation for eMMC chips</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sd-delay-configuration-rules" class="md-nav__link">15.2.7.1. SD Delay Configuration Rules</a>
+        </li>
+        <li class="md-nav__item"><a href="#input-delay-configuration-rules" class="md-nav__link">15.2.7.2. Input Delay Configuration Rules</a>
+        </li>
+        <li class="md-nav__item"><a href="#fast-training" class="md-nav__link">15.2.7.3. Fast Training</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-adaptation-process" class="md-nav__link">15.2.7.4. Parameter adaptation process</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#training-to-obtain-the-input-delay-of-legacy-mode" class="md-nav__link">15.2.7.4.1. Training to obtain the input delay of legacy mode</a>
+        </li>
+        <li class="md-nav__item"><a href="#training-to-obtain-the-input-delay-of-hs-mode" class="md-nav__link">15.2.7.4.2. Training to obtain the input delay of HS mode</a>
+        </li>
+        <li class="md-nav__item"><a href="#training-to-obtain-the-input-delay-of-hs-ddr-mode" class="md-nav__link">15.2.7.4.3. Training to obtain the input delay of HS DDR mode</a>
+        </li>
+        <li class="md-nav__item"><a href="#training-to-obtain-the-sd-delay-for-hs-200" class="md-nav__link">15.2.7.4.4. Training to obtain the SD delay for HS 200</a>
+        </li>
+        <li class="md-nav__item"><a href="#training-to-obtain-the-sd-delay-for-hs-400" class="md-nav__link">15.2.7.4.5. Training to obtain the SD delay for HS 400</a>
+        </li>
+        <li class="md-nav__item"><a href="#training-to-obtain-the-quick-tuning-point-for-hs-200" class="md-nav__link">15.2.7.4.6. Training to obtain the quick tuning point for HS 200</a>
+        </li>
+        <li class="md-nav__item"><a href="#training-to-obtain-the-quick-tuning-point-for-hs-400" class="md-nav__link">15.2.7.4.7. Training to obtain the quick tuning point for HS 400</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#drive-strength-configuration-method" class="md-nav__link">15.2.7.5. Drive strength configuration method</a>
+        </li>
+        <li class="md-nav__item"><a href="#example-of-parameter-configuration-items-in-the-device-tree" class="md-nav__link">15.2.7.6. Example of parameter configuration items in the device tree</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="board-level-adaptation-for-emmc-chips">
+<h1 id="j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-board-adaptation-en--page-root"><span class="section-number">15.2.7. </span>Board-level adaptation for eMMC chips<a class="headerlink" href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-board-adaptation-en--page-root" title="Link to this heading">¶</a></h1>
+<p>The eMMC board-level adaptation testing primarily determines the SD delay and input delay values of the PHY in various modes through training, in order to achieve appropriate timing sequences and improve the stability of eMMC data sampling.</p>
+<ul class="simple">
+<li><p>The host PHY has a delay adjustment mechanism that allows for phase shifting of input and output signals.</p></li>
+<li><p>In low-speed modes (Legacy, HS, DDR), the clock rate is relatively low, the data width is wide, and the noise immunity is strong. Additionally, in the SOC design, the SD delay is already set to the optimal value (allowing the card to sample data at the midpoint when the clock rises). Backward adjustment of the delay may degrade signal quality; therefore, this part can be fixed to a default value of 0. The input delay can be obtained through training to configure an appropriate value (midpoint) into the device tree.</p></li>
+<li><p>In high-speed modes (HS200, HS400), the clock rate is 200 MHz, and adjusting the SD delay and input delay can significantly alter the signal sampling timing. The principle of training is to fix the SD delay, and based on that, to obtain the optimal sampling timing by training the input delay each time it is started. The optimal SD delay may vary for different chip types, and this value is also obtained through training, but it only needs to be done once during the initial board-level adaptation for the chip.</p></li>
+<li><p>Different models and manufacturers of eMMC chips have a significant impact on the parameters.</p></li>
+<li><p>The impact of different boards on the parameters is relatively small (under the condition that the chip remains unchanged, the low-speed parameters are almost constant, while the high-speed parameters only exhibit slight fluctuations).</p></li>
+</ul>
+<section id="sd-delay-configuration-rules">
+<h2 id="sd-delay-configuration-rules"><span class="section-number">15.2.7.1. </span>SD Delay Configuration Rules<a class="headerlink" href="#sd-delay-configuration-rules" title="Link to this heading">¶</a></h2>
+<p>SD delay refers to the delay of the signal data path from the chip’s SOC (System on Chip) to the eMMC card relative to the sampling clock. Since the sampling clock is also sent from the chip’s host side to the card side and is in the same direction as the signal, the default design value for SD delay typically satisfies the optimal sampling condition.</p>
+<table border="1">
+<thead>
+<tr>
+<th>speed mode</th>
+<th>sdclk delay</th>
+<th>Device tree configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>legacy</td>
+<td>0（Fixed value）</td>
+<td>cdns,phy-dll-delay-sdclk</td>
+</tr>
+<tr>
+<td>HS SDR（50M）</td>
+<td>0（Fixed value）</td>
+<td>cdns,phy-dll-delay-sdclk</td>
+</tr>
+<tr>
+<td>HS DDR（50M）</td>
+<td>0（Fixed value）</td>
+<td>cdns,phy-dll-delay-sdclk</td>
+</tr>
+<tr>
+<td>HS200</td>
+<td>Fixed value(configured during the initial training and added to the device tree, compatible with HS400)</td>
+<td>cdns,phy-dll-delay-sdclk-hsmmc</td>
+</tr>
+<tr>
+<td>HS400</td>
+<td>Fixed value(configured during the initial training and added to the device tree, compatible with HS200)</td>
+<td>cdns,phy-dll-delay-sdclk-hsmmc</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="input-delay-configuration-rules">
+<h2 id="input-delay-configuration-rules"><span class="section-number">15.2.7.2. </span>Input Delay Configuration Rules<a class="headerlink" href="#input-delay-configuration-rules" title="Link to this heading">¶</a></h2>
+<p>Input delay refers to the delay of the signal data path from the eMMC card side to the SOC (System on Chip) side relative to the sampling clock. Since the sampling clock is sent from the chip’s host side to the card side and is in the opposite direction to the signal, it is relatively more affected by hardware factors. This effect is usually more pronounced in high-speed modes (for example, the eMMC protocol has a tuning mechanism designed for HS200).</p>
+<table border="1">
+<thead>
+<tr>
+<th>speed mode</th>
+<th>input delay</th>
+<th>Device tree configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>legacy</td>
+<td>Fixed value(Initial training to obtain configuration and add it to the device tree)</td>
+<td>cdns,phy-input-delay-legacy</td>
+</tr>
+<tr>
+<td>HS SDR（50M）</td>
+<td>Fixed value(Initial training to obtain configuration and add it to the device tree)</td>
+<td>cdns,phy-input-delay-mmc-highspeed</td>
+</tr>
+<tr>
+<td>HS DDR（50M）</td>
+<td>Fixed value(Initial training to obtain configuration and add it to the device tree)</td>
+<td>cdns,phy-input-delay-mmc-ddr</td>
+</tr>
+<tr>
+<td>HS200</td>
+<td>tuning(Configure fast tuning points here each time tuning starts)</td>
+<td>hs200-tuning-point</td>
+</tr>
+<tr>
+<td>HS400</td>
+<td>training(Configure fast training points here each time training starts)</td>
+<td>cdns,phy-dll-delay-strobe</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fast-training">
+<h2 id="fast-training"><span class="section-number">15.2.7.3. </span>Fast Training<a class="headerlink" href="#fast-training" title="Link to this heading">¶</a></h2>
+<p>Due to the high-speed modes (HS200, HS400), each time the tuning and training process is initiated, it needs to traverse different PHY IO parameters. If parameter values that trigger read/write timeouts are encountered, it will significantly increase the startup time. Therefore, it is not suitable to go through the complete tuning and training process every time during startup. Generally, the PHY IO parameters corresponding to the same model of eMMC are basically the same across the same hardware board. Thus, the target IO parameter values can be obtained through pre-tuning and training. By configuring these parameters into the board-level information (device tree), the time for tuning and training can be reduced. Below is the flowchart for the fast training process:</p>
+<p><img alt="" src="../../../_images/emmc_fast_tuning.png"/></p>
+</section>
+<section id="parameter-adaptation-process">
+<h2 id="parameter-adaptation-process"><span class="section-number">15.2.7.4. </span>Parameter adaptation process<a class="headerlink" href="#parameter-adaptation-process" title="Link to this heading">¶</a></h2>
+<p>The parameter training for eMMC is mainly implemented in U-Boot. In U-Boot, you need to enable the MMC PHY support configuration in the defconfig and recompile the U-Boot image. After that, you can flash the image onto the board or start U-Boot via serial connection to begin the parameter testing.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">CONFIG_MMC_SDHCI_HOBOT_PHY_SUPPORTS</span><span class="o">=</span><span class="n">y</span>
+</pre></div>
+</div>
+<p>U-Boot provides the following MMC commands for parameter testing:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ hb_mmc 
+hb_mmc - Hobot MMC Tool
+
+Usage:
+hb_mmc training [mode] - set training mode for hb mmc phy
+  - hb_mmc training 0 ---set hb mmc training mode to none&lt;not training&gt;      #switch to close training
+  - hb_mmc training 1 ---set hb mmc training mode to raw&lt;full training&gt;      #switch to full training mode
+  - hb_mmc training 2 ---set hb mmc training mode to normal&lt;input training&gt;  #switch to only input training 
+  - hb_mmc training 3 ---set hb mmc training mode to fast&lt;fast training&gt;     #switch to fast training
+hb_mmc setdelay [mode] [value] - set mode phy delay value
+  - hb_mmc setdelay 0 [value] ---set hb mmc phy-input-delay-legacy to &lt;value&gt;#set legacy input delay(0,19)
+  - hb_mmc setdelay 1 [value] ---set hb mmc phy-input-delay-mmc-highspeed to &lt;value&gt;#set HS input delay(0,19)
+  - hb_mmc setdelay 2 [value] ---set hb mmc phy-input-delay-mmc-ddr to &lt;value&gt; #set HS-DDR input delay(0,19)
+  - hb_mmc setdelay 3 [value] ---set hb mmc phy-dll-delay-strobe to &lt;value&gt; #set HS400 input delay(0,127)
+  - hb_mmc setdelay 4 [value] ---set hb phy-dll-delay-sdclk to &lt;value&gt; #set low speed sd delay(0,127)
+  - hb_mmc setdelay 5 [value] ---set hb phy-dll-delay-sdclk-hsmmc to &lt;value&gt; #set high speed sd delay(0,127)
+
+</pre></div>
+</div>
+<section id="training-to-obtain-the-input-delay-of-legacy-mode">
+<h3 id="training-to-obtain-the-input-delay-of-legacy-mode"><span class="section-number">15.2.7.4.1. </span>Training to obtain the input delay of legacy mode<a class="headerlink" href="#training-to-obtain-the-input-delay-of-legacy-mode" title="Link to this heading">¶</a></h3>
+<p>In legacy mode, the clock is slow, and the data width is very wide. Adjusting the delay has a minimal impact on data sampling. A maximum of 20 points can be adjusted, and generally, all points can pass, so the default value of 0 is maintained.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ mmc rescan 0  ##Force initialization to legacy mode
+sdhci_hobot_phy_input_training: test delay[0]: set delay ret[0], training ret[0]  ##A return value of 0 indicates success, while any other value indicates failure
+sdhci_hobot_phy_input_training: test delay[1]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[2]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[3]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[4]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[5]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[6]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[7]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[8]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[9]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[10]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[11]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[12]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[13]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[14]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[15]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[16]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[17]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[18]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[19]: set delay ret[0], training ret[0]
+mmc set read input delay=0(start_val=0, end_val=19)
+</pre></div>
+</div>
+</section>
+<section id="training-to-obtain-the-input-delay-of-hs-mode">
+<h3 id="training-to-obtain-the-input-delay-of-hs-mode"><span class="section-number">15.2.7.4.2. </span>Training to obtain the input delay of HS mode<a class="headerlink" href="#training-to-obtain-the-input-delay-of-hs-mode" title="Link to this heading">¶</a></h3>
+<p>In HS mode, the data width is also relatively wide, with a clock speed of 50MHz. A maximum of 20 points can be adjusted, and the best selected point is the midpoint of the maximum successful range. (In the example below, the final selection is 3.)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ mmc rescan 3   ##Force initialization to HS mode
+sdhci_hobot_phy_input_training: test delay[0]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[1]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[2]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[3]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[4]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[5]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[6]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[7]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[8]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[9]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[10]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[11]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[12]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[13]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[14]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[15]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[16]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[17]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[18]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[19]: set delay ret[0], training ret[0]
+mmc set read input delay=3(start_val=0, end_val=6)
+</pre></div>
+</div>
+</section>
+<section id="training-to-obtain-the-input-delay-of-hs-ddr-mode">
+<h3 id="training-to-obtain-the-input-delay-of-hs-ddr-mode"><span class="section-number">15.2.7.4.3. </span>Training to obtain the input delay of HS DDR mode<a class="headerlink" href="#training-to-obtain-the-input-delay-of-hs-ddr-mode" title="Link to this heading">¶</a></h3>
+<p>In DDR mode, the data width is also relatively wide, with a clock speed of 50MHz. Adjusting the delay typically results in a pattern of four consecutive successes followed by four consecutive failures (a maximum of 20 points can be adjusted). The best selected point is the midpoint of the maximum successful range. (In the example below, the final selection is 1.)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ mmc rescan 4   ##Force initialization to HS DDR mode
+sdhci_hobot_phy_input_training: test delay[0]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[1]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[2]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[3]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[4]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[5]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[6]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[7]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[8]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[9]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[10]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[11]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[12]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[13]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[14]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[15]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[16]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[17]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[18]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[19]: set delay ret[0], training ret[0]
+mmc set read input delay=1(start_val=0, end_val=3)
+</pre></div>
+</div>
+</section>
+<section id="training-to-obtain-the-sd-delay-for-hs-200">
+<h3 id="training-to-obtain-the-sd-delay-for-hs-200"><span class="section-number">15.2.7.4.4. </span>Training to obtain the SD delay for HS 200<a class="headerlink" href="#training-to-obtain-the-sd-delay-for-hs-200" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>For HS 200, the SD delay can be adjusted up to 128 points.</p></li>
+<li><p>Since HS 200 and HS 400 share the same SD delay, it is necessary to select the maximum compatible range that works for both modes and take the midpoint of that range.</p></li>
+<li><p>In the logs below, the successful training range for HS 200 SD delay is (0–55) and (62–127).</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ mmc rescan 10
+sdhci_hobot_phy_hs200_training: test delay[0]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[1]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[2]: set delay ret[0], training ret[0]
+......
+......
+sdhci_hobot_phy_hs200_training: test delay[53]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[54]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[55]: set delay ret[0], training ret[0]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[56]: set delay ret[0], training ret[-5]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[57]: set delay ret[0], training ret[-5]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[58]: set delay ret[0], training ret[-5]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[59]: set delay ret[0], training ret[-5]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[60]: set delay ret[0], training ret[-5]
+mmc no tuning point found
+sdhci_hobot_phy_hs200_training: test delay[61]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs200_training: test delay[62]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[63]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[64]: set delay ret[0], training ret[0]
+......
+......
+sdhci_hobot_phy_hs200_training: test delay[125]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[126]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs200_training: test delay[127]: set delay ret[0], training ret[0]
+</pre></div>
+</div>
+</section>
+<section id="training-to-obtain-the-sd-delay-for-hs-400">
+<h3 id="training-to-obtain-the-sd-delay-for-hs-400"><span class="section-number">15.2.7.4.5. </span>Training to obtain the SD delay for HS 400<a class="headerlink" href="#training-to-obtain-the-sd-delay-for-hs-400" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>The input delay for HS 400 can be adjusted up to 128 points, and the SD delay for HS 400 can also be adjusted up to 128 points.</p></li>
+<li><p>For the SD delay, since HS 200 and HS 400 share the same delay, it is necessary to select the maximum compatible range that works for both modes and take the midpoint of that range.</p></li>
+<li><p>In the logs below, the successful training range for HS 400 SD delay is (0–56) and (126–127). Combining this with the training results for HS 200, the SD delay should select the midpoint of the range (0–55). In the example below, the final selection is 28.</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ mmc rescan 11
+sdhci_hobot_phy_hs400_training: test delay[0]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[1]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[2]: set delay ret[0], training ret[0]
+......
+......
+sdhci_hobot_phy_hs400_training: test delay[54]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[55]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[56]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[57]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs400_training: test delay[58]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs400_training: test delay[59]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs400_training: test delay[60]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs400_training: test delay[61]: set delay ret[0], training ret[-5]
+sdhci_hobot_phy_hs400_training: test delay[62]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_hs400_training: test delay[63]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_hs400_training: test delay[64]: set delay ret[0], training ret[-70]
+......
+......
+sdhci_hobot_phy_hs400_training: test delay[123]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_hs400_training: test delay[124]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_hs400_training: test delay[125]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_hs400_training: test delay[126]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_hs400_training: test delay[127]: set delay ret[0], training ret[0]
+</pre></div>
+</div>
+</section>
+<section id="training-to-obtain-the-quick-tuning-point-for-hs-200">
+<h3 id="training-to-obtain-the-quick-tuning-point-for-hs-200"><span class="section-number">15.2.7.4.6. </span>Training to obtain the quick tuning point for HS 200<a class="headerlink" href="#training-to-obtain-the-quick-tuning-point-for-hs-200" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Through the previous process, the SD delay for both high-speed HS200 and HS400 modes has been determined. After fixing the SD delay, a suitable input delay can be obtained through training as the quick tuning parameter for HS200. According to the eMMC protocol, tuning supports adjusting up to 40 points. (In the example below, the final selection is 24.)</p></li>
+<li><p>This quick tuning parameter is intended solely to accelerate the startup speed. If environmental issues such as high or low temperatures cause the quick tuning point to become invalid, the system will dynamically retrain to obtain a new value after the fast training fails.</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ hb_mmc setdelay 5 28   ## Set the high-speed SD delay to the previously obtained training value.
+hb_mmc: phy mode 5 set delay 28 success 
+Hobot$ hb_mmc training 2  ## Switch the training mode to perform only input training.
+hb_mmc:set phy training mode to 2 success
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ mmc rescan 10
+sdhci_hobot_phy_hs200_tuning: test tuning value[0]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[1]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[2]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[3]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[4]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[5]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[6]: set value ret[0], tuning ret[-70]
+sdhci_hobot_phy_hs200_tuning: test tuning value[7]: set value ret[0], tuning ret[-70]
+sdhci_hobot_phy_hs200_tuning: test tuning value[8]: set value ret[0], tuning ret[-70]
+sdhci_hobot_phy_hs200_tuning: test tuning value[9]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[10]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[11]: set value ret[0], tuning ret[0]
+......
+......
+sdhci_hobot_phy_hs200_tuning: test tuning value[38]: set value ret[0], tuning ret[0]
+sdhci_hobot_phy_hs200_tuning: test tuning value[39]: set value ret[0], tuning ret[0]
+mmc set hs200 tuning value=24(start_val=9, end_val=39)
+</pre></div>
+</div>
+</section>
+<section id="training-to-obtain-the-quick-tuning-point-for-hs-400">
+<h3 id="training-to-obtain-the-quick-tuning-point-for-hs-400"><span class="section-number">15.2.7.4.7. </span>Training to obtain the quick tuning point for HS 400<a class="headerlink" href="#training-to-obtain-the-quick-tuning-point-for-hs-400" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Following the process outlined for HS200, after configuring the SD delay and adjusting the training mode, a suitable input delay can be obtained through training as the quick training parameter for HS400. The training supports adjusting up to 128 points. (In the example below, the final selection is 26.)</p></li>
+<li><p>The fast training points are solely intended to accelerate the startup speed. If environmental issues such as high or low temperatures cause the fast training points to become invalid, the system will dynamically retrain to obtain a new value after the fast training fails.</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ mmc rescan 11
+sdhci_hobot_phy_input_training: test delay[0]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[1]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[2]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[3]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[4]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[5]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[6]: set delay ret[0], training ret[0]
+......
+......
+sdhci_hobot_phy_input_training: test delay[48]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[49]: set delay ret[0], training ret[0]
+sdhci_hobot_phy_input_training: test delay[50]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[51]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[52]: set delay ret[0], training ret[-70]
+......
+......
+sdhci_hobot_phy_input_training: test delay[126]: set delay ret[0], training ret[-70]
+sdhci_hobot_phy_input_training: test delay[127]: set delay ret[0], training ret[-70]
+mmc set read input delay=26(start_val=4, end_val=49)
+</pre></div>
+</div>
+</section>
+</section>
+<section id="drive-strength-configuration-method">
+<h2 id="drive-strength-configuration-method"><span class="section-number">15.2.7.5. </span>Drive strength configuration method<a class="headerlink" href="#drive-strength-configuration-method" title="Link to this heading">¶</a></h2>
+<p>The eMMC pin drive strength configuration is used to adjust the signal output capability to match different trace lengths and load conditions, improving signal integrity, reducing overshoot, crosstalk, and timing risks, and enhancing the stability and reliability of high-speed communication. The driver strength configuration is accomplished by modifying the DS_X value in the sdemmc_pins array under uboot.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">drivers</span><span class="o">/</span><span class="n">mmc</span><span class="o">/</span><span class="n">hobot_mmc_pinmux</span><span class="o">.</span><span class="n">h</span>
+
+<span class="n">static</span> <span class="n">const</span> <span class="n">struct</span> <span class="n">pinreg</span> <span class="n">sdemmc_pins</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_5</span><span class="p">,</span> <span class="n">SD_CLK_FUNC</span><span class="p">,</span> <span class="n">SD_CLK_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_6</span><span class="p">,</span> <span class="n">SD_CMD_FUNC</span><span class="p">,</span> <span class="n">SD_CMD_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA0_FUNC</span><span class="p">,</span> <span class="n">SD_DATA0_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA1_FUNC</span><span class="p">,</span> <span class="n">SD_DATA1_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA2_FUNC</span><span class="p">,</span> <span class="n">SD_DATA2_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA3_FUNC</span><span class="p">,</span> <span class="n">SD_DATA3_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA4_FUNC</span><span class="p">,</span> <span class="n">SD_DATA4_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA5_FUNC</span><span class="p">,</span> <span class="n">SD_DATA5_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA6_FUNC</span><span class="p">,</span> <span class="n">SD_DATA6_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA7_FUNC</span><span class="p">,</span> <span class="n">SD_DATA7_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_8</span><span class="p">,</span> <span class="n">SD_DATA_STRB_FUNC</span><span class="p">,</span> <span class="n">SD_DATA_STRB_CTRL</span><span class="p">),</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="example-of-parameter-configuration-items-in-the-device-tree">
+<h2 id="example-of-parameter-configuration-items-in-the-device-tree"><span class="section-number">15.2.7.6. </span>Example of parameter configuration items in the device tree<a class="headerlink" href="#example-of-parameter-configuration-items-in-the-device-tree" title="Link to this heading">¶</a></h2>
+<p>By following the above steps, the PHY parameter values for each mode will be obtained. These values should then be configured in U-Boot and the kernel device tree’s eMMC node to complete the board-level adaptation process for the entire eMMC parameters.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>            <span class="n">cdns</span><span class="p">,</span><span class="n">phy</span><span class="o">-</span><span class="nb">input</span><span class="o">-</span><span class="n">delay</span><span class="o">-</span><span class="n">legacy</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;</span><span class="p">;</span>                                    
+            <span class="n">cdns</span><span class="p">,</span><span class="n">phy</span><span class="o">-</span><span class="nb">input</span><span class="o">-</span><span class="n">delay</span><span class="o">-</span><span class="n">mmc</span><span class="o">-</span><span class="n">highspeed</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">3</span><span class="o">&gt;</span><span class="p">;</span>                               
+            <span class="n">cdns</span><span class="p">,</span><span class="n">phy</span><span class="o">-</span><span class="nb">input</span><span class="o">-</span><span class="n">delay</span><span class="o">-</span><span class="n">mmc</span><span class="o">-</span><span class="n">ddr</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="p">;</span>                                     
+            <span class="n">cdns</span><span class="p">,</span><span class="n">phy</span><span class="o">-</span><span class="n">dll</span><span class="o">-</span><span class="n">delay</span><span class="o">-</span><span class="n">strobe</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">26</span><span class="o">&gt;</span><span class="p">;</span>                                       
+            <span class="n">cdns</span><span class="p">,</span><span class="n">phy</span><span class="o">-</span><span class="n">dll</span><span class="o">-</span><span class="n">delay</span><span class="o">-</span><span class="n">sdclk</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;</span><span class="p">;</span>                                         
+            <span class="n">cdns</span><span class="p">,</span><span class="n">phy</span><span class="o">-</span><span class="n">dll</span><span class="o">-</span><span class="n">delay</span><span class="o">-</span><span class="n">sdclk</span><span class="o">-</span><span class="n">hsmmc</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">28</span><span class="o">&gt;</span><span class="p">;</span>                                                           
+            <span class="n">hs200</span><span class="o">-</span><span class="n">fast</span><span class="o">-</span><span class="n">tuning</span><span class="p">;</span>                                                      
+            <span class="n">hs200</span><span class="o">-</span><span class="n">tuning</span><span class="o">-</span><span class="n">point</span><span class="o">=</span> <span class="o">&lt;</span><span class="mi">24</span><span class="o">&gt;</span><span class="p">;</span>  
+</pre></div>
+</div>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_sysdev_storage_emmc_lifecycle_reliability_en.html" title="15.2.6. eMMC Reliability Assessment (Lifetime Analysis)"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">15.2.6. </span>eMMC Reliability Assessment (Lifetime Analysis) </span>
+              </div>
+            </a>
+          
+          
+            <a href="../norflash/index.html" title="15.3. Flash"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">15.3. </span>Flash </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

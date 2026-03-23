@@ -1,0 +1,866 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Horizon Robotics J6B SOC device tree source
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+/dts-v1/;
+
+#include "include/arm-gic.h"
+#include "include/irq.h"
+#include "include/gpio.h"
+#include "include/uio_diag_id.h"
+#include "hobot-j6b-irq.dtsi"
+#include "hobot-j6b-ipc.dtsi"
+#include "hobot-pinctrl-j6b.dtsi"
+#include "hobot-j6b-pm.dtsi"
+#include "include/hobot_j6b_rst.h"
+#include "hobot-j6b-fchm.dtsi"
+#include "hobot-j6b-uio.dtsi"
+#include "hobot-j6b-stl.dtsi"
+/ {
+	interrupt-parent = <&gic>;
+	#address-cells = <2>;
+	#size-cells = <2>;
+
+	aliases {
+		serial0 = &uart0;
+		i2c0 = &i2c0;
+		i2c1 = &i2c1;
+		i2c2 = &i2c2;
+		i2c3 = &i2c3;
+		ethernet0 = &ethernet0;
+		ethernet1 = &ethernet1;
+		watchdog0 = &watchdog0;
+		watchdog1 = &watchdog1;
+		watchdog2 = &watchdog2;
+		watchdog3 = &watchdog3;
+	};
+
+	chosen {
+        stdout-path = "serial0:115200n8";
+	};
+
+
+	reserved_memory: reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		configure_region@A0000000 {
+			reg = <0x0 0xA0000000 0x0 0x00100000>;
+			no-map;
+		};
+
+		atf_region@A0100000 {
+			reg = <0x0 0xA0100000 0x0 0x00400000>;
+			no-map;
+		};
+
+		smc_scmi_region@A0500000 {
+			reg = <0x0 0xA0500000 0x0 0x2000>;
+			no-map;
+		};
+
+		mcu_ddr_region@40000000 {
+			reg = <0x0 0x40000000 0x0 0x04800000>;
+			no-map;
+		};
+
+		scmi_region@405FD400 {
+			reg = <0x0 0x405FD400 0x0 0x1000>;
+			no-map;
+		};
+
+		optee_shm@42010000 {
+			reg = <0x0 0x42010000 0x0 0x009F0000>;
+			no-map;
+		};
+
+		optee_log@A2000000 {
+			reg = <0x0 0xA2000000 0x0 0x00008000>;
+			no-map;
+		};
+
+		acore_cfg@AB000000 {
+			reg = <0x0 0xAB000000 0x0 0x00100000>;
+			no-map;
+		};
+
+		bpu_region@A0000000 {
+			reg = <0x0 0xAC000000 0x0 0x02A00000>;
+			status = "okay";
+		};
+
+		kdump_region@B0000000 {
+			reg = <0x0 0xB0000000 0x0 0x02000000>;
+			status = "disabled";
+		};
+
+		dsp0_ddr_reserved: dsp0_ddr_reserved@B2400000 {
+			compatible = "vdsp0-ddr";
+			no-map;
+			reg = <0x0 0xB2400000 0x0 0x01C00000>;
+			status = "okay";
+		};
+
+		ddr_stl_region@AF000000 {
+			reg = <0x0 0xAF000000 0x0 0x00100000>;
+			status = "okay";
+		};
+	};
+
+	soc: soc {
+		compatible = "simple-bus";
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+		status = "okay";
+
+		clk_6m: clk_6m {
+			compatible = "fixed-clock";
+			clock-output-names = "clk6mhz";
+			clock-frequency = <6000000>;
+			#clock-cells = <0>;
+		};
+
+		clk_18m: clk_18m {
+			compatible = "fixed-clock";
+			clock-output-names = "clk18mhz";
+			clock-frequency = <18000000>;
+			#clock-cells = <0>;
+		};
+
+		clk_25m: clk_25m {
+			compatible = "fixed-clock";
+			clock-output-names = "clk25mhz";
+			clock-frequency = <25000000>;
+			#clock-cells = <0>;
+		};
+
+		clk_62p5m: clk_62p5m {
+			compatible = "fixed-clock";
+			clock-output-names = "clk62p5mhz";
+			clock-frequency = <62500000>;
+			#clock-cells = <0>;
+		};
+
+		clk_250m: clk_250m {
+			compatible = "fixed-clock";
+			clock-output-names = "clk250mhz";
+			clock-frequency = <250000000>;
+			#clock-cells = <0>;
+		};
+
+		vdsp0_clk: vdsp0_clk {
+			compatible = "fixed-clock";
+			clock-output-names = "clk800mhz";
+			clock-frequency = <800000000>;
+			#clock-cells = <0>;
+		};
+
+		rtc: rtc@aon {
+			compatible = "hobot,j6-rtc";
+			reg = <0x0 0x25A00000 0x0 0x10>;
+			clock-frequency = <32000>;
+			status = "okay";
+		};
+
+		globaltime: globaltime {
+			compatible = "hobot,globaltime";
+			globaltime = <1>;   /* 0-systime, 1-phc, 2-rtc */
+			phc-index = <1>;
+			reg = <0x00000000 0x25A00030 0x00000000 0x00000004
+			       0x00000000 0x25007048 0x00000000 0x00000004>;
+			status = "okay";
+		};
+
+		rtc_sync: rtc_sync {
+			compatible = "hobot-pps";
+			status = "okay";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI MCUSYS_AON_RTC_INTR MCUSYS_AON_RTC_INTR_TRIG_TYPE>;
+		};
+
+		pps_sync0: pps_sync0 {
+			compatible = "hobot-pps";
+			status = "okay";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI MCUSYS_PPS_IN0_INTR MCUSYS_PPS_IN0_INTR_TRIG_TYPE>;
+		};
+
+		pps_sync1: pps_sync1 {
+			compatible = "hobot-pps";
+			status = "okay";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI MCUSYS_PPS_IN1_INTR MCUSYS_PPS_IN1_INTR_TRIG_TYPE>;
+		};
+
+		mcu_eth_sync: mcu_eth_sync {
+			compatible = "hobot-pps";
+			status = "okay";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI MCUSYS_MCU_GMAC_PTP_PPS_INTR MCUSYS_MCU_GMAC_PTP_PPS_INTR_TRIG_TYPE>;
+		};
+
+		timer: timer {
+			compatible = "arm,armv8-timer";
+			interrupt-parent = <&gic>;
+		interrupts = <1 13 4>,
+					 <1 14 4>,
+					 <1 11 4>,
+					 <1 10 4>;
+		clock-frequency = <25000000>;
+		always-on;
+		};
+
+		gic: interrupt-controller {
+			#interrupt-cells = <3>;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			ranges;
+			compatible = "arm,gic-v3";
+			interrupt-controller;
+			status = "okay";
+			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH>;
+			reg = <0x0 0x21600000 0x0 0x10000>,
+		  		<0x0 0x21640000 0x0 0x200000>;
+		};
+		i2c0: i2c0 {
+			status = "okay";
+			compatible = "snps,designware-i2c";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <0x0 0x25001000 0x0 0x1000>;
+			interrupts = <GIC_SPI PERISYS_I2C_INTR_0 PERISYS_I2C_INTR_0_TRIG_TYPE>;
+			clocks = <&scmi_smc_clk CLK_IDX_I2C_CLK>;
+			clock-names = "apb_pclk";
+			clock-frequency = <400000>;
+			pinctrl-names = "default", "gpio";
+			pinctrl-0 = <&peri_i2c0>;
+			pinctrl-1 = <&peri_i2c0_gpio>;
+			scl-gpios = <&peri_gpio0 3 GPIO_ACTIVE_HIGH>;
+			sda-gpios = <&peri_gpio0 4 GPIO_ACTIVE_HIGH>;
+			i2c-gpios = <483 484>;
+			module-id = <ModuleId_I2c0>;
+			//i2c-sda-hold-time-ns = <300>;
+		};
+
+		i2c1: i2c1 {
+			status = "okay";
+			compatible = "snps,designware-i2c";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <0x0 0x25002000 0x0 0x1000>;
+			interrupts = <GIC_SPI PERISYS_I2C_INTR_1 PERISYS_I2C_INTR_1_TRIG_TYPE>;
+			clocks = <&scmi_smc_clk CLK_IDX_I2C_CLK>;
+			clock-names = "apb_pclk";
+			clock-frequency = <400000>;
+			//i2c-sda-hold-time-ns = <300>;
+			pinctrl-names = "default", "gpio";
+			pinctrl-0 = <&peri_i2c1>;
+			pinctrl-1 = <&peri_i2c1_gpio>;
+			scl-gpios = <&peri_gpio0 5 GPIO_ACTIVE_HIGH>;
+			sda-gpios = <&peri_gpio0 6 GPIO_ACTIVE_HIGH>;
+			i2c-gpios = <485 486>;
+			module-id = <ModuleId_I2c1>;
+		};
+
+		i2c2: i2c2 {
+			status = "okay";
+			compatible = "snps,designware-i2c";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <0x0 0x25003000 0x0 0x1000>;
+			interrupts = <GIC_SPI PERISYS_I2C_INTR_2 PERISYS_I2C_INTR_2_TRIG_TYPE>;
+			clocks = <&scmi_smc_clk CLK_IDX_I2C_CLK>;
+			clock-names = "apb_pclk";
+			clock-frequency = <400000>;
+			//i2c-sda-hold-time-ns = <300>;
+			pinctrl-names = "default", "gpio";
+			pinctrl-0 = <&peri_i2c2>;
+			pinctrl-1 = <&peri_i2c2_gpio>;
+			scl-gpios = <&peri_gpio0 1 GPIO_ACTIVE_HIGH>;
+			sda-gpios = <&peri_gpio0 2 GPIO_ACTIVE_HIGH>;
+			i2c-gpios = <481 482>;
+			module-id = <ModuleId_I2c2>;
+		};
+
+		i2c3: i2c3 {
+			status = "okay";
+			compatible = "snps,designware-i2c";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <0x0 0x25004000 0x0 0x1000>;
+			interrupts = <GIC_SPI PERISYS_I2C_INTR_3 PERISYS_I2C_INTR_3_TRIG_TYPE>;
+			clocks = <&scmi_smc_clk CLK_IDX_I2C_CLK>;
+			clock-names = "apb_pclk";
+			clock-frequency = <400000>;
+			//i2c-sda-hold-time-ns = <300>;
+			pinctrl-names = "default", "gpio";
+			pinctrl-0 = <&peri_i2c3>;
+			pinctrl-1 = <&peri_i2c3_gpio>;
+			scl-gpios = <&peri_gpio0 13 GPIO_ACTIVE_HIGH>;
+			sda-gpios = <&peri_gpio0 14 GPIO_ACTIVE_HIGH>;
+			i2c-gpios = <492 493>;
+			module-id = <ModuleId_I2c3>;
+		};
+
+		spi0: spi0 {
+			status = "okay";
+			module-id = <ModuleId_Spi0>;
+			compatible = "hobot,hb-dw-spi";
+			reg = <0x0 0x2500c000 0x0 0x1000>;
+		};
+
+		spi1: spi1 {
+			status = "okay";
+			module-id = <ModuleId_Spi1>;
+			compatible = "hobot,hb-dw-spi";
+			reg = <0x0 0x2500d000 0x0 0x1000>;
+		};
+
+		uart0: uart0 {
+			status = "okay";
+			compatible = "snps,dw-apb-uart";
+			reg-shift = <2>;
+			reg-io-width = <4>;
+			u-boot,dm-pre-reloc;
+			reg = <0x0 0x25005000 0x0 0x1000>;
+			interrupts = <GIC_SPI PERISYS_UART_INTR_0 PERISYS_I2C_INTR_1_TRIG_TYPE>;
+			clock-frequency = <18000000>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&peri_uart0>;
+			hobot,disable_baud_set;
+			module-id = <ModuleId_Uart0>;
+		};
+
+		optee {
+			compatible = "linaro,optee-tz";
+			method = "smc";
+		};
+
+		bpu_stl0: bpu_stl@0x22190000 {
+			compatible = "hobot,hobot-bpu-stl";
+			reg = <0x0 0x2210A000 0x0 0x2000>;
+			reg-names = "hp";
+			id = <0>;
+			status = "okay";
+		};
+
+		bpu_hp0: bpu_hp@22100000 {
+			compatible = "hobot,hobot-bpu-hp";
+			reg = <0x0 0x22100000 0x0 0x06000>;
+		};
+
+		bpu0: bpu@22108000 {
+			compatible = "hobot,hobot-bpu";
+			reg = <0x0 0x22108000 0x0 0x01000>;
+			interrupts = <GIC_SPI BPUSYS_BPU30_HOST_TASK_STATUS_REPORT_INTR_0 BPUSYS_BPU30_HOST_TASK_STATUS_REPORT_INTR_0_TRIG_TYPE>;
+			id = <0>;
+			reg-io-width = <4>;
+			reg-shift = <2>;
+			// power-domains = <&scmi_smc_pd PD_IDX_BPU_CLUST0_TOP>;
+			// clocks = <&scmi_dvfs PERF_IDX_BPU0_DFS>;
+			// clock-names = "bpu_clk0";
+			// resets = <&scmi_reset RST_MCU_IDX_IP_BPU_BPU_TOP_IP>;
+			// reset-names = "bpu_rst";
+			hyper = <&bpu_hp0>;
+			// stl = <&bpu_stl0>;
+			mbox-names = "mbox-chan";
+			mboxes = <&mailbox2 0 0 6>;
+			ipc_instance = <32>;
+			status = "okay";
+		};
+
+		emac0: emac@0x25016000 {
+			status = "okay";
+			compatible = "hobot,hobot_emac";
+			reg = <0 0x25016000 0 0x1000>;
+			index = <0>;
+		};
+
+		emac1: emac@0x2501A000 {
+			status = "okay";
+			compatible = "hobot,hobot_emac";
+			reg = <0 0x2501A000 0 0x1000>;
+			index = <1>;
+		};
+
+		watchdog0: wdt@21090000 {
+				status = "okay";
+				compatible = "snps,hb_wdt";
+				reg = <0x0 0x21090000 0x0 0x100>;
+				interrupt-parent = <&gic>;
+				interrupts = <GIC_SPI CPUSYS_WWDT0_INTR IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_SPI CPUSYS_WWDT0_SYS_RST_INTR IRQ_TYPE_EDGE_RISING>;
+				clocks = <&clk_25m>;
+				resets = <&smc_reset RST_IDX_CPU0_WWDT_PAUSE0>,
+								<&smc_reset RST_IDX_CPU0_WWDT_0>;
+				snps,mode = "sw";
+				usage = "default";
+				timeout = <20648>;
+				moduleid-ofst = <4>;
+				regmap-reg = <&cpu_cluster_sys_reg>;
+		};
+
+		watchdog1: wdt@210A0000 {
+				status = "okay";
+				compatible = "snps,hb_wdt";
+				reg = <0x0 0x210A0000 0x0 0x100>;
+				interrupt-parent = <&gic>;
+				interrupts = <GIC_SPI CPUSYS_WWDT1_INTR IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_SPI CPUSYS_WWDT1_SYS_RST_INTR IRQ_TYPE_EDGE_RISING>;
+				clocks = <&clk_25m>;
+				resets = <&smc_reset RST_IDX_CPU0_WWDT_PAUSE1>,
+								<&smc_reset RST_IDX_CPU0_WWDT_1>;
+				snps,mode = "sw";
+				usage = "irq_mon";
+				timeout = <161>;
+				moduleid-ofst = <5>;
+				regmap-reg = <&cpu_cluster_sys_reg>;
+		};
+
+		watchdog2: wdt@210B0000 {
+				status = "okay";
+				compatible = "snps,hb_wdt";
+				reg = <0x0 0x210B0000 0x0 0x100>;
+				interrupt-parent = <&gic>;
+				interrupts = <GIC_SPI CPUSYS_WWDT2_INTR IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_SPI CPUSYS_WWDT2_SYS_RST_INTR IRQ_TYPE_EDGE_RISING>;
+				clocks = <&clk_25m>;
+				resets = <&smc_reset RST_IDX_CPU0_WWDT_PAUSE2>,
+								<&smc_reset RST_IDX_CPU0_WWDT_2>;
+				snps,mode = "sw";
+				usage = "kthread_mon";
+				timeout = <5162>;
+				moduleid-ofst = <6>;
+				regmap-reg = <&cpu_cluster_sys_reg>;
+		};
+
+		watchdog3: wdt@210C0000 {
+				status = "okay";
+				compatible = "snps,hb_wdt";
+				reg = <0x0 0x210C0000 0x0 0x100>;
+				interrupt-parent = <&gic>;
+				interrupts = <GIC_SPI CPUSYS_WWDT3_INTR IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_SPI CPUSYS_WWDT3_SYS_RST_INTR IRQ_TYPE_EDGE_RISING>;
+				clocks = <&clk_25m>;
+				resets = <&smc_reset RST_IDX_CPU0_WWDT_PAUSE3>,
+								<&smc_reset RST_IDX_CPU0_WWDT_3>;
+				snps,mode = "sw";
+				usage = "default";
+				timeout = <20648>;
+				moduleid-ofst = <7>;
+				regmap-reg = <&cpu_cluster_sys_reg>;
+		};
+
+		ethernet0: ethernet@0x25012000 {
+			status = "okay";
+			compatible = "hobot,hobot_gmac";
+			reg = <0 0x25012000 0 0x2000>;
+			interrupts = <GIC_SPI PERISYS_ETH0_SBD_INTR PERISYS_ETH0_SBD_INTR_TRIG_TYPE>;
+			clocks = <&clk_6m>, <&scmi_smc_clk CLK_IDX_ETH0_MAC_TX_CLK>, <&clk_250m>, <&clk_25m>;
+			clock-names = "eth_bus_clk", "eth_tx_clk", "eth_ptp_clk", "eth_mac_clk";
+			phy-mode = "rgmii";
+			phy-handle = <&phy0>;
+			phy-reset = <488>;
+			phy-reset-delay = <15>;
+			index = <0>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&peri_emac0>;
+			//local-mac-address = [ 00 11 22 33 44 00 ];
+			hobot,write-requests = <8>;
+			hobot,read-requests = <8>;
+			hobot,txpbl = <4>;
+			hobot,rxpbl = <4>;
+			hobot,clk_csr = <2>;
+			hobot,pps = <1>;
+			hobot,tso = <1>;
+			hobot,vlan_ins = <1>;
+			//resets = <&rst_safty 0x0 2>;
+			hobot,force_sf_dma_mode = <1>;
+			hobot,mtl-rx-config {
+					hobot,rx-queues-to-use = <1>;
+					hobot,rx-sched-sp;
+					queue0 {
+							hobot,dcb-algorithm;
+					};
+			};
+			hobot,mtl-tx-config {
+					hobot,tx-queues-to-use = <1>;
+					queue0 {
+							hobot,dcb-algorithm;
+					};
+			};
+			mdio {
+				compatible = "snps,dwmac-mdio";
+				#address-cells = <1>;
+				#size-cells = <0>;
+				phy0: ethernet-phy@0 {
+					reg = <0x1>; //phy num
+				};
+			};
+		};
+
+		ethernet1: ethernet@0x25014000 {
+			status = "okay";
+			compatible = "hobot,hobot_gmac";
+			reg = <0 0x25014000 0 0x2000>;
+			interrupts = <GIC_SPI PERISYS_ETH1_SBD_INTR PERISYS_ETH1_SBD_INTR_TRIG_TYPE>;
+			clocks = <&clk_6m>, <&scmi_smc_clk CLK_IDX_ETH1_MAC_TX_CLK>, <&clk_250m>, <&clk_25m>;
+			clock-names = "eth_bus_clk", "eth_tx_clk", "eth_ptp_clk", "eth_mac_clk";
+			phy-mode = "rgmii";
+			phy-handle = <&phy1>;
+			phy-reset = <479>;
+			phy-reset-delay = <15>;
+			index = <1>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&peri_emac1>;
+			//local-mac-address = [ 00 11 22 33 44 00 ];
+			hobot,write-requests = <8>;
+			hobot,read-requests = <8>;
+			hobot,txpbl = <4>;
+			hobot,rxpbl = <4>;
+			hobot,clk_csr = <2>;
+			hobot,pps = <1>;
+			hobot,tso = <1>;
+			hobot,vlan_ins = <1>;
+			//resets = <&rst_safty 0x0 2>;
+			hobot,force_sf_dma_mode = <1>;
+			hobot,mtl-rx-config {
+					hobot,rx-queues-to-use = <1>;
+					hobot,rx-sched-sp;
+					queue0 {
+							hobot,dcb-algorithm;
+					};
+			};
+			hobot,mtl-tx-config {
+					hobot,tx-queues-to-use = <1>;
+					queue0 {
+							hobot,dcb-algorithm;
+					};
+			};
+			mdio {
+				compatible = "snps,dwmac-mdio";
+				#address-cells = <1>;
+				#size-cells = <0>;
+				phy1: ethernet-phy@1 {
+					reg = <0x1>; //phy num
+				};
+			};
+		};
+
+		litemmu_vdsp_core: iommu@0x22260000{
+			status = "okay";
+			compatible = "hobot,hobot-iommu";
+			reg = <0x0 0x22260000 0x0 0x2000>;
+			#iommu-cells = <1>;
+			work_mode = <1>;
+			reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+					<0x18>, <0x19>, <0x1A>, <0xB>,    //cfg8-11
+					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
+			module-id = <337>;
+			hw-id = <0>;
+			//stl-name="litemmu-vdsp-core";
+			//power-domains = <&pmu PD_CAM_TOP>;
+		};
+
+		litemmu_vdsp_idma: iommu@0x22270000{
+			status = "okay";
+			compatible = "hobot,hobot-iommu";
+			reg = <0x0 0x22270000 0x0 0x2000>;
+			#iommu-cells = <1>;
+			work_mode = <1>;
+			reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+					<0x18>, <0x19>, <0x1A>, <0xB>,    //cfg8-11
+					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
+			module-id = <917>;
+			hw-id = <1>;
+			//stl-name="litemmu-vdsp-idma";
+			//power-domains = <&pmu PD_CAM_TOP>;
+		};
+
+		litemmu_cpe0: iommu@0x24030000{
+			status = "okay";
+			compatible = "hobot,hobot-iommu";
+			reg = <0x0 0x24030000 0x0 0x2000>;
+			#iommu-cells = <1>;
+			work_mode = <1>;
+			reg_cfg = <0x10>, <0x11>, <0x12>, <0x13>,    //cfg0-3
+					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+					<0x18>, <0x19>, <0x1A>, <0x1B>,    //cfg8-11
+					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
+			module-id = <918>;
+			hw-id = <2>;
+			//stl-name="litemmu-cpe0";
+			//power-domains = <&pmu PD_CAM_TOP>;
+		};
+
+		video_sys: video_sys {
+			status = "okay";
+			compatible = "hobot,j5-video-subsys";
+			reg = <0 0x23810000 0 0x10000>;
+			resets = <&smc_reset RST_IDX_VIDEO_VPU>;
+			reset-names = "vpu_rst";
+		};
+
+		vpu: vpu@0x23820000 {
+			status = "okay";
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			compatible = "hobot,hobot_vpu";
+			reg = <0 0x23820000 0 0x10000>;
+			iommus = <&litemmu_cpe0 0x1>; //sid value
+			clocks = <&clk_62p5m>, <&clk_62p5m>, <&clk_62p5m>;
+			clock-names = "vpu_aclk", "vpu_bclk", "vpu_cclk";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI VIDEOSYS_VPU_INTR VIDEOSYS_VPU_INTR_TRIG_TYPE>;
+			//unuse_iova_num = <1>;
+			//unuse_iova = <0x0 0xFE000000 0x0 0x2000000>;
+		};
+
+		remoteproc_mcu: remoteproc_mcu {
+			status = "okay";
+			compatible = "hobot,remoteproc-mcu";
+			log-addr = <0x3FFE6000>;
+			log-size = <0x1800>;
+			log-write-index-reg = <0x3FFE7800>;
+			command-addr = <0x3FFE7C00>;
+			command-size = <0x400>;
+			command-write-index-reg = <0x3FFE7804>;
+			regmap-reg = <&rm_proc_reg>; //AON SRAM: 0x3fff7480
+		};
+
+		remoteproc_vdsp0: remoteproc_vdsp0 {
+			status = "okay";
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			compatible = "hobot,remoteproc-vdsp0";
+#if 0
+			power-domains = <&dummy_pd 0>;
+#endif
+			clocks = <&scmi_smc_clk CLK_IDX_VDSP_VDSP0>;
+			clock-names = "vdsp0_clk";
+			resets = <&smc_reset RST_IDX_VDSP_VDSP0>;
+			reset-names = "vdsp0_reset";
+			clock_low_freq = <25000000>;
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI VDSPSYS_WWDT_EARLYRESETREQ_INTR VDSPSYS_WWDT_EARLYRESETREQ_INTR_TRIG_TYPE>,
+					<GIC_SPI 1 4>, // unused
+					<GIC_SPI NOC_ROUTER_VM_SW_0 VDSPSYS_WWDT_EARLYRESETREQ_INTR_TRIG_TYPE>;
+			mboxes = <&mailbox1 7 15 7>, <&mailbox1 6 14 6>, <&mailbox1 5 13 5>;
+			fix-map-mode = <2>;
+			vdsp_iram0_map_addr = <0x23000000 0x1000>;// compat with q8 tcm layout, v130 no iram, ignore it
+			vdsp_dram0_map_addr = <0x23000000 0x80000>;
+			vdsp_dram1_map_addr = <0x23080000 0x80000>;
+			vdsp_ddr_addr = <0xB2400000 0x1C00000>;
+			log-addr = <0xB3FEE000 0x2000>;
+			ipc-rpmsg-addr = <0xB3FDE000 0x10000>;
+			shm_log_lock_id = <140>;
+			cvsysapb_reg_regoffset_value_clk_gate_en = <0x00 0x7>;
+			cvsysapb_reg_regoffset_value_altresetvec = <0x08 0xB2400000>;
+			cvsysapb_reg_regoffset_value_ctl_status = <0x0C 0x5B>;
+			cvsysapb_reg_bitoffset_ctl_status_runstall = <0>;
+			cvsysapb_fchm_reg_va_vdsp = <0x2001bff0 0x4>;
+			cvsysapb_erm_reg_va_vdsp = <0x4A070000 0x300>;
+			vdsp_litemmu_fusa_wa = <1>;
+			vdsp_litemmu_addr = <0x22260000 0x22270000>;
+			vdsp_litemmu_fusa_offset = <0x414 0x41C 0x40C>;
+			vdsp_litemmu_fusa_mask = <0x6>;
+			vdsp_litemmu_fusa_pwd = <0x0BADBEEF 0x95F2D303>;
+			regmap-reg = <0x22230000 0x10000>;
+			vdsp_tee_regmap {
+				compatible = "syscon";
+				services = <&tee_regmap>;
+				reg = <0x0 0x22230000 0x0 0x10000>;
+			};
+		};
+
+		vdsp0: vdsp0 {
+			status = "okay";
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			compatible = "hobot,vdsp0";
+			iommus = <&litemmu_vdsp_core 0x01>;
+		};
+
+		mcusys_router: mcusys_router@202A0000 {
+			compatible = "hobot,irq-router";
+			idx = <0>;
+			reg = <0x0 0x202A0000 0x0 0x9030>;
+			sw_trig_base = <0x4000>;
+		};
+
+		mediatopsys_router: mediatopsys_router@23c02000 {
+			compatible = "hobot,irq-router";
+			idx = <1>;
+			reg = <0x0 0x23c02000 0x0 0x9030>;
+			sw_trig_base = <0x4000>;
+		};
+
+		nocsys_router: nocsys_router@25830000 {
+			compatible = "hobot,irq-router";
+			idx = <2>;
+			reg = <0x0 0x25830000 0x0 0x9030>;
+			sw_trig_base = <0x4000>;
+		};
+	};
+};
+
+/ {
+	cpus {
+		#size-cells = <0>;
+		#address-cells = <1>;
+
+		cpu-map {
+			socket0 {
+				cluster0 {
+					core0 {
+						cpu = <&cpu0>;
+					};
+					core1 {
+						cpu = <&cpu1>;
+					};
+					core2 {
+						cpu = <&cpu2>;
+					};
+					core3 {
+						cpu = <&cpu3>;
+					};
+				};
+			};
+		};
+		cpu0: cpu@0 {
+			reg = <0x0>;
+			enable-method = "spin-table";
+			compatible = "arm,cortex-a78ae";
+			device_type = "cpu";
+			status = "okay";
+		};
+		cpu1: cpu@100 {
+			reg = <0x100>;
+			enable-method = "spin-table";
+			compatible = "arm,cortex-a78ae";
+			device_type = "cpu";
+			status = "disabled";
+		};
+		cpu2: cpu@200 {
+			reg = <0x200>;
+			enable-method = "spin-table";
+			compatible = "arm,cortex-a78ae";
+			device_type = "cpu";
+			status = "disabled";
+		};
+		cpu3: cpu@300 {
+			reg = <0x300>;
+			enable-method = "spin-table";
+			compatible = "arm,cortex-a78ae";
+			device_type = "cpu";
+			status = "disabled";
+		};
+	};
+
+	soc {
+		clk_6m: clk_6m {
+			compatible = "fixed-clock";
+			clock-output-names = "clk6mhz";
+			clock-frequency = <6000000>;
+			#clock-cells = <0>;
+		};
+
+		clk_25m: clk_25m {
+			compatible = "fixed-clock";
+			clock-output-names = "clk25mhz";
+			clock-frequency = <25000000>;
+			#clock-cells = <0>;
+		};
+
+		clk_62p5m: clk_62p5m {
+			compatible = "fixed-clock";
+			clock-output-names = "clk62p5mhz";
+			clock-frequency = <62500000>;
+			#clock-cells = <0>;
+		};
+
+		boardinfo: boardinfo {
+			compatible = "hobot,boardinfo";
+			soc_gen = "j6";
+			adc_boardid = "-1";
+			chip_id = "0";
+			bootdevice_name = "mmc0";
+			soc_uid = "00000000000000000000000000000000";
+			ddr_type = "-1";
+			ddr_size = "0x100000000";
+			version = "null";
+			hw_name = "null";
+			soc_name = "null";
+		};
+
+		ddr_monitor0: ddr_monitor@27800000 {
+			compatible = "hobot,j6-ddrmonitor";
+			reg = <0x00 0x27800000 0x00 0x10000>;
+			interrupts = <GIC_SPI DDRSYS_DDR_PERF_MON0_INTR DDRSYS_DDR_PERF_MON0_INTR_TRIG_TYPE>;
+			core-index = <0x0>;
+		};
+
+		ddr_monitor1: ddr_monitor@27810000 {
+			compatible = "hobot,j6-ddrmonitor";
+			reg = <0x00 0x27810000 0x00 0x10000>;
+			interrupts = <GIC_SPI DDRSYS_DDR_PERF_MON1_INTR DDRSYS_DDR_PERF_MON1_INTR_TRIG_TYPE>;
+			core-index = <0x1>;
+		};
+
+		diag: diag@safety {
+		     compatible = "hobot,diag";
+		     stl_selfcheck_time = <100>;
+		     ipc-cf-instance = <13>;
+		     ipc-ncf-instance = <14>;
+		     status = "okay";
+		};
+
+		diag_dev: diag_dev@safety {
+		     status = "okay";
+		     #address-cells = <2>;
+		     #size-cells = <2>;
+		     ranges;
+		     compatible = "hobot,diag_dev";
+		     stl_tee_regmap {
+		         compatible = "syscon";
+		         services = <&tee_regmap>;
+		         reg = <0x0 0x3fffe414 0x0 0x18>;
+		     };
+		};
+
+		diag_test: diag_test@safety {
+		     compatible = "hobot,diag_test";
+		     status = "okay";
+		};
+
+		diag_heart: diag_heart@safety {
+		     compatible = "hobot,acore_mcu_heart";
+		     status = "okay";
+		};
+
+		sample_stl: sample_stl@sample {
+		     compatible = "hobot,sample_stl";
+		     reg = <0x0 0x300a0000 0x0 0xa200>;
+		     status = "disable";
+		};
+
+		hobot_regmap: hobot_regmap@safety {
+		     compatible = "hobot,hobot_fusa_regmap";
+		     status = "okay";
+		};
+
+		a520_sbist: a520_sbist@a520 {
+			compatible = "hobot,hb_a520_sbist";
+		};
+	};
+};

@@ -1,0 +1,299 @@
+Tuning Adaptation
+=======================================
+
+For RAW type sensor integration, after normal data input is completed, tuning adaptation is still needed to achieve sensor's AE/AWB control in collaboration with ISP, completing the entire access implementation.
+
+Driver LUT Method
+--------------------------------------------------
+
+The tuning control operation of this type is implemented within the sensor driver's unified framework in the kernel space. The structure is as follows:
+
+|image31|
+
+
+This method is mainly used for simpler and standard control methods. The sensor library sends tuning-related configuration parameters, including LUT table information, within the initialization operation. After that, it is entirely taken over by the kernel sensor driver. It interacts with the ISP and writes control registers to the sensor through I2C to achieve the corresponding control adjustments.
+
+The main implementation of this method is as follows:
+
+- Initialization operation:
+
+  - Open the /dev/port_# device (specified by the dev_port reference).
+  
+  - Fill in and send the tuning parameters, mainly the structure: sensor_turning_data_t
+  
+  - Definition can be found in: hbre/camsys/libcam/src/inc/legacy/inc/cam_common.h
+
+- The main points that need to be filled in are:
+
+  - Sensor basic information.
+
+  - AE control structure information and corresponding LUT table.
+
+  - AWB control structure information and corresponding LUT table.
+
+.. note::
+   This method can be referred to in the implementation of ar0820 and ar0233.
+
+
+User Layer Custom Method
+---------------------------------------------------------
+
+The tuning control operation of this type is customized within the sensor library in user space. The structure is as follows:
+
+|image32|
+
+
+This method is mainly used for more complex control methods that require customization. The sensor library sends tuning-related configuration parameters within the initialization operation, but does not configure control-related parameters.
+
+The main implementation logic of this method is as follows: The ISP passes AE/AWB-related control information to the sensor driver, and the sensor driver then sends it to the user-layer control thread. The information passed includes:
+
+::
+
+   typedef struct sensor_ctrl_info_s {
+   
+       uint32_t port;
+   
+       uint32_t gain_num;
+   
+       uint32_t gain_buf[4];
+   
+       uint32_t dgain_num;
+   
+       uint32_t dgain_buf[4];
+   
+       uint32_t en_dgain;
+   
+       uint32_t line_num;
+   
+       uint32_t line_buf[4];
+   
+       uint32_t rgain;
+   
+       uint32_t bgain;
+   
+       uint32_t grgain;
+   
+       uint32_t gbgain;
+   
+       uint32_t af_pos;
+   
+       uint32_t zoom_pos;
+   
+       uint32_t mode;
+   
+       uint32_t color_temper;
+   
+       uint32_t reserverd[8];
+   
+   } sensor_ctrl_info_t;
+
+
+..
+
+The user layer controls based on the above control target information. To implement a set of user-space control APIs, the following operations are needed:
+
+- Initialization operation:
+
+   - Open the /dev/port_# (specified by the dev_port reference).
+
+   - Fill in and send the tuning parameters, mainly the structure: There is no need for control or LUT in sensor_turning_data_t.
+
+- userspace_control operation: This serves as an enable switch for user-space control and can be used to establish a control thread.
+
+- xxx_control operation: Implement the corresponding control interface based on the requirements of the sensor. The following operations are included:
+
+   - aexp_gain_control
+
+   - aexp_line_control
+
+   - aexp_line_gain_control
+   
+   - awb_control
+   
+   - awb_cct_control
+   
+   - af_control
+   
+   - zoom_control
+
+.. note::
+   This method can be referred to in the implementation of ovx8b and ovx3c.
+
+.. _add_menu_support:
+
+Adding Menu Support
+-----------------------------------------
+
+After completing the support for sensor integration, in order to facilitate tuning debugging and verification, module support needs to be added to the environment.
+
+The entry to the tuning environment is implemented through script menus. Here is a simple explanation of the method:
+
+Create a new subdirectory under tools/viotool/tuning_tool/cfg/j6b directory, such as:
+
+tools/viotool/tuning_tool/cfg/j6b/tuning_demoSnrFov100_cim_isp0_4k/
+
+nder this directory, modify the corresponding configuration files and modify the menu script to add calling support. The menu configuration is located at:
+
+tools/viotool/tuning_tool/scripts/tuning_menu.sh
+
+For the new type of sensor, add the following menu configuration at the end:
+
+::
+
+   # demoSnr
+
+   ITEM_DEMOSNR_RGGB="module:Pwl12_DEMO_Fov100"
+
+   DEMOSNR_RGGB_Pwl12_DEMO_Fov100()
+
+   {
+
+       IDESC="demoSnr rggb DEMO 3840x2160 pwl raw12 Fov100"
+
+       setup_case tuning_demoSnrFov100_cim_isp0_4k
+
+   }
+
+
+..
+
+Afterwards, you can use the menu to call it as follows: Add a new menu DEMOSNR_RGGB.
+
+::
+
+   /app/utils/tuning_tool/scripts/run_tuning.sh 
+   
+   Folder: j6b
+   >> please select item by 1-12:
+    @ 1 - AR0233_RGGB
+      2 - AR0820_RGGB
+      3 - Feedback
+      4 - Feedback_RGBIR
+      5 - IMX623_RGGB
+      6 - IMX728_RCCG
+      7 - IMX728_RGGB
+      8 - OV2311_RGGB
+      9 - OVX3C_RGGB
+      10 - OVX5B_RGBIR
+      11 - OVX8B_RGGB
+      12 - OVX8D_RGGB
+   -> 12
+   << item: 12 - OVX8D_RGGB
+   >> please select module by 1-8:
+    @ 1 - Pwl12_SY_Fov121
+      2 - Pwl12_SY_Fov121_DUAL
+      3 - Pwl12_LCE_Fov121
+      4 - Pwl12_BR_Fov121
+      5 - Pwl12_BR_Fov121_DUAL
+      6 - Pwl12_BR_Fov30
+      7 - Pwl12_OF_Fov121
+      8 - Pwl12_OF_Fov121_ODD
+   -> 7
+   << module: 7 - Pwl12_OF_Fov121
+   == 12 7: OVX8D_RGGB_Pwl12_OF_Fov121
+    - OVX8D_RGGB()
+    + OVX8D_RGGB_Pwl12_OF_Fov121()
+   [[ ovx8d rggb OF pwl raw12 Fov121 ]]
+   /app/utils/tuning_tool/bin/tuning_bin -m 1 -v /app/utils/tuning_tool/cfg//j6b/tuning_ovx8dofFov121_cim_isp_4k/vpm_config.json -p 0 -c /app/utils/tuning_tool/cfg//j6b/tuning_ovx8dofFov121_cim_isp_4k/hb_j6dev.json -i 0 -r 2147483647 -E 1
+   start_hbplayer_thread start success. pid 2
+   create_socket_listen---179, listern 4d6ee51b00
+   create a listener, port is 10086
+   create_socket_event---204, t_base 38e01b4690 event base is 4d6ee51340, listener 4d6ee51b00
+   [81315.414016]start_callback_service[538] hbplayer L: start_dump_server_thread start success. 
+
+   [81315.414016][Tuning]:[parse_opts][1473]==== work_mode: 1
+   [81315.414016][Tuning]:[parse_opts][1477]==== vpm_file: /app/utils/tuning_tool/cfg//j6b/tuning_ovx8dofFov121_cim_isp_4k/vpm_config.json
+   [81315.414016][Tuning]:[parse_opts][1537]==== pipe_id: 0
+   [81315.414016][Tuning]:[parse_opts][1481]==== vin_file: /app/utils/tuning_tool/cfg//j6b/tuning_ovx8dofFov121_cim_isp_4k/hb_j6dev.json
+   [81315.414016][Tuning]:[parse_opts][1545]==== camera_index: 0
+   [81315.414016][Tuning]:[parse_opts][1485]==== run_time: 2147483647
+   [81315.414016][Tuning]:[parse_opts][1493]==== en_hbplayer: 1
+   [81315.651584][Tuning]:[isp_sensor_tool][1086]hb_cam_init success
+   [81315.659776][Tuning]:[isp_scanf_thread][322]press scanf [1-5] to dump
+
+
+.. note::
+   After the integration debugging is completed, this step is necessary for RAW-type modules. It provides a unified entry and method for ISP tuning.
+
+
+Validation of Calibration Library
+-------------------------------------------------------------
+
+In the configuration of the above tuning entry, the "**calib_lname**" under port_# in hb_j6dev.json specifies the location of the calibration effect library. The path and name need to be correctly configured:
+
+::
+
+   {
+   	"port_0": {
+   			"calib_lname": "lib_DEMORGGB_pwl12_WS_Fov100.so",
+   		},
+   		"...": "..."
+   }
+
+
+..
+
+In the code library, the calibration library is located at: **hbre/camsys/libcam/src/sensor_calibration**.
+
+The actual so library is located in a 2-level directory structure: the first level is the sensor type, and the second level is the module adaptation.
+
+After the tuning adaptation is completed, the calibration library needs to be submitted to this location, and the build system will automatically deploy it to the board image.
+
+::
+
+   # Create a subdirectory for the calibration library:
+
+   mkdir -p hbre/camsys/libcam/src/sensor_calibration/demoSnr/DEMORGGB_pwl12_WS_Fov100
+
+   # Put the corresponding .json and .so files in that directory.
+
+
+..
+
+The .so files in the above path will be automatically deployed to: **/usr/hobot/lib/sensor/**.
+
+.. note::
+   The name of the calib library mentioned above is just an example. Please use the actual name defined in your implementation.
+   To disable the effect library, you can achieve this by setting "calib_lname": "disable" in the configuration mentioned above.
+
+
+ISP Debugging Tool
+------------------------------------------------
+
+The system provides an ISP debugging tool. Here, we only describe the boot method:
+
+::
+
+   # Go to the tuning tool directory:
+
+   cd /app/utils/tuning_tool/control_tool
+
+   # Start the tuning tool for ISP0:
+
+   sh server_isp0_8000.sh
+
+   # It should show the following, automatically printing the actual IP:
+
+   dwceqos1 xx.xx.xx.xx
+
+   Control Tool 3.5.7 of 2020-02-12 12:08:38 +0000 (built: Jun 26 2021 19:46:17)
+
+   (C) COPYRIGHT 2020 ARM Limited or its affiliates.
+
+   20:19:10.742 INFO > HTTPServer: please open http://xx.xx.xx.xx:8000/ in firefox or chrome
+
+   # Use the URL provided to access: http://xx.xx.xx.xx:8000/
+
+
+..
+
+As follows: for detailed, refer to :doc:`Camera Tuning Tool <../../../pc_tools/tuning_tool/index>`.
+
+|image33|
+
+
+.. |image31| image:: media_en/image33.jpeg
+
+.. |image32| image:: media_en/image34.jpeg
+
+.. |image33| image:: media_en/image35.png

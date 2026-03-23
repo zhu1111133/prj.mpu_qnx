@@ -1,0 +1,33 @@
+Build 系统的定义和适配
+*************************
+
+Rootfs与Slm的适配
+========================
+
+启动项是以initrc的形式加载，新创建的启动管理项可以加到 ``hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc`` ，以I2C为例，内容如下
+
+
+.. code:: bash
+
+	service i2c0 /system/sbin/i2c-j6 -I0 --u0 -v5
+	depend service pinctrl
+	depend service scmi
+	waitfor /dev/i2c0
+	type i2c_j6_t
+	id 1001 1001
+
+
+.. _分区表的修改:
+
+分区表的修改
+===============
+
+分区表配置文件，由 ``make lunch`` 编译选项 ``GPT_CONFIG`` 决定，如下
+
+.. code:: bash
+
+	# partition
+	export SRC_GPT_CONFIG_DIR="${SRC_DEVICE_CONFIG_DIR}/partition_config_files"
+	export GPT_CONFIG="${SRC_GPT_CONFIG_DIR}/j6b-gpt.json"
+
+具体配置参考 :ref:`镜像分区配置`

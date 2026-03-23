@@ -1,0 +1,326 @@
+快速部署指南
+===============
+
+快速部署指南将会介绍部分开发板及产品的快速部署步骤，细节请参考以下章节。
+
+PC环境搭建
+-------------
+
+串口/网口连接软件
+~~~~~~~~~~~~~~~~~~~~
+
+PC 需配备支持以下两种通讯方式的软件，以实现与开发板的连接：
+
+- 通过 USB 与开发板串口通讯；
+
+- 通过网口以 SSH 协议与开发板通讯。
+
+当使用Windows通过串口连接J6X开发板时，需要注意如下事项：
+
+1. 安装对应驱动，驱动下载链接：\ http://www.ftdichip.cn/Drivers/VCP.htm\。
+
+2. 驱动安装后识别出的四个COM口，选择顺序从一开始，第三个COM口是ACORE，第四个COM口是MCU。
+
+3. 串口波特率：921600。
+
+地平线烧写工具
+~~~~~~~~~~~~~~~~~
+
+地平线烧写工具将用于给开发板上的核心板烧写系统。具体细节请参考 :doc:`镜像烧写工具使用 <./j6_dvb_user_image_burning/index>` 。
+
+TFTP服务器建立及文件传输
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Windows TFTP服务器
+^^^^^^^^^^^^^^^^^^^^^
+
+使用"tftp_win32"或任意Windows下的tftp服务器程序。
+
+Linux TFTP服务器
+^^^^^^^^^^^^^^^^^^^
+
+安装tftp程序，并创建目录。
+
+.. code:: shell
+
+	sudo apt-get install tftpd-hpa
+	sudo mkdir /tftpboot
+
+编辑tftpd-hpa设置。
+
+.. code:: shell
+
+	sudo vi /etc/default/tftpd-hpa
+
+进入vi编辑界面后，将以下内容键入文件，服务器根文件夹将会被设置为：“/tftpboot”。
+
+.. code:: shell
+
+	TFTP_USERNAME="tftp"
+	TFTP_DIRECTORY="/tftpboot"
+	TFTP_ADDRESS="[::]:69"
+	TFTP_OPTIONS="-l -c -s"
+
+PC端ip设为xx.xx.xx.xx，最好和板子配置为同一网段：
+
+.. code:: shell
+
+	ifconfig {eth_device} xx.xx.xx.xx
+
+重启tftp服务器并应用配置：
+
+.. code:: shell
+
+	sudo service tftpd-hpa restart
+
+请将内核镜像放入/tftpboot目录。
+
+板端通过TFTP下载
+^^^^^^^^^^^^^^^^^^^
+
+U-Boot命令行
+"""""""""""""""""
+
+.. code:: shell
+
+	setenv serverip xx.xx.xx.xx #PC端ip
+	setenv ipaddr xx.xx.xx.xx #与PC同网段ip
+	setenv gatewayip xx.xx.xx.1 #ip地址对应的网关
+	tftpboot <target addr> <relative file path>
+
+在有些网络情况下，需要设置mac地址，可以通过下面命令进行设置：
+
+.. code:: shell
+
+	env del -f ethaddr # 删除ethaddr环境变量
+	setenv ethaddr xx:xx:xx:xx:xx:xx  # 设置ethaddr环境变量
+
+
+
+NFS服务器建立及文件传输
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Windows NFS服务器
+^^^^^^^^^^^^^^^^^^^^
+
+可以在PC内使用任意NFS服务程序。
+
+Linux NFS服务器
+^^^^^^^^^^^^^^^^^^
+
+安装NFS：
+
+.. code:: shell
+
+	sudo apt-get install nfs-kernel-server
+
+配置NFS：
+
+.. code:: shell
+
+	cd ~
+	mkdir nfs
+	sudo vim /etc/exports
+	/home/$USER/nfs xx.xx.*.*(sync,rw,no_root_squash)
+	sudo exportfs -a
+
+重启rpcbind服务：
+
+.. code:: shell
+
+	sudo service rpcbind restart
+
+重启NFS服务：
+
+.. code:: shell
+
+	sudo service nfs-kernel-server restart
+
+板端挂载NFS服务器
+^^^^^^^^^^^^^^^^^^^^
+
+
+配置ip，假设启用的网络设备是dwceqos1，具体使用的网络设备需要结合实际使用的网络配置：
+
+.. code:: shell
+
+	ifconfig dwceqos1 inet xx.xx.xx.xx netmask xx.xx.xx.xx
+
+在有些网络情况下需要配置mac地址，配置方法如下：
+
+.. code:: shell
+
+	ifconfig dwceqos1 down
+	ifconfig dwceqos1 ether xx:xx:xx:xx:xx:xx
+	ifconfig dwceqos1 up
+
+
+挂载PC服务器文件夹于指定文件夹，比如“/map/nfs”：
+
+.. code:: shell
+
+	mkdir -p /map/nfs
+	fs-nfs3 xx.xx.xx.xx:/home/$USER/nfs /map/nfs
+
+挂载成功后，PC上nfs文件夹内文件可以直接在板端进行读取/写入/执行等操作（配置权限后）。
+
+J6X平台简介
+-------------
+
+硬件环境
+~~~~~~~~~~~
+
+Main域：
+
+- 支持2路MIPI CSI RX接口
+
+- 支持1路MIPI CSI TX接口
+
+- 支持4路I2C接口
+
+- 支持1路UART接口
+
+- 支持2路1Gb Ethernet接口，支持TSN（时间敏感网络）
+
+- 支持4路LPWM接口，用于曝光同步
+
+- 支持1路EMMC接口
+
+- 支持32bit LPDDR5/4/4x memory接口
+
+MCU域：
+
+- 支持1路1Gb Ethernet接口
+
+- 支持2路SPI master接口
+
+- 支持6路CAN-FD接口
+
+- 支持2路I2C接口
+
+- 支持2路UART接口
+
+- 支持1路LIN接口
+
+- 支持9路ADC接口
+
+- 支持1路xSPI接口连接NOR Flash
+
+
+.. _software_env:
+
+软件环境
+~~~~~~~~~~~
+
+
+以下3小节分别介绍了软件目录结构、ACORE和VDSP编译环境的搭建，具体编译方法请参考 :doc:`Build与生成镜像 <../j6_sysdev/build/index>` 。
+
+软件目录结构
+^^^^^^^^^^^^^^^^^^^
+
+========================== =======================================
+**软件目录名**              **目录说明**
+build_tools                编译工具目录
+build_tools/hobot_tools    horizon工具目录
+build_tools/kbuild_tools   kbuild工具目录
+document                   芯片开发文档
+device                     编译配置目录
+device/common              通用配置目录
+device/horizon             项目配置目录
+external                   第三方执行程序源代码目录
+hbbin                      非开源二进制文件
+hbre                       存放应用态工程
+hardware	               驱动目录
+prebuilt                   第三方工具和库
+uboot                      SPL和U-Boot源代码目录
+test                       sample程序
+tools                      地平线自研工具目录
+vdsp_fw                    vdsp_fw模块源码
+========================== =======================================
+
+.. MCU镜像编译环境搭建
+.. ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. MCU相关环境及开发等内容较多，请直接参考 :doc:`MCU系统开发指南 <../j6_mcu_guide/mcu_os_dev_guide/index>`。
+
+ACORE镜像编译环境搭建
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+开始编译前需要配置好QNX license和工具链，比如执行：source build_tools/Compiler/qnx800/qnxsdp-env.sh。
+
+进入代码根目录，执行make lunch命令，选择合适的选项，再执行source envsetup.sh命令。
+
+
+docker编译
+
+.. code:: shell
+
+	user.name@hz-server-1:~/work/J6/soc$ bdall
+
+非docker编译
+
+.. code:: shell
+
+	user.name@hz-server-1:~/work/J6/soc$ ./build.sh all
+
+
+VDSP镜像编译环境搭建
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+VDSP需要在安装了Cadence VDSP License/xplorer/VDSP
+配置核的PC上进行编译，具体编译命令如下：
+
+.. code:: shell
+
+	cd vdsp_fw
+	bash make.sh
+
+.. _section-9:
+
+.. |image0| image:: ./media/image1.png
+   
+   
+.. |image1| image:: ./media/image2.png
+   
+   
+.. |image2| image:: ./media/image3.png
+   
+   
+.. |image3| image:: ./media/image4.jpeg
+   
+   
+.. |image4| image:: ./media/image5.jpg
+   
+   
+.. |image6| image:: ./media/image7.png
+   
+   
+.. |image7| image:: ./media/image8.png
+   
+   
+.. |image8| image:: ./media/image9.png
+   
+   
+.. |image9| image:: ./media/image10.jpg
+   
+   
+.. |image10| image:: ./media/image11.jpg
+   
+   
+.. |image11| image:: ./media/image12.png
+   
+   
+.. |image12| image:: ./media/image29.png
+
+
+.. |image13| image:: ./media/image30.jpeg
+   
+
+.. |image14| image:: ./media/image31.jpeg
+   
+
+.. |image15| image:: ./media/image32.png
+   
+
+.. |image16| image:: ./media/image_arch_j6p.png
+

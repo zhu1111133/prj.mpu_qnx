@@ -1,0 +1,34 @@
+调试方法
+==============
+
+IDU的调试方法
+-----------------------
+
+IDU的调试节点
+~~~~~~~~~~~~~~~~
+
+-  使能寄存器配置跟踪信息：
+
+.. code:: shell
+
+	echo 1 > /sys/kernel/debug/idu_hw0/trace_log
+
+-  查看IDU配置信息：
+
+.. code:: shell
+
+	cat /sys/kernel/debug/idu_hw0/config
+
+MIPI CSI TX的调试方法
+----------------------
+
+MIPI CSI TX的调试节点
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+-  查看MIPI CSI TX配置信息：
+
+.. code:: shell
+
+	cat /sys/kernel/debug/mipi_csi_dev0/config
+
+

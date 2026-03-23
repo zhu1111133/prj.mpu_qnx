@@ -1,0 +1,107 @@
+MCU Debugger Description
+===================================================
+
+Below is an example of the debugger connection on the Horizon J6X EVM board:
+
+.. image:: ./media_en/j6b_debugger_en.png
+
+
+In the provided MCU software package, there is a "Tools" directory that contains the following three Lauterbach scripts:
+
+	.. code:: bash
+
+		Tools
+		├── Lauterbach_Script
+		│   ├── j6b_hsm_auth.cmm
+		│   ├── j6b_direct_attach_mcu_clu0.cmm
+		│   └── j6b_attach_mcu.cmm
+
+
+Debugger Connection After MCU is Running
+--------------------------------------------------------------------
+
+In this case, the debugger connection should not affect the current MCU operation. This can be done using the two scripts `j6b_hsm_auth.cmm` and `j6b_attach_mcu.cmm`:
+
+1. First, connect the trace32 software to the debugger hardware. This part does not involve connecting to the J6X MCU:
+
+	.. image:: ./media_en/debugger_step1.png
+
+2. Run `j6b_hsm_auth.cmm` for preliminary preparation:
+
+	.. image:: ./media_en/debugger_step2.png
+
+	The trace32 software status bar will display the following:
+
+	.. image:: ./media_en/debugger_step3.png
+
+3. Then, run `j6b_attach_mcu.cmm` to connect the debugger to the MCU:
+
+	The following status will be displayed:
+
+	.. image:: ./media_en/debugger_step4.png
+
+	This indicates that the debugger is now connected to the MCU, and debugging can proceed normally.
+
+.. attention::
+
+	The j6b_attach_mcu.cmm script is applicable for both single-core and multi-core debugging. It automatically detects whether the current system is single-core or multi-core.
+
+	Additionally, this script can be called multiple times without affecting the normal operation of the MCU.
+
+4. If you need readable code or symbols, you can load the symbol table in the debugger window by entering the following command:
+
+	.. code:: bash
+
+		# This command loads only the symbol table from the elf file
+		data.load.elf [elf corresponding to the bin] /nocode /noregister
+
+.. attention::
+
+		Please note that after the MCU has started, the debugger should only be attached using the /nocode /noregister parameters.
+		These parameters instruct the debugger not to modify the MCU's PC pointer based on the entry function address in the elf when loading the elf file.
+		Without these parameters, the debugger will by default modify the PC pointer based on the elf. Since the MCU is already running, this behavior may cause abnormal MCU operation.
+
+Debugger Directly Boots MCU and Debugs the MCU
+------------------------------------------------------------------------------
+
+In this case, the debugger can run a script to directly load the MCU image, which eliminates the need for DFU to download the image. This provides an alternative debugging method.
+
+.. attention::
+
+	Since the SBL is not executed in this method, some MCU peripheral modules may not be powered. This method is only suitable for debugging functions related to the MCU core itself, such as OS code debugging that does not rely on external modules.
+
+	**It is emphasized that this method is only suitable for debugging the OS and does not depend on peripherals. For other situations, please use Horizon DFU or flash startup to boot the MCU.**
+
+1. First, connect the trace32 software to the debugger hardware. This part does not involve connecting to the J6X MCU:
+
+	.. image:: ./media_en/debugger_step1.png
+
+2. Run `j6b_hsm_auth.cmm` for preliminary preparation:
+
+	.. image:: ./media_en/debugger_step2.png
+
+	The trace32 software status bar will display the following:
+
+	.. image:: ./media_en/debugger_step3.png
+
+3. Then, run `j6b_direct_attach_mcu_clu0.cmm` to directly bring the MCU to a runnable state:
+
+	After running this script, the debugger will display as follows, indicating that the MCU is connected:
+
+	.. image:: ./media_en/debugger_step5.png
+
+4. At this point, we can directly load the elf and run it through the debugger:
+
+	.. code:: bash
+
+		# In the debugger software window, enter
+
+		data.load.elf [corresponding elf]
+
+5. After that, the user can debug the MCU according to their needs.
+
+
+.. note::
+
+	Once the MCU is running, the `j6b_attach_mcu.cmm` script can be re-run at any time without affecting the MCU's operation. This script can automatically identify the currently running core and connect to it, allowing for multi-core debugging.
+

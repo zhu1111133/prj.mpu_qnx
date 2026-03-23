@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>7.3. 调试方法</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="7.4. 应用场景" href="j6_media_debug_codec_debug_scene.html" />
+    <link rel="prev" title="7.2. 软件功能" href="j6_media_debug_codec_debug_sw_function.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_media_debug/video/j6_media_debug_codec_debug_dbg_method" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 7.3. 调试方法 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X图像媒体模块调试手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">7. </span>CODEC</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../camera/index.html" class="md-nav__link">1. Camera</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cim/index.html" class="md-nav__link">2. CIM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../isp/index.html" class="md-nav__link">3. ISP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../display/index.html" class="md-nav__link">4. IDE</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pym/index.html" class="md-nav__link">5. PYM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gdc/index.html" class="md-nav__link">6. GDC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">7. CODEC</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_codec_debug_hw_overview.html" class="md-nav__link">7.1. 模块概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_codec_debug_sw_function.html" class="md-nav__link">7.2. 软件功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 7.3. 调试方法 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">7.3. 调试方法</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-video-j6-media-debug-codec-debug-dbg-method--page-root" class="md-nav__link">7.3. 调试方法</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">7.3.1. 编码效果调优</a>
+        </li>
+        <li class="md-nav__item"><a href="#gop" class="md-nav__link">7.3.2. GOP结构说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">7.3.2.1. GOP预置结构</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#vpu" class="md-nav__link">7.3.3. VPU调试方式</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">7.3.3.1. 编码状态</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">7.3.3.2. 解码状态</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">7.3.1. 编码效果调优</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#gop" class="md-nav__link">7.3.2. GOP结构说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#vpu" class="md-nav__link">7.3.3. VPU调试方式</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_codec_debug_scene.html" class="md-nav__link">7.4. 应用场景</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_codec_debug_FAQ.html" class="md-nav__link">7.5. 常见问题</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../vio_config/index.html" class="md-nav__link">8. 视频通路配置指南</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-video-j6-media-debug-codec-debug-dbg-method--page-root" class="md-nav__link">7.3. 调试方法</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">7.3.1. 编码效果调优</a>
+        </li>
+        <li class="md-nav__item"><a href="#gop" class="md-nav__link">7.3.2. GOP结构说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">7.3.2.1. GOP预置结构</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#vpu" class="md-nav__link">7.3.3. VPU调试方式</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">7.3.3.1. 编码状态</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">7.3.3.2. 解码状态</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="j6-media-debug-video-j6-media-debug-codec-debug-dbg-method--page-root"><span class="section-number">7.3. </span>调试方法<a class="headerlink" href="#j6-media-debug-video-j6-media-debug-codec-debug-dbg-method--page-root" title="Link to this heading">¶</a></h1>
+<section id="id2">
+<h2 id="id2"><span class="section-number">7.3.1. </span>编码效果调优<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>根据当前客户使用codec进行视频编码的场景，多将码率模式设置为CBR，当编码的场景较为复杂时，为了保证视频质量，硬件会自动提高码率值，导致输出的视频较预期更大。因此为了兼顾视频质量和实际码率，需要统筹bit_rate和max_qp_I/P值的设置。下面给出了全I帧模式下，不同复杂场景下，码率设置为15000kbps时，不同max_qp_I下实际码率和qp的情况（不同场景复杂程度不同，下列数据仅供参考）：</p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>场景&amp;参数</p></td>
+<td><p>J6室外白天复杂场景</p>
+<p>bitrate(15000)</p>
+<p>max_qp_I(35)</p>
+</td>
+<td><p>J6室外白天复杂场景</p>
+<p>bitrate(15000)</p>
+<p>max_qp_I(38)</p>
+</td>
+<td><p>J6室外白天复杂场景</p>
+<p>bitrate(15000)</p>
+<p>max_qp_I(39)</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>Bit allocation(bps)（越大图像质量越高）</p></td>
+<td><p>60300045</p></td>
+<td><p>42186920</p></td>
+<td><p>35898230</p></td>
+</tr>
+<tr class="row-odd"><td><p>Qp avg（越小图像质量越高）</p></td>
+<td><p>35</p></td>
+<td><p>38</p></td>
+<td><p>39</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="gop">
+<span id="gop-struct"></span><h2 id="gop"><span class="section-number">7.3.2. </span>GOP结构说明<a class="headerlink" href="#gop" title="Link to this heading">¶</a></h2>
+<p>H264/H265编码支持GOP结构的设置，用户可从预置的多种GOP结构选择。</p>
+<p>GOP结构表可定义一组周期性的GOP结构，该GOP结构将用于整个编码过程。单个结构表中的元素如下表所示，其中可以指定该图像的参考帧，如果IDR帧后的其他帧指定的参考帧为IDR帧前的数据帧，编码器内部会自动处理这种情况使其不参考其他帧，用户无需关心这种情况。用户在自定义GOP结构时需要指明结构表的数量，最多可定义3个结构表，结构表的顺序需要按照解码顺序排列。
+下面表示了结构表中各个元素的含义：</p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>元素</p></td>
+<td><p>描述</p></td>
+</tr>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>帧类型(I、P、B)</p></td>
+</tr>
+<tr class="row-odd"><td><p>POC</p></td>
+<td><p>GOP内帧的显示顺序，取值范围为[1,gop_size]。</p></td>
+</tr>
+<tr class="row-even"><td><p>QPoffset</p></td>
+<td><p>自定义GOP中图片的量化参数</p></td>
+</tr>
+<tr class="row-odd"><td><p>NUM_REF_PIC_L0</p></td>
+<td><p>标记为P帧使用多参考图片，仅在PIC_TYPE为P时有效。</p></td>
+</tr>
+<tr class="row-even"><td><p>temporal_id</p></td>
+<td><p>帧的时间层，帧无法从具有较高时间 id（0~6）的帧进行预测。</p></td>
+</tr>
+<tr class="row-odd"><td><p>1st_ref_POC</p></td>
+<td><p>L0的第一张参考图片的POC</p></td>
+</tr>
+<tr class="row-even"><td><p>2nd_ref_POC</p></td>
+<td><p>Type为B时，第一张参考图片的POC是L1的；</p>
+<p>Type为P时，第二张参考图片的POC是L0的；</p>
+<p>可以使reference_L1和B slice中的参考图片具有相同的POC，</p>
+<p>但出于压缩效率的考虑，建议reference_L1和reference_L0的POC不同。</p>
+</td>
+</tr>
+</tbody>
+</table>
+<section id="id3">
+<h3 id="id3"><span class="section-number">7.3.2.1. </span>GOP预置结构<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>J6中一共支持设置两种GOP预置结构</p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>序号</p></td>
+<td><p>GOP结构</p></td>
+<td><p>低延迟（编码顺序和显示顺序相同）</p></td>
+<td><p>GOP大小</p></td>
+<td><p>编码顺序</p></td>
+<td><p>最小源帧buffer数量</p></td>
+<td><p>最小解码图片buffer数量</p></td>
+<td><p>周期内（I 帧间隔）要求</p></td>
+</tr>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>I</p></td>
+<td><p>Yes</p></td>
+<td><p>1</p></td>
+<td><p>I0-I1-I2…</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>9</p></td>
+<td><p>P</p></td>
+<td><p>Yes</p></td>
+<td><p>1</p></td>
+<td><p>P0</p></td>
+<td><p>1</p></td>
+<td><p>2</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+<p>以下会对预置的GOP结构进行说明。</p>
+<p>GOP Preset 1</p>
+<ul class="simple">
+<li><p>只有I帧，没有相互参考；</p></li>
+<li><p>低延时；</p></li>
+</ul>
+<img alt="" class="align-center" src="../../_images/gop1.png"/>
+<img alt="" class="align-center" src="../../_images/gop2.png"/>
+<p>GOP Preset 9</p>
+<ul class="simple">
+<li><p>只有I帧和P帧；</p></li>
+<li><p>P帧参考1个前向参考帧；</p></li>
+<li><p>低延时；</p></li>
+</ul>
+<img alt="" class="align-center" src="../../_images/gop17.png"/>
+<img alt="" class="align-center" src="../../_images/gop18.png"/>
+</section>
+</section>
+<section id="vpu">
+<h2 id="vpu"><span class="section-number">7.3.3. </span>VPU调试方式<a class="headerlink" href="#vpu" title="Link to this heading">¶</a></h2>
+<p>VPU（视频处理单元）是一种专用的视觉处理单元，可以高效处理视频内容。J6
+VPU可以实现H265视频格式的编解码处理。用户通过Codec提供的接口即可获得输入的编码/解码流。</p>
+<section id="id4">
+<h3 id="id4"><span class="section-number">7.3.3.1. </span>编码状态<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p><strong>编码调试信息</strong></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/kernel/debug/vpu/venc
+</pre></div>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/vpu/venc
+----encode<span class="w"> </span>enc<span class="w"> </span>param----
+enc_idx<span class="w">  </span>enc_id<span class="w">     </span>profile<span class="w">       </span>level<span class="w"> </span>width<span class="w"> </span>height<span class="w"> </span>pix_fmt<span class="w"> </span>fbuf_count<span class="w"> </span>extern_buf_flag<span class="w"> </span>bsbuf_count<span class="w"> </span>bsbuf_size<span class="w"> </span>mirror<span class="w"> </span>rotate
+<span class="w">      </span><span class="m">0</span><span class="w">    </span>h265<span class="w">        </span>Main<span class="w"> </span>unspecified<span class="w">  </span><span class="m">4096</span><span class="w">   </span><span class="m">2160</span><span class="w">       </span><span class="m">0</span><span class="w">          </span><span class="m">5</span><span class="w">               </span><span class="m">1</span><span class="w">           </span><span class="m">5</span><span class="w">   </span><span class="m">13271040</span><span class="w">      </span><span class="m">0</span><span class="w">      </span><span class="m">0</span>
+
+----encode<span class="w"> </span>h265cbr<span class="w"> </span>param----
+enc_idx<span class="w"> </span>rc_mode<span class="w"> </span>intra_period<span class="w"> </span>intra_qp<span class="w"> </span>bit_rate<span class="w"> </span>frame_rate<span class="w"> </span>initial_rc_qp<span class="w"> </span>vbv_buffer_size<span class="w"> </span>ctu_level_rc_enable<span class="w"> </span>min_qp_I<span class="w"> </span>max_qp_I<span class="w"> </span>min_qp_P<span class="w"> </span>max_qp_P<span class="w"> </span>min_qp_B<span class="w"> </span>max_qp_B<span class="w"> </span>hvs_qp_enable<span class="w"> </span>hvs_qp_scale<span class="w"> </span>qp_map_enable<span class="w"> </span>max_delta_qp
+<span class="w">      </span><span class="m">0</span><span class="w"> </span>h265cbr<span class="w">           </span><span class="m">20</span><span class="w">       </span><span class="m">30</span><span class="w">     </span><span class="m">5000</span><span class="w">         </span><span class="m">30</span><span class="w">            </span><span class="m">30</span><span class="w">            </span><span class="m">3000</span><span class="w">                   </span><span class="m">1</span><span class="w">        </span><span class="m">8</span><span class="w">       </span><span class="m">50</span><span class="w">        </span><span class="m">8</span><span class="w">       </span><span class="m">50</span><span class="w">        </span><span class="m">8</span><span class="w">       </span><span class="m">50</span><span class="w">             </span><span class="m">1</span><span class="w">            </span><span class="m">2</span><span class="w">             </span><span class="m">0</span><span class="w">           </span><span class="m">10</span>
+----encode<span class="w"> </span>gop<span class="w"> </span>param----
+enc_idx<span class="w">  </span>enc_id<span class="w"> </span>gop_preset_idx<span class="w"> </span>custom_gop_size<span class="w"> </span>decoding_refresh_type
+<span class="w">      </span><span class="m">0</span><span class="w">    </span>h265<span class="w">              </span><span class="m">2</span><span class="w">               </span><span class="m">0</span><span class="w">                     </span><span class="m">2</span>
+----encode<span class="w"> </span>intra<span class="w"> </span>refresh----
+enc_idx<span class="w">  </span>enc_id<span class="w"> </span>intra_refresh_mode<span class="w"> </span>intra_refresh_arg
+<span class="w">      </span><span class="m">0</span><span class="w">    </span>h265<span class="w">                  </span><span class="m">0</span><span class="w">                 </span><span class="m">0</span>
+
+----encode<span class="w"> </span>longterm<span class="w"> </span>ref----
+enc_idx<span class="w">  </span>enc_id<span class="w"> </span>use_longterm<span class="w"> </span>longterm_pic_period<span class="w"> </span>longterm_pic_using_period
+<span class="w">      </span><span class="m">0</span><span class="w">    </span>h265<span class="w">            </span><span class="m">0</span><span class="w">                   </span><span class="m">0</span><span class="w">                         </span><span class="m">0</span>
+----encode<span class="w"> </span>roi_params----
+enc_idx<span class="w">  </span>enc_id<span class="w"> </span>roi_enable<span class="w"> </span>roi_map_array_count
+<span class="w">      </span><span class="m">0</span><span class="w">    </span>h265<span class="w">          </span><span class="m">0</span><span class="w">                   </span><span class="m">0</span>
+----encode<span class="w"> </span>mode_decision<span class="w"> </span><span class="m">1</span>----
+enc_idx<span class="w">  </span>enc_id<span class="w"> </span>mode_decision_enable<span class="w"> </span>pu04_delta_rate<span class="w"> </span>pu08_delta_rate<span class="w"> </span>pu16_delta_rate<span class="w"> </span>pu32_delta_rate<span class="w"> </span>pu04_intra_planar_delta_rate<span class="w"> </span>pu04_intra_dc_delta_rate<span class="w"> </span>pu04_intra_angle_delta_rate<span class="w"> </span>pu08_intra_planar_delta_rate<span class="w"> </span>pu08_intra_dc_delta_rate<span class="w"> </span>pu08_intra_angle_delta_rate<span class="w"> </span>pu16_intra_planar_delta_rate<span class="w"> </span>pu16_intra_dc_delta_rate<span class="w"> </span>pu16_intra_angle_delta_rate
+<span class="w">      </span><span class="m">0</span><span class="w">    </span>h265<span class="w">                    </span><span class="m">0</span><span class="w">               </span><span class="m">0</span><span class="w">               </span><span class="m">0</span><span class="w">               </span><span class="m">0</span><span class="w">               </span><span class="m">0</span><span class="w">                            </span><span class="m">0</span><span class="w">                        </span><span class="m">0</span><span class="w">                           </span><span class="m">0</span><span class="w">                            </span><span class="m">0</span><span class="w">                        </span><span class="m">0</span><span class="w">                           </span><span class="m">0</span><span class="w">                            </span><span class="m">0</span><span class="w">                        </span><span class="m">0</span><span class="w">                           </span><span class="m">0</span>
+
+----encode<span class="w"> </span>mode_decision<span class="w"> </span><span class="m">2</span>----
+enc_idx<span class="w">  </span>enc_id<span class="w"> </span>pu32_intra_planar_delta_rate<span class="w"> </span>pu32_intra_dc_delta_rate<span class="w"> </span>pu32_intra_angle_delta_rate<span class="w"> </span>cu08_intra_delta_rate<span class="w"> </span>cu08_inter_delta_rate<span class="w"> </span>cu08_merge_delta_rate<span class="w"> </span>cu16_intra_delta_rate<span class="w"> </span>cu16_inter_delta_rate<span class="w"> </span>cu16_merge_delta_rate<span class="w"> </span>cu32_intra_delta_rate<span class="w"> </span>cu32_inter_delta_rate<span class="w"> </span>cu32_merge_delta_rate
+<span class="w">      </span><span class="m">0</span><span class="w">    </span>h265<span class="w">                            </span><span class="m">0</span><span class="w">                        </span><span class="m">0</span><span class="w">                           </span><span class="m">0</span><span class="w">                     </span><span class="m">0</span><span class="w">                     </span><span class="m">0</span><span class="w">                     </span><span class="m">0</span><span class="w">                     </span><span class="m">0</span><span class="w">                     </span><span class="m">0</span><span class="w">                     </span><span class="m">0</span><span class="w">                     </span><span class="m">0</span><span class="w">                     </span><span class="m">0</span><span class="w">                     </span><span class="m">0</span>
+----encode<span class="w"> </span>h265_transform----
+enc_idx<span class="w">  </span>enc_id<span class="w"> </span>chroma_cb_qp_offset<span class="w"> </span>chroma_cr_qp_offset<span class="w"> </span>user_scaling_list_enable
+<span class="w">      </span><span class="m">0</span><span class="w">    </span>h265<span class="w">                   </span><span class="m">0</span><span class="w">                   </span><span class="m">0</span><span class="w">                        </span><span class="m">0</span>
+----encode<span class="w"> </span>h265_pred_unit----
+enc_idx<span class="w">  </span>enc_id<span class="w"> </span>intra_nxn_enable<span class="w"> </span>constrained_intra_pred_flag<span class="w"> </span>strong_intra_smoothing_enabled_flag<span class="w"> </span>max_num_merge
+<span class="w">      </span><span class="m">0</span><span class="w">    </span>h265<span class="w">                </span><span class="m">1</span><span class="w">                           </span><span class="m">0</span><span class="w">                                   </span><span class="m">1</span><span class="w">             </span><span class="m">2</span>
+----encode<span class="w"> </span>h265<span class="w"> </span>timing----
+enc_idx<span class="w">  </span>enc_id<span class="w"> </span>vui_num_units_in_tick<span class="w"> </span>vui_time_scale<span class="w"> </span>vui_num_ticks_poc_diff_one_minus1
+<span class="w">      </span><span class="m">0</span><span class="w">    </span>h265<span class="w">                  </span><span class="m">1000</span><span class="w">          </span><span class="m">30000</span><span class="w">                                 </span><span class="m">0</span>
+----encode<span class="w"> </span>h265<span class="w"> </span>slice<span class="w"> </span>params----
+enc_idx<span class="w">  </span>enc_id<span class="w"> </span>h265_independent_slice_mode<span class="w"> </span>h265_independent_slice_arg<span class="w"> </span>h265_dependent_slice_mode<span class="w"> </span>h265_dependent_slice_arg
+<span class="w">      </span><span class="m">0</span><span class="w">    </span>h265<span class="w">                           </span><span class="m">0</span><span class="w">                          </span><span class="m">0</span><span class="w">                         </span><span class="m">0</span><span class="w">                        </span><span class="m">0</span>
+----encode<span class="w"> </span>h265<span class="w"> </span>deblk<span class="w"> </span>filter----
+enc_idx<span class="w">  </span>enc_id<span class="w"> </span>slice_deblocking_filter_disabled_flag<span class="w"> </span>slice_beta_offset_div2<span class="w"> </span>slice_tc_offset_div2<span class="w"> </span>slice_loop_filter_across_slices_enabled_flag
+<span class="w">      </span><span class="m">0</span><span class="w">    </span>h265<span class="w">                                     </span><span class="m">0</span><span class="w">                      </span><span class="m">0</span><span class="w">                    </span><span class="m">0</span><span class="w">                                            </span><span class="m">1</span>
+
+----encode<span class="w"> </span>h265<span class="w"> </span>sao<span class="w"> </span>param----
+enc_idx<span class="w">  </span>enc_id<span class="w"> </span>sample_adaptive_offset_enabled_flag
+
+<span class="w">      </span><span class="m">0</span><span class="w">    </span>h265<span class="w">                              </span><span class="m">1</span>
+----encode<span class="w"> </span>status----
+enc_idx<span class="w">  </span>enc_id<span class="w"> </span>cur_input_buf_cnt<span class="w"> </span>cur_output_buf_cnt<span class="w"> </span>left_recv_frame<span class="w"> </span>left_enc_frame<span class="w"> </span>total_input_buf_cnt<span class="w"> </span>total_output_buf_cnt<span class="w">     </span>fps
+<span class="w">      </span><span class="m">0</span><span class="w">    </span>h265<span class="w">                 </span><span class="m">4</span><span class="w">                  </span><span class="m">1</span><span class="w">               </span><span class="m">0</span><span class="w">              </span><span class="m">0</span><span class="w">                </span><span class="m">1093</span><span class="w">                 </span><span class="m">1089</span><span class="w">      </span><span class="m">35</span>
+</pre></div>
+</div>
+<p><strong>参数解释</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>调试信息分组</p></td>
+<td><p>状态参数</p></td>
+<td><p>说明</p></td>
+</tr>
+<tr class="row-even"><td><p>encode enc param</p></td>
+<td><p>基础编码参数</p></td>
+<td><p>enc_idx：编码实例值</p>
+<p>enc_id：编码类型</p>
+<p>profile：profile类型</p>
+<p>level：h265 level类型</p>
+<p>width：编码宽度</p>
+<p>height：编码高度</p>
+<p>pix_fmt：输入帧像素类型</p>
+<p>fbuf_count：输入的rameBuffer数</p>
+<p>extern_buf_flag：是否使用外部输入buffer</p>
+<p>bsbuf_count：bitstreamBuffer数</p>
+<p>bsbuf_size：bitstreamBuffer大小</p>
+<p>mirror：是否设置镜像</p>
+<p>rotate：是否设置旋转</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>encode h265cbr param</p></td>
+<td><p>CBR码率控制参数</p></td>
+<td><p>enc_idx：编码实例值</p>
+<p>rc_mode：码率控制类型</p>
+<p>intra_period：I帧间隔</p>
+<p>intra_qp：I帧qp值</p>
+<p>bit_rate：码率值</p>
+<p>frame_rate：帧率</p>
+<p>initial_rc_qp：初始QP值</p>
+<p>vbv_buffer_size：VBV buffer的大小</p>
+<p>ctu_level_rc_enable：码率控制是否工作在ctu级别</p>
+<p>min_qp_I：I帧最小QP值</p>
+<p>max_qp_I：I帧最大QP值</p>
+<p>min_qp_P：P帧最小QP值</p>
+<p>max_qp_P：P帧最大QP值</p>
+<p>min_qp_B：B帧最小QP值</p>
+<p>max_qp_B：B帧最大QP值</p>
+<p>hvs_qp_enable：码率控制是否工作在subCTU级别</p>
+<p>hvs_qp_scale：QP缩放因子</p>
+<p>qp_map_enable：使能ROI编码时的QP map</p>
+<p>max_delta_qp：指定HVS QP值的最大偏差范围</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>encode gop param</p></td>
+<td><p>GOP参数</p></td>
+<td><p>enc_idx：编码实例值</p>
+<p>enc_id：编码类型</p>
+<p>gop_preset_idx：选择预置的GOP结构</p>
+<p>custom_gop_size：自定义时GOP的大小</p>
+<p>decoding_refresh_type：设置IDR帧的具体类型</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>encode intra refresh</p></td>
+<td><p>帧内刷新参数</p></td>
+<td><p>enc_idx：编码实例值</p>
+<p>enc_id：编码类型</p>
+<p>intra_refresh_mode：帧内刷新模式</p>
+<p>intra_refresh_arg：帧内刷新参数</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>encode longterm ref</p></td>
+<td><p>长期参考帧参数</p></td>
+<td><p>enc_idx：编码实例值</p>
+<p>enc_id：编码类型</p>
+<p>use_longterm：使能长期参考帧</p>
+<p>longterm_pic_period：长期参考帧周期</p>
+<p>longterm_pic_using_period：参考长期参考帧的周期</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>encode roi_params</p></td>
+<td><p>ROI参数</p></td>
+<td><p>enc_idx：编码实例值</p>
+<p>enc_id：编码类型</p>
+<p>roi_enable：使能ROI编码</p>
+<p>roi_map_array_count：ROI map中元素的个数</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>encode mode_decision 1</p></td>
+<td><p>块编码模式决策参数1</p></td>
+<td><p>各种模式选择参数值，包括pu04_delta_rate，pu08_delta_rate等</p></td>
+</tr>
+<tr class="row-odd"><td><p>encode mode_decision 2</p></td>
+<td><p>块编码模式决策参数2</p></td>
+<td><p>各种模式选择参数值，包括pu32_intra_planar_delta_rate，</p>
+<p>pu32_intra_dc_delta_rate等</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>encode h265_transform</p></td>
+<td><p>Transform参数</p></td>
+<td><p>enc_idx：编码实例值</p>
+<p>enc_id：编码类型</p>
+<p>chroma_cb_qp_offset：指定cb分量的QP偏差</p>
+<p>chroma_cr_qp_offset：指定cr分量的QP偏差</p>
+<p>user_scaling_list_enable：使能用户指定的scaling list</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>encode h265_pred_unit</p></td>
+<td><p>预测单元参数</p></td>
+<td><p>enc_idx：编码实例值</p>
+<p>enc_id：编码类型</p>
+<p>intra_nxn_enable：使能intra NXN PUs</p>
+<p>constrained_intra_pred_flag：帧内预测是否受限</p>
+<p>strong_intra_smoothing_enabled_flag：滤波过程是否使用双向线性插值</p>
+<p>max_num_merge：指定merge候选的数量</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>encode h265 timing</p></td>
+<td><p>Timing参数</p></td>
+<td><p>enc_idx：编码实例值</p>
+<p>enc_id：编码类型</p>
+<p>vui_num_units_in_tick：指定时间单位数</p>
+<p>vui_time_scale：一秒内的时间单位数</p>
+<p>vui_num_ticks_poc_diff_one_minus1：指定与等于1的图片顺序计数值之差对应的时钟滴答数</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>encode h265 slice params</p></td>
+<td><p>Slice参数</p></td>
+<td><p>enc_idx：编码实例值</p>
+<p>enc_id：编码类型</p>
+<p>h265_independent_slice_mode：独立slice编码模式</p>
+<p>h265_independent_slice_arg：独立slice的大小</p>
+<p>h265_dependent_slice_mode：非独立slice编码模式</p>
+<p>h265_dependent_slice_arg：非独立slice的大小</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>encode h265 deblk filter</p></td>
+<td><p>去块滤波参数</p></td>
+<td><p>enc_idx：编码实例值</p>
+<p>enc_id：编码类型</p>
+<p>slice_deblocking_filter_disabled_flag：是否进行slice内部滤波</p>
+<p>slice_beta_offset_div2：指定当前切片的β去块参数偏移量</p>
+<p>slice_tc_offset_div2：指定当前切片的tc去块参数偏移量</p>
+<p>slice_loop_filter_across_slices_enabled_flag：是否进行边界滤波</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>encode h265 sao param</p></td>
+<td><p>SAO参数</p></td>
+<td><p>enc_idx：编码实例值</p>
+<p>enc_id：编码类型</p>
+<p>sample_adaptive_offset_enabled_flag：是否对经过去块滤波处理后的重构图像进行采样自适应偏移处理</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>encode status</p></td>
+<td><p>当前编码状态参数</p></td>
+<td><p>enc_idx：编码实例值</p>
+<p>enc_id：编码类型</p>
+<p>cur_input_buf_cnt：当前使用的inputbuffer数量</p>
+<p>cur_output_buf_cnt：当前使用的outputbuffer数量</p>
+<p>left_recv_frame：剩余需要接收的帧数（设置receive_frame_number后有效）</p>
+<p>left_enc_frame：剩余需要编码的帧数（设置receive_frame_number后有效）</p>
+<p>total_input_buf_cnt：表示当前总使用的inputbuffer数</p>
+<p>total_output_buf_cnt：表示当前总使用的outputbuffer数</p>
+<p>fps：表示当前的帧率</p>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h3 id="id5"><span class="section-number">7.3.3.2. </span>解码状态<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p><strong>解码调试信息</strong></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/kernel/debug/vpu/vdec
+</pre></div>
+</div>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/vpu/vdec
+----decode<span class="w"> </span>param----
+dec_idx<span class="w"> </span>dec_id<span class="w"> </span>feed_mode<span class="w"> </span>pix_fmt<span class="w"> </span>bitstream_buf_size<span class="w"> </span>bitstream_buf_count<span class="w"> </span>frame_buf_count
+<span class="w">   </span><span class="m">0</span><span class="w">   </span>h265<span class="w">     </span><span class="m">1</span><span class="w">      </span><span class="m">0</span><span class="w">     </span><span class="m">13271040</span><span class="w">          </span><span class="m">6</span>
+<span class="w">   </span><span class="m">6</span>
+----h265<span class="w"> </span>decode<span class="w"> </span>param----
+dec_idx<span class="w"> </span>dec_id<span class="w"> </span>reorder_enable<span class="w"> </span>skip_mode<span class="w"> </span>bandwidth_Opt<span class="w"> </span>cra_as_bla<span class="w"> </span>dec_temporal_id_mode<span class="w"> </span>target_dec_temporal_id_plus1
+<span class="w">   </span><span class="m">0</span><span class="w">   </span>h265<span class="w">        </span><span class="m">1</span><span class="w">          </span><span class="m">0</span><span class="w">          </span><span class="m">1</span><span class="w">            </span><span class="m">0</span>
+<span class="w">        </span><span class="m">0</span><span class="w">                      </span><span class="m">0</span>
+----decode<span class="w"> </span>frameinfo----
+dec_idx<span class="w"> </span>dec_id<span class="w"> </span>display_width<span class="w"> </span>display_height
+<span class="w">    </span><span class="m">0</span><span class="w">   </span>h265<span class="w">       </span><span class="m">4096</span><span class="w">       </span><span class="m">2160</span>
+----decode<span class="w"> </span>status----
+dec_idx<span class="w"> </span>dec_id<span class="w"> </span>cur_input_buf_cnt<span class="w"> </span>cur_output_buf_cnt<span class="w"> </span>total_input_buf_cnt<span class="w"> </span>total_output_buf_cnt<span class="w"> </span>fps
+<span class="w">   </span><span class="m">0</span><span class="w">   </span>h265<span class="w">          </span><span class="m">5</span><span class="w">                </span><span class="m">1</span><span class="w">              </span><span class="m">458</span>
+<span class="w">       </span><span class="m">453</span><span class="w">         </span><span class="m">53</span>
+</pre></div>
+</div>
+<p><strong>参数解释</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>调试信息分组</p></td>
+<td><p>状态参数</p></td>
+<td><p>说明</p></td>
+</tr>
+<tr class="row-even"><td><p>decode param</p></td>
+<td><p>基础解码参数</p></td>
+<td><p>dec_idx：解码实例值</p>
+<p>dec_id：解码类型</p>
+<p>feed_mode：数据填充类型</p>
+<p>pix_fmt：输出像素类型</p>
+<p>bitstream_buf_size：输入的bitstream缓存区大小</p>
+<p>bitstream_buf_count：输入的bitstream缓存区个数</p>
+<p>frame_buf_count：输出的Framebuffer缓存的个数</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>h265 decode param</p></td>
+<td><p>H265解码基础参数</p></td>
+<td><p>dec_idx：解码实例值</p>
+<p>dec_id：解码类型</p>
+<p>reorder_enable：使能解码器按显示顺序输出帧序列</p>
+<p>skip_mode：使能帧解码忽略模式</p>
+<p>bandwidth_Opt：使能节省带宽模式</p>
+<p>cra_as_bla：使能CRA作为BLA处理</p>
+<p>dec_temporal_id_mode：指定temporal id的选择模式</p>
+<p>target_dec_temporal_id_plus1：指定temporal id值</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>decode frameinfo</p></td>
+<td><p>解码输出帧信息</p></td>
+<td><p>dec_idx：解码实例值</p>
+<p>dec_id：解码类型</p>
+<p>display_width：显示的宽度</p>
+<p>display_height：显示的高度</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>decode status</p></td>
+<td><p>当前解码状态参数</p></td>
+<td><p>dec_idx：解码实例值</p>
+<p>dec_id：解码类型</p>
+<p>cur_input_buf_cnt：当前使用的inputbuffer数量</p>
+<p>cur_output_buf_cnt：当前使用的outputbuffer数量</p>
+<p>total_input_buf_cnt：当前总使用的inputbuffer数</p>
+<p>total_output_buf_cnt：当前总使用的outputbuffer数</p>
+<p>fps：当前帧率</p>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_media_debug_codec_debug_sw_function.html" title="7.2. 软件功能"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">7.2. </span>软件功能 </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_media_debug_codec_debug_scene.html" title="7.4. 应用场景"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">7.4. </span>应用场景 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

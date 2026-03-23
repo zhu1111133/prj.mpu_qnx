@@ -1,0 +1,12 @@
+概述
+=======
+
+征程6（以下代指J6X）是地平线新一代家族式产品系列，J6X系统软件用于J6X芯片软硬件资源的管理与使用，除特殊声明部分，适用于征程6系列芯片产品。
+
+J6X系统软件可以分为主控制单元Acore软件，MCU AUTOSAR软件，BPU firmware软件和VDSP firmware软件四部分。
+
+系统软件框图如下所示：
+
+.. image:: ./media/image_arch_j6b.png
+    :class: img-zoomable
+

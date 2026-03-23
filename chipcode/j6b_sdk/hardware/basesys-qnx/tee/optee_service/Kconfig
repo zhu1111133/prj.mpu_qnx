@@ -1,0 +1,14 @@
+menu "optee_service"
+
+config HB_PKG_OPTEE_SERVICE
+    depends on  HB_COMP_HARDWARE
+    select HB_PKG_LIBOF
+    bool "Build optee driver"
+    default y
+
+config HB_PKG_OPTEE_SERVICE_PATH
+    depends on HB_PKG_OPTEE_SERVICE
+    string "Path to optee driver"
+    default "hardware/basesys-qnx/tee/optee_service"
+
+endmenu

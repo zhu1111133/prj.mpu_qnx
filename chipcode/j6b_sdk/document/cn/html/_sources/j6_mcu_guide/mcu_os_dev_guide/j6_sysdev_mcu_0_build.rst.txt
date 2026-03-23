@@ -1,0 +1,289 @@
+MCU代码编译指南
+===============
+
+基础信息
+---------
+
+1. MCU编译工具链目前支持GreenHills工具链。对于GreenHills工具链，目前地平线内部使用2022.01.04版本。为避免一致性问题，请尽量使用2022版。
+2. MCAL开发遵循AUTOSAR 4.4标准。
+3. MCU核为ARM R52+，可以参考ARM官方文档： `Arm® Cortex®-R52+ Processor Technical Reference Manual <https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation>`_ 。
+
+MCU编译环境安装说明
+-------------------
+
+1. 安装环境依赖python3.10及pip，这部分请根据自己的PC系统参考网上相关说明。推荐使用python3.10进行编译，其他版本可能存在未知兼容性问题。以下的所有编译命令中的python默认为python3：
+
+	* 首先安装以下插件：
+
+		.. code:: bash
+
+			python3 -m pip install scons
+			python3 -m pip install pyyaml
+			python3 -m pip install ecdsa
+			python3 -m pip install pyelftools
+			python3 -m pip install cryptography
+
+	* 如果是在windows环境：
+
+		如果用的是GreenHills工具链，将工具链路径导入环境变量中：
+
+			.. image:: ./media/windows_env.png
+
+
+		若需要编译在SBL时同时将SBL.bin打包为SBL.img，则需将SBL打包工具导入Path环境变量中。工具路径为源码包内：mcu/Tools/hbcrypto/hbcrypto.exe。\
+		需要注意的是，工具须在一个同名目录中，例如工具放在D:\\Tools\\hbcrypto\\hbcrypto.exe，则环境变量配置为：
+
+			.. image:: ./media/windows_sbl_package_env.png
+
+	* 如果是在Linux环境：
+
+		如果用的是GreenHills工具链，将工具链路径导入环境变量中，例如工具链路径为/home/common/ghs/compiler/，则环境变量配置为：
+
+		.. code:: bash
+
+			export GHS_PATH="/home/common/ghs/compiler/"
+
+
+		若需要编译在SBL时同时将SBL.bin打包为SBL.img，则需将SBL打包工具导入Path环境变量中。工具路径为源码包内：mcu/Tools/hbcrypto/hbcrypto。\
+		需要注意的是，工具须在一个同名目录中，例如工具放在/home/user/tools/hbcrypto/hbcrypto，则环境变量配置为：
+
+		.. code:: bash
+
+			export PATH=$PATH:/home/user/tools/hbcrypto
+
+.. _section-build:
+
+MCU Build系统说明
+-----------------------------------
+
+编译一个MCU镜像
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. 编译MCU镜像
+
+	如果 **拿到地平线的源码** ，即可通过scons进行MCU镜像编译和生成，编译工具目录在mcu/Build。
+
+	* 编译product（product镜像是指完整的AUTOSAR产品镜像，需要您根据自己的工程场景自行补充BSW/RTE/SWC等相关源码，并根据您的实际工程\
+	  修改编译配置文件，以解决可能遇到的编译问题）
+
+		.. code:: bash
+
+			# 进入Build/Autosar目录，如果使用GreenHills工具链编译
+			python build_autosar.py product evm onebox j6b # 硬件板或者项目名，比如evm onebox表示地平线EVM板，默认使用GreenHills工具链编译
+			python build_autosar.py product evm onebox debug j6b # 与上述命令等效，即默认编译为debug镜像，默认使用GreenHills工具链编译
+	* 编译lite镜像，关于此镜像的详细说明请参考 :ref:`MCU Lite镜像说明 <section-lite-introduction>` 章节。
+
+		- 编译lite的ETAS镜像版本（假如您已有RTA-OS源码）
+
+		.. code:: bash
+
+			# 进入Build/Autosar目录，如果使用GreenHills工具链编译
+			python build_autosar.py lite evm onebox j6b # 硬件板或者项目名，比如evm onebox表示地平线EVM板，默认使用GreenHills工具链编译
+
+		- 编译lite的FreeRtos镜像版本
+
+		.. code:: bash
+
+			# 进入Build/FreeRtos目录，如果使用GreenHills工具链编译
+			python build_freertos.py lite evm onebox j6b # 硬件板或者项目名，比如evm onebox表示地平线EVM板，默认使用GreenHills工具链编译
+
+
+	* 编译SBL镜像（BootLoader镜像）
+
+		.. code:: bash
+
+			# 进入Build/Autosar目录，如果使用GreenHills工具链编译
+			python build_autosar.py boot j6b # 默认使用GreenHills工具链编译
+
+	* 所有镜像的release镜像（该镜像在保证mcu功能完整正常的前提下，只打印少数关键日志，停止打印多余日志，您可以参考其中的编译脚本，自行定制符合您需求的release镜像编译方式）
+
+		只需要在原有输入命令的后面加入release命令，例如：
+
+		.. code:: bash
+
+			# 进入Build/Autosar目录，如果使用GreenHills工具链编译
+			python build_autosar.py product evm onebox release j6b # 默认使用GreenHills工具链编译
+			python build_autosar.py lite evm onebox release j6b # 默认使用GreenHills工具链编译
+			python build_autosar.py boot release j6b # 默认使用GreenHills工具链编译
+
+2. 编译成功会有类似如下的打印：
+
+	.. image:: ./media/build_success.png
+
+3. 编译生成产物说明：
+
+	生成的代码在源码包的output路径下，即mcu/output/dbg，包含基础的.rsp文件、.elf文件与.bin文件。若环境搭建完整，则生成\
+	产物也包含打包后的.img文件，例如编译命令为python build_autosar.py product evm onebox j6b，则生成产物在mcu/output/dbg/J6B_MCU_EVM_ONEBOX_V1.0：
+
+		.. image:: ./media/j6b_build_output.png
+
+		.. code:: bash
+
+			J6_MCU_DEBUG.dla
+			J6_MCU_DEBUG.map
+			J6_MCU_DEBUG.dnm
+			J6_MCU_DEBUG.elf
+			J6_MCU_RAW.bin              # 未注入编译时间等信息前的bin文件
+			J6_MCU_DEBUG.bin            # 注入编译时间等信息后的bin文件
+			J6_MCU_DEBUG.rsp            # 参与编译链接的所有代码所在路径
+			J6B_MCU_EVM_ONEBOX_V1.0.bin # 最终生成的bin文件
+			MCU_J6B_EVM_ONEBOX_V1.0.img # 最终生成的img文件
+
+.. _section-change-build:
+
+添加/修改MCU镜像编译
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. 编译系统目录结构
+
+	编译工具位于：mcu/Build/Autosar。
+
+	.. code:: bash
+
+		Autosar
+		├── build_autosar.py # 编译脚本
+		├── build_config     # 编译命令对应的配置所在目录
+		│   ├── J6B
+		│   └── ├── boot.yaml
+		│       ├── lite-evm-onebox.yaml
+		│       └── product-evm-onebox.yaml
+		├── Linker           # 编译link脚本所在目录
+		│   └── ghs
+		│       └── J6B
+		│           ├── link_boot.ld
+		│           └── link.ld
+		├── package_tools   # 打包工具所在目录
+		│   ├── app
+		│   │   ├── ia_p256_private.pem
+		│   │   └── pack_flash_img.py
+		│   └── boot
+		│       ├── header_sbl_aes256_j6b.key
+		│       ├── header_sbl_sm4.key
+		│       ├── ia_p256_private.pem
+		│       ├── pack_flash_img_j6b.py
+		│       └── run_hbbin2img.py
+		├── SConstruct      # scons配置文件所在目录
+		├── setting_files
+		│   ├── ghs
+		│       ├── settings_boot.py
+		│       ├── settings_lite.py
+		│       ├── settings_product.py
+		└── site_scons      # scons工具依赖文件所在目录
+			├── scons_common.py
+			└── site_tools
+				├── ghs_arm.py
+				├── memory_usage.py
+				├── objcopy.exe
+				└── prebuild.py
+
+2. 添加/修改编译命令
+
+	* 编译配置文件：.yaml
+
+		找到对应的配置文件目录为：mcu/Build/Autosar/build_config/J6B，根据自己的需求添加一个yaml文件，yaml文件的命名\
+		与编译命令相同：例如添加的是 product-evm-onebox.yaml，那么对应的编译命令就是python build_autosar.py product evm onebox j6b
+
+		.. attention::
+
+			从mcu目录开始所有的目录名中都不允许出现横杠字符'-'。
+
+	* .yaml文件结构
+
+		.. code:: bash
+
+			HardwareBoard: EVM_ONEBOX # 板子硬件类型，是产物的命名来源之一
+			HardwareVersion: V1.0     # 板子硬件版本，是产物的命名来源之一
+			BinProcess: True          # 是否要注入信息到bin之中 only 'True' or 'False'
+			SettingFile: Build/Autosar/setting_files/__COMPILER__/settings_lite.py # setting文件路径
+			LinkFIle: Build/Autosar/Linker/__COMPILER__/J6B/link.ld                # link文件路径
+			Bin_StartAddr: 0x40000000    # 镜像在SRAM中的起始地址，和注入信息到bin中的流程有关
+			MacroDefinition:             # 添加的宏定义
+			  - MY_IMAGE_MACRO
+			BuildPath:                   # 编译的代码路径（目录）,依赖sconscript文件
+			  - McalCdd
+			  - Config/McalCdd/gen_onebox_evm_6b
+			  - Platform
+			  - BootLoader/Xmodem
+			  - Service/PowerManagement
+			  - Target/Target_J6B/Common
+			  - Target/Target_J6B/Target-hobot
+			  - Os/__COMPILER__/J6B/RTA-OS-hobot
+			HeadPath:                    # 不依赖sconscript文件，直接包含头文件的目录
+			  - sample/inc               # sample/inc该级目录下的所有头文件包含到编译中
+			SourcePath:                  # 不依赖sconscript文件，直接包含.c源文件
+			  - sample/src/test.c
+			AsmPath:                     # 不依赖sconscript文件，直接包含.s源文件
+			  - sample/src/test.s
+
+.. attention::
+
+	yaml配置文件中凡是包含 __COMPILER__ 的字样，编译系统都会自动解析为对应编译器名称的路径，如使用ghs编译，Build/Autosar/Linker/__COMPILER__/J6B/link.ld会被解析为Build/Autosar/Linker/ghs/J6B/link.ld
+
+MCU集成说明
+-------------------
+
+.. attention::
+
+	下面的代码目录可能会因为不同的SDK路径有所不同。同时因为Autosar的部分(包括OS和中间件)会有授权等原因，请根据具体项目需求确认。
+
+	下面的目录说明仅供参考，用于理解功能划分。
+
+.. code:: bash
+
+	MCU
+	├── BootLoader           # SBL相关代码
+	├── Build                # Build系统，包含编译/链接脚本
+	├── Config               # 针对各种不同board的McalCdd模块配置
+	├── McalCdd              # 各种模块驱动代码
+	├── OpenSource           # FreeRtos开源代码仓库
+	├── Os                   # 各种OS的源码，针对不同板子配置生成不同OS源码
+	├── output               # 编译/链接生成文件的所在目录
+	├── Platform             # 平台配置相关，比如基础数据定义，各个模块的Memmap配置，此部分可以由客户自己替换
+	|   ├── Compiler         # 平台配置和编译器相关的定义
+	|   ├── Memmap           # 模块的memmap配置
+	|   ├── Schm             # 模块驱动中可能涉及到exclusive区域定义，可能需要客户选择填充
+	├── SafetyLib            # 包含fchm驱动代码，功能安全框架代码，芯片模块的STL库
+	├── Service              # 包含地平线自研的中间服务代码，比如电源管理，OTA管理，Log/Shell等
+	├── Target               # 系统基础代码，比如启动相关，任务定义相关，中断相关等
+	└── Tools                # 工具类目录，比如MCU调试用的劳德巴赫脚本
+
+
+当拿到SDK后用户需要集成自己的功能，通常会遵循如下大致步骤：
+
+1. 如果想替换OS，请修改Build下：
+
+	- 对应编译yaml文件中的OS代码路径；
+
+2. 如果用到了McalCdd相关模块，需要根据实际板子的情况，修改Config下对应模块的PBcfg等文件。比如使用了哪个Uart、波特率是多少等。
+
+3. 一些McalCdd模块会有临界区配置要求，请在Platform/Schm路径下找到对应模块的文件，在其中添加实现。比如在多个核上都使用Adc，那么Adc的临界区通常需要使用spinlock；如果只有单核上使用Adc并且只有一个task使用，那么Adc的临界区实现就可以留空。总之，要根据自己的集成情况，确认临界区代码应该用什么实现方式。
+
+	.. image:: ./media/schm_example.png
+
+4. 同理如果使用的McalCdd模块中，比如全局的变量/代码等，想根据自身项目的情况安排在不同镜像区域，那么可以修改Platform/Memmap下对应模块的memmap配置。比如改模块代码所在section，可以改：
+
+	.. image:: ./media/memmap_example.png
+
+5. 如果是Autosar OS，通常配置生成OS之后，task/中断/callback等需要用户填充代码实现。这一部分逻辑我们通常放在Target目录，如下是一个典型的文件及其功能：
+
+	.. code:: bash
+
+		.
+		├── HorizonCbk.c        # 需要填充的OS callback函数
+		├── HorizonHook.c       # 需要填充的OS Hook函数
+		├── HorizonISR.c        # 需要填充的中断处理实现
+		├── HorizonTask.c       # 需要填充任务处理实现
+		├── main.c              # SoC相关配置逻辑，通常在此函数中启动OS
+		├── startup.s           # 基于J6X MCU的启动代码，保护对R52 MPU/栈指针等的初始化
+		├── Target.c            # J6X上与SoC相关的设置，其函数通常由main.c在启动OS之前调用
+		└── Target.h
+
+	更多与MCU启动相关的细节，可以参考 :ref:`MCU最小系统开发 <MCU最小系统开发>` 章节。
+
+.. attention::
+
+	yaml配置文件中指定有setting文件路径，例如：SettingFile: Build/Autosar/setting_files/settings_lite.py，该文件中有项目上使用的编译和链接参数，请不要随意修改对应参数。
+
+	如对 `-thumb -algin8` 等参数修改会导致数据结构的对齐、指令生成受到影响。
+
+

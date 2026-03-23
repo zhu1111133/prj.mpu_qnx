@@ -1,0 +1,7 @@
+EXTRA_INCVPATH += $(PROJECT_ROOT)/include
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../osal/qnx/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../helper
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-common/include/
+
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/src
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/

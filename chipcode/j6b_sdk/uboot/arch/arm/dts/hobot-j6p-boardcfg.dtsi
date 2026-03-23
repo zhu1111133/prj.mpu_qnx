@@ -1,0 +1,136 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Horizon Robotics J6P SOC board cfg include file
+ *
+ * Copyright (C) 2025 Horizon Robotics Co,.Ltd.
+ */
+
+/ {
+	board_cfg {
+		u-boot,dm-spl;
+		#address-cells = <2>;
+		#size-cells = <2>;
+		j6p_matirx_1_0 {
+			u-boot,dm-spl;
+			boardid = <0x0000000>;            /* adc0 adc1 adc2 adc4 adc5 adc6 adc7 */
+			soc_name = "J6P";                 /* soc name: as <J6P>, limit no more than 7 character */
+			hw_name = "Matrix";               /* hw_name: board hardware name. limit no more than 15 character */
+			version = "V1.0";                 /* version: board version. limit no more than 15 character */
+			pcie_mode = "rc";                 /* pcie_mode: pcie mode <rc> <ep>. limit no more than 7 character */
+			fdt_feat = "hobot-j6p-matrix";    /* fdt_feat: the selected uboot dtb. limit no more than 31 character */
+			pxe_label = "j6p-matrix-kernel";  /* pxe_label: the kernel boot label in extlinux conf. limit no more than 31 character */
+			bootsrc = "strappin";             /* bootsrc: support <strappin> <ufs> <emmc>. limit no more than 15 character */
+		};
+		j6p_matirx_1_1 {
+			u-boot,dm-spl;
+			boardid = <0x0010000>;
+			soc_name = "J6P";
+			hw_name = "Matrix";
+			version = "V1.1";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6p-matrix";
+			pxe_label = "j6p-matrix-kernel";
+			bootsrc = "strappin";
+		};
+		j6p_matirx_2_0 {
+			u-boot,dm-spl;
+			boardid = <0x0020000>;
+			soc_name = "J6P";
+			hw_name = "Matrix";
+			version = "V2.0";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6p-matrixB";
+			pxe_label = "j6p-matrixB-kernel";
+			bootsrc = "strappin";
+		};
+		j6p_hdc366_A_0_0_0 {
+			u-boot,dm-spl;
+			boardid = <0x2000000>;
+			soc_name = "J6P";
+			hw_name = "HDC366_A";
+			version = "V0.00";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6p-hdc366-A-000";
+			pxe_label = "j6p-hdc366-A-000-kernel";
+			bootsrc = "ufs";
+		};
+		j6p_hdc366_B_0_0_0 {
+			u-boot,dm-spl;
+			boardid = <0x2007000>;
+			soc_name = "J6P";
+			hw_name = "HDC366_B";
+			version = "V0.00";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6p-hdc366-B-000";
+			pxe_label = "j6p-hdc366-B-000-kernel";
+			bootsrc = "ufs";
+		};
+		j6p_hdc366_A_2_0_0 {
+			u-boot,dm-spl;
+			boardid = <0x2000102>;
+			soc_name = "J6P";
+			hw_name = "HDC366_A";
+			version = "V2.00";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6p-hdc366-A-200";
+			pxe_label = "j6p-hdc366-A-200-kernel";
+			bootsrc = "ufs";
+		};
+		j6p_hdc366_B_2_0_0 {
+			u-boot,dm-spl;
+			boardid = <0x2007102>;
+			soc_name = "J6P";
+			hw_name = "HDC366_B";
+			version = "V2.00";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6p-hdc366-B-200";
+			pxe_label = "j6p-hdc366-B-200-kernel";
+			bootsrc = "ufs";
+		};
+		j6p_hdc366_A_2_0_0_costdown {
+			u-boot,dm-spl;
+			boardid = <0x2000103>;
+			soc_name = "J6P";
+			hw_name = "HDC366_A";
+			version = "V2.00";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6p-hdc366-A-200";
+			pxe_label = "j6p-hdc366-A-200-kernel";
+			bootsrc = "ufs";
+		};
+		j6p_hdc366_B_2_0_0_costdown {
+			u-boot,dm-spl;
+			boardid = <0x2007103>;
+			soc_name = "J6P";
+			hw_name = "HDC366_B";
+			version = "V2.00";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6p-hdc366-B-200";
+			pxe_label = "j6p-hdc366-B-200-kernel";
+			bootsrc = "ufs";
+		};
+		j6p_hdc366_A_3_0_0 {
+			u-boot,dm-spl;
+			boardid = <0x2000204>;
+			soc_name = "J6P";
+			hw_name = "HDC366_A";
+			version = "V3.00";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6p-hdc366-A-200";
+			pxe_label = "j6p-hdc366-A-200-kernel";
+			bootsrc = "ufs";
+		};
+		j6p_brandy_1_0 {
+			u-boot,dm-spl;
+			boardid = <0x4400000>;
+			soc_name = "J6P";
+			hw_name = "Brandy";
+			version = "V1.0";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6hb-brandy";
+			pxe_label = "j6hb-brandy-kernel";
+			bootsrc = "ufs";
+		};
+	};
+};
+

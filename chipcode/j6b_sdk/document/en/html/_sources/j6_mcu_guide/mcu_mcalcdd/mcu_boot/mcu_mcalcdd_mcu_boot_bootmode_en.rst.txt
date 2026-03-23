@@ -1,0 +1,49 @@
+MCU Boot Mode
+========================================
+
+Introduction
+----------------------------
+
+The MCU Boot module supports two Boot modes: NonSecure and Secure, as well as two image download methods: Serial and Flash.
+
+Serial NonSecure Boot
+-------------------------------------
+
+In Serial NonSecure Boot, the BootRom directly loads the SBL image, which sequentially loads the SPL and MCU images. The MCU image initiates the SPL, and the SPL image guides the Acore Boot.
+
+.. image:: media_en/Nonsecure_Serial_en.png
+    :align: center
+
+In Serial NonSecure CAN Boot, the BootRom directly loads the SBL image. The SBL image then sequentially downloads the SPL, MCU, DTB, BL31, OP-TEE, and U-Boot images, and subsequently executes the MCU image. Within the MCU image, the SPL is started. The SPL image does not load any images related to Acore Boot; instead, it directly performs the Acore Boot operation.
+
+.. image:: media_en/Nonsecure_Serial_CAN_en.png
+    :align: center
+
+Flash NonSecure Boot
+-------------------------------------
+
+In Flash NonSecure Boot, the BootRom directly loads the SBL image, which then loads the MCU image. The MCU subsequently loads the SPL image, and the SPL image finally guides the Acore Boot.
+
+.. image:: media_en/Nonsecure_Flash.png
+    :align: center
+
+Serial Secure Boot
+------------------------------------
+
+In Serial Secure Boot mode, the BootRom first loads the HSM firmware, which then loads the SBL image. The SBL image loads the SPL and MCU images in sequence. The MCU image starts the SPL, and the SPL image guides the Acore Boot.
+
+.. image:: media_en/Secure_Serial_en.png
+    :align: center
+
+In Serial Secure CAN Boot mode, the BootROM first loads the HSM FW, which then loads the SBL image. The SBL image sequentially downloads the SPL, MCU, DTB, BL31, Optee, and Uboot images, and then executes the MCU image.  The SPL is started within the MCU image. The SPL image does not load any images related to Acore Boot, but directly performs the Acore Boot operation.
+
+.. image:: media_en/Secure_Serial_CAN_en.png
+    :align: center
+
+Flash Secure Boot
+------------------------------------
+
+In Flash Secure Boot mode, the BootRom first loads the HSM firmware, which then loads the SBL image. The SBL image subsequently loads the MCU image, which then loads the SPL image. Finally, the SPL image guides the Acore Boot.
+
+.. image:: media_en/Secure_Flash.png
+    :align: center

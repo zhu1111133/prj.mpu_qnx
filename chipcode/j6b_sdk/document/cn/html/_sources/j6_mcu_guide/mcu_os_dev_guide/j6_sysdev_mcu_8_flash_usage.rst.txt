@@ -1,0 +1,111 @@
+J6X Flash 使用汇总说明
+==================================
+
+本文主要统计各个模块在不同阶段对Flash的各个分区进行读写擦的相关操作。
+
+升级相关
+---------------
+
+升级相关功能对Flash的操作代码主要位于mcu/Service/HouseKeeping/OtaFlash/src/virt_xspi_hal.c文件中。当客户在Task中集成了OtaFlash_MainFunction()，就会周期性判断是否执行Flash相关读写擦的操作。
+
+主要包括以下场景：
+
+启动阶段
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+启动阶段会有读取分区表的操作，对于secure的板子和nonsecure的板子读取分区表的内容区别如下：
+
+- secure的板子从Flash中fpt分区中读取IVT_HOST以及flash_key的相关信息。IVT_HSM信息由HSM搬运到MCU的SRAM中，无需再次从Flash中获取。
+
+- nonsecure的板子从Flash中fpt分区中读取IVT_HSM_RAW以及IVT_HOST的相关信息。
+
+主要在VirtXspi_GetPartitionFromFlash()函数中实现。
+
+镜像升级
+~~~~~~~~~~~~~~~
+
+
+升级主要包括ota操作、fastboot操作以及dd操作，三者对Flash操作大致相同，都是由用户主动发起，只是烧写的分区稍有差异。
+
+- ota操作： 会烧写的分区包括：IVF、IVF_BAK、HSM_Fw_a、HSM_FW_b、keyimage_a、keyimag_b、SBL_a、SBL_b、spl_a、spl_b、MCU_a、MCU_b分区。
+
+- fastboot操作：可以烧写Flash里所有分区。
+
+- dd烧写操作：也是由用户主动发起，可以烧录整个Flash的所有分区。
+
+主要在VirtXspi_WriteData()以及VirtXspi_ReadData()函数中实现所有对Flash的读、写、擦的操作。
+
+
+
+分区同步
+~~~~~~~~~~~~~~~
+
+主要读写以下分区：
+HSM_Fw_a、HSM_FW_b、keyimage_a、keyimag_b、SBL_a、SBL_b、spl_a、spl_b、MCU_a、MCU_b分区。
+如果同步完成前进行了reboot，reboot后会再次触发同步的操作，直至同步完成。
+
+分区同步相关功能主要在VirtXspi_WriteCmd()函数中实现。
+
+
+Boot相关
+---------------
+
+读Flash镜像的底层实现在mcu/McalCdd/Boot/LoadImage/src/LoadImage_Lld_ReadImage.c。
+擦写读misc slot的底层实现在mcu/McalCdd/Boot/LoadImage/src/LoadImage_Lld_CheckPartition.c。
+
+- SBL阶段使用xspi接口读Flash中mcu镜像；misc异常情况下以及ota重启后会使用xspi接口擦写Flash中的misc分区。
+
+- AUTOSAR阶段使用Flash接口在RunAcoreBoot()函数中读取Flash中的SPL镜像。使用Boot模块LoadImage_Lld_AUTOSAR_ReadFlashRequest()中的Fls_MainFunction()。
+
+- AUTOSAR阶段重启main域场景会使用Flash接口在Bl_BootMainDomainImage()函数中读取Flash中的SPL镜像。使用Boot模块LoadImage_Lld_AUTOSAR_ReadFlashRequest()中的Fls_MainFunction()。
+
+- AUTOSAR阶段实现了slot切换， 切换命令使用Flash接口擦写Flash分区数据，使用Horizontask.c里面定期执行任务中的Fls_MainFunction()。实现的命令是bootsetslot，Boot接口详情见 :doc:`应用程序接口  <../mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_api_guide>`。
+
+
+Crypto相关
+---------------
+
+AUTOSAR阶段用户在使用keystore功能的时候，会把对应key写到Flash中，会发起对Flash的读写。这部分会由用户自己发起。
+
+现状：目前只是预留了接口，需要客户自行填充存储密钥的功能实现函数。
+
+Crypto驱动会在以下接口中调用到用户填充的实现函数
+
+- Crypto_InstallKeyElement()
+
+- Crypto_ImportKeyElementFromFls()
+
+上述两个接口均需要由用户主动调用来实现密钥注入。
+操作分区：keystore分区
+
+
+HSM相关
+---------------
+
+
+HSM部分代码是闭源管理的，只在启动阶段会从Flash中进行读操作，具体如下
+
+- 启动过程中HSM从Flash读取keyimage，sbl以及RCA镜像。
+    读取分区：keyimage、keyimage_b、SBL_a、SBL_b
+
+- 启动过程中boot debug读取apdp数据。
+    读取分区：HB_APDP
+
+
+
+Main域相关
+---------------
+
+Main域通过mtd文件节点进行Flash的读写操作，除了上面介绍的dd命令外，还有下面的常见命令：
+
+
+ota_tool
+~~~~~~~~~~~~~~~~~~~
+
+在上述章节的ota操作中会调用此命令，也会在主动切换分区时调用，此操作会读写Flash中的misc分区。
+
+.. code-block:: C
+
+    ota_tool -s 0
+
+

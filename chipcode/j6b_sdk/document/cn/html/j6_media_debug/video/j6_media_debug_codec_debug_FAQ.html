@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>7.5. 常见问题</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="8. 视频通路配置指南" href="../vio_config/index.html" />
+    <link rel="prev" title="7.4. 应用场景" href="j6_media_debug_codec_debug_scene.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_media_debug/video/j6_media_debug_codec_debug_FAQ" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 7.5. 常见问题 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X图像媒体模块调试手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">7. </span>CODEC</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../camera/index.html" class="md-nav__link">1. Camera</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cim/index.html" class="md-nav__link">2. CIM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../isp/index.html" class="md-nav__link">3. ISP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../display/index.html" class="md-nav__link">4. IDE</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pym/index.html" class="md-nav__link">5. PYM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gdc/index.html" class="md-nav__link">6. GDC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">7. CODEC</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_codec_debug_hw_overview.html" class="md-nav__link">7.1. 模块概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_codec_debug_sw_function.html" class="md-nav__link">7.2. 软件功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_codec_debug_dbg_method.html" class="md-nav__link">7.3. 调试方法</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_codec_debug_scene.html" class="md-nav__link">7.4. 应用场景</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 7.5. 常见问题 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">7.5. 常见问题</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-video-j6-media-debug-codec-debug-faq--page-root" class="md-nav__link">7.5. 常见问题</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">7.5.1. 配置和用法问题</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#video" class="md-nav__link">7.5.1.1. video编码性能规格问题</a>
+        </li>
+        <li class="md-nav__item"><a href="#gop" class="md-nav__link">7.5.1.2. GOP配置问题</a>
+        </li>
+        <li class="md-nav__item"><a href="#userdata" class="md-nav__link">7.5.1.3. 如何插入userdata信息</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">7.5.1.4. 帧信息打印问题</a>
+        </li>
+        <li class="md-nav__item"><a href="#buffer" class="md-nav__link">7.5.1.5. 外部输入Buffer映射失败问题</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">7.5.1.6. 内部Buffer申请失败问题</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#vpu" class="md-nav__link">7.5.2. VPU编解码问题</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#dequeue-output-buffer" class="md-nav__link">7.5.2.1. dequeue output buffer超时可能是什么原因</a>
+        </li>
+        <li class="md-nav__item"><a href="#videotimeout" class="md-nav__link">7.5.2.2. video解码时首帧获取出现timeout现象</a>
+        </li>
+        <li class="md-nav__item"><a href="#videopts" class="md-nav__link">7.5.2.3. video解码时首帧pts不对齐问题</a>
+        </li>
+        <li class="md-nav__item"><a href="#failed-to-dec-pic-hdr-ret-1-seqerr-00005000" class="md-nav__link">7.5.2.4. 解码时出现FAILED TO DEC_PIC_HDR: ret(1) SEQERR(00005000)报错</a>
+        </li>
+        <li class="md-nav__item"><a href="#bitstream-buffer-is-too-small" class="md-nav__link">7.5.2.5. 编码时出现Bitstream buffer is too small报错</a>
+        </li>
+        <li class="md-nav__item"><a href="#failed-to-vpu-encregisterframebuffer-1" class="md-nav__link">7.5.2.6. 编码时出现Failed to VPU_EncRegisterFrameBuffer (1)报错</a>
+        </li>
+        <li class="md-nav__item"><a href="#video-color-range" class="md-nav__link">7.5.2.7. video color range问题</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">7.5.2.8. 当编码大片蓝天时，出现了一些异常的条纹</a>
+        </li>
+        <li class="md-nav__item"><a href="#cbravbr" class="md-nav__link">7.5.2.9. CBR或AVBR模式编码输出码率不符合预期</a>
+        </li>
+        <li class="md-nav__item"><a href="#h265vbrssd0" class="md-nav__link">7.5.2.10. H265VBR编码获取SSD结果为0问题</a>
+        </li>
+        <li class="md-nav__item"><a href="#ion" class="md-nav__link">7.5.2.11. 驱动预留ION内存优化问题</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">7.5.3. 录制相关问题</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mp4" class="md-nav__link">7.5.3.1. 封装后的MP4时间较预期变长</a>
+        </li>
+        <li class="md-nav__item"><a href="#flac" class="md-nav__link">7.5.3.2. flac编码时压缩率不符合要求</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">7.5.1. 配置和用法问题</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#vpu" class="md-nav__link">7.5.2. VPU编解码问题</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id6" class="md-nav__link">7.5.3. 录制相关问题</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../vio_config/index.html" class="md-nav__link">8. 视频通路配置指南</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-video-j6-media-debug-codec-debug-faq--page-root" class="md-nav__link">7.5. 常见问题</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">7.5.1. 配置和用法问题</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#video" class="md-nav__link">7.5.1.1. video编码性能规格问题</a>
+        </li>
+        <li class="md-nav__item"><a href="#gop" class="md-nav__link">7.5.1.2. GOP配置问题</a>
+        </li>
+        <li class="md-nav__item"><a href="#userdata" class="md-nav__link">7.5.1.3. 如何插入userdata信息</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">7.5.1.4. 帧信息打印问题</a>
+        </li>
+        <li class="md-nav__item"><a href="#buffer" class="md-nav__link">7.5.1.5. 外部输入Buffer映射失败问题</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">7.5.1.6. 内部Buffer申请失败问题</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#vpu" class="md-nav__link">7.5.2. VPU编解码问题</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#dequeue-output-buffer" class="md-nav__link">7.5.2.1. dequeue output buffer超时可能是什么原因</a>
+        </li>
+        <li class="md-nav__item"><a href="#videotimeout" class="md-nav__link">7.5.2.2. video解码时首帧获取出现timeout现象</a>
+        </li>
+        <li class="md-nav__item"><a href="#videopts" class="md-nav__link">7.5.2.3. video解码时首帧pts不对齐问题</a>
+        </li>
+        <li class="md-nav__item"><a href="#failed-to-dec-pic-hdr-ret-1-seqerr-00005000" class="md-nav__link">7.5.2.4. 解码时出现FAILED TO DEC_PIC_HDR: ret(1) SEQERR(00005000)报错</a>
+        </li>
+        <li class="md-nav__item"><a href="#bitstream-buffer-is-too-small" class="md-nav__link">7.5.2.5. 编码时出现Bitstream buffer is too small报错</a>
+        </li>
+        <li class="md-nav__item"><a href="#failed-to-vpu-encregisterframebuffer-1" class="md-nav__link">7.5.2.6. 编码时出现Failed to VPU_EncRegisterFrameBuffer (1)报错</a>
+        </li>
+        <li class="md-nav__item"><a href="#video-color-range" class="md-nav__link">7.5.2.7. video color range问题</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">7.5.2.8. 当编码大片蓝天时，出现了一些异常的条纹</a>
+        </li>
+        <li class="md-nav__item"><a href="#cbravbr" class="md-nav__link">7.5.2.9. CBR或AVBR模式编码输出码率不符合预期</a>
+        </li>
+        <li class="md-nav__item"><a href="#h265vbrssd0" class="md-nav__link">7.5.2.10. H265VBR编码获取SSD结果为0问题</a>
+        </li>
+        <li class="md-nav__item"><a href="#ion" class="md-nav__link">7.5.2.11. 驱动预留ION内存优化问题</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">7.5.3. 录制相关问题</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mp4" class="md-nav__link">7.5.3.1. 封装后的MP4时间较预期变长</a>
+        </li>
+        <li class="md-nav__item"><a href="#flac" class="md-nav__link">7.5.3.2. flac编码时压缩率不符合要求</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="j6-media-debug-video-j6-media-debug-codec-debug-faq--page-root"><span class="section-number">7.5. </span>常见问题<a class="headerlink" href="#j6-media-debug-video-j6-media-debug-codec-debug-faq--page-root" title="Link to this heading">¶</a></h1>
+<section id="id2">
+<h2 id="id2"><span class="section-number">7.5.1. </span>配置和用法问题<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="video">
+<h3 id="video"><span class="section-number">7.5.1.1. </span>video编码性能规格问题<a class="headerlink" href="#video" title="Link to this heading">¶</a></h3>
+<p>问题背景：J6 对于4K@30FPS的编码，是否支持编码成4路 独立的1080p@30fps码流？</p>
+<p>问题解答：J6 codec支持多路编码，但是codec本身不支持crop，如果想实现1080p
+4路的编码，输入的流就需要是4路1080p的size。</p>
+</section>
+<section id="gop">
+<h3 id="gop"><span class="section-number">7.5.1.2. </span>GOP配置问题<a class="headerlink" href="#gop" title="Link to this heading">¶</a></h3>
+<p>问题背景：在J6上H265帧每次publish的时候，每个GOP的组合是怎么样的呢？会使用到P帧吗？每帧里支持独立解码吗？会在每帧中插入SPS和PPS吗？</p>
+<p>问题解答：GOP结构是需要用户配置的，可以支持全I帧或IP帧的模块；如果是全IDR帧的话，是支持独立解码的，需要配置全I帧的gop结构和Intra
+period=1；每个IDR帧是否要插入sps/pps/vps，可以通过接口hb_mm_mc_request_idr_header选择，默认都会加。</p>
+</section>
+<section id="userdata">
+<h3 id="userdata"><span class="section-number">7.5.1.3. </span>如何插入userdata信息<a class="headerlink" href="#userdata" title="Link to this heading">¶</a></h3>
+<p>问题背景：在编码过程中，如何通过接口插入userdata信息？</p>
+<p>问题解答：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//"+"后面部分为用户自己插入的信息</span>
+<span class="kt">uint8_t</span><span class="w"> </span><span class="n">uuid</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"dc45e9bd-e6d948b7-962cd820-d923eeef+HorizonAI"</span><span class="p">;</span>
+<span class="n">hb_u32</span><span class="w"> </span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">uuid</span><span class="p">)</span><span class="o">/</span><span class="k">sizeof</span><span class="p">(</span><span class="n">uuid</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mm_mc_insert_user_data</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">uuid</span><span class="p">,</span><span class="w"> </span><span class="n">length</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h3 id="id3"><span class="section-number">7.5.1.4. </span>帧信息打印问题<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>问题背景：每帧编解码信息都打印会产生海量日志。</p>
+<p>问题解答：编解码进程初始化时会根据LOGLEVEL设置日志等级，当配置LOGLEVEL&lt;5时不会输出帧信息。</p>
+</section>
+<section id="buffer">
+<h3 id="buffer"><span class="section-number">7.5.1.5. </span>外部输入Buffer映射失败问题<a class="headerlink" href="#buffer" title="Link to this heading">¶</a></h3>
+<p>问题背景：用户在使用外部输入buffer模式时遇到”Fail to map phys”报错，驱动报”Failed to map ion phy due to same phys”。</p>
+<p>问题解答：
+外部输入buffer是指通过内存映射来复用其它模块/程序申请的ION Buffer，从而减少内存申请和拷贝；
+用户使用外部输入Buffer模式时需要注意一下场景限制。</p>
+<p>1.不能把同一个Buffer地址信息给到两个不同的编解码实例做映射。</p>
+<p>2.不能把外部Buffer动态申请释放，避免得到交叠的地址导致报错；建议申请固定个数Buffer然后循环使用，实例退出后统一释放。</p>
+</section>
+<section id="id4">
+<h3 id="id4"><span class="section-number">7.5.1.6. </span>内部Buffer申请失败问题<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>问题背景：用户使用较多编解码通道时出现内存申请失败问题。</p>
+<p>问题解答：libmm从ion中申请到内存后还会执行map和import操作去获取iova和vaddr地址；
+但可能会由于达到系统ion内存/进程fd上限/内部buffer pool个数上限而出现内存申请失败问题。</p>
+<p>1.ion内存上限：需要减少通道路或优化系统ion内存使用。</p>
+<p>2.进程fd上限：通过ulimit -n调整进程fd上限值即可。</p>
+<p>3.内部buffer pool个数上限：在解码特定码流时可能遇到，建议采用限制dpb size（max_dec_frame_buffering）的码流。</p>
+</section>
+</section>
+<section id="vpu">
+<h2 id="vpu"><span class="section-number">7.5.2. </span>VPU编解码问题<a class="headerlink" href="#vpu" title="Link to this heading">¶</a></h2>
+<section id="dequeue-output-buffer">
+<h3 id="dequeue-output-buffer"><span class="section-number">7.5.2.1. </span>dequeue output buffer超时可能是什么原因<a class="headerlink" href="#dequeue-output-buffer" title="Link to this heading">¶</a></h3>
+<p>问题背景：编解码过程中，dequeue output buffer超时可能是什么原因导致的？</p>
+<p>问题解答：</p>
+<p>1.CPU压力较大时，导致线程调度频繁，相关工作线程调度延时。</p>
+<p>2.前几次dequeue output后，未及时queue output归还不及时，未进行接口对称操作导致。</p>
+<p>3.无输入buffer时，直接dequeue output。</p>
+</section>
+<section id="videotimeout">
+<h3 id="videotimeout"><span class="section-number">7.5.2.2. </span>video解码时首帧获取出现timeout现象<a class="headerlink" href="#videotimeout" title="Link to this heading">¶</a></h3>
+<p>问题背景：串行调用dequeue/queue
+inputbuffer/outputbuffer接口时，第一次dequeue
+outputbuffer必现timeout是什么原因？</p>
+<p>问题解答：由于硬件特性，h265解码时第一帧会输出一个空帧，会延迟一帧给出数据。</p>
+</section>
+<section id="videopts">
+<h3 id="videopts"><span class="section-number">7.5.2.3. </span>video解码时首帧pts不对齐问题<a class="headerlink" href="#videopts" title="Link to this heading">¶</a></h3>
+<p>问题背景：解码时取出来的第一帧数据pts一直是0，和赋值不一致，获取到第二帧时，才和送进去第二帧中的pts对应上。</p>
+<p>问题解答：当首帧头信息和IDR帧分开送入时，可以支持第一帧pts对齐，一并送入时，由于和硬件处理特性关联，第一帧会是0。</p>
+</section>
+<section id="failed-to-dec-pic-hdr-ret-1-seqerr-00005000">
+<h3 id="failed-to-dec-pic-hdr-ret-1-seqerr-00005000"><span class="section-number">7.5.2.4. </span>解码时出现FAILED TO DEC_PIC_HDR: ret(1) SEQERR(00005000)报错<a class="headerlink" href="#failed-to-dec-pic-hdr-ret-1-seqerr-00005000" title="Link to this heading">¶</a></h3>
+<p>问题背景：video解码过程中，出现FAILED TO DEC_PIC_HDR: ret(1)
+SEQERR(00005000)报错。</p>
+<p>问题解答：</p>
+<p>这是解析帧头信息错误，解码器解码时，第一帧都带有VPS SPS
+PPS信息，但是有些码流因为格式问题，如果单独给VPS SPS
+PPS不能正常解码，需要给VPS+SPS+PPS+IDR。</p>
+</section>
+<section id="bitstream-buffer-is-too-small">
+<h3 id="bitstream-buffer-is-too-small"><span class="section-number">7.5.2.5. </span>编码时出现Bitstream buffer is too small报错<a class="headerlink" href="#bitstream-buffer-is-too-small" title="Link to this heading">¶</a></h3>
+<p>问题背景：编码过程中，出现Bitstream buffer is too small的报错。</p>
+<p>问题解答：bitstream_buf_size 设置过小导致，增大size值即可。</p>
+</section>
+<section id="failed-to-vpu-encregisterframebuffer-1">
+<h3 id="failed-to-vpu-encregisterframebuffer-1"><span class="section-number">7.5.2.6. </span>编码时出现Failed to VPU_EncRegisterFrameBuffer (1)报错<a class="headerlink" href="#failed-to-vpu-encregisterframebuffer-1" title="Link to this heading">¶</a></h3>
+<p>问题背景：编码过程中，出现Failed to VPU_EncRegisterFrameBuffer (1)的报错。</p>
+<p>问题解答：vlc_buf_size 设置过小，增大size值即可。</p>
+</section>
+<section id="video-color-range">
+<h3 id="video-color-range"><span class="section-number">7.5.2.7. </span>video color range问题<a class="headerlink" href="#video-color-range" title="Link to this heading">¶</a></h3>
+<p>问题背景：请问J6使用VPU进行H265编码时，编码器是否会强制转换为limit
+range(TV
+range)输出？测试方法：用一端J6编码的265码流，直接用ffmpeg播放，发现解析出为TV
+range。</p>
+<p>问题处理：</p>
+<p>编解码器并没有办法区分full range和limit range，也没法识别这张图是full
+range或limit
+range，只有用户自己知道输入的是什么range，然后编解码处理像素的范围都是[0,255]，是按照给入的像素直接做处理，不会有转换，解码的时候也不会做转换；但是对于ffmpeg他是有一个swscaler模块的他是可以转换的，yuv420p是limit
+range， yuvj420p是full range，他内部会根据video full
+range信息做输入和输出格式的转换的。</p>
+<p>所以如果用户现在知道自己输入的是full range或者limit
+range是可以设置vui信息的，这样通过ffmpeg解码时根据vui信息指定ffmpeg的输出格式来决定是否转码。</p>
+<p>目前已经根据用户需求，将VUI信息中默认的color range模式改为full range。</p>
+</section>
+<section id="id5">
+<h3 id="id5"><span class="section-number">7.5.2.8. </span>当编码大片蓝天时，出现了一些异常的条纹<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>问题背景：当编码大片蓝天时，出现了一些异常的条纹形状是什么原因？</p>
+<img alt="" class="align-center" src="../../_images/image142.png"/>
+<p>问题解答：原始图片中存在较多的噪点，压缩后噪点分布不规律，看着像是条纹状，其实是对噪点压缩导致，这种现象属于codec硬件特性，无法消除。</p>
+</section>
+<section id="cbravbr">
+<h3 id="cbravbr"><span class="section-number">7.5.2.9. </span>CBR或AVBR模式编码输出码率不符合预期<a class="headerlink" href="#cbravbr" title="Link to this heading">¶</a></h3>
+<p>问题背景：用户使用CBR和AVBR模式时发现实际输出码流的码率和设置的目标码率偏差超过10%。</p>
+<p>问题解答：</p>
+<p>1.全I帧编码（gop_preset_idx=1）时需要将I帧间隔（intra_period）置1。</p>
+<p>2.检查目标码率设置是否合理，调整质量参数是有上下限的
+（仅供测试参考：针对h264的以1:100压缩率设置码率，针对h265的以1:150压缩率设置码率）。</p>
+<p>3.编码帧数是否足够多，码率控制过程调节质量参数需要一定时间。</p>
+</section>
+<section id="h265vbrssd0">
+<h3 id="h265vbrssd0"><span class="section-number">7.5.2.10. </span>H265VBR编码获取SSD结果为0问题<a class="headerlink" href="#h265vbrssd0" title="Link to this heading">¶</a></h3>
+<p>若输入YUV过于简单，H265VBR可能以很小QP的编码，此时vpu上报ssd为0是正常情况；表明编码器高效压缩了简单内容，重建数据与原始输入数据一致。</p>
+</section>
+<section id="ion">
+<h3 id="ion"><span class="section-number">7.5.2.11. </span>驱动预留ION内存优化问题<a class="headerlink" href="#ion" title="Link to this heading">¶</a></h3>
+<p>videosys进程拉起时默认会申请两种预留内存：</p>
+<ol class="arabic simple">
+<li><p><strong>code buffer(固定3MB)</strong>：用于运行VPU固件代码，没有优化空间。</p></li>
+<li><p><strong>work buffer(1.875MB*实例数量)</strong>：用于存储VPU中各实例的状态，根据应用场景可进行一定调整。</p></li>
+</ol>
+<p>优化方法说明：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>init.rc中驱动拉起命令：videosys<span class="w"> </span>-i<span class="w"> </span>/userdata/vpu_instance.cfg，文件不存在或数值超过<span class="o">(</span><span class="m">1</span>,32<span class="o">]</span>范围时，默认为16。
+</pre></div>
+</div>
+<p>当内存资源紧张时，可以根据应用场景修改/userdata/vpu_instance.cfg调整实例数量上限，从而减少ION内存预留。</p>
+</section>
+</section>
+<section id="id6">
+<h2 id="id6"><span class="section-number">7.5.3. </span>录制相关问题<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<section id="mp4">
+<h3 id="mp4"><span class="section-number">7.5.3.1. </span>封装后的MP4时间较预期变长<a class="headerlink" href="#mp4" title="Link to this heading">¶</a></h3>
+<p>问题背景：muxer封装后生成的MP4播放时间预计为30秒，但实际播放mp4文件时时间显示为1个小时。</p>
+<img alt="" class="align-center" src="../../_images/image104.png"/>
+<p>问题解决：主要是因为video的时间基设置不准确导致。</p>
+<p>音频和视频一同封装为mp4时，video时间基的分子和分母设置为固定值。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">numerator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">;</span>
+<span class="nv">denominator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">90000</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="flac">
+<h3 id="flac"><span class="section-number">7.5.3.2. </span>flac编码时压缩率不符合要求<a class="headerlink" href="#flac" title="Link to this heading">¶</a></h3>
+<p>问题背景：flac编码时，压缩率超出范围。</p>
+<img alt="" class="align-center" src="../../_images/image132.png"/>
+<p>问题解决：flac编码时compression
+level需要用户自己设定，如果没有对mc_flac_enc_config_t进行初始化，会产生随机值。</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// 示例</span>
+<span class="n">mc_flac_enc_config_t</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
+<span class="n">config</span><span class="p">.</span><span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MC_FLAC_LPC_TYPE_FIXED</span><span class="p">;</span>
+<span class="n">config</span><span class="p">.</span><span class="n">compression_level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_media_debug_codec_debug_scene.html" title="7.4. 应用场景"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">7.4. </span>应用场景 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../vio_config/index.html" title="8. 视频通路配置指南"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">8. </span>视频通路配置指南 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

@@ -1,0 +1,208 @@
+/dts-v1/;
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+#include "hobot-j6x-firewall-config.dtsi"
+#include "hobot-j6e-pm.dtsi"
+
+/ {
+	model = "Horizon AI Technologies, Inc. HOBOT Sigi-E Integration FPGA";
+	compatible = "hobot,sigie-fpga";
+	interrupt-parent = <0x01>;
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+
+	aliases {
+		serial0 = &peri_uart1;
+	};
+
+	chosen {
+		stdout-path = "serial0:921600n1";
+	};
+
+	timer {
+		compatible = "arm,armv8-timer";
+		interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
+		<GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
+		<GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
+		<GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>;
+		interrupt-parent = <0x01>;
+		always-on;
+	};
+
+	memory@3000000000 {
+		reg = <0x00 0x80000000 0x00 0x80000000>;
+		device_type = "memory";
+	};
+
+	sdei_backtrace {
+		version = <0x01 0x00 0x00>;
+		fid = <0x82000021>;
+		compatible = "j6x,syscon-sdei-backtrace";
+	};
+
+	reserved-memory {
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+
+		configure_region@A0000000 {
+			reg = <0x00 0xa0000000 0x00 0x100000>;
+			no-map;
+		};
+
+		atf_region@A0100000 {
+			reg = <0x00 0xa0100000 0x00 0x80000>;
+			no-map;
+		};
+
+		optee_region@A2000000 {
+			reg = <0x00 0xa2000000 0x00 0x8000000>;
+			no-map;
+		};
+	};
+
+	cpus {
+		#size-cells = <0>;
+		#address-cells = <1>;
+
+		cpu-map {
+			socket0 {
+				cluster0 {
+					core0 {
+						cpu = <&cpu0>;
+					};
+					core1 {
+						cpu = <&cpu1>;
+					};
+					core2 {
+						cpu = <&cpu2>;
+					};
+					core3 {
+						cpu = <&cpu3>;
+					};
+				};
+				cluster1 {
+					core0 {
+						cpu = <&cpu4>;
+					};
+					core1 {
+						cpu = <&cpu5>;
+					};
+				};
+			};
+		};
+
+		cpu0: cpu@0 {
+			reg = <0x0>;
+			enable-method = "psci";
+			compatible = "arm,cortex-a78ae";
+			device_type = "cpu";
+		};
+		cpu1: cpu@100 {
+			reg = <0x100>;
+			enable-method = "psci";
+			compatible = "arm,cortex-a78ae";
+			device_type = "cpu";
+		};
+		cpu2: cpu@200 {
+			reg = <0x100>;
+			enable-method = "psci";
+			compatible = "arm,cortex-a78ae";
+			device_type = "cpu";
+		};
+		cpu3: cpu@300 {
+			reg = <0x100>;
+			enable-method = "psci";
+			compatible = "arm,cortex-a78ae";
+			device_type = "cpu";
+		};
+		cpu4: cpu@10000 {
+			reg = <0x10000>;
+			enable-method = "psci";
+			compatible = "arm,cortex-a78ae";
+			device_type = "cpu";
+		};
+		cpu5: cpu@10100 {
+			reg = <0x10100>;
+			enable-method = "psci";
+			compatible = "arm,cortex-a78ae";
+			device_type = "cpu";
+		};
+	};
+
+	soc {
+		compatible = "simple-bus";
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+
+		interrupt-controller@29c00000 {
+			#interrupt-cells = <0x03>;
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+			ranges;
+			compatible = "arm,gic-v3";
+			interrupt-controller;
+			reg = <0x00 0x29c00000 0x00 0x10000 0x00 0x29c80000 0x00 0x200000>;
+			interrupts = <0x01 0x09 0x04>;
+			phandle = <0x01>;
+		};
+
+		gic-fmu@290b0000 {
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+			ranges;
+			compatible = "arm,gic-v3-fmu";
+			reg = <0x00 0x290b0000 0x00 0x10000>;
+		};
+
+		peri_uart1: uart@394b0000 {
+			reg = <0x00 0x394b0000 0x00 0x1000>;
+			interrupts = <0x00 0x125 0x04>;
+			clock-frequency = <200000000>;
+			current-speed = <921600>;
+			compatible = "snps,dw-apb-uart";
+			reg-shift = <0x02>;
+			reg-io-width = <0x04>;
+			u-boot,dm-pre-reloc;
+			hobot,j6x,atf-log-init;
+		};
+
+		scmi_atf@c9f0000 {
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+
+			compatible = "hobot,sigi-scmi-atf";
+			reg = <0x00 0x0c9f0000 0x00 0x1000>;
+			ipc_base = <0x0 0x29f01000>;
+			ipc_idx = <0x12>;
+			timeout = <15000000>;
+		};
+
+		scmi_server@a0200000 {
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+			compatible = "hobot,scmi-smc-server";
+
+			reg = <0x00 0xa0200000 0x00 0x200>,
+			      <0x00 0xa0200200 0x00 0x200>;
+		};
+
+		cpupmu@30030000 {
+			core-num = <0x00000004>;
+			core-index = <0x00000000>;
+			reg = <0x00000000 0x30030000 0x00000000 0x00002000 0x00000000 0x30060000 0x00000000 0x00010000>;
+			compatible = "hobot,j6x-pmu-r1p0", "hobot,sigie-pmu-r1p0";
+		};
+		cpupmu@30830000 {
+			core-num = <0x00000002>;
+			core-index = <0x00000004>;
+			reg = <0x00000000 0x30830000 0x00000000 0x00002000 0x00000000 0x30860000 0x00000000 0x00010000>;
+			compatible = "hobot,j6x-pmu-r1p0", "hobot,sigie-pmu-r1p0";
+		};
+	};
+
+
+	pinctrl {
+	};
+};

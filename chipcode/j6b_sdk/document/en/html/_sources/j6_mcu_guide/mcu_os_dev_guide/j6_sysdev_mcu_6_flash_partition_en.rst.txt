@@ -1,0 +1,4 @@
+Flash Partition Table
+==================================
+
+Refer to: :ref:`Flash Partition Table <section-fpt>`.

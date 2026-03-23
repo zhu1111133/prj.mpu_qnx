@@ -1,0 +1,3 @@
+# A sample buildfile for mkqnx6fsimg
+[num_sectors=5k]
+[sector_size=4096]

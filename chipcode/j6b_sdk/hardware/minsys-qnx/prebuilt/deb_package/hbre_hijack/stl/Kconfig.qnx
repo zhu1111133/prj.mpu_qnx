@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Hobot libbpu
+#
+
+menu "stl"
+
+config HB_PKG_STL
+    depends on HB_COMP_HBRE
+    select HB_PKG_LIBOF
+    select HB_PKG_DIAGLIB
+    bool "Build package stl"
+    default y
+
+config HB_PKG_STL_PATH
+    depends on HB_PKG_STL_SERVICE
+    string "Path to package stl"
+    default "hardware/minsys-qnx/prebuilt/deb_package/hbre_hijack/stl/"
+
+endmenu

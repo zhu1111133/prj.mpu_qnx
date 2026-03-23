@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>10.3. Software Description</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="10.4. Debug Information" href="j6_sysdev_hbmem_debug_qnx_en.html" />
+    <link rel="prev" title="10.2. Hardware Information" href="j6_sysdev_hbmem_hardware_qnx_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/hbmem/j6_sysdev_hbmem_software_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 10.3. Software Description </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">10. </span>HBMEM</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_overview_en.html" class="md-nav__link">1. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_development_environment_en.html" class="md-nav__link">2. Development Environment Preparation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../build/index.html" class="md-nav__link">3. Building and Image Generation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../download/index.html" class="md-nav__link">4. Flashing Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lbus/index.html" class="md-nav__link">8. Low-speed Bus</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">10. HBMEM</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_hbmem_introduce_qnx_en.html" class="md-nav__link">10.1. Feature Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_hbmem_hardware_qnx_en.html" class="md-nav__link">10.2. Hardware Information</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 10.3. Software Description </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">10.3. Software Description</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-hbmem-j6-sysdev-hbmem-software-en--page-root" class="md-nav__link">10.3. Software Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">10.3.1. API</a>
+        </li>
+        <li class="md-nav__item"><a href="#memory-allocation-attribute-description" class="md-nav__link">10.3.2. Memory Allocation Attribute Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#buffer-type-description" class="md-nav__link">10.3.3. Buffer Type Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#heap-description" class="md-nav__link">10.3.4. Heap Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#memory-allocation-principle" class="md-nav__link">10.3.5. Memory Allocation Principle</a>
+        </li>
+        <li class="md-nav__item"><a href="#header-file-description" class="md-nav__link">10.3.6. Header File Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#static-and-dynamic-library-description" class="md-nav__link">10.3.7. Static and Dynamic Library Description</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#api" class="md-nav__link">10.3.1. API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#memory-allocation-attribute-description" class="md-nav__link">10.3.2. Memory Allocation Attribute Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#buffer-type-description" class="md-nav__link">10.3.3. Buffer Type Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#heap-description" class="md-nav__link">10.3.4. Heap Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#memory-allocation-principle" class="md-nav__link">10.3.5. Memory Allocation Principle</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#header-file-description" class="md-nav__link">10.3.6. Header File Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#static-and-dynamic-library-description" class="md-nav__link">10.3.7. Static and Dynamic Library Description</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_hbmem_debug_qnx_en.html" class="md-nav__link">10.4. Debug Information</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_hbmem_FAQ_en.html" class="md-nav__link">10.5. FAQ</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../timesync/index.html" class="md-nav__link">12. Time Sync Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../storage/index.html" class="md-nav__link">15. Storage</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">16. Log System Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc introduce</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-hbmem-j6-sysdev-hbmem-software-en--page-root" class="md-nav__link">10.3. Software Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">10.3.1. API</a>
+        </li>
+        <li class="md-nav__item"><a href="#memory-allocation-attribute-description" class="md-nav__link">10.3.2. Memory Allocation Attribute Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#buffer-type-description" class="md-nav__link">10.3.3. Buffer Type Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#heap-description" class="md-nav__link">10.3.4. Heap Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#memory-allocation-principle" class="md-nav__link">10.3.5. Memory Allocation Principle</a>
+        </li>
+        <li class="md-nav__item"><a href="#header-file-description" class="md-nav__link">10.3.6. Header File Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#static-and-dynamic-library-description" class="md-nav__link">10.3.7. Static and Dynamic Library Description</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="software-description">
+<h1 id="j6-sysdev-hbmem-j6-sysdev-hbmem-software-en--page-root"><span class="section-number">10.3. </span>Software Description<a class="headerlink" href="#j6-sysdev-hbmem-j6-sysdev-hbmem-software-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="api">
+<h2 id="api"><span class="section-number">10.3.1. </span>API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
+<p>Hbmem APIs cannot be used by non-root users.</p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>Source File</p></td>
+<td><p>External Interface Function</p></td>
+<td><p>Description</p></td>
+</tr>
+<tr class="row-even"><td><p>Basic Interfaces: hb_mem_manager.c</p></td>
+<td><p>hb_mem_get_version</p></td>
+<td><p>Get version info.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_module_open</p></td>
+<td><p>Open the module.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_module_close</p></td>
+<td><p>Close the module.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Memory Allocation: hb_mem_allocator.c</p></td>
+<td><p>hb_mem_alloc_com_buf</p></td>
+<td><p>Allocate com_buf memory.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_com_buf</p></td>
+<td><p>Get com_buf info by fd.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_alloc_graph_buf</p></td>
+<td><p>Allocate graph_buf memory.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_graph_buf</p></td>
+<td><p>Get graph_buf info by fd.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_free_buf</p></td>
+<td><p>Free the corresponding buffer.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_invalidate_buf</p></td>
+<td><p>Invalidate buffer cache.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_flush_buf</p></td>
+<td><p>Flush buffer to memory.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_is_valid_buf</p></td>
+<td><p>Check if buffer is valid.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_get_phys_addr</p></td>
+<td><p>Get physical address of the buffer.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_buf_info</p></td>
+<td><p>Get buffer info.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_free_buf_with_vaddr</p></td>
+<td><p>Free buffer memory by virtual address.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_invalidate_buf_with_vaddr</p></td>
+<td><p>Invalidate buffer cache by virtual addr.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_flush_buf_with_vaddr</p></td>
+<td><p>Flush buffer to memory by virtual addr.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_com_buf_with_vaddr</p></td>
+<td><p>Get com_buf by virtual address.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_get_graph_buf_with_vaddr</p></td>
+<td><p>Get graph_buf by virtual address.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_share_info</p></td>
+<td><p>Get shared memory info.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_get_share_info_with_vaddr</p></td>
+<td><p>Get shared info by virtual address.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_wait_share_status</p></td>
+<td><p>Wait for shared memory info.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_wait_share_status_with_vaddr</p></td>
+<td><p>Wait for shared info by virtual addr.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_buffer_process_info</p></td>
+<td><p>Get process PID holding the buffer by  virtual addr.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_get_buffer_process_info_with_share_id</p></td>
+<td><p>Get process PID holding the buffer by share_id.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_consume_info</p></td>
+<td><p>Get consume count of the buffer.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_get_consume_info_with_vaddr</p></td>
+<td><p>Get consume count of the buffer by virtual addr.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_wait_consume_status</p></td>
+<td><p>Wait until the consume count is less than or equal to the specified value.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_wait_consume_status_with_vaddr</p></td>
+<td><p>Wait until the consume count is less than or equal to the specified value by virtual addr.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_alloc_graph_buf_group</p></td>
+<td><p>Allocate graphic buffer group.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_get_graph_buf_group</p></td>
+<td><p>Get graphic buffer group by fd.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_graph_buf_group_with_vaddr</p></td>
+<td><p>Get graphic buffer group by virtual addr.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_get_buf_and_type_with_vaddr</p></td>
+<td><p>Get buffer and its type by virtual addr.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_buf_type_with_vaddr</p></td>
+<td><p>Get buffer type by virtual address.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_get_buf_type_and_buf_with_vaddr</p></td>
+<td><p>Get buffer and type, and support type conversion.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_inc_user_consume_cnt</p></td>
+<td><p>Increase user-space reference count by fd.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_dec_user_consume_cnt</p></td>
+<td><p>Decrease user-space reference count by fd.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_inc_user_consume_cnt_with_vaddr</p></td>
+<td><p>Increase user-space reference count by virtual addr.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_dec_user_consume_cnt_with_vaddr</p></td>
+<td><p>Decrease user-space reference count by virtual addr.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_set_buf_rw_permission</p></td>
+<td><p>Set buffer permission in other processes by fd.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_set_buf_gid</p></td>
+<td><p>Change buffer owner’s GID by fd.</p></td>
+</tr>
+<tr class="row-even"><td><p>Memory Pool: hb_mem_pool.c</p></td>
+<td><p>hb_mem_pool_create</p></td>
+<td><p>Create memory pool.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_pool_destroy</p></td>
+<td><p>Destroy memory pool.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_pool_alloc_buf</p></td>
+<td><p>Allocate buffer from pool.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_pool_free_buf</p></td>
+<td><p>Free buffer from pool.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_pool_get_info</p></td>
+<td><p>Get memory pool info.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Shared Memory Pool: hb_mem_share_pool.c</p></td>
+<td><p>hb_mem_share_pool_create</p></td>
+<td><p>Create shared memory pool.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_share_pool_destroy</p></td>
+<td><p>Destroy shared memory pool.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_share_pool_alloc_buf</p></td>
+<td><p>Allocate buffer from shared memory pool.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_share_pool_free_buf</p></td>
+<td><p>Free buffer from shared memory pool.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_share_pool_get_info</p></td>
+<td><p>Get shared memory pool info.</p></td>
+</tr>
+<tr class="row-even"><td><p>Memory Queue: hb_mem_queue.c</p></td>
+<td><p>hb_mem_create_buf_queue</p></td>
+<td><p>Create buffer queue.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_destroy_buf_queue</p></td>
+<td><p>Destroy buffer queue.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_dequeue_buf</p></td>
+<td><p>Dequeue available slot from queue.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_queue_buf</p></td>
+<td><p>Enqueue buffer into queue.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_request_buf</p></td>
+<td><p>Request buffer from queue.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_release_buf</p></td>
+<td><p>Free requested buffer.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_cancel_buf</p></td>
+<td><p>Cancel queue operation.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Memory Sharing: hb_mem_share.c</p></td>
+<td><p>hb_mem_import_com_buf</p></td>
+<td><p>Import com_buf.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_import_graph_buf</p></td>
+<td><p>Import graph_buf.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_inc_com_buf_consume_cnt</p></td>
+<td><p>Increase com_buf consume count.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_dec_consume_cnt</p></td>
+<td><p>Decrease consume count.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_dec_consume_cnt_with_vaddr</p></td>
+<td><p>Decrease consume count by virtual addr.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_inc_graph_buf_consume_cnt</p></td>
+<td><p>Increase graph_buf consume count.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_import_com_buf_with_paddr</p></td>
+<td><p>Import com_buf by physical address.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_import_graph_buf_group</p></td>
+<td><p>Import graphic buffer group.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_inc_graph_buf_group_consume_cnt</p></td>
+<td><p>Increase graphic buffer group consume count.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_dma_copy</p></td>
+<td><p>dma copy</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="memory-allocation-attribute-description">
+<h2 id="memory-allocation-attribute-description"><span class="section-number">10.3.2. </span>Memory Allocation Attribute Description<a class="headerlink" href="#memory-allocation-attribute-description" title="Link to this heading">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>Data Item</p></td>
+<td><p>Description</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_CPU_READ_NEVER</p></td>
+<td><p>CPU will never read this memory; the memory will not be assigned read attributes.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_CPU_READ_OFTEN</p></td>
+<td><p>CPU frequently reads this memory; the memory will be assigned read attributes.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_CPU_READ_MASK</p></td>
+<td><p>Used to obtain the mask for read-related attributes; HB_MEM_USAGE_CPU_READ_OFTEN attribute
+takes precedence over HB_MEM_USAGE_CPU_READ_NEVER.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_CPU_WRITE_NEVER</p></td>
+<td><p>CPU will never write to this memory; the memory will not be assigned write attributes.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_CPU_WRITE_OFTEN</p></td>
+<td><p>CPU frequently writes to this memory; the memory will be assigned write attributes, and read
+attributes will be added automatically.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_CPU_WRITE_MASK</p></td>
+<td><p>Used to obtain the mask for write-related attributes; HB_MEM_USAGE_CPU_WRITE_OFTEN attribute
+takes precedence over HB_MEM_USAGE_CPU_WRITE_NEVER.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_HW_CIM</p></td>
+<td><p>The memory is used by the camera interface module; has no effect on memory allocation,
+used for debugging.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_HW_PYRAMID</p></td>
+<td><p>The memory is used by Pyramid module; has no effect on memory allocation, used for debugging.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_HW_GDC</p></td>
+<td><p>The memory is used as input buffer for Geometric Distortion Correction
+module; has no effect on memory allocation, used for debugging.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_HW_GDC_OUT</p></td>
+<td><p>The memory is used as output buffer for geometric distortion correction module;
+has no effect on memory allocation, used for debugging.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_HW_STITCH</p></td>
+<td><p>The memory is used by stitch module; has no effect on memory allocation, used for debugging.
+The J6B does not support Stitch functions; this attribute is included for compatibility purposes only.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_HW_OPTICAL_FLOW</p></td>
+<td><p>The memory is used by optical flow module; has no effect on memory allocation, used for debugging.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_HW_BPU</p></td>
+<td><p>The memory is used by BPU module; has no effect on memory allocation, used for debugging.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_HW_ISP</p></td>
+<td><p>The memory is used by ISP module; has no effect on memory allocation, used for debugging.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_HW_DISPLAY</p></td>
+<td><p>The memory is used by Display module; has no effect on memory allocation, used for debugging.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_HW_VIDEO_CODEC</p></td>
+<td><p>The memory is used by video codec module; has no effect on memory allocation, used for debugging.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_HW_JPEG_CODEC</p></td>
+<td><p>The memory is used by JPEG codec module; has no effect on memory allocation, used for debugging.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_HW_VDSP</p></td>
+<td><p>The memory is used by VDSP module; has no effect on memory allocation, used for debugging.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_HW_IPC</p></td>
+<td><p>The memory is used by IPC module; has no effect on memory allocation, used for debugging.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_HW_PCIE</p></td>
+<td><p>The memory is used by PCIe module; has no effect on memory allocation, used for debugging.
+The J6B does not support PCIe functions; this attribute is included for compatibility purposes only.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_HW_YNR</p></td>
+<td><p>The memory is used by YNR module; has no effect on memory allocation, used for debugging.
+The J6B does not support YNR functions; this attribute is included for compatibility purposes only.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_HW_MASK</p></td>
+<td><p>Used to obtain the mask for hardware-related attributes. Attributes under this mask are mutually exclusive, with
+descending priority from top to bottom.
+If multiple attributes or undefined values are set, the default will be “other”.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_MAP_INITIALIZED</p></td>
+<td><p>Memory requires initialization. It will be zeroed after allocation.
+If neither MAP_INITIALIZED nor MAP_UNINITIALIZED is set:
+DMA heap is initialized by default. RESERVED heap is not initialized.
+This is mutually exclusive with HB_MEM_USAGE_MAP_UNINITIALIZED, and takes precedence.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_MAP_UNINITIALIZED</p></td>
+<td><p>Memory does not require initialization. It will not be zeroed after allocation.
+This is mutually exclusive with HB_MEM_USAGE_MAP_INITIALIZED, and takes lower priority.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_CACHED</p></td>
+<td><p>This buffer is cacheable.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_GRAPHIC_CONTIGUOUS_BUF</p></td>
+<td><p>Specify allocation of physically contiguous memory for graph_buf.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_MEM_POOL</p></td>
+<td><p>This buffer is used for memory pool. Users do not need to specify this when allocating memory.If specified, it is ignored internally</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_MEM_SHAREPOOL</p></td>
+<td><p>This buffer is used for  shared memory pool. Users do not need to specify this when allocating memory.
+If specified, it is ignored internally.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_STRICT_RW_PERMISSION</p></td>
+<td><p>When this flag is set, importing a buffer with permissions higher than the current processwill result in an error. If not set, a WARNING is printed instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_TRIVIAL_MASK</p></td>
+<td><p>Used to obtain the mask for miscellaneous attributes. All under this mask can coexist,
+except HB_MEM_USAGE_MAP_INITIALIZED and HB_MEM_USAGE_MAP_UNINITIALIZED which are mutually exclusive.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_PRIV_HEAP_DMA</p></td>
+<td><p>Allocate memory from DMA heap.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_PRIV_HEAP_RESERVERD</p></td>
+<td><p>Allocate memory from Carveout heap. This is the legacy definition (compatible with previously used customer enums)
+and is <strong>not recommended for use</strong>.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_PRIV_HEAP_RESERVED</p></td>
+<td><p>Allocate memory from Carveout heap. This is the latest definition and is <strong>recommended for use</strong>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_PRIV_HEAP_2_RESERVERD</p></td>
+<td><p>Allocate memory from Carveout heap2, This is the legacy definition (compatible with previously used customer enums)
+and is <strong>not recommended for use</strong>.</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_PRIV_HEAP_2_RESERVED</p></td>
+<td><p>Allocate memory from Carveout heap2, This is the latest definition and is <strong>recommended for use</strong>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_PRIV_MASK</p></td>
+<td><p>Used to obtain the mask for private attributes. The attributes under this mask are mutually exclusive, with priorities decreasing from top to bottom. If multiple attributes are specified, the one with the highest priority
+will be selected by default. If the specified value does not match any of the above, the buffer will be allocated
+from the DMA heap by default.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="buffer-type-description">
+<h2 id="buffer-type-description"><span class="section-number">10.3.3. </span>Buffer Type Description<a class="headerlink" href="#buffer-type-description" title="Link to this heading">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>Enumeration</p></td>
+<td><p>Description</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_BUFFER_TYPE_COMMON</p></td>
+<td><p>common buffer</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_BUFFER_TYPE_GRAPHIC</p></td>
+<td><p>graphic buffer</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_BUFFER_TYPE_GRAPHIC_GROUP</p></td>
+<td><p>graphic buffer group</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="heap-description">
+<h2 id="heap-description"><span class="section-number">10.3.4. </span>Heap Description<a class="headerlink" href="#heap-description" title="Link to this heading">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>dts_name</p></td>
+<td><p>dts_compatible</p></td>
+<td><p>heap_mask</p></td>
+<td><p>heap_id</p></td>
+<td><p>flag_mask</p></td>
+<td><p>debug_node</p></td>
+</tr>
+<tr class="row-even"><td><p>reserved1</p></td>
+<td><p>ion-pool</p></td>
+<td><p>ION_HEAP_CARVEOUT_MASK</p></td>
+<td><p>ION_HEAP_TYPE_CARVEOUT</p></td>
+<td><p>HB_MEM_USAGE_PRIV_HEAP_RESERVERD/HB_MEM_USAGE_PRIV_HEAP_RESERVED</p></td>
+<td><p>carveout</p></td>
+</tr>
+<tr class="row-odd"><td><p>reserved2</p></td>
+<td><p>ion-carveout</p></td>
+<td><p>ION_HEAP_TYPE_CMA_RESERVED_MASK</p></td>
+<td><p>ION_HEAP_TYPE_CMA_RESERVED</p></td>
+<td><p>HB_MEM_USAGE_PRIV_HEAP_2_RESERVERD/HB_MEM_USAGE_PRIV_HEAP_2_RESERVED</p></td>
+<td><p>cma_reserved</p></td>
+</tr>
+<tr class="row-even"><td><p>ion_cma</p></td>
+<td><p>ion-cma</p></td>
+<td><p>ION_HEAP_TYPE_DMA_MASK</p></td>
+<td><p>ION_HEAP_TYPE_DMA</p></td>
+<td><p>HB_MEM_USAGE_PRIV_HEAP_DMA</p></td>
+<td><p>ion_cma</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="memory-allocation-principle">
+<h2 id="memory-allocation-principle"><span class="section-number">10.3.5. </span>Memory Allocation Principle<a class="headerlink" href="#memory-allocation-principle" title="Link to this heading">¶</a></h2>
+<p>When allocating memory via the ION driver in Hbmem, it first checks whether the expected heap has sufficient memory.
+If not, allocation from other heap is required. The allocation logic is as follows:
+(If memory allocation is requested from the cma_reserved heap, and it is insufficient, then memory will be allocated from the cma heap; similarly, if memory allocation is requested from the carveout heap, and it is insufficient, then memory will be allocated from the cma heap).</p>
+</section>
+<section id="header-file-description">
+<h2 id="header-file-description"><span class="section-number">10.3.6. </span>Header File Description<a class="headerlink" href="#header-file-description" title="Link to this heading">¶</a></h2>
+<p>The public header files of libhbmem are: <cite>hb_mem_mgr.h</cite>, <cite>hbmem.h</cite>, and <cite>hb_mem_err.h</cite>.
+* hb_mem_mgr.h: Main public API file of libhbmem, defines all interfaces for libhbmem operations.
+* hbmem.h: Contains compatibility interfaces. New applications are recommended to use <cite>hb_mem_mgr.h</cite>.
+* hb_mem_err.h: Defines the error codes returned by libhbmem.</p>
+</section>
+<section id="static-and-dynamic-library-description">
+<h2 id="static-and-dynamic-library-description"><span class="section-number">10.3.7. </span>Static and Dynamic Library Description<a class="headerlink" href="#static-and-dynamic-library-description" title="Link to this heading">¶</a></h2>
+<p>The compilation output of libhbmem includes one static library <cite>libhbmem.a</cite> and two dynamic libraries: <cite>libhbmem.so.1</cite> and <cite>libhbmem.so</cite>.</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_sysdev_hbmem_hardware_qnx_en.html" title="10.2. Hardware Information"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">10.2. </span>Hardware Information </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_sysdev_hbmem_debug_qnx_en.html" title="10.4. Debug Information"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">10.4. </span>Debug Information </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

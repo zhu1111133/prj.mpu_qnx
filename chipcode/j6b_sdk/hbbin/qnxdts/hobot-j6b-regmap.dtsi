@@ -1,0 +1,206 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright (c) 2023 Beijing Horizon Robotics Co., Ltd
+ */
+
+#include "include/hb_regmap.h"
+
+/ {
+	soc {
+		regmap-ipc {
+			compatible = "regmap-ipc";
+			reg = <0 0x25880000 0 0x1000
+				0x0 0x405FFC00 0x0 0x200 >;
+			channel = <8 0>;
+		};
+
+		syscon-ipc-base {
+			compatible = "syscon-ipc-base";
+		};
+		tee_regmap: tee_regmap_services {
+			compatible = "syscon-tee", "simple-bus";
+			method = "smc";
+
+			fid = <HB_SIP_REGMAP_CONTROL>;
+			r_cmd = <REGMAP_READ>;
+			w_cmd = <REGMAP_WRITE>;
+			u_cmd = <REGMAP_UPDATE>;
+		};
+
+		regmap-node {
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+
+			top_sys_reg: top_sys_reg@25A00000 {
+				compatible = "syscon";
+				reg = <0x0 0x25A00000 0x0 0x1000>;
+			};
+
+			ddr_sys_reg: ddr_sys_reg@27830000 {
+				compatible = "syscon";
+				reg = <0x0 0x27830000 0x0 0x10000>;
+			};
+
+			cam_sys_reg: cam_sys_reg@24040000 {
+				compatible = "syscon";
+				reg = <0x0 0x24040000 0x0 0x10000>;
+			};
+
+			video_sys_reg: video_sys_reg@23810000 {
+				compatible = "syscon";
+				reg = <0x0 0x23810000 0x0 0x10000>;
+			};
+
+			cpu_intf_sys_reg: cpu_intf_sys_reg@211F2000 {
+				compatible = "syscon";
+				reg = <0x0 0x211F2000 0x0 0x1000>;
+			};
+
+			cpu_cluster_sys_reg: cpu_cluster_sys_reg@21030000 {
+				compatible = "syscon";
+				reg = <0x0 0x21030000 0x0 0x10000>;
+			};
+
+			bpu_sec_sys_reg: bpu_sec_sys_reg@223F2000 {
+				compatible = "syscon";
+				reg = <0x0 0x223F2000 0x0 0x1000>;
+			};
+
+			vdsp_sys_reg: vdsp_sys_reg@22230000 {
+				compatible = "syscon";
+				reg = <0x0 0x22230000 0x0 0x10000>;
+			};
+
+			bpu_sys_reg: bpu_sys_reg@22020000 {
+				compatible = "syscon";
+				reg = <0x0 0x22020000 0x0 0x10000>;
+			};
+
+			hsm_sysctrl_reg: hsm_sysctrl_reg@20C29000 {
+				compatible = "syscon";
+				reg = <0x0 0x20C29000 0x0 0x1000>;
+			};
+
+			aon_apb_reg: aon_apb_reg@20140000 {
+				compatible = "syscon";
+				reg = <0x0 0x20140000 0x0 0x1000>;
+			};
+
+			aon_apb_reg2: aon_apb_reg2@20144000 {
+				compatible = "syscon";
+				reg = <0x0 0x20144000 0x0 0x1000>;
+			};
+
+			mcu_sys_reg: mcu_sys_reg@20240000 {
+				compatible = "syscon";
+				reg = <0x0 0x20240000 0x0 0x1000>;
+			};
+
+			mcu_xcu_peri_reg: mcu_xcu_peri_reg@20570000 {
+				compatible = "syscon";
+				reg = <0x0 0x20570000 0x0 0x1000>;
+			};
+
+			peri_sys_reg: peri_sys_reg@25007000 {
+				compatible = "syscon";
+				reg = <0x0 0x25007000 0x0 0x1000>;
+			};
+
+			/* Only for sw test */
+			regmap_test_reg: regmap_test_reg@42500000 {
+				compatible = "syscon";
+				reg = <0x0 0x44000000 0x0 0x1000>;
+			};
+			regmap_test_reg1: regmap_test_reg@42501000 {
+				compatible = "syscon";
+				reg = <0x0 0x44001000 0x0 0x1000>;
+			};
+			regmap_test_reg2: regmap_test_reg@42502000 {
+				compatible = "guest driver";
+				reg = <0x0 0x44002000 0x0 0x1000>;
+			};
+
+			/* remote proc reg on aonsram */
+			rm_proc_reg: rm_proc_reg@3fff7480 {
+				compatible = "syscon";
+				reg = <0x0 0x3fff7480 0x0 0xC>;
+			};
+		};
+
+		regmap_sw_test0 {
+			compatible = "regmap_test";
+			regmap-reg = <&regmap_test_reg &regmap_test_reg1>;
+			/* addr size which_range test_mode mask */
+			/**
+			 * testmod:
+			 * 0: read write read
+			 * 1: read update read
+			 */
+			test_region = <	0x0 0x4 0 2 0
+					0x4 0x4 1 1 0xf00
+					0x4 0x4 1 1 0xf000
+					0x4 0x4 1 1 0xf
+					0x4 0x4 1 1 0xf0
+					0x8 0x4 0 0 0
+					0x0 0x4 1 0 0
+					0x8 0x4 1 0 0
+					0x4 0x4 0 1 0xf
+					0x4 0x4 0 1 0xf0
+					>;
+			idx = <0>;
+		};
+
+		regmap_sw_test1 {
+			compatible = "regmap_test";
+			regmap-reg = <&regmap_test_reg &regmap_test_reg1>;
+			/* addr size which_range test_mode mask */
+			/**
+			 * testmod:
+			 * 0: read write read
+			 * 1: read update read
+			 */
+			test_region = <	0x4 0x4 0 1 0xf000
+					0x4 0x4 0 1 0xf00
+					0xc 0x4 0 0 0
+					0xc 0x4 1 0 0
+					>;
+			idx = <1>;
+		};
+
+		regmap_sw_test2 {
+			compatible = "regmap_test";
+			regmap-reg = <&regmap_test_reg>;
+			test_region = <	0x08 0x4 0 1 0xf000
+					0x08 0x4 0 1 0xf00
+					0x0c 0x4 0 0 0
+					>;
+			idx = <2>;
+		};
+
+		/*only reg node*/
+		regmap_sw_test3 {
+			compatible = "regmap_test";
+			regmap-reg = <&regmap_test_reg2>;
+			test_region = < 0x4 0x4 0 0 0>;
+			idx = <3>;
+		};
+
+		/*error regmap-reg*/
+		regmap_sw_test4 {
+			compatible = "regmap_test";
+			regmapp = <&regmap_test_reg>;
+			test_region = <	0x4 0x4 0 0 0>;
+			idx = <4>;
+		};
+
+		regmap_sw_test5 {
+			compatible = "regmap_test";
+			regmap-reg = <&regmap_test_reg>;
+			test_region = <	0x2000 0x4 0 0 0
+					0x3 0x4 0 0 0
+					0x0 0x5 0 0 0>;
+			idx = <5>;
+		};
+	};
+};

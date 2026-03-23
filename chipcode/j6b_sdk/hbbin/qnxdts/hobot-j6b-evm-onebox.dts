@@ -1,0 +1,51 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Horizon Robotics J6B EVM Development Board device tree
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+/dts-v1/;
+
+#include "hobot-j6b-soc.dtsi"
+#include "hobot-j6b-evm-onebox-camsys.dtsi"
+/ {
+	compatible = "hobot,j6b-evm-onebox";
+	model = "Horizon Robotics J6B EVM onebox";
+
+	reserved_memory: reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		ion_reserved: ion_reserved@400000000 {
+			compatible = "ion-pool";
+			reg = <0x0 0xE0000000 0x0 0xFF00000>;
+			status = "okay";
+		};
+
+		ion_carveout: ion_carveout@800000000 {
+			compatible = "ion-carveout";
+			reg = <0x0 0xD0000000 0x0 0x10000000>;
+			status = "okay";
+		};
+
+		ion_cma: ion_cma@C80000000 {
+			compatible = "ion-cma";
+			reg = <0x0 0xC0000000 0x0 0x10000000>;
+			status = "okay";
+		};
+	};
+};
+
+&i2c2 {
+	status = "disabled";
+};
+
+&i2c3 {
+	status = "disabled";
+};
+
+&remoteproc_vdsp0 {
+	clock_max_freq = <800000000>;
+};

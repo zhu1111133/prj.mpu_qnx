@@ -1,0 +1,172 @@
+MCU SafetyLib sample
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Functional Overview
+---------------------------------------------------------------------------------------------------
+
+This SafetyLib sample implements the injection and handling of MCU Domain FCHM hardware and software faults.
+This document mainly introduces the implementation and usage of this sample.
+
+Software Architecture Description
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+This example demonstrates the implementation of fault injection and fault handling based on a specific platform.
+
+NCF fault injection and handling flowchart:
+
+.. figure:: ./media_en/safetylib_sample/ncf_inject_and_handle.jpg
+   :align: center
+   :alt:
+
+
+CF fault injection and handling flowchart:
+
+.. figure:: ./media_en/safetylib_sample/cf_inject_and_handle.jpg
+   :align: center
+   :alt:
+
+Handling flowchart when NCF actually occurs:
+
+.. figure:: ./media_en/safetylib_sample/ncf_happy_and_handle.jpg
+   :align: center
+   :alt:
+
+Handling flowchart when CF actually occurs:
+
+.. figure:: ./media_en/safetylib_sample/cf_happy_and_handle.jpg
+   :align: center
+   :alt:
+
+Code Location and Directory Structure
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+Code path
+
+.. attention::
+        This sample shares the same codebase with the MCU mainline, without any dedicated or special code.
+        The FuSa functionality is implemented under the SafetyLib directory, and the integration code is under the Target directory.
+
+
+Compilation
+---------------------------------------------------------------------------------------------------
+
+Compilation Environment
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+Compilation depends on the GreenHill compiler.
+
+Compilation Instructions
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+Currently, Horizon's GreenHill compiler compilation example is as follows:
+
+.. code:: shell
+
+    Enter the build directory and execute the following commands:
+
+    export GHS_PATH="ghs_path"  // If using the GreenHill compiler, set the GHS_PATH environment variable before building,
+                                // where ghs_path is the actual compiler installation path
+    cd {mcu_base_dir}/Build/Autosar    // mcu_base_dir is the MCU codebase path
+    python3 build_autosar.py product evm onebox j6b  // Select different build options according to the board type
+
+.. attention::
+
+        For detailed MCU compilation methods, please refer to
+        :doc:`MCU Code Compilation Guide <./../../j6_mcu_guide/mcu_os_dev_guide/j6_sysdev_mcu_0_build_en>`.
+
+Execution
+---------------------------------------------------------------------------------------------------
+
+Hardware Setup
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+Connect the PC's serial port to the MCU's serial port (UART) on the single board, then power on the board.
+
+
+Execution Guide
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+Run commands via the MCU serial port.
+
+Main Domain CF test command:
+
+.. code:: bash
+
+        stl_faultinject 1 1 0
+
+MCU Domain NCF test command:
+
+.. code:: bash
+
+        stl_faultinject 12 2 0
+
+
+MCU Domain CF test command:
+
+.. code:: bash
+
+        stl_faultinject 12 1 0
+
+
+Execution Result Description
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+Below is an example of one fault injection and corresponding log output:
+
+.. code:: text
+
+        horizon:/$ stl_faultinject 1 1 0 //Example of injecting Main Domain CF
+        [010570.529467 0]Inject fault, FchmId:1, ErrCode:1, ErrSrc:0
+        [010570.578461 0][M][time_1: 010570 s, 530 ms] Fchm Info occur (1, 1, 100, 96)
+        [010570.579329 0][M][time_2: 010570 s, 530 ms] 96-1-CF Occur (1, 1, 100), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [010570.580761 0]Customer handle(40, 1, 2)
+
+        horizon:/$ stl_faultinject 12 1 0 //Example of injecting MCU Domain CF
+        [010587.271448 0]Inject fault, FchmId:12, ErrCode:1, ErrSrc:0
+        [010587.321478 0][M][time_1: 010587 s, 272 ms] Fchm Info occur (12, 1, 710, 108)
+        [010587.322368 0][M][time_2: 010587 s, 272 ms] 108-1-CF Occur (12, 1, 710), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [010587.323823 0]Customer handle(57, 1, 2)
+
+        horizon:/$ stl_faultinject 12 2 0 //Example of injecting MCU Domain NCF
+        [010593.557360 0]Inject fault, FchmId:12, ErrCode:2, ErrSrc:0
+        [010593.587651 0][M][time_1: 010593 s, 558 ms] Fchm SxInfo occur (12, 2, 27)
+        [010593.588497 0][M][time_2: 010593 s, 567 ms] 108-1-NCF Occur (12, 2, 27), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [010593.589951 0]Customer handle(0, 65535, 2)
+        [010593.637724 0][M][time_3: 010593 s, 567 ms] 108-1-NCF Fixed (12, 2, 27), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [010593.639180 0]Customer handle(0, 65535, 1)
+
+        In the fault handling logs:
+		In the CF error code time_1 log, the fields (1, 1, 100, 96) represent FchmId, ErrCode, FaultSeq, and ModuleId, respectively.
+
+		In the NCF error code time_1 log, the fields (12, 2, 27) represent FchmId, ErrCode, and FaultSeq, respectively.
+
+		FaultSeq indicates the cumulative number of times CF or NCF has been triggered since the system started.
+
+		In the 96-1-CF/108-1-NCF logs, 96 and 108 represent ModuleId, and 1 represents EventId.
+
+
+
+.. attention::
+
+        Error codes and execution logs are for reference only. In the latest code, error code configurations may change, resulting in different log information. This document will no longer be updated accordingly.
+
+
+Runtime Parameter Description
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The parameters for running `stl_faultinject` are as follows:
+
+================ ===================================================================== ============== ==============
+Parameter Name   Description                                                           Required       Remarks
+First parameter  Specifies the FchmId of the fault                                     Yes
+Second parameter Specifies the ErrCode of the fault                                    Yes
+Third parameter  Specifies ErrSrc; only for faults with merged error sources.
+                 If there is no merged error source, simply fill in 0.                 Yes
+================ ===================================================================== ============== ==============
+
+
+Notes
+>>>>>>>>
+
+This sample demonstrates fault injection and handling on the specific platform.
+For more details, please refer to :doc:`J6X MCU Domain STL Function and Integration <../../j6_safety/stl/j6_safty_mcu_stl_en>`.

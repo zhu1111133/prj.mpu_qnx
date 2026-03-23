@@ -1,0 +1,82 @@
+简介
+=====================================================================
+本用户文档旨在提供CAN驱动的相关信息，包括功能、配置参数、API以及集成指导。
+
+CAN驱动依据AUTOSAR标准实现，适用于地平线J6X芯片。
+
+范围
+---------------------------------------------------------------------
+本文档主要阐述下述CAN实现相关的内容：
+
+- CAN相关的J6X芯片外设。
+- CAN驱动的文件结构。
+- CAN驱动参数的配置。
+- CAN驱动的API说明。
+- 集成指导。
+
+缩略词
+---------------------------------------------------------------------
++----------------+-----------------------------------------------------+
+|   术语/缩写    |                   定义 & 缩写术语                   |
++================+=====================================================+
+| CAN            | Controller Area Network.                            |
++----------------+-----------------------------------------------------+
+| ECU            | Electronic Control Unit.                            |
++----------------+-----------------------------------------------------+
+| MCU            | Microcontroller Unit.                               |
++----------------+-----------------------------------------------------+
+| CAN controller | A CAN controller serves exactly one physical        |
+|                | channel.                                            |
++----------------+-----------------------------------------------------+
+| CAN Hardware   | A CAN Hardware Unit may consist of one or multiple  |
+| Unit           | CAN controllers of the same type and one or         |
+|                | multiple CAN RAM areas. The CAN Hardware Unit is    |
+|                | either on-chip, or an external device. The CAN      |
+|                | Hardware Unit is represented by one CAN driver.     |
++----------------+-----------------------------------------------------+
+| CAN L-PDU      | Data Link Layer Protocol Data Unit. Consists of     |
+|                | Identifier, Data Length and Data (SDU).             |
++----------------+-----------------------------------------------------+
+| CAN L-SDU      | Data Link Layer Service Data Unit. Data that is     |
+|                | transported inside the L-PDU.                       |
++----------------+-----------------------------------------------------+
+| DLC            | Data Length Code (part of CAN message describes the |
+|                | SDU length).                                        |
++----------------+-----------------------------------------------------+
+| Hardware       | A CAN hardware object is defined as a PDU buffer    |
+| Object         | inside the CAN RAM of the CAN hardware unit / CAN   |
+|                | controller. A Hardware Object is defined as L-PDU   |
+|                | buffer inside the CAN RAM of the CAN Hardware Unit. |
++----------------+-----------------------------------------------------+
+| Hardware       | The Hardware Receive Handle (HRH) is defined and    |
+| Receive Handle | provided by the CAN Driver. Each HRH typically      |
+| (HRH)          | represents just one hardware object. The HRH can be |
+|                | used to optimize software filtering.                |
++----------------+-----------------------------------------------------+
+| Hardware       | The Hardware Transmit Handle (HTH) is defined and   |
+| Transmit       | provided by the CAN Driver. Each HTH typically      |
+| Handle (HTH)   | represents just one or multiple hardware objects    |
+|                | that are configured as hardware transmit buffer     |
+|                | pool.                                               |
++----------------+-----------------------------------------------------+
+| API            | Application Programming Interface.                  |
++----------------+-----------------------------------------------------+
+| DET            | Default Error Tracer.                               |
++----------------+-----------------------------------------------------+
+| MCAL           | Microcontroller Abstraction Layer.                  |
++----------------+-----------------------------------------------------+
+
+引用
+---------------------------------------------------------------------
++------+--------------------------------+------+--------+
+| 序号 |              名称              | 作者 |  版本  |
++======+================================+======+========+
+| 1    | List of Basic Software Modules |      | R4.4.0 |
+|      | AUTOSAR_TR_BSWModuleList.pdf   |      |        |
++------+--------------------------------+------+--------+
+| 2    | AUTOSAR_SWS_CANDriver.pdf      |      | R4.4.0 |
++------+--------------------------------+------+--------+
+| 3    | AUTOSAR_SWS_CANInterface.pdf   |      | R4.4.0 |
++------+--------------------------------+------+--------+
+
+

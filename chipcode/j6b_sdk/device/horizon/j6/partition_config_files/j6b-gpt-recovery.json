@@ -1,0 +1,23 @@
+{
+	"global": {
+		"antirollbackUpdate_host": true,
+		"antirollbackUpdate_hsm": false,
+		"ab_sync": true,
+		"backup_dir": "/userdata/ota/backup",
+		"AB_part_a": "_a",
+		"AB_part_b": "_b",
+		"BAK_part_bak": "_bak"
+	},
+	"keyimage_r": "keyimage_recovery",
+	"SBL_r": "SBL_recovery",
+	"HSM_FW_r": "HSM_FW_recovery",
+	"spl_r": "spl_recovery",
+	"MCU_r": "MCU_recovery",
+
+	"acore_cfg_r": "acore_cfg_recovery",
+	"bl31_r": "bl31_recovery",
+	"optee_r": "optee_recovery",
+	"uboot_r": "uboot_recovery",
+	"vbmeta_r": "vbmeta_recovery",
+	"boot_r": "boot_recovery"
+}

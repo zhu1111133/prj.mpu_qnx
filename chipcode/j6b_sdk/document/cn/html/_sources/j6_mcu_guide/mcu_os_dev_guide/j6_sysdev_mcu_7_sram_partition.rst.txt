@@ -1,0 +1,122 @@
+MCU SRAM调整指导
+==================================
+
+SRAM功能
+----------
+
+SRAM各个区域的功能说明请参考：:ref:`MCU镜像layout <MCU镜像layout>` 章节。
+
+SRAM区域调整
+---------------
+
+.. attention::
+
+    该文档中只列出地平线认为可以调整的区域，未在此文档中体现的区域请不要调整，可能会因为地址变更导致系统异常。
+
+.. _链接脚本与yaml特殊地址说明:
+
+链接脚本与yaml特殊地址说明
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+在J6B上，mcu/Build/Autosar/build_config/J6B下的yaml文件中有个重要的数据Bin_StartAddr。
+
+它表示镜像layout中有实际数据的开始地址。
+
+这个地址和mcu/Build/Autosar/Linker/ghs/J6B/link.ld中的MCU_DATA这个memory block地址必现一致，如下图所示：
+
+.. image:: media/j6b_bin_addr.png
+
+这个地址在编译流程的最后用于注入MCU版本号。地址不匹配会导致MCU镜像无法正确运行。
+
+.. attention::
+
+    如果需要调整MCU_DATA这个memory block，请确保该block的地址始终在前。
+
+    也就是说在MCU_DATA memory block地址之前的其他memory block只能用于bss类型的数据。其他非bss类型数据所在的memory block地址都必须在MCU_DATA memory block地址范围之后。
+
+    这个涉及到SBL在加载MCU镜像时的行为，如果不满足条件，SBL在加载MCU镜像运行时会有问题。
+
+
+.. _SBL区域调整:
+
+SBL区域调整
+~~~~~~~~~~~~~~~
+
+SBL区域预留了256K，一般来说是足够使用的。如果客户因为在SBL上增加功能，或者有特别的要求要调整SBL的位置，则可以根据本章节说明进行修改。
+
+
+SBL的linker文件修改
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+修改mcu/Build/Autosar/Linker/ghs/J6B/link_boot.ld的如下三个位置：
+
+.. code:: bash
+
+    FLASH   : org = 0x3FE00000, len = 728K # 改成新的地址
+    RAM     : org = 0x3FEB6000, len = 24K  # 这个地址根据FLASH org和 flash len算出来的
+    int_sram_heap_c0    : org = 0x3FEBC000, len = 0x4000   # 这个地址根据RAM org和RAM len算出来的
+
+SBL Build相关文件修改
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+修改mcu/Build/Autosar/build_config/J6B/boot.yaml中的Bin_StartAddr为新地址：
+
+.. code:: bash
+
+    Bin_StartAddr: 0x3FE00000
+
+修改mcu/Build/Autosar/package_tools/boot/pack_flash_img_j6b.py中的load_address、entry_address为新地址：
+
+
+.. code:: bash
+
+    class HBBin2Img(object):
+        def __init__(self, part_size=512*1024, magic_num="HSBL",
+            antirollback_ver=0, load_address=0x3FE00000,
+            entry_address=0x3FE00000):
+
+
+修改mcu/Build/Autosar/package_tools/boot/sbl_hpack_j6b.py中的entry_address为新地址：
+
+.. code:: bash
+
+    entry_address = 0x3FE00000
+
+.. _LOG区域调整:
+
+LOG区域调整
+~~~~~~~~~~~~~~~
+
+.. attention::
+
+    LOG区域要扩充，那么SBL区域也要同时变动，SBL的修改请参考 :ref:`SBL区域调整 <SBL区域调整>`。
+
+LOG区域的8KB，按照规划，前6KB用来存放Log，1KB用来存Index，1KB给Shell输入命令使用。所以涉及到Log和Shell相关的代码文件修改。
+
+Log代码修改
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+修改mcu/Service/Log/Common/inc/Log_Acore.h中的MCU_LOG_ADDR宏定义地址为新地址：
+
+
+.. code:: bash
+
+    #define MCU_LOG_ADDR (0x3FFE6000U)
+
+
+Shell代码修改
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+修改mcu/Service/Shell/src/Shell_Port.c中的如下两个宏定义地址：
+
+.. code:: bash
+
+    // ACORE_COMMAND_WRITE_INDEX_REG是因为LOG空间是0x1800
+    // 选取了MCU_LOG_ADDR+0x04作为该宏的数据
+    #define ACORE_COMMAND_WRITE_INDEX_REG (0x0CDD8C04)
+
+    // MCU_LOG_ADDR + 0x1C00为该宏数据，相当于留了1K空间给shell command
+    #define ACORE_COMMAND_ADDR (0x0CDD9000)
+
+
+

@@ -1,0 +1,12 @@
+.. generated toc file
+
+J6X Bringup指导手册
+====================
+
+.. toctree::
+   :numbered:
+   :caption: Contents:
+
+   ./board_configure/index.rst
+   ./interface_configure/index.rst
+   ./verify/index.rst

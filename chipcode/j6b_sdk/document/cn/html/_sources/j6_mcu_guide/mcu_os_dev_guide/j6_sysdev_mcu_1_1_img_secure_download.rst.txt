@@ -1,0 +1,40 @@
+Secure模式MCU镜像烧写指南
+==========================
+
+整体的镜像烧写流程（包括main域镜像）可以参考 :doc:`镜像烧写工具使用 <../../j6_dvb_user/j6_dvb_user_image_burning/index>` 。
+
+本小节更关注Secure模式MCU的镜像烧写，提供MCU镜像快速烧写方法以及空片烧写/救砖方法。
+
+
+
+1. 参考Serial Uart Secure Boot方式下载到mcu阶段， :ref:`Serial Uart Secure Boot <Serial Uart Secure Boot>` 。
+
+2. 在Acore串口依次加载acore_cfg.img、bl31.img、optee.img、uboot.img文件。
+
+3. 上述流程执行完，从Acore的串口就可以看到uboot启动，在Acore串口 `CTRL+C` 可以进入命令行。
+
+4. 在Acore串口命令行中输入：
+
+	.. code:: bash
+
+		fastboot udp
+
+5. 在发布镜像包的img_packages目录中执行以下命令：
+
+	.. code:: bash
+
+		export ANDROID_SERIAL=udp:xx.xx.xx.xx:5554
+		# Windows 环境使用 Git Bash 执行相关命令
+		fastboot oem interface:mtd
+		# Secure模式下烧写A分区SBL.img
+		fastboot flash SBL_a SBL.img
+		# Secure模式下烧写B分区SBL.img
+		fastboot flash SBL_b SBL.img
+
+6. 烧写完成后断电，切换拨码回flash启动模式，然后上电即可正常从flash加载镜像并启动。
+
+
+通过dd命令烧写MCU镜像
+-------------------------
+
+请参考：:ref:`使用dd命令刷写 <section-dd>`

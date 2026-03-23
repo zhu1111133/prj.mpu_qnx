@@ -1,0 +1,9 @@
+obj-y += snps_ddrp_sys_all.o
+obj-y += sys_board_id_config.o
+obj-$(CONFIG_SIGIB) += sys_byte_lane_config_sigib.o
+obj-$(CONFIG_SIGIE) += sys_byte_lane_config_sigie.o
+obj-$(CONFIG_SIGIP) += sys_byte_lane_config_sigip.o
+obj-y += sys_inline_ecc_config.o
+obj-y += sys_ssmod_config.o
+obj-y += sys_misc_config.o
+obj-$(CONFIG_SIGIB) += sys_config_val.o

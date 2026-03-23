@@ -1,0 +1,430 @@
+Tool Function Introduction
+=============================
+
+control-tool
+----------------
+
+The control-tool allows users to view/modify the ISP's hardware registers, API parameters, and calibration-lut table parameters.
+The control-tool interface is shown below. Click on the corresponding frame to enter the respective control bar.
+In addition to saving the calibration parameters described above, this tool can also save hardware register parameters and API parameters.
+The saving method is the same as saving calibration, and the saved files are in json format. Register parameters are saved as settings.json, and API parameters are saved as api-values.json.
+These parameters can be used for debugging in exceptional states.
+Saving hardware register parameters and API parameters is illustrated in the figure.
+Click on arrow 1 to open the dialog box, then select the option corresponding to arrow 2.
+
+|image12|
+
+control-tool Interface Illustration
+
+|image13|
+
+Parameter Saving Illustration
+
+Register Parameter Adjustment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Click on the arrow 1 (Hardware) to enter the register modification page.
+Enter the index item in arrow 2 to find the corresponding parameter.
+Arrow 3 is the index of different sub-modules on this page.
+
+|image14|
+
+Register Debugging Page Illustration
+
+Registers marked in blue can be read and written, while those marked in black can only be read.
+As shown, arrow 1 indicates that the register can be read and written, while arrow 2 indicates that the register can only be read.
+When (0x) is highlighted, it displays in hexadecimal. Clicking on arrow 4 (\ |image16|\) will refresh that register.
+
+|image17|
+
+Register Parameter Illustration
+
+Register parameters can be of Boolean type, numerical type, or LUT type. Arrow 1 represents Boolean type parameters, with the checkbox indicating 1 when checked and 0 when unchecked.
+Arrow 2 represents numerical type parameters, with the parameter range limited by bit position. After modifying the parameter, press enter to update it.
+Arrow 3 represents LUT type, and clicking on the small book page (\ |image18|\) allows for batch modification.
+
+|image19|
+
+Register Type Illustration
+
+Algorithm Parameter Adjustment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Click on arrow 1 (\*calibration) to enter the register modification page. Arrow 2 lists different calibration parameter index items, and arrow 3 represents specific calibration parameters.
+Click (\ |image20|\) to refresh calibration parameters. Users can click (\ |image21|\) to modify parameters in batches.
+On the batch modification page, users can click *load from text file* to import a local txt file, click reload to update parameters, and click apply to apply the modified parameters to the system. Batch parameter modification is shown below.
+
+|image22|
+
+Algorithm Parameter Debugging Page Illustration
+
+|image23|
+
+Batch Parameter Modification Illustration
+
+API Parameter Adjustment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Click on the API and select TREGISTERS page.
+When REGISTERS\_SOURCE\_ID is switched to SENSOR source, you can read and write sensor registers, reading and writing one byte of data at a time.
+Fill in the register address in REGISTERS\_ADDRESS\_ID, and REGISTERS\_VALUE\_ID displays the register value.
+Clicking (\ |image24|\) reads the register value, updates REGISTERS\_VALUE\_ID, and pressing enter writes to the register.
+
+|image25|
+
+Read/Write Register Operation Illustration
+
+Click on the API and select TGENERAL page to switch and display the status information of different pipeline paths.
+CONTEXT\_NUMBER indicates the maximum number of paths the current system supports, and ACTIVE\_CONTEXT indicates the currently displayed path.
+When debugging multiple paths, select the corresponding item through ACTIVE\_CONTEXT for debugging.
+
+|image26|
+
+Multi-path Switching Operation Illustration
+
+Click on the API and select LOGLIST page to choose different print levels for different modules.
+Print levels include DEBUG, INFO, NOTICE, WARNING, ERROR, CRITICAL, ALERT, EMERG, and NOTHING.
+DEBUG prints all LOG information, while NOTHING doesn't print any information.
+Print modules include AWB, AE, IRIDIX, etc. When a user selects a module and the corresponding print level, the respective LOG information will be printed.
+Users can choose different modules and levels based on their requirements. LOG print control operation is illustrated below.
+
+|image27|
+
+LOG Print Control Operation Illustration
+
+|image28|
+
+LOG Print Illustration
+
+control-tool Page Rebuilding
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Click *Upload New XML File* to import a \*.XML file from the local system to rebuild the hardware page.
+Click *Upload New Software API* to import a command.json file from the local system to rebuild the API page and \*.calibration page.
+
+.. note::
+
+   1. The released tool does not require users to rebuild the page by default.
+
+   2. To rebuild the page, the \*.xml and command.json files can be obtained from the control-tool/content/ folder.
+
+|image29|
+
+Page Rebuilding Illustration
+
+hbplayer
+-------------------
+
+The version of hbplayer is determined by the project release. Higher versions will have more features. Hbplayer can preview and save yuv and raw image information.
+The tool interface is illustrated below. The explanations for each configuration option are shown in the table.
+
+|image30|
+
++--------+--------------------------------+---------------------------------------------------------+
+| Number |          Description           |                         Remarks                         |
++========+================================+=========================================================+
+| 1      | Device IP and Port Number      | The port number is generally not modified               |
++--------+--------------------------------+---------------------------------------------------------+
+| 2      | Set raw packing method for     | NA                                                      |
+|        | online mode                    |                                                         |
++--------+--------------------------------+---------------------------------------------------------+
+| 3      | Configure raw image hsb/lsb    | hsb is high bit aligned, lsb is low bit aligned         |
+|        | type                           |                                                         |
++--------+--------------------------------+---------------------------------------------------------+
+| 4      | Open the configuration page    | NA                                                      |
++--------+--------------------------------+---------------------------------------------------------+
+| 5      | Connect/Disconnect network     | In dynamic-displayer mode, connect to the board-side    |
+|        | transmission                   | server.                                                 |
++--------+--------------------------------+---------------------------------------------------------+
+| 6      | View raw image, supports up    | Can be used when transmitting RAW                       |
+|        | to dol4                        |                                                         |
++--------+--------------------------------+---------------------------------------------------------+
+| 7      | Save raw/yuv image information | First set the number to save, then click enable         |
++--------+--------------------------------+---------------------------------------------------------+
+| 8      | Save yuv image information as  | This option supports saving a single image. Format      |
+|        | bmp/jpg                        | conversion uses opencv (a third-party software library) |
++--------+--------------------------------+---------------------------------------------------------+
+| 9      | Save configuration information | The configuration must be saved to take effect          |
++--------+--------------------------------+---------------------------------------------------------+
+| 10     | Select raw_type                | Supports different patterns of rggb format              |
++--------+--------------------------------+---------------------------------------------------------+
+
+The hbplayer can view static image information. Click on arrow 1 (static-display), configure the information for arrow 2 (file config), and then click Apply.
+At the same time, click on arrow 3 to select the image you want to view, and the image will be displayed. The parameter configuration is shown in the figure.
+This tool supports viewing images in different formats such as raw/yuv/bmp/jpg.
+When viewing static images, you can zoom in and out of the image by pressing ctrl + scrolling the mouse wheel, or you can right-click to move the image.
+The configuration options for static image information are shown in the table below.
+
+.. attention::
+
+   When opening raw/yuv images, users need to correctly configure the specific parameter information for the image, otherwise it will not open correctly or display errors.
+
+|image31|
+
+Parameter Configuration Illustration
+
++-----+----------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------+
+| No. |                             Description                              |                                                                   Note                                                                    |
++=====+======================================================================+===========================================================================================================================================+
+| 1   | Switch between static image display and dynamic transmission display | In static-display mode, static images are supported, while in dynamic-display mode, data streams are displayed.                           |
++-----+----------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------+
+| 2   | Configure the information of the image to be opened                  | Only supports the options available in the frame. If the image information does not match the actual image, the display will be abnormal. |
++-----+----------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------+
+| 3   | Display the size information of the image                            | Open the file to be displayed.                                                                                                            |
++-----+----------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------+
+
+To view static parameters, the corresponding image parameters need to be configured.
+The explanation for the image parameter configuration is shown in the table above.
+
++---------------+--------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
+|    Option     |    Description     |                                                                      Note                                                                      |
++===============+====================+================================================================================================================================================+
+| pic\_type     | pic\_raw           | This field sets the type of image to be opened.                                                                                                |
+|               |                    |                                                                                                                                                |
+|               | pic\_yuv           |                                                                                                                                                |
+|               |                    |                                                                                                                                                |
+|               | pic\_jpg           |                                                                                                                                                |
+|               |                    |                                                                                                                                                |
+|               | pic\_bmp           |                                                                                                                                                |
++---------------+--------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
+| raw\_type     | pack\_raw          | This field sets whether the raw image is of pack or unpack type. Unpack saves one pixel as uint16_t data type.                                 |
+|               |                    |                                                                                                                                                |
+|               | unpack\_raw        |                                                                                                                                                |
++---------------+--------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
+| pixel\_length | raw\_bit\_8        | raw\_bit\_10/12/16 are in mipi format.                                                                                                         |
+|               |                    |                                                                                                                                                |
+|               | raw\_bit\_10       |                                                                                                                                                |
+|               |                    |                                                                                                                                                |
+|               | raw\_bit\_12       | raw\_comp\_bit_10/12/16 are in continuous storage format.                                                                                      |
+|               |                    |                                                                                                                                                |
+|               | raw\_bit\_14       |                                                                                                                                                |
+|               |                    |                                                                                                                                                |
+|               | raw\_bit\_16       |                                                                                                                                                |
+|               |                    |                                                                                                                                                |
+|               | raw\_comp\_bit\_10 |                                                                                                                                                |
+|               |                    |                                                                                                                                                |
+|               | raw\_comp\_bit\_12 |                                                                                                                                                |
+|               |                    |                                                                                                                                                |
+|               | raw\_comp\_bit\_14 |                                                                                                                                                |
++---------------+--------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
+| yuv\_type     | yuv\_nv12          | -                                                                                                                                              |
+|               |                    |                                                                                                                                                |
+|               | yuv\_nv16          |                                                                                                                                                |
+|               |                    |                                                                                                                                                |
+|               | yuv\_444           |                                                                                                                                                |
++---------------+--------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
+| width         |                    | Image width.                                                                                                                                   |
++---------------+--------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
+| height        |                    | Image height.                                                                                                                                  |
++---------------+--------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
+| stride        |                    | Used for pic\_raw, mainly for pic\_raw where each row has several nop characters padding.                                                      |
+|               |                    |                                                                                                                                                |
+|               |                    | stride >= width \* pix\_length / 8.                                                                                                            |
+|               |                    |                                                                                                                                                |
+|               |                    | When this field is not filled, it is automatically filled (width \* pix\_length / 8).                                                          |
+|               |                    |                                                                                                                                                |
+|               |                    | e.g., for raw10, stride >= width \* 10 / 8.                                                                                                    |
+|               |                    |                                                                                                                                                |
+|               |                    | note: The main reason stride is greater than width is that sif/cim writes DDR row data that needs to be 16-byte aligned.                       |
+|               |                    |                                                                                                                                                |
+|               |                    | e.g., raw10 data for 4000 pixels totals 5000 bytes, 5000/16 = 312.5, to comply with sif/cim DDR writing rules, stride needs to be set to 5008. |
++---------------+--------------------+------------------------------------------------------------------------------------------------------------------------------------------------+
+
+Hbplayer can batch convert raw images and yuv data formats.
+YUV data can be converted to jpg/bmp formats.
+Raw data supports conversion between different formats.
+The image conversion is shown in the figure.
+The conversion configuration information is shown in the table below.
+
+|image34|
+
+Parameter Configuration Illustration
+
++-----+----------------+-------------------------------------------------------------------------------+
+| No. |  Description   |                                     Note                                      |
++=====+================+===============================================================================+
+| 1   | data\_type     | Image conversion type, supports raw\_data and yuv\_data.                      |
++-----+----------------+-------------------------------------------------------------------------------+
+| 2   | src\_type      | Source data format, supports MIPI_PACK, LSB_UNPACK, COMP_PACK, and MSB_UNPACK.|
+|     |                |                                                                               |
+|     |                | MIPI_PACK: Stored in MIPI data format.                                        |
+|     |                |                                                                               |
+|     |                | LSB_UNPACK: Low-aligned 16bits storage.                                       |
+|     |                |                                                                               |
+|     |                | COMP_PACK: Stored in a pixel-by-pixel manner.                                 |
+|     |                |                                                                               |
+|     |                | MSB_UNPACK: High-aligned 16bits storage.                                      |
++-----+----------------+-------------------------------------------------------------------------------+
+| 3   | dst\_type      | Target data format.                                                           |
+|     |                |                                                                               |
+|     |                | note: The explanation is the same as src\_type.                               |
++-----+----------------+-------------------------------------------------------------------------------+
+| 4   | pixel\_length  | Pixel data length.                                                            |
+|     |                |                                                                               |
+|     |                | PIXEL\_8: One pixel is 8bits.                                                 |
+|     |                |                                                                               |
+|     |                | PIXEL\_10: One pixel is 10bits.                                               |
+|     |                |                                                                               |
+|     |                | PIXEL\_12: One pixel is 12bits.                                               |
+|     |                |                                                                               |
+|     |                | PIXEL\_14: One pixel is 14bits.                                               |
+|     |                |                                                                               |
+|     |                | PIXEL\_16: One pixel is 16bits.                                               |
++-----+----------------+-------------------------------------------------------------------------------+
+| 5   | width          | Width.                                                                        |
++-----+----------------+-------------------------------------------------------------------------------+
+| 6   | height         | Height.                                                                       |
++-----+----------------+-------------------------------------------------------------------------------+
+| 7   | input\_stride  | Source data stride.                                                           |
++-----+----------------+-------------------------------------------------------------------------------+
+| 8   | output\_stride | Target data stride.                                                           |
++-----+----------------+-------------------------------------------------------------------------------+
+
+Hbplayer supports offline viewing of r/g/b/y statistics for a specific area of an rgb image.
+Click the icon to open the static\_stats\_information display interface.To configure this, you need to open the image format and the image itself, select a region, and click on the histogram to display the r/g/b/y information of the selected region.
+
+|image35|
+
+Display of rgb Image Statistical Information
+
+Hbplayer supports real-time viewing of ISP statistical information.
+Click the icon to open the stats\_display interface and select AE/AWB to display the statistical data.
+J6 statistical data display supports AE-1024bin statistical display and AWB statistical information display.
+
+|image36|
+
+Illustration of ISP Image Statistical Information Display
+
+In online mode, clicking the load\_image\_from\_board button retrieves a real-time data stream image, and clicking the AWB button opens the AWB statistics display page. The AWB statistics display the statistical landing points. You can choose to display the Planck curve and select from three options: displaying block landing point markers, displaying weights, and displaying landing point markers. When show\_weight is checked, the weights are displayed; when show\_flag is checked, the landing point markers (Planck curve landing point markers, markers around extra points, and non-white point markers) are displayed. When neither show\_weight nor show\_flag is checked, clicking on the corresponding block area of the image displays the landing point location for that block.
+
+|image39|
+
+Illustration of AWB Statistical Information
+
+When viewing static images in hbplayer, it supports basic image display adjustment features.
+Click on the icon to open the calculation display and input the corresponding parameters, then click enable to make simple adjustments to the image.
+The adjustment of static image display is illustrated in the figure below.
+
+|image37|
+
+Illustration of Static Image Display Adjustment
+
+hbplayer supports displaying ISP metadata parameters. To initiate data streaming, execute the following command on the board to enable metadata collection. Users can select parameters to display. Clicking "Start Saving" simultaneously exports metadata parameters to an Excel spreadsheet.
+
+.. code:: bash
+
+        echo 1 > /sys/class/misc/ac_isp/param/metadata_2a_info
+
+|image42|
+
+Parameter Display Diagram
+
+.. |image0| image:: media_en/image0.png
+   
+   
+.. |image1| image:: media_en/image1.png
+   
+   
+.. |image2| image:: media_en/image2.png
+   
+   
+.. |image3| image:: media_en/image3.png
+   
+   
+.. |image4| image:: media_en/image4.png
+   
+   
+.. |image5| image:: media_en/image5.png
+   
+   
+.. |image6| image:: media_en/image6.png
+   
+   
+.. |image7| image:: media_en/image7.png
+   
+   
+.. |image8| image:: media_en/image8_qnx.png
+   
+   
+.. |image9| image:: media_en/image9.png
+   
+   
+.. |image10| image:: media_en/image10.png
+   
+   
+.. |image11| image:: media_en/image11.png
+   
+   
+.. |image12| image:: media_en/image12_qnx.png
+   
+.. |image13| image:: media_en/image13.png
+   
+   
+.. |image14| image:: media_en/image14_qnx.png
+   
+   
+.. |image15| image:: media_en/image15.png
+   
+   
+.. |image16| image:: media_en/image16.png
+   
+   
+.. |image17| image:: media_en/image17_qnx.png
+   
+   
+.. |image18| image:: media_en/image18.png
+   
+   
+.. |image19| image:: media_en/image19_qnx.png
+   
+   
+.. |image20| image:: media_en/image20.png
+   
+   
+.. |image21| image:: media_en/image21.png
+   
+   
+.. |image22| image:: media_en/image22_qnx.png
+   
+   
+.. |image23| image:: media_en/image23_qnx.png
+   
+.. |image24| image:: media_en/image24.png
+   
+.. |image25| image:: media_en/image25_qnx.png
+   
+.. |image26| image:: media_en/image26_qnx.png
+   
+.. |image27| image:: media_en/image27_qnx.png
+   
+   
+.. |image28| image:: media_en/image28.png
+   
+   
+.. |image29| image:: media_en/image29.png
+   
+   
+.. |image30| image:: media_en/image30.png
+   
+   
+.. |image31| image:: media_en/image31.png
+   
+   
+.. |image34| image:: media_en/image34_qnx.png
+   
+.. |image35| image:: media_en/image35.png
+   
+.. |image36| image:: media_en/image36.png
+   
+.. |image37| image:: media_en/image37.png
+   
+.. |image38| image:: media_en/image38.png
+   
+.. |image39| image:: media_en/image39.png
+   
+.. |image40| image:: media_en/image40.png
+   
+.. |image41| image:: media_en/image41.png
+   
+.. |image42| image:: media_en/image42.png
+   

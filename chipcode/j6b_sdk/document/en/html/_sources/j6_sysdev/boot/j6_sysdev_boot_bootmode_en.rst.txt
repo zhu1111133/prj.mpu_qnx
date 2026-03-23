@@ -1,0 +1,131 @@
+J6X Boot Mode
+===============
+
+Boot Sequence
+----------------
+
+.. image:: ./media_en/boot.drawio_qnx.png
+
+The above figure shows the J6X boot sequence.
+
+As shown in the figure above, during cold boot, J6X goes through BL1(BootROM) and then sequentially boots each image.
+
+Supported Boot Modes
+-------------------------
+
+J6X supports two boot modes: Flash boot and UART boot. The boot mode can be selected via Strap Pin.
+
+
+.. _boot_mode_table:
+
+Boot Mode Configuration Table
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+Please refer to the configuration information in the table below and adjust SW switches to control the boot mode.
+
+.. csv-table:: J6B Evm Base bootmode
+    :header: "SW", "Pin", "Status", "Define"
+    :widths: 10, 10, 20, 50
+
+    1, 1, "OFF", "Flash boot"
+    1, 1, "ON", "UART boot"
+    1, 2, "OFF", "secure boot"
+    1, 2, "ON", "non secure boot"
+
+.. image:: ./media_en/j6b_evm_base_bootmode.png
+
+.. csv-table:: J6B Evm Plus bootmode
+    :header: "SW", "Pin", "Status", "Define"
+    :widths: 10, 10, 20, 50
+
+    1, 1, "OFF", "Flash boot"
+    1, 1, "ON", "UART boot"
+    2, 2, "OFF", "secure boot"
+    2, 2, "ON", "non secure boot"
+
+.. image:: ./media_en/j6b_evm_plus_bootmode.png
+
+
+NOR Flash Boot
+-----------------
+
+NOR Flash boot is the primary boot mode. After writing the image into NOR Flash and properly configuring the corresponding Strap Pin, the system can boot upon power-up.
+
+.. .. code:: bash
+
+..     NOTICE:  Speed: 0, BootSrc: 0
+..     NOTICE:  Booting Trusted Firmware
+..     NOTICE:  BL1: v1.4(release):j6_rom_v1.1_rc2
+..     NOTICE:  BL1: Built : 11:06:02, Dec 11 2021
+..     NOTICE:  Waiting connect ...
+..     NOTICE:  Loading image id=1 at address 0x20001000
+..     NOTICE:  Image id=1 loaded: 0x20001000 - 0x20018b17
+..     NOTICE:  BL1: Booting BL2
+..     NOTICE:  Entry point address = 0x20001000
+..     NOTICE:  SPSR = 0x3cd
+
+..     U-Boot SPL 2018.09-00371-gbc63b6151a (Nov 08 2022 - 22:19:25 +0800)
+..     BUILD_FLAGS: M:-1 BM AV:0
+..     SPL: Waiting connect ...
+
+..     mcore boot
+
+UART Boot
+-----------
+
+UART Boot Information
+~~~~~~~~~~~~~~~~~~~~~~~
+
+The following serial output indicates that the device is booting via UART, as shown below:
+
+.. code:: bash
+
+    uart>>>
+    CCCCCCCCCCCCCCC
+
+Entering Method
+~~~~~~~~~~~~~~~~
+
+Entering UART download mode by switching Strap Pin
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+By toggling the Strap Pin state, J6X will directly enter UART boot mode.
+
+.. .. attention::
+
+..     Using the x-modem-download tool (available on Linux platforms; refer to the environment setup section for tool location) automatically resets the J6X chip, greatly simplifying this operation.
+
+.. @TODO
+
+
+.. code:: bash
+
+    uart>>>
+    CCCCCCCCCCCCCCC
+
+Environment Setup
+~~~~~~~~~~~~~~~~~~~
+
+PC Environment Configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This section assumes the user has basic knowledge such as how to install Python dependencies and configure UART permissions. If the reader lacks these skills, please learn the relevant knowledge before proceeding with this document.
+
+After entering UART boot mode, using the following tools to download the image onto the board for execution.
+
+**Reference Tool Source Code**
+
+Reference tool code is available in the release package at the following location:
+
+.. code:: text
+
+    xmodem_tools/
+
+Using UART Boot
+^^^^^^^^^^^^^^^^^^
+
+Refer to the :doc:`Image Burning Tool Usage <../../j6_dvb_user/j6_dvb_user_image_burning/index>` for boot command references.
+
+
+.. @TODO: Add can boot

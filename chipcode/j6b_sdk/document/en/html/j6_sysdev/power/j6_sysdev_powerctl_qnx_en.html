@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>19.2. J6X Power State Control</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="19.3. J6X PMIC Adaptation" href="j6_sysdev_pmic_en.html" />
+    <link rel="prev" title="19.1. J6X Power States" href="j6_sysdev_powerstate_qnx_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/power/j6_sysdev_powerctl_qnx_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 19.2. J6X Power State Control </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">19. </span>Power Management</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_overview_en.html" class="md-nav__link">1. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_development_environment_en.html" class="md-nav__link">2. Development Environment Preparation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../build/index.html" class="md-nav__link">3. Building and Image Generation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../download/index.html" class="md-nav__link">4. Flashing Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lbus/index.html" class="md-nav__link">8. Low-speed Bus</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../timesync/index.html" class="md-nav__link">12. Time Sync Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../storage/index.html" class="md-nav__link">15. Storage</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">16. Log System Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc introduce</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">19. Power Management</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_powerstate_qnx_en.html" class="md-nav__link">19.1. J6X Power States</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 19.2. J6X Power State Control </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">19.2. J6X Power State Control</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-power-j6-sysdev-powerctl-qnx-en--page-root" class="md-nav__link">19.2. J6X Power State Control</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#j6x-power-state-control-architecture" class="md-nav__link">19.2.1. J6X Power State Control Architecture</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-shutdown-reboot-flow-control" class="md-nav__link">19.2.2. J6X Shutdown/Reboot Flow Control</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#acore" class="md-nav__link">19.2.2.1. Acore</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#acore-applications" class="md-nav__link">19.2.2.1.1. Acore Applications</a>
+        </li>
+        <li class="md-nav__item"><a href="#shutdown-and-reboot-callbacks" class="md-nav__link">19.2.2.1.2. Shutdown and Reboot Callbacks</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#acore-shutdown" class="md-nav__link">19.2.2.2. Acore shutdown</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#acore-reboot" class="md-nav__link">19.2.2.2.1. Acore reboot</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#spl-fail" class="md-nav__link">19.2.2.2.1.1. SPL fail</a>
+        </li>
+        <li class="md-nav__item"><a href="#bl31-op-tee-panic" class="md-nav__link">19.2.2.2.1.2. BL31/OP-TEE panic</a>
+        </li>
+        <li class="md-nav__item"><a href="#u-boot-panic" class="md-nav__link">19.2.2.2.1.3. U-Boot panic</a>
+        </li>
+        <li class="md-nav__item"><a href="#watchdog-timeout" class="md-nav__link">19.2.2.2.1.4. Watchdog timeout</a>
+        </li>
+        <li class="md-nav__item"><a href="#reboot-mode" class="md-nav__link">19.2.2.2.1.5. Reboot mode</a>
+        </li>
+        <li class="md-nav__item"><a href="#kernel-reboot-reason" class="md-nav__link">19.2.2.2.1.6. Kernel reboot reason</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">19.2.2.3. MCU</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#scmi" class="md-nav__link">19.2.2.3.1. SCMI</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-power-state-control-architecture" class="md-nav__link">19.2.1. J6X Power State Control Architecture</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-shutdown-reboot-flow-control" class="md-nav__link">19.2.2. J6X Shutdown/Reboot Flow Control</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_pmic_en.html" class="md-nav__link">19.3. J6X PMIC Adaptation</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-power-j6-sysdev-powerctl-qnx-en--page-root" class="md-nav__link">19.2. J6X Power State Control</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#j6x-power-state-control-architecture" class="md-nav__link">19.2.1. J6X Power State Control Architecture</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-shutdown-reboot-flow-control" class="md-nav__link">19.2.2. J6X Shutdown/Reboot Flow Control</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#acore" class="md-nav__link">19.2.2.1. Acore</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#acore-applications" class="md-nav__link">19.2.2.1.1. Acore Applications</a>
+        </li>
+        <li class="md-nav__item"><a href="#shutdown-and-reboot-callbacks" class="md-nav__link">19.2.2.1.2. Shutdown and Reboot Callbacks</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#acore-shutdown" class="md-nav__link">19.2.2.2. Acore shutdown</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#acore-reboot" class="md-nav__link">19.2.2.2.1. Acore reboot</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#spl-fail" class="md-nav__link">19.2.2.2.1.1. SPL fail</a>
+        </li>
+        <li class="md-nav__item"><a href="#bl31-op-tee-panic" class="md-nav__link">19.2.2.2.1.2. BL31/OP-TEE panic</a>
+        </li>
+        <li class="md-nav__item"><a href="#u-boot-panic" class="md-nav__link">19.2.2.2.1.3. U-Boot panic</a>
+        </li>
+        <li class="md-nav__item"><a href="#watchdog-timeout" class="md-nav__link">19.2.2.2.1.4. Watchdog timeout</a>
+        </li>
+        <li class="md-nav__item"><a href="#reboot-mode" class="md-nav__link">19.2.2.2.1.5. Reboot mode</a>
+        </li>
+        <li class="md-nav__item"><a href="#kernel-reboot-reason" class="md-nav__link">19.2.2.2.1.6. Kernel reboot reason</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">19.2.2.3. MCU</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#scmi" class="md-nav__link">19.2.2.3.1. SCMI</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="j6x-power-state-control">
+<h1 id="j6-sysdev-power-j6-sysdev-powerctl-qnx-en--page-root"><span class="section-number">19.2. </span>J6X Power State Control<a class="headerlink" href="#j6-sysdev-power-j6-sysdev-powerctl-qnx-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="j6x-power-state-control-architecture">
+<h2 id="j6x-power-state-control-architecture"><span class="section-number">19.2.1. </span>J6X Power State Control Architecture<a class="headerlink" href="#j6x-power-state-control-architecture" title="Link to this heading">¶</a></h2>
+<p>The J6X power state control architecture is shown in the figure below:</p>
+<img alt="../../_images/PowerArchitecture_qnx.png" src="../../_images/PowerArchitecture_qnx.png"/>
+<p>The modules are described as follows:</p>
+<ul class="simple">
+<li><p>SCMI Service: A high-priority task within the MCU domain that provides SCMI services to the Main domain. When the Main domain initiates an SCMI request, this service handles protocol parsing and processing.</p></li>
+<li><p>pwr_state: A low-priority task within the MCU domain responsible for managing transitions across various power state machines.</p></li>
+<li><p>PMIC drv: The PMIC driver in the MCU domain, implementing power control for chips and peripherals.</p></li>
+<li><p>reboot_ipc: An inter-processor communication module enabling communication between the MCU and Main domains, receiving reboot/shutdown instructions from the MCU domain and executing corresponding functions.</p></li>
+<li><dl class="simple">
+<dt>reboot: Composed of <code class="docutils literal notranslate"><span class="pre">libshutdown.a</span></code> and <code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code>.</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">libshutdown.a</span></code> shuts down all processes in the system except the process manager.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code> provides invocation of pre_shutdown.sh, supports recording and retrieving reboot reasons, and supports notifying BL31 via PSCI.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><p>BL31: Firmware running at EL3, providing functionalities such as the PSCI library.</p></li>
+</ul>
+</section>
+<section id="j6x-shutdown-reboot-flow-control">
+<h2 id="j6x-shutdown-reboot-flow-control"><span class="section-number">19.2.2. </span>J6X Shutdown/Reboot Flow Control<a class="headerlink" href="#j6x-shutdown-reboot-flow-control" title="Link to this heading">¶</a></h2>
+<section id="acore">
+<h3 id="acore"><span class="section-number">19.2.2.1. </span>Acore<a class="headerlink" href="#acore" title="Link to this heading">¶</a></h3>
+<section id="acore-applications">
+<h4 id="acore-applications"><span class="section-number">19.2.2.1.1. </span>Acore Applications<a class="headerlink" href="#acore-applications" title="Link to this heading">¶</a></h4>
+<p>QNX uses <code class="docutils literal notranslate"><span class="pre">libshutdown.a</span></code> to handle system service shutdown. The related shutdown or reboot procedures are as follows:</p>
+<ul class="simple">
+<li><p>Shutdown: When Acore receives a shutdown command (poweroff/shutdown), it calls the shutdown_system interface of libshutdown with type SHUTDOWN_SYSTEM. This interface sends signals to all services and waits for them to exit, then calls the board_shutdown interface of <code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code> to notify BL31, which in turn notifies the MCU to complete the shutdown process.</p></li>
+<li><p>Reboot: When Acore receives a reboot command (reboot), it calls the shutdown_system interface of libshutdown with type SHUTDOWN_REBOOT. This interface sends signals to all services and waits for them to exit, then calls the board_shutdown interface of <code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code> to notify BL31, which in turn notifies the MCU to complete the reboot process.</p></li>
+</ul>
+</section>
+<section id="shutdown-and-reboot-callbacks">
+<h4 id="shutdown-and-reboot-callbacks"><span class="section-number">19.2.2.1.2. </span>Shutdown and Reboot Callbacks<a class="headerlink" href="#shutdown-and-reboot-callbacks" title="Link to this heading">¶</a></h4>
+<p>Currently, shutdown and reboot callbacks are registered in the system. When Acore receives a shutdown or reboot command, it executes the pre_shutdown.sh script before closing processes. Users can perform required operations in the pre_shutdown.sh scripts according to their needs.</p>
+</section>
+</section>
+<section id="acore-shutdown">
+<h3 id="acore-shutdown"><span class="section-number">19.2.2.2. </span>Acore shutdown<a class="headerlink" href="#acore-shutdown" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Command: poweroff/reboot etc</p></li>
+<li><p>Implementation: Power off the entire system</p></li>
+<li><p>Call sequence:</p></li>
+</ul>
+<img alt="../../_images/acore_shutdown_qnx.png" src="../../_images/acore_shutdown_qnx.png"/>
+<section id="acore-reboot">
+<h4 id="acore-reboot"><span class="section-number">19.2.2.2.1. </span>Acore reboot<a class="headerlink" href="#acore-reboot" title="Link to this heading">¶</a></h4>
+<p>During Acore booting and runtime, multiple scenarios may trigger a reboot process. In the current J6X solution, reboots initiated by Acore are by default full system reboots, or different types of reboots can be achieved by specifying different reboot parameters.</p>
+<section id="spl-fail">
+<h5 id="spl-fail"><span class="section-number">19.2.2.2.1.1. </span>SPL fail<a class="headerlink" href="#spl-fail" title="Link to this heading">¶</a></h5>
+<p>After the MCU loads the SPL image and brings up Acore, it monitors the DDR initialization status. If DDR initialization times out during the SPL phase (i.e., the MCU’s task polling for the DDR initialization flag times out), the MCU considers this initialization abnormal, records the reason for the abnormal reboot, and triggers a full system reboot.</p>
+<img alt="../../_images/spl_fail.png" src="../../_images/spl_fail.png"/>
+</section>
+<section id="bl31-op-tee-panic">
+<h5 id="bl31-op-tee-panic"><span class="section-number">19.2.2.2.1.2. </span>BL31/OP-TEE panic<a class="headerlink" href="#bl31-op-tee-panic" title="Link to this heading">¶</a></h5>
+<p>During BL31 or OP-TEE initialization, if a panic error occurs, the panic reboot reason is written via SCMI communication between BL31 and the MCU, triggering a full system reboot.</p>
+<img alt="../../_images/bl31_optee_panic.png" src="../../_images/bl31_optee_panic.png"/>
+</section>
+<section id="u-boot-panic">
+<h5 id="u-boot-panic"><span class="section-number">19.2.2.2.1.3. </span>U-Boot panic<a class="headerlink" href="#u-boot-panic" title="Link to this heading">¶</a></h5>
+<p>During the U-Boot initialization process, if a panic occurs or if kernel image loading or verification fails, the system will write a panic reboot request via BL31 and initiate a full system reboot.</p>
+<img alt="../../_images/uboot_panic.png" src="../../_images/uboot_panic.png"/>
+</section>
+<section id="watchdog-timeout">
+<h5 id="watchdog-timeout"><span class="section-number">19.2.2.2.1.4. </span>Watchdog timeout<a class="headerlink" href="#watchdog-timeout" title="Link to this heading">¶</a></h5>
+<p>When the watchdog monitoring Acore times out, an interrupt is triggered and sent to the MCU’s FCHM, which then initiates a reboot. The call sequence is as follows:</p>
+<img alt="../../_images/watchdog_timeout_qnx.png" src="../../_images/watchdog_timeout_qnx.png"/>
+</section>
+<section id="reboot-mode">
+<h5 id="reboot-mode"><span class="section-number">19.2.2.2.1.5. </span>Reboot mode<a class="headerlink" href="#reboot-mode" title="Link to this heading">¶</a></h5>
+<p>Currently, the default behavior during reboot is a full system reboot. However, in certain special scenarios, different types of reboots may be required, such as a full system shutdown. In such cases, different reboot behaviors can be achieved through the reboot mode mechanism.</p>
+<p>The function int32_t shutdown_mode_set(uint32_t mode) is used to set the reboot mode, which notifies the MCU of the desired reboot type via SCMI.</p>
+<p>Reference implementation code:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/hardware/basesys-qnx/hb_reboot/libhb_shutdown/hb-syscon-reboot-mode.c
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">SHUTDOWN_REBOOT</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">shutdown_mode_set</span><span class="p">(</span><span class="n">SHUTDOWN_MODE_SYS_REBOOT</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">SHUTDOWN_SYSTEM</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">shutdown_mode_set</span><span class="p">(</span><span class="n">SHUTDOWN_MODE_SYS_OFF</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Currently supported reboot modes:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>enum<span class="w"> </span>shutdown_mode<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="nv">SHUTDOWN_MODE_OS_REBOOT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>,
+<span class="w">        </span>SHUTDOWN_MODE_OS_OFF,
+<span class="w">        </span>SHUTDOWN_MODE_SYS_REBOOT,
+<span class="w">        </span>SHUTDOWN_MODE_SYS_OFF,
+<span class="o">}</span><span class="p">;</span>
+</pre></div>
+</div>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>Command</p></td>
+<td><p>Functionality</p></td>
+</tr>
+<tr class="row-even"><td><p>reboot</p></td>
+<td><p>Full system reboot</p></td>
+</tr>
+<tr class="row-odd"><td><p>poweroff</p></td>
+<td><p>Full system shutdown</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="kernel-reboot-reason">
+<h5 id="kernel-reboot-reason"><span class="section-number">19.2.2.2.1.6. </span>Kernel reboot reason<a class="headerlink" href="#kernel-reboot-reason" title="Link to this heading">¶</a></h5>
+<p>When initiating a reboot, it is necessary to record the current reboot reason. Currently, the reboot reason set via the int32_t shutdown_reason_set(uint32_t reason) interface supports two types: panic and reboot. After a panic exception is triggered, the reason is recorded as kpanic; all other reboots are recorded as kreboot.</p>
+<p>Reference implementation code:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/hardware/basesys-qnx/hb_reboot/libhb_shutdown/hb-syscon-reboot-reason.c
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">enum</span><span class="w"> </span><span class="n">shutdown_reason</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">SHUTDOWN_REASON_REBOOT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="n">SHUTDOWN_REASON_PANIC</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="n">shutdown_reason_set</span><span class="p">(</span><span class="n">SHUTDOWN_REASON_REBOOT</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="mcu">
+<h3 id="mcu"><span class="section-number">19.2.2.3. </span>MCU<a class="headerlink" href="#mcu" title="Link to this heading">¶</a></h3>
+<p>When the MCU notifies Acore to shut down or reboot, the following procedure is executed:</p>
+<img alt="../../_images/mcu_notify_acore_qnx.png" src="../../_images/mcu_notify_acore_qnx.png"/>
+<p>The process mainly consists of the following steps:</p>
+<ul class="simple">
+<li><p>pwr_state sends a reboot or shutdown notification to Acore via IPC.</p></li>
+<li><p>After reboot_ipc receives the message, it parses and processes it. If the message contains an expected shutdown or reboot command, the corresponding command is invoked.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libshutdown.a</span></code> and <code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code> handle the reboot or shutdown procedure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code> uses the PSCI framework to manage the reboot or shutdown procedure.</p></li>
+<li><p>The BL31 PSCI library handles the reboot or shutdown procedure and sends an SCMI notification to the MCU via IPC.</p></li>
+<li><p>The MCU SCMI service parses the SCMI message and notifies pwr_state to perform the corresponding state transition.</p></li>
+<li><p>The PMIC driver is invoked to complete power control.</p></li>
+</ul>
+<p>For MCU samples, refer to: <a class="reference internal" href="../../sample_doc/platform_samples/sample_doc_platform_samples_power_control_qnx_en.html"><span class="doc">Power Management Usage Examples</span></a></p>
+<section id="scmi">
+<h4 id="scmi"><span class="section-number">19.2.2.3.1. </span>SCMI<a class="headerlink" href="#scmi" title="Link to this heading">¶</a></h4>
+<p>SCMI (System Control and Management Interface) is a standardized protocol provided by ARM for communication between multi-processors and system management components within a system.
+In the J6X system, the SCMI protocol is implemented based on IPC inter-processor communication between Acore and MCU, where Acore acts as the SCMI client and MCU provides the SCMI service, offering power management-related processing for Acore.</p>
+<p>SCMI Service implementation code path: <code class="docutils literal notranslate"><span class="pre">mcu/McalCdd/Common/Power/scp/PowerManagement/Scmi</span></code>.</p>
+<p>Official ARM documentation link:
+<a class="reference external" href="https://developer.arm.com/documentation/den0056/e/?lang=en">Arm System Control and Management Interface
+Platform Design Document</a></p>
+</section>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_sysdev_powerstate_qnx_en.html" title="19.1. J6X Power States"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">19.1. </span>J6X Power States </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_sysdev_pmic_en.html" title="19.3. J6X PMIC Adaptation"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">19.3. </span>J6X PMIC Adaptation </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

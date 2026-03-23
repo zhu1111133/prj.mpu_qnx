@@ -1,0 +1,230 @@
+Preparation (Installation Package and Permissions)
+=====================================================================
+.. warning::
+
+    1. Request installation permissions from your company's IT department.
+    2. Do not rename the software package, but you may rename its parent folder as desired.
+    3. If the installed environment becomes corrupted (e.g., the contents under the `plugins` path are unrecognized), double-click the `.exe` file in the compressed package to automatically uninstall and reinstall the software.
+    4. If you previously installed older versions of EB Tresos (e.g., 28.0), you still need to install the provided updated version. For J6x-related projects, make sure you use the Horizon-designated **29.3 version**.
+
+The software can be directly installed in the local Windows environment.
+
+**Obtain the Installation Package**
+
+Contact the project manager to obtain the installation package path.
+
+**Installation Package**
+
+ACG-8_8_11_WIN32X86\__2024-05-13.zip
+
+LicenseAdministrator_1_5_1.zip
+
+
+EB Tresos Studio 29.3 Installation
+=====================================================================
+1. Extract the `ACG-8_8_11_WIN32X86\__2024-05-13.zip file`.
+
+
+2. Double-click `setup.exe` to begin the installation.
+
+.. image:: media_en/image0.png
+    :align: center
+
+
+3. You may choose to install on the `C` drive or `D` drive. Keep other options as their default selection.
+
+
+4. Once the installation is complete, exit the installer.
+
+.. image:: media_en/image1.png
+    :align: center
+
+A shortcut will be automatically created on the desktop.
+
+.. image:: media_en/image2.png
+    :align: center
+
+LicenseAdministrator_1_5_1 Installation
+=====================================================================
+
+**Important**
+
+If a different version of the EB tool corresponding to another chip vendor was previously installed, you must install version 1_5_1.
+
+**Only V1.5.1 is compatible. Otherwise, the license will not work.**
+
+1. Extract the `LicenseAdministrator_1_5_1.zip` file.
+
+
+2. Double-click `EB_Client_License_Administrator_1_5_1_Setup.exe` to start the installation.
+
+
+3. Choose the installation path, preferably in the same directory as the installed EB version. For example,
+
+.. image:: media_en/image3.png
+    :align: center
+
+
+4. Proceed by clicking "Next" through the prompts.
+
+.. image:: media_en/image4.png
+    :align: center
+
+.. image:: media_en/image5.png
+    :align: center
+
+.. image:: media_en/image6.png
+    :align: center
+
+
+5. Optionally, create a desktop shortcut based on personal preference.
+
+.. image:: media_en/image7.png
+    :align: center
+
+
+6. Keep the default license activation method.
+
+.. image:: media_en/image8.png
+    :align: center
+
+
+7. Wait for the installation to complete.
+
+License Activation
+=====================================================================
+Online Activation
+---------------------------------------------------------------------
+1. Open the license management software installed in the previous step.
+
+.. image:: media_en/image9.png
+    :align: center
+
+
+2. Select a license type, either **C3928_Single-User** or **C3928_Single-User_Evaluation** (which requires a new activation code every 3 months).
+
+**Contact the project manager for the activation code.**
+
+
+3. Enter the copied activation code in the software's designated window and activate it online.
+
+.. image:: media_en/image10.png
+    :align: center
+
+
+4. Upon successful activation, a **"SUCCESSFULLY"** message will appear at the bottom-left corner. The upper window will display all activated licenses. (The activation codes for EB tools from different chip vendors and versions will be uniformly displayed by this tool.)
+
+For example:
+
+.. image:: media_en/image11.png
+    :align: center
+
+
+5. After activation, click **"Exit"** to close the software.
+
+Offline Activation
+---------------------------------------------------------------------
+If the computer cannot access the internet, follow these steps for offline activation:
+
+1. Enter the activation code in the Activation Code window and click **"Create Activation Request"**.
+
+.. image:: media_en/image12.png
+    :align: center
+
+Choose the path to generate the activation request file, e.g., save it to the desktop (default file name):
+
+.. image:: media_en/image13.png
+    :align: center
+
+
+3. Send the activation request file (.xml) to Horizon. Horizon will process the file and provide an authorization file for each.
+
+
+4. On the offline computer, use the received authorization file by clicking **"Process Activation"** and selecting the file.
+
+.. image:: media_en/image14.png
+    :align: center
+
+
+5. Confirm activation success.
+
+.. image:: media_en/image15.png
+    :align: center
+
+**Note:**
+
+The "Expire Date" field shows the license expiration date.
+
+**Do not activate unnecessarily unless required for work.**
+
+
+[Important] Line Ending Issues with Tool Files on Different Operating Systems ❗❗❗
+==========================================================================================================================================
+Due to differences in line endings between Linux (`LF`) and Windows (`CRLF`), Git’s default configuration may convert line endings automatically during uploads. To make sure proper functionality of the EB tool plugins, configure Git as follows:
+
+Windows User Account
+---------------------------------------------------------------------
+.. code:: c
+                                      
+    git config --global core.autocrlf false
+
+Confirm the configuration in the `.gitconfig` file under your user account.
+
+.. image:: media_en/image16.png
+    :align: center
+
+**Make sure that `core.autocrlf` is configured successfully.**
+
+**It is recommended to pull and commit EB tool-related development content in Windows.**
+
+Verifying Installation Success
+=====================================================================
+
+Open the Software
+---------------------------------------------------------------------
+Double-click the EB Tresos Studio 29.3 shortcut.
+- If no errors occur, the installation was successful.
+
+.. image:: media_en/image17.png
+    :align: center
+
+- If license activation fails or mismatches, errors may occur.
+
+In this case, follow the activation steps again:
+
+1. Click **Return** to remove the mismatched license.
+
+
+2. Use the new activation code to reactivate. Failing to **Return** will waste license count resources.
+
+.. image:: media_en/image18.png
+    :align: center
+
+Limit **Return** operations to three or fewer.
+
+Import a Project
+---------------------------------------------------------------------
+1. Copy the plugin package from the repository into the `plugin` directory of the installed EB path. You can import existing projects to verify whether the configuration, compilation, and other functionalities are working correctly.
+
+The folders under dev_j6\\mcu\\McalCdd represent the EB plugin packages for various modules. Copy them to the plugin path. For example:
+
+.. image:: media_en/image19.png
+    :align: center
+
+
+2. Restart the EB tool and import an existing project.
+
+.. image:: media_en/image20.png
+    :align: center
+
+No errors during import:
+
+.. image:: media_en/image21.png
+    :align: center
+
+No errors during compilation:
+
+.. image:: media_en/image22.png
+    :align: center
+
+The installation validation for J6 EB is complete.

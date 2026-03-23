@@ -1,0 +1,130 @@
+J6X STL Overview
+====================================================================================
+
+The J6X chip, built on the Journey 6 architecture, provides high-performance computing capabilities for building Advanced Driver Assistance Systems (ADAS) applications that require powerful heterogeneous computing performance. It enables competitive system safety solutions within specific ODDs (such as highways, urban expressways, and certain urban roads).
+
+By integrating a rich set of deep learning engines, general-purpose computing processors, image signal processors, dedicated hardware accelerators (for computer vision) and real-time processors that meet functional safety requirements, the chip incorporates the next-generation BPU Nash (Brain Processing Unit) AI engine.
+In addition to enhancing the performance of mainstream convolutional neural networks, the new BPU Nash architecture is also optimized for advanced transformer neural networks, achieving higher performance. Moreover, the J6X chip integrates an ASIL-D MCU with abundant dedicated resources, including real-time computing capabilities, on-chip SRAM, peripherals, and I/Os. These features make it suitable for deploying real-time and safety-related applications such as decision-making, control, and safety monitoring.
+
+J6X SafetyLib Overview
+---------------------------------------------------------------------------------
+
+.. image:: ./media_en/safetylib_overview_en.png
+
+The J6X Safety Test Library (hereafter referred to as J6X SafetyLib) implements the software safety mechanisms of the J6X chip, including testing of internal SoC IP modules and drivers for hardware safety mechanisms. It helps users achieve functional safety requirements based on the J6X platform.
+
+The SafetyLib covers two safety domains: the Main Domain and the MCU Domain. The Main Domain SafetyLib is designed and developed as an ASIL-B SEooC (Safety Element out of Context), while the MCU Domain SafetyLib is designed and developed as an ASIL-D SEooC(Safety Element out of Context). By integrating SafetyLib into a J6X-based controller, a single J6X controller can achieve ISO 26262 ASIL-B safety level, with the MCU Domain on the same controller reaching up to ASIL-D.
+
+The goal of J6X SafetyLib is to fulfill the safety requirements described in the J6X Safety Manual. This primarily includes: decomposing the safety requirements from the J6X SoC safety concept into hardware and software requirements, implementing the associated safety mechanisms, and providing user integration APIs and development guide for J6X SafetyLib software.
+
+Development Scope
+---------------------------------------------------------------------------------
+
+The development scope of this manual primarily covers Main Domain functional safety development, specifically including IP STL and monitoring software development on the Acore main firmware, BPU firmware, and VDSP firmware; and MCU Domain functional safety development, covering IP STL and monitoring software development on MCU software and HSM firmware. The detailed functional safety development content includes the following:
+
+Functional Safety Development on Acore Software:
+
+-  Self-test: Software boot-time injection self-test with integration of the Acore Sbist test library
+
+-  SoC fault collection and handling (FCHM)
+
+-  Main Domain IP test library (STL) and ASIL-B compliant STL packages
+
+-  Main Domain FUSA diagnostic software framework
+
+-  Acore heartbeat monitoring and watchdog mechanisms
+
+Functional Safety Development on BPU Firmware:
+
+-  BPU IP test library (STL) and ASIL-B compliant STL packages
+
+-  BPU firmware heartbeat monitoring and watchdog mechanisms
+
+Functional Safety Development on VDSP Firmware:
+
+-  VDSP IP test library (STL) and ASIL-B compliant STL packages
+
+-  VDSP firmware heartbeat monitoring and watchdog mechanisms
+
+Functional Safety Development on MCU Domain:
+
+-  Self-test: Software boot-time injection self-test with integration of the R52 Sbist test library
+
+-  BIST tests: MBIST and LBIST, with the Self-Test Control Unit (STCU)
+
+-  SoC fault collection and handling (FCHM)
+
+-  MCU IP test library (STL) and ASIL-D compliant STL packages
+
+-  Power & temperature monitoring
+
+-  MCU Domain FuSa diagnostic software framework
+
+-  MCU Domain heartbeat monitoring and watchdog mechanisms
+
+-  Isolation to prevent memory and timing interference, supported by third-party AUTOSAR
+
+-  End-to-end protected safe communication, supported by third-party AUTOSAR
+
+Functional Safety Development on HSM Firmware:
+
+-  HSM IP test library (STL) and ASIL-D compliant STL packages
+
+-  Make sure boot security through the secure boot process (refer to :doc:`Secure Boot <../../j6_security/secure_boot/index>` for details)
+
+-  HSM firmware watchdog mechanism
+
+J6X SoC Safety Design Goals
+---------------------------------------------------------------------------
+
+.. image:: ./media_en/Safety_goal.png
+   :align: center
+   :alt:
+
+The overall functional safety goal for a single J6X system solution: ASIL-B.
+
+-  Support for safety applications: The Main Domain should support execution of upper-layer applications up to ASIL-B, while the MCU Domain should support execution of upper-layer applications up to ASIL-D
+
+-  Support for single-chip safety status: Enable fault silence and error reporting
+
+-  Support for single-chip hardware systems to achieve ASIL-B level
+
+-  Support for perception functions at ASIL-B
+
+-  Support for fusion functions at ASIL-B
+
+-  Support for path planning functions at ASIL-B
+
+-  Support for vehicle control functions at ASIL-D
+
+-  Support for functional degradation in case of partial failures of the single SoC
+
+J6X FuSa L3SS Monitoring Overview
+----------------------------------------------------------------------------
+
+FUSA errors on the J6X chip are classified into two categories: Critical Faults (CF) and Non-Critical Faults (NCF). All FUSA errors of J6X SoC IP can be configured via software FCHM as either CF or NCF errors.
+A-FCHM is used to collect and handle NCF errors from the Acore. R-FCHM is used to collect and handle NCF errors from the MCU, CF errors from the Acore, and CF errors from the MCU. For errors configured as CF by FCHM, whether in the Main Domain or MCU Domain, the FCHM FUSA error signals are reported directly to the R-FCHM on the J6X embedded MCU side, where the MCU Domain handles error processing and reporting. For NCF errors in the MCU Domain, FUSA errors are also reported to L2_FCHM on the MCU Domain, then forwarded to R-FCHM, ultimately generating an Rcore interrupt. The corresponding interrupt handling and error reporting are performed by the IP STL module in the MCU SafetyLib.
+External PMICs can monitor software and hardware CF errors on the embedded MCU via error indication pins and by feeding the external watchdog periodically.
+
+
+.. image:: ./media_en/FuSa_L3SS-en-qnx.png
+   :align: center
+   :alt:
+
+-  L1SS Monitoring: Responsible for fault detection and diagnosis in both the OS driver layer and user space. It consists of two parts: a fault diagnosis service running in user space and a fault diagnosis driver running in the driver layer.
+
+-  L2SS Monitoring: Runs on the embedded lockstep MCU safety island. It monitors and diagnoses the overall OS state of the Main Domain, detects and recovers from all SoC fatal hardware faults, aggregates all software and hardware diagnostic errors on the SoC, and supports voltage and temperature monitoring.
+
+-  L3SS Monitoring: Supports recovery from critical faults by rebooting the SoC, and monitors the software execution status on the embedded MCU safety island using an external watchdog.
+
+J6X SafetyLib Software Development Environment
+---------------------------------------------------------------------------------
+-  Acore main development platform/OS: QNX
+-  Development and compilation tool: QCC 8.0.2
+-  MCU main development platform/OS: Autosar CP
+
+-  Development standard / specification: Standard C language
+
+.. Note::
+
+    The actual development environment shall be determined according to the environment used by the customer.

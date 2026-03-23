@@ -1,0 +1,151 @@
+集成指导
+=====================================================================
+
+配置
+---------------------------------------------------------------------
+- 对于可勾选配置项，通过点击勾选框以决定功能是否在驱动中启用。
+- 对于可编辑数值配置项，通过编辑数值以决定参数在驱动中的具体值。
+- 对于下拉可选配置项，通过选择某一选项以决定参数在驱动中的生效类型。
+- Gpt使用的Timer的时钟频率参考：:ref:`配置 <Clock Config>`。
+
+举例：GptGeneral
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+GptGeneral配置集为GPT模块不特定于硬件Channel的通用配置，以下为一种参考配置：
+
+GptGeneral 参考配置
+
+.. image:: media/image2.png
+    :align: center
+
+
+.. image:: media/image3.png
+    :align: center
+
+举例：GptChannelConﬁguration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+GptChannelConﬁguration配置集为Gpt Channel的相关配置，以下为一种参考配置：
+
+(其中，逻辑Channel0映射的硬件Channel为Instance2 Channel0，模式为One-Shot，通知回调默认为NULL_PTR)
+
+.. image:: media/image4.png
+    :align: center
+
+初始化和调度
+---------------------------------------------------------------------
+GPT驱动初始化函数为void Gpt_Init(const Gpt_ConfigType * ConfigPtr)。
+
+GPT模块没有周期调度。
+
+时序图
+---------------------------------------------------------------------
+
+如下序列图来自AUTOSAR_SWS_GPTDriver.pdf。
+
+GPT init
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media/image8.png
+    :align: center
+
+GPT continuous mode
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media/image5.png
+    :align: center
+
+GPT one-shot mode
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media/image6.png
+    :align: center
+
+Disable/Enable Notifications
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media/image7.png
+    :align: center
+
+Memmap
+---------------------------------------------------------------------
++---------------------------------------+---------------+-------------------------+
+| **Section name**                      | **Type of     | **Description**         |
+|                                       | section**     |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | Start of Memory Section |
+| Gpt_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration | for Config Data         |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | End of Memory Section   |
+| Gpt_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data         |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+| Gpt_START_SEC_CODE                    | Code          | Start of memory Section |
+|                                       |               | for Code                |
++---------------------------------------+---------------+-------------------------+
+| Gpt_STOP_SEC_CODE                     | Code          | End of memory Section   |
+|                                       |               | for Code                |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| Gpt_START_SEC_VAR_CLEARED_UNSPECIFIED |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with zero   |
+|                                       |               | after every reset.      |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| Gpt_STOP_SEC_VAR_CLEARED_UNSPECIFIED  |               |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | Start of Memory Section |
+| Gpt_START_SEC_VAR_CONST_UNSPECIFIED   |               | for Constant Data       |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | End of Memory Section   |
+| Gpt_STOP_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data       |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| Gpt_START_SEC_VAR_INIT_UNSPECIFIED    |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with        |
+|                                       |               | certain values after    |
+|                                       |               | every reset.            |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| Gpt_STOP_SEC_VAR_INIT_UNSPECIFIED     |               |                         |
++---------------------------------------+---------------+-------------------------+
+
+GPT多核支持
+---------------------------------------------------------------------
+
+多核限制性说明
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Core0调用Gpt_Init，完成所有Gpt的Channel初始化，Gpt的使用需在初始化完成之后。
+
+* GPT的每个Timer资源（Instance）包含4路Channel资源，Channel是最小颗粒度，可以独立被Task调用，不绑定核心，如：
+
+  Instance_2_Channel_0 -> Task_0 -> Core0
+
+  Instance_2_Channel_1 -> Task_1 -> Core1
+
+* GPT的每个Instance的Channel中断由OS配置工具统一管理，用户根据自己的需要，将中断配置到核心。
+
+多核使用说明
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+EB配置多个Channel使用（Channel以实际为准）：
+
+.. image:: media/image9.png
+    :align: center
+
+OS配置Channel中断到需要的Core上（中断号以实际为准），GPT Channel的调用和中断响应是否在同一核心可以由用户自己决定：
+
+.. image:: media/image11.png
+    :align: center
+
+
+.. image:: media/image12.png
+    :align: center
+
+用户根据需求，配置不同Instance的不同Channel，在统一的init之后，通过Gpt_StartTimer接口被绑定核心的Task调用：
+
+.. image:: media/image10.png
+    :align: center
+

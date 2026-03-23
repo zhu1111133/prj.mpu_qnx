@@ -1,0 +1,9 @@
+.. generated toc file
+
+GDC GUI工具使用指南
+====================
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6_media_debug_gdc_GDC_GUI_TOOL_debug.rst

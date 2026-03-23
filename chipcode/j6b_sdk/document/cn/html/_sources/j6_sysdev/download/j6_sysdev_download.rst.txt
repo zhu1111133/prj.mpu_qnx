@@ -1,0 +1,148 @@
+J6X 支持的存储介质
+====================
+
+
+J6X支持的存储介质包括：eMMC和NOR Flash。
+
+存储介质共存情况
+-------------------
+
+eMMC和NOR Flash可以接入到同一个板子中。
+
+
+.. _download_config:
+
+刷写方法
+===========
+
+.. <!-- Hbupdate
+.. -----------
+
+.. @TODO: 请参考专门的文档：:doc:`J6X升级工具使用指南 <../../pc_tools/download_tool/index>` -->
+
+.. _section-Fastboot:
+
+Fastboot
+--------------
+
+以上的所有存储介质都可以通过 `fastboot` 命令来刷写。
+
+进入fastboot模式
+~~~~~~~~~~~~~~~~~~~~~
+
+重启开发板，在U-Boot倒计时结束前，ENTER打断，进入U-Boot命令行，执行以下命令：
+
+::
+
+   Hobot$ fastboot udp
+
+
+Fastboot版本
+~~~~~~~~~~~~~~~~
+
+.. note::
+
+   早期版本的fastboot版本对UDP的支持比较差，需要使用高版本的fastboot。
+
+   建议版本：29.0.6 以及之后的版本
+
+   fastboot version 29.0.6-6198805
+
+切换刷写介质
+~~~~~~~~~~~~~~~
+
+J6X fastboot 支持同时刷写eMMC和NOR Flash。可以在服务器端通过如下命令来切换：
+
+::
+
+   # eMMC
+   fastboot oem interface:blk
+   # NOR Flash
+   fastboot oem interface:mtd
+
+
+单分区刷写命令
+~~~~~~~~~~~~~~~~~
+
+服务器端执行：
+
+::
+
+   fastboot flash boot_a ${image_base}/boot.img
+
+全部刷写
+~~~~~~~~~~~
+
+J6X源码（参考 :doc:`Build与生成镜像 <../build/index>`）整编之后，会在$HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages目录下产生fastboot刷写所需的全部文件，包括刷写脚本。
+
+当板子进入刷写模式之后即可开始刷写。
+
+服务器端执行：
+
+::
+
+   ./flash_all.sh
+
+
+刷写方式
+~~~~~~~~~~~~~~~~
+
+
+Fastboot UDP
+^^^^^^^^^^^^^^^^^
+
+此方式通过网络刷写镜像，需要开发板连接的网络支持DHCP，且U-Boot中已经配置好IP地址、网络掩码、网关等信息。
+
+刷写前，服务器端执行如下命令：
+
+::
+
+   export ANDROID_SERIAL=udp:xx.xx.xx.xx:5554 # 其中xx.xx.xx.xx更换为板子所配IP
+
+板端（U-Boot）：
+
+::
+
+   Hobot$ fastboot udp
+
+随后进行刷写。
+
+
+.. _section-dd:
+
+使用 `dd` 命令刷写
+-------------------------------------------------------------
+
+.. _section-load_image:
+
+进入kernel命令行。
+
+1. 先将分区镜像文件下载到文件系统中，如放在 `/userdata/image.img`。
+2. 查看分区信息 `ls /userdata/block/platform/by-name/` 找到对应设备节点。
+3. 用 `dd` 命令将 `app.img` 写到app_a分区。
+
+.. code:: text
+
+   dd if=/userdata/app.img of=/userdata/block/platform/by-name/app_a oflag=direct bs=1M
+
+
+.. note::
+
+    如果要刷写NOR Flash分区，kernel下 `dd` 命令 **不能** 使用 `oflag=direct` 参数。具体方法可以参看 :doc:`虚拟xSPI NOR Flash使用指南 <../storage/flash/index>` 。
+
+版本号获取
+===========
+
+
+指定镜像版本号获取，在内核命令行执行以下命令：
+
+.. code:: text
+
+   Release版本：cat /etc/version
+   SDK版本：cat /etc/hb_sdk_version
+   OPTEE版本：cat /proc/version_optee
+   U-Boot/SPL版本：cat /proc/bootloader_log | grep U-Boot | head -n 1
+   BPU版本，启动BPU后查看版本：cat /sys/devices/system/bpu/bpu0/fw_version
+   VDSP版本，启动VDSP后查看版本：cat /sys/class/remoteproc/remoteproc1/version
+   BL31版本：cat /proc/bl31_debug/version
+   HSM版本：cat /proc/version_hsm # 仅限secure boot

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# ddr version driver
+#
+
+config DDR_VERSION
+	tristate "DDR version driver"
+	default y

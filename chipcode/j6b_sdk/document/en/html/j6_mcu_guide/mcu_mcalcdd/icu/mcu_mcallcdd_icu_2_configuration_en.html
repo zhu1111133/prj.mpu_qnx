@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.9.3. Configuration Description</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="3.9.4. API" href="mcu_mcallcdd_icu_3_api_en.html" />
+    <link rel="prev" title="3.9.2. Overview" href="mcu_mcallcdd_icu_1_overview_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_mcalcdd/icu/mcu_mcallcdd_icu_2_configuration_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 3.9.3. Configuration Description </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.9. </span>Icu User Manual</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_os_dev_guide/index.html" class="md-nav__link">1. MCU Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_intergration_en.html" class="md-nav__link">2. MCU Functional Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">3.1. ADC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../can_pro/index.html" class="md-nav__link">3.2. CAN_Pro User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto/index.html" class="md-nav__link">3.3. Crypto User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../dio/index.html" class="md-nav__link">3.4. DIO User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">3.5. ETH User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">3.6. Pwm User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">3.7. FLS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">3.8. GPT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3.9. Icu User Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_icu_0_introduction_en.html" class="md-nav__link">3.9.1. Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_icu_1_overview_en.html" class="md-nav__link">3.9.2. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.9.3. Configuration Description </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.9.3. Configuration Description</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-icu-mcu-mcallcdd-icu-2-configuration-en--page-root" class="md-nav__link">3.9.3. Configuration Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configuration-concept" class="md-nav__link">3.9.3.1. Configuration Concept</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configuration-classes" class="md-nav__link">3.9.3.1.1. Configuration Classes</a>
+        </li>
+        <li class="md-nav__item"><a href="#variant" class="md-nav__link">3.9.3.1.2. Variant</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#version-parameters" class="md-nav__link">3.9.3.2. Version Parameters</a>
+        </li>
+        <li class="md-nav__item"><a href="#eb-tresos-configurations" class="md-nav__link">3.9.3.3. EB Tresos Configurations</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_icu_3_api_en.html" class="md-nav__link">3.9.4. API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_icu_4_integration_en.html" class="md-nav__link">3.9.5. Integration Guide</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">3.10. Mcu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">3.11. PORT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">3.12. SPI User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">3.13. WDG User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">3.14. CPUSYS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_firewall/index.html" class="md-nav__link">3.16. Firewall User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">3.19. UART User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">3.20. RTC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">3.21. I2C User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">3.22. CRC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">3.23. J6 EB Installation Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_boot/index.html" class="md-nav__link">3.24. MCU Boot User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">3.26. OTA User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-icu-mcu-mcallcdd-icu-2-configuration-en--page-root" class="md-nav__link">3.9.3. Configuration Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configuration-concept" class="md-nav__link">3.9.3.1. Configuration Concept</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configuration-classes" class="md-nav__link">3.9.3.1.1. Configuration Classes</a>
+        </li>
+        <li class="md-nav__item"><a href="#variant" class="md-nav__link">3.9.3.1.2. Variant</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#version-parameters" class="md-nav__link">3.9.3.2. Version Parameters</a>
+        </li>
+        <li class="md-nav__item"><a href="#eb-tresos-configurations" class="md-nav__link">3.9.3.3. EB Tresos Configurations</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="configuration-description">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-icu-mcu-mcallcdd-icu-2-configuration-en--page-root"><span class="section-number">3.9.3. </span>Configuration Description<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-icu-mcu-mcallcdd-icu-2-configuration-en--page-root" title="Link to this heading">¶</a></h1>
+<p>This chapter describes all configuration parameters related to the ICU module, including the configuration options required by the AUTOSAR ICU module standard document and provided by the J6X chip features.</p>
+<section id="configuration-concept">
+<h2 id="configuration-concept"><span class="section-number">3.9.3.1. </span>Configuration Concept<a class="headerlink" href="#configuration-concept" title="Link to this heading">¶</a></h2>
+<section id="configuration-classes">
+<h3 id="configuration-classes"><span class="section-number">3.9.3.1.1. </span>Configuration Classes<a class="headerlink" href="#configuration-classes" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Item</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Pre-compile time</p></td>
+<td><p>All code and data is decided before the
+compiler runs</p></td>
+</tr>
+<tr class="row-odd"><td><p>Link time</p></td>
+<td><p>No data is added when compiling a code, the
+data is added from other modules by the linker
+during the linking phase</p></td>
+</tr>
+<tr class="row-even"><td><p>Post-build time</p></td>
+<td><p>The data used in the code is not added to the
+code after the compilation and linking is
+completed. Instead, the code accesses the data
+via a pointer to a specific flash address. This
+data is typically provided during the
+manufacturing process or programmed
+post-manufacturing (e.g., during device
+provisioning or calibration).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="variant">
+<h3 id="variant"><span class="section-number">3.9.3.1.2. </span>Variant<a class="headerlink" href="#variant" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Item</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>VARIANT-PRE-COMPILE</p></td>
+<td><p>This variant is only allowed to include
+parameters that are configured to be
+pre-compile time</p></td>
+</tr>
+<tr class="row-odd"><td><p>VARIANT-LINK-TIME</p></td>
+<td><p>This variant is only allowed to include
+parameters that are configured as Pre-compile
+time and Link time.</p></td>
+</tr>
+<tr class="row-even"><td><p>VARIANT-POST-BUILD</p></td>
+<td><p>This variant is only allowed to include
+parameters that are configured as Pre-compile
+time, Link time and Post-build time.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="version-parameters">
+<h2 id="version-parameters"><span class="section-number">3.9.3.2. </span>Version Parameters<a class="headerlink" href="#version-parameters" title="Link to this heading">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Item</strong></p></td>
+<td><p><strong>File</strong></p></td>
+<td><p><strong>Value</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Icu_VENDOR_ID</p></td>
+<td><p>Icu.c</p></td>
+<td><p>196</p></td>
+<td><p>Vendor Id according to
+AUTOSAR vendor list</p></td>
+</tr>
+<tr class="row-odd"><td><p>Icu_MODULE_ID</p></td>
+<td><p>Icu.c</p></td>
+<td><p>122</p></td>
+<td><p>Module Id according to
+AUTOSAR module list</p></td>
+</tr>
+<tr class="row-even"><td><p>Icu_AR_RELEASE_MAJOR_VERSION_C</p></td>
+<td><p>Icu.c</p></td>
+<td><p>4</p></td>
+<td><p>Major version number of
+AUTOSAR specification</p></td>
+</tr>
+<tr class="row-odd"><td><p>Icu_AR_RELEASE_MINOR_VERSION_C</p></td>
+<td><p>Icu.c</p></td>
+<td><p>4</p></td>
+<td><p>Minor version number of
+AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p>Icu_AR_RELEASE_REVISION_VERSION_C</p></td>
+<td><p>Icu.c</p></td>
+<td><p>0</p></td>
+<td><p>Revision version number
+of AUTOSAR specification</p></td>
+</tr>
+<tr class="row-odd"><td><p>Icu_SW_MAJOR_VERSION_C</p></td>
+<td><p>Icu.c</p></td>
+<td><p>1</p></td>
+<td><p>Major version number of
+this driver</p></td>
+</tr>
+<tr class="row-even"><td><p>Icu_SW_MINOR_VERSION_C</p></td>
+<td><p>Icu.c</p></td>
+<td><p>0</p></td>
+<td><p>Minor version number of
+this driver</p></td>
+</tr>
+<tr class="row-odd"><td><p>Icu_SW_PATCH_VERSION_C</p></td>
+<td><p>Icu.c</p></td>
+<td><p>0</p></td>
+<td><p>Patch version number of
+this driver</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="eb-tresos-configurations">
+<h2 id="eb-tresos-configurations"><span class="section-number">3.9.3.3. </span>EB Tresos Configurations<a class="headerlink" href="#eb-tresos-configurations" title="Link to this heading">¶</a></h2>
+<p><strong>Container: Icu</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Module Name</strong></p></td>
+<td><p>Icu</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Module Description</strong></p></td>
+<td><p>Configuration of the Icu (Input
+Capture Unit) module.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Post-Build Variant Support</strong></p></td>
+<td><p>true</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Supported Config Variants</strong></p></td>
+<td><p>VARIANT-POST-BUILD,
+VARIANT-PRE-COMPILE</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Included
+Containers</strong></p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Container Name</strong></p></td>
+<td><p><strong>Multiplicity</strong></p></td>
+<td><p><strong>Scope /
+Dependency</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>IcuConfigSet</p></td>
+<td><p>1</p></td>
+<td><p>This container
+contains the
+configuration
+parameters and sub
+containers of the
+AUTOSAR Icu module.</p></td>
+</tr>
+<tr class="row-even"><td><p>IcuGeneral</p></td>
+<td><p>1</p></td>
+<td><p>Configuration of
+general ICU
+parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p>IcuOptionalApis</p></td>
+<td><p>1</p></td>
+<td><p>This container
+contains all
+configuration
+switches for
+configuring optional
+API services of the
+ICU driver.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Container: IcuGeneral</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container Name</strong></p></td>
+<td><p>IcuGeneral</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Configuration of general ICU
+parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuDevErrorDetect</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuDevErrorDetect</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent Container</strong></p></td>
+<td><p>IcuGeneral</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Switches the development
+error detection and
+notification on or off.</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>. true: detection and
+notification is enabled.</p>
+<p>. false: detection and
+notification is disabled.</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default value</strong></p></td>
+<td><p>false</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter :IcuDebounceEnable</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuDebounceEnable</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent Container</strong></p></td>
+<td><p>IcuGeneral</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Whether to enable the debounce function</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td colspan="3"><p>. true: enable Debounce function</p>
+<p>. false: disable Debounce function</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default value</strong></p></td>
+<td><p>false</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Container: IcuOptionalApis</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container Name</strong></p></td>
+<td><p>IcuOptionalApis</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This container contains all
+configuration switches for
+configuring optional API services
+of the ICU driver.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuDeInitApi</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuDeInitApi</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuOptionalApis</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Adds / removes
+the service
+Icu_DeInit()
+from the code.</p>
+<p>true:
+Icu_DeInit()
+can be used.</p>
+<p>false:
+Icu_DeInit()
+can not be
+used.</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default
+value</strong></p></td>
+<td><p>true</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuEdgeCountApi</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuEdgeCountApi</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuOptionalApis</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Adds / removes
+all services
+related to the
+edge counting
+functionality
+as</p>
+<p>listed below,
+from the code:
+Icu_ResetEdgeCount(),</p>
+<p>Icu_Ena
+bleEdgeCount(),
+Icu_DisableEdgeCount(),</p>
+<p>Icu_GetEdgeNumbers().</p>
+<p>true: The
+services listed
+above can be
+used.</p>
+<p>false: The
+services listed
+above can not
+be used.</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default
+value</strong></p></td>
+<td><p>true</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuEdgeDetectApi</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuEdgeDetectApi</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuOptionalApis</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Adds / removes
+the services
+related to the
+edge detection
+functionality,
+from the code:</p>
+<p>Icu_Enable
+EdgeDetection()
+and
+Icu_DisableEdgeDetection().</p>
+<p>true: These
+services can be
+used.</p>
+<p>false: These
+services can
+not be used.</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Ecuc
+BooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default
+value</strong></p></td>
+<td><p>true</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuEnableWakeupApi</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuEnableWakeupApi</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuOptionalApis</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Adds / removes the service
+Icu_EnableWakeup() from the
+code. true: Icu_EnableWakeup()
+can be used.</p>
+<p>false: Icu_EnableWakeup() can
+not be used.</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default
+value</strong></p></td>
+<td><p>true</p></td>
+<td colspan="2"></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>local</p></td>
+<td colspan="2"></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td colspan="2"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuGetDutyCycleValuesApi</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuGetDutyCycleValuesApi</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuOptionalApis</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Adds / removes
+the service
+Icu_GetDutyCycleValues()
+from the code.
+true:
+Icu_GetDutyCycleValues()
+can be used.</p>
+<p>false:
+Icu_GetDutyCycleValues()
+can not be
+used.</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Ecuc
+BooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default
+value</strong></p></td>
+<td><p>true</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuGetInputStateApi</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuGetInputStateApi</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuOptionalApis</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Adds / removes
+the service
+Icu_GetInputState()
+from the code.
+true:
+Icu_GetInputState()
+can be used.</p>
+<p>false:
+Icu_GetInputState()
+can not be
+used.</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Ecuc
+BooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default
+value</strong></p></td>
+<td><p>true</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuGetTimeElapsedApi</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuGetTimeElapsedApi</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuOptionalApis</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Adds / removes
+the service
+Icu_GetTimeElapsed()
+from the code.
+true:
+Icu_GetTimeElapsed()
+can be used.</p>
+<p>false:
+Icu_GetTimeElapsed()
+can not be
+used.</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Ecuc
+BooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default
+value</strong></p></td>
+<td><p>true</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuGetVersionInfoApi</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuGetVersionInfoApi</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuOptionalApis</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Adds / removes
+the service
+Icu_GetVersionInfo()
+from the code.
+true:
+Icu_GetVersionInfo()
+can be used.</p>
+<p>false:
+Icu_GetVersionInfo()
+can not be
+used.</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Ecuc
+BooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default
+value</strong></p></td>
+<td><p>true</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuSetModeApi</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuSetModeApi</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuOptionalApis</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Adds / removes
+the service
+Icu_SetMode()
+from the code.</p>
+<p>true:
+Icu_SetMode()
+can be used.</p>
+<p>false:
+Icu_SetMode()
+can not be
+used.</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Ecuc
+BooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default
+value</strong></p></td>
+<td><p>true</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuSignalMeasurementApi</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuSignalMeasurementApi</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuOptionalApis</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Adds / removes
+the services
+Icu_StartSignalMeasurement()
+and
+Icu_StopSignalMeasurement()
+from the code.</p>
+<p>true:
+Icu_StartSignalMeasurement()
+and
+Icu_StopSignalMeasurement()
+can be used.</p>
+<p>false:
+Icu_StartSignalMeasurement()
+and
+Icu_StopSignalMeasurement()
+can not be
+used.</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Ecuc
+BooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default
+value</strong></p></td>
+<td><p>true</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuTimestampApi</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuTimestampApi</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuOptionalApis</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Adds / removes all services
+related to the timestamping
+functionality as listed below
+from the code:
+Icu_StartTimestamp(),
+Icu_StopTimestamp(),
+Icu_GetTimestampIndex().</p>
+<p>true: The services listed above
+can be used.</p>
+<p>false: The services listed above
+can not be used.</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucBooleanParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default
+value</strong></p></td>
+<td><p>true</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Container: IcuChannel</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container Name</strong></p></td>
+<td><p>IcuChannel</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Configuration of an individual
+ICU channel.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuChannelId</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuChannelId</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuChannel</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Channel Id of
+the ICU
+channel. This
+value will be
+assigned to the
+symbolic name
+derived of the
+IcuChannel
+container short
+name.</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Ecuc
+IntegerParamDef
+(Symbolic Name
+generated for
+this parameter)</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 255</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+value</strong></p></td>
+<td><p>0</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuDefaultStartEdge</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuDefaultStartEdge</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuChannel</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Configures the
+default-activation-edge which
+shall be used for this channel
+if there</p>
+<p>was no activation-edge
+configured by the call of
+service</p>
+<p>Icu_SetActivationCondition().</p>
+<p>In case the Measurement Mode is
+“IcuSignalMeasurement” and the
+properties</p>
+<p>“DutyCycle” or “Period” are set,
+the edge configured here is used
+as Default Period Start Edge.</p>
+<p>Implementation Type:
+Icu_ActivationType</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucEnumerationParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>ICU_BOTH_EDGES</p></td>
+<td><p>As
+default,
+both
+edges
+are
+used.</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>ICU_FALLING_EDGE</p></td>
+<td><p>As
+default,
+falling
+edge
+is the
+used.</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>ICU_RISING_EDGE</p></td>
+<td><p>As
+default,
+rising
+edge
+is the
+used.</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>scope: local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuMeasurementMode</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuMeasurementMode</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuChannel</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Configures the
+measurement mode
+of this channel.</p>
+<p>Implementation
+Type:
+Icu_MeasurementModeType</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucE
+numerationParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>ICU_MODE_EDGE_COUNTER</p></td>
+<td><p>The channel is used
+to count the</p>
+<p>edges which are
+configured by the
+call of the service</p>
+<p>Icu_SetActivationCondition().</p>
+<p>The following API
+services support
+this mode:</p>
+<p>Icu_EnableEdgeCount()</p>
+<p>Icu_DisableEdgeCount()</p>
+<p>Icu_GetEdgeNumbers()</p>
+<p>Icu_ResetEdgeCount()</p>
+<p>This mode can only
+be configured if
+IcuEdgeCountApi is
+switched on.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>ICU_MODE_SIGNAL_EDGE_DETECT</p></td>
+<td><p>The channel is used
+for detecting the
+edges which are
+configured by the
+call of the service</p>
+<p>Icu_SetActivationCondition().</p>
+<p>The following API
+services support
+this mode:</p>
+<p>Icu_EnableNotification()</p>
+<p>Icu_DisableNotification()</p>
+<p>Icu_GetInputState()</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>ICU_MODE_
+SIGNAL_MEASUREMENT</p></td>
+<td><p>The channel is used
+to measure</p>
+<p>different times
+between various</p>
+<p>configurable edges.
+The configuration of
+the period-start
+edges are done by
+configuration and
+cannot be changed
+during runtime.</p>
+<p><em>The following API
+services support
+this</em></p>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td></td>
+<td><p>mode:</p>
+<p>Icu_GetTimeElapsed()</p>
+<p>Icu_GetDutyCycleValues()</p>
+<p>Icu_GetInputState()</p>
+<p>This mode can only
+be configured if at
+least one of the
+following switches
+are set to “true”:</p>
+<p>IcuGetDutyCycleValuesApi</p>
+<p>IcuGetTimeElapsedApi</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>ICU_MODE_TIMESTAMP</p></td>
+<td><p>The channel is used
+to capture timer
+values on the edges
+which are</p>
+<p>configured by the
+call of the service
+Icu_SetActivationCondition().</p>
+<p>The following API
+services support
+this mode:</p>
+<p>Icu_StartTimestamp()</p>
+<p>Icu_StopTimestamp()</p>
+<p>Icu_GetTimestampIndex()</p>
+<p>This mode can only
+be configured if
+IcuTimeStampApi is
+switched on.</p>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>scope: local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>dependency: The
+possible
+measurement modes
+are depending on
+the pre-processor
+switches, which
+enable/disable
+optional API
+services.</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuChannelEcucPartitionRef</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuChannelEcucPartitionRef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuChannel</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Maps an ICU
+channel to zero
+or multiple
+ECUC partitions
+to limit the</p>
+<p>access to this
+channel. The
+ECUC partitions
+referenced are
+a subset of the
+ECUC partitions
+where the ICU
+driver is
+mapped to.</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>0..*</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Reference to [
+EcucPartition ]</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant</strong></p></td>
+<td><p>true</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>scope: local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Included
+Containers</strong></p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Container Name</strong></p></td>
+<td><p><strong>Multiplicity</strong></p></td>
+<td><p><strong>Scope /
+Dependency</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>IcuSignalEdgeDetection</p></td>
+<td><p>0..1</p></td>
+<td><p>This container
+contains the
+configuration
+(parameters) in case
+the measurement mode
+is
+“IcuSignalEdgeDetection”</p></td>
+</tr>
+<tr class="row-even"><td><p>IcuSignalMeasurement</p></td>
+<td><p>0..1</p></td>
+<td><p>This container
+contains the
+configuration
+(parameters) in case
+the measurement mode
+is
+”
+IcuSignalMeasurement”</p></td>
+</tr>
+<tr class="row-odd"><td><p>IcuTimestampMeasurement</p></td>
+<td><p>0..1</p></td>
+<td><p>This container
+contains the
+configuration
+(parameters) in case
+the measurement mode
+is “IcuTimestamp”</p></td>
+</tr>
+<tr class="row-even"><td><p>IcuWakeup</p></td>
+<td><p>0..1</p></td>
+<td><p>This container
+contains the
+configuration
+(parameters) needed
+to configure a wakeup
+capable channel</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Container: IcuSignalEdgeDetection</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container Name</strong></p></td>
+<td><p>IcuSignalEdgeDetection</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This container contains the
+configuration (parameters) in
+case the measurement mode is
+“IcuSignalEdgeDetection”</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuSignalNotification</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuSignalNotification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuSignalEdgeDetection</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Notification
+function for
+signal
+notification.</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>0..1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucFunctionNameDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Default
+value</strong></p></td>
+<td><p>–</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>scope: local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>dependency:
+Icu
+MeasurementMode</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Container: IcuSignalMeasurement</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container Name</strong></p></td>
+<td><p>IcuSignalMeasurement</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This container contains the
+configuration (parameters) in
+case the measurement mode is
+“IcuSignalMeasurement”</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuSignalMeasurementProperty</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuSignalMeasurementProperty</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuSignalMeasurement</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Configures the
+property that
+could be
+measured in case
+the mode is
+“IcuSignalMeasurement”.</p>
+<p>This property
+can not be
+changed during
+runtime.</p>
+<p>ImplementationType:
+Icu_SignalMeasure
+mentPropertyType</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucEnumerationParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>ICU_DUTY_CYCLE</p></td>
+<td><p>The channel is
+configured to read
+values which are
+needed for</p>
+<p>calculating the duty
+cycle (related</p>
+<p><em>Active and Period
+Time).</em></p>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>ICU_HIGH_TIME</p></td>
+<td><p>The channel is
+configured for
+reading the elapsed
+Signal High Time</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>ICU_LOW_TIME</p></td>
+<td><p>The channel is
+configured for
+reading the elapsed
+Signal Low Time</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>ICU_PERIOD_TIME</p></td>
+<td><p>The channel is
+configured for
+reading the elapsed
+Signal Period Time</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope /</strong></p></td>
+<td><p>scope: local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>dependency:
+IcuMeasurementMode,
+IcuGetDut
+yCycleValuesApi,</p>
+<p>IcuGetTimeElapsedApi</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Container: IcuTimestampMeasurement</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container Name</strong></p></td>
+<td><p>IcuTimestampMeasurement</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This container contains the
+configuration (parameters) in
+case the measurement mode is
+“IcuTimestamp”</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuTimestampMeasurementProperty</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>IcuTimestampMeasurementProperty</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>IcuTimestampMeasurement</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Configures the
+handling of the
+buffer in case
+the mode is
+“Timestamp”
+Implementation
+Type:
+Icu_TimestampBufferType</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucEnumerationParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>ICU_CIRCULAR_BUFFER</p></td>
+<td><p>After reaching
+the end of the
+buffer, the
+driver restarts
+at the
+beginning of
+the buffer</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>scope: local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>dependency:
+IcuMeasurementMode</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Container: IcuConfigSet</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container Name</strong></p></td>
+<td><p>IcuConfigSet</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This container contains the
+configuration parameters and sub
+containers of the AUTOSAR Icu
+module.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuMaxChannel</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td></td>
+<td><p>IcuMaxChannel</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td></td>
+<td><p>IcuConfigSet</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td></td>
+<td><p>This
+parameter
+contains
+the number
+of Channels
+configured.
+It will be
+gathered by
+tools
+during the
+configuration
+stage.</p>
+<p>calculationFormula
+= Number of
+configured
+IcuChannels</p>
+<p>Implementation
+Type:
+Icu_ChannelType</p>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td></td>
+<td><p>EcucIntegerParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td></td>
+<td><p>0 .. 65535</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+value</strong></p></td>
+<td></td>
+<td><p>0</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td></td>
+<td><p>local</p></td>
+<td colspan="2"></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td></td>
+<td><p>None</p></td>
+<td colspan="2"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Container: IcuChannel</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Container Name</strong></p></td>
+<td><p>IcuChannel</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuChannelId</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td></td>
+<td><p>IcuChannelId</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td></td>
+<td><p>IcuChannel</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td></td>
+<td><p>EcucIntegerParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td></td>
+<td><p>0 .. 65535</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+value</strong></p></td>
+<td></td>
+<td><p>0</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td></td>
+<td><p>scope:</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parameter: IcuChannelRef</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td></td>
+<td><p>IcuChannelRef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td></td>
+<td><p>IcuChannel</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td></td>
+<td><p>Reference
+to [ Hw
+channel ]</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td></td>
+<td><p>–</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+value</strong></p></td>
+<td></td>
+<td><p>–</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td></td>
+<td><p>scope:</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_mcallcdd_icu_1_overview_en.html" title="3.9.2. Overview"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.9.2. </span>Overview </span>
+              </div>
+            </a>
+          
+          
+            <a href="mcu_mcallcdd_icu_3_api_en.html" title="3.9.4. API"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.9.4. </span>API </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Feb 10, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

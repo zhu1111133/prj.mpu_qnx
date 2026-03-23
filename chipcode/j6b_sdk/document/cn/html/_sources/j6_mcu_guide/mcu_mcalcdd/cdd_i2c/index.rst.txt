@@ -1,0 +1,13 @@
+.. generated toc file
+
+I2C用户手册
+============
+
+.. toctree::
+   :caption: Contents:
+
+   ./mcu_mcallcdd_i2c_0_introduction.rst
+   ./mcu_mcallcdd_i2c_1_overview.rst
+   ./mcu_mcallcdd_i2c_2_configuration.rst
+   ./mcu_mcallcdd_i2c_3_api.rst
+   ./mcu_mcallcdd_i2c_4_integration.rst

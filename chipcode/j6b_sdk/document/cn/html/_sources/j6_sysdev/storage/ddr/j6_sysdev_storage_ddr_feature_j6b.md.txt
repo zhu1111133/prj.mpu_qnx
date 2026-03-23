@@ -1,0 +1,807 @@
+# DDR特性概览
+J6B支持1个DDR通道，DDR通道位宽32bit，最高支持8GB的DDR颗粒大小。
+
+软件目前支持LPDDR5，其最高支持速率为6400Mbps。
+
+DDR支持quickboot启动，在第一次训练时保存相关数据到Flash中，之后根据保存的数据快速启动。
+
+# DDR识别
+
+DDR驱动通过MCU上的ADC来判断当前硬件上的DDR信息，硬件设计可以通过改变ADC的采样值，使DDR镜像采用不同的初始化逻辑。
+
+以下面的参考原理图为例，DDR_Type一端连接MCU上的ADC，一端连接到一个简单的分压电路，硬件设计可以通过调整分压电阻，来改变ADC的采样值。
+
+![](media/image-adc-sche.png)
+
+DDR驱动关注如下三个信息：
+
+- DDR Type： DDR颗粒类型：LPDDR5。
+- Rank： DDR颗粒的Rank类型，分为Single Rank和Dual Rank。
+- Swap： 主控芯片与DDR颗粒的管脚连接关系。DDR颗粒的多根线可以与DDR主控灵活连接，但为了统一DDR驱动，地平线会给出连接的参考设计。参考设计最多有2种（目前只有一种），这里的Swap指示采用哪种参考设计。
+
+DDR Type有1种，Rank有2种，Swap有2种。地平线将1.8V分出8个电压范围，不同的电压范围分别指示硬件上DDR的信息。其中0x0 – 0x3对应可用的LPDDR5配置，其余电压范围保留，用于后续扩展。
+
+ADC值与DDR类型的对应关系如下表所示：
+
+| Voltage(mV) | Code | DDR Type |           Rank           |   Swap   |
+| :---------: | :--: | :------: | :----------------------: | :------: |
+|    0~180    | 0x0  |  LPDDR5  |       Single Rank        |  Swap0   |
+|   181~360   | 0x1  |  LPDDR5  |        Dual Rank         |  Swap0   |
+|   361~560   | 0x2  |  LPDDR5  |       Single Rank        |  Swap1   |
+|   561~780   | 0x3  |  LPDDR5  |        Dual Rank         |  Swap1   |
+|   781~1010  | 0x4  | Reserved |         Reserved         | Reserved |
+|   1011~1250 | 0x5  | Reserved |         Reserved         | Reserved |
+|   1251~1490 | 0x6  | Reserved |         Reserved         | Reserved |
+|   1491~1800 | 0x7  | Reserved |         Reserved         | Reserved |
+
+
+## 不使用ADC，利用MR5-MR8自动探测RANK信息
+
+1. SBL修改：`mcu/BootLoader/Src/j6b_ddr_config.c` 文件：
+- **注意**：`ddr type` 和 `swap`，`rank` 信息在SBL镜像的`DDR_Read_Adc`函数中硬编码。编码信息已添加到函数注释。
+  - 当传入`single rank`时，支持通过MR5, MR6, MR7, MR8寄存器组成的`uint32`动态检测`single/dual rank`信息；如果传入`dual rank`，则直接使用`dual rank`初始化。
+- 客户可以将ddr type和swap的信息存放在自定义分区里，修改SBL的逻辑，从flash里获取这些信息，并传递给ddr驱动。
+
+2. 使用`single rank`初始化DDR，之后才能获取MR5-MR8寄存器。
+
+3. DDRC调用位于SBL中的`mcu/BootLoader/Src/j6b_ddr_config.c`文件的`get_rank_by_mr`函数，并添加判断逻辑以返回`single/dual rank`信息。
+
+4. DDRC将`rank`信息和获取完成标志位写入`quickboot`（位于`nonota`分区，介质为flash）。如果DDRC获取的是`dual_rank`，从flash启动时系统将重启；如果是`single rank`，则不重启。
+
+5. 系统重启后，DDRC根据`quickboot`中的`rank`信息初始化DDR。
+
+6. 如果更换了`single/dual rank`芯片，需提前擦除`quickboot`。
+
+
+# DDR镜像
+
+DDR镜像（DDR驱动）分为DDR控制逻辑和DDR参数两部分。
+
+## DDRC
+
+DDR控制逻辑称为DDRC，主要用来控制DDR控制器和DDR Phy，从DDR参数镜像中获取必要的参数，实现DDR初始化流程。
+
+该镜像为SDK中的`hbbin/ddr/ddrc_bin/j6b/ddrc_init_r52.bin`文件。
+
+
+
+## DDRP
+
+DDR参数称为DDRP，DDRP包含初始化流程中DDR控制器和DDR Phy所需参数。
+
+该镜像代码存放在SDK中的`hbbin/ddr`路径下，DDRP的配置文件为`hbbin/ddr/configs`目录下的`board_j6b_r52_defconfig`文件，用户可以根据需要修改该配置文件。该配置文件中可以配置的选项将在下述章节中描述。
+
+
+
+## DDRC和DDRP组合
+
+在SDK整包编译时，会编译DDRP镜像，并将DDRC与DDRP组合在一起，生成ddr.bin，之后将ddr.bin与SBL组合在一起，生成SBL加DDR镜像。
+
+启动时在MCU运行的SBL会读取DDR镜像所需的ADC值，并将信息传递给DDR镜像，然后调用DDR镜像函数开始对DDR进行初始化。
+
+ddr.bin的格式如下所示：
+
+![](media/ddr_img_compose.png)
+
+
+
+## DDR镜像日志输出
+
+Debug版本中DDR镜像在初始化过程中会打印必要的信息，如下所示：
+
+```
+DDRC: INFO: ddrc_sw_v:1.0.0 Jun 10 2025 - 19:49:17 ffff688 clean
+DDRP: INFO: ddrp_sw_v:1.0.0 Jun 10 2025 - 19:49:57 a69b588 dirty
+NOTICE: begin init ddr, freq:6400 mode:7
+DDRC: INFO: DDR CS Num : 2
+DDRC: INFO: DDR BOOT DATARATE : 6400MT/s
+DDRC: INFO: DDR Type : LPDDR5
+DDRC: INFO: DDR Swap Type : 0
+DDRC: INFO: DDR Board ID : 1
+DDRC: INFO: DDR Inline ecc : 0
+DDRC: INFO: boot flag: 0x1
+DDRC: INFO: DDRSys0 Initializing...
+DDRC: INFO: Freq = 6400
+DDRC: INFO: DDRSys0 Initializing done
+DDRC: INFO: Manufacturer: 255(Micron)
+DDRC: INFO: Sys infomation:
+DDRC: INFO: DDRSys inited, Boot Freq: 6400Mbps
+DDRC: INFO:  Density:0x0000000200000000(4GB)
+DDRC: INFO:  Useable Size:0x0000000200000000(4096MB)
+DDRC: INFO: ddr init spend time 0x000000000008b388
+```
+
+以DDRC开头的信息为DDRC的输出，以DDRP开头的信息为DDRP的输出，可以关注的信息如下：
+
+- ddrc_sw_v： 这一行表示DDRC镜像信息。
+  - `1.0.0`为软件版本号。
+  - `Jun 10 2025 - 19:49:17`为编译时间。
+  - `ffff688`为编译时的git sha1 ID。
+  - `clean`表示当前git仓库无修改，`dirty`表示git仓库有本地修改未上传。
+- ddrp_sw_v：表示DDRP镜像信息，含义同`ddrc_sw_v`。
+- CS Num：DDR颗粒的Rank类型。
+- BOOT DATARATE： DDR初始化频率。
+- DDR Type： DDR的类型，如LPDDR5。
+- Swap Type： DDR颗粒与主控的连接类型，目前只有swap0。
+- Board ID： 调用者传递给DDR驱动的Board信息。
+- DDRSys：1个DDRSys控制32bit数据的传输。
+- Manufacturer： DDR驱动从DDR颗粒读取到的厂商信息。
+- Density： DDR颗粒大小。
+- Useable Size： DDR颗粒可用容量大小，可用容量在开启Inline ECC后会变化。
+
+其中厂商信息遵循JEDEC JEP166E标准，如下表所示：
+
+| CODE |            Manufacturer            |
+| :--: | :--------------------------------: |
+| 0x01 |              Samsung               |
+| 0x05 |               Nanya                |
+| 0x06 |              Sk Hynix              |
+| 0x08 |              Winbond               |
+| 0x09 |                ESMT                |
+| 0x13 |                CXMT                |
+| 0x1A | Xi'an UniIC Semiconductors Co.,Ltd |
+| 0x1C |                JSC                 |
+| 0xF8 |              Fidelix               |
+| 0xF9 |            Ultra Memory            |
+| 0xFD |             Ap Memory              |
+| 0xFF |               Micron               |
+
+
+
+# DDR快速启动（Quickboot）
+
+在DDR初始化过程中，DDR Phy需要执行一系列Training步骤以获得稳定的采样窗口与时序参数。尤其在LPDDR5最高可达6400Mbps的速率下，为保证信号质量，LPDDR5相比LPDDR4引入了更多训练/校准环节，导致首次初始化耗时更长。
+
+为缩短启动时间，DDR驱动提供Quickboot机制：
+
+- 第一次正常启动（Normalboot）：执行完整Training，并把关键训练结果保存下来。
+- 后续启动（Quickboot）：在满足一致性校验的前提下，复用已保存的训练结果，跳过/压缩部分耗时步骤，从而显著加速DDR初始化。
+
+## Quickboot总体流程
+
+### 调用者准备Quickboot数据
+
+1. 每次DDR初始化前，调用者从Flash读取Quickboot数据（上次 Normalboot生成的数据）。
+
+2. 将Quickboot数据放入SRAM，并把SRAM地址传给DDR驱动初始化接口。
+
+### DDR驱动内部判定：走Quickboot还是Normalboot
+
+DDR驱动会对Quickboot数据做完整性与一致性校验。
+
+- 若任一字段校验失败，则进入Normalboot（完整 Training）。
+
+- 若全部校验通过，则进入Quickboot（快速启动）。
+
+1. Normalboot（完整Training）
+
+- 执行完整DDR Training流程。
+
+- Training成功后，将Quickboot所需的训练结果/参数写回到调用者提供的SRAM buffer，并更新头部信息（如版本、计数器、CRC 等）。
+
+- 驱动返回时告知调用者：需要将更新后的Quickboot数据写入Flash（以便下次启动使用）。
+
+2. Quickboot（快速启动）
+
+- 使用Quickboot中保存的训练结果加速初始化。
+
+- 仍会执行必要的“再校准/补偿”步骤，典型包括：
+
+  - PHY内部PLL/DLL等重新校准（确保上电后的环路稳定）。
+
+  - 针对电压/温度变化的偏移校准或补偿。
+
+3. 调用者决定是否写回Flash
+
+调用者根据DDR驱动返回状态判断是否需要更新Flash：
+
+- 若本次是Normalboot（或 Quickboot 数据被更新/重建），则写回Flash。
+
+- 若本次Quickboot且无需更新，可不写回，减少Flash擦写次数。
+
+## 配置项说明（DDRP）
+
+DDRP的配置文件中有如下几个配置和Quickboot相关：
+
+- CONFIG_QUICKBOOT：Quickboot特性总开关
+
+  - 开启：允许Quickboot判定流程，校验通过则走快速启动。
+
+  - 关闭：每次都走Normalboot（完整 Training）。
+
+- CONFIG_QUICKBOOT_VERSION：Quickboot 数据格式/策略版本号（DDRP 侧）
+
+  - 当Quickboot数据结构、参数含义、生成规则发生变化时，需要递增该版本号。
+  - 版本不匹配会触发放弃旧数据，转为Normalboot，以避免误用旧训练结果。
+
+## 重新进行完整Training逻辑
+
+### 原则
+
+Quickboot的前提是训练结果可复用且适用于当前环境。因此只要出现以下任一情况，系统就必须放弃Quickboot，执行完整Training（Normalboot），并重新生成/更新Quickboot数据。
+
+### 判定顺序
+
+DDR初始化时，对Quickboot数据通常按如下顺序进行判定：
+
+1. 基础完整性校验
+
+  - Magic Number是否匹配。
+
+  - CRC是否匹配（防止Flash/SRAM数据损坏）。
+  如果任一失败，则进行Normalboot流程。
+
+2. 版本与计数器一致性校验
+
+  - DDRC侧Quickboot参数计算逻辑计数器是否一致
+  若DDRC端逻辑变更导致计数器递增，而Flash中保存的计数器与当前驱动期望不一致，则会进行Normalboot。
+
+
+  - DDRP侧CONFIG_QUICKBOOT_VERSION是否一致
+  若Flash中保存的版本号与当前镜像配置不一致，则会进行Normalboot。
+
+### 换颗粒/变更硬件后的推荐操作
+
+当板子更换贴装颗粒，而Flash中已保存旧颗粒的Quickboot参数时，必须强制触发一次 Normalboot。推荐方式：
+
+- 递增CONFIG_QUICKBOOT_VERSION
+
+  1. 将CONFIG_QUICKBOOT_VERSION加1，烧写镜像。
+
+  2. 上电启动，版本不匹配自动走Normalboot，生成新Quickboot数据并写入Flash。
+
+  3. 若希望恢复原版本号策略，可在确认新数据已生成后再回退版本号。
+
+- 破坏/清除Flash中的Quickboot数据块
+ 擦除Quickboot数据，使其校验失败，启动自动走Normalboot，并重建数据。
+
+
+# DDR系统地址与交织
+
+在J6B上，DDR内存的系统内存地址如下：
+
+- 0x00_8000_0000 ~ 0x00_FFFF_FFFF，即2GB ~ 4GB。
+- 0x02_0000_0000 ~ 0x03_FFFF_FFFF，即8GB ~ 16GB。
+
+以采用4GBDDR颗粒的系统为例，在不开启Inline ECC情况下，其系统地址如下所示：
+
+|            地址范围             | 大小 |
+| :-----------------------------: | :--: |
+| 0x00_8000_0000 ~ 0x00_FFFF_FFFF | 2GB  |
+| 0x02_8000_0000 ~ 0x02_FFFF_FFFF | 2GB  |
+
+# DDR组合方案
+
+J6B支持1个DDR颗粒，颗粒位宽为32bit，DDR频率为6400Mbps，理论带宽上限为：
+
+<div>
+32bit x 6400Mbps = 204800Mb/s = 25600MB/S = 25GB/s
+</div>
+
+# DDR功能安全
+
+## DDR Inline ECC
+
+Inline ECC用于对DDR数据进行ECC校验保护，并且将Inline ECC数据存放在DDR颗粒中，与之对应的是side-band ECC，ECC数据存储在单独的DRAM上。
+
+DDR控制器通过为实际数据生成ECC SECDED（单位纠错和双位检错）数据并存储到附加DDR颗粒中，可以对DDR颗粒发送的数据进行单位纠错和双位检错。
+
+ECC生成和校验顺序如下：
+
+- ECC数据由控制器根据实际的WR（写入）数据生成。内存同时存储写命令的数据和ECC数据。
+- 在RD（读取）操作期间，控制器从内存读取数据和相应的ECC数据。控制器利用接收到的数据重新生成ECC数据，并将其与接收到的ECC数据进行比较。
+- 如果两者匹配，则不会发生错误。如果不匹配，ECC SECDED机制允许控制器纠正任何单bit错误并检测双bit错误。
+
+ECC功能开启后，内存大小将变为原来的7/8，其余高地址的1/8用来存放校验位。8BIT数据对应1BIT的ECC数据，那么7/8的数据区域，对应的ECC区域应该为7/64，所以实际有（1/8 - 7/64） = 1/64的区域被浪费掉了。
+
+在开启Inline ECC后，需要对Inline ECC保护区域初始化为0，所以会导致启动时间变长。
+
+### Inline ECC的配置
+
+- Inline ECC支持不同的保护粒度granularity，粒度可设置为总容量的1/8， 1/16， 1/32， 1/64。
+
+- 最低的7个区域可以选择配置是否为Inline ECC区域，参数map[6:0]的每个bit控制对应的区域是否为Inline ECC。
+
+  如配置0x7F，那么最低的7个区域全为Inline ECC区域；如果配置0x1，那么只有最低的第0个区域为Inline ECC区域。
+
+- 对于粒度granu配置为0的情况，总共有8个区域，其中最高的的那个区域为ECC区域，剩下的7个区域是否开启Inline ECC受map[6:0]控制。
+
+  对于粒度granu配置为1的情况，总共有16个区域，其中最高的2个区域（单个DDR颗粒的1/8）为ECC区域，最低的7个区域的Inline ECC是否开启受map[6:0]控制，而剩下的第7 ~ 13区域是否为Inline ECC区域受另外一个配置map_other控制。
+
+  - map_other配置为1，则余下的区域开启Inline ECC。
+  - map_other配置为0，则余下的区域不开启Inline ECC。
+
+所以Inline ECC相关的配置如下：
+
+- granularity[1:0]： 控制Inline ECC区域的粒度，范围为[0, 3]，分别对应粒度为总容量的1/8, 1/16, 1/32, 1/64。
+- map[6:0]： 控制低7个区域中某个区域是否开启Inline ECC，最高配置为0x7F，最低配置为0x0。
+- map_other：控制其他区域是否开启Inline ECC，为1，则其他区域开启Inline ECC，为0，则其他区域关闭Inline ECC。
+
+![](media/inline_ecc_region.png)
+
+
+
+### 开启方法
+
+如果要开启Inline ECC，J6B上推荐将所有可配置区域配置为Inline ECC保护区域。
+
+J6B上支持通过如下方法配置Inline ECC：
+
+1. #### 通过工具hrut_ddr_ecc
+
+在板端可以通过hrut_ddr_ecc工具配置Inline ECC，源码位于SDK中的`hbre/hbutils/hrut_ddr_ecc/hrut_ddr_ecc.c`路径。
+
+该工具支持选项如下：
+
+```
+Usage:  hrut_ddr_ecc [OPTIONS] <target> <value>
+Example:
+    hrut_ddr_ecc g
+    hrut_ddr_ecc s on|off|invalid
+    hrut_ddr_ecc s option 0
+Options:
+    g   get ddr ECC config
+    s   set ddr ECC config
+    h   display this help text
+Target:
+    [ on|off|invalid]  enable or disable or invalid ECC function, default off
+    [ option ]  ddr ECC option
+            0  option0: gran 0(1/8)  map 127(11111111) map_other = 0
+            1  option1: gran 1(1/16) map 127(11111111) map_other = 0
+            2  option2: gran 2(1/32) map 127(11111111) map_other = 0
+    [ gran ]  config ddr ECC granularity
+            0  1/8 of memory space
+            1  1/16 of memory space
+            2  1/32 of memory space
+            3  1/64 of memory space
+    [ map ]  config ddr ECC map
+            1-127, 7bit, each bit represents a protected memory area
+    [ map_other ]  config ddr ECC map_other
+            0-1, 1bit:
+            0 represents ECC unprotected for other regions
+            1 represents ECC protected for other regions
+```
+
+- `hrut_ddr_ecc h`：查看工具的使用方法。
+- `hrut_ddr_ecc g`：查看当前的配置。
+- `hrut_ddr_ecc s on` ： 开启Inline ECC功能，该命令只会修改开关，不会影响granu、map、map_other配置。当设备第一次配置时，granu、map、map_other可能为随机值，需要通过工具的其他选项进行配置。
+- `hrut_ddr_ecc s off` ： 关闭Inline ECC功能。
+- `hrut_ddr_ecc s invalid` ： 无效该工具的配置，Inline ECC的配置由DDRP编译时决定。
+- `hrut_ddr_ecc s gran 0`： 将保护粒度granularity设置为0，即最小粒度为DDR总容量的1/8。该参数取值范围为[0 - 3]。
+- `hrut_ddr_ecc s map 0x7f`： 该命令将最低的7个区域设置为Inline ECC保护区域。该参数取值范围为[0 - 0x7f]。
+- `hrut_ddr_ecc s map_other 1`： 该命令将map[6：0]区域以外的其他可保护区域配置为ECC保护区域。该参数取值范围为[0 - 1]。
+- `hrut_ddr_ecc s option 0`： 该命令使用预先定义的选项去配置ECC参数。预先定义的参数参考该命令的提示。
+
+2. #### 通过修改DDRP的配置文件
+
+用户可以通过修改DDRP的配置文件，在尾部追加相应的配置，来设置Inline ECC：
+
+- CONFIG_INLINE_ECC： 是否开启Inline ECC，只有打开该配置后，配置文件中的其他Inline ECC配置才会生效。
+- CONFIG_INLINE_ECC_REGION_MAP_GRANU： 控制Inline ECC区域的粒度，范围为[0, 3]，分别对应粒度为1/8、1/16、1/32、1/64。
+- CONFIG_INLINE_ECC_REGION_MAP： 控制低7个区域中某个区域是否开启Inline ECC，最高配置为0x7F，最低配置为0x0。
+- CONFIG_INLINE_ECC_REGION_MAP_OTHER：控制其他区域是否开启Inline ECC，为1，则其他区域开启Inline ECC，为0，则其他区域关闭Inline ECC。
+
+注意，通过`hrut_ddr_ecc`设置的配置优先级要高于DDRP的配置文件中的配置，如果想要使DDRP的配置文件的配置生效，可以通过`hrut_ddr_ecc s invalid` 命令无效工具的配置。
+
+
+
+### 开启Inline ECC对系统地址的影响
+
+由于开启Inline ECC后，每个颗粒都会损失1/8的容量，那么系统地址顶部会减少1/8总容量的区域。
+
+下表是以采用4GB颗粒的DDR配置系统，map_other = 0， granu = 0的情况为例，说明开启Inline ECC后的系统地址：
+
+|            地址范围             | 大小  |
+| :-----------------------------: | :---: |
+| 0x00_8000_0000 ~ 0x00_FFFF_FFFF |  2GB  |
+| 0x02_8000_0000 ~ 0x02_DFFF_FFFF | 1.5GB |
+
+### Inline ECC区域的初始化
+
+当系统上电或者重启后，DDR颗粒里的内容是随机的，那么在开启Inline ECC后，Inline ECC的数据区域和ECC校验码区域里的内容也是随机的，这会导致数据和ECC码对应不上，那么一旦读取数据，就会因为Inline ECC校验出错导致系统异常。所以在开启Inline ECC区域后，需要将Inline ECC受保护区域初始化为0。初始化该区域会带来如下的影响：
+
+- 启动时间变长。实际测试初始化每1G的区域，需要花费约50ms。
+
+- Inline ECC保护区域会被写为0。这个特性会影响部分功能，比如在设备重启后需要读取重启前内存的pstore功能。
+
+## DDR Link ECC
+
+Link ECC功能是LPDDR5的特性之一，该特性用来保护从控制器 -> Phy -> 颗粒以及反方向的传输链路。
+
+当DDR控制器从颗粒中读取数据时，颗粒会同步计算并送出数据的ECC校验码和读取的数据。当DDR控制器收到数据以及对应的校验码时，会进行校验，如果出现单bit错误，则将其纠正并上报中断。如果出现多bit错误，则该错误无法恢复，并上报中断，MCU会接受该中断，并对读取控制器中相关寄存器，打印错误的相关信息。出现多bit的关键词为“Uncorrected RdLinkECC Detected”。
+
+当DDR控制器将数据写入到颗粒时，控制器会同步计算数据的ECC校验码，并和数据一起送出。当颗粒收到后进行校验，如果出现单bit错误，则将其纠正并并记录在MR43、MR44、MR45中。如果出现多bit错误，则该错误无法恢复，也会在MR寄存器中记录。
+
+与Inline ECC的区别在于，Inline ECC可以确保存储在颗粒中的数据不会发生跳变，而Link ECC用来保护控制器到颗粒的链路。尤其是在频率高达6400Mbps的LPDDR5中，DDR Phy容易受到温度、电压的变化而出现信号变化，所以在J6X上，Link ECC是默认开启的。
+
+开启Link ECC后，会影响部分DDR时序参数，但并不会像Inline ECC一样大幅影响DDR性能。
+
+
+
+# DDR Debug
+
+为了方便定位DDR的问题，特别是初始化问题，地平线提供了多种Debug方法。
+
+## 输出DDR Training详细信息
+
+DDRP的配置文件中提供了CONFIG_TRAIN_MSG_LOG_LEVEL选项，用于指定DDR Training时的日志输出等级：
+
+- 0：关闭日志输出，只输出成功或者失败。
+- 1：输出较为详细的Training步骤。
+- 2：输出全部的Training信息。
+
+该选项对于观察DDR Training失败的原因非常有用，特别是存在DDR颗粒虚焊等硬件问题时，通过将该选项设置为2，并关闭CONFIG_QUICKBOOT选项，这样可以使DDR进入Normalboot模式，DDR镜像会详细输出每个DDR颗粒的每根DDR命令线和数据线的训练结果。
+
+
+
+## DDR诊断
+
+DDRC中集成了DDR诊断逻辑，该逻辑受DDRP中的配置控制，该逻辑的总开关为CONFIG_DIAGNOSTIC。
+
+DDR诊断支持多个选项，以下说明了支持的诊断选项。当打开总开关为CONFIG_DIAGNOSTIC后，这些选项默认会全部开启。如果想要关闭某个选项，则可以按照`# CONFIG_XXXX is not set`的格式进行配置。
+
+### 写访问测试
+
+发送突发写入命令，会在总线上生成大量写入流量，以便观察其系统在写入过程中是否正常。
+
+1. 配置选项： CONFIG_BURST_WRITES。
+
+2. 详细配置：路径为hbbin/ddr/drivers/ddr/phy/common/diags/snps_ddrp_diags_config.c，如下所示：
+
+   ```c
+   #if defined(CONFIG_BURST_WRITES)
+   	{
+   		.test_id 	= BURST_WRITES,
+   		.test_sys	= BIT(DDR_SYS_MAX) - 1,	/* test all sys */
+   		.is_infinite 	= 0,
+   		.repeatcount 	= 0xf,
+   		.loopcount	= 0xff,
+   		.rank		= 0x3,	/* test all rank(if exist)*/
+   	},
+   #endif
+   ```
+
+   - test_id：固定为BURST_WRITES。
+
+   - test_sys：每个BIT代表需要测试的DDRSYS。
+
+   - is_infinite：是否循环进行该项测试。
+
+   - repeatcount：重复的次数。
+
+   - loopcount：循环的次数。
+
+     上述两个选项的伪代码如下：
+
+     ```
+     For DiagXCnt {
+     	For (DiagLoopCount*255) {
+     		Write diagAddr diagRepeatCount times
+     }//for }//for
+     ```
+
+     其中diagAddr为0。
+
+   - rank：测试哪几个Rank。
+
+
+
+### 读访问测试
+
+发送突发读取命令，会在总线上生成大量读取流量，以便观察其系统在读取过程中是否正常。
+
+1. 配置选项： CONFIG_BURST_READS。
+
+2. 详细配置：路径为hbbin/ddr/drivers/ddr/phy/common/diags/snps_ddrp_diags_config.c，如下所示：
+
+   ```c
+   #if defined(CONFIG_BURST_READS)
+   	{
+   		.test_id 	= BURST_READS,
+   		.test_sys	= BIT(DDR_SYS_MAX) - 1,	/* test all sys */
+   		.is_infinite 	= 0,
+   		.repeatcount 	= 0xf,
+   		.loopcount	= 0xff,
+   		.rank		= 0x3,	/* test all rank(if exist)*/
+   	},
+   #endif
+   ```
+
+   - test_id：固定为BURST_READS。
+
+   - test_sys：每个BIT代表需要测试的DDRSYS。
+
+   - is_infinite：是否循环进行该项测试。
+
+   - repeatcount：重复的次数。
+
+   - loopcount：循环的次数。
+
+     上述两个选项的伪代码如下：
+
+     ```
+     For DiagXCnt {
+     	For (DiagLoopCount*255) {
+     		Read diagAddr diagRepeatCount times
+     }//for }//for
+     ```
+
+     其中diagAddr为0。
+
+   - rank：测试哪几个Rank。
+
+
+
+### 写读访问测试
+
+发送写读访问指令，快速证明DDR运行是正常的。
+
+1. 配置选项： CONFIG_WRITE_READ。
+
+2. 详细配置：路径为hbbin/ddr/drivers/ddr/phy/common/diags/snps_ddrp_diags_config.c，如下所示：
+
+   ```c
+   #if defined(CONFIG_WRITE_READ)
+   	{
+   		.test_id 	= WRITE_READ,
+   		.test_sys	= BIT(DDR_SYS_MAX) - 1,	/* test all sys */
+   		.is_infinite 	= 0,
+   		.loopcount	= 0xff,
+   		.rank		= 0x3,	/* test all rank(if exist)*/
+   	},
+   #endif
+   ```
+
+   - test_id：固定为WRITE_READ。
+   - test_sys：每个BIT代表需要测试的DDRSYS。
+   - is_infinite：是否循环进行该项测试。
+   - loopcount：循环的次数。
+   - rank：测试哪几个Rank。
+
+### 写方向眼图测试
+
+通过调整DRAM的参考电平和TxDq的时延，来获得指定DQ线的眼图。
+
+1. 配置选项： CONFIG_TX_EYE。
+
+2. 详细配置：路径为hbbin/ddr/drivers/ddr/phy/common/diags/snps_ddrp_diags_config.c，如下所示：
+
+   ```c
+   #if defined(CONFIG_TX_EYE)
+   	{
+   		.test_id 	= TX_EYE,
+   		.test_sys	= BIT(DDR_SYS_MAX) - 1,	/* test all sys */
+   		.is_infinite 	= 0,
+   		.repeatcount 	= 0x1f,
+   		.loopcount	= 0x1f,
+   		.rank		= 0x3,	 /* test all rank(if exist) */
+   		.byte		= 0xf,	 /* test all byte */
+   		.lane		= 0x1ff, /* test all lane */
+   	},
+   #endif
+   ```
+
+   - test_id：固定为TX_EYE。
+
+   - test_sys：每个BIT代表需要测试的DDRSYS。
+
+   - is_infinite：是否循环进行该项测试。
+
+   - repeatcount：重复的次数。
+
+   - loopcount：循环的次数。
+
+     上述两个选项的伪代码如下：
+
+     ```
+     For DiagXCnt {
+     	For (DiagLoopCount) {
+     		Write diagAddr DiagRepeatCount times
+     		Read diagAddr DiagRepeatCount times
+     }//for }//for
+     ```
+
+   - rank：测试哪几个Rank。
+
+   - byte：每个BIT代表需要测试的BYTE。每个DDR颗粒上有4个BYTE。
+
+   - lane：每个BIT代表需要测试的LANE。每个BYTE上有9条LANE。
+
+3. 测试输出：
+
+   如下是一个DQ线的TX眼图输出，可以看到眼图是一个二维数组，横坐标为延迟，纵坐标为参考电平，某个点的数值为读写访问的出错次数。
+
+   DDR诊断逻辑通过固定延迟和参考电平后，不断发读写访问，获取在该延迟和参考电平下的读写访问出错次数。
+
+   所以为0的区域组成了眼图的“眼睛”，表示在该区域内，读写都是正常的。“眼睛”越大，则表示信号质量越好。
+
+   ![](media/ddr_eye.png)
+
+### 读方向眼图测试
+
+通过调整DRAM的参考电平和RxDq的时延，来获得指定DQ线的眼图。
+
+1. 配置选项： CONFIG_RX_EYE。
+
+2. 详细配置：路径为hbbin/ddr/drivers/ddr/phy/common/diags/snps_ddrp_diags_config.c，如下所示：
+
+   ```c
+   #if defined(CONFIG_RX_EYE)
+   	{
+   		.test_id 	= RX_EYE,
+   		.test_sys	= BIT(DDR_SYS_MAX) - 1,	/* test all sys */
+   		.is_infinite 	= 0,
+   		.repeatcount 	= 0x1f,
+   		.loopcount	= 0x1f,
+   		.rank		= 0x3,	 /* test all rank(if exist) */
+   		.byte		= 0xf,	 /* test all byte */
+   		.lane		= 0x1ff, /* test all lane */
+   	},
+   #endif
+   ```
+
+   - test_id：固定为RX_EYE。
+
+   - test_sys：每个BIT代表需要测试的DDRSYS。
+
+   - is_infinite：是否循环进行该项测试。
+
+   - repeatcount：重复的次数。
+
+   - loopcount：循环的次数。
+
+     上述两个选项的伪代码如下：
+
+     ```
+     For DiagXCnt {
+     	For (DiagLoopCount) {
+     		Write diagAddr DiagRepeatCount times
+     		Read diagAddr DiagRepeatCount times
+     }//for }//for
+     ```
+
+   - rank：测试哪几个Rank。
+
+   - byte：每个BIT代表需要测试的BYTE。每个DDR颗粒上有4个BYTE。
+
+   - lane：每个BIT代表需要测试的LANE。每个BYTE上有9条LANE。
+
+### 写MR寄存器测试
+
+该测试向指定的Rank和channel发出 MRW 命令，以便对给定的模式寄存器（MR）进行编程。
+
+1. 配置选项： CONFIG_MR_WRITE。
+
+2. 详细配置：路径为hbbin/ddr/drivers/ddr/phy/common/diags/snps_ddrp_diags_config.c，如下所示：
+
+   ```c
+   #if defined(CONFIG_MR_WRITE)
+        {
+                .test_id        = MR_WRITE,
+                .test_sys       = BIT(DDR_SYS_MAX) - 1, /* test all sys */
+                .is_infinite    = 0,
+                .rank           = 0x3,   /* test all rank(if exist) */
+                .mr_addr        = 40,
+                .mr_data        = 1,
+        },
+   #endif
+   ```
+
+   - test_id：固定为MR_WRITE。
+
+   - test_sys：每个BIT代表需要测试的DDRSYS。
+
+   - is_infinite：是否循环进行该项测试。
+
+   - rank：测试哪几个Rank。
+
+   - mr_addr：需要操作的MR寄存器。
+
+   - mr_data：写入MR寄存器的值。
+
+### 读MR寄存器测试
+
+该测试向指定的Rank和channel发出 MRR 命令，以便读取给定的模式寄存器（MR）。
+
+1. 配置选项： CONFIG_MR_READ。
+
+2. 详细配置：路径为hbbin/ddr/drivers/ddr/phy/common/diags/snps_ddrp_diags_config.c，如下所示：
+
+   ```c
+   #if defined(CONFIG_MR_READ)
+   	{
+   		.test_id 	= MR_READ,
+   		.test_sys	= BIT(DDR_SYS_MAX) - 1,	/* test all sys */
+   		.is_infinite 	= 0,
+   		.rank		= 0x3,	 /* test all rank(if exist) */
+   		.mr_addr	= 8,
+   	},
+   #endif
+   ```
+
+   - test_id：固定为MR_READ。
+
+   - test_sys：每个BIT代表需要测试的DDRSYS。
+
+   - is_infinite：是否循环进行该项测试。
+
+   - rank：测试哪几个Rank。
+
+   - mr_addr：需要操作的MR寄存器。
+
+### 配置文件修改示例
+
+以下示例了一份对于配置文件的修改，该示例中打开了诊断的总开关，并且关闭了CONFIG_MR_READ选项，其他所有的诊断选项将会打开。
+
+```
+...
+CONFIG_DIAGNOSTIC=y
+# CONFIG_MR_READ is not set
+```
+
+
+### 注意点说明
+
+诊断信息会直接输出到串口上，所以需要连接到MCU串口，并且版本编译时需要选择Debug版本。
+
+当诊断逻辑运行完毕后，DDR会无法使用，所以需要重启设备，并在开机之前就在MCU串口长按键盘上的'o'键，跳过诊断逻辑，避免设备无法启动。当测试完毕后，通过刷写关闭CONFIG_DIAGNOSTIC选项的镜像，回到正常的启动逻辑。
+
+# DDR 展频
+
+展频（Spread Spectrum）多用于周期固定的时钟方波，通俗的讲就是对时钟方法进行微调。所有会产生频率信号的电子组件都是潜在的电磁干扰（ EMI ）源，这些信号将可能影响电子产品的正常运作。展频是一种降低EMI的解决方案。由于开启展频会导致DDR时钟稳定性下降，所以在开启展频后，需要进行DDR的稳定性压测。
+
+地平线提供了如下两种方法开启展频：
+
+1. ## 通过工具hrut_ddr_ssmod
+
+在板端可以通过hrut_ddr_ssmod工具配置展频参数，该工具一般用于确定合适的展频参数。源码位于SDK中的`hbre/hbutils/hrut_ddr_ecc/hrut_ddr_ssmod.c`路径。
+
+该工具支持选项如下：
+
+```
+Usage:  hrut_ddr_ssmod [OPTIONS] <target> <value>
+Example:
+    hrut_ddr_ssmod g
+    hrut_ddr_ssmod s on|off|invalid
+    hrut_ddr_ssmod s down 0
+    hrut_ddr_ssmod s div 1
+    hrut_ddr_ssmod s spread 1
+Options:
+    g   Get ddr ssmod config
+    s   Set ddr ssmod config
+    h   Display this help text
+Target:
+    [ on|off|invalid]  Enable or disable or invalid downspread function, default off
+    [ down ]  DDR downspread option
+            0 : Center spread
+            1 : Down spread
+    [ div ]  Define Modulation Rate(MR), Max val is 0x3F.
+            MR = CLK / (DIV * 128), set div to 0 will disable ssmod.
+    [ spread ]  Define Modulation Amplitude, Max val is 0x1F.
+            Modulation Amplitude = spread * 0.1%, set spread to 0 will disable ssmod.
+            e.g spread = 0.1, Amplitude = 1 * 0.1% = 0.1%
+```
+
+- `hrut_ddr_ssmod h`：查看工具的使用方法。
+- `hrut_ddr_ssmod g`：查看当前的配置。
+- `hrut_ddr_ssmod s on` ： 开启展频功能，该命令只会修改开关，不会影响展频的参数。当设备第一次配置时，展频的参数可能为随机值或者为0，需要通过工具的其他选项进行配置。
+- `hrut_ddr_ssmod s off` ： 关闭展频功能。
+- `hrut_ddr_ssmod s invalid` ： 无效该工具的配置，展频的配置由DDRP编译时决定。
+- `hrut_ddr_ssmod s downspread 0`： 设置中心展频还是向下展频。这里的0代表中心展频，1代表向下展频。
+- `hrut_ddr_ssmod s div 1`： 设置展频调制波的频率。计算公式为`MR = CLK / (DIV * 128)`，如果该值为0，那么会关闭展频。
+- `hrut_ddr_ssmod s spread 10`： 设置展频调制波的幅度。计算公式为`Modulation Amplitude = spread * 0.1%`，如果该值为0，那么会关闭展频。
+
+2. ## 通过修改DDRP的配置文件
+
+当用户通过`hrut_ddr_ssmod`工具确定了合适的展频参数，那么可以通过修改DDRP的配置文件，固化展频参数。注意，`hrut_ddr_ssmod`工具的配置优先级要比DDRP的配置文件中的配置要高，也就是说如果同时进行了工具和配置文件中的配置，并且工具没有配置`invalid`参数，那么会优先采用工具的配置。
+
+- CONFIG_SSMOD： 是否开启展频，只有打开该配置后，配置文件中的其他展频配置才会生效。
+- CONFIG_SSMOD_DOWNSPREAD： 设置中心展频还是向下展频。这里的0代表中心展频，1代表向下展频。
+- CONFIG_SSMOD_DIV：  设置展频调制波的频率。计算公式为`MR = CLK / (DIV * 128)`，如果该值为0，那么会关闭展频。
+- CONFIG_SSMOD_SPREAD： 设置展频调制波的幅度。计算公式为`Modulation Amplitude = spread * 0.1%`，如果该值为0，那么会关闭展频。
+
+# 颗粒support
+
+地平线机器人会推荐官方认证的颗粒类型。建议客户优先选用推荐颗粒，并遵循地平线提供的DDR硬件参考设计。在同时满足这两个条件的情况下，客户可直接使用Horizon Robotics提供的默认参数，实现硬件板的快速点亮。关于颗粒适配的详细说明有单独文档，可向地平线技术支持人员索取。
+
+需要注意的是，镁光LPDDR5颗粒需要在启动时进行一次全片写，以避免ReadLink ECC虚报错误的问题，这会延长设备的启动时间。

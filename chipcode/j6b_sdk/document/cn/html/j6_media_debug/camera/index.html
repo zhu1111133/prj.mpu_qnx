@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1. Camera</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="1.1. 前言" href="j6_media_debug_camera_user_guide_introduction.html" />
+    <link rel="prev" title="J6X图像媒体模块调试手册" href="../index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_media_debug/camera/index" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1. Camera </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v1.0.0" href="">v1.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X图像媒体模块调试手册</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1. Camera </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1. Camera</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+  <ul class="md-nav__list" data-md-scrollfix="">
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_user_guide_introduction.html" class="md-nav__link">1.1. 前言</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_user_guide_sensor_support_list.html" class="md-nav__link">1.2. 支持模组列表</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_user_guide_quick_start_manual.html" class="md-nav__link">1.3. 快速接入配置</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="development/index.html" class="md-nav__link">1.4. Sensor接入开发</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_user_guide_debug_configuration.html" class="md-nav__link">1.5. 调试配置说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="thematic/index.html" class="md-nav__link">1.6. 功能专题</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_user_guide_faq.html" class="md-nav__link">1.7. FAQ</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cim/index.html" class="md-nav__link">2. CIM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../isp/index.html" class="md-nav__link">3. ISP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../display/index.html" class="md-nav__link">4. IDE</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pym/index.html" class="md-nav__link">5. PYM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gdc/index.html" class="md-nav__link">6. GDC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../video/index.html" class="md-nav__link">7. CODEC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../vio_config/index.html" class="md-nav__link">8. 视频通路配置指南</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+  <ul class="md-nav__list" data-md-scrollfix="">
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="camera">
+<h1 id="j6-media-debug-camera-index--page-root"><span class="section-number">1. </span>Camera<a class="headerlink" href="#j6-media-debug-camera-index--page-root" title="Link to this heading">¶</a></h1>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="j6_media_debug_camera_user_guide_introduction.html">1.1. 前言</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_camera_user_guide_introduction.html#id2">1.1.1. 简述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_camera_user_guide_introduction.html#id3">1.1.2. 相关模块简介</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_camera_user_guide_introduction.html#camera">1.1.3. Camera软件架构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_camera_user_guide_introduction.html#id4">1.1.4. 术语约定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_media_debug_camera_user_guide_sensor_support_list.html">1.2. 支持模组列表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_media_debug_camera_user_guide_quick_start_manual.html">1.3. 快速接入配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development/index.html">1.4. Sensor接入开发</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_introduction.html">1.4.1. 前言</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_introduction.html#id2">1.4.1.1. 简述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_introduction.html#id3">1.4.1.2. 术语约定</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html">1.4.2. 背景知识</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#id2">1.4.2.1. 系统架构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#sensor">1.4.2.2. Sensor</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#camera">1.4.2.2.1. Camera结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#fov">1.4.2.2.2. FOV</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#id3">1.4.2.2.3. Sensor参数</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#bayer-pattern">1.4.2.2.4. bayer pattern</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#id5">1.4.2.2.5. 分辨率</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#id6">1.4.2.2.6. 帧率</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#id7">1.4.2.2.7. 数据类型</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#id8">1.4.2.2.8. 数据宽度</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#id9">1.4.2.2.9. 数据带宽</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#exposure">1.4.2.2.10. 曝光</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#id11">1.4.2.2.11. 读出顺序</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#hdr">1.4.2.2.12. HDR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#companding">1.4.2.2.13. COMPANDING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#ae">1.4.2.2.14. AE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#awb">1.4.2.2.15. AWB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#test-pattern">1.4.2.2.16. TEST PATTERN</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#serdes">1.4.2.3. SerDes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#mipi-csi">1.4.2.4. MIPI-CSI</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#id13">1.4.2.4.1. 协议简介</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#id14">1.4.2.4.2. 协议结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#id15">1.4.2.4.3. 协议层定义</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#phy">1.4.2.4.4. PHY层说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#j6-mipi-rx">1.4.2.4.5. J6 MIPI RX</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#cim">1.4.2.5. CIM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_background_knowledge.html#exposure-sync">1.4.2.6. 曝光同步</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_debug_tools.html">1.4.3. 调试工具</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_debug_tools.html#camera-sample">1.4.3.1. camera_sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_debug_tools.html#tuning-bin">1.4.3.2. tuning_bin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_debug_tools.html#dump-server">1.4.3.3. dump server</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_debug_tools.html#libhbplayer-so-1">1.4.3.3.1. libhbplayer.so.1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_debug_tools.html#hbplayer-exe">1.4.3.3.2. hbplayer.exe</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_debug_tools.html#tuning">1.4.3.4. tuning脚本</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_debug_tools.html#yuv">1.4.3.4.1. YUV运行</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_debug_tools.html#vpm-case">1.4.3.5. VPM case</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_debug_tools.html#i2c-tools">1.4.3.6. i2c-tools</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_debug_tools.html#i2cdetect">1.4.3.6.1. 设备扫描: i2cdetect</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_debug_tools.html#dump-i2cdump">1.4.3.6.2. 寄存器dump: i2cdump</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_debug_tools.html#i2cget-i2cset">1.4.3.6.3. 寄存器读写: i2cget/i2cset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_debug_tools.html#i2ctransfer">1.4.3.6.4. 寄存器操作: i2ctransfer</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html">1.4.4. 模组点亮</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#id2">1.4.4.1. 硬件信息获取</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#id3">1.4.4.1.1. 板级硬件信息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#hardware-info">1.4.4.1.2. 模组硬件信息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#id5">1.4.4.1.3. 硬件状态确认</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#id6">1.4.4.2. 配置序列准备</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#sensor">1.4.4.2.1. sensor配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#serdes">1.4.4.2.2. SerDes配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#id7">1.4.4.3. 编码实现sensor库</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#sensorapi">1.4.4.3.1. sensor库标准API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#id8">1.4.4.3.2. 创建一个sensor库</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#id9">1.4.4.3.3. 填充配置实现</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#id10">1.4.4.3.4. 基本流程要求</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#id11">1.4.4.3.5. 扩展功能实现</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#so">1.4.4.3.6. 编译输出so</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#case">1.4.4.4. 准备case配置</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#hb-j6dev-json">1.4.4.4.1. hb_j6dev.json</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#vpm-config-json">1.4.4.4.2. vpm_config.json</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#mipi">1.4.4.4.3. mipi 配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#id12">1.4.4.5. 调试验证</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#cam-test">1.4.4.5.1. 使用cam_test只接入调试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#tuning-tool">1.4.4.5.2. 使用tuning_tool带效果验证</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#vio-scenario-sample">1.4.4.5.3. 使用vio_scenario_sample全通路验证</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#id13">1.4.4.6. 调试手段</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#id14">1.4.4.6.1. MIPI配置及状态</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#cim">1.4.4.6.2. CIM中断查看</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#id15">1.4.4.6.3. CIM接收状态</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#isp">1.4.4.6.4. ISP状态查看</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#fps">1.4.4.6.5. 帧率FPS统计</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#logcat">1.4.4.6.6. logcat查看</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_bringup.html#id16">1.4.4.6.7. SerDes寄存器查看</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_tuning_adaptation.html">1.4.5. tuning适配</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_tuning_adaptation.html#lut">1.4.5.1. 驱动LUT方式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_tuning_adaptation.html#id1">1.4.5.2. 用户层自定义方式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_tuning_adaptation.html#add-menu-support">1.4.5.3. 增加菜单支持</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_tuning_adaptation.html#calib">1.4.5.4. 验证calib库</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_tuning_adaptation.html#isp">1.4.5.5. isp调试工具</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_support_more.html">1.4.6. 更多功能支持</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_support_more.html#pattern">1.4.6.1. PATTERN支持</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_support_more.html#id2">1.4.6.2. 多进程支持</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_support_more.html#id3">1.4.6.3. 同步支持</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_support_more.html#j6-lpwm">1.4.6.3.1. J6 LPWM输出配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_support_more.html#desgpio">1.4.6.3.2. DES上GPIO配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_support_more.html#sergpio">1.4.6.3.3. SER上GPIO配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_support_more.html#sensorfsync">1.4.6.3.4. Sensor上FSYNC配置</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="development/j6_media_debug_camera_development_sensor_guide_checklist.html">1.4.7. CheckList</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_media_debug_camera_user_guide_debug_configuration.html">1.5. 调试配置说明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_camera_user_guide_debug_configuration.html#id2">1.5.1. 新模组点亮</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_camera_user_guide_debug_configuration.html#sensor">1.5.2. 统一Sensor库实现</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_debug_configuration.html#config-index-bit">1.5.2.1. config_index用于功能描述: 按bit定义</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_debug_configuration.html#extra-mode">1.5.2.2. extra_mode用于模组描述: 按索引定义</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_debug_configuration.html#serdes">1.5.2.3. SerDes配置拆分</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_camera_user_guide_debug_configuration.html#id3">1.5.3. 版本管理说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_debug_configuration.html#calibration">1.5.3.1. Calibration库版本</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_camera_user_guide_debug_configuration.html#camera">1.5.4. Camera配置说明</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="thematic/index.html">1.6. 功能专题</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_schemes_and_restrictions.html">1.6.1. Camera专题: 接入方案及限制说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_schemes_and_restrictions.html#id1">1.6.1.1. 简述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_schemes_and_restrictions.html#id2">1.6.1.2. 模块简介</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_schemes_and_restrictions.html#id3">1.6.1.3. 使用限制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_schemes_and_restrictions.html#serdes">1.6.1.3.1. SERDES</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_schemes_and_restrictions.html#ser-max96717f">1.6.1.3.1.1. SER: MAX96717F</a></li>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_schemes_and_restrictions.html#ser-max96717">1.6.1.3.1.2. SER: MAX96717</a></li>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_schemes_and_restrictions.html#des-max9296a">1.6.1.3.1.3. DES: MAX9296A</a></li>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_schemes_and_restrictions.html#des-max96718">1.6.1.3.1.4. DES: MAX96718</a></li>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_schemes_and_restrictions.html#des-max96712">1.6.1.3.1.5. DES: MAX96712</a></li>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_schemes_and_restrictions.html#des-max96722">1.6.1.3.1.6. DES: MAX96722</a></li>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_schemes_and_restrictions.html#des-max96724">1.6.1.3.1.7. DES: MAX96724</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_schemes_and_restrictions.html#mipi-csi">1.6.1.3.2. MIPI-CSI</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_schemes_and_restrictions.html#mipi-rx">1.6.1.3.2.1. MIPI RX</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html">1.6.2. Camera专题: EMB DATA接收解析</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#id1">1.6.2.1. 简述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#id3">1.6.2.2. 硬件支持</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#j6eemb">1.6.2.2.1. J6接入EEMB</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#mipiipiemb">1.6.2.2.1.1. MIPI内IPI的EMB支持</a></li>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#raw-emb">1.6.2.2.1.2. RAW+EMB</a></li>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#yuv-emb">1.6.2.2.1.3. YUV+EMB</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#j6iemb">1.6.2.2.2. J6接入IEMB</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#id4">1.6.2.3. 软件方案</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#id5">1.6.2.3.1. 接入方案</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#eemb">1.6.2.3.1.1. EEMB接入</a></li>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#iemb">1.6.2.3.1.2. IEMB接入</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#embdt-0x2c">1.6.2.3.1.2.1. EMB数据DT: 0x2C</a></li>
+<li class="toctree-l6"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#iembdt-0x1e">1.6.2.3.1.2.2. IEMB数据DT: 0x1E</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#id6">1.6.2.3.2. 解析方案</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#id7">1.6.2.3.3. 使用方式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#api">1.6.2.3.4. API说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#id8">1.6.2.3.5. API使用</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#embinfo-hb-cam-emb-info">1.6.2.3.5.1. 直接获取EMB结果INFO: HB_CAM_EMB_INFO</a></li>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#datainfo-hb-cam-emb-data">1.6.2.3.5.2. 先获取DATA再解析结果INFO: HB_CAM_EMB_DATA</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#id9">1.6.2.4. 实现示例</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#eemb-ar0820-raw12">1.6.2.4.1. EEMB: AR0820 RAW12</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#iemb-isx021-bypass-yuv422">1.6.2.4.2. IEMB: ISX021(bypass) YUV422</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#id10">1.6.2.4.2.1. IEMB数据内容</a></li>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#id11">1.6.2.4.2.2. 接入配置</a></li>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#id12">1.6.2.4.2.3. 解析实现</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_embedded_data.html#id13">1.6.2.5. 总结</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_synchronization.html">1.6.3. Camera专题: 多路Camera同步</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_synchronization.html#id1">1.6.3.1. 简述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_synchronization.html#id3">1.6.3.2. 硬件通路</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_synchronization.html#lpwm">1.6.3.2.1. LPWM模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_synchronization.html#id4">1.6.3.2.2. LPWM同步源</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_synchronization.html#camera">1.6.3.2.3. 多路Camera同步连接</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_synchronization.html#id5">1.6.3.3. 软件方案</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_synchronization.html#id7">1.6.3.3.1. LPWM触发源选择</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_synchronization.html#id8">1.6.3.3.2. Camera同步模式选择</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_synchronization.html#id9">1.6.3.4. 推荐方案</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_synchronization.html#id10">1.6.3.4.1. Camera配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_synchronization.html#trigger">1.6.3.4.2. trigger配置</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_synchronization.html#id11">1.6.3.5. 总结</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html">1.6.4. Camera专题: 诊断实现与使用说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#id1">1.6.4.1. 简述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#id2">1.6.4.2. 硬件支持</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#deserial">1.6.4.2.1. Deserial硬件连接</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#sensor">1.6.4.2.2. Sensor硬件连接</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#id3">1.6.4.3. 软件方案</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#id4">1.6.4.3.1. 整体架构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#id5">1.6.4.3.2. 数据结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#monitor">1.6.4.3.3. monitor组件</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#report">1.6.4.3.4. report组件</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#id6">1.6.4.3.5. 设备组件</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#id7">1.6.4.3.5.1. Deserial设备</a></li>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#id8">1.6.4.3.5.2. Sensor设备</a></li>
+<li class="toctree-l5"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#poc">1.6.4.3.5.3. POC设备</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#id9">1.6.4.4. 开发指南</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#id10">1.6.4.4.1. Sensor诊断开发</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#id11">1.6.4.4.2. Deserial诊断开发</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#id12">1.6.4.5. 使用说明</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#id13">1.6.4.5.1. 配置说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#id14">1.6.4.5.2. 目前已实现诊断功能的设备列表</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#camera-diag-mapping">1.6.4.5.3. 诊断报告映射关系说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#id16">1.6.4.6. 测试方法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_diag.html#id17">1.6.4.7. 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_self_recovery.html">1.6.5. Camera专题: 自恢复功能使用说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_self_recovery.html#id1">1.6.5.1. 简述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_self_recovery.html#id3">1.6.5.2. 硬件需求</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_self_recovery.html#id4">1.6.5.3. 软件方案</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_self_recovery.html#id6">1.6.5.3.1. 软件架构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_self_recovery.html#id7">1.6.5.3.2. 主体实现</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_self_recovery.html#lib-intf">1.6.5.3.3. 库内接口</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_self_recovery.html#id9">1.6.5.4. 使用说明</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_self_recovery.html#id11">1.6.5.4.1. 对外接口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_self_recovery.html#call-h">1.6.5.4.2. 调用流程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_self_recovery.html#id13">1.6.5.4.3. 配置说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_self_recovery.html#id14">1.6.5.4.4. 使用示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_self_recovery.html#id15">1.6.5.5. 测试方法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_self_recovery.html#id16">1.6.5.6. 注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_partial_good.html">1.6.6. Camera专题: 带故障启动使用说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_partial_good.html#id1">1.6.6.1. 简述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_partial_good.html#id2">1.6.6.2. 软件方案</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_partial_good.html#id3">1.6.6.3. 使用说明</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_partial_good.html#id4">1.6.6.3.1. 配置说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_partial_good.html#id5">1.6.6.3.2. 对外接口变化说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_partial_good.html#id6">1.6.6.3.3. 使用示例代码片段</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_partial_good.html#id7">1.6.6.3.4. 目前已支持组合</a></li>
+<li class="toctree-l4"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_partial_good.html#id8">1.6.6.3.5. 新增加模组支持修改说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="thematic/j6_media_debug_camera_thematic_partial_good.html#id9">1.6.6.4. 测试方法</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html">1.7. FAQ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#id1">1.7.1. 常见错误</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#error-sensor-xxx-write-poc-0-0x28-0x01-0x00-error">1.7.1.1. [ERROR][sensor][xxx] write poc 0@0x28: 0x01=0x00 error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#error-sensor-xxx-write-serdes-1-0x40-0x0000-0x82-error">1.7.1.2. [ERROR][sensor][xxx] write serdes 1@0x40: 0x0000=0x82 error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#i2cdetectsensor">1.7.1.3. i2cdetect看不到Sensor?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#camera-q-a">1.7.2. Camera Q&amp;A</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-ispyuv-gdc">1.7.2.1. Q： 自带isp的yuv的相机，能直接用gdc拼接？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-rx0-rx4-yuv-pym-pym">1.7.2.2. Q：rx0 和rx4 yuv 直连pym，pym能拿到原始分辨率的数据吗？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-fps">1.7.2.3. Q： 最多能同时处理多大数据带宽？（多少路摄像头，多少像素，fps）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-hdr-hdr-30fps">1.7.2.4. Q： 在实际场景中有用到HDR吗？因为HDR需要几张图合成一张图，这时会提高帧率来保证原有的30FPS需求吗，还是帧率不变是不是只能获得更少帧?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-4-3">1.7.2.5. Q： 如果配置了4个摄像头接入，但是假如某个摄像头故障，程序能否自适应保证剩余的3个摄像头能正常工作吗？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-camera-init-camera">1.7.2.6. Q： CAMERA INIT 包括什么？包括对camera的上电控制吗？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-lut">1.7.2.7. Q： 压缩和解压缩使用的是同一个LUT的话，解压缩数据与原数据一样吗？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-sensorbayer-pattern">1.7.2.8. Q：Sensor的bayer pattern配置错误有什么调试方法？</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#serdes-q-a">1.7.3. SerDes Q&amp;A</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-serdes-sersensor-desser">1.7.3.1. Q： SerDes都可以检测是否有数据？Ser可以检测是否拿到了Sensor的数据，Des可以检测是否拿到了Ser的数据？</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#mipi-q-a">1.7.4. MIPI Q&amp;A</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-mipi-rx0-cim0-onlineisp0">1.7.4.1. Q：MIPI RX0只支持 CIM0？ online模式只能给ISP0？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-mipi-rx-crc-crcdisable">1.7.4.2. Q：MIPI RX 数据crc校验出错时，是如何处理和恢复的? crc校验功能可以disable吗?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-mipi-cim">1.7.4.3. Q：MIPI 跟 CIM 异常处理异常中断，是有哪个核来处理，有独立的核做这些事情么，是怎么考虑的？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-mipi">1.7.4.4. Q： mipi接口抓取相机数据流时出错，都有相关的错误的错误码么？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#id2">1.7.4.5. Q： mipi协议报错有手段么？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-mipi-hs-reception-check-error-log">1.7.4.6. Q：驱动里面对mipi hs reception check那里 error log 能不能加多点指向性的提示？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-j6ipicsi-2">1.7.4.7. Q：J6的IPI是类似csi-2 的一种协议接口？</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#cim-q-a">1.7.5. CIM Q&amp;A</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-cim-offline">1.7.5.1. Q：CIM offline 用户场景是什么？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-cim-offlineispcim-raw">1.7.5.2. Q： CIM offline输出到isp的场景可以同时获取CIM 输出的raw数据吗？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-embdata">1.7.5.3. Q： Embdata是否能支持？</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_media_debug_camera_user_guide_faq.html#q-cimpack-mode">1.7.5.4. Q：CIM配置中pack_mode为何会导致报错不能接入？</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="../index.html" title="J6X图像媒体模块调试手册"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> J6X图像媒体模块调试手册 </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_media_debug_camera_user_guide_introduction.html" title="1.1. 前言"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.1. </span>前言 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

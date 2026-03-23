@@ -1,0 +1,157 @@
+Integration Guide
+=====================================================================
+
+.. note::
+
+    The Firewall module does not provide a configuration interface in the EB tool.
+
+.. attention::
+
+    Firewall does not support configuration changes during system runtime, as it may lead to exceptions. The standard practice is to configure it early in the boot process and keep it unchanged during system operation.
+
+Hardware Behavior
+---------------------------------------------------------------------------------
+
+1. After MCU power-on, all regions in each Firewall default to allowing secure master read/write access; non-secure masters have no access.
+2. By default, all Firewall masters on the MCU side are remapped to ID31. To control the access permissions of a specific master individually, it must first be remapped to a new and unique Remap_ID.
+3. During Acore's boot process, it operates as a secure master in BL31/U-Boot, and becomes a non-secure master after entering the kernel.
+4. Firewall region start and end addresses must be aligned to 4KB and whole length must be multiples of 4K. The protected range is [start, end + 4KB). Here, start and end are values read from the region registers. 
+5. A master accessing an address may pass through multiple Firewalls. If any of them fails the permission check for that master, access is denied.
+6. If a master is a secure master, only its read-write permissions are checked. If it's a non-secure master, both its own read-write permissions and the non-secure access permissions of the corresponding region must be verified.
+7. If two regions overlap in configuration, the overlapping address space is subject to the stricter of the two permission sets. For example, read-write vs. read-only results in read-only.
+8. A region's registers in a Firewall can be locked individually, and the region's registers is immutable unless reset. Or the entire Firewall's registers set can be locked, this lock can be unlocked via API.
+
+In practice, an access that fails permission checks is called a violation.
+When a firewall which protects memory detects a violation, it triggers a FUSA interrupt without raising an exception.
+When a firewall which protects registers detects a violation, it triggers a FUSA interrupt and raises an exception.
+
+Software Behavior
+---------------------------------------------------------------------------------
+
+In Horizon's software, Firewall is configured before the OS boots, with the following access rules:
+
+1. For address storing MCU code/data: Acore can not write.
+2. For shared space between MCU and Acore: Acore can read and write.
+3. MCU registers space: Acore cannot access them after entering the kernel.
+4. MCU master has read and write access to all MCU space.
+
+For detailed information, refer to :ref:`MCU Image Layout <MCU Image Layout>`
+
+
+API Description
+---------------------------------------------------------------------------------
+
+A Firewall configuration includes individual region configurations and shared register settings of that Firewall.
+
+For Firewalls: Configuring start and end addresses of each region, and the read/write permissions for both secure and non-secure masters are generally required.
+
+.. attention::
+
+    Addresses like SRAM_START_ADDR come from the linker script. If the start address already meets the alignment requirement, no adjustment is needed.
+
+Typical configuration process:
+
+.. code:: c
+
+    Firewall_RegionIndex index;
+    Firewall_RegionNonSecureAccessAttr attr;
+
+    Firewall_Init(MCU_APB0_AXI1_FW);
+
+    // Remap the master to another Remap_ID to allow individual access control. This remap takes effect for the entire firewall.
+    Firewall_RemapMasterId(MCU_APB0_AXI1_FW, CPUSYS_DSU0_CORE0, REMAP_ID0);
+    Firewall_RemapMasterId(MCU_APB0_AXI1_FW, CPUSYS_DSU0_CORE1, REMAP_ID1);
+    Firewall_RemapMasterId(MCU_APB0_AXI1_FW, CPUSYS_DSU0_CORE2, REMAP_ID2);
+    Firewall_RemapMasterId(MCU_APB0_AXI1_FW, CPUSYS_DSU0_CORE3, REMAP_ID3);
+
+    // Configure these masters to have read-only access (no write access) to the address space protected by REGION0.
+    Firewall_SetRegionMasterAccess(MCU_APB0_AXI1_FW, REGION0, CPUSYS_DSU0_CORE0, MASTER_WR_DISABLE|MASTER_RD_ENABLE);
+    Firewall_SetRegionMasterAccess(MCU_APB0_AXI1_FW, REGION0, CPUSYS_DSU0_CORE1, MASTER_WR_DISABLE|MASTER_RD_ENABLE);
+    Firewall_SetRegionMasterAccess(MCU_APB0_AXI1_FW, REGION0, CPUSYS_DSU0_CORE2, MASTER_WR_DISABLE|MASTER_RD_ENABLE);
+    Firewall_SetRegionMasterAccess(MCU_APB0_AXI1_FW, REGION0, CPUSYS_DSU0_CORE3, MASTER_WR_DISABLE|MASTER_RD_ENABLE);
+
+    // Set the start and end address range protected by REGION0. Since MCU_APB0_AXI1_FW is an AXI Firewall, address range configuration is required.
+    Firewall_RegionAddress addr;
+    addr.Address_High = 0x0;
+
+    // Note: The region start address must be 4K boundary
+    addr.Address_Low = ((uint32)SRAM_START_ADDR / 4096) * 4096;
+    Firewall_SetRegionStartAddr(MCU_APB0_AXI1_FW, REGION0, &addr);
+
+    // Note: The len between region start and end must be a multiple of 4K
+    addr.Address_Low = ((uint32)NON_SECURE_START_ADDR / 4096) * 4096 - 4096;
+    Firewall_SetRegionEndAddr(MCU_APB0_AXI1_FW, REGION0, &addr);
+
+    // For non-secure masters, configure their access to be read-only (write access disabled).
+    attr.NonSecure_AccessAttr = NONSECURE_RD_ENABLE | NONSECURE_WR_DISABLE;
+    Firewall_SetRegionNonSecureAccess(MCU_APB0_AXI1_FW, REGION0, &attr);
+
+    // If necessary, call the API to lock the firewall instance or specific region:
+    // Firewall_LockInstance(MCU_APB0_AXI1_FW);
+    // Firewall_LockRegion(MCU_APB0_AXI1_FW, REGION0);
+
+A region configuration can also be completed with a single function call: 
+
+.. code:: c
+
+    Firewall_RegionIndex index;
+    Firewall_RegionNonSecureAccessAttr attr;
+
+    Firewall_Init(MCU_APB0_AXI1_FW);
+
+    // Remap the master to another Remap_ID to allow individual access control. This remap takes effect for the entire firewall.
+    Firewall_RemapMasterId(MCU_APB0_AXI1_FW, CPUSYS_DSU0_CORE0, REMAP_ID0);
+    Firewall_RemapMasterId(MCU_APB0_AXI1_FW, CPUSYS_DSU0_CORE1, REMAP_ID1);
+    Firewall_RemapMasterId(MCU_APB0_AXI1_FW, CPUSYS_DSU0_CORE2, REMAP_ID2);
+    Firewall_RemapMasterId(MCU_APB0_AXI1_FW, CPUSYS_DSU0_CORE3, REMAP_ID3);
+
+    Firewall_RegionInfo setting;
+    // Set read permissions for each master: bit0 corresponds to the master remapped to ID0, and bit1 to ID1.
+    // A value of 0 means read permission is granted, 1 means denied.
+    setting.ReadAttr.ID_Attr[0] = 0x00000000; 
+    // Set write permissions for each master in the same way: 
+    // bit0 for ID0, bit1 for ID1. 0 = write allowed, 1 = write denied.
+    setting.WriteAttr.ID_Attr[0] = 0x0000000F; 
+
+    setting.RegionStartAddr.Address_High = 0x0;
+    // Note: The region start address must be 4K boundary
+    setting.RegionStartAddr.Address_Low = ((uint32)SRAM_START_ADDR / 4096) * 4096;
+
+    setting.RegionEndAddr.Address_High = 0x0;
+    // Note: The len between region start and end must be a multiple of 4K
+    setting.RegionEndAddr.Address_Low = ((uint32)NON_SECURE_START_ADDR / 4096) * 4096 - 4096;
+
+    // bit0 configures non-secure master’s read access; bit1 configures write access.
+    // bit0 = 0 means read is allowed; bit1 = 1 means write is denied.
+    setting.NoneSecureAccessAttr = 0x02; 
+
+    // The function automatically locks the region after configuration.
+    Firewall_ConfigureRegion(MCU_APB0_AXI1_FW, REGION0, &setting);
+
+
+Comparison between the two approaches:
+
+1. The Firewall_ConfigureRegion interface sets up an entire region at once, but the read/write and non-secure permissions are raw bit fields, which require understanding of each bit's meaning.
+2. Using individual APIs allows fine-grained control of each setting (start/end address, master's read/write access), but requires more function calls.
+
+Both methods achieve the same result. Use based on familiarity. The first method is recommended, as bit-level mistakes are easy to make with the second. The second is useful when multiple regions share the same settings.
+
+Common Issues
+---------------------------------------------------------------------------------
+
+1. A master's read/write permission doesn't seem to take effect:
+    - Check if the region is already locked.
+    - Verify whether the Firewall function returned an error.
+    - Check whether the address space is protected by multiple firewalls, and whether all of them have been properly configured.
+    - If restricting a specific master, confirm it's correctly remapped to a unique ID.
+
+2. MCU encounters exceptions accessing Main domain address space due to Firewall:
+    - Confirm whether the firewall on the corresponding address space in the Main domain is blocking MCU access.
+    - Check whether the access location overlaps with other firewall configurations, which could lead to stricter permissions.
+
+3. Manually verify Firewall configuration:
+    - Use Horizon's chip documentation to compare register values directly.
+    - Use Firewall_DumpRegister API to dump register values.
+
+4. Modify Firewall register configuration at runtime:
+    - will cause system unexpected error.

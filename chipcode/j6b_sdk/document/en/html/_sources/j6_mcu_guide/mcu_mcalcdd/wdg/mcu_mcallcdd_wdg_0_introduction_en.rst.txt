@@ -1,0 +1,56 @@
+Introduction
+=====================================================================
+The purpose of this document is to provide information about the WDG driver, including features, configuration parameters, APIs, and integration guidance.
+
+The WDG driver is implemented according to the AUTOSAR standard and is suitable for Horizon J6X chips.
+
+
+
+The Wdgx mentioned in each section of the document has x ranges of 0, 1 on J6B.
+
+Scope
+---------------------------------------------------------------------
+This document focuses on the following WDG implementations:
+
+- J6X chip peripherals related to WDG.
+- The file structure of the WDG driver.
+- Configure WDG driver parameters.
+- Description of the WDG driver API.
+- Integration guidance.
+
+Abbreviations
+---------------------------------------------------------------------
++---------------+-----------------------------------+
+| Term/Acronym  | Definition & Abbreviated Terms    |
++===============+===================================+
+| ECU           | Electronic Control Unit           |
++---------------+-----------------------------------+
+| MCU           | Microcontroller Unit              |
++---------------+-----------------------------------+
+| API           | Application Programming Interface |
++---------------+-----------------------------------+
+| DET           | Default Error Tracer              |
++---------------+-----------------------------------+
+| MCAL          | Microcontroller Abstraction Layer |
++---------------+-----------------------------------+
+| WDG           | Watchdog Driver                   |
++---------------+-----------------------------------+
+
+References
+---------------------------------------------------------------------
++-------+-----------------------------------+-----------+-----------+
+| No.   | Title                             | Author    | Version   |
++=======+===================================+===========+===========+
+| 1     | List of Basic Software Modules    |           | R4.4.0    |
+|       | AUTOSAR_TR_BSWModuleList.pdf      |           |           |
++-------+-----------------------------------+-----------+-----------+
+| 2     | Specification of Watchdog Driver, |           | R4.4.0    |
+|       |                                   |           |           |
+|       | AUTOSAR_SWS_WatchdogDriver.pdf    |           |           |  
++-------+-----------------------------------+-----------+-----------+
+| 3     | Specification of Standard Types,  |           | R4.4.0    |
+|       |                                   |           |           |
+|       | AUTOSAR_SWS_StandardTypes.pdf     |           |           |
++-------+-----------------------------------+-----------+-----------+
+
+

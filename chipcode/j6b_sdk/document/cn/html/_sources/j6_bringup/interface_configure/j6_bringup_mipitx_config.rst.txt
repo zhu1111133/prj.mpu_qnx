@@ -1,0 +1,39 @@
+MIPI TX 显示适配
+****************
+
+MIPI TX的显示功能，由于IDU-TX功能本身为SOC内部功能，因此该部分主要为Serial通路的验证，一般可基于RX-TX的loopback case进行验证。
+
+
+目前对于此类无sensor的loopback场景，通过一个dummystd的sensor库实现接入：
+
+* 接收配置源码位于: hbre/camsys/libcam/src/sensor/dummystd/dummystd_utility.c
+
+* 加串器配置源码位于: hbre/camsys/libcam/src/txser/tmax96717/tmax96717.c
+
+目前已支持的loopback场景有:
+\ **MAX96717->MAX96724**;
+
+
+* 加串配置: max96717_B2Z_init_setting
+
+.. code:: bash
+
+	uint8_t max96717_B2Z_init_setting[] = {
+		0x04, 0x80, 0x03, 0x83, 0x00,  // DISABLE Tunnel mode
+		0x04, 0x80, 0x00, 0x02, 0x43,  // ENABLE pipe Z
+
+		0x04, 0x80, 0x03, 0x08, 0x64,  // Pipes Z pull clock from port B
+		0x04, 0x80, 0x03, 0x11, 0x40,  // Pipes Z pull data from port B
+
+		0x04, 0x80, 0x03, 0x18, 0x6C,	// Pipe Z pulls RAW12(DT 0x2C)
+		0x04, 0x80, 0x03, 0x19, 0x5E,	// Pipe Z pulls YUV422(DT 0x1E)
+
+		0x04, 0x80, 0x00, 0x5B, 0x02,	// Pipe Z StreamID=2 as Pipe Z
+	};
+
+* 解串配置: 具体参考回环sample配置：:ref:`display sample 运行 <display sample 运行>`
+
+
++---------------------------------------------------------------------------------------------------------------------------------+
+| 若有其他新的加串器接入使用，可参考dummy库的实现，增加相应的SerDes的loopback场景配置支持，之后增加相应case即可验证TX显示通路。   |
++---------------------------------------------------------------------------------------------------------------------------------+
