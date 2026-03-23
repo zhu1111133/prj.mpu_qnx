@@ -27,13 +27,13 @@
 
 		ion_carveout: ion_carveout@800000000 {
 			compatible = "ion-carveout";
-			reg = <0x0 0xD0000000 0x0 0x0E000000>;
+			reg = <0x0 0xD2000000 0x0 0x0E000000>;
 			status = "okay";
 		};
 
 		ion_cma: ion_cma@C80000000 {
 			compatible = "ion-cma";
-			reg = <0x0 0xC0000000 0x0 0x01800000>;
+			reg = <0x0 0xD0800000 0x0 0x01800000>;
 			status = "okay";
 		};
 	};

@@ -56,6 +56,11 @@ function mk_misc
 	cpfiles ${SRC_HBBIN_DIR}/misc/ ${TARGET_DEPLOY_DIR}/
 }
 
+function mk_static_bin
+{
+	cpfiles ${SRC_HBBIN_DIR}/static_config/ ${TARGET_DEPLOY_DIR}/
+}
+
 function mk_acore_cfg
 {
 	${SRC_HBBIN_DIR}/boot/${HR_TARGET_PROJECT}/bl31-dts/build.sh all
@@ -128,6 +133,7 @@ function all
 	mk_keyimage
 	mk_ddr
 	mk_misc
+	mk_static_bin
 	mk_scp
 	mk_r52stl
 	mk_static_indicator_benchmark
@@ -166,6 +172,9 @@ function clean
 	if [ -d "${TARGET_DEPLOY_DIR}/r52stl/" ]; then
 		rm -rf ${TARGET_DEPLOY_DIR}/r52stl/
 	fi
+	if [ -d "${TARGET_DEPLOY_DIR}/static_config/" ]; then
+		rm -rf ${TARGET_DEPLOY_DIR}/static_config/
+	fi		
 	if [ -d "$TARGET_PRODUCT_DIR/tools" ]; then
 		rm -rf $TARGET_PRODUCT_DIR/tools/static_indicator_benchmark_tool*
 	fi

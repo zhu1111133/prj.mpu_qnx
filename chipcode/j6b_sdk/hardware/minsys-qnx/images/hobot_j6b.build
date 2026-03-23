@@ -79,8 +79,6 @@
 	/bin/pinctrl.sh &
 
 	/etc/init.d/hobot-appinit.sh &
-
-	qconn port=8133
 }
 
 # Redirect console messages
