@@ -38,12 +38,14 @@ CampaignPhaseRevert::CampaignPhaseRevert(ComponentParameterRef& paraRef, Event& 
     , m_pkgMgr{pkgMgr}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseRevert";
-    // Keep the original progress when reverting, in case progress rollback, such as 90%->55%->100%
-    // m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
-    // m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));
-    // m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(50));
-    // notifyProgress();
+    //Keep the original progress when reverting, in case progress rollback, such as 90%->55%->100%
+    m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kReverting);
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(50));
+    notifyProgress();
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseRevert::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -58,6 +60,7 @@ PhaseId CampaignPhaseRevert::proc(Message& msg)
 }
 PhaseId CampaignPhaseRevert::changeSts(const CampaignPhaseRevert::StsId stsId)
 {
+    // coverity[unused_value] : Intentional re-initialization pattern.
     PhaseId phaseid{getPhaseId()};
     Log_Debug(m_paraRef.log) << "CampaignPhaseRevert::changeSts " << m_stsId << "=>" << stsId;
     m_stsId = stsId;
@@ -70,6 +73,7 @@ PhaseId CampaignPhaseRevert::changeSts(const CampaignPhaseRevert::StsId stsId)
     return phaseid;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseRevert::updateFinish(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -96,6 +100,7 @@ CampaignPhaseRevert::StsId CampaignPhaseRevert::finishResult(Bool result, Bool n
     return stsId;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseRevert::startRollbacking(const Message& msg)
 {
     STUB;
@@ -107,6 +112,7 @@ PhaseId CampaignPhaseRevert::startRollbacking(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseRevert::startReverting(const Message& msg)
 {
     STUB;
@@ -122,6 +128,7 @@ PhaseId CampaignPhaseRevert::startReverting(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseRevert::cancelAsRollbackRes(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -152,6 +159,7 @@ PhaseId CampaignPhaseRevert::cancelAsRollbackRes(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -160,6 +168,7 @@ PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
         Log_Error(m_paraRef.log) << "not FuncCancelAsRevertRes message";
         return getPhaseId();
     }
+    // coverity[unused_value] : Intentional re-initialization pattern.
     StsId stsId{StsId::kDone};
     Bool result = rmsg->getRevertResult();
     Log_Info(m_paraRef.log) << "revert result: " << result;
@@ -182,6 +191,9 @@ PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
         // request enter normal mode
         Log_Info(m_paraRef.log) << "UCMMRequester request system mode change --> normal";
         m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemModeChangeReq>(FuncSystemModeChangeReq::SystemModeType::kNormal));
+        OtaPersistence::setReportFinalSucceedFlag(m_paraRef.persistence, true);
+        Log_Info(m_paraRef.log) << "set system mode to 1 - normal mode.";        
+
         // For OTA, should request reboot system by ourself
         const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
         if (shouldReboot) {
@@ -189,11 +201,14 @@ PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
             m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
         }
     }
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(100));
+    notifyProgress();
     stsId = finishResult(false, !result, msg.getSeqId());
 
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseRevert::getActiveBootChainRes(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
