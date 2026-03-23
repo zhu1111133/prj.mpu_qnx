@@ -1,1 +1,0 @@
-srcs-$(CFG_OPTEELOG) += optee_log.c

@@ -1,7 +1,0 @@
-IDU Configuration
-====================
-
-The configuration file includes a node for IDU (Image Display Unit) with a specified ID. There can be two IDUs present simultaneously, or just one. You can initialize a specific device by calling ``hb_disp_init_dev_cfg`` with the device ID, or initialize all devices by calling ``hb_disp_init_cfg``. 
-
-For detailed information on configuration files, see :ref:`Display subsystem configuration file description <idu_config_description>` .
-

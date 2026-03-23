@@ -1,4 +1,0 @@
-Adaptation to New eMMC
-==============================
-
-When adapting new models of eMMC, eMMC chips should be compliant with standard V5.1.

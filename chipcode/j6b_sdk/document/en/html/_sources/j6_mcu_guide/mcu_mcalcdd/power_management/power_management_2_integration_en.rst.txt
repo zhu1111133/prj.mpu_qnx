@@ -1,7 +1,0 @@
-Integration Guide
-=====================================================================
-
-Example Code
----------------------------
-
-Refer to :doc:`power management sample <../../../sample_doc/platform_samples/sample_doc_platform_samples_power_control_qnx_en>`.

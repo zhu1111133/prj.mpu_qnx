@@ -1,6 +1,0 @@
-Package: PKG_NAME
-Version: PKG_VERSION
-Depends: PKG_DEPEND
-Architecture: PKG_ARCH
-Maintainer: zhiyuan.ma zhiyuan.ma@horizon.ai
-Description: This OTA update tools and library.

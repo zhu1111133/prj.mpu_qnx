@@ -1,4 +1,0 @@
-source "hbre/secure_storage/src/fsencrypt_key/Kconfig"
-source "hbre/secure_storage/src/libpersistency/Kconfig.qnx"
-source "hbre/secure_storage/src/libsecure_storage/Kconfig.qnx"
-source "hbre/secure_storage/src/service/Kconfig.qnx"

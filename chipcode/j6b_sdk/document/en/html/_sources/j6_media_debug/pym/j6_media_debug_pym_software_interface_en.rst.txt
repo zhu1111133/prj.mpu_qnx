@@ -1,8 +1,0 @@
-PYM Software Features
-==========================
-
-Parameter Configuration
-----------------------------
-
-For configuration file parameters, see :ref:`VPS configuration <vps_config_description>` .
-

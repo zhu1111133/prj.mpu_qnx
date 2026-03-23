@@ -1,1 +1,0 @@
-build_tools/hobot_tools/core/build.sh

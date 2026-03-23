@@ -1,9 +1,0 @@
-.. generated toc file
-
-Efuse介绍
-==========
-
-.. toctree::
-   :caption: Contents:
-
-   ./j6_efuse_op.rst

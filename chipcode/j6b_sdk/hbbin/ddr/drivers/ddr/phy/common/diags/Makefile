@@ -1,1 +1,0 @@
-obj-y += snps_ddrp_diags_config.o

@@ -1,4 +1,0 @@
-config SPL_HB_LOAD_ATF
-    bool "Enable spl load atf"
-    help
-        hobot enable spl load atf

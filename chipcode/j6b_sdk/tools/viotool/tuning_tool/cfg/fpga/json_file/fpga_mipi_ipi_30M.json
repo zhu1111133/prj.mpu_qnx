@@ -1,8 +1,0 @@
-{
-    "host": {
-        "enable": 1,
-        "param": {
-            "ipi_force": 30000000
-        }
-    }
-}

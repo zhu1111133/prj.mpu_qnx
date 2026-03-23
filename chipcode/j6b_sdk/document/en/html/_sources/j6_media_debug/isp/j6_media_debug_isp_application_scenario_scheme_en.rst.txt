@@ -1,3 +1,0 @@
-Application Scenarios
-==========================
-For the feedback scenario, refer to :doc:`isp_sample <../../sample_doc/platform_samples/sample_doc_platform_samples_isp_sample_qnx_en>` .

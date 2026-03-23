@@ -1,9 +1,0 @@
-.. generated toc file
-
-Recovery 功能
-==============
-
-.. toctree::
-   :caption: Contents:
-
-   ./j6_recovery_mode_introduction_zh_CN.rst

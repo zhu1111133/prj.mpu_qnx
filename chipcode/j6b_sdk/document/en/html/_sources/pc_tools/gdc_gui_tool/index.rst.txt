@@ -1,9 +1,0 @@
-.. generated toc file
-
-GDC GUI Tool User Guide
-========================
-
-.. toctree::
-   :caption: Contents:
-
-   ./j6_media_debug_gdc_GDC_GUI_TOOL_debug_en.rst

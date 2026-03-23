@@ -1,2 +1,0 @@
-add_executable(stitch_4v_3m_instanced_draw stitch_4v_3m_instanced_draw.cpp)
-target_link_libraries(stitch_4v_3m_instanced_draw gles_common)

@@ -1,9 +1,0 @@
-.. generated toc file
-
-Kdump introduce
-================
-
-.. toctree::
-   :caption: Contents:
-
-   ./j6_sysdev_kdump_en.rst

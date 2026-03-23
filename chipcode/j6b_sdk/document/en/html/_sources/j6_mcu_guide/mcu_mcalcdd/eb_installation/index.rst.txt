@@ -1,9 +1,0 @@
-.. generated toc file
-
-J6 EB Installation Guide
-=========================
-
-.. toctree::
-   :caption: Contents:
-
-   ./mcu_mcallcdd_eb_installation_en.rst

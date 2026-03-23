@@ -1,2 +1,0 @@
-source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/secure_storage_sample/secure_storage_api_sample/Kconfig.qnx"
-source "test/samples/platform_samples/source/S83_Sample/S83E04_Module/secure_storage_sample/persistence_sample_src/Kconfig.qnx"

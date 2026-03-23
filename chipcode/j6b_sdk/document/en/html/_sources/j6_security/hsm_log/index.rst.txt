@@ -1,9 +1,0 @@
-.. generated toc file
-
-hsm log
-========
-
-.. toctree::
-   :caption: Contents:
-
-   ./j6_hsm_log_en.rst

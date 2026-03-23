@@ -1,9 +1,0 @@
-.. generated toc file
-
-UART
-=====
-
-.. toctree::
-   :caption: Contents:
-
-   ./j6_sysdev_lbus_uart_qnx_en.rst

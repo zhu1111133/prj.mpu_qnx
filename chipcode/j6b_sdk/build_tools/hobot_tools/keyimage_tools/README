@@ -1,4 +1,0 @@
-executive command:	./key_image.sh
-command help: ./key_image.sh help
-config info: see key_image.json
-target file: see execution result, path: out/key.image

@@ -1,6 +1,0 @@
-Package: PKG_NAME
-Version: PKG_VERSION
-Depends: PKG_DEPEND
-Architecture: PKG_ARCH
-Maintainer: tao01.xu <tao01.xu@horizon.cc>
-Description: openssl engine for hsm crypto.

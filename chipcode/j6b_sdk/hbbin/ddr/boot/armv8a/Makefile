@@ -1,1 +1,0 @@
-obj-y += hobot_ddr_entrypoint.o

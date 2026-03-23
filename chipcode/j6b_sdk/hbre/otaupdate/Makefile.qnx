@@ -1,7 +1,0 @@
-include recurse.mk
-
-CCFLAGS += -DOTA_CLONE
-ifeq (${J6B}, y)
-	CCFLAGS += -DOTA_USE_IVF -DOTA_SKIP_MAIN_BACK -DOTA_MCU_SPL_OHP
-endif
-

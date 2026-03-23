@@ -1,8 +1,0 @@
-#!/bin/bash
-
-path=/sys/class/boardinfo/pg_map
-
-if [ -f "$path" ]
-then
-    cat $path
-fi

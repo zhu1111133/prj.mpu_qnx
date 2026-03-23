@@ -1,7 +1,0 @@
-if TARGET_EVM
-config SYS_BOARD
-	default "evm"
-
-config SYS_VENDOR
-	default "hobot"
-endif

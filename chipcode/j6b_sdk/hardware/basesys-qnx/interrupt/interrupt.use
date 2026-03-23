@@ -1,8 +1,0 @@
-Hobot Irq Router Sample.
-
-Syntax
-%C  &
-
-Examples:
-
-    interrupt &
