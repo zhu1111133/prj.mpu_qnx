@@ -424,7 +424,7 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
             reset();
             sendAndReset();            
             const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
-            if (SecureBootMode == 0U) {
+            if (SecureBootMode == 1U) {
                 // Send event to SecRequester
                 auto msgPtr = std::make_unique<DiagSecurityVerifyReq>();
                 m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
