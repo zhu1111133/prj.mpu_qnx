@@ -557,8 +557,8 @@ private:
 public:
 
     UInt8 lengthFormatIdentifier{0x40};                            // max number of block is 4Byte
-    Vector<UInt8> gwm_get_maxNumberOfBlockLength{0x00, 0x00, 0x50, 0x0A};
-    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x00, 0x50, 0x06};  // max num current set to 64KB
+    Vector<UInt8> gwm_get_maxNumberOfBlockLength{0x00, 0x00, 0x50, 0x06};
+    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x00, 0x50, 0x02};  // max num current set to 64KB
     ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
 };
 
