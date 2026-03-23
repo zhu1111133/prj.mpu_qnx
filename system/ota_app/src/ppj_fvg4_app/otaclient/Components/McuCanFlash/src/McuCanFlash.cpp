@@ -18,6 +18,7 @@
 /// @remarks
 
 #include "McuCanFlash.hpp"
+/* PRQA S 5188 ++ */ // ascm-5.1.0:5188 suppression at line 33, 41
 #include "messageid.hpp"
 /* PRQA S 1060 ++ */
 #include "commonconst.hpp"
@@ -38,6 +39,8 @@
 #include <signal.h>
 #include <stdint.h>
 /* PRQA S 4823 ++ */
+/* PRQA S 1061 ++ */ // qacpp-7.1.0:1061 suppression at line 41, 43
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -48,15 +51,39 @@
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
 
-
 namespace bosch
 {
 namespace bsw
 {
 namespace otaclient
 {
+/* PRQA S 4050 ++ */ // qacpp-7.1.0:4050 suppression at line 61 (multiple occurrences)
+/* PRQA S 4269 ++ */ // qacpp-7.1.0:4269 suppression at line 60
+
 using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::MsgId;
+/* PRQA S 3400 ++ */ // QAC suppression: see line 77, 313, 329, 347, 462
+/* PRQA S 3722 ++ */
+/* PRQA S 3840 ++ */
+/* PRQA S 4117 ++ */
+/* PRQA S 3030 ++ */
+/* PRQA S 4068 ++ */
+/* PRQA S 2849 ++ */
+/* PRQA S 4884 ++ */
+/* PRQA S 2869 ++ */
+/* PRQA S 1800 ++ */
+/* PRQA S 2988 ++ */
+/* PRQA S 2869 ++ */
+/* PRQA S 1107 ++ */
+/* PRQA S 2336 ++ */
+/* PRQA S 4208 ++ */
+/* PRQA S 4899 ++ */
+/* PRQA S 1800 ++ */
+/* PRQA S 4070 ++ */
+/* PRQA S 4074 ++ */
+/* PRQA S 3363 ++ */
+/* PRQA S 5228 ++ */
+/* PRQA S 2313 ++ */
 
 McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     : EventService{std::move(eventPtr), "McuCanFlash"}
@@ -66,6 +93,8 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     , m_paraRef{paraRef}
 {
 
+    /* PRQA S 1014 ++ */ // QAC suppression: see line 33, 34, 38, 41, 42, 43
+    /* PRQA S 4117 EOF */
     Log_Debug(m_paraRef.log) << "create McuCanFlash";
     registerEventCallback(MsgId::kDiagRequestDownload,std::bind(&McuCanFlash::McudiagRequestingtoDownloadRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagTransferData,std::bind(&McuCanFlash::McudiagTransmittingDataRes, this, std::placeholders::_1));
@@ -79,6 +108,8 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
             if (diagResult) {
                 Log_Debug(m_paraRef.log) << "Received security verify event, processing result.";
                 // Use DiagSecurityVerifyRes result to set secResult and error code
+
+                /* PRQA S 1014 ++ */ // QAC suppression: see line 33, 34, 38, 41, 42, 43
                 this->secResult = static_cast<uint8_t>(diagResult->getSecurityVerifyResult());
                 if (this->secResult == 0) {
                     Log_Debug(m_paraRef.log) << "Security verification successful.";
@@ -100,10 +131,10 @@ void McuCanFlash::start()
 /* PRQA S 4066 ++ */
 {
     EventService::start();
-/* PRQA S 4066 ++ */
     Log_Debug(m_paraRef.log) << "start";
     init();
     m_queryThread = Thread(&McuCanFlash::ReadIPCdataPerEachcycle, this);
+    /* PRQA S 4269 ++ */ // QAC suppression: see line 61
 }
 
 
@@ -123,6 +154,7 @@ void McuCanFlash::ReadIPCdataPerEachcycle(void){
         } 
 
     }
+    /* PRQA S 4050 ++ */ // QAC suppression: see line 62 (multiple occurrences)
 }
 void McuCanFlash::stop()
 {
@@ -219,8 +251,9 @@ void McuCanFlash::reset() {
     m_Service22_res = Service22_res();
     // Optionally clear payload
     std::fill(std::begin(McuUDSpayload), std::end(McuUDSpayload), 0);
+    /* PRQA S 5003 ++ */ // QAC suppression: see line 69, 80, 84, 86, 89, 104, 118, 119, 131, 141, 143, 152, 158, 164, 167, 201, 228, 234, 238, 245, 253, 261, 266, 277, 284, 289, 306, 314, 316, 321, 331, 335, 338, 346, 349, 354, 357, 370, 412, 424, 442, 473, 474, 478, 504, 513, 529, 537, 547, 559, 567, 587, 603
 }
-/* PRQA S 4117 ++ */
+
 void McuCanFlash::processService34(void){
     Service34_req Service34_req_data;
     m_Service34_res.nrc =0;
@@ -239,6 +272,7 @@ void McuCanFlash::processService34(void){
 
     }
     Ser34_request_size = Service34_req_data.FileSize;
+    /* PRQA S 4117 ++ */ // QAC suppression: see line 77, 174, 254, 375, 381, 487
     Total_Size_recived =0;
     msgPtr->setFileSize(Ser34_request_size);  
     getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));  

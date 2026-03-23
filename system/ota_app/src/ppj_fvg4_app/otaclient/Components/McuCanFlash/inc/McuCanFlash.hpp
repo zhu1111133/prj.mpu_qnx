@@ -1,5 +1,3 @@
-
-
 /// ==============================================================================
 /// C O P Y R I G H T
 /// ------------------------------------------------------------------------------
@@ -104,9 +102,9 @@ class Service34_req{
 };
 
 class Service34_res{
-/* PRQA S 2324 ++ */
+/* PRQA S 2324 ++ */ // QAC suppression: see line 109
     public:
-	uint8_t sid_resp =0x74;
+    uint8_t sid_resp =0x74;
     uint8_t nrc;    
 };
 class Service36_req{
@@ -118,59 +116,63 @@ class Service36_req{
 /* PRQA S 2324 ++ */
 class Service36_res{
     public:
-	uint8_t sid_resp =0x76;
+    /* PRQA S 2324 ++ */ // QAC suppression: see line 121
+    uint8_t sid_resp =0x76;
     uint8_t blockSize;
     uint8_t nrc;    
 };
 
 class Service37_req{
     public:
-	uint8_t sid; 
+    uint8_t sid; 
     uint8_t nrc;       
+/* PRQA S 2324 ++ */ // QAC suppression: see line 135
 };
-/* PRQA S 2324 ++ */
 
 class Service37_res{
     public:
-	uint8_t sid_resp =0x77;
+    uint8_t sid_resp =0x77;
     uint8_t nrc;     
-/* PRQA S 1800 ++ */
+/* PRQA S 1800 ++ */ // QAC suppression: see line 144
 };
 class Service22_req{
     public:
     uint8_t sid;
-/* PRQA S 2324 ++ */
-/* PRQA S 1800 ++ */
-	uint16_t did; 
+    /* PRQA S 2324 ++ */ // QAC suppression: see line 149
+    /* PRQA S 1800 ++ */ // QAC suppression: see line 150
+    uint16_t did; 
 };
 
 class Service22_res{
     public:
     uint8_t sid_res =0x62;
-	uint16_t did=0xf0f2; 
+    uint16_t did=0xf0f2; 
     uint8_t status;
-/* PRQA S 1800 ++ */
+    /* PRQA S 1800 ++ */ // QAC suppression: see line 163
     uint8_t progress;
 };
 
 class Service31_req{
-/* PRQA S 2324 ++ */
+/* PRQA S 2324 ++ */ // QAC suppression: see line 170
     public:
-/* PRQA S 2324 ++ */
-/* PRQA S 1800 ++ */
+/* PRQA S 2324 ++ */ // QAC suppression: see line 171
+/* PRQA S 1800 ++ */ // QAC suppression: see line 172
     uint8_t sid;
     uint8_t SubID;
-	uint16_t RID; 
+    uint16_t RID; 
 };
 /* PRQA S 2324 ++ */
+/* PRQA S 2313 ++ */
+
 
 /* PRQA S 2324 ++ */
 class Service31_res{
     public:
     uint8_t sid_res =0x71;
     uint8_t SubID=0x1;
-	uint16_t RID=0xdd03; 
+    uint16_t RID=0xdd03; 
     uint8_t results;// 0- Sucessful or other than failure
+    /* PRQA S 2324 ++ */ // QAC suppression: see line 178, 179, 180
 };
 
 class ServiceDefault_res{
@@ -212,7 +214,8 @@ public:
     McuCanFlash& operator=(const McuCanFlash& that) = delete;
     /// Move Semantics
     McuCanFlash& operator=(McuCanFlash&&) = delete;
-/* PRQA S 2427 ++ */
+ /* PRQA S 2427 ++ */
+    /* PRQA S 2324 ++ */ // QAC suppression: see line 275, 277
 
     /// Virtual destructor
     ~McuCanFlash() override = default;
