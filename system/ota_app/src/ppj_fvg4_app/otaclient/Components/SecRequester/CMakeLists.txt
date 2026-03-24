@@ -63,6 +63,7 @@ target_include_directories(${SOFTWARE_COMPONENT_NAME} PUBLIC ${J6B_SDK_PATH}/hbr
 
 target_include_directories(${SOFTWARE_COMPONENT_NAME} PUBLIC ${J6B_SDK_PATH}/install/usr/include)
 target_include_directories(${SOFTWARE_COMPONENT_NAME} PUBLIC ${J6B_SDK_PATH}/hbre/openssl-engine/hsm_crypto/include)
+target_include_directories(${SOFTWARE_COMPONENT_NAME} PUBLIC ${J6B_SDK_PATH}/external/optee_client/public)
 
 target_include_directories(${SOFTWARE_COMPONENT_NAME} PUBLIC ${J6B_SDK_PATH}/hbre/openssl-engine/hsm_engine/include)
 
