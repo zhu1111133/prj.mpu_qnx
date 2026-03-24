@@ -98,7 +98,7 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
                 return promise.get_future();
             }
 
-            int index = findDIDIndex(dataIdentifier);
+            const int index = findDIDIndex(dataIdentifier);
             if (index < 0)
             {
                 promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
@@ -111,7 +111,7 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             request_msg.push_back(static_cast<uint8_t>(dataIdentifier & G_CONST_MASK_VALUE));
 
             std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-            int result = ipc_request_response(request_msg, response_msg);
+            const int result = ipc_request_response(request_msg, response_msg);
             if (result != 0)
             {
                 std::cout << "ipc_request_response:" << result << std::endl;
@@ -119,7 +119,7 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
             if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID)
             {
-                std::uint16_t l_did_length_u16 = g_didList[index].m_length_u16;
+                const std::uint16_t l_did_length_u16 = g_didList[index].m_length_u16;
                 operationOutput.responseData.assign(response_msg.begin() + ARRAY_INDEX_3, response_msg.begin() + ARRAY_INDEX_3 + l_did_length_u16);
                 promise.set_value(operationOutput);
             }
@@ -214,7 +214,7 @@ DiagCustomerDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
 
     ara::core::Promise<void> promise;
 
-    int index = findDIDIndex(dataIdentifier);
+    const int index = findDIDIndex(dataIdentifier);
     if (index < 0)
     {
         std::cout << "[ERROR] DID not found " << std::endl;
@@ -222,7 +222,7 @@ DiagCustomerDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
         return promise.get_future();
     }
 
-    std::uint16_t l_did_length_u16 = g_didList[index].m_length_u16;
+    const std::uint16_t l_did_length_u16 = g_didList[index].m_length_u16;
 
     std::vector<uint8_t> request_msg;
     uint8_t txid = 0;
@@ -234,7 +234,7 @@ DiagCustomerDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
 
-    int result = ipc_request_response(request_msg, response_msg);
+    const int result = ipc_request_response(request_msg, response_msg);
     if (result != 0)
     {
         std::cout << "ipc_request_response:" << result << std::endl;
