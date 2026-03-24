@@ -33,6 +33,24 @@ steps:
     condition: eq('${{ parameters.ITEM_PATTERN }}', 'out.zip')
     displayName: Extract build artifacts out.zip of ${{ parameters.VARIANT.name }}
 
+  - task: ExtractFiles@1
+    inputs:
+      archiveFilePatterns: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/install.zip'
+      destinationFolder: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/'
+      cleanDestinationFolder: false
+      overwriteExistingFiles: true
+    condition: eq('${{ parameters.ITEM_PATTERN }}', 'install.zip')
+    displayName: Extract build artifacts install.zip of ${{ parameters.VARIANT.name }}
+
+  - task: ExtractFiles@1
+    inputs:
+      archiveFilePatterns: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/startup.zip'
+      destinationFolder: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/hardware/minsys-qnx/'
+      cleanDestinationFolder: false
+      overwriteExistingFiles: true
+    condition: eq('${{ parameters.ITEM_PATTERN }}', 'startup.zip')
+    displayName: Extract build artifacts startup.zip of ${{ parameters.VARIANT.name }}
+
   - bash: |
       # First check if any compile_commands*.json files exist
       if ! find $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }} -name "compile_commands*.json" -type f -quit; then
