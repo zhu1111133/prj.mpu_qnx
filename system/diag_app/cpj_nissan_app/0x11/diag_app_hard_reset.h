@@ -18,9 +18,8 @@ public:
    
    EcuResetHardResetHandler( const ara::core::StringView& root_ctx );
 
-   ~EcuResetHardResetHandler() = default;
+   ~EcuResetHardResetHandler() noexcept override = default;
 
-   
    ara::core::Future<void> EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler ) override;
 
    ara::core::Future<void> RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler ) override;

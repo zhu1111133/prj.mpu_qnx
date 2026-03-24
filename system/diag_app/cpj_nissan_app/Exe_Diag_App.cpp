@@ -97,7 +97,7 @@ namespace Executable
     class App
     {
     public:
-        App(const ara::core::StringView& root_ctx) :mMyReadWrite{root_ctx},mDidF012{root_ctx},mDidF194{root_ctx},mDidF195{root_ctx},mEcuResetHandlerHard{root_ctx},mEcuResetHandlerKeyOffOn{root_ctx},mSecurityAccessAppl(ara::core::String{root_ctx})
+        explicit App(const ara::core::StringView& root_ctx) :mMyReadWrite{root_ctx},mDidF012{root_ctx},mDidF194{root_ctx},mDidF195{root_ctx},mEcuResetHandlerHard{root_ctx},mEcuResetHandlerKeyOffOn{root_ctx},mSecurityAccessAppl{ara::core::String{root_ctx}}
         {
             printf("[INFO] App constructor called\n");   
         }

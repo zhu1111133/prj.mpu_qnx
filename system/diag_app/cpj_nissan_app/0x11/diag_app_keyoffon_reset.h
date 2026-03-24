@@ -17,7 +17,7 @@ class EcuResetKeyOffOnResetHandler
 public:
    explicit EcuResetKeyOffOnResetHandler( const ara::core::StringView& root_ctx );
 
-   ~EcuResetKeyOffOnResetHandler() = default;
+   ~EcuResetKeyOffOnResetHandler() noexcept override = default;
 
    ara::core::Future<void> EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler ) override;
 
