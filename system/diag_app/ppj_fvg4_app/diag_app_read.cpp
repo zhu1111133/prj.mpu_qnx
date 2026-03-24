@@ -32,11 +32,11 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     std::ignore = meta_info;
     std::ignore = cancellation_handler;
 
-    
-
-   DataIdentifier_MyPort::Output output;
-  
+    DataIdentifier_MyPort::Output output;
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
+
+    /* Set OTA flag using echo */
+    (void)system("echo 1 > /ota/ota_update_request.txt");
 
     if (!g_ipc_is_ready) {
        
@@ -53,10 +53,6 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
     int result = ipc_request_response(request_msg, response_msg);
-
-
-   
-
     
      if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
         
