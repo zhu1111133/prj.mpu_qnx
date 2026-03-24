@@ -1,6 +1,7 @@
 {
     "SYNC_BUILD_LOG_FILE": "build/cpj_gwm/compile_commands_combined.json",
     "COMPILE_COMMANDS": "build/cpj_gwm/compile_commands_combined.json",
+    "BLACKLIST_PATTERN": ".std_tools_config/sca/qac/find_includes_blacklist.txt",
     "cpj_gwm_C_full": {
         "QAC_PROJECT_PATH": "build/cpj_gwm_C_full/qac"
     },
