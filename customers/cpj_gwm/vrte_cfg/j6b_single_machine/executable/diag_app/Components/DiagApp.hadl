@@ -6,7 +6,7 @@ package RB.DiagApp namespace DiagApp {
     {
     	read(value of uint8_t)
     }
-    
+	interface <DiagnosticGenericUdsInterface> DiagnosticCommunicationControl
     interface<DiagnosticEcuResetInterface>DiagnosticEcuResetInterface
     interface<DiagnosticSecurityLevelInterface> DiagnosticSecurityLevelInterface
     
@@ -19,6 +19,7 @@ package RB.DiagApp namespace DiagApp {
         provide PPortPrototype_SecaLvl35 for DiagnosticSecurityLevelInterface
         provide PPortPrototype_SecaLvl19 for DiagnosticSecurityLevelInterface
         provide PPortPrototype_SecaLvl29 for DiagnosticSecurityLevelInterface
+        provide DiagnosticCommunicationControl28 for DiagnosticCommunicationControl
     }
 }
 

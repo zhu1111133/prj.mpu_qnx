@@ -35,6 +35,15 @@
                 </ARGUMENTS>
               </READ>
             </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
+            <DIAGNOSTIC-GENERIC-UDS-INTERFACE>
+              <SHORT-NAME>DiagnosticCommunicationControl</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
+                  <SYMBOL>DiagApp</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+            </DIAGNOSTIC-GENERIC-UDS-INTERFACE>
             <DIAGNOSTIC-ECU-RESET-INTERFACE>
               <SHORT-NAME>DiagnosticEcuResetInterface</SHORT-NAME>
               <NAMESPACES>
@@ -83,6 +92,10 @@
                 <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_SecaLvl29</SHORT-NAME>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-SECURITY-LEVEL-INTERFACE">/RB/DiagApp/DiagnosticSecurityLevelInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>DiagnosticCommunicationControl28</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-GENERIC-UDS-INTERFACE">/RB/DiagApp/DiagnosticCommunicationControl</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
               </PORTS>
             </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>

@@ -13,6 +13,7 @@
 #include "diag_app_hard_reset.h"
 #include "diag_app_soft_reset.h"
 #include "diag_app_secure_access.h"
+#include "diag_app_communication_control.h"
 
 // QNX logging includes
 #include <sys/slog.h>
@@ -114,6 +115,7 @@ namespace Executable
                                        "PPortPrototype_SecaLvl29",
                                        SEC_LEVEL29_SUBFUN_29,
                                        SEC_LEVEL29_SUBFUN_2A)
+            , mCommunicationControlHandler(root_ctx)
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -128,6 +130,7 @@ namespace Executable
 			mSecurityAccessApplLvl35.Offer();
             mSecurityAccessApplLvl19.Offer();
             mSecurityAccessApplLvl29.Offer();
+            mCommunicationControlHandler.Offer();
             printf("[INFO] Service offered\n");
         }
 
@@ -143,6 +146,7 @@ namespace Executable
 		ara::diag::swc1::SecurityAccessAppl mSecurityAccessApplLvl35;
         ara::diag::swc1::SecurityAccessAppl mSecurityAccessApplLvl19;
         ara::diag::swc1::SecurityAccessAppl mSecurityAccessApplLvl29;
+        diagapp::DiagnosticCommunicationControlHandler mCommunicationControlHandler;
     };
 
     static void signalHandler(std::int32_t signal)
