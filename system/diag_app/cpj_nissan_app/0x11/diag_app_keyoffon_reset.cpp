@@ -45,7 +45,8 @@ ara::core::Future<void> EcuResetKeyOffOnResetHandler::RequestReset( ara::diag::R
 {
     std::cout << "[INFO] EcuResetKeyOffOnResetHandler::RequestReset called, resetType: "
               << static_cast<uint32_t>(resetType) << ", id: ";
-
+    
+    std::ignore = id;
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
 
