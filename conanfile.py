@@ -28,12 +28,35 @@ class Mpc4MpuConanfile(ConanFile):
     python_requires = "rabbit_conan/0.3.4@ra/__"
     python_requires_extend = "rabbit_conan.ConanFileBase"
 
+    def _is_unit_test_enabled(self):
+        return self.conf.get("user.mpc4_mpu:unit_test_enabled", False)
+
+    def _is_target_build_enabled(self):
+        return self.conf.get("user.mpc4_mpu:target_build_enabled", False)
+
+    def _is_qcc_compiler(self):
+        return str(self.settings.get_safe("compiler")) == "qcc"
+
+    def _get_variant_name(self):
+        if self.conf.get("user.mpc4_mpu:code_coverage_enabled", False):
+            build_flavor = "coco"
+        else:
+            build_flavor = "ut"
+
+        compiler_flavor = "qcc" if self._is_qcc_compiler() else "gcc"
+        variant = str(self.conf.get("user.mpc4_mpu:project_variant", "")).strip()
+
+        if variant:
+            return f"{build_flavor}_{compiler_flavor}_{variant}"
+
+        return f"{build_flavor}_{compiler_flavor}"
+
     def export(self):
-        if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
+        if self._is_unit_test_enabled():
             self.rabbit_export()
 
     def source(self):
-        if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
+        if self._is_unit_test_enabled():
             self.rabbit_source()
 
     def configure(self):
@@ -45,14 +68,8 @@ class Mpc4MpuConanfile(ConanFile):
             self.default_build_options = { "ra6_btc/*:coco": self.coco_build}
 
     def layout(self):
-        if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
-            if self.conf.get("user.mpc4_mpu:code_coverage_enabled", False):
-                self.variant_name = "coco_gcc_"
-            else:
-                self.variant_name = "ut_gcc_"
-            # Retreve the project variant
-            self.project_variant = str(self.conf.get("user.mpc4_mpu:project_variant", ''))
-            self.variant_name += str(self.project_variant)
+        if self._is_unit_test_enabled():
+            self.variant_name = self._get_variant_name()
 
             self.rabbit_layout_base(build_folder_base="_build", build_folder_name=self.variant_name)
 
@@ -62,7 +79,7 @@ class Mpc4MpuConanfile(ConanFile):
             self.rabbit_layout_base(build_folder_base="_build", build_folder_name=self.variant_name)
 
     def requirements(self):
-        if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
+        if self._is_target_build_enabled():
             #integrate QNX toolchain
             self.requires("qnx_build_tools_arm/8.0.2.1.0.1.02206t202512102320l-2@compiler-team/qoshrop_exp_c2_release")
 
@@ -72,13 +89,16 @@ class Mpc4MpuConanfile(ConanFile):
             self.requires("vrteb-conan2/r26-01@vrte-ci-prj13/tools")
     
     def build_requirements(self):
-        if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
+        if self._is_unit_test_enabled():
             self.test_requires("gtest_rabbit/6.2.0.1@btc/mpc4")
         if self.coco_build:
             self.default_build_options = { "ra6_btc/*:coco": self.coco_build }
 
     def generate(self):
-        if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
+        is_target_build = self._is_target_build_enabled()
+        is_unit_test_build = self._is_unit_test_enabled()
+
+        if is_target_build:
             ### QNX toolchain integration ###
             # Get the path to the qnx_toolchain package
             qnx_dep = self.dependencies["qnx_build_tools_arm"]
@@ -105,9 +125,8 @@ class Mpc4MpuConanfile(ConanFile):
                 f.write(f"export VRTE_TOOL_ROOT=\"{vrte_tool_path}\"\n")
                 f.write(f"export VRTE_TARGET_ROOT=\"{vrte_target_path}\"\n")
 
-
-        # rabit toolchain quality builds
-        else:
+        # Generate CMake files for quality builds and QNX unit-test builds.
+        if (not is_target_build) or is_unit_test_build:
             tc = CMakeToolchain(self)
 
             self.rabbit_cmake_toolchain_base_setup(tc)
@@ -123,7 +142,7 @@ class Mpc4MpuConanfile(ConanFile):
             if self.conf.get("user.mpc4_mpu:doxygen_build_enabled", False):
                 tc.variables["RA6_ENABLE_DOXYGEN"] = "ON"
 
-            if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
+            if is_unit_test_build:
                 tc.variables["MPC4_MPU_UNIT_TEST_ENABLED"] = "ON"
 
             tc.generate()
