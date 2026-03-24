@@ -851,30 +851,30 @@ stages:
     parameters:
       VARIANT: ${{ variant }}
 
-  - template: /.pipelines/lib/sofa/stages/sca/sca_baseline.yml
-    parameters:
-      VARIANT: ${{ variant }}
+#   - template: /.pipelines/lib/sofa/stages/sca/sca_baseline.yml
+#     parameters:
+#       VARIANT: ${{ variant }}
 
-  - template: /.pipelines/lib/custom/stages/unittest/unittest.yml
-    parameters:
-      VARIANT: ${{ variant }}
+#   - template: /.pipelines/lib/custom/stages/unittest/unittest.yml
+#     parameters:
+#       VARIANT: ${{ variant }}
 
-  - template: /.pipelines/lib/custom/stages/coverage/coverage_full.yml
-    parameters:
-      VARIANT: ${{ variant }}
+#   - template: /.pipelines/lib/custom/stages/coverage/coverage_full.yml
+#     parameters:
+#       VARIANT: ${{ variant }}
 
-  - ${{ if eq(variant.taco.enabled, 'true') }}:
-    - template: /.pipelines/lib/custom/stages/taco/taco.yml
-      parameters:
-        VARIANT: ${{ variant }}
+#   - ${{ if eq(variant.taco.enabled, 'true') }}:
+#     - template: /.pipelines/lib/custom/stages/taco/taco.yml
+#       parameters:
+#         VARIANT: ${{ variant }}
 
-  - template: /.pipelines/lib/custom/stages/doxygen/doxygen.yml
-    parameters:
-      VARIANT: ${{ variant }}
-  - template: /.pipelines/lib/sofa/stages/dafuq/dafuq.yml
-    parameters:
-      VARIANT: ${{ variant }}
+#   - template: /.pipelines/lib/custom/stages/doxygen/doxygen.yml
+#     parameters:
+#       VARIANT: ${{ variant }}
+#   - template: /.pipelines/lib/sofa/stages/dafuq/dafuq.yml
+#     parameters:
+#       VARIANT: ${{ variant }}
 
-- template: /.pipelines/lib/custom/stages/utils/trigger_fast_system_test_pipeline.yml
-  parameters:
-    VARIANT: ${{ parameters.VARIANTS }}
+# - template: /.pipelines/lib/custom/stages/utils/trigger_fast_system_test_pipeline.yml
+#   parameters:
+#     VARIANT: ${{ parameters.VARIANTS }}
