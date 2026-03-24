@@ -20,6 +20,8 @@ parameters:
     type: string
 
 steps:
+  - checkout: self
+    clean: true
   - bash: |
       set -eo pipefail
       $(Build.Repository.LocalPath)/tools/cx-scripts/setup_bdc_credential.sh
