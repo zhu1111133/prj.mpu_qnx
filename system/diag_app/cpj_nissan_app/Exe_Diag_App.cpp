@@ -75,7 +75,7 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, uint32_t l
 {
     int retry_count = 5;
 
-    while((hb_ipcfhal_send(data, len, channel) != IPCF_HAL_E_OK) && (retry_count-- > 0))
+    while((hb_ipcfhal_send(data, len, channel) != static_cast<int32_t>(len)) && (retry_count-- > 0))
     {
         sleep(SMP_SLEEP_1S);
     }
