@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>TransformationProps</SHORT-NAME>
+              <ELEMENTS>
+                <TRANSFORMATION-PROPS-SET>
+                  <SHORT-NAME>transpropset_j6b</SHORT-NAME>
+                  <TRANSFORMATION-PROPSS>
+                    <AP-SOMEIP-TRANSFORMATION-PROPS>
+                      <SHORT-NAME>apsomeiptransprop_j6b</SHORT-NAME>
+                      <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-FIRST</BYTE-ORDER>
+                      <IS-DYNAMIC-LENGTH-FIELD-SIZE>false</IS-DYNAMIC-LENGTH-FIELD-SIZE>
+                      <SESSION-HANDLING>SESSION-HANDLING-INACTIVE</SESSION-HANDLING>
+                      <SIZE-OF-ARRAY-LENGTH-FIELD>0</SIZE-OF-ARRAY-LENGTH-FIELD>
+                      <SIZE-OF-STRING-LENGTH-FIELD>4</SIZE-OF-STRING-LENGTH-FIELD>
+                      <SIZE-OF-STRUCT-LENGTH-FIELD>0</SIZE-OF-STRUCT-LENGTH-FIELD>
+                      <SIZE-OF-UNION-LENGTH-FIELD>4</SIZE-OF-UNION-LENGTH-FIELD>
+                      <SIZE-OF-UNION-TYPE-SELECTOR-FIELD>4</SIZE-OF-UNION-TYPE-SELECTOR-FIELD>
+                    </AP-SOMEIP-TRANSFORMATION-PROPS>
+                  </TRANSFORMATION-PROPSS>
+                </TRANSFORMATION-PROPS-SET>
+                <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+                  <SHORT-NAME>transpropstoservintelemmappset_j6b_transpropstoservintelemmapp_1</SHORT-NAME>
+                  <EVENT-REFS>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/MPC/NaviPathUserSelectStsService/EventiSAMapNotify</EVENT-REF>
+                  </EVENT-REFS>
+                  <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/VRTE/TransformationProps/transpropset_j6b/apsomeiptransprop_j6b</TRANSFORMATION-PROPS-REF>
+                </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
