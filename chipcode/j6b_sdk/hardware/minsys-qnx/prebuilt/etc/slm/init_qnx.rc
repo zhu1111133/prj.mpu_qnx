@@ -163,6 +163,7 @@ service mailbox /system/sbin/mailbox
     depend service fusa
     depend service hb_powman
     waitfor /dev/ipcdrv
+    affinity 3
     type mailbox_t
     id 1001 1001
 

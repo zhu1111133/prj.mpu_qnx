@@ -15,23 +15,18 @@ class EcuResetKeyOffOnResetHandler
    : public ara::diag::EcuResetRequest
 {
 public:
-   
-   EcuResetKeyOffOnResetHandler( const ara::core::StringView& root_ctx );
+   explicit EcuResetKeyOffOnResetHandler( const ara::core::StringView& root_ctx );
 
- 
-   ~EcuResetKeyOffOnResetHandler() override;
+   ~EcuResetKeyOffOnResetHandler() noexcept override = default;
 
-   
    ara::core::Future<void> EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler ) override;
 
    ara::core::Future<void> RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler ) override;
 
-   
    void ExecuteReset( const ara::diag::MetaInfo& metaInfo ) override;
 
-  
 private:
-   uint8_t tx_id_from_response = 0;
+   uint8_t tx_id_from_response{0};
 };
 
 } // namespace diagapp

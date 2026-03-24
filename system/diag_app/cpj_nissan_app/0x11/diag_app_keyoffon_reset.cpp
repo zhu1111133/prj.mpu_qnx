@@ -2,7 +2,7 @@
 #include "diag_app_ipc.h"
 
 #include "ara/diag/diag_error_domain.h"
-#include "ara/diag/diag_uds_nrc_error_domain.h"
+#include "ara/diag/diag_uds_nrc_error_domain.h" // PRQA S 1060 # this is used in this file for setting NRC response!
 
 // Basic C++ includes
 #include <ara/core/promise.h>
@@ -19,35 +19,34 @@ namespace diagapp {
 
 EcuResetKeyOffOnResetHandler::EcuResetKeyOffOnResetHandler( const ara::core::StringView& root_ctx )
   
-   : ara::diag::EcuResetRequest(
+   : ara::diag::EcuResetRequest{
         ara::core::InstanceSpecifier(
-            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_EcuKeyOffOnReset")
-     )
+            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_EcuKeyOffOnReset")}
 {
     
     std::cout << "[INFO] EcuResetKeyOffOnResetHandler constructor called" << std::endl;
 }
 
-EcuResetKeyOffOnResetHandler::~EcuResetKeyOffOnResetHandler()
-{
-    std::cout << "[INFO] EcuResetKeyOffOnResetHandler destructor called" << std::endl;
- 
-}
-
+// PRQA S 2008  1 # this function parameter (cancellationHandler) is defined by VRTE code gen, can't modify
 ara::core::Future<void> EcuResetKeyOffOnResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
     std::cout << "EnableRapidShutdown called (dummy success)." << std::endl;
+    std::ignore = enable;
+    std::ignore = metaInfo;
+    std::ignore = cancellationHandler;
     ara::core::Promise<void> promise;
     promise.set_value();
     return promise.get_future();
 }
 
+// PRQA S 2008  2 # this function parameter (cancellationHandler) is defined by VRTE code gen, can't modify
 ara::core::Future<void> EcuResetKeyOffOnResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
     std::cout << "[INFO] EcuResetKeyOffOnResetHandler::RequestReset called, resetType: "
               << static_cast<uint32_t>(resetType) << ", id: ";
-
+    
+    std::ignore = id;
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
 
@@ -60,7 +59,7 @@ ara::core::Future<void> EcuResetKeyOffOnResetHandler::RequestReset( ara::diag::R
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
     // Send request over IPC and wait for the response buffer to be filled
-    int result = ipc_request_response(request_msg, response_msg);
+    const int32_t result = ipc_request_response(request_msg, response_msg);
       
     // On POSITIVE RESPONSE for ECU Reset, store
     // the transaction id (tx_id) that will be acknowledged later in ExecuteReset.
@@ -90,7 +89,7 @@ void EcuResetKeyOffOnResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaI
     ack_msg.push_back(SID_ACK);
     ack_msg.push_back(this->tx_id_from_response);
     // Send the ACK over IPC to trigger the actual soft-reset on the MCU
-    ipc_send_msg(ack_msg);
+    std::ignore = ipc_send_msg(ack_msg);
 
     std::cout << "[INFO] Soft reset trigger on MCU via IPC." << std::endl;
 }
