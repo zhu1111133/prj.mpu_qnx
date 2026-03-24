@@ -62,6 +62,17 @@ constexpr std::uint16_t DID_LENGTH_4C0F = 204;
 constexpr std::uint16_t DID_470B = 0x470B;
 constexpr std::uint16_t DID_LENGTH_470B = 14;
 
+struct cust_DIDList
+{
+    std::uint16_t m_did_u16;
+    std::uint16_t m_length_u16;
+};
+
+extern cust_DIDList g_didList[];
+extern const size_t g_didListSize;
+
+int findDIDIndex(std::uint16_t f_didValue_u16);
+
 class DiagCustomerDid : public ara::diag::GenericDataIdentifier
 {
 public:
@@ -90,13 +101,7 @@ public:
     ara::core::Future<void> Write(std::uint16_t dataIdentifier, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler) override;
 
 private:
-    /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    void handle_VehicleManufacturerCalibPN_F031_Read(ara::core::String& data);
-    void handle_VehicleManufacturerCalibVersion_F032_Read(ara::core::String& data);
-    void handle_VehicleManufacturerECUSWVersion_F189_Read(ara::core::String& data);
-    void handle_VehicleManufacturerLogisticSWPN_F013_Read(ara::core::String& data);
-    void handle_SystemSupplierECUHWVersion_F193_Read(ara::core::String& data);
-    void handle_SystemSupplierECUSWVersion_F195_Read(ara::core::String& data);
+
 };
 
 } // namespace diagapp
