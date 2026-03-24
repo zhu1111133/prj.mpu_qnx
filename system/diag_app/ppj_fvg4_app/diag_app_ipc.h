@@ -25,6 +25,7 @@ namespace diagapp {
 
    //Service identifier for clear dtcservice
  constexpr uint8_t SID_CLEAR_DTC = 0x14;
+ constexpr uint8_t SID_Comm_CControl = 0x28;
 
    //POSITIVE RESPONSE for CLEAR DTC
    constexpr uint8_t POS_RESP_CLEAR_DTC = 0x54;
@@ -40,6 +41,10 @@ namespace diagapp {
 
  //POSITIVE RESPONSE for Read DID
  constexpr uint8_t POS_RESP_READ_DID = 0x62;
+
+ constexpr uint8_t NRC_CONDITIONS_NOT_CORRECT  = 0x22;
+
+ constexpr uint8_t NRC_REQUEST_OUT_OF_RANGE = 0x31;
 
  //POSITIVE RESPONSE for ECU Reset
  constexpr uint8_t POS_RESP_ECU_RESET = 0x51;
