@@ -55,11 +55,6 @@ stages:
   - ${{ each fast_variant in parameters.VARIANT.taco.fast.fast_variants }}:
     - stage: taco_stage_${{ parameters.VARIANT.name }}_fast_${{ fast_variant }}
       displayName: Run FAST (${{ fast_variant }}) via Taco for ${{ parameters.VARIANT.name }}
-      ${{ if eq(parameters.VARIANT.name, 'fast_poc') }}:
-        condition: always()
-      ${{ else }}:
-        dependsOn: build_${{ parameters.VARIANT.name }}
-        condition: succeeded()
       variables:
         - template: /.pipelines/vars/global_variables.yml
 
