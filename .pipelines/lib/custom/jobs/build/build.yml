@@ -51,6 +51,7 @@ steps:
     set -exo pipefail
     DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
     SMT_VARIANT=$(echo "${{ parameters.VARIANT.build.smt }}" | tr '[:upper:]' '[:lower:]')
+    Series=$(echo "${{ parameters.VARIANT.build.series }}" | tr '[:upper:]' '[:lower:]')
 
     # Use parameter if provided, otherwise use Build.BuildNumber
     SW_RELEASE_VERSION="${{ parameters.SW_RELEASE_VERSION }}"
@@ -68,7 +69,11 @@ steps:
         -maxdepth 1 -type f \( -iname "*b0*" -o -iname "*b1*" \) \
         -exec echo "Deleting: {}" \; -delete
       echo "Removal complete."
-      
+
+    if [ "$Series" = "true"]; then
+      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -b true -s $SW_RELEASE_VERSION
+    fi 
+    
     else
       VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
       VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)

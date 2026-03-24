@@ -84,6 +84,8 @@ function update_software_version()
 {   
     if [ "$DV_TEST" = "y" ]; then
         HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}_dv/build_version_info.h"
+    elif [ "$Series" = "true" ]; then
+        HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}_series/build_version_info.h"
     else
         HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}/build_version_info.h"
     fi

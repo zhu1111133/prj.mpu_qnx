@@ -9,6 +9,7 @@ initialize_parameters()
     TARGET_ARCHITECTURE="aarch64"
     BUILD_MODULES_ONLY=false
     DV_VARIANT=false
+    Series=false
     SW_VERSION="develop"
     BUILD_HR_OTAPKG=false
     OTA_COMPRESS_TYPE="zip"
@@ -30,6 +31,7 @@ print_early_parameters()
     echo "TARGET                = $TARGET_ARCHITECTURE"
     echo "BUILD_MODULES_ONLY    = $BUILD_MODULES_ONLY"
     echo "DV_VARIANT            = $DV_VARIANT"
+    echo "Series                = $Series"
     echo "SW_VERSION            = $SW_VERSION"
     echo "BUILD_HR_OTAPKG       = $BUILD_HR_OTAPKG"
     echo "OTA_COMPRESS_TYPE     = $OTA_COMPRESS_TYPE"
