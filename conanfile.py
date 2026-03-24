@@ -16,22 +16,6 @@ from conan.tools.cmake import CMake, CMakeToolchain, CMakeDeps
 import os
 import json
 
-class PackageVersions:
-    def __init__(self, conanfile: ConanFile):
-        p = os.path.dirname(os.path.abspath(__file__))
-        with open(f"{p}/tools/conan/config/conan_versions.json", "r") as json_file:
-            self.version_data = json.load(json_file)
-        self.conanfile = conanfile
-    
-    def _get_package_ref(self, pkg: str):
-        pkgVersion = self.version_data['versions'][pkg]
-        package_ref = f"{pkg}/{self.version_data['versions'][pkg]}@{self.version_data['conan_user']}/{self.version_data['conan_channel']}"
-
-        return package_ref
-
-    def requires(self, pkg: str):
-        self.conanfile.requires(self._get_package_ref(pkg))
-
 class Mpc4MpuConanfile(ConanFile):
     name = "mpc4_mpu"
     settings = "os", "compiler", "arch", "build_type"
@@ -79,7 +63,6 @@ class Mpc4MpuConanfile(ConanFile):
             self.rabbit_layout_base(build_folder_base="_build", build_folder_name=self.variant_name)
 
     def requirements(self):
-        self.pkg_versions = PackageVersions(self)
         if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
             #integrate QNX toolchain
             self.requires("qnx_build_tools_arm/8.0.2.1.0.1.02206t202512102320l-2@compiler-team/qoshrop_exp_c2_release")
@@ -91,15 +74,15 @@ class Mpc4MpuConanfile(ConanFile):
 
             # integrate MCU binaries
             customer = self.conf.get("user.mpc4_mpu:customer", "")
-            if customer == "ppj_fvg4":
-                self.pkg_versions.requires("ppj_fvg4_app_1b")
-                self.pkg_versions.requires("ppj_fvg4_app_2b")
-                self.pkg_versions.requires("ppj_fvg4_sbl")
-                self.pkg_versions.requires("ppj_fvg4_app_1bb_b2")
-                self.pkg_versions.requires("ppj_fvg4_app_2bb_b2")
-                self.pkg_versions.requires("ppj_fvg4_app_2bb_b1_svc")
-                self.pkg_versions.requires("ppj_fvg4_app_2bb_b2_svc")
-    
+            if customer != "":
+                # Load mcu_bin_version.json from ./mcubin/{customer} folder
+                mcu_bin_versions_path = (f"{os.path.dirname(os.path.abspath(__file__))}/mcubin/{customer}/mcu_bin_versions.json")
+                with open(mcu_bin_versions_path, "r") as json_file:
+                    version_data = json.load(json_file)
+                    if customer == "ppj_fvg4":
+                        for bin_name in ["ppj_fvg4_app_1b", "ppj_fvg4_app_2b", "ppj_fvg4_sbl", "ppj_fvg4_app_1bb_b2", "ppj_fvg4_app_2bb_b2", "ppj_fvg4_app_2bb_b1_svc", "ppj_fvg4_app_2bb_b2_svc"]:
+                            self.requires(f"{bin_name}/{version_data['versions'][bin_name]}@{version_data['conan_user']}/{version_data['conan_channel']}")
+
     def build_requirements(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
             self.test_requires("gtest_rabbit/6.2.0.1@btc/mpc4")
