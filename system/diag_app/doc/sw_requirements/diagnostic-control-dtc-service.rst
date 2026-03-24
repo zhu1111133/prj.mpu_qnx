@@ -37,7 +37,7 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
    :da_req_category: REQ
    :da_verification_criteria: a) Flash memory has to be erased or flash all image
                               b) Enter into extended session
-                              c) Send invalid subfunction(valid are 0x02 for disable DTC)
+                              c) Send invalid subfunction(valid are 0x01 for enable DTC and 0x02 for disable DTC)
                               d) NRC 12(Response code : 7F 85 12) is expected.
    :da_cfr_index: Low
 
@@ -78,8 +78,10 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
                               b)Enter extended(10 03).
                               c)Send 85 02 (disable DTC)
                               d)positive response is expected and all DTCs are disabled in the application(MCU)
+                              e)Send 85 01 (Enable DTC)
+                              d)positive response is expected and all DTCs are enabled in the application(MCU)
    :da_cfr_index: Low
 
    The SW shall send a positive response for the request code 85 02 and disable all DTCs in the application program. 
-   Request code - 85 02. 
-   Response code - C5 02.
+   for disabling DTC Request code is 85 02 and Response code is C5 02.
+   for disabling DTC Request code is 85 01 and Response code is C5 01.
