@@ -1,7 +1,7 @@
 .. generated toc file
 
-J6 SW Function Safety User Guide Manual
-========================================
+J6X Function Safety User Guide Manual
+======================================
 
 .. toctree::
    :numbered:

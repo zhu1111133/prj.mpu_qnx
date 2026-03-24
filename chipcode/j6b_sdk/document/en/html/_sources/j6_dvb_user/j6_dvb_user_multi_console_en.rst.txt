@@ -17,7 +17,7 @@ SecureCRT
 
 2) In the protocol dropdown menu, select serial.
 
-3) Select the port that connects the board to the computer's COM port. You can check it by going to My Computer > Right-click Properties > Hardware > Device Manager. Choose a baud rate of 921600. The board will have 4 COM ports when connected to the computer, the third one is used for acore; the last one is used for mcu.
+3) Select the port that connects the board to the computer's COM port. You can check it by going to My Computer > Right-click Properties > Hardware > Device Manager. Choose a baud rate of 921600. The board will have 4 COM ports when connected to the computer, the third one is used for Acore; the last one is used for mcu.
 
 4) Connect and log in.
 

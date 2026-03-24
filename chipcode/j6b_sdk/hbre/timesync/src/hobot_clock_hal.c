@@ -1,8 +1,9 @@
-/**
- * @file hobot_clock_hal.c
- *
- * Copyright (C) 2023, Horizon, all rights reserved. 
-*/
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/************************************************************************
+ *                     COPYRIGHT NOTICE
+ *            Copyright 2023 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ *************************************************************************/
 
 #define LOG_TAG "ClockHAL"
 

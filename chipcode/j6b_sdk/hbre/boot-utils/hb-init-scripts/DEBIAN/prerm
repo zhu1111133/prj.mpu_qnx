@@ -78,6 +78,10 @@ systemctl stop hobot-defaultip.service
 echo "stop powerinit service ..."
 systemctl stop hobot-powerinit.service
 
+#powman
+echo "stop powman service ..."
+systemctl stop hb_powman_server.service
+
 #loadko
 echo "stop load ko service"
 systemctl stop hobot-loadko.service

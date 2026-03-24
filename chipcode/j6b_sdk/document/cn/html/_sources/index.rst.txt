@@ -1,7 +1,7 @@
 .. generated toc file
 
 地平线征程6系统软件
-====================================
+=====================================
 
 本文档适用于征程(R)6系列芯片，除非特殊说明的部分，均适用于J6B产品型号。
 
@@ -21,3 +21,5 @@
     pc_tools/index
     sample_doc/index
     qnx_perf/index
+    qnx_debug/index
+    faq/index

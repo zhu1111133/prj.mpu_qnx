@@ -88,8 +88,8 @@ EB Tresos配置
 +-------------------------------+------------------+-----------------------------------------------------------------------------------------------------+
 | **SpiDemEventParameterRefs**  | 0..1             | Container for the references to DemEventParameter elements which shall be invoked using the API     |
 |                               |                  | Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced |
-|                               |                  | DemEventParameter's DemEventId  sym-bolic value. The standardized errors are provided in this       |
-|                               |                  | con-tainer and can be extended by vendor-specific error refer-ences.                                |
+|                               |                  | DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this         |
+|                               |                  | container and can be extended by vendor-specific error refer-ences.                                 |
 +-------------------------------+------------------+-----------------------------------------------------------------------------------------------------+
 | **SpiDriver**                 | 1                | This container contains the configuration parameters and sub containers of the AUTOSAR Spi module.  |
 +-------------------------------+------------------+-----------------------------------------------------------------------------------------------------+
@@ -100,18 +100,18 @@ EB Tresos配置
 
 容器: SpiDemEventParameterRefs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+-----------------+----------------------------------------------------------------------------------------------------+
-| **Container     | SpiDemEventParameterRefs                                                                           |
-| Name**          |                                                                                                    |
-+=================+====================================================================================================+
-| **Description** | Container for the references to DemEventParameter elements which shall be invoked using the API    |
-|                 | Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced|
-|                 | DemEventParame-ter's DemEventId symbolic value. The standardized errors are provided in this       |
-|                 | container and can| be extended by vendor-specific error references.                                |
-+-----------------+----------------------------------------------------------------------------------------------------+
-| **Configuration |                                                                                                    |
-| Parameters**    |                                                                                                    |
-+-----------------+----------------------------------------------------------------------------------------------------+
++-----------------+-----------------------------------------------------------------------------------------------------+
+| **Container     | SpiDemEventParameterRefs                                                                            |
+| Name**          |                                                                                                     |
++=================+=====================================================================================================+
+| **Description** | Container for the references to DemEventParameter elements which shall be invoked using the API     |
+|                 | Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced |
+|                 | DemEventParame-ter's DemEventId symbolic value. The standardized errors are provided in this        |
+|                 | container and can be extended by vendor-specific error references.                                  |
++-----------------+-----------------------------------------------------------------------------------------------------+
+| **Configuration |                                                                                                     |
+| Parameters**    |                                                                                                     |
++-----------------+-----------------------------------------------------------------------------------------------------+
 
 参数: SPI_E_HARDWARE_ERROR
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -439,7 +439,7 @@ EB Tresos配置
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Name**          | SpiJobAssignment                                                                                 |
 +===================+==================================================================================================+
-| **Description**   | A sequence references several jobs, which are executed during a commu-nication sequence.         |
+| **Description**   | A sequence references several jobs, which are executed during a communication sequence.          |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Source**        | AUTOSAR specification                                                                            |
 +-------------------+--------------------------------------------------------------------------------------------------+
@@ -556,7 +556,7 @@ EB Tresos配置
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Dependency**    | The SPI_CHANNEL_TYPE parameter has to be configured as EB for this Channel.                      |
 |                   |                                                                                                  |
-|                   | The SPI_CHANNEL_BUFFERS_ALLOWED parameter has to be config-ured as 1 or 2.                       |
+|                   | The SPI_CHANNEL_BUFFERS_ALLOWED parameter has to be configured as 1 or 2.                        |
 +-------------------+--------------------------------------------------------------------------------------------------+
 
 

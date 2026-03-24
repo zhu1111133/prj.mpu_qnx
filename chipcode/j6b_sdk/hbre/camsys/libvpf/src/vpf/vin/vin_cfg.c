@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2020 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
 
 #include "vin_cfg.h"
 #include <stdio.h>
@@ -615,6 +621,8 @@ osal_static int32_t vin_vcon_json_parse_cfg(const char *cfg_file, vin_attr_t *vi
 		array_size = (array_size < (int32_t)VGPIO_NUM) ? array_size : (int32_t)VGPIO_NUM;
 		for (int array_index = 0; array_index < array_size; array_index++) {
 			arrayitem = cJSON_GetArrayItem(node, array_index);
+			if (arrayitem == NULL)
+				continue;
 			vcon_attr->gpios[array_index] = arrayitem->valueint;
 			vpf_log("vcon_attr->gpios[%d] = %d\n", array_index, vcon_attr->gpios[array_index]);
 		}
@@ -625,6 +633,8 @@ osal_static int32_t vin_vcon_json_parse_cfg(const char *cfg_file, vin_attr_t *vi
 		array_size = (array_size < (int32_t)SENSOR_ERR_PIN_NUM) ? array_size : (int32_t)SENSOR_ERR_PIN_NUM;
 		for (int array_index = 0; array_index < array_size; array_index++) {
 			arrayitem = cJSON_GetArrayItem(node, array_index);
+			if (arrayitem == NULL)
+				continue;
 			vcon_attr->sensor_err[array_index] = arrayitem->valueint;
 			vpf_log("vcon_attr->sensor_err[%d] = %d\n", array_index, vcon_attr->sensor_err[array_index]);
 		}
@@ -635,6 +645,8 @@ osal_static int32_t vin_vcon_json_parse_cfg(const char *cfg_file, vin_attr_t *vi
 		array_size = (array_size < (int32_t)LPWM_CHN_NUM) ? array_size : (int32_t)LPWM_CHN_NUM;
 		for (int array_index = 0; array_index < array_size; array_index++) {
 			arrayitem = cJSON_GetArrayItem(node, array_index);
+			if (arrayitem == NULL)
+				continue;
 			vcon_attr->lpwm_chn[array_index] = arrayitem->valueint;
 			vpf_log("vcon_attr->lpwm_chn[%d] = %d\n", array_index, vcon_attr->lpwm_chn[array_index]);
 		}

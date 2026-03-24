@@ -1,12 +1,11 @@
 Tool Function Introduction
 =============================
 
-Control-tool
+control-tool
 ----------------
 
 The control-tool allows users to view/modify the ISP's hardware registers, API parameters, and calibration-lut table parameters.
 The control-tool interface is shown below. Click on the corresponding frame to enter the respective control bar.
-Due to the interrelation between different control parameters, the method to modify parameters is detailed in the Image Debugging Guide.
 In addition to saving the calibration parameters described above, this tool can also save hardware register parameters and API parameters.
 The saving method is the same as saving calibration, and the saved files are in json format. Register parameters are saved as settings.json, and API parameters are saved as api-values.json.
 These parameters can be used for debugging in exceptional states.
@@ -15,7 +14,7 @@ Click on arrow 1 to open the dialog box, then select the option corresponding to
 
 |image12|
 
-Control-tool Interface Illustration
+control-tool Interface Illustration
 
 |image13|
 
@@ -97,7 +96,7 @@ LOG Print Control Operation Illustration
 
 LOG Print Illustration
 
-Control-tool Page Rebuilding
+control-tool Page Rebuilding
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Click *Upload New XML File* to import a \*.XML file from the local system to rebuild the hardware page.
@@ -113,7 +112,7 @@ Click *Upload New Software API* to import a command.json file from the local sys
 
 Page Rebuilding Illustration
 
-Tool of Hbplayer
+hbplayer
 -------------------
 
 The version of hbplayer is determined by the project release. Higher versions will have more features. Hbplayer can preview and save yuv and raw image information.
@@ -310,7 +309,11 @@ The adjustment of static image display is illustrated in the figure below.
 
 Illustration of Static Image Display Adjustment
 
-hbplayer supports displaying ISP metadata parameters. To initiate data streaming, execute the command "echo 1 >  /sys/class/misc/ac_isp/param/metadata_2a_info" on the board to enable metadata collection. Users can select parameters to display. Clicking "Start Saving" simultaneously exports metadata parameters to an Excel spreadsheet.
+hbplayer supports displaying ISP metadata parameters. To initiate data streaming, execute the following command on the board to enable metadata collection. Users can select parameters to display. Clicking "Start Saving" simultaneously exports metadata parameters to an Excel spreadsheet.
+
+.. code:: bash
+
+        echo 1 > /sys/class/misc/ac_isp/param/metadata_2a_info
 
 |image42|
 

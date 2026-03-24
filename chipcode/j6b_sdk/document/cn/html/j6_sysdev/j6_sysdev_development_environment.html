@@ -62,7 +62,7 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="3. Build与生成镜像" href="build/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -326,7 +326,7 @@
     <li class="md-nav__item">
     
     
-      <a href="soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -403,7 +403,7 @@
     <li class="md-nav__item">
     
     
-      <a href="board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -500,6 +500,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -545,7 +559,7 @@
             
   <section id="id1">
 <h1 id="j6-sysdev-j6-sysdev-development-environment--page-root"><span class="section-number">2. </span>开发环境准备<a class="headerlink" href="#j6-sysdev-j6-sysdev-development-environment--page-root" title="Link to this heading">¶</a></h1>
-<p>源码支持使用docker容器和本地环境进行编译和打包，工具链使用仓库中的，使用docker编译需准备运行docker容器的宿主机以及docker镜像。</p>
+<p>源码支持使用docker容器和本地环境进行编译和打包，工具链使用源码仓库中的，使用docker编译需准备运行docker容器的宿主机以及docker镜像。</p>
 <p>客户源码使用AppSDK编译应用程序时，可以使用AppSDK里面带的工具链。</p>
 <p>开发环境版本推荐：</p>
 <ul class="simple">
@@ -598,7 +612,7 @@ rsync<span class="w"> </span>lz4<span class="w"> </span>u-boot-tools<span class=
 <p>python环境需要python3.8以上，所需要的库如下：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cat<span class="w"> </span>requirements.txt
 <span class="nv">cffi</span><span class="o">==</span><span class="m">1</span>.15.1
-<span class="nv">cryptography</span><span class="o">=</span><span class="m">42</span>.0.8
+<span class="nv">cryptography</span><span class="o">==</span><span class="m">42</span>.0.8
 <span class="nv">progressbar</span><span class="o">==</span><span class="m">2</span>.5
 <span class="nv">pycparser</span><span class="o">==</span><span class="m">2</span>.21
 <span class="nv">pyelftools</span><span class="o">==</span><span class="m">0</span>.29
@@ -614,7 +628,7 @@ sel4-deps<span class="o">==</span><span class="m">0</span>.3.1
 docutils
 </pre></div>
 </div>
-<p>服务器上建议管理员弄一个编译环境后，普通用户直接引用，管理员操作如下：</p>
+<p>管理员在服务器搭建编译环境后，普通用户直接引用，管理员操作如下：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>mkdir<span class="w"> </span>/opt/build-python3-env
 sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">777</span><span class="w"> </span>-R<span class="w"> </span>/opt/build-python3-env
 python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w">  </span>/opt/build-python3-env
@@ -635,7 +649,7 @@ ln<span class="w"> </span>-sf<span class="w"> </span>/opt/build-python3-env<span
 </section>
 <section id="gcc">
 <h2 id="gcc"><span class="section-number">2.4. </span>gcc工具链说明<a class="headerlink" href="#gcc" title="Link to this heading">¶</a></h2>
-<p>编译环境中部分模块，例如uboot用的工具链为gcc 12.2，arm官网下载地址：<a class="reference external" href="https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads">https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads</a>。</p>
+<p>编译环境中部分模块，例如U-Boot用的工具链为gcc 12.2，arm官网下载地址：<a class="reference external" href="https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads">https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads</a>。</p>
 <p>arm官网的gcc工具链可以兼容很多服务器系统，我们的开发服务器为ubuntu系统，如果使用从debian中抽取的工具链会有稳定性问题。</p>
 </section>
 <section id="appsdk">

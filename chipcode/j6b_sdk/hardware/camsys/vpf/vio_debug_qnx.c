@@ -45,17 +45,19 @@ static ssize_t vio_print_delay_log(u32 flow_id, char *buf, size_t size)/*PRQA S 
 
 	vpf_dev = vpf_get_drvdata();
 	vchain = &vpf_dev->vcore.vchain[flow_id];
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[offset], size - offset,
 		"------------------------------- pipe %d vio info -------------------------------\n", flow_id);
 	offset += (size_t)len;
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[offset], size - offset,
 		"frameid  module FS              FE              QB              DQ\n");
 	offset += (size_t)len;
 	for (i = 0; i < MODULE_NUM; i++) {
 		for (j = 0; j < MAX_DELAY_FRAMES; j++) {
 			mstat = &vchain->mstat[i][j];
-			sprintf(ip_name, "%s", "      ");
-			(void)memcpy(ip_name, vio_get_ip_name(i), strlen(vio_get_ip_name(i)));
+			(void)snprintf(ip_name, sizeof(ip_name), "%-6.6s", vio_get_ip_name(i));
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], size - offset,
 				"%08d %s %08llu.%06llu %08llu.%06llu %08llu.%06llu %08llu.%06llu\n",
 				mstat->sinfo[STAT_FS].frameid,
@@ -70,6 +72,7 @@ static ssize_t vio_print_delay_log(u32 flow_id, char *buf, size_t size)/*PRQA S 
 				mstat->sinfo[STAT_DQ].tv_usec);
 			offset += (size_t)len;
 		}
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], size - offset, "\n");
 		offset += (size_t)len;
 	}
@@ -284,6 +287,7 @@ static ssize_t vio_drop_info_show(struct device *dev,
 		vchain = &vcore->vchain[i];
 		if (!osal_test_bit((u32)VIO_CHAIN_OPEN, &vchain->state))
 			continue;
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], (size_t)VIO_DEBUG_PAGE_SIZE_64K - offset,
 					"pipe%2d: ", i);
 		offset += (size_t)len;
@@ -291,24 +295,27 @@ static ssize_t vio_drop_info_show(struct device *dev,
 		drop_mgr = &vchain->drop_mgr;
 		index = drop_mgr->head_index;
 		for (j = 0; j < DROP_INFO_NUM; j++) {
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], (size_t)VIO_DEBUG_PAGE_SIZE_64K - offset,
 						"[F%08d] ", drop_mgr->drop_frameid[j]);
 			offset += (size_t)len;
 		}
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], (size_t)VIO_DEBUG_PAGE_SIZE_64K - offset, "\n");
 		offset += (size_t)len;
-
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], (size_t)VIO_DEBUG_PAGE_SIZE_64K - offset,
 					"      : ");
 		offset += (size_t)len;
-
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], (size_t)VIO_DEBUG_PAGE_SIZE_64K - offset,
 					"head_index %d ", index);
 		offset += (size_t)len;
-
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], (size_t)VIO_DEBUG_PAGE_SIZE_64K - offset,
 					"last_drop_frameid %d ", drop_mgr->last_drop_frameid);
 		offset += (size_t)len;
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], (size_t)VIO_DEBUG_PAGE_SIZE_64K - offset, "\n");
 		offset += (size_t)len;
 	}
@@ -481,8 +488,10 @@ static ssize_t vio_path_stat_show(struct device *dev, struct device_attribute *a
 		vchain = &vpf_dev->vcore.vchain[i];
 		if (vchain->path_info_size > 0u) {
 			if (!osal_test_bit((u32)VIO_CHAIN_OPEN, &vchain->state))
+				//coverity[cert_err33_c_violation:SUPPRESS]
 				len = snprintf(&buf[offset], (size_t)VIO_DEBUG_PAGE_SIZE_64K - offset, "(inactive)");
 			else
+				//coverity[cert_err33_c_violation:SUPPRESS]
 				len = snprintf(&buf[offset], (size_t)VIO_DEBUG_PAGE_SIZE_64K - offset, "(active)");
 			offset += (size_t)len;
 
@@ -591,6 +600,7 @@ static ssize_t vio_resource_show(struct device *dev, struct device_attribute *at
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_02
 	vpf_dev = (struct hobot_vpf_dev *)vdevice->ip_dev;
 
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[offset], (size_t)VIO_DEBUG_PAGE_SIZE_64K - offset,
 		"=============== clock name info ==================\n");
 	offset += (size_t)len;
@@ -600,6 +610,7 @@ static ssize_t vio_resource_show(struct device *dev, struct device_attribute *at
 			if (vresource == NULL)
 				continue;
 
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], (size_t)VIO_DEBUG_PAGE_SIZE_64K - offset, "M[%d, %d] %s%d: ",
 				i, j, vio_get_ip_name(i), j);
 			offset += (size_t)len;
@@ -609,6 +620,7 @@ static ssize_t vio_resource_show(struct device *dev, struct device_attribute *at
 				offset += (size_t)len;
 #endif
 			}
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], (size_t)VIO_DEBUG_PAGE_SIZE_64K - offset, "\n");
 			offset += (size_t)len;
 		}
@@ -699,6 +711,7 @@ static ssize_t vio_reset_show(struct device *dev, struct device_attribute *attr,
 	vdevice = (struct vpf_device *)dev_get_drvdata(dev);
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_02
 	vpf_dev = (struct hobot_vpf_dev *)vdevice->ip_dev;
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[offset], (size_t)VIO_DEBUG_PAGE_SIZE_64K - offset,
 		"=============== reset name info ==================\n");
 	offset += (size_t)len;
@@ -708,13 +721,16 @@ static ssize_t vio_reset_show(struct device *dev, struct device_attribute *attr,
 			if (vresource == NULL)
 				continue;
 
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], (size_t)VIO_DEBUG_PAGE_SIZE_64K - offset, "M[%d, %d] %s%d: ",
 				i, j, vio_get_ip_name(i), j);
 			offset += (size_t)len;
 			for (k = 0; k < (u32)vresource->nresets; k++) {
+				//coverity[cert_err33_c_violation:SUPPRESS]
 				len = snprintf(&buf[offset], (size_t)VIO_DEBUG_PAGE_SIZE_64K - offset, "%s ", vresource->vreset[k].name);
 				offset += (size_t)len;
 			}
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], (size_t)VIO_DEBUG_PAGE_SIZE_64K - offset, "\n");
 			offset += (size_t)len;
 		}

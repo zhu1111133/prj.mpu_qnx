@@ -45,20 +45,8 @@ Typically, `ota_pack_tool.sh` is used to create the required OTA update package,
 
 .. code:: text
 
-    Usage: ./ota_pack_tool.sh [OPTIONS]...
-    Options:
-    -c, -create <pack_type> -d <source_dir>
-        Generate OTA package by source dir or img_packages.
-        <pack_type>: middleware, app, sys, full ... etc.
-        <source_dir>: app and middleware require the fs dir or xxx.img, sys and full require img dir.
-        (e.g.)run "./ota_pack_tool.sh -c app -d /root/app/".
-        (e.g.)run "./ota_pack_tool.sh -c sys -d /root/img_packages/"
-    -i, -inc <pack_type> -old <old_pkg> -new <new_pkg>
-        Create an incremental OTA package.
-        <pack_type>: sys, full, middleware, app ... etc.
-        <old_pkg>, <new_pkg>: ota pack, xxx.zip.
-        (e.g.)run "./ota_pack_tool.sh -inc app -old /old/app.zip -new /new/app.zip".
-    -h, -help                        Display this help message.
+    Usage: ./ota_pack_tool.sh -h
+    ...
 
 
 When using ota_pack_tool.sh, ensure the GPT_CONFIG environment variable is correctly set, with its value being the GPT json file under the "img_packages" directory. If not set, it must be manually configured, as shown in the example below:
@@ -114,7 +102,7 @@ You can create app.zip, middleware.zip, system upgrade packages, full upgrade pa
     # Create a full package (all_in_one_full.zip) from partition images under /root/img_packages/
     ./ota_pack_tool.sh -c full -d /root/img_packages/
 
-    # Create an MCU_ONLY package (mcu_all_ine_one.zip) from images stored in norflash under /root/img_packages/
+    # Create an MCU_ONLY package (mcu_all_in_one.zip) from images stored in norflash under /root/img_packages/
     ./ota_pack_tool.sh -c mcu -d /root/img_packages/
 
     # Create an MCU_ONLY package (mcu_all_in_one_signed.zip) from images stored in norflash under /root/img_packages/
@@ -185,7 +173,7 @@ Packaging MCU_ONLY Package:
 Upgrading MCU_ONLY Package:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-1. Upgrade: Same as all_in_one_singed.zip, upgrade via command ota_tool -p xxx.zip.
+1. Upgrade: Same as all_in_one_signed.zip, upgrade via command ota_tool -p xxx.zip.
 2. Image matching issue: Not handled by OTA; customers must ensure the current slot's A-core image matches the MCU image to be upgraded.
 3. After flashing MCU image, OTA automatically copies the current slot's A-core image to the target slot, preventing the target slot's A-core image from failing to boot.
 

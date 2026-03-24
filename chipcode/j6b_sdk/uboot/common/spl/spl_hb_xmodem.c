@@ -17,6 +17,8 @@
 #include <hb_sec_boot.h>
 #include <asm/cache.h>
 
+DECLARE_GLOBAL_DATA_PTR;
+
 static int getcxmodem(void) {
 	if (tstc())
 		return (getchar());
@@ -71,6 +73,7 @@ static int hb_modem_load_image(struct spl_image_info *spl_image, struct spl_boot
 {
 	int i;
 	int ret = 0;
+	int console_record = gd->flags & GD_FLG_RECORD;
 	struct hb_img_load_info_t hb_img_info;
     void *img_reloc_addr;
     hb_img_hdr_t_v3 *header_v3;
@@ -78,11 +81,15 @@ static int hb_modem_load_image(struct spl_image_info *spl_image, struct spl_boot
 
 	(void)hb_get_boot_device();
 	icache_enable();
+	if (console_record)
+		gd->flags &= ~GD_FLG_RECORD;
     for(i = 0; i < HB_IMAGES_LIST_NUM; i++) {
 		ret = spl_xmodem_load_image_one(hb_images_list[i].name, (uintptr_t)hb_images_list[i].exec_addr);
 		if (ret)
 			break;
     }
+	if (console_record)
+		gd->flags |= GD_FLG_RECORD;
 	icache_disable();
     if (hb_check_secure_flags()) {
         for(i = 0; i < HB_IMAGES_LIST_NUM; i++) {

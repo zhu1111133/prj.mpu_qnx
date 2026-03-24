@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/zsh
 
 key_is_random() {
         [ "$1" = "/dev/urandom" -o "$1" = "/dev/hw_random" \
@@ -104,13 +104,13 @@ init_crypto() {
 
                 echo "CRYPTSETUP: $src"
                 if cryptsetup isLuks "$src" 2>/dev/null; then
-                        if key_is_random "$key"; then
+                        if key_is_random "${(z)key}"; then
                         echo "$dst: LUKS requires non-random key, skipping\n"
                         ret=1
                         continue
                         fi
-                        echo "CRYPTSETUP: $params"
-                        cryptsetup ${key:+$key} $params -v luksOpen "$src" "$dst" <&1
+                        echo "CRYPTSETUP: ${(z)params}"
+                        cryptsetup ${key:+${(z)key}} ${(z)params} -v luksOpen "$src" "$dst" <&1
                         rc=$?
                         if [ $rc -ne 0 ]; then
                         echo "ERR: fde luksOpen $src fail"
@@ -125,17 +125,17 @@ init_crypto() {
                                 echo "WARN: fde blkdiscard $src fail"
                         fi
                         fi
-                        echo "CRYPTSETUP: key:$key src:$src dst:$dst"
-                        #cryptsetup $params ${key:+$key} -v create "$dst" "$src" <&1 2>/dev/null
-                        #source /etc/init.d/forceencrypt.sh $src $dst $mount_point "$key" "$params"
+                        echo "CRYPTSETUP: key:${(z)key} src:$src dst:$dst"
+                        #cryptsetup ${(z)params} ${key:+${(z)key}} -v create "$dst" "$src" <&1 2>/dev/null
+                        #source /etc/init.d/forceencrypt.sh $src $dst $mount_point "${(z)key}" "${(z)params}"
                         #umount $src
-                        cryptsetup $params --hash=sha512 -q luksFormat $src $key
+                        cryptsetup ${(z)params} --hash=sha512 -q luksFormat $src ${(z)key}
                         rc=$?
                         if [ $rc -ne 0 ]; then
                         echo "ERR: fde luksFormat $src fail"
                         return $rc
                         else
-                        cryptsetup $params luksOpen $src $dst $key
+                        cryptsetup ${(z)params} luksOpen $src $dst ${(z)key}
                         fi
 
                         rc=$?

@@ -1,8 +1,9 @@
-/*
- *    COPYRIGHT NOTICE
- *    Copyright 2020 Horizon Robotics, Inc.
- *    All rights reserved.
- */
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2019 -2023, Horizon Robotics Co., Ltd.
+ *                   All rights reserved.
+ ***/
 #ifndef HRUT_DDR_TOOL_H_
 #define HRUT_DDR_TOOL_H_
 #include <stdio.h>

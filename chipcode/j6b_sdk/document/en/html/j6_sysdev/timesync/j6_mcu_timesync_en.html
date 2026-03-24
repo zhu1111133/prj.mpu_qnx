@@ -61,10 +61,10 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="12.5. PPS Descriptions" href="j6_pps_en.html" />
+    <link rel="next" title="12.5. PPS Description" href="j6_pps_en.html" />
     <link rel="prev" title="12.3. Global Time Source Configurations" href="j6_sysdev_global_time_en.html" />
   
    
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -364,7 +364,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_pps_en.html" class="md-nav__link">12.5. PPS Descriptions</a>
+      <a href="j6_pps_en.html" class="md-nav__link">12.5. PPS Description</a>
       
     
     </li>
@@ -429,7 +429,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -473,7 +473,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -508,14 +508,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -566,34 +573,34 @@
 <h2 id="time-types-supported-by-mcu"><span class="section-number">12.4.1. </span>Time Types Supported by MCU<a class="headerlink" href="#time-types-supported-by-mcu" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>PHC Time: A timer within the network card.</p></li>
-<li><p>RTC Time: A real-time clock on the J6X MCU side, not powered by a button battery.</p></li>
-<li><p>Stbm Time: Software time abstracted from hardware time by AUTOSAR, with PHC or Gpt as the underlying hardware.</p></li>
+<li><p>RTC Time: A real-time clock on the J6X MCU side, does not support powered by a button battery.</p></li>
+<li><p>StbM Time: Software time abstracted from hardware time by AUTOSAR, with PHC or Gpt as the underlying hardware.</p></li>
 </ul>
 </section>
 <section id="time-synchronization-methods-supported-by-mcu">
 <h2 id="time-synchronization-methods-supported-by-mcu"><span class="section-number">12.4.2. </span>Time Synchronization Methods Supported by MCU<a class="headerlink" href="#time-synchronization-methods-supported-by-mcu" title="Link to this heading">¶</a></h2>
 <p>The MCU supports the following three time synchronization methods:</p>
 <ul class="simple">
-<li><p>AUTOSAR CANTsync: The protocol is based on Stbm time.</p></li>
-<li><p>AUTOSAR EthTsync: The protocol is based on Stbm time. It is recommended to use Stbm time based on PHC since the network card can add  timestamp to the hardware synchronization messages, reducing synchronization error.</p></li>
+<li><p>AUTOSAR CANTsync: The protocol is based on StbM time.</p></li>
+<li><p>AUTOSAR EthTsync: The protocol is based on StbM time. It is recommended to use StbM time based on PHC since the network card can add  timestamp to the hardware synchronization messages, reducing synchronization error.</p></li>
 <li><p>PPS-based Timesync: Captures snapshots of two times at the rising edge of a pulse per second (PPS), calculates the error based on the snapshots, and performs synchronization accordingly.</p></li>
 </ul>
 </section>
 <section id="pps-based-timesync">
 <h2 id="pps-based-timesync"><span class="section-number">12.4.3. </span>PPS-based Timesync<a class="headerlink" href="#pps-based-timesync" title="Link to this heading">¶</a></h2>
-<p>Code Directory: mcu/Service/TimeSync/.</p>
+<p>Code Directory: <code class="docutils literal notranslate"><span class="pre">mcu/Service/TimeSync/</span></code>.</p>
 <section id="supported-time">
 <h3 id="supported-time"><span class="section-number">12.4.3.1. </span>Supported Time<a class="headerlink" href="#supported-time" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>RTC</p></li>
-<li><p>Stbm(PHC)</p></li>
-<li><p>Stbm(Gpt)</p></li>
+<li><p>StbM(PHC)</p></li>
+<li><p>StbM(Gpt)</p></li>
 <li><p>PHC</p></li>
 </ul>
 </section>
 <section id="configuration-method">
 <h3 id="configuration-method"><span class="section-number">12.4.3.2. </span>Configuration Method<a class="headerlink" href="#configuration-method" title="Link to this heading">¶</a></h3>
-<p>The synchronization method is determined by modifying the configuration. Configuration code is located in <cite>./Service/TimeSync/src/Hobot_TimeSync.c</cite>.</p>
+<p>The synchronization method is determined by modifying the configuration. Configuration code is located in <code class="docutils literal notranslate"><span class="pre">./Service/TimeSync/src/Hobot_TimeSync.c</span></code>.</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="cm">/*Timesync Config Begin*/</span>
 <span class="n">uint8</span><span class="w"> </span><span class="n">ConfigSource</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">TIMEKEEPER_STBMPHC_INDEX</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperRTC Source</span>
@@ -622,7 +629,7 @@
 <span class="cm">/*TimeSync Config End*/</span>
 </pre></div>
 </div>
-<p>ConfigSource: Sets the time source for each timekeeper. If a timekeeper does not require synchronization with another, its source should be set to <cite>TIMEKEEPER_NONE</cite>.</p>
+<p>ConfigSource: Sets the time source for each timekeeper. If a timekeeper does not require synchronization with another, its source should be set to TIMEKEEPER_NONE.</p>
 <p>The time sources that can be configured are:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="n">TimeKeeperIndexEnum</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">TIMEKEEPER_RTC_INDEX</span><span class="p">,</span>
@@ -641,8 +648,8 @@
 <p>Enable_HobotTimesync_Debug: Configures whether to enable log output.</p>
 <p>TimeSync_PPS_Index: Specifies which PPS signal to use for time synchronization. Available PPS signals include:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define TIMESYNC_AON_RTC_PPS        0</span>
-<span class="cp">#define TIMESYNC_PPS0               2</span>
-<span class="cp">#define TIMESYNC_PPS2               4</span>
+<span class="cp">#define TIMESYNC_PPS1               2</span>
+<span class="cp">#define TIMESYNC_PPS0               4</span>
 <span class="cp">#define TIMESYNC_ACORE_ETH0_PPS     8</span>
 <span class="cp">#define TIMESYNC_ACORE_ETH1_PPS     9</span>
 <span class="cp">#define TIMESYNC_MCU_ETH0_PPS       10</span>
@@ -652,7 +659,7 @@
 </section>
 <section id="example-configuration">
 <h3 id="example-configuration"><span class="section-number">12.4.3.3. </span>Example Configuration<a class="headerlink" href="#example-configuration" title="Link to this heading">¶</a></h3>
-<p>To configure RTC and GPS for mutual time synchronization, use the following configuration:</p>
+<p>If you want to synchronize GPS time to the RTC, use the following configuration:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/*TimeSync Config Begin*/</span>
 <span class="n">uint8</span><span class="w"> </span><span class="n">ConfigSource</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">TIMEKEEPER_GPS_INDEX</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperRTC Source</span>
@@ -708,12 +715,12 @@
             </a>
           
           
-            <a href="j6_pps_en.html" title="12.5. PPS Descriptions"
+            <a href="j6_pps_en.html" title="12.5. PPS Description"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">12.5. </span>PPS Descriptions </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">12.5. </span>PPS Description </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -731,7 +738,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

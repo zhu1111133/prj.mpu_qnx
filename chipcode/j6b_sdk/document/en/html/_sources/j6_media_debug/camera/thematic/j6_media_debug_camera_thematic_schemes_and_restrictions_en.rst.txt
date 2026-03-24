@@ -13,10 +13,10 @@ The following illustrates the modules within the J6 Camsys subsystem:
 
 |image0|
 
-The camera side includes the Sensor/SerDes/POC components, while the VPF side encompasses VIN/ISP/PYM/GDC/STITCH. The following lists the basic details of each module:
+The camera side includes the Sensor/SerDes components, while the VPF side encompasses VIN/ISP/PYM/GDC. The following lists the basic details of each module:
 
-====== ======= ================================================================================ ================================================================================================================================ ============================================================================================
-Module Device  Function Description                                                             Performance Indicator                                                                                                            Remark
+====== ======= ================================================================================ ================================================================================================================================
+Module Device  Function Description                                                             Performance Indicator
 Camera Sensor  RAW module:                                                                      Typical resolution: 8M/2M.                                              
                                                                                                                                       
                No internal ISP, outputs RAW data, internal HDR (PWL), supports synchronization. Typical frame rate: 30fps.                                                
@@ -32,7 +32,9 @@ Camera Sensor  RAW module:                                                      
                Link rate: 3G/6G.                                                                MAX96718: 3G/6G, 2 independent channels.                                       
                                                                                                                                       
                                                                                                 MAX96712: 3G/6G, 4 independent channels.                                       
-                                                                                                                                      
+
+                                                                                                MAX96724: 3G/6G, 4 independent channels.                                       
+
                                                                                                 MAX96722: 3G, 4 channels.                                              
 \              TI: FPD-Link III                                                                 UB954: 2 channels.                                                     
                                                                                                                                       
@@ -54,7 +56,7 @@ VPF    MIPI RX MIPI CSI-2 CDPHY                                                 
                                                                                                                                       
                Supports online to ISP0 or PYM0/4, also supports offline to DDR.                                                                                    
 \      ISP     ISP0+ISP1+ISP2+ISP3, supports RAW dump, pass-through/manual mode.                2 x 4K\@30fps
-\      PYM     PYM0+PYM1+PYM2+PYM3: Full functionality.                                         2 x 4K\@30fps + 1 x 4K\@30fps                                                                                                       Refer to PYM documentation for more details.
+\      PYM     PYM0+PYM1+PYM2+PYM3: Full functionality.                                         2 x 4K\@30fps + 1 x 4K\@30fps
                                                                                                                                       
                PYM4: Partial functionality, only supports offline.                              SRC max resolution: 4096x4096.                                       
 \      GDC     Only 1 GDC.                                                                      Performance: 3840x2160\@60fps.
@@ -62,7 +64,7 @@ VPF    MIPI RX MIPI CSI-2 CDPHY                                                 
                Only supports offline mode.                                                      Max resolution: 3840x2160.                                          
                                                                                                                                      
                                                                                                 Min resolution: 100x100 (odd lines or columns not supported).                      
-====== ======= ================================================================================ ================================================================================================================================ ============================================================================================
+====== ======= ================================================================================ ================================================================================================================================
 
 Limitations
 ----------------------
@@ -133,9 +135,9 @@ DES: MAX96724
    
    Maxim SerDes link rates of 3G/6G correspond to transmission rates in Gbps, with actual effective bandwidth being approximately 2.6G/5.2G. Ensure bandwidth requirements are met when connecting sensors.
    
-   For example, the bandwidth required for 8M@30fps: 3840 * 2160 * 30fps * 12bit(raw12) = 2.99Gbps.
+   For example, the bandwidth required for 8M\@30fps: 3840 * 2160 * 30fps * 12bit(raw12) = 2.99Gbps.
    
-   For example, the bandwidth required for 2M@30fps: 1920 * 1080 * 30fps * 12bit(raw12) = 746.50Mbps.
+   For example, the bandwidth required for 2M\@30fps: 1920 * 1080 * 30fps * 12bit(raw12) = 746.50Mbps.
 
 
 .. tip::
@@ -164,7 +166,7 @@ J6 RX considerations:
    
    -  When connecting YUV modules online, RX0/RX4 can only online and connect to PYM0/PYM1, requiring exclusive use of the PYM device.
 
-   -  RX0 can connecting 2 modules , RX4 can connecting 4 modules, whether RAW or YUV modules.
+   -  RX0 can connect 2 modules , RX4 can connecting 4 modules, whether RAW or YUV modules.
 
 .. note::
    Focus points in solution design:
@@ -177,5 +179,4 @@ J6 RX considerations:
 
 
 .. |image0| image:: media_en/image1_j6b.png
-   :width: 5.90625in
-   :height: 3.85417in
+

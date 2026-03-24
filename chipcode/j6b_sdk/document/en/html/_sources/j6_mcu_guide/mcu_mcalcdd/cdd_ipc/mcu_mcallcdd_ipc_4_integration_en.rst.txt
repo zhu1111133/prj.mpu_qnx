@@ -14,11 +14,11 @@ MCU IPC_ShmCfgInstances0 - Ipc_ShmCfgInstances10 are open to users and configura
 +-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
 | Ipc_PrivShmCfgInstance2 |        No       |         Ota          |  ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11()       |  acore ota         |
 +-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
-| Ipc_PrivShmCfgInstance3 |        No       |         QGA          |  ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11()       |  acore qga         |
+| Ipc_PrivShmCfgInstance3 |        No       |         QGA          |  ISR(Ipc_CpuIpc0Ch12Isr): Ipc_Driver_CpuIpc0Ch12()       |  acore qga         |
 +-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
-| Ipc_PrivShmCfgInstance4 |        No       |       Safetylib      |  ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11()       |  acore stl         |
+| Ipc_PrivShmCfgInstance4 |        No       |       Safetylib      |  ISR(Ipc_CpuIpc0Ch13Isr): Ipc_Driver_CpuIpc0Ch13()       |  acore stl         |
 +-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
-| Ipc_PrivShmCfgInstance5 |        No       |       Safetylib      |  ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11()       |  acore stl         |
+| Ipc_PrivShmCfgInstance5 |        No       |       Safetylib      |  ISR(Ipc_CpuIpc0Ch14Isr): Ipc_Driver_CpuIpc0Ch14()       |  acore stl         |
 +-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
 |      Housekeeping       |        No       |      Housekeeping    |  ISR(Ipc_CpuIpc1Ch0Isr): Housekeeping_IrqHandler()       | acore Housekeeping |
 +-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
@@ -27,7 +27,7 @@ MCU IPC_ShmCfgInstances0 - Ipc_ShmCfgInstances10 are open to users and configura
 
 EB Configuration
 ---------------------------------------------------------------------
-Each channel's bufnum cannot exceed 8, and buffer size cannot exceed 8K.
+Each channel's bufnum cannot exceed 8, and buffer size cannot exceed 32K.
 
 Example: IpcGeneral
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -51,12 +51,12 @@ Set various parameters in IpcInstance to determine the functionality of the curr
 .. image:: media_en/IpcInstance_Detail_J6b.png
     :align: center
 
-Configure "ChannelNum", "Use Receive Irq", "Async Send" etc. in IpcInstance based on requirements.
+Configure "Use Receive Irq", "Async Send" etc. in IpcInstance based on requirements.
 
 * HardwareId : Hardware channel number used by the instance
 * Instance usage : Label for user to note instance purpose
-* Use Receive Irq : Indicates whether to enable IPC statistics
-* Async Send : Indicates whether to provide version query interface
+* Use Receive Irq: Indicates whether to use interrupts.
+* Async Send: Indicates whether to send asynchronously.
 * ReceiveCoreid : In multi-core scenarios, indicates the core ID of this instance
 * TotalBufNum : Number of buffers consumed, automatically calculated based on user buf num configuration
 * TotalBufMemSize : Size of data area consumed, automatically calculated based on user buf configuration
@@ -183,11 +183,11 @@ IPC Buffer Management
 ---------------------------------------------------------------------
 Data Structures
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Buffers are managed through BufferHandler and BufferRing:
+Buffers are managed through BufHandler and BufRing:
 
     BufHandler represents a single buffer
 
-    BufferRing manages groups of buffers
+    BufRing manages groups of buffers
 
 .. image:: media_en/Ipc_Append0.png
     :align: center

@@ -127,7 +127,7 @@ int32_t ota_buf_to_file(ota_file_info_t *dest_file, const char *buffer,
 		ret = -(int32_t)OTAERR_IO; /* An error found. It used to return 1, when error occurs.*/
 	}
 
-	fclose(fd_w);
+	(void)fclose(fd_w);
 	return ret;
 }
 
@@ -178,7 +178,7 @@ int32_t ota_file_to_buf(ota_file_info_t *ori_file, char *buffer,
 		ret = -(int32_t)OTAERR_IO;
 	}
 
-	fclose(fd_r);
+	(void)fclose(fd_r);
 	return ret;
 }
 
@@ -293,7 +293,7 @@ int32_t hb_uncompress_file_to(const char *src, const char *file, ota_file_info_t
 		read_cb(buf_len);
 	} while (ret > 0);
 	if (fp_out != NULL) {
-		fclose(fp_out);
+		(void)fclose(fp_out);
 		fp_out = NULL;
 	}
 	if (overwrite == 0) {
@@ -307,7 +307,7 @@ int32_t hb_uncompress_file_to(const char *src, const char *file, ota_file_info_t
 	ret = 0;
 err:
 	if (fp_out != NULL) {
-		fclose(fp_out);
+		(void)fclose(fp_out);
 		fp_out = NULL;
 	}
 	if (uf != NULL) {
@@ -471,7 +471,7 @@ int32_t ota_write_flashcmd(const char *cmd, void *misc_data, uint32_t data_len,
 		return -(int32_t)OTAERR_NULLPOINTER;
 	}
 
-	snprintf(cmd_path, ARRAY_256, "%s/%s", FLASHCMD_PATH, cmd);
+	(void)snprintf(cmd_path, ARRAY_256, "%s/%s", FLASHCMD_PATH, cmd);
 
 	if ((fpread = fopen64(cmd_path, "r")) == NULL) {
 		OTA_LOGERR("open flashcmd: %s failed\n", cmd_path);
@@ -479,15 +479,15 @@ int32_t ota_write_flashcmd(const char *cmd, void *misc_data, uint32_t data_len,
 	}
 	if (fread(&cmd_raw, sizeof(fimage_update_t), 1U, fpread) != 1UL) {
 		OTA_LOGERR("read cmd failed\n");
-		fclose(fpread);
+		(void)fclose(fpread);
 		return -(int32_t)OTAERR_IO;
 	}
 	if (cmd_raw.magic != OTAFLASH_MAGIC) {
 		OTA_LOGERR("Invalid flash cmd magic: %x\n", cmd_raw.magic);
-		fclose(fpread);
+		(void)fclose(fpread);
 		return -(int32_t)OTAERR_IO;
 	}
-	fclose(fpread);
+	(void)fclose(fpread);
 
 	cmd_bufsize = sizeof(fimage_update_t);
 	/* In misc write case, the buffer should includes the whole partition data */
@@ -694,7 +694,7 @@ int ota_untar_unzst_to_file(const char *tar_filename, const char *compressed_nam
 	result = find_file_in_tar(tar_file, compressed_name, &data_start, &data_size);
 	if (result != 0) {
 		OTA_LOGERR("File not found: %s\n", compressed_name);
-		fclose(tar_file);
+		(void)fclose(tar_file);
 		return -1;
 	}
 
@@ -704,7 +704,7 @@ int ota_untar_unzst_to_file(const char *tar_filename, const char *compressed_nam
 	dstream = ZSTD_createDStream();
 	if (dstream == NULL) {
 		OTA_LOGERR("Failed to create ZSTD stream\n");
-		fclose(tar_file);
+		(void)fclose(tar_file);
 		return -1;
 	}
 
@@ -712,7 +712,7 @@ int ota_untar_unzst_to_file(const char *tar_filename, const char *compressed_nam
 	if (ZSTD_isError(init_res)) {
 		OTA_LOGERR("ZSTD initialization failed: %s\n", ZSTD_getErrorName(init_res));
 		ZSTD_freeDStream(dstream);
-		fclose(tar_file);
+		(void)fclose(tar_file);
 		return -1;
 	}
 
@@ -721,7 +721,7 @@ int ota_untar_unzst_to_file(const char *tar_filename, const char *compressed_nam
 	if (dts_file == NULL) {
 		perror("Failed to create output file");
 		ZSTD_freeDStream(dstream);
-		fclose(tar_file);
+		(void)fclose(tar_file);
 		return -1;
 	}
 
@@ -811,8 +811,8 @@ err:
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 	free(out_buf);
 	ZSTD_freeDStream(dstream);
-	fclose(tar_file);
-	fclose(dts_file);
+	(void)fclose(tar_file);
+	(void)fclose(dts_file);
 	return result;
 }
 
@@ -861,7 +861,7 @@ static int extract_file(FILE *tar_file, long start_pos, long file_size, const ch
 	// Seek to the correct position in the TAR file
 	if (fseek(tar_file, (long)start_pos, SEEK_SET) != 0) {
 		perror("Failed to seek in TAR file");
-		fclose(output_file);
+		(void)fclose(output_file);
 		return -2;  // Error: Failed to seek in TAR file
 	}
 
@@ -873,14 +873,14 @@ static int extract_file(FILE *tar_file, long start_pos, long file_size, const ch
 		if (bytes_read != bytes_to_read) {
 			if (ferror(tar_file)) {
 				perror("Error reading from TAR file");
-				fclose(output_file);
+				(void)fclose(output_file);
 				return -3;  // Error: Error reading from TAR file
 			}
 		}
 
 		if (fwrite(g_mmc_buf, 1UL, bytes_read, output_file) != bytes_read) {
 			perror("Error writing to output file");
-			fclose(output_file);
+			(void)fclose(output_file);
 			return -4;  // Error: Error writing to output file
 		}
 
@@ -891,7 +891,7 @@ static int extract_file(FILE *tar_file, long start_pos, long file_size, const ch
 	}
 
 	// Close the output file
-	fclose(output_file);
+	(void)fclose(output_file);
 	return 0;  // Success
 }
 
@@ -939,14 +939,14 @@ int untar(const char *tar_filename, const char *target_file, const char *output_
 	if (access(output_dir, F_OK) != 0) {
 		if (mkdir(output_dir, 0755) != 0) {
 			OTA_LOGINFO("Failed to create target directory\n");  // Log: Failed to create target directory
-			fclose(tar_file);
+			(void)fclose(tar_file);
 			return -1;
 		}
 	}
 
 	// Find the target file's start position and size in the TAR file
 	result = find_file_in_tar(tar_file, target_file, &start_pos, &file_size);
-	snprintf(output_path,sizeof(output_path), "%s/%s",output_dir, target_file);
+	(void)snprintf(output_path,sizeof(output_path), "%s/%s",output_dir, target_file);
 	if (result == 0) {
 		OTA_LOGINFO("File '%s' found in TAR file.\n", target_file);  // Log: File found
 		//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
@@ -962,7 +962,7 @@ int untar(const char *tar_filename, const char *target_file, const char *output_
 	}
 
 	// Close the TAR file
-	fclose(tar_file);
+	(void)fclose(tar_file);
 	return result;
 }
 

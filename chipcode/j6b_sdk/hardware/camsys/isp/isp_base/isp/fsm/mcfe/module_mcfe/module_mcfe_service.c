@@ -58,7 +58,7 @@ int module_mcfe_service_init(uint32_t hw_id)
 /**************************************************
  * scheduler control interface
  **************************************************/
-static module_mcfe_sched_mode_t sched_mode[ISP_IP_MAX] = { MODULE_MCFE_SCHED_MODE_MAX, MODULE_MCFE_SCHED_MODE_MAX };
+static module_mcfe_sched_mode_t sched_mode[ISP_IP_MAX] = { MODULE_MCFE_SCHED_MODE_MAX};
 
 int module_mcfe_scheduler_init(uint32_t hw_id)
 {

@@ -19,11 +19,11 @@ After the camera is connected to J6B, it enters the secondary module processing 
 
 -  CIM: RX input, can online output to ISP0(RAW) and PYM0/PYM4(YUV), or offline to DDR. Afterwards, each module reads and uses the data stream from DDR.
 
--  ISP: 1 ISP devices, each supporting 2 online + 8 offline inputs, The Base version supports up to 4K@80fps processing,Plus version supports up to 4K@80fps processing.
+-  ISP: 1 ISP devices, each supporting 2 online + 8 offline inputs, The Base version supports up to 4K\@80fps processing,Plus version supports up to 4K\@80fps processing.
 
 -  PYM: 2 PYM devices, including PYM0/PYM4, which are full-featured modules supporting online/offline modes, PYM0 support up to 640M pix/sprocessing, PYM4 support up to 320M pix/sprocessing.
 
--  GDC: 1 GDC device, only supporting offline mode, with 4K@30fps processing.
+-  GDC: 1 GDC device, only supporting offline mode, with 4K\@30fps processing.
 
 .. note::
 
@@ -64,13 +64,12 @@ PYM            Pyramid                                      Pyramid processing m
 GDC            Geometric Distortion Correction              Geometric distortion correction module
 VPF            Video Process Framework(VIN+ISP+PYM..)       Video processing management module
 VIO            Video In/Out (VIN+VPM)                       Video input/output module
-STITCH         Stitch hardware Module                       Image stitching processing module
 CAMSYS         Camera System (Camera+VPF)                   Camera imaging system
 ============== ============================================ ==============================================================================
 
 .. |image0| image:: media_en/image1_j6b.png
 
-.. |image1| image:: media_en/image2.jpeg
+.. |image1| image:: media_en/image2_6b.png
 
 .. |image2| image:: media_en/image3.jpeg
 

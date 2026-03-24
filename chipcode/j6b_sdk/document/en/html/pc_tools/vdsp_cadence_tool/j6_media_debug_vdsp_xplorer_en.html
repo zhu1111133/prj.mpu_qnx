@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="J6X Sample User Guide" href="../../sample_doc/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -235,7 +235,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -293,61 +293,43 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#xplorer-installation-take-windows-as-an-example" class="md-nav__link">3.1.1. Xplorer Installation (Take Windows as an example)</a>
         </li>
-        <li class="md-nav__item"><a href="#creating-a-new-project" class="md-nav__link">3.1.2. Creating a New Project</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#license-installation" class="md-nav__link">3.1.2. License Installation</a>
+        </li>
+        <li class="md-nav__item"><a href="#creating-a-new-project" class="md-nav__link">3.1.3. Creating a New Project</a>
+        </li>
+        <li class="md-nav__item"><a href="#import-the-existing-project" class="md-nav__link">3.1.4. Import the Existing Project</a>
+        </li>
+        <li class="md-nav__item"><a href="#add-project-files" class="md-nav__link">3.1.5. Add Project Files</a>
+        </li>
+        <li class="md-nav__item"><a href="#property-settings" class="md-nav__link">3.1.6. Property Settings</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#open-xplorer-and-create-a-new-project-in-the-blank-area-of-the-project-explorer" class="md-nav__link">3.1.2.1. Open Xplorer and Create a New Project in the Blank Area of the Project Explorer</a>
+        <li class="md-nav__item"><a href="#linker-property-settings" class="md-nav__link">3.1.6.1. Linker Property Settings</a>
         </li>
-        <li class="md-nav__item"><a href="#select-xtense-c-c-project-and-click-next" class="md-nav__link">3.1.2.2. Select <strong>Xtense C/C++ Project</strong> and Click <strong>Next</strong>.</a>
-        </li>
-        <li class="md-nav__item"><a href="#enter-the-project-name-and-click-finish-to-complete-the-project-creation" class="md-nav__link">3.1.2.3. Enter the Project Name and Click <strong>Finish</strong> to Complete the Project Creation</a>
+        <li class="md-nav__item"><a href="#librarys-property-settings" class="md-nav__link">3.1.6.2. Librarys Property Settings</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#add-project-files" class="md-nav__link">3.1.3. Add Project Files</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#cores-installation-take-vision-q8-as-an-example" class="md-nav__link">3.1.7. Cores Installation (Take Vision_Q8 as an example)</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#click-on-the-advanced-option" class="md-nav__link">3.1.3.1. Click on the <strong>Advanced</strong> Option</a>
+        <li class="md-nav__item"><a href="#tools-installation" class="md-nav__link">3.1.7.1. Tools Installation</a>
         </li>
-        <li class="md-nav__item"><a href="#select-link-to-alternate-location-and-click-browse-to-add-the-project-folder" class="md-nav__link">3.1.3.2. Select <strong>Link to alternate location</strong> and Click <strong>Browse</strong> to Add the Project Folder</a>
+        <li class="md-nav__item"><a href="#builds-installation" class="md-nav__link">3.1.7.2. Builds Installation</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#property-settings" class="md-nav__link">3.1.4. Property Settings</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">3.1.8. Compilation</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#linker-property-settings" class="md-nav__link">3.1.4.1. Linker Property Settings</a>
+        <li class="md-nav__item"><a href="#select-the-project-to-be-compiled" class="md-nav__link">3.1.8.1. Select the Project to Be Compiled</a>
         </li>
-        <li class="md-nav__item"><a href="#right-click-on-the-project-in-the-left-pane-and-select-build-properties" class="md-nav__link">3.1.4.2. Right-click on the Project in the Left Pane and Select <strong>Build Properties</strong></a>
+        <li class="md-nav__item"><a href="#select-the-supported-packages" class="md-nav__link">3.1.8.2. Select the Supported Packages</a>
         </li>
-        <li class="md-nav__item"><a href="#select-the-symbol-then-choose-linker-in-the-custom-lsp-path-field-click-browse-to-add-the-path-of-the-q8-min-rt-folder-in-the-vdsp-code" class="md-nav__link">3.1.4.3. Select the <strong>&gt;&gt;</strong> Symbol, then Choose <strong>Linker</strong>. In the <strong>Custom LSP path</strong> Field, Click <strong>Browse</strong> to Add the Path of the <strong>q8-min-rt</strong> Folder in the VDSP Code</a>
+        <li class="md-nav__item"><a href="#license-registration" class="md-nav__link">3.1.8.3. License Registration</a>
         </li>
-        <li class="md-nav__item"><a href="#library-property-settings" class="md-nav__link">3.1.4.4. Library Property Settings</a>
-        </li>
-        <li class="md-nav__item"><a href="#click-on-the-symbol-and-select-libraries" class="md-nav__link">3.1.4.5. Click on the <strong>&gt;&gt;</strong> Symbol and Select <strong>Libraries</strong></a>
-        </li>
-        <li class="md-nav__item"><a href="#click-on-the-add-button-and-select-the-idma-os-xos-and-xtutil-libraries-pay-attention-to-the-order-of-the-libraries-with-idma-os-at-the-top-click-apply-and-ok" class="md-nav__link">3.1.4.6. Click on the <strong>Add</strong> Button and Select the IDMA-OS, XOS, and XTUTIL Libraries. Pay Attention to the Order of the Libraries, with IDMA-OS at the Top. Click <strong>Apply</strong> and <strong>OK</strong></a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.1.8.4. Compilation</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#core-installation-take-vision-q8-as-an-example" class="md-nav__link">3.1.5. Core Installation (Take Vision_Q8 as an example)</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#tool-installation" class="md-nav__link">3.1.5.1. Tool Installation</a>
-        </li>
-        <li class="md-nav__item"><a href="#build-installation" class="md-nav__link">3.1.5.2. Build Installation</a>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">3.1.6. Compilation</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#select-the-project-to-be-compiled" class="md-nav__link">3.1.6.1. Select the Project to Be Compiled</a>
-        </li>
-        <li class="md-nav__item"><a href="#select-the-supported-packages" class="md-nav__link">3.1.6.2. Select the Supported Packages</a>
-        </li>
-        <li class="md-nav__item"><a href="#license-registration" class="md-nav__link">3.1.6.3. License Registration</a>
-        </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.1.6.4. Compilation</a>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#q-a" class="md-nav__link">3.1.7. Q & A</a>
+        <li class="md-nav__item"><a href="#q-a" class="md-nav__link">3.1.9. Q & A</a>
         </li></ul>
             </nav>
         </li>
@@ -364,42 +346,56 @@
     <li class="md-nav__item">
     
     
-      <a href="#creating-a-new-project" class="md-nav__link">3.1.2. Creating a New Project</a>
+      <a href="#license-installation" class="md-nav__link">3.1.2. License Installation</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#add-project-files" class="md-nav__link">3.1.3. Add Project Files</a>
+      <a href="#creating-a-new-project" class="md-nav__link">3.1.3. Creating a New Project</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#property-settings" class="md-nav__link">3.1.4. Property Settings</a>
+      <a href="#import-the-existing-project" class="md-nav__link">3.1.4. Import the Existing Project</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#core-installation-take-vision-q8-as-an-example" class="md-nav__link">3.1.5. Core Installation (Take Vision_Q8 as an example)</a>
+      <a href="#add-project-files" class="md-nav__link">3.1.5. Add Project Files</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#compilation" class="md-nav__link">3.1.6. Compilation</a>
+      <a href="#property-settings" class="md-nav__link">3.1.6. Property Settings</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#q-a" class="md-nav__link">3.1.7. Q & A</a>
+      <a href="#cores-installation-take-vision-q8-as-an-example" class="md-nav__link">3.1.7. Cores Installation (Take Vision_Q8 as an example)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#compilation" class="md-nav__link">3.1.8. Compilation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#q-a" class="md-nav__link">3.1.9. Q & A</a>
       
     
     </li></ul>
@@ -419,14 +415,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -448,61 +451,43 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#xplorer-installation-take-windows-as-an-example" class="md-nav__link">3.1.1. Xplorer Installation (Take Windows as an example)</a>
         </li>
-        <li class="md-nav__item"><a href="#creating-a-new-project" class="md-nav__link">3.1.2. Creating a New Project</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#license-installation" class="md-nav__link">3.1.2. License Installation</a>
+        </li>
+        <li class="md-nav__item"><a href="#creating-a-new-project" class="md-nav__link">3.1.3. Creating a New Project</a>
+        </li>
+        <li class="md-nav__item"><a href="#import-the-existing-project" class="md-nav__link">3.1.4. Import the Existing Project</a>
+        </li>
+        <li class="md-nav__item"><a href="#add-project-files" class="md-nav__link">3.1.5. Add Project Files</a>
+        </li>
+        <li class="md-nav__item"><a href="#property-settings" class="md-nav__link">3.1.6. Property Settings</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#open-xplorer-and-create-a-new-project-in-the-blank-area-of-the-project-explorer" class="md-nav__link">3.1.2.1. Open Xplorer and Create a New Project in the Blank Area of the Project Explorer</a>
+        <li class="md-nav__item"><a href="#linker-property-settings" class="md-nav__link">3.1.6.1. Linker Property Settings</a>
         </li>
-        <li class="md-nav__item"><a href="#select-xtense-c-c-project-and-click-next" class="md-nav__link">3.1.2.2. Select <strong>Xtense C/C++ Project</strong> and Click <strong>Next</strong>.</a>
-        </li>
-        <li class="md-nav__item"><a href="#enter-the-project-name-and-click-finish-to-complete-the-project-creation" class="md-nav__link">3.1.2.3. Enter the Project Name and Click <strong>Finish</strong> to Complete the Project Creation</a>
+        <li class="md-nav__item"><a href="#librarys-property-settings" class="md-nav__link">3.1.6.2. Librarys Property Settings</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#add-project-files" class="md-nav__link">3.1.3. Add Project Files</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#cores-installation-take-vision-q8-as-an-example" class="md-nav__link">3.1.7. Cores Installation (Take Vision_Q8 as an example)</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#click-on-the-advanced-option" class="md-nav__link">3.1.3.1. Click on the <strong>Advanced</strong> Option</a>
+        <li class="md-nav__item"><a href="#tools-installation" class="md-nav__link">3.1.7.1. Tools Installation</a>
         </li>
-        <li class="md-nav__item"><a href="#select-link-to-alternate-location-and-click-browse-to-add-the-project-folder" class="md-nav__link">3.1.3.2. Select <strong>Link to alternate location</strong> and Click <strong>Browse</strong> to Add the Project Folder</a>
+        <li class="md-nav__item"><a href="#builds-installation" class="md-nav__link">3.1.7.2. Builds Installation</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#property-settings" class="md-nav__link">3.1.4. Property Settings</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">3.1.8. Compilation</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#linker-property-settings" class="md-nav__link">3.1.4.1. Linker Property Settings</a>
+        <li class="md-nav__item"><a href="#select-the-project-to-be-compiled" class="md-nav__link">3.1.8.1. Select the Project to Be Compiled</a>
         </li>
-        <li class="md-nav__item"><a href="#right-click-on-the-project-in-the-left-pane-and-select-build-properties" class="md-nav__link">3.1.4.2. Right-click on the Project in the Left Pane and Select <strong>Build Properties</strong></a>
+        <li class="md-nav__item"><a href="#select-the-supported-packages" class="md-nav__link">3.1.8.2. Select the Supported Packages</a>
         </li>
-        <li class="md-nav__item"><a href="#select-the-symbol-then-choose-linker-in-the-custom-lsp-path-field-click-browse-to-add-the-path-of-the-q8-min-rt-folder-in-the-vdsp-code" class="md-nav__link">3.1.4.3. Select the <strong>&gt;&gt;</strong> Symbol, then Choose <strong>Linker</strong>. In the <strong>Custom LSP path</strong> Field, Click <strong>Browse</strong> to Add the Path of the <strong>q8-min-rt</strong> Folder in the VDSP Code</a>
+        <li class="md-nav__item"><a href="#license-registration" class="md-nav__link">3.1.8.3. License Registration</a>
         </li>
-        <li class="md-nav__item"><a href="#library-property-settings" class="md-nav__link">3.1.4.4. Library Property Settings</a>
-        </li>
-        <li class="md-nav__item"><a href="#click-on-the-symbol-and-select-libraries" class="md-nav__link">3.1.4.5. Click on the <strong>&gt;&gt;</strong> Symbol and Select <strong>Libraries</strong></a>
-        </li>
-        <li class="md-nav__item"><a href="#click-on-the-add-button-and-select-the-idma-os-xos-and-xtutil-libraries-pay-attention-to-the-order-of-the-libraries-with-idma-os-at-the-top-click-apply-and-ok" class="md-nav__link">3.1.4.6. Click on the <strong>Add</strong> Button and Select the IDMA-OS, XOS, and XTUTIL Libraries. Pay Attention to the Order of the Libraries, with IDMA-OS at the Top. Click <strong>Apply</strong> and <strong>OK</strong></a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.1.8.4. Compilation</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#core-installation-take-vision-q8-as-an-example" class="md-nav__link">3.1.5. Core Installation (Take Vision_Q8 as an example)</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#tool-installation" class="md-nav__link">3.1.5.1. Tool Installation</a>
-        </li>
-        <li class="md-nav__item"><a href="#build-installation" class="md-nav__link">3.1.5.2. Build Installation</a>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">3.1.6. Compilation</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#select-the-project-to-be-compiled" class="md-nav__link">3.1.6.1. Select the Project to Be Compiled</a>
-        </li>
-        <li class="md-nav__item"><a href="#select-the-supported-packages" class="md-nav__link">3.1.6.2. Select the Supported Packages</a>
-        </li>
-        <li class="md-nav__item"><a href="#license-registration" class="md-nav__link">3.1.6.3. License Registration</a>
-        </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.1.6.4. Compilation</a>
-        </li></ul>
-            </nav>
-        </li>
-        <li class="md-nav__item"><a href="#q-a" class="md-nav__link">3.1.7. Q & A</a>
+        <li class="md-nav__item"><a href="#q-a" class="md-nav__link">3.1.9. Q & A</a>
         </li></ul>
             </nav>
         </li>
@@ -525,9 +510,7 @@
 <img alt="" class="align-center" src="../../_images/import_2.png"/>
 <p>You can customize the installation path if desired and click <strong>Next</strong>.</p>
 <img alt="" class="align-center" src="../../_images/import_3.png"/>
-<blockquote>
-<div><p>You can use the default configuration and click <strong>Next</strong>.</p>
-</div></blockquote>
+<p>You can use the default configuration and click <strong>Next</strong>.</p>
 <img alt="" class="align-center" src="../../_images/import_4.png"/>
 <p>Click <strong>Next</strong> to proceed.</p>
 <img alt="" class="align-center" src="../../_images/import_5.png"/>
@@ -544,130 +527,133 @@
 <p>Click <strong>Finish</strong> to complete the installation.</p>
 <img alt="" class="align-center" src="../../_images/import_11.png"/>
 </section>
+<section id="license-installation">
+<h2 id="license-installation"><span class="section-number">3.1.2. </span>License Installation<a class="headerlink" href="#license-installation" title="Link to this heading">¶</a></h2>
+<p>After the successful installation of Xplorer, it is still necessary to configure the License properly before it can be used normally. You can open the License by clicking on the menu bar <strong>Help-&gt;Xplorer License Keys</strong>
+In the status viewing window, make sure that the License status prompt contains the words <strong>OK</strong>. For detailed steps on the authorization and installation of the Xplorer License, please contact the Horizon sales service staff for acquisition</p>
+<img alt="" class="align-center" src="../../_images/import_39.jpg"/>
+<p>License status viewing window</p>
+<img alt="" class="align-center" src="../../_images/import_40.jpg"/>
+</section>
 <section id="creating-a-new-project">
-<h2 id="creating-a-new-project"><span class="section-number">3.1.2. </span>Creating a New Project<a class="headerlink" href="#creating-a-new-project" title="Link to this heading">¶</a></h2>
-<section id="open-xplorer-and-create-a-new-project-in-the-blank-area-of-the-project-explorer">
-<h3 id="open-xplorer-and-create-a-new-project-in-the-blank-area-of-the-project-explorer"><span class="section-number">3.1.2.1. </span>Open Xplorer and Create a New Project in the Blank Area of the Project Explorer<a class="headerlink" href="#open-xplorer-and-create-a-new-project-in-the-blank-area-of-the-project-explorer" title="Link to this heading">¶</a></h3>
+<h2 id="creating-a-new-project"><span class="section-number">3.1.3. </span>Creating a New Project<a class="headerlink" href="#creating-a-new-project" title="Link to this heading">¶</a></h2>
+<p>Open Xplorer and Create a New Project in the Blank Area of the Project Explorer</p>
 <img alt="" class="align-center" src="../../_images/import_12.png"/>
-</section>
-<section id="select-xtense-c-c-project-and-click-next">
-<h3 id="select-xtense-c-c-project-and-click-next"><span class="section-number">3.1.2.2. </span>Select <strong>Xtense C/C++ Project</strong> and Click <strong>Next</strong>.<a class="headerlink" href="#select-xtense-c-c-project-and-click-next" title="Link to this heading">¶</a></h3>
+<p>Select <strong>Xtensa C/C++ Project</strong> and Click <strong>Next</strong>.</p>
 <img alt="" class="align-center" src="../../_images/import_13.png"/>
-</section>
-<section id="enter-the-project-name-and-click-finish-to-complete-the-project-creation">
-<h3 id="enter-the-project-name-and-click-finish-to-complete-the-project-creation"><span class="section-number">3.1.2.3. </span>Enter the Project Name and Click <strong>Finish</strong> to Complete the Project Creation<a class="headerlink" href="#enter-the-project-name-and-click-finish-to-complete-the-project-creation" title="Link to this heading">¶</a></h3>
+<p>Enter the Project Name and Click <strong>Finish</strong> to Complete the Project Creation</p>
 <img alt="" class="align-center" src="../../_images/import_14.png"/>
 </section>
+<section id="import-the-existing-project">
+<h2 id="import-the-existing-project"><span class="section-number">3.1.4. </span>Import the Existing Project<a class="headerlink" href="#import-the-existing-project" title="Link to this heading">¶</a></h2>
+<p>Open Xplorer, Right-click on the blank area on the Project Explorer side and Click <strong>Import Project</strong></p>
+<img alt="" class="align-center" src="../../_images/import_41.png"/>
+<p>Select the project type: <strong>Existing Projects into Workspace</strong> or <strong>Import Xtensa Xplorer Workspace</strong></p>
+<img alt="" class="align-center" src="../../_images/import_42.png"/>
+<p>Select the directory where the project is located and choose the project you need to import</p>
+<img alt="" class="align-center" src="../../_images/import_43.png"/>
+<p>Click the <strong>Finish</strong> button to complete the import of the project</p>
+<img alt="" class="align-center" src="../../_images/import_44.png"/>
 </section>
 <section id="add-project-files">
-<h2 id="add-project-files"><span class="section-number">3.1.3. </span>Add Project Files<a class="headerlink" href="#add-project-files" title="Link to this heading">¶</a></h2>
+<h2 id="add-project-files"><span class="section-number">3.1.5. </span>Add Project Files<a class="headerlink" href="#add-project-files" title="Link to this heading">¶</a></h2>
 <img alt="" class="align-center" src="../../_images/import_15.png"/>
-<section id="click-on-the-advanced-option">
-<h3 id="click-on-the-advanced-option"><span class="section-number">3.1.3.1. </span>Click on the <strong>Advanced</strong> Option<a class="headerlink" href="#click-on-the-advanced-option" title="Link to this heading">¶</a></h3>
+<p>Click on the <strong>Advanced</strong> Option</p>
 <img alt="" class="align-center" src="../../_images/import_16.png"/>
-</section>
-<section id="select-link-to-alternate-location-and-click-browse-to-add-the-project-folder">
-<h3 id="select-link-to-alternate-location-and-click-browse-to-add-the-project-folder"><span class="section-number">3.1.3.2. </span>Select <strong>Link to alternate location</strong> and Click <strong>Browse</strong> to Add the Project Folder<a class="headerlink" href="#select-link-to-alternate-location-and-click-browse-to-add-the-project-folder" title="Link to this heading">¶</a></h3>
-<p>(Note: The added folder is linked, so modifying files in Xplorer will sync with the source files)</p>
+<p>Select <strong>Link to alternate location</strong> and Click <strong>Browse</strong> to Add the Project Folder</p>
+<p><strong>Note: The added folder is linked, so modifying files in Xplorer will sync with the source files.</strong></p>
 <img alt="" class="align-center" src="../../_images/import_17.png"/>
 <p>Once added, it will appear as shown in the following image.</p>
 <img alt="" class="align-center" src="../../_images/import_18.png"/>
 </section>
-</section>
 <section id="property-settings">
-<h2 id="property-settings"><span class="section-number">3.1.4. </span>Property Settings<a class="headerlink" href="#property-settings" title="Link to this heading">¶</a></h2>
+<h2 id="property-settings"><span class="section-number">3.1.6. </span>Property Settings<a class="headerlink" href="#property-settings" title="Link to this heading">¶</a></h2>
 <section id="linker-property-settings">
-<h3 id="linker-property-settings"><span class="section-number">3.1.4.1. </span>Linker Property Settings<a class="headerlink" href="#linker-property-settings" title="Link to this heading">¶</a></h3>
-</section>
-<section id="right-click-on-the-project-in-the-left-pane-and-select-build-properties">
-<h3 id="right-click-on-the-project-in-the-left-pane-and-select-build-properties"><span class="section-number">3.1.4.2. </span>Right-click on the Project in the Left Pane and Select <strong>Build Properties</strong><a class="headerlink" href="#right-click-on-the-project-in-the-left-pane-and-select-build-properties" title="Link to this heading">¶</a></h3>
+<h3 id="linker-property-settings"><span class="section-number">3.1.6.1. </span>Linker Property Settings<a class="headerlink" href="#linker-property-settings" title="Link to this heading">¶</a></h3>
+<p>Right-click on the Project in the Left Pane and Select <strong>Build Properties</strong></p>
 <img alt="" class="align-center" src="../../_images/import_19.png"/>
-</section>
-<section id="select-the-symbol-then-choose-linker-in-the-custom-lsp-path-field-click-browse-to-add-the-path-of-the-q8-min-rt-folder-in-the-vdsp-code">
-<h3 id="select-the-symbol-then-choose-linker-in-the-custom-lsp-path-field-click-browse-to-add-the-path-of-the-q8-min-rt-folder-in-the-vdsp-code"><span class="section-number">3.1.4.3. </span>Select the <strong>&gt;&gt;</strong> Symbol, then Choose <strong>Linker</strong>. In the <strong>Custom LSP path</strong> Field, Click <strong>Browse</strong> to Add the Path of the <strong>q8-min-rt</strong> Folder in the VDSP Code<a class="headerlink" href="#select-the-symbol-then-choose-linker-in-the-custom-lsp-path-field-click-browse-to-add-the-path-of-the-q8-min-rt-folder-in-the-vdsp-code" title="Link to this heading">¶</a></h3>
+<p>Select the <strong>&gt;&gt;</strong> Symbol, then Choose <strong>Linker</strong>. In the <strong>Custom LSP path</strong> Field, Click <strong>Browse</strong> to Add the Path of the <strong>q8-min-rt</strong> Folder in the VDSP Code</p>
 <img alt="" class="align-center" src="../../_images/import_20.png"/>
 <img alt="" class="align-center" src="../../_images/import_21.png"/>
-<p>Note that the current LSP in use is <em>custom_lsp\q8-min-rt</em>.</p>
+<p><strong>Note: select the LSP actually in use.</strong></p>
 <img alt="" class="align-center" src="../../_images/import_22.png"/>
 <p>If not running on the board and only using simulation, select <strong>Standard</strong> for the LSP.</p>
 <img alt="" class="align-center" src="../../_images/import_23.png"/>
 </section>
-<section id="library-property-settings">
-<h3 id="library-property-settings"><span class="section-number">3.1.4.4. </span>Library Property Settings<a class="headerlink" href="#library-property-settings" title="Link to this heading">¶</a></h3>
-</section>
-<section id="click-on-the-symbol-and-select-libraries">
-<h3 id="click-on-the-symbol-and-select-libraries"><span class="section-number">3.1.4.5. </span>Click on the <strong>&gt;&gt;</strong> Symbol and Select <strong>Libraries</strong><a class="headerlink" href="#click-on-the-symbol-and-select-libraries" title="Link to this heading">¶</a></h3>
+<section id="librarys-property-settings">
+<h3 id="librarys-property-settings"><span class="section-number">3.1.6.2. </span>Librarys Property Settings<a class="headerlink" href="#librarys-property-settings" title="Link to this heading">¶</a></h3>
+<p>Click on the <strong>&gt;&gt;</strong> Symbol and Select <strong>Libraries</strong></p>
 <img alt="" class="align-center" src="../../_images/import_24.png"/>
-</section>
-<section id="click-on-the-add-button-and-select-the-idma-os-xos-and-xtutil-libraries-pay-attention-to-the-order-of-the-libraries-with-idma-os-at-the-top-click-apply-and-ok">
-<h3 id="click-on-the-add-button-and-select-the-idma-os-xos-and-xtutil-libraries-pay-attention-to-the-order-of-the-libraries-with-idma-os-at-the-top-click-apply-and-ok"><span class="section-number">3.1.4.6. </span>Click on the <strong>Add</strong> Button and Select the IDMA-OS, XOS, and XTUTIL Libraries. Pay Attention to the Order of the Libraries, with IDMA-OS at the Top. Click <strong>Apply</strong> and <strong>OK</strong><a class="headerlink" href="#click-on-the-add-button-and-select-the-idma-os-xos-and-xtutil-libraries-pay-attention-to-the-order-of-the-libraries-with-idma-os-at-the-top-click-apply-and-ok" title="Link to this heading">¶</a></h3>
+<p>Click on the <strong>Add</strong> Button and Select the idma-os, xos, and xtutil Libraries. Pay Attention to the Order of the Libraries, with idma-os at the Top. Click <strong>Apply</strong> and <strong>OK</strong></p>
 <img alt="" class="align-center" src="../../_images/import_25.png"/>
 </section>
 </section>
-<section id="core-installation-take-vision-q8-as-an-example">
-<h2 id="core-installation-take-vision-q8-as-an-example"><span class="section-number">3.1.5. </span>Core Installation (Take Vision_Q8 as an example)<a class="headerlink" href="#core-installation-take-vision-q8-as-an-example" title="Link to this heading">¶</a></h2>
+<section id="cores-installation-take-vision-q8-as-an-example">
+<h2 id="cores-installation-take-vision-q8-as-an-example"><span class="section-number">3.1.7. </span>Cores Installation (Take Vision_Q8 as an example)<a class="headerlink" href="#cores-installation-take-vision-q8-as-an-example" title="Link to this heading">¶</a></h2>
 <p>Installing cores involves two steps: installing tools and installing builds. The names of tools and builds may vary for each version.</p>
-<section id="tool-installation">
-<h3 id="tool-installation"><span class="section-number">3.1.5.1. </span>Tool Installation<a class="headerlink" href="#tool-installation" title="Link to this heading">¶</a></h3>
+<section id="tools-installation">
+<h3 id="tools-installation"><span class="section-number">3.1.7.1. </span>Tools Installation<a class="headerlink" href="#tools-installation" title="Link to this heading">¶</a></h3>
 <img alt="" class="align-center" src="../../_images/import_26.png"/>
 <img alt="" class="align-center" src="../../_images/import_27.png"/>
 </section>
-<section id="build-installation">
-<h3 id="build-installation"><span class="section-number">3.1.5.2. </span>Build Installation<a class="headerlink" href="#build-installation" title="Link to this heading">¶</a></h3>
+<section id="builds-installation">
+<h3 id="builds-installation"><span class="section-number">3.1.7.2. </span>Builds Installation<a class="headerlink" href="#builds-installation" title="Link to this heading">¶</a></h3>
 <p>Install Vision_Q8</p>
 <img alt="" class="align-center" src="../../_images/import_28.png"/>
 <p>After installation, you can see the installed builds.</p>
 <img alt="" class="align-center" src="../../_images/import_29.png"/>
-<p id="vdsp-ide-linux-install-cmd">Command for installing VQ8 in Linux:</p>
-<p>tar -zxvf Vision_Q8_linux.tgz \</p>
-<p>&amp;&amp; mv RI-2023.11-linux/Vision_Q8/
-/opt/xtensa/XtDevTools/install/builds/RI-2023.11-linux/ \</p>
-<p>&amp;&amp; rm -rf RI-2023.11-linux</p>
-<p>/opt/xtensa/XtDevTools/install/builds/RI-2023.11-linux/Vision_Q8/install --xtensa-tools \</p>
-<p>/opt/xtensa/XtDevTools/install/tools/RI-2023.11-linux/XtensaTools/</p>
+<p id="vdsp-ide-linux-install-cmd">Command for installing in Linux:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tar<span class="w"> </span>-zxvf<span class="w"> </span>Vision_Q8_linux.tgz<span class="w"> </span><span class="se">\</span>
+<span class="w">   </span><span class="o">&amp;&amp;</span><span class="w"> </span>mv<span class="w"> </span>RI-2023.11-linux/Vision_Q8/<span class="w"> </span>/opt/xtensa/XtDevTools/install/builds/RI-2023.11-linux/<span class="w"> </span><span class="se">\</span>
+<span class="w">   </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>RI-2023.11-linux
+
+/opt/xtensa/XtDevTools/install/builds/RI-2023.11-linux/Vision_Q8/install<span class="w"> </span>--xtensa-tools<span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>/opt/xtensa/XtDevTools/install/tools/RI-2023.11-linux/XtensaTools/
+</pre></div>
+</div>
 </section>
 </section>
 <section id="compilation">
-<h2 id="compilation"><span class="section-number">3.1.6. </span>Compilation<a class="headerlink" href="#compilation" title="Link to this heading">¶</a></h2>
+<h2 id="compilation"><span class="section-number">3.1.8. </span>Compilation<a class="headerlink" href="#compilation" title="Link to this heading">¶</a></h2>
 <section id="select-the-project-to-be-compiled">
-<h3 id="select-the-project-to-be-compiled"><span class="section-number">3.1.6.1. </span>Select the Project to Be Compiled<a class="headerlink" href="#select-the-project-to-be-compiled" title="Link to this heading">¶</a></h3>
+<h3 id="select-the-project-to-be-compiled"><span class="section-number">3.1.8.1. </span>Select the Project to Be Compiled<a class="headerlink" href="#select-the-project-to-be-compiled" title="Link to this heading">¶</a></h3>
 <img alt="" class="align-center" src="../../_images/import_30.png"/>
 </section>
 <section id="select-the-supported-packages">
-<h3 id="select-the-supported-packages"><span class="section-number">3.1.6.2. </span>Select the Supported Packages<a class="headerlink" href="#select-the-supported-packages" title="Link to this heading">¶</a></h3>
+<h3 id="select-the-supported-packages"><span class="section-number">3.1.8.2. </span>Select the Supported Packages<a class="headerlink" href="#select-the-supported-packages" title="Link to this heading">¶</a></h3>
 <img alt="" class="align-center" src="../../_images/import_31.png"/>
 </section>
 <section id="license-registration">
-<h3 id="license-registration"><span class="section-number">3.1.6.3. </span>License Registration<a class="headerlink" href="#license-registration" title="Link to this heading">¶</a></h3>
+<h3 id="license-registration"><span class="section-number">3.1.8.3. </span>License Registration<a class="headerlink" href="#license-registration" title="Link to this heading">¶</a></h3>
 <img alt="" class="align-center" src="../../_images/import_32.png"/>
 <img alt="" class="align-center" src="../../_images/import_33.png"/>
 <p>Enter the license number.</p>
 </section>
 <section id="id1">
-<h3 id="id1"><span class="section-number">3.1.6.4. </span>Compilation<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<h3 id="id1"><span class="section-number">3.1.8.4. </span>Compilation<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
 <p>First, right-click on the project and select <strong>Build Properties</strong>.</p>
 <img alt="" class="align-center" src="../../_images/import_34.png"/>
 <p>Select <strong>Symbols</strong> and click on the <strong>Add</strong> button.</p>
 <img alt="" class="align-center" src="../../_images/import_35.png"/>
-<p>Feed CONFIG_VDSP0 or CONFIG_VDSP1 based on the vdsp core to be compiled, then click <strong>OK</strong>, <strong>Apply</strong>, and <strong>OK</strong> sequentially.</p>
+<p>Feed CONFIG_VDSP0 or CONFIG_VDSP1 based on the VDSP core to be compiled, then click <strong>OK</strong>, <strong>Apply</strong>, and <strong>OK</strong> sequentially.</p>
 <img alt="" class="align-center" src="../../_images/import_36.png"/>
-<p>(Note: If there are folders added to the project afterwards, CONFIG_VDSP needs to be added separately since the added folders do not inherit the macro definitions)</p>
+<p><strong>Note: If there are folders added to the project afterwards, CONFIG_VDSP needs to be added separately since the added folders do not inherit the macro definitions.</strong></p>
 <p>If you need to use the vdsp_test command to execute the case test, you need to add the CONFIG_TEST_CASE macro definition, following the same steps as adding the CONFIG_VDSP0 macro above.</p>
 <p>Start the compilation.</p>
 <img alt="" class="align-center" src="../../_images/import_37.png"/>
 <p>The compilation output will be located at: workspace\test\bin\Vision_Q8\Debug</p>
-<p>Note: If you encounter a <strong>dangerous relocation</strong> error during the compilation, add the -mlongcalls parameter to the compilation command.</p>
+<p><strong>Note: If you encounter a dangerous relocation error during the compilation, add the -mlongcalls parameter to the compilation command.</strong></p>
 <img alt="" class="align-center" src="../../_images/import_38.png"/>
 <p id="vdsp-linux-build-cmd">Compilation command in Linux:</p>
-<ol class="arabic simple">
-<li><p>cd vdsp</p></li>
-<li><p>bash make.sh</p></li>
-</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>vdsp_fw
+bash<span class="w"> </span>make.sh
+</pre></div>
+</div>
 </section>
 </section>
 <section id="q-a">
-<h2 id="q-a"><span class="section-number">3.1.7. </span>Q &amp; A<a class="headerlink" href="#q-a" title="Link to this heading">¶</a></h2>
-<p>Error message: <strong>dangerous relocation: call8: call target out of range</strong> during compilation</p>
+<h2 id="q-a"><span class="section-number">3.1.9. </span>Q &amp; A<a class="headerlink" href="#q-a" title="Link to this heading">¶</a></h2>
+<p>Q: <strong>dangerous relocation: call8: call target out of range</strong> during compilation</p>
 <p>A: Add the -mlongcalls option to the compilation flags.</p>
 <p>If you encounter a prompt for a missing <em>buildinfo.h</em> header file while developing and compiling on Windows, you can manually create the include/buildinfo.h.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#ifndef VDSP_COMPILE_INFO_</span>
@@ -679,8 +665,8 @@
 </pre></div>
 </div>
 <p>Q: Differences in installation and engineering construction between Windows and Linux platforms</p>
-<p>A: Under Windows, it is mainly built based on Xplorer IDE. Under Linux, it is mainly built through the command line. The command line reference is <a class="reference internal" href="#vdsp-ide-linux-install-cmd"><span class="std std-ref">install in the Linux environment</span></a> and
-<a class="reference internal" href="#vdsp-linux-build-cmd"><span class="std std-ref">build the vdsp_fw project in the Linux environment</span></a></p>
+<p>A: Under Windows, it is mainly built based on Xplorer IDE. Under Linux, it is mainly built through the command line. The command line reference is <a class="reference internal" href="#vdsp-ide-linux-install-cmd"><span class="std std-ref">Command for installing in Linux</span></a> and
+<a class="reference internal" href="#vdsp-linux-build-cmd"><span class="std std-ref">Compilation command in Linux</span></a></p>
 <p>Q: What compiler version does Vision_Q8 and Vision_130 Horizon use?</p>
 <p>A: The default Builds version of Horizon Vision_Q8 is RI-2023.11, the Xplorer version is Xplorer-10.1.11, the default Builds version of Vision_130 is RJ-2025.5, and the Xplorer version is Xplorer-11.1.5.</p>
 </section>
@@ -733,7 +719,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

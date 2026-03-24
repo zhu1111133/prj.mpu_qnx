@@ -208,6 +208,7 @@ typedef struct hb_vpu_dev {
 	hb_vpu_work_resmem_t codec_mem_reserved2;
 #endif
 #else
+	int32_t instance_limit;
 	hb_vpu_drv_buffer_t codec_mem_reserved3;
 #endif	/* end of __linux__ */
 	hb_vpu_drv_buffer_t dec_work_memory[MAX_NUM_VPU_INSTANCE];

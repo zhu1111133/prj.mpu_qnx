@@ -1,0 +1,83 @@
+mcu construction sample
+====================================
+
+Function Overview
+~~~~~~~~~~~~~~~~~~
+
+This sample demonstrates the build process for an MCU project.
+Based on the MCU operating system (ETAS RTA-OS or FreeRTOS), the required functionalities are added and compiled into an image that can run properly on the J6X MCU platform.
+
+Except for essential features (i.e., those required to ensure normal A-core startup), all other functionalities can be optionally included in the build.
+Therefore, users can add features as needed to meet specific project or business requirements, achieving a customized MCU project.
+The operating system used in the image can be switched between 'Os/RTA-OS-hobot' and 'OpenSource/FreeRTOS', depending on your license and project needs.
+
+Code Directory Structure
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: bash
+
+	├── BootLoader
+	│   └── Xmodem
+	├── Build
+	│   ├── Autosar
+	│   └── FreeRtos
+	├── Common
+	│   └── Stubs
+	├── Config
+	│   └── McalCdd
+	├── Library
+	├── McalCdd
+	│   ├── Adc
+	│   ├── BdIso
+	│   ├── ...
+	│   └── Wdg
+	├── OpenSource
+	│   └── FreeRTOS
+	├── Os
+	│   ├── ghs
+	│   │   └── J6B
+	│   │       └── RTA-OS-hobot
+	├── Platform
+	│   ├── Compiler
+	│   ├── Memmap
+	│   └── Schm
+	├── SafetyLib
+	│   ├── Common
+	│   ├── Config
+	│   ├── Entrance
+	│   ├── R52pSbist
+	│   ├── Sip
+	│   ├── StatusMonitor
+	│   ├── StlFramework
+	│   ├── StlLib
+	│   ├── SysInfo
+	│   ├── Upper
+	│   ├── Readme
+	│   └── SConscript
+	├── Service
+	│   ├── Board
+	│   ├── BootManagement
+	│   ├── Camera
+	│   ├── Cmd_Utility
+	│   ├── CrashDebug
+	│   ├── EcuAbs
+	│   ├── HouseKeeping
+	│   ├── Log
+	│   ├── PowerManagement
+	│   ├── PvtMonitor
+	│   ├── Shell
+	│   ├── SystemStageManagement
+	│   ├── TimeSync
+	│   ├── TemCtl
+	│   └── SConscript
+	└── Target
+	    └── Target_J6B
+	        ├── Common
+	        ├── Target-hobot
+	        └── Target-hobot-lite-freertos
+
+Compile
+~~~~~~~~~~
+
+The MCU image is built using the SCons tool.
+For instructions on how to add the required project directories and perform the compilation, please refer to the section :ref:`MCU Lite Image Description <section-lite-introduction>`.

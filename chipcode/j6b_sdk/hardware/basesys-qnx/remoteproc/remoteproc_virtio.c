@@ -555,6 +555,7 @@ static int rproc_add_virtio_dev(struct rproc_vdev *rvdev, int id)
 	if (ret < 0) {
 		osal_pr_err("rvdev idr_alloc failed: %d\n", ret);
 		put_device(&vdev->dev);
+		osal_kfree(vdev);
 		return ret;
 	}
 	rsc->notifyid = ret;
@@ -571,7 +572,11 @@ static int rproc_add_virtio_dev(struct rproc_vdev *rvdev, int id)
 
 	ret = register_virtio_device(vdev);
 	if (ret) {
+#if defined(CONFIG_HOBOT_REMOTEPROC) || defined(CONFIG_HOBOT_REMOTEPROC_MODULE)
+		rproc_idr_remove(rproc, rsc->notifyid);
+#endif
 		put_device(&vdev->dev);
+		osal_kfree(vdev);
 		osal_pr_err("failed to register vdev: %d\n", ret);
 		goto out;
 	}

@@ -40,6 +40,7 @@ int8_t sys_get_ssmod_config(union ddr_ssmod_cfg *ssmod_cfg_para)
 	ssmod_cfg_para->bits.divval = CONFIG_SSMOD_DIV;
 	ssmod_cfg_para->bits.spread = CONFIG_SSMOD_SPREAD;
 #else
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	ssmod_cfg_para->bits.status = DDR_SSMOD_CFG_OFF;
 #endif
 	return 0;

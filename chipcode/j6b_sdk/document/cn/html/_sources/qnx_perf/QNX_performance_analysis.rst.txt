@@ -42,7 +42,7 @@ QNX中也有\ `top <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino
         -D <delay> delay in seconds (between 1 and 5000 inclusive) - defaults to 5
         -t display thread names
 
-**Top 输出信息**
+**top 输出信息**
 
 .. code:: shell
 
@@ -80,7 +80,6 @@ QNX中也有\ `top <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino
 - Memory行可以看到系统内存基本信息
 - 程序信息只能按线程显示，CPU占用率是总核数的占用率
 - 实际系统总负载按Idle Avg取平均计算， IDE中观测到CPU Usage就是这个值
-- CPU states的kernel+user占用率和下面的100% - Idle.Avg不一致，已向黑莓反馈，还未得到修复。
 
 hogs
 ~~~~~~~~~~~~~
@@ -103,7 +102,7 @@ QNX中\ `hogs <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.util
         -i iter       Limit output to the specified number of iterations (default: no limit)
         -l length     Limit the length of process names to this length (default: 14)
 
-**Hogs 输出信息**
+**hogs 输出信息**
 
 .. code:: shell
 
@@ -128,15 +127,15 @@ QNX中\ `hogs <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.util
           4                           [idle]   418   2%  13%      0k   0%
           5                           [idle]   958   5%  31%      0k   0%
 
-**Hogs信息说明**
+**hogs信息说明**
 
- - Hogs按进程显示CPU占用率，不能看内部线程的
- - PIDS是这个进程在这个测量周期内运行时间和系统其它进程执行时间的比值，这个值接近于总系统负载的百分比
- - 多核系统所有进程执行时间会大于单核时间，比如6核系统，最大时间是600%
- - SYS是这个进程在这个测量周期内运行的时间占这个测量周期的比值，相当于单核（100%）的占比，相对于整系统时间要除以总核数
- - Hogs显示的百分比精度只能到整数
- - 通过Idle的SYS列的平均值，可以计算出总系统平均负载
- - hogs还能看到进程占用内存，可以用于内存问题分析和优化
+- hogs按进程显示CPU占用率，不能看内部线程的CPU占用率
+- PIDS是这个进程在这个测量周期内运行时间和系统其它进程执行时间的比值，这个值接近于总系统负载的百分比
+- 多核系统所有进程执行时间会大于单核时间，比如6核系统，最大时间是600%
+- SYS是这个进程在这个测量周期内运行的时间占这个测量周期的比值，相当于单核（100%）的占比，相对于整系统时间要除以总核数
+- hogs显示的百分比精度只能到整数
+- 通过Idle的SYS列的平均值，可以计算出总系统平均负载
+- hogs还能看到进程占用内存，可以用于内存问题分析和优化
 
 QNX trace 捕获方法
 ---------------------
@@ -151,8 +150,7 @@ tracelogger抓trace
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 QNX 支持各种traceevent，还可以用户插入trace
-log。
-可以通过\ `tracelogger <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/tracelogger.html>`__\ 命令抓取trace，通过\ `traceprinter <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/traceprinter.html>`__\ 打印trace
+log。可以通过\ `tracelogger <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/tracelogger.html>`__\ 命令抓取trace，通过\ `traceprinter <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/traceprinter.html>`__\ 打印trace
 log。
 
 用tracelogger抓取log需要设置过滤参数，控制trace数据量。由于只能过滤trace
@@ -230,9 +228,9 @@ class，系统繁忙时抓取的trace log仍然较大。
 
 QNX中没有统计中断次数的命令，可以通过抓trace的方式来进行统计
 
-tracelogger使用时需要注意根据trace量来设置bufffer大小，否则会丢trace log。
+tracelogger使用时需要注意根据trace量来设置buffer大小，否则会丢trace log。
 
-通过Trace API 抓取trace event
+通过Trace API抓取trace event
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 除了tracelogger工具以外，还可以使用\ `TraceEvent() <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/traceevent.html>`__
@@ -403,9 +401,9 @@ events <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/events_Cla
 IDE分析trace的方法
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-- 分析系统活动比较有效的方式是用tracelogger抓trace，然后用IDE进行分析。
+- 分析系统活动比较有效的方式是用tracelogger抓trace，然后用IDE进行分析
 
-- 抓trace 命令:
+- 抓trace 命令
 
 .. code:: shell
 
@@ -417,11 +415,11 @@ IDE分析trace的方法
 
 
 - 详细分析方法参看官方文档：
-	+ `System Analysis Toolkit (SAT) User's Guide <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/sat_user_guide.html>`__  Trace基础介绍
+	+ `System Analysis Toolkit (SAT) User's Guide <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/about.html>`__  Trace基础介绍
 
-	+ `Analyzing kernel activity with the System Profiler <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/sat_kernel_activity.html>`__  UI介绍概要
+	+ `Analyzing kernel activity with the System Profiler <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/sysprofiler_analyzing_kernel.html>`__  UI介绍概要
 
-	+ `System Profiler <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/sat_system_profiler.html>`__  UI详细介绍
+	+ `System Profiler <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/sysprofiler_tool.html>`__  UI详细介绍
 
 QNX Profiling方法
 ---------------------
@@ -436,7 +434,7 @@ QNX文档提到两种profiling的方法
 - `Profiling system activity with function instrumentation enabled <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/appprofiler_assessing_sysimpact.html>`__
     + -finstrument-functions编译选项，链接libprofilingS库
 
-QNX8 Aarch64上只支持function instrumentation的方式。
+QNX8 AArch64上只支持function instrumentation的方式。
 
 Makefile修改方式如下：
 
@@ -466,15 +464,15 @@ Makefile修改方式如下：
 离线Profiling
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-离线profiling方式比较方便，保存profiling数据后，在IDE中导入
+- 离线profiling方式比较方便，保存profiling数据后，在IDE中导入
 
-需要通过QPROF_FILE环境变量指定ptrace文件路径，文件后缀为.ptrace
+- 需要通过QPROF_FILE环境变量指定ptrace文件路径，文件后缀为.ptrace
 
-export QPROF_FILE=/dev/shmem/hb_mem_mgr.ptrace
+- export QPROF_FILE=/dev/shmem/hb_mem_mgr.ptrace
 
-程序运行后，会生成ptrace文件
+- 程序运行后，会生成ptrace文件
 
-ptrace文件开头部分会记录程序依赖库的加载地址，IDE在导入这个ptrace文件时，根据加载地址进行换算，得到实际函数的地址和偏移。
+- ptrace文件开头部分会记录程序依赖库的加载地址，IDE在导入这个ptrace文件时，根据加载地址进行换算，得到实际函数的地址和偏移
 
 .. code:: shell
 

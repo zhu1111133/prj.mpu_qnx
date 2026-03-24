@@ -1,7 +1,7 @@
-log管理
+Log管理
 ==========
 
-log进程
+Log进程
 ----------
 
 1. 进程信息
@@ -34,13 +34,13 @@ log进程
          1440759839 slog2info -W -S
 
 
-   -  kernel： slogger2+slog2info
+   -  kernel：slogger2+slog2info
 
       -  获取内核、驱动、ALOG记录的消息，将消息数据转存成文件
 
    -  remoteproc_log：hrut_remoteproc_log、hsm_log、optee_log进程
 
-      -  通过remoteproc节点获取MCU，DSP，BL31，BPU，HSM，OPTEE的log信息，将其写入文件中
+      -  通过remoteproc节点获取MCU，DSP，BL31，BPU，HSM，OP-TEE的log信息，将其写入文件中
 
    -  日志管理：hobot-log和hobot-log-rename.py
 
@@ -65,12 +65,12 @@ log进程
                |- hobot-log-rename.py脚本进行日志重命名归档、空间管理
 
 
-log管理方式
+Log管理方式
 --------------
 
-log的文件生成和目录空间管控主要是由hobot-log和hobot-log-rename.py去管理的。
+log的文件生成和目录空间主要由hobot-log和hobot-log-rename.py管理。
 
-1. log管理
+1. Log管理
 
    -  容量管控：
 

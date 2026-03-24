@@ -4,19 +4,17 @@ Crypto Sample
 Function Overview
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This demo sample implements calls from the user space to the HSM hardware encryption/decryption engine, performing computations for symmetric algorithms, hash algorithms, MAC algorithms, AEAD algorithms, asymmetric algorithms, and key agreement algorithms.
+This demo sample utilizes the HSM hardware engine via the user layer to perform calculations for symmetric, hash, MAC, AEAD, asymmetric, and key negotiation algorithms.
 
 
 Software Architecture Description
 ------------------------------------------------------------------------
-libhb_crypto calls the TA to enter OP-TEE, and OP-TEE sends the request to the HSM for execution via IPC.
+Both libhb_crypto and the OpenSSL provider access OP-TEE by calling a Trusted Application (TA), and OP-TEE then forwards the request to the HSM for execution via IPC (Inter-Process Communication).
 For the specific supported algorithms, refer to: :doc:`Supported Algorithms <../../j6_security/crypto_algo/j6_security_crypto_algo_interface_qnx_en>`.
 
 The software architecture block diagram of libhb_crypto is shown below:
 
 .. image:: ./media_en/libhb_crypto_sample.png
-
-The OpenSSL provider calls the TA to enter OP-TEE, and OP-TEE sends the request to the HSM for execution via IPC.
 
 The software architecture block diagram of the OpenSSL provider is shown below:
 
@@ -38,45 +36,45 @@ The directory structure is as follows:
 	.
     ├── Kconfig
     ├── libhb_crypto_sample
-        ├── Kconfig.qnx                 #Sample compilation framework
-        ├── Makefile                    #Sample compilation framework
-        ├── libhb_crypto_sample.use     #Sample compilation framework
-        ├── Makefile.in                 #Sample compilation framework
-        ├── Makefile.lnx                #Sample compilation framework
-        ├── common.mk                   #Sample compilation framework
-        ├── extra.mk                    #Sample compilation framework
-        ├── aarch64                     #Sample compilation framework
-            ├── le                      #Sample compilation framework
-                ├── Makefile            #Sample compilation framework
-            ├── Makefile                #Sample compilation framework
+        ├── Kconfig.qnx                 #Compilation framework configuration
+        ├── Makefile                    #Compilation framework configuration
+        ├── libhb_crypto_sample.use     #Compilation framework configuration
+        ├── Makefile.in                 #Compilation framework configuration
+        ├── Makefile.lnx                #Compilation framework configuration
+        ├── common.mk                   #Compilation framework configuration
+        ├── extra.mk                    #Compilation framework configuration
+        ├── aarch64                     #Compilation framework configuration
+            ├── le                      #Compilation framework configuration
+                ├── Makefile            #Compilation framework configuration
+            ├── Makefile                #Compilation framework configuration
         └── src
             ├── ecies_sample.c          #ECIES sample
             ├── gmac_sample.c           #GMAC sample
             ├── libhb_crypto_sample.h   #Common header file
             ├── main.c                  #Sample main function
-            └── Makefile.lnx            #Sample compilation framework
+            └── Makefile.lnx            #Compilation framework configuration
     ├── openssl_provider_sample
-        ├── aarch64                     #Sample compilation framework
-            ├── le                      #Sample compilation framework
-                ├── Makefile            #Sample compilation framework
-            ├── Makefile                #Sample compilation framework
-        ├── common.mk                   #Sample compilation framework
-        ├── extra.mk                    #Sample compilation framework
-        ├── Kconfig                     #Sample compilation framework
-        ├── Kconfig.qnx                 #Sample compilation framework
-        ├── Makefile                    #Sample compilation framework
-        ├── Makefile.in                 #Sample compilation framework
-        ├── Makefile.lnx                #Sample compilation framework
-        ├── Makefile.qnx                #Sample compilation framework
-        ├── openssl_provider_sample.use #Sample compilation framework
+        ├── aarch64                     #Compilation framework configuration
+            ├── le                      #Compilation framework configuration
+                ├── Makefile            #Compilation framework configuration
+            ├── Makefile                #Compilation framework configuration
+        ├── common.mk                   #Compilation framework configuration
+        ├── extra.mk                    #Compilation framework configuration
+        ├── Kconfig                     #Compilation framework configuration
+        ├── Kconfig.qnx                 #Compilation framework configuration
+        ├── Makefile                    #Compilation framework configuration
+        ├── Makefile.in                 #Compilation framework configuration
+        ├── Makefile.lnx                #Compilation framework configuration
+        ├── Makefile.qnx                #Compilation framework configuration
+        ├── openssl_provider_sample.use #Compilation framework configuration
         └── src
             ├── ccm_sample.c            #CCM sample
             ├── curve25519_sample.c     #Curve25519 sample
             ├── digest_sample.c         #Digest sample
-            ├── hmac_sample.c           #HMA sample
+            ├── hmac_sample.c           #HMAC sample
             ├── load_provider_sample.c  #Provider load function
             ├── main.c                  #Sample main function
-            ├── Makefile.lnx            #Sample compilation framework
+            ├── Makefile.lnx            #Compilation framework configuration
             ├── openssl_provider_sample.h #Common header file
             ├── rsa_sample.c            #RSA sample
             └── skcipher_sample.c       #Skcipher sample

@@ -39,7 +39,7 @@
 #define HOBOT_IOMMU_STL_PWD_EN			(0x95F2D303U)
 #define HOBOT_IOMMU_STL_PWD_DEFAULT		(0x0BADBEEFU)
 #define HOBOT_IOMMU_STL_PWD_OFFSET		(0x40CU)
-
+#define HOBOT_IOMMU_STL_FUSA_CTRL_OFFSET		(0x410U)
 #define HOBOT_IOMMU_IRQ_MASK_OFFSET		(0x414U)
 #define HOBOT_IOMMU_SET_MASK_OFFSET		(0x418U)
 #define HOBOT_IOMMU_STATUS_MASK_OFFSET	(0x41CU)
@@ -50,6 +50,8 @@
 #define HOBOT_IOMMU_PARITY_MASK_BIT		(0x1U)
 
 #define HOBOT_IOMMU_FUSA_MASK			HOBOT_IOMMU_LS_MASK_BIT | HOBOT_IOMMU_PARITY_MASK_BIT
+
+#define HOBOT_IOMMU_PARITY_EN_BIT		(0x1U)
 
 #define HOBOT_LITEMMU_VDSP_CORE_HWID	(0x0U)
 #define HOBOT_LITEMMU_VDSP_IDMA_HWID	(0x1U)
@@ -163,6 +165,15 @@ static void hobot_iommu_stl_enable_irq(struct hobot_iommu *iommu, uint32_t enabl
 		hb_iommu_fusa_reg_set(iommu, HOBOT_IOMMU_IRQ_MASK_OFFSET, HOBOT_IOMMU_FUSA_MASK);
 	} else {
 		hb_iommu_fusa_reg_clear(iommu, HOBOT_IOMMU_IRQ_MASK_OFFSET, HOBOT_IOMMU_FUSA_MASK);
+	}
+}
+
+static void hobot_iommu_stl_enable_fusa_ctrl(struct hobot_iommu *iommu, uint32_t enable)
+{
+	if (enable == 1U) {
+		hb_iommu_fusa_reg_set(iommu, HOBOT_IOMMU_STL_FUSA_CTRL_OFFSET, HOBOT_IOMMU_PARITY_EN_BIT);
+	} else {
+		hb_iommu_fusa_reg_clear(iommu, HOBOT_IOMMU_STL_FUSA_CTRL_OFFSET, HOBOT_IOMMU_PARITY_EN_BIT);
 	}
 }
 
@@ -499,6 +510,8 @@ static void hobot_iommu_stl_enable(void *dev)
 		hobot_iommu_stl_clear_irq(iommu);
 		//clear mask
 		hobot_iommu_stl_enable_irq(iommu, 1);
+		//enable fusa ctrl
+		hobot_iommu_stl_enable_fusa_ctrl(iommu, 1);
 	}
 	osal_pr_info("[P%d] %s: done\n", iommu->hw_id, __func__);
 }
@@ -524,6 +537,8 @@ static void hobot_iommu_stl_disable(void *dev)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	iommu = (struct hobot_iommu *) dev;
 	if (osal_atomic_dec_return(&iommu->hb_iommu_stl->stl_enable) == 0) {
+		//disable fusa ctrl
+		hobot_iommu_stl_enable_fusa_ctrl(iommu, 0);
 		//set irq mask
 		hobot_iommu_stl_enable_irq(iommu, 0);
 		//clear status

@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="1.6.2. Camera专题: EMB DATA接收解析" href="j6_media_debug_camera_thematic_embedded_data.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -469,6 +469,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -537,8 +551,8 @@
 <section id="id2">
 <h2 id="id2"><span class="section-number">1.6.1.2. </span>模块简介<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>以下为J6内Camsys子系统的各模块示意：</p>
-<p><img alt="image0" src="../../../_images/image1_j6b1.png"/></p>
-<p>其中Camera部分包括有Sensor/SerDes/Poc部分，VPF则有VIN/ISP/PYM/GDC/STITCH，各模块的基本信息如下：</p>
+<p><img alt="image0" src="../../../_images/image1_j6b.png"/></p>
+<p>其中Camera部分包括有Sensor/SerDes部分，VPF则有VIN/ISP/PYM/GDC，各模块的基本信息如下：</p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p>模块</p></td>
@@ -618,7 +632,7 @@
 <td><p>接入RX0/RX4，CIM0 2路IPI， CIM4 4路IPI</p>
 <p>支持online到ISP0或PYM0/4，也支持offline到DDR</p>
 </td>
-<td><p>若接入YUV，可直连PYM0/PYM4，但只能1路并需独占该PYM设备;</p></td>
+<td><p>若接入YUV，可直连PYM0/PYM4，但只能接入1路，并需独占该PYM设备</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td><p>ISP</p></td>

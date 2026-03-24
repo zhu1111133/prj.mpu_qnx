@@ -1,5 +1,10 @@
 OUT_DIR = ${MODULE_OUT_DIR}/src
 
+CXXLDFLAGS := ${LDFLAGS}
+ifneq (${ROOTFS_LIBCPP_MAKEFILE_PATH},)
+include ${ROOTFS_LIBCPP_MAKEFILE_PATH}/Makefile.libcpp
+endif
+
 .PHONY: build install clean
 
 USER_API_VERSION_MAJOR := 1
@@ -28,6 +33,7 @@ H_FILE += ../include/hb_ipcfhal_interface.h
 CFLAGS += -Wall $(DEFINEVER) $(DEFINEUIO) -fPIC
 CXXFLAGS += -Wall $(DEFINEVER) $(DEFINEUIO) -fPIC
 LDFLAGS := -L${OUT_DIR} -L${SRC_PATH}/third_party/json/lib ${LDFLAGS}
+CXXLDFLAGS := -L${OUT_DIR} -L${SRC_PATH}/third_party/json/lib ${CXXLDFLAGS}
 LIBS += -lpthread -lalog -ljsoncpp
 INCS := -I${SRC_PATH}/include -I${DEPLOY_ROOTFS_DEV_DIR}/usr/include/jsoncpp $(INCS)
 
@@ -36,13 +42,13 @@ build: ${OBJECT}
 $(OBJECT): $(OBJS)
 	$(Q)mkdir -p $(abspath $(dir $@))
 	$(Q)echo CC $@
-	$(Q)$(CXX) $(CFLAGS_DYNAMIC) $(INCS) $^ $(LDFLAGS) $(LIBS) -Wl,-soname,$(SONAME) -o $@
+	$(Q)$(CXX) $(CFLAGS_DYNAMIC) $(INCS) $^ $(CXXLDFLAGS) $(LIBS) -Wl,-soname,$(SONAME) -o $@
 	ln -rsf $@ ${OUT_DIR}/$(LINKNAME)
 
 ${OUT_DIR}/%.o: %.cpp
 	$(Q)mkdir -p $(abspath $(dir $@))
 	$(Q)echo CXX $@
-	$(Q)${CXX} $(INCS) $(LDFLAGS) $(CFLAGS) -c $< -o $@
+	$(Q)${CXX} $(CXXFLAGS) $(INCS) $(CXXLDFLAGS) -c $< -o $@
 
 clean:
 

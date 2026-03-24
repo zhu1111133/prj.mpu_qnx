@@ -25,9 +25,8 @@ PPS Source
 J6X的PPS source有多个源可选，其中常用的源有以下几个，其它是reserve的：
 
 * 编号0：MCU RTC PPS，是MCU侧RTC输出的PPS，当前软件版本默认已有输出，周期1秒1次；
-* 编号2：PPS0，PPS的pad，可用于GPS PPS等外部PPS源输入到芯片内部；
-* 编号3：PPS1，PPS的pad，可用于GPS PPS等外部PPS源输入到芯片内部；
-* 编号4：PPS2，PPS的pad，可用于GPS PPS等外部PPS源输入到芯片内部，也可以用于将内部的PPS输出到外部；
+* 编号2：PPS1，PPS的pad，可用于GPS PPS等外部PPS源输入到芯片内部；
+* 编号4：PPS0，PPS的pad，可用于GPS PPS等外部PPS源输入到芯片内部，也可以用于将内部的PPS输出到外部；
 * 编号8：Acore Eth0 PPS， 是Acore Eth0产生的PPS，可以设置灵活的时间周期，比如1秒1次，400毫秒1次等；
 * 编号9：Acore Eth1 PPS， 是Acore Eth1产生的PPS；可以设置灵活的时间周期，比如1秒1次，400毫秒1次等；
 * 编号10：MCU Eth PPS， 是MCU侧Eth输出的PPS，当前软件版本默认已有输出，周期1秒1次。
@@ -35,27 +34,26 @@ J6X的PPS source有多个源可选，其中常用的源有以下几个，其它�
 
 PPS的PAD配置
 ----------------------------
-当前软件版本默认将PPS0和PPS1设置为了PPS的IN，即用于接收GPS PPS等外部PPS的输入；
-把PPS2设置为了PPS的OUT，即将J6X芯片的PPS输出到外部；
-它们的配置均由MCU侧的Port模块进行了配置，如需要修改，则在Port模块中进行修改。
+当前软件版本默认将PPS0设置为了PPS的IN，即用于接收GPS PPS等外部PPS的输入；把PPS1设置为了GPIO；它们的配置均由MCU侧的Port模块进行了配置，如需要修改，则在Port模块中进行修改。
 
 .. _Acore_ETH_PPS介绍:
 
 Acore Eth PPS介绍
 ----------------------------
-Acore Eth PPS有两种输出方法，flex mode和fixed mode两种，可以在内核dts中配置选择"hobot,pps = <0>;"。0表示使用flex mode，1表示fixed mode，当前系统默认是flex mode。
+Acore Eth PPS有两种输出方法，flex mode和fixed mode两种，可以在内核dts中配置选择"hobot,pps = <0>;"决定使用ethtool配置时的模式。0表示使用flex mode，1表示fixed mode，当前系统默认是fixed mode。
+
 * flex mode：灵活的pps模式，它的开始/结束时间、周期、占空比均可以灵活配置，其上升沿是整秒时刻，PPS输出不会随着PHC时间的变化而变化；当前软件版本下，其占空比是百分之一，周期可以根据下方配置方法灵活配置，常用的有1s，400ms。
+
 * fixed mode：固定的pps模式，它的周期固定，且占空比也固定为46.3%。PPS输出会随着PHC时间的变化而变化。当前软件版本下，其支持1s周期，波形的整秒时刻是下降沿，经过537ms的低电平后，再输出463ms的高电平。
 
 PPS整秒输出需求配置方法：
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-* 若在flex mode下有整秒时刻输出PPS的需求，需要在gptp时间同步完成后，再配置PPS输出；
+* 若在flex mode下有整秒时刻输出PPS的需求，需要在gPTP时间同步完成后，再配置PPS输出；
 * 若在fixed mode下有整秒时刻输出PPS的需求，需要注意ETH的整秒时刻在下降沿出现，而LPWM被ETH上升沿同步。因此需要参考下图，调整LPWM的offset。以camera一秒30帧举例，PPS上升沿在537ms，下降沿在1s整秒处，要求在整秒位置出图的话，offset=463对33.333取余数=29.671ms。
 
 .. image:: media/image44.png
    :align: center
    :alt:
-
 
 
 

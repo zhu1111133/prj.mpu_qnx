@@ -9,6 +9,8 @@ define PINFO
 PINFO DESCRIPTION=J6 camsys driver
 endef
 
+include $(PROJECT_ROOT)/../basesys-qnx/dynamic_debug/mk/dynamic_debug.mk
+
 LIBS+=fusa-driver drvr hbmem ion-client regmap qh of slog2 ptpclock globaltime pwm \
 	  pinctrl_client
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
@@ -24,6 +26,8 @@ EXCLUDE_OBJS += mipi_rx_dphy.o
 CCFLAGS += -DISP_STL
 else ifeq ($(J6B),y)
 CCFLAGS += -DISP_STL
+LIBS+= pwr_mgmt
+LDFLAGS += -N64K
 endif
 
 #include $(PROJECT_ROOT)/pinfo.mk

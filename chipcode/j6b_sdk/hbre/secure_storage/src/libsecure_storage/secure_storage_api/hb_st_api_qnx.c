@@ -1,6 +1,9 @@
-/*
- * Copyright 2022 - 2023, Horizon Robotics
- */
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2023 -2023 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ ***/
 /**
  * @file hb_st_api_qnx.c
  *

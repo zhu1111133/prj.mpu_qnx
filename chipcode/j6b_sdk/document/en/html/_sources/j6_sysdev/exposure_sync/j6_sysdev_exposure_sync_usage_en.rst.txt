@@ -43,7 +43,7 @@ LPWM DTS Path
 
 .. code-block:: bash
 
-    hbbin/qnx-dts/hobot-j6b-camsys.dtsi
+    hbbin/qnxdts/hobot-j6b-camsys.dtsi
 
 This device tree is applied to different types of board ends, with the actual configuration of the board end differentiated by sub-device trees such as hobot-j6b-evm-onebox-camsys.dtsi、hobot-j6b-evm-plus-camsys.dtsi.
 
@@ -59,24 +59,25 @@ LPWM DTS Configuration
         reg = <0 0x24062000 0 0x1000>;
         pinctrl-names = "default";
         pinctrl-0 = <&cam_lpwm0>;
-        // clocks = <&peri_cmm0 4>;
-        // clock-names = "lpwm_clk";
+        clocks = <&scmi_smc_clk CLK_IDX_ISP_D2_CLK>;
+        clock-names = "lpwm_clk";
+        clock-frequency = <400000000>;
         // resets = <&rst_peri 0x8 8>;
         // reset-names = "rst_lpwm0";
         interrupt-parent = <&gic>;
-        interrupts = <GIC_SPI CAMERASYS_LPWM_INTR_0 CAMERASYS_LPWM_INTR_0_TRIG_TYPE>;
+        interrupts = <GIC_SPI CAMERASYS_LPWM_INTR CAMERASYS_LPWM_INTR_TRIG_TYPE>;
         offset = <1 1 1 1>;
         trigger-source = <4>;
         channel = <1 1 1 1>;
         // fusa-cfg = <&peri_sys>;
         // fusa-erm = <&peri_erm>;
-        status = "okay";
+        status = "okay"; 
     };
 
-    lpwmstl: lpwmstl@24040000 {                                                
-        compatible = "hobot,lpwm-stl";                                         
-        regmap-reg = <&cam_sys_reg>;                                           
-        status = "okay";                                                       
+    lpwmstl: lpwmstl@24040000 {
+        compatible = "hobot,lpwm-stl";
+        regmap-reg = <&cam_sys_reg>;
+        status = "okay";
     };
 
 .. note::
@@ -148,15 +149,15 @@ The user layer LPWM-related software content is reflected in the lpwm.json file.
 
 .. note::
 
-   The lpwm_chn index in vpm_config.json follow a logical order from 0 to 3, and correspond to the physical lpwm_chn index in the vcon DTS. For example:
+   The lpwm_chn index in lpwm.json follow a logical order from 0 to 3, and correspond to the physical lpwm_chn index in the vcon DTS. For example:
     
     .. code-block:: dts
-    
+
         &vin_vcon0 {
-            lpwm_chn = <2 4>;  // vcon use lpwm0 channel2 and lpwm1 channel0
+            lpwm_chn = <0 3>;  // vcon0 use lpwm0 channel0 and channel3
         }
-    
-    vpm_config.json use lpwm_chn0 and lpwm_ch1 configure the two channels above respectively
+
+    lpwm.json use lpwm_chn0 and lpwm_chn1 configure the two channels above respectively
 
 JSON Parameter Description
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -185,8 +186,8 @@ JSON Parameter Description
  10                         mcu_eth_pps
 =========================== ============================
 
-- period [0, 1000000 | period)us: Period of the LPWM square wave.
-- offset [2, 1000000)us: The offset time of the first waveform within each trigger cycle.
+- period [0, 1000000)us: Period of the LPWM square wave.
+- offset [2, 1000000 | period)us: The offset time of the first waveform within each trigger cycle.
 - duty_time [0, 4096 | period)us: The active high duration of the LPWM waveform.
 - threshold [0, 65535]us: Threshold for the slow synchronization function.
 - adjust_step [0, 15]: Each adjustment time: adjust_time = 2^adjust_step.
@@ -199,7 +200,7 @@ period/offset/duty_time
 
 - The LPWM trigger source is PPS, with a common period of 1 second. Upon receiving the trigger signal, there is first an offset time delay, followed by the output of continuous square waves. The period and active level duration are determined by the configuration. When the next trigger signal is received, the process of offset and wave output is repeated.
 
-- Offset settings depend on the sensor's FPS. If the FPS cannot be divided evenly by 1 second, an offset must be configured. Otherwise, the offset is set to 0. For example: 
+- Offset settings depend on the sensor's FPS. If the FPS cannot be divided evenly by 1 second, an offset must be configured. Otherwise, the offset is set to 0. 
 
 - A common scenario involves connecting a 30 FPS sensor, where the period should be set to 1s/fps = 33333us. After the sensor completes 30 frames (999,990us), there will be a 10us gap before the next PPS trigger. Therefore, the offset should be set to 10us (at least 10us and at most period - duty_time us). Otherwise, the LPWM generates 31 square waves within 1 second.
 
@@ -238,7 +239,7 @@ Possible scenarios are listed below:
 
 .. image:: media_en/slowsync_3.png
 
-The slow synchronization feature can be disabled, in which case the sync mechanism will be the same as the J5, i.e., sync will always succeed under any condition.
+The slow synchronization feature can be disabled, but in this case the PPS error must be calculated manually and configured through the offset; otherwise, abnormal signals may occur.
 
 .. _Recommended LPWM Configuration:
 

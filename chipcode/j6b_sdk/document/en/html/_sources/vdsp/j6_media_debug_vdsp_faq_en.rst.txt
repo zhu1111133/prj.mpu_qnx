@@ -8,10 +8,13 @@ FAQ
 How Can I Measure the Runtime on the VDSP Side?
 ------------------------------------------------------------------------------------
 
-Users can directly obtain the time using gettimeofday(), or calculate the time by retrieving the count value via XT_RSR_CCOUNT(). The former requires including the header file #include<sys/time.h>. It is recommended to use the latter for time measurement, as it is more accurate. Additionally, logging is not recommended in scenarios with strict timing requirements.
+Users can directly obtain the time using gettimeofday(), or calculate the time by retrieving the count value via XT_RSR_CCOUNT(). The former requires including the header file #include <sys/time.h>. It is recommended to use the latter for time measurement, as it is more accurate. Additionally, logging is not recommended in scenarios with strict timing requirements.
 
-Users can also refer to the Xtensa® Software Development Toolkit User's Guide: <VDSP Installation Path>/xtensa/XtDevTools/downloads/<version>/docs/sw_dev_toolkit_ug.pdf.
+Users can also refer to the Xtensa® Software Development Toolkit User's Guide:
 
+.. code:: text
+
+   <VDSP Installation Path>/xtensa/XtDevTools/downloads/<version>/docs/sw_dev_toolkit_ug.pdf
 
 
 How Can I Modify the LSP?
@@ -33,7 +36,7 @@ It may be that the service was never started when attempting to stop it, or it w
 
 
 
-How Can I Add User Threads on the VDSP-side?
+How Can I Add User Threads on the VDSP Side?
 --------------------------------------------------------------------------------------------------------------
 
 Currently, two threads are started by default in main.c, as shown below:
@@ -43,7 +46,7 @@ Currently, two threads are started by default in main.c, as shown below:
    ret = xos_thread_create(&dev_thread_tcb, 0, dev_thread_func, 0, "dev_control", dev_thread_stack, STACK_SIZE_1, 8, 0, 0);
    ret = xos_thread_create(&stl_thread_tcb, 0, stl_thread_func, 0, "stl_poll", stl_thread_stack, STACK_SIZE_1, 7, 0, 0);
 
-Among them, dev_thread_func is used for the default initialization of the VDSP and user information interaction. The user information interaction includes log level settings, injection testing, sleep mode, etc. The stl_thread_func is used for functional safety monitoring. This thread polls the hardware status and reports information to Acore in case of abnormalities. Therefore, users can keep the current threads and start any additional business threads as needed, for example:
+Among them, dev_thread_func is used for the default initialization of the VDSP and user information interaction. The user information interaction includes log level settings, injection testing, sleep mode, etc. The stl_thread_func is used for functional safety monitoring. This thread polls the hardware status and reports information to Acore in case of abnormalities. Therefore, users can retain these two threads and start any additional business threads as needed, for example:
 
 .. code:: C
 
@@ -74,7 +77,7 @@ Why Are Variables of Type int64_t, uint64_t, and float Not Printed Correctly?
 
 If you encounter abnormal values when printing variables defined with int64_t, uint64_t, or float, but the actual values of the variables are normal during usage (such as for size comparison operations).
 
-It is because the xtensa/xtuti. h header file replaces functions such as printf and vsnprintf with xt_printf and xt-vsnprintf. Users need to comment out the xttil. h header file and use the native printf and vsnprintf interfaces.
+It is because the xtensa/xtutil.h header file replaces functions such as printf and vsnprintf with xt_printf and xt_vsnprintf. Users need to comment out the xttil.h header file and use the native printf and vsnprintf interfaces.
 
 Note that the standard C library functions like printf cannot be used in an interrupt handler, as it may cause the system to get stuck.
 
@@ -98,7 +101,7 @@ Please verify whether standard C library functions like printf are used within t
 When Encountering a Segment Overflow Issue During SIM (Software Simulation) (Take VQ8 as an example)
 ---------------------------------------------------------------------------------------------------------------------
 
-You need to modify the SIM xmm file located at: xtensa/xtensa/XtDevTools/install/builds/RI-2023.11-win32/Vision_Q8/xtensa-elf/lib/sim/memmap.xmm. Increase the value of the corresponding overflow segment. Open cmd under Xplorer:
+You need to modify the SIM xmm file located at: xtensa/XtDevTools/install/builds/RI-2023.11-win32/Vision_Q8/xtensa-elf/lib/sim/memmap.xmm. Increase the value of the corresponding overflow segment. Open cmd under Xplorer:
 
 .. image:: ./media_en/image_6.png
    :align: center 
@@ -181,8 +184,33 @@ VDSP Compilation Notes
 (2) By default, different VDSP cores support loading the same firmware, so there is no need to define the CONFIG_VDSP macro (CONFIG_VDSP0/CONFIG_VDSP1 are no longer used).
 
 
-Safe power-off and suspend
+Safe Power-off and Suspend
 -----------------------------------------------
 
 
 (1) During the safe power-off and sleep process, the driver will check the VDSP Firmware status and ensure that it has entered the stopped state before continuing the corresponding action; it is also recommended to implement the VDSP exit process in the APP
+
+(2) If the application is still interacting when VDSP stops, residual interrupt notifications may be sent to Acore. If Acore detects an unexpected interrupt, it will print an error log and report to FuSa.
+
+
+When DDR Enables Inline-ECC, There Are Usage Restrictions for VDSP
+-----------------------------------------------------------------------------
+
+(1) The large number of high-frequency print logs generated by VDSP will increase the pressure on DDR access. It is recommended that each log be not too long. 
+
+(2) When VDSP accesses the DDR address space, it is recommended to enable Data-Cached. 
+
+(3) If VDSP needs to access the DDR Non-Cached address space, avoid having a large number of consecutive data accesses, as this will increase the DDR access pressure. If the amount of data accessed from DDR Non-Cached is large, it is recommended to use the 64-bit instructions provided by Cadence. For details, please refer to Xtensa® All Instructions: <VDSP installation path>/xtensa/XtDevTools/downloads/RJ-2025.5/builds/v130_real_config_linux_with_stl/RJ-2025.5-linux/v130_real_config/html/ISA/OldISAhtml/all.html.
+
+
+VDSP Memory Allocation Usage Recommendations
+------------------------------------------------
+ (1) Currently, users can allocate memory through the external interface of libhbmem and then map it using VDSP's map interface for use by the VDSP firmware. However, in this scenario, an "import failed" log may appear when the application exits abnormally, but this does not affect the normal functioning of VDSP. The main reason is that memory reclamation through libhbmem may occur before the import operation when the application exits.
+
+ (2) It is recommended that users allocate memory using the external interface of Libvdsp.
+
+Description of abnormal logs during VDSP exit and restart scenarios
+----------------------------------------------------------------------
+ (1) During restart or shutdown procedures, unexpected resource behavior may cause abnormal log entries. Such log entries can be safely ignored as long as they do not affect business processes.
+
+

@@ -131,9 +131,11 @@ static hb_s32 mr_read_vio_data(MRTaskContext *task, hb_vio_buffer_t *data)
 		data->img_info = pym_data.pym_img_info;
 		if (task->layer_idx <= MAX_PYM_LAYER_IDX) {
 			if (task->layer_idx % PYM_LAYER_SPLIT_NUM == 0) {
+				//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_01
 				data->img_addr = pym_data.pym[task->layer_idx / PYM_LAYER_SPLIT_NUM];
 			} else {
 				//coverity[misra_c_2012_rule_18_1_violation:SUPPRESS], ## violation reason SYSSW_V_18.1_01
+				//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_01
 				data->img_addr =
 					pym_data.pym_roi[task->layer_idx/PYM_LAYER_SPLIT_NUM][task->layer_idx%PYM_LAYER_SPLIT_NUM - 1];
 			}
@@ -188,6 +190,7 @@ static hb_s32 mr_read_vio_data(MRTaskContext *task, hb_vio_buffer_t *data)
 
 		vio_ret = (*task->hb_vio_get_data)(task->pipeline, task->channel_port_id, &pym_data3);
 		data->img_info = pym_data3.pym_img_info;
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_01
 		data->img_addr = pym_data3.ds_out[task->layer_idx];
 	} else {
 		vio_ret = (*task->hb_vio_get_data)(task->pipeline, task->channel_port_id,
@@ -285,7 +288,7 @@ static hb_s32 mr_read_video_frame(MRTaskContext *task)
 		vio_ret = mr_read_vio_data(task, &data);
 		if (vio_ret < 0) {
 			VLOG(ERR, "%s%02d Fail to get vio data.\n", FILE_TAG, task->instIdx);
-			hb_mm_mc_queue_input_buffer(&task->vcodec_ctx, &inputBuffer, -1);
+			(void)hb_mm_mc_queue_input_buffer(&task->vcodec_ctx, &inputBuffer, -1);
 			return 0; // TODO(lei.zhu) check the return value.
 		}
 
@@ -353,7 +356,7 @@ static void *mr_video_encoder_thread(void *arg)
 		VLOG(ERR, "%s <%s:%d> Invalid NULL task.\n", FILE_TAG, __FUNCTION__, __LINE__);
 		return NULL;
 	}
-	snprintf(tname, sizeof(tname), "mr_video_cap-%d", ctx->instIdx);
+	(void)snprintf(tname, sizeof(tname), "mr_video_cap-%d", ctx->instIdx);
 #if defined(__linux__)
 	prctl(PR_SET_NAME, tname);
 #else
@@ -450,7 +453,7 @@ hb_s32 mr_video_encoder_release(MRTaskContext *task)
 	}
 #ifdef TEST_RECORDER_VIDEO
 	if (filep) {
-		fclose(filep);
+		(void)fclose(filep);
 		filep = NULL;
 	}
 #endif

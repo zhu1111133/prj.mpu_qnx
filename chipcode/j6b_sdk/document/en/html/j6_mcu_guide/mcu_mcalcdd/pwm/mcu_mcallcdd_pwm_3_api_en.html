@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.6.5. Integration Guide" href="mcu_mcallcdd_pwm_4_integration_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -522,6 +522,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -535,7 +542,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -570,14 +577,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -848,13 +862,12 @@ called when
 either a
 rising edge
 or falling
-edge occur on
-the PWM
+edge occurs
+on the PWM
 output
 signal.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Desc
-ription:</strong></p></td>
+<tr class="row-even"><td><p><strong>Description:</strong></p></td>
 <td><p>Definition of the type of edge
 notification of a PWM channel.</p></td>
 <td></td>
@@ -917,7 +930,7 @@ hardware)</p></td>
 <tr class="row-even"><td><p><strong>Description:</strong></p></td>
 <td><p>Defines the
 class of a PWM
-channel</p></td>
+channel.</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -976,9 +989,7 @@ Name</strong></p></td>
 <td colspan="2"><p>Pwm_Init</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
-<td colspan="2"><p>void
-Pwm_Init (
-const Pwm_ConfigType* ConfigPtr )</p></td>
+<td colspan="2"><p>void Pwm_Init(const Pwm_ConfigType *ConfigPtr)</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
 <td><p>0x00</p></td>
@@ -988,7 +999,7 @@ const Pwm_ConfigType* ConfigPtr )</p></td>
 <td><p>AUTOSAR specification</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Async</strong></p></td>
+<tr class="row-odd"><td><p><strong>Sync/Async</strong></p></td>
 <td><p>Asynchronous</p></td>
 <td></td>
 </tr>
@@ -1013,7 +1024,7 @@ const Pwm_ConfigType* ConfigPtr )</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Service for PWM initialization</p></td>
+<td colspan="2"><p>Service for PWM initialization.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td><p>Pwm.h</p></td>
@@ -1031,9 +1042,7 @@ Name</strong></p></td>
 <td colspan="2"><p>Pwm_DeInit</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
-<td colspan="2"><p>void
-Pwm_DeInit (
-void )</p></td>
+<td colspan="2"><p>void Pwm_DeInit(void)</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
 <td><p>0x01</p></td>
@@ -1043,7 +1052,7 @@ void )</p></td>
 <td><p>AUTOSAR specification</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Async</strong></p></td>
+<tr class="row-odd"><td><p><strong>Sync/Async</strong></p></td>
 <td><p>Asynchronous</p></td>
 <td></td>
 </tr>
@@ -1087,9 +1096,8 @@ Name</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>void
-Pwm_SetDutyCycle (
-Pwm_ChannelType ChannelNumber,
-uint16 DutyCycle )</p></td>
+Pwm_SetDutyCycle(Pwm_ChannelType ChannelNumber,
+uint16 DutyCycle)</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
 <td><p>0x02</p></td>
@@ -1099,7 +1107,7 @@ uint16 DutyCycle )</p></td>
 <td><p>AUTOSAR specification</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Async</strong></p></td>
+<tr class="row-odd"><td><p><strong>Sync/Async</strong></p></td>
 <td><p>Asynchronous</p></td>
 <td></td>
 </tr>
@@ -1146,10 +1154,9 @@ Name</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>void
-Pwm_SetPeriodAndDuty (
-Pwm_ChannelType ChannelNumber,
+Pwm_SetPeriodAndDuty(Pwm_ChannelType ChannelNumber,
 Pwm_PeriodType Period,
-uint16 DutyCycle )</p></td>
+uint16 DutyCycle)</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
 <td><p>0x03</p></td>
@@ -1159,7 +1166,7 @@ uint16 DutyCycle )</p></td>
 <td><p>AUTOSAR specification</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Async</strong></p></td>
+<tr class="row-odd"><td><p><strong>Sync/Async</strong></p></td>
 <td><p>Asynchronous</p></td>
 <td></td>
 </tr>
@@ -1191,7 +1198,8 @@ uint16 DutyCycle )</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Service sets the duty cycle of the PWM channel.</p></td>
+<td colspan="2"><p>Service sets the period and the duty cycle of a
+PWM channel.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td><p>Pwm.h</p></td>
@@ -1210,8 +1218,7 @@ Name</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>void
-Pwm_SetOutputToIdle (
-Pwm_ChannelType ChannelNumber )</p></td>
+Pwm_SetOutputToIdle(Pwm_ChannelType ChannelNumber)</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
 <td><p>0x04</p></td>
@@ -1221,7 +1228,7 @@ Pwm_ChannelType ChannelNumber )</p></td>
 <td><p>AUTOSAR specification</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Async</strong></p></td>
+<tr class="row-odd"><td><p><strong>Sync/Async</strong></p></td>
 <td><p>Asynchronous</p></td>
 <td></td>
 </tr>
@@ -1265,8 +1272,7 @@ Name</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>Pwm_OutputStateType
-Pwm_GetOutputState (
-Pwm_ChannelType ChannelNumber )</p></td>
+Pwm_GetOutputState(Pwm_ChannelType ChannelNumber)</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
 <td><p>0x05</p></td>
@@ -1276,7 +1282,7 @@ Pwm_ChannelType ChannelNumber )</p></td>
 <td><p>AUTOSAR specification</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Async</strong></p></td>
+<tr class="row-odd"><td><p><strong>Sync/Async</strong></p></td>
 <td><p>Asynchronous</p></td>
 <td></td>
 </tr>
@@ -1326,8 +1332,7 @@ Name</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>void
-Pwm_DisableNotification (
-Pwm_ChannelType ChannelNumber )</p></td>
+Pwm_DisableNotification(Pwm_ChannelType ChannelNumber)</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
 <td><p>0x06</p></td>
@@ -1337,7 +1342,7 @@ Pwm_ChannelType ChannelNumber )</p></td>
 <td><p>AUTOSAR specification</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Async</strong></p></td>
+<tr class="row-odd"><td><p><strong>Sync/Async</strong></p></td>
 <td><p>Asynchronous</p></td>
 <td></td>
 </tr>
@@ -1380,9 +1385,9 @@ Name</strong></p></td>
 <td colspan="2"><p>Pwm_EnableNotification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
-<td colspan="2"><p>void
-Pwm_DisableNotification (
-Pwm_ChannelType ChannelNumber )</p></td>
+<td colspan="2"><p>void Pwm_EnableNotification(Pwm_ChannelType
+ChannelNumber, Pwm_EdgeNotificationType
+Notification)</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
 <td><p>0x07</p></td>
@@ -1392,7 +1397,7 @@ Pwm_ChannelType ChannelNumber )</p></td>
 <td><p>AUTOSAR specification</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Async</strong></p></td>
+<tr class="row-odd"><td><p><strong>Sync/Async</strong></p></td>
 <td><p>Asynchronous</p></td>
 <td></td>
 </tr>
@@ -1403,23 +1408,28 @@ Pwm_ChannelType ChannelNumber )</p></td>
 <td><p>ChannelNumber</p></td>
 <td><p>Numeric identifier of PWM</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Parameters(inout)</strong></p></td>
+<tr class="row-even"><td></td>
+<td><p>Notification</p></td>
+<td><p>Notification type to be
+enabled</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Parameters(inout)</strong></p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Parameters(out)</strong></p></td>
+<tr class="row-even"><td><p><strong>Parameters(out)</strong></p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><strong>Return value</strong></p></td>
+<tr class="row-odd"><td><p><strong>Return value</strong></p></td>
 <td><p>None</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>Service to enable the
 PWM signal edge notification.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Available via</strong></p></td>
+<tr class="row-odd"><td><p><strong>Available via</strong></p></td>
 <td><p>Pwm.h</p></td>
 <td></td>
 </tr>
@@ -1436,8 +1446,7 @@ Name</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>void
-Pwm_GetVersionInfo (
-Std_VersionInfoType* versioninfo )</p></td>
+Pwm_GetVersionInfo(Std_VersionInfoType *versioninfo)</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
 <td><p>0x08</p></td>
@@ -1447,7 +1456,7 @@ Std_VersionInfoType* versioninfo )</p></td>
 <td><p>AUTOSAR specification</p></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Async</strong></p></td>
+<tr class="row-odd"><td><p><strong>Sync/Async</strong></p></td>
 <td><p>Asynchronous</p></td>
 <td></td>
 </tr>
@@ -1487,7 +1496,7 @@ version information of this module.</p></td>
 <section id="callback-notifications">
 <h2 id="callback-notifications"><span class="section-number">3.6.4.3. </span>Callback Notifications<a class="headerlink" href="#callback-notifications" title="Link to this heading">¶</a></h2>
 <p>This chapter lists all functions provided by the PWM module to lower layer modules.</p>
-<p>The PWM Handler/Driver module belongs to the lowest layer of AUTOSAR software achitecture, so this module specification does not define any callback functions.</p>
+<p>The PWM module belongs to the lowest layer of AUTOSAR software architecture, so this module specification does not define any callback functions.</p>
 </section>
 <section id="error-classification">
 <h2 id="error-classification"><span class="section-number">3.6.4.4. </span>Error Classification<a class="headerlink" href="#error-classification" title="Link to this heading">¶</a></h2>
@@ -1495,7 +1504,7 @@ version information of this module.</p></td>
 <h3 id="error-classification-for-dets"><span class="section-number">3.6.4.4.1. </span>Error Classification for DETs<a class="headerlink" href="#error-classification-for-dets" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
-<tr class="row-odd"><td><p><strong>Type or
+<tr class="row-odd"><td><p><strong>Type of
 error</strong></p></td>
 <td><p><strong>Relevance</strong></p></td>
 <td><p><strong>Related error
@@ -1507,7 +1516,7 @@ code</strong></p></td>
 <tr class="row-even"><td><p>API Pwm_Init
 service called
 with wrong
-parameter</p></td>
+parameter.</p></td>
 <td><p>Development</p></td>
 <td><p>PWM_E_INIT_FAILED</p></td>
 <td><p>0x01</p></td>
@@ -1515,7 +1524,7 @@ parameter</p></td>
 <tr class="row-odd"><td><p>API service
 used without
 module
-initialization</p></td>
+initialization.</p></td>
 <td><p>Development</p></td>
 <td><p>PWM_E_UNINIT</p></td>
 <td><p>0x02</p></td>
@@ -1523,7 +1532,7 @@ initialization</p></td>
 <tr class="row-even"><td><p>API service
 used with an
 invalid channel
-Identifier</p></td>
+Identifier.</p></td>
 <td><p>Development</p></td>
 <td><p>PWM_E_PARAM_CHANNEL</p></td>
 <td><p>0x03</p></td>
@@ -1533,31 +1542,27 @@ unauthorized
 PWM service on
 PWM channel
 configured a
-fixed period</p></td>
+fixed period.</p></td>
 <td><p>Development</p></td>
 <td><p>PWM_E_
-PERI
-OD_UNCHANGEABLE</p></td>
+PERIOD_UNCHANGEABLE</p></td>
 <td><p>0x04</p></td>
 </tr>
 <tr class="row-even"><td><p>API Pwm_Init
 service called
 while the PWM
 driver has
-already been</p>
-<p>initialised</p>
-</td>
+already been
+initialised.</p></td>
 <td><p>Development</p></td>
 <td><p>PWM_E_ALREADY_INITIALIZED</p></td>
 <td><p>0x05</p></td>
 </tr>
 <tr class="row-odd"><td><p>API
-Pwm
-_GetVersionInfo
-is</p>
-<p>called with a
-NULL parameter.</p>
-</td>
+Pwm_GetVersionInfo
+is
+called with a
+NULL parameter.</p></td>
 <td><p>Development</p></td>
 <td><p>PWM_E_PARAM_POINTER</p></td>
 <td><p>0x06</p></td>
@@ -1572,13 +1577,11 @@ module.</p></td>
 <td><p>0x07</p></td>
 </tr>
 <tr class="row-odd"><td><p>API
-Pw
-m_SetPowerState
+Pwm_SetPowerState
 has been called
 without having
 called the API
-Pwm_Pr
-eparePowerState
+Pwm_PreparePowerState
 before.</p></td>
 <td><p>Development</p></td>
 <td><p>PWM_E_PERIPHERAL_NOT_PREPARED</p></td>
@@ -1589,7 +1592,7 @@ before.</p></td>
 </section>
 <section id="error-classification-for-dems">
 <h3 id="error-classification-for-dems"><span class="section-number">3.6.4.4.2. </span>Error Classification for DEMs<a class="headerlink" href="#error-classification-for-dems" title="Link to this heading">¶</a></h3>
-<p>NA</p>
+<p>The DEM error is not present in this module.</p>
 </section>
 </section>
 </section>
@@ -1641,7 +1644,7 @@ before.</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

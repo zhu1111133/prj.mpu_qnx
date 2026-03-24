@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/ksh
 
 # soc config
 SOC_ID_FILE="/sys/class/boardinfo/soc_uid"
@@ -42,20 +42,20 @@ min_temp=
 max_temp=
 avg_temp=
 
-function usage () {
+usage () {
 	printf "Usage: %s [options]
 	       --volume       volume production version default test version
 	       --path  a      a:absolute path store directory default console" $1
 }
 
-function is_param_int_valid () {
+is_param_int_valid () {
     if ! echo "$1" | grep -qE '^[0-9]+$'; then
         echo "param $1 not a valid numder"
         exit 0
     fi
 }
 
-function is_param_str_valid () {
+is_param_str_valid () {
     if ! echo "$path" | grep -Eq '^(/|\.?/)?([^/]+/)*[^/]+$'; then
         echo "param $1 not a valid file path"
         exit 0
@@ -66,14 +66,14 @@ function is_param_str_valid () {
     fi
 }
 
-function msleep () {
+msleep () {
     is_param_int_valid $1
 
     sec=$(awk "BEGIN {print $1 / 1000}")
     sleep $sec
 }
 
-function parse_value_check () {
+parse_value_check () {
     if [ "$sleep_period_ms" -le 0 ]; then
         sleep_period_ms=$DEFAULT_SLEEP_PERIOD_MS
     fi
@@ -112,7 +112,7 @@ function parse_value_check () {
     fi
 }
 
-function log_file_init () {
+log_file_init () {
 
     if [ "$path" != "/dev/stdout" ]; then
         if echo "$path" | grep -Eq '^(/|\.?/)?([^/]+/)*[^/]+$'; then
@@ -124,12 +124,12 @@ function log_file_init () {
     fi
 }
 
-function _is_number() {
+_is_number() {
     echo "$1" | grep -Eq '^[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)?$'
 }
 
 
-function min() {
+min() {
     if [[ $# -eq 0 ]]; then
         echo "min: need at least one argument" >&2
         return 1
@@ -151,7 +151,7 @@ function min() {
     printf '%s\n' "$cur"
 }
 
-function max() {
+max() {
     if [[ $# -eq 0 ]]; then
         echo "max: need at least one argument" >&2
         return 1
@@ -197,12 +197,12 @@ get_time() {
 
     real_nsec=$(date +%N | sed 's/^0*//')
 
-    buf=$(printf "%s realtime:[%ld,%ld]\n" "$time_buf" "$real_sec" "$real_nsec")
+    buf=$(printf "%s realtime:[%d,%d]\n" "$time_buf" "$real_sec" "$real_nsec")
 
     echo "$buf" >> $path
 }
 
-function update_cpu_load () {
+update_cpu_load () {
     cur_cpu_load=$(hogs -l 32 -i 1 -s 1 | grep idle |  awk '{sum += $(NF-2)} END {printf "%.1f\n", 100 - sum/NR}')
     if [ -z $min_cpu_load ]; then
         min_cpu_load=$cur_cpu_load
@@ -215,14 +215,14 @@ function update_cpu_load () {
     max_cpu_load=$(max $cur_cpu_load $max_cpu_load)
 }
 
-function get_cpu_load () {
+get_cpu_load () {
     printf "CPU  Load: cur:%.2f   max:%.2f   min:%.2f   avg:%.2f\n" "$cur_cpu_load" "$max_cpu_load" "$min_cpu_load" "$avg_cpu_load" >> $path
     min_cpu_load=
     max_cpu_load=
     avg_cpu_load=
 }
 
-function update_bpu_load () {
+update_bpu_load () {
     cur_bpu_load=$(printf "%.2f" "$(cat $BPU_LOAD_FILE)")
 
     if [ -z $min_bpu_load ]; then
@@ -236,14 +236,14 @@ function update_bpu_load () {
     max_bpu_load=$(max $cur_bpu_load $max_bpu_load)
 }
 
-function get_bpu_load () {
+get_bpu_load () {
     printf "BPU0 Load: cur:%s   max:%s   min:%s   avg:%s\n" $cur_bpu_load $max_bpu_load $min_bpu_load $avg_bpu_load >> $path
     min_bpu_load=
     max_bpu_load=
     avg_bpu_load=
 }
 
-function update_temp () {
+update_temp () {
 
     cur_temp=$(cat $TEMP_FILE |grep 'CMN_PVTC1_T1' |awk '{print $5}')
     cur_temp=$(printf "%.2f" "$cur_temp")
@@ -258,14 +258,14 @@ function update_temp () {
     max_temp=$(max $cur_temp $max_temp)
 }
 
-function get_temp () {
+get_temp () {
     printf "CPU  Temp: cur:%s max:%s min:%s avg:%s\n" $cur_temp $max_temp $min_temp $avg_temp >> $path
     min_temp=
     max_temp=
     avg_temp=
 }
 
-function main_loop () {
+main_loop () {
     local cur_temp
     local cur_sec_cnt=0
     local last_sec_cnt=0

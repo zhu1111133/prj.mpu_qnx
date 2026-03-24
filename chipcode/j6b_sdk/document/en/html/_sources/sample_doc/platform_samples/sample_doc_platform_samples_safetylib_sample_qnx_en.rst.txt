@@ -1,7 +1,7 @@
 MCU SafetyLib sample
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Function Overview
+Functional Overview
 ---------------------------------------------------------------------------------------------------
 
 This SafetyLib sample implements the injection and handling of MCU Domain FCHM hardware and software faults.
@@ -10,37 +10,35 @@ This document mainly introduces the implementation and usage of this sample.
 Software Architecture Description
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-This sample is implemented based on MCU CDD FCHM and SafetyLib.
-In the example OS task file, the initialization interface of SafetyLib is called.
-In the ISR file, the CF/NCF interrupt handling functions are invoked, and within the NCF interrupt handler,
-the NCF bottom-half task handler is activated.
+This example demonstrates the implementation of fault injection and fault handling based on a specific platform.
 
-Flowchart of NCF fault injection and handling:
+NCF fault injection and handling flowchart:
 
 .. figure:: ./media_en/safetylib_sample/ncf_inject_and_handle.jpg
    :align: center
    :alt:
 
-Flowchart of CF fault injection and handling:
+
+CF fault injection and handling flowchart:
 
 .. figure:: ./media_en/safetylib_sample/cf_inject_and_handle.jpg
    :align: center
    :alt:
 
-Flowchart when an actual NCF occurs:
+Handling flowchart when NCF actually occurs:
 
 .. figure:: ./media_en/safetylib_sample/ncf_happy_and_handle.jpg
    :align: center
    :alt:
 
-Flowchart when an actual CF occurs:
+Handling flowchart when CF actually occurs:
 
 .. figure:: ./media_en/safetylib_sample/cf_happy_and_handle.jpg
    :align: center
    :alt:
 
 Code Location and Directory Structure
->>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
 Code path
 
@@ -53,15 +51,14 @@ Compilation
 ---------------------------------------------------------------------------------------------------
 
 Compilation Environment
->>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-Compilation depends on the GreenHill compiler or the HighTech compiler.
-
+Compilation depends on the GreenHill compiler.
 
 Compilation Instructions
->>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-The current Horizon GreenHill compilation example is as follows:
+Currently, Horizon's GreenHill compiler compilation example is as follows:
 
 .. code:: shell
 
@@ -81,17 +78,15 @@ Execution
 ---------------------------------------------------------------------------------------------------
 
 Hardware Setup
->>>>>>>>>>>>>>>>>>>>>>>>
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-Connect the PC serial port to the MCU serial port of the board, and power on the board.
+Connect the PC's serial port to the MCU's serial port (UART) on the single board, then power on the board.
 
 
-Run Guide
->>>>>>>>>>>>>>>>>>>>>>>>
+Execution Guide
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-How to Run
-
-Execute commands in the MCU serial console.
+Run commands via the MCU serial port.
 
 Main Domain CF test command:
 
@@ -114,25 +109,25 @@ MCU Domain CF test command:
 
 
 Execution Result Description
->>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-Below is an example of fault injection and runtime logs:
+Below is an example of one fault injection and corresponding log output:
 
 .. code:: text
 
-        horizon:/$ stl_faultinject 1 1 0 // Inject Main Domain CF example
+        horizon:/$ stl_faultinject 1 1 0 //Example of injecting Main Domain CF
         [010570.529467 0]Inject fault, FchmId:1, ErrCode:1, ErrSrc:0
-        [010570.578461 0][M][time_1: 010570 s, 530 ms] Fchm Info occur (1, 1, 709, 96)
-        [010570.579329 0][M][time_2: 010570 s, 530 ms] 96-1-CF Occur (1, 1, 709), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [010570.578461 0][M][time_1: 010570 s, 530 ms] Fchm Info occur (1, 1, 100, 96)
+        [010570.579329 0][M][time_2: 010570 s, 530 ms] 96-1-CF Occur (1, 1, 100), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
         [010570.580761 0]Customer handle(40, 1, 2)
 
-        horizon:/$ stl_faultinject 12 1 0 // Inject MCU Domain CF example
+        horizon:/$ stl_faultinject 12 1 0 //Example of injecting MCU Domain CF
         [010587.271448 0]Inject fault, FchmId:12, ErrCode:1, ErrSrc:0
         [010587.321478 0][M][time_1: 010587 s, 272 ms] Fchm Info occur (12, 1, 710, 108)
         [010587.322368 0][M][time_2: 010587 s, 272 ms] 108-1-CF Occur (12, 1, 710), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
         [010587.323823 0]Customer handle(57, 1, 2)
 
-        horizon:/$ stl_faultinject 12 2 0 // Inject MCU Domain NCF example
+        horizon:/$ stl_faultinject 12 2 0 //Example of injecting MCU Domain NCF
         [010593.557360 0]Inject fault, FchmId:12, ErrCode:2, ErrSrc:0
         [010593.587651 0][M][time_1: 010593 s, 558 ms] Fchm SxInfo occur (12, 2, 27)
         [010593.588497 0][M][time_2: 010593 s, 567 ms] 108-1-NCF Occur (12, 2, 27), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
@@ -140,20 +135,24 @@ Below is an example of fault injection and runtime logs:
         [010593.637724 0][M][time_3: 010593 s, 567 ms] 108-1-NCF Fixed (12, 2, 27), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
         [010593.639180 0]Customer handle(0, 65535, 1)
 
-        In the fault-handling log:
-                (1, 1, 709, 96) correspond to FchmId, ErrCode, FaultSeq, and ModuleId respectively.
-                FaultSeq indicates the cumulative number of CFs triggered since system startup.
-                96-1-CF/108-1-NCF: 96 and 108 represent ModuleId, and 1 represents EventId.
+        In the fault handling logs:
+		In the CF error code time_1 log, the fields (1, 1, 100, 96) represent FchmId, ErrCode, FaultSeq, and ModuleId, respectively.
+
+		In the NCF error code time_1 log, the fields (12, 2, 27) represent FchmId, ErrCode, and FaultSeq, respectively.
+
+		FaultSeq indicates the cumulative number of times CF or NCF has been triggered since the system started.
+
+		In the 96-1-CF/108-1-NCF logs, 96 and 108 represent ModuleId, and 1 represents EventId.
+
+
 
 .. attention::
 
-        The error codes and runtime logs shown here are for reference only.
-        In the latest code, error code configurations may change, leading to different log outputs.
-        This document will not be updated accordingly.
+        Error codes and execution logs are for reference only. In the latest code, error code configurations may change, resulting in different log information. This document will no longer be updated accordingly.
 
 
 Runtime Parameter Description
->>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
 The parameters for running `stl_faultinject` are as follows:
 
@@ -161,16 +160,13 @@ The parameters for running `stl_faultinject` are as follows:
 Parameter Name   Description                                                           Required       Remarks
 First parameter  Specifies the FchmId of the fault                                     Yes
 Second parameter Specifies the ErrCode of the fault                                    Yes
-Third parameter  Specifies ErrSrc; valid only for faults with merged error sources.
-                 If there is no merge, simply fill in 0.                               Yes
+Third parameter  Specifies ErrSrc; only for faults with merged error sources.
+                 If there is no merged error source, simply fill in 0.                 Yes
 ================ ===================================================================== ============== ==============
 
 
 Notes
 >>>>>>>>
 
-This sample demonstrates fault injection and fault handling on a specific platform.
-In actual use, SafetyLib also supports startup self-tests, heartbeat mechanisms between Main and MCU Domains,
-event storage and transmission, and more.
-For more details, please refer to
-:doc:`J6X MCU Domain STL Function and Integration Introduction <./../../j6_safety/stl/j6_safty_mcu_stl_en>`.
+This sample demonstrates fault injection and handling on the specific platform.
+For more details, please refer to :doc:`J6X MCU Domain STL Function and Integration <../../j6_safety/stl/j6_safty_mcu_stl_en>`.

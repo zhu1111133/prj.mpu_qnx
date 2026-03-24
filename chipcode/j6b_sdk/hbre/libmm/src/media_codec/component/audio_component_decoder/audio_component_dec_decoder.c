@@ -58,6 +58,7 @@ static BOOL decodeAudioStream(ComponentImpl * com, PortContainerAudio * in,
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		vpu_buffer_t *buf = (vpu_buffer_t *) Queue_Peek(ctx->decOutQ);
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		//coverity[cert_exp34_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_exp34_01
 		frame.vir_ptr = (uint8_t *)buf->virt_addr;
 		frame.phy_ptr = buf->phys_addr;
 		frame.size = buf->size;

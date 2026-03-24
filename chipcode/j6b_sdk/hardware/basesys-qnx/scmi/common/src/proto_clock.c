@@ -549,8 +549,10 @@ int scmi_proto_clock_init(struct scmi_drv *scmi_drv)
 		return -ENOMEM;
 
 	ret = scmi_clock_protocol_attributes_get(proto, cinfo);
-	if (ret)
+	if (ret) {
+		free(cinfo);
 		return ret;
+	}
 
 	osal_pr_info("scmi clock proto, support %d clocks\n", cinfo->num_clocks);
 	cinfo->clk = calloc(cinfo->num_clocks, sizeof(*cinfo->clk));

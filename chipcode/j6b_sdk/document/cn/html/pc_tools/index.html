@@ -62,7 +62,7 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="1. 摄像头调优工具" href="tuning_tool/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -192,7 +192,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -303,6 +303,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -331,26 +345,26 @@
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="tuning_tool/index.html">1. 摄像头调优工具</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_start_up_zh_CN.html">1.1. 启动tuning工具</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_start_up_zh_CN.html">1.1. 启动Tuning工具</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_start_up_zh_CN.html#id1">1.1.1. 数据流通路</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_instructions.html">1.2. control-tool使用说明</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_parameter_compilation.html">1.3. tuning参数编译</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_parameter_compilation.html#id1">1.3.1. 参数保存</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_parameter_compilation.html#id2">1.3.2. 参数编译</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_parameter_compilation.html#id2">1.3.2. 编译流程</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_parameter_compilation.html#id3">1.3.3. 参数部署</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_function_zh_CN.html">1.4. 工具功能介绍</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_function_zh_CN.html#control-tool">1.4.1. control-tool工具</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_function_zh_CN.html#control-tool">1.4.1. control-tool</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_function_zh_CN.html#id2">1.4.1.1. 寄存器参数调整</a></li>
 <li class="toctree-l4"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_function_zh_CN.html#id3">1.4.1.2. 算法参数调整</a></li>
 <li class="toctree-l4"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_function_zh_CN.html#api">1.4.1.3. API参数调整</a></li>
-<li class="toctree-l4"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_function_zh_CN.html#id4">1.4.1.4. Control-tool页面重建</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_function_zh_CN.html#id4">1.4.1.4. control-tool页面重建</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_function_zh_CN.html#hbplayer">1.4.2. hbplayer工具</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tuning_tool/pc_tools_tuning_tool_function_zh_CN.html#hbplayer">1.4.2. hbplayer</a></li>
 </ul>
 </li>
 </ul>
@@ -389,35 +403,12 @@
 <li class="toctree-l2"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html">3.1. Xplorer工程导入指导</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#xplorer-windows">3.1.1. Xplorer安装（以Windows为例）</a></li>
 <li class="toctree-l3"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#license">3.1.2. License安装</a></li>
-<li class="toctree-l3"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id1">3.1.3. 新建工程</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#xplorer-project-explorer">3.1.3.1. 打开Xplorer，Project Explorer侧的空白处新建工程</a></li>
-<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#xtensa-c-c-project-next">3.1.3.2. 选择Xtensa C/C++Project，点击Next</a></li>
-<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#finish">3.1.3.3. 输入工程名字，点击finish完成工程创建</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id2">3.1.4. 导入现有的工程</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id3">3.1.4.1. 打开Xplorer，Project Explorer侧的空白处右键并点击导入工程</a></li>
-<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#existing-projects-into-workspaceimport-xtensa-xplorer-workspace">3.1.4.2. 选择工程类型：Existing Projects into Workspace或者Import Xtensa Xplorer Workspace</a></li>
-<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id4">3.1.4.3. 选择工程所在的目录并选择需要导入的工程</a></li>
-<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id5">3.1.4.4. 点击Finish按钮，完成工程的导入</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id6">3.1.5. 添加工程文件</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#advance">3.1.5.1. 点击Advance选项</a></li>
-<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#link-to-alternate-location-browse">3.1.5.2. 选择Link to alternate location，点击Browse添加工程文件夹</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id7">3.1.6. 属性设置</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#linker">3.1.6.1. Linker属性设置</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#build-properties">3.1.6.1.1. 在左侧工程处右键选择Build Properties</a></li>
-<li class="toctree-l5"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#custom-lsp-path">3.1.6.1.2. 选择Custom LSP path</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#libraries">3.1.6.2. libraries属性设置</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id8">3.1.6.2.1. 选择 <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code> 符号，选择libraries</a></li>
-<li class="toctree-l5"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#idma-osxosxtutil-idma-os-applyok">3.1.6.2.2. 点击添加键，选择 idma-os、xos、xtutil库，需要注意库的顺序，idma-os放在最前，点击apply和ok</a></li>
-</ul>
-</li>
+<li class="toctree-l3"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id1">3.1.3. 新建工程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id2">3.1.4. 导入现有的工程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id3">3.1.5. 添加工程文件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id4">3.1.6. 属性设置</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#linker">3.1.6.1. Linker属性设置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#libraries">3.1.6.2. Libraries属性设置</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#cores-vision-q8">3.1.7. 安装Cores (以Vision_Q8为例)</a><ul>
@@ -425,11 +416,11 @@
 <li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#builds">3.1.7.2. 安装Builds</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id9">3.1.8. 编译</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id10">3.1.8.1. 选择要编译的工程</a></li>
-<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id11">3.1.8.2. 选择支持包</a></li>
-<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id12">3.1.8.3. License注册</a></li>
-<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id13">3.1.8.4. 编译</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id5">3.1.8. 编译</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id6">3.1.8.1. 选择要编译的工程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id7">3.1.8.2. 选择支持包</a></li>
+<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id8">3.1.8.3. License注册</a></li>
+<li class="toctree-l4"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#id9">3.1.8.4. 编译</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_CN.html#q-a">3.1.9. Q&amp;A</a></li>

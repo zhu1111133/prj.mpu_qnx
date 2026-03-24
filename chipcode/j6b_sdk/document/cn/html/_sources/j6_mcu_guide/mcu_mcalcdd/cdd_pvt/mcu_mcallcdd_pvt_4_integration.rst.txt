@@ -61,14 +61,16 @@ MCU域的PVT资源初始化在Pvt_Init中实现，NOC域的资源初始化在Pow
 ---------------------------------------------------------------------
 * 温度软件alarm阈值可在EB工具中配置，电压软件alarm阈值和基准值地平线默认不可配置
 
+通过调用 `mcu/Service/PvtMonitor/src/PvtM.c` 文件中的 `Task_SoftAlarm()` 函数，可以通过软件监控解决方案实现温度监控和保护功能
+
 .. attention::
 
 	过温时，地平线软件监控方案仅作打印示警，不进行额外处理。
 
-	用户如果需要防止进一步过温触发硬件alarm，可自行在上层软件中进行降压降频或者关闭冗余应用等处理。
+	用户如果需要防止温度持续升高触发硬件alarm，可自行在上层软件中进行降压降频或者关闭冗余应用等处理。
 
 
-软件监控会通过./Service/PvtMonitor/src/PvtM.c里面的Task_SoftAlarm()对温度进行监控和保护：
+软件监控会通过mcu/Service/PvtMonitor/src/PvtM.c里面的Task_SoftAlarm()对温度进行监控和保护：
 
 .. code:: c
 
@@ -97,7 +99,7 @@ MCU域的PVT资源初始化在Pvt_Init中实现，NOC域的资源初始化在Pow
 软件监控的系统集成说明
 ---------------------------------------------------------------------
 
-* 地平线默认的周期调度PVT软件监控功能，实现在./Service/PvtMonitor/src/PvtM.c里面的Task_SoftAlarm()。
+* 地平线默认的周期调度PVT软件监控功能，实现在mcu/Service/PvtMonitor/src/PvtM.c里面的Task_SoftAlarm()。
 
 * Task_SoftAlarm()必须集成到系统（除了实现软件alarm监控sensor的数据，还需要Task_SoftAlarm()将数据更新到缓存数组）。
 

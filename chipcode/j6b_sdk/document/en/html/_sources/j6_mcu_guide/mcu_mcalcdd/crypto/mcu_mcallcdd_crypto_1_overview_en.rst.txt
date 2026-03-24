@@ -6,11 +6,12 @@ Assumptions and Limitations
 - The software is designed based on basic scenarios and is extensible but does not fully cover all product requirements.
 - Complies with AUTOSAR 4.4.0 specifications.
 - The address passed by the user to the Crypto interface must be located within the MCU SRAM (0x3FE00000~0x3FFFFFFF) or MCU DRAM (0x40000000~0x7FFFFFFF) address range. Furthermore, it must be a non-cacheable address and must not reside within the stack memory space; otherwise, operation may fail.
-- AES/SM4/GCM/CCM: Input and output addresses must be 4-byte aligned, and the AAD input address for GCM/CCM is also 4-byte aligned.
-- HASH/HMAC/CMAC/GMAC: Input addresses must be 4-byte aligned.
+- AES/SM4/GCM/CCM: input and output addresses must be 4-byte aligned, and the AAD input address for GCM/CCM is also 4-byte aligned.
+- HASH/HMAC/CMAC/GMAC: input addresses must be 4-byte aligned.
+- RSA-OAEP encryption/decryption: the storage address for the Label must be 4-byte aligned.
 - Structures within the Crypto module must be compiled using the default packing method.
-- It is not allowed for multiple tasks to perform Crypto operations simultaneously using the same Job with the same JobId.
-- The generation of RSA keys may take up to several seconds, please arrange task scheduling appropriately.
+- It is not allowed for multiple Tasks to perform Crypto operations simultaneously using the same Job with the same Job ID.
+- The generation of RSA keys may take up to several seconds, please arrange Task scheduling appropriately.
 - Other constraints are detailed in the :doc:`Integration Guide <./mcu_mcallcdd_crypto_4_integration_en>` under the section:  :ref:`Algorithm Input and Output Restrictions <section-constraints>`.
 - The driver-implemented interfaces for Crypto_CertificateVerify, Crypto_CertificateParse, and Crypto_RandomSeed only return E_NOT_OK and do not support actual functionality.
 - In the CRYPTO_MACVERIFY service, the unit of the input parameter secondaryInputLength (used to pass the MAC length) is bits, not bytes. For example: if the MAC length to be passed is 16 bytes, the secondaryInputLength parameter should be 128 bits.

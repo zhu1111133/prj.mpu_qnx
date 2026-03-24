@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2019 Horizon Robotics, Inc.
@@ -12,6 +13,7 @@ extern "C" {
 #include <stdlib.h>
 #include <stdint.h>
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],  ## violation reason SYSSW_V_5.7_01
 struct list_head {
 	struct list_head *next, *prev;
 };

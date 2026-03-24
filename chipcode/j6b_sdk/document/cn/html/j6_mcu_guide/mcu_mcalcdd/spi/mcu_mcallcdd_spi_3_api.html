@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.12.5. 集成指导" href="mcu_mcallcdd_spi_4_integration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -559,6 +559,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -608,6 +615,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -762,7 +783,7 @@
 <tr class="row-odd"><td><p><strong>Range</strong></p></td>
 <td><p>Implementation Specific</p></td>
 <td><p>The contents of the initialization data
-structure are SPI specif-ic.</p></td>
+structure are SPI specific.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>This type of the external data structure shall contain the initialization
@@ -793,11 +814,11 @@ data for the SPI Handler/Driver.</p></td>
 </tr>
 <tr class="row-even"><td><p>SPI_IDLE</p></td>
 <td><p>0x01</p></td>
-<td colspan="2"><p>The SPI Handler/Driver is not currently transmitting any Job.</p></td>
+<td colspan="2"><p>The SPI Handler/Driver is not currently transmitting any job.</p></td>
 </tr>
 <tr class="row-odd"><td><p>SPI_BUSY</p></td>
 <td><p>0x02</p></td>
-<td colspan="2"><p>The SPI Handler/Driver is performing a SPI Job (trans-mit).</p></td>
+<td colspan="2"><p>The SPI Handler/Driver is performing a SPI job (transmit).</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="4"><p>This type of the external data structure shall contain the initialization
@@ -824,22 +845,22 @@ data for the SPI Handler/Driver.</p></td>
 <tr class="row-odd"><td rowspan="4"><p><strong>Range</strong></p></td>
 <td><p>SPI_JOB_OK</p></td>
 <td><p>–</p></td>
-<td colspan="2"><p>The last transmission of the Job has been finished success-fully.</p></td>
+<td colspan="2"><p>The last transmission of the job has been finished successfully.</p></td>
 </tr>
 <tr class="row-even"><td><p>SPI_JOB_PENDING</p></td>
 <td><p>–</p></td>
-<td colspan="2"><p>The SPI Handler/Driver is performing a SPI Job. The mean-ing of this status is equal to SPI_BUSY.</p></td>
+<td colspan="2"><p>The SPI Handler/Driver is performing a SPI job. The meaning of this status is equal to SPI_BUSY.</p></td>
 </tr>
 <tr class="row-odd"><td><p>SPI_JOB_FAILED</p></td>
 <td><p>–</p></td>
-<td colspan="2"><p>The last transmission of the Job has failed.</p></td>
+<td colspan="2"><p>The last transmission of the job has failed.</p></td>
 </tr>
 <tr class="row-even"><td><p>SPI_JOB_QUEUED</p></td>
 <td><p>–</p></td>
-<td colspan="2"><p>An asynchronous transmit Job has been accepted, while actual transmission for this Job has not started yet.</p></td>
+<td colspan="2"><p>An asynchronous transmit job has been accepted, while actual transmission for this job has not started yet.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="4"><p>This type defines a range of specific Jobs status for SPI Handler/Driver.</p></td>
+<td colspan="4"><p>This type defines a range of specific jobs status for SPI Handler/Driver.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td colspan="4"><p>Spi.h</p></td>
@@ -862,22 +883,22 @@ data for the SPI Handler/Driver.</p></td>
 <tr class="row-odd"><td rowspan="4"><p><strong>Range</strong></p></td>
 <td><p>SPI_SEQ_OK</p></td>
 <td><p>–</p></td>
-<td colspan="2"><p>The last transmission of the Sequence has been finishedsuccessfully.</p></td>
+<td colspan="2"><p>The last transmission of the sequence has been finished successfully.</p></td>
 </tr>
 <tr class="row-even"><td><p>SPI_SEQ_PENDING</p></td>
 <td><p>–</p></td>
-<td colspan="2"><p>The SPI Handler/Driver is performing a SPI Sequence. The meaning of this status is equal to SPI_BUSY.</p></td>
+<td colspan="2"><p>The SPI Handler/Driver is performing a SPI sequence. The meaning of this status is equal to SPI_BUSY.</p></td>
 </tr>
 <tr class="row-odd"><td><p>SPI_SEQ_FAILED</p></td>
 <td><p>–</p></td>
-<td colspan="2"><p>The last transmission of the Sequence has failed.</p></td>
+<td colspan="2"><p>The last transmission of the sequence has failed.</p></td>
 </tr>
 <tr class="row-even"><td><p>SPI_SEQ_CANCELED</p></td>
 <td><p>–</p></td>
-<td colspan="2"><p>The last transmission of the Sequence has been canceled by user.</p></td>
+<td colspan="2"><p>The last transmission of the sequence has been canceled by user.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="4"><p>This type defines a range of specific Sequences status for SPI Handler/Driver.</p></td>
+<td colspan="4"><p>This type defines a range of specific sequences status for SPI Handler/Driver.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td colspan="4"><p>Spi.h</p></td>
@@ -898,7 +919,7 @@ data for the SPI Handler/Driver.</p></td>
 <td colspan="4"><p>uint8</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="4"><p>Type of application data buffer elements</p></td>
+<td colspan="4"><p>Type of application data buffer elements.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td colspan="4"><p>Spi.h</p></td>
@@ -920,7 +941,7 @@ data for the SPI Handler/Driver.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="4"><p>Type for defining the number of data elements of the type Spi_DataBufferType to
-send and / or receive by Channel</p></td>
+send or receive by channel.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td colspan="4"><p>Spi.h</p></td>
@@ -941,7 +962,7 @@ send and / or receive by Channel</p></td>
 <td colspan="4"><p>uint8</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="4"><p>Specifies the identification (ID) for a Channel.</p></td>
+<td colspan="4"><p>Specifies the identification (ID) for a channel.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td colspan="4"><p>Spi.h</p></td>
@@ -962,7 +983,7 @@ send and / or receive by Channel</p></td>
 <td colspan="4"><p>uint16</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="4"><p>Specifies the identification (ID) for a Job.</p></td>
+<td colspan="4"><p>Specifies the identification (ID) for a job.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td colspan="4"><p>Spi.h</p></td>
@@ -1040,7 +1061,7 @@ are enabled.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="4"><p>Specifies the asynchronous mechanism mode for SPI busses handled asynchronously
-in LEVEL 2</p></td>
+in LEVEL 2.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td colspan="4"><p>Spi.h</p></td>
@@ -1084,7 +1105,7 @@ const Spi_ConfigType* ConfigPtr )</p></td>
 <tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
 <td><p>ConfigPtr</p></td>
 <td><p>Pointer to configuration
-set</p></td>
+set.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters(inout)</strong></p></td>
 <td><p>None</p></td>
@@ -1152,13 +1173,13 @@ void )</p></td>
 <tr class="row-even"><td><p><strong>Return value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: de-initialisation
-command has been accepted</p></td>
+command has been accepted.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
 <td><p>E_NOT_OK: de-initialisation
 command has not been
-accepted</p></td>
+accepted.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>Service for SPI de-initialization.</p></td>
@@ -1225,18 +1246,17 @@ instead.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Return value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
-<td><p>E_OK: de-initialisation
-command has been accepted</p></td>
+<td><p>E_OK: write command
+has been accepted.</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td></td>
-<td><p>E_NOT_OK: de-initialisation
-command has not been
-accepted</p></td>
+<td><p>E_NOT_OK: write command
+has not been accepted.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>Service for writing one or more data to an IB
-SPI Handler/Driver Channel specified by parameter.</p></td>
+SPI Handler/Driver channel specified by parameter.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td><p>Spi.h</p></td>
@@ -1289,13 +1309,13 @@ Spi_SequenceType Sequence )</p></td>
 <tr class="row-even"><td><p><strong>Return value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: Transmission command
-has been accepted</p></td>
+has been accepted.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
 <td><p>E_NOT_OK: Transmission
 command has not been
-accepted</p></td>
+accepted.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>Service to transmit data on the SPI bus.</p></td>
@@ -1348,22 +1368,22 @@ Spi_DataBufferType* DataBufferPtr )</p></td>
 <tr class="row-odd"><td><p><strong>Parameters(out)</strong></p></td>
 <td><p>DataBufferPtr</p></td>
 <td><p>Pointer to destination data
-buffer in RAM</p></td>
+buffer in RAM.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Return value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: read
-command has been accepted</p></td>
+command has been accepted.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
 <td><p>E_NOT_OK: read
 command has not been
-accepted</p></td>
+accepted.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>Service for reading synchronously one or more data
-from an IB SPI Handler/Driver Channel
+from an IB SPI Handler/Driver channel
 specified by parameter.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via</strong></p></td>
@@ -1424,7 +1444,7 @@ received from
 DesDataBufferPtr. Min.: 1.
 Max.: Max of data specified
 at configuration for
-this channel</p></td>
+this channel.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters(inout)</strong></p></td>
 <td><p>DesDataBufferPtr</p></td>
@@ -1438,17 +1458,17 @@ data buffer in RAM.</p></td>
 <tr class="row-even"><td><p><strong>Return value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: Setup
-command has been accepted</p></td>
+command has been accepted.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
 <td><p>E_NOT_OK: Setup
 command has not been
-accepted</p></td>
+accepted.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>Service to setup the buffers and the length of
-data for the EB SPI Handler/Driver Channel
+data for the EB SPI Handler/Driver channel
 specified.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via</strong></p></td>
@@ -1470,8 +1490,7 @@ Name</strong></p></th>
 <tbody>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>Spi_StatusType
-Spi_GetStatus (
-const Spi_ConfigType* ConfigPtr ）</p></td>
+Spi_GetStatus ( void )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
 <td><p>0x06</p></td>
@@ -1527,7 +1546,7 @@ Name</strong></p></th>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>Spi_JobResultType
 Spi_GetJobResult (
-Spi_JobType Job ）</p></td>
+Spi_JobType Job )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
 <td><p>0x07</p></td>
@@ -1563,7 +1582,7 @@ result.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>This service returns the last transmission result
-of the specified Job.</p></td>
+of the specified job.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td><p>Spi.h</p></td>
@@ -1585,7 +1604,7 @@ Name</strong></p></th>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>Spi_SeqResultType
 Spi_GetSequenceResult (
-Spi_SequenceType Sequence ）</p></td>
+Spi_SequenceType Sequence )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
 <td><p>0x08</p></td>
@@ -1621,7 +1640,7 @@ undefined result.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>This service returns the last transmission result
-of the specified Sequence.</p></td>
+of the specified sequence.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td><p>Spi.h</p></td>
@@ -1643,7 +1662,7 @@ Name</strong></p></th>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>void
 Spi_GetVersionInfo (
-Std_VersionInfoType* versioninfo ）</p></td>
+Std_VersionInfoType* versioninfo )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
 <td><p>0x09</p></td>
@@ -1732,13 +1751,13 @@ Spi_SequenceType Sequence )</p></td>
 <tr class="row-even"><td><p><strong>Return value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: Transmission command
-has been accepted</p></td>
+has been accepted.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
 <td><p>E_NOT_OK: Transmission
 command has not been
-accepted</p></td>
+accepted.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>Service to transmit data on the SPI bus.</p></td>
@@ -1770,7 +1789,7 @@ Spi_HWUnitType HWUnit )</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Source</strong></p></td>
-<td colspan="2"><p>AUTOSAR pecification</p></td>
+<td colspan="2"><p>AUTOSAR specification</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Sync/Async</strong></p></td>
 <td><p>Synchronous</p></td>
@@ -1798,7 +1817,7 @@ peripheral (unit) ID.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>This service returns the status of the specified
-SPI Hardware microcontroller pe-ripheral.</p></td>
+SPI Hardware microcontroller peripheral.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td><p>Spi.h</p></td>
@@ -1890,7 +1909,7 @@ Spi_AsyncModeType Mode )</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Reentrancy</strong></p></td>
-<td colspan="2"><p>Non Reentrant</p></td>
+<td colspan="2"><p>No Reentrant</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
 <td><p>Mode</p></td>
@@ -1907,17 +1926,17 @@ Spi_AsyncModeType Mode )</p></td>
 <tr class="row-even"><td><p><strong>Return value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: Setting command
-has been accepted</p></td>
+has been accepted.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
 <td><p>E_NOT_OK: Setting
 command has not been
-accepted</p></td>
+accepted.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>Service to set the asynchronous mechanism mode
-for SPI busses handled asyn-chronously.</p></td>
+for SPI busses handled asynchronously.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via</strong></p></td>
 <td><p>Spi.h</p></td>
@@ -1942,7 +1961,7 @@ Spi_MainFunction_Handling (
 void )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
-<td><p>0x0c</p></td>
+<td><p>0x10</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Source</strong></p></td>
@@ -2009,7 +2028,7 @@ Spi_MainFunction_Handling (
 void )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
-<td><p>0x0c</p></td>
+<td><p>0x10</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Source</strong></p></td>

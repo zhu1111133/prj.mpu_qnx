@@ -1,7 +1,7 @@
 .. generated toc file
 
-
-=
+Recovery Function
+==================
 
 .. toctree::
    :caption: Contents:

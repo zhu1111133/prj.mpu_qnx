@@ -148,33 +148,7 @@ class pack_img(paral):
         if mod["out"] in ["empty"] or part_conf["make_by_other"]:
             mod.info("{} have not img or make by other".format(mod["name"]))
             return
-        
-        # Run pre_cmd (signing commands from JSON).
-        # KMS-signed partitions (bl31, optee, uboot, acore_cfg, vbmeta) have
-        # make_by_other:true so they return above and never reach this call.
         self.run_cmd(mod, part_conf['pre_cmd'])
-
-        # --- KMS safety net: belt-and-suspenders guard against gen_img_raw overwrite ---
-        # Primary protection is make_by_other:true in sub_config_kms/*.json (which already
-        # caused an early return above). This secondary check catches any partition that
-        # somehow bypasses make_by_other. Uses base_name (e.g. 'bl31') not mod.name
-        # (e.g. 'bl31_a') because AB expansion adds the _a/_b suffix at runtime.
-        _kms_enabled = os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n') == 'y'
-        _kms_signed_base_names = {
-            'bl31', 'bl31_r',
-            'optee', 'optee_r',
-            'uboot', 'uboot_r',
-            'acore_cfg', 'acore_cfg_r',
-            'vbmeta', 'vbmeta_r',
-        }
-        _base_name = part_conf.get('base_name', '')
-        if _kms_enabled and _base_name in _kms_signed_base_names:
-            mod.info("[KMS] Safety-net: skipping gen_img_raw for {} (base={}) - preserving KMS-signed image"
-                     .format(mod["name"], _base_name))
-            self.run_cmd(mod, part_conf.get('post_cmd', []), mod["out"])
-            mod.info("make img -> {} success (KMS mode)".format(mod["name"]))
-            return
-        # --- end KMS safety net ---
 
         if part_conf["fs_type"] in ["none", "None", None]:
             self.gen_img_raw(mod, part_conf)

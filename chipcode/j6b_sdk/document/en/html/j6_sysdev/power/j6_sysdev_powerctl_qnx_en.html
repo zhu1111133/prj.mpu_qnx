@@ -61,10 +61,10 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="19.4. J6X PMIC Adaptation" href="j6_sysdev_pmic_en.html" />
+    <link rel="next" title="19.3. J6X PMIC Adaptation" href="j6_sysdev_pmic_en.html" />
     <link rel="prev" title="19.1. J6X Power States" href="j6_sysdev_powerstate_qnx_en.html" />
   
    
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -355,42 +355,42 @@
         <li class="md-nav__item"><a href="#j6-sysdev-power-j6-sysdev-powerctl-qnx-en--page-root" class="md-nav__link">19.2. J6X Power State Control</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#j6x-power-state-control-architecture" class="md-nav__link">19.2.1. J6X Power State Control Architecture</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-shutdown-reboot-flow-control" class="md-nav__link">19.2.2. J6X Shutdown/Reboot Flow Control</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#acore" class="md-nav__link">19.2.2.1. Acore</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#acore-applications" class="md-nav__link">19.2.2.1.1. Acore Applications</a>
+        </li>
+        <li class="md-nav__item"><a href="#shutdown-and-reboot-callbacks" class="md-nav__link">19.2.2.1.2. Shutdown and Reboot Callbacks</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#j6x-shutdown-reboot-sleep-flow-control" class="md-nav__link">19.3. J6X Shutdown/Reboot/Sleep Flow Control</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#acore-shutdown" class="md-nav__link">19.2.2.2. Acore shutdown</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#acore" class="md-nav__link">19.3.1. Acore</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#acore-reboot" class="md-nav__link">19.2.2.2.1. Acore reboot</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#acore-applications" class="md-nav__link">19.3.1.1. Acore Applications</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#shutdown-and-reboot-callbacks" class="md-nav__link">19.3.1.1.1. Shutdown and Reboot Callbacks</a>
-        </li></ul>
-            </nav>
+        <li class="md-nav__item"><a href="#spl-fail" class="md-nav__link">19.2.2.2.1.1. SPL fail</a>
         </li>
-        <li class="md-nav__item"><a href="#acore-shutdown" class="md-nav__link">19.3.1.2. Acore shutdown</a>
+        <li class="md-nav__item"><a href="#bl31-op-tee-panic" class="md-nav__link">19.2.2.2.1.2. BL31/OP-TEE panic</a>
         </li>
-        <li class="md-nav__item"><a href="#acore-reboot" class="md-nav__link">19.3.1.3. Acore reboot</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#spl-fail" class="md-nav__link">19.3.1.3.1. Spl fail</a>
+        <li class="md-nav__item"><a href="#u-boot-panic" class="md-nav__link">19.2.2.2.1.3. U-Boot panic</a>
         </li>
-        <li class="md-nav__item"><a href="#bl31-optee-panic" class="md-nav__link">19.3.1.3.2. Bl31/optee panic</a>
+        <li class="md-nav__item"><a href="#watchdog-timeout" class="md-nav__link">19.2.2.2.1.4. Watchdog timeout</a>
         </li>
-        <li class="md-nav__item"><a href="#uboot-panic" class="md-nav__link">19.3.1.3.3. Uboot panic</a>
+        <li class="md-nav__item"><a href="#reboot-mode" class="md-nav__link">19.2.2.2.1.5. Reboot mode</a>
         </li>
-        <li class="md-nav__item"><a href="#watchdog-timeout" class="md-nav__link">19.3.1.3.4. Watchdog timeout</a>
-        </li>
-        <li class="md-nav__item"><a href="#reboot-mode" class="md-nav__link">19.3.1.3.5. Reboot mode</a>
-        </li>
-        <li class="md-nav__item"><a href="#kernel-reboot-reason" class="md-nav__link">19.3.1.3.6. Kernel reboot reason</a>
+        <li class="md-nav__item"><a href="#kernel-reboot-reason" class="md-nav__link">19.2.2.2.1.6. Kernel reboot reason</a>
         </li></ul>
             </nav>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">19.3.2. MCU</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">19.2.2.3. MCU</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#scmi" class="md-nav__link">19.3.2.1. SCMI</a>
+        <li class="md-nav__item"><a href="#scmi" class="md-nav__link">19.2.2.3.1. SCMI</a>
+        </li></ul>
+            </nav>
         </li></ul>
             </nav>
         </li></ul>
@@ -405,25 +405,11 @@
       <a href="#j6x-power-state-control-architecture" class="md-nav__link">19.2.1. J6X Power State Control Architecture</a>
       
     
-    </li></ul>
-    
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#j6x-shutdown-reboot-sleep-flow-control" class="md-nav__link">19.3. J6X Shutdown/Reboot/Sleep Flow Control</a>
-      <ul class="md-nav__list"> 
-    <li class="md-nav__item">
-    
-    
-      <a href="#acore" class="md-nav__link">19.3.1. Acore</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="#mcu" class="md-nav__link">19.3.2. MCU</a>
+      <a href="#j6x-shutdown-reboot-flow-control" class="md-nav__link">19.2.2. J6X Shutdown/Reboot Flow Control</a>
       
     
     </li></ul>
@@ -432,7 +418,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_pmic_en.html" class="md-nav__link">19.4. J6X PMIC Adaptation</a>
+      <a href="j6_sysdev_pmic_en.html" class="md-nav__link">19.3. J6X PMIC Adaptation</a>
       
     
     </li></ul>
@@ -441,7 +427,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -485,7 +471,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -520,14 +506,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -548,42 +541,42 @@
         <li class="md-nav__item"><a href="#j6-sysdev-power-j6-sysdev-powerctl-qnx-en--page-root" class="md-nav__link">19.2. J6X Power State Control</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#j6x-power-state-control-architecture" class="md-nav__link">19.2.1. J6X Power State Control Architecture</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-shutdown-reboot-flow-control" class="md-nav__link">19.2.2. J6X Shutdown/Reboot Flow Control</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#acore" class="md-nav__link">19.2.2.1. Acore</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#acore-applications" class="md-nav__link">19.2.2.1.1. Acore Applications</a>
+        </li>
+        <li class="md-nav__item"><a href="#shutdown-and-reboot-callbacks" class="md-nav__link">19.2.2.1.2. Shutdown and Reboot Callbacks</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#j6x-shutdown-reboot-sleep-flow-control" class="md-nav__link">19.3. J6X Shutdown/Reboot/Sleep Flow Control</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#acore-shutdown" class="md-nav__link">19.2.2.2. Acore shutdown</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#acore" class="md-nav__link">19.3.1. Acore</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#acore-reboot" class="md-nav__link">19.2.2.2.1. Acore reboot</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#acore-applications" class="md-nav__link">19.3.1.1. Acore Applications</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#shutdown-and-reboot-callbacks" class="md-nav__link">19.3.1.1.1. Shutdown and Reboot Callbacks</a>
-        </li></ul>
-            </nav>
+        <li class="md-nav__item"><a href="#spl-fail" class="md-nav__link">19.2.2.2.1.1. SPL fail</a>
         </li>
-        <li class="md-nav__item"><a href="#acore-shutdown" class="md-nav__link">19.3.1.2. Acore shutdown</a>
+        <li class="md-nav__item"><a href="#bl31-op-tee-panic" class="md-nav__link">19.2.2.2.1.2. BL31/OP-TEE panic</a>
         </li>
-        <li class="md-nav__item"><a href="#acore-reboot" class="md-nav__link">19.3.1.3. Acore reboot</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#spl-fail" class="md-nav__link">19.3.1.3.1. Spl fail</a>
+        <li class="md-nav__item"><a href="#u-boot-panic" class="md-nav__link">19.2.2.2.1.3. U-Boot panic</a>
         </li>
-        <li class="md-nav__item"><a href="#bl31-optee-panic" class="md-nav__link">19.3.1.3.2. Bl31/optee panic</a>
+        <li class="md-nav__item"><a href="#watchdog-timeout" class="md-nav__link">19.2.2.2.1.4. Watchdog timeout</a>
         </li>
-        <li class="md-nav__item"><a href="#uboot-panic" class="md-nav__link">19.3.1.3.3. Uboot panic</a>
+        <li class="md-nav__item"><a href="#reboot-mode" class="md-nav__link">19.2.2.2.1.5. Reboot mode</a>
         </li>
-        <li class="md-nav__item"><a href="#watchdog-timeout" class="md-nav__link">19.3.1.3.4. Watchdog timeout</a>
-        </li>
-        <li class="md-nav__item"><a href="#reboot-mode" class="md-nav__link">19.3.1.3.5. Reboot mode</a>
-        </li>
-        <li class="md-nav__item"><a href="#kernel-reboot-reason" class="md-nav__link">19.3.1.3.6. Kernel reboot reason</a>
+        <li class="md-nav__item"><a href="#kernel-reboot-reason" class="md-nav__link">19.2.2.2.1.6. Kernel reboot reason</a>
         </li></ul>
             </nav>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">19.3.2. MCU</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">19.2.2.3. MCU</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#scmi" class="md-nav__link">19.3.2.1. SCMI</a>
+        <li class="md-nav__item"><a href="#scmi" class="md-nav__link">19.2.2.3.1. SCMI</a>
+        </li></ul>
+            </nav>
         </li></ul>
             </nav>
         </li></ul>
@@ -606,15 +599,14 @@
 <img alt="../../_images/PowerArchitecture_qnx.png" src="../../_images/PowerArchitecture_qnx.png"/>
 <p>The modules are described as follows:</p>
 <ul class="simple">
-<li><p>HSM Power Service: In sleep scenarios, after the HSM monitors that all MCU cores have entered wfi, the HSM core performs its own wfi operation to complete the final sleep procedure.</p></li>
-<li><p>SCMI Service: A high-priority task within the MCU domain that provides SCMI services to the main domain. When the main domain initiates an SCMI request, this service handles protocol parsing and processing.</p></li>
+<li><p>SCMI Service: A high-priority task within the MCU domain that provides SCMI services to the Main domain. When the Main domain initiates an SCMI request, this service handles protocol parsing and processing.</p></li>
 <li><p>pwr_state: A low-priority task within the MCU domain responsible for managing transitions across various power state machines.</p></li>
 <li><p>PMIC drv: The PMIC driver in the MCU domain, implementing power control for chips and peripherals.</p></li>
-<li><p>reboot_ipc: An inter-processor communication module enabling communication between the MCU and main domains, receiving reboot/shutdown/sleep instructions from the MCU domain and executing corresponding functions.</p></li>
+<li><p>reboot_ipc: An inter-processor communication module enabling communication between the MCU and Main domains, receiving reboot/shutdown instructions from the MCU domain and executing corresponding functions.</p></li>
 <li><dl class="simple">
-<dt>reboot: Composed of libshutdown.a and libhb_shutdown.so.</dt><dd><ul>
-<li><p>libshutdown.a shuts down all processes in the system except the process manager.</p></li>
-<li><p>libhb_shutdown.so provides invocation of pre_shutdown.sh and post_shutdown.sh, supports recording and retrieving reboot reasons, and supports notifying BL31 via PSCI.</p></li>
+<dt>reboot: Composed of <code class="docutils literal notranslate"><span class="pre">libshutdown.a</span></code> and <code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code>.</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">libshutdown.a</span></code> shuts down all processes in the system except the process manager.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code> provides invocation of pre_shutdown.sh, supports recording and retrieving reboot reasons, and supports notifying BL31 via PSCI.</p></li>
 </ul>
 </dd>
 </dl>
@@ -622,57 +614,56 @@
 <li><p>BL31: Firmware running at EL3, providing functionalities such as the PSCI library.</p></li>
 </ul>
 </section>
-</section>
-<section id="j6x-shutdown-reboot-sleep-flow-control">
-<h1 id="j6x-shutdown-reboot-sleep-flow-control"><span class="section-number">19.3. </span>J6X Shutdown/Reboot/Sleep Flow Control<a class="headerlink" href="#j6x-shutdown-reboot-sleep-flow-control" title="Link to this heading">¶</a></h1>
+<section id="j6x-shutdown-reboot-flow-control">
+<h2 id="j6x-shutdown-reboot-flow-control"><span class="section-number">19.2.2. </span>J6X Shutdown/Reboot Flow Control<a class="headerlink" href="#j6x-shutdown-reboot-flow-control" title="Link to this heading">¶</a></h2>
 <section id="acore">
-<h2 id="acore"><span class="section-number">19.3.1. </span>Acore<a class="headerlink" href="#acore" title="Link to this heading">¶</a></h2>
+<h3 id="acore"><span class="section-number">19.2.2.1. </span>Acore<a class="headerlink" href="#acore" title="Link to this heading">¶</a></h3>
 <section id="acore-applications">
-<h3 id="acore-applications"><span class="section-number">19.3.1.1. </span>Acore Applications<a class="headerlink" href="#acore-applications" title="Link to this heading">¶</a></h3>
-<p>QNX uses libshutdown.a to handle system service shutdown. The related shutdown or reboot procedures are as follows:</p>
+<h4 id="acore-applications"><span class="section-number">19.2.2.1.1. </span>Acore Applications<a class="headerlink" href="#acore-applications" title="Link to this heading">¶</a></h4>
+<p>QNX uses <code class="docutils literal notranslate"><span class="pre">libshutdown.a</span></code> to handle system service shutdown. The related shutdown or reboot procedures are as follows:</p>
 <ul class="simple">
-<li><p>Shutdown: When Acore receives a shutdown command (poweroff/shutdown), it calls the shutdown_system interface of libshutdown with type SHUTDOWN_SYSTEM. This interface sends signals to all services and waits for them to exit, then calls the board_shutdown interface of hb_shutdown.so to notify BL31, which in turn notifies the MCU to complete the shutdown process.</p></li>
-<li><p>Reboot: When Acore receives a reboot command (reboot), it calls the shutdown_system interface of libshutdown with type SHUTDOWN_REBOOT. This interface sends signals to all services and waits for them to exit, then calls the board_shutdown interface of hb_shutdown.so to notify BL31, which in turn notifies the MCU to complete the reboot process.</p></li>
+<li><p>Shutdown: When Acore receives a shutdown command (poweroff/shutdown), it calls the shutdown_system interface of libshutdown with type SHUTDOWN_SYSTEM. This interface sends signals to all services and waits for them to exit, then calls the board_shutdown interface of <code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code> to notify BL31, which in turn notifies the MCU to complete the shutdown process.</p></li>
+<li><p>Reboot: When Acore receives a reboot command (reboot), it calls the shutdown_system interface of libshutdown with type SHUTDOWN_REBOOT. This interface sends signals to all services and waits for them to exit, then calls the board_shutdown interface of <code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code> to notify BL31, which in turn notifies the MCU to complete the reboot process.</p></li>
 </ul>
+</section>
 <section id="shutdown-and-reboot-callbacks">
-<h4 id="shutdown-and-reboot-callbacks"><span class="section-number">19.3.1.1.1. </span>Shutdown and Reboot Callbacks<a class="headerlink" href="#shutdown-and-reboot-callbacks" title="Link to this heading">¶</a></h4>
-<p>Currently, shutdown and reboot callbacks are registered in the system. When Acore receives a shutdown or reboot command, it executes the pre_shutdown.sh script before closing processes, and runs the post_shutdown.sh script after processes have exited and before the board resets. Users can perform required operations in the pre_shutdown.sh and post_shutdown.sh scripts according to their needs.</p>
+<h4 id="shutdown-and-reboot-callbacks"><span class="section-number">19.2.2.1.2. </span>Shutdown and Reboot Callbacks<a class="headerlink" href="#shutdown-and-reboot-callbacks" title="Link to this heading">¶</a></h4>
+<p>Currently, shutdown and reboot callbacks are registered in the system. When Acore receives a shutdown or reboot command, it executes the pre_shutdown.sh script before closing processes. Users can perform required operations in the pre_shutdown.sh scripts according to their needs.</p>
 </section>
 </section>
 <section id="acore-shutdown">
-<h3 id="acore-shutdown"><span class="section-number">19.3.1.2. </span>Acore shutdown<a class="headerlink" href="#acore-shutdown" title="Link to this heading">¶</a></h3>
+<h3 id="acore-shutdown"><span class="section-number">19.2.2.2. </span>Acore shutdown<a class="headerlink" href="#acore-shutdown" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Command: poweroff/reboot etc</p></li>
 <li><p>Implementation: Power off the entire system</p></li>
 <li><p>Call sequence:</p></li>
 </ul>
 <img alt="../../_images/acore_shutdown_qnx.png" src="../../_images/acore_shutdown_qnx.png"/>
-</section>
 <section id="acore-reboot">
-<h3 id="acore-reboot"><span class="section-number">19.3.1.3. </span>Acore reboot<a class="headerlink" href="#acore-reboot" title="Link to this heading">¶</a></h3>
-<p>During Acore booting and runtime, multiple scenarios may trigger a reboot process. In the current J6x solution, reboots initiated by Acore are by default full system reboots, or different types of reboots can be achieved by specifying different reboot parameters.</p>
+<h4 id="acore-reboot"><span class="section-number">19.2.2.2.1. </span>Acore reboot<a class="headerlink" href="#acore-reboot" title="Link to this heading">¶</a></h4>
+<p>During Acore booting and runtime, multiple scenarios may trigger a reboot process. In the current J6X solution, reboots initiated by Acore are by default full system reboots, or different types of reboots can be achieved by specifying different reboot parameters.</p>
 <section id="spl-fail">
-<h4 id="spl-fail"><span class="section-number">19.3.1.3.1. </span>Spl fail<a class="headerlink" href="#spl-fail" title="Link to this heading">¶</a></h4>
-<p>After the MCU loads the SPL image and brings up Acore, it monitors the DDR initialization status. If DDR initialization times out during the SPL phase—i.e., the MCU’s task polling for the DDR initialization flag times out—the MCU considers this initialization abnormal, records the reason for the abnormal reboot, and triggers a full system reboot.</p>
+<h5 id="spl-fail"><span class="section-number">19.2.2.2.1.1. </span>SPL fail<a class="headerlink" href="#spl-fail" title="Link to this heading">¶</a></h5>
+<p>After the MCU loads the SPL image and brings up Acore, it monitors the DDR initialization status. If DDR initialization times out during the SPL phase (i.e., the MCU’s task polling for the DDR initialization flag times out), the MCU considers this initialization abnormal, records the reason for the abnormal reboot, and triggers a full system reboot.</p>
 <img alt="../../_images/spl_fail.png" src="../../_images/spl_fail.png"/>
 </section>
-<section id="bl31-optee-panic">
-<h4 id="bl31-optee-panic"><span class="section-number">19.3.1.3.2. </span>Bl31/optee panic<a class="headerlink" href="#bl31-optee-panic" title="Link to this heading">¶</a></h4>
-<p>During BL31 or OPTEE initialization, if a panic error occurs, the panic reboot reason is written via SCMI communication between BL31 and the MCU, triggering a full system reboot.</p>
+<section id="bl31-op-tee-panic">
+<h5 id="bl31-op-tee-panic"><span class="section-number">19.2.2.2.1.2. </span>BL31/OP-TEE panic<a class="headerlink" href="#bl31-op-tee-panic" title="Link to this heading">¶</a></h5>
+<p>During BL31 or OP-TEE initialization, if a panic error occurs, the panic reboot reason is written via SCMI communication between BL31 and the MCU, triggering a full system reboot.</p>
 <img alt="../../_images/bl31_optee_panic.png" src="../../_images/bl31_optee_panic.png"/>
 </section>
-<section id="uboot-panic">
-<h4 id="uboot-panic"><span class="section-number">19.3.1.3.3. </span>Uboot panic<a class="headerlink" href="#uboot-panic" title="Link to this heading">¶</a></h4>
-<p>During the uboot initialization process, if a panic occurs or if kernel image loading or verification fails, the system will write a panic reboot request via bl31 and initiate a full system reboot.</p>
+<section id="u-boot-panic">
+<h5 id="u-boot-panic"><span class="section-number">19.2.2.2.1.3. </span>U-Boot panic<a class="headerlink" href="#u-boot-panic" title="Link to this heading">¶</a></h5>
+<p>During the U-Boot initialization process, if a panic occurs or if kernel image loading or verification fails, the system will write a panic reboot request via BL31 and initiate a full system reboot.</p>
 <img alt="../../_images/uboot_panic.png" src="../../_images/uboot_panic.png"/>
 </section>
 <section id="watchdog-timeout">
-<h4 id="watchdog-timeout"><span class="section-number">19.3.1.3.4. </span>Watchdog timeout<a class="headerlink" href="#watchdog-timeout" title="Link to this heading">¶</a></h4>
-<p>When the watchdog monitoring Acore times out, an interrupt is triggered and sent to the MCU’s fchm, which then initiates a reboot. The call sequence is as follows:</p>
+<h5 id="watchdog-timeout"><span class="section-number">19.2.2.2.1.4. </span>Watchdog timeout<a class="headerlink" href="#watchdog-timeout" title="Link to this heading">¶</a></h5>
+<p>When the watchdog monitoring Acore times out, an interrupt is triggered and sent to the MCU’s FCHM, which then initiates a reboot. The call sequence is as follows:</p>
 <img alt="../../_images/watchdog_timeout_qnx.png" src="../../_images/watchdog_timeout_qnx.png"/>
 </section>
 <section id="reboot-mode">
-<h4 id="reboot-mode"><span class="section-number">19.3.1.3.5. </span>Reboot mode<a class="headerlink" href="#reboot-mode" title="Link to this heading">¶</a></h4>
+<h5 id="reboot-mode"><span class="section-number">19.2.2.2.1.5. </span>Reboot mode<a class="headerlink" href="#reboot-mode" title="Link to this heading">¶</a></h5>
 <p>Currently, the default behavior during reboot is a full system reboot. However, in certain special scenarios, different types of reboots may be required, such as a full system shutdown. In such cases, different reboot behaviors can be achieved through the reboot mode mechanism.</p>
 <p>The function int32_t shutdown_mode_set(uint32_t mode) is used to set the reboot mode, which notifies the MCU of the desired reboot type via SCMI.</p>
 <p>Reference implementation code:</p>
@@ -700,17 +691,17 @@
 <tr class="row-odd"><td><p>Command</p></td>
 <td><p>Functionality</p></td>
 </tr>
-<tr class="row-even"><td><p>reboot/reboot -S reboot</p></td>
+<tr class="row-even"><td><p>reboot</p></td>
 <td><p>Full system reboot</p></td>
 </tr>
-<tr class="row-odd"><td><p>poweroff/reboot -S system</p></td>
+<tr class="row-odd"><td><p>poweroff</p></td>
 <td><p>Full system shutdown</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="kernel-reboot-reason">
-<h4 id="kernel-reboot-reason"><span class="section-number">19.3.1.3.6. </span>Kernel reboot reason<a class="headerlink" href="#kernel-reboot-reason" title="Link to this heading">¶</a></h4>
+<h5 id="kernel-reboot-reason"><span class="section-number">19.2.2.2.1.6. </span>Kernel reboot reason<a class="headerlink" href="#kernel-reboot-reason" title="Link to this heading">¶</a></h5>
 <p>When initiating a reboot, it is necessary to record the current reboot reason. Currently, the reboot reason set via the int32_t shutdown_reason_set(uint32_t reason) interface supports two types: panic and reboot. After a panic exception is triggered, the reason is recorded as kpanic; all other reboots are recorded as kreboot.</p>
 <p>Reference implementation code:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/hardware/basesys-qnx/hb_reboot/libhb_shutdown/hb-syscon-reboot-reason.c
@@ -728,28 +719,29 @@
 </section>
 </section>
 <section id="mcu">
-<h2 id="mcu"><span class="section-number">19.3.2. </span>MCU<a class="headerlink" href="#mcu" title="Link to this heading">¶</a></h2>
-<p>When the MCU notifies Acore to shut down, reboot, or enter sleep mode, the following procedure is executed:</p>
+<h3 id="mcu"><span class="section-number">19.2.2.3. </span>MCU<a class="headerlink" href="#mcu" title="Link to this heading">¶</a></h3>
+<p>When the MCU notifies Acore to shut down or reboot, the following procedure is executed:</p>
 <img alt="../../_images/mcu_notify_acore_qnx.png" src="../../_images/mcu_notify_acore_qnx.png"/>
 <p>The process mainly consists of the following steps:</p>
 <ul class="simple">
-<li><p>pwr_state sends a reboot, shutdown, or sleep notification to Acore via IPC.</p></li>
-<li><p>After reboot_ipc receives the message, it parses and processes it. If the message contains an expected shutdown, reboot, or sleep command, the corresponding command is invoked.</p></li>
-<li><p>libshutdown.a and libhb_shutdown.so handle the reboot, shutdown, or sleep procedure.</p></li>
-<li><p>libhb_shutdown.so uses the PSCI framework to manage the reboot, shutdown, or sleep procedure.</p></li>
-<li><p>The BL31 PSCI library handles the reboot, shutdown, or sleep procedure and sends an SCMI notification to the MCU via IPC.</p></li>
+<li><p>pwr_state sends a reboot or shutdown notification to Acore via IPC.</p></li>
+<li><p>After reboot_ipc receives the message, it parses and processes it. If the message contains an expected shutdown or reboot command, the corresponding command is invoked.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libshutdown.a</span></code> and <code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code> handle the reboot or shutdown procedure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code> uses the PSCI framework to manage the reboot or shutdown procedure.</p></li>
+<li><p>The BL31 PSCI library handles the reboot or shutdown procedure and sends an SCMI notification to the MCU via IPC.</p></li>
 <li><p>The MCU SCMI service parses the SCMI message and notifies pwr_state to perform the corresponding state transition.</p></li>
 <li><p>The PMIC driver is invoked to complete power control.</p></li>
 </ul>
 <p>For MCU samples, refer to: <a class="reference internal" href="../../sample_doc/platform_samples/sample_doc_platform_samples_power_control_qnx_en.html"><span class="doc">Power Management Usage Examples</span></a></p>
 <section id="scmi">
-<h3 id="scmi"><span class="section-number">19.3.2.1. </span>SCMI<a class="headerlink" href="#scmi" title="Link to this heading">¶</a></h3>
+<h4 id="scmi"><span class="section-number">19.2.2.3.1. </span>SCMI<a class="headerlink" href="#scmi" title="Link to this heading">¶</a></h4>
 <p>SCMI (System Control and Management Interface) is a standardized protocol provided by ARM for communication between multi-processors and system management components within a system.
 In the J6X system, the SCMI protocol is implemented based on IPC inter-processor communication between Acore and MCU, where Acore acts as the SCMI client and MCU provides the SCMI service, offering power management-related processing for Acore.</p>
 <p>SCMI Service implementation code path: <code class="docutils literal notranslate"><span class="pre">mcu/McalCdd/Common/Power/scp/PowerManagement/Scmi</span></code>.</p>
 <p>Official ARM documentation link:
 <a class="reference external" href="https://developer.arm.com/documentation/den0056/e/?lang=en">Arm System Control and Management Interface
 Platform Design Document</a></p>
+</section>
 </section>
 </section>
 </section>
@@ -778,12 +770,12 @@ Platform Design Document</a></p>
             </a>
           
           
-            <a href="j6_sysdev_pmic_en.html" title="19.4. J6X PMIC Adaptation"
+            <a href="j6_sysdev_pmic_en.html" title="19.3. J6X PMIC Adaptation"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">19.4. </span>J6X PMIC Adaptation </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">19.3. </span>J6X PMIC Adaptation </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -801,7 +793,7 @@ Platform Design Document</a></p>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

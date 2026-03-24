@@ -8,9 +8,9 @@ MPU功能是属于ARM R52上的功能，具体的功能细节可以参考ARM R52
 
 1. 在J6X上，MPU有24个region可以配置。
 
-2. 在启动代码中和J6相关重要寄存器等配置在 :doc:`MCU最小系统开发 <../../mcu_os_dev_guide/j6_sysdev_mcu>` 有说明。
+2. J6相关重要寄存器的配置在启动代码中已有说明，详见 :doc:`MCU最小系统开发 <../../mcu_os_dev_guide/j6_sysdev_mcu>` 。
 
-3.  每个MPU region的范围不能有重叠，有重叠时，当MCU访问到重叠区域会产生abort异常。
+3. 每个MPU region的范围不能有重叠，有重叠时，当MCU访问到重叠区域会产生abort异常。
 
 4. 每个region的范围最小有64bytes。
 
@@ -24,9 +24,8 @@ MPU API使用说明
 .. code:: c
 
     // 配置MPU的region 0的起止地址，注意end addr低5bits是0
-    // MPU硬件在判断范围时会自动补充1，
-    // 所以设置的地址是0xcdfffc0，实际会被硬件做地址判断时自动补全到0xcdfffff
-    if (E_NOT_OK == MPU_SetRegionAddr(MPU_R52_EL1, 0, 0xc800000, 0xcdfffc0)){
+    // 设置的结束地址是0x400fffc0，实际会被硬件做地址判断时自动补全到0x400fffff
+    if (E_NOT_OK == MPU_SetRegionAddr(MPU_R52_EL1, 0, 0x40000000, 0x400fffc0)){
         LogSync("set region0 addr failed\r\n");
         return;
     }
@@ -43,17 +42,17 @@ MPU API使用说明
 
     // 将region0这个范围设置成outer shareable
     if (E_NOT_OK == MPU_SetRegionShareability(MPU_R52_EL1, 0, SH_OUTER_SHAREABLE)) {
-        LogSync("set region0 outer shable failed\r\n");
+        LogSync("set region0 outer shareable failed\r\n");
         return;
     }
-    LogSync("set region outer shareble success\r\n");
+    LogSync("set region outer shareable success\r\n");
 
     // 将region0设置成可执行，也就是代码可以对应地址空间上执行
     if (E_NOT_OK == MPU_SetRegionExecutable(MPU_R52_EL1, 0, EXECUTABLE)) {
-        LogSync("set region0 excutable failed\r\n");
+        LogSync("set region0 executable failed\r\n");
         return;
     }
-    LogSync("set region0 excutable\r\n");
+    LogSync("set region0 executable\r\n");
 
     // 选择region0的attribute index
     // 每个attr对应的含义需要参考MAIR0/MAIR1两个寄存器内的值

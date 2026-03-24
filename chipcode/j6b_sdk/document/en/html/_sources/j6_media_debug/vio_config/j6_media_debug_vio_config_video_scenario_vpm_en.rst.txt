@@ -13,7 +13,7 @@ J5 Configuration Framework
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 In J5, the VPM configuration involves two files: ``vpm_config.json`` and ``cim_config.json``. An example of the content is as follows:
 
-- J5 vpm_config.json: 
+- J5 vpm_config.json:
 
 .. code:: json
 
@@ -31,7 +31,7 @@ In J5, the VPM configuration involves two files: ``vpm_config.json`` and ``cim_c
       }
    }
 
-- J5 cim_config.json: 
+- J5 cim_config.json:
 
 .. code:: json
 
@@ -54,12 +54,12 @@ In J6X, there is only ``vpm_config.json``, which includes the CIM configuration 
 
    {
       "pipeline0": {
-         "bind": [  
+         "bind": [
             {
-                  "source": "vin_node0",     
+                  "source": "vin_node0",
                   "src_out_channel": 1,
-                  "destination": "isp_node0", 
-                  "dst_input_channel": 0 
+                  "destination": "isp_node0",
+                  "dst_input_channel": 0
             },
          "..."
          ],
@@ -72,9 +72,6 @@ In J6X, there is only ``vpm_config.json``, which includes the CIM configuration 
          "isp_node0": {
             "..."
          },
-         "ynr_node0": {
-            "..."
-         },
          "pym_node0": {
             "..."
          },
@@ -84,25 +81,14 @@ In J6X, there is only ``vpm_config.json``, which includes the CIM configuration 
       }
    }
 
-
-The modules within the channel are represented as nodes, including vin, isp, ynr, pym, gdc, etc.
+The modules within the channel are represented as nodes, including vin, isp, pym, gdc, etc.
 
 If binding is needed between nodes, it must be described in the bind configuration. The bind function indicates a strong connection between modules. If modules are connected offline, their buffers are not visible at the user layer.
 
-.. note::
 
-	Camsys supports up to 64 software pipeline IDs. According to the scene and module characteristics, they can usually be divided and used. The suggestions are as follows: 
+.. _vps_channel_configuration:
 
-	Pipeline [0-23] is used for the path configuration with VIN and ISP modules. When the path has VIN and ISP, only the pipeline IDs within this range can be used. 
-
-	It is recommended to use pipeline [24-55] when in feedback scenarios for GDC and PYM modules.
-
-	Pipeline [56-63] is only for automatic allocation by stitch and idu. Users are not aware of it. It is recommended to keep it.
-
-
-.. _vpm_channel_configuration:
-
-VPM Channel Configuration
+VPS Channel Configuration
 ------------------------------------------
 -  Main VPM configuration, e.g., vpm\_config.json
 
@@ -114,7 +100,8 @@ VPM Channel Configuration
 
 The following provides an example configuration:
 
-The channel is cim->online->isp->online->ynr->online->pym:
+The channel is cim->online->isp->online->pym:
+
 
 .. code:: json
 
@@ -122,8 +109,8 @@ The channel is cim->online->isp->online->ynr->online->pym:
       "pipeline0": {
          "bind": [                           // Define data binding relationships between modules in the pipeline.
             {
-               "source": "vin_node0",        // Source node to be bound.       
-               "src_out_channel": 1,         // Output channel of the source node to be bound:     
+               "source": "vin_node0",        // Source node to be bound.
+               "src_out_channel": 1,         // Output channel of the source node to be bound:
                                                    // 0: Main channel DMA output.
                                                    // 1: Online hardware output.
                                                    // 3 ~ X: Arranged according to actual IP output DDR capability.
@@ -131,18 +118,12 @@ The channel is cim->online->isp->online->ynr->online->pym:
                "dst_input_channel": 0        // Input channel of the target node to be bound, currently all are 0.
             },
             {
-               "source": "isp_node0",
-               "src_out_channel": 1,
-               "destination": "ynr_node0",
-               "dst_input_channel": 0
-            },
-            {
-               "source": "ynr_node0",
-               "src_out_channel": 1,
-               "destination": "pym_node0",
-               "dst_input_channel": 0
+                "source": "isp_node0",
+                "src_out_channel": 1,
+                "destination": "pym_node0",
+                "dst_input_channel": 0
             }
-         ],                                  // pipeline0 runs with vflow data stream: cim->online->isp->online->ynr->online->pym.
+         ],                                  // pipeline0 runs with vflow data stream: cim->online->isp->online->pym.
          "vin_node0": {                      // CIM module configuration.
             "cim": {
                "input": {                    // Input configuration, two types: MIPI and DDR feedback.
@@ -151,8 +132,8 @@ The channel is cim->online->isp->online->ynr->online->pym:
                      "width": 640,           // Image width.
                      "height": 480,          // Image height.
                      "format": 44,           // Image input format, 44: RAW, 30: YUV.
-                     "vc_index": 0,          // CIM virtual channel, IPI index (0 ~ 3).
-                     "rx_index": 1,          // CIM hardware ID, CPE0 is 0, CPE1 is 1, CPELite is 4.
+                     "vc_index": 0,          // CIM virtual channel, CIM0 IPI index (0 ~ 1), CIM4 IPI index (0 ~ 3).
+                     "rx_index": 0,          // CIM hardware ID, CPE0 is 0, CPELite is 4.
                      "y_uv_swap": 0,         // Y, UV swap format.
                      "function": {
                         "enable_frame_id": 1,   // Enable frame ID control count, 1: Enable, 0: Disable. The frame ID is enabled by default.
@@ -176,7 +157,7 @@ The channel is cim->online->isp->online->ynr->online->pym:
                "output": {                   // Output configuration, can output to DDR, ISP, PYM.
                   "cim_isp": {               // DDR main channel configuration.
                      "cim_isp_flyby": 1,     // Direct connection to ISP, 1: CIM online to ISP, 0: DDR to ISP.
-                     "ddr_enable": 0,        // DDR to ISP, 1: DDR to ISP.
+                     "ddr_enable": 0,        // DDR to ISP, 1: DDR to ISP; J6B CIM0 IPI0 (other IPIs work) main channel cannot write to DDR, ROI channel can be used to write to DDR
                      "buf_num": 6,           // Number of output buffers.
                      "format": 44,           // Image output format, e.g., 44: RAW12, 30: YUV-8b.
                      "wstride": 640,         // Output image stride (set to 0 for automatic 16-alignment, configure 32-alignment if bound to ISP).
@@ -198,7 +179,7 @@ The channel is cim->online->isp->online->ynr->online->pym:
                   },
                   "roi": {                      // ROI channel configuration, if needed.
                      "roi_en": 0,               // Enable ROI data, 0: Disable, 1: Enable.
-                     "roi_x": 12,               // Starting x coordinate of ROI output crop.
+                     "roi_x": 12,               // Starting x coordinate of ROI output crop. (4-byte aligned）
                      "roi_y": 12,               // Starting y coordinate of ROI output crop.
                      "roi_width": 640,          // ROI output width.
                      "roi_height": 480,         // ROI output height.
@@ -223,10 +204,12 @@ The channel is cim->online->isp->online->ynr->online->pym:
                      "pack_mode": 0,            // Enable pack, defaults to pack if not configured.
                   }
                }
+               "vcon": "/app/testcase/S09_VPS/testsuite/cfg/j6x_cfg/1v_cpe0_tp_cim0_ddr_roi_4k/vcon.json",  // When the file name length is less than 256 characters, a relative path may be used, and it will be resolved relative to the directory of the main JSON file.
+               "lpwm": "/app/testcase/S09_VPS/testsuite/cfg/j6x_cfg/1v_cpe0_tp_cim0_ddr_roi_4k/lpwm.json"   // When the file name length is less than 256 characters, a relative path may be used, and it will be resolved relative to the directory of the main JSON file.
             }
          },
          "isp_node0": {
-            "hw_id": 1,                      // ISP hardware module ID: Matrix 6E/M (0 ~ 1).
+            "hw_id": 0,                      // ISP hardware module ID：J6B (0)
             "slot_id": 0,                    // ISP hardware channel ID, range:
                                                    // When `sched_mode` is set to 1: CIM online ISP (0 ~ 3) corresponds one-to-one with CIM `vc_index`. CIM DDR ISP (4 ~ 11).
                                                    // When `sched_mode` is set to 2: `slot_id` is fixed at 0, CIM `vc_index` can be set from 0 ~ 3 based on actual sensor connection.
@@ -234,8 +217,8 @@ The channel is cim->online->isp->online->ynr->online->pym:
                                                    // 1: Manual mode (multi-channel input requires ISP manual mode).
                                                    // 2: Passthrough mode (only single-channel CIM input is supported).
             "hdr_mode": 1,                   // Enable HDR mode: 0 - linear, 1 - native (PWL).
-            "width": 640,                    // ISP input width, with a maximum of 4096 (Matrix 6E/M).
-            "height": 480,                   // ISP input height, with a maximum of 2160 (Matrix 6E/M).
+            "width": 640,                    // ISP input width.
+            "height": 480,                   // ISP input height.
             "frame_rate": 30,                // Expected sensor frame rate, used for ISP proc information debugging.
             "input_crop_enable": 0,          // Enable ISP input crop.
             "input_crop_x": 0,               // Starting x coordinate of ISP input crop.
@@ -248,13 +231,13 @@ The channel is cim->online->isp->online->ynr->online->pym:
             "output_crop_width": 0,          // Width of ISP output crop.
             "output_crop_height": 0,         // Height of ISP output crop.
             "in_buf_noclean": 0              // Default value is 1. 0: The input buffer will perform a flush cache operation. 1: The input buffer will not perform a flush cache operation.
-            "out_buf_noinvalid": 0           // Default value is 0. 0: The output buffer will perform an invalid cache operation. 1: The output buffer will not perform an invalid cache operation.
-            "out_buf_noncached": 0           // Default value is 1. 0: Output buffer does not enable non-cache memory allocation, actual type is cache. 1: Output buffer enables non-cache memory allocation, actual type is non-cache.
+            "out_buf_noinvalid": 0           // Default value is 1. 0: The output buffer will perform an invalid cache operation. 1: The output buffer will not perform an invalid cache operation.
+            "out_buf_noncached": 0           // Default value is 0. 0: Output buffer does not enable non-cache memory allocation, actual type is cache. 1: Output buffer enables non-cache memory allocation, actual type is non-cache.
             "in_buf_noncached": 0            // Default value is 0; 0: Input buffer (generally feedback buffer) does not enable non-cache memory allocation, actual type is cache. 1: Input buffer enables non-cache memory allocation, actual type is non-cache.
             "isp_stream_output": 1,          // Enable ISP online output to PYM (in J5 it's called isp_stream_output_format):
                                                    // 0: Disable, not online to PYM.
                                                    // 1: Online to PYM (HW0: output format yuv422. HW1: output format yuv420).
-            "isp_dma_output_format": 0,      // ISP DMA output format, see the ISP Output Format section below. 
+            "isp_dma_output_format": 0,      // ISP DMA output format, see the ISP Output Format section below.
                                                 // When isp_stream_output is enabled,
                                                 // the yuv format of isp_dma_output_format must match that of online to PYM,
                                                 // i.e., HW0 can only output yuv422, HW1 can only output yuv420, and this does not affect the RAW data output.
@@ -262,61 +245,61 @@ The channel is cim->online->isp->online->ynr->online->pym:
             "buf_num": 0,                    // Number of ISP DMA output buffers.
                                                 // Configured when isp_dma_output_format is not 0. Generally, 6 buffers are recommended.
             "fb_buf_num": 0,                 // Hidden attribute, default value is 3, number of ISP input buffers for feedback scenarios.This is only valid when slot_id>=4.
-            "isp_sw_ctrl": 3,                // Hidden attribute, default value is 3, bit0-ae_stat_buf_en, bit1-awb_stat_buf_en, bit2-ae5bin_stat_buf_en, bit3-ctx_buf_en.
+            "isp_sw_ctrl": 7,                // Hidden attribute, default value is 7, bit0-ae_stat_buf_en, bit1-awb_stat_buf_en, bit2-ae5bin_stat_buf_en, bit3-ctx_buf_en.
+            "ae_buf_num": 4,                 // Hidden attribufe，default value is 4，effective range is 2-64. This is only valid when the corresponding bit of isp_sw_ctrl is enabled.
+            "awb_buf_num": 4,                // Hidden attribufe，default value is 4，effective range is 2-64. This is only valid when the corresponding bit of isp_sw_ctrl is enabled.
+            "ae5bin_buf_num": 4,             // Hidden attribufe，default value is 4，effective range is 2-64. This is only valid when the corresponding bit of isp_sw_ctrl is enabled.
+            "ctx_buf_num": 12,               // Hidden attribufe，default value is 12，effective range is 2-64. This is only valid when the corresponding bit of isp_sw_ctrl is enabled.
             "output_raw_level": 0,           // Hidden attribute, default value is 0. Configure to choose the position of RAW output based on the output format. Different positions correspond to different bit widths.
             "work_mode": 0,                  // ISP working mode, hidden attribute, 0 by default:
                                                    // 0: Normal mode, used in sensor scenarios, ISP feedback scenarios, and dummy sensor scenarios.
                                                    // 1: isp_tpg mode, ISP uses its own TPG.
-                                                   // 2: cim_tpg mode, uses CIM's TPG and only indicates the ISP's buffer request. TPG-related configurations depend on CIM configurations.            
+                                                   // 2: cim_tpg mode, uses CIM's TPG and only indicates the ISP's buffer request. TPG-related configurations depend on CIM configurations.
             "isp_combine_mode": 1,           // ISP master-slave mode setting:
                                                    // 0: (ISP_CHANNEL_MODE_NORMAL), current ISP mode is normal.
                                                    // 1: (ISP_CHANNEL_MODE_MASTER), current ISP mode is master.
                                                    // 2: (ISP_CHANNEL_MODE_SLAVE), current ISP mode is slave.
-            "isp_bind_hw_id": 1,             // Bind channel of ISP master-slave mode.                             
+            "isp_bind_hw_id": 1,             // Bind channel of ISP master-slave mode.
             "isp_bind_slot_id": 5,           // Bind channel of ISP master-slave mode.
                                                 // When isp_combine_mode=0, "isp_bind_hw_id" and "isp_bind_slot_id" have no practical significance.
                                                 // When isp_combine_mode=1, "isp_bind_hw_id" and "isp_bind_slot_id" means the hw_id and slot_id of the slave device.
                                                 // When isp_combine_mode=2, "isp_bind_hw_id" and "isp_bind_slot_id" means hw_id and slot_id of the master device.
          },
-         "ynr_node0": {
-            "config": {
-               "hw_id": 1,                   // YNR hardware module ID: Matrix 6E/M (1).
-               "link_mode": 1,               // Link mode: 1 - ISP manual, 2 - Single-channel online, 3 - Offline mode.
-               "slot_id": 0,                 // Must match the ISP slot id.
-               "ch_img_width": 640,          // Image width: Matrix 6E/M-[8-2048].
-               "ch_img_height": 480,         // Image height: Matrix 6E/M-[8-2048].
-                "nr2d_en": 0,                // Enable 2D noise reduction.
-                "nr3d_en": 0,                // Enable 3D noise reduction.
-            }
-         },
          "pym_node0": {
             "common": {
-               "hw_id": 1,                   // PYM hardware module ID: Matrix 6E/M (0, 1, 4).
+               "hw_id": 0,                   // PYM hardware module ID：J6B (0, 4).
                "pym_mode": 3,                // PYM working mode,
-                                                   // 1: Manual mode, online link, the previous module is software-triggered.                             
-                                                   // 2: Single-channel online (hardware direct connection from previous module to PYM) mode.                                                                     
+                                                   // 1: Manual mode, online link, the previous module is software-triggered.
+                                                   // 2: Single-channel online (hardware direct connection from previous module to PYM) mode.
                                                    // 3: Offline mode (Input: YUV420SP, Output: YUV420SP).
-               "slot_id": 0,                 // PYM hardware channel ID [0-7]. If in TDMF mode, must match ISP slot ID. otherwise, it can be left unconfigured.
+               "slot_id": 0,                 //PYM hardware channel ID [0–7]. In TDMF mode, it must be consistent with the ISP slot ID. For other modes, this field is optional; however, TDMF mode is currently not supported.
                "output_buf_num": 6,          // Number of output buffers. In PYM offline mode, the number of feedback buffers is allocated according to this number by default.
                "in_buf_noclean": 0,          // Default value is 1. 0: The input buffer will perform a flush cache operation. 1: The input buffer will not perform a flush cache operation.
-               "out_buf_noinvalid": 0,       // Default value is 0. 0: The output buffer will perform an invalid cache operation. 1: The output buffer will not perform an invalid cache operation.
-               "out_buf_noncached": 0,       // Default value is 1. 0: Output buffer does not enable non-cache memory allocation, actual type is cache. 1: Output buffer enables non-cache memory allocation, actual type is non-cache.
+               "out_buf_noinvalid": 0,       // Default value is 1. 0: The output buffer will perform an invalid cache operation. 1: The output buffer will not perform an invalid cache operation.
+               "out_buf_noncached": 0,       // Default value is 0. 0: Output buffer does not enable non-cache memory allocation, actual type is cache. 1: Output buffer enables non-cache memory allocation, actual type is non-cache.
                "in_buf_noncached": 0,        // Default value is 0; 0: Input buffer (generally feedback buffer) does not enable non-cache memory allocation, actual type is cache. 1: Input buffer enables non-cache memory allocation, actual type is non-cache.
                "pingpong_ring": 0,           // Default value is 0. 0: The underlying buffer will not be reserved and it will pause output after use. 1: The underlying buffer will reserve 2 buffers for rotation.
                "layer_num_trans_next": 0     // The layer index transmitted to the subsequent module. For example, 0 represents the 0th layer of DS, and 1 represents the 1st layer of DS.
                "timeout": 1000               // The timeout for retrieving PYM data, in milliseconds. If not configured, the default is 4000ms.
             },
             "chn": {
-               "src_in_width": 1920,         // Input width (Max 4096, Min 32), must be an even number, and this requirement applies to the following dimensions as well.
-               "src_in_height": 1080,        // Height of original image input (Max 4096, Min 32).
+               "src_in_width": 1920,         // Input width ( Min 32), must be an even number, and this requirement applies to the following dimensions as well.
+               "src_in_height": 1080,        // Height of original image input (Min 32).
+               "format": 0,                  // PYM layer format, default is 0
+                                             // 0: yuv_8bit
+                                             // 1: yuv_10bit
+                                             // 2: yuv_12bit
+                                             // When set to 1 or 2, ensure that the y_stride of both input and output is at least twice the width.
                "src_in_stride_y": 1920,      // Input stride, must be 16-bit aligned.
                "src_in_stride_uv": 1920,     // Input stride, must be 16-bit aligned.
                "bl_max_layer_en": 5,         // When selecting BL layers in DS, this value must be greater than the selected layer number.
+                                             // pym0: 4 bl layers，5 ds layers
+                                             // pym4：3 bl layers, 3 ds layers
                "ds_roi_en": 31,              // Enable DS layer output, a total of 6 layers. Enabled by bit position.
                "ds_roi_uv_bypass": 0,        // Enable DS layer UV plane output bypass, and enabled by bit position.
                "ds_roi": [
                   {
-                     "ds_roi_layer": 0,         // When selecting the source layer, it can only be set to 0. When selecting BL layers, it can be set to layers 0~4.
+                     "ds_roi_layer": 0,         // When selecting the source layer, it can only be set to 0. When selecting BL layers, pym0 supports layers 0~3.
                      "ds_roi_sel": 0,           // Select the data source of the source layer: 0 - source layer, 1 - BL layer.
                      "ds_roi_start_top": 0,     // Limited to the maximum width of the selected input layer.
                      "ds_roi_start_left": 0,    // Limited to the maximum height of the selected input layer.
@@ -391,10 +374,15 @@ The channel is cim->online->isp->online->ynr->online->pym:
             }
          },
          "gdc_node0": {
+            "hw_id": 0,                      // GDC hardware module ID, default is 0
             "input_width": 640,              // Width of GDC input image, must be 16-bit aligned.
             "input_height": 480,             // height of GDC input image.
             "output_width": 640,             // Width of GDC output image.
             "output_height": 480,            // height of GDC output image.
+             "format": 0,                    // GDC image format, default is 0.
+                                             // 0 yuv_8bit,
+                                             // 1 yuv_10bit,
+                                             // 2 yuv_12bit;
             "buf_num": 8,                    // Number of GDC output buffers.
             "fb_buf_num": 8                  // Number of GDC input buffers.
          }
@@ -433,19 +421,19 @@ The channel involves GDC's two output bindings to IDU's two YUV image layers inp
          },
          "idu_node0": {
             "idu_node_id": 0,
-            "cfg_file": "idu_config.json" 
+            "cfg_file": "idu_config.json"
          }
       },
       "pipeline1": {
          "bind": [
             {
-               "source": "gdc_node1",
+               "source": "gdc_node0",
                "src_out_channel": 0,
                "destination": "idu_node0",
                "dst_input_channel": 1         // IDU input channel 1
             }
          ],
-         "gdc_node1": {
+         "gdc_node0": {
             "input_width": 1920,
             "input_height": 1080,
             "output_width": 1920,
@@ -472,13 +460,9 @@ Typical Binding Relationships
 +       +---------------+--------------------------------+
 |       | offline       | ISP/PYM                        |
 +-------+---------------+--------------------------------+
-| ISP   | online        | YNR/PYM                        |
+| ISP   | online        | PYM                            |
 +       +---------------+--------------------------------+
 |       | offline       | PYM/GDC                        |
-+-------+---------------+--------------------------------+
-| YNR   | online        | PYM                            |
-+       +---------------+--------------------------------+
-|       | offline       | NA                             |
 +-------+---------------+--------------------------------+
 | PYM   | online        | NA                             |
 +       +---------------+--------------------------------+
@@ -493,13 +477,15 @@ Typical Binding Relationships
 
 ISP Module ID
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 +--------------------------------+----------------------------------------------------------------------------------+
 |      ISP Module Parameter      |                             Description                                          |
 +================================+==================================================================================+
-| Hardware Module ID ("hw_id")   | ISP hardware module ID: Matrix 6E/M (0 ~ 1).                                     |
+| Hardware Module ID ("hw_id")   | ISP hardware module ID: J6B (0).                                                 |
 +--------------------------------+----------------------------------------------------------------------------------+
 | Software Module ID ("slot_id") | ISP channel ID: CIM online ISP (0 ~ 3), CIM DDR ISP (4 ~ 11).                    |
 +--------------------------------+----------------------------------------------------------------------------------+
+
 
 ISP Scheduling Mode
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -547,13 +533,15 @@ ISP Master-Slave Mode
 ISP Output Format
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+
 +--------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | Hardware Direct Connection Enable of ISP Next Module ("isp_stream_output")           |                                                 Description                                                                                                                          |
 +======================================================================================+======================================================================================================================================================================================+
 | 0 (STREAM_OUTPUT_MODE_DISABLE)                                                       | Disables hardware direct connection output of ISP next module (data sent to DDR).                                                                                                    |
 +--------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| 1 (STREAM_OUTPUT_MODE_ENABLE)                                                        | Enables hardware direct connection output of ISP next module (OTF), which affects DDR output. HW0 can only output YUV422, HW1 can only output YUV420, RAW data format is unaffected. |
+| 1 (STREAM_OUTPUT_MODE_ENABLE)                                                        | Enables hardware direct connection output of ISP next module (OTF), can only output YUV422 formats.                                                                                  |
 +--------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
 
 +---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
 | ISP Output Format ("isp_dma_output_format")       |                                    Description                                                                                                        |
@@ -594,6 +582,14 @@ ISP Output Format
 +---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
 | 17 (AXI_OUTPUT_MODE_YUV422_RAW16_LSB)             | Simultaneously output YUV422 and RAW16, where the RAW16 data format is zero-padded with high bits and aligned with low bits for valid data.           |
 +---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 18 (AXI\_OUTPUT\_MODE\_YUV420\_10\_8\_8)          | Output in YUV420_10_8_8 format.                                                                                                                       |
++---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 19 (AXI\_OUTPUT\_MODE\_YUV420\_12\_8\_8)          | Output in YUV420_12_8_8 format.                                                                                                                       |
++---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 20 (AXI\_OUTPUT\_MODE\_YUV422\_10\_8\_8)          | Output in YUV422_10_8_8 format.                                                                                                                       |
++---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 21 (AXI\_OUTPUT\_MODE\_YUV422\_12\_8\_8)          | Output in YUV422_12_8_8 format.                                                                                                                       |
++---------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 .. note::
 
@@ -631,4 +627,4 @@ PYM Mode
 
 Appendix
 ---------------------
-For J6X camera related configuration file parameters, see :ref:`VIN config description <vin_config_description>`.
+For J6X camera related configuration file parameters, see :ref:`VIN Configuration <vin_config_description>`.

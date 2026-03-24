@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*
  *	  J6X veerpom mapping
  *
@@ -70,7 +71,7 @@ static int get_boot_mode(void)
 
 	fd_bootmode=open("/sys/class/boardinfo/bootdevice_name", O_RDONLY);
     if (fd_bootmode < 0) {
-        ERROR("Error: open bootdevice_name fail\n");
+        ERROR("Error: open bootdevice_name fail %d\n", fd_bootmode);
         return  -1;
     }
 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
@@ -79,6 +80,7 @@ static int get_boot_mode(void)
 	if (ret < 0)
 		return -1;
 
+	// coverity[cert_str32_c_violation:SUPPRESS]
 	if(strcmp("mmc0", bootdevice_name) == 0) {
 		blk_sector_size = SECTOR_SIZE_MMC;
 		return PIN_2ND_EMMC;
@@ -113,7 +115,9 @@ static int veeprom_write_log(const char *log)
 //coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
 //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
     if (!veeprom_file) return -1;
+	// coverity[cert_err33_c_violation:SUPPRESS]
 	fprintf(veeprom_file, "%s", log);
+	// coverity[cert_err33_c_violation:SUPPRESS]
 	fclose(veeprom_file);
 
     memset(veeprom_log, 0, sizeof(veeprom_log));
@@ -170,7 +174,8 @@ int veeprom_init(void)
 //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     fd = open(veeprom_dev, O_RDWR | O_SYNC);
     if (fd < 0) {
-        ERROR("Error: open %s fail\n", veeprom_dev);
+        ERROR("Error: open %s fail %d, Msg: %s\n", veeprom_dev, fd, strerror(errno));
+        // coverity[cert_err33_c_violation:SUPPRESS]
         snprintf(veeprom_log, sizeof(veeprom_log), "Error: open %s fail\n", veeprom_dev);
         veeprom_write_log(veeprom_log);
         ret = -1;
@@ -220,7 +225,7 @@ static int veeprom_emmc_read(int offset, char *buf, int size)
 		}
         size_read = read(fd, buffer, sizeof(buffer));
 		if (size_read < 0) {
-		  ERROR("Error: read sector %d fail\n", sector_left + i);
+		  ERROR("Error: read sector %d fail %ld\n", sector_left + i, size_read);
 		  return -1;
 		}
 

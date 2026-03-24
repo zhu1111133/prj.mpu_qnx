@@ -36,7 +36,7 @@ The meanings of each element in the structure table are described below:
 | Type           | Slice type(I,P,B)                                                            |
 +----------------+------------------------------------------------------------------------------+
 | POC            | Display order of the frame within a                                          |
-|                | GOP,ranging from 1 to GOP size                                               |
+|                | GOP, ranging from 1 to GOP size                                              |
 +----------------+------------------------------------------------------------------------------+
 | QPoffset       | A quantization parameter of the picture in the                               |
 |                | custom GOP                                                                   |
@@ -50,11 +50,11 @@ The meanings of each element in the structure table are described below:
 +----------------+------------------------------------------------------------------------------+
 | 1st_ref_POC    | The POC of the 1st reference picture of L0                                   |
 +----------------+------------------------------------------------------------------------------+
-| 2nd_ref_POC    | The POC of 1st reference picture of L1 in case that Type is equal to B       |
-|                | The POC of 2nd reference picture of L0 in case that Type is equal to P       |
+| 2nd_ref_POC    | The POC of 1st reference picture of L1 in case that Type is equal to B.      |
+|                | The POC of 2nd reference picture of L0 in case that Type is equal to P.      |
 |                | Note that reference_L1can have the same POC as reference in B slice. But for |
 |                | compression efficiency it is recommended that reference_L1 have              |
-|                | a different POCfrom reference_L0                                             |
+|                | a different POC from reference_L0.                                           |
 +----------------+------------------------------------------------------------------------------+
 
 
@@ -65,27 +65,27 @@ GOP Preset Structure
 
 There are two presets for GOP structure in J6.
 
-+-------+-------+-----------+------+----------------+---------+---------+-------------+
-| Index | GOP   | Low       | GOP  | Encoding Order | Minimum | Minimum | Intra       |
-|       | Stru  | Delay     | Size |                | Source  | Decoded | Period      |
-|       | cture | (encoding |      |                | Frame   | Picture | (I          |
-|       |       | order and |      |                | Buffer  | Buffer  | Frame       |
-|       |       | display   |      |                |         |         | Interval)   |
-|       |       | order     |      |                |         |         | Requirement |
-|       |       | are same) |      |                |         |         |             |
-|       |       |           |      |                |         |         |             |
-|       |       |           |      |                |         |         |             |
-|       |       |           |      |                |         |         |             |
-|       |       |           |      |                |         |         |             |
-+-------+-------+-----------+------+----------------+---------+---------+-------------+
-| 1     | I     |           | 1    | I0-I1-I2…      | 1       | 1       | N/A         |
-|       |       | Yes       |      |                |         |         |             |
-|       |       |           |      |                |         |         |             |
-+-------+-------+-----------+------+----------------+---------+---------+-------------+
-| 9     | P     |           | 1    | P0             | 1       | 2       | N/A         |
-|       |       | Yes       |      |                |         |         |             |
-|       |       |           |      |                |         |         |             |
-+-------+-------+-----------+------+----------------+---------+---------+-------------+
++-------+-----------+-----------+------+----------------+---------+---------+-------------+
+| Index | GOP       | Low       | GOP  | Encoding Order | Minimum | Minimum | Intra       |
+|       | Structure | Delay     | Size |                | Source  | Decoded | Period      |
+|       |           | (encoding |      |                | Frame   | Picture | (I          |
+|       |           | order and |      |                | Buffer  | Buffer  | Frame       |
+|       |           | display   |      |                |         |         | Interval)   |
+|       |           | order     |      |                |         |         | Requirement |
+|       |           | are same) |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
++-------+-----------+-----------+------+----------------+---------+---------+-------------+
+| 1     | I         |           | 1    | I0-I1-I2…      | 1       | 1       | N/A         |
+|       |           | Yes       |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
++-------+-----------+-----------+------+----------------+---------+---------+-------------+
+| 9     | P         |           | 1    | P0             | 1       | 2       | N/A         |
+|       |           | Yes       |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
++-------+-----------+-----------+------+----------------+---------+---------+-------------+
 
 
 
@@ -151,7 +151,7 @@ Encoding Status
          0    h265        Main unspecified  4096   2160       0          5               1           5   13271040      0      0 
    
    ----encode h265cbr param----
-   enc_idx rc_mode intra_period intra_qp bit_rate frame_rate initial_rc_qp vbv_buffer_size ctu_level_rc_enalbe min_qp_I max_qp_I min_qp_P max_qp_P min_qp_B max_qp_B hvs_qp_enable hvs_qp_scale qp_map_enable max_delta_qp
+   enc_idx rc_mode intra_period intra_qp bit_rate frame_rate initial_rc_qp vbv_buffer_size ctu_level_rc_enable min_qp_I max_qp_I min_qp_P max_qp_P min_qp_B max_qp_B hvs_qp_enable hvs_qp_scale qp_map_enable max_delta_qp
          0 h265cbr           20       30     5000         30            30            3000                   1        8       50        8       50        8       50             1            2             0           10 
    ----encode gop param----
    enc_idx  enc_id gop_preset_idx custom_gop_size decoding_refresh_type
@@ -242,7 +242,7 @@ encode h265cbr param     CBR Bitrate Control Parameter            enc_idx: encod
                                             
                                                                   vbv_buffer_size: VBV buffer size
                                             
-                                                                  ctu_level_rc_enalbe: whether bitrate control works at CTU level
+                                                                  ctu_level_rc_enable: whether bitrate control works at CTU level
                                             
                                                                   min_qp_I: minimum QP value for I-frame
                                             

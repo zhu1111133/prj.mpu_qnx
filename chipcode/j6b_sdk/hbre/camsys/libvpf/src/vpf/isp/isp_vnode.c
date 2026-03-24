@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2020 Horizon Robotics, Inc.
@@ -152,14 +153,14 @@ osal_static int32_t isp_vnode_2a_deinit(hbn_vnode_handle_t vnode_fd)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t isp_vnode_open(vnode_entity_t *vnode)
 {
-	static hbn_version_t g_isp_version = { 1, 1 };
+	static hbn_version_t g_isp_version = { 1, 2 };
 	char name[60];
 	int32_t ret;
 	static isp_algo_t algo[ISP_IP_MAX][ISP_IP_SENSOR_SLOTS];
 	isp_algo_t *p_algo = NULL;
-	snprintf(vnode->name, sizeof(vnode->name), "isp%d", vnode->hw_id);
+	(void)snprintf(vnode->name, sizeof(vnode->name), "isp%d", vnode->hw_id);
 
-	snprintf(name, sizeof(name), "/dev/isp%d_cap", vnode->hw_id);
+	(void)snprintf(name, sizeof(name), "/dev/isp%d_cap", vnode->hw_id);
 	vnode->ochn_fd[0] = vpf_node_open(name);
 	if (vnode->ochn_fd[0] < 0) {
 		vpf_err("[hw%d]Can't open isp cap fd [file path = %s]\n", vnode->hw_id, name);
@@ -169,7 +170,7 @@ int32_t isp_vnode_open(vnode_entity_t *vnode)
 	}
 	vnode->ochn_active |= 1u << 0;
 
-	snprintf(name, sizeof(name), "/dev/isp%d_src", vnode->hw_id);
+	(void)snprintf(name, sizeof(name), "/dev/isp%d_src", vnode->hw_id);
 	vnode->ichn_fd[0] = vpf_node_open(name);
 	if (vnode->ichn_fd[0] < 0) {
 		vpf_err("[hw%d]Can't open isp src fd [file path = %s]\n", vnode->hw_id, name);
@@ -238,6 +239,7 @@ int32_t isp_vnode_open(vnode_entity_t *vnode)
 
 int32_t isp_vnode_close(vnode_entity_t *vnode)
 {
+	int32_t ret = HB_SUCCESS;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	isp_algo_t *p_algo = (isp_algo_t *)vnode->priv_data;
 #ifdef HOBOT_MCU_CAMSYS
@@ -254,8 +256,9 @@ int32_t isp_vnode_close(vnode_entity_t *vnode)
 	p_algo->isp_algo_fd = NULL;
 	p_algo->func = NULL;
 	vnode->priv_data = NULL;
+	ret = clear_isp_stat_fd(vnode);
 
-	return 0;
+	return ret;
 }
 /**
  * @NO{S08E06C03I}

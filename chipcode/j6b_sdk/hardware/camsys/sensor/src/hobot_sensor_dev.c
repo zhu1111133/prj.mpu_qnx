@@ -638,7 +638,7 @@ static int32_t sensor_miscdev_init(struct sensor_device_s *sen)
 	#endif
 	};
 
-	snprintf(mdev->name, SENSOR_NAME_LEN_MAX, "%s%d", SENSOR_DEV_NAME, sen->port);
+	(void)snprintf(mdev->name, SENSOR_NAME_LEN_MAX, "%s%d", SENSOR_DEV_NAME, sen->port);
 	dev->miscdev.name = mdev->name;
 	dev->miscdev.minor = MISC_DYNAMIC_MINOR;
 	dev->miscdev.fops = &sensor_fops;
@@ -860,6 +860,7 @@ void hobot_sensor_module_exit(void)
 	return;
 }
 
+#ifdef __linux__
 //coverity[misra_c_2012_rule_8_1_violation:SUPPRESS], ## violation reason SYSSW_V_8.1_01
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 late_initcall_sync(hobot_sensor_module_init); /* PRQA S 0605 */ /* late_initcall_sync macro */
@@ -867,3 +868,4 @@ module_exit(hobot_sensor_module_exit); /* PRQA S 0605 */ /* module_exit macro */
 MODULE_LICENSE("GPL"); /* PRQA S ALL */ /* linux macro */
 MODULE_AUTHOR("Lan Mingang <mingang.lan@horizon.ai>"); /* PRQA S ALL */ /* linux macro */
 MODULE_DESCRIPTION("HOBOT VIN SENSOR Driver"); /* PRQA S ALL */ /* linux macro */
+#endif

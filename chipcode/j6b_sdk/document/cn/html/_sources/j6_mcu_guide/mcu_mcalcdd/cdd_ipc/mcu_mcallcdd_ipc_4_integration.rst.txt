@@ -6,7 +6,7 @@
 MCU Ipc_ShmCfgInstances0 - Ipc_ShmCfgInstances10对用户开放, 可以通过EB工具配置, 其余Instance MCU系统服务使用, 不对用户开放，用户如果使用需要修改相关代码。
 
 +-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
-|   MCU Ipc instance      | EB configurable |      Using modules   |               Interrupt Handling Function                |    Opposite end    |
+|   MCU ipc instance      | EB configurable |      Using modules   |               Interrupt Handling Function                |    Opposite end    |
 +=========================+=================+======================+==========================================================+====================+
 | Ipc_ShmCfgInstances0-10 |        Yes      |          User        | ISR(Ipc_CpuIpc0Ch0-10Isr):Ipc_Driver_CpuIpc0Ch0-10Isr()  | acore instance0-10 |
 +-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
@@ -16,11 +16,11 @@ MCU Ipc_ShmCfgInstances0 - Ipc_ShmCfgInstances10对用户开放, 可以通过EB�
 +-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
 | Ipc_PrivShmCfgInstance2 |        No       |         Ota          |  ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11()       |  acore ota         |
 +-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
-| Ipc_PrivShmCfgInstance3 |        No       |         QGA          |  ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11()       |  acore qga         |
+| Ipc_PrivShmCfgInstance3 |        No       |         QGA          |  ISR(Ipc_CpuIpc0Ch12Isr): Ipc_Driver_CpuIpc0Ch12()       |  acore qga         |
 +-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
-| Ipc_PrivShmCfgInstance4 |        No       |       Safetylib      |  ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11()       |  acore stl         |
+| Ipc_PrivShmCfgInstance4 |        No       |       Safetylib      |  ISR(Ipc_CpuIpc0Ch13Isr): Ipc_Driver_CpuIpc0Ch13()       |  acore stl         |
 +-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
-| Ipc_PrivShmCfgInstance5 |        No       |       Safetylib      |  ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11()       |  acore stl         |
+| Ipc_PrivShmCfgInstance5 |        No       |       Safetylib      |  ISR(Ipc_CpuIpc0Ch14Isr): Ipc_Driver_CpuIpc0Ch14()       |  acore stl         |
 +-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
 |      Housekeeping       |        No       |      Housekeeping    |  ISR(Ipc_CpuIpc1Ch0Isr): Housekeeping_IrqHandler()       | acore Housekeeping |
 +-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
@@ -30,11 +30,11 @@ MCU Ipc_ShmCfgInstances0 - Ipc_ShmCfgInstances10对用户开放, 可以通过EB�
 EB 配置
 ---------------------------------------------------------------------
 
-每个channel的bufnum不能超过8个，buffer size 大小不能超过8K。
+每个channel的bufnum不能超过8个，buffer size 不能超过32K。
 
-示例：IpcGenral
+示例：IpcGeneral
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-通过勾选IpcGenral中相应功能与否，决定对应的功能是否在Ipc驱动中开启。
+通过勾选IpcGeneral中相应功能与否，决定对应的功能是否在Ipc驱动中开启。
 
 .. image:: media/IpcGeneral_J6b.png
     :align: center
@@ -54,12 +54,12 @@ EB 配置
 .. image:: media/IpcInstance_Detail_J6b.png
     :align: center
 
-在IpcInstance中需要根据需求设置“ChannelNum”、“Use Receive Irq”、“Async Send”等配置项。
+在IpcInstance中需要根据需求设置“Use Receive Irq”、“Async Send”等配置项。
 
 * HardwareId : Instance使用的硬件通道号。
 * instance usage : 标签, 用于用户备注Instance用途。
-* Use Receive Irq : 表示是否开启Ipc统计信息。
-* Async Send : 表示是否提供查询version接口。
+* Use Receive Irq : 表示是否使用中断。
+* Async Send : 表示是否异步发送。
 * ReceiveCoreid : 多核场景下, 表示此Instance所在的core id。
 * TotalBufNum :  消耗的buffer数量, 根据用户配置的buf num自动计算。
 * TotalBufMemSize : 消耗的数据区域大小, 根据用户的buf配置自动计算。
@@ -251,11 +251,11 @@ Ipc Buffer管理介绍
 
 数据结构
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-buffer通过BufferHandler和BufferRing管理，二者关系如下:
+buffer通过BufHandler和BufRing管理，二者关系如下:
 
     BufHandler表示一个Buffer。
 
-    BufferRing用于管理Buffer。
+    BufRing用于管理Buffer。
 
 .. image:: media/Ipc_Append0.png
     :align: center
