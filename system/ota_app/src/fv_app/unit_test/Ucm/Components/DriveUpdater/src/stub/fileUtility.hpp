@@ -1,0 +1,6 @@
+#ifndef DRIVEUPDATER_FILEUTILITY_STUB_HPP
+#define DRIVEUPDATER_FILEUTILITY_STUB_HPP
+
+#include "test_types.hpp"
+
+#endif
