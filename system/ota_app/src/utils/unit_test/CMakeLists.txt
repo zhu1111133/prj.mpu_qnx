@@ -192,6 +192,34 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
+# Separate library for event unit tests (uses real event.cpp instead of event_stub)
+add_library(utils_com_event_ut_lib STATIC
+    ${UTILS_SRC_ROOT}/com/event.cpp
+    ${UTILS_SRC_ROOT}/com/eventmanager.cpp
+)
+target_compile_definitions(utils_com_event_ut_lib PUBLIC LINUX_X86_64)
+target_include_directories(utils_com_event_ut_lib
+    PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/utl/stub
+        ${UTILS_SRC_ROOT}/com
+        ${UTILS_SRC_ROOT}/type
+        ${UTILS_SRC_ROOT}/utl
+        ${UTILS_SRC_ROOT}/debug
+        ${UTILS_SRC_ROOT}/log
+)
+
+# --- ota_app_Utils_Com_Event_Tests ---
+add_gtest_rabbit(
+    NAME "ota_app_Utils_Com_Event_Tests"
+    TEST_SOURCES
+        ${UTILS_UT_ROOT}/com/event_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${UTILS_SRC_ROOT}/com/event.cpp
+    LIBRARIES
+        utils_com_event_ut_lib
+        int::unittest_settings
+)
+
 # --- ota_app_Utils_Debug_Tests ---
 add_gtest_rabbit(
     NAME "ota_app_Utils_Debug_Tests"
@@ -340,6 +368,7 @@ add_dependencies(mpc4_mcu_app_all_unit_tests
     ota_app_Utils_Cmdline_Tests
     ota_app_Utils_Debug_Tests
     ota_app_Utils_Com_Tests
+    ota_app_Utils_Com_Event_Tests
     ota_app_Utils_Fsm_Tests
     ota_app_Utils_Hexparser_Tests
     ota_app_Utils_Json_Tests
