@@ -100,6 +100,77 @@ add_gtest_rabbit(
 
 add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_FunctionManager_Tests)
 
+# --- FunctionManager / All source files ---
+
+add_library(ppj_fvg4_app_fm_all_ut_test STATIC
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/datamgr.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/pkginfo.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/pkgInfoTar.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/pkgmgr.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/functionbase.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/functionmanager.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphasebase.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphasecheck.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphasevp.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphaseswp.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphaseupdating.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphaseactivate.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphasecancel.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphaserevert.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphasefinish.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/funccampaign.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/funcdownload.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/funcidle.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/funcsync.cpp
+)
+target_include_directories(ppj_fvg4_app_fm_all_ut_test
+    PUBLIC
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/fm_stub
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/inc
+)
+target_compile_definitions(ppj_fvg4_app_fm_all_ut_test PUBLIC UNIT_TEST)
+
+add_gtest_rabbit(
+    NAME "ota_app_PpjFvg4_OtaClient_Components_FunctionManager_All_Tests"
+    TEST_SOURCES
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/datamgr_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/pkginfo_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/pkgmgr_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/functionbase_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/campaignphasebase_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/functionmanager_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/funcsync_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/funccampaign_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/funcdownload_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/funcidle_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/campaignphases_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/datamgr.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/pkginfo.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/pkgInfoTar.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/pkgmgr.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/functionbase.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/functionmanager.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphasebase.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphasecheck.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphasevp.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphaseswp.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphaseupdating.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphaseactivate.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphasecancel.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphaserevert.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphasefinish.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/funccampaign.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/funcdownload.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/funcidle.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/funcsync.cpp
+    LIBRARIES
+        ppj_fvg4_app_fm_all_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_FunctionManager_All_Tests)
+
 # --- StmRequester ---
 
 add_library(ppj_fvg4_app_stmrequester_ut_test STATIC
