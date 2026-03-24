@@ -9,6 +9,14 @@ set(PPJ_FVG4_APP_SRC_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/..)
 add_library(ppj_fvg4_app_diagprovider_ut_test STATIC
     ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/serviceconditioncheck.cpp
     ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diaghandlerbase.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdeletehandler.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diaguploadhandler.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadhandler.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadrequester.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadrid.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdownloaddid.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagprovider.cpp
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagresumehandler.cpp
 )
 target_include_directories(ppj_fvg4_app_diagprovider_ut_test
     PUBLIC
@@ -21,9 +29,25 @@ add_gtest_rabbit(
     TEST_SOURCES
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/serviceconditioncheck_unittest.cpp
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diaghandlerbase_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagdeletehandler_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diaguploadhandler_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagdownloaddid_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagprovider_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadhandler_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadrequester_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadrid_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagresumehandler_unittest.cpp
     SOURCES_UNDER_TEST
         ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/serviceconditioncheck.cpp
         ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diaghandlerbase.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdeletehandler.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diaguploadhandler.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadhandler.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadrequester.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadrid.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdownloaddid.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagprovider.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagresumehandler.cpp
     LIBRARIES
         ppj_fvg4_app_diagprovider_ut_test
         int::unittest_settings
@@ -121,3 +145,27 @@ add_gtest_rabbit(
 )
 
 add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_SecRequester_Tests)
+
+# --- McuCanFlash ---
+
+add_library(ppj_fvg4_app_mcucanflash_ut_test STATIC
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/McuCanFlash/src/McuCanFlash.cpp
+)
+target_include_directories(ppj_fvg4_app_mcucanflash_ut_test
+    PUBLIC
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/McuCanFlash/src/stub
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_PpjFvg4_OtaClient_Components_McuCanFlash_Tests"
+    TEST_SOURCES
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/McuCanFlash/src/McuCanFlash_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/McuCanFlash/src/ipc_stubs.cpp
+    SOURCES_UNDER_TEST
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/McuCanFlash/src/McuCanFlash.cpp
+    LIBRARIES
+        ppj_fvg4_app_mcucanflash_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_McuCanFlash_Tests)

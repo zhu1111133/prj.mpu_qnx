@@ -1,0 +1,754 @@
+#ifndef OTA_UT_TYPES_HPP
+#define OTA_UT_TYPES_HPP
+
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <cstddef>
+#include <cstdint>
+#include <fstream>
+#include <functional>
+#include <iomanip>
+#include <map>
+#include <memory>
+#include <mutex>
+#include <sstream>
+#include <string>
+#include <tuple>
+#include <utility>
+#include <variant>
+#include <vector>
+
+#define STUB
+
+// ============================================================================
+// ara::core
+// ============================================================================
+namespace ara {
+namespace core {
+
+class ErrorDomain {
+public:
+    using CodeType = std::int32_t;
+};
+
+class ErrorCode {
+public:
+    ErrorCode() = default;
+    ErrorCode(ErrorDomain::CodeType, const ErrorDomain&, int) {}
+};
+
+enum class future_status { ready, timeout };
+
+template<typename T, typename E = ErrorCode> class Future;
+
+template<typename T, typename E = ErrorCode>
+class Promise {
+public:
+    Future<T, E> get_future();
+    void set_value(const T& v) { (void)v; }
+    void set_value(T&& v) { (void)v; }
+    template<typename Err> void SetError(Err) {}
+};
+
+template<typename E>
+class Promise<void, E> {
+public:
+    Future<void, E> get_future();
+    void set_value() {}
+    template<typename Err> void SetError(Err) {}
+};
+
+template<typename T, typename E>
+class Future {
+public:
+    Future() = default;
+    T get() { return T{}; }
+    void wait() {}
+    future_status wait_for(std::chrono::seconds) { return future_status::ready; }
+};
+
+template<typename E>
+class Future<void, E> {
+public:
+    Future() = default;
+    void get() {}
+    void wait() {}
+    future_status wait_for(std::chrono::seconds) { return future_status::ready; }
+};
+
+template<typename T, typename E>
+Future<T, E> Promise<T, E>::get_future() { return Future<T, E>{}; }
+template<typename E>
+Future<void, E> Promise<void, E>::get_future() { return Future<void, E>{}; }
+
+template<typename T, typename V>
+T& get(V& v) { return std::get<T>(v); }
+
+template<typename T>
+class Span {
+public:
+    Span() : data_(nullptr), size_(0) {}
+    Span(const T* d, std::size_t s) : data_(d), size_(s) {}
+    template<typename C> Span(const C& c) : data_(c.data()), size_(c.size()) {}
+    const T* data() const { return data_; }
+    std::size_t size() const { return size_; }
+    const T* begin() const { return data_; }
+    const T* end() const { return data_ + size_; }
+    bool empty() const { return size_ == 0; }
+    const T& operator[](std::size_t i) const { return data_[i]; }
+private:
+    const T* data_;
+    std::size_t size_;
+};
+
+using InstanceSpecifier = std::string;
+
+}  // namespace core
+}  // namespace ara
+
+// ============================================================================
+// ara::diag
+// ============================================================================
+namespace ara {
+namespace diag {
+
+enum class DiagUdsNrcErrc : std::uint8_t {
+    kGeneralReject = 0x10,
+    kServiceNotSupported = 0x11,
+    kSubfunctionNotSupported = 0x12,
+    kIncorrectMessageLengthOrInvalidFormat = 0x13,
+    kConditionsNotCorrect = 0x22,
+    kRequestSequenceError = 0x24,
+    kRequestOutOfRange = 0x31,
+    kSecurityAccessDenied = 0x33,
+    kWrongBlockSequenceCounter = 0x73,
+    kServiceNotSupportedInActiveSession = 0x7F,
+};
+
+inline ara::core::ErrorDomain& GetDiagUdsNrcDomain() {
+    static ara::core::ErrorDomain domain;
+    return domain;
+}
+
+class MetaInfo {
+public:
+    MetaInfo() = default;
+};
+
+class CancellationHandler {
+public:
+    CancellationHandler() = default;
+};
+
+class GenericUDSService {
+public:
+    struct OperationOutput { std::vector<std::uint8_t> responseData; };
+    explicit GenericUDSService(ara::core::InstanceSpecifier) {}
+    virtual ~GenericUDSService() = default;
+    virtual ara::core::Future<OperationOutput>
+    HandleMessage(std::uint8_t, ara::core::Span<const std::uint8_t>,
+                  const MetaInfo&, CancellationHandler) = 0;
+    int Offer() { return 0; }
+    void StopOffer() {}
+};
+
+class GenericRoutine {
+public:
+    struct OperationOutput { std::vector<std::uint8_t> responseData; };
+    explicit GenericRoutine(ara::core::InstanceSpecifier) {}
+    virtual ~GenericRoutine() = default;
+    virtual ara::core::Future<OperationOutput>
+    Start(std::uint16_t, ara::core::Span<const std::uint8_t>,
+          const MetaInfo&, CancellationHandler) = 0;
+    int Offer() { return 0; }
+    void StopOffer() {}
+};
+
+class GenericDataIdentifier {
+public:
+    struct OperationOutput { std::vector<std::uint8_t> responseData; };
+    explicit GenericDataIdentifier(ara::core::InstanceSpecifier) {}
+    virtual ~GenericDataIdentifier() = default;
+    virtual ara::core::Future<OperationOutput>
+    Read(std::uint16_t, const MetaInfo&, CancellationHandler) = 0;
+    virtual ara::core::Future<void>
+    Write(std::uint16_t, ara::core::Span<const std::uint8_t>,
+          const MetaInfo&, CancellationHandler) = 0;
+    int Offer() { return 0; }
+    void StopOffer() {}
+};
+
+}  // namespace diag
+}  // namespace ara
+
+// ============================================================================
+// bosch::bsw basic type aliases (from typesdefine.hpp)
+// ============================================================================
+namespace bosch {
+namespace bsw {
+
+using Bool = bool;
+using UInt8 = std::uint8_t;
+using UInt16 = std::uint16_t;
+using UInt32 = std::uint32_t;
+using UInt64 = std::uint64_t;
+using Int8 = std::int8_t;
+using Int32 = std::int32_t;
+using Char = char;
+using String = std::string;
+template<typename T> using Vector = std::vector<T>;
+template<typename K, typename V> using Map = std::map<K, V>;
+template<typename... Ts> using Variant = std::variant<Ts...>;
+template<typename T, typename E = ara::core::ErrorCode>
+using Promise = ara::core::Promise<T, E>;
+template<typename T, typename E = ara::core::ErrorCode>
+using Future = ara::core::Future<T, E>;
+
+constexpr UInt8 SID_REQ_TRANSFER_FILE_38 = 0x38;
+constexpr UInt8 SID_REQ_DOWNLOAD_34 = 0x34;
+constexpr UInt8 SID_TRANS_DATA_36 = 0x36;
+constexpr UInt8 SID_REQ_EXIT_DOWNLOAD_37 = 0x37;
+constexpr std::size_t SID_36_MINIUM_DATA_LENGTH_DOWNLOAD = 3;
+
+constexpr UInt16 DID_SOFTWARE_FINGERPRINT = 0xF184;
+constexpr UInt16 DID_SW_VERSION = 0x198D;
+constexpr UInt16 DID_CURRENT_RUNNING_PATITION_INFO = 0xF0F0;
+constexpr UInt16 DID_NUMBER_OF_PROGRAM_ATTEMPTS = 0xF0F1;
+constexpr UInt16 DID_INSTALLATION_PROGRESS = 0xF0F2;
+constexpr UInt16 DID_NUMBER_OF_PROGRAM_SUCCESS = 0xF0F3;
+constexpr UInt16 DID_HASH_VALUE = 0xF0F4;
+
+constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0xFF01;
+constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
+constexpr UInt16 RID_VERSION_INSTALLATION = 0xDD03;
+
+inline const char* SW_VERSION_FILE_PATH = "/tmp/sw_version.txt";
+
+enum class WorkMode : UInt16 {
+    AddFile = 0x01,
+    ReplaceFile = 0x03,
+    ReadFile = 0x04,
+    DeleteFile = 0x05,
+    ResumeFile = 0x06,
+};
+
+}  // namespace bsw
+}  // namespace bosch
+
+// ============================================================================
+// Logging (bosch::bsw::swupdate::log)
+// ============================================================================
+namespace bosch {
+namespace bsw {
+namespace swupdate {
+namespace log {
+
+class Logger {
+public:
+    using Ptr = std::shared_ptr<Logger>;
+};
+
+class LogSink {
+public:
+    template<typename T> LogSink& operator<<(const T&) { return *this; }
+};
+
+inline LogSink WriteLevel(const Logger::Ptr&) { return {}; }
+
+}  // namespace log
+}  // namespace swupdate
+}  // namespace bsw
+}  // namespace bosch
+
+#define Log_Trace(logger) bosch::bsw::swupdate::log::WriteLevel(logger)
+#define Log_Debug(logger) bosch::bsw::swupdate::log::WriteLevel(logger)
+#define Log_Info(logger)  bosch::bsw::swupdate::log::WriteLevel(logger)
+#define Log_Warn(logger)  bosch::bsw::swupdate::log::WriteLevel(logger)
+#define Log_Error(logger) bosch::bsw::swupdate::log::WriteLevel(logger)
+
+// ============================================================================
+// Communication (bosch::bsw::swupdate::com)
+// ============================================================================
+namespace bosch {
+namespace bsw {
+namespace swupdate {
+namespace com {
+
+using SeqId = std::uint32_t;
+
+enum class EventId {
+    EventFunctionManager,
+    EventDiagSlaveRequester,
+    EventBootChainProvider,
+};
+
+enum class MsgId {
+    kDiagSlaveFileTransferDelete,
+    kDiagSlaveFileTransferUpload,
+    kDiagSlaveFileTransferData,
+    kDiagSlaveFileTransferExit,
+    kDiagRequestFile,
+    kDiagRequestFileResume,
+    kDiagRequestDownload,
+    kDiagTransferData,
+    kDiagTransferExit,
+    kDiagGetResultInd,
+    kDiagUpgradeStart,
+    kDiagVerifyCheck,
+    kDiagGetActiveBootChain,
+    kDiagVehicleStatusCheck,
+};
+
+class Message {
+public:
+    virtual ~Message() = default;
+    bool isError() const { return error_; }
+    SeqId getSeqId() const { return seqId_; }
+    void setSeqId(SeqId id) { seqId_ = id; }
+    bool error_{false};
+    SeqId seqId_{0};
+};
+
+class Event {
+public:
+    using Ptr = std::shared_ptr<Event>;
+    SeqId setMsgId(Message&) { return seqId_++; }
+    void sendEvent(EventId, std::unique_ptr<Message>) {}
+    SeqId seqId_{1};
+};
+
+enum class UpgradeResultType : std::uint16_t { kSuccess = 0 };
+
+}  // namespace com
+}  // namespace swupdate
+}  // namespace bsw
+}  // namespace bosch
+
+// ============================================================================
+// Persistence (bosch::bsw::swupdate::per)
+// ============================================================================
+namespace bosch {
+namespace bsw {
+namespace swupdate {
+namespace per {
+
+class Persistence {
+public:
+    using Ptr = std::shared_ptr<Persistence>;
+};
+
+}  // namespace per
+}  // namespace swupdate
+}  // namespace bsw
+}  // namespace bosch
+
+// ============================================================================
+// EventService (bosch::bsw::swupdate::app)
+// ============================================================================
+namespace bosch {
+namespace bsw {
+namespace swupdate {
+namespace app {
+
+class EventService {
+public:
+    EventService(com::Event::Ptr, const std::string&) {}
+    virtual ~EventService() = default;
+    virtual void start() {}
+    virtual void stop() {}
+    void registerEventCallback(com::MsgId, std::function<void(com::Message&)>) {}
+    com::Event& getEvent() { return m_event; }
+protected:
+    com::Event m_event;
+};
+
+}  // namespace app
+}  // namespace swupdate
+}  // namespace bsw
+}  // namespace bosch
+
+// ============================================================================
+// ComponentParameterRef (bosch::bsw::otaclient)
+// ============================================================================
+namespace bosch {
+namespace bsw {
+namespace otaclient {
+
+struct ComponentParameterRef {
+    ComponentParameterRef(swupdate::log::Logger::Ptr& l,
+                          swupdate::per::Persistence::Ptr& p,
+                          swupdate::per::Persistence::Ptr&)
+        : log(l), persistence(p) {}
+    swupdate::log::Logger::Ptr& log;
+    swupdate::per::Persistence::Ptr& persistence;
+};
+
+}  // namespace otaclient
+}  // namespace bsw
+}  // namespace bosch
+
+// ============================================================================
+// UDS message types (bosch::bsw::otaclient)
+// ============================================================================
+namespace bosch {
+namespace bsw {
+namespace otaclient {
+
+struct UDSMessage {
+    enum class UDSErrorDef { UDSNG };
+    using UDSError = UDSErrorDef;
+};
+
+struct UDS_38_RequestingtoTransferFile {
+    UInt16 workmode{0};
+    Vector<UInt8> filePath;
+    UInt8 dataForamt{0};
+    UInt8 fileSizeParameterLen{0};
+    UInt64 fileSize{0};
+    Bool deserialzeMsg(const Vector<UInt8>&) { return true; }
+    Vector<UInt8> getPayload() const { return {}; }
+};
+
+struct UDS_38_RequestingtoTransferFileAck {
+    WorkMode workmode{};
+    UInt8 dataFormat{0};
+    UInt8 fileSizeParameterLen{0};
+    Vector<UInt8> uncompressedFileSize;
+    Vector<UInt8> compressedFileSize;
+    Vector<UInt8> FilePosition;
+    void setError(UDSMessage::UDSErrorDef) { error_ = true; }
+    void setUdsNrcError(ara::diag::DiagUdsNrcErrc) {}
+    Bool hasError() const { return error_; }
+    Bool getUdsNrcError(ara::diag::DiagUdsNrcErrc&) const { return false; }
+    Vector<UInt8> getPayload() const { return {}; }
+    UInt64 getMaxNumberOfBlockLength() const { return 0; }
+    Bool error_{false};
+};
+
+struct UDS_34_RequestingtoDownload {
+    UInt8 dataForamtId{0};
+    UInt8 addressAndLengthForamtId{0};
+    UInt64 fileSize{0};
+    Bool deserialzeMsg(const Vector<UInt8>&) { return true; }
+    Vector<UInt8> getPayload() const { return {}; }
+};
+
+struct UDS_34_RequestingtoDownloadAck {
+    void setError(UDSMessage::UDSErrorDef) { error_ = true; }
+    void setUdsNrcError(ara::diag::DiagUdsNrcErrc) {}
+    Bool hasError() const { return error_; }
+    Bool getUdsNrcError(ara::diag::DiagUdsNrcErrc&) const { return false; }
+    Vector<UInt8> getPayload() const { return {}; }
+    UInt64 getMaxNumberOfBlockLength() const { return 0; }
+    Bool error_{false};
+};
+
+struct UDS_36_TransmittingData {
+    UInt8 blockSequenceCounter{0};
+    Vector<UInt8> data;
+    Bool deserialzeMsg(const Vector<UInt8>&) { return true; }
+    Vector<UInt8> getPayload() const { return {}; }
+};
+
+struct UDS_36_TransmittingDataAck {
+    UInt8 blockSequenceCounter{0};
+    Vector<UInt8> transferResponseParameterRecord;
+    void setError(UDSMessage::UDSErrorDef) { error_ = true; }
+    void setUdsNrcError(ara::diag::DiagUdsNrcErrc) {}
+    Bool hasError() const { return error_; }
+    Bool getUdsNrcError(ara::diag::DiagUdsNrcErrc&) const { return false; }
+    Vector<UInt8> getPayload() const { return {}; }
+    Bool error_{false};
+};
+
+struct UDS_37_RequestingtoExitDownloadingModeAck {
+    void setError(UDSMessage::UDSErrorDef) { error_ = true; }
+    void setUdsNrcError(ara::diag::DiagUdsNrcErrc) {}
+    Bool hasError() const { return error_; }
+    Bool getUdsNrcError(ara::diag::DiagUdsNrcErrc&) const { return false; }
+    Vector<UInt8> getPayload() const { return {}; }
+    Bool error_{false};
+};
+
+}  // namespace otaclient
+}  // namespace bsw
+}  // namespace bosch
+
+// ============================================================================
+// Diag message types (bosch::bsw::otaclient)
+// ============================================================================
+namespace bosch {
+namespace bsw {
+namespace otaclient {
+
+using swupdate::com::Message;
+using swupdate::com::MsgId;
+
+class DiagFileTransferDeleteReq : public Message {
+public:
+    void setFilepath(const String&) {}
+};
+class DiagFileTransferDeleteRes : public Message {
+public:
+    Bool getdeleteResult() const { return true; }
+};
+class DiagFileTransferUploadReq : public Message {
+public:
+    void setFilepath(const String&) {}
+};
+class DiagFileTransferUploadRes : public Message {
+public:
+    UInt64 fileSize() const { return 0; }
+};
+class DiagFileTransferDataReq : public Message {
+public:
+    void setblockCounter(UInt64) {}
+};
+class DiagFileTransferDataRes : public Message {
+public:
+    UInt64 blockCounter() const { return 0; }
+    Vector<UInt8> data() const { return {}; }
+};
+class DiagFileTransferExitReq : public Message {};
+class DiagFileTransferExitRes : public Message {
+public:
+    Bool geteixtResult() const { return true; }
+};
+class DiagRequestFileReq : public Message {
+public:
+    void setFilepath(const String&) {}
+    void setFileSize(UInt64) {}
+    void setWorkMode(UInt16) {}
+    void setdataFormat(UInt8) {}
+};
+class DiagRequestFileRes : public Message {
+public:
+    UInt16 workmode() const { return 0; }
+    UInt8 dataformat() const { return 0; }
+};
+class DiagRequestFileResumeReq : public Message {
+public:
+    void setFilepath(const String&) {}
+    void setFileSize(UInt64) {}
+    void setDataFormat(UInt8) {}
+};
+class DiagRequestFileResumeRes : public Message {
+public:
+    UInt64 fileposition() const { return 0; }
+    UInt8 dataformat() const { return 0; }
+};
+class DiagRequestDownloadReq : public Message {
+public:
+    void setFilepath(const String&) {}
+    void setFileSize(UInt64) {}
+};
+class DiagTransferDataReq : public Message {
+public:
+    void setBlockCounter(UInt8) {}
+    void setData(const Vector<UInt8>&) {}
+};
+class DiagTransferDataRes : public Message {
+public:
+    UInt8 blockCounter() const { return 0; }
+};
+class DiagTransferExitReq : public Message {};
+class DiagUpgradeStartReq : public Message {
+public:
+    DiagUpgradeStartReq(bool = false, bool = false, bool = false,
+                        bool = false, bool = false, const String& = "") {}
+};
+class DiagVerifyReq : public Message {
+public:
+    explicit DiagVerifyReq(const Vector<UInt8>&) {}
+};
+class DiagVerifyRes : public Message {
+public:
+    Bool getVerifyResult() const { return true; }
+};
+class DiagGetVehicleStatusReq : public Message {};
+class DiagGetVehicleStatusRes : public Message {
+public:
+    Bool getVehicleStatus() const { return true; }
+};
+class DiagGetActiveBootChainReq : public Message {};
+class DiagGetActiveBootChainRes : public Message {
+public:
+    String getActiveBootChain() const { return "A"; }
+};
+class StmEnterUpdateModeReq : public Message {};
+
+class DiagGetResultInd : public Message {
+public:
+    enum class DiagGetResultDef : UInt8 {
+        kInstalling = 0,
+        kInstallSucceed = 1,
+        kInstallFailed = 2,
+        kVerifying = 3,
+    };
+    UInt8 installProgress() const { return 0; }
+    DiagGetResultDef installStatus() const { return DiagGetResultDef::kInstalling; }
+    static const char* str(DiagGetResultDef) { return ""; }
+};
+
+}  // namespace otaclient
+}  // namespace bsw
+}  // namespace bosch
+
+// ============================================================================
+// RID message types (bosch::bsw::otaclient)
+// ============================================================================
+namespace bosch {
+namespace bsw {
+namespace otaclient {
+
+struct RID_FF01_ProgramDepedenceCheckStart {
+    Bool deserialzeMsg(const Vector<UInt8>&) { return true; }
+};
+struct RID_FF01_ProgramDepedenceCheckStartAck {
+    enum class IndicatesType { Successful, VehicleStatusFail, ProgramCounterFail };
+    RID_FF01_ProgramDepedenceCheckStartAck() = default;
+    explicit RID_FF01_ProgramDepedenceCheckStartAck(IndicatesType) {}
+    Vector<UInt8> getPayload() const { return {}; }
+};
+struct RID_DD02_SecuritySignatureVerifyStart {
+    Vector<UInt8> securitySignatureValue;
+    Bool deserialzeMsg(const Vector<UInt8>&) { return true; }
+};
+struct RID_DD02_SecuritySignatureVerifyStartAck {
+    enum class IndicatesType { Successful, OEMSignatureFails };
+    RID_DD02_SecuritySignatureVerifyStartAck() = default;
+    explicit RID_DD02_SecuritySignatureVerifyStartAck(IndicatesType) {}
+    Vector<UInt8> getPayload() const { return {}; }
+};
+struct RID_DD03_VersionInstallationStart {
+    Bool deserialzeMsg(const Vector<UInt8>&) { return true; }
+};
+struct RID_DD03_VersionInstallationStartAck {
+    enum class IndicatesType { Successful };
+    RID_DD03_VersionInstallationStartAck() = default;
+    explicit RID_DD03_VersionInstallationStartAck(IndicatesType) {}
+    Vector<UInt8> getPayload() const { return {}; }
+};
+
+}  // namespace otaclient
+}  // namespace bsw
+}  // namespace bosch
+
+// ============================================================================
+// DID message types (bosch::bsw::otaclient)
+// ============================================================================
+namespace bosch {
+namespace bsw {
+namespace otaclient {
+
+struct DID_F184_FingerPrintDataReadingAck {
+    DID_F184_FingerPrintDataReadingAck() = default;
+    DID_F184_FingerPrintDataReadingAck(UInt8, UInt8, UInt8, UInt8, Vector<UInt8>) {}
+    Vector<UInt8> getPayload() const { return {}; }
+};
+struct DID_F184_FingerPrintDataWriting {
+    UInt8 supplierId{0};
+    UInt8 year{0};
+    UInt8 month{0};
+    UInt8 day{0};
+    Vector<UInt8> data;
+    Bool deserialzeMsg(const Vector<UInt8>&) { return true; }
+};
+struct DID_198D_SwVersionReadingAck {
+    explicit DID_198D_SwVersionReadingAck(Vector<UInt8>) {}
+    Vector<UInt8> getPayload() const { return {}; }
+};
+struct DID_F0F1_ProgrammingCounterReadAck {
+    explicit DID_F0F1_ProgrammingCounterReadAck(UInt32) {}
+    Vector<UInt8> getPayload() const { return {}; }
+};
+struct DID_F0F2_InstallProgressObtainingReadAck {
+    UInt8 installProgress{0};
+    UInt8 installStatus{0};
+    Vector<UInt8> getPayload() const { return {}; }
+};
+struct DID_F0F3_InstallSuccessCounterObtainingReadAck {
+    explicit DID_F0F3_InstallSuccessCounterObtainingReadAck(UInt32) {}
+    Vector<UInt8> getPayload() const { return {}; }
+};
+
+}  // namespace otaclient
+}  // namespace bsw
+}  // namespace bosch
+
+// ============================================================================
+// OtaPersistence, utilities, type conversions
+// ============================================================================
+namespace bosch {
+namespace bsw {
+namespace otaclient {
+
+using result_type = ara::core::future_status;
+
+class OtaPersistence {
+public:
+    static UInt16 getOTAState(swupdate::per::Persistence::Ptr&, UInt16 d) { return d; }
+    static Bool getEnableRollbackFlag(swupdate::per::Persistence::Ptr&, Bool d) { return d; }
+    static Bool getStartActivateFlag(swupdate::per::Persistence::Ptr&, Bool d) { return d; }
+    static String getFingerprintData(swupdate::per::Persistence::Ptr&, String d) { return d; }
+    static void setFingerprintData(swupdate::per::Persistence::Ptr&, const String&) {}
+    static UInt8 getFingerPrintYear(swupdate::per::Persistence::Ptr&, UInt8 d) { return d; }
+    static void setFingerPrintYear(swupdate::per::Persistence::Ptr&, UInt8) {}
+    static UInt8 getFingerPrintMonth(swupdate::per::Persistence::Ptr&, UInt8 d) { return d; }
+    static void setFingerPrintMonth(swupdate::per::Persistence::Ptr&, UInt8) {}
+    static UInt8 getFingerPrintDay(swupdate::per::Persistence::Ptr&, UInt8 d) { return d; }
+    static void setFingerPrintDay(swupdate::per::Persistence::Ptr&, UInt8) {}
+    static UInt32 getProgrammingAttemptsCounter(swupdate::per::Persistence::Ptr&, UInt32 d) { return d; }
+    static void setProgrammingAttemptsCounter(swupdate::per::Persistence::Ptr&, UInt32) {}
+    static UInt32 getProgrammingDependencyCheckCounter(swupdate::per::Persistence::Ptr&, UInt32 d) { return d; }
+    static String getPackageHashA(swupdate::per::Persistence::Ptr&, const String& d) { return d; }
+    static String getPackageHashB(swupdate::per::Persistence::Ptr&, const String& d) { return d; }
+};
+
+inline DiagGetResultInd::DiagGetResultDef upgradeResultType2DiagResult(
+    swupdate::com::UpgradeResultType, Bool, Bool) {
+    return DiagGetResultInd::DiagGetResultDef::kInstalling;
+}
+
+}  // namespace otaclient
+}  // namespace bsw
+}  // namespace bosch
+
+namespace bosch {
+namespace bsw {
+namespace swupdate {
+namespace utl {
+
+inline bool fileExists(const std::string&) { return false; }
+inline bool dirExists(const std::string&) { return false; }
+inline bool createDir(const std::string&) { return false; }
+inline bool deleteFile(const std::string&) { return false; }
+inline std::string fileGetDir(const std::string&) { return ""; }
+inline uint64_t getDiskSpace(const std::string&) { return 0; }
+
+class Serialzers {
+public:
+    template<typename T>
+    static bool setValue2Vec(std::vector<uint8_t>&, T) { return true; }
+};
+
+}  // namespace utl
+}  // namespace swupdate
+}  // namespace bsw
+}  // namespace bosch
+
+// ============================================================================
+// OTA paths
+// ============================================================================
+namespace bosch {
+namespace bsw {
+namespace otaclient {
+namespace ota_paths {
+inline const char* SW_PACKAGE_PATH = "/tmp/sw_package";
+}  // namespace ota_paths
+}  // namespace otaclient
+}  // namespace bsw
+}  // namespace bosch
+
+#endif  // OTA_UT_TYPES_HPP
