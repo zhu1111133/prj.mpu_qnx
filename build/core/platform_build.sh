@@ -20,7 +20,7 @@ platform_setup()
         echo "BUILD_TYPE: $BUILD_TYPE, DV_VARIANT: $DV_VARIANT"
     fi
 
-    sed -i '/^export QTD_ENABLE=.*/c\export QTD_ENABLE="no"' out/.config
+    sed -i '/^export QTD_ENABLE=.*/c\export QTD_ENABLE="yes"' .config
 
     source envsetup.sh full
 
