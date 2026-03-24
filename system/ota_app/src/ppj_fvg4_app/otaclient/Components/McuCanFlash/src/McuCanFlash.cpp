@@ -289,7 +289,7 @@ void McuCanFlash::processService36(void){
         auto msgPtr = std::make_unique<DiagTransferDataReq>();
         msgPtr->setBlockCounter(req_data->blockSize);
         data.assign(req_data->data, req_data->data + (ipc_len - 2));
-        msgPtr->setData(data);
+        msgPtr->setData(req_data->data, req_data->data + (ipc_len - 2));
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
         m_diagRequestSeq = McuDiagHanderRequestSequence::kStateTransferData;
         Log_Debug(m_paraRef.log) << "transferData ::Correct sequence";
@@ -462,7 +462,6 @@ void McuCanFlash::McuResponseRID([[maybe_unused]] Message& msg){
 
 void McuCanFlash::McuProcessDID(void){
 
-        static UInt32 installProgress{0};
         Service22_req l_Service22_req;
         memcpy(&l_Service22_req, &McuUDSpayload[0], sizeof(l_Service22_req));
         auto sendDefaultResponseLambda = [this](uint8_t sid, uint8_t result) {
