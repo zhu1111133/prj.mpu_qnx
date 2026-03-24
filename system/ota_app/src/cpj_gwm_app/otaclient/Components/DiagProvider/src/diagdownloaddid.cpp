@@ -502,10 +502,10 @@ case DID_SW_VERSION_gwm: {
 
             if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
                 // rebooted, return 100%
-                data[4] = 0x00;
-                data[5] = 0x64;
-                OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
-                Log_Info(m_paraRef.log) << "[DiagDownloadDid] After reboot, sent 100% with status 0x00 (success).";
+                if (data.size() > 5 && data[4] == 0x00) {
+                    data[5] = 0x64;
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] rebooted, sent 100%.";
+                }
             }
             else if (actualProgress >= 0x61 && actualProgress < 0x64) {
                 data[4] = 0x02;
@@ -533,7 +533,12 @@ case DID_SW_VERSION_gwm: {
                 // normal status.
                 Log_Info(m_paraRef.log) << "[DiagDownloadDid] Normal progress, sent actual value: " 
                                         << static_cast<int>(actualProgress) << "%.";
-                OtaPersistence::setInstallFirst97(m_paraRef.persistence, true);
+                if (!OtaPersistence::getInstallFirst97(m_paraRef.persistence, true)) {
+                    OtaPersistence::setInstallFirst97(m_paraRef.persistence, true);
+                }
+                if (!OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
+                    OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
+                }
             }
 
             operationOutput.responseData.assign(data.begin(), data.end());
