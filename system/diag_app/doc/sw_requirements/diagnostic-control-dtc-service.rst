@@ -11,7 +11,7 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: Reviewed by NJR5KOR-dev team
-   :da_test_platform: BSW_SoL
+   :da_test_platform: BSW_HoL
    :da_feature_name: Control DTC setting
    :da_safety_relevance: NO
    :da_security_relevance: Yes
@@ -29,7 +29,7 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: Reviewed by NJR5KOR-dev team
-   :da_test_platform: BSW_SoL
+   :da_test_platform: BSW_HoL
    :da_feature_name: Control DTC setting
    :da_safety_relevance: NO
    :da_security_relevance: Yes
@@ -48,7 +48,7 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: Reviewed by NJR5KOR-dev team
-   :da_test_platform: BSW_SoL
+   :da_test_platform: BSW_HoL
    :da_feature_name: Control DTC setting
    :da_safety_relevance: NO
    :da_security_relevance: Yes
@@ -62,24 +62,23 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
 
    The SW shall send NRC 13 for invalid length for request seed and send key request.
 
-
-.. req-sw:: Disable DTC for diagnostics-controlDTC
+.. req-sw:: Disable and Enable DTC
    :id: REQ_SW_DIAG_CONTROLDTC_04
    :da_req_category: req
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: Reviewed by NJR5KOR-dev team and VMT2KOR-systemtest team.
-   :da_test_platform: BSW_SoL
+   :da_test_platform: BSW_HoL
    :da_feature_name: Control DTC setting
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: a)Flash memory has to be erased or flash all image(MCU and MPU)
                               b)Enter extended(10 03).
-                              c)Send 85 02 (disable DTC)
+                              c)Send 85 02 (Disable DTC)
                               d)positive response is expected and all DTCs are disabled in the application(MCU)
                               e)Send 85 01 (Enable DTC)
-                              d)positive response is expected and all DTCs are enabled in the application(MCU)
+                              f)positive response is expected and all DTCs are enabled in the application(MCU)
    :da_cfr_index: Low
 
    The SW shall send a positive response for the request code 85 02 and disable all DTCs in the application program. 
