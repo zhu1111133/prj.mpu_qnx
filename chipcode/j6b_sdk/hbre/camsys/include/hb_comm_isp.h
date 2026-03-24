@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***
  *                     COPYRIGHT NOTICE
  *            Copyright (C) 2019 -2022 Horizon Robotics, Inc.
@@ -59,6 +60,9 @@ extern "C" {
 #define ISP_AE_5BIN_ADDR_OFFSET (0xd000u) //size 1856bytes
 #define ISP_AE_5BIN_LEN (1856u)
 #define ISP_AWB_ADDR_OFFSET (ISP_AE_5BIN_ADDR_OFFSET + ISP_AE_5BIN_LEN) //size 1816bytes
+
+#define MAX_ISP_STAT_BUF_NUM (64u)
+#define MIN_ISP_STAT_BUF_NUM (4u)
 
 /*----------------------------------------------*
  * const defination                             *
@@ -239,11 +243,11 @@ typedef enum enum_isp_output_mode_e {
 } isp_output_raw_level_e;
 
 typedef struct isp_sw_ctrl_s {
-	uint32_t ae_stat_buf_en;
-	uint32_t awb_stat_buf_en;
-	uint32_t ae5bin_stat_buf_en;
-	uint32_t ctx_buf_en;
-	uint32_t pixel_consistency_en;
+	uint32_t ae_stat_buf_en; /*The high 16 bits represent the ae buf num, and the low 16 bits represent ae stat en.*/
+	uint32_t awb_stat_buf_en; /*The high 16 bits represent the awb buf num, and the low 16 bits represent awb stat en.*/
+	uint32_t ae5bin_stat_buf_en; /*The high 16 bits represent the ae5bin buf num, and the low 16 bits represent ae5bin en.*/
+	uint32_t ctx_buf_en; /*The high 16 bits represent the ctx buf num, and the low 16 bits represent ctx en.*/
+	uint32_t pixel_consistency_en;/*obsolete parameters*/
 } isp_sw_ctrl_t;
 
 typedef enum enum_isp_channel_mode_e {
@@ -433,6 +437,11 @@ typedef struct isp_pixel_consistency_time_s {
 	int32_t ion_share_id;
 } isp_pixel_consistency_time_t;
 
+typedef struct isp_stat_fd_s {
+	isp_ae_time_statistics_t ae_stat_fd;
+	isp_ae5bin_time_statistics_t ae5bin_stat_fd;
+	isp_awb_time_statistics_t awb_stat_fd;
+} isp_stat_fd_t;
 
 typedef enum enum_isp_log_level_e {
 	ISP_LOG_LEVEL_DEBUG = 0,

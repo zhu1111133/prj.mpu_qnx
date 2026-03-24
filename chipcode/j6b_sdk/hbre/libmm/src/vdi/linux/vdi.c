@@ -219,12 +219,12 @@ Int32 vdi_init(Int32 core_idx)
 
 #ifdef CONFIG_HOBOT_CODEC_PAC
 	pac_bus_id = osal_getenv(ENV_CODEC_PAC_BUS_ID);
-	snprintf(dev_name, MAX_FILE_PATH, "/dev/%s%s", VPU_DEV_NAME, pac_bus_id);
+	(void)snprintf(dev_name, sizeof(dev_name), "/dev/%s%s", VPU_DEV_NAME, pac_bus_id);
 #else
-	snprintf(dev_name, MAX_FILE_PATH, "/dev/%s", VPU_DEV_NAME);
+	(void)snprintf(dev_name, sizeof(dev_name), "/dev/%s", VPU_DEV_NAME);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	if (core_idx > 0) {
-		snprintf(dev_name, MAX_FILE_PATH, "/dev/%s%d", VPU_DEV_NAME, core_idx);
+		(void)snprintf(dev_name, sizeof(dev_name), "/dev/%s%d", VPU_DEV_NAME, core_idx);
 	}
 #endif
 #endif
@@ -460,6 +460,9 @@ Int32 vdi_release(Int32 core_idx)
 		pthread_mutex_unlock(&s_vdi_mutex[core_idx]);
 		return 0;
 	}
+#if defined(SUPPORT_SW_UART) || defined(SUPPORT_SW_UART_V2)
+	destory_sw_uart_thread(core_idx);
+#endif
 
 	if (vdi->vdb_register.virt_addr) {
 #ifdef __linux__
@@ -2732,12 +2735,12 @@ Int32 vdi_open_poll_fd(Int32 core_idx, Int32 inst_idx, Int32 reason, Int32 *poll
 
 #ifdef CONFIG_HOBOT_CODEC_PAC
 	pac_bus_id = getenv(ENV_CODEC_PAC_BUS_ID);
-	snprintf(dev_name, MAX_FILE_PATH, "/dev/%s%s", VPU_DEV_NAME, pac_bus_id);
+	(void)snprintf(dev_name, sizeof(dev_name), "/dev/%s%s", VPU_DEV_NAME, pac_bus_id);
 #else
-	snprintf(dev_name, MAX_FILE_PATH, "/dev/%s", VPU_DEV_NAME);
+	(void)snprintf(dev_name, sizeof(dev_name), "/dev/%s", VPU_DEV_NAME);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	if (core_idx > 0) {
-		snprintf(dev_name, MAX_FILE_PATH, "/dev/%s%d", VPU_DEV_NAME, core_idx);
+		(void)snprintf(dev_name, sizeof(dev_name), "/dev/%s%d", VPU_DEV_NAME, core_idx);
 	}
 #endif
 #endif

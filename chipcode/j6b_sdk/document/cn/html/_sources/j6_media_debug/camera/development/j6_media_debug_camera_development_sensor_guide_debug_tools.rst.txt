@@ -15,7 +15,7 @@ camera_sample
 												                                            
                                                                                             Camera接入调试，仅调用Camera lib及部分ISP功能。
 												                                            
-                                                                                            直接CIM出图，可使用hobotplayer查看RAW出图。
+                                                                                            直接CIM出图，可使用hbplayer查看RAW出图。
 												                                            
    调用脚本    camera_sample.sh                                                             封装上述命令，简化调用参数
    源码路径    test/samples/platform_samples/source/S83_Sample/S83E04_Module/camera_sample  camera_sample.c 查看具体实现
@@ -50,7 +50,7 @@ camera_sample
 
    # 直接执行:
    
-   /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 9
+   /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 9 tb25
 
 .. note::
    camera_sample.sh脚本及工具代码简单，依赖的库及配置文件清晰，使用简单。
@@ -120,22 +120,22 @@ libhbplayer.so.1
 hbplayer.exe
 ```````````````
 
-hobotplayer获取: 请联系AE提供。
+hbplayer获取: 请联系AE提供。
 
 安装：直接解压上述压缩包即可。
 
-运行：hobotplayer.exe
+运行：hbplayer.exe
 
 - yuv查看
 
 camera_sample运行case默认为raw查看，tuning脚本的默认运行配置，为yuv查看方式。
 
-直接使用hobotplayer配置IP后连接:
+直接使用hbplayer配置IP后连接:
 
 |image25|
 
 
-正常连接后，运行打印如下(下同不再赘述)，hobotplayer主窗口将有正常显示。
+正常连接后，运行打印如下(下同不再赘述)，hbplayer主窗口将有正常显示。
 
 ::
 
@@ -146,7 +146,7 @@ camera_sample运行case默认为raw查看，tuning脚本的默认运行配置，
 
 - raw查看
 
-仅tuning脚本方式支持raw查看，运行方法见下文，运行后使用hobotplayer连接：
+仅tuning脚本方式支持raw查看，运行方法见下文，运行后使用hbplayer连接：
 
 |image26|
 

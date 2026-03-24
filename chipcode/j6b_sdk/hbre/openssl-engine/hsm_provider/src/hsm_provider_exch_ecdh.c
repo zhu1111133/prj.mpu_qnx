@@ -113,13 +113,13 @@ static int get_algo_from_gpname(const char *gpname, uint32_t *algo)
 {
     int ret;
 
-    if (strcmp(gpname, HSM_PROVIDER_ECC_ECDH_P256) == 0) {
+    if (memcmp(gpname, HSM_PROVIDER_ECC_ECDH_P256, strlen(HSM_PROVIDER_ECC_ECDH_P256)) == 0) {
 		*algo = TA_ALGO_ECDH_P256;
         ret = 1;
-    } else if (strcmp(gpname, HSM_PROVIDER_ECC_ECDH_P384) == 0) {
+    } else if (memcmp(gpname, HSM_PROVIDER_ECC_ECDH_P384, strlen(HSM_PROVIDER_ECC_ECDH_P384)) == 0) {
 		*algo = TA_ALGO_ECDH_P384;
         ret = 1;
-    } else if (strcmp(gpname, HSM_PROVIDER_ECC_ECDH_P521) == 0) {
+    } else if (memcmp(gpname, HSM_PROVIDER_ECC_ECDH_P521, strlen(HSM_PROVIDER_ECC_ECDH_P521)) == 0) {
 		*algo = TA_ALGO_ECDH_P521;
         ret = 1;
     } else {

@@ -127,13 +127,14 @@ static int32_t hb_scmi_server_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RE
 			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 			data = (struct hb_hwctrl_perf_setting *)_DEVCTL_DATA((msg->i));
-
+			//coverity[cert_arr38_c_violation:SUPPRESS]
+			//coverity[cert_str31_c_violation:SUPPRESS]
 			memcpy(&perf_setting, data, IOCPARM_LEN((size_t)msg->i.dcmd));
 
 			proto_id = (int)SCMI_PROTOCOL_PERF - (int)SCMI_PROTOCOL_BASE;
 			scmi_proto = &scmi_driver->proto[proto_id];
 			ret = scmi_proto_perf_handle(scmi_proto, &perf_setting);
-
+			//coverity[cert_arr38_c_violation:SUPPRESS]
 			memcpy(data, &perf_setting, IOCPARM_LEN((size_t)msg->i.dcmd));
 			d_size = (uint16_t)sizeof(perf_setting);
 			break;
@@ -146,13 +147,14 @@ static int32_t hb_scmi_server_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RE
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_01
 			data = (struct hb_hwctrl_sensor_setting *)_DEVCTL_DATA((msg->i));
-
+			//coverity[cert_arr38_c_violation:SUPPRESS]
+			//coverity[cert_str31_c_violation:SUPPRESS]
 			memcpy(&sensor_setting, data, IOCPARM_LEN((size_t)msg->i.dcmd));
 
 			proto_id = (int)SCMI_PROTOCOL_SENSOR - (int)SCMI_PROTOCOL_BASE;
 			scmi_proto = &scmi_driver->proto[proto_id];
 			ret = scmi_proto_sensor_handle(scmi_proto, &sensor_setting);
-
+			//coverity[cert_arr38_c_violation:SUPPRESS]
 			memcpy(data, &sensor_setting, IOCPARM_LEN((size_t)msg->i.dcmd));
 			d_size = (uint16_t)sizeof(sensor_setting);
 			break;
@@ -180,6 +182,8 @@ int scmi_server_init(const char *scmi_dev_name, const char *compatible, scmi_set
 	struct hb_scmi_attr *scmi_attr;
 	thread_pool_attr_t pool_attr;
 	thread_pool_t *tpp;
+	static pthread_attr_t pthread_default_attr;
+
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	scmi_attr = (struct hb_scmi_attr *)calloc(1, sizeof(struct hb_scmi_attr));
@@ -250,6 +254,14 @@ int scmi_server_init(const char *scmi_dev_name, const char *compatible, scmi_set
 	pool_attr.increment = 1;
 	pool_attr.maximum = 50;
 	pool_attr.tid_name = "hb_scmi_thread_pool";
+	pool_attr.attr = &pthread_default_attr;
+	ret = pthread_attr_init(pool_attr.attr);
+	if (ret != 0) {
+		osal_pr_err("<%s:%d> Fail to init pthread attr.\n", __FUNCTION__, __LINE__);
+		/* coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02 */
+		goto resmgr_detach;
+	}
+	pthread_attr_setstacksize(pool_attr.attr, 32 * 1024);
 
 	if((tpp = thread_pool_create(&pool_attr, POOL_FLAG_EXIT_SELF)) == NULL) {
 		osal_pr_err("<%s:%d> Fail to initialize thread pool.\n", __FUNCTION__, __LINE__);

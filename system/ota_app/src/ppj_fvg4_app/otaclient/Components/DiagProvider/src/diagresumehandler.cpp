@@ -93,7 +93,15 @@ Future<UDS_34_RequestingtoDownloadAck> DiagResumeHandler::transferReq(UDS_34_Req
 
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
     Log_Info(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
-    msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+
+    const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+    if(SecureBootMode == 0U)
+    {
+        msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+    } else {
+        msgPtr->setFilepath(ota_paths::SECURE_CONTAINER_PATH);
+    }
+    
     // ToDo get the file size
     msgPtr->setFileSize(transferReq.fileSize);
 

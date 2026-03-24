@@ -622,7 +622,7 @@ hb_s32 ff_media_muxer_write_frame(ff_media_muxer_ctx_t * muxerCtx,
 			if (ret != 0) {
 				MMLOG(ERR, "%s Error occurred when write frame: %s\n",
 					FILE_TAG, av_err2str(ret));
-				return HB_MEDIA_ERR_UNKNOWN;
+				return HB_MEDIA_ERR_FILE_OPERATION_FAILURE;
 			}
 		} else {
 			MMLOG(ERR, "%s Invalid data. Ignore it.\n", FILE_TAG);
@@ -678,7 +678,12 @@ hb_s32 ff_media_muxer_stop(ff_media_muxer_ctx_t * muxerCtx)
 	 * av_codec_close(). */
 	if (muxerCtx->started) {
 		// TODO av_bsf_send_packet(avBSFCtx, NULL)
-		av_write_trailer(avFmtCtx);
+		ret = av_write_trailer(avFmtCtx);
+		if (ret < 0) {
+			MMLOG(ERR, "%s <%s:%d> Error occurred when write trailer: %s\n",
+				FILE_TAG, __FUNCTION__, __LINE__, av_err2str(ret));
+			ret = HB_MEDIA_ERR_FILE_OPERATION_FAILURE;
+		}
 		muxerCtx->started = FALSE;
 	}
 
@@ -1067,7 +1072,7 @@ static hb_s32 ff_media_muxer_get_ts(ff_media_muxer_repair_ctx_t *ctx)
 	(void)fseek(inFd, 0, SEEK_END);
 	errno = 0;
 	fileLength = (int32_t)ftell(inFd);
-	fseek(inFd, 0, SEEK_SET);
+	(void)fseek(inFd, 0, SEEK_SET);
 
 	if (fileLength < START_CODE_LENGTH) {
 		MMLOG(ERR, "%s Not enough stream data!\n", FILE_TAG);
@@ -1110,8 +1115,8 @@ static hb_s32 ff_media_muxer_get_ts(ff_media_muxer_repair_ctx_t *ctx)
 			free(lineBuf);
 			lineBuf = NULL;
 		}
-		fclose(inFd);
-		fclose(outFd);
+		(void)fclose(inFd);
+		(void)fclose(outFd);
 		MMLOG(ERR, "%s Can't find valid tag!\n", FILE_TAG);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}

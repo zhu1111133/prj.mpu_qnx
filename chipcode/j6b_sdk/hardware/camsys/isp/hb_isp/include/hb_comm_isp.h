@@ -303,11 +303,11 @@ typedef enum enum_isp_output_mode_e {
 } isp_output_raw_level_e;
 
 typedef struct isp_sw_ctrl_s {
-	uint32_t ae_stat_buf_en;
-	uint32_t awb_stat_buf_en;
-	uint32_t ae5bin_stat_buf_en;
-	uint32_t ctx_buf_en;
-	uint32_t pixel_consistency_en;
+        uint32_t ae_stat_buf_en; /*The high 16 bits represent the ae buf num, and the low 16 bits represent ae stat en.*/
+        uint32_t awb_stat_buf_en; /*The high 16 bits represent the awb buf num, and the low 16 bits represent awb stat en.*/
+        uint32_t ae5bin_stat_buf_en; /*The high 16 bits represent the ae5bin buf num, and the low 16 bits represent ae5bin en.*/
+        uint32_t ctx_buf_en; /*The high 16 bits represent the ctx buf num, and the low 16 bits represent ctx en.*/
+        uint32_t pixel_consistency_en;/*obsolete parameters*/
 } isp_sw_ctrl_t;
 
 typedef enum enum_isp_channel_mode_e {

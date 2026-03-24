@@ -18,21 +18,21 @@ int32_t hb_disp_init_dev_cfg(uint32_t disp_id, const char \*cfg_file)
 
 【参数描述】
 
-- [IN] const char \*cfg_file：显示系统配置文件
+- [IN] const char \*cfg_file：显示系统配置文件。
 
 
-- [IN] uint32_t disp_id：显示模块硬件号（0）
+- [IN] uint32_t disp_id：显示模块硬件号（0）。
 
 
 【返回值】
 
-- 成功：正常为SUCCESS 0
+- 成功：正常为SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-初始化DISP模块，根据配置文件配置指定DISP模块各图层和输出通道，建议优先使用该接口进行初始化
+初始化DISP模块，根据配置文件配置指定DISP模块各图层和输出通道，建议优先使用该接口进行初始化。
 
 
 
@@ -44,13 +44,14 @@ int32_t hb_disp_init_dev_cfg(uint32_t disp_id, const char \*cfg_file)
 
 【示例代码】
 
+
 .. code:: shell
 
     #include "idu_interface.h"
     int main(int argc, char *argv[])
     {
         int ret = 0;
-        char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/idu_plane1_nv12_wb_nv12_1080p_30fps/idu_config.json"
+        char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"
 
         ret = hb_disp_init_dev_cfg(0, idu_cfg_file);
         if (ret < 0) {
@@ -68,6 +69,8 @@ int32_t hb_disp_init_dev_cfg(uint32_t disp_id, const char \*cfg_file)
         return 0;
     }
 
+
+
 hb_disp_init_cfg
 ~~~~~~~~~~~~~~~~~~~
 
@@ -77,17 +80,17 @@ int32_t hb_disp_init_cfg(const char \*cfg_file)
 
 【参数描述】
 
-- [IN] const char \*cfg_file：显示系统配置文件
+- [IN] const char \*cfg_file：显示系统配置文件。
 
 【返回值】
 
-- 成功：正常为SUCCESS 0
+- 成功：正常为SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-初始化DISP0模块，根据配置文件配置各图层和输出通道
+初始化DISP0模块，根据配置文件配置各图层和输出通道。
 
 
 
@@ -99,13 +102,14 @@ int32_t hb_disp_init_cfg(const char \*cfg_file)
 
 【示例代码】
 
+
 .. code:: shell
 
     #include "idu_interface.h"
     int main(int argc, char *argv[])
     {
         int ret = 0;
-        char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/idu_plane1_nv12_wb_nv12_1080p_30fps/idu_config.json"
+        char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"
 
         ret = hb_disp_init_cfg(idu_cfg_file);
         if (ret < 0) {
@@ -123,6 +127,8 @@ int32_t hb_disp_init_cfg(const char \*cfg_file)
         return 0;
     }
 
+
+
 hb_disp_start
 ~~~~~~~~~~~~~~~~
 
@@ -136,13 +142,13 @@ int32_t hb_disp_start(void)
 
 【返回值】
 
-- 成功：正常为SUCCESS 0
+- 成功：正常为SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-启动DISP0模块
+启动DISP0模块。
 
 
 
@@ -150,7 +156,7 @@ int32_t hb_disp_start(void)
 
 
 
-【示例代码】参考 :ref:`hb_disp_init_cfg <hb_disp_init_cfg>`
+【示例代码】参考 :ref:`hb_disp_init_cfg <hb_disp_init_cfg>`。
 
 hb_disp_start_id
 ~~~~~~~~~~~~~~~~~~~
@@ -161,17 +167,17 @@ int32_t hb_disp_start_id(uint32_t disp_id)
 
 【参数描述】
 
-- [IN] uint32_t disp_id：要操作的显示模块硬件编号
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
 
 【返回值】
 
-- 成功：正常为SUCCESS 0
+- 成功：正常为SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-启动指定DISP模块
+启动指定DISP模块。
 
 
 
@@ -179,7 +185,7 @@ int32_t hb_disp_start_id(uint32_t disp_id)
 
 
 
-【示例代码】参考 :ref:`hb_disp_init_dev_cfg <hb_disp_init_dev_cfg>`
+【示例代码】参考 :ref:`hb_disp_init_dev_cfg <hb_disp_init_dev_cfg>`。
 
 hb_disp_stop
 ~~~~~~~~~~~~~~~
@@ -194,13 +200,13 @@ int32_t hb_disp_stop(void)
 
 【返回值】
 
-- 成功：正常为SUCCESS 0
+- 成功：正常为SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-停止DISP0模块
+停止DISP0模块。
 
 
 
@@ -208,7 +214,7 @@ int32_t hb_disp_stop(void)
 
 
 
-【示例代码】参考 :ref:`hb_disp_init_cfg <hb_disp_init_cfg>`
+【示例代码】参考 :ref:`hb_disp_init_cfg <hb_disp_init_cfg>`。
 
 hb_disp_stop_id
 ~~~~~~~~~~~~~~~~~~
@@ -219,17 +225,17 @@ int32_t hb_disp_stop_id(uint8_t disp_id)
 
 【参数描述】
 
-- [IN] uint32_t disp_id：要操作的显示模块硬件编号
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
 
 【返回值】
 
-- 成功：正常为SUCCESS 0
+- 成功：正常为SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-停止指定DISP模块
+停止指定DISP模块。
 
 
 
@@ -237,7 +243,7 @@ int32_t hb_disp_stop_id(uint8_t disp_id)
 
 
 
-【示例代码】参考 :ref:`hb_disp_init_dev_cfg <hb_disp_init_dev_cfg>`
+【示例代码】参考 :ref:`hb_disp_init_dev_cfg <hb_disp_init_dev_cfg>`。
 
 hb_disp_close
 ~~~~~~~~~~~~~~~~
@@ -252,13 +258,13 @@ int32_t hb_disp_close(void)
 
 【返回值】
 
-- 成功：正常为SUCCESS 0
+- 成功：正常为SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-释放初始化中申请的DISP0各种资源，关闭打开的设备文件
+释放初始化中申请的DISP0各种资源，关闭打开的设备文件。
 
 
 
@@ -266,7 +272,7 @@ int32_t hb_disp_close(void)
 
 
 
-【示例代码】参考 :ref:`hb_disp_init_cfg <hb_disp_init_cfg>`
+【示例代码】参考 :ref:`hb_disp_init_cfg <hb_disp_init_cfg>`。
 
 hb_disp_close_id
 ~~~~~~~~~~~~~~~~~~~
@@ -277,17 +283,17 @@ int32_t hb_disp_close_id(uint32_t disp_id)
 
 【参数描述】
 
-- [IN] uint32_t disp_id：要操作的显示模块硬件编号
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
 
 【返回值】
 
-- 成功：正常为SUCCESS 0
+- 成功：正常为SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-释放初始化中申请的各种资源，关闭打开的设备文件
+释放初始化中申请的各种资源，关闭打开的设备文件。
 
 
 
@@ -295,7 +301,7 @@ int32_t hb_disp_close_id(uint32_t disp_id)
 
 
 
-【示例代码】参考 :ref:`hb_disp_init_dev_cfg <hb_disp_init_dev_cfg>`
+【示例代码】参考 :ref:`hb_disp_init_dev_cfg <hb_disp_init_dev_cfg>`。
 
 hb_disp_layer_on
 ~~~~~~~~~~~~~~~~~~~
@@ -306,19 +312,19 @@ int32_t hb_disp_layer_on(uint32_t layer_number)
 
 【参数描述】
 
-- [IN] uint32_t layer_number：要使能的层号（0）
+- [IN] uint32_t layer_number：要使能的层号（0）。
 
 
 【返回值】
 
-- 成功：正常为SUCCESS 0
+- 成功：正常为SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
 
-DISP0使能图层控制（0为YUV图层）
+DISP0使能图层控制（0为YUV图层）。
 
 
 
@@ -328,6 +334,7 @@ DISP0使能图层控制（0为YUV图层）
 .. _hb_disp_layer_on:
 
 【示例代码】
+
 
 .. code:: shell
 
@@ -361,7 +368,7 @@ DISP0使能图层控制（0为YUV图层）
             channel_base_cfg_t ichn_cfg[IDU_ICHN_NUM] = {0, };
             hb_mem_graphic_buf_t out_buf = { 0 };
             int64_t alloc_flags = 0;
-            char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/idu_plane1_nv12_wb_nv12_1080p_30fps/idu_config.json"
+            char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"
 
             alloc_flags = HB_MEM_USAGE_MAP_INITIALIZED | HB_MEM_USAGE_PRIV_HEAP_2_RESERVERD | HB_MEM_USAGE_CPU_READ_OFTEN |
                     HB_MEM_USAGE_CPU_WRITE_OFTEN | HB_MEM_USAGE_HW_DISPLAY | HB_MEM_USAGE_GRAPHIC_CONTIGUOUS_BUF;
@@ -446,6 +453,8 @@ DISP0使能图层控制（0为YUV图层）
             return -1;
       }
 
+
+
 hb_disp_layer_on_id
 ~~~~~~~~~~~~~~~~~~~~~~
 
@@ -456,21 +465,21 @@ int32_t hb_disp_layer_on_id(uint32_t layer_number, uint32_t disp_id)
 【参数描述】
 
 
-- [IN] uint32_t layer_number：要使能的层号（0）
+- [IN] uint32_t layer_number：要使能的层号（0）。
 
 
-- [IN] uint32_t disp_id： 要操作的显示模块硬件编号
+- [IN] uint32_t disp_id： 要操作的显示模块硬件编号。
 
 【返回值】
 
-- 成功：正常为SUCCESS 0
+- 成功：正常为SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
 
-使能图层控制（0为YUV图层）
+使能图层控制（0为YUV图层）。
 
 
 
@@ -480,6 +489,7 @@ int32_t hb_disp_layer_on_id(uint32_t layer_number, uint32_t disp_id)
 .. _hb_disp_layer_on_id:
 
 【示例代码】
+
 
 .. code:: shell
 
@@ -513,7 +523,7 @@ int32_t hb_disp_layer_on_id(uint32_t layer_number, uint32_t disp_id)
             channel_base_cfg_t ichn_cfg[IDU_ICHN_NUM] = {0, };
             hb_mem_graphic_buf_t out_buf = { 0 };
             int64_t alloc_flags = 0;
-            char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/idu_plane1_nv12_wb_nv12_1080p_30fps/idu_config.json"
+            char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"
 
             alloc_flags = HB_MEM_USAGE_MAP_INITIALIZED | HB_MEM_USAGE_PRIV_HEAP_2_RESERVERD | HB_MEM_USAGE_CPU_READ_OFTEN |
                     HB_MEM_USAGE_CPU_WRITE_OFTEN | HB_MEM_USAGE_HW_DISPLAY | HB_MEM_USAGE_GRAPHIC_CONTIGUOUS_BUF;
@@ -598,6 +608,8 @@ int32_t hb_disp_layer_on_id(uint32_t layer_number, uint32_t disp_id)
             return -1;
       }
 
+
+
 hb_disp_layer_off
 ~~~~~~~~~~~~~~~~~~~~
 
@@ -608,26 +620,26 @@ int32_t hb_disp_layer_off(uint32_t layer_number)
 【参数描述】
 
 
-- [IN] uint32_t layer_number：要关闭的层号（0）
+- [IN] uint32_t layer_number：要关闭的层号（0）。
 
 
 【返回值】
 
-- 成功：正常为SUCCESS 0
+- 成功：正常为SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
 
-DISP0关闭图层控制（0为YUV图层）
+DISP0关闭图层控制（0为YUV图层）。
 
 
 
 
 
 
-【示例代码】参考 :ref:`hb_disp_layer_on <hb_disp_layer_on>`
+【示例代码】参考 :ref:`hb_disp_layer_on <hb_disp_layer_on>`。
 
 hb_disp_layer_off_id
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -639,21 +651,21 @@ int32_t hb_disp_layer_off_id(uint32_t layer_number, uint32_t disp_id)
 【参数描述】
 
 
-- [IN] uint32_t layer_number：要关闭的层号（0）
+- [IN] uint32_t layer_number：要关闭的层号（0）。
 
 
-- [IN] uint32_t disp_id：要操作的显示模块硬件编号
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
 
 【返回值】
 
-- 成功：正常为SUCCESS 0
+- 成功：正常为SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
 
-关闭图层控制（0为YUV图层）
+关闭图层控制（0为YUV图层）。
 
 
 
@@ -662,7 +674,7 @@ int32_t hb_disp_layer_off_id(uint32_t layer_number, uint32_t disp_id)
 
 
 
-【示例代码】参考 :ref:`hb_disp_layer_on_id <hb_disp_layer_on_id>`
+【示例代码】参考 :ref:`hb_disp_layer_on_id <hb_disp_layer_on_id>`。
 
 
 hb_disp_get_output_cfg
@@ -674,17 +686,17 @@ int32_t hb_disp_get_output_cfg(output_cfg_t \*cfg)
 
 【参数描述】
 
-- [OUT] output_cfg_t \*cfg：输出配置的结构体指针
+- [OUT] output_cfg_t \*cfg：输出配置的结构体指针。
 
 【返回值】
 
-- 成功：正常为HB_DISP_SUCCESS 0
+- 成功：正常为HB_DISP_SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-获取DISP0当前显示子系统的输出配置
+获取DISP0当前显示子系统的输出配置。
 
 
 
@@ -695,6 +707,7 @@ int32_t hb_disp_get_output_cfg(output_cfg_t \*cfg)
 .. _hb_disp_get_output_cfg:
 
 【示例代码】
+
 
 .. code:: shell
 
@@ -732,7 +745,7 @@ int32_t hb_disp_get_output_cfg(output_cfg_t \*cfg)
             output_cfg_t out_cfg = {0};
             upsacling_cfg_t upscale_cfg = {0};
             upsacling_cfg_t get_upscale_cfg = {0};
-            char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/idu_plane1_nv12_wb_nv12_1080p_30fps/idu_config.json"
+            char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"
 
             ret = hb_disp_init_dev_cfg(0, idu_cfg_file);
             if (ret < 0) {
@@ -844,6 +857,7 @@ int32_t hb_disp_get_output_cfg(output_cfg_t \*cfg)
             return -1;
         }
 
+
 hb_disp_get_output_cfg_id
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -853,19 +867,19 @@ int32_t hb_disp_get_output_cfg_id(output_cfg_t \*cfg, uint32_t disp_id)
 
 【参数描述】
 
-- [OUT] output_cfg_t \*cfg：输出配置的结构体指针
+- [OUT] output_cfg_t \*cfg：输出配置的结构体指针。
 
-- [IN] uint32_t disp_id：要操作的显示模块硬件编号
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
 
 【返回值】
 
-- 成功：正常为HB_DISP_SUCCESS 0
+- 成功：正常为HB_DISP_SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-获取当前显示子系统的输出配置
+获取当前显示子系统的输出配置。
 
 
 
@@ -876,6 +890,7 @@ int32_t hb_disp_get_output_cfg_id(output_cfg_t \*cfg, uint32_t disp_id)
 .. _hb_disp_get_output_cfg_id:
 
 【示例代码】
+
 
 .. code:: shell
 
@@ -913,7 +928,7 @@ int32_t hb_disp_get_output_cfg_id(output_cfg_t \*cfg, uint32_t disp_id)
             output_cfg_t out_cfg = {0};
             upsacling_cfg_t upscale_cfg = {0};
             upsacling_cfg_t get_upscale_cfg = {0};
-            char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/idu_plane1_nv12_wb_nv12_1080p_30fps/idu_config.json"
+            char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"
 
             ret = hb_disp_init_dev_cfg(0, idu_cfg_file);
             if (ret < 0) {
@@ -1025,6 +1040,8 @@ int32_t hb_disp_get_output_cfg_id(output_cfg_t \*cfg, uint32_t disp_id)
             return -1;
         }
 
+
+
 hb_disp_set_output_cfg
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -1034,17 +1051,17 @@ int32_t hb_disp_set_output_cfg(output_cfg_t \*cfg)
 
 【参数描述】
 
-- [IN] output_cfg_t \*cfg：要配置的输出结构体指针
+- [IN] output_cfg_t \*cfg：要配置的输出结构体指针。
 
 【返回值】
 
-- 成功：正常为HB_DISP_SUCCESS 0
+- 成功：正常为HB_DISP_SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-配置DISP0的输出配置，该接口只能在start之前调用
+配置DISP0的输出配置，该接口只能在start之前调用。
 
 
 
@@ -1052,7 +1069,7 @@ int32_t hb_disp_set_output_cfg(output_cfg_t \*cfg)
 
 
 
-【示例代码】参考 :ref:`hb_disp_get_output_cfg <hb_disp_get_output_cfg>`
+【示例代码】参考 :ref:`hb_disp_get_output_cfg <hb_disp_get_output_cfg>`。
 
 hb_disp_set_output_cfg_id
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1064,19 +1081,19 @@ disp_id)
 
 【参数描述】
 
-- [IN] const output_cfg_t \*cfg：要配置的输出结构体指针
+- [IN] const output_cfg_t \*cfg：要配置的输出结构体指针。
 
-- [IN] uint32_t disp_id：要操作的显示模块硬件编号
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
 
 【返回值】
 
-- 成功：正常为HB_DISP_SUCCESS 0
+- 成功：正常为HB_DISP_SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-配置显示模块的输出配置，该接口只能在start之前调用
+配置显示模块的输出配置，该接口只能在start之前调用。
 
 
 
@@ -1084,7 +1101,7 @@ disp_id)
 
 
 
-【示例代码】参考 :ref:`hb_disp_get_output_cfg_id <hb_disp_get_output_cfg_id>`
+【示例代码】参考 :ref:`hb_disp_get_output_cfg_id <hb_disp_get_output_cfg_id>`。
 
 
 hb_disp_get_channel_cfg
@@ -1096,19 +1113,19 @@ int32_t hb_disp_get_channel_cfg(uint32_t chn, channel_base_cfg_t \*cfg)
 
 【参数描述】
 
-- [OUT] channel_base_cfg_t \*cfg：要获取的通道配置结构体指针
+- [OUT] channel_base_cfg_t \*cfg：要获取的通道配置结构体指针。
 
-- [IN] uint32_t chn：显示图层（0，1，2，3，4，5）
+- [IN] uint32_t chn：显示图层（0，1，2，3，4，5）。
 
 【返回值】
 
-- 成功：正常为HB_DISP_SUCCESS 0
+- 成功：正常为HB_DISP_SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-获取DISP0某个图层的配置
+获取DISP0某个图层的配置。
 
 
 
@@ -1116,7 +1133,7 @@ int32_t hb_disp_get_channel_cfg(uint32_t chn, channel_base_cfg_t \*cfg)
 
 
 
-【示例代码】参考 :ref:`hb_disp_get_output_cfg <hb_disp_get_output_cfg>`
+【示例代码】参考 :ref:`hb_disp_get_output_cfg <hb_disp_get_output_cfg>`。
 
 hb_disp_get_channel_cfg_id
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1128,23 +1145,23 @@ int32_t hb_disp_get_channel_cfg_id(uint32_t chn, channel_base_cfg_t
 
 【参数描述】
 
-- [OUT] channel_base_cfg_t \*cfg：要获取的通道配置结构体指针
+- [OUT] channel_base_cfg_t \*cfg：要获取的通道配置结构体指针。
 
 
-- [IN] uint32_t chn：显示图层（0）
+- [IN] uint32_t chn：显示图层（0）。
 
 
-- [IN] uint32_t disp_id：要操作的显示模块硬件编号
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
 
 【返回值】
 
-- 成功：正常为HB_DISP_SUCCESS 0
+- 成功：正常为HB_DISP_SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-获取显示某个图层的配置
+获取显示某个图层的配置。
 
 
 
@@ -1152,7 +1169,7 @@ int32_t hb_disp_get_channel_cfg_id(uint32_t chn, channel_base_cfg_t
 
 
 
-【示例代码】参考 :ref:`hb_disp_get_output_cfg_id <hb_disp_get_output_cfg_id>`
+【示例代码】参考 :ref:`hb_disp_get_output_cfg_id <hb_disp_get_output_cfg_id>`。
 
 hb_disp_set_channel_cfg
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1164,21 +1181,21 @@ int32_t hb_disp_set_channel_cfg(uint32_t chn, const channel_base_cfg_t
 
 【参数描述】
 
-- [IN] const channel_base_cfg_t \*cfg：要配置的通道配置结构体指针
+- [IN] const channel_base_cfg_t \*cfg：要配置的通道配置结构体指针。
 
 
-- [IN] uint32_t chn：显示图层（0）
+- [IN] uint32_t chn：显示图层（0）。
 
 
 【返回值】
 
-- 成功：正常为HB_DISP_SUCCESS 0
+- 成功：正常为HB_DISP_SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-配置DISP0某个图层
+配置DISP0某个图层。
 
 
 
@@ -1186,7 +1203,7 @@ int32_t hb_disp_set_channel_cfg(uint32_t chn, const channel_base_cfg_t
 
 
 
-【示例代码】参考 :ref:`hb_disp_get_output_cfg <hb_disp_get_output_cfg>`
+【示例代码】参考 :ref:`hb_disp_get_output_cfg <hb_disp_get_output_cfg>`。
 
 hb_disp_set_channel_cfg_id
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1198,23 +1215,23 @@ channel_base_cfg_t \*cfg, uint32_t disp_id)
 
 【参数描述】
 
-- [IN] const channel_base_cfg_t \*cfg：要配置的通道配置结构体指针
+- [IN] const channel_base_cfg_t \*cfg：要配置的通道配置结构体指针。
 
 
-- [IN] uint32_t chn：显示图层（0）
+- [IN] uint32_t chn：显示图层（0）。
 
 
-- [IN] uint32_t disp_id：要操作的显示模块硬件编号
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
 
 【返回值】
 
-- 成功：正常为HB_DISP_SUCCESS 0
+- 成功：正常为HB_DISP_SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-配置显示某个图层
+配置显示某个图层。
 
 
 
@@ -1222,7 +1239,7 @@ channel_base_cfg_t \*cfg, uint32_t disp_id)
 
 
 
-【示例代码】参考 :ref:`hb_disp_get_output_cfg_id <hb_disp_get_output_cfg_id>`
+【示例代码】参考 :ref:`hb_disp_get_output_cfg_id <hb_disp_get_output_cfg_id>`。
 
 hb_disp_set_layer_cfg
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1235,26 +1252,26 @@ uint32_t height, uint32_t x_pos, uint32_t y_pos)
 【参数描述】
 
 
-- [IN] uint32_t layer_no：显示图层（0）
+- [IN] uint32_t layer_no：显示图层（0）。
 
 
-- [IN] uint32_t width：输入图像的宽度(参数范围：(0,3840]; width*height <= 3840*2160)
+- [IN] uint32_t width：输入图像的宽度（参数范围：(0,3840]; width*height <= 3840*2160）。
 
-- [IN] uint32_t height：输入图像的高度(参数范围：(0,2160]; width*height <= 3840*2160)
+- [IN] uint32_t height：输入图像的高度（参数范围：(0,2160]; width*height <= 3840*2160）。
 
-- [IN] uint32_t x_pos：显示图像相对于panel左上角的横向偏移(参数范围：(0,3840])
+- [IN] uint32_t x_pos：显示图像相对于panel左上角的横向偏移（参数范围：(0,3840]）。
 
-- [IN] uint32_t y_pos：显示图像相对于panel左上角的纵向偏移(参数范围：(0,2160])
+- [IN] uint32_t y_pos：显示图像相对于panel左上角的纵向偏移（参数范围：(0,2160]）。
 
 【返回值】
 
-- 成功：正常为HB_DISP_SUCCESS 0
+- 成功：正常为HB_DISP_SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-配置DISP0某个图层的基本配置，包括输入图像的宽高以及要显示的位置
+配置DISP0某个图层的基本配置，包括输入图像的宽高以及要显示的位置。
 
 
 
@@ -1262,7 +1279,7 @@ uint32_t height, uint32_t x_pos, uint32_t y_pos)
 
 
 
-【示例代码】参考 :ref:`hb_disp_layer_on <hb_disp_layer_on>`
+【示例代码】参考 :ref:`hb_disp_layer_on <hb_disp_layer_on>`。
 
 hb_disp_set_layer_cfg_id
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1275,28 +1292,28 @@ uint32_t height, uint32_t x_pos, uint32_t y_pos, uint32_t disp_id)
 【参数描述】
 
 
-- [IN] uint32_t layer_no：显示图层（0）
+- [IN] uint32_t layer_no：显示图层（0）。
 
 
-- [IN] uint32_t width：输入图像的宽度(参数范围：(0,3840]; width*height <= 3840*2160)
+- [IN] uint32_t width：输入图像的宽度（参数范围：(0,3840]; width*height <= 3840*2160）。
 
-- [IN] uint32_t height：输入图像的高度(参数范围：(0,2160]; width*height <= 3840*2160)
+- [IN] uint32_t height：输入图像的高度（参数范围：(0,2160]; width*height <= 3840*2160）。
 
-- [IN] uint32_t x_pos：显示图像相对于panel左上角的横向偏移(参数范围：(0,3840])
+- [IN] uint32_t x_pos：显示图像相对于panel左上角的横向偏移（参数范围：(0,3840]）。
 
-- [IN] uint32_t y_pos：显示图像相对于panel左上角的纵向偏移(参数范围：(0,2160])
+- [IN] uint32_t y_pos：显示图像相对于panel左上角的纵向偏移（参数范围：(0,2160]）。
 
 - [IN] uint8_t disp_id： 要操作的显示模块硬件编号
 
 【返回值】
 
-- 成功：正常为HB_DISP_SUCCESS 0
+- 成功：正常为HB_DISP_SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-配置某个图层的基本配置，包括输入图像的宽高以及要显示的位置
+配置某个图层的基本配置，包括输入图像的宽高以及要显示的位置。
 
 
 
@@ -1304,7 +1321,7 @@ uint32_t height, uint32_t x_pos, uint32_t y_pos, uint32_t disp_id)
 
 
 
-【示例代码】参考 :ref:`hb_disp_layer_on_id <hb_disp_layer_on_id>`
+【示例代码】参考 :ref:`hb_disp_layer_on_id <hb_disp_layer_on_id>`。
 
 hb_disp_set_video_bufaddr
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1315,21 +1332,21 @@ int32_t hb_disp_set_video_bufaddr(uint32_t layer_no, void \*addr_y, void \*addr_
 
 【参数描述】
 
-- [IN] uint32_t layer_no：显示图层编号
+- [IN] uint32_t layer_no：显示图层编号。
 
-- [IN] void \*addr_y：显示的图像的c地址，需要传递hbmem graphic buffer的虚拟地址
+- [IN] void \*addr_y：显示的图像的y地址，需要传递hbmem graphic buffer的虚拟地址
 
-- [IN] void \*addr_c：视频层1要显示的图像的c地址（如果图像连续，该地址可传NULL）
+- [IN] void \*addr_c：无需设置，该地址可传NULL。
 
 【返回值】
 
-- 成功：正常为HB_DISP_SUCCESS 0
+- 成功：正常为HB_DISP_SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-设置DISP0要显示的视频或图像的地址
+设置DISP0要显示的视频或图像的地址。
 
 
 
@@ -1337,7 +1354,7 @@ int32_t hb_disp_set_video_bufaddr(uint32_t layer_no, void \*addr_y, void \*addr_
 
 
 
-【示例代码】参考 :ref:`hb_disp_layer_on <hb_disp_layer_on>`
+【示例代码】参考 :ref:`hb_disp_layer_on <hb_disp_layer_on>`。
 
 hb_disp_set_video_bufaddr_id
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1348,23 +1365,23 @@ int32_t hb_disp_set_video_bufaddr_id(uint32_t disp_id, uint32_t layer_no， void
 
 【参数描述】
 
-- [IN] uint32_t disp_id：要操作的显示模块编号
+- [IN] uint32_t disp_id：要操作的显示模块编号。
 
-- [IN] uint32_t layer_no：显示图层编号
+- [IN] uint32_t layer_no：显示图层编号。
 
-- [IN] void \*addr_y：显示的图像的y地址，需要传递hbmem graphic buffer的虚拟地址
+- [IN] void \*addr_y：显示的图像的y地址，需要传递hbmem graphic buffer的虚拟地址。
 
-- [IN] void \*addr_c：视频层1要显示的图像的c地址（如果图像连续，该地址可传NULL）
+- [IN] void \*addr_c：无需设置，该地址可传NULL。
 
 【返回值】
 
-- 成功：正常为HB_DISP_SUCCESS 0
+- 成功：正常为HB_DISP_SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-设置要显示的视频或图像的地址
+设置要显示的视频或图像的地址。
 
 
 
@@ -1372,7 +1389,7 @@ int32_t hb_disp_set_video_bufaddr_id(uint32_t disp_id, uint32_t layer_no， void
 
 
 
-【示例代码】参考 :ref:`hb_disp_layer_on_id <hb_disp_layer_on_id>`
+【示例代码】参考 :ref:`hb_disp_layer_on_id <hb_disp_layer_on_id>`。
 
 hb_disp_check_video_bufaddr_valid
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1384,19 +1401,19 @@ disp_layer_no)
 
 【参数描述】
 
-- [IN] size_t graphic_size：用户读入图像的大小
+- [IN] size_t graphic_size：用户读入图像的大小。
 
 
-- [IN] uint32_t disp_layer_no：显示图层（0）
+- [IN] uint32_t disp_layer_no：显示图层（0）。
 
 
 【返回值】
 
-- 成功：正常为HB_DISP_SUCCESS 0
+- 成功：正常为HB_DISP_SUCCESS 0。
 
-- 失败：-HB_DISP_CHN_SIZE_LARGE_THAN_IMAGE_SIZE 表示用户要显示的图像大小小于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会导致系统崩溃
+- 失败：-HB_DISP_CHN_SIZE_LARGE_THAN_IMAGE_SIZE 表示用户要显示的图像大小大于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会导致系统崩溃。
 
-- 失败：-HB_DISP_CHN_SIZE_SMALL_THAN_IMAGE_SIZE 表示用户要显示的图像大小大于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会显示异常，但不会使系统崩溃
+- 失败：-HB_DISP_CHN_SIZE_SMALL_THAN_IMAGE_SIZE 表示用户要显示的图像大小小于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会显示异常，但不会使系统崩溃。
 
 【功能描述】
 
@@ -1408,7 +1425,7 @@ disp_layer_no)
 
 
 
-【示例代码】参考 :ref:`hb_disp_layer_on <hb_disp_layer_on>`
+【示例代码】参考 :ref:`hb_disp_layer_on <hb_disp_layer_on>`。
 
 hb_disp_check_video_bufaddr_valid_id
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1420,27 +1437,27 @@ uint32_t disp_layer_no, uint8_t disp_id)
 
 【参数描述】
 
-- [IN] size_t graphic_size：用户读入图像的大小
+- [IN] size_t graphic_size：用户读入图像的大小。
 
 
-- [IN] uint32_t disp_layer_no：显示图层（0）
+- [IN] uint32_t disp_layer_no：显示图层（0）。
 
 
-- [IN] uint8_t disp_id：要操作的显示模块硬件编号
+- [IN] uint8_t disp_id：要操作的显示模块硬件编号。
 
 【返回值】
 
-- 成功：正常为HB_DISP_SUCCESS 0
+- 成功：正常为HB_DISP_SUCCESS 0。
 
-- 失败：-HB_DISP_CHN_SIZE_LARGE_THAN_IMAGE_SIZE 表示用户要显示的图像大小小于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会导致系统崩溃
+- 失败：-HB_DISP_CHN_SIZE_LARGE_THAN_IMAGE_SIZE 表示用户要显示的图像大小大于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会导致系统崩溃。
 
-- 失败：-HB_DISP_CHN_SIZE_SMALL_THAN_IMAGE_SIZE 表示用户要显示的图像大小大于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会显示异常，但不会使系统崩溃
+- 失败：-HB_DISP_CHN_SIZE_SMALL_THAN_IMAGE_SIZE 表示用户要显示的图像大小小于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会显示异常，但不会使系统崩溃。
 
 【功能描述】
 
 检查用户想要显示的图像与当前图层通道的配置是否匹配，如果用户不确定是否匹配的情况下需要在调用hb_set_video_bufaddr之前调用下该函数进行检查，然后根据返回值进行相应的操作，要显示图像与图层通道的配置完全匹配时返回0，可正确显示图像。
 
-【示例代码】参考 :ref:`hb_disp_layer_on_id <hb_disp_layer_on_id>`
+【示例代码】参考 :ref:`hb_disp_layer_on_id <hb_disp_layer_on_id>`。
 
 
 
@@ -1457,17 +1474,17 @@ int32_t hb_disp_set_timing(struct disp_timing \*user_timing)
 
 【参数描述】
 
-- [IN] struct disp_timing \*user_timing：要设置的时序结构体指针
+- [IN] struct disp_timing \*user_timing：要设置的时序结构体指针。
 
 【返回值】
 
-- 成功：正常为HB_DISP_SUCCESS 0
+- 成功：正常为HB_DISP_SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-设置显示模块DISP0的时序参数，该接口只能在start之前调用
+设置显示模块DISP0的时序参数，该接口只能在start之前调用。
 
 
 
@@ -1475,7 +1492,7 @@ int32_t hb_disp_set_timing(struct disp_timing \*user_timing)
 
 
 
-【示例代码】参考 :ref:`hb_disp_get_output_cfg <hb_disp_get_output_cfg>`
+【示例代码】参考 :ref:`hb_disp_get_output_cfg <hb_disp_get_output_cfg>`。
 
 hb_disp_set_timing_id
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1487,19 +1504,19 @@ disp_id)
 
 【参数描述】
 
-- [IN] struct disp_timing \*user_timing：要设置的时序结构体指针
+- [IN] struct disp_timing \*user_timing：要设置的时序结构体指针。
 
-- [IN] uint32_t disp_id：要操作的显示模块硬件编号
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
 
 【返回值】
 
-- 成功：正常为HB_DISP_SUCCESS 0
+- 成功：正常为HB_DISP_SUCCESS 0。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-设置显示模块时序参数，该接口只能在start之前调用
+设置显示模块时序参数，该接口只能在start之前调用。
 
 
 
@@ -1507,7 +1524,7 @@ disp_id)
 
 
 
-【示例代码】参考 :ref:`hb_disp_get_output_cfg_id <hb_disp_get_output_cfg_id>`
+【示例代码】参考 :ref:`hb_disp_get_output_cfg_id <hb_disp_get_output_cfg_id>`。
 
 
 hb_disp_get_display_done
@@ -1523,15 +1540,15 @@ int32_t hb_disp_get_display_done(void)
 
 【返回值】
 
-- 成功：返回0（未完成），返回1（完成）
+- 成功：返回0（未完成），返回1（完成）。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-获取DISP0当前帧显示是否完成
+获取DISP0当前帧显示是否完成。
 
-【示例代码】参考 :ref:`hb_disp_get_output_cfg <hb_disp_get_output_cfg>`
+【示例代码】参考 :ref:`hb_disp_get_output_cfg <hb_disp_get_output_cfg>`。
 
 
 hb_disp_get_display_done_id
@@ -1543,19 +1560,19 @@ int32_t hb_disp_get_display_done_id(uint32_t disp_id)
 
 【参数描述】
 
-- [IN] uint32_t disp_id：要操作的显示模块硬件编号
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
 
 【返回值】
 
-- 成功：返回0（未完成），返回1（完成）
+- 成功：返回0（未完成），返回1（完成）。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-获取当前帧显示是否完成
+获取当前帧显示是否完成。
 
-【示例代码】参考 :ref:`hb_disp_set_disp_oneshot_trigger_id <hb_disp_set_disp_oneshot_trigger_id>`
+【示例代码】参考 :ref:`hb_disp_set_disp_oneshot_trigger_id <hb_disp_set_disp_oneshot_trigger_id>`。
 
 
 
@@ -1569,21 +1586,21 @@ int32_t hb_disp_get_disp_done_sync_id(uint32_t disp_id, uint64_t rel_seq)
 
 【参数描述】
 
-- [IN] uint32_t disp_id：要操作的显示模块硬件编号
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
 
-- [IN] uint64_t rel_seq：等待vsync个数
+- [IN] uint64_t rel_seq：等待vsync个数。
 
 【返回值】
 
-- 成功：返回0（成功等待vsync同步信号），返回负值（未等到完成信号）
+- 成功：返回0（成功等待vsync同步信号），返回负值（未等到完成信号）。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-阻塞方式等待vsync同步
+阻塞方式等待vsync同步。
 
-【示例代码】参考 :ref:`hb_disp_layer_on_id <hb_disp_layer_on_id>`
+【示例代码】参考 :ref:`hb_disp_layer_on_id <hb_disp_layer_on_id>`。
 
 
 
@@ -1596,17 +1613,17 @@ int32_t hb_disp_get_video_display_done(uint32_t video_layer)
 
 【参数描述】
 
-- [IN] uint32_t video_layer：要查看状态的图层编号
+- [IN] uint32_t video_layer：要查看状态的图层编号。
 
 【返回值】
 
-- 成功：返回0（未完成），返回1（完成）
+- 成功：返回0（未完成），返回1（完成）。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-获取DISP0当前帧显示是否完成
+获取DISP0当前帧显示是否完成。
 
 
 
@@ -1614,7 +1631,7 @@ int32_t hb_disp_get_video_display_done(uint32_t video_layer)
 
 
 
-【示例代码】参考 :ref:`hb_disp_set_disp_oneshot_trigger_id <hb_disp_set_disp_oneshot_trigger_id>`
+【示例代码】参考 :ref:`hb_disp_set_disp_oneshot_trigger_id <hb_disp_set_disp_oneshot_trigger_id>`。
 
 hb_disp_get_video_display_done_id
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1625,18 +1642,18 @@ int32_t hb_disp_get_video_display_done_id(uint32_t video_layer, uint32_t disp_id
 
 【参数描述】
 
-- [IN] uint32_t video_layer：要查看状态的图层编号
-- [IN] uint32_t disp_id： 要操作的显示模块硬件编号
+- [IN] uint32_t video_layer：要查看状态的图层编号。
+- [IN] uint32_t disp_id： 要操作的显示模块硬件编号。
 
 【返回值】
 
-- 成功：返回0（未完成），返回1（完成）
+- 成功：返回0（未完成），返回1（完成）。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-获取当前帧显示是否完成
+获取当前帧显示是否完成。
 
 
 
@@ -1644,7 +1661,7 @@ int32_t hb_disp_get_video_display_done_id(uint32_t video_layer, uint32_t disp_id
 
 
 
-【示例代码】参考 :ref:`hb_disp_set_disp_oneshot_trigger_id <hb_disp_set_disp_oneshot_trigger_id>`
+【示例代码】参考 :ref:`hb_disp_set_disp_oneshot_trigger_id <hb_disp_set_disp_oneshot_trigger_id>`。
 
 
 
@@ -1657,17 +1674,17 @@ int32_t hb_disp_set_disp_oneshot_trigger_id(uint32_t disp_id)
 
 【参数描述】
 
-- [IN] uint32_t disp_id：要操作的显示模块硬件编号
+- [IN] uint32_t disp_id：要操作的显示模块硬件编号。
 
 【返回值】
 
-- 成功：返回0（未完成），返回1（完成）
+- 成功：返回0（未完成），返回1（完成）。
 
-- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`
+- 失败：异常为负值错误码，参考 :ref:`显示子系统返回值说明 <display_return>`。
 
 【功能描述】
 
-单次触发显示模块输出
+单次触发显示模块输出一帧图像。
 
 
 
@@ -1679,6 +1696,7 @@ int32_t hb_disp_set_disp_oneshot_trigger_id(uint32_t disp_id)
 
 【示例代码】
 
+
 .. code:: shell
 
     #include "idu_interface.h"
@@ -1686,7 +1704,7 @@ int32_t hb_disp_set_disp_oneshot_trigger_id(uint32_t disp_id)
     {
         int ret = 0;
         uint32_t disp_done = 0;
-        char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/idu_plane1_nv12_wb_nv12_1080p_30fps/idu_config.json"
+        char *idu_cfg_file = "/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"
 
         ret = hb_disp_init_dev_cfg(0, idu_cfg_file);
         if (ret < 0) {
@@ -1736,6 +1754,7 @@ int32_t hb_disp_set_disp_oneshot_trigger_id(uint32_t disp_id)
         hb_disp_close_id(0);
         return 0;
     }
+
 
 .. _display_return:
 
@@ -1927,7 +1946,9 @@ MIPI CSI TX 配置结构体：
 显示子系统配置文件说明
 -------------------------
 
-配置文件中带IDU节点的编号，可以两个IDU同时存在，也可以只有其中某一个，可以调用hb_disp_init_dev_cfg指定设备编号进行初始化，也可以调用hb_disp_init_cfg初始化所有设备，示例如下：
+
+配置文件中带IDU节点的编号，可以调用hb_disp_init_dev_cfg指定设备编号进行初始化，也可以调用hb_disp_init_cfg初始化所有设备，示例如下：
+
 
 
 .. code:: c
@@ -1974,7 +1995,7 @@ MIPI CSI TX 配置结构体：
                     "csi_tx_channel":
                     {
                         "enable": 0, /* MIPI CSI TX输出使能 */
-                        "lanes": 4, /* lane数量 */
+                        "lanes": 2, /* lane数量 */
                         "fps": 30, /* 帧率 */
                         "datatype": 2, /* MIPI CSI datatype 2: YUV422_8，5: RGB888 */
                         "mipiclk": 2500, /* MIPICLK units: Mbps*/

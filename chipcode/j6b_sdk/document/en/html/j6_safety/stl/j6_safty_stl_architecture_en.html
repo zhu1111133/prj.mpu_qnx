@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.4. J6X BOOT Self-Test" href="j6_safty_stl_bootcheck_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -160,7 +160,7 @@
       <ul class="md-tabs__list">
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6 SW Function Safety User Guide Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Function Safety User Guide Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>STL</a></li>
       </ul>
     </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -235,7 +235,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -363,14 +363,14 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_safty_stl_handler_strategy_en.html" class="md-nav__link">1.7. J6X FUSA Error Integration Strategy</a>
+      <a href="j6_safty_stl_handler_strategy_en.html" class="md-nav__link">1.7. J6X FuSa Error Integration Strategy</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_safty_stl_monitor_en.html" class="md-nav__link">1.8. J6X Soc Internal and External Monitoring Mechanisms</a>
+      <a href="j6_safty_stl_monitor_en.html" class="md-nav__link">1.8. J6X SoC Internal and External Monitoring Mechanisms</a>
       
     
     </li></ul>
@@ -409,14 +409,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -487,11 +494,11 @@
 <h2 id="existing-j6x-basic-solution"><span class="section-number">1.3.1. </span>Existing J6X Basic Solution<a class="headerlink" href="#existing-j6x-basic-solution" title="Link to this heading">¶</a></h2>
 <p>The existing QNX basic solution for J6X: The Acore runs the QNX operating system directly, along with VDSP and BPU firmware. The MCU runs on AUTOSAR OS and internally monitors the software on the Acore, handling safety faults while reporting errors to upper-layer applications.</p>
 <p>ASIL-D related tasks on the L2-L3 domain controllers are all executed by the internal ASIL-D MCU.</p>
-<img alt="../../_images/J6b-qnx-bsp.png" src="../../_images/J6b-qnx-bsp.png"/>
+<img alt="../../_images/J6X-qnx-bsp.png" src="../../_images/J6X-qnx-bsp.png"/>
 </section>
 <section id="fusa-diagnostic-software-architecture-overview">
 <span id="lable-fusa-diagnostic-software-architecture-overview"></span><h2 id="fusa-diagnostic-software-architecture-overview"><span class="section-number">1.3.2. </span>FuSa Diagnostic Software Architecture Overview<a class="headerlink" href="#fusa-diagnostic-software-architecture-overview" title="Link to this heading">¶</a></h2>
-<img alt="" class="img-zoomable align-center" src="../../_images/3-2-1-FuSaDiagnoseSWFrame_qnx.jpg"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/3-2-1-FuSaDiagnoseSWFrame-qnx.png"/>
 <p>The J6X FuSa fault diagnostic driver module acts as the functional safety executor, working in conjunction with functional safety hardware to ensure the J6X SoC meets its functional safety objectives. The J6X FuSa software mainly consists of the Acore functional safety software, MCU functional safety software, and IP Safety Test Library (hereinafter referred to as STL). They are described as follows:</p>
 <ol class="arabic simple">
 <li><p>Acore Functional Safety Software: Serves as the functional safety hub of the Acore, implementing the Acore functional safety framework functions.</p></li>
@@ -605,7 +612,7 @@ The Acore functional safety software mainly consists of the following five compo
 <li><p>MCU interaction communication.</p></li>
 <li><p>Acore heartbeat.</p></li>
 </ol>
-<img alt="" class="align-center" src="../../_images/3-4-3-DiagDriver_qnx.jpg"/>
+<img alt="" class="align-center" src="../../_images/3-4-3-DiagDriver.jpg"/>
 </section>
 <section id="stl-service">
 <h3 id="stl-service"><span class="section-number">1.3.4.3. </span>STL Service<a class="headerlink" href="#stl-service" title="Link to this heading">¶</a></h3>
@@ -618,7 +625,7 @@ The components include Diaglib and STL Service. Its main functions are:</p>
 <li><p>Power-on self-test framework.</p></li>
 <li><p>Interaction with the diagnostic driver.</p></li>
 </ol>
-<img alt="" class="align-center" src="../../_images/3-4-3-STLService_qnx.jpg"/>
+<img alt="" class="align-center" src="../../_images/3-4-3-STLService.jpg"/>
 </section>
 <section id="afchm">
 <h3 id="afchm"><span class="section-number">1.3.4.4. </span>AFCHM<a class="headerlink" href="#afchm" title="Link to this heading">¶</a></h3>
@@ -633,7 +640,7 @@ The components include Diaglib and STL Service. Its main functions are:</p>
 </section>
 <section id="ip-stl">
 <h3 id="ip-stl"><span class="section-number">1.3.4.5. </span>IP STL<a class="headerlink" href="#ip-stl" title="Link to this heading">¶</a></h3>
-<p>IP STL is the execution unit of IP FuSa software functions and plays a critical role within the FuSa software architecture. For more details, please refer to <a class="reference internal" href="j6_safty_main_stl_en.html"><span class="doc">Main Domain SafetyLib Main Function Introduction</span></a>.</p>
+<p>IP STL is the execution unit of IP FuSa software functions and plays a critical role within the FuSa software architecture. For more details, please refer to <a class="reference internal" href="j6_safty_main_stl_en.html"><span class="doc">J6X Main Domain SafetyLib Main Function Introduction</span></a>.</p>
 </section>
 </section>
 </section>
@@ -685,7 +692,7 @@ The components include Diaglib and STL Service. Its main functions are:</p>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

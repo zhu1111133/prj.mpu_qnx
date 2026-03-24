@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2019 Horizon Robotics.
@@ -653,7 +654,8 @@ static int32_t max96714_phy_speed_cfg(deserial_info_t *deserial_if, uint32_t lin
 	uint32_t setting_size;
 
 	phy_speed = ((deserial_if->lane_speed != 0U) ? deserial_if->lane_speed : 1200U) / 100U;
-	deskew = ((phy_speed > 15U)) ? 1U : 0U;
+	/* if lane_speed <=1.5G do not deskew */
+	deskew = ((phy_speed >= 15U) && (deserial_if->lane_speed != 1500)) ? 1U : 0U;
 	vin_info("deserial%d %s %u link %u00Mbps%s\n", deserial_if->index, deserial_if->deserial_name,
 			link_num, phy_speed, (deskew) ? " deskew" : "");
 	/* phy deskew config */

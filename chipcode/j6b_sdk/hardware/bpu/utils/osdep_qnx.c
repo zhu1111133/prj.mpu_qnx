@@ -76,6 +76,13 @@ struct file* filp_open(const char *filename, int flags, umode_t mode)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_03
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	struct file *fp = (struct file *)calloc(sizeof(struct file), 1);
+	if (fp == NULL) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		close(fd);
+		//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_03
+		return (struct file *)ERR_PTR(-ENOMEM);
+	}
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	fp->private_data = (void *)fd;
 	fp->f_pos = 0;

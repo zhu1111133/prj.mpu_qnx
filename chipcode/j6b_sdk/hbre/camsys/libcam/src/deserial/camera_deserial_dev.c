@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -64,7 +65,7 @@ int32_t camera_deserial_dev_open(deserial_info_t *des_if)
 	if (des_if->des_devfd > 0)
 		return RET_OK;
 	dname = des_if->deserial_name;
-	snprintf(des_dev, sizeof(des_dev), DESERIAL_DEV_PATH, des_if->index);
+	(void)snprintf(des_dev, sizeof(des_dev), DESERIAL_DEV_PATH, des_if->index);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	if (camera_env_get_bool(CAMENV_DRIVER_NODESERIAL, FALSE) != FALSE) {
 		des_if->des_devfd = -2;
@@ -194,6 +195,7 @@ static const char *camera_deserial_dev_ioc_name(int32_t cmd)
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	int32_t nr = (_IOC_NR(cmd) < (uint32_t)ARRAY_SIZE(deserial_ioc_names)) ? _IOC_NR(cmd) : -1;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	const char *ioc_name = (nr < 0) ? "unknown" : deserial_ioc_names[_IOC_NR(cmd)];
 
 	return ioc_name;
@@ -919,17 +921,73 @@ int32_t camera_deserial_dev_state_clear(deserial_info_t *des_if, uint32_t clear_
  * @callergraph
  * @design
  */
+#ifdef RLC_SERDES_SUPPORT
+int32_t des_check_registers_changed(uint8_t bus_num, uint8_t device_addr)
+{
+    const uint16_t reg_list[] = {
+        0x58b8,
+        0x5cb8,
+        0x60b8,
+        0x64b8
+    };
+
+    const int reg_count = sizeof(reg_list) / sizeof(reg_list[0]);
+    int32_t first_readings[reg_count];
+    int32_t second_readings[reg_count];
+    int i;
+
+    for (i = 0; i < reg_count; i++) {
+        first_readings[i] = camera_i2c_read_reg16_data8(bus_num, device_addr, reg_list[i]);
+        if (first_readings[i] < 0) {
+            return 0;
+        }
+    }
+
+    usleep(100 * 1000);
+
+    for (i = 0; i < reg_count; i++) {
+        second_readings[i] = camera_i2c_read_reg16_data8(bus_num, device_addr, reg_list[i]);
+        if (second_readings[i] < 0) {
+            return 0;
+        }
+    }
+
+    for (i = 0; i < reg_count; i++) {
+        if (first_readings[i] == second_readings[i]) {
+			cam_err("notice:No data available for the link%d! \n",i);
+            return 0;
+        }
+    }
+    return 1;
+}
+#endif
+
 int32_t camera_deserial_dev_get_mcu_init_flag(deserial_info_t *des_if)
 {
 	int32_t is_mcu_init = 0;
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	is_mcu_init = camera_i2c_read_reg16_data8(des_if->bus_num, des_if->deserial_addr, DERERIAL_STREAM_FLAG_ADDR);
-	if (is_mcu_init < 0) {
-		is_mcu_init = 0;
-	} else {
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		is_mcu_init = (uint32_t)is_mcu_init & DERERIAL_STREAM_ON_FLAG;
-	}
+#ifdef RLC_SERDES_SUPPORT
+	if (strncmp(des_if->deserial_name, "rlc", 3) == 0) {
+		is_mcu_init = des_check_registers_changed(des_if->bus_num, des_if->deserial_addr);
 
+        if (is_mcu_init == 1) {
+            cam_info("RLC MCU initialized successfully\n");
+        } else {
+            cam_info("RLC MCU not initialized or inactive\n");
+        }
+	}
+	else
+	{
+#endif
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	    is_mcu_init = camera_i2c_read_reg16_data8(des_if->bus_num, des_if->deserial_addr, DERERIAL_STREAM_FLAG_ADDR);
+	    if (is_mcu_init < 0) {
+		    is_mcu_init = 0;
+	    } else {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			is_mcu_init = (uint32_t)is_mcu_init & DERERIAL_STREAM_ON_FLAG;
+	    }
+#ifdef RLC_SERDES_SUPPORT
+	}
+#endif
 	return is_mcu_init;
 }

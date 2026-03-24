@@ -20,7 +20,7 @@ Hardware Data Flow Description
 
 Code location and directory structure
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-The sample code is located in the project directory/test/samples/platform_samples/source/S83_Sample/S83E04_Module/codec_sample
+The sample code is located in the project directory {sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/codec_sample.
 
 The directory structure is as follows:
 
@@ -48,7 +48,7 @@ The directory structure is as follows:
 
 The root directory contains Kconfig, codec_sample.sh, and Makefile for external interfaces. Kconfig is used to control whether the demo is included in the overall compilation. codec_sample.sh provides several encoding and decoding execution scripts.
 
-The makefile in the src directory is used for compilation in the src directory. The sample.c file in the src directory is where the main entry is located. sample_common.c contains some shared APIs, sample_venc.c contains encoding related functions, and sample_vdec.c contains decoding related functions.
+The Makefile in the src directory is used for compilation in the src directory. The sample.c file in the src directory is where the main entry is located. sample_common.c contains some shared APIs, sample_venc.c contains encoding related functions, and sample_vdec.c contains decoding related functions.
 
 Compile
 ----------
@@ -80,7 +80,7 @@ Compilation command:
 
 .. code:: bash
 
-        # Enter all directories {sdk_dir} in the SDK and source the build environment (see above).
+        # Navigate to the SDK directory {sdk_dir} and source the build environment (refer to above).
         # Compile this sample:
         bdm libmm-sample
         # Output file:
@@ -107,7 +107,7 @@ Resources that may be needed:
 - Input H264, H265 files, you can use scripts or prepare them yourself.
 
 
-User Guide
+Usage Guide
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
 Parameter Description
@@ -117,29 +117,29 @@ codec_sample: Application name
 
 The following table is a description of specific parameters:
 
-+-----------+---------------------------------------------------------------------------+---------------+
-| **param** |                                 **usage**                                 | **necessary** |
-+===========+===========================================================================+===============+
-| -m        | sample mode, default encoder, 0: encoder 1: decoder                       | NO            |
-+-----------+---------------------------------------------------------------------------+---------------+
-| -c        | codec type, default H264, 0: H264 1: H265                                 | NO            |
-+-----------+---------------------------------------------------------------------------+---------------+
-| -w        | image width, default 3840                                                 | NO            |
-+-----------+---------------------------------------------------------------------------+---------------+
-| -h        | image height, default 2160                                                | NO            |
-+-----------+---------------------------------------------------------------------------+---------------+
-| -p        | pix format, default nv12, 0: yuv420p 1: nv12 2: nv21                      | NO            |
-+-----------+---------------------------------------------------------------------------+---------------+
-| -n        | thread number, default 1                                                  | NO            |
-+-----------+---------------------------------------------------------------------------+---------------+
-| -i        | input file path, default ./input_${w}x${h}_${pixfmt}<_thread_idx>.yuv     | YES           |
-+-----------+---------------------------------------------------------------------------+---------------+
-| -o        | output path, default./output_${w}x${h}_${pixfmt}<_thread_idx>.{code_type} | NO            |
-+-----------+---------------------------------------------------------------------------+---------------+
-| -u        | hardware unit, default 0                                                  | NO            |
-+-----------+---------------------------------------------------------------------------+---------------+
-| -H        | help, print usage                                                         | NO            |
-+-----------+---------------------------------------------------------------------------+---------------+
++-----------+--------------------------------------------------------------------------------+---------------+
+| **param** |                                   **usage**                                    | **necessary** |
++===========+================================================================================+===============+
+| -m        | sample mode, default encoder, 0: encoder 1: decoder                            | NO            |
++-----------+--------------------------------------------------------------------------------+---------------+
+| -c        | codec type, default h264, 0: h264 1: h265                                      | NO            |
++-----------+--------------------------------------------------------------------------------+---------------+
+| -w        | image width, default 3840                                                      | NO            |
++-----------+--------------------------------------------------------------------------------+---------------+
+| -h        | image height, default 2160                                                     | NO            |
++-----------+--------------------------------------------------------------------------------+---------------+
+| -p        | pix format, default nv12, 0: yuv420p 1: nv12 2: nv21                           | NO            |
++-----------+--------------------------------------------------------------------------------+---------------+
+| -n        | thread number, default 1                                                       | NO            |
++-----------+--------------------------------------------------------------------------------+---------------+
+| -i        | input file path, default ./input_${w}x${h}_${pixfmt}<_thread_idx>.yuv          | YES           |
++-----------+--------------------------------------------------------------------------------+---------------+
+| -o        | output file path, default./output_${w}x${h}_${pixfmt}<_thread_idx>.{code_type} | NO            |
++-----------+--------------------------------------------------------------------------------+---------------+
+| -u        | core unit, default 0                                                           | NO            |
++-----------+--------------------------------------------------------------------------------+---------------+
+| -H        | help, print usage                                                              | NO            |
++-----------+--------------------------------------------------------------------------------+---------------+
 
 Help Menu
 """""""""""""""""
@@ -159,7 +159,7 @@ Help Menu
 	  -H --help print usage
 
 
-Execute test cases
+Test case execution
 """""""""""""""""""""""""""""""""""""""""""""""""""
 
 Input source preparation:
@@ -173,13 +173,13 @@ Execute the following script, which copies the source files for testing to the t
 Users can also prepare the source file by themselves instead of executing the script, then use -i to specify the file path.
 
 
-Decode H264 video with resolution of 3840x2160 and generate YUV image.
+Decode a single stream of 3840x2160 H264 video and generate YUV images.
 
 .. code:: shell
 
         /app/sample/S83_Sample/S83E04_Module/codec_sample/bin/codec_sample -m 1 -i ./input_3840x2160_nv12.h264
 
-Decode H265 video with resolution of 1920x1080 and generate YUV image.
+Decode a single stream of 1920x1080 H265 video and generate YUV images.
 
 .. code:: shell
 
@@ -208,7 +208,7 @@ The following image shows a successful execution.
 
 .. image:: ./media_en/decoder3.png
 
-Use YUV player to check if the generated YUV image files are normal.
+Use yuvplayer to check if the generated YUV image files are normal.
 
 .. image:: ./media_en/decoder4.png
 

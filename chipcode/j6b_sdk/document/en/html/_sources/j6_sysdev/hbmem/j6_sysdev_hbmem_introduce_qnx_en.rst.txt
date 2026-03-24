@@ -41,7 +41,7 @@ REQUEST: Indicates the element has been acquired by the consumer and has not yet
 
 Producers and consumers interact through their respective interfaces to ensure proper circulation of buffer elements between them.
 
-**Note:** Since the memory queue is a circular queue, once the queue is full, writing new events will overwrite the earliest ones. Also, this queue **only supports single-process operations.**
+**It's important to note that since the memory queue is a circular queue, when the queue is full, writing new events will overwrite the first event in the queue.**
 
 .. image:: ./media_en/image2_en.png
    :align: center
@@ -55,7 +55,7 @@ The memory pool module allows users to create local memory pools using memory al
 **Using the memory pool module allows users to bypass the driver process when allocating memory**, resulting in much more efficient memory management. Currently, many user programs (such as hbrt, dnn, etc.) implement their own memory management modules to speed up allocation. This often leads to code duplication and difficulties in development and maintenance.
 Therefore, users are encouraged to use the memory pool module for memory management to enhance code reusability.
 
-During system startup, a large memory block can be pre-allocated for the user. Later, user allocations can come directly from this memory pool, skipping driver-level allocation—or more accurately, that step is pre-completed.
+During system startup, a large block of memory is pre-allocated as a memory pool. This allows users to allocate memory directly from the memory pool when needed, bypassing the memory allocation steps typically performed by the driver process.
 
 **Note:** This memory pool currently only supports single-process usage. Memory allocated from the pool **does not support multi-process sharing**.
 

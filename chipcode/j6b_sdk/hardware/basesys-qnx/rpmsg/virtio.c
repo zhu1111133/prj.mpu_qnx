@@ -220,6 +220,11 @@ int driver_register(struct device_driver *drv)
 		}
 	}
 
+	if (i == MAX_DRVS) {
+		rproc_err("driver is full\n");
+		return -ENOMEM;
+	}
+
 	g_drv[i] = drv;
 
 	if (!drv->bus || !drv->bus->match) {

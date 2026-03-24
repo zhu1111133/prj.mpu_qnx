@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2023 -2023 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ ***/
 /**
  * @file hb_key_manager.h
  *
@@ -738,6 +744,8 @@ TEEC_Result  hb_km_key_update(void *payload,size_t plen);
  * @design
  */
 key_serial_t hb_km_key_derive(void *payload, size_t plen, void *data_addr, size_t data_len);
+
+key_serial_t hb_km_get_keyid_by_usage(uint32_t key_flag, uint32_t key_usage);
 
 // /**
 //  * @NO{S06E02C01I}

@@ -1,0 +1,31 @@
+{
+    "product_description": "A good description of my product\nMultilined\nThird line.",
+	"customer": "My Favorite Customer",
+	"customer_release_category": "ML2",
+	"product": "My Premium Product",
+	"safety_level": "Release Scope: QM",
+	"vehicle": "My_test_vehicle",
+    "release_scope": {
+        "purpose_of_release": {},
+        "status_of_main_functions_and_features": [
+            {
+                "main_function": "Overall - Measurement System",
+                "maturity_level": "ML C – PL40",
+                "description": "No changes from previous CAT5"
+            },
+            {
+                "main_function": "Overall - Supporting Functions",
+                "maturity_level": "ML C – PL20",
+                "description": "Only delta testing done. All tests were passed"
+            },
+            {
+                "main_function": "PAS - Parking Aid System (PAS)",
+                "maturity_level": "ML C – PL20",
+                "description": "Only delta testing done. All tests were passed"
+            }
+        ],
+        "history_of_changes": {},
+        "hardware": "HW version: V03.10  \nSample state: e.g C-sample, series",
+        "oss_filter": { "jira_label": "FOSS" }
+    }
+}

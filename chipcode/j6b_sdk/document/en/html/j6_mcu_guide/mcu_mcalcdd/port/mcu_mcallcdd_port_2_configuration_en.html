@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.11.4. Application Programming Interface (API)" href="mcu_mcallcdd_port_3_api_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -424,7 +424,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#parameter-portppsoutenable" class="md-nav__link">3.11.3.3.3.1. Parameter: PortPpsOutEnable</a>
         </li>
-        <li class="md-nav__item"><a href="#parameter-portppssel" class="md-nav__link">3.11.3.3.3.2. Parameter: PortPpsSel</a>
+        <li class="md-nav__item"><a href="#portppssel" class="md-nav__link">3.11.3.3.3.2. 参数: PortPpsSel</a>
         </li></ul>
             </nav>
         </li>
@@ -616,6 +616,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -629,7 +636,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -664,14 +671,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -769,7 +783,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#parameter-portppsoutenable" class="md-nav__link">3.11.3.3.3.1. Parameter: PortPpsOutEnable</a>
         </li>
-        <li class="md-nav__item"><a href="#parameter-portppssel" class="md-nav__link">3.11.3.3.3.2. Parameter: PortPpsSel</a>
+        <li class="md-nav__item"><a href="#portppssel" class="md-nav__link">3.11.3.3.3.2. 参数: PortPpsSel</a>
         </li></ul>
             </nav>
         </li>
@@ -3158,8 +3172,8 @@ Class</strong></p></td>
 </tbody>
 </table>
 </section>
-<section id="parameter-portppssel">
-<h4 id="parameter-portppssel"><span class="section-number">3.11.3.3.3.2. </span>Parameter: PortPpsSel<a class="headerlink" href="#parameter-portppssel" title="Link to this heading">¶</a></h4>
+<section id="portppssel">
+<h4 id="portppssel"><span class="section-number">3.11.3.3.3.2. </span>参数: PortPpsSel<a class="headerlink" href="#portppssel" title="Link to this heading">¶</a></h4>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -3197,49 +3211,28 @@ source list.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p>PPS_SOURCE_IN1</p></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td></td>
 <td><p>PPS_SOURCE_IN2</p></td>
 <td></td>
 <td></td>
 </tr>
-<tr class="row-even"><td></td>
-<td><p>PPS_SOURCE_PCIE0_PTM</p></td>
-<td></td>
-<td></td>
-</tr>
 <tr class="row-odd"><td></td>
-<td><p>PPS_SOURCE_PCIE1_PTM</p></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td></td>
 <td><p>PPS_SOURCE_ETH0_PTP</p></td>
 <td></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>PPS_SOURCE_ETH1_PTP</p></td>
 <td></td>
 <td></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>PPS_SOURCE_MCU_ETH</p></td>
 <td></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Default
+<tr class="row-even"><td><p><strong>Default
 Value</strong></p></td>
 <td><p>PPS_SOURCE_AON_RTC</p></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Post-Build
-Variant Value</strong></p></td>
-<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -3249,24 +3242,13 @@ Variant Value</strong></p></td>
 <td></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><strong>Multiplicity
-Configuration
-Class</strong></p></td>
-<td><p>Pre-compile time</p></td>
-<td><p>X</p></td>
-<td><p>VARIANT-PRE-COMPILE</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p>Link time</p></td>
-<td><p>–</p></td>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>TRUE</p></td>
+<td></td>
 <td></td>
 </tr>
-<tr class="row-even"><td></td>
-<td><p>Post-build time</p></td>
-<td><p>X</p></td>
-<td><p>VARIANT-POST-BUILD</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Value
+<tr class="row-odd"><td><p><strong>Multiplicity
 Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
@@ -3283,12 +3265,29 @@ Class</strong></p></td>
 <td><p>X</p></td>
 <td><p>VARIANT-POST-BUILD</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<tr class="row-even"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>X</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>X</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
 <td><p>Local</p></td>
 <td></td>
 <td></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
 <td><p>None</p></td>
 <td></td>
 <td></td>
@@ -4911,7 +4910,7 @@ list.</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

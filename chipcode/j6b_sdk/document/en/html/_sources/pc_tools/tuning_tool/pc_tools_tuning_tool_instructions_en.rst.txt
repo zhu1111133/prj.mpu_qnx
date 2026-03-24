@@ -3,9 +3,17 @@ Instructions for using control-tool
 
 Starting the Debugging Tool:
 
-a. Navigate to the tuning directory: cd /app/utils/tuning\_tool/control_tool.
+a. Navigate to the tuning directory;
 
-b. Execute the startup script: sh server\_isp0\_8000.sh.
+.. code:: bash
+
+        cd /app/utils/tuning_tool/control_tool
+
+b. Execute the startup script.
+
+.. code:: bash
+
+        sh server_isp0_8000.sh
 
 The startup method is as shown in the figure.
 

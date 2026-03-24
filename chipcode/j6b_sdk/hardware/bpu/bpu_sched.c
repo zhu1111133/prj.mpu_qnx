@@ -79,7 +79,6 @@ EXPORT_SYMBOL(bpu_sched_seed_update);
 static void hw_io_reset_and_recover(struct bpu_core *core)
 {
 	int32_t ret = 0;
-#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	int32_t i;
 	struct bpu_task *task;
 	uint64_t flags, task_id;
@@ -95,14 +94,13 @@ static void hw_io_reset_and_recover(struct bpu_core *core)
 		if (task_id != 0u) {
 			osal_spin_unlock_irqrestore(core_spin_lock, &flags);
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-			if (osal_complete_wait_uninterruptible_timeout(&task->done_comp, 100ULL) == 0) {
+			if (osal_complete_wait_uninterruptible_timeout(&task->done_comp, 200ULL) == 0) {
 				osal_pr_info("wait for task %lld incomplete\n", task_id);
 			}
 		} else {
 			osal_spin_unlock_irqrestore(core_spin_lock, &flags);
 		}
 	}
-#endif
 	if (core->hw_io != NULL) {
 		if (core->hw_io->ops.reset!= NULL) {
 #ifdef __linux__
@@ -232,11 +230,16 @@ static int32_t check_hw_io_work_state(struct bpu_core *core)
  * @callergraph
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 static void bpu_recovery_work_func(struct work_struct *work)
 {
 	struct bpu_core *core = recovery_core;
 	osal_spinlock_t *core_spin_lock;
 	uint64_t flags;
+	uint32_t log_len = 0;
+	uint8_t *log_buf = NULL;
+	uint32_t i, log_space_size = 0x100000;
 
 	if (core == NULL) {
 		return;
@@ -244,10 +247,32 @@ static void bpu_recovery_work_func(struct work_struct *work)
 
 	core_spin_lock = &core->spin_lock;
 
+	/* Delay for last log transfer and save*/
 	osal_mutex_lock(&core->m_lock);
 	if (core->hw_enabled <= 0u) {
 		osal_mutex_unlock(&core->m_lock);
 		return;
+	}
+
+	/* transfer and save bpu last log before recvoery */
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+	log_buf = osal_malloc(log_space_size);
+	if (log_buf != NULL) {
+		osal_pr_info("BPU Core(%d) last log start...\n", core->index);
+		do {
+			memset(log_buf, 0, log_space_size);
+			osal_msleep(100);
+			log_len = bpu_msg_read((char*)log_buf, log_space_size, core->log_mem.addr);
+			if (log_len > 0u) {
+				for (i = 0u; i < log_len; i += 512u){
+					//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
+					//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] ## violation reason SYSSW_V_10.1_01
+					osal_pr_info("%.*s\n", min(log_len - i, 512), &log_buf[i]);
+				}
+			}
+		} while(log_len > 0u);
+		osal_pr_info("BPU Core(%d) last log end\n", core->index);
+		osal_free(log_buf);
 	}
 
 	osal_spin_lock_irqsave(core_spin_lock, &flags);
@@ -369,6 +394,60 @@ int32_t bpu_sched_recover_core_index(int32_t index)
 	return -ENODEV;
 }
 EXPORT_SYMBOL(bpu_sched_recover_core_index);
+
+
+/**
+ * @NO{S04E02C01I}
+ * @brief Get bpu core firmware heartbeat timestamp by index
+ *
+ * @param[in] index: the bpu core index
+ *
+ * @retval >0: timestamp
+ * @retval =0: invalid timestamp
+ *
+ * @data_read g_bpu: global bpu struct pointer
+ * @data_updated g_bpu: global bpu struct pointer
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason SYSSW_V_8.7_02
+uint64_t bpu_fw_heartbeat_timestamp(int32_t index)
+{
+	struct bpu_core *tmp_core;
+	uint64_t tmp_timestamp = 0;
+	int32_t ret;
+
+	if (index < 0) {
+		return 0;
+	}
+
+	if (g_bpu == NULL) {
+		return 0;
+	}
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+	osal_list_for_each_entry(tmp_core, &g_bpu->core_list, list) {
+		if (tmp_core->inst.index == index) {
+			if (tmp_core->hw_enabled > 0u) {
+				if (tmp_core->hw_io->ops.cmd != NULL) {
+					//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
+					ret = tmp_core->hw_io->ops.cmd(&tmp_core->inst, (uint32_t)FW_HEARTBEAT_TIME, (uint64_t)&tmp_timestamp);
+					if (ret <= 0) {
+						tmp_timestamp = 0;
+					}
+				}
+			}
+		}
+	}
+
+	return tmp_timestamp;
+}
+EXPORT_SYMBOL(bpu_fw_heartbeat_timestamp);
 
 /**
  * @brief schedule bpu core tasklet
@@ -558,6 +637,7 @@ void bpu_sched_stop(struct bpu *bpu_dev)
 	bpu_recovery_work_inited = 0u;
 	osal_spin_unlock_irqrestore(&bpu_dev->sched_spin_lock, &flags);
 	ret = osal_timer_stop(&bpu_dev->sched_timer);
+	(void)osal_timer_destroy(&bpu_dev->sched_timer);
 	destroy_workqueue(bpu_recovery_workqueue);
 	if (ret == 0) {
 		osal_pr_debug("del no sched timer\n");

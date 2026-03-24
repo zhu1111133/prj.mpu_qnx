@@ -804,6 +804,8 @@ static int32_t regmap_cdev_release(resmgr_context_t *ctp, void *reserved, RESMGR
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static int32_t init_regmap_chrdev(struct regmap_ginfo *regmap_infor)
 {
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
@@ -811,6 +813,9 @@ static int32_t init_regmap_chrdev(struct regmap_ginfo *regmap_infor)
 	char dev_path[OS_DEV_NAME_LEN + 8];
 	thread_pool_attr_t pool_attr;
 	thread_pool_t *tpp;
+	int32_t n;
+	static pthread_attr_t pthread_default_attr;
+	int32_t ret;
 
 	if (name_attach(NULL, REGMAP_CHRDEV_NAME, 0) == NULL) {
 		(void)osal_pr_err("[%s] device '%s' attach error\n", __func__, REGMAP_CHRDEV_NAME);
@@ -833,7 +838,11 @@ static int32_t init_regmap_chrdev(struct regmap_ginfo *regmap_infor)
 	os_dev->io_funcs.devctl = regmap_cdev_ioctl;
 	os_dev->io_funcs.close_ocb = regmap_cdev_release;
 
-	snprintf(dev_path, sizeof(dev_path), "/dev/%s", REGMAP_CHRDEV_NAME);
+	n = snprintf(dev_path, sizeof(dev_path), "/dev/%s", REGMAP_CHRDEV_NAME);
+	if ((n < 0) || ((size_t)n >= sizeof(dev_path))) {
+		(void)osal_pr_err("dev_path too long or snprintf failed\n");
+		return -1;
+	}
 
 	memset(&os_dev->resmgr_attr, 0, sizeof(os_dev->resmgr_attr));
 	os_dev->resmgr_attr.nparts_max = 1;
@@ -867,6 +876,14 @@ static int32_t init_regmap_chrdev(struct regmap_ginfo *regmap_infor)
 	pool_attr.hi_water = 10;
 	pool_attr.increment = 1;
 	pool_attr.maximum = 50;
+	pool_attr.attr = &pthread_default_attr;
+	ret = pthread_attr_init(pool_attr.attr);
+	if (ret != 0) {
+		regmap_err("Fail to init pthread attr.\n");
+		dispatch_destroy(os_dev->dpp);
+		return -EFAULT;
+	}
+	pthread_attr_setstacksize(pool_attr.attr, 32 * 1024);
 
 	/* allocate a thread pool handle */
 	if((tpp = thread_pool_create(&pool_attr,

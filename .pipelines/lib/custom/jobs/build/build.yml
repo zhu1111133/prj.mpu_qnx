@@ -50,6 +50,7 @@ steps:
 - bash: |
     set -exo pipefail
     DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
+    SMT_VARIANT=$(echo "${{ parameters.VARIANT.build.smt }}" | tr '[:upper:]' '[:lower:]')
 
     # Use parameter if provided, otherwise use Build.BuildNumber
     SW_RELEASE_VERSION="${{ parameters.SW_RELEASE_VERSION }}"
@@ -61,6 +62,13 @@ steps:
 
     if [ "$DV_VARIANT" = "true" ]; then
       $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s $SW_RELEASE_VERSION
+      
+      echo "Removing files containing b0, b1, B0, B1 from img_packages..."
+      find "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages" \
+        -maxdepth 1 -type f \( -iname "*b0*" -o -iname "*b1*" \) \
+        -exec echo "Deleting: {}" \; -delete
+      echo "Removal complete."
+      
     else
       VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
       VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)

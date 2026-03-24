@@ -119,23 +119,22 @@ static int qnx_pool_op_gen_alloc_share(struct tee_shm_pool *pool, struct tee_shm
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         shm->shm_fd = shm_open(shm->shm_name, O_RDWR | O_CREAT , 0600 );
         if (shm->shm_fd < 0) {
-            ret = errno;
-            osal_pr_err("[%s:%d] Fail to do shm_open.\n", __func__, __LINE__);
-            return -ret;
+            osal_pr_err("[%s:%d] Can not open shm.\n", __func__, __LINE__);
+            return -ENOMEM;
         }
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         ret = shm_ctl(shm->shm_fd, SHMCTL_REVOCABLE | SHMCTL_PHYS, (uint64_t)pa, s);
         if (ret < 0) {
             close(shm->shm_fd);
-            osal_pr_err("[%s:%d] Fail to do shm_ctl.\n" , __func__, __LINE__);
-            return -ret;
+            osal_pr_err("[%s:%d] Can not ctl shm.\n" , __func__, __LINE__);
+            return -ENOMEM;
         }
         ret = shm_create_handle(shm->shm_fd, shm->pid, O_RDWR, &shm->shm_hd, 0);
         if (ret != 0) {
             close(shm->shm_fd);
             munmap(shm->kaddr, size);
-            osal_pr_err("[%s:%d] Fail to do shm_create_handle\n", __func__, __LINE__);
-            return -ret;
+            osal_pr_err("[%s:%d] Can not create shm handle\n", __func__, __LINE__);
+            return -ENOMEM;
         }
     }
 

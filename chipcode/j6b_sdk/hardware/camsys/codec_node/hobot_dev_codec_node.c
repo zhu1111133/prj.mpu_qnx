@@ -579,7 +579,7 @@ s32 codec_node_device_node_init(struct j6_codec_node_dev *codec_node_dev)
 	codec_node_dev->codec_device[0].max_ctx = CODEC_MAX_CHANNEL;
 	codec_node_dev->codec_device[0].iommu_dev = &codec_node_dev->pdev->dev;
 
-	snprintf(name, sizeof(name), "codec%d_src", codec_node_dev->hw_id);
+	(void)snprintf(name, sizeof(name), "codec%d_src", codec_node_dev->hw_id);
 	vio_register_device_node(name, &codec_node_dev->codec_device[0]);
 
 	codec_node_dev->codec_device[1].vps_ops = &codec_node_vops;
@@ -589,7 +589,7 @@ s32 codec_node_device_node_init(struct j6_codec_node_dev *codec_node_dev)
 	codec_node_dev->codec_device[1].max_ctx = CODEC_MAX_CHANNEL;
 	codec_node_dev->codec_device[1].iommu_dev = &codec_node_dev->pdev->dev;
 
-	snprintf(name, sizeof(name), "codec%d_cap", codec_node_dev->hw_id);
+	(void)snprintf(name, sizeof(name), "codec%d_cap", codec_node_dev->hw_id);
 	vio_register_device_node(name, &codec_node_dev->codec_device[1]);
 
 	return 0;

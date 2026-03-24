@@ -293,7 +293,7 @@ uint64_t hb_get_low_bank_top(void);
 int hb_get_boot_trylimit(void);
 int hb_get_boot_trycnt(void);
 void hb_increase_boot_trycnt(void);
-void hb_check_load_retry(void);
+void hb_check_load_retry(uint32_t trycnt);
 int hb_clear_boot_trycnt(void);
 
 extern uint32_t hb_Load_debug_mask;

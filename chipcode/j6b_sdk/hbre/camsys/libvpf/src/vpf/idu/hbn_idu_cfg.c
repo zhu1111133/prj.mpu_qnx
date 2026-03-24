@@ -1,4 +1,10 @@
- /*
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2020 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
+/*
  * hbre/camsys/libvpf/src/vpf/idu/hbn_idu_cfg.c
  *
  * Copyright (C) 2020 horizon
@@ -24,8 +30,21 @@
 #define IDU_GET_JSON_STRING(n, f) \
 	((tmp_node = cJSON_GetObjectItem(n, #f)) == NULL) ? 0 : tmp_node->valuestring
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define STRCPY_JSON_STRING(n, f, out) \
-	((tmp_node = cJSON_GetObjectItem(n, #f)) == NULL) ? 0 : strncpy(out, tmp_node->valuestring, sizeof(out) - 1U)
+#define STRCPY_JSON_STRING(node, field, out_buf) \
+		do { \
+				cJSON *___tmp = cJSON_GetObjectItem((node), #field); \
+				if (___tmp == NULL || !cJSON_IsString(___tmp) || ___tmp->valuestring == NULL) { \
+						(out_buf)[0] = '\0'; \
+				} else { \
+						const char *___src = ___tmp->valuestring; \
+						size_t ___len = strlen(___src); \
+						size_t ___n = sizeof(out_buf) - 1u; \
+						if (___len > ___n) ___len = ___n; \
+						(void)memcpy((out_buf), ___src, ___len); \
+						(out_buf)[___len] = '\0'; \
+				} \
+		} while(0)
+
 #define MAX_BOARD_CFG_FILE_LENGTH 512
 #define IDU_BLANKING_RATIO 	(1.15)
 #define IDU_BLANKING_SYNC_RATIO (0.02)
@@ -578,7 +597,7 @@ static int32_t board_get_pin_ctrl(cJSON *pin_node, struct pin_ctrl_info_s *pin_c
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t parse_output_serial_cfg(const cJSON *board_node, disp_cfg_t *disp_cfg)
 {
-	cJSON *node = NULL, *bus_node = NULL, *tmp_node = NULL, *pin_node = NULL, *arrayitem = NULL, *des_node = NULL;
+	cJSON *node = NULL, *bus_node = NULL, *pin_node = NULL, *arrayitem = NULL, *des_node = NULL;
 	char port[16] = {0};
 	char deserial[20] = {0};
 	char board_addr[10] = {0};
@@ -604,7 +623,7 @@ static int32_t parse_output_serial_cfg(const cJSON *board_node, disp_cfg_t *disp
 	board_info->bus_num = (uint32_t)bus_node->valueint;
 
 	for (i = 0; i < board_info->port_num; i++) {
-		snprintf(port, sizeof(port), "port_%d", i);
+		(void)snprintf(port, sizeof(port), "port_%d", i);
 		node = cJSON_GetObjectItem(board_node, port);
 		if (node == NULL) {
 			vpf_warn("can't get port config for dsi!\n");
@@ -630,7 +649,7 @@ static int32_t parse_output_serial_cfg(const cJSON *board_node, disp_cfg_t *disp
 		board_info->serial_info.serial_addr = idu_htoi(board_addr);
 		board_info->serial_info.bus_num = (int32_t)board_info->bus_num;
 		for (i = 0; i < board_info->port_num; i++) {
-			snprintf(deserial, sizeof(deserial), "deserial_%d", i);
+			(void)snprintf(deserial, sizeof(deserial), "deserial_%d", i);
 			des_node = cJSON_GetObjectItem(board_node, deserial);
 			if (des_node != NULL) {
 				STRCPY_JSON_STRING(des_node, deserial_name, board_info->deserial_info[i].deserial_name);
@@ -801,11 +820,11 @@ static int32_t parse_output_cfg_output(const cJSON *outputcfg, disp_cfg_t *disp_
 	cJSON *ochn_node = NULL;
 	cJSON *wb_node = NULL;
 	cJSON *board_node = NULL;
-	cJSON *tmp_node = NULL;
 	char board_file[MAX_BOARD_CFG_FILE_LENGTH] = "";
 	char board_json_path[JSON_DIR_SIZE] = { 0 };
 	char *board_json_name;
 	output_cfg_t *output_cfg = &disp_cfg->output_cfg;
+	int32_t written;
 	int32_t ret = 0;
 
 	if (disp_cfg->disp_id >= MAX_DISP_NUM) {
@@ -867,8 +886,15 @@ static int32_t parse_output_cfg_output(const cJSON *outputcfg, disp_cfg_t *disp_
 		if (disp_cfg->board_info.type != NONE_BOARD) {
 			STRCPY_JSON_STRING(board_node, config, board_file);
 			if (board_file[0] != '/') {
-				memcpy(board_json_path, g_idu_json_dir[disp_cfg->disp_id], JSON_DIR_SIZE);
-				strncat(board_json_path, board_file, (size_t)JSON_DIR_SIZE - strlen(board_json_path));
+				written = snprintf(board_json_path, sizeof(board_json_path),
+																	"%s%s",
+																	g_idu_json_dir[disp_cfg->disp_id],
+																	board_file);
+				if (written < 0 || (size_t)written >= sizeof(board_json_path)) {
+					vpf_err("board JSON path too long (dir: %s, file: %s)\n",
+							g_idu_json_dir[disp_cfg->disp_id], board_file);
+					return -HB_DISP_FAILED;
+				}
 				board_json_name = board_json_path;
 			} else {
 				board_json_name = board_file;
@@ -1183,7 +1209,7 @@ int32_t idu_vnode_parser_configfile(char *cfg_file, disp_cfg_t *disp_cfg)
 	(void)stat(cfg_file, &statbuf);
 	if (0 == statbuf.st_size) {
 		vpf_err("cfgfile size is zero.\n");
-		fclose(f_file);
+		(void)fclose(f_file);
 		return -HB_DISP_OPEN_DEVICE_FAIL;
 	}
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
@@ -1192,18 +1218,26 @@ int32_t idu_vnode_parser_configfile(char *cfg_file, disp_cfg_t *disp_cfg)
 	cfgbuf = (char *)malloc((size_t)statbuf.st_size + 1u);
 	if (NULL == cfgbuf) {
 		vpf_err("Filed to malloc cfgbuf.\n");
-		fclose(f_file);
+		(void)fclose(f_file);
 		return -HB_DISP_OPEN_DEVICE_FAIL;
 	}
 
 	memset(cfgbuf, 0, (size_t)statbuf.st_size + 1u);
 	ret = (int32_t)fread(cfgbuf, (size_t)statbuf.st_size, 1, f_file);
+	if (ret < 1) {
+		vpf_err("fread json failed."); /*PRQA S 1036,4423,1035*/
+		(void)fclose(f_file);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free((void *)cfgbuf); /*PRQA S 5118*/
+		return -HBN_STATUS_VIN_JSON_PARSE_FAIL;
+	}
+
 	vpf_dbg("cfgbuf read size: %d\n", ret);
 
 	root = cJSON_Parse((const char *)cfgbuf);
 	if (NULL == root) {
 		vpf_err("Parse config file root filed.\n");
-		fclose(f_file);
+		(void)fclose(f_file);
 		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(cfgbuf);
 		return -HB_DISP_PARSER_CFG_FILE_FAIL;
@@ -1215,7 +1249,7 @@ int32_t idu_vnode_parser_configfile(char *cfg_file, disp_cfg_t *disp_cfg)
 	if (0 != ret) {
 		vpf_err("Parse config to disp_cfg filed.\n");
 	}
-	fclose(f_file);
+	(void)fclose(f_file);
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(cfgbuf);
 	cJSON_Delete(root);
@@ -1242,7 +1276,7 @@ int32_t idu_vnode_parser_borad_configfile(char *cfg_file, disp_cfg_t *disp_cfg)
 	(void)stat(cfg_file, &statbuf);
 	if (0 == statbuf.st_size) {
 		vpf_err("cfgfile size is zero.\n");
-		fclose(f_file);
+		(void)fclose(f_file);
 		return -HB_DISP_OPEN_DEVICE_FAIL;
 	}
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
@@ -1251,18 +1285,26 @@ int32_t idu_vnode_parser_borad_configfile(char *cfg_file, disp_cfg_t *disp_cfg)
 	buf = (char *)malloc((size_t)(statbuf.st_size) + 1u);
 	if (NULL == buf) {
 		vpf_err("Filed to malloc cfgbuf.\n");
-		fclose(f_file);
+		(void)fclose(f_file);
 		return -HB_DISP_OPEN_DEVICE_FAIL;
 	}
 
 	memset((void *)buf, 0, (size_t)(statbuf.st_size) + 1u);
 	ret = (int32_t)fread(buf, (size_t)statbuf.st_size, 1, f_file);
+	if (ret < 1) {
+		vpf_err("fread json failed."); /*PRQA S 1036,4423,1035*/
+		(void)fclose(f_file);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free((void *)buf); /*PRQA S 5118*/
+		return -HB_DISP_PARSER_CFG_FILE_FAIL;
+	}
+
 	vpf_dbg("cfgbuf size: %ld read size: %d\n", statbuf.st_size, ret);
 
 	root = cJSON_Parse((const char *)buf);
 	if (NULL == root) {
 		vpf_err("Parse config file root filed.\n");
-		fclose(f_file);
+		(void)fclose(f_file);
 		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(buf);
 		return -HB_DISP_PARSER_CFG_FILE_FAIL;
@@ -1272,7 +1314,7 @@ int32_t idu_vnode_parser_borad_configfile(char *cfg_file, disp_cfg_t *disp_cfg)
 	if (0 != ret) {
 		vpf_err("Parse config to disp_cfg filed.\n");
 	}
-	fclose(f_file);
+	(void)fclose(f_file);
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(buf);
 	cJSON_Delete(root);
@@ -1316,7 +1358,7 @@ int32_t disp_parser_configfile_id_init(cJSON *root, uint32_t disp_id, disp_cfg_t
 		return -HB_DISP_INVALID_DISP_ID;
 	}
 
-	snprintf(node, sizeof(node), "disp%d", disp_id);
+	(void)snprintf(node, sizeof(node), "disp%d", disp_id);
 	disp_node = cJSON_GetObjectItem((const cJSON *)root, node);
 	if (disp_node != NULL) {
 		id_node = cJSON_GetObjectItem(disp_node, "display_id");
@@ -1377,7 +1419,7 @@ int32_t disp_parser_configfile_id(cJSON *root, uint32_t disp_id, disp_cfg_t *dis
 		return -HB_DISP_INVALID_DISP_ID;
 	}
 	disp_cfg->disp_id = disp_id;
-	snprintf(node, sizeof(node), "idu%d", disp_id);
+	(void)snprintf(node, sizeof(node), "idu%d", disp_id);
 	disp_node = cJSON_GetObjectItem(root, node);
 	if (disp_node != NULL) {
 		if (paser_disp_configfile(disp_node, disp_cfg) != HB_DISP_SUCCESS) {
@@ -1741,6 +1783,8 @@ int32_t hbn_disp_txser_deinit(disp_cfg_t *disp_cfg)
 		vpf_err("init txser failed\n");
 		return ret;
 	}
+
+	dlclose(disp_cfg->board_info.txser_info.txser_fd);
 
 	return 0;
 }

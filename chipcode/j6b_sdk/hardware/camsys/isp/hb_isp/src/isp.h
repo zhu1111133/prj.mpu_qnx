@@ -64,6 +64,7 @@ typedef struct isp_stat_buf_s {
 	uint32_t u32UserNum; /**< Number of node in user list. */
 	uint32_t u32BusyNum; /**< Number of node in busy list. */
 	uint32_t u32FreeNum; /**< Number of node in free list. */
+	uint32_t u32TotalNum; /**< Total number of node. */
 	struct list_head stUserList; /**< Statistic user list. */
 	struct list_head stBusyList; /**< Statistic busy list. */
 	struct list_head stFreeList; /**< Statistic free list. */
@@ -493,11 +494,11 @@ typedef struct isp_ctx_s {
 	osal_mutex_t interrupt_ctx_mutex;
 	osal_mutex_t interlock_mutex;
 
-	struct vio_buffer ae_buffer[FIRMWARE_SENSOR_NUMBER][MAX_ISP_STAT_BUF_NUM];
-	struct vio_buffer awb_buffer[FIRMWARE_SENSOR_NUMBER][MAX_ISP_STAT_BUF_NUM];
-	struct vio_buffer ae5bin_buffer[FIRMWARE_SENSOR_NUMBER][MAX_ISP_STAT_BUF_NUM];
-	struct vio_buffer ctx_buffer[FIRMWARE_SENSOR_NUMBER];
-	struct vio_buffer pixel_consistency_viobuffer[FIRMWARE_SENSOR_NUMBER][MAX_ISP_STAT_BUF_NUM];
+	struct vio_buffer ae_buffer[FIRMWARE_CONTEXT_NUMBER];
+	struct vio_buffer awb_buffer[FIRMWARE_CONTEXT_NUMBER];
+	struct vio_buffer ae5bin_buffer[FIRMWARE_CONTEXT_NUMBER];
+	struct vio_buffer ctx_buffer[FIRMWARE_CONTEXT_NUMBER];
+	struct vio_buffer pixel_consistency_viobuffer[FIRMWARE_CONTEXT_NUMBER][MAX_ISP_STAT_BUF_NUM];
 
 	osal_raw_spinlock_t isp_ctx_work_spinlock;
 	isp_context_work_item_t isp_ctx_work_item;

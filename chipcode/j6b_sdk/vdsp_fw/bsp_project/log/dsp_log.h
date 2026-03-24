@@ -14,6 +14,12 @@
 
 #include <hb_hardware_cfg.h>
 
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define DSP_UART_OUT(fmt, ...) \
+	do {\
+		if (hb_vdsp_get_log_attr()->uart.state != 0) printf(fmt, ##__VA_ARGS__);\
+	} while (0)
+
 struct hb_vdsp_log_attr {
 	int32_t level;
 	struct {

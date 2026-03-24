@@ -73,8 +73,8 @@
 			no-map;
 		};
 
-		optee_shm@42A10000 {
-			reg = <0x0 0x42A10000 0x0 0x001E00000>;
+		optee_shm@42010000 {
+			reg = <0x0 0x42010000 0x0 0x009F0000>;
 			no-map;
 		};
 
@@ -89,8 +89,13 @@
 		};
 
 		bpu_region@A0000000 {
-			reg = <0x0 0xAC000000 0x0 0x03000000>;
+			reg = <0x0 0xAC000000 0x0 0x02A00000>;
 			status = "okay";
+		};
+
+		kdump_region@B0000000 {
+			reg = <0x0 0xB0000000 0x0 0x02000000>;
+			status = "disabled";
 		};
 
 		dsp0_ddr_reserved: dsp0_ddr_reserved@B2400000 {
@@ -461,7 +466,8 @@
 			phy-mode = "rgmii";
 			phy-handle = <&phy1>;
 			phy-reset = <479>;
-			index = <1>;
+			phy-reset-delay = <0>;
+			index = <0>;
 			// pinctrl-names = "default";
 			// pinctrl-0 = <&peri_emac1>;
 			//local-mac-address = [ 00 11 22 33 44 00 ];
@@ -508,7 +514,8 @@
 			phy-mode = "rgmii";
 			phy-handle = <&phy0>;
 			phy-reset = <488>;
-			index = <0>;
+			phy-reset-delay = <15>;
+			index = <1>;
 			// pinctrl-names = "default";
 			// pinctrl-0 = <&peri_emac0>;
 			//local-mac-address = [ 00 11 22 33 44 00 ];
@@ -554,7 +561,7 @@
 			reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
 					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
 					<0x18>, <0x19>, <0x1A>, <0xB>,    //cfg8-11
-					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
+					<0x1C>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
 			module-id = <337>;
 			hw-id = <0>;
 			//stl-name="litemmu-vdsp-core";
@@ -570,7 +577,7 @@
 			reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
 					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
 					<0x18>, <0x19>, <0x1A>, <0xB>,    //cfg8-11
-					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
+					<0x1C>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
 			module-id = <917>;
 			hw-id = <1>;
 			//stl-name="litemmu-vdsp-idma";
@@ -586,7 +593,7 @@
 			reg_cfg = <0x10>, <0x11>, <0x12>, <0x13>,    //cfg0-3
 					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
 					<0x18>, <0x19>, <0x1A>, <0x1B>,    //cfg8-11
-					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
+					<0x1C>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
 			module-id = <918>;
 			hw-id = <2>;
 			//stl-name="litemmu-cpe0";
@@ -642,16 +649,16 @@
 			clock-names = "vdsp0_clk";
 			resets = <&smc_reset RST_IDX_VDSP_VDSP0>;
 			reset-names = "vdsp0_reset";
-			clock_max_freq = <800000000>;
+			clock_low_freq = <25000000>;
 			interrupt-parent = <&gic>;
 			interrupts = <GIC_SPI VDSPSYS_WWDT_EARLYRESETREQ_INTR VDSPSYS_WWDT_EARLYRESETREQ_INTR_TRIG_TYPE>,
 					<GIC_SPI 1 4>, // unused
 					<GIC_SPI NOC_ROUTER_VM_SW_0 VDSPSYS_WWDT_EARLYRESETREQ_INTR_TRIG_TYPE>;
 			mboxes = <&mailbox1 7 15 7>, <&mailbox1 6 14 6>, <&mailbox1 5 13 5>;
 			fix-map-mode = <2>;
-			vdsp_iram0_map_addr = <0x23000000 0x80000>;// compat with q8 tcm layout
-			vdsp_dram0_map_addr = <0x23080000 0x40000>;
-			vdsp_dram1_map_addr = <0x230C0000 0x40000>;
+			vdsp_iram0_map_addr = <0x23000000 0x1000>;// compat with q8 tcm layout, v130 no iram, ignore it
+			vdsp_dram0_map_addr = <0x23000000 0x80000>;
+			vdsp_dram1_map_addr = <0x23080000 0x80000>;
 			vdsp_ddr_addr = <0xB2400000 0x1C00000>;
 			log-addr = <0xB3FEE000 0x2000>;
 			ipc-rpmsg-addr = <0xB3FDE000 0x10000>;

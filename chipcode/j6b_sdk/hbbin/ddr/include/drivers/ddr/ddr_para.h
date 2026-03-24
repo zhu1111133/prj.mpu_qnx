@@ -109,6 +109,16 @@ struct ddr_phy_para {
 	int8_t reserved3[64 - 4];
 };
 
+#if defined(CONFIG_SIGIB)
+struct ddr_config_val_t {
+	uint32_t asild_region_size_low;
+	uint32_t asild_region_size_high;
+	uint32_t skip_inline_ecc_size_low;
+	uint32_t skip_inline_ecc_size_high;
+	uint32_t reserve[32 - 4];
+};
+#endif
+
 struct ddr_sys_para {
 	int8_t (*get_dqsel_config)(uint8_t sys, uint8_t swap_type, uint8_t** val_array, uint32_t** offset_array, uint32_t* array_size);
 	uint8_t* (*get_byte_swizzle_config)(uint8_t sys, uint8_t swap_type);
@@ -116,9 +126,11 @@ struct ddr_sys_para {
 				uint8_t *cs_num, uint8_t *swap_type, uint8_t *board_ddr_num);
 	uint8_t (*sys_get_inline_ecc)(uint32_t input_inline_ecc);
 	int8_t (*sys_get_ssmod)(union ddr_ssmod_cfg *ssmod_cfg_para);
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	int8_t (*sys_get_misc_config)(uint32_t *p_misc_flag);
 #if defined(CONFIG_SIGIB)
-	int32_t (*sys_get_asild_region_size)(uint64_t *size);
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+	int32_t (*sys_get_config_val)(struct ddr_config_val_t** config_val);
 #endif
 };
 

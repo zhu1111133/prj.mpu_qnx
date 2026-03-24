@@ -418,7 +418,7 @@ J6B Plus Evm
 
 .. code:: shell
 
-    bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_1V.sh
+    /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_1V.sh
 
 或使用完整指令：
 
@@ -435,7 +435,7 @@ J6B Plus Evm
 
 .. code:: shell
 
-    bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_2V.sh
+    /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_2V.sh
 
 或使用完整指令：
 
@@ -451,7 +451,7 @@ J6B Plus Evm
 
 .. code:: shell
 
-    bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_6V.sh
+    /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_6V.sh
 
 或使用完整指令：
 
@@ -542,7 +542,7 @@ sample运行时的主要执行日志如下：
 
 .. code:: bash
 
-	root@hobot:/ota# bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_2V.sh
+	root@hobot:/ota# /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_2V.sh
 	[DNN] HBTL_EXT_DNN log level:6
 	[INFO] model is: /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/fcos.hbm
 	[UCP]: log level = 3

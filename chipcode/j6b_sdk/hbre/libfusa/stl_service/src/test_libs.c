@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*
  * Horizon Robotics
  *
@@ -5,10 +6,7 @@
  *  All rights reserved.
  *  Author: zhe01.zhang<zhe01.zhang@horizon.cc>
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
+ * SPDX-License-Identifier: LicenseRef-HorizonRobotics-Proprietary
  */
 #include <stdio.h>
 #include <pthread.h>
@@ -214,6 +212,7 @@ uint8_t stl_location_module_id(uint16_t module_id)
     int32_t i;
 
     for (i = 0; i < USER_STL_MAX; i++) {
+        //coverity[cert_str31_c_violation:SUPPRESS]
         if (g_stl_array[i].module_id != module_id) {
             continue;
         }
@@ -515,6 +514,7 @@ static void *stl_init_thread(void *args)
                 stl_restart_status = check_stl_if_restart(module_id);
                 if(stl_restart_status == 2) {
                     pr_info("STL [%d] has been pulled up twice and does not require selfcheck\n", module_id);
+                    stl_set_stl_status(module_id, STL_OFF_SELFCHECK);
                     continue;
                 }
 #endif
@@ -596,6 +596,7 @@ void user_stl_init(int32_t run_stage)
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF
 //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 int32_t user_stl_handle(struct user_stl_func *stl_info)
 {
     uint16_t permit = (uint16_t)STL_RUN_NOT_OK;
@@ -614,6 +615,10 @@ int32_t user_stl_handle(struct user_stl_func *stl_info)
     pr_info("Begin user_stl_handle, module_id =%d\n", module_id);
     index_id = module_index[module_id];
     stl_func = &g_stl_array[index_id];
+    if (stl_func->stl_handler_u == NULL) {
+        pr_err("[warn]moduleid (%d) stl_handler_u NULL\n", stl_func->module_id);
+        return -1;
+    }
     (void)user_stl_run_permit(module_id, &permit);
     if ((uint16_t)STL_RUN_NOT_OK == permit) {
         pr_err("module_id(%d) driver is not ready, so stl_handler_u dosn't allow to used\n", module_id);
@@ -657,7 +662,7 @@ void user_stl_deinit(void)
         stl_fc.private_data = stl_func->private_data;
 
         if (stl_func->stl_deinit_u == NULL) {
-            pr_err("[warn]moduleid (%d) stl_init_func is NULL\n", stl_func->module_id);
+            pr_err("[warn]moduleid (%d) stl_deinit_u is NULL\n", stl_func->module_id);
             continue;
         }
 
@@ -687,6 +692,7 @@ void user_stl_deinit(void)
 */
 //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 int32_t user_stl_inject(struct user_stl_func *stl_info)
 {
     struct user_stl_run *stl_func;
@@ -705,6 +711,10 @@ int32_t user_stl_inject(struct user_stl_func *stl_info)
     pr_info("Begin user_stl_inject, module_id =%d\n", stl_info->module_id);
     index_id = module_index[stl_info->module_id];
     stl_func = &g_stl_array[index_id];
+    if (stl_func->stl_inject_u == NULL) {
+        pr_err("[warn]moduleid (%d) stl_inject_u NULL\n", stl_func->module_id);
+        return -1;
+    }
     stl_fc.module_id = stl_info->module_id;
     stl_fc.fchm_info = stl_info->fchm_info;
     stl_fc.source_id = stl_info->source_id;
@@ -757,8 +767,8 @@ int32_t user_stl_clear(struct user_stl_func *stl_info)
     pr_info("Begin user_stl_clear, module_id =%d\n", module_id);
     index_id = module_index[module_id];
     stl_func = &g_stl_array[index_id];
-    if (stl_func == NULL) {
-        pr_err("moduleid%d stl_func is NULL\n", module_id);
+    if (stl_func->stl_clear_fusa_sta_u == NULL) {
+        pr_err("[warn]moduleid (%d) stl_clear_fusa_sta_u NULL\n", stl_func->module_id);
         return -1;
     }
     stl_fc.module_id = module_id;
@@ -804,6 +814,10 @@ static void run_user_stl_selfcheck(struct user_stl_run *stl_func)
         return;
     }
     stl_fc.module_id = stl_func->module_id;
+    if (stl_func->stl_selfcheck_u == NULL) {
+        pr_err("[warn]moduleid (%d) stl_selfcheck_u NULL\n", stl_func->module_id);
+        return;
+    }
     ret = stl_func->stl_selfcheck_u(&stl_fc);
     if (ret) {
         pr_err("moduleid(%d) stl_selfcheck_u failed, ret:%d\n", stl_func->module_id, ret);

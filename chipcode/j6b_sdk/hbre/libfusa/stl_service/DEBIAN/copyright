@@ -1,0 +1,30 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+
+Files: inc/*
+       src/stl_service.c
+       src/stl_service_qnx.c
+       src/stl_service_qnx.h
+       src/test_libs.c
+       src/test_libs.h
+       src/watchdog.c
+       test_tool/stl_service_tool.c
+       unittest/run_stl_service.c
+       unittest/run_stl_service_qnx.c
+Copyright: 2020-2024, Horizon Robotics Inc
+License: LicenseRef-HorizonRoboticsProprietary
+
+Files: diag_service_tool/diag_service_test.c
+       inc/hobot-uio.h
+       inc/watchdog.h
+       src/hobot-uio.c
+       test_tool/stl_service_config.h
+Copyright: 2022-2023, Horizon Robotics, Inc
+License: LicenseRef-HorizonRoboticsProprietary
+
+License: LicenseRef-HorizonRoboticsProprietary
+Horizon Robotics, its affiliates and licensors retain all intellectual
+property and proprietary rights in and to this material, related
+documentation and any modifications thereto. Anyuse, rreproduction
+disclosure or distribution of this materialand reelated documentation
+without an express license agreement from Horizon Robotics or
+its affiliates is strictly prohibited.

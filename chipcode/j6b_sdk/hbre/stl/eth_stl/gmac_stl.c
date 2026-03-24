@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*
  * Horizon Robotics
  *
@@ -5,10 +6,7 @@
  *  All rights reserved.
  *  Author: huipeng.xu
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
+ * SPDX-License-Identifier: LicenseRef-HorizonRobotics-Proprietary
  */
 #include <stdio.h>
 #include <fcntl.h>
@@ -764,12 +762,19 @@ static void gmac_handle_mac_err(struct user_stl_func *stl_info, struct gmac_uio_
 
 	mac_state = eth_uio_read_reg(uio_info, MAC_DPP_FSM_INT_STATUS);
 
-	value =  mac_state & (TPES | RDPES | MPES | MTSPES | ARPES | FSMPES | MTBUPES | MTFCPES | MRWCPES | DCPES);
+	value =  mac_state & (TPES | RDPES | MPES | MTSPES | ARPES | MTBUPES | MTFCPES | MRWCPES | DCPES);
 	/* parity err */
 	if(0U != value) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 		gmac_safety_log_error(stl_info, uio_info, EventId_ParityErr, MAC_DPP_FSM_INT_STATUS, value, MTL_DPP_CONTROL, MTL_DPP_CONTROL_MASK, errors_str);
 	}
+	value =  mac_state & (FSMPES);
+	/* parity err */
+	if(0U != value) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+		gmac_safety_log_error(stl_info, uio_info, EventId_ParityErr, MAC_DPP_FSM_INT_STATUS, value, MAC_FSM_CONTROL, RPEIN, errors_str);
+	}
+
 	value =  mac_state & (TTES | RTES | CTES | ATES | PTES);
 	/* dpp fsm timeout err */
 	if(0U != value) {

@@ -3,7 +3,7 @@ BPU Sysfs Interface
 
 .. attention::
 
-   For J6X chips, please perform corresponding operations based on the actual existing BPU nodes.
+   For J6X chips, please operate based on the actual existing BPU nodes.
 
 Sysfs Node
 ----------------------------------------------------------------
@@ -18,6 +18,7 @@ BPU sysfs node address:
       frw   core_num
       frw   group
       frw   users
+      frw   bpu0
 
 
 Each file node can be read using the "cat" command to retrieve information and configured using the "echo" command. bpu0 corresponds to the first BPU core. The node settings within each directory are as follows (taking BPU0 as an example):
@@ -43,31 +44,36 @@ Each file node can be read using the "cat" command to retrieve information and c
       frw   fw_debug
       frw   mem_heap_size
       frw   trace
+      frw   trace_spu
       frw   test
       frw   use_iommu
+      frw   bufcnt_info
+      frw   core_lock_info
 
 
--  power_enable: Read-write file; this is the core power switch used to turn on/off the corresponding BPU core's hardware power supply.
+-  power_enable: This read-write file serves as the core power switch, designed to control the activation and deactivation of the hardware power supply for the respective BPU core.
 
-- limit: Read-write file; used to set the number of buffers related to this core. The default is 0. Any value greater than 0 represents the actual quantity and is related to priority.
+- limit: This read-write file is designed to specify the count of buffers pertinent to this core. The default setting is 0; any value exceeding 0 denotes the actual quantity and bears a relation to priority.
   A smaller positive value indicates higher priority, allowing tasks to be scheduled earlier, but it may reduce task switching efficiency. You can adjust this based on actual requirements.
 
 
--  users: Read-only file; used to obtain information about the users utilizing this core. For details, refer to the "users" below.
+-  users: This read-only file is used to obtain information regarding the users who are making use of this core. For further details, reference is made to the "users" section provided below.
 
--  queue: Read-only file; obtains the current number of tasks the driver can set.
+-  queue: This read-only file provides the current number of tasks that are available for configuration via the driver.
+
+.
 
 .. code:: shell
 
    cat /sys/devices/system/bpu/bpu0/queue
 
--  ratio: Read-only file; retrieves the usage information of Core 0.
+-  ratio: This read-only file retrieves the usage information pertaining to core 0.
 
 .. code:: shell
 
    cat /sys/devices/system/bpu/bpu0/ratio
 
--  task_time: Read-only file; retrieves information about the tasks processed on this core. Each task includes the following sub-items:
+-  task_time: This read-only file retrieves information about the tasks processed on this core. Each task consists of the following sub-items:
 
 .. code:: shell
 
@@ -107,13 +113,13 @@ Each file node can be read using the "cat" command to retrieve information and c
   -  r_time: Total time spent processing the task.
 
 
--  core_num: Read-only file; indicates the number of cores in the BPU.
+-  core_num: This read-only file indicates the total number of cores integrated within the BPU.
 
 .. code:: shell
 
    cat /sys/devices/system/bpu/core_num
 
--  group: Read-only file; displays task group information running on the BPU. Use "cat group" to retrieve:
+-  group: This read-only file displays information about the task groups running on the BPU. To retrieve the relevant details, execute the command "cat group".
 
 .. code:: shell
 
@@ -124,24 +130,24 @@ Each file node can be read using the "cat" command to retrieve information and c
    -  prop : Proportional value set by the current group.
    -  ratio: Actual runtime utilization ratio of the current group.
 
--  ratio: Read-only file; displays the average utilization rate across all BPU cores.
+-  ratio: This read-only file displays the average utilization rate across all BPU cores.
 
 .. code:: shell
 
    cat /sys/devices/system/bpu/ratio
    99
 
--  users: Read-only file; displays information about current users of the BPU. Users are categorized into those setting tasks through the BPU framework and those assigning tasks to individual cores. This information can be obtained by running "cat users":
+-  users: This read-only file displays information about the current users of the BPU. Users are categorized into two types: those who set tasks via the BPU framework and those who assign tasks to individual cores. Relevant information can be obtained by executing the command “cat users”.
 
 .. code:: shell
 
    cat /sys/devices/system/bpu/users
    *User via BPU Bus*
    user            ratio
-   *User via BPU Core(0)*
+   *User via BPU core(0)*
 
    -  user: Process ID of the user.
-   -  ratio: Utilization rate of the corresponding user on the Core.
+   -  ratio: Utilization rate of the corresponding user on the core.
 
 Usage Examples
 --------------------------------------------
@@ -155,9 +161,9 @@ Execute the following commands:
 
 .. code:: shell
 
-   //Turn on BPU Core 0
+   #Turn on BPU core 0
    echo 1 > /sys/devices/system/bpu/bpu0/power_enable
-   //Turn off BPU Core 0
+   #Turn off BPU core 0
    echo 0 > /sys/devices/system/bpu/bpu0/power_enable
 
 

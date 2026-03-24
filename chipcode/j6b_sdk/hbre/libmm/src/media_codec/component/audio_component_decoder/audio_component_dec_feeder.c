@@ -153,6 +153,7 @@ static BOOL AudioDecPrepareStreamFeeder(ComponentImpl * com, BOOL * done)
 	for (i = 0; i < ctx->numBuffers; i++) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		out = (PortContainerAudio *) Queue_Dequeue(tempQ);
+		//coverity[cert_exp34_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_exp34_01
 		out->buf = ctx->bsBuffer[i];
 		Queue_Enqueue(srcQ, (void *)out);
 	}

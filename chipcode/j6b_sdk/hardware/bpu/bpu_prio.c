@@ -170,6 +170,7 @@ static void bpu_prio_tasklet(unsigned long data)
 	struct bpu_prio *prio = (struct bpu_prio *)data;
 	struct bpu_core *core;
 	int32_t running_task_num = 0;
+	uint64_t flags;
 
 	if (prio == NULL) {
 		return;
@@ -194,7 +195,9 @@ static void bpu_prio_tasklet(unsigned long data)
 		}
 	}
 
+	osal_spin_lock_irqsave(&prio->seq_spin_lock, &flags);
 	bpu_prio_sched(prio);
+	osal_spin_unlock_irqrestore(&prio->seq_spin_lock, &flags);
 }
 
 /**
@@ -237,6 +240,7 @@ static void prio_lock_init(struct bpu_prio *prio)
 {
 	osal_mutex_init(&prio->m_lock);
 	osal_spin_init(&prio->spin_lock);
+	osal_spin_init(&prio->seq_spin_lock);
 	osal_complete_init(&prio->no_task_comp);
 }
 
@@ -461,6 +465,7 @@ void bpu_prio_exit(struct bpu_prio *prio)
 	tasklet_kill(&prio->tasklet);
 
 	(void)osal_timer_stop(&prio->delay_trig_timer);
+	(void)osal_timer_destroy(&prio->delay_trig_timer);
 	prio->plug_in = 0;
 	prio->inited = 0;
 
@@ -564,7 +569,12 @@ int32_t bpu_prio_in(struct bpu_prio *prio, const struct bpu_task *task)
 		osal_spin_unlock_irqrestore(&prio->spin_lock, &flags);
 	}
 
-	bpu_prio_trig_out(prio);
+	if (prio->bind_core->inst.hw_prio_en == 0) {
+		bpu_prio_trig_out(prio);
+	} else {
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
+		bpu_prio_tasklet((unsigned long)prio);
+	}
 	osal_mutex_unlock(&prio->m_lock);
 
 	return ret;

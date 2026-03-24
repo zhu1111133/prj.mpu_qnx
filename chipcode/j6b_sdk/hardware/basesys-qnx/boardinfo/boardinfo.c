@@ -31,8 +31,10 @@ static const char* bootdevice_name;
 static const char* soc_uid;
 static const char* ddr_type; // need transfer
 static const char* ddr_size;
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 //coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2.01
 static const char* pcie_mode; // need transfer
+#endif
 static const char* version;
 static const char* cmdline;
 
@@ -161,7 +163,11 @@ static ssize_t soc_gen_show(struct device *dev,
 {
 	if (buf == NULL)
 		return 0;
-	snprintf(buf, BUF_LEN, "%s\n", soc_gen);
+	int32_t ret = snprintf(buf, BUF_LEN, "%s\n", soc_gen);
+	if (ret <= 0) {
+		osal_pr_err("snprintf failed\n");
+		return -1;
+	}
 
 	return (ssize_t)strlen(buf);
 }
@@ -172,7 +178,11 @@ static ssize_t hw_name_show(struct device *dev,
 {
 	if (buf == NULL)
 		return 0;
-	snprintf(buf, BUF_LEN, "%s\n", hw_name);
+	int32_t ret = snprintf(buf, BUF_LEN, "%s\n", hw_name);
+	if (ret <= 0) {
+		osal_pr_err("snprintf failed\n");
+		return -1;
+	}
 
 	return (ssize_t)strlen(buf);
 }
@@ -183,7 +193,11 @@ static ssize_t soc_name_show(struct device *dev,
 {
 	if (buf == NULL)
 		return 0;
-	snprintf(buf, BUF_LEN, "%s\n", soc_name);
+	int32_t ret = snprintf(buf, BUF_LEN, "%s\n", soc_name);
+	if (ret <= 0) {
+		osal_pr_err("snprintf failed\n");
+		return -1;
+	}
 
 	return (ssize_t)strlen(buf);
 }
@@ -194,7 +208,11 @@ static ssize_t chip_id_show(struct device *dev,
 {
 	if (buf == NULL)
 		return 0;
-	snprintf(buf, BUF_LEN, "%s\n", chip_id);
+	int32_t ret = snprintf(buf, BUF_LEN, "%s\n", chip_id);
+	if (ret <= 0) {
+		osal_pr_err("snprintf failed\n");
+		return -1;
+	}
 
 	return (ssize_t)strlen(buf);
 }
@@ -205,7 +223,11 @@ static ssize_t bootdevice_name_show(struct device *dev,
 {
 	if (buf == NULL)
 		return 0;
-	snprintf(buf, BUF_LEN, "%s\n", bootdevice_name);
+	int32_t ret = snprintf(buf, BUF_LEN, "%s\n", bootdevice_name);
+	if (ret <= 0) {
+		osal_pr_err("snprintf failed\n");
+		return -1;
+	}
 
 	return (ssize_t)strlen(buf);
 }
@@ -216,7 +238,11 @@ static ssize_t soc_uid_show(struct device *dev,
 {
 	if (buf == NULL)
 		return 0;
-	snprintf(buf, BUF_LEN, "%s\n", soc_uid);
+	int32_t ret = snprintf(buf, BUF_LEN, "%s\n", soc_uid);
+	if (ret <= 0) {
+		osal_pr_err("snprintf failed\n");
+		return -1;
+	}
 
 	return (ssize_t)strlen(buf);
 }
@@ -227,7 +253,11 @@ static ssize_t ddr_type_show(struct device *dev,
 {
 	if (buf == NULL)
 		return 0;
-	snprintf(buf, BUF_LEN, "%s\n", ddr_type);
+	int32_t ret = snprintf(buf, BUF_LEN, "%s\n", ddr_type);
+	if (ret <= 0) {
+		osal_pr_err("snprintf failed\n");
+		return -1;
+	}
 
 	return (ssize_t)strlen(buf);
 }
@@ -238,7 +268,11 @@ static ssize_t ddr_size_show(struct device *dev,
 {
 	if (buf == NULL)
 		return 0;
-	snprintf(buf, BUF_LEN, "%s\n", ddr_size);
+	int32_t ret = snprintf(buf, BUF_LEN, "%s\n", ddr_size);
+	if (ret <= 0) {
+		osal_pr_err("snprintf failed\n");
+		return -1;
+	}
 
 	return (ssize_t)strlen(buf);
 }
@@ -250,7 +284,11 @@ static ssize_t pcie_mode_show(struct device *dev,
 {
 	if (buf == NULL)
 		return 0;
-	snprintf(buf, BUF_LEN, "%s\n", pcie_mode);
+	int32_t ret = snprintf(buf, BUF_LEN, "%s\n", pcie_mode);
+	if (ret <= 0) {
+		osal_pr_err("snprintf failed\n");
+		return -1;
+	}
 
 	return (ssize_t)strlen(buf);
 }
@@ -262,7 +300,12 @@ static ssize_t board_name_show(struct device *dev,
 {
 	if (buf == NULL)
 		return 0;
-	snprintf(buf, BUF_LEN, "%s_%s_%s\n", soc_name, hw_name, version);
+	int32_t ret = snprintf(buf, BUF_LEN, "%s_%s_%s\n", soc_name, hw_name, version);
+	if (ret <= 0) {
+		osal_pr_err("snprintf failed\n");
+		return -1;
+	}
+
 	return (ssize_t)strlen(buf);
 }
 
@@ -272,7 +315,11 @@ static ssize_t adc_boardid_show(struct device *dev,
 {
 	if (buf == NULL)
 		return 0;
-	snprintf(buf, BUF_LEN, "%s\n", adc_boardid);
+	int32_t ret = snprintf(buf, BUF_LEN, "%s\n", adc_boardid);
+	if (ret <= 0) {
+		osal_pr_err("snprintf failed\n");
+		return -1;
+	}
 
 	return (ssize_t)strlen(buf);
 }
@@ -284,7 +331,11 @@ static ssize_t version_show(struct device *dev,
 {
 	if (buf == NULL)
 		return 0;
-	snprintf(buf, BUF_LEN, "%s\n", version);
+	int32_t ret = snprintf(buf, BUF_LEN, "%s\n", version);
+	if (ret <= 0) {
+		osal_pr_err("snprintf failed\n");
+		return -1;
+	}
 
 	return (ssize_t)strlen(buf);
 }
@@ -295,7 +346,11 @@ static ssize_t cmdline_show(struct device *dev,
 {
 	if (buf == NULL)
 		return 0;
-	snprintf(buf, 4096, "%s\n", cmdline);
+	int32_t ret = snprintf(buf, 4096, "%s\n", cmdline);
+	if (ret <= 0) {
+		osal_pr_err("snprintf failed\n");
+		return -1;
+	}
 
 	return (ssize_t)strlen(buf);
 }

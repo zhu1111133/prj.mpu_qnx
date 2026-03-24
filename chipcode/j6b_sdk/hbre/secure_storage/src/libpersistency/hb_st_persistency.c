@@ -1,11 +1,14 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2023 -2023 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ ***/
 /**
  * @file hb_st_persistency.c
  *
  * @NO{S21E05C01}
  * @ASIL{B}
- */
-/*
- * Copyright 2022 - 2023, Horizon Robotics
  */
 
 #include <string.h>
@@ -22,7 +25,7 @@
 #include "hb_st_persistency.h"
 
 #ifdef __QNX__
-#define STORAGE_SOCKET_PATH "/userdata/optee/storage_socket"	/**< socket used file path */
+#define STORAGE_SOCKET_PATH "/userdata/tmp/storage_socket"	/**< socket used file path */
 #endif
 #ifdef __linux__
 #define STORAGE_SOCKET_PATH "/opt/storage_socket"	            /**< socket used file path */
@@ -227,6 +230,11 @@ int32_t hb_persist_register_with_key(hb_persist_meta_data *persistdata)
 	smsg.pid = getpid();
 	smsg.uid = getuid();
 	smsg.gid = getgid();
+	if (strlen(pw->pw_name) > sizeof(smsg.username)) {
+		close(fd);
+		ALOGE("%s:%d username is too long\n", __func__, __LINE__);
+		return HB_PERSIST_ERROR_PARAM;
+	}
 	memcpy(smsg.username, pw->pw_name, strlen(pw->pw_name));
 	smsg.client_fd = fd;
 	smsg.cmd = (uint32_t)HB_PERSIST_CMD_CONNECT;
@@ -275,7 +283,7 @@ int32_t hb_persist_register_with_key(hb_persist_meta_data *persistdata)
 		ALOGE("%s:%d [%d]  import key failed!\n", __func__, __LINE__, getpid());
 		return HB_PERSIST_ERROR_IMPORTKEY;
 	}
-	if (smsg.ret == HB_PERSIST_WAIT_PAYLOAD) {
+	if (smsg.ret == HB_PERSIST_WAIT_PAYLOAD && NULL != persistdata) {
 		ret = hb_st_send_data(fd, persistdata->payload, persistdata->datalen);
 		if (ret != HB_PERSIST_OK) {
 			close(fd);

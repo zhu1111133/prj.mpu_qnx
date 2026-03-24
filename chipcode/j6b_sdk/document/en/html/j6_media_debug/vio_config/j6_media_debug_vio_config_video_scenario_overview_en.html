@@ -46,7 +46,7 @@
   
   
   
-    <title>8.1. Video Channel</title>
+    <title>8.1. Video Channel Overview</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="8.2. VIN Configuration" href="j6_media_debug_vio_config_video_scenario_vin_en.html" />
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 8.1. Video Channel </span>
+          <span class="md-header-nav__topic"> 8.1. Video Channel Overview </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -274,21 +274,21 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 8.1. Video Channel </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 8.1. Video Channel Overview </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">8.1. Video Channel</a>
+      <a href="#" class="md-nav__link md-nav__link--active">8.1. Video Channel Overview</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-overview-en--page-root" class="md-nav__link">8.1. Video Channel</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-overview-en--page-root" class="md-nav__link">8.1. Video Channel Overview</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#abbreviation" class="md-nav__link">8.1.1. Abbreviation</a>
         </li>
-        <li class="md-nav__item"><a href="#video-channel-hardware" class="md-nav__link">8.1.2. Video Channel Hardware</a>
+        <li class="md-nav__item"><a href="#video-channel-hardware-illustration" class="md-nav__link">8.1.2. Video Channel Hardware Illustration</a>
         </li>
-        <li class="md-nav__item"><a href="#video-channel-software" class="md-nav__link">8.1.3. Video Channel Software</a>
+        <li class="md-nav__item"><a href="#video-channel-software-summary" class="md-nav__link">8.1.3. Video Channel Software Summary</a>
         </li></ul>
             </nav>
         </li>
@@ -305,14 +305,14 @@
     <li class="md-nav__item">
     
     
-      <a href="#video-channel-hardware" class="md-nav__link">8.1.2. Video Channel Hardware</a>
+      <a href="#video-channel-hardware-illustration" class="md-nav__link">8.1.2. Video Channel Hardware Illustration</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#video-channel-software" class="md-nav__link">8.1.3. Video Channel Software</a>
+      <a href="#video-channel-software-summary" class="md-nav__link">8.1.3. Video Channel Software Summary</a>
       
     
     </li></ul>
@@ -360,7 +360,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -395,14 +395,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -420,13 +427,13 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-overview-en--page-root" class="md-nav__link">8.1. Video Channel</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-overview-en--page-root" class="md-nav__link">8.1. Video Channel Overview</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#abbreviation" class="md-nav__link">8.1.1. Abbreviation</a>
         </li>
-        <li class="md-nav__item"><a href="#video-channel-hardware" class="md-nav__link">8.1.2. Video Channel Hardware</a>
+        <li class="md-nav__item"><a href="#video-channel-hardware-illustration" class="md-nav__link">8.1.2. Video Channel Hardware Illustration</a>
         </li>
-        <li class="md-nav__item"><a href="#video-channel-software" class="md-nav__link">8.1.3. Video Channel Software</a>
+        <li class="md-nav__item"><a href="#video-channel-software-summary" class="md-nav__link">8.1.3. Video Channel Software Summary</a>
         </li></ul>
             </nav>
         </li>
@@ -439,8 +446,8 @@
         <div class="md-content">
           <article class="md-content__inner md-typeset" role="main">
             
-  <section id="video-channel">
-<h1 id="j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-overview-en--page-root"><span class="section-number">8.1. </span>Video Channel<a class="headerlink" href="#j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-overview-en--page-root" title="Link to this heading">¶</a></h1>
+  <section id="video-channel-overview">
+<h1 id="j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-overview-en--page-root"><span class="section-number">8.1. </span>Video Channel Overview<a class="headerlink" href="#j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-overview-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="abbreviation">
 <h2 id="abbreviation"><span class="section-number">8.1.1. </span>Abbreviation<a class="headerlink" href="#abbreviation" title="Link to this heading">¶</a></h2>
 <table>
@@ -469,47 +476,39 @@
 <td><p>Camera Interface Manager</p></td>
 <td><p>Image data channel management</p></td>
 </tr>
-<tr class="row-odd"><td><p>STITCH</p></td>
-<td><p>Stitch</p></td>
-<td><p>Image Stitching Processing Module</p></td>
-</tr>
-<tr class="row-even"><td><p>ISP</p></td>
+<tr class="row-odd"><td><p>ISP</p></td>
 <td><p>Image Signal Processor</p></td>
 <td><p>Image Signal Processor</p></td>
 </tr>
-<tr class="row-odd"><td><p>PYM</p></td>
+<tr class="row-even"><td><p>PYM</p></td>
 <td><p>Pyramid</p></td>
 <td><p>Pyramid processing unit</p></td>
 </tr>
-<tr class="row-even"><td><p>GDC</p></td>
+<tr class="row-odd"><td><p>GDC</p></td>
 <td><p>Geometry Distortion Correction</p></td>
 <td><p>Geometry Distortion Correction</p></td>
 </tr>
-<tr class="row-odd"><td><p>OTF</p></td>
+<tr class="row-even"><td><p>OTF</p></td>
 <td><p>On The Fly</p></td>
 <td><p>Hardware direct connection</p></td>
 </tr>
-<tr class="row-even"><td><p>IDU</p></td>
+<tr class="row-odd"><td><p>IDU</p></td>
 <td><p>Image Display Unit</p></td>
 <td><p>Image Display Unit</p></td>
 </tr>
-<tr class="row-odd"><td><p>DMA</p></td>
+<tr class="row-even"><td><p>DMA</p></td>
 <td><p>Direct Memory Access</p></td>
 <td><p>Direct memory access</p></td>
 </tr>
-<tr class="row-even"><td><p>LPWM</p></td>
+<tr class="row-odd"><td><p>LPWM</p></td>
 <td><p>Logic Pulse Width Modulation</p></td>
 <td><p>Logic pulse width modulation</p></td>
-</tr>
-<tr class="row-odd"><td><p>YNR</p></td>
-<td><p>YUV Noise Reduce</p></td>
-<td><p>YUV image noise reduction</p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="video-channel-hardware">
-<h2 id="video-channel-hardware"><span class="section-number">8.1.2. </span>Video Channel Hardware<a class="headerlink" href="#video-channel-hardware" title="Link to this heading">¶</a></h2>
+<section id="video-channel-hardware-illustration">
+<h2 id="video-channel-hardware-illustration"><span class="section-number">8.1.2. </span>Video Channel Hardware Illustration<a class="headerlink" href="#video-channel-hardware-illustration" title="Link to this heading">¶</a></h2>
 <p id="vio-scenario-hardware">EVM 6B video channel mainly refers to the external sensor being connected through the MIPI RX module, and the data processing channel formed by subsequent CIM, ISP, PYM modules, as well as the IDU module for image display. This manual mainly describes the relevant configurations of the video channel.</p>
 <img alt="../../_images/j6b_vps_hardware1.png" src="../../_images/j6b_vps_hardware1.png"/>
 <p>Figure 1 Video Channel</p>
@@ -550,10 +549,10 @@
 </tbody>
 </table>
 </section>
-<section id="video-channel-software">
-<h2 id="video-channel-software"><span class="section-number">8.1.3. </span>Video Channel Software<a class="headerlink" href="#video-channel-software" title="Link to this heading">¶</a></h2>
-<p>The video channel mainly consists of the VIN and the VPM (including ISP data functionality). The VIN hardware part consists of the external sensor, serializer/deserializer, as well as MIPI, LPWM modules. The VPM hardware in the data channel mainly includes CIM, ISP (data functionality), and PYM. Other modules (STITCH, GDC, etc.) are generally used as independent modules and are not within the scope of the video channel.</p>
-<img alt="../../_images/j6b_vps_hardware1.png" src="../../_images/j6b_vps_hardware1.png"/>
+<section id="video-channel-software-summary">
+<h2 id="video-channel-software-summary"><span class="section-number">8.1.3. </span>Video Channel Software Summary<a class="headerlink" href="#video-channel-software-summary" title="Link to this heading">¶</a></h2>
+<p>The video channel mainly consists of the VIN and the VPM (including ISP data functionality). The VIN hardware part consists of the external sensor, serializer/deserializer, as well as MIPI, LPWM modules. The VPM hardware in the data channel mainly includes CIM, ISP (data functionality), and PYM. Other modules (GDC, etc.) are generally used as independent modules and are not within the scope of the video channel.</p>
+<img alt="../../_images/j6b_vps_software.png" src="../../_images/j6b_vps_software.png"/>
 <p>Figure 2 Video Channel Software</p>
 <table>
 <tbody>
@@ -564,7 +563,7 @@
 <td><p>Peripheral sensor, serdes initialization and control MIPI, LPWM module initialization and control (VIN part).</p></td>
 </tr>
 <tr class="row-odd"><td><p>libvpf.so</p></td>
-<td><p>Initializes and controls CIM, ISP, PYM, GDC, STITCH, etc (VPM part).</p></td>
+<td><p>Initializes and controls CIM, ISP, PYM, GDC, etc (VPM part).</p></td>
 </tr>
 <tr class="row-even"><td><p>libvio.so</p></td>
 <td><p>Provides users with an external API interface to call the libcam library and libvpf library to enable the video channel function.</p></td>
@@ -621,7 +620,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

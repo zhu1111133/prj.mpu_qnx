@@ -79,15 +79,13 @@ int8_t ddrphy_get_phyinit_config_head(struct ddr_para_input* input, struct ddr_p
 	uint32_t* offset_array;
 	uint16_t* val_array;
 #endif
-	uint8_t sys = 0;
+
 #if defined(CONFIG_SIGIP)
 	static uint16_t pptctlstatic_save_array[4] = {0};
 #endif
 	if (input == NULL || config == NULL) {
 		return -1;
 	}
-
-	sys = input->ddrsys;
 
 	if (IS_LPDDR5((uint32_t)input->ddr_type)) {
 		if (input->freq == 6400U) {
@@ -105,6 +103,9 @@ int8_t ddrphy_get_phyinit_config_head(struct ddr_para_input* input, struct ddr_p
 	}
 
 #if defined(CONFIG_SIGIE) || defined(CONFIG_SIGIP)
+	uint8_t sys = 0;
+	sys = input->ddrsys;
+
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	offset_array = (uint32_t*)(config->offset_array);
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
@@ -200,11 +201,11 @@ int8_t ddrphy_get_phyinit_config_seq0bdly(struct ddr_para_input* input, struct d
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int8_t ddrphy_get_phyinit_dmem_head(struct ddr_para_input* input, struct ddr_phy_offset_value* config)
 {
-	uint8_t sys = 0;
+
 	if (input == NULL || config == NULL) {
 		return -1;
 	}
-	sys = input->ddrsys;
+
 
 	if (IS_LPDDR5((uint32_t)input->ddr_type)) {
 		struct pmu_smb_lpddr5_16b *lpddr5_dmem_para = NULL;
@@ -221,6 +222,9 @@ int8_t ddrphy_get_phyinit_dmem_head(struct ddr_para_input* input, struct ddr_phy
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 		lpddr5_dmem_para = (struct pmu_smb_lpddr5_16b *)config->value_array;
 #if defined(CONFIG_SIGIE) || defined(CONFIG_SIGIP)
+		uint8_t sys = 0;
+		sys = input->ddrsys;
+
 	#if defined(CONFIG_SIGIE)
 		if ((sys == 1U) || (sys == 2U))
 			lpddr5_dmem_para->UpperLowerByte_VrefInc = 0xc01;

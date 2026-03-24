@@ -532,7 +532,7 @@ s32 ynr_video_set_attr(struct vio_video_ctx *vctx, unsigned long arg)
 			vnode->leader = 1;
 		if (subdev->ynr_cfg->attr.nr3d_en == 1u) {
 			osal_set_bit((u32)VIO_NODE_DMA_OUTPUT, &vnode->state);
-			disable_frame_crc = (osal_atomic_inc_return(&ynr->nr3d_en_cnt) > 1 || subdev->ynr_cfg->attr.debug_en == 1u);
+			disable_frame_crc = (osal_atomic_inc_return(&ynr->nr3d_en_cnt) > YNR_FRAME_CRC_ENABLE_CNT || subdev->ynr_cfg->attr.debug_en == 1u);
 			if (disable_frame_crc == true && ynr->stl != NULL &&
 				ynr->stl->hobot_ynr_framecrc_enable != NULL) {
 					ynr->stl->hobot_ynr_framecrc_enable(ynr->stl, false);

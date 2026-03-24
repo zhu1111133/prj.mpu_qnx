@@ -20,6 +20,7 @@
 
 #include "mbox_os.h"
 #include "mbox_common.h"
+#include "hb_powman.h"
 
 #define MIN(x,y) ((x)<(y)?(x):(y))
 #define NODE_NAME_MAX_LEN (50)
@@ -90,6 +91,7 @@ struct pl320_mbox {
 	uint8_t num_local_irq;/**< number of local irq per ipcm*/
 	uint8_t num_mbox_chan;/**< number of mailbox channel per ipcm*/
 	uint8_t *base;/**< ipcm base address*/
+	struct hb_powman *powman;
 };
 
 /**
@@ -341,7 +343,7 @@ static int get_ack_softirq(uint8_t *ipcmbase,struct mbox_chan *chan,
 }
 
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-static int hb_mbox_softirq(int irq, void *arg)
+static irqreturn_t hb_mbox_softirq(int irq, void *arg)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	struct mbox_chan *chan = (struct mbox_chan *)arg;
@@ -357,7 +359,7 @@ static int hb_mbox_softirq(int irq, void *arg)
 	if (chan == NULL || chan->con_priv== NULL) {
 		mbox_dbg("invalid parameter\n");
 
-		return (int)IRQ_NONE;
+		return IRQ_NONE;
 	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	mchan = (struct mbox_chan_cfg *)chan->con_priv;
@@ -377,13 +379,13 @@ static int hb_mbox_softirq(int irq, void *arg)
 	recv_ret = get_recv_softirq(ipcmbase, mbox_pm, chan, sync_flag);
 	if (recv_ret < 0 && recv_ret != -EINTR) {
 		osal_atomic_dec(refcnt);
-		return (int)IRQ_HANDLED;
+		return IRQ_HANDLED;
 	}
 
 	ack_ret = get_ack_softirq(ipcmbase, chan, sync_flag, spin_flag);
 	if (ack_ret < 0 && ack_ret != -EINTR) {
 		osal_atomic_dec(refcnt);
-		return (int)IRQ_HANDLED;
+		return IRQ_HANDLED;
 	}
 
 	osal_atomic_dec(refcnt);
@@ -399,11 +401,11 @@ static int hb_mbox_softirq(int irq, void *arg)
 			mbox_err("mbox channel interrupt checking diag report error, irq chan is %d\n",
 				mchan->recv_mbox_id);
 		}
-		return (int)IRQ_HANDLED;
+		return IRQ_HANDLED;
 	}
 #endif
 
-	return (int)IRQ_HANDLED;
+	return IRQ_HANDLED;
 }
 
 static irqreturn_t hb_mbox_handler(int32_t irq, void *arg)
@@ -510,6 +512,7 @@ static int pl320_startup(struct mbox_chan *chan)
 	(void)com_enable_irq(ipcmbase, mchan->send_mbox_id, mchan->remote_id);
 
 	mchan->state = true;
+	com_clear_sendreg(ipcmbase, mchan->recv_mbox_id);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	mbox_dbg("txmbox %d, txsrc %d, txdst %d, txmod %d, ipcmbase %pK, mchan %pK, true %d, chan %pK\n",
@@ -785,48 +788,17 @@ static struct mbox_chan *pl320_chan_xlate(struct mbox_controller *controller,
 	return chan;
 }
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
-static void *mbox_irq_thread(void *data)
+static irqreturn_t mbox_irq_thread(int32_t irq, void *data)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct mbox_chan *chan = (struct mbox_chan *)data;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
-	struct mbox_chan_cfg *chan_cfg = (struct mbox_chan_cfg *)chan->con_priv;
-	int32_t id;
-	struct sched_param param = {0};
 
-	char th_name[16];
-	(void)snprintf(th_name, sizeof(th_name), "mbox_irq-%d", chan_cfg->local_id);
-	(void)pthread_setname_np(0, th_name);
-
-	id = InterruptAttachThread((int)chan_cfg->irq, _NTO_INTR_FLAGS_NO_UNMASK);
-	if (id == -1) {
-		mbox_err("mbox: Failed to InterruptAttachThread of irq:%d", chan_cfg->irq);
-		return NULL;
+	mbox_dbg("get  irq %d\n", irq);
+	if (hb_mbox_handler(irq, chan) == IRQ_WAKE_THREAD) {
+		return hb_mbox_softirq(irq, chan);
 	}
 
-	param.sched_priority = OSAL_THREAD_PRI_IRQ;
-	(void)sched_setscheduler(0, SCHED_FIFO, &param);
-
-	mbox_dbg("mbox chan:%d irq:%d attach success\n", chan_cfg->local_id, chan_cfg->irq);
-
-	for (;;) {
-		mbox_dbg("wait irq %d\n", chan_cfg->irq);
-		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
-		int const rc = InterruptWait((int)(_NTO_INTR_WAIT_FLAGS_UNMASK |
-						_NTO_INTR_WAIT_FLAGS_FAST), NULL);
-		mbox_dbg("get  irq %d\n", chan_cfg->irq);
-
-		if (rc == -1) {
-			mbox_err("mbox: InterruptWait error, rc:%d", rc);
-			break;
-		}
-
-		if (hb_mbox_handler((int32_t)chan_cfg->irq, NULL) == IRQ_WAKE_THREAD) {
-			hb_mbox_softirq((int)chan_cfg->irq, chan);
-		}
-	}
-
-	return NULL;
+	return IRQ_HANDLED;
 }
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t mbox_chan_irq_register(uint32_t mbox_id, struct of_phandle_args *spec)
@@ -835,10 +807,8 @@ int32_t mbox_chan_irq_register(uint32_t mbox_id, struct of_phandle_args *spec)
 	struct pl320_mbox *mbox = NULL;
 	struct mbox_chan_cfg *mchan;
 	uint32_t index = spec->args[MBOX_CHAN_ID];
-	pthread_attr_t pattr;
 
 	mbox_dbg("mbox_id:%u, index:%u\n", mbox_id, index);
-
 	if (hb_pl320_devs[mbox_id] == NULL) {
 		mbox_err("mbox_id:%u is not init.\n", mbox_id);
 		return -EINVAL;
@@ -847,25 +817,29 @@ int32_t mbox_chan_irq_register(uint32_t mbox_id, struct of_phandle_args *spec)
 	mbox = hb_pl320_devs[mbox_id]->mbox;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	mchan = (struct mbox_chan_cfg *)mbox->chan[index].con_priv;
-
-	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_02
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	if (mchan->pthread == 0) {
-		mbox_dbg("mbox_info irq %d, devname, chan_idx:%d arg %pK\n",
-			mchan->irq, index, &mbox->chan[index]);
-		ret = pthread_attr_init(&pattr);
-		if (ret != 0) {
-			mbox_err("mbox[%u] irq pthread attr init faile, ret %d\n", mbox_id, ret);
-			return ret;
-		}
-
-		pthread_attr_setstacksize(&pattr, MBOX_THREAD_STACK_SIZE);
-		ret = pthread_create(&mchan->pthread, &pattr, mbox_irq_thread, &mbox->chan[index]);
-		if (ret < 0) {
-			return ret;
-		}
+	ret = devm_request_irq(NULL, mchan->irq,
+		mbox_irq_thread, IRQF_SHARED, "mbox_irq", &mbox->chan[index]);
+	if (ret) {
+		mbox_err("devm_request_irq error:%d\n", ret);
 	}
+
+	return ret;
+}
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+int32_t mbox_chan_irq_unregister(struct mbox_chan *chan)
+{
+	struct mbox_chan_cfg *mchan = NULL;
+
+	if (chan == NULL || chan->con_priv== NULL) {
+		mbox_err("invalid channel\n");
+		return -EINVAL;
+	}
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	mchan = (struct mbox_chan_cfg *)chan->con_priv;
+
+	mbox_dbg("mbox_irq %d\n", mchan->irq);
+	devm_free_irq(NULL, mchan->irq, NULL);
 
 	return 0;
 }
@@ -876,6 +850,10 @@ static int32_t get_mbox_irq_resource(struct platform_device *pdev, struct pl320_
 	struct mbox_chan_cfg *mchan;
 	struct mbox_chan_cfg *pchan;
 
+	if (mbox->num_mbox_chan == 0u) {
+		mbox_err("mbox->num_mbox_chan must be greater than 0\n");
+		return -EINVAL;
+	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	pchan = (struct mbox_chan_cfg *)osal_kzalloc(mbox->num_mbox_chan * sizeof(struct mbox_chan_cfg), GFP_KERNEL);
 	if (pchan == NULL){
@@ -973,7 +951,7 @@ static int32_t get_mbox_dev_resource(struct platform_device *pdev, struct pl320_
 		return -ENODEV;
 	}
 
-	mbox_dbg("platform_get_resource:start:0x%x, size:0x%x\n",res->start, res->end - res->start + 1U);
+	mbox_dbg("platform_get_resource:start:0x%lx, size:0x%lx\n", res->start, res->end - res->start + 1LU);
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	mbox->base =(uint8_t *)osal_iomap(res->start, res->end - res->start + 1U);
@@ -1010,6 +988,212 @@ static int32_t get_mbox_dev_resource(struct platform_device *pdev, struct pl320_
 	return 0;
 }
 
+static void suspend_dump_register(struct hb_pl320_dev *mbox_pm, uint32_t offset)
+{
+	struct mbox_chan_cfg *mchan;
+	uint32_t tmp_val = 0u;
+	uint8_t *ipcmbase = mbox_pm->mbox->base;
+	uint8_t send_mbox_id;
+
+	for (uint8_t i = 0u; i < mbox_pm->mbox->num_mbox_chan; i++) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+		mchan = (struct mbox_chan_cfg *)mbox_pm->mbox->chan[i + offset].con_priv;
+		if (mchan->state == false || find_irq_param(mchan->irq) == NULL) {
+			continue;
+		}
+		send_mbox_id = mchan->send_mbox_id;
+		/*dump send_mbox_id register*/
+		tmp_val = com_get_src(ipcmbase, send_mbox_id);
+		memcpy(&mbox_pm->reg_dump[DUMP_OFFSET(i, SRCREG_IDX)],
+			(uint8_t *)&tmp_val, sizeof(uint32_t));
+		if (tmp_val != 0u) {
+			tmp_val = com_get_irq_cfgstatus(ipcmbase, send_mbox_id);
+			memcpy(&mbox_pm->reg_dump[DUMP_OFFSET(i, MASKREG_IDX)],
+				(uint8_t *)&tmp_val, sizeof(uint32_t));
+			tmp_val = com_get_sendreg(ipcmbase, send_mbox_id);
+			memcpy(&mbox_pm->reg_dump[DUMP_OFFSET(i, SENDREG_IDX)],
+				(uint8_t *)&tmp_val, sizeof(uint32_t));
+			for (uint8_t j = 0; j < (uint8_t)NUM_DATA; j++) {
+				tmp_val = com_get_mboxdata(ipcmbase, send_mbox_id, j);
+				memcpy(&mbox_pm->reg_dump[DUMP_OFFSET(i, DATAREG_IDX + j)],
+					(uint8_t *)&tmp_val, sizeof(uint32_t));
+			}
+			(void)com_clear_src(ipcmbase, send_mbox_id, mchan->local_id);
+		}
+	}
+}
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int32_t hb_pl320_suspend(struct device *dev)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct hb_pl320_dev *mbox_pm = (struct hb_pl320_dev * )dev_get_drvdata(dev);
+	int32_t err = 0;
+	uint32_t offset = 0u;
+	struct mbox_chan_cfg *mchan;
+
+	if (IS_ERR_OR_NULL((void*)mbox_pm)) {
+		mbox_err("Invalid dev, mbox_pm is invlaid or null\n");
+		return -EINVAL;
+	}
+
+	if (mbox_pm->mbox == NULL) {
+		mbox_err("Invalid dev, mbox_pm->mbox is null\n");
+		return -EINVAL;
+	}
+
+	if (mbox_pm->reg_dump == NULL) {
+		mbox_err("Invalid dev, mbox_pm->reg_dump is null\n");
+		return -EINVAL;
+	}
+#ifdef MBOX_FUSA_STL
+	err = diag_obtain_execution_permissions(mbox_pm->fusa_module_id);
+	if (err < 0) {
+		mbox_err("hb_pl320 diag_obtain_execution_permissions failed: %d\n", err);
+	}
+
+	err = diag_report_suspend_sta(mbox_pm->fusa_module_id, MODULE_STATE_BEGIN);
+	if (err < 0) {
+		mbox_err("hb_pl320 diag_report_resume_sta failed: %d\n", err);
+	}
+#endif
+	if (mbox_pm->mbox->ipcm_id == (uint32_t)CPU_IPCM1) {
+		offset = IPCM1_CHAN_OFFSET;
+	}
+
+	for (uint8_t i = 0u; i < mbox_pm->mbox->num_mbox_chan; i++) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+		mchan = (struct mbox_chan_cfg *)mbox_pm->mbox->chan[i + offset].con_priv;
+		disable_irq(mchan->irq);
+	}
+
+	if (mbox_pm->mbox->ipcm_id < (uint32_t)BPU_IPCM0) {
+		suspend_dump_register(mbox_pm, offset);
+	}
+#ifdef MBOX_FUSA_STL
+	err = diag_report_suspend_sta(mbox_pm->fusa_module_id, MODULE_STATE_END);
+	if (err < 0) {
+		mbox_err("hb_pl320 diag_report_resume_sta failed: %d\n", err);
+	}
+#endif
+	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+	mbox_dbg("hb_pl320 suspended\n");
+
+	return err;
+}
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+static void resume_fill_register(struct hb_pl320_dev *mbox_pm, uint32_t offset)
+{
+	struct mbox_chan_cfg *mchan;
+	uint32_t tmp_val = 0u;
+	uint8_t *ipcmbase = mbox_pm->mbox->base;
+	uint8_t send_mbox_id;
+	uint8_t local_id;
+	uint8_t remote_id;
+	uint8_t *reg_dump = mbox_pm->reg_dump;
+
+	for (uint8_t i = 0u; i < mbox_pm->mbox->num_mbox_chan; i++) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+		mchan = (struct mbox_chan_cfg *)mbox_pm->mbox->chan[i + offset].con_priv;
+		if (mchan->state == false || find_irq_param(mchan->irq) == NULL) {
+			continue;
+		}
+		send_mbox_id = mchan->send_mbox_id;
+		local_id = mchan->local_id;
+		remote_id = mchan->remote_id;
+		/*resume send_mbox_id register*/
+		memcpy((uint8_t *)&tmp_val, &reg_dump[DUMP_OFFSET(i, SRCREG_IDX)], sizeof(uint32_t));
+		if (tmp_val != 0u) {
+			(void)com_set_src(ipcmbase, send_mbox_id, local_id);
+			(void)com_set_dst(ipcmbase, send_mbox_id, remote_id);
+			(void)com_set_mode(ipcmbase, send_mbox_id,
+				mchan->local_ack_link_mode);
+			memcpy((uint8_t *)&tmp_val, &reg_dump[DUMP_OFFSET(i, MASKREG_IDX)], sizeof(uint32_t));
+			if ((tmp_val & BIT(local_id)) != 0u) {
+				(void)com_enable_irq(ipcmbase, send_mbox_id, local_id);
+			}
+			if ((tmp_val & BIT(remote_id)) != 0u) {
+				(void)com_enable_irq(ipcmbase, send_mbox_id, remote_id);
+			}
+			memcpy((uint8_t *)&tmp_val, &reg_dump[DUMP_OFFSET(i, SENDREG_IDX)], sizeof(uint32_t));
+			if (tmp_val == SEND_NOTIFY) {
+				com_tx_notify(ipcmbase, send_mbox_id);
+			} else if (tmp_val == ACK_NOTIFY) {
+				com_ack_notify(ipcmbase, send_mbox_id);
+			} else {
+				mbox_dbg("sendreg val %u\n", tmp_val);
+			}
+			for (uint8_t j = 0; j < (uint8_t)NUM_DATA; j++) {
+				memcpy((uint8_t *)&tmp_val, &reg_dump[DUMP_OFFSET(i, DATAREG_IDX + j)],
+					sizeof(uint32_t));
+				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+				//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+				(void)os_write_register(com_get_mboxdata_addr(ipcmbase, send_mbox_id, j), tmp_val);
+			}
+		}
+	}
+}
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int32_t hb_pl320_resume(struct device *dev)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct hb_pl320_dev *mbox_pm = (struct hb_pl320_dev * )dev_get_drvdata(dev);
+	int32_t err = 0;
+	uint32_t offset = 0u;
+	struct mbox_chan_cfg *mchan;
+
+	if (IS_ERR_OR_NULL((void*)mbox_pm)) {
+		mbox_err("Invalid dev, mbox_pm is invlaid or null\n");
+		return -EINVAL;
+	}
+
+	if (mbox_pm->mbox == NULL) {
+		mbox_err("Invalid dev, mbox_pm->mbox is null\n");
+		return -EINVAL;
+	}
+
+	if (mbox_pm->reg_dump == NULL) {
+		mbox_err("Invalid dev, mbox_pm->reg_dump is null\n");
+		return -EINVAL;
+	}
+#ifdef MBOX_FUSA_STL
+	err = diag_report_resume_sta(mbox_pm->fusa_module_id, MODULE_STATE_BEGIN);
+	if (err < 0) {
+		mbox_err("hb_pl320 diag_report_resume_sta failed: %d\n", err);
+	}
+#endif
+
+	if (mbox_pm->mbox->ipcm_id == (uint32_t)CPU_IPCM1) {
+		offset = IPCM1_CHAN_OFFSET;
+	}
+
+	if (mbox_pm->mbox->ipcm_id < (uint32_t)BPU_IPCM0) {
+		resume_fill_register(mbox_pm, offset);
+	}
+
+	for (uint8_t i = 0u; i < mbox_pm->mbox->num_mbox_chan; i++) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+		mchan = (struct mbox_chan_cfg *)mbox_pm->mbox->chan[i + offset].con_priv;
+		enable_irq(mchan->irq);
+	}
+#ifdef MBOX_FUSA_STL
+	err = diag_report_resume_sta(mbox_pm->fusa_module_id, MODULE_STATE_END);
+	if (err < 0) {
+		mbox_err("hb_pl320 diag_report_resume_sta failed: %d\n", err);
+	}
+#endif
+	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+	mbox_dbg("hb_pl320 resumed\n");
+
+	return err;
+}
+
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
+static struct hb_powman_pm_ops mbox_pm_ops = {
+	.suspend = hb_pl320_suspend,
+	.resume = hb_pl320_resume,
+};
+
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
@@ -1019,6 +1203,8 @@ int32_t hb_pl320_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct pl320_mbox *mbox;
 	struct hb_pl320_dev *mbox_pm = NULL;
+	struct hb_powman *powman;
+	char name[NAME_MAX_LEN ];
 
 	dev_dbg(dev, "hb_pl320 initing\n");
 
@@ -1081,6 +1267,17 @@ int32_t hb_pl320_probe(struct platform_device *pdev)
 
 		return err;
 	}
+
+	(void)snprintf(name, NAME_MAX_LEN , "mbox_%d_%s",  getpid(), dev_name(dev));
+	powman = hb_powman_register(&pdev->dev, name, (int32_t)HB_PM_PRIORITY_DEVICE_DRIVER_LOWEST + 90, &mbox_pm_ops);
+	if (IS_ERR_OR_NULL(powman)) {
+		dev_err(dev, "Failed to register hobot power manangement\n");
+		(void)os_sysfs_delete_file(&mbox_pm->sys, &mbox_pm->sys_node);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		osal_iounmap((void *)mbox->base);
+		return  (int32_t)PTR_ERR(powman);
+	}
+	mbox->powman = powman;
 #ifdef MBOX_FUSA_STL // fusa
 	err = diag_report_probe_sta(mbox_pm->fusa_module_id, MODULE_STATE_END);
 	if (err < 0) {
@@ -1090,4 +1287,50 @@ int32_t hb_pl320_probe(struct platform_device *pdev)
 	dev_info(dev, "PL320 Mailbox:%u registered\n", mbox->ipcm_id);
 
 	return 0;
+}
+
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int32_t hb_pl320_remove(struct platform_device *pdev)
+{
+	struct hb_pl320_dev *mbox_pm = NULL;
+	int32_t err = 0;
+	struct pl320_mbox *mbox;
+	uint32_t offset = 0;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	mbox_pm = (struct hb_pl320_dev *)dev_get_drvdata(&pdev->dev);
+	mbox = mbox_pm->mbox;
+	if (mbox == NULL || (mbox->base) == NULL) {
+		mbox_err("%s mbox or mbox->base is NULL\n", dev_name(&pdev->dev));
+
+		return -EINVAL;
+	}
+#ifdef MBOX_FUSA_STL//fusa
+	err = diag_report_remove_sta(mbox_pm->fusa_module_id, MODULE_STATE_BEGIN);
+	if (err < 0) {
+		mbox_err("hb_pl320 diag_report_remove_sta failed: %d\n", err);
+	}
+#endif
+	hb_powman_unregister(mbox->powman);
+	(void)os_sysfs_delete_file(&mbox_pm->sys, &mbox_pm->sys_node);
+	osal_iounmap((void *)mbox->base);
+#ifdef MBOX_FUSA_STL//fusa
+	err = diag_report_remove_sta(mbox_pm->fusa_module_id, MODULE_STATE_END);
+	if (err < 0) {
+		mbox_err("hb_pl320 diag_report_remove_sta failed: %d\n", err);
+	}
+#endif
+	if (mbox->ipcm_id == (uint32_t)CPU_IPCM1) {
+		offset = IPCM1_CHAN_OFFSET;
+	}
+	osal_kfree(mbox->chan[offset].con_priv);
+	osal_kfree(mbox_pm->reg_dump);
+	osal_kfree(mbox_pm->mbox);
+	osal_kfree(mbox_pm);
+
+	dev_info(&pdev->dev, "hb_pl320 removed\n");
+
+	return err;
 }

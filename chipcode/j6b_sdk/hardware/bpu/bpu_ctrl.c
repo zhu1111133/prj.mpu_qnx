@@ -1077,7 +1077,7 @@ int32_t bpu_core_process_recover(struct bpu_core *core)
 
 	core_spin_lock = &core->spin_lock;
 
-	dev_err(core->dev, "TO recovery bpu core%d\n", core->index);
+	dev_info(core->dev, "TO recovery bpu core%d\n", core->index);
 	if (core->fifo_created == 0U) {
 		return 0;
 	}
@@ -1236,12 +1236,12 @@ uint64_t bpu_core_get_clk(const struct bpu_core *core)
 	}
 
 	if (fscanf(fp, "%ld", &rate) != 1) {
-		fclose(fp);
+		(void)fclose(fp);
 		bpu_pr_err("Open BPU Get Unknown error5\n");
 		return 0;
 	}
 
-	fclose(fp);
+	(void)fclose(fp);
 	osal_pr_debug("bpu rate = %ld\n", rate);
 #endif
 

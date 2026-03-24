@@ -1,13 +1,11 @@
-#!/bin/bash
-
-PATH=/sbin:/usr/sbin:/bin:/usr/bin
+#!/bin/hbsh
 
 case "$1" in
     pre)
-        bash suspend-action.sh
+        suspend-action.sh
         ;;
     post)
-        bash resume-action.sh
+        resume-action.sh
         ;;
     *)
         echo "Usage: $0 {pre|post}"

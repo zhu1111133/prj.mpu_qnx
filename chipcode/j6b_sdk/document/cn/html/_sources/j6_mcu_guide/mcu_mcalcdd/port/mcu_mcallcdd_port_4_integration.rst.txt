@@ -114,7 +114,7 @@ Memmap
 | PORT_START_SEC_VAR_CLEARED_UNSPECIFIED |               | structures, arrays.     |
 |                                        |               | These variables are     |
 |                                        |               | initialized with zero   |
-|                                        |               | afte every reset.       |
+|                                        |               | after every reset.      |
 +----------------------------------------+---------------+-------------------------+
 |                                        | Variable      | End of above section.   |
 | PORT_STOP_SEC_VAR_CLEARED_UNSPECIFIED  |               |                         |
@@ -129,7 +129,7 @@ Memmap
 | PORT_START_SEC_VAR_INIT_UNSPECIFIED    |               | structures, arrays.     |
 |                                        |               | These variables are     |
 |                                        |               | initialized with        |
-|                                        |               | certain values afte     |
+|                                        |               | certain values after    |
 |                                        |               | every reset.            |
 +----------------------------------------+---------------+-------------------------+
 |                                        | Variable      | End of above section.   |
@@ -138,7 +138,7 @@ Memmap
 
 Multicore
 ---------------------------------------------------------------------
-PORT模块支持多核配置，可通过“PortEcucPartionRef”配置引脚可映射的Ecuc分区。当启用多核时：
+PORT模块支持多核配置，可通过“PortEcucPartitionRef”配置引脚可映射的Ecuc分区。当启用多核时：
 
 - 在模块内部，将使用API Port_GetCoreID()返回的CoreId来返回运行核Id；
 - 若启用了DET错误上报，模块将检查当前资源是否在核上可用；
@@ -153,7 +153,9 @@ PORT模块支持多核配置，可通过“PortEcucPartionRef”配置引脚可�
 .. image:: media/image20.png
     :align: center
 
-然后在PORT模块里的PortEcucPartionRef添加对应Partition，下图示例添加了Partition 0和Partition 2。
+然后在PORT模块里的PortEcucPartitionRef添加对应Partition，下图示例添加了Partition 0和Partition 2。
+
+Partition相关具体操作参照： :doc:`Resource/EcuC/Os用户手册-集成指导 <../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration>` 。
 
 .. image:: media/image21.png
     :align: center
@@ -508,13 +510,13 @@ SDIO和GPIO为两种IO类型，主要差异在于可配置的驱动强度等级�
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
 | 52     | 1#20             | XSPI_RST_N         | XSPI_RST_N    | Reserved      | Reserved      | GPIO_MCU      | GPIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
-| 53     | 1#21             | XSPI_ECC_FAIL      | XSPI_ECC_FAIL | Reserved      | Reserved      | Reserved      | GPIO    |
+| 53     | 1#21             | XSPI_ECC_FAIL      | XSPI_ECC_FAIL | Reserved      | Reserved      | GPIO_MCU      | GPIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
 | 54     | XXXX             | CLKIN_40M          | CLKIN_40M     | Reserved      | Reserved      | Reserved      | GPIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
 | 55     | XXXX             | HARD_RST_N         | HARD_RST_N    | Reserved      | Reserved      | Reserved      | GPIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
-| 56     | XXXX             | WAKEUP_IO          | WAKEUP_IO     | Reserved      | Reserved      | GPIO_AON      | GPIO    |
+| 56     | XXXX             | WAKEUP_IO          | WAKEUP_IO     | Reserved      | Reserved      | Reserved      | GPIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
 | 57     | 2#0              | CAN0_RX            | CAN0_RX       | UART1_RXD     | UART2_RXD     | GPIO_AON      | SDIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
@@ -524,9 +526,9 @@ SDIO和GPIO为两种IO类型，主要差异在于可配置的驱动强度等级�
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
 | 60     | 2#3              | CAN4_RX            | CAN4_RX       | Reserved      | PIN_KEEP      | GPIO_AON      | SDIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
-| 61     | 2#4              | CAN5_RX            | CAN5_RX       | Reserved      | PIN_KEEP      | Reserved      | SDIO    |
+| 61     | 2#4              | CAN5_RX            | CAN5_RX       | Reserved      | PIN_KEEP      | GPIO_AON      | SDIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
-| 62     | XXXX             | VDD_MCU_EN         | VDD_MCU_EN    | Reserved      | Reserved      | GPIO_AON      | SDIO    |
+| 62     | XXXX             | VDD_MCU_EN         | VDD_MCU_EN    | Reserved      | Reserved      | Reserved      | SDIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
 | 63     | 2#5              | CAN3_RX            | CAN3_RX       | Reserved      | PIN_KEEP      | GPIO_AON      | SDIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+

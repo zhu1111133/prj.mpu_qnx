@@ -35,7 +35,8 @@ int32_t push_pym_buffer_to_post_for_codec(uint32_t pipe_id,
 	if (buf_node == NULL) {
 		buf_ctl_un_lock(buf_ctl);
 		printf("pym trans free node was null, release pym buf.\n");
-		hb_vio_free_pymbuf(pipe_id, pym_buf->pym_img_info.data_type, pym_buf);
+		if (pym_buf != NULL)
+			hb_vio_free_pymbuf(pipe_id, pym_buf->pym_img_info.data_type, pym_buf);
 		return -1;
 	}
 	if (is_last_frame == 1) {

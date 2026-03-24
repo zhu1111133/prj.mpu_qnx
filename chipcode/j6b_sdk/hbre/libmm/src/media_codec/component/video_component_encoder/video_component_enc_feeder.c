@@ -389,7 +389,7 @@ static BOOL VideoEncPrepareYuvFeeder(ComponentImpl * com, BOOL * done)
 	ctx->fbAllocated = TRUE;
 
 	if ((ctx->yuvFilePath != NULL) && (strcmp(ctx->yuvFilePath, "") != 0)) {
-		snprintf(ctx->yuvFileName, MAX_FILE_PATH, "%s_%d.yuv",
+		(void)snprintf(ctx->yuvFileName, sizeof(ctx->yuvFileName), "%s_%d.yuv",
 			ctx->yuvFilePath, ctx->instIdx);
 		ctx->fp = osal_fopen(ctx->yuvFileName, "wb");
 		if (ctx->fp == NULL) {
@@ -567,6 +567,7 @@ static Component VideoEncCreateYuvFeeder(ComponentImpl * com,
 	ctx->productID = componentParam->videoEncConfig.productId;
 	ctx->instIdx = com->instIdx;
 	ctx->component = com;
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 	ctx->yuvFilePath = osal_getenv(ENV_VPU_ENC_INPUT_FILE_PATH);
 	ctx->debugLevel = componentParam->encOpenParam.debug;
 

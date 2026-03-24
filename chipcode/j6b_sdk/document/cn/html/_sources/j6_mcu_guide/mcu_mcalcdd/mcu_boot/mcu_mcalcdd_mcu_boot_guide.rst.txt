@@ -29,6 +29,6 @@ Flash Boot，SBL负责加载并启动MCU镜像，MCU镜像加载并启动SPL镜�
 ------------------
 
 - Fls：使用Flash启动方式时，需要flash模块初始化以及flash读写都正常
-- Uart启动方式时，PC端串口下载工具支持xmodem协议
+- UART启动方式时，PC端串口下载工具支持XModem协议
 - SBL和MCU镜像共用一套Boot驱动
 - SBL运行在EL2阶段

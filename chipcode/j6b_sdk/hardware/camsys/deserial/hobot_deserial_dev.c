@@ -156,12 +156,20 @@ static int32_t deserial_fop_open(struct inode *pinode, struct file *pfile)
  * @design
  */
  //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t deserial_fop_release(struct inode *pinode, struct file *pfile)
 {
 	int32_t ret, i, cur_pid;
 	int32_t minor = (int32_t)iminor(pinode);
 	struct deserial_device_s *des = deserial_dev_by_minor(minor);
-	struct os_dev *dev = &des->osdev;
+	struct os_dev *dev;
+
+	if (des == NULL) {
+		des_err(NULL, "%s: deserial_dev_by_minor(%d) returned NULL\n", __func__, minor);
+		return -ENODEV;
+	}
+	dev = &des->osdev;
+
 #if defined __linux__
 	cur_pid = (int32_t)osal_get_pid();
 #elif defined __QNX__
@@ -461,7 +469,7 @@ static int32_t deserial_miscdev_init(struct deserial_device_s *des)
 #endif
 	};
 
-	snprintf(mdev->name, DESERIAL_NAME_LEN_MAX, "%s%d", DESERIAL_DEV_NAME, des->index);
+	(void)snprintf(mdev->name, DESERIAL_NAME_LEN_MAX, "%s%d", DESERIAL_DEV_NAME, des->index);
 	dev->miscdev.name = mdev->name;
 	dev->miscdev.minor = MISC_DYNAMIC_MINOR;
 	dev->miscdev.fops = &deserial_fops;

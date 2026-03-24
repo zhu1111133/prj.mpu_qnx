@@ -1,10 +1,11 @@
-#!/bin/bash
+#!/bin/ksh
 #Copyright: Horizon Robotic
 #Function: This scripts is used to run gdc_correctness_judgment_sample
 
 export LD_LIBRARY_PATH=/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/lib/:$LD_LIBRARY_PATH
 
-function usage() {
+usage()
+{
 	cat << EOF
 Usage: $0 [CASE_NAME].
 
@@ -21,7 +22,7 @@ YELOW='\033[33m'
 RESET='\033[0m'
 
 if [ $# -ne 1 ]; then usage; exit 127; fi
-if [ x"$1" == x'-h' ]; then usage; exit 0; fi
+if [ "$1" = '-h' ]; then usage; exit 0; fi
 
 rm -rf ./*.yuv
 rm -rf ./*.jpg
