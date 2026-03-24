@@ -33,6 +33,7 @@ using UInt32 = std::uint32_t;
 using UInt64 = std::uint64_t;
 using Double = double;
 using String = std::string;
+using StrongRevisionLabelString = std::string;
 using Mutex = std::mutex;
 
 template <typename K, typename V>
@@ -82,10 +83,14 @@ enum class MsgId : UInt32
     kPmCancel,
     kPmGetHistory,
     kPmCurrentStatus,
+    kVpmSwPackageInventory,
+    kVpmGetSwClusterInfo,
     kVpmTransferVehiclePackage,
     kVpmTransferStart,
     kVpmTransferData,
     kVpmTransferExit,
+    kVpmDeleteTransfer,
+    kVpmCancel,
     kVpmTransferState,
     kVpmSafetyConditions,
     kVpmRequestedPackage,
@@ -98,6 +103,8 @@ enum class MsgId : UInt32
     kVpmRevert,
     kVpmRollback,
     kVpmGetCampaignHistory,
+    kCampaignCmpVp,
+    kCheckVPackage,
     kVdaCancelCampaign,
     kVdaAllowCampaign,
     kVdaDriverApproval,
@@ -109,21 +116,30 @@ enum class MsgId : UInt32
     kVdaApprovalRequired,
     kVdaCampaignState,
     kVdaSafetyConditions,
+    // Compatibility aliases for VpkgFunctionManager production headers
+    kCancelAsRevert = kFuncCancelAsRevert,
+    kCancelAsRollback = kFuncCancelAsRollback,
+    kAllStepDone = kFuncUpdateResult,
+    kActivateDone = kVpmActivate,
+    kRollbackDone = kVpmRollback,
+    kVehicleCheckDone = kVdaAllowCampaign,
 };
 
 enum class EventId : UInt32
 {
     EventFunctionManager = 1U,
     EventUcmProvider = 2U,
-    EventVdaProvider = 10U,
-    EventUcmmProvider = 11U,
     EventDriveUpdaterProvider = 3U,
     EventParameterUpdaterProvider = 4U,
     EventStmRequester = 5U,
     EventUcmRequester1 = 6U,
+    EventUcmRequesterMgr = 6U,
     EventUcmRequester2 = 7U,
     EventUcmRequester3 = 8U,
     EventError = 9U,
+    EventVdaProvider = 10U,
+    EventUcmmProvider = 11U,
+    EventVsmProvider = 11U,
 };
 
 using DstEventId = EventId;
@@ -156,16 +172,23 @@ enum class ErrorCode : UInt32
     PackageNotExist,
     InvalidPackageManifest,
     InsufficientSpace,
+    InsufficientMemory,
     ExtractPackageFailed,
     CloneFailed,
     CreateFolderFailed,
     FilePathInvalid,
     TransferFailed,
     UnexpectedPackage,
+    InvalidTransferId,
+    IncorrectBlock,
+    IncorrectSize,
     RevertFailed,
     RollbackFailed,
     ProcessedSoftwarePackageInconsistent,
     ActivationFailed,
+    // Compatibility aliases for VpkgFunctionManager production sources
+    NotAbleToRevertPackages = RevertFailed,
+    NotAbleToRollback = RollbackFailed,
 };
 
 struct MessageInfo
@@ -271,7 +294,7 @@ public:
     {
     }
 
-    void sendEvent(SeqId seqId, EventId eventId, std::unique_ptr<Message> message)
+    void sendEvent(SeqId seqId, EventId eventId, std::unique_ptr<Message> message) const
     {
         sentEvents.push_back(SentEvent{seqId, eventId, std::move(message)});
     }
@@ -297,7 +320,7 @@ public:
         return m_srcId;
     }
 
-    std::vector<SentEvent> sentEvents;
+    mutable std::vector<SentEvent> sentEvents;
 
 private:
     SeqId m_lastSeqId{0U};
@@ -340,6 +363,26 @@ public:
     bool StoreValue(const char*, const String&)
     {
         return true;
+    }
+
+    bool StoreValue(const String&, const String&)
+    {
+        return true;
+    }
+
+    bool StoreValue(const String&, UInt16)
+    {
+        return true;
+    }
+
+    String GetValue(const String&, const String& defaultValue) const
+    {
+        return defaultValue;
+    }
+
+    UInt16 GetValue(const String&, UInt16 defaultValue) const
+    {
+        return defaultValue;
     }
 };
 }  // namespace per

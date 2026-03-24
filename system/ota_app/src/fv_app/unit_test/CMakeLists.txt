@@ -246,6 +246,104 @@ add_gtest_rabbit(
 
 add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VsmProvider_Tests)
 
+
+add_library(fv_app_vpkgfunctionmanager_ut_test STATIC
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionbase.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funcidle.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funchistory.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funccampaign.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasebase.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseactivate.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasecancel.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasefinish.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseswp.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasevp.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/transfermgr.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/vehiclepackage.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/manifestparser.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/jsonstore.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/datamgr.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/configstorer.cpp
+)
+target_include_directories(fv_app_vpkgfunctionmanager_ut_test
+    PUBLIC
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stub
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Tests"
+    TEST_SOURCES
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionbase_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funcidle_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funchistory_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funccampaign_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasebase_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseactivate_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasecancel_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasefinish_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/transfermgr_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/vehiclepackage_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/manifestparser_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/jsonstore_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/datamgr_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/configstorer_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionbase.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funcidle.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funchistory.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funccampaign.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasebase.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseactivate.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasecancel.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasefinish.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseswp.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasevp.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/transfermgr.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/vehiclepackage.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/manifestparser.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/jsonstore.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/datamgr.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/configstorer.cpp
+    LIBRARIES
+        fv_app_vpkgfunctionmanager_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Tests)
+
+add_library(fv_app_vpkgfunctionmanager_mgr_ut_test STATIC
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/pkgmgr.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stepmgr.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/submgr.cpp
+)
+target_include_directories(fv_app_vpkgfunctionmanager_mgr_ut_test
+    PUBLIC
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/inc
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stub
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Manager_Tests"
+    TEST_SOURCES
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/pkgmgr_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stepmgr_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/submgr_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/pkgmgr.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stepmgr.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/submgr.cpp
+    LIBRARIES
+        fv_app_vpkgfunctionmanager_mgr_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Manager_Tests)
+
 if(TARGET test)
     add_dependencies(test
         ota_app_FvApp_Ucm_Components_DriveUpdater_Tests
@@ -255,6 +353,8 @@ if(TARGET test)
         ota_app_FvApp_Ucmm_Components_UcmRequester_Tests
         ota_app_FvApp_Ucmm_Components_VdaProvider_Tests
         ota_app_FvApp_Ucmm_Components_VsmProvider_Tests
+        ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Tests
+        ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Manager_Tests
         ota_app_FvApp_Ucm_Executable_Tests
     )
 endif()
