@@ -28,7 +28,7 @@ Reference Documentation
 .. req-sw:: KMS build mode selection via environment variable.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_01
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276372, CB_276373
    :da_general_comment: Implemented via PART_BUILD_WITH_KMS_KEYS env var in key_image.sh and sign_secure_boot_images.sh
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -46,7 +46,7 @@ Reference Documentation
 .. req-sw:: Per-customer key configuration selection.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_02
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276372
    :da_general_comment: Implemented via -P argument and RB_CUSTOMER_NAME in key_image.sh
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -69,7 +69,7 @@ Reference Documentation
 .. req-sw:: Derive keystore encryption key from KMS in KMS mode.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_03
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276372
    :da_general_comment: Implemented via kms_keyderive_mcu.py / do_key_deriving_kms("keystore_encrypt") in key_image.sh
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -89,7 +89,7 @@ Reference Documentation
 .. req-sw:: Use local key files when KMS mode is disabled.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_04
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276372
    :da_general_comment: Implemented in gen_key_material() local key branch in key_image.sh
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -107,7 +107,7 @@ Reference Documentation
 .. req-sw:: Sign bootloader images via KMS when KMS mode is enabled.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_05
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276366, CB_276367, CB_276371, CB_276373, CB_276374
    :da_general_comment: Implemented in sign_secure_boot_images.sh + create_signed_images.py
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -127,7 +127,7 @@ Reference Documentation
 .. req-sw:: Skip KMS signing in local/develop mode.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_06
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276369, CB_276371
    :da_general_comment: Implemented in sign_secure_boot_images.sh early-exit when PART_BUILD_WITH_KMS_KEYS != y
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -145,7 +145,7 @@ Reference Documentation
 .. req-sw:: Wait for OP-TEE binary availability before signing.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_07
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276368, CB_276371
    :da_general_comment: Implemented with 300 s polling loop in sign_secure_boot_images.sh
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -164,7 +164,7 @@ Reference Documentation
 .. req-sw:: Select KMS partition sub-config in KMS mode.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_08
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276372, CB_276373
    :da_general_comment: Implemented in partitions_kms_wrapper.py setup_partition_config_dir()
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -182,7 +182,7 @@ Reference Documentation
 .. req-sw:: Validate KMS-signed images before flash image assembly.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_09
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276367, CB_276370, CB_276373
    :da_general_comment: Implemented in partitions_kms_wrapper.py validate_kms_signed_images()
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -204,7 +204,7 @@ Reference Documentation
 .. req-sw:: Auto-detect customer KMS configuration file from environment.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_10
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276372
    :da_general_comment: Implemented via env_bootstrap.set_kms_config_for_customer() in create_signed_images.py and kms_keyderive_mcu.py
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -225,7 +225,7 @@ Reference Documentation
 .. req-sw:: Fail the build when KMS signing errors occur.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_11
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276367, CB_276369
    :da_general_comment: Implemented in the signing summary section of sign_secure_boot_images.sh
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -245,7 +245,7 @@ Reference Documentation
 .. req-sw:: FIPS encryption mode selection for firmware images.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_12
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276372
    :da_general_comment: Implemented via PART_MISC_ENC_MODE env var in kms_keyderive_mcu.py and pack_flash_img.py
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -267,7 +267,7 @@ Reference Documentation
 .. req-sw:: KMS-based encryption key derivation for NOR-Flash firmware images.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_13
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276372, CB_276373
    :da_general_comment: Implemented via kms_keyderive_mcu.py do_key_deriving_kms() in pack_flash_img.py
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -291,7 +291,7 @@ Reference Documentation
 .. req-sw:: AVB partition signing via KMS-integrated avbtool.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_14
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276367, CB_276374, CB_276375
    :da_general_comment: Implemented in system/security/kms/script/avbtool.py and pack_avb_img.sh
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -313,7 +313,7 @@ Reference Documentation
 .. req-sw:: Recovery images excluded from KMS pre-signing.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_15
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276367, CB_276378, CB_276380
    :da_general_comment: Implemented by omitting _r images from create_signed_images.py internal image list
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -333,7 +333,7 @@ Reference Documentation
 .. req-sw:: Customer KMS configuration resolution from JSON mapping file.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_16
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276372
    :da_general_comment: Implemented in env_bootstrap.py load_customer_config() via kms_config_mapping.json
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -354,7 +354,7 @@ Reference Documentation
 .. req-sw:: Recovery key image generation support.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_17
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276378, CB_276380
    :da_general_comment: Implemented via 'recovery' CLI argument and rec_suffix in key_image.sh
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -375,7 +375,7 @@ Reference Documentation
 .. req-sw:: Per-component encryption key isolation in KMS mode.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_18
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276370, CB_276372
    :da_general_comment: Implemented via distinct kms_key.cfg sections per component in kms_keyderive_mcu.py
    :da_safety_relevance: No
    :da_security_relevance: Yes
