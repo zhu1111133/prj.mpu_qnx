@@ -1,4 +1,3 @@
-
 # INT team
 .devcontainer/ @mpc4/int
 .pipelines/ @mpc4/int
@@ -46,3 +45,7 @@ chipcode/j6b_sdk/** @mpc4/sw-arch @mpc4/bsp
 
 # If the parent or grandparent folder name contains BYD (case insensitive)
 **/*[bB][yY][dD]*/** @mpc4/coem_sw-arch @mpc4/coem_int
+
+# Ensure CODEOWNERS file is reviewed only by @mpc4/coem_sw-arch and @mpc4/coem_int
+CODEOWNERS @mpc4/coem_sw-arch @mpc4/coem_int
+
