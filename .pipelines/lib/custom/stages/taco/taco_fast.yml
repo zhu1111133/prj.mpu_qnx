@@ -118,9 +118,7 @@ stages:
           container: ${{ parameters.VARIANT.taco.docker_image }}
 
           steps:
-            - checkout: self
-              clean: true
-              path: $(code_repo_name)
+            - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
 
             - template: /.pipelines/lib/custom/jobs/taco/taco_fast_fetch.yml
               parameters:
