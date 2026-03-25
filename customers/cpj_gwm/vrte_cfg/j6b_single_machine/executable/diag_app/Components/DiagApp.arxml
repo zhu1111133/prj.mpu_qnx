@@ -35,15 +35,6 @@
                 </ARGUMENTS>
               </READ>
             </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
-            <DIAGNOSTIC-GENERIC-UDS-INTERFACE>
-              <SHORT-NAME>DiagnosticCommunicationControl</SHORT-NAME>
-              <NAMESPACES>
-                <SYMBOL-PROPS>
-                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
-                  <SYMBOL>DiagApp</SYMBOL>
-                </SYMBOL-PROPS>
-              </NAMESPACES>
-            </DIAGNOSTIC-GENERIC-UDS-INTERFACE>
             <DIAGNOSTIC-ECU-RESET-INTERFACE>
               <SHORT-NAME>DiagnosticEcuResetInterface</SHORT-NAME>
               <NAMESPACES>
@@ -62,6 +53,15 @@
                 </SYMBOL-PROPS>
               </NAMESPACES>
             </DIAGNOSTIC-SECURITY-LEVEL-INTERFACE>
+            <DIAGNOSTIC-GENERIC-UDS-INTERFACE>
+              <SHORT-NAME>DiagnosticGenericUdsInterface</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
+                  <SYMBOL>DiagApp</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+            </DIAGNOSTIC-GENERIC-UDS-INTERFACE>
             <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
               <SHORT-NAME>DiagApp</SHORT-NAME>
               <PORTS>
@@ -94,8 +94,12 @@
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-SECURITY-LEVEL-INTERFACE">/RB/DiagApp/DiagnosticSecurityLevelInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
-                  <SHORT-NAME>DiagnosticCommunicationControl28</SHORT-NAME>
-                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-GENERIC-UDS-INTERFACE">/RB/DiagApp/DiagnosticCommunicationControl</PROVIDED-INTERFACE-TREF>
+                  <SHORT-NAME>PPortPrototype_CustomService_0x28</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-GENERIC-UDS-INTERFACE">/RB/DiagApp/DiagnosticGenericUdsInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_CustomService_0x85</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-GENERIC-UDS-INTERFACE">/RB/DiagApp/DiagnosticGenericUdsInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
               </PORTS>
             </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
