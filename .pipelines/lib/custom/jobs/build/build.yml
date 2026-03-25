@@ -70,7 +70,7 @@ steps:
         -exec echo "Deleting: {}" \; -delete
       echo "Removal complete."
 
-    if [ "$Series" = "true" ]; then
+    elif [ "$Series" = "true" ]; then
       $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -b true -s $SW_RELEASE_VERSION
 
     else
