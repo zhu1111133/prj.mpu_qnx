@@ -348,12 +348,21 @@ add_gtest_rabbit(
         ${UTILS_UT_ROOT}/log/logcontext_unittest.cpp
         ${UTILS_UT_ROOT}/log/consolechannel_unittest.cpp
         ${UTILS_UT_ROOT}/log/logcontextcapturer_unittest.cpp
+        ${UTILS_UT_ROOT}/log/filechannel_unittest.cpp
+        ${UTILS_UT_ROOT}/log/logchannel_unittest.cpp
+        ${UTILS_UT_ROOT}/log/logwrapper_unittest.cpp
+        ${UTILS_UT_ROOT}/log/mpfilechannel_unittest.cpp
+        ${UTILS_UT_ROOT}/log/asynclogwriter_unittest.cpp
     SOURCES_UNDER_TEST
         ${UTILS_SRC_ROOT}/log/logger.cpp
         ${UTILS_SRC_ROOT}/log/logcontext.cpp
         ${UTILS_SRC_ROOT}/log/logchannel.cpp
         ${UTILS_SRC_ROOT}/log/logcontextcapturer.cpp
         ${UTILS_SRC_ROOT}/log/consolechannel.cpp
+        ${UTILS_SRC_ROOT}/log/filechannel.cpp
+        ${UTILS_SRC_ROOT}/log/logwrapper.cpp
+        ${UTILS_SRC_ROOT}/log/mpfilechannel.cpp
+        ${UTILS_SRC_ROOT}/log/asynclogwriter.cpp
     LIBRARIES
         utils_log_ut_lib
         int::unittest_settings
