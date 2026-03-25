@@ -2,7 +2,7 @@
 set -e
 export ROOT_PATH=$(pwd)
 export ROOT_BUILD_PATH=${ROOT_PATH}/build
-export Series
+export SERIES
 
 source ${ROOT_BUILD_PATH}/core/early_common_init.sh
 
@@ -123,7 +123,7 @@ do
             CUSTOMER=$OPTARG
             ;;
         b)
-            Series=$OPTARG
+            SERIES=$OPTARG
             ;;
         v)
             PROJECT_VARIANT=$OPTARG
