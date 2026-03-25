@@ -129,6 +129,7 @@ enum class MsgId : UInt16
     kDiagVehicleStatusCheck = 0x006d,
 
     kDiagMd5Check = 0x006e,
+    kDiagRequestDownloadMD5Check = 0x006f,
     
     // EsmRequester message id
     kEthFWStartUpdate = 0x0070,
@@ -412,6 +413,8 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
             {MsgId::kDiagGetResultInd, "kDiagGetResultInd"},
             {MsgId::kDiagGetActiveBootChain, "kDiagGetActiveBootChain"},
             {MsgId::kDiagVehicleStatusCheck, "kDiagVehicleStatusCheck"},
+            {MsgId::kDiagMd5Check, "kDiagMd5Check"},
+            {MsgId::kDiagRequestDownloadMD5Check, "kDiagRequestDownloadMD5Check"},
             {MsgId::kSecurityCheck, "kSecurityCheck"},
             {MsgId::kSecurityLifeCycle, "kSecurityLifeCycle"},
             {MsgId::kPmIndSwProcessProgress, "kPmIndSwProcessProgress"},

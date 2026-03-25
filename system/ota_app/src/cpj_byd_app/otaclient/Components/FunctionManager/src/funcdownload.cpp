@@ -24,6 +24,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/types.h>
+#include "event.hpp"
 namespace bosch
 {
 namespace bsw
@@ -38,6 +39,7 @@ using swupdate::utl::fileGetDir;
 using swupdate::utl::getDiskSpace;
 
 using swupdate::utl::File;
+using bosch::bsw::swupdate::com::EventId;
 
 namespace
 {
@@ -173,6 +175,7 @@ FuncId FuncDownload::diagFileResume(Message& msg)
     Bool bError{false};
 
     UInt64 resumePosition = 0;
+    Vector<UInt8> md5Value{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}; 
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const DiagRequestFileResumeReq* const diagRequestFileResumeReq = dynamic_cast<DiagRequestFileResumeReq*>(&msg);
     if (diagRequestFileResumeReq == nullptr) {
@@ -202,6 +205,31 @@ FuncId FuncDownload::diagFileResume(Message& msg)
     {
         fileSizeMatchFlag = true;
     }
+    // calculate MD5 value for the existing file content
+    Log_Debug(m_paraRef.log) << "Calculating MD5 for existing file content up to resume position...";
+    if (fileExistsFlag)
+    {
+        Promise<DiagRequestDownloadMd5Res> p;
+        Future<DiagRequestDownloadMd5Res> f = p.get_future();
+
+        m_event.sendEvent(msg.getSeqId(), EventId::EventSecRequester, std::make_unique<DiagRequestDownloadMd5Req>(std::string(filePath.c_str())));
+        if (f.wait_for(std::chrono::seconds(3)) == ara::core::future_status::timeout) {
+            Log_Error(m_paraRef.log) << "MD5 calculation timed out";
+            md5Value = Vector<UInt8>{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}; // Set to invalid MD5 value (all zeros) to indicate failure
+        } else {
+            DiagRequestDownloadMd5Res md5Res = f.get();
+            md5Value = md5Res.getMd5Result();
+        }
+        if(md5Value.empty()) {
+            Log_Error(m_paraRef.log) << "Failed to calculate MD5 for existing file content. ";
+            md5Value = Vector<UInt8>{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}; // Set to invalid MD5 value (all zeros) to indicate failure
+        }
+    }
+    else
+    {
+        // keep init value 0x00
+    }
+
     // file exist and resume flag set
     Bool bShouldResume = resumeFlagSet && fileExistsFlag && fileSizeMatchFlag;
 
@@ -294,7 +322,7 @@ FuncId FuncDownload::diagFileResume(Message& msg)
         }
 
         // 1f. Send successful resume response with the calculated position
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagRequestFileResumeRes>(resumePosition, diagRequestFileResumeReq->dataFormat()));
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagRequestFileResumeRes>(resumePosition, diagRequestFileResumeReq->dataFormat(),md5Value));
         Log_Info(m_paraRef.log) << "Sent resume response indicating client should start from byte offset " << resumePosition;
         Log_Trace(m_paraRef.log) << "changeSts: kDataTransfer (Resuming)";
         // Note: m_expectedTransferDataSeq logic needs review based on your customer sequence numbering scheme
@@ -369,7 +397,8 @@ FuncId FuncDownload::diagFileResume(Message& msg)
 
         // 2g. Send successful fresh start response (resume position = 0)
         resumePosition = 0;
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagRequestFileResumeRes>(resumePosition, diagRequestFileResumeReq->dataFormat()));
+
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagRequestFileResumeRes>(resumePosition, diagRequestFileResumeReq->dataFormat(), md5Value));
         Log_Info(m_paraRef.log) << "Sent fresh start response indicating client should start from byte offset " << resumePosition;
         Log_Info(m_paraRef.log) << "changeSts: kDataTransfer (Fresh Start)";
         m_expectedTransferDataSeq = UDS_36CMD_INIT_SEQUENCE_ID; // Reset sequence for new transfer
@@ -529,6 +558,10 @@ FuncId FuncDownload::diagTransferExit(Message& msg)
     //update the flag for resume feature
     OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, false);
     Log_Info(m_paraRef.log) << "File transfer exit, update resume flag to false";
+
+    //update the flag for resume feature, NRC24- When file transfer finished and 38 06 return NRC24
+    OtaPersistence::setFileTransferFinishedFlag(m_paraRef.persistence, true);
+    Log_Info(m_paraRef.log) << "File transfer finished, update flag to true";
 
     m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagTransferExitRes>());
     return changeSts(StsId::kIdle);

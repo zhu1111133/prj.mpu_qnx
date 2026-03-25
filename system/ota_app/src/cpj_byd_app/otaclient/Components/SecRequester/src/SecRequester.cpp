@@ -47,6 +47,7 @@ SecRequester::SecRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     Log_Debug(m_paraRef.log) << "create SecRequester";
     registerEventCallback(MsgId::kDiagVerifyCheck, std::bind(&SecRequester::SignatureVerification, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagMd5Check, std::bind(&SecRequester::ComputeFileMd5Handler, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagRequestDownloadMD5Check, std::bind(&SecRequester::RequestDownloadMd5Handler, this, std::placeholders::_1));
  }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -123,6 +124,22 @@ void SecRequester::ComputeFileMd5Handler(const Message& msg)
     auto resMsg = std::make_unique<DiagMd5Res>(md5_result);
     m_event.sendEvent(msg.getSeqId(),
                       EventId::EventDiagProvider,
+                      std::move(resMsg));
+}
+
+void SecRequester::RequestDownloadMd5Handler(const Message& msg)
+{    
+    const auto* req = dynamic_cast<const DiagRequestDownloadMd5Req*>(&msg);
+    if (req == nullptr) {
+        Log_Error(m_paraRef.log) << "RequestDownloadMd5Handler: invalid msg";
+        return;
+    }
+
+    const std::vector<uint8_t> md5_result = ComputeFileMd5(req->getFilePath());
+
+    auto resMsg = std::make_unique<DiagRequestDownloadMd5Res>(md5_result);
+    m_event.sendEvent(msg.getSeqId(),
+                      EventId::EventFunctionManager,
                       std::move(resMsg));
 }
 
