@@ -389,7 +389,7 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
     const DiagRequestDownloadReq* const diagRequestDownloadReq = dynamic_cast<DiagRequestDownloadReq*>(&msg);
     if (diagRequestDownloadReq == nullptr) {
         Log_Error(m_paraRef.log) << "not DiagRequestDownloadReq message";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::WrongMessageType));
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestDownload), ErrorCode::WrongMessageType));
         return changeSts(StsId::kIdle);
     }
 
@@ -397,47 +397,124 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
     String destDir{fileGetDir(filePath)};
     if (filePath.empty()) {
         Log_Error(m_paraRef.log) << "file path is empty";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::FilePathInvalid));
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestDownload), ErrorCode::FilePathInvalid));
         return changeSts(StsId::kIdle);
     }
+
+    const UInt64 startAddress = diagRequestDownloadReq->startAddress();
+    Log_Info(m_paraRef.log) << "diagRequestDownloadFile: startAddress=" << startAddress
+                            << ", fileSize=" << diagRequestDownloadReq->fileSize();
 
     if (m_fs != nullptr) {
         m_fs.reset();
         Log_Debug(m_paraRef.log) << "file already open, close";
     }
 
-    if (fileExists(filePath)) {
-        deleteFile(filePath);
-        Log_Debug(m_paraRef.log) << "file already exit, delete " << filePath;
-    }
-    if (not dirExists(destDir)) {
-        if (createDir(destDir)) {
-            Log_Debug(m_paraRef.log) << "Dir not exist, create " << destDir;
+    if (startAddress > 0) {
+        // --- APPEND/RESUME CASE: startAddress > 0 means append data to existing file ---
+        Log_Info(m_paraRef.log) << "startAddress > 0, attempting to open existing file for append at offset " << startAddress;
+
+        if (!fileExists(filePath)) {
+            Log_Error(m_paraRef.log) << "startAddress > 0 but file does not exist: " << filePath;
+            m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestDownload), ErrorCode::FileNotOpen));
+            return changeSts(StsId::kIdle);
         }
-        else {
-            Log_Error(m_paraRef.log) << "Can't create Folder";
+
+        // Flush and fsync existing file to ensure consistent size on disk
+        if (m_fs && m_fs->is_open()) {
+            m_fs->flush();
+            m_fs->close();
+            m_fs.reset();
+
+            int fd = open(filePath.c_str(), O_RDWR);
+            if (fd >= 0) {
+                int syncResult = fsync(fd);
+                if (syncResult != 0) {
+                    Log_Error(m_paraRef.log) << "fsync failed";
+                    bError = true;
+                }
+                close(fd);
+            }
+            Log_Debug(m_paraRef.log) << "Flushed, fsync'd and closed existing handle.";
+        }
+
+        // Verify actual file size matches startAddress
+        const UInt64 actualFileSize = getFileSize(filePath);
+        Log_Info(m_paraRef.log) << "Actual file size on disk: " << actualFileSize << ", requested startAddress: " << startAddress;
+
+        if (actualFileSize != startAddress) {
+            Log_Error(m_paraRef.log) << "File size mismatch: actual=" << actualFileSize << " != startAddress=" << startAddress;
+            m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestDownload), ErrorCode::FileNotOpen));
+            return changeSts(StsId::kIdle);
+        }
+
+        // Check disk space for remaining data
+        const UInt64 remainingBytes = diagRequestDownloadReq->fileSize();
+        const UInt64 availableSpace = getDiskSpace(destDir);
+        if (availableSpace <= remainingBytes) {
+            Log_Error(m_paraRef.log) << "Insufficient disk space for append. Available: " << availableSpace << " bytes, Needed: " << remainingBytes << " bytes.";
             bError = true;
         }
-    }
 
-    // check if the disk space is enough
-    if ((getDiskSpace(destDir) > diagRequestDownloadReq->fileSize())) {
-        m_fs = std::make_unique<std::fstream>(filePath.c_str(), std::fstream::out | std::fstream::binary | std::fstream::ate);
-        Log_Debug(m_paraRef.log) << "create file:" << filePath.c_str();
+        if (!bError) {
+            // Open existing file for append (in|out|binary|ate puts write pointer at end)
+            m_fs = std::make_unique<std::fstream>(filePath.c_str(), std::fstream::in | std::fstream::out | std::fstream::binary | std::fstream::ate);
+            if (!m_fs || !m_fs->is_open()) {
+                Log_Error(m_paraRef.log) << "Failed to open file for append: " << filePath;
+                bError = true;
+            } else {
+                Log_Debug(m_paraRef.log) << "Opened file for append at position " << startAddress << ": " << filePath;
+            }
+        }
+
+        if (bError) {
+            if (m_fs) m_fs.reset();
+            m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestDownload), ErrorCode::FileNotOpen));
+            return changeSts(StsId::kIdle);
+        }
     }
     else {
-        bError = true;
-        Log_Error(m_paraRef.log) << "There is no enough disk memory [" << destDir << "] available:" << getDiskSpace(destDir) << " need:" << diagRequestDownloadReq->fileSize();
+        // --- FRESH START CASE: startAddress == 0 means create new file ---
+        if (fileExists(filePath)) {
+            deleteFile(filePath);
+            Log_Debug(m_paraRef.log) << "file already exist, delete " << filePath;
+        }
+        if (not dirExists(destDir)) {
+            if (createDir(destDir)) {
+                Log_Debug(m_paraRef.log) << "Dir not exist, create " << destDir;
+            }
+            else {
+                Log_Error(m_paraRef.log) << "Can't create Folder";
+                bError = true;
+            }
+        }
+
+        // check if the disk space is enough
+        if (!bError && (getDiskSpace(destDir) > diagRequestDownloadReq->fileSize())) {
+            m_fs = std::make_unique<std::fstream>(filePath.c_str(), std::fstream::out | std::fstream::binary | std::fstream::ate);
+            Log_Debug(m_paraRef.log) << "create file:" << filePath.c_str();
+        }
+        else if (!bError) {
+            bError = true;
+            Log_Error(m_paraRef.log) << "There is no enough disk memory [" << destDir << "] available:" << getDiskSpace(destDir) << " need:" << diagRequestDownloadReq->fileSize();
+        }
+
+        if (bError) {
+            m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestDownload), ErrorCode::FileNotOpen));
+            Log_Trace(m_paraRef.log) << "changeSts: kIdle";
+            return changeSts(StsId::kIdle);
+        }
     }
 
-    if (bError) {
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::FileNotOpen));
-        Log_Trace(m_paraRef.log) << "changeSts: kIdle";
-        return changeSts(StsId::kIdle);
-    }
+    // update the flag for resume feature (same as diagCreateFile does for service 38)
+    const UInt64 totalFileSize = startAddress + diagRequestDownloadReq->fileSize();
+    OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, true);
+    OtaPersistence::setFileDownloadedSize(m_paraRef.persistence, totalFileSize);
+    Log_Info(m_paraRef.log) << "diagRequestDownloadFile req, update resume flag to true, totalFileSize=" << totalFileSize;
 
     m_expectedTransferDataSeq = UDS_36CMD_INIT_SEQUENCE_ID;
-    m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagRequestDownloadRes>());
+    m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagRequestDownloadRes>(startAddress));
+    Log_Info(m_paraRef.log) << "diagRequestDownloadFile: sent response with startAddress=" << startAddress;
     Log_Trace(m_paraRef.log) << "changeSts: kDataTransfer";
     return changeSts(StsId::kDataTransfer);
 }
