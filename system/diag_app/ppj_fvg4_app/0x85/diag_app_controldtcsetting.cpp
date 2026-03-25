@@ -68,13 +68,10 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
            {
                promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
            }
-           break;
         }
         else
         {
            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
-           break;
-        }
         }
     }
     else
