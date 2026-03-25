@@ -46,6 +46,13 @@ namespace checker {
 
 using UdsNrc = ara::diag::DiagUdsNrcErrc;
 constexpr UdsNrc kNoError = static_cast<UdsNrc>(0x00);
+constexpr uint8_t PROGRAMMING_SESSION = 0x02;
+constexpr uint8_t EXTENDED_SESSION = 0x02;
+constexpr uint8_t NO_SECURITY_LEVEL = 0x00;
+constexpr uint8_t SECURITY_LEVEL2 = 0x02;
+constexpr uint16_t REQ_DATA_36_MIN = 0x2; // exclude SID 36, index + MIN 1
+constexpr uint32_t REQ_DATA_36_MAX = 4194305u; // exclude SID 36, index + MAX 4M
+
 
 struct CheckContext {
     uint8_t currentSession{0};
