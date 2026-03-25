@@ -75,7 +75,7 @@ steps:
   - checkout: ${{ parameters.repo }}
     clean: ${{ parameters.clean }}
     lfs: ${{ parameters.lfs }}
-    path: "$(Build.Repository.LocalPath)"
+    path: ${{ parameters.path }}
     submodules: ${{ parameters.submodules }}
     # fetchFilter: tree:0  # WARNING: treeless checkout will break LFS
     fetchDepth: ${{ parameters.fetchDepth }}
