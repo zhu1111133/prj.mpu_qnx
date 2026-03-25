@@ -519,7 +519,7 @@ allow safety_check_t self:ability {
     io:0-1
     map_fixed
     public_channel
-    channel_connect:devb_ufs_t,slogger2_t,devb_sdmmc_hobotj6x_t,ramdisk_t,pipe_t
+    channel_connect:devb_ufs_t,slogger2_t,devb_sdmmc_hobotj6x_t,ramdisk_t,pipe_t,boardinfo_t
 };
 
 # === Rules for type hb_a78_stl_t ============
@@ -773,7 +773,7 @@ allow eth_ready_t self:ability {
     fork
     prot_exec
     map_fixed
-    channel_connect:io_sock_t,devb_sdmmc_hobotj6x_t,boardinfo_t,pipe_t
+    channel_connect:io_sock_t,devb_sdmmc_hobotj6x_t,boardinfo_t,pipe_t,ramdisk_t
 };
 
 # === Rules for type mailbox_t ============
@@ -807,6 +807,7 @@ allow mailbox_t {
 	devb_sdmmc_hobotj6x_t
     hb_powman_t
     io_sock_t
+    ramdisk_t
 }:channel connect;
 
 # === Rules for type tee_supp_sh_t ============
@@ -857,7 +858,7 @@ allow optee_t self:ability {
     mem_phys:0-281474976710655
     mem_phys:2879389696-2880004095    # Add TEE memory range
     prot_exec
-    io:1
+    io:0,1
     map_fixed
     public_channel
     priority:0-253
