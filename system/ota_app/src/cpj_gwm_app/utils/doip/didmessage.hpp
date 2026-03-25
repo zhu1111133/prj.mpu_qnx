@@ -362,14 +362,14 @@ public:
         std::ignore = setValue(stopMSB);
         std::ignore = setValue(stopLSB);
         
-        std::ignore = setValue(startMSB);
-        std::ignore = setValue(startLSB);
-        std::ignore = setValue(diagIdByte1);
-        std::ignore = setValue(diagIdByte2);
-        std::ignore = setValue(installStatus_2);
-        std::ignore = setValue(installProgress_2);
-        std::ignore = setValue(stopMSB);
-        std::ignore = setValue(stopLSB);
+        // std::ignore = setValue(startMSB);
+        // std::ignore = setValue(startLSB);
+        // std::ignore = setValue(diagIdByte1);
+        // std::ignore = setValue(diagIdByte2);
+        // std::ignore = setValue(installStatus_2);
+        // std::ignore = setValue(installProgress_2);
+        // std::ignore = setValue(stopMSB);
+        // std::ignore = setValue(stopLSB);
         return Serialzers::serialzeMsg();
     }
 
@@ -385,14 +385,14 @@ public:
         std::ignore = setValue(stopMSB);
         std::ignore = setValue(stopLSB);
         
-        std::ignore = setValue(startMSB);
-        std::ignore = setValue(startLSB);
-        std::ignore = setValue(diagIdByte1);
-        std::ignore = setValue(diagIdByte2);
-        std::ignore = setValue(installStatus_2);
-        std::ignore = setValue(installProgress_2);
-        std::ignore = setValue(stopMSB);
-        std::ignore = setValue(stopLSB);
+        // std::ignore = setValue(startMSB);
+        // std::ignore = setValue(startLSB);
+        // std::ignore = setValue(diagIdByte1);
+        // std::ignore = setValue(diagIdByte2);
+        // std::ignore = setValue(installStatus_2);
+        // std::ignore = setValue(installProgress_2);
+        // std::ignore = setValue(stopMSB);
+        // std::ignore = setValue(stopLSB);
         return UDSMessage::getPayload();
     }
 

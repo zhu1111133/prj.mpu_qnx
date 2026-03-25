@@ -9,6 +9,7 @@
  // Other modules should check this before attempting IPC calls.
  extern std::atomic<bool> g_ipc_is_ready;
 
+namespace diagapp {
  //Bit length per byte
  constexpr uint8_t BITS_PER_BYTE         = 8;
 
@@ -21,9 +22,13 @@
  //Service identifier for Read DID service
  constexpr uint8_t SID_READ_DID = 0x22;
 
+ constexpr uint8_t SID_CLEAR_DTC = 0x14;
+ constexpr uint8_t SID_Comm_CControl = 0x28;
+   constexpr uint8_t POS_RESP_CLEAR_DTC = 0x54;
  //Service identifier for Read DID service
  constexpr uint8_t SID_ECU_RESET = 0x11;
 
+  constexpr uint8_t SID_CONTROL_DTC = 0x85;
  //subfunction for soft reset
  constexpr uint8_t SUBFUNC_SOFT_RESET = 0x03;
 
@@ -33,6 +38,8 @@
  //POSITIVE RESPONSE for Read DID
  constexpr uint8_t POS_RESP_READ_DID = 0x62;
 
+ constexpr uint8_t NRC_CONDITIONS_NOT_CORRECT  = 0x22;
+ constexpr uint8_t NRC_REQUEST_OUT_OF_RANGE = 0x31;
  //POSITIVE RESPONSE for ECU Reset
  constexpr uint8_t POS_RESP_ECU_RESET = 0x51;
 
@@ -41,6 +48,7 @@ constexpr uint8_t SID_ACK = 0xA0u;
 
   //POSITIVE RESPONSE for SECURITY ACCESS
   constexpr uint8_t POS_RESP_SECURITY_ACCESS = 0x67;
+  constexpr uint8_t POS_RESP_CONTROL_DTC = 0xC5;
 
  //Maximum Response buffer size
  constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
@@ -61,6 +69,19 @@ constexpr uint8_t SID_ACK = 0xA0u;
  constexpr uint8_t SEC_LEVEL35_SUBFUN_35 = 0x35;
 
  constexpr uint8_t SEC_LEVEL35_SUBFUN_36 = 0x36;
+
+ constexpr uint8_t SEC_LEVEL19_SUBFUN_19 = 0x19;
+
+ constexpr uint8_t SEC_LEVEL19_SUBFUN_1A = 0x1A;
+
+ constexpr uint8_t SEC_LEVEL29_SUBFUN_29 = 0x29;
+
+ constexpr uint8_t SEC_LEVEL29_SUBFUN_2A = 0x2A;
+
+// Error response code for pending request
+constexpr uint8_t NRC_78 = 0x78;
+
+} // namespace diagapp
 
 // Initialize IPC channel
 bool initialize_ipc();
