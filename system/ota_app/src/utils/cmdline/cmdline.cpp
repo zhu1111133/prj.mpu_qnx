@@ -99,14 +99,14 @@ CmdLine::Fields CmdLine::getopt(Int32 argc, char** argv)
 
     if (errflg > 0) {
         //PRQA S 3501 ++
-        // PRQA S 3517 ++  Throwing runtime_error: acceptable for error propagation
+        // PRQA S 3517 ++ # Throwing runtime_error: acceptable for error propagation
         throw std::runtime_error("bad command line options!");
     }
 
     if (helpflg > 0) {
         usage();
         //PRQA S 3501 ++
-        // PRQA S 3517 ++  Throwing runtime_error to signal exit condition
+        // PRQA S 3517 ++ # Throwing runtime_error to signal exit condition
         throw std::runtime_error("exit failure!");
     }
 

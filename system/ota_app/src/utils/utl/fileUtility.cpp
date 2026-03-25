@@ -29,6 +29,8 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <filesystem>
+#include <system_error>
+/* PRQA S 4117 EOF #RB_DEVIATION_PJ-W3_qacpp_4117 */
 
 namespace bosch
 {
@@ -96,7 +98,7 @@ std::size_t dirGetSize(const String& dir)
             break;
         }
         /* PRQA S 3600 EOF #RB_DEVIATION_PJ-W3_qacpp_3600 */
-        if (S_ISDIR(statbuf.st_mode)) { /* PRQA S 5017 EOF #RB_DEVIATION_PJ-W3_certcppcm_5017 */
+        if (S_ISDIR(static_cast<unsigned int>(statbuf.st_mode))) { /* PRQA S 3008, 5017 EOF #RB_DEVIATION_PJ-W3_certcppcm_5017 # S_IFMT constant is signed in POSIX headers */
             if (dname == "." || dname == "..") {
                 entry = readdir(dp);
                 continue;
@@ -192,7 +194,7 @@ Bool dirExists(const String& dir)
         std::ignore = closedir(dp);
         return true;
     }
-    std::cerr << "dirExists: opendir " << dir << " error, errno: " << errno << " (" << strerror(errno) << ")" << std::endl;
+    std::cerr << "dirExists: opendir " << dir << " error, errno: " << errno << " (" << std::error_code(errno, std::generic_category()).message() << ")" << std::endl;
     return false;
 }
 
@@ -202,7 +204,7 @@ Bool createDir(const String& dir)
     /* PRQA S 3224 EOF #RB_DEVIATION_PJ-W3_qacpp_3224 */
     errno = 0;
     if (mkdir(dir.c_str(), 0777) != 0) {
-        std::cerr << "createDir: mkdir " << dir << " error, errno: " << errno << " (" << strerror(errno) << ")" << std::endl;
+        std::cerr << "createDir: mkdir " << dir << " error, errno: " << errno << " (" << std::error_code(errno, std::generic_category()).message() << ")" << std::endl;
         if (errno == EEXIST) {
             std::cerr << "Directory already exists, continuing... " << dir << std::endl;
             return true;
@@ -281,7 +283,7 @@ bool tryLockFile(Int32 fd, Int32 timeoutMs)
             return true;
         }
         else if (errno != EACCES && errno != EAGAIN) {
-            std::cerr << "tryLockFile: fcntl error, errno: " << errno << " (" << strerror(errno) << ")" << std::endl;
+            std::cerr << "tryLockFile: fcntl error, errno: " << errno << " (" << std::error_code(errno, std::generic_category()).message() << ")" << std::endl;
             return false;
         }
         else {
@@ -310,7 +312,7 @@ void unLockFile(Int32 fd)
         const Int32 result = fcntl(fd, F_SETLK, &fl);
         if (result != 0) {
             std::cerr << "unlock error " << result << std::endl;
-            std::cerr << "unLockFile: fcntl unlock error, errno: " << errno << " (" << strerror(errno) << ")" << std::endl;
+            std::cerr << "unLockFile: fcntl unlock error, errno: " << errno << " (" << std::error_code(errno, std::generic_category()).message() << ")" << std::endl;
         }
     }
 }
@@ -364,7 +366,7 @@ Vector<File> getAllFilesAndDirs(const String& rootPath)
                     };
                     result = stat(String(rootPath + "/" + dentName).c_str(), &sub_st); /*PRQA S 3840 ++*/
                     if (result == 0) {
-                        if (S_ISDIR(sub_st.st_mode)) {
+                        if (S_ISDIR(static_cast<unsigned int>(sub_st.st_mode))) { // PRQA S 3008 # S_IFMT constant is signed in POSIX headers
                             File dir(rootPath + "/" + dentName, FileType::kDir);
                             /* PRQA S 3803 EOF #RB_DEVIATION_PJ-W3_qacpp_3803 */
                             retval.emplace_back(std::move(dir));
@@ -374,7 +376,7 @@ Vector<File> getAllFilesAndDirs(const String& rootPath)
                                 retval.emplace_back(std::move(file));
                             }
                         }
-                        else if (S_ISREG(sub_st.st_mode)) {
+                        else if (S_ISREG(static_cast<unsigned int>(sub_st.st_mode))) { // PRQA S 3008 # S_IFREG constant is signed in POSIX headers
                             File file(rootPath + "/" + String(dentName), FileType::kFile); /*PRQA S 3840 ++*/
                             retval.emplace_back(std::move(file));
                         }

@@ -18,6 +18,7 @@
 #include <cstring>
 #include "inc/json_parser_object.h"
 #include "inc/json_parser_value.h"
+// PRQA S 3137 EOF # JSON_VALUE_CHAR is a char constant used as factory key
 #include "inc/json_parser_whitespace.h"
 
 namespace bosch

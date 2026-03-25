@@ -46,7 +46,7 @@ void Archive::open(const String& path) noexcept(false)
         // case State::opened:
         // case State::done:
         //PRQA S 3501 ++
-        // PRQA S 3517 ++  Throwing runtime_error: acceptable for signaling illegal state/transition
+        // PRQA S 3517 ++ # Throwing runtime_error: acceptable for signaling illegal state/transition
         throw std::runtime_error("Archive::open illegal transition");
     }
 }
@@ -55,7 +55,7 @@ void Archive::root(const String& path) noexcept(false)
 {
     const std::lock_guard<std::mutex> lock(m_mutex);
     if (state != State::uninitialized) {
-        // PRQA S 3517 ++  Throwing runtime_error: acceptable for signaling illegal state
+        // PRQA S 3517 ++ # Throwing runtime_error: acceptable for signaling illegal state
         throw std::runtime_error("Archive::root illegal state");
     }
     m_root = realPath(path);
@@ -78,7 +78,7 @@ Archive::List Archive::list() noexcept(false)
     }
     else {
         //PRQA S 3501 ++
-        // PRQA S 3517 ++  Throwing runtime_error: acceptable for signaling illegal transition
+        // PRQA S 3517 ++ # Throwing runtime_error: acceptable for signaling illegal transition
         throw std::runtime_error("Archive::list illegal transition");
     }
     return static_cast<List&&>(res);
@@ -97,7 +97,7 @@ void Archive::extract(const String& glob) noexcept(false)
     }
     else {
         //PRQA S 3501 ++
-        // PRQA S 3517 ++  Throwing runtime_error: acceptable for signaling illegal transition
+        // PRQA S 3517 ++ # Throwing runtime_error: acceptable for signaling illegal transition
         throw std::runtime_error("Archive::extract illegal transition");
     }
 }
@@ -124,7 +124,7 @@ String Archive::realPath(const String& path)
     Vector<Char> res(PATH_MAX, '\0');
     if (nullptr == realpath(path.data(), res.data())) {
         //PRQA S 3501 ++
-        // PRQA S 3517 ++  Throwing runtime_error: acceptable for signaling path resolution failure
+        // PRQA S 3517 ++ # Throwing runtime_error: acceptable for signaling path resolution failure
         throw std::runtime_error("Archive::root illegal path");
     }
     return res.data();

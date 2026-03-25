@@ -428,7 +428,7 @@ void DriveUpdaterProvider::createInactiveBootChainUnavailableFile() const
     String inactiveBootChain{"unknown bootchain"};
     String flagFile = ota_paths::INACTIVE_BOOTCHAIN_UNAVAILABLE_FLAG_FILE;
     if (m_driveUpdate.getActivateBootChain(static_cast<UInt8&>(active))) {
-        inactiveBootChain = (active == 0x00 ? "B" : "A");
+        inactiveBootChain = (active == 0x00 ? "B" : "A"); // PRQA S 3840 # String literal array-to-pointer decay
     }
     Log_Error(m_paraRef.log) << "bootchain " << inactiveBootChain << " is damaged! Create bootchain unavailable file: " << flagFile;
     if (!swupdate::utl::createPath(flagFile.c_str())) {

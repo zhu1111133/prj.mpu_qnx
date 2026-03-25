@@ -41,9 +41,9 @@ bool JsonParserBaseItem::destroy() noexcept { return m_parser.set_old_memory(rei
 bool JsonParserBaseItemWithString::push_back(const unsigned char c) noexcept
 {
     if (m_parser.add_extra_char()) {
-        m_string[m_string_current_pos] = static_cast<char>(c);
+        m_string[m_string_current_pos] = static_cast<char>(c); // PRQA S 3137 # Char storage for JSON string buffer
         ++m_string_current_pos;
-        m_string[m_string_current_pos] = 0;
+        m_string[m_string_current_pos] = '\0';
         return true;
     }
     return false;

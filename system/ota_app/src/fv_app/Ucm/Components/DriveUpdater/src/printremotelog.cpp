@@ -180,9 +180,9 @@ int DriveUpdate::printSlogger2LogCallback(slog2_packet_info_t* info, void* paylo
     return 0;
 }
 
-void DriveUpdate::printPayload(const std::string& message) const
+void DriveUpdate::printPayload(const std::string& payload) const
 {
-    Log_Info(m_paraRef.log) << message;
+    Log_Info(m_paraRef.log) << payload;
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -201,7 +201,7 @@ void DriveUpdate::findRemoteLogFile()
     const std::string logPath = "/dev/slog2/notify";
 
     while (m_readingLog.load()) {
-        std::ifstream ifs(logPath);
+        std::ifstream ifs(logPath); // PRQA S 4117 # ifs is modified through std::getline
         if (!ifs.is_open()) {
             Log_Error(m_paraRef.log) << "Unable to open " << logPath;
             return;

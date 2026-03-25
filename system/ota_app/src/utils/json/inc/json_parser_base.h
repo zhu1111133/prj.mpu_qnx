@@ -22,6 +22,7 @@
 #include "interface/json_input_interface.h"
 #include "interface/json_types.h"
 #include "interface/json_storer_interface.h"
+// PRQA S 4619 EOF # c_str() lifetime managed by caller; dangling pointer risk documented
 
 namespace bosch
 {
@@ -208,7 +209,7 @@ public:
     JsonParserBaseItemWithString(JsonParserInterface& parser)
         : JsonParserBaseItem(parser), m_string_current_pos(0)
     {
-        m_string[0] = 0;
+        m_string[0] = '\0';
     }
     /**
      * @brief method for getting the stored string.
@@ -229,7 +230,7 @@ public:
         char c = '\0';
         if (input.get(c)) {
             if (c == T) {
-                if (push_back(c)) {
+                if (push_back(static_cast<unsigned char>(c))) {
                     return_value = JSON_NO_ERROR;
                 }
                 else {
@@ -254,10 +255,10 @@ public:
     JsonError parse_char(JsonInputInterface& input) noexcept
     {
         JsonError return_value = JSON_PARSE_ERROR;
-        char c = 0;
+        char c = '\0';
         if (input.get(c)) {
             if (c >= T1 && c <= T2) {
-                if (push_back(c)) {
+                if (push_back(static_cast<unsigned char>(c))) {
                     return_value = JSON_NO_ERROR;
                 }
                 else {

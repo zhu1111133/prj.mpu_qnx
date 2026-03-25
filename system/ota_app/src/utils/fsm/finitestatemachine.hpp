@@ -32,7 +32,7 @@ namespace swupdate
 {
 namespace fsm
 {
-class FiniteStateMachine final
+class FiniteStateMachine final // PRQA S 2186 # Default constructor is user-declared (=default)
 {
 public:
     // Explicit default constructor

@@ -53,7 +53,7 @@ public:
      *                    be used by the parser later while parsing.
      */
     static JsonParserInterface*
-    create_parser(const size_t mem_size, void* memory, JsonStorerInterface& storer) noexcept;
+    create_parser(size_t mem_size, void* memory, JsonStorerInterface& storer) noexcept;
     /**
      * @brief make destructor virtual
      */

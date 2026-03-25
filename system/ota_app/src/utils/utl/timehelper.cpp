@@ -67,16 +67,16 @@ String TimeHelper::getTimeStr(const Char* fmt, time_t epochTime)
         epochTime = ::time(nullptr);
     }
 
-    const struct tm* tmPtr = std::localtime(&epochTime);
+    const struct tm* const tmPtr = std::localtime(&epochTime);
     if (!tmPtr) {
         // localtime failed: invalid epochTime value
         return std::string(fmt); // or return empty string, or throw
     }
     /* coverity[OVERRUN] SYSSW_V_OVERRUN_01: 'fmt' is always a compile-time constant with known length (<50 chars), and buffer size (256) is sufficient per POSIX strftime requirements. */
     char buffer[256] = {};
-    size_t success = std::strftime(&buffer[0], sizeof(buffer), fmt, tmPtr);
+    const size_t success = std::strftime(&buffer[0], sizeof(buffer), fmt, tmPtr); // PRQA S 3840 # Array-to-pointer for strftime buffer
     /* coverity[OVERRUN] SYSSW_V_OVERRUN_01: 'fmt' is always a compile-time constant with known length (<50 chars), and buffer size (256) is sufficient per POSIX strftime requirements. */
-    return (success == 0) ? std::string(fmt) : std::string(buffer);
+    return (success == 0) ? std::string(fmt) : std::string(&buffer[0]);
 }
 
 String TimeHelper::getYearOffsetString()

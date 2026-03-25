@@ -46,6 +46,8 @@ bool JsonParserValueItem::store_complex_value(JsonParserBaseItem& item) noexcept
             return m_parser.get_json_storer().CreateAndEnterSubnodeArrayToArray();
         }
     }
+    else {
+    }
     return true;
 }
 
@@ -124,7 +126,7 @@ JsonError JsonParserValueItem::parse(JsonInputInterface& input) noexcept
         if (item == nullptr) {
             return JSON_OUT_OF_MEMORY;
         }
-            if (item->is_whitespace()) {
+        if (item->is_whitespace()) { // PRQA S 1800 # Indentation corrected
             const JsonError wsErr = item->parse(input);
             if (wsErr != JSON_NO_ERROR) {
                 return wsErr;

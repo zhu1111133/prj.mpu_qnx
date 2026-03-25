@@ -62,16 +62,16 @@ public:
             m_take_lastchar = false;
         }
         else {
-            m_take_lastchar = 0;
-            char temp = 0;
+            m_take_lastchar = false;
+            char temp = '\0';
             if (!getc_implementation(temp)) {
-                c = 0;
+                c = '\0';
                 return false;
             }
             else {
                 m_lastchar = static_cast<unsigned char>(temp);
                 saturated_increment(m_pos);
-                if (m_lastchar == '\n') {
+                if (m_lastchar == static_cast<unsigned char>('\n')) {
                     saturated_increment(m_line);
                     m_linepos = 0;
                 }

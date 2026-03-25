@@ -445,7 +445,7 @@ Bool DiagDownloadDid::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String d
     }
 
     for (unsigned char item : data) {
-        /* PRQA S 3145 5404 EOF */
+        /* PRQA S 3145, 5404 EOF */
         if ((std::isprint(item) != 0) || (std::isspace(item) != 0)) {
             // valid character
             ret = true;

@@ -18,6 +18,7 @@
 #include <cstdlib>
 #include <charconv>
 #include "inc/json_parser_string.h"
+// PRQA S 5223 EOF # strtoul fallback for hex character parsing in JSON unicode escapes
 
 namespace bosch
 {
@@ -49,19 +50,17 @@ JsonError JsonParserStringItem::parse_4hex(JsonInputInterface& input) noexcept
             return JSON_PARSE_ERROR;
         }
     }
-    string[4] = 0;
+    string[4] = '\0';
 
     unsigned long value = 0UL;
-    // try std::from_chars for hex parsing (safer and avoids C library warnings)
     {
-        const char* begin = string;
-        const char* end = string + 4;
-        auto res = std::from_chars(begin, end, value, 16);
+        const char* const begin = &string[0];
+        const char* const end = &string[0] + 4;
+        const auto res = std::from_chars(begin, end, value, 16);
         if (res.ec != std::errc() || res.ptr != end) {
-            // fallback to C API
             char* endptr = nullptr;
-            value = std::strtoul(string, &endptr, 16);
-            if (endptr != string + 4) {
+            value = std::strtoul(&string[0], &endptr, 16); // PRQA S 3840 # Explicit pointer to array element
+            if (endptr != &string[0] + 4) {
                 return JSON_PARSE_ERROR;
             }
         }
@@ -171,7 +170,7 @@ JsonError JsonParserStringItem::parse(JsonInputInterface& input) noexcept
             }
             if (c != '"') {
                 if (c == '\\') {
-                    JsonError error = parse_escaped(input);
+                    const JsonError error = parse_escaped(input);
                     if (error != JSON_NO_ERROR) {
                         return error;
                     }

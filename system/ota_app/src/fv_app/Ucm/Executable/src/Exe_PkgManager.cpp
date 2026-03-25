@@ -57,7 +57,7 @@ namespace Executable
 extern "C" {
 /* PRQA S 3854 EOF #RB_DEVIATION_PJ-W3_qacpp_3854 */
 /* PRQA S 3855 EOF #RB_DEVIATION_PJ-W3_qacpp_3855 */
-static void signalHandler(std::int32_t signal)
+static void signalHandler(std::int32_t signal) // PRQA S 2314 # Static required for C-linkage internal function
 {
     std::ignore = signal;
     Executable::stopMain.store(true);
@@ -101,7 +101,8 @@ inline const Char* logComponentName() { return "Exe_PkgManager"; }
 
 // PRQA S 1510 EOF # RB_DEVIATION_PJ-W3_rcma_1510
 // PRQA S 2427 EOF # RB_DEVIATION_PJ-W3_qacpp_2427
-/* PRQA S 1509 ++ # Justification: separate executable target, not linked together */
+/* PRQA S 1509 EOF # Justification: separate executable target, not linked together */
+// PRQA S 1723 EOF # Reused symbols across independent executable targets in multi-process architecture
 int main(int argc, char* argv[])
 {
     try {
@@ -127,8 +128,13 @@ int main(int argc, char* argv[])
 
         const std::string APP_NAME{"UCM1"};  // unique identifier
         /* PRQA S 5022 EOF #RB_DEVIATION_PJ-W3_certcppcm_5022 */
+        // PRQA S 5226, 0228, 4697 ++
+        // 5226 # Use of signal() is required for graceful shutdown.
+        // 0228 # This is a typical scenario where C++ calls a C library function.
+        // 4697 # Signal handler exception safety managed separately
         std::ignore = std::signal(SIGINT, &Executable::signalHandler);
         std::ignore = std::signal(SIGTERM, &Executable::signalHandler);
+        // PRQA S 5226, 0228, 4697 --
 
         const ara::core::Result<void> rt{ara::core::Initialize()};
 
@@ -223,4 +229,3 @@ int main(int argc, char* argv[])
     }
     return (0);
 }
-/* PRQA S 1509 -- */

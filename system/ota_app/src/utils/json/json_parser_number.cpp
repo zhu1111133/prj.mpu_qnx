@@ -19,6 +19,9 @@
 #include <cstdlib>
 #include <cstring>
 #include <charconv>
+// PRQA S 5223 EOF # C standard library functions (strtod, strtoll) required for number parsing
+// PRQA S 5029 EOF # strlen/strcmp from <cstring> used for bounded JSON field parsing
+// PRQA S 3840 EOF # Array-to-pointer decay is inherent to C string APIs
 
 namespace bosch
 {
@@ -40,12 +43,12 @@ JsonError JsonParserNumberItem::parse_exponent_prefix(JsonInputInterface& input)
     char c = '\0';
     if (input.get(c)) {
         if (c == 'E' || c == 'e') {
-            if (!push_back(c)) {
+            if (!push_back(static_cast<unsigned char>(c))) {
                 return JSON_OUT_OF_MEMORY;
             }
             if (input.get(c)) {
                 if (c == '-' || c == '+') {
-                    if (!push_back(c)) {
+                    if (!push_back(static_cast<unsigned char>(c))) {
                         return JSON_OUT_OF_MEMORY;
                     }
                 }
@@ -161,7 +164,7 @@ JsonError JsonParserNumberItem::parse(JsonInputInterface& input) noexcept
 Double JsonParserNumberItem::get_double_value() noexcept
 {
     char* endptr = nullptr;
-    const char* s = c_str();
+    const char* const s = c_str();
     return std::strtod(s, &endptr);
 }
 
@@ -173,11 +176,10 @@ Double JsonParserNumberItem::get_double_value() noexcept
 
 int32_t JsonParserNumberItem::get_int_value() noexcept
 {
-    const char* s = c_str();
+    const char* const s = c_str();
     long long val = 0;
-    // use from_chars for robust integer parsing
     const std::size_t len = std::strlen(s);
-    auto res = std::from_chars(s, s + len, val, 10);
+    const auto res = std::from_chars(s, s + len, val, 10);
     if (res.ec == std::errc()) {
         return static_cast<int32_t>(val);
     }
@@ -214,11 +216,12 @@ bool JsonParserNumberItem::check_int() noexcept
             return false;
         }
         else if (size == 11) {
-            // make exact check
-            const char* sub = m_string + 1;
+            const char* const sub = m_string + 1;
             if (std::strcmp(sub, "2147483648") > 0) {
                 return false;
             }
+        }
+        else {
         }
     }
     else {
@@ -226,11 +229,12 @@ bool JsonParserNumberItem::check_int() noexcept
             return false;
         }
         else if (size == 10) {
-            // make exact check
-            const char* base = m_string;
+            const char* const base = m_string;
             if (std::strcmp(base, "2147483647") > 0) {
                 return false;
             }
+        }
+        else {
         }
     }
     return true;
