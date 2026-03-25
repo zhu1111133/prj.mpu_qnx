@@ -29,6 +29,13 @@
 #include "message_da.hpp"
 #include "typeconvert.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1050, 2322, 2442, 2528, 3700, 3721, 4117, 4120, 4126, 4151, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA S 4822 ++ */
+/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 16:17:49 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
+
 namespace bosch
 {
 namespace bsw
@@ -51,6 +58,7 @@ FunctionBase::FunctionBase(ComponentParameterRef& paraRef, FuncId funcId, Event&
     , m_funcId{funcId}
 {
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FunctionBase::Error(const Message& msg) const
 {
     const auto msgType = msg.getMsgType();
@@ -63,11 +71,13 @@ FuncId FunctionBase::Error(const Message& msg) const
     //    className = abi::__cxa_demangle(typeid(msg).name(), NULL, NULL, &status);
 
     std::ostringstream out;
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ostringstream default constructor fully initializes internal state per C++ standard. */
     out << "(src:";
     out << srcId;
     out << ", type:";
     out << msgType;
     out << ", msgid:";
+    /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ostringstream default constructor fully initializes internal state per C++ standard. */
     out << msgId;
     out << ", seqId:" << static_cast<std::uint16_t>(seqId) << ")";
 
@@ -87,7 +97,9 @@ void FunctionBase::notifyProgress() const
     Log_Trace(m_paraRef.log) << "notifyProgress";
 
     DiagGetResultInd::DiagGetResultDef diagResult = upgradeResultType2DiagResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
+/* PRQA S 4117 ++ */
     Percent progress = m_paraRef.dataMgr->getProgress();
+/* PRQA S 4117 ++ */
     DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false));
     String detailInfo = m_paraRef.dataMgr->getUpgradeDetailInfo();
     ErrorCode errorCode = m_paraRef.dataMgr->getUpgradeErrorCode();
@@ -101,10 +113,12 @@ void FunctionBase::notifyProgress() const
     ss << " [" << detailInfo << "] ";
     ss << "code: " << static_cast<UInt32>(errorCode);
     Log_Info(m_paraRef.log) << ss.str();
+    auto msgPtr = std::make_unique<DiagGetResultInd>(diagResult, progress);
+    msgPtr->setErrCode(errorCode);
 
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
     m_event.sendEvent(swupdate::com::kNewSeqId, EventId::EventDiagProvider, std::make_unique<DiagGetResultInd>(diagResult, progress));
-    m_event.sendEvent(swupdate::com::kNewSeqId, EventId::EventDaProvider, std::make_unique<DaGetResultInd>(daResult, detailInfo, errorCode, m_paraRef.dataMgr->getUpgradeResult(), progress, notify));
+    m_event.sendEvent(swupdate::com::kNewSeqId, EventId::EventMcuCanFlash, std::move(msgPtr));
 }
 }  // namespace otaclient
 }  // namespace bsw

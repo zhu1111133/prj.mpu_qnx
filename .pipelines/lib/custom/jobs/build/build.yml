@@ -170,6 +170,36 @@ steps:
       "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out/"
   displayName: Copy out folder structure with source files only
 
+- bash: |
+    set -exo pipefail
+    rsync -av \
+      --include='*/' \
+      --include='*.h' \
+      --include='*.hpp' \
+      --include='*.c' \
+      --include='*.cpp' \
+      --include='*.inl' \
+      --exclude='*' \
+      "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/install/" \
+      "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/install/"
+  displayName: Copy install folder structure with source files only
+
+- bash: |
+    set -exo pipefail
+    rsync -av \
+      --include='*/' \
+      --include='*.h' \
+      --include='*.hpp' \
+      --include='*.c' \
+      --include='*.cpp' \
+      --include='*.inl' \
+      --include='*.S' \
+      --include='*.s' \
+      --exclude='*' \
+      "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/hardware/minsys-qnx/startup/" \
+      "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup/"
+  displayName: Copy startup folder structure with source files only
+
 - task: ArchiveFiles@2
   displayName: Archive out folder with source files
   inputs:
@@ -178,10 +208,36 @@ steps:
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out.zip'
     replaceExistingArchive: true
 
+- task: ArchiveFiles@2
+  displayName: Archive install folder with source files
+  inputs:
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/install'
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/install.zip'
+    replaceExistingArchive: true
+
+- task: ArchiveFiles@2
+  displayName: Archive startup folder with source files
+  inputs:
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup'
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup.zip'
+    replaceExistingArchive: true
+
 - bash: |
     set -exo pipefail
     rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out"
   displayName: Remove temporary out folder
+
+- bash: |
+    set -exo pipefail
+    rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/install"
+  displayName: Remove temporary install folder
+
+- bash: |
+    set -exo pipefail
+    rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup"
+  displayName: Remove temporary startup folder
 
 - task: CopyFiles@2
   displayName: Copy build artifacts
