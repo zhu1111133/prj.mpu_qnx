@@ -363,6 +363,8 @@ add_gtest_rabbit(
         ${UTILS_SRC_ROOT}/log/logwrapper.cpp
         ${UTILS_SRC_ROOT}/log/mpfilechannel.cpp
         ${UTILS_SRC_ROOT}/log/asynclogwriter.cpp
+        ${UTILS_SRC_ROOT}/log/logwriter.cpp
+        ${UTILS_SRC_ROOT}/log/stream.cpp
     LIBRARIES
         utils_log_ut_lib
         int::unittest_settings
