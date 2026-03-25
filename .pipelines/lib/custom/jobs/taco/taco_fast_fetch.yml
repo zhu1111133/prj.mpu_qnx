@@ -50,6 +50,7 @@ steps:
       origin: taco
       pool_name: ${{ parameters.VARIANT.taco.pool }}
   
+  - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
   # Build the docs, may be separated
   - template: /.pipelines/lib/custom/jobs/docs/build.yml
     parameters:
