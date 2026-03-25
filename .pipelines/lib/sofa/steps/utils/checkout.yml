@@ -63,7 +63,7 @@ steps:
     displayName: Cache - Repository
     inputs:
       key: "${{ parameters.cacheKey }}"
-      path: "$(Build.Repository.LocalPath)" # TODO: should we change this back to "${{ parameters.path }}"
+      path: ${{ parameters.path }} # TODO: should we change this back to "${{ parameters.path }}"
       cacheHitVar: GIT_CHECKOUT_RESTORED
     continueOnError: true
     condition: and(eq(${{ parameters.use_cache }}, true), eq('${{ parameters.repo }}', 'self'))
