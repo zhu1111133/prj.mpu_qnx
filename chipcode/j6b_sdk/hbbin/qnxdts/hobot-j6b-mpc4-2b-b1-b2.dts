@@ -33,7 +33,7 @@
 
 		ion_cma: ion_cma@C80000000 {
 			compatible = "ion-cma";
-			reg = <0x2 0xA0000000 0x0 0x01800000>;
+			reg = <0x2 0xA0000000 0x0 0x08000000>;
 			status = "okay";
 		};
 	};
