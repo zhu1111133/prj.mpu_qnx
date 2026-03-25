@@ -52,10 +52,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
    }
    if( subfunctionAvailable )
    {
-       switch( subFunction )
-       {
-        case 0x01:
-        case 0x02:
+        if(subFunction == 0x01 || subFunction == 0x02)
         {
            request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
            request_msg.push_back(subFunction);
@@ -73,7 +70,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
            }
            break;
         }
-        default:
+        else
         {
            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
            break;
