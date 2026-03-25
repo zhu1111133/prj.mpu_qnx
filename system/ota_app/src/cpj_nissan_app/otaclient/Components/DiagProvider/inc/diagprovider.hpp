@@ -61,6 +61,7 @@ public:
 
     using DoPromiseType = Variant<
         Promise<DID_F0F2_InstallProgressObtainingReadAck>,
+        Promise<RID_FF01_ProgramDepedenceCheckStartAck>,
         Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
         Promise<RID_DD03_VersionInstallationStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
@@ -96,12 +97,12 @@ public:
     UDS_38_RequestingtoTransferFileAck handlerDiagRequestingtoTransferFile(const Vector<UInt8>& payload);
     UDS_36_TransmittingDataAck handlerDiagTransmittingData(const Vector<UInt8>& payload);
     UDS_37_RequestingtoExitDownloadingModeAck handlerDiagRequestingtoExitDownloadingMode(UInt64 size) const;
-
+    Future<RID_FF01_ProgramDepedenceCheckStartAck> diagProgramDepedenceCheck(const Vector<UInt8>& payload);
     Future<RID_DD03_VersionInstallationStartAck> diagVersionInstallation(const Vector<UInt8>& payload);
     Future<RID_DD03_VersionInstallationStartAck> STMdiagVersionInstallation(const Vector<UInt8> &payload);
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
-    Future<DID_F0A0_FotaStatusReadAck> f_diagF0A0Read();
+    Future<DID_F0A0_FotaStatusReadAck> diagF0A0Read();
 
     void diagVersionInstallationRes(const Message& msg);
     void STMdiagVersionInstallationRes(const Message &msg);
@@ -109,9 +110,16 @@ public:
 
     void resetTransferDataCounter();
     void diagInstallationProgressandResultObtainingInd(Message& msg);
-    void diagF0A0ReadCallback(Message& msg);
+    void diagFOTAStatusChangeCallback(Message& msg);
+    void diagkNissanGetStateCallback(Message& msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
+
+    void diagFF01ProgramDependenceCheckRes(Message& msg);
+    void kDiagVehicleStatusCheckCallback(Message& msg);
+    void diagFOTAStatusVehicleConditionCheckRes(Message& msg);
+    enum class GetVehicleStatusSrcReqType : UInt8 {RID_FF01, FOTA_STATUS_CHANGE};
+    std::map<SeqId, GetVehicleStatusSrcReqType> seqidToGetVehicleStatusSrcReqMap{};
 
     Future<RID_C000_StartAck> diag_RID_C000_Start(const Vector<UInt8>& payload);
     void diag_RID_C000_Res(const Message& msg);
@@ -137,7 +145,8 @@ public:
     enum class SrcReqType : UInt8 {RID_DD03, RID_C001, RID_02A0_02};
     std::map<SeqId, SrcReqType> seqidToSrcReqMap{};
 
-    // Bool trySetBootChain(UInt8 bootChain) const;
+    void setDiagSession(UInt8 input);
+    DiagFOTAStatus::DiagFOTAStatusDef getLastFOTAStatus();
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
@@ -170,6 +179,7 @@ private:
     UInt8 m_installProgress{0};
 
     DiagFOTAStatus::DiagFOTAStatusDef m_DiagProviderFOTAStatus{DiagFOTAStatus::DiagFOTAStatusDef::kIdle};
+    UInt8 m_DiagSession = 0x01;
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};

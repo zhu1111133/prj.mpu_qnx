@@ -5,11 +5,13 @@ include $(QCONFIG)
 
 include $(MKFILES_ROOT)/qmacros.mk
 
-LIBS+=drvr of miscfs qh slog2  hb_powman
+LIBS+=drvr of miscfs qh slog2  hb_powman socket epoll
 NAME=cpupower
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"cpupower\""
+
+LDFLAGS += -N64K
 
 #include $(PROJECT_ROOT)/pinfo.mk
 

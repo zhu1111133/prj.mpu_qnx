@@ -26,7 +26,7 @@ U-Boot needs to support firmware flashing over Ethernet. The current approach us
 |image2|
 
 
-Introduction to U-Boot Development
+Introduction To U-Boot Development
 ------------------------------------
 
 U-Boot Compilation and Packaging
@@ -34,7 +34,7 @@ U-Boot Compilation and Packaging
 
 For development environment setup, refer to: :doc:`Development Environment Preparation <../j6_sysdev_development_environment_en>`.
 
-For build environment setup, refer to: :doc:`Build and Generate Images <../build/index>`
+For build environment setup, refer to: :doc:`Build and Generate Images <../build/index>`.
 
 Refer to the following commands for compilation and packaging:
 
@@ -42,48 +42,7 @@ Refer to the following commands for compilation and packaging:
 
     # Initialize environment variables related to compilation
     user.name@hz-server-1:~/work/J6/soc$ source build_tools/Compiler/qnx800/qnxsdp-env.sh
-    QNX_HOST=/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/host/linux/x86_64
-    QNX_TARGET=/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/target/qnx
-    MAKEFLAGS=-I/home/user.name/work/J6/soc/build_tools/Compiler/qnx800/target/qnx/usr/include
-
     user.name@hz-server-1:~/work/J6/soc$ make lunch
-    make -C /home/user.name/work/J6/soc/build_tools/kbuild_tools/src O=/home/user.name/work/J6/soc/out/host/kbuild_tools config
-    make[3]: Nothing to be done for 'config'.
-    You're in configuration
-    Lunch menu...pick a combo:
-
-    J6
-            1 ---> j6x_debug_defconfig
-            2 ---> j6x_release_defconfig
-
-    Which would you like?  1
-
-    You select CHIP=j6x Config=j6x_debug_defconfig
-    #
-    # configuration written to .config
-    #
-
-    user.name@hz-server-1:~/work/J6/soc$ make lunch
-    =========================================
-    BOARD_CONFIG="j6x_debug_defconfig"
-    ARCH="arm64"
-    CROSS_COMPILE="/home/user.name/work/J6/soc/out/host/toolchain//arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-"
-    HR_TARGET_VENDOR="horizon"
-    HR_TARGET_PROJECT="j6x"
-    HR_TARGET_MODE="debug"
-    HR_TARGET_BIT="64"
-    =========================================
-    Shortcut commands: 
-        build.sh docker: bd, bdall, bdm, bdkmhb, bdkmk
-        kernel menuconfig: bkmc
-        kernel targets: build.sh k_modules bkt <kernel-target>
-            kenrel-target:
-                    all		  - Build all targets marked with [*]
-                    vmlinux	  - Build the bare kernel
-                    modules	  - Build all modules
-                    modules_install - Install all modules to INSTALL_MOD_PATH (default: /)
-                    dir/            - Build all files in dir and below
-                    dir/file.[ois]  - Build specified target only
 
     # Compile U-Boot
     bdm uboot
@@ -105,7 +64,7 @@ In the J6X system software, one of the main functions in U-Boot—flashing image
 PHY Configuration
 ^^^^^^^^^^^^^^^^^
 
-For PHY-related adaptation, in addition to the PHY chip's own driver, the main focus should be on the PHY address and pin configuration under the gmac node in the DTS, as shown below:
+For PHY-related adaptation, in addition to the PHY chip's own driver, the main focus should be on the PHY address and pin configuration under the gmac node in the DTS, the following is for reference only:
 
 .. code:: bash
 
@@ -167,7 +126,7 @@ Here, low-power-enable indicates that the pin group is configured for 1.8V, whil
 Fix-link Configuration
 ^^^^^^^^^^^^^^^^^^^^^^
 
-When J6X connects directly to a switch without going through a PHY chip, this is referred to as fix-link mode. Refer to the eth1 node configuration in the device tree $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-soc.dts, as shown below:
+When J6X connects directly to a switch without going through a PHY chip, this is referred to as fix-link mode. Refer to the eth1 node configuration in the device tree $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-soc.dts, the following is for reference only:
 
 .. code:: bash
 
@@ -224,7 +183,7 @@ Common Commands
     setenv serverip xx.xx.xx.xx #Set server IP
     setenv ethaddr/eth1addr x.x.x.x.x.x #Set MAC address
     setenv netmask xx.xx.xx.xx #Set gateway
-    setenv ethact ethernet@59110000/59120000 #Set target network interface
+    setenv ethact gmac1 #Set target network interface
     #Add parameters to kernel cmdline
     setenv bootargs ${bootargs} <items to add>
     #Enable kernel debug output
@@ -235,9 +194,9 @@ Common Commands
     fastboot udp #Fastboot flash image over network
 
 .. |image1| image:: ./media_en/boot.drawio_qnx.png
-   
-   
-.. |image2| image:: ./media_en/fastboot-uboot_qnx.png
+
+.. |image2| image:: ./media_en/fastboot-uboot_j6b_qnx.png
+
    
 .. |image3| image:: ./media_en/image4.png
    

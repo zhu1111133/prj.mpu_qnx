@@ -26,6 +26,7 @@
 
 #include <sys/ioctl.h>
 #include <errno.h>
+#include <regex.h>
 
 #ifdef __linux__
 #include <linux/fs.h>
@@ -260,8 +261,8 @@ static int32_t ota_verify_param_package(const char *unzip_dir)
 		return -1;
 	}
 	#endif
-	snprintf(script, ARRAY_128, "%s/param_update.sh", unzip_dir);
-	snprintf(param_dir, ARRAY_128, "%s/app_param", unzip_dir);
+	(void)snprintf(script, ARRAY_128, "%s/param_update.sh", unzip_dir);
+	(void)snprintf(param_dir, ARRAY_128, "%s/app_param", unzip_dir);
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5.01
@@ -329,12 +330,13 @@ int32_t ota_check_mount_point(const char *path)
 		OTA_LOGERR("ota mount point para is too len!\n");
 		return -1;
 	}
+	// coverity[cert_arr38_c_violation:SUPPRESS]
 	strncpy(path_tmp, path, MAX_FILE_PTAH_LEN);
 	p = path_tmp;
 	strsep(&p, "/");
 	str = strsep(&p, "/");
-	snprintf(mount_point, sizeof(mount_point), "/%s", str);
-	snprintf(cmd, sizeof(cmd), "df -P -k %s | grep %s", mount_point,
+	(void)snprintf(mount_point, sizeof(mount_point), "/%s", str);
+	(void)snprintf(cmd, sizeof(cmd), "df -P -k %s | grep %s", mount_point,
 		 mount_point);
 	if (ota_system_exe(cmd) < 0) {
 		return -1;
@@ -475,7 +477,7 @@ int32_t ota_get_package_path(const char *zip_path)
 	char			      path_tmp[512] = { 0 };
 	uint8_t			      i;
 	struct ota_packages_separate *img;
-	snprintf(path_tmp, sizeof(path_tmp), "%s", zip_path);
+	(void)snprintf(path_tmp, sizeof(path_tmp), "%s", zip_path);
 	char *path_ptr = path_tmp;
 	bool  matched;
 
@@ -509,6 +511,7 @@ int32_t ota_get_package_path(const char *zip_path)
 				OTA_LOGINFO("image path: %s\n", token);
 				OTA_LOGINFO("match_keyword: %s\n",
 					    img->match_keyword[i]);
+				// coverity[cert_exp34_c_violation:SUPPRESS]
 				if (strstr(file_name, img->match_keyword[i]) !=
 				    NULL) {
 					if (img->zip_path[0] != '\0') {
@@ -526,7 +529,7 @@ int32_t ota_get_package_path(const char *zip_path)
 						}
 					}
 
-					snprintf(img->zip_path, ARRAY_256, "%s",
+					(void)snprintf(img->zip_path, ARRAY_256, "%s",
 						 token);
 					matched = true;
 					OTA_LOGINFO("matched keyword %s\n", img->match_keyword[i]);
@@ -738,7 +741,7 @@ static int32_t handle_boardtype_sys(const char *t, char *dst, uint32_t len) {
 	int32_t ret;
 	char *p;
 
-	snprintf(path, sizeof(path),
+	(void)snprintf(path, sizeof(path),
 		 BOARDINFO_SYS_LOCATION"/""%s", t);
 	OTA_LOGDEBUG("open %s\n", path);
 	fd = open(path, O_RDONLY);
@@ -772,8 +775,10 @@ static int32_t formate_keyimage_imgname(const char *formate_src, char *dst, int3
 	int ret = 0;
 
 	#ifdef __linux__
+	// coverity[cert_env33_c_violation:SUPPRESS]
 	ret = system("/usr/hobot/bin/provision_tool --get-lifecycle | grep OHP > /dev/null 2>&1");
 	#else
+	// coverity[cert_env33_c_violation:SUPPRESS]
 	ret = system("/sbin/provision_tool --get-lifecycle | grep OHP > /dev/null 2>&1");
 	#endif
 	int use_ohp = 0;
@@ -814,8 +819,10 @@ static int32_t formate_hsm_rca_imgname(const char *formate_src, char *dst, int32
 	int ret = 0;
 
 	#ifdef __linux__
+	// coverity[cert_env33_c_violation:SUPPRESS]
 	ret = system("/usr/hobot/bin/provision_tool --get-lifecycle | grep ATE > /dev/null 2>&1");
 	#else
+	// coverity[cert_env33_c_violation:SUPPRESS]
 	ret = system("/sbin/provision_tool --get-lifecycle | grep ATE > /dev/null 2>&1");
 	#endif
 	int use_ate = 0;
@@ -861,6 +868,8 @@ static int32_t format_imgname(const char *src, char *dst, int32_t buflen) {
 	char var[ARRAY_32];
 	int32_t var_index = 0;
 	char var_val[ARRAY_32];
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	// coverity[cert_arr38_c_violation:SUPPRESS]
 	strncpy(src_copy, src, ARRAY_64);
 	p = src_copy;
 
@@ -940,6 +949,7 @@ static int32_t format_imgname(const char *src, char *dst, int32_t buflen) {
 						OTA_LOGERR("Invalid character %c in vars\n", *p);
 						return -1;
 					}
+					// coverity[cert_str31_c_violation:SUPPRESS]
 					var[var_index] = '\0';
 					if ((ret = handle_boardtype(var, var_val, (uint32_t)sizeof(var_val))) < 0) {
 						OTA_LOGERR("Parse var %s failed, ret: %d\n", var, ret);
@@ -965,6 +975,7 @@ static int32_t format_imgname(const char *src, char *dst, int32_t buflen) {
 						dst[pdst++] = *p;
 					}
 				} else {
+					// coverity[cert_str31_c_violation:SUPPRESS]
 					var[var_index++] = *p;
 				}
 		}
@@ -980,14 +991,15 @@ static int32_t parse_md5_config(cJSON  *part_item, uint32_t partition_index, con
 	cJSON  *md5_item = NULL;
 	cJSON  *md5_node = NULL;
 	cJSON  *child = NULL;
+	cJSON  *json_tmp = NULL;
 	uint64_t item_len;
 	bool found;
 	int i;
 	char name_old[ARRAY_128], name_new[ARRAY_128];
 	md5_item =
 		cJSON_GetObjectItem(part_item, "md5sum");
-	sprintf(name_old, "old_%s", name);
-	sprintf(name_new, "new_%s", name);
+	(void)sprintf(name_old, "old_%s", name);
+	(void)sprintf(name_new, "new_%s", name);
 	if (cJSON_IsArray(md5_item)) { /* Compatible for old version */
 		for (i = 0; i < cJSON_GetArraySize(md5_item); i++) {
 			md5_node = cJSON_GetArrayItem(md5_item, i);
@@ -1016,6 +1028,7 @@ static int32_t parse_md5_config(cJSON  *part_item, uint32_t partition_index, con
 			if (strncmp(name, child->string, ARRAY_64) == 0 ||
 			    strncmp(name_old, child->string, ARRAY_64) == 0 ||
 			    strncmp(name_new, child->string, ARRAY_64) == 0) {
+				// coverity[cert_arr38_c_violation:SUPPRESS]
 				strncpy(g_update_info.partition_info[partition_index].md5[i],
 					cJSON_GetStringValue(cJSON_GetObjectItem(md5_item, child->string)),
 					sizeof(g_update_info.partition_info[i].md5[i]));
@@ -1053,9 +1066,13 @@ static int32_t parse_md5_config(cJSON  *part_item, uint32_t partition_index, con
 			if (strncmp(name, child->string, ARRAY_64) == 0 ||
 			    strncmp(name_old, child->string, ARRAY_64) == 0 ||
 			    strncmp(name_new, child->string, ARRAY_64) == 0) {
-				g_update_info.partition_info[partition_index].md5_scope[i++] =
-					(uint64_t)cJSON_GetObjectItem(md5_item, child->string)->valuedouble;
-				found = true;
+				json_tmp = cJSON_GetObjectItem(md5_item, child->string);
+				if (NULL != json_tmp) {
+					// coverity[cert_exp34_c_violation:SUPPRESS]
+					g_update_info.partition_info[partition_index].md5_scope[i++] =
+						(uint64_t)json_tmp->valuedouble;
+					found = true;
+				}
 			}
 		}
 		if (found == false) {
@@ -1113,8 +1130,10 @@ static int32_t ota_get_part_info(cJSON *partition_info_item, cJSON *array_item)
 					item->valuestring);
 				return -1;
 			}
+			// coverity[cert_arr38_c_violation:SUPPRESS]
 			strncpy(g_update_info.update_partition[i],
 				item->valuestring, MAX_PART_NAME_LEN);
+			// coverity[cert_arr38_c_violation:SUPPRESS]
 			strncpy(g_update_info.partition_info[i].part_name,
 				item->valuestring, MAX_PART_NAME_LEN);
 			partition_item = cJSON_GetObjectItem(
@@ -1161,6 +1180,7 @@ static int32_t ota_get_part_info(cJSON *partition_info_item, cJSON *array_item)
 				partition_item,
 			    	"have_anti_ver",
 			    	(int *)&(g_update_info.partition_info[i].have_anti_ver)) < 0) {
+				// coverity[cert_str32_c_violation:SUPPRESS]
 				OTA_LOGWARN("partition %s has no \"have_anti_ver\" config, use default\n",
 					    g_update_info.update_partition[i]);
 			}
@@ -1179,8 +1199,11 @@ static int32_t ota_get_part_info(cJSON *partition_info_item, cJSON *array_item)
 					imgname_item->valuestring);
 				return -1;
 			}
+			// coverity[cert_str32_c_violation:SUPPRESS]
+			// coverity[cert_arr38_c_violation:SUPPRESS]
 			strncpy(imgnameraw,
 				imgname_item->valuestring, ARRAY_64);
+			// coverity[cert_str32_c_violation:SUPPRESS]
 			if (format_imgname(imgnameraw, g_update_info.partition_info[i].part_file,
 				       (int32_t)sizeof(g_update_info.partition_info[i].part_file)) != 0) {
 				OTA_LOGERR("Invalid imgname %s\n", imgnameraw);
@@ -1389,19 +1412,19 @@ int32_t ota_parse_config_file(char *json_file)
 	filebuf = (char *)malloc((size_t)file_size + 1U);
 	if (NULL == filebuf) {
 		OTA_LOGERR("malloc buff fail!\n");
-		fclose(fp);
+		(void)fclose(fp);
 		return -1;
 	}
 	memset(filebuf, 0, (size_t)file_size);
 	ret = (int32_t)fread(filebuf, (size_t)file_size, 1, fp);
 	if (ret < 1) { /* ret from fread, short item means fread not successful */
 		OTA_LOGERR("read %s failed\n", filename);
-		fclose(fp);
+		(void)fclose(fp);
 		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 		free(filebuf);
 		return -1;
 	}
-	fclose(fp);
+	(void)fclose(fp);
 	if (ota_parse_json(filebuf)) {
 		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 		free(filebuf);
@@ -1444,7 +1467,7 @@ static int32_t nor_gpt_info_cmp(char *info_on_file, uint8_t order,
 	char   nor_part_path[MAX_FILE_PTAH_LEN] = { 0 };
 	size_t count;
 
-	snprintf(nor_part_path, MAX_FILE_PTAH_LEN, "%s%d/%s", NOR_PART_INFO,
+	(void)snprintf(nor_part_path, MAX_FILE_PTAH_LEN, "%s%d/%s", NOR_PART_INFO,
 		 order, info_on_nor);
 	gpt_on_nor = fopen(nor_part_path, "r");
 	if (NULL == gpt_on_nor) {
@@ -1454,10 +1477,10 @@ static int32_t nor_gpt_info_cmp(char *info_on_file, uint8_t order,
 	count = fread(nor_gpt_info, sizeof(char), MAX_PART_NAME_LEN, gpt_on_nor);
 	if (count == 0U) {
 		OTA_LOGERR("nor:%s read failed!\n", nor_part_path);
-		fclose(gpt_on_nor);
+		(void)fclose(gpt_on_nor);
 		return -1;
 	}
-	fclose(gpt_on_nor);
+	(void)fclose(gpt_on_nor);
 	while(*p) {
 		if (*p == ' ' || *p == '\n') {
 			*p = '\0';
@@ -1475,7 +1498,7 @@ static int32_t nor_gpt_info_cmp(char *info_on_file, uint8_t order,
 #else
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
-static int32_t nor_gpt_info_cmp(struct gpt_line gpt_line, uint8_t order)
+static int32_t nor_gpt_info_cmp(struct gpt_line* gpt_line, uint8_t order)
 {
 	FILE  *gpt_on_nor = NULL;
 	char   nor_gpt_info[512] = { 0 };
@@ -1485,7 +1508,7 @@ static int32_t nor_gpt_info_cmp(struct gpt_line gpt_line, uint8_t order)
 	int		ret = -1;
 	uint64_t	size;
 	const unsigned nor_over_offset = 0x800U;
-	OTA_LOGINFO("name %s order: %u\n", gpt_line.name, order);
+	OTA_LOGINFO("name %s order: %u\n", gpt_line->name, order);
 
 
 	gpt_on_nor = fopen(NOR_PART_INFO, "r");
@@ -1498,7 +1521,7 @@ static int32_t nor_gpt_info_cmp(struct gpt_line gpt_line, uint8_t order)
 	for (uint8_t i = 0; i < GPT_ENTRY_MAX; i++) {
 		char_ret = read_line(gpt_on_nor, nor_gpt_info, sizeof(nor_gpt_info));
 		if (char_ret == NULL) {
-			OTA_LOGERR("read dev's %s'th nor conf failed\n", gpt_line.name);
+			OTA_LOGERR("read dev's %s'th nor conf failed\n", gpt_line->name);
 			ret = -ENOENT;
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 			goto err;
@@ -1511,7 +1534,7 @@ static int32_t nor_gpt_info_cmp(struct gpt_line gpt_line, uint8_t order)
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 			goto err;
 		}
-		if (0 == strncmp(gpt_line.name, nor_line.name, 10))
+		if (0 == strncmp(gpt_line->name, nor_line.name, 10))
 			break;
 	}
 
@@ -1520,15 +1543,15 @@ static int32_t nor_gpt_info_cmp(struct gpt_line gpt_line, uint8_t order)
 	//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
 	if (g_update_info.diff_flag == 2U) {
 		ret = 0;
-	} else if (gpt_line.start == nor_line.offset) {
-		size = gpt_line.end - gpt_line.start + 1UL;
+	} else if (gpt_line->start == nor_line.offset) {
+		size = gpt_line->end - gpt_line->start + 1UL;
 		if (size == nor_line.size - nor_over_offset) {
 				ret = 0;
 		}
 	}
 	if (ret == -1) {
 		OTA_LOGINFO("gpt_line name %s, start %ld, end %ld, nor_line name %s, size %ld, offset %ld\n",
-				gpt_line.name, gpt_line.start, gpt_line.end,
+				gpt_line->name, gpt_line->start, gpt_line->end,
 				nor_line.name, nor_line.size, nor_line.offset);
 	}
 
@@ -1628,8 +1651,8 @@ static int32_t nor_gpt_cmp(char *tokens[], uint8_t order)
 	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	l_size = (strtoul(tokens[2], NULL, 10) -
 		  strtoul(tokens[1], NULL, 10) + 1U);
-	snprintf(offset, MAX_PART_NAME_LEN, "%ld", l_offset);
-	snprintf(size, MAX_PART_NAME_LEN, "%ld", l_size + 0x800U);
+	(void)snprintf(offset, MAX_PART_NAME_LEN, "%ld", l_offset);
+	(void)snprintf(size, MAX_PART_NAME_LEN, "%ld", l_size + 0x800U);
 
 	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5.01
 	ret = (int32_t)(
@@ -1680,11 +1703,11 @@ static int32_t nor_gpt_cmp(struct gpt_line *line, uint8_t order)
 	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
 	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	l_size = line->end - line->start + 1UL;
-	snprintf(offset, MAX_PART_NAME_LEN, "%ld", l_offset);
-	snprintf(size, MAX_PART_NAME_LEN, "%ld", l_size + 0x800U);
+	(void)snprintf(offset, MAX_PART_NAME_LEN, "%ld", l_offset);
+	(void)snprintf(size, MAX_PART_NAME_LEN, "%ld", l_size + 0x800U);
 
 	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5.01
-	ret = nor_gpt_info_cmp(*line, order);
+	ret = nor_gpt_info_cmp(line, order);
 
 	if (ret != 0)
 		return ret;
@@ -1871,7 +1894,7 @@ int32_t verify_gpt_config(const char *unzip_dir)
 		return -1;
 	}
 
-	snprintf(gpt_path, sizeof(gpt_path), "%s/%s", unzip_dir, OTA_GPT_FILE);
+	(void)snprintf(gpt_path, sizeof(gpt_path), "%s/%s", unzip_dir, OTA_GPT_FILE);
 
 	gpt_on_emmc = fopen(EMMC_DEV_PATH, "r");
 	if (NULL == gpt_on_emmc) {
@@ -1955,9 +1978,9 @@ int32_t verify_gpt_config(const char *unzip_dir)
 	ret = 0;
 
 close_gpt_file:
-	fclose(gpt_on_file);
+	(void)fclose(gpt_on_file);
 close_gpt_emmc:
-	fclose(gpt_on_emmc);
+	(void)fclose(gpt_on_emmc);
 _return:
 	return (int32_t)ret;
 }
@@ -1987,7 +2010,7 @@ int32_t verify_gpt_config(const char *unzip_dir)
 		return -1;
 	}
 
-	snprintf(gpt_path, sizeof(gpt_path), "%s/%s", unzip_dir, OTA_GPT_FILE);
+	(void)snprintf(gpt_path, sizeof(gpt_path), "%s/%s", unzip_dir, OTA_GPT_FILE);
 
 	gpt_on_emmc = fopen(EMMC_DEV_PATH, "r");
 	if (NULL == gpt_on_emmc) {
@@ -2045,7 +2068,7 @@ int32_t verify_gpt_config(const char *unzip_dir)
 			is_abpart = part_nor_check_is_abpart(gpt_line.name);
 			if (is_abpart == PART_TYPE_A || is_abpart == PART_TYPE_B) {
 				if (part_nor_check_update_inpkg(gpt_line.name) != 1) {
-					snprintf(g_ota_flash_ab_part_name[i++],
+					(void)snprintf(g_ota_flash_ab_part_name[i++],
 						sizeof(g_ota_flash_ab_part_name[0]), "%s",gpt_line.name);
 					OTA_LOGINFO("GPT_CONF has nor ab part: %s\r\n", g_ota_flash_ab_part_name[i-1]);
 				}
@@ -2063,9 +2086,9 @@ int32_t verify_gpt_config(const char *unzip_dir)
 	ret = 0;
 
 close_gpt_file:
-	fclose(gpt_on_file);
+	(void)fclose(gpt_on_file);
 close_gpt_emmc:
-	fclose(gpt_on_emmc);
+	(void)fclose(gpt_on_emmc);
 _return:
 	return (int32_t)ret;
 }
@@ -2075,7 +2098,7 @@ _return:
 #ifdef __QNX__
 
 /**
- * @NO{S21E03C04U}
+ * @NO{S21E03C03U}
  * @ASIL{B}
  * @brief Compare the md5 values of two partitions with len
  *
@@ -2176,10 +2199,10 @@ static int32_t ota_nor_ab_clone(void)
 		if (g_ota_flash_ab_part_name[2*i][0] != '\0') {
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wformat-truncation"
-			snprintf(a_part, sizeof(a_part), "%s/%s", BYNAME_PATH,
+			(void)snprintf(a_part, sizeof(a_part), "%s/%s", BYNAME_PATH,
 				g_ota_flash_ab_part_name[2*i]);
 #pragma GCC diagnostic pop
-			snprintf(b_part, sizeof(b_part), "%s/%s", BYNAME_PATH,
+			(void)snprintf(b_part, sizeof(b_part), "%s/%s", BYNAME_PATH,
 				g_ota_flash_ab_part_name[2*i + 1]);
 			len  = g_ota_nor_sync_data.length[i];
 			ret = ota_verify_md5_part(a_part, b_part, len);
@@ -2242,7 +2265,7 @@ int32_t ota_verify_system_image(const char *unzip_dir)
 
 		/*image size verify*/
 		memset(img_path, 0, (size_t)sizeof(img_path));
-		snprintf(img_path, sizeof(img_path), "%s/%s", unzip_dir,
+		(void)snprintf(img_path, sizeof(img_path), "%s/%s", unzip_dir,
 			 part_info->part_file);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 
@@ -2360,6 +2383,83 @@ int32_t ota_verify_app_image(void)
 	return 0;
 }
 
+
+#ifdef OTA_REGEX_VERSION
+/**
+ * @NO{S21E03C03U}
+ * @ASIL{B}
+ * @brief Get the system version
+ *
+ * @param[in] version_str: system version file path string pointer
+ * @param[out] verbuf: Buffer to store contents of parsed system version
+ *
+ * @retval >=0: length of result
+ * @retval <0: failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
+static int32_t parse_version_info(const char* version_str, char *verbuf) {
+	int ret = -1;
+	// regex：str + space + str + space + yyyymmdd-hhmmss
+	const char* pattern = "^[^ ]+ [^ ]+ ([0-9]{8}-[0-9]{6})$";
+	regex_t regex;
+	regmatch_t matches[2];  // matches[0]: whole match, matches[1]: captured group
+
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (version_str == NULL || verbuf == NULL) {
+		OTA_LOGERR("NULL pointer or zero buffer size\n");
+		return -1;
+	}
+
+	OTA_LOGINFO("pkg version_str: %s\n", version_str);
+	OTA_LOGINFO("pkg version len: %zu\n", strlen(version_str));
+
+	// Compile the regular expression
+	if (regcomp(&regex, pattern, REG_EXTENDED) != 0) {
+		OTA_LOGINFO("Could not compile regex\n");
+		return -1;
+	}
+
+	// Execute the regular expression to find a match
+	if (regexec(&regex, version_str, 2, matches, 0) == 0) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		int start = matches[1].rm_so;
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		int end = matches[1].rm_eo;
+		int extracted_len = end - start;
+
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		if ((size_t)extracted_len >= MAX_VERSION_LEN) {
+			OTA_LOGINFO("Buffer too small to hold extracted date. Need %d bytes, but buffer size is %d\n",
+				extracted_len, MAX_VERSION_LEN);
+			ret = -3;  // Buffer too small
+		} else {
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
+			strncpy(verbuf, version_str + start, extracted_len);
+			verbuf[extracted_len] = '\0';  // Null-terminate
+			ret = extracted_len;
+			OTA_LOGINFO("Extracted version date: %s\n", verbuf);
+		}
+	} else {
+		OTA_LOGINFO("No match found. Expected format: <field1> <field2> yymmdd-hhmmss (e.g., a b 20240315-102345)\n");
+		ret = -2;  // No match
+	}
+
+	regfree(&regex);
+	return ret;
+}
+
+#else
+
 /**
  * @NO{S21E03C03U}
  * @ASIL{B}
@@ -2404,10 +2504,11 @@ static int32_t parse_version_info(const char *in_version, char *out_version)
 	    token[strlen(token) - 1U] == '\r') {
 		token[strlen(token) - 1U] = '\0';
 	}
-	snprintf(out_version, MAX_VERSION_LEN, "%s", token);
+	(void)snprintf(out_version, MAX_VERSION_LEN, "%s", token);
 
 	return (int32_t)strlen(token);
 }
+#endif
 
 /**
  * @NO{S21E03C03U}
@@ -2444,11 +2545,15 @@ static int32_t verify_sys_version()
 		return 0;
 	}
 	ret = get_system_version(VERSION_FILE_PATH, sys_version);
+	if (ret < 0){
+		OTA_LOGERR("get system version failed!, ret is %d\n", ret);
+		return ret;
+	}
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-	ret |= parse_version_info(update_info->sys_ver, pkg_version);
+	ret = parse_version_info(update_info->sys_ver, pkg_version);
 	if (ret < 0) {
-		OTA_LOGERR("get system version failed!\n");
-		return -1;
+		OTA_LOGERR("parse pkg version failed!, ret is %d\n", ret);
+		return ret;
 	}
 	if (strcmp(sys_version, pkg_version) > 0) {
 		OTA_LOGERR(
@@ -2516,10 +2621,10 @@ static int32_t read_flash_img_anti_ver(const char *img_file_path, uint64_t *ver)
 	fd_ret = fread(&header, sizeof(header), 1, fd);
 	if (fd_ret == 0UL) {
 		OTA_LOGERR("get flash image antirollback version error!\n");
-		fclose(fd);
+		(void)fclose(fd);
 		return -1;
 	}
-	fclose(fd);
+	(void)fclose(fd);
 	_crc16_le = htole16(CRC16((const uint8_t *)&header,
 				  offsetof(struct flash_header, crc16_le)));
 	if (_crc16_le != header.crc16_le) {
@@ -2570,6 +2675,7 @@ static int32_t read_avb_img_anti_ver(const char *img_file_path, uint64_t *ver)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
 	}
+	// coverity[cert_str32_c_violation:SUPPRESS]
 	if (strcmp((const char *)avb_magic, AVB_MAGIC)) {
 		OTA_LOGWARN("%s is not avb image!\n", img_file_path);
 		ret = 1;
@@ -2587,7 +2693,7 @@ static int32_t read_avb_img_anti_ver(const char *img_file_path, uint64_t *ver)
 	ret = 0;
 
 err:
-	fclose(fd);
+	(void)fclose(fd);
 	return ret;
 }
 
@@ -2625,10 +2731,10 @@ static int32_t read_image_anti_ver(const char *image_name, ota_medium_e medium,
 	char img_name_stripped[ARRAY_64];
 	remove_zst_suffix(image_name, img_name_stripped, ARRAY_64);
 	//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
-	snprintf(img_file_path, sizeof(img_file_path), "%s/%s", unzip_dir,
+	(void)snprintf(img_file_path, sizeof(img_file_path), "%s/%s", unzip_dir,
 		img_name_stripped);
 	#else
-	snprintf(img_file_path, sizeof(img_file_path), "%s/%s", unzip_dir,
+	(void)snprintf(img_file_path, sizeof(img_file_path), "%s/%s", unzip_dir,
 		image_name);
 	#endif
 
@@ -2778,6 +2884,7 @@ int32_t update_ota_partition_path(){
 	get_ota_mount_path(g_ota_dir);
 	printf("g_ota_dir %s", g_ota_dir);
 	g_ota_unzip_dir[0]='\n';
+	// coverity[cert_str31_c_violation:SUPPRESS]
 	strcpy(g_ota_unzip_dir, g_ota_dir);
 	if (strlen(g_ota_dir) + strlen(unzip_suffix) >= (uint64_t)MAX_LEN_128) {
 		perror("%s error\n");
@@ -2791,7 +2898,7 @@ int32_t update_ota_partition_path(){
 
 static int prepare_antirollback_ver(const update_info_t* update_info, const char *const zip_path){
 	char filename[ARRAY_64];
-	snprintf(filename,  ARRAY_64,  "%s.img", VBMETA_PART_NAME);
+	(void)snprintf(filename,  ARRAY_64,  "%s.img", VBMETA_PART_NAME);
 	for (int i = 0; i < update_info->update_size; i++){
 		if (0 == strcmp(update_info->partition_info[i].part_name, VBMETA_PART_NAME)) {
 			#ifdef OTA_ZST_TAR
@@ -2849,7 +2956,7 @@ int32_t ota_update_system_normal(const char *zip_path)
 	if (hb_uncompress_one(zip_path, g_ota_unzip_dir, OTA_GPT_FILE))
 		return -1;
 
-	snprintf(config_file, sizeof(config_file), "%s/%s", g_ota_unzip_dir,
+	(void)snprintf(config_file, sizeof(config_file), "%s/%s", g_ota_unzip_dir,
 		 OTA_DATA_FILE);
 	if (ota_parse_config_file(config_file)) {
 		OTA_LOGERR("error:ota parse config file failed!\n");
@@ -2998,7 +3105,7 @@ int32_t ota_update_clone_normal(const char *zip_path)
 	if (hb_uncompress_one(zip_path, g_ota_unzip_dir, OTA_GPT_FILE))
 		return -1;
 
-	snprintf(config_file, sizeof(config_file), "%s/%s", g_ota_unzip_dir,
+	(void)snprintf(config_file, sizeof(config_file), "%s/%s", g_ota_unzip_dir,
 		 OTA_DATA_FILE);
 	if (ota_parse_config_file(config_file)) {
 		OTA_LOGERR("error:ota parse config file failed!\n");

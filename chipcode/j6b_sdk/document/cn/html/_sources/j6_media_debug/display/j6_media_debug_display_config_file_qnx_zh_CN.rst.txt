@@ -1,6 +1,8 @@
 IDU配置文件
 ==============
 
+.. _idu_configuration_description:
+
 IDU配置文件如下。
 
 .. code:: shell
@@ -76,9 +78,13 @@ IDU配置文件如下。
 关于timing配置的说明
 -----------------------
 
-目前默认IDU时钟是600M，支持小数分频，理论上任意频率都可以通过配置分频系数获得，当需要的帧率已知时，可以根据如下公示计算blanking的大小。
-| fps=pclk\*1000000/((hfp+hbp+hs+width)*\ (height+vfp+vbp+vs))
-| 1080P@30fps的参考timing配置如下
+目前默认IDU时钟是600M，支持小数分频，理论上任意频率都可以通过配置分频系数获得，当需要的帧率已知时，可以根据如下公式计算blanking的大小。
+
+.. code:: shell
+
+        fps=pclk*1000000/((hfp+hbp+hs+width)*(height+vfp+vbp+vs))
+
+1080P\@30fps的参考timing配置如下：
 
 ============= ============= ======= ======= ====== ======= ======= ====== ========== ======
 width         height        hfp     hbp     hs     vfp     vbp     vs     pclk(MHz)  fps
@@ -88,7 +94,7 @@ width         height        hfp     hbp     hs     vfp     vbp     vs     pclk(M
 
 | 硬件上这6个blanking参数均为12bit，因此最大可配置值均为4095，超过该值会报错。
 
-推荐使用自动计算timing方式进行配置，可省缺"timing_config"和"ipi_lines"，通过"outputconfig"中"fps"、"panel_width"、"panel_height"自动计算timing参数和"ipi_lines"。
+推荐使用自动计算timing方式进行配置，可省略"timing_config"和"ipi_lines"，通过"outputconfig"中"fps"、"panel_width"、"panel_height"自动计算timing参数和"ipi_lines"。
 
 
 关于通道的配置说明
@@ -96,7 +102,7 @@ width         height        hfp     hbp     hs     vfp     vbp     vs     pclk(M
 
 -  图层使能和关闭
 
-   运行时关闭不使用的图层("enable"字段配置为0)，以节省系统带宽。只要通道使能，不管是否使用，硬件都会按时通过AXI总线到DDR上取该层数据。
+   运行时关闭不使用的图层("enable"字段配置为0)，以节省系统带宽。只要通道使能，不管是否使用，硬件都会周期性地通过AXI总线到DDR上取该层数据。
 
 关于输出的配置
 -----------------
@@ -105,7 +111,9 @@ width         height        hfp     hbp     hs     vfp     vbp     vs     pclk(M
 
 -  out_format：默认配置成0，仅支持YUV422格式输出
 
--  输出配置中包含MIPI CSI TX、回写、以及子板的配置，其中子板非必需项。
+
+-  输出配置中包含MIPI CSI TX、以及子板的配置，其中子板非必需项。
+
 
 IDU详细配置说明
 -----------------

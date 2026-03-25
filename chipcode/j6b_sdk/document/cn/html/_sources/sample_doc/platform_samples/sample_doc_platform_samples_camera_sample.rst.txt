@@ -42,11 +42,11 @@ sample名称 camera_sample
 代码位置   {sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/camera_sample
 代码结构   camera_sample
 
-           ├── aarch64                                                                              commom.mk为编译规则，包括部署；
+           ├── aarch64                                                                              common.mk为编译规则，包括部署；
 
-           ├── camera_sample.use                                                                    src下为sample源码，入口为main()；
+           ├── camera_sample.use                                                                    Kconfig为编译系统配置，可配置加入整体编译；
 
-           ├── cfg                                                                                  Kconfig为编译系统配置，可配置加入整体编译；
+           ├── cfg                                                                                  src下为sample源码，入口为main()；
 
            ├── common.mk
 
@@ -465,7 +465,9 @@ hbplayer显示
 
 典型通路测试
 >>>>>>>>>>>>
+
 本sample默认数据通路只到CIM下DDR即可完成基本接入功能验证，提供的示例配置也只到CIM模块，但为快速验证更长的数据通路接入效果，也支持运行全通路配置的验证（此处仅做接入配置的测试验证，不直接提供示例配置，更多请参考：:doc:`vio scenario sample <./sample_doc_platform_samples_vio_scenario_sample_qnx>`）。
+
 此处假设有一组Camera数据最终到PYM的典型数据通路配置在当前目录：./hb_j6dev.json， ./vpm_config.json。
 
 .. code:: bash

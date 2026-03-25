@@ -126,7 +126,11 @@
 /************************************************************************/
 /* VPU COMMON MEMORY                                                    */
 /************************************************************************/
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define VLC_BUF_NUM              (2)
+#else
 #define VLC_BUF_NUM              (3)
+#endif
 #define REPORT_QUEUE_COUNT       (16)
 #define COMMAND_QUEUE_DEPTH             (4U)
 

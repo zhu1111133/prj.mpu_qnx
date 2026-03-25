@@ -7,18 +7,95 @@ Mcal Flash Driver Integration
 The OTA service involves operations related to flash read, write, and erase, so OTA functionality depends on the integration of the flash driver. Refer to HorizonTask.c for integration details as follows:
 
 
+Add Fls_Init(NULL_PTR) in the TASK of Target/Target_J6B/Target-hobot/target/HorizonBswTask.c, as shown below:
+
+.. code:: c
+
+    TASK(Core0_OsTask_Init)
+    {
+        ...
+        Fls_Init(NULL_PTR);
+        ...
+    }
+
+
+Add Fls_MainFunction() in the TASK of Target/Target_J6B/Target-hobot/target/HorizonBswTask.c, as shown below:
+
+.. code:: c
+
+    TASK(Core0_OsTask_BswBg_10ms)
+    {
+        ...
+        Fls_MainFunction();
+        ...
+    }
+
 
 OTA Service Integration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Integrate initialization and main loop functions related to the OTA service.
 
+Add OtaFlashIpc_Init() in the TASK of Target/Target_J6B/Target-hobot/target/HorizonBswTask.c, as shown below:
+
+.. code:: c
+
+    TASK(Core0_OsTask_Init)
+    {
+        ...
+        OtaFlashIpc_Init();
+        ...
+    }
+
+
+
+Add OtaFlash_MainFunction() in the TASK of Target/Target_J6B/Target-hobot/target/HorizonBswTask.c, as shown below:
+
+.. code:: c
+
+    TASK(Core0_OsTask_BswBg_10ms)
+    {
+        ...
+        OtaFlash_MainFunction();
+        ...
+    }
 
 
 An interrupt handler function must be registered:
+
+
+Add Ipc_Driver_CpuIpc0Ch8Isr() in the ISR(Ipc_CpuIpc0Ch8Isr) function of Target/Target_J6B/Target-hobot/target/HorizonISR.c, as shown below:
+
+.. code:: c
+
+    ISR(Ipc_CpuIpc0Ch8Isr) {
+        // LogSync("Ipc_CpuIpc0Ch8Isr\r\n");
+        Ipc_Driver_CpuIpc0Ch8Isr();
+    }
 
 
 Crypto Integration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 For secure versions, the crypto driver is also required. Follow the steps below for integration:
+Add Ipc_Init(&Ipc_PrivShmCfgInstance0, IpcConf_Priv_IpcInstance_IpcInstance_0) and Crypto_Init(NULL_PTR) in the TASK function of Target/Target_J6B/Target-hobot/target/HorizonBswTask.c, as shown below:
+
+.. code:: c
+
+    TASK(Core0_OsTask_Init)
+    {
+        ...
+        Ipc_Init(&Ipc_PrivShmCfgInstance0, IpcConf_Priv_IpcInstance_IpcInstance_0);
+        Crypto_Init(NULL_PTR);
+        ...
+    }
+
+Additionally, register the interrupt handler function by adding Ipc_Driver_HSMIpc1Ch4Isr in the ISR(Ipc_HsmIpc1Ch4Isr) function of Target/Target_J6B/Target-hobot/target/HorizonISR.c, as shown below:
+
+.. code:: c
+
+    ISR(Ipc_HsmIpc1Ch4Isr) {
+        // LogSync("Ipc_HsmIpc1Ch4Isr\r\n");
+        Ipc_Driver_HSMIpc1Ch4Isr();
+    }
+

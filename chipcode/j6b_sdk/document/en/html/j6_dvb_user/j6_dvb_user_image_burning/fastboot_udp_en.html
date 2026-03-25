@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="2.4. Usage Tips and Frequently Asked Questions" href="faq_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -160,7 +160,7 @@
       <ul class="md-tabs__list">
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">﻿J6X Development Board System Software User Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">﻿J6X Development Board User Manual</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">2. </span>﻿Image Burning Tool Usage</a></li>
       </ul>
     </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -237,17 +237,17 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#entry-method" class="md-nav__link">2.3.1. Entry Method</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#inside-kernel" class="md-nav__link">2.3.1.1. Inside Kernel</a>
+        <li class="md-nav__item"><a href="#kernel" class="md-nav__link">2.3.1.1. Kernel</a>
         </li>
-        <li class="md-nav__item"><a href="#inside-u-boot" class="md-nav__link">2.3.1.2. Inside U-Boot</a>
+        <li class="md-nav__item"><a href="#u-boot" class="md-nav__link">2.3.1.2. U-Boot</a>
         </li></ul>
             </nav>
         </li>
         <li class="md-nav__item"><a href="#usage" class="md-nav__link">2.3.2. Usage</a>
         </li>
-        <li class="md-nav__item"><a href="#board-side-commands" class="md-nav__link">2.3.3. Board-side Commands</a>
+        <li class="md-nav__item"><a href="#board-terminal-command" class="md-nav__link">2.3.3. Board Terminal Command</a>
         </li>
-        <li class="md-nav__item"><a href="#pc-side-commands" class="md-nav__link">2.3.4. PC-side Commands</a>
+        <li class="md-nav__item"><a href="#pc-terminal-command" class="md-nav__link">2.3.4. PC Terminal Command</a>
         </li></ul>
             </nav>
         </li>
@@ -271,14 +271,14 @@
     <li class="md-nav__item">
     
     
-      <a href="#board-side-commands" class="md-nav__link">2.3.3. Board-side Commands</a>
+      <a href="#board-terminal-command" class="md-nav__link">2.3.3. Board Terminal Command</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#pc-side-commands" class="md-nav__link">2.3.4. PC-side Commands</a>
+      <a href="#pc-terminal-command" class="md-nav__link">2.3.4. PC Terminal Command</a>
       
     
     </li></ul>
@@ -311,13 +311,6 @@
     
     
       <a href="../j6_dvb_user_camera_usage_en.html" class="md-nav__link">5. Camera Usage</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../j6_dvb_bench_tools_qnx_en.html" class="md-nav__link">6. Introduction to Static Metrics Tools</a>
       
     
     </li></ul>
@@ -361,7 +354,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -396,14 +389,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -425,17 +425,17 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#entry-method" class="md-nav__link">2.3.1. Entry Method</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#inside-kernel" class="md-nav__link">2.3.1.1. Inside Kernel</a>
+        <li class="md-nav__item"><a href="#kernel" class="md-nav__link">2.3.1.1. Kernel</a>
         </li>
-        <li class="md-nav__item"><a href="#inside-u-boot" class="md-nav__link">2.3.1.2. Inside U-Boot</a>
+        <li class="md-nav__item"><a href="#u-boot" class="md-nav__link">2.3.1.2. U-Boot</a>
         </li></ul>
             </nav>
         </li>
         <li class="md-nav__item"><a href="#usage" class="md-nav__link">2.3.2. Usage</a>
         </li>
-        <li class="md-nav__item"><a href="#board-side-commands" class="md-nav__link">2.3.3. Board-side Commands</a>
+        <li class="md-nav__item"><a href="#board-terminal-command" class="md-nav__link">2.3.3. Board Terminal Command</a>
         </li>
-        <li class="md-nav__item"><a href="#pc-side-commands" class="md-nav__link">2.3.4. PC-side Commands</a>
+        <li class="md-nav__item"><a href="#pc-terminal-command" class="md-nav__link">2.3.4. PC Terminal Command</a>
         </li></ul>
             </nav>
         </li>
@@ -452,15 +452,15 @@
 <h1 id="j6-dvb-user-j6-dvb-user-image-burning-fastboot-udp-en--page-root"><span class="section-number">2.3. </span>Fastboot(UDP)<a class="headerlink" href="#j6-dvb-user-j6-dvb-user-image-burning-fastboot-udp-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="entry-method">
 <h2 id="entry-method"><span class="section-number">2.3.1. </span>Entry Method<a class="headerlink" href="#entry-method" title="Link to this heading">¶</a></h2>
-<section id="inside-kernel">
-<span id="kernel-1"></span><h3 id="inside-kernel"><span class="section-number">2.3.1.1. </span>Inside Kernel<a class="headerlink" href="#inside-kernel" title="Link to this heading">¶</a></h3>
+<section id="kernel">
+<span id="kernel-1"></span><h3 id="kernel"><span class="section-number">2.3.1.1. </span>Kernel<a class="headerlink" href="#kernel" title="Link to this heading">¶</a></h3>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>reboot
 </pre></div>
 </div>
-<p>Press Enter to enter U-Boot.</p>
+<p>Press Enter to enter U-Boot</p>
 </section>
-<section id="inside-u-boot">
-<span id="uboot-1"></span><h3 id="inside-u-boot"><span class="section-number">2.3.1.2. </span>Inside U-Boot<a class="headerlink" href="#inside-u-boot" title="Link to this heading">¶</a></h3>
+<section id="u-boot">
+<span id="uboot-1"></span><h3 id="u-boot"><span class="section-number">2.3.1.2. </span>U-Boot<a class="headerlink" href="#u-boot" title="Link to this heading">¶</a></h3>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>udp
 </pre></div>
 </div>
@@ -468,10 +468,10 @@
 </section>
 <section id="usage">
 <h2 id="usage"><span class="section-number">2.3.2. </span>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
-<p>Enter Fastboot mode on the development board using the method above, and connect the board to the PC via Ethernet; use Fastboot to flash images.</p>
+<p>Enter Fastboot mode on the development board using the method above, and connect the board to the PC via Ethernet, use Fastboot to flash images.</p>
 </section>
-<section id="board-side-commands">
-<h2 id="board-side-commands"><span class="section-number">2.3.3. </span>Board-side Commands<a class="headerlink" href="#board-side-commands" title="Link to this heading">¶</a></h2>
+<section id="board-terminal-command">
+<h2 id="board-terminal-command"><span class="section-number">2.3.3. </span>Board Terminal Command<a class="headerlink" href="#board-terminal-command" title="Link to this heading">¶</a></h2>
 <p>Configure board IP:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>setenv<span class="w"> </span>ipaddr<span class="w"> </span>xx.xx.xx.xx
 setenv<span class="w"> </span>gatewayip<span class="w"> </span>xx.xx.xx.xx
@@ -479,23 +479,23 @@ setenv<span class="w"> </span>netmask<span class="w"> </span>xx.xx.xx.x
 saveenv
 </pre></div>
 </div>
-<p>View MMC partition table:</p>
+<p>View eMMC partition table:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mmc<span class="w"> </span>part
 </pre></div>
 </div>
-<p>View MTD partition table:</p>
+<p>View NOR Flash partition table:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mtd<span class="w"> </span>list
 </pre></div>
 </div>
 </section>
-<section id="pc-side-commands">
-<h2 id="pc-side-commands"><span class="section-number">2.3.4. </span>PC-side Commands<a class="headerlink" href="#pc-side-commands" title="Link to this heading">¶</a></h2>
+<section id="pc-terminal-command">
+<h2 id="pc-terminal-command"><span class="section-number">2.3.4. </span>PC Terminal Command<a class="headerlink" href="#pc-terminal-command" title="Link to this heading">¶</a></h2>
 <p>You can operate individual partitions. In the following commands, “xx.xx.xx.xx” refers to the board’s IP address.</p>
-<p>Update NOR flash-related partitions:</p>
+<p>Update NOR Flash related partitions:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<span class="w"> </span>oem<span class="w"> </span>interface:mtd
 </pre></div>
 </div>
-<p>Update eMMC-related partitions:</p>
+<p>Update eMMC related partitions:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<span class="w"> </span>oem<span class="w"> </span>interface:blk
 fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<span class="w"> </span>oem<span class="w"> </span>bootdevice:mmc
 </pre></div>
@@ -504,7 +504,7 @@ fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<s
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<span class="w"> </span>flash<span class="w"> </span>-S<span class="w"> </span>32M<span class="w"> </span><span class="o">[</span>part<span class="o">]</span><span class="w"> </span><span class="o">[</span>file<span class="o">]</span>
 </pre></div>
 </div>
-<p>Where “part” is the partition name and “file” is the file to be flashed, for example:</p>
+<p>Where <code class="docutils literal notranslate"><span class="pre">part</span></code> is the partition name and <code class="docutils literal notranslate"><span class="pre">file</span></code> is the file to be flashed:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<span class="w"> </span>flash<span class="w"> </span>-S<span class="w"> </span>32M<span class="w"> </span>system_a<span class="w"> </span>system.img
 </pre></div>
 </div>
@@ -558,7 +558,7 @@ fastboot<span class="w"> </span>-s<span class="w"> </span>udp:xx.xx.xx.xx:5554<s
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

@@ -14,13 +14,13 @@ platform_setup()
     elif [ "$BUILD_TYPE" = "debug" ] && [ "$DV_VARIANT" = "true" ]; then
         make CHIP_DIR=j6 j6b_mpc4_dvt_debug_defconfig
     elif [ "$BUILD_TYPE" = "release" ] && [ "$DV_VARIANT" = "false" ]; then
-        make CHIP_DIR=j6 j6b_release_defconfig
+        make CHIP_DIR=j6 j6b_mpc4_release_defconfig
     else
         echo "Build type or DV test parameter is invalid"
         echo "BUILD_TYPE: $BUILD_TYPE, DV_VARIANT: $DV_VARIANT"
     fi
 
-    sed -i '/^export QTD_ENABLE=.*/c\export QTD_ENABLE="no"' .config
+    sed -i '/^export QTD_ENABLE=.*/c\export QTD_ENABLE="no"' out/.config
 
     source envsetup.sh full
 

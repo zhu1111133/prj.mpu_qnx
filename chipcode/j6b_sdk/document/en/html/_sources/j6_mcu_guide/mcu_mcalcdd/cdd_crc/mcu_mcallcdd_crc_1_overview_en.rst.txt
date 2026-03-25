@@ -9,14 +9,13 @@ Assumptions and Limitations
 - Supports initialization and result XOR value configuration.
 - Maximum supported calculation length: **4M**.
 - Supports start address configuration.
-- Supports the following CRC calculations:
-  - **CRC8**
-  - **CRC16**
-  - **CRC16ARC**
-  - **CRC32**
-  - **CRC32P4**
-  - **CRC64**
-  - **Multi-core CRC**
+- Supports CRC8 calculation.
+- Supports CRC16 calculation.
+- Supports CRC16ARC calculation.
+- Supports CRC32 calculation.
+- Supports CRC32P4 calculation.
+- Supports CRC64 calculation.
+- Supports multi-core processing for CRC calculations.
 
 Description
 ---------------------------------------------------------------------
@@ -54,7 +53,7 @@ Cyclic Redundancy Check (CRC) is a commonly used error-detection technique in di
 The CRC module utilizes specific CRC hardware to support CRC computation. Its primary functions include:
 
 - Software computation.
-- Lookup table computation.
+- Table-lookup computation.
 - A set of hardware computation APIs.
 
 Hardware computation APIs mainly serve upper-layer software and can be used to perform tasks such as CRC configuration and CRC computation initiation.

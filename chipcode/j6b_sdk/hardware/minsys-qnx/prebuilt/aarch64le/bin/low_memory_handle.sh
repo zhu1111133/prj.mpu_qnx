@@ -1,6 +1,5 @@
 #!/bin/ksh
 
-ps -el > /log/lowmem.ps.txt
 pidin pmem  > /log/lowmem.pidin.txt
 dmesg > /log/lowmem.dmesg.txt
 sync

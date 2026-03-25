@@ -26,7 +26,7 @@
                 "output": {
                     "cim_isp": {
                         "cim_isp_flyby": 0,
-                        "ddr_enable": 1,
+                        "ddr_enable": 0,
                         "buf_num": 6,
                         "format": 44,
                         "wstride": 0,

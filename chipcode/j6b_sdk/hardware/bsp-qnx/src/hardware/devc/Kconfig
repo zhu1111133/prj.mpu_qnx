@@ -6,7 +6,6 @@ config HB_PKG_DEVC
     select HB_PKG_PINCTRL
     select HB_PKG_LIBOF
     select HB_PKG_PDMA
-    select HB_PKG_LIBHB_POWMAN
     bool "Build devc driver"
     default y
 

@@ -38,36 +38,46 @@
 static inline uint8_t __attribute__((__unused__))
 hobot_in8(uintptr_t const __addr)
 {
+    //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
     const uint32_t  val = *(volatile uint32_t *)(__addr & ~3ul);
-    const uint8_t  byteval = (uint8_t)((val >> REG_OFFSET_IN_BITS(__addr)) & 0xff);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    const uint8_t  byteval = (uint8_t)((val >> REG_OFFSET_IN_BITS(__addr)) & 0xffu);
     return(byteval);
 }
 
 static inline uint16_t __attribute__((__unused__))
 hobot_in16(uintptr_t const __addr)
 {
+    //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
     const uint32_t  __val = *(volatile uint32_t *)(__addr & ~3ul);
-    const uint16_t  __word = (uint16_t)((__val >> REG_OFFSET_IN_BITS(__addr)) & 0xffff);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    const uint16_t  __word = (uint16_t)((__val >> REG_OFFSET_IN_BITS(__addr)) & 0xffffu);
     return(__word);
 }
 
 static inline void __attribute__((__unused__))
 hobot_out8(uintptr_t const __addr, const uint8_t __data) {
+    //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
     const uint32_t    __oldval = *(volatile uint32_t *)(__addr & ~3ul);
     const uint32_t    __byte_shift = (uint32_t)REG_OFFSET_IN_BITS(__addr);
+    //coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
     const uint32_t    __mask = 0xffu << __byte_shift;
     const uint32_t    __newval = (__oldval & ~__mask) | (__data << __byte_shift);
 
+    //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
     *(volatile uint32_t *)(__addr & ~3ul) = (__newval);
 }
 
 static inline void __attribute__((__unused__))
 hobot_out16(uintptr_t const __addr, const uint16_t __data) {
+    //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
     const uint32_t    __oldval = *(volatile uint32_t *)(__addr & ~3ul);
     const uint32_t    __word_shift = (uint32_t)REG_OFFSET_IN_BITS(__addr);
+    //coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
     const uint32_t    __mask = 0xffffu << __word_shift;
     const uint32_t    __newval = (__oldval & ~__mask) | (__data << __word_shift);
 
+    //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
     *(volatile uint32_t *)(__addr & ~3ul) = (__newval);
 }
 

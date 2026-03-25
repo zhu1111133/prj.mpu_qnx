@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.3.5. Integration Guide" href="mcu_mcallcdd_crypto_4_integration_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -419,13 +419,11 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#excusive-zone" class="md-nav__link">3.3.4.6. Excusive Zone</a>
+        <li class="md-nav__item"><a href="#exclusive-zone" class="md-nav__link">3.3.4.6. Exclusive Zone</a>
         </li>
         <li class="md-nav__item"><a href="#error-classification" class="md-nav__link">3.3.4.7. Error Classification</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#det-error" class="md-nav__link">3.3.4.7.1. DET Error</a>
-        </li>
-        <li class="md-nav__item"><a href="#dem-error" class="md-nav__link">3.3.4.7.2. DEM Error</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -614,6 +612,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -627,7 +632,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -662,14 +667,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -811,13 +823,11 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#excusive-zone" class="md-nav__link">3.3.4.6. Excusive Zone</a>
+        <li class="md-nav__item"><a href="#exclusive-zone" class="md-nav__link">3.3.4.6. Exclusive Zone</a>
         </li>
         <li class="md-nav__item"><a href="#error-classification" class="md-nav__link">3.3.4.7. Error Classification</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#det-error" class="md-nav__link">3.3.4.7.1. DET Error</a>
-        </li>
-        <li class="md-nav__item"><a href="#dem-error" class="md-nav__link">3.3.4.7.2. DEM Error</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -1148,7 +1158,7 @@
 <tr class="row-even"><td></td>
 <td><p>uint32</p></td>
 <td><p>NextJob</p></td>
-<td><p>Next Job Id</p></td>
+<td><p>Next Job ID</p></td>
 </tr>
 <tr class="row-odd"><td><p>Description</p></td>
 <td colspan="3"><p>Structure storing information about QueueJobNode</p></td>
@@ -1541,7 +1551,7 @@ uint32 keyLength)</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Reentrancy</strong></p></td>
-<td colspan="2"><p>Non Reentran</p></td>
+<td colspan="2"><p>Non Reentrant</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
 <td><p>cryptoKeyId</p></td>
@@ -1557,9 +1567,9 @@ shall be set.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>keyPtr</p></td>
-<td><p>Holds the identifier of
-the key element which
-shall be set.</p></td>
+<td><p>Holds the pointer to the
+key data which shall be set
+as key element.</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>keyLength</p></td>
@@ -1610,13 +1620,7 @@ provided data</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>Sets the given key element bytes to the key
-identified by cryptoKeyId. Support multiple calls
-with the same cryptoKeyId and keyElementId for
-import sram key. When calling this interface
-multiple times with the same cryptoKeyId and
-keyElementId, the set value from the subsequent
-call will overwrite the value from the previous
-call.</p></td>
+identified by cryptoKeyId.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td><p>Crypto.h</p></td>
@@ -4267,8 +4271,8 @@ process queued jobs.</p></td>
 </table>
 </section>
 </section>
-<section id="excusive-zone">
-<h2 id="excusive-zone"><span class="section-number">3.3.4.6. </span>Excusive Zone<a class="headerlink" href="#excusive-zone" title="Link to this heading">¶</a></h2>
+<section id="exclusive-zone">
+<h2 id="exclusive-zone"><span class="section-number">3.3.4.6. </span>Exclusive Zone<a class="headerlink" href="#exclusive-zone" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>SchM_Enter_Crypto_ExclusiveZone_00</strong> is used to protect push Job to Queue.</p></li>
 <li><p><strong>SchM_Exit_Crypto_ExclusiveZone_00</strong> is used to protect push Job to Queue.</p></li>
@@ -4364,10 +4368,6 @@ least one parameter is invalid.</p></td>
 </tbody>
 </table>
 </section>
-<section id="dem-error">
-<h3 id="dem-error"><span class="section-number">3.3.4.7.2. </span>DEM Error<a class="headerlink" href="#dem-error" title="Link to this heading">¶</a></h3>
-<p>None</p>
-</section>
 </section>
 </section>
 
@@ -4418,7 +4418,7 @@ least one parameter is invalid.</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

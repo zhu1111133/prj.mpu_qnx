@@ -876,6 +876,7 @@ static int sdhci_bus_width( sdio_hc_t *hc, uint32_t width )
 
         case BUS_WIDTH_1:
         default:
+            //coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
             break;
     }
 
@@ -1076,6 +1077,7 @@ static int sdhci_dwc_timing( sdio_hc_t *hc, uint32_t timing )
             break;
 
         default:
+            //coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
             break;
     }
 
@@ -1407,6 +1409,7 @@ static int sdhci_dwc_hs_args( sdio_hc_t *hc )
                 dwchc->phy = 0;
                 break;
             default:
+                //coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
                 break;
         }
     }

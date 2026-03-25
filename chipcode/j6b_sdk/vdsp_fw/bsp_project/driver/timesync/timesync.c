@@ -275,7 +275,7 @@ int32_t hb_get_timestamp_us(uint32_t *sec, uint32_t *usec, uint32_t flag)
 
 	return ret;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 void timesync_handler(timesync_event *evt)
 {
 	static uint64_t s_wait_sec = 0llu, s_wait_usec = 0llu;

@@ -758,7 +758,7 @@ function build_disk
 
 ####################################entry to build##########################################
 # Check whether the environment variables are exported
-# if [ ! -f "${HR_TOP_DIR}/.config" ]; then
+# if [ ! -f "${HR_TOP_DIR}/out/.config" ]; then
 #     echo "Please to run make menuconfig !!!"
 #     exit 1
 # fi

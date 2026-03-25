@@ -1,7 +1,7 @@
 .. generated toc file
 
-optee log介绍
-==============
+OP-TEE log介绍
+===============
 
 .. toctree::
    :caption: Contents:

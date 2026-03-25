@@ -46,7 +46,7 @@
   
   
   
-    <title>8.2.1. UART User Guide</title>
+    <title>8.2.1. UART Usage Guide</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="9. ETH" href="../../eth/index.html" />
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 8.2.1. UART User Guide </span>
+          <span class="md-header-nav__topic"> 8.2.1. UART Usage Guide </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -273,29 +273,27 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 8.2.1. UART User Guide </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 8.2.1. UART Usage Guide </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">8.2.1. UART User Guide</a>
+      <a href="#" class="md-nav__link md-nav__link--active">8.2.1. UART Usage Guide</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-lbus-uart-j6-sysdev-lbus-uart-qnx-en--page-root" class="md-nav__link">8.2.1. UART User Guide</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-lbus-uart-j6-sysdev-lbus-uart-qnx-en--page-root" class="md-nav__link">8.2.1. UART Usage Guide</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#code-path" class="md-nav__link">8.2.1.1. Code Path</a>
         </li>
-        <li class="md-nav__item"><a href="#uart-device-configuration" class="md-nav__link">8.2.1.2. UART Device Configuration</a>
-        </li>
-        <li class="md-nav__item"><a href="#usage-examples" class="md-nav__link">8.2.1.3. Usage Examples</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#uart-device-configuration" class="md-nav__link">8.2.1.2. UART Device Configuration</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#check-uart-nodes" class="md-nav__link">8.2.1.3.1. Check UART Nodes</a>
+        <li class="md-nav__item"><a href="#check-uart-nodes" class="md-nav__link">8.2.1.2.1. Check UART Nodes</a>
         </li>
-        <li class="md-nav__item"><a href="#serial-port-operations" class="md-nav__link">8.2.1.3.2. Serial Port Operations</a>
+        <li class="md-nav__item"><a href="#serial-port-operations" class="md-nav__link">8.2.1.2.2. Serial Port Operations</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#notes" class="md-nav__link">8.2.1.4. Notes</a>
+        <li class="md-nav__item"><a href="#notes" class="md-nav__link">8.2.1.3. Notes</a>
         </li></ul>
             </nav>
         </li>
@@ -388,7 +386,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -432,7 +430,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -467,14 +465,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -492,21 +497,19 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-lbus-uart-j6-sysdev-lbus-uart-qnx-en--page-root" class="md-nav__link">8.2.1. UART User Guide</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-lbus-uart-j6-sysdev-lbus-uart-qnx-en--page-root" class="md-nav__link">8.2.1. UART Usage Guide</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#code-path" class="md-nav__link">8.2.1.1. Code Path</a>
         </li>
-        <li class="md-nav__item"><a href="#uart-device-configuration" class="md-nav__link">8.2.1.2. UART Device Configuration</a>
-        </li>
-        <li class="md-nav__item"><a href="#usage-examples" class="md-nav__link">8.2.1.3. Usage Examples</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#uart-device-configuration" class="md-nav__link">8.2.1.2. UART Device Configuration</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#check-uart-nodes" class="md-nav__link">8.2.1.3.1. Check UART Nodes</a>
+        <li class="md-nav__item"><a href="#check-uart-nodes" class="md-nav__link">8.2.1.2.1. Check UART Nodes</a>
         </li>
-        <li class="md-nav__item"><a href="#serial-port-operations" class="md-nav__link">8.2.1.3.2. Serial Port Operations</a>
+        <li class="md-nav__item"><a href="#serial-port-operations" class="md-nav__link">8.2.1.2.2. Serial Port Operations</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#notes" class="md-nav__link">8.2.1.4. Notes</a>
+        <li class="md-nav__item"><a href="#notes" class="md-nav__link">8.2.1.3. Notes</a>
         </li></ul>
             </nav>
         </li>
@@ -519,57 +522,51 @@
         <div class="md-content">
           <article class="md-content__inner md-typeset" role="main">
             
-  <section id="uart-user-guide">
-<h1 id="j6-sysdev-lbus-uart-j6-sysdev-lbus-uart-qnx-en--page-root"><span class="section-number">8.2.1. </span>UART User Guide<a class="headerlink" href="#j6-sysdev-lbus-uart-j6-sysdev-lbus-uart-qnx-en--page-root" title="Link to this heading">¶</a></h1>
-<p>The J6X chip provides only one UART interface: <strong>uart0</strong>.
-When used as a debug console, the baud rate is controlled by the Bootstrip pin and can be <strong>115200 or 921600</strong>.
-When used for data transmission, uart0 supports configurable baud rates through software, with 921600 being the most common.
-uart0 also supports hardware flow control.</p>
+  <section id="uart-usage-guide">
+<h1 id="j6-sysdev-lbus-uart-j6-sysdev-lbus-uart-qnx-en--page-root"><span class="section-number">8.2.1. </span>UART Usage Guide<a class="headerlink" href="#j6-sysdev-lbus-uart-j6-sysdev-lbus-uart-qnx-en--page-root" title="Link to this heading">¶</a></h1>
+<p>The J6X chip has only one UART channel, UART0, which is currently used solely as a debug console.</p>
 <section id="code-path">
 <h2 id="code-path"><span class="section-number">8.2.1.1. </span>Code Path<a class="headerlink" href="#code-path" title="Link to this heading">¶</a></h2>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hardware/bsp-qnx/src/hardware/devc/ser8250/main.c     #Entry point of UART driver main function.
-hardware/bsp-qnx/src/hardware/devc/ser8250/init.c     #UART driver initialization.
-hardware/bsp-qnx/src/hardware/devc/ser8250/options.c  #UART options handling.
-hardware/bsp-qnx/src/hardware/devc/ser8250/intr.c     #UART interrupt handling.
-hardware/bsp-qnx/src/hardware/devc/ser8250/tto.c      #UART port operations
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hardware/bsp-qnx/src/hardware/devc/ser8250/main.c     # UART driver main entry point
+hardware/bsp-qnx/src/hardware/devc/ser8250/init.c     # UART driver initialization
+hardware/bsp-qnx/src/hardware/devc/ser8250/options.c  # UART options handling
+hardware/bsp-qnx/src/hardware/devc/ser8250/intr.c     # UART interrupt handling
+hardware/bsp-qnx/src/hardware/devc/ser8250/tto.c      # UART port operations
 </pre></div>
 </div>
 </section>
 <section id="uart-device-configuration">
 <h2 id="uart-device-configuration"><span class="section-number">8.2.1.2. </span>UART Device Configuration<a class="headerlink" href="#uart-device-configuration" title="Link to this heading">¶</a></h2>
-<p>In QNX, UART hardware is configured through command-line parameters.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>devc-ser8250-dw -b576000 -c18000000/16 -e -F 0x25005000^2,125
+<p>UART hardware configuration in QNX is passed via command-line arguments.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x25005000^2,125
 </pre></div>
 </div>
-</section>
-<section id="usage-examples">
-<h2 id="usage-examples"><span class="section-number">8.2.1.3. </span>Usage Examples<a class="headerlink" href="#usage-examples" title="Link to this heading">¶</a></h2>
 <section id="check-uart-nodes">
-<h3 id="check-uart-nodes"><span class="section-number">8.2.1.3.1. </span>Check UART Nodes<a class="headerlink" href="#check-uart-nodes" title="Link to this heading">¶</a></h3>
+<h3 id="check-uart-nodes"><span class="section-number">8.2.1.2.1. </span>Check UART Nodes<a class="headerlink" href="#check-uart-nodes" title="Link to this heading">¶</a></h3>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ls /dev/ser*
 /dev/ser1
 </pre></div>
 </div>
 </section>
 <section id="serial-port-operations">
-<h3 id="serial-port-operations"><span class="section-number">8.2.1.3.2. </span>Serial Port Operations<a class="headerlink" href="#serial-port-operations" title="Link to this heading">¶</a></h3>
+<h3 id="serial-port-operations"><span class="section-number">8.2.1.2.2. </span>Serial Port Operations<a class="headerlink" href="#serial-port-operations" title="Link to this heading">¶</a></h3>
 <ul>
-<li><p>View UART baud rate and other settings:</p>
+<li><p>View serial port configuration such as baud rate:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>stty -a &lt; /dev/ser1
 </pre></div>
 </div>
 </li>
-<li><p>Configure baud rate and other settings:</p>
+<li><p>Configure baud rate, etc.:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>stty baud=921600 cs8 -cstopb parenb -parodd &lt; /dev/ser1
 </pre></div>
 </div>
 </li>
-<li><p>Read data from the serial port:</p>
+<li><p>Read serial port data:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>cat /dev/ser1
 </pre></div>
 </div>
 </li>
-<li><p>Send data to the serial port for testing:</p>
+<li><p>Write data to serial port for testing:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>echo 123456789 &gt; /dev/ser1
 </pre></div>
 </div>
@@ -578,8 +575,8 @@ hardware/bsp-qnx/src/hardware/devc/ser8250/tto.c      #UART port operations
 </section>
 </section>
 <section id="notes">
-<h2 id="notes"><span class="section-number">8.2.1.4. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
-<p>Due to inherent limitations of the UART, try to avoid frequent serial-port activity before U-Boot’s countdown starts (i.e., before the “Hit any key to stop autoboot” prompt appears), otherwise the UART baud rate may be configured incorrectly.</p>
+<h2 id="notes"><span class="section-number">8.2.1.3. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
+<p>Due to inherent limitations of UART functionality, avoid frequent use of the serial port before U-Boot countdown (before the message “Hit any key to stop autoboot” appears), as this may cause incorrect UART baud rate settings.</p>
 </section>
 </section>
 
@@ -630,7 +627,7 @@ hardware/bsp-qnx/src/hardware/devc/ser8250/tto.c      #UART port operations
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

@@ -58,10 +58,10 @@ RPMSG defines several error codes covering common error types. You can use the i
 Sysfs Debug Nodes (Acore Side)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Statistic Debug Nodes
+Statistics Debug Nodes
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-It prints statistical communication information, including send_frame_count, recv_frame_count .eg.
+It prints statistical communication information, including send_frame_count, recv_frame_count etc.
 
 [Node Path]
 

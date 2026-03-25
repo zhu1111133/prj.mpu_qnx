@@ -12,9 +12,9 @@ Notes on Log Debugging
 
 2. If the number of logs generated within a single rotation period (10 minutes) exceeds the specified rotation limit, some logs may be lost.
 
-   -  Only essential logs should be output first.
+   -  First, only output essential logs.
 
-   -  If you need to output a lot of logs, consider the required size when setting the number of rotates.
+   -  If you need to output a lot of logs, consider setting appropriate size limits when setting the number of rotates.
 
 3. Avoid viewing logs in real time via the serial port or SSH window, as this may cause log loss due to slow output and overwriting. If necessary, use the SSH window to view the logs in real time.
 
@@ -35,7 +35,7 @@ Usage of slog2info
 
 1. Refer to the official QNX manual or view the usage instructions by running the command "use slog2info":
 
-      .. code:: bash
+      .. code:: console
 
          root@hobot:/# use slog2info
          slog2info [options]
@@ -123,7 +123,7 @@ Usage of slog2info
                            In the case slogger2 runs with the -G flag, setting the
                            verbosity this way is subject to the same restrictions as
                            calling slog2_set_verbosity().
-                           See slogger2`s -G option for details.
+                           See slogger2's -G option for details.
 
          -f                  Format the timestamp as: epoch_seconds.milliseconds
 

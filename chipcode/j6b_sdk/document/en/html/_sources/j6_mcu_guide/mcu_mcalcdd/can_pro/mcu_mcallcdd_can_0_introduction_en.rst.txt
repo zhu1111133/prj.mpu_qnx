@@ -6,7 +6,8 @@ The CAN driver is implemented based on AUTOSAR standards and is tailored for the
 
 Scope
 ---------------------------------------------------------------------
-This document primarily describes the following CAN-related topics:  
+This document primarily describes the following CAN-related topics:
+
 - J6X chip peripherals associated with CAN.  
 - CAN driver file structure.  
 - Configuration of CAN driver parameters.  
@@ -20,14 +21,14 @@ Abbreviations
 +================+=====================================================+
 | CAN            | Controller Area Network.                            |
 +----------------+-----------------------------------------------------+
-| ECU            | Electric Control Unit.                              |
+| ECU            | Electronic Control Unit.                            |
 +----------------+-----------------------------------------------------+
 | MCU            | Microcontroller Unit.                               |
 +----------------+-----------------------------------------------------+
 | CAN controller | A CAN controller serves exactly one physical        |
 |                | channel.                                            |
 +----------------+-----------------------------------------------------+
-| CAN Hardware   | A CAN Hardware Unit may consists of one or multiple |
+| CAN Hardware   | A CAN Hardware Unit may consist of one or multiple  |
 | Unit           | CAN controllers of the same type and one or         |
 |                | multiple CAN RAM areas. The CAN Hardware Unit is    |
 |                | either on-chip, or an external device. The CAN      |

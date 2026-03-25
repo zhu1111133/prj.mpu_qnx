@@ -28,7 +28,7 @@ int32_t l2_fchm_qnx_init(void)
 	pdev = qnx_drv_register_device(NULL, "hobot,l2_fchm", l2_fchm_probe);
 	if (pdev == NULL) {
 		osal_pr_err("l2_fchm_probe failed\n");
-        return -1;;
+        return -1;
 	}
 
     return 0;

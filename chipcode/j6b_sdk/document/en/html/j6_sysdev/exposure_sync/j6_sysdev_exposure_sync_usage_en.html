@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="14. BPU" href="../bpu/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -420,7 +420,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -464,7 +464,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -499,14 +499,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -608,7 +615,7 @@ hardware/camsys/lpwm_j6/hobot_lpwm_reg.c<span class="w">   </span><span class="c
 <h3 id="dts-related"><span class="section-number">13.2.2.3. </span>DTS Related<a class="headerlink" href="#dts-related" title="Link to this heading">¶</a></h3>
 <section id="lpwm-dts-path">
 <h4 id="lpwm-dts-path"><span class="section-number">13.2.2.3.1. </span>LPWM DTS Path<a class="headerlink" href="#lpwm-dts-path" title="Link to this heading">¶</a></h4>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hbbin/qnx-dts/hobot-j6b-camsys.dtsi
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hbbin/qnxdts/hobot-j6b-camsys.dtsi
 </pre></div>
 </div>
 <p>This device tree is applied to different types of board ends, with the actual configuration of the board end differentiated by sub-device trees such as hobot-j6b-evm-onebox-camsys.dtsi、hobot-j6b-evm-plus-camsys.dtsi.</p>
@@ -620,12 +627,13 @@ hardware/camsys/lpwm_j6/hobot_lpwm_reg.c<span class="w">   </span><span class="c
 <span class="w">    </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span>0x24062000<span class="w"> </span><span class="m">0</span><span class="w"> </span>0x1000&gt;<span class="p">;</span>
 <span class="w">    </span>pinctrl-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"default"</span><span class="p">;</span>
 <span class="w">    </span>pinctrl-0<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>cam_lpwm0&gt;<span class="p">;</span>
-<span class="w">    </span>//<span class="w"> </span><span class="nv">clocks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>peri_cmm0<span class="w"> </span><span class="m">4</span>&gt;<span class="p">;</span>
-<span class="w">    </span>//<span class="w"> </span>clock-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"lpwm_clk"</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">clocks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>scmi_smc_clk<span class="w"> </span>CLK_IDX_ISP_D2_CLK&gt;<span class="p">;</span>
+<span class="w">    </span>clock-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"lpwm_clk"</span><span class="p">;</span>
+<span class="w">    </span>clock-frequency<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">400000000</span>&gt;<span class="p">;</span>
 <span class="w">    </span>//<span class="w"> </span><span class="nv">resets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>rst_peri<span class="w"> </span>0x8<span class="w"> </span><span class="m">8</span>&gt;<span class="p">;</span>
 <span class="w">    </span>//<span class="w"> </span>reset-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"rst_lpwm0"</span><span class="p">;</span>
 <span class="w">    </span>interrupt-parent<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>gic&gt;<span class="p">;</span>
-<span class="w">    </span><span class="nv">interrupts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;GIC_SPI<span class="w"> </span>CAMERASYS_LPWM_INTR_0<span class="w"> </span>CAMERASYS_LPWM_INTR_0_TRIG_TYPE&gt;<span class="p">;</span>
+<span class="w">    </span><span class="nv">interrupts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;GIC_SPI<span class="w"> </span>CAMERASYS_LPWM_INTR<span class="w"> </span>CAMERASYS_LPWM_INTR_TRIG_TYPE&gt;<span class="p">;</span>
 <span class="w">    </span><span class="nv">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">1</span>&gt;<span class="p">;</span>
 <span class="w">    </span>trigger-source<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">4</span>&gt;<span class="p">;</span>
 <span class="w">    </span><span class="nv">channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">1</span>&gt;<span class="p">;</span>
@@ -702,14 +710,14 @@ lpwmstl:<span class="w"> </span>lpwmstl@24040000<span class="w"> </span><span cl
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The lpwm_chn index in vpm_config.json follow a logical order from 0 to 3, and correspond to the physical lpwm_chn index in the vcon DTS. For example:</p>
+<p>The lpwm_chn index in lpwm.json follow a logical order from 0 to 3, and correspond to the physical lpwm_chn index in the vcon DTS. For example:</p>
 <blockquote>
 <div><div class="highlight-dts notranslate"><div class="highlight"><pre><span></span><span class="o">&amp;</span><span class="na">vin_vcon0</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">lpwm_chn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">2</span><span class="w"> </span><span class="mi">4</span><span class="o">&gt;</span><span class="p">;</span><span class="w">  </span><span class="c1">// vcon use lpwm0 channel2 and lpwm1 channel0</span>
+<span class="w">    </span><span class="n">lpwm_chn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">0</span><span class="w"> </span><span class="mi">3</span><span class="o">&gt;</span><span class="p">;</span><span class="w">  </span><span class="c1">// vcon0 use lpwm0 channel0 and channel3</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>vpm_config.json use lpwm_chn0 and lpwm_ch1 configure the two channels above respectively</p>
+<p>lpwm.json use lpwm_chn0 and lpwm_chn1 configure the two channels above respectively</p>
 </div></blockquote>
 </div>
 <section id="json-parameter-description">
@@ -765,8 +773,8 @@ lpwmstl:<span class="w"> </span>lpwmstl@24040000<span class="w"> </span><span cl
 </tbody>
 </table>
 <ul class="simple">
-<li><p>period [0, 1000000 | period)us: Period of the LPWM square wave.</p></li>
-<li><p>offset [2, 1000000)us: The offset time of the first waveform within each trigger cycle.</p></li>
+<li><p>period [0, 1000000)us: Period of the LPWM square wave.</p></li>
+<li><p>offset [2, 1000000 | period)us: The offset time of the first waveform within each trigger cycle.</p></li>
 <li><p>duty_time [0, 4096 | period)us: The active high duration of the LPWM waveform.</p></li>
 <li><p>threshold [0, 65535]us: Threshold for the slow synchronization function.</p></li>
 <li><p>adjust_step [0, 15]: Each adjustment time: adjust_time = 2^adjust_step.</p></li>
@@ -779,7 +787,7 @@ lpwmstl:<span class="w"> </span>lpwmstl@24040000<span class="w"> </span><span cl
 <h4 id="period-offset-duty-time"><span class="section-number">13.2.2.5.1. </span>period/offset/duty_time<a class="headerlink" href="#period-offset-duty-time" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p>The LPWM trigger source is PPS, with a common period of 1 second. Upon receiving the trigger signal, there is first an offset time delay, followed by the output of continuous square waves. The period and active level duration are determined by the configuration. When the next trigger signal is received, the process of offset and wave output is repeated.</p></li>
-<li><p>Offset settings depend on the sensor’s FPS. If the FPS cannot be divided evenly by 1 second, an offset must be configured. Otherwise, the offset is set to 0. For example:</p></li>
+<li><p>Offset settings depend on the sensor’s FPS. If the FPS cannot be divided evenly by 1 second, an offset must be configured. Otherwise, the offset is set to 0.</p></li>
 <li><p>A common scenario involves connecting a 30 FPS sensor, where the period should be set to 1s/fps = 33333us. After the sensor completes 30 frames (999,990us), there will be a 10us gap before the next PPS trigger. Therefore, the offset should be set to 10us (at least 10us and at most period - duty_time us). Otherwise, the LPWM generates 31 square waves within 1 second.</p></li>
 <li><p>When the offset is set to 10, it is observed that the PPS falls within the high-level region. If the slow synchronization feature is disabled or completes successfully, the system must finish the high-level region before entering the next trigger period, requiring the offset to be recalculated. This may result in the LPWM waveform not reaching the expected number within the trigger cycle, leading to a decrease in the sensor’s frame rate during exposure synchronization. The offset can be appropriately increased to ensure that the PPS always falls within the low-level region, producing the expected waveform. Testing has verified that setting the offset to 11 resolves this issue.</p></li>
 </ul>
@@ -807,7 +815,7 @@ Possible scenarios are listed below:</p>
 <img alt="../../_images/slowsync_1.png" src="../../_images/slowsync_1.png"/>
 <img alt="../../_images/slowsync_2.png" src="../../_images/slowsync_2.png"/>
 <img alt="../../_images/slowsync_3.png" src="../../_images/slowsync_3.png"/>
-<p>The slow synchronization feature can be disabled, in which case the sync mechanism will be the same as the J5, i.e., sync will always succeed under any condition.</p>
+<p>The slow synchronization feature can be disabled, but in this case the PPS error must be calculated manually and configured through the offset; otherwise, abnormal signals may occur.</p>
 </section>
 </section>
 <section id="recommended-configuration">
@@ -943,7 +951,7 @@ lpwm_config_info<span class="w">    </span>lpwm_interrupt<span class="w">      <
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

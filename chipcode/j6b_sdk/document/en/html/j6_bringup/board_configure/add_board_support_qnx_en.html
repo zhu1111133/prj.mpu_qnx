@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.2. Board ID Definition And Adaptation" href="board_id_config_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -240,21 +240,21 @@
     <li class="md-nav__item">
     
     
-      <a href="uboot_dts_config_en.html" class="md-nav__link">1.3. Uboot DTS Definition And Adaptation</a>
+      <a href="uboot_dts_config_en.html" class="md-nav__link">1.3. U-Boot DTS Definition And Adaptation</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="uboot_defconfig_en.html" class="md-nav__link">1.4. Uboot Configuration Definitions</a>
+      <a href="uboot_defconfig_en.html" class="md-nav__link">1.4. U-Boot Config Definition</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="kernel_dts_config_en.html" class="md-nav__link">1.5. Definition And Adaptation Of System DTS</a>
+      <a href="kernel_dts_config_en.html" class="md-nav__link">1.5. Definition And Adaptation Of OS DTS</a>
       
     
     </li>
@@ -314,7 +314,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -349,14 +349,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -384,8 +391,8 @@
             
   <section id="build-system-adds-a-board-support">
 <h1 id="j6-bringup-board-configure-add-board-support-qnx-en--page-root"><span class="section-number">1.1. </span>Build System Adds A Board Support<a class="headerlink" href="#j6-bringup-board-configure-add-board-support-qnx-en--page-root" title="Link to this heading">¶</a></h1>
-<p>J6X build system use <cite>make lunch</cite> and <cite>source envsetup.sh</cite> to initialize the compilation environment. If a new board needs to add its separate compilation device, you can refer to the existing device and then modify some of the points for adaptation.</p>
-<p>The following devices are currently available, with a common profile under common and a characteristic profile for that hardware type under j6:</p>
+<p>J6X build system use <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">lunch</span></code> and <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">envsetup.sh</span></code> to initialize the compilation environment. If a new board needs to add its separate compilation config, you can refer to the existing config and then modify some of the points for adaptation.</p>
+<p>The following devices are currently available, with a common profile under <code class="docutils literal notranslate"><span class="pre">common</span></code> and a characteristic profile for that hardware type under <code class="docutils literal notranslate"><span class="pre">j6</span></code>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>.
 └──<span class="w"> </span>device
 <span class="w">    </span>├──<span class="w"> </span>common
@@ -399,12 +406,12 @@
 </div>
 <p>As an example, matrix is as follows:</p>
 <ol class="arabic simple">
-<li><p>add device/horizon/j6/defconfig/j6b_debug_defconfig, it contains the definitions of many compilation macros, some of which are listed below:</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">device/horizon/j6/defconfig/j6b_debug_defconfig</span></code>, it contains the definitions of many compilation macros, some of which are listed below:</p></li>
 </ol>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#</span>
 <span class="c1"># project information configuration</span>
 <span class="c1">#</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">HORIZION</span><span class="o">=</span>y
+<span class="nb">export</span><span class="w"> </span><span class="nv">HORIZON</span><span class="o">=</span>y
 <span class="nb">export</span><span class="w"> </span><span class="nv">J6B</span><span class="o">=</span>y
 <span class="nb">export</span><span class="w"> </span><span class="nv">HR_TARGET_VENDOR</span><span class="o">=</span><span class="s2">"horizon"</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">HR_TARGET_PROJECT</span><span class="o">=</span><span class="s2">"j6b"</span>
@@ -413,24 +420,23 @@
 </pre></div>
 </div>
 <ol class="arabic simple" start="2">
-<li><p>modify device/horizon/j6/extqnx/extqnx.conf, The file header and the added image loading options are listed below:</p></li>
+<li><p>Modify <code class="docutils literal notranslate"><span class="pre">device/horizon/j6/extqnx/extqnx.conf</span></code>, The file header and the added image loading options are listed below:</p></li>
 </ol>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="c1">## /boot/extqnx/extqnx.conf</span>
-<span class="w">    </span><span class="c1">##</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">## /boot/extqnx/extqnx.conf</span>
+<span class="c1">##</span>
 
-<span class="w">    </span>default<span class="w"> </span>CHIP-BASE-kernel<span class="w">   </span><span class="c1">#extqnx header file</span>
-<span class="w">    </span>menu<span class="w"> </span>title<span class="w"> </span>U-Boot<span class="w"> </span>menu
-<span class="w">    </span>prompt<span class="w"> </span><span class="m">0</span>
-<span class="w">    </span>timeout<span class="w"> </span><span class="m">50</span>
-<span class="w">    </span>label<span class="w"> </span>j6b-evm-onebox-kernel
-<span class="w">        </span>kernel<span class="w"> </span>/ifs-hobot-j6b.bin
-<span class="w">        </span>fdt<span class="w"> </span>/hobot/hobot-j6b-evm-onebox.dtb
-
-where<span class="w"> </span>CHIP<span class="w"> </span>and<span class="w"> </span>BASE<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>header<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>extqnx<span class="w"> </span>file<span class="w"> </span>are<span class="w"> </span>determined<span class="w"> </span>by<span class="w"> </span>HR_TARGET_PROJECT<span class="w"> </span>and<span class="w"> </span>HR_BASE_BOARD_TYPE<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>defconfig<span class="w"> </span>configuration<span class="w"> </span>file<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>device/horizon/j6/defconfig/<span class="w"> </span>directory,<span class="w"> </span>respectively,<span class="w"> </span>or<span class="w"> </span>you<span class="w"> </span>can<span class="w"> </span>add<span class="w"> </span>HR_SUB_BOARD_<span class="w"> </span>TYPE<span class="w"> </span>to<span class="w"> </span>modify<span class="w"> </span>the<span class="w"> </span>BASE
+default<span class="w"> </span>CHIP-BASE-kernel<span class="w">   </span><span class="c1">#extqnx header file</span>
+menu<span class="w"> </span>title<span class="w"> </span>U-Boot<span class="w"> </span>menu
+prompt<span class="w"> </span><span class="m">0</span>
+timeout<span class="w"> </span><span class="m">50</span>
+label<span class="w"> </span>j6b-evm-onebox-kernel
+<span class="w">    </span>kernel<span class="w"> </span>/ifs-hobot-j6b.bin
+<span class="w">    </span>fdt<span class="w"> </span>/hobot/hobot-j6b-evm-onebox.dtb
 </pre></div>
 </div>
+<p>where CHIP and BASE in the header of the extqnx file are determined by HR_TARGET_PROJECT and HR_BASE_BOARD_TYPE in the <code class="docutils literal notranslate"><span class="pre">defconfig</span></code> configuration file in the <code class="docutils literal notranslate"><span class="pre">device/horizon/j6/defconfig/</span></code> directory, respectively, or you can add HR_SUB_BOARD_TYPE to modify the BASE</p>
 <ol class="arabic simple" start="3">
-<li><p>The device/horizon/j6/kconfigs/ directory contains Kconfig information, which is read when making menuconfig, similar to the kernel’s kconfig, for dynamic configuration, and the corresponding device/horizon/j6/defconfig/ directory contains the static default configuration. The corresponding device/horizon/j6/defconfig/ is the static default configuration:</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">device/horizon/j6/kconfigs/</span></code> directory contains Kconfig information, which is read when <code class="docutils literal notranslate"><span class="pre">making</span> <span class="pre">menuconfig</span></code>, similar to the kernel’s kconfig, for dynamic configuration, and the corresponding <code class="docutils literal notranslate"><span class="pre">device/horizon/j6/defconfig/</span></code> directory contains the static default configuration. The corresponding <code class="docutils literal notranslate"><span class="pre">device/horizon/j6/defconfig/</span></code> is the static default configuration:</p></li>
 </ol>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kconfigs/
 ├──<span class="w"> </span>board_Kconfig
@@ -447,8 +453,8 @@ where<span class="w"> </span>CHIP<span class="w"> </span>and<span class="w"> </s
 </pre></div>
 </div>
 <ol class="arabic simple" start="4">
-<li><p>Modify the device’s corresponding *gpt.json, located in the $TOPDIR/device/horizon/j6/partition_config_files/ directory, and go through the key within the json to find the specific configurations under the sub_config that determines the partition table assignments, refer to the <a class="reference internal" href="build_system_config_qnx_en.html#modification-partition-tables"><span class="std std-ref">Modifications To The Partition Table</span></a>.</p></li>
-<li><p>Modify hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh to add or remove partitions that need to be changed.</p></li>
+<li><p>Modify the device’s corresponding <code class="docutils literal notranslate"><span class="pre">gpt.json</span></code>, located in the <code class="docutils literal notranslate"><span class="pre">$TOPDIR/device/horizon/j6/partition_config_files/</span></code> directory, and go through the key within the json to find the specific configurations under the sub_config that determines the partition table assignments, refer to the <a class="reference internal" href="build_system_config_qnx_en.html#modification-partition-tables"><span class="std std-ref">Modifications To The Partition Table</span></a>.</p></li>
+<li><p>Modify <code class="docutils literal notranslate"><span class="pre">hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh</span></code> to add or remove partitions that need to be changed.</p></li>
 </ol>
 </section>
 
@@ -499,7 +505,7 @@ where<span class="w"> </span>CHIP<span class="w"> </span>and<span class="w"> </s
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

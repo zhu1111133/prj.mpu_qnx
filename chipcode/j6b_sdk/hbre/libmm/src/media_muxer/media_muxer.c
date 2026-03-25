@@ -204,8 +204,7 @@ hb_s32 hb_mm_mx_stop(media_muxer_context_t * context)
 			VLOG(ERR, "%s Fail to stop muxer task.(%s)\n",
 				FILE_TAG, hb_mm_err2str(ret)); /*PRQA S 3469*/
 		}
-		ret = MXAppDeleteTaskLocked(task);
-		if (ret == 0) {
+		if (MXAppDeleteTaskLocked(task) == 0) {
 			VLOG(INFO, "%s Success to delete muxer task.\n", FILE_TAG);
 		} else {
 			VLOG(ERR, "%s Fail to delete muxer task.(%s)\n",

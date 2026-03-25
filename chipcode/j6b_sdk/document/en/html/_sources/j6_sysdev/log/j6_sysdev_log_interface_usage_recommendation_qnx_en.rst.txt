@@ -13,7 +13,7 @@ Applications
 
 1. It is recommended to use the pr interface, which supports the following log levels: pr_verbose, pr_debug, pr_info, pr_warn, pr_err, pr_fatal, pr_verbose_with_tag, pr_debug_with_tag, pr_info_with_tag, pr_warn_with_tag, pr_err_with_tag, and pr_fatal_with_tag.
 
-2. When using pr\* interfaces, each module can print its own module name in the log output by defining the LOG_TAG macro. This can be passed through the Makefile (e.g., DLOG_TAG=camera) or declared at the beginning of the source code.
+2. When using pr\* interfaces, each module can print its own module name in the log output by defining the LOG_TAG macro. This can be passed through the Makefile (e.g., -DLOG_TAG=camera) or declared at the beginning of the source code.
 
 3. When using pr\*_tag interfaces, each module can print its own module name through the first parameter when outputting logs.
 

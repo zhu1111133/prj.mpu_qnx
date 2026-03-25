@@ -19,8 +19,7 @@ API调用流程
    :align: center
    :alt: 
 
-使用自定义GDC配置和默认使用的区别主要是：hb_vio_set_gdc_cfg
-的内容由接口直接带入，无需调用hb_vio_set_gdc_cfg接口。将hb_vio_run_gdc核心处理函数改成hb_vio_run_gdc_adv。
+使用hb_vio_run_gdc_adv与hb_vio_run_gdc的区别主要是：前者可同时完成hb_vio_set_gdc_cfg接口的工作。
 
 调用流程图如下：
 
@@ -608,7 +607,7 @@ src_img_info, hb_vio_buffer_t \* dst_img_info, int32_t rotate)**
 ==================================  ==================================================================================
        可能产生的返回值码                   错误码说明
 ==================================  ==================================================================================
-HB_VIO_GDC_SET_CF         		    输入GDC配置内存的指针为空
+HB_VIO_GDC_SET_CFG_NULL             输入GDC配置内存的指针为空
 HB_VIO_PIPELINE_ID_INVALID          输入的pipeline id非法
 HB_VIO_PIPELINE_NULL_POINTER        配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过
 HB_VIO_INVALID_OPERATION            操作Pipeline 的状态不对
@@ -645,7 +644,7 @@ uint64_t cfg_size)**
 ================================  ==================================================================================
        可能产生的返回值码                 错误码说明
 ================================  ==================================================================================
-HB_VIO_GDC_SET_CF         		  输入GDC配置内存的指针为空
+HB_VIO_GDC_SET_CFG_NULL           输入GDC配置内存的指针为空
 HB_VIO_PIPELINE_ID_INVALID        输入的pipeline id非法
 HB_VIO_PIPELINE_NULL_POINTER      配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过
 HB_VIO_INVALID_OPERATION          操作Pipeline的状态不对
@@ -661,7 +660,7 @@ cfg_buf, uint64_t cfg_size)**
 ================================  ==================================================================================
        可能产生的返回值码                 错误码说明
 ================================  ==================================================================================
-HB_VIO_GDC_SET_CF         		  输入GDC配置内存的指针为空
+HB_VIO_GDC_SET_CFG_NULL           输入GDC配置内存的指针为空
 HB_VIO_PIPELINE_ID_INVALID        输入的pipeline id非法
 HB_VIO_PIPELINE_NULL_POINTER      配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过
 HB_VIO_INVALID_OPERATION          操作Pipeline的状态不对
@@ -679,7 +678,7 @@ int32_t rotate)**
 ==================================  ==================================================================================
        可能产生的返回值码                   错误码说明
 ==================================  ==================================================================================
-HB_VIO_GDC_SET_CF         		    输入GDC配置内存的指针为空
+HB_VIO_GDC_SET_CFG_NULL             输入GDC配置内存的指针为空
 HB_VIO_PIPELINE_ID_INVALID          输入的pipeline id非法
 HB_VIO_PIPELINE_NULL_POINTER        配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过
 HB_VIO_INVALID_OPERATION            操作Pipeline的状态不对
@@ -702,7 +701,7 @@ hb_vio_buffer_t \*dst_img_info, int32_t rotate)**
 ==================================  ==================================================================================
        可能产生的返回值码                   错误码说明
 ==================================  ==================================================================================
-HB_VIO_GDC_SET_CF         		    输入GDC配置内存的指针为空
+HB_VIO_GDC_SET_CFG_NULL             输入GDC配置内存的指针为空
 HB_VIO_PIPELINE_ID_INVALID          输入的pipeline id 非法
 HB_VIO_PIPELINE_NULL_POINTER        配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过
 HB_VIO_INVALID_OPERATION            操作Pipeline的状态不对
@@ -726,7 +725,7 @@ hb_vio_buffer_t \*dst_img_info, int32_t rotate)**
 ==================================  ==================================================================================
        可能产生的返回值码                   错误码说明
 ==================================  ==================================================================================
-HB_VIO_GDC_SET_CF         		    输入GDC配置内存的指针为空
+HB_VIO_GDC_SET_CFG_NULL             输入GDC配置内存的指针为空
 HB_VIO_PIPELINE_ID_INVALID          输入的pipeline id非法
 HB_VIO_PIPELINE_NULL_POINTER        配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过
 HB_VIO_INVALID_OPERATION            操作Pipeline的状态不对
@@ -746,15 +745,15 @@ HB_VIO_GDC_RUN_ADV_CFG_NULL			GDC输入的高级配置的指针为空
 配置文件说明
 ------------------
 
-GDC配置文件有layout.json和vpm_config.json。layout.json详细说明见 :ref:`配置文件说明<config_file_introduct>` 章节，vpm_config.json详细说明见 :doc:`VPM配置 <../vio_config/j6_media_debug_vio_config_video_scenario_vpm>`，其中GDC部分如下：
+GDC配置文件有layout.json和vpm_config.json。layout.json详细说明见 :ref:`配置文件说明及效果<config_file_introduct>` 章节，vpm_config.json详细说明见 :doc:`VPM配置 <../vio_config/j6_media_debug_vio_config_video_scenario_vpm>`，其中GDC部分如下：
 
 .. code:: bash
 
     "gdc_node0": {
         "input_width": 640,        #GDC输入图像宽，需要16 bit对齐
-        "input_height": 480,       #GDC输入图像宽
+        "input_height": 480,       #GDC输入图像高
         "output_width": 640,       #GDC输出图像宽
-        "output_height": 480,      #GDC输出图像宽
+        "output_height": 480,      #GDC输出图像高
         "buf_num": 8,              #GDC输出buffer数量
         "fb_buf_num": 8,           #GDC输入buffer数量
         "format": 1                #GDC输入输出y_plane的像素格式：0表示每个像素的有效位为8bit，1为10bit，2为12bit（没有该字段时，format默认为0；当format为1或2时，y_plane每个像素占用2个字节，且都是MSB（高位有效））

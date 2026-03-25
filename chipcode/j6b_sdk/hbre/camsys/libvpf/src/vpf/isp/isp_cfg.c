@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2020 Horizon Robotics, Inc.
@@ -467,6 +468,8 @@ osal_static int32_t isp_info_check(const isp_cfg_t *cfg)
 {
 	int32_t ret = 0;
 	uint32_t err_count = 0;
+	uint32_t buf_num;
+	uint32_t buf_en;
 	if (cfg->ichn_attr.input_crop_cfg.enable != HB_FALSE && cfg->ichn_attr.input_crop_cfg.rect.width < 32u) {
 		vpf_err("[hw%d][slot%d]error,isp input crop width less then 32, is %d ", cfg->isp_attr.channel.hw_id,
 			cfg->isp_attr.channel.slot_id, cfg->ichn_attr.input_crop_cfg.rect.width);
@@ -592,6 +595,46 @@ osal_static int32_t isp_info_check(const isp_cfg_t *cfg)
 		ret = -1;
 		vpf_err("isp fb buf = %d, max than 6\n", cfg->fb_buf_num);
 	}
+	buf_num = cfg->isp_attr.isp_sw_ctrl.ae_stat_buf_en >> 16u;
+	buf_en = cfg->isp_attr.isp_sw_ctrl.ae_stat_buf_en & 0xffffu;
+	if (buf_en != 0u) {
+		if ((buf_num > MAX_ISP_STAT_BUF_NUM) || (buf_num < MIN_ISP_STAT_BUF_NUM)) {
+			ret = -1;
+			vpf_err("ae buffer should be [%d, %d], current %d\n",
+				MIN_ISP_STAT_BUF_NUM, MAX_ISP_STAT_BUF_NUM, buf_num);
+		}
+	}
+	vpf_dbg("ae_buf_en %d, buf_num %d", buf_en, buf_num);
+	buf_num = cfg->isp_attr.isp_sw_ctrl.awb_stat_buf_en >> 16u;
+	buf_en = cfg->isp_attr.isp_sw_ctrl.awb_stat_buf_en & 0xffffu;
+	if (buf_en != 0u) {
+		if ((buf_num > MAX_ISP_STAT_BUF_NUM) || (buf_num < MIN_ISP_STAT_BUF_NUM)) {
+			ret = -1;
+			vpf_err("awb buffer should be [%d, %d], current %d\n",
+				MIN_ISP_STAT_BUF_NUM, MAX_ISP_STAT_BUF_NUM, buf_num);
+		}
+	}
+	vpf_dbg("awb_buf_en %d, buf_num %d", buf_en, buf_num);
+	buf_num = cfg->isp_attr.isp_sw_ctrl.ae5bin_stat_buf_en >> 16u;
+	buf_en = cfg->isp_attr.isp_sw_ctrl.ae5bin_stat_buf_en & 0xffffu;
+	if (buf_en != 0u) {
+		if ((buf_num > MAX_ISP_STAT_BUF_NUM) || (buf_num < MIN_ISP_STAT_BUF_NUM)) {
+			ret = -1;
+			vpf_err("ae5bin buffer should be [%d, %d], current %d\n",
+				MIN_ISP_STAT_BUF_NUM, MAX_ISP_STAT_BUF_NUM, buf_num);
+		}
+	}
+	vpf_dbg("ae5bin_buf_en %d, buf_num %d 0x%x", buf_en, buf_num, cfg->isp_attr.isp_sw_ctrl.ae5bin_stat_buf_en);
+	buf_num = cfg->isp_attr.isp_sw_ctrl.ctx_buf_en >> 16u;
+	buf_en = cfg->isp_attr.isp_sw_ctrl.ctx_buf_en & 0xffffu;
+	if (buf_en != 0u) {
+		if ((buf_num > MAX_ISP_STAT_BUF_NUM) || (buf_num < MIN_ISP_STAT_BUF_NUM)) {
+			ret = -1;
+			vpf_err("ctx buffer should be [%d, %d], current %d\n",
+				MIN_ISP_STAT_BUF_NUM, MAX_ISP_STAT_BUF_NUM, buf_num);
+		}
+	}
+	vpf_dbg("ctx_buf_en %d, buf_num %d 0x%x", buf_en, buf_num, cfg->isp_attr.isp_sw_ctrl.ctx_buf_en);
 	return ret;
 }
 /**
@@ -896,6 +939,38 @@ int32_t isp_node_parser_config(const cJSON *root, isp_cfg_t *cfg)
 		cfg->isp_attr.isp_sw_ctrl.ae5bin_stat_buf_en = 1u;
 		cfg->isp_attr.isp_sw_ctrl.ctx_buf_en = 0u;
 		cfg->isp_attr.isp_sw_ctrl.pixel_consistency_en = 0u;
+	}
+	node = cJSON_GetObjectItem(root, "ae_buf_num");
+	if (NULL != node) {
+		cfg->isp_attr.isp_sw_ctrl.ae_stat_buf_en |= ((uint32_t)node->valueint << 16u);
+		vpf_log("[hw%d][slot%d]ae_buf_num=%d.\n", cfg->isp_attr.channel.hw_id,
+				cfg->isp_attr.channel.slot_id, cfg->isp_attr.isp_sw_ctrl.ae_stat_buf_en >> 16u);
+	} else {
+		cfg->isp_attr.isp_sw_ctrl.ae_stat_buf_en |= 4u << 16u;
+	}
+	node = cJSON_GetObjectItem(root, "awb_buf_num");
+	if (NULL != node) {
+		cfg->isp_attr.isp_sw_ctrl.awb_stat_buf_en |= ((uint32_t)node->valueint << 16u);
+		vpf_log("[hw%d][slot%d]awb_buf_num=%d.\n", cfg->isp_attr.channel.hw_id,
+				cfg->isp_attr.channel.slot_id, cfg->isp_attr.isp_sw_ctrl.awb_stat_buf_en >> 16u);
+	} else {
+		cfg->isp_attr.isp_sw_ctrl.awb_stat_buf_en |= 4u << 16u;
+	}
+	node = cJSON_GetObjectItem(root, "ae5bin_buf_num");
+	if (NULL != node) {
+		cfg->isp_attr.isp_sw_ctrl.ae5bin_stat_buf_en |= ((uint32_t)node->valueint << 16u);
+		vpf_log("[hw%d][slot%d]ae5bin_buf_num=%d.\n", cfg->isp_attr.channel.hw_id,
+				cfg->isp_attr.channel.slot_id, cfg->isp_attr.isp_sw_ctrl.ae5bin_stat_buf_en >> 16u);
+	} else {
+		cfg->isp_attr.isp_sw_ctrl.ae5bin_stat_buf_en |= 4u << 16u;
+	}
+	node = cJSON_GetObjectItem(root, "ctx_buf_num");
+	if (NULL != node) {
+		cfg->isp_attr.isp_sw_ctrl.ctx_buf_en |= ((uint32_t)node->valueint << 16u);
+		vpf_log("[hw%d][slot%d]ctx_buf_num=%d.\n", cfg->isp_attr.channel.hw_id,
+				cfg->isp_attr.channel.slot_id, cfg->isp_attr.isp_sw_ctrl.ctx_buf_en >> 16u);
+	} else {
+		cfg->isp_attr.isp_sw_ctrl.ctx_buf_en |= 12u << 16u;
 	}
 	isp_cfg_info_print(cfg);
 	ret = isp_info_check(cfg);

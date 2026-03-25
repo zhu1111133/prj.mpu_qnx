@@ -23,22 +23,22 @@
 
 #define ASSD_TIME_DEFAULT			5000
 
-#define ASSD_APDU_STL_SIZE			2
-#define ASSD_APDU_MIN_DLEN			4	
-#define ASSD_APDU_MAX_DLEN			512
+#define ASSD_APDU_STL_SIZE			2U
+#define ASSD_APDU_MIN_DLEN			4U	
+#define ASSD_APDU_MAX_DLEN			512U
 
 #define ASSD_STATUS_SIZE			32
 #define ASSD_STATE_IDX				0
 #define ASSD_ERROR_IDX				1
 #define ASSD_SEC_SYS_ERROR_IDX		2
-	#define ASSD_SEC_SYS_ERR		0x80
+	#define ASSD_SEC_SYS_ERR		0x80U
 
-#define ASSD_SPEC_A1_V1				0
-#define ASSD_SPEC_A1_V1_1			1
-#define ASSD_SPEC_A1_V2				2
-#define ASSD_SPEC_A1_V3				3
+#define ASSD_SPEC_A1_V1				0U
+#define ASSD_SPEC_A1_V1_1			1U
+#define ASSD_SPEC_A1_V2				2U
+#define ASSD_SPEC_A1_V3				3U
 
-#define ASSD_SS_MCEX				0
+#define ASSD_SS_MCEX				0U
 
 static int assd_control_system( SIM_HBA * const hba, int const srcid, int const ssi, int const op )
 {
@@ -60,7 +60,7 @@ static int assd_control_system( SIM_HBA * const hba, int const srcid, int const 
 		return( ENOMEM );
 	}
 
-	sdio_setup_cmd( cmd, SCF_CTYPE_ADTC | SCF_RSP_R1B, SD_CONTROL_ASSD_SYSTEM, ( srcid << 12 ) | ( ssi << 8 ) | op );
+	sdio_setup_cmd( cmd, SCF_CTYPE_ADTC | SCF_RSP_R1B, SD_CONTROL_ASSD_SYSTEM, ( (uint32_t)srcid << 12 ) | ( (uint32_t)ssi << 8 ) | (uint32_t)op );
 	status = sdio_send_cmd( dev, cmd, NULL, ASSD_TIME_DEFAULT, 0 );
 
 	sdio_free_cmd( cmd );
@@ -93,11 +93,12 @@ static int assd_write_sec_cmd( SIM_HBA * const hba, int const len, const uint8_t
 		return( ENOMEM );
 	}
 
-	sdio_setup_cmd( cmd, SCF_CTYPE_ADTC | SCF_RSP_R1, SD_WRITE_SEC_CMD, len / SD_SEC_CMD_SIZE );
+	sdio_setup_cmd( cmd, SCF_CTYPE_ADTC | SCF_RSP_R1, SD_WRITE_SEC_CMD, (uint32_t)len / SD_SEC_CMD_SIZE );
 	sge.sg_count	= SD_SEC_CMD_SIZE;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
 	sge.sg_address	= SDIO_DATA_PTR_P( data );
 	sdio_setup_cmd_io( cmd, SCF_DIR_OUT, 1, SD_SEC_CMD_SIZE, &sge, 1, NULL );
-	status = sdio_send_cmd( dev, cmd, NULL, timeout, 0 );
+	status = sdio_send_cmd( dev, cmd, NULL, (uint32_t)timeout, 0 );
 	if( status == EOK ) {
 		if( ( ext->eflags & SDMMC_EFLAG_ASSD_SEND_STOP ) ) {
 			if( sdio_stop_transmission( dev, 0 ) != EOK ) {
@@ -123,6 +124,7 @@ static int assd_read_sec_cmd( SIM_HBA * const hba, int const len, const uint8_t 
 	dev		= ext->device;
 
 #ifdef SDMMC_ASSD_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	cam_slogf( _SLOGC_SIM_MMC, _SLOG_INFO, 1, 1, "%s:  ", __FUNCTION__ );
 #endif
 
@@ -136,11 +138,12 @@ static int assd_read_sec_cmd( SIM_HBA * const hba, int const len, const uint8_t 
 		return( ENOMEM );
 	}
 
-	sdio_setup_cmd( cmd, SCF_CTYPE_ADTC | SCF_RSP_R1, SD_READ_SEC_CMD, len / SD_SEC_CMD_SIZE );
+	sdio_setup_cmd( cmd, SCF_CTYPE_ADTC | SCF_RSP_R1, SD_READ_SEC_CMD, (uint32_t)len / SD_SEC_CMD_SIZE );
 	sge.sg_count	= SD_SEC_CMD_SIZE;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
 	sge.sg_address	= SDIO_DATA_PTR_P( data );
 	sdio_setup_cmd_io( cmd, SCF_DIR_IN, 1, SD_SEC_CMD_SIZE, &sge, 1, NULL );
-	status = sdio_send_cmd( dev, cmd, NULL, timeout, 0 );
+	status = sdio_send_cmd( dev, cmd, NULL, (uint32_t)timeout, 0 );
 	if( status == EOK ) {
 		if( ( ext->eflags & SDMMC_EFLAG_ASSD_SEND_STOP ) ) {
 			if( sdio_stop_transmission( dev, 0 ) != EOK ) {
@@ -166,7 +169,8 @@ static int assd_send_psi( SIM_HBA * const hba, int const rid, const uint8_t * co
 	dev		= ext->device;
 
 #ifdef SDMMC_ASSD_DEBUG
-	cam_slogf( _SLOGC_SIM_MMC, _SLOG_INFO, 1, 1, "%s:  rid %d ", __FUNCTION__, rid );
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	 _SLOGC_SIM_MMC, _SLOG_INFO, 1, 1, "%s:  rid %d ", __FUNCTION__, rid );
 #endif
 
 	status =  sdio_set_block_length( dev, SD_PSI_SIZE );
@@ -179,8 +183,9 @@ static int assd_send_psi( SIM_HBA * const hba, int const rid, const uint8_t * co
 		return( ENOMEM );
 	}
 
-	sdio_setup_cmd( cmd, SCF_CTYPE_ADTC | SCF_RSP_R1, SD_SEND_PSI, rid );
+	sdio_setup_cmd( cmd, SCF_CTYPE_ADTC | SCF_RSP_R1, SD_SEND_PSI, (uint32_t)rid );
 	sge.sg_count	= SD_PSI_SIZE;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
 	sge.sg_address	= SDIO_DATA_PTR_P( psi );
 	sdio_setup_cmd_io( cmd, SCF_DIR_IN, 1, SD_PSI_SIZE, &sge, 1, NULL );
 	status = sdio_send_cmd( dev, cmd, NULL, ASSD_TIME_DEFAULT, 0 );
@@ -199,9 +204,11 @@ static int assd_status( SIM_HBA * const hba, SDMMC_ASSD_STATUS *as )
 	int					status;
 
 #ifdef SDMMC_ASSD_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	cam_slogf( _SLOGC_SIM_MMC, _SLOG_INFO, 1, 1, "%s:  ", __FUNCTION__ );
 #endif
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	psi = sdio_alloc( ASSD_STATUS_SIZE );
 	if( psi == NULL ) {
 		return( ENOMEM );
@@ -218,7 +225,9 @@ static int assd_status( SIM_HBA * const hba, SDMMC_ASSD_STATUS *as )
 		as->enc_alg				= psi[5];
 		as->active_sec_system	= psi[6];
 		as->sec_token_prot		= psi[7];
+		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
 		as->read_block_count	= ( psi[8] << 8 ) | psi[9];
+		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
 		as->suspended_sec_sys	= ( psi[10] << 8 ) | psi[11];
 	}
 
@@ -231,12 +240,15 @@ static int assd_properties( SIM_HBA * const hba, SDMMC_ASSD_PROPERTIES *prop )
 	uint8_t				*psi;
 	int					status;
 
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 	status	= EINVAL;
 
 #ifdef SDMMC_ASSD_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	cam_slogf( _SLOGC_SIM_MMC, _SLOG_INFO, 1, 1, "%s:  ", __FUNCTION__ );
 #endif
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	psi = sdio_alloc( ASSD_STATUS_SIZE );
 	if( psi == NULL ) {
 		return( ENOMEM );
@@ -248,16 +260,21 @@ static int assd_properties( SIM_HBA * const hba, SDMMC_ASSD_PROPERTIES *prop )
 		prop->sec_read_latency			= psi[0];
 		prop->sec_write_latency			= psi[1];
 		prop->assd_version				= psi[2];
+		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
 		prop->cl_support				= ( psi[3] << 7 ) | ( psi[4] >> 1 );
-		prop->pmem_support				= psi[4] & 0x1;
+		prop->pmem_support				= (uint8_t)(psi[4] & 0x1U);
 		prop->pmem_rd_time				= psi[5];
 		prop->pmem_wr_time				= psi[6];
 		prop->wr_sec_bus_busy			= psi[7];
+		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
 		prop->sup_auth_alg				= ( psi[8] << 8 ) | psi[9];
+		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
 		prop->sup_enc_alg				= ( psi[10] << 8 ) | psi[11];
+		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
 		prop->assd_sec_sys				= ( psi[12] << 8 ) | psi[13];
 		prop->assd_sec_sys_vendor_id	= psi[14];
 		prop->ctrl_sys_bus_busy			= psi[15];
+		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
 		prop->suspendible_sec_sys		= ( psi[16] << 8 ) | psi[17];
 	}
 
@@ -273,15 +290,17 @@ static int assd_wait_scc( SIM_HBA * const hba, uint32_t msec )
 	status	= EOK;
 
 #ifdef SDMMC_ASSD_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	cam_slogf( _SLOGC_SIM_MMC, _SLOG_INFO, 1, 1, "%s:  ", __FUNCTION__ );
 #endif
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	psi = sdio_alloc( ASSD_STATUS_SIZE );
 	if( psi == NULL ) {
 		return( ENOMEM );
 	}
 
-	for( msec = max( msec, 1 ); msec; msec-- ) {
+	for( msec = max( msec, 1U ); msec; msec-- ) {
 		status = assd_send_psi( hba, SD_PSI_ASSD_SR, psi );
 		if( status != EOK ) {
 			break;
@@ -305,11 +324,12 @@ static int assd_wait_scc( SIM_HBA * const hba, uint32_t msec )
 		delay( 1 );
 	}
 
-	if( !msec ) {
+	if( msec == 0U ) {
 		status = ETIMEDOUT;
 	}
 
 	if( status ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		cam_slogf( _SLOGC_SIM_MMC, _SLOG_ERROR, 1, 1, "%s: %s (%d), msec %d, state %d, error %d, sec sys err %d", __FUNCTION__, strerror( status ), status, msec, psi[ASSD_STATE_IDX], psi[ASSD_ERROR_IDX], psi[ASSD_SEC_SYS_ERROR_IDX] );
 	}
 
@@ -366,22 +386,23 @@ static int assd_state( SIM_HBA * const hba, int const reinit )
 	status		= EOK;
 
 
-	if( !( ext->dev_inf.caps & DEV_CAP_ASSD ) ) {
+	if( ( ext->dev_inf.caps & DEV_CAP_ASSD ) == 0ULL ) {
 		return( ENOTSUP );
 	}
 
-	if( !( ext->eflags & SDMMC_EFLAG_ASSD_INIT ) ) {
+	if( ( ext->eflags & SDMMC_EFLAG_ASSD_INIT ) == 0U ) {
 		return( EOK );
 	}
 
 #ifdef SDMMC_ASSD_SWITCH
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = assd_cmd_sys( hba, CAM_TRUE );
 	if( status != EOK ) {
 		return( status );
 	}
 #endif
 
-	if( !reinit ) {
+	if( reinit == 0 ) {
 		status = assd_properties( hba, &ext->assd_properties );
 	}
 
@@ -390,7 +411,7 @@ static int assd_state( SIM_HBA * const hba, int const reinit )
 		if( status == EOK ) {
 			status = assd_status( hba, &as );
 			if( status == EOK ) {
-				if( ext->assd_active_sec_sys != as.active_sec_system ) {
+				if( ext->assd_active_sec_sys != (int)as.active_sec_system ) {
 					status = EIO;
 				}
 			}
@@ -404,6 +425,7 @@ static int assd_state( SIM_HBA * const hba, int const reinit )
 	return( status );
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
 int sdmmc_assd_control_devctl( SIM_HBA * const hba, CCB_DEVCTL *ccb )
 {
 	SIM_SDMMC_EXT			*ext;
@@ -413,8 +435,10 @@ int sdmmc_assd_control_devctl( SIM_HBA * const hba, CCB_DEVCTL *ccb )
 	int						status;
 
 	ext		= (SIM_SDMMC_EXT *)hba->ext;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	ctrl	= ccb->cam_devctl_data;
 	prop	= &ext->assd_properties;
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 	status	= EINVAL;
 
 	if( sdmmc_unit_ready( hba, (CCB_SCSIIO *)ccb ) != CAM_REQ_CMP ) {
@@ -422,6 +446,7 @@ int sdmmc_assd_control_devctl( SIM_HBA * const hba, CCB_DEVCTL *ccb )
 		return( CAM_REQ_CMP );
 	}
 
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = assd_state( hba, CAM_TRUE );
 	if( status != EOK ) {
 		ccb->cam_devctl_status = status;
@@ -486,7 +511,7 @@ int sdmmc_assd_control_devctl( SIM_HBA * const hba, CCB_DEVCTL *ccb )
 					break;
 				}
 			}
-			else if( !( prop->assd_sec_sys & ( 1 << ctrl->sec_sys_idx ) ) ) {
+			else if( ( prop->assd_sec_sys & ( (uint16_t)1 << ctrl->sec_sys_idx ) ) == 0U ) {
 				status = EINVAL;
 				break;
 			}
@@ -494,7 +519,7 @@ int sdmmc_assd_control_devctl( SIM_HBA * const hba, CCB_DEVCTL *ccb )
 				// nothing
 			}
 
-			status = assd_control_system( hba, 0, ctrl->sec_sys_idx, ctrl->operation );
+			status = assd_control_system( hba, 0, (int)ctrl->sec_sys_idx, (int)ctrl->operation );
 			if( status == EOK ) {
 				status = assd_status( hba, &as );
 				if( status == EOK ) {
@@ -503,7 +528,7 @@ int sdmmc_assd_control_devctl( SIM_HBA * const hba, CCB_DEVCTL *ccb )
 						break;
 					}
 					else {
-						ext->assd_active_sec_sys = as.active_sec_system;
+						ext->assd_active_sec_sys = (int)as.active_sec_system;
 					}
 				}
 			}
@@ -525,9 +550,11 @@ int sdmmc_assd_status_devctl( SIM_HBA * const hba, CCB_DEVCTL *ccb )
 	SDMMC_ASSD_STATUS		*as;
 	int						status;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	as		= ccb->cam_devctl_data;
 
 	if( sdmmc_unit_ready( hba, (CCB_SCSIIO *)ccb ) == CAM_REQ_CMP ) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		status = assd_state( hba, CAM_TRUE );
 		if( status == EOK ) {
 			status = assd_status( hba, as );
@@ -547,6 +574,7 @@ int sdmmc_assd_properties_devctl( SIM_HBA * const hba, CCB_DEVCTL *ccb )
 	SDMMC_ASSD_PROPERTIES	*prop;
 	int						status;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	prop	= ccb->cam_devctl_data;
 
 	if( sdmmc_unit_ready( hba, (CCB_SCSIIO *)ccb ) != CAM_REQ_CMP ) {
@@ -554,6 +582,7 @@ int sdmmc_assd_properties_devctl( SIM_HBA * const hba, CCB_DEVCTL *ccb )
 		return( CAM_REQ_CMP );
 	}
 
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = assd_state( hba, CAM_TRUE );
 	if( status == EOK ) {
 		status = assd_properties( hba, prop );
@@ -564,6 +593,7 @@ int sdmmc_assd_properties_devctl( SIM_HBA * const hba, CCB_DEVCTL *ccb )
 	return( CAM_REQ_CMP );
 }
 
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 int sdmmc_assd_apdu_devctl( SIM_HBA * const hba, CCB_DEVCTL *ccb )
 {
 	SIM_SDMMC_EXT		*ext;
@@ -575,12 +605,15 @@ int sdmmc_assd_apdu_devctl( SIM_HBA * const hba, CCB_DEVCTL *ccb )
 	int					status;
 
 	ext			= (SIM_SDMMC_EXT *)hba->ext;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	apdu		= ccb->cam_devctl_data;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	apdu_data	= (uint8_t *)(apdu + 1);
 	dev			= ext->device;
 	len			= apdu->length + ASSD_APDU_STL_SIZE;	// add 2 for STL
 
 #ifdef SDMMC_ASSD_DEBUG
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	cam_slogf( _SLOGC_SIM_MMC, _SLOG_INFO, 1, 1, "%s:  ", __FUNCTION__ );
 #endif
 
@@ -589,6 +622,7 @@ int sdmmc_assd_apdu_devctl( SIM_HBA * const hba, CCB_DEVCTL *ccb )
 		return( CAM_REQ_CMP );
 	}
 
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = assd_state( hba, CAM_TRUE );
 	if( status != EOK ) {
 		ccb->cam_devctl_status = status;
@@ -597,31 +631,36 @@ int sdmmc_assd_apdu_devctl( SIM_HBA * const hba, CCB_DEVCTL *ccb )
 
 	if( ( len + sizeof( SDMMC_ASSD_APDU ) < ccb->cam_devctl_size ) &&
 			( len < ASSD_APDU_MAX_DLEN ) && ( len > ASSD_APDU_MIN_DLEN ) ) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		data = sdio_alloc( ASSD_APDU_MAX_DLEN );
 		if( data != NULL ) {
-			data[0] = len >> 8;
-			data[1] = len;
-			memcpy( data + ASSD_APDU_STL_SIZE, apdu_data, len - ASSD_APDU_STL_SIZE );
+			data[0] = (uint8_t)(len >> 8);
+			data[1] = (uint8_t)len;
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+			memcpy( data + ASSD_APDU_STL_SIZE, apdu_data, (uint64_t)len - ASSD_APDU_STL_SIZE );
 			if( len < ASSD_APDU_MAX_DLEN ) {
-				memset( data + len, 0, ASSD_APDU_MAX_DLEN - len );
+				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+				memset( data + len, 0, ASSD_APDU_MAX_DLEN - (uint64_t)len );
 			}
 
 #ifdef SDMMC_ASSD_DEBUG
 			sdio_dump( data, len );
 #endif
-			status = assd_write_sec_cmd( hba, ASSD_APDU_MAX_DLEN, data, ASSD_TIME_DEFAULT );
+			status = assd_write_sec_cmd( hba, (int)ASSD_APDU_MAX_DLEN, data, ASSD_TIME_DEFAULT );
 			if( status == EOK ) {
 				status = sdio_wait_card_status( dev, NULL, CDS_READY_FOR_DATA | CDS_CUR_STATE_MSK, CDS_READY_FOR_DATA | CDS_CUR_STATE_TRAN, ASSD_TIME_DEFAULT );
 				if( status == EOK ) {
 					status = assd_wait_scc( hba, ASSD_TIME_DEFAULT );
 					if( status == EOK ) {
-						status = assd_read_sec_cmd( hba, ASSD_APDU_MAX_DLEN, data, ASSD_TIME_DEFAULT );
+						status = assd_read_sec_cmd( hba, (int)ASSD_APDU_MAX_DLEN, data, ASSD_TIME_DEFAULT );
 						if( status == EOK ) {
 							apdu->length			= 0;
-							len				= ( ( data[0] << 8 ) + data[1] );
+							//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
+							len				= ( data[0] << 8 ) + data[1];
 							if( len > ASSD_APDU_STL_SIZE ) {
 								len -= ASSD_APDU_STL_SIZE;
 								apdu->length	= min( len, ASSD_APDU_MAX_DLEN );
+								//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 								memcpy( apdu_data, data + ASSD_APDU_STL_SIZE, apdu->length );
 							}
 #ifdef SDMMC_ASSD_DEBUG
@@ -659,6 +698,7 @@ int sdmmc_assd_init( SIM_HBA * const hba )
 
 	atomic_set( &ext->eflags, SDMMC_EFLAG_ASSD_INIT );
 
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = assd_state( hba, CAM_FALSE );
 
 	return( status );

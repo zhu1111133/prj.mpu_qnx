@@ -9,7 +9,11 @@ MediaCodec模块主要用于音视频的编解码。本模块将会提供一系�
 
 .. code:: shell
 
-    H265 profile最高支持Main profile，Level最高支持L5.1，Tier支持Main-tier。H264 profile最高支持High profile，Level最高支持L5.2。音频支持G.711 A-law/Mu-law，G.729 ADPCM，ADPCM IMA WAV，FLAC，AAC LC，AAC Main，AAC SSR，AAC LTP，AAC LD，AAC HE，AAC HEv2（AAC需要license授权）。
+    视频：支持H265/H264。
+        H265 profile最高支持Main profile，Level最高支持L5.1，Tier支持Main-tier。
+        H264 profile最高支持High profile，Level最高支持L5.2。
+    音频：支持G.711 A-law/Mu-law，G.729 ADPCM，ADPCM IMA WAV，FLAC，AAC LC，AAC Main，AAC SSR，AAC LTP，AAC LD，AAC HE，AAC HEv2。
+        注意：AAC需要license授权。
 
 此外视频的数据源包括VIO输入的图像和用户输入的YUV数据两类，用户输入的YUV数据则可能是从文件中加载或者通过网络传输获得；音频的数据源包括MIC输入的音频和用户输入的PCM数据两类，MIC输入的音频是由Audio Codec采集的数字信号，用户输入的PCM数据则可能是从文件或网络传输获得。
 
@@ -23,27 +27,27 @@ H264/H265编码支持GOP结构的设置，用户可从预置的2种GOP结构中�
 GOP预置结构
 ^^^^^^^^^^^^^^
 
-+-------+-------+-----------+------+----------------+---------+---------+---------------+
-| Index | GOP   | Low       | GOP  | Encoding Order | Minimum | Minimum | Intra         |
-|       | Stru  | Delay     | Size |                | Source  | Decoded | Period        |
-|       | cture | (encoding |      |                | Frame   | Picture | (I            |
-|       |       | order and |      |                | Buffer  | Buffer  | Frame         |
-|       |       | display   |      |                |         |         | Interval)     |
-|       |       | order     |      |                |         |         | Requirement   |
-|       |       | are same) |      |                |         |         |               |
-|       |       |           |      |                |         |         |               |
-|       |       |           |      |                |         |         |               |
-|       |       |           |      |                |         |         |               |
-|       |       |           |      |                |         |         |               |
-+-------+-------+-----------+------+----------------+---------+---------+---------------+
-| 1     | I     |           | 1    | I0-I1-I2…      | 1       | 1       |               |
-|       |       | Yes       |      |                |         |         |               |
-|       |       |           |      |                |         |         |               |
-+-------+-------+-----------+------+----------------+---------+---------+---------------+
-| 9     | P     |           | 1    | P0             | 1       | 2       |               |
-|       |       | Yes       |      |                |         |         |               |
-|       |       |           |      |                |         |         |               |
-+-------+-------+-----------+------+----------------+---------+---------+---------------+
++-------+-----------+-----------+------+----------------+---------+---------+-------------+
+| Index | GOP       | Low       | GOP  | Encoding Order | Minimum | Minimum | Intra       |
+|       | Structure | Delay     | Size |                | Source  | Decoded | Period      |
+|       |           | (encoding |      |                | Frame   | Picture | (I          |
+|       |           | order and |      |                | Buffer  | Buffer  | Frame       |
+|       |           | display   |      |                |         |         | Interval)   |
+|       |           | order     |      |                |         |         | Requirement |
+|       |           | are same) |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
++-------+-----------+-----------+------+----------------+---------+---------+-------------+
+| 1     | I         |           | 1    | I0-I1-I2…      | 1       | 1       |             |
+|       |           | Yes       |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
++-------+-----------+-----------+------+----------------+---------+---------+-------------+
+| 9     | P         |           | 1    | P0             | 1       | 2       |             |
+|       |           | Yes       |      |                |         |         |             |
+|       |           |           |      |                |         |         |             |
++-------+-----------+-----------+------+----------------+---------+---------+-------------+
 
 以下会对2种预置的GOP结构进行说明。
 
@@ -93,7 +97,7 @@ Refresh模式通过在非I帧内部周期性的插入帧内编码的MB/CTU来提
 MediaCodec支持对H264、H265的码率控制，分别支持H264、H265编码通道的CBR、VBR、AVBR、FixQp和QpMap五种码率控制方式。CBR能够保证整体的编码码率稳定；VBR则是保证编码图像的质量稳定；而AVBR会兼顾码率和图像质量，产生码率和图像质量相对稳定的码流；FixQp则是固定每一个I帧、P帧的QP值；QpMap则是为一帧图像中的每一个块指定QP值，其中H265块大小为32x32，H264块大小为16x16。
 
 
-对于CBR和AVBR来说，编码器内部会为每一帧图片找到合适的QP值，从而保证恒定码率。编码器内部支持三种级别的码率控制，分别为帧级别、CTU/MB级别和subCTU/subMB级别。其中帧级别的控制主要会根据目标码率为每一帧图片产生一个QP值，从而保证码率恒定；CTU/MB级别的控制则根据每一个64x64的CTU或16x16的MB的目标码率为每个block产生一个QP值，能够得到更好的码率控制，但是频繁的QP值调整会造成图像质量不稳定的问题；subCTU/subMB级别的控制则为每一个32x32的subCTU或8x8的subMB产生一个QP值，其中复杂的块会得到较高的QP值，静态的块则会得到较低的QP值，因为相比于复杂的区域人眼对于静态的区域更敏感，复杂和静态区域的检测主要依赖于内部硬件模块，这个级别控制主要是为了提高主观图像质量同时保证码率恒定，该模式控制下SSIM得分较高，但是PSNR得分会降低。
+对于CBR和AVBR来说，编码器内部会为每一帧图片找到合适的QP值，从而保证恒定码率。编码器内部支持三种级别的码率控制，分别为帧级别、CTU/MB级别和Sub-CTU/Sub-MB级别。其中帧级别的控制主要会根据目标码率为每一帧图片产生一个QP值，从而保证码率恒定；CTU/MB级别的控制则根据每一个64x64的CTU或16x16的MB的目标码率为每个block产生一个QP值，能够得到更好的码率控制，但是频繁的QP值调整会造成图像质量不稳定的问题；Sub-CTU/Sub-MB级别的控制则为每一个32x32的Sub-CTU或8x8的Sub-MB产生一个QP值，其中复杂的块会得到较高的QP值，静态的块则会得到较低的QP值，因为相比于复杂的区域人眼对于静态的区域更敏感，复杂和静态区域的检测主要依赖于内部硬件模块，这个级别控制主要是为了提高主观图像质量同时保证码率恒定，该模式控制下SSIM得分较高，但是PSNR得分会降低。
 
 ROI
 ~~~~~~
@@ -106,7 +110,7 @@ ROI编码的实现依赖于和QpMap类似，需要用户按照光栅扫描的方
 
 QP(i) =  MQP(i)+ RQP(i) - ROIAvgQP
 
-其中MQP为ROI map中的值， RQP为编码器内部码率控制得到的值， ROIAvaQP为ROI map中QP的平均值。
+其中MQP为ROI map中的值， RQP为编码器内部码率控制得到的值， ROIAvgQP为ROI map中QP的平均值。
 
 输入输出buffer管理
 ~~~~~~~~~~~~~~~~~~~~~
@@ -123,7 +127,7 @@ MediaCodec内部目前不支持帧率控制，当用户不使用hb_mm_mc_set_cam
 帧skip设置
 ~~~~~~~~~~~~~
 
-用户可调用hb_mm_mc_skip_pic设置下一次queue操作输入的图像的编码模式为skip模式，该模式只对非I帧编码有效；skip模式下编码器内部会忽略输入帧，而是利用上一帧的重构帧生成该次输入的的重构帧，输入帧则被编码成P帧。
+用户可调用hb_mm_mc_skip_pic设置下一次queue操作输入图像的编码模式为skip模式，该模式只对非I帧编码有效；skip模式下编码器内部会忽略输入帧，而是利用上一帧的重构帧生成该次输入的的重构帧，输入帧则被编码成P帧。
 
 
 MediaCodec API
@@ -201,7 +205,7 @@ encoder, media_codec_context_t \*context)
         int ret = 0;
         media_codec_context_t context;
         memset(&context, 0x00, sizeof(context));
-        ret = hb_mm_mc_get_default_context(MEDIA_CODEC_ID_H265, 1, &context)
+        ret = hb_mm_mc_get_default_context(MEDIA_CODEC_ID_H265, 1, &context);
         return 0;
     }
 
@@ -227,8 +231,7 @@ hb_s32 hb_mm_mc_initialize(media_codec_context_t \*context)
 - HB_MEDIA_ERR_OPERATION_NOT_ALLOWED：操作不允许
 
 - HB_MEDIA_ERR_INSUFFICIENT_RES：内部内存资源不足
-
-- HB_MEDIA_ERR_NO_FREE_INSTANCE：没有可用的instance（Video最多32个，MJPEG/JPEG最多64个，Audio最多32个）
+- HB_MEDIA_ERR_NO_FREE_INSTANCE：没有可用的instance（Video最多32个，Audio最多32个）
 
 【功能描述】
 
@@ -274,18 +277,18 @@ hb_s32 hb_mm_mc_initialize(media_codec_context_t \*context)
                 inputBuffer->vframe_buf.size, asyncCtx->inFile);
                 if (ret <= 0) {
                     if(fseek(asyncCtx->inFile, 0, SEEK_SET)) {
-                    printf("Failed to rewind input filen");
+                    printf("Failed to rewind input file\n");
                 } else {
                     ret = fread(inputBuffer->vframe_buf.vir_ptr[0], 1,
                     inputBuffer->vframe_buf.size, asyncCtx->inFile);
                     if (ret <= 0) {
-                        printf("Failed to read input filen");
+                        printf("Failed to read input file\n");
                     }
                 }
             }
         }
         if (!ret) {
-            printf("%s There is no more input data!n", TAG);
+            printf("%s There is no more input data!\n", TAG);
             inputBuffer->vframe_buf.frame_end = TRUE;
             noMoreInput = 1;
         } else {
@@ -301,7 +304,7 @@ hb_s32 hb_mm_mc_initialize(media_codec_context_t \*context)
         fwrite(outputBuffer->vstream_buf.vir_ptr,
         outputBuffer->vstream_buf.size, 1, asyncCtx->outFile);
         if (outputBuffer->vstream_buf.stream_end) {
-            printf("There is no more output data!n");
+            printf("There is no more output data!\n");
             asyncCtx->lastStream = 1;
         }
     }
@@ -310,13 +313,13 @@ hb_s32 hb_mm_mc_initialize(media_codec_context_t \*context)
         AsyncMediaCtx *asyncCtx = (AsyncMediaCtx *)userdata;
         if (error) {
             asyncCtx->lastStream = 1;
-            printf("ERROR happened!n");
+            printf("ERROR happened!\n");
         }
     }
     static void on_vlc_buffer_message(hb_ptr userdata, hb_s32 * vlc_buf)
     {
         MediaCodecTestContext *ctx = (MediaCodecTestContext *)userdata;
-        printf("%s %s VLC Buffer size = %d; Reset to %d.n", TAG,
+        printf("%s %s VLC Buffer size = %d; Reset to %d.\n", TAG,
         __FUNCTION__,
         *vlc_buf, ctx->vlc_buf_size);
         *vlc_buf = ctx->vlc_buf_size;
@@ -465,6 +468,41 @@ media_codec_callback_t \*callback, hb_ptr userdata)
 【功能描述】
 
 设置回调函数指针，调用该函数后MediaCodec会进入异步工作模式。
+
+【示例代码】
+
+参考 :ref:`hb_mm_mc_initialize <hb_mm_mc_initialize>`
+
+
+hb_mm_mc_set_vlc_buffer_listener
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+hb_s32 hb_mm_mc_set_vlc_buffer_listener(media_codec_context_t \*context, const
+media_codec_callback_t \*callback, hb_ptr userdata)
+
+【参数描述】
+
+- [IN] media_codec_context_t \*context：指定codec类型的context
+
+- [IN] const media_codec_callback_t \*callback：用户回调函数，仅callback.on_vlc_buffer_message有效
+
+- [IN] hb_ptr userdata：用户数据指针，该值会在回调函数被调用时作为入参传入
+
+【返回值】
+
+- 0：操作成功
+
+- HB_MEDIA_ERR_UNKNOWN： 未知错误
+
+- HB_MEDIA_ERR_INVALID_PARAMS：无效参数
+
+- HB_MEDIA_ERR_OPERATION_NOT_ALLOWED：操作不允许
+
+【功能描述】
+
+设置VLC缓冲区大小监听函数指针，调用该函数后MediaCodec将以用户设置的值来申请实例VLC缓冲区。注意：默认VLC缓冲区大小是经过固件安全冗余计算的结果，若用户变更的值过小，可能会在注册Buffer或编码过程中报错，故建议仅调试场景使用。
 
 【示例代码】
 
@@ -655,6 +693,36 @@ hb_s32 hb_mm_mc_release(media_codec_context_t \*context)
 
 参考 :ref:`hb_mm_mc_initialize <hb_mm_mc_initialize>`
 
+hb_mm_strerror
+~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+hb_s32 hb_mm_strerror(hb_s32 err_num, hb_string err_buf, size_t errbuf_size)
+
+【参数描述】
+
+- [IN] hb_s32 err_num：错误码
+
+- [OUT] hb_string err_buf：回填错误码描述的缓冲区
+
+- [IN] size_t errbuf_size：err_buf缓冲区大小
+
+
+【返回值】
+
+- 0：操作成功
+
+- <0：查询失败
+
+【功能描述】
+
+查询错误码的对应描述。
+
+【示例代码】
+
+参考 :ref:`hb_mm_mc_get_user_data <hb_mm_mc_get_user_data>`
+
 hb_mm_mc_get_state
 ~~~~~~~~~~~~~~~~~~~~~
 
@@ -834,31 +902,31 @@ media_codec_buffer_t \*buffer, hb_s32 timeout)
                         inputBuffer.vframe_buf.size, inFile);
                         if (ret <= 0) {
                             if(fseek(inFile, 0, SEEK_SET)) {
-                                printf("Failed to rewind input filen");
+                                printf("Failed to rewind input file\n");
                             } else {
                             ret = fread(inputBuffer.vframe_buf.vir_ptr[0], 1,
                             inputBuffer.vframe_buf.size, inFile);
                             if (ret <= 0) {
-                                printf("Failed to read input filen");
+                                printf("Failed to read input file\n");
                             }
                     }
                 }
             } else {
-                printf("Time up(%d)n",ctx->duration);
+                printf("Time up(%d)\n",ctx->duration);
                 ret = 0;
             }
             if (!ret) {
-                printf("There is no more input data!n");
+                printf("There is no more input data!\n");
                 inputBuffer.vframe_buf.frame_end = TRUE;
                 noMoreInput = 1;
             }
             ret = hb_mm_mc_queue_input_buffer(context, &inputBuffer, 100);
             if (ret) {
-                printf("Queue input buffer fail.n");
+                printf("Queue input buffer fail.\n");
                 break;
             } else {
                 if (ret != (int32_t)HB_MEDIA_ERR_WAIT_TIMEOUT) {
-                    printf("Dequeue input buffer fail.n");
+                    printf("Dequeue input buffer fail.\n");
                     break;
                 }
             }
@@ -875,17 +943,17 @@ media_codec_buffer_t \*buffer, hb_s32 timeout)
                     outputBuffer.vstream_buf.size, 1, outFile);
                     ret = hb_mm_mc_queue_output_buffer(context, &outputBuffer, 100);
                     if (ret) {
-                        printf("Queue output buffer fail.n");
+                        printf("Queue output buffer fail.\n");
                         break;
                     }
                     if (outputBuffer.vstream_buf.stream_end) {
-                        printf("There is no more output data!n");
+                        printf("There is no more output data!\n");
                         lastStream = 1;
                         break;
                     }
                 } else {
                     if (ret != (int32_t)HB_MEDIA_ERR_WAIT_TIMEOUT) {
-                        printf("Dequeue output buffer fail.n");
+                        printf("Dequeue output buffer fail.\n");
                         break;
                     }
                 }
@@ -1783,7 +1851,7 @@ mc_rate_control_params_t \*params)
 
 【功能描述】
 
-获取码率控制参数，该参数为动态参数，适用于H264/H265/MJPEG。
+获取码率控制参数，该参数为动态参数，适用于H264/H265。
 
 【示例代码】
 
@@ -1817,7 +1885,7 @@ const mc_rate_control_params_t \*params)
 
 【功能描述】
 
-设置码率控制参数，该参数为动态参数，适用于H264/H265/MJPEG。
+设置码率控制参数，该参数为动态参数，适用于H264/H265。
 
 【示例代码】
 
@@ -3405,7 +3473,7 @@ hb_s32 hb_mm_mc_get_fd(media_codec_context_t \* context, hb_s32 \*fd)
                         ret = hb_mm_mc_queue_output_buffer(context, &outputBuffer, 100);
     
                         if (outputBuffer.vstream_buf.stream_end) {
-                            printf("%There is no more output data!\n");
+                            printf("There is no more output data!\n");
                             lastStream = 1;
                             break;
                         }
@@ -3826,32 +3894,32 @@ range模式，如果设置limit range需要显式调用hb_mm_mc_set_vui_config�
                     inputBuffer.vframe_buf.size, inFile);
                     if (ret <= 0) {
                         if(fseek(inFile, 0, SEEK_SET)) {
-                            printf("Failed to rewind input filen");
+                            printf("Failed to rewind input file\n");
                         } else {
                             ret = fread(inputBuffer.vframe_buf.vir_ptr[0], 1,
                             inputBuffer.vframe_buf.size, inFile);
                             if (ret <= 0) {
-                                printf("Failed to read input filen");
+                                printf("Failed to read input file\n");
                             }
                         }
                     }
                 } else {
-                    printf("Time up(%d)n",ctx->duration);
+                    printf("Time up(%d)\n",ctx->duration);
                     ret = 0;
                 }
                 if (!ret) {
-                    printf("There is no more input data!n");
+                    printf("There is no more input data!\n");
                     inputBuffer.vframe_buf.frame_end = TRUE;
                     noMoreInput = 1;
                 }
                 ret = hb_mm_mc_queue_input_buffer(context, &inputBuffer, 100);
                 if (ret) {
-                    printf("Queue input buffer fail.n");
+                    printf("Queue input buffer fail.\n");
                     break;
                 }
             } else {
                 if (ret != (int32_t)HB_MEDIA_ERR_WAIT_TIMEOUT) {
-                    printf("Dequeue input buffer fail.n");
+                    printf("Dequeue input buffer fail.\n");
                     break;
                 }
             }
@@ -3868,17 +3936,17 @@ range模式，如果设置limit range需要显式调用hb_mm_mc_set_vui_config�
                     outputBuffer.vstream_buf.size, 1, outFile);
                 ret = hb_mm_mc_queue_output_buffer(context, &outputBuffer, 100);
                 if (ret) {
-                    printf("Queue output buffer fail.n");
+                    printf("Queue output buffer fail.\n");
                     break;
                 }
                 if (outputBuffer.vstream_buf.stream_end) {
-                    printf("There is no more output data!n");
+                    printf("There is no more output data!\n");
                     lastStream = 1;
                     break;
                 }
             } else {
                 if (ret != (int32_t)HB_MEDIA_ERR_WAIT_TIMEOUT) {
-                    printf("Dequeue output buffer fail.n");
+                    printf("Dequeue output buffer fail.\n");
                     break;
                 }
             }
@@ -4146,32 +4214,32 @@ hb_s32 hb_mm_mc_get_3dnr_enc_config(media_codec_context_t \*context, mc_video_3d
                     inputBuffer.vframe_buf.size, inFile);
                     if (ret <= 0) {
                         if(fseek(inFile, 0, SEEK_SET)) {
-                            printf("Failed to rewind input filen");
+                            printf("Failed to rewind input file\n");
                         } else {
                             ret = fread(inputBuffer.vframe_buf.vir_ptr[0], 1,
                             inputBuffer.vframe_buf.size, inFile);
                             if (ret <= 0) {
-                                printf("Failed to read input filen");
+                                printf("Failed to read input file\n");
                             }
                         }
                     }
                 } else {
-                    printf("Time up(%d)n",ctx->duration);
+                    printf("Time up(%d)\n",ctx->duration);
                     ret = 0;
                 }
                 if (!ret) {
-                    printf("There is no more input data!n");
+                    printf("There is no more input data!\n");
                     inputBuffer.vframe_buf.frame_end = TRUE;
                     noMoreInput = 1;
                 }
                 ret = hb_mm_mc_queue_input_buffer(context, &inputBuffer, 100);
                 if (ret) {
-                    printf("Queue input buffer fail.n");
+                    printf("Queue input buffer fail.\n");
                     break;
                 }
             } else {
                 if (ret != (int32_t)HB_MEDIA_ERR_WAIT_TIMEOUT) {
-                    printf("Dequeue input buffer fail.n");
+                    printf("Dequeue input buffer fail.\n");
                     break;
                 }
             }
@@ -4188,17 +4256,17 @@ hb_s32 hb_mm_mc_get_3dnr_enc_config(media_codec_context_t \*context, mc_video_3d
                     outputBuffer.vstream_buf.size, 1, outFile);
                 ret = hb_mm_mc_queue_output_buffer(context, &outputBuffer, 100);
                 if (ret) {
-                    printf("Queue output buffer fail.n");
+                    printf("Queue output buffer fail.\n");
                     break;
                 }
                 if (outputBuffer.vstream_buf.stream_end) {
-                    printf("There is no more output data!n");
+                    printf("There is no more output data!\n");
                     lastStream = 1;
                     break;
                 }
             } else {
                 if (ret != (int32_t)HB_MEDIA_ERR_WAIT_TIMEOUT) {
-                    printf("Dequeue output buffer fail.n");
+                    printf("Dequeue output buffer fail.\n");
                     break;
                 }
             }
@@ -4808,8 +4876,7 @@ mc_video_rate_control_mode_t
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 【描述】
-
-定义视频的码率控制方式，目前只支持H264/H265和MJPEG编码通道的码率控制。
+定义视频的码率控制方式，目前只支持H264/H265编码通道的码率控制。
 
 【定义】
 
@@ -5067,22 +5134,6 @@ mc_h265_qp_map_params_t
         hb_u32 qp_map_array_count;
     } mc_h265_qp_map_params_t;
 
-mc_mjpeg_fix_qp_params_t
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-【描述】
-
-定义MJPEG的FixQp控制方式下的可调节的参数集。
-
-【定义】
-
-.. code:: C
-
-    typedef struct _mc_mjpeg_fix_qp_params {
-        hb_u32 frame_rate;
-        hb_u32 quality_factor;
-    } mc_mjpeg_fix_qp_params_t;
-
 
 mc_video_custom_gop_pic_params_t
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -5160,7 +5211,7 @@ mc_video_codec_enc_params_t
 
 【描述】
 
-定义视频编码器的编码参数，视频编码器类型包括H264，H265，MJPEG和JPEG。
+定义视频编码器的编码参数，视频编码器类型包括H264和H265。
 
 【定义】
 
@@ -5194,7 +5245,7 @@ mc_video_codec_dec_params_t
 
 【描述】
 
-定义视频解码器的解码参数，视频解码器类型包括H264，H265，MJPEG和JPEG。
+定义视频解码器的解码参数，视频解码器类型包括H264和H265。
 
 【定义】
 
@@ -7216,69 +7267,69 @@ media_recorder_context_t
 Media返回值
 --------------
 
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 错误码     | 宏定义                              | 描述                                                                       |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF0000001 | HB_MEDIA_ERR_UNKNOWN                | 未知的错误                                                                 |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF0000002 | HB_MEDIA_ERR_CODEC_NOT_FOUND        | 找不到对应的codec                                                          |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF0000003 | HB_MEDIA_ERR_CODEC_OPEN_FAIL        | 无法打开codec设备                                                          |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF0000004 | HB_MEDIA_ERR_CODEC_RESPONSE_TIMEOUT | codec响应超时                                                              |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF0000005 | HB_MEDIA_ERR_CODEC_INIT_FAIL        | codec初始化失败                                                            |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF0000006 | HB_MEDIA_ERR_OPERATION_NOT_ALLOWED  | 操作不允许                                                                 |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF0000007 | HB_MEDIA_ERR_INSUFFICIENT_RES       | 内部内存资源不足                                                           |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF0000008 | HB_MEDIA_ERR_NO_FREE_INSTANCE       | 没有可用的instance（VPU最多32个，JPU最多64个，Audio最多32个）              |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF0000009 | HB_MEDIA_ERR_INVALID_PARAMS         | 无效的参数                                                                 |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF000000A | HB_MEDIA_ERR_INVALID_INSTANCE       | 无效的实例                                                                 |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF000000B | HB_MEDIA_ERR_INVALID_BUFFER         | 无效的buffer                                                               |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF000000C | HB_MEDIA_ERR_INVALID_COMMAND        | 无效的指令                                                                 |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF000000D | HB_MEDIA_ERR_WAIT_TIMEOUT           | 等待超时                                                                   |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF000000E | HB_MEDIA_ERR_FILE_OPERATION_FAILURE | 文件操作失败                                                               |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF000000F | HB_MEDIA_ERR_PARAMS_SET_FAILURE     | 参数设置失败                                                               |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF0000010 | HB_MEDIA_ERR_PARAMS_GET_FAILURE     | 参数获取失败                                                               |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF0000011 | HB_MEDIA_ERR_CODING_FAILED          | 编解码失败                                                                 |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF0000012 | HB_MEDIA_ERR_OUTPUT_BUF_FULL        | 输出buffer满                                                               |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF0000013 | HB_MEDIA_ERR_UNSUPPORTED_FEATURE    | 不支持的功能                                                               |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
-| 0xF0000014 | HB_MEDIA_ERR_INVALID_PRIORITY       | 不支持的优先级                                                             |
-|            |                                     |                                                                            |
-+------------+-------------------------------------+----------------------------------------------------------------------------+
++------------+-------------------------------------+---------------------------------------------------------------+
+| 错误码     | 宏定义                              | 描述                                                          |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF0000001 | HB_MEDIA_ERR_UNKNOWN                | 未知的错误                                                    |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF0000002 | HB_MEDIA_ERR_CODEC_NOT_FOUND        | 找不到对应的codec                                             |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF0000003 | HB_MEDIA_ERR_CODEC_OPEN_FAIL        | 无法打开codec设备                                             |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF0000004 | HB_MEDIA_ERR_CODEC_RESPONSE_TIMEOUT | codec响应超时                                                 |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF0000005 | HB_MEDIA_ERR_CODEC_INIT_FAIL        | codec初始化失败                                               |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF0000006 | HB_MEDIA_ERR_OPERATION_NOT_ALLOWED  | 操作不允许                                                    |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF0000007 | HB_MEDIA_ERR_INSUFFICIENT_RES       | 内部内存资源不足                                              |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF0000008 | HB_MEDIA_ERR_NO_FREE_INSTANCE       | 没有可用的instance（VPU最多32个，JPU最多64个，Audio最多32个） |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF0000009 | HB_MEDIA_ERR_INVALID_PARAMS         | 无效的参数                                                    |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF000000A | HB_MEDIA_ERR_INVALID_INSTANCE       | 无效的实例                                                    |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF000000B | HB_MEDIA_ERR_INVALID_BUFFER         | 无效的buffer                                                  |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF000000C | HB_MEDIA_ERR_INVALID_COMMAND        | 无效的指令                                                    |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF000000D | HB_MEDIA_ERR_WAIT_TIMEOUT           | 等待超时                                                      |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF000000E | HB_MEDIA_ERR_FILE_OPERATION_FAILURE | 文件操作失败                                                  |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF000000F | HB_MEDIA_ERR_PARAMS_SET_FAILURE     | 参数设置失败                                                  |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF0000010 | HB_MEDIA_ERR_PARAMS_GET_FAILURE     | 参数获取失败                                                  |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF0000011 | HB_MEDIA_ERR_CODING_FAILED          | 编解码失败                                                    |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF0000012 | HB_MEDIA_ERR_OUTPUT_BUF_FULL        | 输出buffer满                                                  |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF0000013 | HB_MEDIA_ERR_UNSUPPORTED_FEATURE    | 不支持的功能                                                  |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
+| 0xF0000014 | HB_MEDIA_ERR_INVALID_PRIORITY       | 不支持的优先级                                                |
+|            |                                     |                                                               |
++------------+-------------------------------------+---------------------------------------------------------------+
 
 .. |gop1| image:: ./media/gop1.png
    

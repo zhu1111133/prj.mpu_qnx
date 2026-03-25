@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.13.3. 配置说明" href="mcu_mcallcdd_wdg_2_configuration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -503,6 +503,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -552,6 +559,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -607,7 +628,7 @@
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.13.2.1. </span>假设和限制<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>在开启WdgEnableFlushByself的情况下，AUTOSAR 4.4.0标准接口：Wdg_SetMode及Wdg_SetTriggerConditon使用方式有所变动，具体请参考集成指导章节。</p></li>
+<li><p>在开启宏WdgEnableFlushByself的情况下，AUTOSAR 4.4.0标准接口：Wdg_SetMode及Wdg_SetTriggerCondition使用方式有所变动，具体请参考集成指导章节。</p></li>
 <li><p>在关闭宏WDG_DISABLE_ALLOWED的情况下，不能重复调用AUTOSAR 4.4.0标准接口：Wdg_Init。</p></li>
 </ul>
 </section>
@@ -617,7 +638,7 @@
 <li><p>COMMON：COMMON模块包含所有MCAL模块所需的通用文件或者定义。</p></li>
 <li><p>DET：DET 模块用于启用开发错误检测。使用的 API 函数是 Det_ReportError()。开发错误检测的激活或者停用可使用Wdg Dev Error Detection配置参数进行配置。</p></li>
 <li><p>RESOURCE：RESOURCE模块用于选择微控制器衍生产品。</p></li>
-<li><p>Os：Os模块用于操作系统配置。驱动模块需要Os来检索应用信息。</p></li>
+<li><p>OS：OS模块用于操作系统配置。驱动模块需要OS来检索应用信息。</p></li>
 <li><p>MCU：MCU 驱动程序为其他驱动软件模块所需的基本微控制器初始化、关断功能、复位和微控制器特定功能提供服务。在使用 WDG 驱动程序之前，需要初始化时钟</p></li>
 <li><p>GPT: GPT驱动程序可以为其他驱动软件模块提供定时器功能。当使用外部定时器喂狗的模式时，需要调用GPT模块的相关接口。</p></li>
 </ul>
@@ -677,7 +698,7 @@
 <section id="id6">
 <h2 id="id6"><span class="section-number">3.13.2.4. </span>描述<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
 <p>WDG驱动提供符合AUTOSAR标准的API接口和配置数据类型，同时，也会调用lowlevel driver提供的接口实现对WDG的操作。WDG STL服务于功能安全需求，为Safetylib提供Fusa接口。</p>
-<img alt="../../../_images/image150.png" class="align-center" src="../../../_images/image150.png"/>
+<img alt="../../../_images/image159.png" class="align-center" src="../../../_images/image159.png"/>
 </section>
 </section>
 

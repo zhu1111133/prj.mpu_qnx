@@ -2897,7 +2897,8 @@ static int32_t mipi_host_ipi_get_info(const struct mipi_hdev_s *hdev, mipi_host_
 	const struct mipi_host_param_s *param = &host->param;
 	const struct os_dev *dev = &hdev->osdev;
 	void __iomem *iomem = host->iomem;
-	int32_t index, ipi_max;
+	int32_t ipi_max;
+	uint32_t index;
 	uint32_t r_fatal, r_mode, r_vc, r_datatype, r_hsa, r_hbp, r_hsd, r_adv;
 
 	if (ipi_info == NULL) {
@@ -2907,14 +2908,14 @@ static int32_t mipi_host_ipi_get_info(const struct mipi_hdev_s *hdev, mipi_host_
 		return -1;
 	}
 
-	index = (int32_t)ipi_info->index;
+	index = ipi_info->index;
 	ipi_max = mipi_host_port_ipi(hdev);
-	if (index >= ipi_max) {
+	if ((int32_t)index >= ipi_max) {
 		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS] ## violation reason SYSSW_V_11.8_01
-		mipi_err(dev, "%d:ipi%d get: not suppor error\n", index, index + 1);
+		mipi_err(dev, "%d:ipi%d get: not suppor error\n", index, index + 1u);
 		return -1;
 	}
-	if (index >= (int32_t)cfg->channel_num) {
+	if (index >= cfg->channel_num) {
 		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS] ## violation reason SYSSW_V_11.8_01
@@ -2943,7 +2944,7 @@ static int32_t mipi_host_ipi_get_info(const struct mipi_hdev_s *hdev, mipi_host_
 }
 
 static void mipi_host_ipi_set_info_ex(struct mipi_hdev_s *hdev, const mipi_host_ipi_info_t *ipi_info,
-					int32_t index, uint32_t set_mask)
+					uint32_t index, uint32_t set_mask)
 {
 	struct mipi_host_s *host = &hdev->host;
 	uint32_t r_vc, r_datatype, r_hsa, r_hbp, r_hsd, r_adv;
@@ -2992,8 +2993,8 @@ static int32_t mipi_host_ipi_set_info(struct mipi_hdev_s *hdev, const mipi_host_
 	struct mipi_host_param_s *param = &host->param;
 	struct os_dev *dev = &hdev->osdev;
 	void __iomem *iomem = host->iomem;
-	int32_t index, ipi_max;
-	uint32_t set_mask;
+	int32_t ipi_max;
+	uint32_t set_mask, index;
 	uint32_t r_mode, r_vc, r_datatype, r_hsa, r_hbp, r_hsd, r_adv;
 
 	if (ipi_info == NULL) {
@@ -3003,13 +3004,13 @@ static int32_t mipi_host_ipi_set_info(struct mipi_hdev_s *hdev, const mipi_host_
 		return -1;
 	}
 
-	index = (int32_t)ipi_info->index;
+	index = ipi_info->index;
 	ipi_max = mipi_host_port_ipi(hdev);
-	if (index >= ipi_max) {
-		mipi_err(dev, "%d:ipi%d set: not suppor error\n", index, index + 1);
+	if ((int32_t)index >= ipi_max) {
+		mipi_err(dev, "%d:ipi%d set: not suppor error\n", index, index + 1u);
 		return -1;
 	}
-	if (index >= (int32_t)cfg->channel_num) {
+	if (index >= cfg->channel_num) {
 		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 		mipi_dbg(param, dev, "%d:ipi%d set: not inited warning\n", index, index + 1);
@@ -3037,7 +3038,7 @@ static int32_t mipi_host_ipi_set_info(struct mipi_hdev_s *hdev, const mipi_host_
 	}
 	//coverity[misra_c_2012_rule_13_2_violation:SUPPRESS], ## violation reason SYSSW_V_13.2_01
 	mipi_info(dev, "%d:ipi%d set: mode=0x%x,vc=0x%x,dt=0x%x,hsa=%d,hbp=%d,hsd=%d,adv=0x%x\n",
-		index, index + 1,
+		index, index + 1u,
 		mhost_getreg(host, (uint32_t)r_mode),
 		mhost_getreg(host, (uint32_t)r_vc),
 		mhost_getreg(host, (uint32_t)r_datatype),
@@ -6432,10 +6433,10 @@ int32_t hobot_mipi_host_sys_do(int32_t type, int32_t sub, struct mipi_hdev_s *hd
 			       const char *name, char *buf, int32_t count)
 {
 	if ((type >= MIPI_HOST_SYS_NUM) || (sub >= MIPI_SYS_INVALID) ||
-	    (mipi_host_sys[type].sys_do[sub] == NULL)) {
+	    (mipi_host_sys[(uint32_t)type].sys_do[(uint32_t)sub] == NULL)) {
 		return -EINVAL;
 	}
-	return mipi_host_sys[type].sys_do[sub](hdev, name, buf, count);
+	return mipi_host_sys[(uint32_t)type].sys_do[(uint32_t)sub](hdev, name, buf, count);
 }
 
 static int32_t hobot_mipi_host_phy_register(const struct mipi_hdev_s *hdev)
@@ -6549,22 +6550,22 @@ static void hobot_mipi_host_probe_socclk_init(struct mipi_hdev_s *hdev)
 	uint32_t i;
 
 	if (hdev->port < (int32_t)MIPI_HOST_CFGCLK_NUM) { /* qacfix: conversion */
-		socclk->cfgclk = g_mh_cfgclk_name[hdev->port];
+		socclk->cfgclk = g_mh_cfgclk_name[(uint32_t)hdev->port];
 	}
 
 	if (hdev->port < (int32_t)MIPI_HOST_REFCLK_NUM) { /* qacfix: conversion */
-		socclk->refclk = g_mh_refclk_name[hdev->port];
+		socclk->refclk = g_mh_refclk_name[(uint32_t)hdev->port];
 	}
 
 	if (hdev->port < (int32_t)MIPI_HOST_IPICLK_NUM) { /* qacfix: conversion */
 		for (i = 0; i < (uint32_t)MIPI_HOST_HW_IPI_MAX; i++) {
-			socclk->ipiclk[i] = g_mh_ipiclk_name[hdev->port][i];
+			socclk->ipiclk[i] = g_mh_ipiclk_name[(uint32_t)hdev->port][i];
 		}
 	}
 
 	if (hdev->port < (int32_t)MIPI_HOST_ADDCLK_NUM) { /* qacfix: conversion */
 		for (i = 0; i < MIPI_HOST_ADDCLK_NUM; i++) {
-			socclk->addclk[i] = g_mh_addclk_name[hdev->port][i];
+			socclk->addclk[i] = g_mh_addclk_name[(uint32_t)hdev->port][i];
 		}
 	}
 }
@@ -6778,7 +6779,7 @@ int32_t hobot_mipi_host_probe_do(struct mipi_hdev_s *hdev)
 	if (hdev == NULL) {
 		return -EINVAL;
 	}
-	if ((hdev->port >= MIPI_HOST_MAX_NUM) || (g_hdev[hdev->port] != NULL)) {
+	if ((hdev->port >= MIPI_HOST_MAX_NUM) || (g_hdev[(uint32_t)hdev->port] != NULL)) {
 		return -EBUSY;
 	}
 	host = &hdev->host;
@@ -6823,7 +6824,7 @@ int32_t hobot_mipi_host_probe_do(struct mipi_hdev_s *hdev)
 
 	hobot_mipi_host_diag_report_status(hdev, 0, 1);
 
-	g_hdev[hdev->port] = hdev;
+	g_hdev[(uint32_t)hdev->port] = hdev;
 
 	return 0;
 }
@@ -6848,7 +6849,7 @@ void hobot_mipi_host_remove_do(struct mipi_hdev_s *hdev)
 {
 	struct mipi_host_s *host;
 
-	if ((hdev == NULL) || (g_hdev[hdev->port] == NULL)) {
+	if ((hdev == NULL) || (g_hdev[(uint32_t)hdev->port] == NULL)) {
 		return;
 	}
 	host = &hdev->host;
@@ -6861,7 +6862,7 @@ void hobot_mipi_host_remove_do(struct mipi_hdev_s *hdev)
 	mipi_host_apb_enable(hdev, 0);
 	(void)mipi_host_configure_clk(hdev, hdev->host.socclk.cfgclk, 0, 0);
 
-	g_hdev[hdev->port] = NULL;
+	g_hdev[(uint32_t)hdev->port] = NULL;
 
 	return;
 }

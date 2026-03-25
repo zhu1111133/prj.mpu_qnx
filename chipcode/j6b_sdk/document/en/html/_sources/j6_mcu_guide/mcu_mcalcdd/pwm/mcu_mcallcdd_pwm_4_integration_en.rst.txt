@@ -105,13 +105,9 @@ PwmHwChannels
 
 |image9|
 
-|image10|
-
 **Container PwmModule**
 
 List of configuring PWM hardware IP
-
-Contains 2 sub containers
 
 Pwm Module Id
 
@@ -127,7 +123,7 @@ PwmHwChannels
 
    Hardware PWM channel list
 
-|image11|
+|image10|
 
 **Container PwmHwChannels**
 
@@ -150,7 +146,7 @@ Channel Period
    PWM Period
 
 
-   The value of this configuration parameter is equal to the channel clock frequency divided by the desired PWM frequency. On the J6X platform, the channel clock frequency is calculated as 200 MHz (PWM IP clock) divided by (Channel Clock Div Ratio + 1). For example, if the desired PWM frequency is 500 Hz and the Channel Clock Div Ratio for this channel is configured as 1,  the value of this configuration parameter would be 200,000,000 / (1 + 1) / 500 = 200,000
+   The value of this configuration parameter is equal to the channel clock frequency divided by the desired PWM frequency. On the J6X platform, the channel default clock frequency is calculated as 200 MHz (PWM IP clock) divided by (Channel Clock Div Ratio + 1). For example, if the desired PWM frequency is 500 Hz and the Channel Clock Div Ratio for this channel is configured as 1,  the value of this configuration parameter would be 200,000,000 / (1 + 1) / 500 = 200,000(PWM clock frequency settings are documented in the :ref:`3.10.5.1.Configurations <Clock Config>` section.).
 
 
 Channel Edge Mode
@@ -182,15 +178,23 @@ Channel Interrupt Notification Enable
 
    Interrupt notification function enable
 
-Interrupt Notifction Callback function
+.. attention::
+
+   There are two types of PWM interrupt handler functions: Pwm_PwmxIsr and Pwm_PwmxChIsr, where x represents the PWM IP number. Pwm_PwmxIsr handles interrupts for all channels of the IP, while Pwm_PwmxChIsr handles interrupts for a specific channel. 
+
+   If all PWM channels on the same IP address have no input and are only used for output, then Pwm_PwmxIsr is applicable.
+
+   If some PWM channels on the same IP are used for PWM output and others for ICU input, then Pwm_PwmxChIsr is applicable to avoid conflicts with the ICU channels.  It's important to note that the Pwm_PwmxChIsr parameter refers to the hardware channel number.
+
+Interrupt Notification Callback function
 
    The name of the interrupt notification function
 
-Channel Dma complete Notification Enable
+Channel DMA complete Notification Enable
 
    DMA transmission completion notification enable
 
-Dma Cmplt Callback function
+DMA Cmplt Callback function
 
    DMA transmission completion notification function name
 
@@ -248,18 +252,18 @@ Memmap
 |                                       | section**     |                         |
 +---------------------------------------+---------------+-------------------------+
 |                                       |               | Start of Memory Section |
-| Pwm_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration | for Config Data         |
+| Pwm_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration | for Config Data.        |
 |                                       | Data          |                         |
 +---------------------------------------+---------------+-------------------------+
 |                                       |               | End of Memory Section   |
-| Pwm_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data         |
+| Pwm_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data.        |
 |                                       | Data          |                         |
 +---------------------------------------+---------------+-------------------------+
 | Pwm_START_SEC_CODE                    | Code          | Start of memory Section |
-|                                       |               | for Code                |
+|                                       |               | for Code.               |
 +---------------------------------------+---------------+-------------------------+
 | Pwm_STOP_SEC_CODE                     | Code          | End of memory Section   |
-|                                       |               | for Code                |
+|                                       |               | for Code.               |
 +---------------------------------------+---------------+-------------------------+
 |                                       | Variable      | Used for variables,     |
 | Pwm_START_SEC_VAR_CLEARED_UNSPECIFIED |               | structures, arrays.     |
@@ -271,10 +275,10 @@ Memmap
 | Pwm_STOP_SEC_VAR_CLEARED_UNSPECIFIED  |               |                         |
 +---------------------------------------+---------------+-------------------------+
 |                                       | Constant      | Start of Memory Section |
-| Pwm_START_SEC_VAR_CONST_UNSPECIFIED   |               | for Constant Data       |
+| Pwm_START_SEC_VAR_CONST_UNSPECIFIED   |               | for Constant Data.      |
 +---------------------------------------+---------------+-------------------------+
 |                                       | Constant      | End of Memory Section   |
-| Pwm_STOP_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data       |
+| Pwm_STOP_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data.      |
 +---------------------------------------+---------------+-------------------------+
 |                                       | Variable      | Used for variables,     |
 | Pwm_START_SEC_VAR_INIT_UNSPECIFIED    |               | structures, arrays.     |

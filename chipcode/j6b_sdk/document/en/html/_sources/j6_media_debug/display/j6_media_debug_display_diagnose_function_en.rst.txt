@@ -1,22 +1,22 @@
 IDU Diagnostic Function
-============================
+========================
 
 Function Description
--------------------------
+---------------------
 
 The IDU module adds a data stream status diagnostic function:
 
 Main implementation:
 
 
--  The diagnostic module ID for IDU0 is 733
+-  IDU0 status diagnostic module ID is 733
 
 
 -  Send a stream-on event when the IDU front-end has data input and output is normal
 
--  Send a stream-off event when the IDU front-end data is interrupted or output is interrupted
+-  Send a stream-off event when the IDU front-end data or output is interrupted
 
--  Diagnostic events are sent to the MCU via the diagnostic channel. Upon receiving the event, the MCU can customize processing in the "ModuleMain_MappedDisplayNcfCustomHandle" callback interface:
+-  Diagnostic events are sent to the MCU via the diagnostic channel. After the MCU receives the event, custom processing can be defined in the "ModuleMain_MappedDisplayNcfCustomHandle" callback interface:
 
 .. code:: shell
 
@@ -32,17 +32,17 @@ Main implementation:
       return (Std_ReturnType)E_OK;
    }
 
--  Stream-on, front-end stream-off, and output stream-off events can be distinguished by EventState and payload:
+-  Stream-on, front-end stream-off, and output stream-off events can be distinguished by EventState and Payload:
 
-   - IDU number is specified by payload[0]
+   - IDU number is specified by Payload[0]
 
-   - When EventState is 1, and both payload[1] and payload[2] are 0, it indicates a stream-on event
+   - When EventState is 1 and both Payload[1] and Payload[2] are 0, it indicates a stream-on event
 
-   - When EventState is 2, and payload[1] is set to 1, it indicates front-end data stream interruption of the IDU
+   - When EventState is 2 and Payload[1] is set to 1, it indicates IDU front-end data stream-off
 
-   - When EventState is 2, and payload[2] is set to 1, it indicates output stream interruption of the IDU
+   - When EventState is 2 and Payload[2] is set to 1, it indicates IDU output stream-off
 
--  IDU data stream diagnosis can be enabled via configuration, along with detection frame count, defaulting to ten frames, which can be configured through the configuration file:
+-  IDU data stream diagnosis can be enabled or disabled via configuration, and detection frame count is configurable (default is 10 frames), which can be set through the configuration file:
 
 .. code:: shell
 
@@ -53,29 +53,22 @@ Main implementation:
       }
 
 IDU Diagnostic Related Logs
------------------------------
+----------------------------
 
-MCU logs when sending stream-on events are as follows. Payload[1] and Payload[2] are both 0, indicating normal data. The EventState parameter in the MCU callback is 1.
+
+The MCU log when sending a stream-start event is as follows. Both Payload[1] and Payload[2] are 0, indicating normal data. The EventState parameter in the MCU callback is 1.
 
 .. code:: shell
 
    [011805.485157 0][M][time_6: 011799 s, 521 ms] Recv kernel ncf event: 733-19-Fixed (65535, 65535, 65535), Payload(0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0)
-   [011805.486757 0]Customr handle(125, 2, 1)
+   [011805.486757 0]Customer handle(125, 2, 1)
 
-   [012063.170129 0][M][time_6: 012057 s, 205 ms] Recv kernel ncf event: 734-19-Fixed (65535, 65535, 65535), Payload(1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0)
-   [012063.171729 0]Customr handle(125, 2, 1)
-
-MCU logs when sending stream-off events are as follows. Payload[1] being 1 indicates front-end data stream interruption of the IDU, and Payload[2] being 1 indicates output stream interruption of the IDU. The EventState parameter in the MCU callback is 2.
+The MCU log when sending a stream-stop event is as follows. Payload[1] being 1 indicates IDU front-end data interruption, and Payload[2] being 1 indicates IDU output interruption. The EventState parameter in the MCU callback is 2.
 
 .. code:: shell
 
    [011809.101149 0][M][time_3: 011803 s, 136 ms] Recv kernel ncf event: 733-19-Occur (65535, 65535, 65535), Payload(0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0)
-   [011809.102749 0]Customr handle(125, 2, 2)
+   [011809.102749 0]Customer handle(125, 2, 2)
    [011809.161476 0][M][time_3: 011803 s, 196 ms] Recv kernel ncf event: 733-19-Occur (65535, 65535, 65535), Payload(0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0)
-   [011809.163076 0]Customr handle(125, 2, 2)
-
-   [012066.796203 0][M][time_3: 012060 s, 828 ms] Recv kernel ncf event: 734-19-Occur (65535, 65535, 65535), Payload(1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0)
-   [012066.797803 0]Customr handle(125, 2, 2)
-   [012066.856528 0][M][time_3: 012060 s, 892 ms] Recv kernel ncf event: 734-19-Occur (65535, 65535, 65535), Payload(1 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0)
-   [012066.858128 0]Customr handle(125, 2, 2)
+   [011809.163076 0]Customer handle(125, 2, 2)
 

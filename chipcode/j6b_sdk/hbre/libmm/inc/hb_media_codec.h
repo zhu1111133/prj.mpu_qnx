@@ -5192,7 +5192,7 @@ typedef struct _media_codec_callback {
  * @param[in]       user data
  * @param[out]      vlc buffer size
  *
- * - Note: It's only useful for xj3.
+ * - Note: It's only useful for XJ3/J6.
  * - Encoding: Support.
  * - Decoding: unsupport.
  * - Default: 0

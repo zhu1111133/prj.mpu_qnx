@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2019 Horizon Robotics, Inc.
@@ -105,6 +106,15 @@
 #define SONY_FAULT_CLEAR_REG1	0xBF49
 #define SONY_FAULT_CLEAR_REG2	0xBF4A
 #define SONY_FAULT_CLEAR_REG3	0xBF4B
+#define BUF_LEN					(128)
+typedef struct {
+	uint16_t sp1_high;
+	uint16_t sp1_low;
+	uint16_t sp2_high;
+	uint16_t sp2_low;
+	uint16_t again;
+	uint16_t dgain;
+} line_gain_control_t;
 
 // fault notification mode select
 static uint32_t fault_notification_mode_setting[] = {
@@ -680,6 +690,32 @@ enum sony_subid {
 	CAMERA_SONY_ROM_CRC_1BIT_DATA_ERROR,
 	CAMERA_SONY_ROM_CRC_2BIT_DATA_ERROR,
 	CAMERA_SONY_ROM_CRC_1BIT_ADDRE_ERROR,
+};
+
+static uint32_t ae_reg_array_base[] = {
+    0x9C08, 0x26,  //IMX623_SP1_high
+    0x9C09, 0x02,
+    0x9C0A, 0x00,  //IMX623_SP1_low
+    0x9C0B, 0x00,
+    0x9C10, 0x26,  //IMX623_SP2_high
+    0x9C11, 0x02,
+    0x9C12, 0x00,  //IMX623_SP2_low
+    0x9C13, 0x00,
+    0x9C18, 0xb4,  //FME_SENSAGAIN
+    0x9C19, 0x00,
+    0x9C20, 0x00,  //FME_SENSDGAIN
+    0x9C21, 0x00,
+};
+
+static uint32_t awb_reg_array_base[] = {
+    0x9C28, 0x00,  //FULLMWBGAIN_R
+    0x9C29, 0x01,
+    0x9C2A, 0x00,  //FULLMWBGAIN_GR
+    0x9C2B, 0x01,
+    0x9C2C, 0x00,  //FULLMWBGAIN_GB
+    0x9C2D, 0x01,
+    0x9C2E, 0x00,  //FULLMWBGAIN_B
+    0x9C2F, 0x01,
 };
 
 static uint32_t unlock_flash_write_setting[] = {

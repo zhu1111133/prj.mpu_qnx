@@ -50,6 +50,7 @@
 #include <of_fdt.h>
 #include <mbox_os.h>
 #include "mbox_platform.h"
+#include "hb_powman.h"
 #endif
 
 #include "ipc_os.h"
@@ -92,6 +93,9 @@ struct ipc_priv_dev_data {
 	osal_mutex_t notify_mutex_lock;/**< notify mutex lock*/
 #endif
 	int32_t (*rx_cb)(int32_t instance, int32_t budget);/**< upper layer Rx callback function*/
+#if defined(__QNX__)
+	struct hb_powman *powman;
+#endif
 };
 
 /**
@@ -103,10 +107,20 @@ static struct ipc_priv_dev_data* g_ipc_local_inst[INS_ENABLE_NUM];/**< private d
 
 
 #if defined(__QNX__)
+static int32_t hb_ipc_suspend(struct device *dev);
+static int32_t hb_ipc_resume(struct device *dev);
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
+static struct hb_powman_pm_ops ipc_pm_ops = {
+	.suspend = hb_ipc_suspend,
+	.resume = hb_ipc_resume,
+};
+#endif
+
+#if defined(__QNX__)
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 bool is_instance_enabled(int32_t instance)
 {
-	if (instance >= INS_ENABLE_NUM) {
+	if ((instance >= INS_ENABLE_NUM) || (instance < 0 )) {
 		return false;
 	}
 
@@ -126,6 +140,7 @@ static void ipc_shm_softirq(int32_t arg)
 	int32_t instance = arg;
 	struct ipc_priv_dev_data *priv_ipc_data;
 
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	priv_ipc_data = g_ipc_local_inst[instance];
 	if (priv_ipc_data == NULL || priv_ipc_data->state != IPC_SHM_INSTANCE_ENABLED) {
 		ipc_warn("instance %d is offline.\n", instance);
@@ -362,6 +377,7 @@ int32_t ipc_os_init(int32_t instance, const struct ipc_instance_cfg *cfg,
 	}
 	g_ipc_local_inst[instance]->pdev = dev;
 #endif
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	priv_ipc_data = g_ipc_local_inst[instance];
 	if (priv_ipc_data == NULL || priv_ipc_data->state == IPC_SHM_INSTANCE_ENABLED) {
 		ipc_err("instance %d has opened\n", instance);
@@ -552,6 +568,7 @@ int32_t ipc_os_free(int32_t instance)
 	struct ipc_priv_dev_data *priv_ipc_data;
 	uint64_t virt_addr;
 
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	priv_ipc_data = g_ipc_local_inst[instance];
 	if (priv_ipc_data == NULL || priv_ipc_data->state == IPC_SHM_INSTANCE_DISABLED) {
 		ipc_err("instance %d ipc mbox has been closed\n", instance);
@@ -627,6 +644,7 @@ int32_t ipc_os_free(int32_t instance)
  */
 uint64_t ipc_os_get_data_local_shm(int32_t instance)
 {
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	return g_ipc_local_inst[instance]->ipc_shm_info.custom_cfg.data_local_addr;
 }
 
@@ -644,6 +662,7 @@ uint64_t ipc_os_get_data_local_shm(int32_t instance)
  */
 uint64_t ipc_os_get_data_remote_shm(int32_t instance)
 {
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	return g_ipc_local_inst[instance]->ipc_shm_info.custom_cfg.data_remote_addr;
 }
 
@@ -661,6 +680,7 @@ uint64_t ipc_os_get_data_remote_shm(int32_t instance)
  */
 uint64_t ipc_os_get_ctrl_local_shm(int32_t instance)
 {
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	return g_ipc_local_inst[instance]->ipc_shm_info.custom_cfg.ctrl_local_addr;
 }
 
@@ -678,6 +698,7 @@ uint64_t ipc_os_get_ctrl_local_shm(int32_t instance)
  */
 uint64_t ipc_os_get_ctrl_remote_shm(int32_t instance)
 {
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	return g_ipc_local_inst[instance]->ipc_shm_info.custom_cfg.ctrl_remote_addr;
 }
 
@@ -706,6 +727,7 @@ int32_t ipc_os_mbox_notify(int32_t instance)
 #endif
 	struct ipc_priv_dev_data *priv_ipc_data;
 
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	priv_ipc_data = g_ipc_local_inst[instance];
 	if (priv_ipc_data == NULL || priv_ipc_data->state != IPC_SHM_INSTANCE_ENABLED) {
 		ipc_warn("instance %d is offline.\n", instance);
@@ -812,6 +834,7 @@ int32_t ipc_os_get_def_shm_info(int32_t instance, struct ipc_instance_info *def_
 		return ret;
 	}
 #endif
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	priv_ipc_data = g_ipc_local_inst[instance];
 	if (priv_ipc_data == NULL) {
 		ipc_err("ipc ins[%d] priv ipc data is null\n", instance);
@@ -893,8 +916,8 @@ static int32_t check_ipc_shm_addr(struct ipc_priv_dev_data *ipc_dev)
 					//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 					//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 					ipc_dbg("Reserverd ipc_mcu_ddr start 0x%llx, size 0x%llx\n",
-							ipc_mcu_res.start,
-							resource_size(&ipc_mcu_res));
+							(long long unsigned int)ipc_mcu_res.start,
+							(long long unsigned int)resource_size(&ipc_mcu_res));
 				}
 			} else {
 				ipc_dbg("Reserverd ipc_mcu_ddr node is disabled, please enable it\n");
@@ -919,8 +942,8 @@ static int32_t check_ipc_shm_addr(struct ipc_priv_dev_data *ipc_dev)
 					//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 					//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 					ipc_dbg("Reserverd ipc_oth_ddr start 0x%llx, size 0x%llx\n",
-						ipc_oth_res.start,
-						resource_size(&ipc_oth_res));
+						(long long unsigned int)ipc_oth_res.start,
+						(long long unsigned int)resource_size(&ipc_oth_res));
 				}
 			} else {
 				ipc_dbg("Reserverd ipc_oth_ddr node is disabled, please enable it\n");
@@ -951,8 +974,8 @@ static int32_t check_ipc_shm_addr(struct ipc_priv_dev_data *ipc_dev)
 					//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 					//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 					ipc_dbg("reserved ipc_sram start 0x%llx, size 0x%llx\n",
-						ipc_sram_res.start,
-						resource_size(&ipc_sram_res));
+						(long long unsigned int)ipc_sram_res.start,
+						(long long unsigned int)resource_size(&ipc_sram_res));
 				}
 			} else {
 				ipc_dbg("reserved ipc_sram node is disabled\n");
@@ -1020,6 +1043,7 @@ uint32_t ipc_os_get_ins_irq(int32_t instance)
 {
 	struct mbox_chan_cfg *chancfg;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	chancfg = (struct mbox_chan_cfg *)g_ipc_local_inst[instance]->mchan->con_priv;
 	return chancfg->irq;
 }
@@ -1272,6 +1296,7 @@ static int32_t get_ipc_def_shm_resource(struct udevice *pdev,
 #if defined(IPC_LINUX_KERNEL)
 static int32_t hb_ipc_probe(struct platform_device *pdev)
 #elif defined(__QNX__)
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int32_t hb_ipc_probe(struct platform_device *pdev)
@@ -1286,6 +1311,10 @@ static int32_t hb_ipc_probe(struct udevice *pdev)
 #if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	struct device *dev = &pdev->dev;
 	struct device_node *ipc_node;// mailbox node
+#endif
+#if defined(__QNX__)
+	struct hb_powman *powman;
+	char name[NAME_MAX_LEN];
 #endif
 	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_02
 	ipc_dbg("ipc dev probe...\n");
@@ -1376,6 +1405,19 @@ static int32_t hb_ipc_probe(struct udevice *pdev)
 #if defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	ipc_shm_mutex_init();
 #endif
+
+#if defined(__QNX__)
+	(void)snprintf(name, NAME_MAX_LEN, "%s_%d", dev_name(dev), getpid());
+	powman = hb_powman_register(dev, name, (int32_t)HB_PM_PRIORITY_DEVICE_DRIVER_LOWEST + 92, &ipc_pm_ops);
+	if (IS_ERR_OR_NULL(powman)) {
+		ipc_err("Failed to register hobot power manangement\n");
+		ret = (int32_t)PTR_ERR(powman);
+		osal_kfree(ipc_dev->ctrldump);
+		osal_kfree(ipc_dev);
+		return ret;
+	}
+	ipc_dev->powman = powman;
+#endif
 	g_ipc_local_inst[ipc_dev->instance] = ipc_dev;
 	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 	ipc_dbg("ipc dev ins[%d] probe end\n", ipc_dev->instance);
@@ -1412,9 +1454,14 @@ static int32_t hb_ipc_remove(struct udevice *pdev)
 		return -ENODEV;
 	}
 
+#ifdef __QNX__
+	hb_powman_unregister(ipc_dev->powman);
+#endif
+
 #if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_kfree(ipc_dev->ctrldump);
 #endif
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	g_ipc_local_inst[ipc_dev->instance] = NULL;
 	memset(ipc_dev, 0x00, sizeof(struct ipc_priv_dev_data));
 #if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
@@ -1426,7 +1473,7 @@ static int32_t hb_ipc_remove(struct udevice *pdev)
 	return ret;
 }
 
-#if defined(IPC_LINUX_KERNEL)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 static int32_t hb_ipc_suspend(struct device *dev)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
@@ -1497,7 +1544,9 @@ static int32_t hb_ipc_resume(struct device *dev)
 
 	return ret;
 }
+#endif
 
+#if defined(IPC_LINUX_KERNEL)
 static const struct dev_pm_ops hb_ipc_pm_ops;
 static SIMPLE_DEV_PM_OPS(hb_ipc_pm_ops, hb_ipc_suspend, hb_ipc_resume);
 

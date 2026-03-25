@@ -19,7 +19,7 @@ J6B上Camera接入后，进入后级模块处理，其数据流通路主要相�
 -  CIM: RX接入，可online输出到ISP(RAW)与PYM0/PYM4(YUV)，也可offline下DDR（cim0 IPI0 main通道除外），之后各模块通过DDR读取使用数据流。
 
 -  ISP: 1个ISP设备，支持2路online+8路offline输入。BASE版本最大支持4K@80fps处理，PLUS版本最大支持4K@90fps处理
--  
+
 -  PYM: 2个PYM设备，其中PYM0/PYM4为全功能模块支持online/offline，pym0可以达到640M pix/s处理，pym4可以达到320M pix/s
 
 -  GDC: 1个GDC设备，只支持offline方式，4K@30fps处理。
@@ -63,14 +63,12 @@ PYM    Pyramid                                金字塔处理模块: 图像缩�
 GDC    Geometric Distortion Correction        几何畸变校正模块
 VPF    Video Process Framework(VIN+ISP+PYM..) 视频处理管理模块
 VIO    Video In/Out (VIN+VPM)                 视频输入/输出模块
-STITCH Stitch hardware Module                 图像拼接处理模块
 CAMSYS Camera System (Camera+VPF)             相机图像系统
 ====== ====================================== ===========================================
 
 .. |image0| image:: media/image1_j6b.png
 
-.. |image1| image:: media/image2.jpeg
-
+.. |image1| image:: media/image2_6b.png
 
 .. |image2| image:: media/image3.jpeg
 

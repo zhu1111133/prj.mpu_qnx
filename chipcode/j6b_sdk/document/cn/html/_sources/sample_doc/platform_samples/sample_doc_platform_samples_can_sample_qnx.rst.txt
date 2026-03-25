@@ -1,4 +1,4 @@
-can transfer sample
+Can transfer sample
 =====================
 
 功能概述
@@ -139,9 +139,9 @@ MCU侧CAN2IPC源码目录：mcu/Service/HouseKeeping/can_ipc/src/hb_CAN2IPC.c
 
 - 源码中hb_CAN2IPC_MainFunction函数被OS周期性调用，其内部通过调用hb_CAN2IPC_Proc 函数将指定的CAN控制器数据通过IPC转发到Acore。
 
-- hb_CAN2IPC_Proc 函数中三个传入参数分别为：CAN控制器、ipc instance、ipc 指定instance下的虚拟chennel。
+- hb_CAN2IPC_Proc 函数中三个传入参数分别为：CAN控制器、IPC instance、IPC 指定instance下的虚拟channel。
 
-如下示例代码将CAN4和CAN6分别通过ipc intance0的channel4和 intance0的channel6分别转发给Acore。
+如下示例代码将CAN4和CAN5分别通过IPC intance0的channel4和 intance0的channel6分别转发给Acore。
 
 .. code:: shell
 
@@ -188,7 +188,7 @@ sample 目录结构如下：
 
 node.json负责创建虚拟CAN设备节点给CANHAL API访问。关键配置选项包括：
 
-- channel_id字段指定该虚拟CAN设备从ipc配置文件ipcf_channel.json中哪一个节点获取数据。
+- channel_id字段指定该虚拟CAN设备从ipcf配置文件ipcf_channel.json中哪一个节点获取数据。
 
 - target字段表示该虚拟CAN设备节点的名称，CANHAL API通过该名称访问指定的节点。
 
@@ -199,32 +199,32 @@ node.json负责创建虚拟CAN设备节点给CANHAL API访问。关键配置选�
         {
           "nodes" : [
             {
-             "id" : 0,
+              "id" : 0,
               "enable" : true,
               "mode_comment" : "value_table: R, W, RW",
               "mode" : "R",
               "target" : "chassis",
               "io_channel" : {
-               "device_type_comment" : "value_table: can, eth, ipcf, spi",
-               "device_type" : "ipcf",
-               "channel_id" : 0
-             },
-             "raw_protocol" : "built_1.0"
+              "device_type_comment" : "value_table: can, eth, ipcf, spi",
+              "device_type" : "ipcf",
+              "channel_id" : 0
+              },
+              "raw_protocol" : "built_1.0"
            },
            {
-             "id" : 1,
-             "enable" : false,
-             "mode_comment" : "value_table: R, W, RW",
-             "mode" : "R",
-            "target" : "radar",
-            "io_channel" : {
+              "id" : 1,
+              "enable" : false,
+              "mode_comment" : "value_table: R, W, RW",
+              "mode" : "R",
+              "target" : "radar",
+              "io_channel" : {
               "device_type_comment" : "value_table: can, eth, ipcf, spi",
-               "device_type" : "ipcf",
-               "channel_id" : 1
-             },
-             "raw_protocol" : "built_1.0"
+              "device_type" : "ipcf",
+              "channel_id" : 1
+              },
+              "raw_protocol" : "built_1.0"
            }
-         ]
+          ]
         }
 
 ipcf_channel.json将node.json中用到的ipc节点映射到具体的instance和channel。
@@ -238,43 +238,405 @@ ipcf_channel.json将node.json中用到的ipc节点映射到具体的instance和c
             {
               "id" : 0,
               "channel" : {
-               "name" : "chassis",
-               "instance": 0,
-               "channel": 4,
-               "fifo_size": 64000,
-              "fifo_type": 0,
-               "pkg_size_max": 4096,
-               "dev_path":"/dev/ipcdrv",
-               "dev_name":"ipcdrv",
-               "recv_timeout" : 4000
-              }
-            },
-            {
-             "id" : 1,
-             "channel" : {
-                "name" : "radar",
+              "name" : "chassis",
               "instance": 0,
-               "channel": 6,
-               "fifo_size": 64000,
+              "channel": 4,
+              "fifo_size": 64000,
               "fifo_type": 0,
               "pkg_size_max": 4096,
               "dev_path":"/dev/ipcdrv",
               "dev_name":"ipcdrv",
               "recv_timeout" : 4000
-             }
-            }
+              }
+            },
+            {
+              "id" : 1,
+              "channel" : {
+              "name" : "radar",
+              "instance": 0,
+              "channel": 6,
+              "fifo_size": 64000,
+              "fifo_type": 0,
+              "pkg_size_max": 4096,
+              "dev_path":"/dev/ipcdrv",
+              "dev_name":"ipcdrv",
+              "recv_timeout" : 4000
+              }
+          }
         ]
         }
 
-channels.json指定ipc配置文件，用户一般不需要更改。
+channels.json指定ipcf配置文件，用户一般不需要更改。
 
 .. code:: shell
 
         {
           "io_channels" : {
-           "ipcf" : "./config/ipcf_channel.json"
-         }
+          "ipcf" : "./config/ipcf_channel.json"
+          }
         }
+
+API说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+CanHal API接口基本特性：
+
+- 支持多通道并行传输，CanHal通过target参数决定获取哪一个CAN通道的数据。
+
+- 支持多进程，各个进程可以分别读取不同通道CAN数据。但是不支持多个进程或者线程读取同一个CAN通道数据。
+
+- 支持用户通过传入target参数获取CAN frame数据(核心功能)。
+
+- 支持用户通过传入target参数获取raw数据(调试功能，暂不启用)。
+
+- 支持用户通过传入target参数发送raw数据(调试功能，暂不启用)。
+
+- 支持用户通过传入target参数发送CAN frame数据(调试功能，暂不启用)。
+
+- 支持CAN/CANFD类型的数据。
+
+- 由于转发数据来自于MCU侧，因此Acore CanHal与MCU侧固件配合使用。MCU固件指定转发哪些CAN通道、转发周期等配置。
+
+
+Acore应用程序通过CanHal获取MCU侧CAN帧的流程伪代码如下：
+
+.. code:: shell
+
+        int main(int argc, char *argv[])
+        {
+            canInit();
+            while(Is_running)
+            {
+                struct canframe *frame = malloc(MAX_RX_BUF_SIZE);
+                canRecvMsgFrame(target, frame, &pack);
+                printf("*********************************************\n");
+                printf("[%s] [pack]length: %d soc_ts: %ld mcu_ts: %ld\n", target, pack.data_num, pack.soc_ts, pack.mcu_ts);
+                struct canframe *frame_1 = frame;
+                for (int frame = 0; frame < pack.data_num; frame++)
+                {
+                    /*Echo received data info*/
+                    printf("[canhal_get] [%s] [canframe] canid is 0x%08x timestamp is 0x%lx data is:\n",\
+                            target, frame_1->canid,frame_1->time_stamp);
+                    for(int byte = 0; byte < frame_1->len; byte++){
+                        printf(" 0x%x ",frame_1->data[byte]);
+                    }
+                    printf("\n");
+                    frame_1++;
+                }
+                free(frame);
+            }
+            canDeInit();
+            return 0;
+        }
+
+- 首先执行canInit()完成初始化，然后调用 canRecvMsgFrame()从指定通道获取当前传输过来的一包CAN数据，其中target参数为json文件中配置好的通道。
+
+- 其中，pack信息包含这一包数据的信息，包括CAN帧数量、mcu侧的时间戳以及Acore侧的Monotonic时间戳等信息。
+
+- CanHal会从这一包ipc数据中解析出CAN帧，用户通过frame指针读取出所有CAN帧。
+
+- 最后执行canDeInit()释放资源。
+
+
+CanHal 各个API具体介绍如下：
+
+canInit
+"""""""""""""""""
+
+【函数声明】
+
+int canInit();
+
+【参数描述】
+
+- N/A
+
+【返回值】
+
+- 0：成功
+
+- 非0：失败，返回错误码
+
+
+..
+
+【功能描述】
+
+任务的初始化，申请相关的资源
+
+
+
+
+
+
+
+【示例代码】
+
+.. code:: c
+
+   ret = canInit();
+   if (ret < 0)
+   {
+      printf("INIT ERROR!\n");
+      return ret;
+   }
+
+canDeInit
+"""""""""""""""""
+
+【函数声明】
+
+void canDeInit();
+
+【参数描述】
+
+- [IN] N/A
+
+..
+
+【返回值】
+
+- N/A
+
+..
+
+【功能描述】
+
+功能注销，释放相关资源
+
+
+
+
+
+
+
+【示例代码】
+
+.. code:: c
+      
+   ret = canInit();
+   if (ret < 0)
+   {
+      printf("INIT ERROR!\n");
+      return ret;
+   }
+   canDeInit();
+
+canRecvMsgRaw
+"""""""""""""""""
+
+【函数声明】
+
+int canRecvMsgRaw(const char \*target, uint8_t \*rx_buf, struct pack_info \*pack);
+
+【参数描述】
+
+- [IN] target：目标节点
+
+- [OUT] rx_buf：接收数据指针
+
+- [OUT] pack：包信息指针
+
+..
+
+【返回值】
+
+- 0：成功
+
+- 非0：失败，返回错误码
+
+
+
+【功能描述】
+
+接收原始数据(调试功能，暂不启用)
+
+
+
+
+
+
+
+【示例代码】
+
+.. code:: c
+      
+   strcpy(target, argv[1]);
+   canRecvMsgRaw(target, rx_buf, &pack);
+
+canSendMsgRaw
+"""""""""""""""""
+
+【函数声明】
+
+int canSendMsgRaw(const char \*target, uint8_t \*tx_buf, struct pack_info \*pack);
+
+【参数描述】
+
+- [IN] target：目标节点
+
+- [IN] tx_buf：发送数据指针
+
+- [IN] pack：包信息指针
+
+
+..
+
+【返回值】
+
+- 0或者正数：成功发送的数据量
+
+- 负数：失败
+
+
+..
+
+【功能描述】
+
+发送原始数据(调试功能，暂不启用)
+
+
+
+
+
+
+
+【示例代码】
+
+.. code:: c
+      
+   strcpy(target, argv[1]);
+   canSendMsgRaw(target, rx_buf, &pack);
+
+canRecvMsgFrame
+"""""""""""""""""
+
+【函数声明】
+
+int canRecvMsgFrame(const char \*target, struct canframe \*frame, struct pack_info \*pack);
+
+【参数描述】
+
+- [IN] target：目标节点
+
+- [OUT] frame：CAN帧地址
+
+- [OUT] pack：包信息指针
+
+..
+
+【返回值】
+
+- 0：成功
+
+- 非0：失败，返回错误码
+
+
+
+【功能描述】
+
+接收CAN帧数据
+
+
+
+
+
+
+
+【示例代码】
+
+.. code:: c
+      
+   strcpy(target, argv[1]);
+   canRecvMsgFrame(target, frame, &pack);
+
+canSendMsgFrame
+"""""""""""""""""
+
+【函数声明】
+
+int canSendMsgFrame(const char \*target, struct canframe \*frame, struct pack_info \*pack);
+
+【参数描述】
+
+- [IN] target：目标节点
+
+- [IN] tx_buf：发送数据指针
+
+- [IN] pack：包信息指针
+
+
+..
+
+【返回值】
+
+- 0或者正数：成功发送的数据量
+
+- 负数：失败
+
+
+..
+
+【功能描述】
+
+发送CAN帧数据(调试功能，暂不启用)
+
+
+
+
+
+
+
+【示例代码】
+
+.. code:: c
+      
+   strcpy(target, argv[1]);
+   canSendMsgFrame(target, tx_buf, &pack);
+
+
+
+
+.. _CanHal_Error_code:
+
+CanHal API Error code
+"""""""""""""""""""""
+
+.. code:: c
+
+         ERROR_CODE_UNKNOWN = -1,                     /* unknow error                */
+         ERROR_CODE_SUCCESS = 0,                      /* no error                    */
+         ERROR_CODE_CONFIG_FILE_INVALID = -100,       /* config file invalid         */
+         ERROR_CODE_CONFIG_FILE_NOT_EXIST = -101,     /* config file not exist       */
+         ERROR_CODE_TARGET_NOT_EXIST = -200,          /* target name not exist       */
+         ERROR_CODE_IO_CHANNEL_INVALID_ID = -201,     /* io channel invalid          */
+         ERROR_CODE_IO_CHANNEL_NOT_EXIST = -202,      /* io channel not exist        */
+         ERROR_CODE_IO_CHANNEL_CONFIG_INVALID = -203, /* io channel config invalid   */
+         ERROR_CODE_IO_CHANNEL_NOT_INITED = -204,     /* io channel not inited       */
+         ERROR_CODE_IO_CHANNEL_INITED_ALREDY = -205,  /* io channel inited already   */
+         ERROR_CODE_IO_CHANNEL_INIT_FAILED = -206,    /* io channel init failed      */
+         ERROR_CODE_INIT_HAL_GROUP_FAILED = -301,     /* init hal group failed       */
+         ERROR_CODE_CONFIG_HAL_GROUP_FAILED = -302,   /* config hal group failed     */
+         ERROR_CODE_DEV_BSP_API_FAILED = -303,        /* dev bsp api failed          */
+         ERROR_CODE_DEV_NO_CHANNEL_CONFIG = -304,     /* no dev channel config       */
+         ERROR_CODE_DEV_CONFIG_NO_GROUP = -305,       /* dev config need group       */
+         ERROR_CODE_DEV_CONFIG_NO_MSGS = -306,        /* dev config need msgs        */
+         ERROR_CODE_DEV_CONFIG_NO_FILTERS = -307,     /* dev config need filters     */
+         ERROR_CODE_DEV_INITED_ALREADY = -308,        /* dev inited already          */
+         ERROR_CODE_DEV_NOT_INITED = -309,            /* dev not inited              */
+         ERROR_CODE_DEV_RECONNECT = -310,             /* dev reconnected             */
+         ERROR_CODE_BASIC_COM_LOAD_DEV_FAILED = -311, /* basic com load dev failed   */
+         ERROR_CODE_SEND_INVALID_PTR = -400,          /* send invalid pointer        */
+         ERROR_CODE_SEND_BUFFER_OVERFLOW = -401,      /* send buffer overflow        */
+         ERROR_CODE_PROTO_INVALID = -402,             /* proto invalid               */
+         ERROR_CODE_PROTO_NOT_SUPPORT = -403,         /* proto not support           */
+         ERROR_CODE_CACHE_INVALID = -404,             /* cache invalid               */
+         ERROR_CODE_CHECKSUM_ABNORMAL = -405,         /* checksum abnormal           */
+         ERROR_CODE_SEQUENCE_ABNORMAL = -406,         /* sequence abnormal           */
+         ERROR_CODE_CACHE_TOO_SMALL = -407            /* cache too small             */
+         ERROR_CODE_LATENCY_TOO_LARGE = -408,         /* transfer latency too large  */
+         ERROR_CODE_CRC_ERROR = -409                  /* checksum error*/
+
 
 
 API流程说明
@@ -313,7 +675,7 @@ Acore应用程序通过CANHAL获取MCU侧CAN帧的流程伪代码如下：
 
 - 首先执行canInit()完成初始化，然后调用 canRecvMsgFrame()从指定通道获取当前传输过来的一包CAN数据，其中target参数为json文件中配置好的通道。
 
-- 其中，pack信息包含这一包数据的信息，包括CAN帧数量、mcu侧的时间戳以及acore侧的monotic时间戳等信息。
+- 其中，pack信息包含这一包数据的信息，包括CAN帧数量、mcu侧的时间戳以及Acore侧的Monotonic时间戳等信息。
 
 - canhal会从这一包ipc数据中解析出CAN帧，用户通过frame指针读取出所有CAN帧。
 
@@ -355,7 +717,7 @@ J6B Evm
 
 - 确保MCU固件自带CAN2IPC服务且Autosar MCAL CAN驱动EB配置部署完成。
 
-- 将MCU的CAN4和CAN6分别与底盘和雷达连接(也可以使用tsmaster或者canoe提供回灌数据)。
+- 将MCU的CAN4和CAN5分别与底盘和雷达连接(也可以使用tsmaster或者canoe提供回灌数据)。
 
 运行指南
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -397,7 +759,7 @@ J6B Evm
    [canhal_get] [chassis] [canframe] canid is 0x00000123 timestamp is 0x30fd5b data is:
    0x1  0x2  0x3  0x4  0x5  0x6  0x7  0x8
 
-如上打印获取到一次IPC传输包中的多个CAN帧数据。pack中length字段表示CAN帧数量，soc_ts字段为monotic时间，mcu_ts为CAN帧在MCU侧打上的时间戳。
+如上打印获取到一次IPC传输包中的多个CAN帧数据。pack中length字段表示CAN帧数量，soc_ts字段为Monotonic时间，mcu_ts为CAN帧在MCU侧打上的时间戳。
 
 
 注意事项

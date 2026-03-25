@@ -58,7 +58,7 @@ typedef uint64_t phys_addr_t;
 #define MODULE_AUTHOR(str)
 #define MODULE_LICENSE(str)
 
-#define ERESTARTSYS  85
+#define ERESTARTSYS  512
 #define __GFP_NOFAIL 0
 
 #define __round_mask(x, y)  ((__typeof__(x))((y)-1))

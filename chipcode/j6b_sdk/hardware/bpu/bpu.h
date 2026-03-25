@@ -102,10 +102,8 @@ struct bpu_task {
 	int64_t start_point;
 	int64_t end_point;
 
-#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	uint32_t done_comp_inited;
 	osal_complete_t done_comp;
-#endif
 
 #ifdef __QNX__
 	int32_t reserved[10];
@@ -157,6 +155,7 @@ struct bpu_user_map {
 	struct ion_dma_buf_data device_dma;
 #endif
 	struct bpu_iommu_map map_data;
+	void *handle;
 };
 
 /**
@@ -432,6 +431,7 @@ typedef struct bpu_core_hw_inst_t {
 	struct bpu_core_mem *spu_log_mem;
 #endif
 	struct bpu_core_mem *trace_mem;
+	struct bpu_core_mem *spu_trace_mem;
 	uint64_t reserved[8];
 } bpu_core_hw_inst_t;
 
@@ -690,6 +690,7 @@ uint32_t bpu_core_ratio(struct bpu_core *core);
 void bpu_sched_seed_update(void);
 int32_t bpu_sched_recover_core(struct bpu_core *core);
 int32_t bpu_sched_recover_core_index(int32_t index);
+uint64_t bpu_fw_heartbeat_timestamp(int32_t index);
 
 /* ctrl apis */
 int32_t bpu_stat_reset(struct bpu *bpu);

@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2019 Horizon Robotics.
@@ -966,7 +967,7 @@ static int32_t deserializer_stream_on(deserial_info_t *max96792_info, uint32_t p
 		return 0;
 	}
 	phy_type = DES_LANE_MODE_CPHY(max96792_info->lane_mode);
-	if ((max96792_info->deserial_attr & DES_ATTR_FORCEON_DISABLE) || (phy_type != 0)) {
+	if ((max96792_info->deserial_attr & DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE) || (phy_type != 0)) {
 		setting_size = sizeof(max96792_stream_on_setting) / sizeof(uint32_t) / 3;
 		pdata = max96792_stream_on_setting;
 	} else {
@@ -998,7 +999,7 @@ static int32_t deserializer_stream_off_init(deserial_info_t *max96792_info, uint
 		return 0;
 	}
 	phy_type = DES_LANE_MODE_CPHY(max96792_info->lane_mode);
-	if ((max96792_info->deserial_attr & DES_ATTR_FORCEON_DISABLE) || (phy_type != 0)) {
+	if ((max96792_info->deserial_attr & DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE) || (phy_type != 0)) {
 		setting_size = sizeof(max96792_stream_off_setting) / sizeof(uint32_t) / 2;
 		pdata = max96792_stream_off_setting;
 	} else {
@@ -1027,7 +1028,7 @@ static int32_t deserializer_stream_off(deserial_info_t *max96792_info, uint32_t 
 		return 0;
 	}
 	phy_type = DES_LANE_MODE_CPHY(max96792_info->lane_mode);
-	if ((max96792_info->deserial_attr & DES_ATTR_FORCEON_DISABLE) || (phy_type != 0)) {
+	if ((max96792_info->deserial_attr & DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE) || (phy_type != 0)) {
 		setting_size = sizeof(max96792_stream_off_setting) / sizeof(uint32_t) / 2;
 		pdata = max96792_stream_off_setting;
 	} else if (max96792_info->deserial_attr & DES_ATTR_FORCEOFF_ENABLE) {

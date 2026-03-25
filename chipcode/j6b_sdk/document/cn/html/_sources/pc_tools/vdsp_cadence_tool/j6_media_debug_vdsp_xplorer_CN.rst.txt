@@ -97,7 +97,7 @@ License状态查看窗口
 
 
 打开Xplorer，Project Explorer侧的空白处新建工程
-``````````````````````````````````````````````````
+
 
 .. image:: ./media/image_import/import_12.png
    :align: center 
@@ -106,7 +106,7 @@ License状态查看窗口
 
 
 选择Xtensa C/C++Project，点击Next
-````````````````````````````````````
+
 
 .. image:: ./media/image_import/import_13.png
    :align: center 
@@ -115,7 +115,7 @@ License状态查看窗口
 
 
 输入工程名字，点击finish完成工程创建
-````````````````````````````````````````
+
 
 .. image:: ./media/image_import/import_14.png
    :align: center 
@@ -126,28 +126,28 @@ License状态查看窗口
 ----------------
 
 打开Xplorer，Project Explorer侧的空白处右键并点击导入工程
-````````````````````````````````````````````````````````````
+
 
 .. image:: ./media/image_import/import_41.png
    :align: center 
    :alt: 
 
 选择工程类型：Existing Projects into Workspace或者Import Xtensa Xplorer Workspace
-`````````````````````````````````````````````````````````````````````````````````````
+
 
 .. image:: ./media/image_import/import_42.png
    :align: center 
    :alt: 
 
 选择工程所在的目录并选择需要导入的工程
-```````````````````````````````````````````
+
 
 .. image:: ./media/image_import/import_43.png
    :align: center 
    :alt: 
 
 点击Finish按钮，完成工程的导入
-``````````````````````````````````````
+
 
 .. image:: ./media/image_import/import_44.png
    :align: center 
@@ -165,7 +165,7 @@ License状态查看窗口
 
 
 点击Advance选项
-``````````````````
+
 
 .. image:: ./media/image_import/import_16.png
    :align: center 
@@ -174,7 +174,7 @@ License状态查看窗口
 
 
 选择Link to alternate location，点击Browse添加工程文件夹
-````````````````````````````````````````````````````````````
+
 
 **注意：这里的添加方式是链接的形式，在Xplorer修改文件也会同步修改源文件**
 
@@ -201,15 +201,12 @@ Linker属性设置
 
 
 在左侧工程处右键选择Build Properties
-:::::::::::::::::::::::::::::::::::::
+
 
 .. image:: ./media/image_import/import_19.png
    :align: center 
    :alt:  
 
-
-选择Custom LSP path
-::::::::::::::::::::::::::
 
 选择 ``>>`` 符号，然后选择linker，选择Custom LSP path栏，Browse添加vdsp代码中 *custom_lsp\\q8-min-rt* 文件夹路径
 
@@ -221,13 +218,13 @@ Linker属性设置
    :align: center 
    :alt:  
 
-**注意当前使用时LSP为custom_lsp\\q8-min-rt**
+**注意：选择实际使用的LSP**
 
 .. image:: ./media/image_import/import_22.png
    :align: center 
    :alt:  
 
-如果不在板上运行，只跑模拟，则LSP选择Standrad
+如果不在板上运行，只跑模拟，则LSP选择Standard
 
 .. image:: ./media/image_import/import_23.png
    :align: center 
@@ -235,13 +232,13 @@ Linker属性设置
 
 
 
-libraries属性设置
+Libraries属性设置
 ````````````````````
 
 
 
 选择 ``>>`` 符号，选择libraries
-:::::::::::::::::::::::::::::::::::::
+
 
 .. image:: ./media/image_import/import_24.png
    :align: center 
@@ -250,7 +247,7 @@ libraries属性设置
 
 
 点击添加键，选择 idma-os、xos、xtutil库，需要注意库的顺序，idma-os放在最前，点击apply和ok
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
 
 .. image:: ./media/image_import/import_25.png
    :align: center 
@@ -261,7 +258,7 @@ libraries属性设置
 安装Cores (以Vision_Q8为例)
 ---------------------------------------
 
-安装core包含两步，安装tools以及安装builds，每个版本的tools和builds名字不一样
+安装cores包含两步，安装tools以及安装builds，每个版本的tools和builds名字不一样
 
 
 
@@ -295,7 +292,7 @@ libraries属性设置
 
 .. _vdsp_ide_linux_install_cmd:
 
-Linux环境下安装VQ8命令：
+Linux环境下安装命令：
 
 .. code-block:: shell
 
@@ -367,7 +364,7 @@ License注册
    :align: center 
    :alt: 
 
-**要注意的是，如果工程中有后加入的文件夹，需要单独添加CONFIG_VDSP，因为后加入的文件夹不具备宏定义继承**
+**注意：如果工程中有后加入的文件夹，需要单独添加CONFIG_VDSP，因为后加入的文件夹不具备宏定义继承**
 
 如果需要使用vdsp_test命令执行测试case，则需要添加CONFIG_TEST_CASE宏定义，添加方式参考如上CONFIG_VDSP0宏的添加
 
@@ -377,10 +374,9 @@ License注册
    :align: center 
    :alt: 
 
-编译生成的成果物路径：workspace\\test\\bin\\Vision_Q8\\Debug
+编译产物路径：workspace\\test\\bin\\Vision_Q8\\Debug
 
-注意：若编译提示dangerous
-relocation等信息，需要在编译指令中增加-mlongcalls参数
+**注意：若编译提示dangerous relocation等信息，需要在编译指令中增加-mlongcalls参数**
 
 .. image:: ./media/image_import/import_38.png
    :align: center 
@@ -401,7 +397,7 @@ Linux下编译命令：
 Q&A
 -------
 
-Q：编译时出现dangerous relocation: call8: call target out of range错误提示 
+Q：编译时出现**dangerous relocation: call8: call target out of range**错误提示 
 
 A：编译选项时增加-mlongcalls
 
@@ -419,8 +415,8 @@ A：编译选项时增加-mlongcalls
 
 Q：在Windows与Linux平台下的安装和工程构建差异 
 
-A：Windows下主要是基于Xplorer IDE进行构建；而Linux下主要采用命令行构建，命令行参考 :ref:`Linux环境下安装<vdsp_ide_linux_install_cmd>` 和 
-:ref:`Linux环境下构建vdsp_fw工程 <vdsp_linux_build_cmd>`
+A：Windows下主要是基于Xplorer IDE进行构建；而Linux下主要采用命令行构建，命令行参考 :ref:`Linux环境下安装命令<vdsp_ide_linux_install_cmd>` 和 
+:ref:`Linux下编译命令 <vdsp_linux_build_cmd>`
 
 Q：Vision_Q8和Vision_130地平线使用什么编译器版本？ 
 

@@ -1,5 +1,3 @@
-**J6X安全存储方案使用手册**
-
 引言
 -------------
 
@@ -24,7 +22,7 @@
  PTA                       Pseudo Trusted Application
  AES                       Advanced Encryption Standard
  TRNG                      True Random Number Generator
- ECB                       Electronic Codebook Book
+ ECB                       Electronic Codebook
  CBC                       Cipher Block Chaining
  CTR                       Counter
  CFB                       Cipher Feedback
@@ -61,7 +59,7 @@ Acore安全存储方案
 ~~~~~~~~~~~~~~~~~
 
 J6X
-Acore安全存储方案，通过libsecure_storage库对外提供API，完成密钥注入、导出、生成等功能。密钥明文保存在HSM或OPTEE里，用户可通过openssl接口，以keyid方式使用密钥进行密码学相关运算。
+Acore安全存储方案，通过libsecure_storage库对外提供API，完成密钥注入、导出、生成等功能。密钥明文保存在HSM或OP-TEE里，用户可通过openssl接口，以keyid方式使用密钥进行密码学相关运算。
 
 .. image:: media/image2.png
    :class: img-zoomable
@@ -74,13 +72,13 @@ Acore安全存储方案，通过libsecure_storage库对外提供API，完成密�
  模块名                     作用                                         描述                             使用方法
 ========================= =========================================== ================================= ==========================================================================
  libsecure_storage         安全存储对外接口                                密钥生成、销毁、导入、导出等        用户可以参考 :ref:`SecureStorage API <securestorage_api>`
- openssl                   密码学算法对外接口                            aes/sm4/rsa/ecc等                   用户可以参考openssl官方文档
- libhb_crypto              密码学算法对外接口(openssl不支持)              ecies/gmac                      用户可以参考 :ref:`hb_crypto API <hb_crypto_api>`
+ openssl                   密码学算法对外接口                            AES/SM4/RSA/ECC等                   用户可以参考openssl官方文档
+ libhb_crypto              密码学算法对外接口(OpenSSL不支持)              ECIES/GMAC                      用户可以参考 :ref:`hb_crypto API <hb_crypto_api>`
  hb_secure_save TA         安全存储TA，包含定制化功能                      用户定制业务的TA                  用户可以直接使用，也可以在此基础增加自己的定制业务
  hb_secure_storage TA       安全存储TA，提供基本的文件读、写等操作          安全存储文件系统基本操作              用户可直接使用，一般不需要修改
  Keymanager pta                                                         密钥管理pta，不对外开放              用户不需要修改
- Keymanager driver                                                      OPTEE kernel代码，不对外开放          用户不需要修改
- Crypto driver                                                          OPTEE kernel代码，不对外开放         用户不需要修改
+ Keymanager driver                                                      OP-TEE kernel代码，不对外开放          用户不需要修改
+ Crypto driver                                                          OP-TEE kernel代码，不对外开放         用户不需要修改
 ========================= =========================================== ================================= ==========================================================================
 
 举例说明：
@@ -96,11 +94,11 @@ hb_secure_save TA
 密钥保存与保存后密钥导入方案
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-J6X支持使用安全存储密钥，能够将密钥保存RPMB或OPTEE使用的REEFS当中，并且能够将保存到RPMB或OPTEE使用的REEFS的密钥导入到HSM当中。以下内容为接口的细节实现，这部分了解即可，不需要二次开发。
+J6X支持使用安全存储密钥，能够将密钥保存RPMB或OP-TEE使用的REE FS当中，并且能够将保存到RPMB或OP-TEE使用的REE FS的密钥导入到HSM当中。以下内容为接口的细节实现，这部分了解即可，不需要二次开发。
 
-hb_st_key_store接口支持将密钥保存到RPMB或OPTEE使用的REEFS，接口信息参考 :ref:`hb_st_key_store <hb_st_key_store>`。将密钥保存到RPMB或OPTEE使用的REEFS当中时，密钥的内容可以是明文也可以是密文，可以包含签名内容，这些内容在经过KEK加密后保存到RPMB或OPTEE使用的REEFS当中，在保存时的头信息中需要标记加密和签名情况，以便在导入到HSM时使用。
+hb_st_key_store接口支持将密钥保存到RPMB或OP-TEE使用的REE FS，接口信息参考 :ref:`hb_st_key_store <hb_st_key_store>`。将密钥保存到RPMB或OP-TEE使用的REE FS当中时，密钥的内容可以是明文也可以是密文，可以包含签名内容，这些内容在经过KEK加密后保存到RPMB或OP-TEE使用的REE FS当中，在保存时的头信息中需要标记加密和签名情况，以便在导入到HSM时使用。
 
-hb_st_key_import接口支持将保存到RPMB或OPTEE使用的REEFS当中的密钥导入到HSM当中，接口信息参考 :ref:`hb_st_key_import <hb_st_key_import>`。在导入HSM的过程中，首先使用KEK对整体进行解密，然后根据头信息中的标记信息对密钥内容进行处理，最后将其导入到HSM当中。
+hb_st_key_import接口支持将保存到RPMB或OP-TEE使用的REE FS当中的密钥导入到HSM当中，接口信息参考 :ref:`hb_st_key_import <hb_st_key_import>`。在导入HSM的过程中，首先使用KEK对整体进行解密，然后根据头信息中的标记信息对密钥内容进行处理，最后将其导入到HSM当中。
 
 工作流程示意如下：
 
@@ -117,7 +115,7 @@ hb_secure_save TA
 明文直接导入
 ********************
 
-hb_secure_save TA支持密钥内容为明文的导入方式。对于从用户态导入的明文密钥，将会直接导入到HSM当中。对于把明文内容使用密钥保存接口保存到RPMB或OPTEE使用的REEFS后再进行导入，会完成从RPMB或OPTEE使用的REEFS读出后都会进行的KEK解密之后将明文导入到HSM。
+hb_secure_save TA支持密钥内容为明文的导入方式。对于从用户态导入的明文密钥，将会直接导入到HSM当中。对于把明文内容使用密钥保存接口保存到RPMB或OP-TEE使用的REE FS后再进行导入，会完成从RPMB或OP-TEE使用的REE FS读出后都会进行的KEK解密之后将明文导入到HSM。
 
 
 HSM密钥导出后导入
@@ -135,13 +133,13 @@ HSM密钥导出后导入
 ===================== ================ ====================================================================================== ====================
  密钥                     密钥类型                                     密钥作用                                                     来源
 ===================== ================ ====================================================================================== ====================
- Kek                       AES              为OPTEE内部导出的密钥进行加密                                                          HSM派生
+ Kek                       AES              为OP-TEE内部导出的密钥进行加密                                                          HSM派生
 ===================== ================ ====================================================================================== ====================
 
-OPTEE安全存储方案
+OP-TEE安全存储方案
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-使用说明：J6X直接使用开源OPTEE的安全存储方案，用户了解即可，不需要二次开发。
+使用说明：J6X直接使用开源OP-TEE的安全存储方案，用户了解即可，不需要二次开发。
 
 .. image:: media/image4.png
    :class: img-zoomable
@@ -164,32 +162,6 @@ id等信息派生出一个密钥，在产线上将其烧写到EMMC RPMB分区中
    :align: center
    :alt:
 
-密钥更新
-~~~~~~~~~~~~~~~~
-
-用户可以替换如下密钥
-
-==================== ============ ============================================================================================ ================================
-  密钥                 密钥类型              密钥作用                                                                                    来源
-==================== ============ ============================================================================================ ================================
- root_pub_key          RSA2048        根公钥：负责验签二级公钥servicePub                                                                  TA代码中定义
- security_pri_key     RSA4096        解密二级kek (encryptedAeskey) 的密钥，二级公钥验签二级kek(AesKey)明文签名(sha256)                       keyimage中定义
- Cloud_Rsa_Pub        RSA2048        加密AesKey                                                                                     TA代码中定义
- servicePub&sig       RSA            二级公钥，验签外部注入密钥的密钥                                                                       外部注入
- encryptedAeskek      AES            二级kek，解密外部注入密钥的密钥                                                                        外部注入
- encryptedkey         AES            外部注入的密钥，经过二级kek加密                                                                       外部注入
-==================== ============ ============================================================================================ ================================
-
-以上密钥可以通过以下方式生成
-
-.. code:: shell
-
-   # 生成RSA私钥
-   openssl genpkey -algorithm RSA -out security_pri_key.pem -pkeyopt rsa_keygen_bits:4096
-   # 生成RSA公钥
-   openssl rsa -pubout -in security_pri_key.pem -out security_pub_key.pem
-   # 生成对称密钥
-   openssl rand -out encryptedAeskek.bin 32
 
 安全存储API
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -205,26 +177,16 @@ libsecure_storage库接口
 
 以下提供了常见的将密钥保存到RPMB后导入到HSM的方法。
 
-方案一
-**********************************
 
 1. 用户以密钥明文为入参，调用地平线提供的密钥保存接口，将密钥保存到RPMB分区，设备重启后，密钥不会丢失。
 
-注意：这一步可以在灌装过程实现，即只有灌装过程，密钥明文会暴露在REE，后续过程都是使用密钥密文内容，且REE无法读出密钥明文。
+注意：这一步只能在灌装过程实现，即只有灌装过程，密钥明文会暴露在REE，后续过程都是使用密钥密文内容，且REE无法读出密钥明文。
 
 2. 设备每次重新启动，用户都调用地平线提供的接口将RPMB当中的密钥导入到HSM，同时获取keyid。
 3. 用户使用keyid进行运算。
 
-该方案维护较为简单，只需要在灌装过程中保证REE的安全性，后续使用密钥不会以密文形式出现在REE当中。
+该方案维护较为简单，只需要在灌装过程中保证REE的安全性，后续使用密钥不会以明文形式出现在REE当中。
 
-方案二
-**********************************
-
-1. 用户以密钥密文为入参，调用地平线提供的密钥保存接口，将密钥保存到RPMB分区，设备重启后，密钥不会丢失。另外也需要将加密该密钥的密钥保存到RPMB，保存的方式为将密钥被security_pri_key加密后的密文通过密钥保存接口保存到RPMB分区，这把密钥称之为AesKey。
-2. 设备每次重启，用户都调用地平线提供的接口首先将AesKey导入到HSM当中，之后将被AesKey加密的密钥导入到HSM当中。
-3. 用户使用keyid进行运算。
-
-该方案另外需要维护keyimage里面的security_pri_key等密钥，维护较为复杂，但可以保证全程REE当中只有密钥密文存在。
 
 .. _keyimage:
 
@@ -238,12 +200,23 @@ J6X flash分区中，专门划分出keyimage分区，用于保存用户密钥，
 当前keyimage中包含如下密钥。
 
 
-如上keyimage中的密钥保存在sdk软件包的build_tools工具目录。
+===== =========== ================ =============== ================= ============================================================
+ NO.   所属          KeyType         KeySize(bit)    业务范围           功能描述
+===== =========== ================ =============== ================= ============================================================
+ 1     keyimage    ecdsa-p256证书   ecdsa-p256      Secure debug       Secure debug使用，若无需求，可以忽略。
+ 2     keyimage    ecdsa-p256公钥   ecdsa-p256      Secure boot        Secure boot过程sbl使用该密钥对下一级镜像进行验签。
+ 3     keyimage    ecdsa-p256公钥   256             NA                 NA，暂未使用。
+ 4     keyimage    RSA公钥          2048            加载OP-TEE TA       签名验签TA的密钥。
+ 5     keyimage    AES256           256             加载OP-TEE TA       加解密TA的密钥。
+ 6     keyimage    AES256           256             provision tool     加解密efuse_map.bin。
+ 7     keyimage    RSA公钥          3072            NA                  用于keyimage测试，没有功能依赖，可以删除或替换。
+ 8     keyimage    ecdsa-p256公钥   ecdsa-p256      NA                  用于keyimage测试，没有功能依赖，可以删除或替换。
+ 9     keyimage    RSA私钥          4096            NA                  用于keyimage测试，没有功能依赖，可以删除或替换。
+ 10    keyimage    AES              256             NA                  用于keyimage测试，没有功能依赖，可以删除或替换。
+===== =========== ================ =============== ================= ============================================================
 
-.. image:: media/image6.png
-   :class: img-zoomable
-   :align: center
-   :alt:
+
+如上keyimage中的密钥保存在sdk软件包的 ``device/horizon/${HR_CHIP_DIR}/secure_keys_files`` 密钥目录。
 
 打包
 ~~~~~~~~~~~~~~
@@ -317,9 +290,9 @@ keyimage.img输出镜像是经过ktk加密的密文(AES-GCM算法)，ktk见 :ref
 
 客户需要用自己的密钥替换sdk包中的ktk密钥。
 
-客户需要将ktk密钥烧录到对应customer efuse bank。
+客户需要将ktk密钥烧录到对应customer eFuse bank。
 
-注意：recovery分区当中也存在一个keyimage镜像，该镜像需要使用0密钥加密，为了保证正式keyimage当中密钥的安全性，recovery keyimage当中密钥内容需要与正式keyimage内容不同。
+注意：recovery分区当中也存在一个keyimage镜像，在lifecycle小于OHP时该镜像需要使用0密钥加密，在lifecycle大于等于OHP时该镜像需要使用HUK2密钥加密，为了保证正式keyimage当中密钥的安全性，recovery keyimage当中密钥内容需要与正式keyimage内容不同。
 
 密钥更新
 ********************
@@ -330,8 +303,15 @@ keyimage.img输出镜像是经过ktk加密的密文(AES-GCM算法)，ktk见 :ref
 ++++++++++++++++++++++++
 
 
+当前keyimage中包含10把密钥，其中5把已经启用，用户需要更换成自己的密钥，剩余5把NA未使用，不用替换。
+
 替换方法：用户在build软件包过程，可以直接替换keyimage_tools中所述密钥文件，如下。
 
++------------------------------------------------------------------------------------------------------+
+| 举例：替换验签TA的公钥。                                                                             |
+| 用户将自己的密钥文件替换掉如下密钥文件即可：                                                         |
+| device/horizon/${HR_CHIP_DIR}/secure_keys_files/keyimage/rsa/RSA_2048_pub_for_ta_verify.pem          |
++------------------------------------------------------------------------------------------------------+
 
 密钥新增
 ++++++++++++++++++++++++
@@ -363,31 +343,20 @@ ktk作用：因为keyimage.img包中保存的是用户密钥，所以需要对�
 J6X keyimage方案使用ktk对软件包中的keyimage.img 进行机密性保护。
 
 
-sdk包中的ktk密钥替换。
-
-
-替换路径：device/horizon/j6/secure_keys_files/keyimage/header_keyimage_sm4.key
-
 打包命令
 ********************
 
-密钥替换完成后，可以在图示目录中使用如下步骤重新打包：
-
-.. image:: media/image6.png
-   :class: img-zoomable
-   :align: center
-   :alt:
+密钥替换完成后，可以在 ``build_tools/hobot_tools/keyimage_tools`` 目录中使用如下步骤重新打包：
 
 编译keyimage.bin。
-默认提供了两组json配置，key_image.json对应fips，key_image_oscca.json对应oscca。
+默认提供了json配置：key_image_j6pb.json。
 
-编译命令：./key_image.sh debug key_image_oscca.json
+编译命令：./key_image.sh debug key_image_j6pb.json
 
 生成镜像：keyimage.bin
 
 用新生成的keyimage.bin替换hbbin/keyimage当中的keyimage.bin文件。
-fips替换hbbin/keyimage/fips/keyimage.bin。
-oscca替换hbbin/keyimage/oscca/keyimage.bin。
+替换hbbin/keyimage/fips/keyimage.bin。
 
 重新打包J6X镜像，即可生成keyimage.img。
 
@@ -396,7 +365,7 @@ oscca替换hbbin/keyimage/oscca/keyimage.bin。
 
 keyimage升级介绍，这部分了解即可，用户可以直接复用地平线方案，不需要修改软件，只需替换 :ref:`密钥替换 <keychange>` 所涉及的密钥。
 
-值得注意的是，产线第一次裸板升级，需要使用地平线提供的ProvisionTool工具升级keyimage及ktk，之后可以使用OTA升级。
+值得注意的是，产线第一次裸板升级，需要使用地平线提供的provision_tool工具升级keyimage及ktk，之后可以使用OTA升级。
 
 .. image:: media/image11.png
    :class: img-zoomable
@@ -406,14 +375,14 @@ keyimage升级介绍，这部分了解即可，用户可以直接复用地平线
 安全存储与Lifecycle
 -----------------------
 
-Lifecycle从OHP以下升级到OHP时，会同时烧写HUK。OPTEE运行过程中内部使用的密钥大多数都是由HUK派生而来的，因此Lifecycle的升级会影响安全存储的功能。
+Lifecycle从OHP以下升级到OHP时，会同时烧写HUK。OP-TEE运行过程中内部使用的密钥大多数都是由HUK派生而来的，因此Lifecycle的升级会影响安全存储的功能。
 
 RPMB与Lifecycle
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 由于访问RPMB使用的密钥是由HUK派生而来，并且访问RPMB使用的密钥只能被写入到RPMB一次。为了避免将错误的密钥写入RPMB，在Lifecycle小于OHP时以及provision autosense测试时，会使用虚拟RPMB。在重启后，保存在虚拟RPMB当中的信息会丢失。
 
-OPTEE使用的REE FS与Lifecycle
+OP-TEE使用的REE FS与Lifecycle
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-由于读取OPTEE使用的REE FS当中数据的密钥是由HUK派生而来。因此当provision完成HUK发生变化之后，会导致OPTEE使用的REE FS当中的数据无法被读取。因此，需要持久保存到OPTEE使用的REE FS当中的数据需要在OHP之后再保存到OPTEE使用的REE FS当中。
+由于读取OP-TEE使用的REE FS当中数据的密钥是由HUK派生而来。因此当provision完成HUK发生变化之后，会导致OP-TEE使用的REE FS当中的数据无法被读取。因此，需要持久保存到OP-TEE使用的REE FS当中的数据需要在OHP之后再保存到OP-TEE使用的REE FS当中。

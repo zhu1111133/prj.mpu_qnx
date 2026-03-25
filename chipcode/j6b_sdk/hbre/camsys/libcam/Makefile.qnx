@@ -8,5 +8,3 @@ endif
 endif
 $(info $(QCONFIG))
 include $(QRDIR)$(QRECURSE)
-include ../../../.config
-

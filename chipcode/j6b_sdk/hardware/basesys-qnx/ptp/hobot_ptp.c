@@ -589,6 +589,7 @@ static s32 ptp_fix_pps_config(const struct hobot_priv *priv, u32 index, struct p
 
 	iowritel(val, ptp_ioaddr, MAC_PPS_CONTROL);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	//coverity[cert_str31_c_violation:SUPPRESS], ## violation reason SYSSW_V_CERTC_str31_02
 	iowritel(0x1U, g_emac_res[priv->plat->module_index].emac_ioaddr, PTP_PPS_INVERT);
 #endif
 	return 0;
@@ -681,6 +682,7 @@ static s32 ptp_aux_ts_trig_config(struct hobot_priv *priv,
 #endif
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	val = index;
+	//coverity[cert_str31_c_violation:SUPPRESS], ## violation reason SYSSW_V_CERTC_str31_02
 	iowritel(val, g_emac_res[priv->plat->module_index].emac_ioaddr, PTP_TRIG_SRC_SEL);
 #endif
 	val = ioreadl(priv->ioaddr, GMAC_INT_EN);
@@ -828,6 +830,37 @@ static s32 hobot_ptp_adjust_freq(struct ptp_clock_info *ptp, s32 ppb)
 	return ret;
 }
 
+static int hobot_ptp_mmap_munmap_peer(struct ptp_clock_info *ptp, struct ptp_shm *shm)
+{
+    struct hobot_priv *priv;
+
+    if (NULL == ptp) {
+        osal_pr_err("%s, ptp_clock_info is null\n", __func__);
+        return -EINVAL;
+    }
+    //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    priv = container_of(ptp, struct hobot_priv, ptp_clock_ops);
+
+    if (shm->is_mmap) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        shm->vaddr = mmap_peer(shm->pid, NULL, 0x1000, PROT_NOCACHE|PROT_READ,
+                MAP_SHARED|MAP_PHYS,
+                NOFD,
+                (off_t)priv->res->start);
+        //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+        if (shm->vaddr == MAP_FAILED) {
+            osal_pr_err("Failed to mmap_peer errno=%d\n", errno);
+            return -EFAULT;
+        }
+    } else {
+        munmap_peer(shm->pid, shm->vaddr, 0x1000);
+    }
+
+    return 0;
+}
+
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static struct ptp_clock_info ptp_clock_ops = {
 	.owner = THIS_MODULE,
@@ -843,7 +876,7 @@ static struct ptp_clock_info ptp_clock_ops = {
 	.gettime64 = hobot_ptp_get_time,
 	.settime64 = hobot_ptp_set_time,
 	.enable = hobot_ptp_enable,
-
+	.mmap_munmap_peer = hobot_ptp_mmap_munmap_peer,
 };
 
 /**
@@ -1049,7 +1082,7 @@ static int32_t hobot_ptp_probe(struct platform_device *pdev)
 	}
 
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
-	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	priv->res = res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
     if (NULL == res) {
         osal_pr_err("Can't get io mem resource.\n");
 		osal_free(plat);
@@ -1181,7 +1214,9 @@ static void hobot_ptp_remove(int signum)
 
     // coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
     // coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+    // coverity[cert_err33_c_violation:SUPPRESS], ## violation reason SYSSW_V_CERTC_err33_01
     signal(signum, SIG_DFL);
+    // coverity[cert_err33_c_violation:SUPPRESS], ## violation reason SYSSW_V_CERTC_err33_01
     raise(signum);
 }
 

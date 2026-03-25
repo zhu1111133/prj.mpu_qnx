@@ -1,13 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*
  * Horizon Robotics
  *
  *  Copyright (C) 2023 Horizon Robotics Inc.
  *  All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
  */
 
 #include <stdio.h>
@@ -62,6 +58,7 @@ static void signal_handler(int32_t signum)
 		raise(SIGKILL);
 #elif __QNX__
 		//coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
+		// coverity[cert_sig30_c_violation:SUPPRESS]
 		exit(0);
 #endif
 	}
@@ -178,10 +175,13 @@ static inline void dump_file(const char *filename, int32_t max_rotated, int64_t 
 		close(g_out_fd);
 		g_out_fd = -1;
 		for (i = max_rotated; i > 0; i--) {
+			// coverity[cert_err33_c_violation:SUPPRESS]
 			snprintf(file1, ROTATED_FILENAME_LEN, "%s.%d", filename, i);
 			if (unlikely(i == 1)) {
+				// coverity[cert_err33_c_violation:SUPPRESS]
 				snprintf(file0, ROTATED_FILENAME_LEN, "%s", filename);
 			} else {
+				// coverity[cert_err33_c_violation:SUPPRESS]
 				snprintf(file0, ROTATED_FILENAME_LEN, "%s.%d", filename, i - 1);
 			}
 			//printf("rename %s to %s \n", file0, file1);
@@ -254,8 +254,10 @@ int32_t main(int32_t argc, char *argv[])
 			return read_count;
 		}
 		for (i = 0; i < read_count; i++) {
-			if (read_log[i] != '\0')
+			if (read_log[i] != '\0') {
+				//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 				write_log[write_count++] = read_log[i];
+			}
 		}
 		if (write_count == 0) {
 #ifdef __QNX__

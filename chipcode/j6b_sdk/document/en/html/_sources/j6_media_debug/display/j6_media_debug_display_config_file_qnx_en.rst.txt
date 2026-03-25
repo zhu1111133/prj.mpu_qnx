@@ -1,6 +1,8 @@
 IDU Configuration File
 ============================
 
+.. _idu_configuration_description:
+
 The IDU configuration file is as follows.
 
 .. code:: shell
@@ -77,8 +79,12 @@ Timing Configuration Notes
 ----------------------------
 
 The default IDU clock is currently 600 MHz and supports fractional frequency division. In theory, any frequency can be achieved by configuring the division factor. When the required frame rate is known, the blanking size can be calculated using the following formula:
-| fps = pclk \* 1000000 / ((hfp + hbp + hs + width) \* (height + vfp + vbp + vs))
-| Reference timing configuration for 1080P@30fps is as follows:
+
+.. code:: shell
+
+        fps = pclk*1000000/((hfp + hbp + hs + width)*(height + vfp + vbp + vs))
+
+Reference timing configuration for 1080P\@30fps is as follows:
 
 ============= ============= ======= ======= ====== ======= ======= ====== ========== ======
 width         height        hfp     hbp     hs     vfp     vbp     vs     pclk(MHz)  fps
@@ -105,7 +111,9 @@ Output Configuration
 
 -  out_format: default value is 0, only YUV422 format output is supported
 
--  The output configuration includes MIPI CSI TX, write-back, and daughter board settings, where the daughter board is optional.
+
+-  The output configuration includes MIPI CSI TX, and daughter board settings, where the daughter board is optional.
+
 
 Detailed IDU Configuration Description
 -----------------------------------------

@@ -61,10 +61,10 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="4.5. Serdes Diagnostic Function" href="j6_media_debug_display_serial_diag_function_en.html" />
+    <link rel="next" title="4.5. Serializer Diagnostic Function" href="j6_media_debug_display_serial_diag_function_en.html" />
     <link rel="prev" title="4.3. Application Solution" href="j6_media_debug_display_application_solution_en.html" />
   
    
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -305,7 +305,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_media_debug_display_serial_diag_function_en.html" class="md-nav__link">4.5. Serdes Diagnostic Function</a>
+      <a href="j6_media_debug_display_serial_diag_function_en.html" class="md-nav__link">4.5. Serializer Diagnostic Function</a>
       
     
     </li>
@@ -372,7 +372,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -407,14 +407,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -456,10 +463,10 @@
 <p>The IDU module adds a data stream status diagnostic function:</p>
 <p>Main implementation:</p>
 <ul class="simple">
-<li><p>The diagnostic module ID for IDU0 is 733</p></li>
+<li><p>IDU0 status diagnostic module ID is 733</p></li>
 <li><p>Send a stream-on event when the IDU front-end has data input and output is normal</p></li>
-<li><p>Send a stream-off event when the IDU front-end data is interrupted or output is interrupted</p></li>
-<li><p>Diagnostic events are sent to the MCU via the diagnostic channel. Upon receiving the event, the MCU can customize processing in the “ModuleMain_MappedDisplayNcfCustomHandle” callback interface:</p></li>
+<li><p>Send a stream-off event when the IDU front-end data or output is interrupted</p></li>
+<li><p>Diagnostic events are sent to the MCU via the diagnostic channel. After the MCU receives the event, custom processing can be defined in the “ModuleMain_MappedDisplayNcfCustomHandle” callback interface:</p></li>
 </ul>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>static<span class="w"> </span>Std_ReturnType<span class="w"> </span>ModuleMain_MappedDisplayNcfCustomHandle<span class="o">(</span>uint16<span class="w"> </span>MappedModuleId,<span class="w"> </span>uint16<span class="w"> </span>MappedEventId,<span class="w"> </span>uint16<span class="w"> </span>EventState,<span class="w"> </span>uint8<span class="w"> </span>*Payload,<span class="w"> </span>uint16<span class="w"> </span>PayLoadLen<span class="o">)</span>
 <span class="o">{</span>
@@ -475,15 +482,15 @@
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>Stream-on, front-end stream-off, and output stream-off events can be distinguished by EventState and payload:</p>
+<li><p>Stream-on, front-end stream-off, and output stream-off events can be distinguished by EventState and Payload:</p>
 <ul>
-<li><p>IDU number is specified by payload[0]</p></li>
-<li><p>When EventState is 1, and both payload[1] and payload[2] are 0, it indicates a stream-on event</p></li>
-<li><p>When EventState is 2, and payload[1] is set to 1, it indicates front-end data stream interruption of the IDU</p></li>
-<li><p>When EventState is 2, and payload[2] is set to 1, it indicates output stream interruption of the IDU</p></li>
+<li><p>IDU number is specified by Payload[0]</p></li>
+<li><p>When EventState is 1 and both Payload[1] and Payload[2] are 0, it indicates a stream-on event</p></li>
+<li><p>When EventState is 2 and Payload[1] is set to 1, it indicates IDU front-end data stream-off</p></li>
+<li><p>When EventState is 2 and Payload[2] is set to 1, it indicates IDU output stream-off</p></li>
 </ul>
 </li>
-<li><p>IDU data stream diagnosis can be enabled via configuration, along with detection frame count, defaulting to ten frames, which can be configured through the configuration file:</p></li>
+<li><p>IDU data stream diagnosis can be enabled or disabled via configuration, and detection frame count is configurable (default is 10 frames), which can be set through the configuration file:</p></li>
 </ul>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="s2">"outputconfig"</span>:
 <span class="w">  </span><span class="o">{</span>
@@ -495,24 +502,16 @@
 </section>
 <section id="idu-diagnostic-related-logs">
 <h2 id="idu-diagnostic-related-logs"><span class="section-number">4.4.2. </span>IDU Diagnostic Related Logs<a class="headerlink" href="#idu-diagnostic-related-logs" title="Link to this heading">¶</a></h2>
-<p>MCU logs when sending stream-on events are as follows. Payload[1] and Payload[2] are both 0, indicating normal data. The EventState parameter in the MCU callback is 1.</p>
+<p>The MCU log when sending a stream-start event is as follows. Both Payload[1] and Payload[2] are 0, indicating normal data. The EventState parameter in the MCU callback is 1.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span><span class="m">011805</span>.485157<span class="w"> </span><span class="m">0</span><span class="o">][</span>M<span class="o">][</span>time_6:<span class="w"> </span><span class="m">011799</span><span class="w"> </span>s,<span class="w"> </span><span class="m">521</span><span class="w"> </span>ms<span class="o">]</span><span class="w"> </span>Recv<span class="w"> </span>kernel<span class="w"> </span>ncf<span class="w"> </span>event:<span class="w"> </span><span class="m">733</span>-19-Fixed<span class="w"> </span><span class="o">(</span><span class="m">65535</span>,<span class="w"> </span><span class="m">65535</span>,<span class="w"> </span><span class="m">65535</span><span class="o">)</span>,<span class="w"> </span>Payload<span class="o">(</span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="o">)</span>
-<span class="o">[</span><span class="m">011805</span>.486757<span class="w"> </span><span class="m">0</span><span class="o">]</span>Customr<span class="w"> </span>handle<span class="o">(</span><span class="m">125</span>,<span class="w"> </span><span class="m">2</span>,<span class="w"> </span><span class="m">1</span><span class="o">)</span>
-
-<span class="o">[</span><span class="m">012063</span>.170129<span class="w"> </span><span class="m">0</span><span class="o">][</span>M<span class="o">][</span>time_6:<span class="w"> </span><span class="m">012057</span><span class="w"> </span>s,<span class="w"> </span><span class="m">205</span><span class="w"> </span>ms<span class="o">]</span><span class="w"> </span>Recv<span class="w"> </span>kernel<span class="w"> </span>ncf<span class="w"> </span>event:<span class="w"> </span><span class="m">734</span>-19-Fixed<span class="w"> </span><span class="o">(</span><span class="m">65535</span>,<span class="w"> </span><span class="m">65535</span>,<span class="w"> </span><span class="m">65535</span><span class="o">)</span>,<span class="w"> </span>Payload<span class="o">(</span><span class="m">1</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="o">)</span>
-<span class="o">[</span><span class="m">012063</span>.171729<span class="w"> </span><span class="m">0</span><span class="o">]</span>Customr<span class="w"> </span>handle<span class="o">(</span><span class="m">125</span>,<span class="w"> </span><span class="m">2</span>,<span class="w"> </span><span class="m">1</span><span class="o">)</span>
+<span class="o">[</span><span class="m">011805</span>.486757<span class="w"> </span><span class="m">0</span><span class="o">]</span>Customer<span class="w"> </span>handle<span class="o">(</span><span class="m">125</span>,<span class="w"> </span><span class="m">2</span>,<span class="w"> </span><span class="m">1</span><span class="o">)</span>
 </pre></div>
 </div>
-<p>MCU logs when sending stream-off events are as follows. Payload[1] being 1 indicates front-end data stream interruption of the IDU, and Payload[2] being 1 indicates output stream interruption of the IDU. The EventState parameter in the MCU callback is 2.</p>
+<p>The MCU log when sending a stream-stop event is as follows. Payload[1] being 1 indicates IDU front-end data interruption, and Payload[2] being 1 indicates IDU output interruption. The EventState parameter in the MCU callback is 2.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span><span class="m">011809</span>.101149<span class="w"> </span><span class="m">0</span><span class="o">][</span>M<span class="o">][</span>time_3:<span class="w"> </span><span class="m">011803</span><span class="w"> </span>s,<span class="w"> </span><span class="m">136</span><span class="w"> </span>ms<span class="o">]</span><span class="w"> </span>Recv<span class="w"> </span>kernel<span class="w"> </span>ncf<span class="w"> </span>event:<span class="w"> </span><span class="m">733</span>-19-Occur<span class="w"> </span><span class="o">(</span><span class="m">65535</span>,<span class="w"> </span><span class="m">65535</span>,<span class="w"> </span><span class="m">65535</span><span class="o">)</span>,<span class="w"> </span>Payload<span class="o">(</span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="o">)</span>
-<span class="o">[</span><span class="m">011809</span>.102749<span class="w"> </span><span class="m">0</span><span class="o">]</span>Customr<span class="w"> </span>handle<span class="o">(</span><span class="m">125</span>,<span class="w"> </span><span class="m">2</span>,<span class="w"> </span><span class="m">2</span><span class="o">)</span>
+<span class="o">[</span><span class="m">011809</span>.102749<span class="w"> </span><span class="m">0</span><span class="o">]</span>Customer<span class="w"> </span>handle<span class="o">(</span><span class="m">125</span>,<span class="w"> </span><span class="m">2</span>,<span class="w"> </span><span class="m">2</span><span class="o">)</span>
 <span class="o">[</span><span class="m">011809</span>.161476<span class="w"> </span><span class="m">0</span><span class="o">][</span>M<span class="o">][</span>time_3:<span class="w"> </span><span class="m">011803</span><span class="w"> </span>s,<span class="w"> </span><span class="m">196</span><span class="w"> </span>ms<span class="o">]</span><span class="w"> </span>Recv<span class="w"> </span>kernel<span class="w"> </span>ncf<span class="w"> </span>event:<span class="w"> </span><span class="m">733</span>-19-Occur<span class="w"> </span><span class="o">(</span><span class="m">65535</span>,<span class="w"> </span><span class="m">65535</span>,<span class="w"> </span><span class="m">65535</span><span class="o">)</span>,<span class="w"> </span>Payload<span class="o">(</span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="o">)</span>
-<span class="o">[</span><span class="m">011809</span>.163076<span class="w"> </span><span class="m">0</span><span class="o">]</span>Customr<span class="w"> </span>handle<span class="o">(</span><span class="m">125</span>,<span class="w"> </span><span class="m">2</span>,<span class="w"> </span><span class="m">2</span><span class="o">)</span>
-
-<span class="o">[</span><span class="m">012066</span>.796203<span class="w"> </span><span class="m">0</span><span class="o">][</span>M<span class="o">][</span>time_3:<span class="w"> </span><span class="m">012060</span><span class="w"> </span>s,<span class="w"> </span><span class="m">828</span><span class="w"> </span>ms<span class="o">]</span><span class="w"> </span>Recv<span class="w"> </span>kernel<span class="w"> </span>ncf<span class="w"> </span>event:<span class="w"> </span><span class="m">734</span>-19-Occur<span class="w"> </span><span class="o">(</span><span class="m">65535</span>,<span class="w"> </span><span class="m">65535</span>,<span class="w"> </span><span class="m">65535</span><span class="o">)</span>,<span class="w"> </span>Payload<span class="o">(</span><span class="m">1</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="o">)</span>
-<span class="o">[</span><span class="m">012066</span>.797803<span class="w"> </span><span class="m">0</span><span class="o">]</span>Customr<span class="w"> </span>handle<span class="o">(</span><span class="m">125</span>,<span class="w"> </span><span class="m">2</span>,<span class="w"> </span><span class="m">2</span><span class="o">)</span>
-<span class="o">[</span><span class="m">012066</span>.856528<span class="w"> </span><span class="m">0</span><span class="o">][</span>M<span class="o">][</span>time_3:<span class="w"> </span><span class="m">012060</span><span class="w"> </span>s,<span class="w"> </span><span class="m">892</span><span class="w"> </span>ms<span class="o">]</span><span class="w"> </span>Recv<span class="w"> </span>kernel<span class="w"> </span>ncf<span class="w"> </span>event:<span class="w"> </span><span class="m">734</span>-19-Occur<span class="w"> </span><span class="o">(</span><span class="m">65535</span>,<span class="w"> </span><span class="m">65535</span>,<span class="w"> </span><span class="m">65535</span><span class="o">)</span>,<span class="w"> </span>Payload<span class="o">(</span><span class="m">1</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="o">)</span>
-<span class="o">[</span><span class="m">012066</span>.858128<span class="w"> </span><span class="m">0</span><span class="o">]</span>Customr<span class="w"> </span>handle<span class="o">(</span><span class="m">125</span>,<span class="w"> </span><span class="m">2</span>,<span class="w"> </span><span class="m">2</span><span class="o">)</span>
+<span class="o">[</span><span class="m">011809</span>.163076<span class="w"> </span><span class="m">0</span><span class="o">]</span>Customer<span class="w"> </span>handle<span class="o">(</span><span class="m">125</span>,<span class="w"> </span><span class="m">2</span>,<span class="w"> </span><span class="m">2</span><span class="o">)</span>
 </pre></div>
 </div>
 </section>
@@ -542,12 +541,12 @@
             </a>
           
           
-            <a href="j6_media_debug_display_serial_diag_function_en.html" title="4.5. Serdes Diagnostic Function"
+            <a href="j6_media_debug_display_serial_diag_function_en.html" title="4.5. Serializer Diagnostic Function"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">4.5. </span>Serdes Diagnostic Function </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">4.5. </span>Serializer Diagnostic Function </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -565,7 +564,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

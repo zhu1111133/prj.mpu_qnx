@@ -68,7 +68,7 @@ MCU Build系统说明
 
 		.. code:: bash
 
-			# 进入Build/Autosar目录,如果使用GreenHills工具链编译
+			# 进入Build/Autosar目录，如果使用GreenHills工具链编译
 			python build_autosar.py product evm onebox j6b # 硬件板或者项目名，比如evm onebox表示地平线EVM板，默认使用GreenHills工具链编译
 			python build_autosar.py product evm onebox debug j6b # 与上述命令等效，即默认编译为debug镜像，默认使用GreenHills工具链编译
 	* 编译lite镜像，关于此镜像的详细说明请参考 :ref:`MCU Lite镜像说明 <section-lite-introduction>` 章节。
@@ -77,14 +77,14 @@ MCU Build系统说明
 
 		.. code:: bash
 
-			# 进入Build/Autosar目录,如果使用GreenHills工具链编译
+			# 进入Build/Autosar目录，如果使用GreenHills工具链编译
 			python build_autosar.py lite evm onebox j6b # 硬件板或者项目名，比如evm onebox表示地平线EVM板，默认使用GreenHills工具链编译
 
 		- 编译lite的FreeRtos镜像版本
 
 		.. code:: bash
 
-			# 进入Build/FreeRtos目录,如果使用GreenHills工具链编译
+			# 进入Build/FreeRtos目录，如果使用GreenHills工具链编译
 			python build_freertos.py lite evm onebox j6b # 硬件板或者项目名，比如evm onebox表示地平线EVM板，默认使用GreenHills工具链编译
 
 
@@ -92,7 +92,7 @@ MCU Build系统说明
 
 		.. code:: bash
 
-			# 进入Build/Autosar目录,如果使用GreenHills工具链编译
+			# 进入Build/Autosar目录，如果使用GreenHills工具链编译
 			python build_autosar.py boot j6b # 默认使用GreenHills工具链编译
 
 	* 所有镜像的release镜像（该镜像在保证mcu功能完整正常的前提下，只打印少数关键日志，停止打印多余日志，您可以参考其中的编译脚本，自行定制符合您需求的release镜像编译方式）
@@ -101,9 +101,9 @@ MCU Build系统说明
 
 		.. code:: bash
 
-			# 进入Build/Autosar目录,如果使用GreenHills工具链编译
-			python build_autosar.py product evm onebox j6b # 默认使用GreenHills工具链编译
-			python build_autosar.py lite evm onebox j6b # 默认使用GreenHills工具链编译
+			# 进入Build/Autosar目录，如果使用GreenHills工具链编译
+			python build_autosar.py product evm onebox release j6b # 默认使用GreenHills工具链编译
+			python build_autosar.py lite evm onebox release j6b # 默认使用GreenHills工具链编译
 			python build_autosar.py boot release j6b # 默认使用GreenHills工具链编译
 
 2. 编译成功会有类似如下的打印：
@@ -136,7 +136,7 @@ MCU Build系统说明
 
 1. 编译系统目录结构
 
-	编译工具位于mcu/Build/Autosar。
+	编译工具位于：mcu/Build/Autosar。
 
 	.. code:: bash
 

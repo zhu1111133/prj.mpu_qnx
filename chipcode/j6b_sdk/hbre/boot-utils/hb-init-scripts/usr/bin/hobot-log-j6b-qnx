@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/ksh
 #Copyright: Horizon Robotic
 #Function: Pack kernel/usersapce/mcu/dsp/bpu/bl31/hsm/uboot/pstore/coredump/reset log
 # for J6B QNX platform
@@ -22,7 +22,7 @@ source_dir_tmp=$(awk -F '=' '/LOG_DEPLOY_DIR/{print $2}' /etc/runtime_config)
 if [ -n "${source_dir_tmp}" ] && [ "${source_dir_tmp}" != "${SOURCE_DIR}" ]; then
 	SOURCE_DIR=${source_dir_tmp}
 	echo "log source dir: ${SOURCE_DIR}"
-	ls /log &> /dev/null || ln -srf ${SOURCE_DIR} /log
+	ls /log > /dev/null 2>&1 || ln -srf ${SOURCE_DIR} /log
 fi
 LOG_SOURCE_DIR=${SOURCE_DIR}
 LOG_FILE_NAME=message
@@ -131,7 +131,7 @@ calculate_rotate_num()
 	fi
 
 	#check if system_log_size is greater than the partition size
-	expr ${log_part_size} / 1 &> /dev/null
+	expr ${log_part_size} / 1 > /dev/null 2>&1
 	if [ $? -eq 0 ]; then
 		local system_log_size=$((${ROTATESIZE} * ${ROTATEGENS_ALL}))
 		if [ "${log_part_size}" -le "${system_log_size}" ]; then

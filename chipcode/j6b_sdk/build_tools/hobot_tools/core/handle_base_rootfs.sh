@@ -101,6 +101,16 @@ function handle_local_rootfs()
 			fi
 			touch "${deploy_dir:?}/${rootfs_dir_name:?}/rootfs_recreated"
 		done
+
+		if [[ x"$rootfs_dir_name" == x"rootfs-dev" && x"$HR_TARGET_MODE" == x"debug" ]]; then
+			${rootfs_hijack_dir}/proot -0 -R ${rootfs_dev_dir}	\
+				-b ${rootfs_hijack_dir}:/deb -q ${rootfs_hijack_dir}/qemu-aarch64-static 	\
+				dpkg -i --force-conflicts /deb/libunwind-dev_1.6.2-3_arm64.deb >/dev/null 2>&1
+			${rootfs_hijack_dir}/proot -0 -R ${rootfs_dev_dir}	\
+				-b ${rootfs_hijack_dir}:/deb -q ${rootfs_hijack_dir}/qemu-aarch64-static	\
+				dpkg -i --force-conflicts /deb/libunwind-setjmp0-dev_1.6.2-3_arm64.deb >/dev/null 2>&1
+			ln -sf libunwind.so.8.0.1 ${rootfs_dev_dir}/lib/aarch64-linux-gnu/libunwind.so
+		fi
 	fi
 }
 
@@ -121,6 +131,8 @@ rootfs_deb_pkg_ver=${ROOTFS_TAR_PKG_VERSION}
 rootfs_dev_deb_pkg_ver=${ROOTFS_DEV_TAR_PKG_VERSION}
 rootfs_dev_deb_pkg=${ROOTFS_DEV_TAR_PACKAGE}
 local_pkg_dir=${HB_PREBUILT_PKG_LOCAL_PATH}
+rootfs_dev_dir="${deploy_dir}/rootfs-dev"
+rootfs_hijack_dir="${SRC_PREBUILTS_DIR}/deb_package/debian_hijack"
 
 log_file=${OUTPUT_LOG_DIR}/envsetup.log
 log_relocated="1>>\"${log_file}\" 2>&1"

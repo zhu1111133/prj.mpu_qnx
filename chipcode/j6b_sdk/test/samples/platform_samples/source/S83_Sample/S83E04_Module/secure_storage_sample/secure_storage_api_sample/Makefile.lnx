@@ -21,6 +21,12 @@ LDFLAGS := -L${OUTPUT_HBROOTFS_DIR}/usr/lib ${LDFLAGS} -fsanitize=address
 INCS := $(INCS)
 LIBS += -lsecure_storage -lalog -lteec -lcrypto -lasan
 
+ifeq ($(HB_PKG_LIBSSL_VERSION), 1.1.1)
+CFLAGS += -DCONFIG_OPENSSL_VERSION_1
+else
+CFLAGS += -DCONFIG_OPENSSL_VERSION_3
+endif
+
 build: ${OBJECT}
 
 $(OBJECT): $(OBJS)

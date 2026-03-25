@@ -19,7 +19,7 @@ Feedback process, refers to the process of reading a file from the system storag
    :align: center
    :alt: 
 
-The difference between using the custom GDC configuration and the default configuration is that the content of hb_vio_set_gdc_cfg is directly passed through the interface without the need for the hb_vio_set_gdc_cfg function. The core processing function hb_vio_run_gdc is replaced with hb_vio_run_gdc_adv.
+The main difference between hb_vio_run_gdc_adv and hb_vio_run_gdc lies in that the former can simultaneously complete the tasks of the hb_vio_set_gdc_cfg interface.
 
 The call flow diagram is as follows:
 
@@ -602,7 +602,7 @@ src_img_info, hb_vio_buffer_t \* dst_img_info, int32_t rotate)**
 =================================== ==============================================================================================================================================================
 Possible Return Value               Description
 =================================== ==============================================================================================================================================================
-HB_VIO_GDC_SET_CF         		    The pointer to the input GDC configuration memory is null.
+HB_VIO_GDC_SET_CFG_NULL             The pointer to the input GDC configuration memory is null.
 HB_VIO_PIPELINE_ID_INVALID          The input pipeline ID is invalid.
 HB_VIO_PIPELINE_NULL_POINTER        The data management pointer corresponding to the configured pipeline ID is null, which generally means that the input pipeline ID has not been initialized.
 HB_VIO_INVALID_OPERATION            Invalid operation of the pipeline.
@@ -639,7 +639,7 @@ uint64_t cfg_size)**
 ================================= ==================================================================================================================================================================
 Possible Return Value             Description
 ================================= ==================================================================================================================================================================
-HB_VIO_GDC_SET_CF         		  The pointer to the input GDC configuration memory is null.
+HB_VIO_GDC_SET_CFG_NULL           The pointer to the input GDC configuration memory is null.
 HB_VIO_PIPELINE_ID_INVALID        The input pipeline ID is invalid.
 HB_VIO_PIPELINE_NULL_POINTER      The data management pointer corresponding to the configured pipeline ID is null, which generally means that the input pipeline ID has not been initialized.
 HB_VIO_INVALID_OPERATION          Invalid operation of the pipeline.
@@ -655,7 +655,7 @@ cfg_buf, uint64_t cfg_size)**
 ================================= ===================================================================================================================================================================
 Possible Return Value             Description
 ================================= ===================================================================================================================================================================
-HB_VIO_GDC_SET_CF         		  The pointer to the input GDC configuration memory is null.
+HB_VIO_GDC_SET_CFG_NULL           The pointer to the input GDC configuration memory is null.
 HB_VIO_PIPELINE_ID_INVALID        The input pipeline ID is invalid.
 HB_VIO_PIPELINE_NULL_POINTER      The data management pointer corresponding to the configured pipeline ID is null, which generally means that the input pipeline ID has not been initialized.
 HB_VIO_INVALID_OPERATION          Invalid operation of the pipeline.
@@ -673,7 +673,7 @@ int32_t rotate)**
 =================================== ==================================================================================================================================================================
 Possible Return Value               Description
 =================================== ==================================================================================================================================================================
-HB_VIO_GDC_SET_CF         		    The pointer to the input GDC configuration memory is null.
+HB_VIO_GDC_SET_CFG_NULL             The pointer to the input GDC configuration memory is null.
 HB_VIO_PIPELINE_ID_INVALID          The input pipeline ID is invalid.
 HB_VIO_PIPELINE_NULL_POINTER        The data management pointer corresponding to the configured pipeline ID is null, which generally means that the input pipeline ID has not been initialized.
 HB_VIO_INVALID_OPERATION            Invalid operation of the pipeline.
@@ -696,7 +696,7 @@ hb_vio_buffer_t \*dst_img_info, int32_t rotate)**
 =================================== ====================================================================================================================================================================
 Possible Return Value               Description
 =================================== ====================================================================================================================================================================
-HB_VIO_GDC_SET_CF         		    The pointer to the input GDC configuration memory is null.
+HB_VIO_GDC_SET_CFG_NULL             The pointer to the input GDC configuration memory is null.
 HB_VIO_PIPELINE_ID_INVALID          The input pipeline ID is invalid.
 HB_VIO_PIPELINE_NULL_POINTER        The data management pointer corresponding to the configured pipeline ID is null, which generally means that the input pipeline ID has not been initialized.
 HB_VIO_INVALID_OPERATION            Invalid operation of the pipeline.
@@ -720,7 +720,7 @@ hb_vio_buffer_t \*dst_img_info, int32_t rotate)**
 =================================== =====================================================================================================================================================================
 Possible Return Value               Description
 =================================== =====================================================================================================================================================================
-HB_VIO_GDC_SET_CF         		    The pointer to the input GDC configuration memory is null.
+HB_VIO_GDC_SET_CFG_NULL             The pointer to the input GDC configuration memory is null.
 HB_VIO_PIPELINE_ID_INVALID          The input pipeline ID is invalid.
 HB_VIO_PIPELINE_NULL_POINTER        The data management pointer corresponding to the configured pipeline ID is null, which generally means that the input pipeline ID has not been initialized.
 HB_VIO_INVALID_OPERATION            Invalid operation of the pipeline.

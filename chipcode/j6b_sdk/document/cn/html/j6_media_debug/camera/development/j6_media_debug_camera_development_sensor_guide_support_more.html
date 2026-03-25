@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="1.4.7. CheckList" href="j6_media_debug_camera_development_sensor_guide_checklist.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -460,6 +460,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -510,7 +524,7 @@
 <p>一般Sensor的test pattern需要做可配置(使用extra_mode的某个bit使能)的支持。</p>
 <p>主要实现为参考Sensor厂商的指导手册，配置相应的寄存器使能。</p>
 <p>以下为AR0820上的实现，可供参考:</p>
-<p><img alt="image34" src="../../../_images/image362.png"/></p>
+<p><img alt="image34" src="../../../_images/image361.png"/></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define TEST_PATTERN BIT(1)</span>
 
 <span class="n">uint8_t</span> <span class="n">ar0820_test_pattern</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
@@ -681,7 +695,7 @@ DES与MIPI联动配置，都是在首次使用时进行配置，其后保持原�
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>目前OVX8B/AR0820使用96718，OVX8D/IMX623使用96718，可以通过json内trig_pin字段，快速选择对应MFPx。</p>
+<p>目前OVX8B/AR0820使用96712，OVX8D/IMX623使用96718，可以通过json内trig_pin字段，快速选择对应MFPx。</p>
 </section>
 <section id="sergpio">
 <h3 id="sergpio"><span class="section-number">1.4.6.3.3. </span>SER上GPIO配置<a class="headerlink" href="#sergpio" title="Link to this heading">¶</a></h3>
@@ -690,7 +704,7 @@ DES与MIPI联动配置，都是在首次使用时进行配置，其后保持原�
 <p>如下为MAX9295A的MFP7连接Sensor的FSYNC的配置:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">uint32_t</span> <span class="n">max9295_trigger_setting</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
 
-    <span class="mh">0x02D3</span><span class="p">,</span> <span class="mh">0xf4</span><span class="p">,</span> <span class="o">//</span> <span class="mi">1</span><span class="n">M</span><span class="p">,</span><span class="n">High</span> <span class="n">prio</span><span class="p">,</span><span class="n">Jitter</span><span class="p">,</span><span class="n">ouput</span> <span class="mi">1</span><span class="p">,</span><span class="n">GMSL2</span> <span class="n">rx</span><span class="p">,</span><span class="n">ouput</span> <span class="n">en</span>
+    <span class="mh">0x02D3</span><span class="p">,</span> <span class="mh">0xf4</span><span class="p">,</span> <span class="o">//</span> <span class="mi">1</span><span class="n">M</span><span class="p">,</span><span class="n">High</span> <span class="n">prio</span><span class="p">,</span><span class="n">Jitter</span><span class="p">,</span><span class="n">output</span> <span class="mi">1</span><span class="p">,</span><span class="n">GMSL2</span> <span class="n">rx</span><span class="p">,</span><span class="n">output</span> <span class="n">en</span>
 
     <span class="mh">0x02D4</span><span class="p">,</span> <span class="mh">0x67</span><span class="p">,</span> <span class="o">//</span> <span class="n">pullup</span><span class="p">,</span><span class="n">push</span><span class="o">-</span><span class="n">pull</span><span class="p">,</span><span class="nb">id</span> <span class="o">=</span> <span class="mi">7</span>
 

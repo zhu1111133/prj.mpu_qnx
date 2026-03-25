@@ -128,6 +128,10 @@ err:
 	    EVP_PKEY_CTX_free(pkey_ctx);
     }
     test_rsa_provider_free(&pkey, &pctx);
+	if (NULL != new_label) {
+			free(new_label);
+			new_label = NULL;
+	}
 
 	return ret;
 }
@@ -196,6 +200,10 @@ err:
 	    EVP_PKEY_CTX_free(pkey_ctx);
     }
     test_rsa_provider_free(&pkey, &pctx);
+	if (NULL != new_label) {
+			free(new_label);
+			new_label = NULL;
+	}
 
 	return ret;
 }

@@ -1,11 +1,11 @@
 MCU调试器使用说明
 =================
 
-如下是在地平线J6B板上的调试器连接示例：
+以下是在地平线J6B板上的调试器连接示例：
 
 .. image:: ./media/j6b_debugger_cn.png
 
-在拿到的MCU软件包中，会有一个Tools目录，如下有这三份劳德巴赫脚本：
+在提供的MCU软件包中，Tools目录包含以下三个Lauterbach脚本：
 
 	.. code:: bash
 
@@ -21,7 +21,7 @@ MCU已经运行后调试器连接
 
 针对这种情况，调试器连接不能影响当前MCU的运行。需要通过j6b_hsm_auth.cmm和j6b_attach_mcu.cmm两个脚本完成：
 
-1. 先让trace32软件和调试器硬件连上，这一部分不涉及到和J6X MCU的连接：
+1. 首先，确保trace32软件与调试器硬件连接。这一部分不涉及到和J6X MCU的连接：
 
 	.. image:: ./media/debugger_step1.png
 
@@ -56,9 +56,9 @@ MCU已经运行后调试器连接
 
 .. attention::
 
-		请注意，当MCU起来之后，只能用调试器attach，并且一定要带上 /nocode /noregister 参数。
+		请注意，当MCU启动后，只能用调试器attach，并且一定要带上 /nocode /noregister 参数。
 		这两个参数是告诉调试器，加载elf的时候，不要根据elf中的entry函数地址去修改当前MCU的PC指针。
-		如果不加这两个参数，调试器会默认根据elf，修改PC指针。而由于MCU已经运行起来，
+		如果不加这两个参数，调试器会默认根据elf修改PC指针。而由于MCU已经运行起来，
 		调试器这个行为就很可能会导致MCU出现异常。
 
 调试器直接启动MCU并调试

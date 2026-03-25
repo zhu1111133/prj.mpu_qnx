@@ -922,6 +922,12 @@ static TEE_Result hobot_km_get_key_info(struct hobot_km_ctx *ctx,
 			EMSG("%s: %d fail(0x%x)\n", __func__, __LINE__, res);
 			return res;
 		}
+		res = hsm_km_key_hsm2tee(&p_desc.srv.export_req.key_type, p_desc.srv.export_req.key_type);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		if (res != TEE_SUCCESS) {
+			EMSG("%s: %d fail(0x%x)\n", __func__, __LINE__, res);
+			return res;
+		}
 	}
 
 	memcpy(params[1].memref.buffer, (void *)&p_desc, sizeof(hb_key_desc));
@@ -1393,6 +1399,7 @@ static TEE_Result hobot_km_export_key(struct hobot_km_ctx *ctx,
 	hb_key_desc p_desc;
 	struct hsm_km_param hsm_param;
 	struct hobot_km_entry *keyinfo = NULL;
+	struct hsm_key_obj key_obj;
 
 	const uint32_t exp_pt =
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -1403,6 +1410,9 @@ static TEE_Result hobot_km_export_key(struct hobot_km_ctx *ctx,
 		EMSG("%s:param_types error!param_types is 0x%x\n", __func__, param_types);
 		return TEE_ERROR_BAD_PARAMETERS;
 	}
+
+	memset(&hsm_param, 0, sizeof(struct hsm_km_param));
+
 
 	if (params[1].memref.buffer == NULL) {
 		EMSG("%s: in param error\n", __func__);
@@ -1419,9 +1429,11 @@ static TEE_Result hobot_km_export_key(struct hobot_km_ctx *ctx,
 
 	keyinfo = hobot_km_get_entry(ctx, (uint32_t)p_desc.srv.export_req.key_id);
 	if(keyinfo == NULL) {
+		memset(&key_obj, 0, sizeof(struct hsm_key_obj));
 		hsm_param.key_type =  0;
 		hsm_param.key_curve = 0;
 		hsm_param.key_bit_len = 0;
+		hsm_param.key_obj = &key_obj;
 	} else {
 		hsm_param.key_obj = &keyinfo->key_obj;
 		hsm_param.key_type =  keyinfo->key_type;
@@ -1589,6 +1601,47 @@ static TEE_Result hobot_km_get_custom_sec_prikey(struct hobot_km_ctx *ctx __unus
 /**
  * @NO{S06E05C01I}
  * @ASIL{B}
+ * @brief search key by perm from hsm
+ *
+ * @param[in] ctx: hobot_km_ctx session
+ * @param[in] param_types: types of the four parameters
+ * @param[in] params: pointer to an array of four parameters
+ *
+ * @return TEE_SUCCESS: success; others: fail
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static TEE_Result hobot_km_get_key_id_by_usage(struct hobot_km_ctx *ctx __unused,
+				      uint32_t param_types,
+				      TEE_Param params[TEE_NUM_PARAMS])
+{
+	struct hsm_km_param hsm_param = { 0 };
+	TEE_Result ret = 0;
+	const uint32_t exp_pt =
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		TEE_PARAM_TYPES(TEE_PARAM_TYPE_VALUE_OUTPUT, TEE_PARAM_TYPE_VALUE_INPUT,
+				TEE_PARAM_TYPE_NONE, TEE_PARAM_TYPE_NONE);
+	if (param_types != exp_pt) {
+		EMSG("%s:param_types error 0x%x\n", __func__, param_types);
+		return TEE_ERROR_BAD_PARAMETERS;
+	}
+
+	ret = hsm_km_key_id_get(params[1].value.a, params[1].value.b, &hsm_param);
+	if (ret != 0U) {
+		EMSG("get key id fail 0x%x", ret);
+		return TEE_ERROR_BAD_PARAMETERS;
+	}
+
+	params[0].value.a = hsm_param.key_id_target[0];
+
+	return TEE_SUCCESS;
+}
+
+/**
+ * @NO{S06E05C01I}
+ * @ASIL{B}
  * @brief Request a new hobot_km_ctx
  *
  * @param[in] param_types: types of the four parameters
@@ -1710,6 +1763,9 @@ static TEE_Result hobot_km_invoke_cmd(void *session, uint32_t cmd,
 	case HB_KM_PTA_GET_CUSTOM_SEC_PRIKEY:
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		return hobot_km_get_custom_sec_prikey(session, param_types, params);
+	case HB_KM_PTA_GET_KEYID_BY_USAGE:
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return hobot_km_get_key_id_by_usage(session, param_types, params);
 	default:
 		EMSG("Command ID 0x%08x" PRIx32 " is not supported\n", cmd);
 		return TEE_ERROR_NOT_SUPPORTED;
@@ -1978,6 +2034,32 @@ int64_t hobot_km_trans_opteekeyid2hsmkeyid(uint32_t optee_keyid)
 
 /**
  * @NO{S06E07C02U}
+ * @brief opteekeyid transform to hsmkeyid with check
+ *
+ * @param[in] optee_keyid: optee keyid
+ *
+ * @data_updated g_ctx: global ctx
+ * @data_updated hobot_km_keyid_list: keyid list
+ *
+ * @retval val: hsm keyid
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int64_t hobot_km_trans_opteekeyid2hsmkeyidwithmagic(uint32_t optee_keyid)
+{
+	int64_t hsm_keyid = hobot_km_trans_opteekeyid2hsmkeyid(optee_keyid);
+	if (hsm_keyid > 2 * MAX_KEYID_SLOT && hsm_keyid < 3 * MAX_KEYID_SLOT) {
+		hsm_keyid = hsm_keyid - 2 * MAX_KEYID_SLOT;
+		if (g_kek.is_init && hsm_keyid == g_kek.key_id) {
+			hsm_keyid = -1;
+		}
+	}
+	return hsm_keyid;
+}
+
+/**
+ * @NO{S06E07C02U}
  * @brief get buf size
  *
  * @param[in] entry: key entry
@@ -2139,7 +2221,8 @@ TEE_Result hobot_km_suspend(void)
 		RetVal = hsm_km_key_export_enc(&param, (int64_t)g_ctx.kek.key_id, entry->tag);
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		if (RetVal != TEE_SUCCESS) {
-			EMSG("export failed %d %ld", RetVal, entry->optee_key_id);
+			if (RetVal != TEE_ERROR_ACCESS_DENIED)
+				EMSG("export failed %d %ld", RetVal, entry->optee_key_id);
 			hobot_km_keyid_list[(uint32_t)entry->optee_key_id - MAX_KEYID_SLOT] = NULL;
 			hobot_km_key_destroy(&g_ctx.key_ctxes, entry);
 			continue;

@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2019 Horizon Robotics.
@@ -67,6 +68,28 @@ enum MODE_TYPE {
 	DUMMY_D4L6S3,	/* MAX96793: YUV422, 6G */
 	DUMMY_D12N2L6S3,/* MAX96793: RAW12, 2lane, 6G */
 	DUMMY_D4N2L6S3,	/* MAX96793: YUV422, 2lane, 6G */
+#ifdef RLC_SERDES_SUPPORT
+	DUMMY_D8S4 = 41,/* RLC90605: RAW8 */
+	DUMMY_D10S4,    /* RLC90605: RAW10 */
+	DUMMY_D12S4,    /* RLC90605: RAW12 */
+	DUMMY_D4S4,     /* RLC90605: YUV422 */
+	DUMMY_D12N2S4,  /* RLC90605: RAW12, 2lane */
+	DUMMY_D4N2S4,   /* RLC90605: YUV422, 2lane */
+	DUMMY_D12L3S4,  /* RLC90605: RAW12, 3G */
+	DUMMY_D4L3S4,   /* RLC90605: YUV422, 3G */
+	DUMMY_D12N2L3S4,/* RLC90605: RAW12, 2lane, 3G */
+	DUMMY_D4N2L3S4, /* RLC90605: YUV422, 2lane, 3G */
+	DUMMY_D8S6 = 51,/* RLC91201: RAW8 */
+	DUMMY_D10S6,    /* RLC91201: RAW10 */
+	DUMMY_D12S6,    /* RLC91201: RAW12 */
+	DUMMY_D4S6,     /* RLC91201: YUV422 */
+	DUMMY_D12N2S6,  /* RLC91201: RAW12, 2lane */
+	DUMMY_D4N2S6,   /* RLC91201: YUV422, 2lane */
+	DUMMY_D12L3S6,  /* RLC91201: RAW12, 3G */
+	DUMMY_D4L3S6,   /* RLC91201: YUV422, 3G */
+	DUMMY_D12N2L3S6,/* RLC91201: RAW12, 2lane, 3G */
+	DUMMY_D4N2L3S6, /* RLC91201: YUV422, 2lane, 3G */
+#endif
 	MODE_TYPE_MAX,
 	MODE_TYPE_NUM,
 };
@@ -121,6 +144,28 @@ static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(DUMMY_D4L6S3, "0.0.1", "NULL", "NULL", &emode_data_common),
 	SENSOR_EMADD(DUMMY_D12N2L6S3, "0.0.1", "NULL", "NULL", &emode_data_common),
 	SENSOR_EMADD(DUMMY_D4N2L6S3, "0.0.1", "NULL", "NULL", &emode_data_common),
+#ifdef RLC_SERDES_SUPPORT
+	SENSOR_EMADD(DUMMY_D8S4, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D10S4, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D12S4, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D4S4, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D12N2S4, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D4N2S4, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D12L3S4, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D4L3S4, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D12N2L3S4, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D4N2L3S4, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D8S6, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D10S6, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D12S6, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D4S6, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D12N2S6, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D4N2S6, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D12L3S6, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D4L3S6, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D12N2L3S6, "0.0.1", "NULL", "NULL", &emode_data_common),
+	SENSOR_EMADD(DUMMY_D4N2L3S6, "0.0.1", "NULL", "NULL", &emode_data_common),
+#endif
 	SENSOR_EMEND(),
 };
 
@@ -763,6 +808,26 @@ static int32_t sensor_param_init(sensor_info_t *sensor_info,
 	int32_t param_index = (sensor_info->format >> 16) & 0xFF;
 
 	switch(param_index) {
+#ifdef RLC_SERDES_SUPPORT
+	case 6:
+		// ovx8d
+		turning_data->sensor_data.HMAX = 3952;
+		turning_data->sensor_data.VMAX = 1290;
+
+		turning_data->sensor_data.active_width = 3840;
+		turning_data->sensor_data.active_height = 2160;
+		turning_data->sensor_data.lines_per_second = 25809;
+		turning_data->sensor_data.gain_max = 8388608;
+		turning_data->sensor_data.analog_gain_max = 8388608;
+		turning_data->sensor_data.digital_gain_max = 8388608;
+		turning_data->sensor_data.exposure_time_min = 1;
+		turning_data->sensor_data.exposure_time_max = 1257;
+		turning_data->sensor_data.exposure_time_long_max = 1257;
+		turning_data->sensor_data.turning_type = 6;
+		turning_data->sensor_data.conversion = 1;
+		turning_data->sensor_data.exposure_max_bit_width = 24;
+		break;
+#endif
 	case 5:
 		// ovx8d Nframe
 		turning_data->sensor_data.HMAX = 3856;

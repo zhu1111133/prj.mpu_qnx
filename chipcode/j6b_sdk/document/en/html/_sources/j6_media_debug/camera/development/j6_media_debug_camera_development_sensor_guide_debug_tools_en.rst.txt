@@ -15,7 +15,7 @@ Debug Command           camera_sample                                           
 												                                            
                                                                                                          Camera connection debugging, only calls Camera lib and some ISP functions.
 												                                            
-                                                                                                         For direct CIM output, you can use hobotplayer to view the RAW output.
+                                                                                                         For direct CIM output, you can use hbplayer to view the RAW output.
 												                                            
 Calling Script          camera_sample.sh                                                                 Wraps the above command, simplifying the calling parameters.
 Source Code             test/samples/platform_samples/source/S83_Sample/S83E04_Module/camera_sample      camera_sample.c for specific implementation details.
@@ -50,7 +50,7 @@ Usage Example: View supported default cases and their configurations.
 
    # Directly execute:
    
-   /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh case_evm_plus 9
+   /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh case_evm_plus 9 tb25
 
 .. note::
    The camera_sample.sh script and tool code are simple, with clear dependencies on libraries and configuration files, easy to use.
@@ -123,18 +123,18 @@ Obtaining hbplayer: Please contact AE for availability.
 
 Installation: Simply extract the compressed package.
 
-Running: hobotplayer.exe
+Running: hbplayer.exe
 
 - Viewing YUV
 
 For the camera_sample's running case, the raw viewing mode is used. For the default running configuration of the tuning script, the yuv viewing mode is used.
 
-Simply configure the IP in hobotplayer and connect:
+Simply configure the IP in hbplayer and connect:
 
 |image25|
 
 
-Once connected successfully, the following message will be displayed (the same for subsequent steps), and the hobotplayer main window will display normally.
+Once connected successfully, the following message will be displayed (the same for subsequent steps), and the hbplayer main window will display normally.
 
 ::
 
@@ -145,7 +145,7 @@ Once connected successfully, the following message will be displayed (the same f
 
 - Viewing RAW
 
-Only the tuning script method supports RAW viewing. Follow the instructions in the next section to run the script, and then connect using hobotplayer:
+Only the tuning script method supports RAW viewing. Follow the instructions in the next section to run the script, and then connect using hbplayer:
 
 |image26|
 
@@ -164,7 +164,7 @@ In addition to the dynamic viewing of the image stream mentioned above, the RAW 
 Tuning Script
 ---------------------------
 
-The tuning script serves as a unified entrance for ISP tuning for various modules and is presented in a menu form for ease of use.
+The tuning script serves as a unified entry point for ISP tuning across various modules and provides a menu-based interface for users. The script will continue to evolve, and this document is an example description based on a specific version.
 
 It consists of 2 main scripts and some configuration files:
 
@@ -267,9 +267,9 @@ Device scanning: i2cdetect
 
    # Example devices: 0x48-MAX9296A, 0x28-MAX20087(POC), 0x40-MAX9295A, 0x10-SENSOR
 
-   0 1 2 3 4 5 6 7 8 9 a b c d e f
+        0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
 
-   00: -- -- -- -- -- -- -- -- -- -- -- -- --
+   00:          -- -- -- -- -- -- -- -- -- -- -- -- --
 
    10: 10 -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 
@@ -297,7 +297,7 @@ Register Dump: i2cdump
 
    # Including:
 
-   0 1 2 3 4 5 6 7 8 9 a b c d e f 0123456789abcdef
+        0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f 0123456789abcdef
 
    00: 00 1f 21 10 00 00 00 0c 00 00 XX XX XX XX XX XX .?!?...?..XXXXXX
 

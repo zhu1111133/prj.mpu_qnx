@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.23. J6 EB 安装指导" href="../eb_installation/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -515,6 +515,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -564,6 +571,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -681,13 +702,13 @@
 </section>
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.22.5.2. </span>初始化和调度<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
-<p>通用I/O引脚的初始化不在Crc驱动程序的范围内，应由PORT驱动先完成IO初始化，然后使用Crc驱动。 Crc驱动初始化函数为Crc_Init(…)。</p>
+<p>通用I/O引脚的初始化不在Crc驱动程序的范围内，应由PORT驱动先完成 I/O 初始化，然后使用Crc驱动。 Crc驱动初始化函数为 <strong>Crc_Init(…)</strong> 。</p>
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">3.22.5.3. </span>时序图<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>Crc Api为其他模块提供校验支持，目前有两种方式提供支持：</p>
 <ul class="simple">
-<li><p>直接调用Crc_Calculate*类API接口，可以直接用于计算预定义常用Crc计算</p></li>
+<li><p>直接调用 <strong>Crc_Calculate*</strong> 类API接口，可以直接用于计算预定义常用Crc计算</p></li>
 <li><p>通过配置通道要计算的Crc内容，开始Crc计算，和获取Crc计算结果</p></li>
 </ul>
 <p>下图显示了Crc任务时序。</p>

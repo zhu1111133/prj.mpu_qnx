@@ -1,7 +1,7 @@
-log debug
+Log debug
 ============
 
-coredump情况如何保存有效日志记录
+Coredump情况如何保存有效日志记录
 ------------------------------------
 
 1. 驱动或应用出现coredump都会将core文件保存在/ota/coredump/目录

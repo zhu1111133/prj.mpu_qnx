@@ -58,33 +58,35 @@ typedef _Int8t		CAM_I8;
 /* Defines for the XPT function codes, Table 8-2 in the CAM spec. */
 
 /* Common function commands, 0x00 - 0x0F */
-#define XPT_NOOP        0x00    /* Execute Nothing */
-#define XPT_SCSI_IO     0x01    /* Execute the requested SCSI IO */
-#define XPT_GDEV_TYPE   0x02    /* Get the device type information */
-#define XPT_PATH_INQ    0x03    /* Path Inquiry */
-#define XPT_REL_SIMQ    0x04    /* Release the SIM queue that is frozen */
-#define XPT_SASYNC_CB   0x05    /* Set Async callback parameters */
-#define XPT_SDEV_TYPE   0x06    /* Set the device type information */
-#define XPT_SCAN_BUS    0x07    /* Scan SCSI bus */
+#define XPT_NOOP        0x00U    /* Execute Nothing */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define XPT_SCSI_IO     0x01U    /* Execute the requested SCSI IO */
+#define XPT_GDEV_TYPE   0x02U    /* Get the device type information */
+#define XPT_PATH_INQ    0x03U    /* Path Inquiry */
+#define XPT_REL_SIMQ    0x04U    /* Release the SIM queue that is frozen */
+#define XPT_SASYNC_CB   0x05U    /* Set Async callback parameters */
+#define XPT_SDEV_TYPE   0x06U    /* Set the device type information */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define XPT_SCAN_BUS    0x07U    /* Scan SCSI bus */
 
 /* XPT SCSI control functions, 0x10 - 0x1F */
-#define XPT_ABORT       0x10    /* Abort the selected CCB */
-#define XPT_RESET_BUS   0x11    /* Reset the SCSI bus */
-#define XPT_RESET_DEV   0x12    /* Reset the SCSI device, BDR */
-#define XPT_TERM_IO     0x13    /* Terminate the I/O process */
-#define XPT_SCAN_LUN    0x14    /* Scan LUN */
+#define XPT_ABORT       0x10U    /* Abort the selected CCB */
+#define XPT_RESET_BUS   0x11U    /* Reset the SCSI bus */
+#define XPT_RESET_DEV   0x12U    /* Reset the SCSI device, BDR */
+#define XPT_TERM_IO     0x13U    /* Terminate the I/O process */
+#define XPT_SCAN_LUN    0x14U    /* Scan LUN */
 
 /* HBA engine commands, 0x20 - 0x2F */
-#define XPT_ENG_INQ     0x20    /* HBA engine inquiry */
-#define XPT_ENG_EXEC    0x21    /* HBA execute engine request */
+#define XPT_ENG_INQ     0x20U    /* HBA engine inquiry */
+#define XPT_ENG_EXEC    0x21U    /* HBA execute engine request */
 
 /* Target mode commands, 0x30 - 0x3F */
-#define XPT_EN_LUN      0x30    /* Enable LUN, Target mode support */
-#define XPT_TARGET_IO   0x31    /* Execute the target IO request */
+#define XPT_EN_LUN      0x30U    /* Enable LUN, Target mode support */
+#define XPT_TARGET_IO   0x31U    /* Execute the target IO request */
 
-#define XPT_FUNC        0x7F    /* TEMPLATE */
-#define XPT_VUNIQUE     0x80    /* All the rest are vendor unique commands */
-#define XPT_DEVCTL      0x81    /* devctl */
+#define XPT_FUNC        0x7FU    /* TEMPLATE */
+#define XPT_VUNIQUE     0x80U    /* All the rest are vendor unique commands */
+#define XPT_DEVCTL      0x81U    /* devctl */
 
 /* ---------------------------------------------------------------------- */
 
@@ -94,7 +96,7 @@ typedef _Int8t		CAM_I8;
 #define VUHBA           14      /* Vendor Unique HBA length */
 #define SIM_ID          16      /* ASCII string len for SIM ID */
 #define HBA_ID          16      /* ASCII string len for HBA ID */
-#define SIM_PRIV        100     /* Length of SIM private data area */
+#define SIM_PRIV        100U     /* Length of SIM private data area */
 
 /* Structure definitions for the CAM control blocks, CCB's for the
 subsystem. */
@@ -142,6 +144,8 @@ typedef struct sg_elem
 #define CAM_DATA_PTR_P( _p )	((uintptr_t)(_p))
 typedef union cam_data_un
 {
+    //coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
+    //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
     _Uint64t cam_data_ptr;              /* Pointer to the data buf */
     SG_ELEM *cam_sg_ptr;                /* Pointer to the data SG list */
 } CAM_DATA_UN;
@@ -380,7 +384,8 @@ typedef struct cam_sim_entry
 #define CAM_SCSI_BUSY           0x3F  /* SCSI bus busy */
 
 #define CAM_SIM_QFRZN           0x40  /* The SIM queue is frozen w/this err */
-#define CAM_AUTOSNS_VALID       0x80  /* Autosense data valid for target */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_AUTOSNS_VALID       0x80U  /* Autosense data valid for target */
 
 #define CAM_STATUS_MASK         0x3F  /* Mask bits for just the status # */
 
@@ -388,42 +393,58 @@ typedef struct cam_sim_entry
 
 /* Defines for the CAM flags field in the CCB header. */
 
-#define CAM_DIR_RESV       0x00000000 /* Data direction (00: reserved) */
-#define CAM_DIR_IN         0x00000040 /* Data direction (01: DATA IN) */
-#define CAM_DIR_OUT        0x00000080 /* Data direction (10: DATA OUT) */
-#define CAM_DIR_NONE       0x000000C0 /* Data direction (11: no data) */
-#define CAM_DIS_AUTOSENSE  0x00000020 /* Disable autosense feature */
-#define CAM_SCATTER_VALID  0x00000010 /* Scatter/gather list is valid */
-#define CAM_DIS_CALLBACK   0x00000008 /* Disable callback feature */
-#define CAM_CDB_LINKED     0x00000004 /* The CCB contains a linked CDB */
-#define CAM_QUEUE_ENABLE   0x00000002 /* SIM queue actions are enabled */
-#define CAM_CDB_POINTER    0x00000001 /* The CDB field contains a pointer */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_DIR_RESV       0x00000000U /* Data direction (00: reserved) */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_DIR_IN         0x00000040U /* Data direction (01: DATA IN) */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_DIR_OUT        0x00000080U /* Data direction (10: DATA OUT) */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_DIR_NONE       0x000000C0U /* Data direction (11: no data) */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_DIS_AUTOSENSE  0x00000020U /* Disable autosense feature */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_SCATTER_VALID  0x00000010U /* Scatter/gather list is valid */
+#define CAM_DIS_CALLBACK   0x00000008U /* Disable callback feature */
+#define CAM_CDB_LINKED     0x00000004U /* The CCB contains a linked CDB */
+#define CAM_QUEUE_ENABLE   0x00000002U /* SIM queue actions are enabled */
+#define CAM_CDB_POINTER    0x00000001U /* The CDB field contains a pointer */
 
-#define CAM_DIS_DISCONNECT 0x00008000 /* Disable disconnect */
-#define CAM_INITIATE_SYNC  0x00004000 /* Attempt Sync data xfer, and SDTR */
-#define CAM_DIS_SYNC       0x00002000 /* Disable sync, go to async */
-#define CAM_SIM_QIMMED     0x00010000 /* Place CCB at the head of SIM Q/immediate */
-#define CAM_SIM_QHEAD      0x00001000 /* Place CCB at the head of SIM Q */
-#define CAM_SIM_QFREEZE    0x00000800 /* Return the SIM Q to frozen state */
-#define CAM_SIM_QFRZDIS    0x00000400 /* Disable the SIM Q frozen state */
-#define CAM_ENG_SYNC       0x00000200 /* Flush resid bytes before cmplt */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_DIS_DISCONNECT 0x00008000U /* Disable disconnect */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_INITIATE_SYNC  0x00004000U /* Attempt Sync data xfer, and SDTR */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_DIS_SYNC       0x00002000U /* Disable sync, go to async */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_SIM_QIMMED     0x00010000U /* Place CCB at the head of SIM Q/immediate */
+#define CAM_SIM_QHEAD      0x00001000U /* Place CCB at the head of SIM Q */
+#define CAM_SIM_QFREEZE    0x00000800U /* Return the SIM Q to frozen state */
+#define CAM_SIM_QFRZDIS    0x00000400U /* Disable the SIM Q frozen state */
+#define CAM_ENG_SYNC       0x00000200U /* Flush resid bytes before cmplt */
 
-#define CAM_ENG_SGLIST     0x00800000 /* The SG list is for the HBA engine */
-#define CAM_CDB_PHYS       0x00400000 /* CDB pointer is physical */
-#define CAM_DATA_PHYS      0x00200000 /* SG/Buffer data ptrs are physical */
-#define CAM_SNS_BUF_PHYS   0x00100000 /* Autosense data ptr is physical */
-#define CAM_MSG_BUF_PHYS   0x00080000 /* Message buffer ptr is physical */
-#define CAM_NXT_CCB_PHYS   0x00040000 /* Next CCB pointer is physical */
-#define CAM_CALLBCK_PHYS   0x00020000 /* Callback func ptr is physical */
-#define CAM_FLAGS_PHYS     0x007e0000 
+#define CAM_ENG_SGLIST     0x00800000U /* The SG list is for the HBA engine */
+#define CAM_CDB_PHYS       0x00400000U /* CDB pointer is physical */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_DATA_PHYS      0x00200000U /* SG/Buffer data ptrs are physical */
+#define CAM_SNS_BUF_PHYS   0x00100000U /* Autosense data ptr is physical */
+#define CAM_MSG_BUF_PHYS   0x00080000U /* Message buffer ptr is physical */
+#define CAM_NXT_CCB_PHYS   0x00040000U /* Next CCB pointer is physical */
+#define CAM_CALLBCK_PHYS   0x00020000U /* Callback func ptr is physical */
+#define CAM_FLAGS_PHYS     0x007e0000U 
 
-#define CAM_DATAB_VALID    0x80000000 /* Data buffer valid */
-#define CAM_STATUS_VALID   0x40000000 /* Status buffer valid */
-#define CAM_MSGB_VALID     0x20000000 /* Message buffer valid */
-#define CAM_TGT_PHASE_MODE 0x08000000 /* The SIM will run in phase mode */
-#define CAM_TGT_CCB_AVAIL  0x04000000 /* Target CCB available */
-#define CAM_DIS_AUTODISC   0x02000000 /* Disable autodisconnect */
-#define CAM_DIS_AUTOSRP    0x01000000 /* Disable autosave/restore ptrs */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_DATAB_VALID    0x80000000U /* Data buffer valid */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_STATUS_VALID   0x40000000U /* Status buffer valid */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_MSGB_VALID     0x20000000U /* Message buffer valid */
+#define CAM_TGT_PHASE_MODE 0x08000000U /* The SIM will run in phase mode */
+#define CAM_TGT_CCB_AVAIL  0x04000000U /* Target CCB available */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_DIS_AUTODISC   0x02000000U /* Disable autodisconnect */
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
+#define CAM_DIS_AUTOSRP    0x01000000U /* Disable autosave/restore ptrs */
 
 /* Defines for the CAM vu flags field. */
 #define CAM_VUF_TIME_G1		0x01
@@ -455,7 +476,7 @@ SIM's default timeout can take effect. */
 
 /* Defines for the Path Inquiry CCB fields. */
 
-#define CAM_VERSION             0x25  /* Binary value for the current ver */
+#define CAM_VERSION             0x25U  /* Binary value for the current ver */
 
 #define PI_MDP_ABLE             0x80  /* Supports MDP message */
 #define PI_WIDE_32              0x40  /* Supports 32 bit wide SCSI */
@@ -486,7 +507,7 @@ SIM's default timeout can take effect. */
 #define AC_SENT_BDR             0x010  /* A BDR message was sent to target */
 #define AC_SCSI_AEN             0x008  /* A SCSI AEN has been received */
 #define AC_UNSOL_RESEL          0x002  /* A unsolicited reselection occurred */
-#define AC_BUS_RESET            0x001  /* A SCSI bus RESET occurred */
+#define AC_BUS_RESET            0x001U  /* A SCSI bus RESET occurred */
 
 /* ---------------------------------------------------------------------- */
 

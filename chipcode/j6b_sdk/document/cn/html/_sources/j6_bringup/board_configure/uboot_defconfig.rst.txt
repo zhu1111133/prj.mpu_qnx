@@ -1,11 +1,7 @@
-Uboot Config定义
+U-Boot Config定义
 *********************
-Uboot编译使用defconfig选择由hobot_${HR_TARGET_PROJECT}_defconfig决定，可以查看lunch编译选项对应的defconfig，如$TOPDIR/device/horizon/j6/defconfig/j6b_debug_defconfig中下所示：
 
-.. code:: bash
+U-Boot 编译时使用的 defconfig 由 ``hobot_${HR_TARGET_PROJECT}_defconfig`` 决定。
 
-	# kernel
-	export HR_TARGET_PROJECT="j6b"
-
-那么Uboot的defconfig将是hobot_j6b_defconfig，该文件在$TOPDIR/uboot/configs/目录下。
-
+.. note::
+	这里的 ``HR_TARGET_PROJECT`` 变量用于选择 U-Boot 的 defconfig。

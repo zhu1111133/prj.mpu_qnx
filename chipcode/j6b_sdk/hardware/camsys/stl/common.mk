@@ -5,6 +5,7 @@ endif
 include $(QCONFIG)
 
 include $(MKFILES_ROOT)/qmacros.mk
+include $(PROJECT_ROOT)/../../basesys-qnx/dynamic_debug/mk/dynamic_debug.mk
 
 LIBS+=fusa-driver camsys qh slog2
 
