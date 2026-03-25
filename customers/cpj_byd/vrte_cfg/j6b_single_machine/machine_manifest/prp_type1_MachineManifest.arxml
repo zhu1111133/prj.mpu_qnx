@@ -1448,7 +1448,7 @@
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
                                 <SD GID="priority">1</SD>
-                                <SD GID="sourceAddress">3713</SD>
+                                <SD GID="sourceAddress">1</SD>
                               </SDG>
                               <SDG GID="DoIpServerThread">
                                 <SDG-CAPTION>
@@ -1463,7 +1463,7 @@
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
                                 <SD GID="priority">2</SD>
-                                <SD GID="sourceAddress">3585</SD>
+                                <SD GID="sourceAddress">2015</SD>
                               </SDG>
                             </SDG>
                           </SDG>
@@ -1471,7 +1471,7 @@
                       </ADMIN-DATA>
                       <EID>2548291338251</EID>
                       <GID>0</GID>
-                      <LOGICAL-ADDRESS>1024</LOGICAL-ADDRESS>
+                      <LOGICAL-ADDRESS>1804</LOGICAL-ADDRESS>
                       <MAX-REQUEST-BYTES>4195304</MAX-REQUEST-BYTES>
                       <NETWORK-INTERFACES>
                         <DO-IP-NETWORK-CONFIGURATION>
@@ -1492,9 +1492,9 @@
                           <START-ADDRESS>57344</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
                         <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>1024</END-ADDRESS>
+                          <END-ADDRESS>1804</END-ADDRESS>
                           <REQUEST-TYPE>PHYSICAL</REQUEST-TYPE>
-                          <START-ADDRESS>1024</START-ADDRESS>
+                          <START-ADDRESS>1804</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
                         <DO-IP-REQUEST-CONFIGURATION>
                           <END-ADDRESS>58368</END-ADDRESS>
@@ -1502,9 +1502,9 @@
                           <START-ADDRESS>58368</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
                         <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>61197</END-ADDRESS>
+                          <END-ADDRESS>2015</END-ADDRESS>
                           <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>61197</START-ADDRESS>
+                          <START-ADDRESS>2015</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
                       </REQUEST-CONFIGURATIONS>
                     </DO-IP-INSTANTIATION>

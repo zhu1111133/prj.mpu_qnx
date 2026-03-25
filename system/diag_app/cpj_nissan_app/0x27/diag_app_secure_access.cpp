@@ -15,13 +15,13 @@ namespace swc1 {
 SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
    : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1"))
 {
-   m_getSeedCalled = 0U;
 }
 
 SecurityAccessAppl::~SecurityAccessAppl()
 {
 }
 
+// PRQA S 2008  3 # this function parameter (cancellationHandler) is defined by VRTE code gen, can't modify
 ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ara::core::Span<const std::uint8_t> security_access_data_record,
                                                                               const ara::diag::MetaInfo&          meta_info,
                                                                               ara::diag::CancellationHandler      cancellation_handler )
@@ -32,8 +32,6 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    
    ara::core::Promise<ara::core::Span<std::uint8_t>, ara::core::ErrorCode> promise {};
 
-   m_getSeedCalled = 1U;
-
    const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_01;
    std::vector<uint8_t> request_msg;
    
@@ -41,7 +39,7 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    request_msg.push_back(static_cast<uint8_t>(subfunc_to_request));
 
    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-   int result = ipc_request_response(request_msg, response_msg);
+   const int32_t result = ipc_request_response(request_msg, response_msg);
 
    m_OEMSeed.assign(&response_msg[ARRAY_INDEX_2], &response_msg[ARRAY_INDEX_2 + SEEDKEY_LENGTH]);
 
@@ -59,6 +57,7 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    return promise.get_future();
 }
 
+// PRQA S 2008  3 # this function parameter (cancellationHandler) is defined by VRTE code gen, can't modify
 ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::core::Span<const std::uint8_t> key,
                                                                         const ara::diag::MetaInfo&          meta_info,
                                                                         ara::diag::CancellationHandler      cancellation_handler )
@@ -68,34 +67,29 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
 
    ara::core::Promise<KeyCompareResultType, ara::core::ErrorCode> promise {};
 
-   if( 0U == m_getSeedCalled )
+   // Unlocking the server
+   const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_02;
+   std::vector<uint8_t> request_msg;
+   std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
+
+   request_msg.push_back(SID_SECURITY_ACCESS);
+   request_msg.push_back(subfunc_to_request);
+   static_cast<void>(request_msg.insert(request_msg.cend(),&key[0],&key[SEEDKEY_LENGTH]));
+
+   const int32_t result = ipc_request_response(request_msg, response_msg);
+
+   if ((result > 0) && (response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS) && (response_msg[ARRAY_INDEX_1] == subfunc_to_request))
    {
-      std::cout << "Request ComapareKey: wrong sequence." << std::endl;
-      promise.SetError( ara::diag::DiagUdsNrcErrc::kRequestSequenceError );
+      promise.set_value( KeyCompareResultType::kKeyValid );
+   }
+   else if ((result > 0) && (response_msg[ARRAY_INDEX_0] == NEG_RESP) && (response_msg[ARRAY_INDEX_1] == SID_SECURITY_ACCESS) 
+            && (response_msg[ARRAY_INDEX_2] == SEC_NRC_INVALID_KEY))
+   {
+      promise.set_value( KeyCompareResultType::kKeyInvalid );
    }
    else
    {
-      // Unlocking the server
-      const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_02;
-      std::vector<uint8_t> request_msg;
-      std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
-
-      request_msg.push_back(SID_SECURITY_ACCESS);
-      request_msg.push_back(subfunc_to_request);
-      request_msg.insert(request_msg.end(),&key[0],&key[SEEDKEY_LENGTH-1U]);
-
-      int result = ipc_request_response(request_msg, response_msg);
-
-      if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS && response_msg[ARRAY_INDEX_1] == subfunc_to_request)
-      {
-         promise.set_value( KeyCompareResultType::kKeyValid );
-      } 
-      else 
-      {
-         promise.set_value( KeyCompareResultType::kKeyInvalid );
-      }
-
-      m_getSeedCalled = 0U;
+      promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
    }
 
    return promise.get_future();
