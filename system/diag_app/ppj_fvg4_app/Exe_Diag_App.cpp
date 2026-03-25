@@ -33,6 +33,62 @@
 #include <sys/socket.h>
 
 bool g_reset_flag=0;
+#include <ara/diag/conversation.h>  
+static constexpr std::uint8_t kProgrammingSession = 0x02U;
+
+
+static std::atomic_bool g_enteredProgrammingSession{false};
+static std::atomic_uint8_t g_lastSession{0U};
+
+
+static void SetOtaUpdateRequestFile()
+{
+    (void)system("echo 1 > /ota/ota_update_request.txt");
+}
+
+static void RegisterSessionChangeNotifiers()
+{
+    ara::core::Vector<ara::diag::Conversation::ConversationRef> rbdy_session;
+    rbdy_session = ara::diag::Conversation::GetAllConversations();
+
+    if(!rbdy_session.empty())
+    {
+        for(ara::diag::Conversation& conversation : rbdy_session)
+        {
+            // Initialize with current session
+            const std::uint8_t initSess =
+                static_cast<std::uint8_t>(conversation.GetDiagnosticSession().Value());
+            g_lastSession.store(initSess, std::memory_order_relaxed);
+
+            
+           (void)conversation.SetDiagnosticSessionNotifier(
+           [](ara::diag::SessionControlType s)
+           {
+                static std::atomic<std::uint8_t> prev{0U};
+
+                const std::uint8_t curr = static_cast<std::uint8_t>(s);
+                g_lastSession.store(curr, std::memory_order_relaxed);
+
+                const std::uint8_t old = prev.exchange(curr, std::memory_order_acq_rel);
+                if (curr == kProgrammingSession && old != kProgrammingSession)
+                {
+                    g_enteredProgrammingSession.store(true, std::memory_order_release);
+                }
+            });
+        }
+    }
+}
+
+static void CyclicCheckAndSetFlag()
+{
+    // If there is a transition into programming since last cycle, handle once
+    if(g_enteredProgrammingSession.exchange(false, std::memory_order_acq_rel))
+    {
+        SetOtaUpdateRequestFile();
+    }
+}
+
+
 
 // Define logging macros if not already defined
 #ifndef pr_debug_with_tag
@@ -671,6 +727,8 @@ namespace Executable
                 g_reset_flag = 0;
                 system("reboot");
             }
+
+            CyclicCheckAndSetFlag();
         }
 
     private:
@@ -980,6 +1038,7 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
+    RegisterSessionChangeNotifiers();
     while (Executable::stopMain == false)
     {
         app.Run();
