@@ -39,7 +39,7 @@ parameters:
   
   - name: conan_version_file
     type: string
-    default: 'conan_versions.json'
+    default: 'mcubin/ppj_fvg4/mcu_bin_versions.json'
 
   - name: conan_channel
     type: string
@@ -56,6 +56,10 @@ parameters:
   - name: downstream_release_branch_name
     type: string
     default: 'develop'
+  
+  - name: sync_strategy
+    type: string
+    default: 'direct_push' # options: pr_create, direct_push
 
 resources:
   containers:
@@ -127,22 +131,22 @@ stages:
             displayName: Setup Conan environment
 
           - bash: |
-              mkdir -p tools/conan/config/
+              mkdir -p mcubin/ppj_fvg4/
               if [ "${{ parameters.conan_version }}" != "latest" ]; then
                 python3 tools/conan/extract_conan_versioninfo.py \
                   --package-name ppj_fvg4_sbl \
                   --channel ${{ parameters.conan_channel }} \
                   --remote ${{ parameters.conan_registry }} \
-                  --output-path tools/conan/config/${{ parameters.conan_version_file }} \
+                  --output-path ${{ parameters.conan_version_file }} \
                   --input-version ${{ parameters.conan_version }}
               else
                 python3 tools/conan/extract_conan_versioninfo.py \
                   --package-name ppj_fvg4_sbl \
                   --channel ${{ parameters.conan_channel }} \
                   --remote ${{ parameters.conan_registry }} \
-                  --output-path tools/conan/config/${{ parameters.conan_version_file }}
+                  --output-path ${{ parameters.conan_version_file }}
               fi
-              cat tools/conan/config/${{ parameters.conan_version_file }}
+              cat ${{ parameters.conan_version_file }}
             displayName: 'Download latest conan versions '
             continueOnError: true
 
@@ -154,13 +158,13 @@ stages:
               git checkout -b "$FEATURE_BRANCH" origin/${{parameters.downstream_release_branch_name}}
 
               # Verify conan version file exists and create standardized name
-              if [ ! -f "tools/conan/config/${{ parameters.conan_version_file }}" ]; then
-                echo "Error: conan_version_file not found at tools/conan/config/${{ parameters.conan_version_file }}"
+              if [ ! -f "${{ parameters.conan_version_file }}" ]; then
+                echo "Error: conan_version_file not found at mcubin/ppj_fvg4/${{ parameters.conan_version_file }}"
                 exit 1
               fi
             
               # Add, commit and push the changes 
-              git add tools/conan/config/
+              git add mcubin/ppj_fvg4/
               git status
               git diff --cached
               git commit -m "MPCGIV-3738 Sync new binaries for nightly build mcu ${{ parameters.conan_registry }} / ${{ parameters.conan_channel }}"
