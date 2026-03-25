@@ -15,12 +15,6 @@
         "5065@rb-lic-rlm-prqa-gl.de.bosch.com",
         "5065@rb-lic-prqa-cloud.bosch.tech"
     ],
-    "BLACKLIST_PATTERN": ".std_tools_config/sca/qac/find_includes_blacklist.txt",
-    "HELPER_SUPPRESS_FILE_LIST_S": [
-        "system/ota_app/src/ppj_fvg4_app/otaclient/Components/SecRequester/src/SecRequester.cpp",
-        "system/ota_app/src/ppj_fvg4_app/otaclient/Components/SecRequester/src/security_otacontainer_signatureverify.cpp",
-        "system/ota_app/src/ppj_fvg4_app/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp"     
-    ],
     "QAC_SYNC_PATH_BLACKLIST": [
         "system/ota_app/3rdparty",
         "AGENT_HOME_DIR/.conan2",

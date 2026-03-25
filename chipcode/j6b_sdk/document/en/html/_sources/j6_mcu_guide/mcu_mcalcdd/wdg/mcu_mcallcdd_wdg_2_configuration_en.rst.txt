@@ -11,23 +11,23 @@ Configuration Concept
 ---------------------------------------------------------------------
 Configuration Classes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+------------------+------------------------------------------------+
-| **Item**         | **Description**                                |
-+------------------+------------------------------------------------+
-| Pre-compile      | All code and data is decided before the        |
-| time             | compiler runs                                  |
-+------------------+------------------------------------------------+
-| Link time        | No data is added when compiling a code, the    |
-|                  | data is added from other modules by the linker |
-|                  | during the linking phase                       |
-+------------------+------------------------------------------------+
-| Post-build       | The data used in the code is not added to the  |
-| time             | code after the compilation and linking is      |
-|                  | completed, but the code point to a flash       |
-|                  | address by means of a pointer, and the data is |
-|                  | usually provide during the manufacture process |
-|                  | or at a later stage                            |
-+------------------+------------------------------------------------+
++------------------+-------------------------------------------------+
+| **Item**         | **Description**                                 |
++------------------+-------------------------------------------------+
+| Pre-compile      | All code and data is decided before the         |
+| time             | compiler runs.                                  |
++------------------+-------------------------------------------------+
+| Link time        | No data is added when compiling a code, the     |
+|                  | data is added from other modules by the linker  |
+|                  | during the linking phase.                       |
++------------------+-------------------------------------------------+
+| Post-build       | The data used in the code is not added to the   |
+| time             | code after the compilation and linking is       |
+|                  | completed, but the code point to a flash        |
+|                  | address by means of a pointer, and the data is  |
+|                  | usually provided during the manufacture process |
+|                  | or at a later stage.                            |
++------------------+-------------------------------------------------+
 
 Variant
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -36,7 +36,7 @@ Variant
 +------------------------+-----------------------------------------------+
 |                        | This variant is only allowed to include       |
 | VARIANT-PRE-COMPILE    | parameters that are configured to be          |
-|                        | pre-compile time                              |
+|                        | pre-compile time.                             |
 +------------------------+-----------------------------------------------+
 | VARIANT-LINK-TIME      | This variant is only allowed to include       |
 |                        | parameters that are configured as Pre-compile |
@@ -128,7 +128,7 @@ The actual content is supplemented according to the EB configuration parameters 
 |                             |                  | watchdog driver are collected here.   |
 +-----------------------------+------------------+---------------------------------------+
 |                             | 1                | Container holding all WDG specific    |
-| WdgPublishedInformation     |                  | published information parameters      |
+| WdgPublishedInformation     |                  | published information parameters.     |
 +-----------------------------+------------------+---------------------------------------+
 | WdgSettingsConfig           | 1                | Configuration items for the different |
 |                             |                  | watchdog settings, including those    |
@@ -290,19 +290,19 @@ Parameter: WdgDevErrorDetect
 | **Dependency**   | None                     |     |              |
 +------------------+--------------------------+-----+--------------+
 
-参数: WdgInstanceBindToCore
+Parameter: WdgInstanceBindToCore
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 +------------------+--------------------------+-----+--------------+
 | **Name**         | WdgInstanceBindToCore    |     |              |
 +------------------+--------------------------+-----+--------------+
-| **Description**  | Switches if this wdg instance                 |
+| **Description**  | Switches if this WDG instance                 |
 |                  | should bind to core and choose                |
 |                  | which core to run in.                         |
 |                  | All instances should be same true/false.      |
 |                  | TRUE: (Recommended) User must choose          |
-|                  | which core should this wdg instance run in.   |
+|                  | which core should this WDG instance run in.   |
 |                  |                                               |
-|                  | FALSE: This wdg instance will run in          |
+|                  | FALSE: This WDG instance will run in          |
 |                  | a free way without core restriction.          |
 |                  |                                               |
 +------------------+--------------------------+-----+--------------+
@@ -317,7 +317,7 @@ Parameter: WdgDevErrorDetect
 | **Type**         | EcucEnumrationParamDef   |     |              |
 +------------------+--------------------------+-----+--------------+
 | **Range**        | 0~x                      |     | x determined |
-|                  |                          |     | by mcu rte   |
+|                  |                          |     | by MCU RTE   |
 |                  |                          |     | core nums    |
 +------------------+--------------------------+-----+--------------+
 | **Default        | FALSE                    |     |              |
@@ -453,7 +453,7 @@ Parameter: WdgInitialTimeout
 +------------------+----------------------------+-----+---------------------+
 | **Type**         | EcucFloatParamDef          |     |                     |
 +------------------+----------------------------+-----+---------------------+
-| **Range**        | 0 .. 65.535                |     |                     |
+| **Range**        | 0 .. 65.535(s)             |     |                     |
 +------------------+----------------------------+-----+---------------------+
 | **Default        | --                         |     |                     |
 | Value**          |                            |     |                     |
@@ -498,7 +498,7 @@ Parameter: WdgMaxTimeout
 +------------------+-----------------------+-----+---------------------+
 | **Type**         | EcucFloatParamDef     |     |                     |
 +------------------+-----------------------+-----+---------------------+
-| **Range**        | 0 .. 65.535           |     |                     |
+| **Range**        | 0 .. 65.535(s)        |     |                     |
 +------------------+-----------------------+-----+---------------------+
 | **Default        | --                    |     |                     |
 | Value**          |                       |     |                     |
@@ -696,7 +696,7 @@ Parameter: WdgDemReportError
 | **Name**         | WdgDemReportError        |     |              |
 +------------------+--------------------------+-----+--------------+
 | **Description**  | Switches the Dem Error                        |
-|                  | Reportn on or off.                            |
+|                  | Reporting on or off.                          |
 |                  | All instances should be same.                 |
 |                  | TRUE:  Dem Error Report                       |
 |                  | is enabled.                                   |
@@ -867,9 +867,9 @@ Parameter: WdgEnableDebugMode
 | **Name**         | WdgEnableDebugMode       |     |              |
 +------------------+--------------------------+-----+--------------+
 | **Description**  | Decide whether WDG                            |
-|                  | Debug mode is enaled.                         |
+|                  | Debug mode is enabled.                        |
 |                  |                                               |
-|                  | TRUE: WDG Debug mdoe                          |
+|                  | TRUE: WDG Debug mode                          |
 |                  | is enabled.                                   |
 |                  |                                               |
 |                  | FALSE: WDG Debug mode                         |
@@ -929,7 +929,7 @@ Parameter: WdgInstanceInitialTimeout
 |                  | condition to be                                        |
 |                  | initialized during Init                                |
 |                  | function for specific                                  |
-|                  | WDG instacne. It shall be                              |
+|                  | WDG instance. It shall be                              |
 |                  | not larger than                                        |
 |                  | WdgInstanceMaxTimeout.                                 |
 +------------------+----------------------------+-----+---------------------+
@@ -940,7 +940,7 @@ Parameter: WdgInstanceInitialTimeout
 +------------------+----------------------------+-----+---------------------+
 | **Type**         | EcucFloatParamDef          |     |                     |
 +------------------+----------------------------+-----+---------------------+
-| **Range**        | 0 .. 65.535                |     |                     |
+| **Range**        | 0 .. 65.535(s)             |     |                     |
 +------------------+----------------------------+-----+---------------------+
 | **Default        | 5.0                        |     |                     |
 | Value**          |                            |     |                     |
@@ -979,7 +979,7 @@ Parameter: WdgInstanceMaxTimeout
 +------------------+-----------------------+-----+---------------------+
 | **Type**         | EcucFloatParamDef     |     |                     |
 +------------------+-----------------------+-----+---------------------+
-| **Range**        | 0 .. 65.535           |     |                     |
+| **Range**        | 0 .. 65.535(s)        |     |                     |
 +------------------+-----------------------+-----+---------------------+
 | **Default        | 65.535                |     |                     |
 | Value**          |                       |     |                     |
@@ -1216,7 +1216,7 @@ Container: WdgSettingsSlow
 +------------------+----------------------------+-----+---------------------+
 | **Type**         | EcucFloatParamDef          |     |                     |
 +------------------+----------------------------+-----+---------------------+
-| **Range**        | 0 .. 65.535                |     |                     |
+| **Range**        | 0 .. 65.535(s)             |     |                     |
 +------------------+----------------------------+-----+---------------------+
 | **Default        | 0.2                        |     |                     |
 | Value**          |                            |     |                     |
@@ -1264,7 +1264,7 @@ Container: WdgSettingsFast
 +------------------+----------------------------+-----+---------------------+
 | **Type**         | EcucFloatParamDef          |     |                     |
 +------------------+----------------------------+-----+---------------------+
-| **Range**        | 0 .. 65.535                |     |                     |
+| **Range**        | 0 .. 65.535(s)             |     |                     |
 +------------------+----------------------------+-----+---------------------+
 | **Default        | 0.1                        |     |                     |
 | Value**          |                            |     |                     |
@@ -1366,7 +1366,7 @@ Container: WdgExternalConfiguration
 | **Dependency**   | None                     |     |              |
 +------------------+--------------------------+-----+--------------+
 
-Container: CommonPublishedInfomation
+Container: CommonPublishedInformation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Ar Release Major Version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

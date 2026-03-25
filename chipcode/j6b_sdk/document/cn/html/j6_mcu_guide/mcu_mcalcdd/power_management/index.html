@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.25.1. 简介" href="power_management_0_introduction.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -435,7 +435,14 @@
     <li class="md-nav__item">
     
     
-      <a href="power_management_2_integration.html" class="md-nav__link">3.25.2. 集成指导</a>
+      <a href="power_management_1_api_v2.html" class="md-nav__link">3.25.2. 应用程序接口</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="power_management_2_integration.html" class="md-nav__link">3.25.3. 集成指导</a>
       
     
     </li></ul>
@@ -455,6 +462,13 @@
       
     
     </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
     
     </li></ul>
     
@@ -508,6 +522,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -541,8 +569,61 @@
 <li class="toctree-l2"><a class="reference internal" href="power_management_0_introduction.html#id4">3.25.1.3. 限制</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="power_management_2_integration.html">3.25.2. 集成指导</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="power_management_2_integration.html#id2">3.25.2.1. 示例代码</a></li>
+<li class="toctree-l1"><a class="reference internal" href="power_management_1_api_v2.html">3.25.2. 应用程序接口</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="power_management_1_api_v2.html#id2">3.25.2.1. 完整电源状态管理接口</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2.html#id3">3.25.2.1.1. 函数定义</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2.html#hb-pm-requestst">3.25.2.1.1.1. hb_PM_RequestSt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2.html#hb-pm-getcurrst">3.25.2.1.1.2. hb_PM_GetCurrSt</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2.html#id4">3.25.2.1.2. 状态定义</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="power_management_1_api_v2.html#mcuacore">3.25.2.2. MCU对Acore进行上下电</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2.html#id5">3.25.2.2.1. 函数定义</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2.html#pmu-performmaindomainoff">3.25.2.2.1.1. Pmu_PerformMainDomainOff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2.html#pmu-performmaindomainon">3.25.2.2.1.2. Pmu_PerformMainDomainOn</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2.html#id6">3.25.2.2.2. 执行流程</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="power_management_1_api_v2.html#mcubootflag">3.25.2.3. MCU读写bootflag</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2.html#id7">3.25.2.3.1. 函数定义</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2.html#bl-maindomainbootflagset">3.25.2.3.1.1. Bl_MainDomainBootFlagSet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2.html#bl-maindomainbootflagget">3.25.2.3.1.2. Bl_MainDomainBootFlagGet</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2.html#id8">3.25.2.3.2. 状态定义</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="power_management_1_api_v2.html#mcuacore-power">3.25.2.4. MCU获取Acore power状态</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2.html#id9">3.25.2.4.1. 函数定义</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2.html#pmu-maindomainstatusget">3.25.2.4.1.1. Pmu_MainDomainStatusGet</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2.html#id10">3.25.2.4.2. 状态定义</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="power_management_1_api_v2.html#j6x">3.25.2.5. J6X整机下电</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2.html#id11">3.25.2.5.1. 函数定义</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2.html#syspower-shutdown">3.25.2.5.1.1. SysPower_Shutdown</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="power_management_1_api_v2.html#id12">3.25.2.6. MCU通知Acore 整机重启/关机</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2.html#id13">3.25.2.6.1. 函数定义</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2.html#syspower-mainstateswitchnotify">3.25.2.6.1.1. SysPower_MainStateSwitchNotify</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2.html#id14">3.25.2.6.2. 状态定义</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="power_management_2_integration.html">3.25.3. 集成指导</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="power_management_2_integration.html#id2">3.25.3.1. 示例代码</a></li>
 </ul>
 </li>
 </ul>

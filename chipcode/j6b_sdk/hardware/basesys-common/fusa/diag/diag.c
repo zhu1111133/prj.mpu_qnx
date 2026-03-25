@@ -2259,7 +2259,7 @@ static void diag_stl_info_init(void)
     }
     /* stl info init */
 
-    for (module_id = 1; module_id < (uint16_t)ModuleDiag_KernelMax; module_id++) {
+    for (module_id = 1; module_id < (uint16_t)ModuleId_Max; module_id++) {
         diag_stl_info_stat_init(module_id);
         (void)diag_clear_stl_errcnt(module_id);
     }

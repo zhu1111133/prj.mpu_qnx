@@ -427,6 +427,10 @@
 #define	MII_MODEL_xxRTL_9010	0x33
 #define	MII_STR_xxRTL_9010	"Realtek 9010 Gigabit PHY"
 
+#define MII_OUI_YT    0xC82B5E
+#define	MII_MODEL_YT_8011  0x30
+#define	MII_STR_YT_8011	"Yutai 8011 Gigabit PHY"
+
 
 
 

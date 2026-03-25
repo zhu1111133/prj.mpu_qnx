@@ -21,7 +21,7 @@ Abbreviations
 +==============+===================================+
 | PVT          | Process Voltage Temperature       |
 +--------------+-----------------------------------+
-| ECU          | Electric Control Unit             |
+| ECU          | Electronic Control Unit           |
 +--------------+-----------------------------------+
 | MCU          | Microcontroller Unit              |
 +--------------+-----------------------------------+
@@ -48,7 +48,7 @@ References
 | 1   | List of Basic Software Modules   |        | R4.4.0  |
 |     | AUTOSAR_TR_BSWModuleList.pdf     |        |         |
 +-----+----------------------------------+--------+---------+
-| 2   | Specification of Standard Types, |        | R4.4.0  |
+| 2   | Specification of Standard Types  |        | R4.4.0  |
 |     |                                  |        |         |
 |     | AUTOSAR_SWS_StandardTypes.pdf    |        |         |
 +-----+----------------------------------+--------+---------+

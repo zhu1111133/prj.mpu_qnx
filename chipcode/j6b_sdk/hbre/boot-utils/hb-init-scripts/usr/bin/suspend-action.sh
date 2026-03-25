@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/hbsh
 echo "System suspend at $(date)" >> /var/log/system-suspend.log
 
 ### GPU suspend workaround ###

@@ -540,7 +540,6 @@ static int32_t mipi_host_fusa_regs_check(struct mipi_csi_stl_priv *stl)
 	struct mipi_host_fusa_env *env = (struct mipi_host_fusa_env *)stl->priv;
 	int32_t ret = 0, i, retry_cnt, err_cnt;
 	uint32_t regv;
-	uint8_t payload[MIPI_CSI_DIAG_PAYLOAD_NUM];
 
 	if (mstl_isen(stl, ESTL_MipiHostIRBackErr) == 0) {
 		return 0;
@@ -569,10 +568,6 @@ static int32_t mipi_host_fusa_regs_check(struct mipi_csi_stl_priv *stl)
 		if (err_cnt >= MIPI_HOST_RCMP_RETRY_ERR) {
 			mstl_err(stl, "reg check 0x%04x: 0x%08x != 0x%08x\n",
 					mipi_host_fusa_regs[i].offset, regv, env->regs[i]);
-			MIPI_TOBYTES(mipi_host_fusa_regs[i].offset, payload, MIPI_CSI_DIAG_PAYLOAD_2);
-			MIPI_TOBYTES(regv, &payload[MIPI_CSI_DIAG_PAYLOAD_2], MIPI_CSI_DIAG_PAYLOAD_2);
-			mipi_csi_stli_failsend(stl, ESTL_MipiHostIRBackErr, 0U,
-				payload, (uint32_t)sizeof(payload));
 			ret = -1;
 		}
 	}
@@ -834,7 +829,6 @@ static int32_t mipi_host_fusa_int_failed_check(struct mipi_csi_stl_priv *stl)
 {
 	struct mipi_csi_stl_ierr *ieap = stl->ieap;
 	const struct mipi_csi_stl_ireg *ireg;
-	uint8_t payload[MIPI_CSI_DIAG_PAYLOAD_NUM];
 	int32_t ret = 0;
 	uint32_t fatal, val, i;
 
@@ -857,10 +851,6 @@ static int32_t mipi_host_fusa_int_failed_check(struct mipi_csi_stl_priv *stl)
 #endif
 		if (fatal != 0U) {
 			mstl_err(stl, "int failed %d(%s) error 0x%x\n", ireg->icnt_n, stl->iname[ireg->icnt_n], fatal);
-			MIPI_TOBYTES(ireg->icnt_n, payload, MIPI_CSI_DIAG_PAYLOAD_1);
-			MIPI_TOBYTES(fatal, &payload[MIPI_CSI_DIAG_PAYLOAD_1], MIPI_CSI_DIAG_PAYLOAD_3);
-			mipi_csi_stli_failsend(stl, ESTL_MipiHostIntFailedErr, 0U,
-				payload, (uint32_t)sizeof(payload));
 			ret = -1;
 		}
 	}
@@ -998,7 +988,7 @@ static int32_t mipi_host_fusa_sanity_idle_check(struct mipi_csi_stl_priv *stl, u
 	return 0;
 }
 #ifdef __QNX__
-extern void mipi_host_fusa_mask_check(struct mipi_csi_stl_priv *stl);
+extern int32_t mipi_host_fusa_mask_check(struct mipi_csi_stl_priv *stl);
 #endif
 /**
  * @NO{S10E03C03}
@@ -1026,6 +1016,8 @@ static int32_t mipi_host_fusa_periodic_check_cb(void *stl_p, struct diag_cb_info
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct mipi_csi_stl_priv *stl = (struct mipi_csi_stl_priv *)stl_p;
 	struct mipi_host_fusa_env *env;
+	int32_t ret = 0;
+
 
 	if ((stl_p == NULL) || (cb_info == NULL))
 		return -EINVAL;
@@ -1041,10 +1033,10 @@ static int32_t mipi_host_fusa_periodic_check_cb(void *stl_p, struct diag_cb_info
 		(void)mipi_host_fusa_access_check(stl);
 	}
 	if (osal_test_bit((uint32_t)CSI_STL_FLAGS_START, &stl->flags) != false) {
-		(void)mipi_host_fusa_regs_check(stl);
-		(void)mipi_host_fusa_int_failed_check(stl);
+		ret = mipi_host_fusa_regs_check(stl);
+		ret += mipi_host_fusa_int_failed_check(stl);
 #ifdef __QNX__
-		(void)mipi_host_fusa_mask_check(stl);
+		ret += mipi_host_fusa_mask_check(stl);
 #endif
 	}
 
@@ -1054,7 +1046,11 @@ static int32_t mipi_host_fusa_periodic_check_cb(void *stl_p, struct diag_cb_info
 	}
 	osal_mutex_unlock(&env->reg_periodic_mutex);
 
-	return 0;
+#ifdef __QNX__
+	if (ret < 0 && ret != DIAG_PERIODIC_CHECK_MASK_INVALID)
+		ret = -1;
+#endif
+	return ret;
 }
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
@@ -1322,8 +1318,7 @@ static int32_t mipi_host_fusa_check_cb(void *stl_p, struct diag_cb_info *cb_info
 		}
 	}
 
-	/* tell fchm do not print if invalid */
-	return (isinvalid == 0) ? 0 : MIPI_NO_ERROR_PRINT;
+	return 0;
 }
 
 #ifdef MIPI_HOST_STL_POLL_TIMER
@@ -2326,8 +2321,8 @@ static int32_t mipi_host_stl_port_init(struct mipi_csi_stl_priv *stl, int32_t po
 	stl->ops = &mipi_host_stl_ops;
 
 	(void)memset((void *)&mipi_host_fusa_envs[port], 0, sizeof(struct mipi_host_fusa_env));
-	stl->error_cnt = mipi_host_fusa_envs[port].error_cnt;
-	stl->ignore_cnt = mipi_host_fusa_envs[port].ignore_cnt;
+	stl->error_cnt = mipi_host_fusa_envs[(uint32_t)port].error_cnt;
+	stl->ignore_cnt = mipi_host_fusa_envs[(uint32_t)port].ignore_cnt;
 	stl->priv = (void *)&mipi_host_fusa_envs[port];
 
 	return 0;

@@ -66,7 +66,7 @@ function setlabels()
 	mount_point=$1
 	mount=`cat /proc/mounts |grep -w "/${mount_point}" |awk '{print $2}'`
 	if [ -n "$mount" ]; then
-	    contexts=`ls -aZ /${mount_point} |grep unlabeled`
+	    contexts=`getfattr -n security.selinux /${mount_point} |grep unlabeled`
 	    if [ -n "$contexts" ]; then
 	        #set context
 			echo "set selinux labels for /${mount_point}..."

@@ -1,0 +1,437 @@
+概述
+====
+
+安全启动旨在确保所有已执行的代码均来自可信的来源，以防受到攻击或者损坏。它建立了一个完整的信任链，该信任链从硬件保护的信任根开始，延伸到引导加载程序，再延伸到启动分区及其它验证分区。
+
+为实现J6X系列芯片的信息安全，地平线提出基于J6X
+SOC安全机制和J6X操作系统自身安全策略的一整套信息安全解决方案。
+
+J6X安全启动作为J6X安全机制的子系统，实现了J6X系列芯片中Secure
+Boot的功能，涉及HSM、SBL、SPL、U-Boot等模块的启动及校验流程，是本文描述的重点内容。
+
+本文使用的缩略语列表如下：
+
+====== ============================= ====================
+缩略语 英文全称                      中文解释
+====== ============================= ====================
+SOC    System on Chip                片上系统
+BL[x]  Boot Loader Stage [x]         启动的阶段x
+SPL    Secondary Program Loader      二级程序加载器
+LBA    Logical Block Address         逻辑区块地址
+AES    Advanced Encryption Standard  对称式加密算法
+SHA    Secure HASH Algorithm         安全哈希算法
+TEE    Trusted Execution Environment 可信执行环境
+REE    Rich Execution Environment    通用执行环境
+RSA    Rivest-Shamir-Adleman         RSA非对称加密算法
+BPU    Brain Process Unit            人工智能算法处理单元
+AVB    Android Verified Boot         Android 验证启动
+HSM    Hardware Security Module      硬件安全模块
+====== ============================= ====================
+
+.. code:: bash
+
+   # device配置目录
+   config_Dir={sdk_dir}/device/horizon/j6/
+
+HSM 安全启动介绍
+================
+
+
+安全启动条件
+------------
+
+BootRom通过判断boot strap中的bootmode位来确认是否启动HSM，只有在bootmode 1.x下会启动HSM。
+
+安全启动实现
+------------
+
+SOC上电后，首先运行BootRom，BootRom判断是否需要启动HSM，如果需要启动HSM，则会跳转到HSM_FW的启动流程。
+HSM_FW启动后，对后级启动镜像进行校验，验证镜像的合法性和完整性。
+
+**受保护的分区镜像**
+
+========= ===============================================================================
+分区名    镜像说明
+========= ===============================================================================
+HSM_FW    HSM_FW.img：HSM firmware镜像，为SOC提供加解密、密钥管理功能
+keyimage  keyimage.img：keyimage镜像，可以存放用户密钥，启动时导入到HSM中
+SBL       SBL.img：SBL镜像，用于启动SPL和MCU
+========= ===============================================================================
+
+启动流程
+~~~~~~~~~~~~
+
+.. image:: media/j6b_hsm_secureboot.jpeg
+   :alt:
+
+1、BootRom校验HSM_FW镜像，校验通过后启动HSM_FW。
+
+2、HSM_FW校验keyimage镜像，校验通过将keyimage中保存的密钥导入到HSM sram中保存。
+
+3、HSM_FW校验SBL镜像，校验通过启动SBL，SBL会启动后一级镜像。
+
+
+验证算法
+~~~~~~~~~~~~
+
+芯片使用国际算法AES-GCM。
+
+验证流程
+~~~~~~~~~~~~
+
+-  先对镜像的Header进行GCM解密，并校验完整性，校验通过后从Header获取到Code加密参数。
+
+-  根据Code加密参数对镜像的Code进行GCM解密，并校验完整性，校验通过后跳转到Code执行地址。
+
+验证密钥
+~~~~~~~~~~~~
+
+按照不同生命周期，HSM安全启动使用的密钥分为两种情况，一种为Provision之前，lifecycle小于OHP；另一种为Provision之后，lifecycle大于等于OHP。关于如何进行Provision，
+请参考 :doc:`provision\_tool功能简介 <../provision/j6_security_provision-tool>` 。
+
+**Provision前**
+
+
+========= ========== ========== ================== ===========
+启动阶段   使用密钥    密钥长度    密钥来源           是否可替换
+========= ========== ========== ================== ===========
+1          HCK6       128        HCK派生密钥        否
+2          0          128        镜像内置           否
+3          0          128/256    镜像内置           否
+4          HCK6       128        HCK派生密钥        否
+========= ========== ========== ================== ===========
+
+HCK是由客户在产线ATE阶段烧录到eFuse中，HCK6是HCK的派生key。
+
+
+**Provision后**
+
+Provision阶段，会对flash中的镜像进行重加密，即使用新的密钥对镜像进行加密，再写入到flash中。需要进行重加密的镜像包含：HSM_FW.img、keyimage.img、SBL.img、
+
+
+=========== ========== ========== ==================
+启动阶段     使用密钥    密钥长度    密钥来源        
+=========== ========== ========== ==================
+1（flash）   HRK2       256        HRK派生密钥      
+1（serial）  HCK6       128        HCK派生密钥      
+2（flash）   HUK2       256        HUK派生密钥      
+2（serial）  KTK        128        eFuse            
+3（flash）   HUK2       256        HUK派生密钥
+3（serial）  KTK        128        eFuse
+=========== ========== ========== ==================
+
+HRK是由客户在产线ATE阶段烧录到eFuse中，HRK2、HRK3是HRK的派生key。
+
+Provision后，在启动第二阶段，HSM解密keyimage时分为两种情况：
+
+-  一种为从flash启动，使用HUK2解密keyimage，HUK2为HUK的派生密钥，HUK为用户在Provision阶段烧录到eFuse中。
+
+-  另一种为从serial加载启动，使用KTK解密keyimage，KTK为用户在Provision阶段烧录到eFuse中。
+
+用户需要修改build系统中的KTK密钥，保证与烧录到eFuse中的KTK一致。build系统中KTK密钥的路径为： ``{config_Dir}/secure_keys_files/keyimage/header_keyimage_aes128_ohp.key`` 。
+
+
+.. _SBL安全启动介绍:
+
+SBL安全启动介绍
+===============
+
+安全启动条件
+------------
+
+SBL通过判断boot strap中的bootmode位来确认是否应用安全启动。
+
+-  bootmode 1.x : 安全启动
+
+-  bootmode 3.x : 非安全启动
+
+.. note::
+
+   因安全启动仅依赖bootmode判断，在正式产品发布时，请在eFuse中禁止掉2.s，3.s，3.f这几种启动模式，因为这些模式对bootloader来说是非法的。
+
+安全启动实现
+------------
+
+SBL根据启动方式的不同加载的镜像会有差异，简单说明如下：
+
+- SerialBoot: SBL实现了对后级启动镜像的哈希验证与签名验证，用以验证镜像的合法性与完整性。
+
+- FlashBoot: SBL实现了对MCU镜像的哈希验证与签名验证，MCU实现了对SPL镜像的哈希验证与签名验证，用以验证镜像的合法性与完整性。
+
+**受保护的分区镜像**
+
+========= ====================================================
+分区名    镜像说明
+========= ====================================================
+SPL       spl.img，负责加载BL31、U-Boot等镜像、引导Acore启动
+MCU       MCU镜像指运行在MCU上面的程序，一般是基于AUTOSAR构建
+========= ====================================================
+
+**验证流程**
+
+具体流程如下：
+
+- 先对镜像的Header做Crc校验；再计算Header的HASH；最后对Header的HASH进行验签。
+
+- 镜像的Header校验通过后，再对镜像的Code做一遍上述操作。
+
+- 镜像Header和Code的校验都通过之后，最后执行对应的镜像。
+
+**验证算法**
+
+SBL通过调用Crypto接口，通过HSM进行哈希验证和签名验证，使用的算法如下：
+
+-  哈希验证：SHA-256
+
+-  签名验证：ECDSA-256
+
+**签名密钥**
+
+SBL 参考代码使用测试密钥来进行安全启动流程的验证。其中私钥存放在build系统中，用于build时对镜像签名；
+SBL通过Crypto接口，由HSM获取keyimage对应密钥进行验签。这两个文件的私钥保持一致。
+
+替换keyimage用的私钥文件后，重新生成keyimage镜像。
+
+-  密钥生成命令
+
+   .. code:: bash
+
+      ### Generate a private key file using OpenSSL
+      openssl ecparam -name prime256v1 -genkey -noout -out ecdsa_private_key.pem
+
+-  使用新生成的私钥文件替换以下仓库私钥文件：
+
+1. build私钥路径 ：\ ``{config_Dir}/secure_keys_files/ia_p256_private.pem``\ 。
+
+2. keyimage私钥路径 ：\ ``{config_Dir}/secure_keys_files/keyimage/ecc/EC_P256_for_host_secureboot_verity.pem``\ 。
+
+3. mcu仓库私钥路径：\ ``mcu/Build/Autosar/package_tools/app/ia_p256_private.pem``\ 。
+
+SPL安全启动介绍
+===============
+
+总体安全启动流程
+----------------
+
+Acore部分的镜像分别由SPL和U-Boot校验并加载启动。当发生校验失败时，系统会触发异常重启。
+
+-  acore_cfg到boot这一段镜像如果发生了校验失败，则会触发整机重启。
+
+-  system
+   镜像是在运行时进行HASH验证，如果发生验证失败则会触发error
+   handle，并触发重启。
+
+.. figure:: ./media/j6b_acore_secureboot_overview_qnx.png
+   :alt:
+
+.. _安全启动条件-1:
+
+安全启动条件
+------------
+
+SPL通过判断boot strap中的bootmode位来确认是否应用安全启动。
+
+-  bootmode 1.x : 应用安全启动
+
+-  bootmode 3.x : 应用非安全启动
+
+.. note::
+
+   因安全启动仅依赖bootmode判断，在正式产品发布时，请在eFuse中禁止掉2.s，3.s，3.f这几种启动模式，因为这些模式对bootloader来说是非法的。
+
+.. _安全启动实现-1:
+
+安全启动实现
+------------
+
+SPL实现了对后级启动镜像的哈希验证与签名验证，用以验证镜像的合法性与完整性。
+
+**受保护的分区镜像**
+
+========= ==============================================
+分区名    镜像说明
+========= ==============================================
+acore_cfg acore_cfg.img：Acore配置镜像（主要为BL31 dtb）
+BL31      bl31.img：BL31镜像
+OP-TEE    optee.img：OP-TEE镜像
+U-Boot    uboot.img：U-Boot镜像
+========= ==============================================
+
+**验证算法**
+
+使用的算法如下：
+
+-  哈希验证：SHA-256
+
+-  签名验证：RSA-4096
+
+**签名密钥**
+
+SPL
+参考代码使用测试密钥来进行安全启动流程的验证。其中私钥存放在build系统中，用于build时对镜像签名；公钥存放在SPL代码中，启动时利用CPU来计算验签结果。
+
+**开发者可根据实际情况更改这两处密钥来替换成私有密钥**
+
+-  私钥
+
+   .. code:: bash
+
+      ### file: {config_Dir}/kconfigs/partition_Kconfig
+      config PART_COMMON_HEADER_PRIV_KEY
+          string "Partition of uboot header priv Key"
+          default "${PART_CRYPT_KEY_PATH}/spl_rsa_common_img_priv.pem"
+
+      config PART_COMMON_HEADER_PUB_KEY
+          string "Partition of uboot header priv Key"
+          default "${PART_CRYPT_KEY_PATH}/spl_rsa_common_img_pub.der.sign"
+
+-  公钥
+
+   .. code:: c
+
+      //file: {sdk_dir}/uboot/common/spl/hb_sec_boot.c
+      /* avb public */
+      static unsigned char avb_root_pub[1032] = {
+          0x00, 0x00, 0x10, 0x00, 0x66, 0xd2, 0x50, 0x9f,
+          0xa5, 0x9e, 0x1e, 0x47, 0xc8, 0x1c, 0xa5, 0x1d,
+          0x7e, 0x0c, 0x10, 0x55, 0x3c, 0x6f, 0x7a, 0x06,
+          0x73, 0x75, 0xf6, 0xdf, 0x13, 0xd5, 0xb1, 0x48,
+          0xfc, 0xb9, 0xa7, 0xd1, 0x1d, 0x7e, 0x92, 0x6b,
+          0x53, 0x4c, 0xf4, 0x3e, 0x6b, 0x4b, 0x26, 0x49,                                                           .........
+          .........
+
+.. _异常处理-1:
+
+异常处理
+--------
+
+当SPL签名校验以及HASH校验后级镜像发生错误时,SPL会触发系统异常重启。
+
+.. code:: bash
+
+   hb_load_image load partition name optee_b
+   hb_load_image partition start 0000000000009c00 size 16384
+   part_info.blksz = 200
+   hb_blk_load_image_raw_sector:108 read sector: 00009c00, blkcnt: 2 ret: 2
+   src_addr a2000000
+   load_addr a2000000 len ed9a0
+   magic 32334c42
+   hb_blk_load_image_raw_sector:108 read sector: 00009c00, blkcnt: 1902 ret: 1902
+   rsa verify succesd
+   hb_load_image uboot
+   hb_load_image load partition name uboot_b
+   hb_load_image partition start 0000000000011c00 size 16384
+   part_info.blksz = 200
+   hb_blk_load_image_raw_sector:108 read sector: 00011c00, blkcnt: 2 ret: 2
+   error magic 0 != 33334c42  ## 镜像校验失败
+   image header error
+   load image type uboot failed SPL: failed to boot from all boot devices
+   ### ERROR ### Please RESET the board ###
+   resetting ...
+
+U-Boot安全启动介绍
+====================
+
+U-Boot使用Android-AVB技术来对后级启动镜像进行验证，U-Boot
+主要用AVB来验证内核镜像，通过U-Boot
+AVB相关指令在启动内核之前校验kernel镜像的合法性与完整性。关于AVB的技术细节可参考：\ https://source.android.google.cn/docs/security/features/verifiedboot/avb?hl=zh-cn
+
+.. _安全启动条件-2:
+
+安全启动条件
+------------
+
+参考SPL
+安全启动条件，U-Boot也通过判断bootmode来决定是否应用安全启动，具有相同的约束条件。
+
+.. _安全启动实现-2:
+
+安全启动实现
+------------
+
+**受保护的分区镜像**
+
++---------------+-------------------------------------------------------------+
+| 分区名        | 镜像说明                                                    |
++===============+=============================================================+
+| vbmeta        | vbmeta.img：用于系统AVB启动校验的签名镜像                   |
++---------------+-------------------------------------------------------------+
+| boot          | boot.img：用于系统正常模式下的Kernel镜像（image+dtb+ramfs） |
++---------------+-------------------------------------------------------------+
+| system        | system.img：系统rootfs镜像                                  |
++---------------+-------------------------------------------------------------+
+
+**验证算法**
+
+build系统中使用Android的avbtool工具来生成镜像的哈希树和签名，并生成对应的vbmeta校验镜像。生成vbmeta时使用的命令是如下所示，对应使用的算法类型是\ ``SHA256_RSA4096``\ ，通过使用\ ``--key``\ 参数可以指定签名要使用的密钥，否则默认使用的是测试key。
+
+.. code:: bash
+
+     #### file: {sdk_dir}/build_tools/hobot_tools/core/pack_avb_img.sh
+     python3 avbtool make_vbmeta_image \
+           --output ${vbmeta_img} \
+           --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
+           --algorithm SHA256_RSA4096 \
+           --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
+           --kernel_cmdline "${cmdline}" \
+           ${include_boot} \
+           ${include_system} || {
+               echo "Failed! ******************"
+               exit 1
+
+测试密钥位置：\ ``${config_Dir}/secure_keys_files/avb/shared.priv.pem``\ 。
+
+**更换密钥**
+
+如果需要更换AVB相关密钥，可以用如下方法替换密钥。
+
+.. code:: bash
+
+   ###生成密钥，并替换build系统测试密钥
+   openssl genrsa -f4 -out {config_Dir}/secure_keys_files/avb/shared.priv.pem 4096
+   ###生成 AVB 可识别格式的 public key
+   python3 avbtool extract_public_key --key {config_Dir}/secure_keys_files/avb/shared.priv.pem --output avb_root_pub
+   ###通过命令将公钥转化成头文件的格式
+   xxd -i -c 8 avb_root_pub
+
+上面的命令最终会生成如下的数组：
+
+.. code:: bash
+
+
+       0x00, 0x00, 0x10, 0x00, 0xac, 0x16, 0x48, 0x17,
+       0xbe, 0x74, 0xd9, 0xa6, 0xb5, 0x4b, 0x03, 0xa1,
+       0x60, 0xfc, 0x2b, 0x36, 0x2c, 0x51, 0xad, 0x1c,
+       0xfa, 0xa7, 0xec, 0xa4, 0x63, 0xa2, 0xbc, 0x97,
+        ......
+        ......
+
+将上面的数组替换U-Boot代码中的AVB校验公钥即可：
+
+.. code:: c
+
+   //file: uboot/common/avb_verify.c
+   /* avb public */
+   static unsigned char avb_root_pub[1032] = {
+       0x00, 0x00, 0x10, 0x00, 0xac, 0x16, 0x48, 0x17,
+       0xbe, 0x74, 0xd9, 0xa6, 0xb5, 0x4b, 0x03, 0xa1,
+       0x60, 0xfc, 0x2b, 0x36, 0x2c, 0x51, 0xad, 0x1c,
+       0xfa, 0xa7, 0xec, 0xa4, 0x63, 0xa2, 0xbc, 0x97,
+       .........
+
+.. _异常处理-2:
+
+异常处理
+--------
+
+U-Boot AVB验签后级镜像失败时，会触发异常重启。
+
+.. code:: bash
+
+   ## Android Verified Boot 2.0 version 1.1.0
+   avb_vbmeta_image.c:46: ERROR: Magic is incorrect. ##vbmeta校验失败
+   avb_slot_verify.c:745: ERROR: vbmeta_b: Error verifying vbmeta image: invalid vbmeta header
+   Corrupted dm-verity metadata detected
+   avb verify failed with status 1  ##AVB启动失败
+   resetting ...
+

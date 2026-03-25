@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="4. Flashing Solutions" href="../download/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -302,6 +302,10 @@
         <li class="md-nav__item"><a href="#keys-within-the-build-system" class="md-nav__link">3.7.3. Keys within the Build System</a>
         </li>
         <li class="md-nav__item"><a href="#ota-package-output" class="md-nav__link">3.7.4. OTA Package Output</a>
+        </li>
+        <li class="md-nav__item"><a href="#remote-encryption-signing-migration" class="md-nav__link">3.7.5. Remote encryption & signing migration</a>
+        </li>
+        <li class="md-nav__item"><a href="#hpack-tool-usage" class="md-nav__link">3.7.6. Hpack Tool Usage</a>
         </li></ul>
             </nav>
         </li>
@@ -512,6 +516,20 @@
       <a href="#ota-package-output" class="md-nav__link">3.7.4. OTA Package Output</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#remote-encryption-signing-migration" class="md-nav__link">3.7.5. Remote encryption & signing migration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#hpack-tool-usage" class="md-nav__link">3.7.6. Hpack Tool Usage</a>
+      
+    
     </li></ul>
     
     </li>
@@ -548,7 +566,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -639,7 +657,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -683,7 +701,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -718,14 +736,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -812,6 +837,10 @@
         <li class="md-nav__item"><a href="#keys-within-the-build-system" class="md-nav__link">3.7.3. Keys within the Build System</a>
         </li>
         <li class="md-nav__item"><a href="#ota-package-output" class="md-nav__link">3.7.4. OTA Package Output</a>
+        </li>
+        <li class="md-nav__item"><a href="#remote-encryption-signing-migration" class="md-nav__link">3.7.5. Remote encryption & signing migration</a>
+        </li>
+        <li class="md-nav__item"><a href="#hpack-tool-usage" class="md-nav__link">3.7.6. Hpack Tool Usage</a>
         </li></ul>
             </nav>
         </li>
@@ -844,7 +873,6 @@
 <li><p>Less log output and faster startup speed.</p></li>
 <li><p>U-Boot log output is disabled by default. To enable it, press and hold Enter during startup to enter U-Boot, then execute “setenv silent; saveenv” to display U-Boot logs during the boot process.</p></li>
 <li><p>The compiled ELF file contains less debugging information.</p></li>
-<li><p>Enables stack overflow protection, non-executable stack, read-only relocation, and enhanced Fortify Source compilation options in user space.</p></li>
 <li><p>Supports the /app/init.sh auto-start script.</p></li>
 </ol>
 </section>
@@ -868,7 +896,7 @@ Which would you like?  1
 
 You select CHIP=J6B Config=j6b_debug_defconfig
 #
-# configuration written to .config
+# configuration written to /home/users/xxx/qnx/out/.config
 #
 </pre></div>
 </div>
@@ -928,7 +956,7 @@ Shortcut<span class="w"> </span>commands:
 </pre></div>
 </div>
 <p><strong>2. Build all modules and generate disk images</strong></p>
-<p>Build all modules, package the compiled files, generate images for each partition, and simultaneously generate full-package images such as flash_disk, emmc_disk, and ufs_disk.</p>
+<p>Build all modules, package the compiled files, generate images for each partition, and simultaneously generate full-package images such as flash_disk and emmc_disk.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bddisk<span class="w">           </span><span class="c1"># Build with Docker</span>
 ./build.sh<span class="w"> </span>disk<span class="w">  </span><span class="c1"># Build in local environment</span>
 </pre></div>
@@ -973,7 +1001,7 @@ bdm<span class="w"> </span>otaupdate<span class="w">                     </span>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>img<span class="w"> </span>&lt;part_name&gt;<span class="w">           </span><span class="c1"># Build with Docker</span>
 ./build.sh<span class="w"> </span>img<span class="w"> </span>&lt;part_name&gt;<span class="w">   </span><span class="c1"># Build in local environment</span>
 
-<span class="c1"># For example, uboot</span>
+<span class="c1"># For example, U-Boot</span>
 bd<span class="w"> </span>img<span class="w"> </span>uboot_a<span class="w">                 </span><span class="c1"># Build with Docker</span>
 ./build.sh<span class="w"> </span>img<span class="w"> </span>uboot_a<span class="w">         </span><span class="c1"># Build in local environment</span>
 </pre></div>
@@ -986,7 +1014,7 @@ bd<span class="w"> </span>img<span class="w"> </span>uboot_a<span class="w">    
 </ol>
 </div>
 <p><strong>3. Package all disk images</strong></p>
-<p>To generate partition images and full-package images such as flash_disk, emmc_disk, and ufs_disk, all partition images must be built and packaged first.</p>
+<p>To generate partition images and full-package images such as flash_disk and emmc_disk, all partition images must be built and packaged first.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bdall
 bd<span class="w"> </span>img<span class="w"> </span>disk
 or
@@ -1011,24 +1039,13 @@ or
 ./build.sh<span class="w"> </span>img<span class="w"> </span>disk_emmc_normal
 </pre></div>
 </div>
-<p>To package the ufs_disk image, all partition images must be built and packaged first.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bddisk
-bd<span class="w"> </span>img<span class="w"> </span>disk_ufs_normal
-or
-./build.sh<span class="w"> </span>disk
-./build.sh<span class="w"> </span>img<span class="w"> </span>disk_ufs_normal
-</pre></div>
-</div>
 <p><strong>5. Package map and app_param images into disk</strong></p>
 <p>The build system supports packaging specific files into the app_param and map images.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mf">1.</span> <span class="n">After</span> <span class="n">make</span> <span class="n">lunch</span><span class="p">,</span> <span class="n">run</span> <span class="n">source</span> <span class="n">envsetup</span><span class="o">.</span><span class="n">sh</span><span class="o">.</span>
 <span class="mf">2.</span> <span class="n">Run</span> <span class="o">./</span><span class="n">build</span><span class="o">.</span><span class="n">sh</span> <span class="nb">all</span> <span class="k">for</span> <span class="n">a</span> <span class="n">full</span> <span class="n">build</span><span class="o">.</span>
 <span class="mf">3.</span> <span class="n">Create</span> <span class="n">app_param</span> <span class="ow">and</span> <span class="nb">map</span> <span class="n">folders</span> <span class="n">under</span> <span class="o">./</span><span class="n">out</span><span class="o">/</span><span class="n">debug</span><span class="o">-</span><span class="n">qnx</span><span class="o">-</span><span class="mi">64</span><span class="o">/</span><span class="n">target</span><span class="o">/</span><span class="n">deploy</span><span class="o">/</span><span class="p">,</span> <span class="ow">and</span> <span class="n">place</span> <span class="n">the</span> <span class="n">target</span> <span class="n">files</span> <span class="n">into</span> <span class="n">these</span> <span class="n">two</span> <span class="n">folders</span><span class="o">.</span>
 <span class="mf">4.</span> <span class="n">Run</span> <span class="o">./</span><span class="n">build</span><span class="o">.</span><span class="n">sh</span> <span class="nb">all</span> <span class="k">for</span> <span class="n">a</span> <span class="n">full</span> <span class="n">build</span><span class="o">.</span>
-<span class="mf">5.</span> <span class="n">Run</span> <span class="o">./</span><span class="n">build</span><span class="o">.</span><span class="n">sh</span> <span class="n">disk</span> <span class="n">to</span> <span class="n">generate</span> <span class="n">emmc</span> <span class="n">disk</span> <span class="ow">and</span> <span class="n">ufs</span> <span class="n">disk</span> <span class="n">images</span> <span class="ow">and</span> <span class="n">flash</span> <span class="n">them</span> <span class="n">onto</span> <span class="n">the</span> <span class="n">device</span> <span class="n">using</span> <span class="n">a</span> <span class="n">programmer</span><span class="o">.</span>
-<span class="mf">6.</span> <span class="n">After</span> <span class="n">boot</span><span class="p">,</span> <span class="n">execute</span> <span class="n">the</span> <span class="n">following</span> <span class="n">commands</span> <span class="p">(</span><span class="n">the</span> <span class="n">build</span> <span class="n">system</span> <span class="n">generates</span> <span class="n">the</span> <span class="n">images</span> <span class="n">based</span> <span class="n">on</span> <span class="n">the</span> <span class="n">actual</span> <span class="n">file</span> <span class="n">sizes</span><span class="p">;</span> <span class="n">this</span> <span class="n">step</span> <span class="ow">is</span> <span class="n">to</span> <span class="n">expand</span> <span class="n">the</span> <span class="n">filesystem</span> <span class="n">capacity</span><span class="p">):</span>
- <span class="n">resize2fs</span> <span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">block</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">by</span><span class="o">-</span><span class="n">name</span><span class="o">/</span><span class="n">app_param</span>
- <span class="n">resize2fs</span> <span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">block</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">by</span><span class="o">-</span><span class="n">name</span><span class="o">/</span><span class="nb">map</span>
+<span class="mf">5.</span> <span class="n">Run</span> <span class="o">./</span><span class="n">build</span><span class="o">.</span><span class="n">sh</span> <span class="n">disk</span> <span class="n">to</span> <span class="n">generate</span> <span class="n">emmc</span> <span class="n">disk</span> <span class="n">images</span> <span class="ow">and</span> <span class="n">flash</span> <span class="n">them</span> <span class="n">onto</span> <span class="n">the</span> <span class="n">device</span> <span class="n">using</span> <span class="n">a</span> <span class="n">programmer</span><span class="o">.</span>
 </pre></div>
 </div>
 </section>
@@ -1047,12 +1064,6 @@ or
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>otapackage<span class="w"> </span>app
 or
 ./build.sh<span class="w"> </span>otapackage<span class="w"> </span>app
-</pre></div>
-</div>
-<p>To create a middleware package:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>otapackage<span class="w"> </span>middleware
-or
-./build.sh<span class="w"> </span>otapackage<span class="w"> </span>middleware
 </pre></div>
 </div>
 <div class="admonition note">
@@ -1279,7 +1290,7 @@ For example, the boot partition requires adding its description first in the glo
 </section>
 <section id="partition-table">
 <h2 id="partition-table"><span class="section-number">3.5.2. </span>Partition Table<a class="headerlink" href="#partition-table" title="Link to this heading">¶</a></h2>
-<p id="section-fpt">The partition table is divided into the flash partition table and the eMMC/UFS partition table.</p>
+<p id="section-fpt">The partition table is divided into the flash partition table and the eMMC partition table.</p>
 <p><strong>Flash Partition Table</strong></p>
 <table>
 <thead>
@@ -1384,7 +1395,7 @@ For example, the boot partition requires adding its description first in the glo
 <td><p>Stores jump information and other related data.</p></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
-<td><p>IVF_BAK</p></td>
+<td><p>IVF_bak</p></td>
 <td></td>
 <td><p>0x10000</p></td>
 <td><p>32K</p></td>
@@ -1478,7 +1489,7 @@ For example, the boot partition requires adding its description first in the glo
 <td><p>noota</p></td>
 <td></td>
 <td><p>0xE38000</p></td>
-<td><p>1825K</p></td>
+<td><p>1824K</p></td>
 <td><p>This area is visible to the MCU but not to Acore, and it is excluded from OTA updates.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
@@ -1511,84 +1522,84 @@ For example, the boot partition requires adding its description first in the glo
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td><p></p></td>
-<td><p>XSPICP_bak</p></td>
-<td><p>0xE50000</p></td>
-<td><p>32K</p></td>
-<td><p>Stores XSPI parameters.</p></td>
-</tr>
-<tr class="row-even"><td><p></p></td>
-<td><p></p></td>
-<td><p>XSPICP_bak</p></td>
-<td><p>0xE50000</p></td>
-<td><p>32K</p></td>
-<td><p>Stores XSPI parameters.</p></td>
-</tr>
-<tr class="row-odd"><td><p></p></td>
-<td><p></p></td>
-<td><p>quickboot_DDR</p></td>
+<td><p>quickboot</p></td>
 <td><p>0xE58000</p></td>
 <td><p>32K</p></td>
 <td><p>DDR tuning high-speed parameters.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
 <td><p></p></td>
-<td><p>hsm_log_a</p></td>
+<td><p>hsm_log_hr</p></td>
 <td><p>0xE60000</p></td>
 <td><p>128K</p></td>
 <td><p>Stores internal HSM logs.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td><p></p></td>
-<td><p>hsm_log_b</p></td>
+<td><p>hsm_log_cus</p></td>
 <td><p>0xE80000</p></td>
 <td><p>128K</p></td>
 <td><p>Stores customer HSM logs.</p></td>
 </tr>
-<tr class="row-even"><td><p>17</p></td>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p>Reserved</p></td>
+<td><p>0xEA0000</p></td>
+<td><p>1408K</p></td>
+<td><p>The area reserved for customer use.</p></td>
+</tr>
+<tr class="row-odd"><td><p>17</p></td>
 <td><p>recovery</p></td>
 <td></td>
 <td><p>0x1000000</p></td>
 <td><p>7200K</p></td>
 <td><p>Recovery partition.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p></p></td>
 <td><p>keyimage_r</p></td>
 <td><p>0x1000000</p></td>
 <td><p>32K</p></td>
 <td><p>Image storing user keys, with the keys imported into the HSM at startup; partition A.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p></p></td>
-<td><p>SBL_a</p></td>
+<td><p>SBL_r</p></td>
 <td><p>0x1008000</p></td>
 <td><p>768K</p></td>
 <td><p>Boot image running on the MCU, responsible for loading AUTOSAR and Acore images.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p></p></td>
-<td><p>HSM_FW_a</p></td>
+<td><p>HSM_FW_r</p></td>
 <td><p>0x10C8000</p></td>
 <td><p>384K</p></td>
 <td><p>HSM runtime image, partition A.</p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td><p></p></td>
-<td><p>spl_a</p></td>
+<td><p>spl_r</p></td>
 <td><p>0x1128000</p></td>
 <td><p>384K</p></td>
 <td><p>SPL partition, storing the Acore boot image, which includes DDR-related images during boot.</p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td><p></p></td>
-<td><p>MCU_a</p></td>
+<td><p>MCU_r</p></td>
 <td><p>0x1188000</p></td>
 <td><p>5.5M</p></td>
 <td><p>MCU image, customized and developed by the customer.</p></td>
 </tr>
+<tr class="row-odd"><td><p>18</p></td>
+<td><p>recovery</p></td>
+<td></td>
+<td><p>0x1708000</p></td>
+<td><p>9184K</p></td>
+<td><p>This area is visible to the MCU but not to Acore, and it is excluded from OTA updates.</p></td>
+</tr>
 </tbody>
 </table>
-<p><strong>EMMC/UFS Partition Table</strong></p>
+<p><strong>EMMC Partition Table</strong></p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>No.</strong></p></th>
@@ -1601,9 +1612,9 @@ For example, the boot partition requires adding its description first in the glo
 <tbody>
 <tr class="row-even"><td><p>1</p></td>
 <td><p>gpt</p></td>
-<td><p>512K|4k</p></td>
+<td><p>512K</p></td>
 <td><p>none</p></td>
-<td><p>Common partition table header (emmc–512k | ufs–4k)</p></td>
+<td><p>Common partition table header (emmc–512k)</p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>veeprom</p></td>
@@ -1741,15 +1752,15 @@ For example, the boot partition requires adding its description first in the glo
 <td><p>userdata</p></td>
 <td><p>128M</p></td>
 <td><p>none</p></td>
-<td><p>Stores user data.The specific size is determined based on the actual grain size of the eMMC, with GPT extension handled by uboot.</p></td>
+<td><p>Stores user data.The specific size is determined based on the actual grain size of the eMMC, with GPT extension handled by U-Boot.</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="partition-modification-instructions">
 <h2 id="partition-modification-instructions"><span class="section-number">3.5.3. </span>Partition Modification Instructions<a class="headerlink" href="#partition-modification-instructions" title="Link to this heading">¶</a></h2>
-<p>J6X supports changing partitions on eMMC &amp; UFS by adding, deleting, or modifying the corresponding partition fields in the partition configuration. For flash partitions, please contact Horizon if changes are required.</p>
-<p>When modifying partitions on eMMC &amp; UFS, please note the following:</p>
+<p>J6X supports changing partitions on eMMC by adding, deleting, or modifying the corresponding partition fields in the partition configuration. For flash partitions, please contact Horizon if changes are required.</p>
+<p>When modifying partitions on eMMC, please note the following:</p>
 <ul>
 <li><p>Boot partitions: Partitions before the system partition in the partition table (including the system partition) are boot partitions and should generally not be modified. Developers who are familiar with the J6X boot process may attempt modifications, but Horizon does not provide technical support for such changes.</p></li>
 <li><p>App partition: This partition is generally used to store applications and should only be resized in principle. Deleting this partition may cause the OTA app function to become unavailable.</p></li>
@@ -1814,7 +1825,7 @@ For example, the boot partition requires adding its description first in the glo
 </pre></div>
 </div>
 </div></blockquote>
-<p>When building the flash_disk, the recovery images in flash are automatically built. For emmc and ufs recovery images, they need to be built separately using the commands above.</p>
+<p>When building the flash_disk, the recovery images in flash are automatically built. For emmc recovery images, they need to be built separately using the commands above.</p>
 <p>Building the flash_disk image is as follows. It will automatically build the recovery image in flash:</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bd<span class="w"> </span>img<span class="w"> </span>flash_disk<span class="w">             </span><span class="c1"># Build with Docker</span>
@@ -1832,7 +1843,7 @@ For example, the boot partition requires adding its description first in the glo
 <p>The build entry points for modules support the following two types of files:</p>
 <ol class="arabic simple">
 <li><p>build.sh: This has higher priority and is used as the default build entry.</p></li>
-<li><p>Makefil: If no build.sh is found in the code directory, the Makefile is used as the build entry point. The default build target is “all”, meaning that at the start of the build, the default command is “make -C &lt;module dir&gt; all”.</p></li>
+<li><p>Makefile: If no build.sh is found in the code directory, the Makefile is used as the build entry point. The default build target is “all”, meaning that at the start of the build, the default command is “make -C &lt;module dir&gt; all”.</p></li>
 </ol>
 </section>
 <section id="introduction-to-the-build-entry-file">
@@ -1990,72 +2001,82 @@ xxxxx<span class="w"> </span>release<span class="w"> </span><span class="m">2024
 <section id="keys-within-the-build-system">
 <h2 id="keys-within-the-build-system"><span class="section-number">3.7.3. </span>Keys within the Build System<a class="headerlink" href="#keys-within-the-build-system" title="Link to this heading">¶</a></h2>
 <p>Some keys exist both within the build system and in keyimage/efuse/code segments.</p>
-<p>The build system requires the use of keys from keyimage or efuse to encrypt or sign packages (i.e., some keys in the build system are the same as those in keyimage or efuse).</p>
+<p>The build system requires the use of keys from keyimage or eFuse to encrypt or sign packages (i.e., some keys in the build system are the same as those in keyimage or eFuse). The keys are listed below; key_dir is device/horizon/j6/secure_keys_files.</p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p>Key</p></td>
-<td><p>Key in Build System</p></td>
+<td><p>Key in build system</p></td>
 <td><p>Key in keyimage/efuse</p></td>
 <td><p>Storage</p></td>
-<td><p>Replacement Method</p></td>
+<td><p>Replacement method</p></td>
 </tr>
-<tr class="row-even"><td><p>Encrypted keyimage
-(lc &gt;=ohp)(ktk)</p></td>
-<td><p>hobot_tools/keys/header_keyimage_aes128_ohp.key</p></td>
-<td><p>misc_tools/provision_tool/efusemap_parse_tool/efuse_keyregion.json:
-ktk partial key</p></td>
-<td><p>efuse</p></td>
-<td><p>Must be replaced with customer’s own key.</p></td>
+<tr class="row-even"><td><p>Encrypt keyimage
+(lc &gt;= ohp)(ktk)</p></td>
+<td><p>key_dir/keyimage/header_keyimage_aes128_ohp.key</p></td>
+<td><p>key_dir/efuse/efuse_keyregion.json: part of ktk</p></td>
+<td><p>eFuse</p></td>
+<td><p>Must be replaced with customer’s
+own key</p></td>
 </tr>
-<tr class="row-odd"><td><p>Encrypted keyimage
-(lc&lt;ohp)(all zeros)</p></td>
-<td><p>hobot_tools/keys/header_keyimage_aes128.key</p></td>
+<tr class="row-odd"><td><p>Encrypt keyimage
+(lc &lt; ohp)(all0)</p></td>
+<td><p>key_dir/keyimage/header_keyimage_aes128.key</p></td>
 <td><p>NA</p></td>
-<td><p>keyimage partition</p></td>
-<td><p>No need to replace. After the lifecycle is upgraded to OHP,
-use the keyimage encrypted with KTK.</p></td>
+<td><p>keyimage
+partition</p></td>
+<td><p>No need to replace; after life-
+cycle is upgraded to ohp, ktk-
+encrypted keyimage is used</p></td>
 </tr>
-<tr class="row-even"><td><p>Encrypted keyimage
+<tr class="row-even"><td><p>Encrypt keyimage
 (recovery)
-(all zeros)</p></td>
-<td><p>hobot_tools/keys/header_keyimage_r_aes128.key</p></td>
+(all0)</p></td>
+<td><p>key_dir/keyimage/header_keyimage_r_aes128.key</p></td>
 <td><p>NA</p></td>
-<td><p>keyimage partition</p></td>
-<td><p>The key used in the keyimage within the recovery
-must be different from the keys in the primary and backup partitions.
-Otherwise, there is a risk of key leakage.</p></td>
+<td><p>keyimage
+partition</p></td>
+<td><p>Keys in recovery keyimage must
+differ from those in main/backup
+partitions, otherwise key leak
+risk exists</p></td>
 </tr>
-<tr class="row-odd"><td><p>Encryption/decryption for SBL</p></td>
-<td><p>hobot_tools/keys/header_sbl_aes256.key</p></td>
-<td><p>hobot_tools/keyimage_tools/sym/AES_256_for_sbl_in_keyimage.txt</p></td>
-<td><p>keyimage partition</p></td>
-<td><p>Replace the target key file.</p></td>
+<tr class="row-odd"><td><p>Encrypt/decrypt
+sbl</p></td>
+<td><p>key_dir/sbl/header_sbl_aes256.key</p></td>
+<td><p>key_dir/keyimage/sym/AES_256_for_sbl_in_keyimage.txt</p></td>
+<td><p>keyimage
+partition</p></td>
+<td><p>Replace target key file</p></td>
 </tr>
-<tr class="row-even"><td><p>Signature verification of the next-stage image by SBL</p></td>
-<td><p>hobot_tools/keys/ia_p256_private.pem</p></td>
-<td><p>hobot_tools/keyimage_tools/ecc/EC_P256_for_host_secureboot_verity.pem</p></td>
-<td><p>keyimage partition</p></td>
-<td><p>Replace the target key file.</p></td>
+<tr class="row-even"><td><p>SBL verify next
+image signature</p></td>
+<td><p>key_dir/ia_p256_private.pem</p></td>
+<td><p>key_dir/keyimage/ecc/EC_P256_for_host_secureboot_verity.pem</p></td>
+<td><p>keyimage
+partition</p></td>
+<td><p>Replace target key file</p></td>
 </tr>
-<tr class="row-odd"><td><p>Signature verification of the next-stage image by SPL</p></td>
-<td><p>hobot_tools/keys/spl_rsa_common_img_priv.pem</p></td>
+<tr class="row-odd"><td><p>SPL verify next
+image signature</p></td>
+<td><p>key_dir/spl_rsa_common_img_priv.pem</p></td>
 <td><p>NA</p></td>
-<td><p>spl code section</p></td>
-<td><p>Replace the target key file.</p></td>
+<td><p>SPL code
+segment</p></td>
+<td><p>Replace target key file</p></td>
 </tr>
-<tr class="row-even"><td><p>Block-based signature for OTA</p></td>
-<td><p>hobot_tools/keys/ota_p256_private.pem</p></td>
+<tr class="row-even"><td><p>OTA block sign</p></td>
+<td><p>key_dir/ota/ota_p256_private.pem</p></td>
 <td><p>NA</p></td>
-<td><p>In the FPT partition
+<td><p>FPT partition
 (flash_key
-secondary partition)</p></td>
-<td><p>Replace the target key file.</p></td>
+2nd partition)</p></td>
+<td><p>Replace target key file</p></td>
 </tr>
-<tr class="row-odd"><td><p>Module signature</p></td>
-<td><p>hobot_tools/keys/module_signature.pem</p></td>
+<tr class="row-odd"><td><p>Module sign</p></td>
+<td><p>key_dir/module_signature.pem</p></td>
 <td><p>NA</p></td>
 <td><p>kernel</p></td>
-<td><p>Replace the target key file.</p></td>
+<td><p>Replace target key file</p></td>
 </tr>
 </tbody>
 </table>
@@ -2071,19 +2092,278 @@ secondary partition)</p></td>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>all_in_one.zip</p></td>
-<td><p>Contains mcu nor flash unencrypted OTA image + Acore OTA system image, excluding app and middleware.</p></td>
+<td><p>Contains mcu nor flash unencrypted OTA image + Acore OTA system image, excluding app.</p></td>
 </tr>
 <tr class="row-odd"><td><p>all_in_one_signed.zip</p></td>
-<td><p>Contains mcu nor flash encrypted OTA image + Acore OTA system image, excluding app and middleware.</p></td>
+<td><p>Contains mcu nor flash encrypted OTA image + Acore OTA system image, excluding app.</p></td>
 </tr>
 <tr class="row-even"><td><p>all_in_one_full.zip</p></td>
-<td><p>Contains mcu nor flash unencrypted OTA image + Acore OTA system image, including app and middleware.</p></td>
+<td><p>Contains mcu nor flash unencrypted OTA image + Acore OTA system image, including app.</p></td>
 </tr>
 <tr class="row-odd"><td><p>all_in_one_full_signed.zip</p></td>
-<td><p>Contains mcu nor flash encrypted OTA image + Acore OTA system image, including app and middleware.</p></td>
+<td><p>Contains mcu nor flash encrypted OTA image + Acore OTA system image, including app.</p></td>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="remote-encryption-signing-migration">
+<h2 id="remote-encryption-signing-migration"><span class="section-number">3.7.5. </span>Remote encryption &amp; signing migration<a class="headerlink" href="#remote-encryption-signing-migration" title="Link to this heading">¶</a></h2>
+<p>By default the build system performs local encryption and signing. To support remote encryption/signing, adapt as follows:</p>
+<p><strong>1. Collect programs that must run in the cloud</strong></p>
+<p>The cloud-side programs must provide:</p>
+<ul class="simple">
+<li><p>hpack key-derivation tool</p></li>
+<li><p>eFuse map generator</p></li>
+<li><p>keyimage.bin generator &amp; encryption tool</p></li>
+<li><p>fpt generator</p></li>
+</ul>
+<p>After executing the complete compilation command (with the recovery feature enabled), you can collect the programs that need to be executed on the remote server by running the following command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span>make<span class="w"> </span>menuconfig<span class="w">  </span><span class="c1"># Enable PART_RECOVERY_ENABLE</span>
+user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>envsetup.sh
+user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span>bdall
+user.name@HZ-CICD-1:~/work/dev-j6$<span class="w"> </span>hb_sec_pack.sh
+/home/user.name/work/dev-j6
+pack<span class="w"> </span>/home/user.name/work/dev-j6/out/debug-gcc_12.2.0-64/target/product/sec_pack.tar.gz<span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+<p>Extract the security package <code class="docutils literal notranslate"><span class="pre">/home/user.name/work/dev-j6/out/debug-gcc_12.2.0-64/target/product/sec_pack.tar.gz</span></code> on the remote server and integrate with the remote-service API.</p>
+<p>To use the package, install the full build environment (see <a class="reference internal" href="../j6_sysdev_development_environment_en.html"><span class="doc">Development Environment Setup</span></a>) plus:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>install<span class="w"> </span>xxd<span class="w"> </span>bsdextrautils
+</pre></div>
+</div>
+<p>Content of the security package:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="p">|</span>--<span class="w"> </span>config
+<span class="p">|</span><span class="w">   </span><span class="p">|</span>--<span class="w"> </span>j6b-gpt-recovery.json
+<span class="p">|</span><span class="w">   </span><span class="sb">`</span>--<span class="w"> </span>j6b-gpt.json
+<span class="p">|</span>--<span class="w"> </span>efusemap_parse_tool
+<span class="p">|</span>--<span class="w"> </span>fpt
+<span class="p">|</span>--<span class="w"> </span>hb_kms.sh
+<span class="p">|</span>--<span class="w"> </span>hsm
+<span class="p">|</span>--<span class="w"> </span>keyimage_tools
+<span class="p">|</span>--<span class="w"> </span>nor_img
+<span class="p">|</span><span class="w">   </span><span class="p">|</span>--<span class="w"> </span>hb_sec
+<span class="p">|</span><span class="w">   </span><span class="p">|</span>--<span class="w"> </span>pack_flash_img.py
+<span class="p">|</span><span class="w">   </span><span class="p">|</span>--<span class="w"> </span>pack_flash_img.sh
+<span class="p">|</span><span class="w">   </span><span class="p">|</span>--<span class="w"> </span>parse_env.py
+<span class="p">|</span><span class="w">   </span><span class="sb">`</span>--<span class="w"> </span>part_env.json
+<span class="sb">`</span>--<span class="w"> </span>secure_keys_files
+</pre></div>
+</div>
+<p>Content of the security package:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@1c6715ac98ff:/opt#<span class="w"> </span>mkdir<span class="w"> </span>sec
+root@1c6715ac98ff:/opt#<span class="w"> </span>tar<span class="w"> </span>-xf<span class="w"> </span>sec_pack.tar.gz<span class="w"> </span>-C<span class="w"> </span>sec/
+root@1c6715ac98ff:/opt#<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>sec
+root@1c6715ac98ff:/opt/sec#<span class="w"> </span>./hb_kms.sh<span class="w"> </span><span class="nb">help</span>
+hb_kms.sh<span class="w"> </span>hsm<span class="w">                  </span><span class="c1"># invalid cmd</span>
+hb_kms.sh<span class="w"> </span>efuse<span class="w">                </span><span class="c1"># generate eFuse binary</span>
+hb_kms.sh<span class="w"> </span>keyimage<span class="w"> </span><span class="o">[</span>part_conf<span class="o">]</span><span class="w"> </span><span class="c1"># generate &amp; encrypt keyimage</span>
+hb_kms.sh<span class="w"> </span>fpt<span class="w"> </span><span class="o">[</span>fpt_conf<span class="o">]</span><span class="w">       </span><span class="c1"># generate fpt</span>
+hb_kms.sh<span class="w"> </span>nor_header<span class="w"> </span><span class="o">{</span>part_conf<span class="o">}</span><span class="w"> </span><span class="o">{</span>img_name<span class="o">}</span><span class="w"> </span><span class="c1"># package nor img</span>
+hb_kms.sh<span class="w"> </span><span class="nb">help</span>
+</pre></div>
+</div>
+<p>For infrequently changed images, keep a locally encrypted/signed copy instead of calling the remote API every time.</p>
+<p><strong>2. Write a local library that calls the remote encryption/signing API</strong></p>
+<p>The local encryption/signing library is <code class="docutils literal notranslate"><span class="pre">build_tools/hobot_tools/secure_tools/hb_sec/hb_sec.py</span></code>. Create a new library (e.g. <code class="docutils literal notranslate"><span class="pre">hb_sec_new.py</span></code>) in the same directory that calls the remote API, then set:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>class<span class="w"> </span>ota_pkg_sec<span class="o">(</span>object<span class="o">)</span>:
+def<span class="w"> </span>__init__<span class="o">(</span>self,<span class="w"> </span>key_path<span class="o">)</span>:
+<span class="w">    </span><span class="c1"># init for remote api init</span>
+
+def<span class="w"> </span>sign<span class="o">(</span>self,<span class="w"> </span>data_hash<span class="o">)</span>:
+<span class="w">    </span><span class="c1"># ota package sign api</span>
+<span class="w">    </span><span class="c1"># call remote api to sign ota HASH data, return signature</span>
+</pre></div>
+</div>
+<p><strong>3. Local modifications</strong></p>
+<p>Because flash images need headers, some images require adjustments.</p>
+<ol class="arabic simple">
+<li><p>Change the flash-image header function to call the remote server:</p></li>
+</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># build_tools/hobot_tools/core/pack_flash_img.sh</span>
+<span class="k">function</span><span class="w"> </span>add_header<span class="o">()</span>
+<span class="o">{</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">part_conf</span><span class="o">=</span><span class="nv">$1</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">img_name</span><span class="o">=</span><span class="nv">$2</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>x<span class="s2">"</span><span class="si">${</span><span class="nv">REMOTE_SECURE_SCRIPT_PATH</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span>x<span class="s2">""</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="k">then</span>
+<span class="w">        </span><span class="c1"># call remote api</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span>python3<span class="w"> </span><span class="si">${</span><span class="nv">SRC_SECURE_TOOLS_DIR</span><span class="si">}</span>/pack_flash_img.py<span class="w"> </span>add_header<span class="w"> </span><span class="se">\</span>
+<span class="w">            </span>--image<span class="w"> </span><span class="si">${</span><span class="nv">img_name</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">            </span>--part_file<span class="w"> </span><span class="si">${</span><span class="nv">part_conf</span><span class="si">}</span>
+<span class="w">    </span><span class="k">fi</span>
+
+<span class="o">}</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>For images already headed (fpt, HSM_FW, misc, keyimage), add checks to avoid duplicate headers.</p></li>
+</ol>
+</section>
+<section id="hpack-tool-usage">
+<span id="id5"></span><h2 id="hpack-tool-usage"><span class="section-number">3.7.6. </span>Hpack Tool Usage<a class="headerlink" href="#hpack-tool-usage" title="Link to this heading">¶</a></h2>
+<p>hpack is used in <a class="reference internal" href="../../j6_security/ivt_xspicp/j6_ivt_xspicp_en.html"><span class="doc">IVT/HSCP Packing Tool Steps</span></a>.</p>
+<p><strong>1. hpack Environment Preparation</strong></p>
+<p>The hpack tool script is written in Python 3 and requires the following Python 3 libraries to be installed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip3<span class="w"> </span>install<span class="w"> </span><span class="nv">fastecdsa</span><span class="o">==</span><span class="m">2</span>.3.2<span class="w"> </span><span class="nv">cryptography</span><span class="o">==</span><span class="m">44</span>.0.2<span class="w"> </span><span class="nv">bitstruct</span><span class="o">==</span><span class="m">8</span>.21.0
+</pre></div>
+</div>
+<p><strong>2. hpack introduction</strong></p>
+<p>The hpack tool is divided into scripts and configuration files; the configuration files use the JSON format. The tool supports key derivation, encryption, signing, image packaging, and other functions.</p>
+<p>Taking fpt as an example, the directory layout is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hbbin/fpt/hpack/
+├── configs
+│   ├── common.json
+│   └── fpt_gd25.json
+├── mk_pkg.sh
+└── scripts
+    └── hb_pack.py
+
+2 directories, 3 files
+</pre></div>
+</div>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>File name</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>common.json</p></td>
+<td><p>Common config: key-derivation params, original derivation keys, image structure info</p></td>
+</tr>
+<tr class="row-odd"><td><p>fpt_gd25.json</p></td>
+<td><p>Image-packing info: cipher, key name, output name, output dir, non-zero members</p></td>
+</tr>
+<tr class="row-even"><td><p>mk_pkg.sh</p></td>
+<td><p>Wrapper script that calls hb_pack.py</p></td>
+</tr>
+<tr class="row-odd"><td><p>hb_pack.py</p></td>
+<td><p>Packing script: derives keys then packs image using fpt_gd25.json</p></td>
+</tr>
+</tbody>
+</table>
+<p>In common.json customers only need to care about the “keys” section:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"keys"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"testkey"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"keydata"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"fips"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"hck4"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a1990c1d57ad8377a0b9b188dc0bdd1b"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"hck6"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dbbca4af781269a19fd764bd1d63fcaf"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"efusekey"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"keyfile"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"fips"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"hrk"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${HPACK_KEY_PATH}/keys/efusekey/efuse_hrk.key"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"hck"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${HPACK_KEY_PATH}/keys/efusekey/efuse_hck.key"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<p>“keys” supports two sub-members: “testkey” and “efusekey”. Each supports three sub-members: “type” and “fips”:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Attr</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>type</p></td>
+<td><p>“keydata” = keys are inline; “keyfile” = keys are files. When “keydata”, hpack will NOT derive the keys in fips</p></td>
+</tr>
+<tr class="row-odd"><td><p>fips</p></td>
+<td><p>AES key-derivation &amp; encryption keys. “keyfile” = original key name + file path; “keydata” = derived key name + value</p></td>
+</tr>
+</tbody>
+</table>
+<p>fpt_gd25.json contains packing info. Excerpt for ivt:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"ivt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"enc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gcm_enc"</span><span class="p">,</span><span class="w">                </span><span class="c1">// security API: cmac, gcm_enc, sign</span>
+<span class="w">        </span><span class="nt">"iv"</span><span class="p">:</span><span class="w"> </span><span class="s2">"common"</span><span class="p">,</span><span class="w">                  </span><span class="c1">// iv type (unused)</span>
+<span class="w">        </span><span class="nt">"raw_img"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">                 </span><span class="c1">// raw binary (usually compiler output)</span>
+<span class="w">        </span><span class="nt">"base_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ivt"</span><span class="p">,</span><span class="w">              </span><span class="c1">// base name of output image</span>
+<span class="w">        </span><span class="nt">"out_dir"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${TARGET_DEPLOY_DIR}/fpt"</span><span class="w"> </span><span class="c1">// output dir; TARGET_DEPLOY_DIR is set during A-core build</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"keys"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"nose"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nose"</span><span class="p">,</span><span class="w">               </span><span class="c1">// key name; "nose" = no encrypt/sign</span>
+<span class="w">            </span><span class="nt">"dir_suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">            </span><span class="c1">// output dir suffix</span>
+<span class="w">            </span><span class="nt">"img_suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"_nose.pkg"</span><span class="w">    </span><span class="c1">// output file suffix</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"L2"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hck4"</span><span class="p">,</span><span class="w">               </span><span class="c1">// key name; here uses derived key hck4</span>
+<span class="w">            </span><span class="nt">"dir_suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"img_suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"_se.pkg"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ivt"</span><span class="p">,</span><span class="w">                     </span><span class="c1">// structure name (find all-zero template in common.json layout)</span>
+<span class="w">    </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                            </span><span class="c1">// non-zero members only</span>
+<span class="w">        </span><span class="nt">"tag"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TAG_IVT"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"fpt_magic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x1fab"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"fpt_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x0001"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<p>“info” holds common info per cipher key; “keys” holds key-specific info.</p>
+<p>hb_pack.py entry point; show help:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py
+USAGE:
+<span class="w">    </span><span class="m">1</span>:<span class="w"> </span>hb_pack.py<span class="w"> </span>pkgs<span class="w"> </span><span class="o">{</span>imgs<span class="o">}</span><span class="w"> </span><span class="o">{</span>config_file<span class="o">}</span><span class="w"> </span><span class="o">[</span>key_flags<span class="o">]</span><span class="w"> </span><span class="o">[</span>key_type<span class="o">]</span>
+<span class="w">    </span>imgs:<span class="w"> </span><span class="s1">'ivt'</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>img_lists<span class="w"> </span><span class="k">in</span><span class="w"> </span>conf_file,<span class="w"> </span>or<span class="w"> </span><span class="s1">'all'</span><span class="w"> </span>to<span class="w"> </span>pkg<span class="w"> </span>all<span class="w"> </span>img
+<span class="w">    </span>config_file:<span class="w"> </span>pkg<span class="w"> </span>file
+<span class="w">    </span>key_flags:<span class="w"> </span><span class="o">[</span>efusekey<span class="p">|</span>testkey<span class="o">]</span><span class="w"> </span>default<span class="w"> </span>is<span class="w"> </span>efusekey
+<span class="w">    </span>key_type:<span class="w"> </span><span class="o">[</span>fips<span class="p">|</span>oscca<span class="o">]</span><span class="w"> </span>default<span class="w"> </span>is<span class="w"> </span>fips
+USAGE:
+<span class="w">    </span><span class="m">2</span>:<span class="w"> </span>hb_pack.py<span class="w"> </span>add_mac:L0:fpt<span class="w"> </span><span class="o">{</span>img_path<span class="o">}</span><span class="w"> </span><span class="o">{</span>config_file<span class="o">}</span><span class="w">  </span><span class="c1"># append MAC to fpt for lifecycle 0</span>
+USAGE:
+<span class="w">    </span><span class="m">3</span>:<span class="w"> </span>hb_pack.py<span class="w"> </span>add_mac:L2:fpt<span class="w"> </span><span class="o">{</span>img_path<span class="o">}</span><span class="w"> </span><span class="o">{</span>config_file<span class="o">}</span><span class="w">  </span><span class="c1"># append MAC to fpt for lifecycle 2</span>
+</pre></div>
+</div>
+<p><strong>3. hpack tolls usage</strong></p>
+<p>Usually just run the wrapped mk_pkg.sh. In the fpt/hpack directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>./mk_pkg.sh<span class="w"> </span>gd25
+dict_keys<span class="o">([</span><span class="s1">'ivt'</span>,<span class="w"> </span><span class="s1">'hscp'</span><span class="o">])</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg<span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+<p>Direct hb_pack.py examples:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">HPACK_KEY_PATH</span><span class="o">=</span><span class="si">${</span><span class="nv">PART_CRYPT_KEY_PATH</span><span class="si">}</span>/hpack/
+$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py<span class="w"> </span>pkgs<span class="w"> </span>all<span class="w"> </span>configs/fpt_gd25.json
+dict_keys<span class="o">([</span><span class="s1">'ivt'</span>,<span class="w"> </span><span class="s1">'hscp'</span><span class="o">])</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg<span class="w"> </span><span class="k">done</span>
+
+$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py<span class="w"> </span>pkgs<span class="w"> </span>all<span class="w"> </span>configs/fpt_gd25.json<span class="w"> </span>testkey<span class="w"> </span>oscca
+dict_keys<span class="o">([</span><span class="s1">'ivt'</span>,<span class="w"> </span><span class="s1">'hscp'</span><span class="o">])</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg<span class="w"> </span><span class="k">done</span>
+
+$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py<span class="w"> </span>pkgs<span class="w"> </span>ivt<span class="w"> </span>configs/fpt_gd25.json
+<span class="o">[</span><span class="s1">'ivt'</span><span class="o">]</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg<span class="w"> </span><span class="k">done</span>
+
+$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py<span class="w"> </span>pkgs<span class="w"> </span>hscp<span class="w"> </span>configs/fpt_gd25.json
+<span class="o">[</span><span class="s1">'hscp'</span><span class="o">]</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se_L0.pkg<span class="w"> </span><span class="k">done</span>
+img<span class="w"> </span>/home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg<span class="w"> </span><span class="k">done</span>
+
+$<span class="w"> </span>python3<span class="w"> </span>scripts/hb_pack.py<span class="w"> </span>add_mac:L2:fpt<span class="w"> </span><span class="si">${</span><span class="nv">TARGET_DEPLOY_DIR</span><span class="si">}</span>/fpt/fpt.bin<span class="w"> </span>configs/fpt_gd25.json
+$
+</pre></div>
+</div>
 </section>
 </section>
 <section id="build-faqs">
@@ -2149,7 +2429,7 @@ secondary partition)</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

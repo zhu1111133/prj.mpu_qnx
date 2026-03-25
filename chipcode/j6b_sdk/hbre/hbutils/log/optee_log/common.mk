@@ -6,6 +6,7 @@ include $(QCONFIG)
 include $(MKFILES_ROOT)/qtargets.mk
 
 LIBS+=teec
+LDFLAGS += -N32K
 
 INSTALLDIR=/bin/
 

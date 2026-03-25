@@ -1,7 +1,7 @@
 LIST=CPU
 ifndef QRECURSE
 QRECURSE=recurse.mk
-EXCLUDE_OBJS=hb_pwr_cb.o hb_pwr_service.o
+#EXCLUDE_OBJS=
 ifdef QCONFIG
 QRDIR=$(dir $(QCONFIG))
 endif

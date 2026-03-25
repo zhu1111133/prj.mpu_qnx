@@ -27,7 +27,7 @@ FCHM initialization mainly consists of two parts:
 Power-On Fault Injection Self-Test
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Power-on fault injection self-test is performed during the system startup phase, before running any business or enabling certain devices, to check hardware paths and verify hardware functional safety.
+Power-on fault injection self-test is performed during the system startup phase, before running any applications or enabling certain devices, to check hardware paths and verify hardware functional safety.
 The fault injection self-test relies on the STL drivers of each module to execute relevant functions, in order to verify the IP hardware functional safety.
 
 MCU SafetyLib power-on fault injection self-test mainly consists of three parts:
@@ -69,7 +69,7 @@ CF Handling Process in Main Domain
 
 .. hint::
 
-    Customers can modify the corresponding CustomHandle functions according to their own handling strategy. For details, refer to :doc:`J6X FUSA Error Integration Strategy <./j6_safty_stl_handler_strategy_en>`.
+    Customers can modify the corresponding CustomHandle functions according to their own handling strategy. For details, refer to :doc:`J6X FuSa Error Integration Strategy <./j6_safty_stl_handler_strategy_en>`.
 
 CF Handling Process in MCU Domain
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -85,7 +85,7 @@ The CF handling process in the MCU domain is basically the same as that in the M
 
 .. hint::
 
-    Customers can modify the corresponding CustomHandle functions according to their own handling strategy. For details, refer to :doc:`J6X FUSA Error Integration Strategy <./j6_safty_stl_handler_strategy_en>`.
+    Customers can modify the corresponding CustomHandle functions according to their own handling strategy. For details, refer to :doc:`J6X FuSa Error Integration Strategy <./j6_safty_stl_handler_strategy_en>`.
 
 NCF Handling Process in MCU Domain
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -100,7 +100,7 @@ NCF Handling Process in MCU Domain
 
 (5) The Diag Task periodically retrieves the FchmId and ErrCode from the FIFO, and then calls the corresponding IP STL for processing.
 
-(6) Map the Event information sent by the IP STL and call the corresponding CustomeHandle function.
+(6) Map the Event information sent by the IP STL and call the corresponding CustomHandle function.
 
 .. figure:: ./media_en/MCU_Domain_Ncf_Process_Flow.png
    :align: center
@@ -108,7 +108,7 @@ NCF Handling Process in MCU Domain
 
 .. hint::
 
-    Customers can modify the corresponding CustomHandle functions according to their own handling strategy. For details, refer to :doc:`J6X FUSA Error Integration Strategy <./j6_safty_stl_handler_strategy_en>`.
+    Customers can modify the corresponding CustomHandle functions according to their own handling strategy. For details, refer to :doc:`J6X FuSa Error Integration Strategy <./j6_safty_stl_handler_strategy_en>`.
 
 Software Periodic Safety Check Mechanism
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -127,7 +127,7 @@ MCU SafetyLib Fault Injection Test Example
 The J6X SoC provides methods to simulate fault injection for most FuSa errors reported to the FCHM.
 
 .. attention::
-    A small number of FuSa errors, such as NOC, do not have error injection methods.
+    There are no error injection methods for some FuSa errors.
 
 The MCU SafetyLib provides fault injection functions to simulate FuSa errors that support fault injection.
 
@@ -150,7 +150,7 @@ During local verification at Horizon, a stl_faultinject Shell command is registe
 
 
 .. attention::
-    "stl_faultinject" is an instruction integrated during local verification. The customer needs to re-integrate it according to their own requirements.
+    The "stl_faultinject" is an instruction integrated during local verification. The customer needs to re-integrate it according to their own requirements.
 
     The Shell and Shell command registration mechanism are also the responsibility and implementation of the client themselves.
 
@@ -173,19 +173,19 @@ Example of Injection Results:
 
 .. code:: text
 
-        horizon:/$ stl_faultinject 1 1 0 // Inject Main Domain CF example
+        horizon:/$ stl_faultinject 1 1 0 //Example of injecting Main Domain CF
         [010570.529467 0]Inject fault, FchmId:1, ErrCode:1, ErrSrc:0
-        [010570.578461 0][M][time_1: 010570 s, 530 ms] Fchm Info occur (1, 1, 709, 96)
-        [010570.579329 0][M][time_2: 010570 s, 530 ms] 96-1-CF Occur (1, 1, 709), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [010570.578461 0][M][time_1: 010570 s, 530 ms] Fchm Info occur (1, 1, 100, 96)
+        [010570.579329 0][M][time_2: 010570 s, 530 ms] 96-1-CF Occur (1, 1, 100), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
         [010570.580761 0]Customer handle(40, 1, 2)
 
-        horizon:/$ stl_faultinject 12 1 0 // Inject MCU Domain CF example
+        horizon:/$ stl_faultinject 12 1 0 //Example of injecting MCU Domain CF
         [010587.271448 0]Inject fault, FchmId:12, ErrCode:1, ErrSrc:0
         [010587.321478 0][M][time_1: 010587 s, 272 ms] Fchm Info occur (12, 1, 710, 108)
         [010587.322368 0][M][time_2: 010587 s, 272 ms] 108-1-CF Occur (12, 1, 710), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
         [010587.323823 0]Customer handle(57, 1, 2)
 
-        horizon:/$ stl_faultinject 12 2 0 // Inject MCU Domain NCF example
+        horizon:/$ stl_faultinject 12 2 0 //Example of injecting MCU Domain NCF
         [010593.557360 0]Inject fault, FchmId:12, ErrCode:2, ErrSrc:0
         [010593.587651 0][M][time_1: 010593 s, 558 ms] Fchm SxInfo occur (12, 2, 27)
         [010593.588497 0][M][time_2: 010593 s, 567 ms] 108-1-NCF Occur (12, 2, 27), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
@@ -193,10 +193,15 @@ Example of Injection Results:
         [010593.637724 0][M][time_3: 010593 s, 567 ms] 108-1-NCF Fixed (12, 2, 27), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
         [010593.639180 0]Customer handle(0, 65535, 1)
 
-        In the fault-handling log:
-                (1, 1, 709, 96) correspond to FchmId, ErrCode, FaultSeq, and ModuleId respectively.
-                FaultSeq indicates the cumulative number of CFs triggered since system startup.
-                96-1-CF/108-1-NCF: 96 and 108 represent ModuleId, and 1 represents EventId.
+        In the fault handling logs:
+		        In the CF error code time_1 log, the fields (1, 1, 100, 96) represent FchmId, ErrCode, FaultSeq, and ModuleId, respectively.
+
+		        In the NCF error code time_1 log, the fields (12, 2, 27) represent FchmId, ErrCode, and FaultSeq, respectively.
+
+		        FaultSeq indicates the cumulative number of times CF or NCF has been triggered since the system started.
+
+		        In the 96-1-CF/108-1-NCF logs, 96 and 108 represent ModuleId, and 1 represents EventId.
+
 
 
 CMD Parameter Descriptions:
@@ -206,9 +211,9 @@ CMD Parameter Descriptions:
 +======================+=====================================================================================================+
 | stl_faultinject      | Example of the FuSa hardware error injection tool provided for the MCU domain in J6X                |
 +----------------------+-----------------------------------------------------------------------------------------------------+
-| First Parameter      | FchmId, the ID of the FCHM where the error is connected                                             |
+| First Parameter      | FchmId, the internal error code within the L1FCHM                                                   |
 +----------------------+-----------------------------------------------------------------------------------------------------+
-| Second Parameter     | ErrCode, the internal error code within the FCHM                                                    |
+| Second Parameter     | ErrCode, the internal error code within the L2FCHM                                                  |
 +----------------------+-----------------------------------------------------------------------------------------------------+
 | Third Parameter      | ErrSource, applicable only for errors with merged sources or multiple injection modes, default to 0 |
 +----------------------+-----------------------------------------------------------------------------------------------------+
@@ -218,7 +223,7 @@ CMD Parameter Descriptions:
 
 MCU SafetyLib Sample
 ---------------------------------------------------------------------
- :doc:`MCU SafetyLib Sample <./../../sample_doc/platform_samples/sample_doc_platform_samples_safetylib_sample_en>`
+ :doc:`MCU SafetyLib Sample <./../../sample_doc/platform_samples/sample_doc_platform_samples_safetylib_sample_qnx_en>`
 
 MCU SafetyLib Integration
 ---------------------------------------------------------------------
@@ -244,11 +249,11 @@ The main interfaces are as follows:
     extern void Safety_MonitorInit(void);
 
 
-    /*Interrupt: Interrupt handling function for serious faults inside SOC
+    /*Interrupt: Interrupt handling function for serious faults inside SoC
      *CF is a relatively urgent and serious problem and is handled directly in the interrupt.
     */
     extern void Safety_CfIsrFun(void);
-    /*Interrupt: Interrupt handling function for non-serious faults inside SOC.
+    /*Interrupt: Interrupt handling function for non-serious faults inside SoC.
      * Obtain Fault information from the hardware and place this information into fifo. This information is processed in the task.
      */
     extern void Safety_NcfIsrFun(void);
@@ -360,7 +365,7 @@ For Horizon local verification, the integration example is as follows:
 
 .. attention::
 
-    Safety_MonitorInit is closely related to the Main domain status. For easier integration, it has already been called and executed within the MainDomainInit function. This example is provided for illustration only-do not call it again.
+    Safety_MonitorInit is closely related to the Main domain status. For easier integration, it has already been called and executed within the MainDomainInit function. This example is provided for illustration, please do not call it again.
 
 
 Interrupt Integration
@@ -452,9 +457,9 @@ For detailed usage of the callback functions, please refer to :doc:`3.18.5. Inte
 Power Management Integration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-As described in the FCHM initialization section, the initialization of the Main domain FCHM is controlled by the power management module. Therefore, SafetyLib provides related callback functions for power management module calls.
+The initialization of the Main domain FCHM is controlled by the power management module. Therefore, SafetyLib provides related callback functions for power management module calls.
 
-.. hint::
+.. note::
 
     By default, these callback functions are already integrated into the power management module, so no additional configuration is required by the user.
 

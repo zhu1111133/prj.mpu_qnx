@@ -80,7 +80,6 @@ function mount_part
 			max_retries=3
 			while [ $attempt -le $max_retries ]; do
 				mount -t qtd -o key=/etc/init.d/ec_public_key.pem,stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name
-				echo "Mounting key"
 				[ $? -eq 0 ] && break || ((attempt++))
 			done
 			if [ $attempt -gt $max_retries ]; then
@@ -91,7 +90,6 @@ function mount_part
 			max_retries=3
 			while [ $attempt -le $max_retries ]; do
 				mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name
-				echo "Mounting image"
 				[ $? -eq 0 ] && break || ((attempt++))
 			done
 			if [ $attempt -gt $max_retries ]; then
@@ -132,7 +130,7 @@ function qtd_enable
 {
 	local cmdline=`cat $cmdline`
 	#echo "cmdline=$cmdline"
-	if echo $cmdline | grep -q "qtd_enable=yes" && grep -wq "release" /etc/version; then
+	if echo $cmdline | grep -q "qtd_enable=yes"; then
 		echo "qtd was enabled"
 		return 1
 	else
@@ -149,20 +147,18 @@ function mount_all
 	get_slot_suffix
 	if [ "$qtd_enable_ret" -eq 1 ]; then
 		mount_part system"$slot_suffix" qtd
-		mount_part bsw"$slot_suffix" qtd
-		mount_part basesystem"$slot_suffix" qtd
 	else
 		mount_part system"$slot_suffix"
-		mount_part bsw"$slot_suffix"
-		mount_part basesystem"$slot_suffix"
 	fi
 	mount_part log
 	record_timestamp mount
 	mount_part asw"$slot_suffix"
+	mount_part bsw"$slot_suffix"
+	mount_part basesystem"$slot_suffix"
 	mount_part ota
 	mount_part userdata
 	mount_part calib
-	mount_part dataset"$slot_suffix"	
+	mount_part dataset"$slot_suffix"
 	mount_part reserved
 	#mount -ur /app
 	mkdir -p /userdata/tmp
@@ -225,4 +221,5 @@ elif [ "$1" == "byname" ]; then
 	make_byname_links
 	cp -f /etc/version /userdata/version
 	secure_board_modify_vspi &
+	touch /tmp/byname_done
 fi

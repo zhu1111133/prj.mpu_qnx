@@ -3,7 +3,7 @@ Overview
 
 Assumptions and Limitations
 ---------------------------------------------------------------------
-- DIO does not have 32 channels available for every port. The correspondence between DIO ports, channels, and hardware pad names can be found in the `Others` section: :ref:`DIO correspondence relationship <DIO correspondence relationship>`.
+- DIO does not have 32 channels available for every port. The correspondence between DIO ports, channels, and hardware pad names can be found in the `Integration guide-Others` section: :ref:`DIO correspondence relationship <DIO correspondence relationship>`.
 
 Dependencies
 ---------------------------------------------------------------------

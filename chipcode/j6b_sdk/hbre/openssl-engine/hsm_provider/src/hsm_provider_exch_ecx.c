@@ -168,10 +168,10 @@ static int get_type_from_gpname(const char *gpname, int *evp_type)
 {
     int ret;
 
-    if (strcmp(gpname, HSM_PROVIDER_ECX_X25519) == 0) {
+    if (memcmp(gpname, HSM_PROVIDER_ECX_X25519, strlen(HSM_PROVIDER_ECX_X25519)) == 0) {
         *evp_type = EVP_PKEY_X25519;
         ret = 1;
-    } else if (strcmp(gpname, HSM_PROVIDER_ECX_X448) == 0) {
+    } else if (memcmp(gpname, HSM_PROVIDER_ECX_X448, strlen(HSM_PROVIDER_ECX_X448)) == 0) {
         *evp_type = EVP_PKEY_X448;
         ret = 1;
     } else {

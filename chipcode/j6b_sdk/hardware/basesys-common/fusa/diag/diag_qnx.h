@@ -166,7 +166,7 @@ static inline s64 ktime_to_us(const ktime_t kt)
 
 int32_t diag_dev_res_init(void);
 void diag_notify_stl_period_info(void);
-void diag_wake_up_peiodic_notify(uint16_t module_id);
+void diag_wake_up_period_notify(uint16_t module_id);
 int32_t diag_set_stl_service_period(struct diaglib_period_permit *period_permit);
 
 void diag_polling_check_service_deinit(void);

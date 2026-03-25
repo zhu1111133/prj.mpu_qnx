@@ -1942,6 +1942,7 @@ static void pinctrl_init_device_debugfs(struct pinctrl_dev *pctldev)
 	if (IS_ERR(device_root) || !device_root) {
 		osal_pr_warn("failed to create debugfs directory for %s\n",
 			dev_name(pctldev->dev));
+		osal_free((void*)debugfs_name);
 		return;
 	}
 	debugfs_create_file("pins", 0444,

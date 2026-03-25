@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.4. Security API" href="api_basic_Security_API_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -572,7 +572,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -607,14 +607,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -1214,7 +1221,7 @@ timeout, rpmsg_handle **handle);</p>
 <span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"rpmsg get version failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"rpmsg verion: %u.%u.%u</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">major</span><span class="p">,</span><span class="w"> </span><span class="n">minor</span><span class="p">,</span><span class="w"> </span><span class="n">patch</span><span class="p">);</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"rpmsg version: %u.%u.%u</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">major</span><span class="p">,</span><span class="w"> </span><span class="n">minor</span><span class="p">,</span><span class="w"> </span><span class="n">patch</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="nl">reconnect</span><span class="p">:</span>
 <span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_rpmsg_connect_server</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">RPMSG_F_BLOCK</span><span class="p">,</span><span class="w"> </span><span class="n">timeout</span><span class="p">,</span>
@@ -1489,7 +1496,7 @@ len, int32_t timeout);</p>
 <span class="cp">#define IPCF_HAL_E_BUFFER_OVERFLOW      9</span><span class="cm">/**&lt; Source address or destination address Buffer overflow*/</span>
 <span class="cp">#define IPCF_HAL_E_ALLOC_FAIL           10</span><span class="cm">/**&lt; Source alloc fail*/</span>
 <span class="cp">#define IPCF_HAL_E_TIMEOUT              11</span><span class="cm">/**&lt; Expired the time out*/</span>
-<span class="cp">#define IPCF_HAL_E_REINIT               12</span><span class="cm">/**&lt; Re initilize*/</span>
+<span class="cp">#define IPCF_HAL_E_REINIT               12</span><span class="cm">/**&lt; Re initialize*/</span>
 <span class="cp">#define IPCF_HAL_E_BUSY                 13</span><span class="cm">/**&lt; Busy*/</span>
 <span class="cp">#define IPCF_HAL_E_CHANNEL_INVALID      14</span><span class="cm">/**&lt; Channel is invalid*/</span>
 </pre></div>
@@ -1527,7 +1534,7 @@ len, int32_t timeout);</p>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"ipcfhal verion: %u.%u.%u</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">major</span><span class="p">,</span><span class="w"> </span><span class="n">minor</span><span class="p">,</span><span class="w"> </span><span class="n">patch</span><span class="p">);</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"ipcfhal version: %u.%u.%u</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">major</span><span class="p">,</span><span class="w"> </span><span class="n">minor</span><span class="p">,</span><span class="w"> </span><span class="n">patch</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 
 <span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_libipchal_loopback_thread start</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
@@ -1601,7 +1608,7 @@ len, int32_t timeout);</p>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
-<li><p>Success: ≥0.</p></li>
+<li><p>Success: &gt;=0.</p></li>
 <li><p>Failure: &lt;0, refer to <a class="reference internal" href="#vdsp-ipchal-api-return"><span class="std std-ref">Inter-core Communication IPCFHAL - API Return Values</span></a>.</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -1647,6 +1654,8 @@ len, int32_t timeout);</p>
 </ul>
 <p>[Feature Description]</p>
 <p>The IPCFHAL receives messages.</p>
+<p>[Explanation]</p>
+<p>The same channel does not support multi-threaded reception.</p>
 <p>[Sample Code]</p>
 <p>Refer to <a class="reference internal" href="#vdsp-hb-ipcfhal-init"><span class="std std-ref">hb_ipcfhal_init IPCFHAL Initialization</span></a>.</p>
 </section>
@@ -1797,7 +1806,7 @@ len, int32_t timeout);</p>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
-<li><p>Success: ≥0.</p></li>
+<li><p>Success: &gt;=0.</p></li>
 <li><p>Failure: &lt;0, refer to <a class="reference internal" href="#vdsp-ipchal-api-return"><span class="std std-ref">Inter-core Communication IPCFHAL - API Return Values</span></a>.</p></li>
 </ul>
 <p>[Feature Description]</p>
@@ -1843,6 +1852,8 @@ len, int32_t timeout);</p>
 </ul>
 <p>[Feature Description]</p>
 <p>The IPCF HorizonHal receives messages.</p>
+<p>[Explanation]</p>
+<p>The same channel does not support multi-threaded reception.</p>
 <p>[Sample Code]</p>
 <p>Refer to <a class="reference internal" href="#vdsp-hb-ipcf-horizonhal-init"><span class="std std-ref">HorizonHal_IPCF_Init IPCF HorizonHal Initialization</span></a>.</p>
 </section>
@@ -2790,13 +2801,13 @@ hb_mem_heap_status_t *heap_status);</p>
 <section id="hb-vdsp-mmu-map">
 <h4 id="hb-vdsp-mmu-map"><span class="section-number">1.3.4.3.14. </span>hb_vdsp_mmu_map<a class="headerlink" href="#hb-vdsp-mmu-map" title="Link to this heading">¶</a></h4>
 <p>[Function Declaration]</p>
-<p>int32_t hb_vdsp_mmu_map(int32_t dsp_id, uint64_t va, uint64_t size, uint64_t *iova);</p>
+<p>int32_t hb_vdsp_mmu_map(int32_t dsp_id, uint64_t va, uint64_t size, uint64_t *vdspiova);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] dsp_id: DSP index. The values are 0 or 1, corresponding to dsp0 and dsp1.</p></li>
 <li><p>[IN] va: Virtual address allocated via libhbmem.</p></li>
 <li><p>[IN] size: Size of the memory to be mapped.</p></li>
-<li><p>[OUT] iova: Mapped VDSP device address.</p></li>
+<li><p>[OUT] vdspiova: Mapped VDSP device address.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
@@ -2983,7 +2994,7 @@ The range specified by the input parameters <cite>va</cite> and <cite>size</cite
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] cb: msg recv handler</p></li>
-<li><p>[IN] user_data: handler private uesr data</p></li>
+<li><p>[IN] user_data: handler private user data</p></li>
 </ul>
 <p>[Explanation]</p>
 <p>cb using:</p>
@@ -3009,13 +3020,13 @@ The range specified by the input parameters <cite>va</cite> and <cite>size</cite
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_auto_test.h"</span>
 
 <span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">hb_vdsp_msg_callback_test_worker</span><span class="p">(</span>
-<span class="w">    </span><span class="n">unit64_t</span><span class="w"> </span><span class="n">vch_id</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">msg_data</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">msg_size</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">userdata</span><span class="p">)</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">vch_id</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">msg_data</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">msg_size</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">userdata</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">QueuePush</span><span class="p">(</span><span class="o">&amp;</span><span class="n">g_task_worker_thread_ctx</span><span class="o">-&gt;</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="n">vch_id</span><span class="p">,</span><span class="w"> </span><span class="n">msg_data</span><span class="p">,</span><span class="w"> </span><span class="n">msg_size</span><span class="p">,</span><span class="w"> </span><span class="n">E_REQTYPE_NORMAL</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">hb_vdsp_event_callback_test</span><span class="p">(</span>
-<span class="w">    </span><span class="n">unit64_t</span><span class="w"> </span><span class="n">vch_id</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">hb_vdsp_event</span><span class="w"> </span><span class="o">*</span><span class="n">event</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">userdata</span><span class="p">)</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">vch_id</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">hb_vdsp_event</span><span class="w"> </span><span class="o">*</span><span class="n">event</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">userdata</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">task_worker_thread_ctx_s</span><span class="w"> </span><span class="o">*</span><span class="n">ctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">userdata</span><span class="p">;</span>
 <span class="w">    </span><span class="n">Queue</span><span class="w"> </span><span class="o">*</span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ctx</span><span class="o">-&gt;</span><span class="n">q</span><span class="p">;</span>
@@ -3085,7 +3096,7 @@ The range specified by the input parameters <cite>va</cite> and <cite>size</cite
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] cb: event recv handler</p></li>
-<li><p>[IN] user_data: handler private uesr data</p></li>
+<li><p>[IN] user_data: handler private user data</p></li>
 </ul>
 <p>[Explanation]</p>
 <p>cb using:</p>
@@ -3134,7 +3145,7 @@ The range specified by the input parameters <cite>va</cite> and <cite>size</cite
 <ul class="simple">
 <li><p>[IN] dsp_id: dsp id, range:[0,1]</p></li>
 <li><p>[IN] timeout: timeout</p></li>
-<li><p>[IN] pathname: vdsp image path(length&lt;256) &amp; name(length&lt;256), NULL: use default path &amp; name</p></li>
+<li><p>[IN] pathname: VDSP image path(length&lt;256) &amp; name(length&lt;256), NULL: use default path &amp; name</p></li>
 </ul>
 <p>[Explanation]</p>
 <p>timeout using:</p>
@@ -3149,7 +3160,7 @@ The range specified by the input parameters <cite>va</cite> and <cite>size</cite
 <li><p>Failure: Negative error code, refer to <a class="reference internal" href="#msg-api-return"><span class="std std-ref">MSG - API Return Values</span></a></p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>start vdsp with enable msg mode</p>
+<p>start VDSP with enable msg mode</p>
 <p id="id14">[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;gtest/gtest.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
@@ -3271,7 +3282,7 @@ The range specified by the input parameters <cite>va</cite> and <cite>size</cite
 <li><p>Failure: Negative error code, refer to <a class="reference internal" href="#msg-api-return"><span class="std std-ref">MSG - API Return Values</span></a></p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>send msg to vdsp core</p>
+<p>send msg to VDSP core</p>
 <p>[Sample Code]</p>
 <p>Refer to <a class="reference internal" href="#id14"><span class="std std-ref">hb_vdsp_start_with_msg_mode</span></a></p>
 </section>
@@ -3291,7 +3302,7 @@ The range specified by the input parameters <cite>va</cite> and <cite>size</cite
 <li><p>Failure: Negative error code, refer to <a class="reference internal" href="#msg-api-return"><span class="std std-ref">MSG - API Return Values</span></a></p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>recv msg reply from vdsp core</p>
+<p>recv msg reply from VDSP core</p>
 <p>[Sample Code]</p>
 <p>Refer to <a class="reference internal" href="#id14"><span class="std std-ref">hb_vdsp_start_with_msg_mode</span></a></p>
 </section>
@@ -3356,7 +3367,7 @@ The range specified by the input parameters <cite>va</cite> and <cite>size</cite
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

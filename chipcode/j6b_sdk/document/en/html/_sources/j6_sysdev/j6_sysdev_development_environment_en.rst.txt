@@ -1,15 +1,15 @@
 Development Environment Preparation
 =============================================
 
-The source code supports both Docker containers and local environments for compilation and packaging. The toolchain is provided in the library. To compile using Docker, you need a host machine capable of running Docker containers and the Docker image.
+The source code supports both Docker containers and local environments for compilation and packaging. The toolchain is provided in the source code library. To compile using Docker, you need a host machine capable of running Docker containers and the Docker image.
 
 When compiling their own source code into applications using AppSDK, customers can use the toolchain provided in the AppSDK.
 
 Recommended development environment versions:
 
-- Host OS version: ≥ ubuntu22.04
+- Host OS version: >= ubuntu22.04
 
-- Docker version: ≥ 24.0.0
+- Docker version: >= 24.0.0
 
 Docker Environment Compilation
 ------------------------------------------------------
@@ -21,7 +21,7 @@ Docker Host Environment Setup
 
     The Docker daemon must run in root mode, rootless mode is not supported.
 
-Taking Ubuntu 22.04 as an example, update the apt sources and install the required tools: 
+Taking Ubuntu 22.04 as an example, update the apt sources and install the required tools:
 
 .. code:: bash
 
@@ -38,7 +38,7 @@ Add users to the Docker group:
 Docker Image Preparation
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-External customers can obtain the Docker image package `build_docker_image.tar` from the SDK package and load it into Docker using the following command: 
+External customers can obtain the Docker image package `build_docker_image.tar` from the SDK package and load it into Docker using the following command:
 
 .. code:: bash
 
@@ -49,7 +49,7 @@ By running the `docker images` command, you will see that docker.hobot.cc/system
 Local Environment Compilation
 ------------------------------------------------------------------------------------------
 
-The following tools need to be installed in the local environment: 
+The following tools need to be installed in the local environment:
 
 .. code:: bash
 
@@ -71,7 +71,7 @@ The Python environment must be version 3.8 or later. Required libraries include:
 
     $ cat requirements.txt
     cffi==1.15.1
-    cryptography=42.0.8
+    cryptography==42.0.8
     progressbar==2.5
     pycparser==2.21
     pyelftools==0.29
@@ -106,9 +106,9 @@ User actions:
 qcc Toolchain Description
 ----------------------------------------------------------------------------------------
 
-Most modules in the build environment are compiled using the QNX 8.0.2 toolchain. Please download it from BlackBerry's Software Center according to the Patchlist in SDK.
+Most modules in the build environment are compiled using the QNX-official 8.0.2 toolchain. Please download it from BlackBerry's Software Center according to the Patchlist in SDK.
 
-Note: For latest version, parallel compilation is enabled. You need to comment out `unset PYTHONPATH` in the `build_tools/Compiler/qnx800/qnxsdp-env.sh` file. Otherwise, QNX will corrupt Horizon’s Python environment variables.
+Note: For latest version, parallel compilation is enabled. You need to comment out the `unset PYTHONPATH` line in the `build_tools/Compiler/qnx800/qnxsdp-env.sh` file. Otherwise, QNX will break Horizon’s Python environment variables.
 
 
 gcc Toolchain Description
@@ -116,12 +116,12 @@ gcc Toolchain Description
 
 Some modules in the build environment (e.g., U-Boot) use the gcc 12.2 toolchain. It can be downloaded from the ARM official website: https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads.
 
-The ARM-provided gcc toolchain is compatible with many server systems. Horizon’development server uses Ubuntu. Toolchains extracted from Debian may have stability issues.
+The ARM-provided gcc toolchain is compatible with many server systems. The development server of horizon is Ubuntu. Toolchains extracted from Debian may have stability issues.
 
 AppSDK Application Compilation
 ---------------------------------------------------------------------------------------------
 
-The following shows the AppSDK directory structure compiled using the QNX 8.0.2 cross-compilation toolchain:
+The following shows the AppSDK directory structure compiled using the QNX-official 8.0.2 cross-compilation toolchain:
 
 ..
 

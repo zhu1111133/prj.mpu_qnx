@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="14.2. BPU Usage Notes" href="j6_bpu_notes_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -388,7 +388,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -432,7 +432,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -467,14 +467,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -517,7 +524,7 @@
 <h1 id="j6-sysdev-bpu-j6-sysdev-bpu-sysfs-en--page-root"><span class="section-number">14.1. </span>BPU Sysfs Interface<a class="headerlink" href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs-en--page-root" title="Link to this heading">¶</a></h1>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>For J6X chips, please perform corresponding operations based on the actual existing BPU nodes.</p>
+<p>For J6X chips, please operate based on the actual existing BPU nodes.</p>
 </div>
 <section id="sysfs-node">
 <h2 id="sysfs-node"><span class="section-number">14.1.1. </span>Sysfs Node<a class="headerlink" href="#sysfs-node" title="Link to this heading">¶</a></h2>
@@ -528,6 +535,7 @@
 <span class="w">   </span>frw<span class="w">   </span>core_num
 <span class="w">   </span>frw<span class="w">   </span>group
 <span class="w">   </span>frw<span class="w">   </span>users
+<span class="w">   </span>frw<span class="w">   </span>bpu0
 </pre></div>
 </div>
 <p>Each file node can be read using the “cat” command to retrieve information and configured using the “echo” command. bpu0 corresponds to the first BPU core. The node settings within each directory are as follows (taking BPU0 as an example):</p>
@@ -551,28 +559,32 @@
 <span class="w">   </span>frw<span class="w">   </span>fw_debug
 <span class="w">   </span>frw<span class="w">   </span>mem_heap_size
 <span class="w">   </span>frw<span class="w">   </span>trace
+<span class="w">   </span>frw<span class="w">   </span>trace_spu
 <span class="w">   </span>frw<span class="w">   </span><span class="nb">test</span>
 <span class="w">   </span>frw<span class="w">   </span>use_iommu
+<span class="w">   </span>frw<span class="w">   </span>bufcnt_info
+<span class="w">   </span>frw<span class="w">   </span>core_lock_info
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>power_enable: Read-write file; this is the core power switch used to turn on/off the corresponding BPU core’s hardware power supply.</p></li>
-<li><p>limit: Read-write file; used to set the number of buffers related to this core. The default is 0. Any value greater than 0 represents the actual quantity and is related to priority.
+<li><p>power_enable: This read-write file serves as the core power switch, designed to control the activation and deactivation of the hardware power supply for the respective BPU core.</p></li>
+<li><p>limit: This read-write file is designed to specify the count of buffers pertinent to this core. The default setting is 0; any value exceeding 0 denotes the actual quantity and bears a relation to priority.
 A smaller positive value indicates higher priority, allowing tasks to be scheduled earlier, but it may reduce task switching efficiency. You can adjust this based on actual requirements.</p></li>
-<li><p>users: Read-only file; used to obtain information about the users utilizing this core. For details, refer to the “users” below.</p></li>
-<li><p>queue: Read-only file; obtains the current number of tasks the driver can set.</p></li>
+<li><p>users: This read-only file is used to obtain information regarding the users who are making use of this core. For further details, reference is made to the “users” section provided below.</p></li>
+<li><p>queue: This read-only file provides the current number of tasks that are available for configuration via the driver.</p></li>
 </ul>
+<p>.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu/bpu0/queue
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>ratio: Read-only file; retrieves the usage information of Core 0.</p></li>
+<li><p>ratio: This read-only file retrieves the usage information pertaining to core 0.</p></li>
 </ul>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu/bpu0/ratio
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>task_time: Read-only file; retrieves information about the tasks processed on this core. Each task includes the following sub-items:</p></li>
+<li><p>task_time: This read-only file retrieves information about the tasks processed on this core. Each task consists of the following sub-items:</p></li>
 </ul>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>cat<span class="w"> </span>/sys/devices/system/bpu/bpu0/task_time
 <span class="w"> </span>index<span class="w">   </span>id:hwid<span class="w"> </span><span class="nb">type</span><span class="w">    </span>group<span class="w">   </span>prio<span class="w">    </span>s_time<span class="w">  </span>e_time<span class="w">  </span>r_time
@@ -611,13 +623,13 @@ A smaller positive value indicates higher priority, allowing tasks to be schedul
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>core_num: Read-only file; indicates the number of cores in the BPU.</p></li>
+<li><p>core_num: This read-only file indicates the total number of cores integrated within the BPU.</p></li>
 </ul>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu/core_num
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>group: Read-only file; displays task group information running on the BPU. Use “cat group” to retrieve:</p></li>
+<li><p>group: This read-only file displays information about the task groups running on the BPU. To retrieve the relevant details, execute the command “cat group”.</p></li>
 </ul>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu/group
 group<span class="w">           </span>prop<span class="w">    </span>ratio
@@ -628,22 +640,22 @@ group<span class="w">           </span>prop<span class="w">    </span>ratio
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>ratio: Read-only file; displays the average utilization rate across all BPU cores.</p></li>
+<li><p>ratio: This read-only file displays the average utilization rate across all BPU cores.</p></li>
 </ul>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu/ratio
 <span class="m">99</span>
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>users: Read-only file; displays information about current users of the BPU. Users are categorized into those setting tasks through the BPU framework and those assigning tasks to individual cores. This information can be obtained by running “cat users”:</p></li>
+<li><p>users: This read-only file displays information about the current users of the BPU. Users are categorized into two types: those who set tasks via the BPU framework and those who assign tasks to individual cores. Relevant information can be obtained by executing the command “cat users”.</p></li>
 </ul>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu/users
 *User<span class="w"> </span>via<span class="w"> </span>BPU<span class="w"> </span>Bus*
 user<span class="w">            </span>ratio
-*User<span class="w"> </span>via<span class="w"> </span>BPU<span class="w"> </span>Core<span class="o">(</span><span class="m">0</span><span class="o">)</span>*
+*User<span class="w"> </span>via<span class="w"> </span>BPU<span class="w"> </span>core<span class="o">(</span><span class="m">0</span><span class="o">)</span>*
 
 -<span class="w">  </span>user:<span class="w"> </span>Process<span class="w"> </span>ID<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>user.
--<span class="w">  </span>ratio:<span class="w"> </span>Utilization<span class="w"> </span>rate<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>corresponding<span class="w"> </span>user<span class="w"> </span>on<span class="w"> </span>the<span class="w"> </span>Core.
+-<span class="w">  </span>ratio:<span class="w"> </span>Utilization<span class="w"> </span>rate<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>corresponding<span class="w"> </span>user<span class="w"> </span>on<span class="w"> </span>the<span class="w"> </span>core.
 </pre></div>
 </div>
 </section>
@@ -653,9 +665,9 @@ user<span class="w">            </span>ratio
 <section id="bpu-core-operation-instructions">
 <h3 id="bpu-core-operation-instructions"><span class="section-number">14.1.2.1. </span>BPU Core Operation Instructions<a class="headerlink" href="#bpu-core-operation-instructions" title="Link to this heading">¶</a></h3>
 <p>Execute the following commands:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>//Turn<span class="w"> </span>on<span class="w"> </span>BPU<span class="w"> </span>Core<span class="w"> </span><span class="m">0</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#Turn on BPU core 0</span>
 <span class="nb">echo</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/devices/system/bpu/bpu0/power_enable
-//Turn<span class="w"> </span>off<span class="w"> </span>BPU<span class="w"> </span>Core<span class="w"> </span><span class="m">0</span>
+<span class="c1">#Turn off BPU core 0</span>
 <span class="nb">echo</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/devices/system/bpu/bpu0/power_enable
 </pre></div>
 </div>
@@ -710,7 +722,7 @@ user<span class="w">            </span>ratio
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

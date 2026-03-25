@@ -36,7 +36,7 @@ uint8_t sys_set_inline_ecc_config(uint32_t input_inline_ecc);
 int8_t sys_get_ssmod_config(union ddr_ssmod_cfg *ssmod_cfg_para);
 int8_t sys_get_misc_config(uint32_t *p_misc_flag);
 #if defined(CONFIG_SIGIB)
-int32_t sys_get_asild_region_size(uint64_t *size);
+int32_t sys_get_config_val_func(struct ddr_config_val_t** config_val);
 #endif
 
 extern struct ddr_sys_para sys_para;

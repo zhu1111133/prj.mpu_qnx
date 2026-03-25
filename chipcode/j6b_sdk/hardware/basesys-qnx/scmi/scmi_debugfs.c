@@ -283,7 +283,7 @@ static ssize_t scmi_reset_dump(struct file *filp, char __user *user_buf, size_t 
 static ssize_t scmi_test_dump(struct file *filp, char __user *user_buf, size_t count, loff_t *ppos)
 {
 	ssize_t len = 0;
-
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(user_buf, count, "For scmi self test\n");
 
 	return len;
@@ -382,7 +382,7 @@ int scmi_debugfs_create(void)
 	struct dentry *dentry_pointer;
 	char name[64] = {0};
 	static struct dentry *scmi_debugfs = NULL;
-
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	snprintf(name, sizeof(name), "scmi");
 	scmi_debugfs = debugfs_create_dir(name, NULL);
 	if (IS_ERR_OR_NULL((const void *)scmi_debugfs)) {

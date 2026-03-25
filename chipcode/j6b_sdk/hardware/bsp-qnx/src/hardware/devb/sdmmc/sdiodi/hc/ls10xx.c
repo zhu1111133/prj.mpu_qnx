@@ -717,6 +717,7 @@ static int ls10xx_sdhcx_bus_width(sdio_hc_t *hc, uint32_t width)
             break;
 
         default:
+            //coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
             break;
     }
 
@@ -836,6 +837,7 @@ static int ls10xx_sdhcx_timing(sdio_hc_t *hc, uint32_t timing)
         case TIMING_HS:
         case TIMING_LS:
         default:
+            //coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
             break;
     }
     // Set Mode

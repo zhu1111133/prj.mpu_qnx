@@ -1842,6 +1842,7 @@ int32_t hb_rpmsg_connect_server(const char *server_name, int32_t flags, int32_t 
 	fp = osal_kmalloc(sizeof(*fp), OSAL_KMALLOC_KERNEL);
 	if (!fp) {
 		osal_pr_err("malloc file error!\n");
+		osal_kfree((void *)phandle_local);
 		return -ENOMEM;
 	}
 	memset(fp, 0, sizeof(*fp));
@@ -1849,6 +1850,8 @@ int32_t hb_rpmsg_connect_server(const char *server_name, int32_t flags, int32_t 
 	port = rpmsg_port_by_name((char *)(device_name + strlen(DEVICE_NAME_PREFIX)));
 	if (!port) {
 		osal_pr_err("rpmsg_port_by_name error: %s\n", device_name);
+		osal_kfree((void *)fp);
+		osal_kfree((void *)phandle_local);
 		return -EINVAL;
 	}
 

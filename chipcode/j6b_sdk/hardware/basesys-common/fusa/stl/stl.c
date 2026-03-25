@@ -36,7 +36,9 @@ void safety_write_reg(volatile void* addr, uint32_t val, uint16_t module_id)
     uint32_t tmp_val = val;
 
 #ifdef SUPPORT_WRITE_BACK_CHECK
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     __raw_writel(val, addrr);
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     val = __raw_readl(addrr);
     if (val != tmp_val) {
         osal_pr_err("[%s, %d]module_id(%d) Readback failed! the addr:%pK\n", __func__, __LINE__, module_id, addrr);
@@ -55,6 +57,7 @@ EXPORT_SYMBOL(safety_write_reg);
 uint32_t safety_read_reg(volatile void* addr)
 {
     volatile void __iomem *addrr = (volatile void __iomem *)addr;
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     return __raw_readl(addrr);
 }
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01

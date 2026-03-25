@@ -18,6 +18,7 @@ BPU sysfs节点地址：
       frw   core_num
       frw   group
       frw   users
+      frw   bpu0
 
 
 各个文件节点可以使用“cat”命令进行获取信息、“echo”命令进行设置；bpu0对应bpu的第一个Core，每个目录内的节点设置如下（以BPU0为例）：
@@ -43,8 +44,11 @@ BPU sysfs节点地址：
       frw   fw_debug
       frw   mem_heap_size
       frw   trace
+      frw   trace_spu
       frw   test
       frw   use_iommu
+      frw   bufcnt_info
+      frw   core_lock_info
 
 
 -  power_enable：读写文件，该Core核心开关，用于开启/关闭对应BPU核心硬件电源。

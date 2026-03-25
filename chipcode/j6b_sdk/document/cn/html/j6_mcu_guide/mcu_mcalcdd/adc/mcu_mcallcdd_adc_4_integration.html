@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.2. CAN_Pro用户手册" href="../can_pro/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -360,6 +360,22 @@
         <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.1.5.6.2. EB配置说明</a>
         </li>
         <li class="md-nav__item"><a href="#id11" class="md-nav__link">3.1.5.6.3. 接口调用流程说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.1.5.7. Adc自定义通道配置指导</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">3.1.5.7.1. 通道分配</a>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">3.1.5.7.2. 自定义通道主要配置流程</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">3.1.5.7.2.1. 新增通道</a>
+        </li>
+        <li class="md-nav__item"><a href="#group" class="md-nav__link">3.1.5.7.2.2. 将通道关联至Group</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">3.1.5.7.3. 注意事项</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -555,6 +571,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -604,6 +627,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -694,6 +731,22 @@
         <li class="md-nav__item"><a href="#id11" class="md-nav__link">3.1.5.6.3. 接口调用流程说明</a>
         </li></ul>
             </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.1.5.7. Adc自定义通道配置指导</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">3.1.5.7.1. 通道分配</a>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">3.1.5.7.2. 自定义通道主要配置流程</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">3.1.5.7.2.1. 新增通道</a>
+        </li>
+        <li class="md-nav__item"><a href="#group" class="md-nav__link">3.1.5.7.2.2. 将通道关联至Group</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">3.1.5.7.3. 注意事项</a>
+        </li></ul>
+            </nav>
         </li></ul>
             </nav>
         </li>
@@ -746,6 +799,7 @@
 </ul>
 <img alt="../../../_images/EB_033.png" class="align-center" src="../../../_images/EB_033.png"/>
 <ul class="simple">
+<li><p>Adc Voltage Reference：Adc参考电压设置</p></li>
 <li><p>Adc Use Software Injected Groups：是否打开Adc软件触发injected采样功能</p></li>
 <li><p>Adc Enable DMA support：是否打开Adc的DMA的功能（暂不支持）</p></li>
 <li><p>Adc Use Hardware Normal Groups：是否打开Adc硬件触发normal采样功能（暂不支持）</p></li>
@@ -910,7 +964,10 @@
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">3.1.5.2. </span>初始化和调度<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
-<p>通用I/O引脚的初始化不在Adc驱动程序的范围内，应由PORT驱动先完成IO初始化，然后使用Adc驱动。</p>
+<ul class="simple">
+<li><p>通用I/O引脚的初始化不在Adc驱动程序的范围内，应由PORT驱动先完成IO初始化，然后使用Adc驱动。</p></li>
+<li><p>受Ip限制，Adc初始化时会对寄存器进行复位，若在这个动作发生时，Stl自检仍未完成，则会导致自检失败，因此，对于集成了SafetyLib的用户，建议在Stl自检完成之后，再进行Adc初始化。</p></li>
+</ul>
 </section>
 <section id="id4">
 <h2 id="id4"><span class="section-number">3.1.5.3. </span>时序图<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
@@ -1025,6 +1082,110 @@ every reset.</p></td>
 <h3 id="id11"><span class="section-number">3.1.5.6.3. </span>接口调用流程说明<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
 <p>ADC运行于轮询模式时，一个可参考的接口调用流程如下图所示，如果用户开启“Adc Development Error Detection”的使能，注意在Adc_Init接口后调用Adc_SetupResultBuffer接口</p>
 <img alt="../../../_images/Adc_polling2.png" class="align-center" src="../../../_images/Adc_polling2.png"/>
+</section>
+</section>
+<section id="id12">
+<h2 id="id12"><span class="section-number">3.1.5.7. </span>Adc自定义通道配置指导<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h2>
+<section id="id13">
+<h3 id="id13"><span class="section-number">3.1.5.7.1. </span>通道分配<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/EB_Channel_Assign.png" class="align-center" src="../../../_images/EB_Channel_Assign.png"/>
+<ul class="simple">
+<li><p>Channel13~Channel27：Mcu内部用于电压监控的通道，这15路通道不能删除，阈值、监控模式也都不可配置</p></li>
+<li><p>Channel0~Channel8：客户自定义通道，根据客户实际使用场景进行配置</p></li>
+</ul>
+</section>
+<section id="id14">
+<h3 id="id14"><span class="section-number">3.1.5.7.2. </span>自定义通道主要配置流程<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<section id="id15">
+<h4 id="id15"><span class="section-number">3.1.5.7.2.1. </span>新增通道<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>在AdcChannel配置界面中新增通道，配置物理通道名称、逻辑ID、是否需要使能阈值监控、看门狗回调</p></li>
+<li><p>物理通道名称、逻辑ID可以保持默认值，不能有重复</p></li>
+<li><p>若使能了阈值监控，需要：在AdcThresholdControl中新增阈值寄存器的配置：</p></li>
+</ul>
+<img alt="../../../_images/EB_Threshold_Configure.png" class="align-center" src="../../../_images/EB_Threshold_Configure.png"/>
+<ul class="simple">
+<li><p>在对应通道中对阈值寄存器进行关联：</p></li>
+</ul>
+<img alt="../../../_images/EB_Threshold_Associate.png" class="align-center" src="../../../_images/EB_Threshold_Associate.png"/>
+</section>
+<section id="group">
+<h4 id="group"><span class="section-number">3.1.5.7.2.2. </span>将通道关联至Group<a class="headerlink" href="#group" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>在AdcGroup中新增Group</p></li>
+</ul>
+<img alt="../../../_images/EB_Add_Group.png" class="align-center" src="../../../_images/EB_Add_Group.png"/>
+<ul class="simple">
+<li><p>在AdcGroupDefinition中将新增的Channel关联至该Group</p></li>
+</ul>
+<img alt="../../../_images/EB_Associate_Channel.png" class="align-center" src="../../../_images/EB_Associate_Channel.png"/>
+<p>以上以Group默认配置作为演示，其余配置客户可结合MCU指导手册，根据实际情况配置。</p>
+</section>
+</section>
+<section id="id16">
+<h3 id="id16"><span class="section-number">3.1.5.7.3. </span>注意事项<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Adc不支持多核部署，内部电压监控通道已部署在核0，不支持客户自定义通道单独再部署在核1</p></li>
+<li><p>内部电压监控通道的相关调用入口在Core0_OsTask_BSW_20ms任务的Task_SoftAlarm()调用中</p></li>
+<li><p>客户新增的Channel建议关联到另一个Group上，隔离内部电压监控通道，避免自定义通道中，有不同的触发方式、转换方式等需求，导致相互干扰</p></li>
+<li><p>如果两个Group都是软件触发，需要保证触发时序可控，避免某一个Group被持续抢占，可参考的线性实现：</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">TwoSoftTriggerGroupTest</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">Adc_ValueGroupType</span><span class="w"> </span><span class="n">Data0</span><span class="p">[</span><span class="mi">15</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">Adc_ValueGroupType</span><span class="w"> </span><span class="n">Data1</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="n">ReturnValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E_NOT_OK</span><span class="p">;</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">timeoutCnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Adc_StartGroupConversion</span><span class="p">(</span><span class="n">AdcGroup_0</span><span class="p">);</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">timeoutCnt</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1000U</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ReturnValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Adc_ReadGroup</span><span class="p">(</span><span class="n">AdcGroup_0</span><span class="p">,</span><span class="w"> </span><span class="n">Data0</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ReturnValue</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">E_OK</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">OsHal_Udelay</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="n">timeoutCnt</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Adc_StartGroupConversion</span><span class="p">(</span><span class="n">AdcGroup_1</span><span class="p">);</span>
+<span class="w">    </span><span class="n">timeoutCnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0u</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">timeoutCnt</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1000U</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ReturnValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Adc_ReadGroup</span><span class="p">(</span><span class="n">AdcGroup_1</span><span class="p">,</span><span class="w"> </span><span class="n">Data1</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ReturnValue</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">E_OK</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">OsHal_Udelay</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="n">timeoutCnt</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>如果新增的Group为硬件触发，由于当前ADC不支持优先级与队列机制，会导致软件Group被持续抢占，无法触发转换，使得Mcu内部电压监控失效。Mcu对此做了针对性适配，可以支持兼容1个硬件Group+1个软件Group，但更复杂的场景无法保证。</p></li>
+<li><p>硬件触发配置说明：</p>
+<ul>
+<li><p>需要在OS中配置Adc中断</p></li>
+<li><p>需要配置硬件触发源，如Pwm，并对Pwm模块进行初始化</p></li>
+<li><p>需要在使能硬件触发源之前，设置Result Buffer，可参考实现如下：</p></li>
+</ul>
+</li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Adc_ValueGroupType</span><span class="w"> </span><span class="n">ResultBufferGroup1</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="n">Adc_SetupResultBuffer</span><span class="p">(</span><span class="n">AdcGroup_1</span><span class="p">,</span><span class="w"> </span><span class="n">ResultBufferGroup1</span><span class="p">);</span>
+<span class="n">Adc_EnableHardwareTrigger</span><span class="p">(</span><span class="n">AdcGroup_1</span><span class="p">);</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>如果确实需要关联到同一个Group上，需要注意：</p>
+<ul>
+<li><p>保证新增Channel的触发模式与转换模式与内部通道一致（当前版本为软件触发+轮询转换）</p></li>
+<li><p>Channel的序号严格递增（即将自定义通道放在内部通道的前面，并且手动调整逻辑下标为递增顺序），否则物理Id到逻辑Id的映射会出现错乱</p></li>
+</ul>
+</li>
+</ul>
 </section>
 </section>
 </section>

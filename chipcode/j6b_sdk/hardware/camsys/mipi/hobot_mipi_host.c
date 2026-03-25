@@ -260,11 +260,7 @@ static irqreturn_t mipi_host_irq_func(int32_t this_irq, void *data)
 	}
 
 	if (this_irq >= 0) {
-#if defined __linux__
-		disable_irq_nosync((uint32_t)this_irq);
-#elif defined __QNX__
-		osal_disable_irq((uint32_t)this_irq);
-#endif
+		osal_disable_irq_nosync((uint32_t)this_irq);
 	}
 
 	hobot_mipi_host_irq_func_do(hdev);

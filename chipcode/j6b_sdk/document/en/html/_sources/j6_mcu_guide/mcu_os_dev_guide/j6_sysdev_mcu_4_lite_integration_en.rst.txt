@@ -116,6 +116,10 @@ OTA Related Functions:
 
 .. code:: c
 
+    //Initialization function, placed in the initialization task
+    Fls_Init(NULL_PTR);
+
+    //Functional function, placed in the loop task
     OtaFlash_MainFunction();
     while(MEMIF_IDLE != Fls_GetStatus())
     {

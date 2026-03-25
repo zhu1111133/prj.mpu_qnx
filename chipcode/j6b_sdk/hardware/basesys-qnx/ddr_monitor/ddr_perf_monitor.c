@@ -1342,7 +1342,7 @@ static int ddr_perf_monitor_probe(struct platform_device *pdev)
 		goto err_alloc_chr;
 	}
 	#endif // __lnx__
-	snprintf(devname, DEV_NAME_LEN, "ddrmonitor%d", ddr_mon_dev->index);
+	(void)snprintf(devname, DEV_NAME_LEN, "ddrmonitor%d", ddr_mon_dev->index);
 	ddr_perf_monitor_stop(ddr_mon_dev);
 	ddr_mon_dev->cdev.io_size = 4*1024*1024;
 

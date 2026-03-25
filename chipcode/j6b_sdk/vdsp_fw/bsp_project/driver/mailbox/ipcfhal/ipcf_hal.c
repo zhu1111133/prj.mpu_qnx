@@ -827,7 +827,7 @@ static int32_t free_ipcfhal_dev_resource(void)
 
 	return 0;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t ipcf_channel_config(ipcfhal_chan_t *channel)
 {
 	struct ipc_shm_data_t *ipcfhal_ins = NULL;
@@ -862,7 +862,7 @@ int32_t ipcf_channel_config(ipcfhal_chan_t *channel)
 
 	return 0;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t ipcf_channel_deconfig(ipcfhal_chan_t *channel)
 {
 	struct ipc_shm_data_t *ipcfhal_ins = NULL;

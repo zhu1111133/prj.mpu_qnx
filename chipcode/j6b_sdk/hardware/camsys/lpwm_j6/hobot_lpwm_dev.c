@@ -313,7 +313,7 @@ static int32_t lpwm_platform_init(struct platform_device *pdev, struct hobot_lpw
 		vio_err("[lpwm%d]%s Unable to get alias id\n", lpwm->dev_idx, __func__);
 		return lpwm->dev_idx;
 	}
-	snprintf(lpwm->name, sizeof(lpwm->name), "%s%d", LPWM_NAME, lpwm->dev_idx);
+	(void)snprintf(lpwm->name, sizeof(lpwm->name), "%s%d", LPWM_NAME, lpwm->dev_idx);
 
 	ret = lpwm_get_pinctrl(&pdev->dev, lpwm);
 	if (ret != LPWM_RET_OK)
@@ -366,9 +366,11 @@ static ssize_t lpwm_interrupt_show(struct device *dev,
 	lpwm_interrupt_read(lpwm->base, &val);
 
 	if(val == 0u) {
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(buf, LPWM_ATTR_MAX_SIZE, "LPWM-%d: Interrupt disable.\n",
 			       lpwm->dev_idx);
 	} else {
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(buf, LPWM_ATTR_MAX_SIZE, "LPWM-%d: Interrupt enable.\n",
 			       lpwm->dev_idx);
 	}
@@ -411,9 +413,11 @@ static ssize_t lpwm_config_info_show(struct device *dev,
 	lpwm_chn_attr_t *config = (lpwm_chn_attr_t *)&lpwm->lpwm_attr;
 	char utype[3][12] = {"NONE", "CAMSYS", "BACKLIGHT"};
 
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(buf, LPWM_ATTR_MAX_SIZE,
 		       "core\tsource\toffset\tperiod\tduty_time\tthreshold\tadjust_step\toccupied\n");
 	for (i = 0; i < LPWM_CNUM; i++) {
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len += snprintf(&buf[len], LPWM_ATTR_MAX_SIZE,
 				"%u\t%d\t%u\t%u\t%u\t%u\t%u\t%s\n",
 				i, config[i].trigger_source, config[i].offset,
@@ -433,6 +437,7 @@ static ssize_t trigger_source_show(struct device *dev,
 {
 	int32_t len;
 
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(buf, LPWM_ATTR_MAX_SIZE, "0 -- AON RTC PPS  1 -- SGT 0\n");
 	len += snprintf(&buf[len], LPWM_ATTR_MAX_SIZE, "2 -- SGT 1        3 -- SGT 2\n");
 	len += snprintf(&buf[len], LPWM_ATTR_MAX_SIZE, "4 -- SGT 3        5 -- PAD 0\n");
@@ -536,7 +541,7 @@ static int lpwm_chip_cdev_create(struct hobot_lpwm_ins *lpwm)
 
 	lpwm_cdev->lpwm = lpwm;
 	lpwm_cdev->dev = lpwm->chip.dev;
-	snprintf(lpwm_cdev->name, sizeof(lpwm_cdev->name),
+	(void)snprintf(lpwm_cdev->name, sizeof(lpwm_cdev->name),
 		 "%s%d", LPWM_NAME, lpwm->dev_idx);
 
 	ret = alloc_chrdev_region(&lpwm_cdev->devt, 0, 1, lpwm_cdev->name);
@@ -641,7 +646,7 @@ int32_t hobot_lpwm_probe(struct platform_device *pdev)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	lpwm = (struct hobot_lpwm_ins *)osal_calloc(1, sizeof(struct hobot_lpwm_ins));
 #endif
-	if (IS_ERR(lpwm)) {
+	if (lpwm == NULL) {
 		vio_err("%s devm kzalloc failed\n", __func__);
 		return -ENOMEM;
 	}

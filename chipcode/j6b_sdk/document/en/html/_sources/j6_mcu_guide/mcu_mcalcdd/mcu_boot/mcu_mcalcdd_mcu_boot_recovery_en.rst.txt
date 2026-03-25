@@ -10,7 +10,7 @@ After both system A and B partitions fail to boot (due to corrupted boot image d
 
 For Recovery boot process, see :ref:`Boot Process <Boot Process>`.
 
-For the slot partition switching mechanism, see :ref:`MCU Boot Solution Design <MCU Boot Solution Design>`.
+Overall boot process and slot partition selection, see :ref:`MCU Boot Solution Design <MCU Boot Solution Design>`.
 
 For entering the recovery partition mechanism, see :ref:`MCU Boot Recovery Partition Entry Mechanism <MCU Boot Recovery Partition Entry Mechanism>`.
 
@@ -21,7 +21,7 @@ For the size of each image in the Recovery partition, see :ref:`Flash Partition 
 
 For Recovery partition configuration, see :ref:`recovery partition configuration <recovery partition configuration>`.
 
-For compiling and packaging the Recovery partition, see :ref:`Creating the MCU Recovery Image <Creating a Recovery Image>`.
+For compiling and packaging the Recovery partition, see :ref:`Creating a Recovery Image <Creating a Recovery Image>`.
 
 How to Flash the Recovery Partition
 ---------------------------------------------------------------
@@ -33,9 +33,9 @@ How to Determine If the Recovery Partition is Flashed and How to Enter the Recov
 
 In addition to entering the Recovery partition due to image abnormalities, you can actively switch to the Recovery partition through the following method:
 
-Enter ``reboot recovery`` in the Kernel, which will automatically restart and enter the Recovery partition.
+ Enter ``reboot recovery`` in the Kernel, which will automatically restart and enter the Recovery partition.
 
-... note::
+.. note::
 
 	If the Recovery partition image is not flashed, performing a power-off restart will restore the system to the normal boot partition.
 

@@ -2,7 +2,7 @@ EXTRA_SRCVPATH += $(PROJECT_ROOT)/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../helper/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../../osal/linux_compat/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/helper/
-EXTRA_SRCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/libof/src/
+# EXTRA_SRCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/libof/src/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../sysfs/
 
 EXTRA_INCVPATH += $(PROJECT_ROOT)/

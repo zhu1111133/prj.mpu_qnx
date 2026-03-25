@@ -6,4 +6,4 @@ Introduction to J6X packaging tools for IVT and XSPICP
 .. toctree::
    :caption: Contents:
 
-   ./j6_ivt_xspicp_qnx_en.rst
+   ./j6_ivt_xspicp_en.rst

@@ -997,7 +997,7 @@ s32 vin_node_device_node_init(u8 hw_id)
 	vin_node_dev->vps_device[0].osdev.cdev.pool_attr.hi_water = 6U;
 	#endif
 
-	snprintf(name, sizeof(name), "vin%d_src", vin_node_dev->hw_id);
+	(void)snprintf(name, sizeof(name), "vin%d_src", vin_node_dev->hw_id);
 	vio_register_device_node(name, &vin_node_dev->vps_device[0]);
 
 	vin_node_dev->vps_device[CAP_INDEX].vps_ops = &vin_node_vops;
@@ -1013,7 +1013,7 @@ s32 vin_node_device_node_init(u8 hw_id)
 	vin_node_dev->vps_device[1].osdev.cdev.pool_attr.hi_water = 6U;
 	#endif
 
-	snprintf(name, sizeof(name), "vin%d_cap", vin_node_dev->hw_id);
+	(void)snprintf(name, sizeof(name), "vin%d_cap", vin_node_dev->hw_id);
 	vio_register_device_node(name, &vin_node_dev->vps_device[1]);
 
 	vin_node_dev->vps_device[EMB_INDEX].vps_ops = &vin_node_vops;
@@ -1028,7 +1028,7 @@ s32 vin_node_device_node_init(u8 hw_id)
 	#ifdef __QNX__
 	vin_node_dev->vps_device[3].osdev.cdev.pool_attr.hi_water = 6U;
 	#endif
-	snprintf(name, sizeof(name), "vin%d_emb", vin_node_dev->hw_id);
+	(void)snprintf(name, sizeof(name), "vin%d_emb", vin_node_dev->hw_id);
 	vio_register_device_node(name, &vin_node_dev->vps_device[3]);
 
 	vin_node_dev->vps_device[ROI_INDEX].vps_ops = &vin_node_vops;
@@ -1043,7 +1043,7 @@ s32 vin_node_device_node_init(u8 hw_id)
 	#ifdef __QNX__
 	vin_node_dev->vps_device[4].osdev.cdev.pool_attr.hi_water = 6U;
 	#endif
-	snprintf(name, sizeof(name), "vin%d_roi", vin_node_dev->hw_id);
+	(void)snprintf(name, sizeof(name), "vin%d_roi", vin_node_dev->hw_id);
 	vio_register_device_node(name, &vin_node_dev->vps_device[4]);
 
 	vio_info("[S%d]%s hw_id %d done\n", vin_node_dev->flow_id, __func__, vin_node_dev->hw_id);

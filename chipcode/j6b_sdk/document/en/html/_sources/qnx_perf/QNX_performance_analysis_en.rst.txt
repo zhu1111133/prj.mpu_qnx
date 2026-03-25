@@ -26,7 +26,7 @@ top
 QNX also provides the \ `top <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/top.html>`__\  command. Its displayed information differs slightly from that of Linux.
 
 
-**Top Help Information:**
+**top Help Information:**
 
 .. code:: shell
 
@@ -42,7 +42,7 @@ QNX also provides the \ `top <https://www.qnx.com/developers/docs/8.0/com.qnx.do
         -D <delay> delay in seconds (between 1 and 5000 inclusive) - defaults to 5
         -t display thread names
 
-**Top Output Information**
+**top Output Information**
 
 .. code:: shell
 
@@ -75,19 +75,18 @@ QNX also provides the \ `top <https://www.qnx.com/developers/docs/8.0/com.qnx.do
     Processes:           112     112     112
     Threads:            1676    1678    1677
 
-**Top Information Description**
+**top Information Description**
 
 - The Memory line displays the basic memory information of the system.
 - Program information is shown only by thread, and the CPU utilization is based on the total number of cores.
 - The actual overall system load is calculated by averaging Idle Avg. The CPU Usage observed in the IDE corresponds to this value.
-- The sum of kernel + user utilization in CPU states does not match 100% - Idle.Avg. This issue has been reported to BlackBerry, but it has not yet been fixed.
 
 hogs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 In QNX, the \ `hogs <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/h/hogs.html>`__\   is used to check the CPU and memory usage of processes.
 
-**Hogs Help Information**
+**hogs Help Information**
 
 .. code:: shell
 
@@ -103,7 +102,7 @@ In QNX, the \ `hogs <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrin
         -i iter       Limit output to the specified number of iterations (default: no limit)
         -l length     Limit the length of process names to this length (default: 14)
 
-**Hogs Output Information**
+**hogs Output Information**
 
 .. code:: shell
 
@@ -128,15 +127,15 @@ In QNX, the \ `hogs <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrin
           4                           [idle]   418   2%  13%      0k   0%
           5                           [idle]   958   5%  31%      0k   0%
 
-**Hogs Information Description**
+**hogs Information Description**
 
- - Hogs displays CPU usage by process and does not show internal threads.
- - PIDS represents the ratio of the process's runtime to the total runtime of all other processes during the measurement interval. This value approximates the percentage of total system load.
- - On multi-core systems, the sum of all processes' runtime can exceed single-core time. For example, on a 6-core system, the maximum value can reach 600%.
- - SYS represents the proportion of time this process ran during the measurement interval relative to that interval. It corresponds to a single-core (100%) utilization, and to get the usage relative to the entire system, it should be divided by the total number of cores.
- - The percentage shown by Hogs is only accurate to the nearest integer.
- - By averaging the SYS column for idle, the total system average load can be calculated.
- - Hogs can also display the memory usage of processes, which can be used for memory analysis and optimization.
+- hogs displays CPU usage by process and does not show internal threads.
+- PIDS represents the ratio of the process's runtime to the total runtime of all other processes during the measurement interval. This value approximates the percentage of total system load.
+- On multi-core systems, the sum of all processes' runtime can exceed single-core time. For example, on a 6-core system, the maximum value can reach 600%.
+- SYS represents the proportion of time this process ran during the measurement interval relative to that interval. It corresponds to a single-core (100%) utilization, and to get the usage relative to the entire system, it should be divided by the total number of cores.
+- The percentage shown by hogs is only accurate to the nearest integer.
+- By averaging the SYS column for idle, the total system average load can be calculated.
+- hogs can also display the memory usage of processes, which can be used for memory analysis and optimization.
 
 QNX Trace Capture Method
 ---------------------------------------------------------------
@@ -150,8 +149,7 @@ This section only presents commonly used methods for offline trace capture.
 Capturing Trace with tracelogger
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-QNX supports various trace events and also allows users to insert trace logs.
-Trace can be captured using the \ `tracelogger <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/tracelogger.html>`__\  command and trace logs can be printed with the \ `traceprinter <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/traceprinter.html>`__\  command.
+QNX supports various trace events and also allows users to insert trace logs.Trace can be captured using the \ `tracelogger <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/tracelogger.html>`__\  command and trace logs can be printed with the \ `traceprinter <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/traceprinter.html>`__\  command.
 
 When capturing logs with tracelogger, filter parameters must be set to control the volume of trace data. Since only trace classes can be filtered, trace logs may still be large when the system is busy.
 
@@ -410,11 +408,11 @@ IDE Trace Analysis Method
 
 
 - For detailed analysis methods, refer to the official documentation:
-	+ `System Analysis Toolkit (SAT) User's Guide <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/sat_user_guide.html>`__  Basic Introduction to Trace
+	+ `System Analysis Toolkit (SAT) User's Guide <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/about.html>`__  Basic Introduction to Trace
 
-	+ `Analyzing kernel activity with the System Profiler <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/sat_kernel_activity.html>`__  Overview of the UI
+	+ `Analyzing kernel activity with the System Profiler <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/sysprofiler_analyzing_kernel.html>`__  Overview of the UI
 
-	+ `System Profiler <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/sat_system_profiler.html>`__  Detailed UI guide
+	+ `System Profiler <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/sysprofiler_tool.html>`__  Detailed UI guide
 
 QNX Profiling Methods
 ------------------------------------------------------------------------------------
@@ -547,7 +545,7 @@ In QNX8, the cluster mechanism for setting a runmask is a software grouping of C
 Refer to the documentation: \ `Processor affinity, clusters, runmasks, and inherit
 masks <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/multicore_processor_affinity.html>`__
 
-Cluster groups are defined using the \ `-c <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/startup_options.html>`__\ parameter in the startup command.
+Cluster groups are defined using the \ `startup -c option <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/startup_options.html>`__\ .
 
 Since the runmask can only be selected from predefined groups when being configured, we have defined groups beyond the physical clusters to support more flexible core binding operations. A maximum of 6 groups are supported, with "all CPUs" and "single CPU" being implicit groups that require no definition.
 

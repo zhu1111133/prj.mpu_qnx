@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.11. MCU Interrupt IDs and Module Assignments" href="j6_sysdev_mcu_irq_table_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -323,9 +323,7 @@
         </li>
         <li class="md-nav__item"><a href="#main-domain-related" class="md-nav__link">1.10.5. Main Domain-related</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hb-version" class="md-nav__link">1.10.5.1. hb_version</a>
-        </li>
-        <li class="md-nav__item"><a href="#ota-tool" class="md-nav__link">1.10.5.2. ota_tool</a>
+        <li class="md-nav__item"><a href="#ota-tool" class="md-nav__link">1.10.5.1. ota_tool</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -393,6 +391,13 @@
       <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -406,7 +411,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -441,14 +446,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -486,9 +498,7 @@
         </li>
         <li class="md-nav__item"><a href="#main-domain-related" class="md-nav__link">1.10.5. Main Domain-related</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hb-version" class="md-nav__link">1.10.5.1. hb_version</a>
-        </li>
-        <li class="md-nav__item"><a href="#ota-tool" class="md-nav__link">1.10.5.2. ota_tool</a>
+        <li class="md-nav__item"><a href="#ota-tool" class="md-nav__link">1.10.5.1. ota_tool</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -576,19 +586,9 @@ Operating partition: keystore partition</p>
 </section>
 <section id="main-domain-related">
 <h2 id="main-domain-related"><span class="section-number">1.10.5. </span>Main Domain-related<a class="headerlink" href="#main-domain-related" title="Link to this heading">¶</a></h2>
-<p>The main domain performs Flash read/write operations through mtd file nodes. Besides the dd command described above, the following common commands are also used:</p>
-<section id="hb-version">
-<h3 id="hb-version"><span class="section-number">1.10.5.1. </span>hb_version<a class="headerlink" href="#hb-version" title="Link to this heading">¶</a></h3>
-<p>The hb_version command mainly retrieves version information of various images. When querying the SPL image version, hb_version reads the SPL partition from the Flash image.</p>
-<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="cp"># get all version</span>
-<span class="p">...</span>
-<span class="n">spl_ver</span><span class="o">=</span><span class="n">$</span><span class="p">(</span><span class="n">strings</span><span class="w"> </span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">block</span><span class="o">/</span><span class="n">platform</span><span class="o">/</span><span class="n">by</span><span class="o">-</span><span class="n">name</span><span class="o">/</span><span class="n">spl_cur</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">grep</span><span class="w"> </span><span class="o">-</span><span class="n">m</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="s">"U-Boot SPL"</span><span class="p">)</span>
-<span class="p">...</span>
-</pre></div>
-</div>
-</section>
+<p>The main domain performs Flash read/write operations through mtd file nodes. Besides the dd command described above, the following common command also used:</p>
 <section id="ota-tool">
-<h3 id="ota-tool"><span class="section-number">1.10.5.2. </span>ota_tool<a class="headerlink" href="#ota-tool" title="Link to this heading">¶</a></h3>
+<h3 id="ota-tool"><span class="section-number">1.10.5.1. </span>ota_tool<a class="headerlink" href="#ota-tool" title="Link to this heading">¶</a></h3>
 <p>This command is invoked during the OTA operations described in the previous section and also when actively switching partitions. This operation reads and writes the misc partition in Flash.</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">ota_tool</span><span class="w"> </span><span class="o">-</span><span class="n">s</span><span class="w"> </span><span class="mi">0</span>
 </pre></div>
@@ -644,7 +644,7 @@ Operating partition: keystore partition</p>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

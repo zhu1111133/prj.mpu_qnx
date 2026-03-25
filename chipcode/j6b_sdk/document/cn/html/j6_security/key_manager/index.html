@@ -46,7 +46,7 @@
   
   
   
-    <title>11. 密钥管理介绍</title>
+    <title>12. 密钥管理介绍</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -62,11 +62,11 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="11.1. 整体介绍" href="j6_key_manager_qnx.html" />
-    <link rel="prev" title="10.1. J6X Lifecycle整体介绍" href="../lifecycle/j6_lifecycle_op.html" />
+    <link rel="next" title="12.1. 整体介绍" href="j6_key_manager.html" />
+    <link rel="prev" title="11.1. J6X Lifecycle整体介绍" href="../lifecycle/j6_lifecycle_op.html" />
   
    
 
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 11. 密钥管理介绍 </span>
+          <span class="md-header-nav__topic"> 12. 密钥管理介绍 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -247,70 +247,77 @@
     <li class="md-nav__item">
     
     
-      <a href="../cybersecurity/index.html" class="md-nav__link">1. 网络安全整体介绍</a>
+      <a href="../security_intergration.html" class="md-nav__link">1. Security功能集成指导</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../tee/index.html" class="md-nav__link">2. OP-TEE开发使用手册</a>
+      <a href="../cybersecurity/index.html" class="md-nav__link">2. 信息安全整体介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_storage/index.html" class="md-nav__link">3. 安全存储</a>
+      <a href="../tee/index.html" class="md-nav__link">3. OP-TEE开发使用手册</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../fbe/index.html" class="md-nav__link">4. FBE文件加密</a>
+      <a href="../secure_storage/index.html" class="md-nav__link">4. 安全存储</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../crypto_algo/index.html" class="md-nav__link">5. 密码学算法</a>
+      <a href="../fbe/index.html" class="md-nav__link">5. FBE文件加密</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../Security_Policies/index.html" class="md-nav__link">6. Security Policy</a>
+      <a href="../crypto_algo/index.html" class="md-nav__link">6. 密码学算法</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_boot/index.html" class="md-nav__link">7. 安全启动</a>
+      <a href="../Security_Policies/index.html" class="md-nav__link">7. Security Policy</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../efuse/index.html" class="md-nav__link">8. Efuse介绍</a>
+      <a href="../secure_boot/index.html" class="md-nav__link">8. 安全启动</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../provision/index.html" class="md-nav__link">9. provision_tool使用说明</a>
+      <a href="../efuse/index.html" class="md-nav__link">9. eFuse介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lifecycle/index.html" class="md-nav__link">10. Lifecycle介绍</a>
+      <a href="../provision/index.html" class="md-nav__link">10. provision_tool使用说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lifecycle/index.html" class="md-nav__link">11. Lifecycle介绍</a>
       
     
     </li>
@@ -318,9 +325,9 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 11. 密钥管理介绍 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 12. 密钥管理介绍 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">11. 密钥管理介绍</a>
+      <a href="#" class="md-nav__link md-nav__link--active">12. 密钥管理介绍</a>
       
         
 <nav class="md-nav md-nav--secondary">
@@ -331,49 +338,49 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_key_manager_qnx.html" class="md-nav__link">11.1. 整体介绍</a>
+      <a href="j6_key_manager.html" class="md-nav__link">12.1. 整体介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_key_manager_qnx.html#id3" class="md-nav__link">11.2. 所有密钥列表</a>
+      <a href="j6_key_manager.html#id3" class="md-nav__link">12.2. 所有密钥列表</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_key_manager_qnx.html#id6" class="md-nav__link">11.3. 密钥属性</a>
+      <a href="j6_key_manager.html#id6" class="md-nav__link">12.3. 密钥属性</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_key_manager_qnx.html#key-slot" class="md-nav__link">11.4. Key slot使用情况介绍</a>
+      <a href="j6_key_manager.html#key-slot" class="md-nav__link">12.4. Key slot使用情况介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_key_manager_qnx.html#flashkey" class="md-nav__link">11.5. flashkey替换步骤说明</a>
+      <a href="j6_key_manager.html#flashkey" class="md-nav__link">12.5. flashkey替换步骤说明</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_key_manager_qnx.html#securebootkey" class="md-nav__link">11.6. secureboot各阶段镜像key替换步骤说明</a>
+      <a href="j6_key_manager.html#securebootkey" class="md-nav__link">12.6. secureboot各阶段镜像key替换步骤说明</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_key_manager_qnx.html#ota-key" class="md-nav__link">11.7. ota key替换步骤说明</a>
+      <a href="j6_key_manager.html#ota-key" class="md-nav__link">12.7. OTA key替换步骤说明</a>
       
     
     </li></ul>
@@ -382,28 +389,35 @@
     <li class="md-nav__item">
     
     
-      <a href="../hsm_log/index.html" class="md-nav__link">12. Hsm log介绍</a>
+      <a href="../hsm_log/index.html" class="md-nav__link">13. Hsm log介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../optee_log/index.html" class="md-nav__link">13. optee log介绍</a>
+      <a href="../optee_log/index.html" class="md-nav__link">14. OP-TEE log介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ivt_xspicp/index.html" class="md-nav__link">14. IVT和XSPICP打包方法</a>
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">15. IVT和XSPICP打包方法</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_debug/index.html" class="md-nav__link">15. Secure Debug</a>
+      <a href="../secure_debug/index.html" class="md-nav__link">16. Secure Debug</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_app/index.html" class="md-nav__link">17. Secure App说明</a>
       
     
     </li></ul>
@@ -437,6 +451,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -460,46 +488,46 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="id1">
-<h1 id="j6-security-key-manager-index--page-root"><span class="section-number">11. </span>密钥管理介绍<a class="headerlink" href="#j6-security-key-manager-index--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-security-key-manager-index--page-root"><span class="section-number">12. </span>密钥管理介绍<a class="headerlink" href="#j6-security-key-manager-index--page-root" title="Link to this heading">¶</a></h1>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx.html">11.1. 整体介绍</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#id2">11.1.1. 简介</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_key_manager.html">12.1. 整体介绍</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#id2">12.1.1. 简介</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx.html#id3">11.2. 所有密钥列表</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#id4">11.2.1. 通用密钥列表</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#id5">11.2.2. 派生密钥列表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_key_manager.html#id3">12.2. 所有密钥列表</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#id4">12.2.1. 通用密钥列表</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#id5">12.2.2. 派生密钥列表</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx.html#id6">11.3. 密钥属性</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#id7">11.3.1. 密钥类型</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#id8">11.3.2. 密钥权限管理</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_key_manager_qnx.html#id9">11.3.2.1. 使用场景</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_key_manager_qnx.html#id10">11.3.2.2. 密钥权限标志位</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_key_manager.html#id6">12.3. 密钥属性</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#id7">12.3.1. 密钥类型</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#id8">12.3.2. 密钥权限管理</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_key_manager.html#keyusage">12.3.2.1. 使用场景</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_key_manager.html#keyflag">12.3.2.2. 密钥权限标志位</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#id11">11.3.3. 密钥归属</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#id11">12.3.3. 密钥归属</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx.html#key-slot">11.4. Key slot使用情况介绍</a></li>
-<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx.html#flashkey">11.5. flashkey替换步骤说明</a></li>
-<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx.html#securebootkey">11.6. secureboot各阶段镜像key替换步骤说明</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#ivt">11.6.1. IVT</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#hscp">11.6.2. HSCP</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#fpt">11.6.3. FPT</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#hsm-fw">11.6.4. HSM_FW</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#keyimage">11.6.5. keyimage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#sbl">11.6.6. SBL</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#noria">11.6.7. nor镜像IA签名</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#blockkey">11.6.8. block镜像签名验签key</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#avbkey">11.6.9. avb镜像签名验签key</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_key_manager.html#key-slot">12.4. Key slot使用情况介绍</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_key_manager.html#flashkey">12.5. flashkey替换步骤说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_key_manager.html#securebootkey">12.6. secureboot各阶段镜像key替换步骤说明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#ivt">12.6.1. IVT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#hscp">12.6.2. HSCP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#fpt">12.6.3. FPT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#hsm-fw">12.6.4. HSM_FW</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#keyimage">12.6.5. KeyImage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#sbl">12.6.6. SBL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#noria">12.6.7. nor镜像IA签名</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#blockkey">12.6.8. block镜像签名验签key</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#avbkey">12.6.9. AVB镜像签名验签key</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="j6_key_manager_qnx.html#ota-key">11.7. ota key替换步骤说明</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#norotakey">11.7.1. nor镜像的ota签名验签key替换说明</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_key_manager_qnx.html#otakey">11.7.2. ota整包签名验签key替换说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_key_manager.html#ota-key">12.7. OTA key替换步骤说明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#norotakey">12.7.1. nor镜像的OTA签名验签key替换说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_key_manager.html#otakey">12.7.2. OTA整包签名验签key替换说明</a></li>
 </ul>
 </li>
 </ul>
@@ -516,7 +544,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="../lifecycle/j6_lifecycle_op.html" title="10.1. J6X Lifecycle整体介绍"
+            <a href="../lifecycle/j6_lifecycle_op.html" title="11.1. J6X Lifecycle整体介绍"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -525,17 +553,17 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">10.1. </span>J6X Lifecycle整体介绍 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">11.1. </span>J6X Lifecycle整体介绍 </span>
               </div>
             </a>
           
           
-            <a href="j6_key_manager_qnx.html" title="11.1. 整体介绍"
+            <a href="j6_key_manager.html" title="12.1. 整体介绍"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">11.1. </span>整体介绍 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">12.1. </span>整体介绍 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

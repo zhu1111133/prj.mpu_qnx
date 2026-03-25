@@ -2,7 +2,7 @@ Introduction
 =====================================================================
 The purpose of this user document is to provide information about the flash driver, including features, configuration parameters, APIs, and integration guidance.
 
-The flash driver is implemented according to the AUTOSAR standard and is suitable for Horizon J6X chips.
+The flash driver is implemented according to the AUTOSAR standard and is designed for Horizon J6X SoCs.
 
 Scope
 ---------------------------------------------------------------------
@@ -10,7 +10,7 @@ This document focuses on the following FLS implementations:
 
 - J6X chip peripherals related to FLS	
 - The file structure of FLS
-- Configure FLS parameters
+- Configuration of FLS parameters
 - Description of the FLS API
 - Integration guidance
 
@@ -21,7 +21,7 @@ Abbreviations
 +===============+===================================+
 | Fls           | Flash Driver                      |
 +---------------+-----------------------------------+
-| ECU           | Electric Control Unit             |
+| ECU           | Electronic Control Unit           |
 +---------------+-----------------------------------+
 | MCU           | Microcontroller Unit              |
 +---------------+-----------------------------------+

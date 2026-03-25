@@ -1,21 +1,21 @@
 high temperature sample
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Feature Review
---------------
+Function Overview
+------------------
 
 This document demonstrates temperature polling and high-temperature anomaly handling through a demo sample.
 
-Software Architecture
+Software Architecture Description
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-PVT Architecture:
+The PVT Architecture diagram is as follows:
 
 
 
-The MCU will initiate periodic service monitoring for:
-    One temperature sensors in the Noc System;
-    Two temperature sensors in the MCU System.
+The MCU will monitor sensors in periodic service, for:
+    1 temperature sensor in the Noc System;
+    2 temperature sensors in the MCU System.
 
 .. image:: media_en/high_temperature_sample/J6B_PVT.png
     :align: center
@@ -23,10 +23,12 @@ The MCU will initiate periodic service monitoring for:
 
 
 
-Code Directory
+Code Location and Directory Structure
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-This sample code under: ``mcu/samples/Pvt/src/``；
+The sample code under: ``mcu/samples/Pvt/src/``;
+
+The directory structure is as follows:
 
 .. code-block:: bash
 
@@ -37,7 +39,7 @@ This sample code under: ``mcu/samples/Pvt/src/``；
 Build Dependency
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-Need Pvt and Power Api:
+Interfaces related to Pvt and Power need to be invoked:
 
 .. code:: c
 
@@ -45,10 +47,10 @@ Need Pvt and Power Api:
     #include "SystemPower.h"
 
 
-API
+API Process Description
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-API flow chart:
+API flow chart is as follows:
 
 .. image:: media_en/high_temperature_sample/image1.png
 
@@ -102,7 +104,7 @@ Code main logic:
     }
 
 
-Compile
+Compilation
 -----------
 
 
@@ -126,7 +128,7 @@ Build Command:
 Running
 -----------
 
-Support
+Supported Platforms
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
 
@@ -143,27 +145,27 @@ After flashing the system software image, the MCU side executes periodic polling
 Operation Guide
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-• To modify the polling interval: Place Pvt_CheckTs into a task with a different execution period
+• To modify the polling interval: Place Pvt_CheckTs into Tasks of other cycles.
 
-• To adjust monitored temperature thresholds: Modify the temperature values in Pvt_CheckTs (unit: m°C)
+• To adjust monitored temperature thresholds: Modify the temperature values in Pvt_CheckTs (unit: m°C).
 
-• To add low-temperature anomaly handling: Implement low-temperature judgment logic in Pvt_CheckTs by replicating the high-temperature decision structure
+• To add low-temperature anomaly handling: Implement low-temperature judgment logic in Pvt_CheckTs by replicating the high-temperature decision structure.
 
 .. code:: c
 
     #define Ts_AlarmLine        (120000U)
-    #define Ts_AlarmLine2       (-40000U) //Add low temprature limit
+    #define Ts_AlarmLine2       (-40000U) //Add low temperature limit
 
     void Pvt_CheckTs(void)
     {
         ...
-        if (Data >= Ts_AlarmLine) //High temprature handle
+        if (Data >= Ts_AlarmLine) //High temperature handle
         {
             LogNotice("Over Temperature Alarm: %d Celsius\r\n", Data / 1000);
             SysPower_InvalidTempHandle();
             break;
         }
-        else if (Data <= Ts_AlarmLine2) //Add low temprature handle
+        else if (Data <= Ts_AlarmLine2) //Add low temperature handle
         {
             LogNotice("Under Temperature Alarm: %d Celsius\r\n", Data / 1000);
             SysPower_InvalidTempHandle();

@@ -6,4 +6,4 @@ key manager
 .. toctree::
    :caption: Contents:
 
-   ./j6_key_manager_qnx_en.rst
+   ./j6_key_manager_en.rst

@@ -138,6 +138,7 @@ static BOOL encodeAudioFrame(ComponentImpl * com, PortContainerAudio * in,
 		frame.sample_rate = ctx->encParam.sample_rate;
 		frame.channel_layout = ctx->encParam.channel_layout;
 		frame.pts = 0;
+		//coverity[cert_exp34_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_exp34_01
 		outSize = (int32_t)buf->size;
 		ret = ctx->ffParam.ff_audio_encode_frame(ctx->handle,
 				//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01

@@ -1,8 +1,12 @@
 Preparation (Installation Package and Permissions)
 =====================================================================
 .. warning::
-    Request installation permissions from your company’s IT department to **avoid installation issues caused by .exe tools being blocked**, which could lead to installation failures or improper functionality post-installation.
- 
+
+    1. Request installation permissions from your company's IT department.
+    2. Do not rename the software package, but you may rename its parent folder as desired.
+    3. If the installed environment becomes corrupted (e.g., the contents under the `plugins` path are unrecognized), double-click the `.exe` file in the compressed package to automatically uninstall and reinstall the software.
+    4. If you previously installed older versions of EB Tresos (e.g., 28.0), you still need to install the provided updated version. For J6x-related projects, make sure you use the Horizon-designated **29.3 version**.
+
 The software can be directly installed in the local Windows environment.
 
 **Obtain the Installation Package**
@@ -15,14 +19,7 @@ ACG-8_8_11_WIN32X86\__2024-05-13.zip
 
 LicenseAdministrator_1_5_1.zip
 
-Notes:
 
-- Do not rename the software package, but you may rename its parent folder as desired.
-
-- If the installed environment becomes corrupted (e.g., the contents under the `plugins` path are unrecognized), double-click the `.exe` file in the compressed package to automatically uninstall and reinstall the software.
-
-- If you previously installed older versions of EB Tresos (e.g., 28.0), you still need to install the provided updated version. For J6x-related projects, make sure you use the Horizon-designated **29.3 version**.
-  
 EB Tresos Studio 29.3 Installation
 =====================================================================
 1. Extract the `ACG-8_8_11_WIN32X86\__2024-05-13.zip file`.
@@ -52,14 +49,14 @@ LicenseAdministrator_1_5_1 Installation
 
 **Important**
 
-If a different version of the EB tool corresponding to another chip vendor was previously installed, you must install version \_1_5_1.
+If a different version of the EB tool corresponding to another chip vendor was previously installed, you must install version 1_5_1.
 
 **Only V1.5.1 is compatible. Otherwise, the license will not work.**
 
 1. Extract the `LicenseAdministrator_1_5_1.zip` file.
 
 
-2. Double-click `EB\_\ **Client**\ \_License_Administrator_1_5_1_Setup.exe` to start the installation.
+2. Double-click `EB_Client_License_Administrator_1_5_1_Setup.exe` to start the installation.
 
 
 3. Choose the installation path, preferably in the same directory as the installed EB version. For example,

@@ -29,6 +29,8 @@
 #include <dlfcn.h>
 #include "hb_ide_wrapper_drv.h"
 #include "hb_powman.h"
+#include "global_time.h"
+#include "ptp_clock.h"
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
@@ -247,8 +249,8 @@ static void common_remove_func(int signum)
 	hb_powman_unregister(powman);
 	//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
-	signal(signum, SIG_DFL);
-	raise(signum);
+	(void)signal(signum, SIG_DFL);
+	(void)raise(signum);
 }
 
 static int32_t qnx_vio_module_suspend(struct camsys_thread_entity* entity)
@@ -359,6 +361,12 @@ int main(int argc, char **argv)
 	ThreadCtl( _NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1);
 	if(!alloc_system_wq())
 		return	-1;
+
+	(void)hobot_global_time_init();
+	ret = hobot_eth_phc_time_init();
+	if (ret) {
+        vio_err("Failed to init ptp time\n");
+	}
 
 	vpf_thread(NULL);
 

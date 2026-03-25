@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.17.3. 配置说明" href="mcu_mcallcdd_pvt_2_configuration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -509,6 +509,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -558,6 +565,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -623,7 +644,7 @@
 <section id="id3">
 <h2 id="id3"><span class="section-number">3.17.2.2. </span>依赖<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>BDISO：用于跨域访问。</p></li>
+<li><p>BDISO：旨在保护功能安全等级为 ASIL D 的 MCU Domain 免受功能安全等级为 ASIL B 的 Main Domain 总线挂死问题的影响，用于跨域访问。</p></li>
 <li><p>DET：DET 模块用于启用开发错误检测。使用的 API 函数是 Det_ReportError()。开发错误检测的激活/停用可使用PVT_DEV_ERROR_DETECT进行配置。</p></li>
 <li><p>RESOURCE：RESOURCE模块用于选择微控制器衍生产品。</p></li>
 <li><p>RTE：RTE 模块用于管理 PVT 驱动器内部的专用区域。</p></li>
@@ -658,7 +679,7 @@
 <li><p>Temperature Sensor和Voltage Sensor的数据获取。</p></li>
 <li><p>部分sensor阈值配置，包括软件alarm和硬件alarm。</p></li>
 </ol>
-<img alt="../../../_images/J6B_PVT1.png" class="align-center" src="../../../_images/J6B_PVT1.png"/>
+<img alt="../../../_images/J6B_PVT.png" class="align-center" src="../../../_images/J6B_PVT.png"/>
 <section id="id7">
 <h3 id="id7"><span class="section-number">3.17.2.4.1. </span>传感器说明<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <p>温度数值单位：m℃</p>
@@ -787,13 +808,13 @@ pvtread<span class="w"> </span>0x41000100<span class="w"> </span>//<span class="
 <div><p>针对HighHyst和LowHyst，地平线在EB工程中提供了默认值。</p>
 <p>实际监测机制（例如Rising Alarm），只有温度值从小于HighHyst，到最终大于HighAlarm，才能触发硬件alarm。</p>
 </div></blockquote>
-<img alt="../../../_images/image137.png" class="align-center" src="../../../_images/image137.png"/>
+<img alt="../../../_images/image110.png" class="align-center" src="../../../_images/image110.png"/>
 </section>
 <section id="id9">
 <h3 id="id9"><span class="section-number">3.17.2.4.4. </span>软件Alarm<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
 <p>软件alarm是在硬件alarm基础上，为了提早发现温度电压异常，而设置的方案。</p>
 <p>MCU侧会在一个周期Task检查温度与电压，详见集成指导章节。</p>
-<img alt="../../../_images/image219.png" class="align-center" src="../../../_images/image219.png"/>
+<img alt="../../../_images/image214.png" class="align-center" src="../../../_images/image214.png"/>
 </section>
 <section id="id10">
 <h3 id="id10"><span class="section-number">3.17.2.4.5. </span>电压阈值配置<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>

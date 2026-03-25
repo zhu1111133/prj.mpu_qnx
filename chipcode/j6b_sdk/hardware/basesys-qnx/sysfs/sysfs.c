@@ -176,6 +176,9 @@ int sysfs_create_groups(struct kobject *kobj,
 	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	root_node = (struct sysfs_node*)osal_calloc((size_t)size + 1UL, sizeof(struct sysfs_node));
+	if (root_node == NULL)
+		return -ENOMEM;
+
 	for (i = 0; i < size; i++) {
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_02
 		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01

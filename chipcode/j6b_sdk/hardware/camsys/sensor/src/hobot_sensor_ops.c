@@ -124,7 +124,7 @@ struct sensor_device_s* sensor_dev_get_by_flow(int32_t flow_id)
 	if (flow_id >= SENSOR_NUM_MAX)
 		return NULL;
 
-	return g_sen.sen_flow[flow_id];
+	return g_sen.sen_flow[(uint32_t)flow_id];
 }
 
 /**
@@ -1522,7 +1522,7 @@ static int32_t sensor_attach(int32_t index, int32_t flow_id, int32_t add_id)
 	link->flow_id = flow_id;
 	link->ctx_id = add_id;
 	link->attach = 1;
-	g_sen.sen_flow[flow_id] = sen;
+	g_sen.sen_flow[(uint32_t)flow_id] = sen;
 	sen_info(dev, "%s flow%d ctx%d to sensor%d %s\n",
 		__func__, flow_id, add_id, sen->port, sen->camera_param.sensor_name);
 	osal_mutex_unlock(&p_user->ops_mutex);
@@ -1579,7 +1579,7 @@ static int32_t sensor_detach(int32_t index, int32_t flow_id, int32_t add_id)
 		link->flow_id = VCON_FLOW_INVALID;
 		link->ctx_id = VCON_FLOW_INVALID;
 		link->attach = 0;
-		g_sen.sen_flow[flow_id] = NULL;
+		g_sen.sen_flow[(uint32_t)flow_id] = NULL;
 	}
 	osal_mutex_unlock(&p_user->ops_mutex);
 
@@ -1605,6 +1605,7 @@ static int32_t sensor_detach(int32_t index, int32_t flow_id, int32_t add_id)
  */
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 static int32_t sensor_start(int32_t index)
 {
 	struct sensor_device_s *sen;
@@ -1626,6 +1627,15 @@ static int32_t sensor_start(int32_t index)
 		sen_warn(dev, "%s flow%d start iq ret %d\n", __func__, index, ret);
 	}
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
+	ret = osal_wait_event_interruptible_timeout(p_user->gev_wq,
+			p_user->ev_state == (uint32_t)SEN_EV_STATE_WAIT, SENSOR_PARAM_GEV_TIMEOOUT_MS_DEFAULT);
+	if (ret < 0) {
+		sen_warn(dev, "%s %s flow%d can not wait SEN_EV_STATE_WAIT \n",
+			__func__, sen->camera_param.sensor_name, link->flow_id);
+	}
 	osal_mutex_lock(&p_user->ops_mutex);
 	if (link->attach == 0) {
 		sen_err(dev, "%s %s error not attached",
