@@ -62,6 +62,7 @@ static Component JpgDecCreateFeeder(ComponentImpl *com, mc_component_config *com
 	ctx->numBuffers = ctx->decConfig.streamBufCount;
 	ctx->bsAllocated = FALSE;
 	ctx->debugLevel = componentParam->jpgDecOpenParam.debug;
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 	ctx->bitstreamFilePath = osal_getenv(ENV_JPU_DEC_INPUT_FILE_PATH);
 
 	com->context = ctx;
@@ -251,7 +252,7 @@ static BOOL JpgDecPrepareFeeder(ComponentImpl *com, BOOL *done)
 
 	if ((ctx->bitstreamFilePath != NULL) && (strcmp(ctx->bitstreamFilePath, "") != 0 ?
 		TRUE : FALSE)) {
-		snprintf(ctx->bitstreamFileName, MAX_FILE_PATH, "%s_%d.mjpg",
+		(void)snprintf(ctx->bitstreamFileName, sizeof(ctx->bitstreamFileName), "%s_%d.mjpg",
 			ctx->bitstreamFilePath, ctx->instIdx);
 		ctx->fp = osal_fopen(ctx->bitstreamFileName, "wb");
 		if (ctx->fp == NULL) {

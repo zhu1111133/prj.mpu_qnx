@@ -143,28 +143,34 @@ static ssize_t pym_stat_show(struct device *dev, struct device_attribute *attr, 
 		subdev = &pym->subdev[i][PYM_SRC_DEV];
 		pym_cfg = &subdev->pym_cfg;
 		chn_ctrl = &pym_cfg->chn_ctrl;
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - offset,
 				"==================== flow%d ctx %d info ====================\n",
 				vnode->flow_id, i);
 		offset += (size_t)len;
 
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - offset,
 				"pym_mode: %d\n", pym_cfg->pym_mode);
 		offset += (size_t)len;
 
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - offset, "input:\n");
 		offset += (size_t)len;
 
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - offset,
 				"       src-(%d x %d) stride %d\n",
 				chn_ctrl->src_in_width, chn_ctrl->src_in_height, chn_ctrl->src_in_stride_y);
 		offset += (size_t)len;
 
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - offset, "output:\n");
 		offset += (size_t)len;
 		for (j = 0; j < MAX_DS_NUM; j++) {
 			if (((u32)1u << j & chn_ctrl->ds_roi_en) == 0u)
 				continue;
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], (size_t)PAGE_SIZE - offset,
 				"       ds%d-roi (%d, %d, %d, %d) tgt (%d x %d) stride (%d x %d)\n", j,
 				chn_ctrl->ds_roi_info[j].start_left, chn_ctrl->ds_roi_info[j].start_top,
@@ -245,6 +251,7 @@ static ssize_t pym_caps_show(struct device *dev, struct device_attribute *attr, 
 		pym = pym_get_drvdata(i);
 		if (pym == NULL)
 			continue;
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - offset,
 			"PYM%d: %d x %d@%dMhz\n", i, pym->max_witdh, pym->max_height, pym->max_frequency / 1000000u);
 		offset += (size_t)len;

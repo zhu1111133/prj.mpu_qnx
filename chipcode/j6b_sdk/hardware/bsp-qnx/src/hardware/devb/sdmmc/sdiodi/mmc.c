@@ -80,7 +80,7 @@ static int mmc_parse_cid( sdio_dev_t * const dev, sdio_cid_t *cid, uint32_t * co
 			}
 			cid->prv    = sdio_extract_bits( rsp, 128, 40, 8 );
 			cid->month  = sdio_extract_bits( rsp, 128, 12, 4 );
-			cid->year   = sdio_extract_bits( rsp, 128, 8, 4 ) + 1997;
+			cid->year   = sdio_extract_bits( rsp, 128, 8, 4 ) + (uint32_t)1997;
 			break;
 
 		case CSD_SPEC_VER_2:
@@ -95,7 +95,7 @@ static int mmc_parse_cid( sdio_dev_t * const dev, sdio_cid_t *cid, uint32_t * co
 			cid->prv    = sdio_extract_bits( rsp, 128, 48, 8 );
 			cid->psn    = sdio_extract_bits( rsp, 128, 16, 32 );
 			cid->month	= sdio_extract_bits( rsp, 128, 12, 4 );
-			cid->year	= sdio_extract_bits( rsp, 128, 8, 4 ) + 1997;
+			cid->year	= sdio_extract_bits( rsp, 128, 8, 4 ) + (uint32_t)1997;
 			break;
 
 		default:
@@ -107,6 +107,7 @@ static int mmc_parse_cid( sdio_dev_t * const dev, sdio_cid_t *cid, uint32_t * co
 }
 
 // Parse Card Specfic Data
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
 static int mmc_parse_csd( sdio_dev_t * const dev, sdio_csd_t *csd, uint32_t * const rsp )
 {
 	uint32_t				blksz;
@@ -149,6 +150,7 @@ static int mmc_parse_csd( sdio_dev_t * const dev, sdio_csd_t *csd, uint32_t * co
 			break;
 
 		default:
+			//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
 			break;
 	}
 
@@ -166,25 +168,27 @@ static int mmc_parse_csd( sdio_dev_t * const dev, sdio_csd_t *csd, uint32_t * co
 //	csd->file_format		= (uint8_t)sdio_extract_bits( rsp, 128, 10, 2 );
 //	csd->ecc				= (uint8_t)sdio_extract_bits( rsp, 128, 8, 2 );
 
-	blksz  = 1 << csd->read_bl_len;
-	csize  = csd->c_size + 1;
-	csizem = 1 << ( csd->c_size_mult + 2 );
+	blksz  = (uint32_t)1U << csd->read_bl_len;
+	csize  = csd->c_size + 1U;
+	csizem = (uint32_t)1U << ( csd->c_size_mult + 2U );
 
 		// force to 512 byte block
-	if( ( blksz > SDIO_DFLT_BLKSZ ) && ( ( blksz % SDIO_DFLT_BLKSZ ) == 0 ) ) {
+	if( ( blksz > SDIO_DFLT_BLKSZ ) && ( ( blksz % SDIO_DFLT_BLKSZ ) == 0U ) ) {
 		csize = csize * ( blksz / SDIO_DFLT_BLKSZ );
 		blksz = SDIO_DFLT_BLKSZ;
 	}
 
 	csd->blksz		= blksz;
-	csd->sectors	= csize * csizem;
-	csd->dtr_max 	= mmc_tran_speed_fu[csd->tran_speed & 0x7] *
-						mmc_tran_speed_mf[(csd->tran_speed >> 3 ) & 0xf];
+	csd->sectors	= (unsigned long)csize * (unsigned long)csizem;
+	csd->dtr_max 	= mmc_tran_speed_fu[csd->tran_speed & 0x7U] *
+						mmc_tran_speed_mf[(csd->tran_speed >> 3 ) & 0xfU];
 
 	return( EOK );
 }
 
 // Parse Extended Card Specfic Data
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
 static int mmc_parse_ext_csd( sdio_dev_t *dev, sdio_ecsd_t *ecsd, uint8_t *raw_ecsd )
 {
 	sdio_hc_t		*hc;
@@ -199,10 +203,10 @@ static int mmc_parse_ext_csd( sdio_dev_t *dev, sdio_ecsd_t *ecsd, uint8_t *raw_e
 	dev->caps			|= DEV_CAP_CMD23;
 
 	if( ecsd->ext_csd_rev >= ECSD_REV_V4_2 ) {
-		ecsd->sectors =	( raw_ecsd[ECSD_SEC_CNT + 0] << 0 ) |
-						( raw_ecsd[ECSD_SEC_CNT + 1] << 8 ) |
-						( raw_ecsd[ECSD_SEC_CNT + 2] << 16 ) |
-						( raw_ecsd[ECSD_SEC_CNT + 3] << 24 );
+		ecsd->sectors =	( (unsigned int)raw_ecsd[ECSD_SEC_CNT + 0] << 0 ) |
+						( (unsigned int)raw_ecsd[ECSD_SEC_CNT + 1] << 8 ) |
+						( (unsigned int)raw_ecsd[ECSD_SEC_CNT + 2] << 16 ) |
+						( (unsigned int)raw_ecsd[ECSD_SEC_CNT + 3] << 24 );
 		if( ecsd->sectors > ECSD_SEC_CNT_2GB ) {
 			dev->caps	|= DEV_CAP_HC;
 		}
@@ -214,7 +218,7 @@ static int mmc_parse_ext_csd( sdio_dev_t *dev, sdio_ecsd_t *ecsd, uint8_t *raw_e
 		dev->pactive		= ecsd->part_config;
 
 		if( raw_ecsd[ECSD_ACC_SIZE] ) {
-			ecsd->acc_size	= 512 * ( 1 << ( raw_ecsd[ECSD_ACC_SIZE] - 1 ) );
+			ecsd->acc_size	= (unsigned int)512U * ( (unsigned int)1U << ( raw_ecsd[ECSD_ACC_SIZE] - 1U ) );
 		}
 
 		// write reliable
@@ -235,8 +239,8 @@ static int mmc_parse_ext_csd( sdio_dev_t *dev, sdio_ecsd_t *ecsd, uint8_t *raw_e
 		// sleep modes
 		dev->caps	|= DEV_CAP_SLEEP;
 
-		if( raw_ecsd[ECSD_S_A_TIMEOUT] && (raw_ecsd[ECSD_S_A_TIMEOUT] <= 0x17) ) {
-			ecsd->s_a_timeout = 1 << raw_ecsd[ECSD_S_A_TIMEOUT];
+		if( (raw_ecsd[ECSD_S_A_TIMEOUT] != 0U) && (raw_ecsd[ECSD_S_A_TIMEOUT] <= 0x17U) ) {
+			ecsd->s_a_timeout = (unsigned int)1U << raw_ecsd[ECSD_S_A_TIMEOUT];
 		}
 	}
 
@@ -299,17 +303,18 @@ static int mmc_parse_ext_csd( sdio_dev_t *dev, sdio_ecsd_t *ecsd, uint8_t *raw_e
 					break;
 
 				default:
+					//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 					sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: Invalid ECSD_NATIVE_SECTOR_SIZE 0x%x", __FUNCTION__, raw_ecsd[ECSD_NATIVE_SECTOR_SIZE] );
 					return( EINVAL );
 			}
 		}
 
-		if( raw_ecsd[ECSD_CACHE_SIZE + 0] || raw_ecsd[ECSD_CACHE_SIZE + 1] || raw_ecsd[ECSD_CACHE_SIZE + 2] || raw_ecsd[ECSD_CACHE_SIZE + 3] ) {
+		if( (raw_ecsd[ECSD_CACHE_SIZE + 0] != 0U) || (raw_ecsd[ECSD_CACHE_SIZE + 1] != 0U) || (raw_ecsd[ECSD_CACHE_SIZE + 2] != 0U) || (raw_ecsd[ECSD_CACHE_SIZE + 3] != 0U) ) {
 			dev->caps	|= DEV_CAP_CACHE;
 		}
 
 		ecsd->driver_strength = raw_ecsd[ECSD_DRIVER_STRENGTH];
-		if( !( ecsd->driver_strength & ( 1 << hc->drv_type ) ) ) {
+		if( ( ecsd->driver_strength & ( 1U << hc->drv_type ) ) == 0U ) {
 			hc->drv_type = 0;	// fall back to default value
 		}
 
@@ -327,7 +332,7 @@ static int mmc_parse_ext_csd( sdio_dev_t *dev, sdio_ecsd_t *ecsd, uint8_t *raw_e
 	if( ecsd->ext_csd_rev >= ECSD_REV_V5_1 ) {
 			// Enhanced strobe in HS400 mode - HS400ES
 		ecsd->strobe = raw_ecsd[ECSD_STROBE_SUPPORT];
-		if( ( hc->caps & HC_CAP_HS400ES ) && ( ecsd->strobe ) ) {
+		if( (( hc->caps & HC_CAP_HS400ES ) != 0U) && (( ecsd->strobe ) != 0U) ) {
 			dev->caps |= DEV_CAP_HS400ES;
 		}
 			// Auto BKOPS
@@ -338,43 +343,43 @@ static int mmc_parse_ext_csd( sdio_dev_t *dev, sdio_ecsd_t *ecsd, uint8_t *raw_e
 
 	ecsd->card_type = raw_ecsd[ECSD_CARD_TYPE] & ECSD_CARD_TYPE_MSK;
 
-	if( ( hc->caps & ( HC_CAP_HS400 | HC_CAP_HS400ES ) ) && ( ecsd->card_type & ECSD_CARD_TYPE_HS400 ) ) {
-		if( ( ( hc->caps & HC_CAP_SV_1_8V ) && ( ecsd->card_type & ECSD_CARD_TYPE_HS400_1_8V ) ) ||
-				( ( hc->caps & HC_CAP_SV_1_2V ) && ( ecsd->card_type & ECSD_CARD_TYPE_HS400_1_2V ) ) ) {
+	if( (( hc->caps & ( HC_CAP_HS400 | HC_CAP_HS400ES ) ) != 0U) && ( ( ecsd->card_type & ECSD_CARD_TYPE_HS400 ) != 0U) ) {
+		if( ( (( hc->caps & HC_CAP_SV_1_8V ) != 0U ) && (( ecsd->card_type & ECSD_CARD_TYPE_HS400_1_8V ) != 0U) ) ||
+				( (( hc->caps & HC_CAP_SV_1_2V ) != 0U) && (( ecsd->card_type & ECSD_CARD_TYPE_HS400_1_2V ) != 0U) ) ) {
 			dev->caps			|= DEV_CAP_HS400 | DEV_CAP_HS;
 			ecsd->dtr_max_hs	= DTR_MAX_HS400;
 		}
 	}
 
-	if( ( hc->caps & HC_CAP_HS200 ) && ( ecsd->card_type & ECSD_CARD_TYPE_HS200 ) ) {
-		if( ( ( hc->caps & HC_CAP_SV_1_8V ) && ( ecsd->card_type & ECSD_CARD_TYPE_HS200_1_8V ) ) ||
-				( ( hc->caps & HC_CAP_SV_1_2V ) && ( ecsd->card_type & ECSD_CARD_TYPE_HS200_1_2V ) ) ) {
+	if( (( hc->caps & HC_CAP_HS200 ) != 0U) && ( ( ecsd->card_type & ECSD_CARD_TYPE_HS200 ) != 0U) ) {
+		if( ( (( hc->caps & HC_CAP_SV_1_8V ) != 0U ) && (( ecsd->card_type & ECSD_CARD_TYPE_HS200_1_8V ) != 0U) ) ||
+				( (( hc->caps & HC_CAP_SV_1_2V ) != 0U) && (( ecsd->card_type & ECSD_CARD_TYPE_HS200_1_2V ) != 0U) ) ) {
 			dev->caps			|= DEV_CAP_HS200 | DEV_CAP_HS;
 			ecsd->dtr_max_hs	= DTR_MAX_HS200;
 		}
 	}
 
-	if( !( dev->caps & DEV_CAP_HS ) && ( hc->caps & HC_CAP_HS ) && ( ecsd->card_type & ECSD_CARD_TYPE_52MHZ ) ) {
+	if( (( dev->caps & DEV_CAP_HS ) == 0U) && (( hc->caps & HC_CAP_HS ) != 0U) && ( ( ecsd->card_type & ECSD_CARD_TYPE_52MHZ ) != 0U) ) {
 		dev->caps			|= DEV_CAP_HS;
 		ecsd->dtr_max_hs	= DTR_MAX_HS52;
 	}
 
-	if( !( dev->caps & DEV_CAP_HS )	) {
+	if( ( dev->caps & DEV_CAP_HS ) == 0U) {
 		ecsd->dtr_max_hs = DTR_MAX_HS26;
 	}
 
-	if( ( hc->caps & HC_CAP_DDR50 ) && ( ecsd->card_type & ECSD_CARD_TYPE_DDR ) ) {
-		if( ( ( hc->caps & ( HC_CAP_SV_3_0V | HC_CAP_SV_1_8V ) ) && ( ecsd->card_type & ECSD_CARD_TYPE_DDR_1_8V ) ) ||
-				( ( hc->caps & HC_CAP_SV_1_2V ) && ( ecsd->card_type & ECSD_CARD_TYPE_DDR_1_2V ) ) ) {
+	if( (( hc->caps & HC_CAP_DDR50 ) != 0U) && ( ( ecsd->card_type & ECSD_CARD_TYPE_DDR ) != 0U) ) {
+		if( ( (( hc->caps & ( HC_CAP_SV_3_0V | HC_CAP_SV_1_8V ) ) != 0U) && (( ecsd->card_type & ECSD_CARD_TYPE_DDR_1_8V ) != 0U) ) ||
+				( (( hc->caps & HC_CAP_SV_1_2V ) != 0U) && (( ecsd->card_type & ECSD_CARD_TYPE_DDR_1_2V ) != 0U) ) ) {
 			dev->caps |= DEV_CAP_DDR50;
 		}
 	}
 
-	if( raw_ecsd[ECSD_PARTITION_SWITCH_TIME] == 0 ) {
+	if( raw_ecsd[ECSD_PARTITION_SWITCH_TIME] == 0U ) {
 		raw_ecsd[ECSD_PARTITION_SWITCH_TIME] = 100;	// defualt to 1 second (10ms * 100)
 	}
 
-	if( raw_ecsd[ECSD_OUT_OF_INTERRUPT_TIME] == 0 ) {
+	if( raw_ecsd[ECSD_OUT_OF_INTERRUPT_TIME] == 0U ) {
 		raw_ecsd[ECSD_OUT_OF_INTERRUPT_TIME] = 100;	 // default to 1 second (10ms * 100)
 	}
 
@@ -396,9 +401,9 @@ static uint64_t mmc_wp_grp_size( sdio_dev_t * const dev )
 						MMC_ERASE_GRP_512K;
 	}
 	else {
-		wp_grp_size =	( dev->csd.erase_grp_size + 1 ) *
-						( dev->csd.erase_grp_mult + 1 ) *
-						( dev->csd.wp_grp_size + 1 ) * 512;
+		wp_grp_size =	( (uint64_t)dev->csd.erase_grp_size + 1U ) *
+						( (uint64_t)dev->csd.erase_grp_mult + 1U ) *
+						( (uint64_t)dev->csd.wp_grp_size + 1U ) * 512U;
 	}
 
 	return( wp_grp_size );
@@ -412,12 +417,14 @@ static uint64_t mmc_erase_grp_size( sdio_dev_t * const dev )
 		erase_grp_size = (uint64_t )dev->ecsd.hc_erase_group_size * MMC_ERASE_GRP_512K;
 	}
 	else {
-		erase_grp_size = ( dev->csd.erase_grp_size + 1 ) * ( dev->csd.erase_grp_mult + 1 ) * 512;
+		erase_grp_size = ( (uint64_t)dev->csd.erase_grp_size + 1U ) * ( (uint64_t)dev->csd.erase_grp_mult + 1U ) * 512U;
 	}
 
 	return( erase_grp_size );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int _mmc_switch( sdio_dev_t * const dev, uint32_t const cmdset, uint32_t const mode, uint32_t const index, uint32_t const value, uint32_t const timeout, uint32_t const wrdy )
 {
 	sdio_cmd_t		*cmd;
@@ -429,7 +436,7 @@ static int _mmc_switch( sdio_dev_t * const dev, uint32_t const cmdset, uint32_t 
 		return( ENOMEM );
 	}
 
-	rsp = ( timeout ) ? SCF_RSP_R1B : SCF_RSP_R1;
+	rsp = ( timeout != 0U ) ? SCF_RSP_R1B : SCF_RSP_R1;
 
 	sdio_setup_cmd( cmd, SCF_CTYPE_AC | rsp, MMC_SWITCH, ( mode << 24 ) | ( index << 16 ) | ( value << 8 ) | cmdset );
 
@@ -448,8 +455,10 @@ static int _mmc_switch( sdio_dev_t * const dev, uint32_t const cmdset, uint32_t 
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
 int mmc_switch( sdio_dev_t * const dev, uint32_t const cmdset, uint32_t const mode, uint32_t const index, uint32_t const value, uint32_t const timeout )
 {
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	return( _mmc_switch( dev, cmdset, mode, index, value, timeout, SDIO_TRUE ) );
 }
 
@@ -480,14 +489,14 @@ int mmc_rpmb_rw( sdio_dev_t * const dev, void * const pf, uint32_t const nf, uin
 	}
 
 	if( flgs == SCF_DIR_IN ) {
-		op = MMC_READ_MULTIPLE_BLOCK;
+		op = (int)MMC_READ_MULTIPLE_BLOCK;
 		flags = SCF_CTYPE_ADTC | SCF_DIR_IN | SCF_RSP_R1;
 	}
 	else {
 		if( ( flgs & SCF_SBC_RLW ) ) {
 			sbcflg = SBC_RL_WRITE;
 		}
-		op = MMC_WRITE_MULTIPLE_BLOCK;
+		op = (int)MMC_WRITE_MULTIPLE_BLOCK;
 		flags = SCF_CTYPE_ADTC | SCF_DIR_OUT | SCF_RSP_BUSY | SCF_RSP_R1;
 		memcpy( buf, pf, nf * RPMB_FRAME_SIZE );
 	}
@@ -499,11 +508,12 @@ int mmc_rpmb_rw( sdio_dev_t * const dev, void * const pf, uint32_t const nf, uin
 		acmd_caps = hc->caps & ( HC_CAP_ACMD23 | HC_CAP_ACMD12 );
 		hc->caps &= ~( HC_CAP_ACMD23 | HC_CAP_ACMD12 );
 
-		sge.sg_count   = RPMB_FRAME_SIZE * nf;
+		sge.sg_count   = (unsigned int)RPMB_FRAME_SIZE * nf;
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 		sge.sg_address = (paddr_t)buf;
-		sdio_setup_cmd( cmd, flags, op, 0 );
-		sdio_setup_cmd_io( cmd, flags, nf, RPMB_FRAME_SIZE, &sge, 1, NULL );
-		status = _sdio_send_cmd( dev, cmd, NULL, SDIO_TIME_DEFAULT * 5, 0 );
+		sdio_setup_cmd( cmd, flags, (unsigned int)op, 0 );
+		sdio_setup_cmd_io( cmd, flags, nf, (uint32_t)RPMB_FRAME_SIZE, &sge, 1, NULL );
+		status = _sdio_send_cmd( dev, cmd, NULL, SDIO_TIME_DEFAULT * 5U, 0 );
 
 			// Restore ACMD12/ACMD23 flag
 		hc->caps |= acmd_caps;
@@ -513,6 +523,7 @@ int mmc_rpmb_rw( sdio_dev_t * const dev, void * const pf, uint32_t const nf, uin
 		}
 	}
 	else {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: set_block_count failed", __func__ );
 	}
 
@@ -533,7 +544,14 @@ int mmc_gen_man_cmd( sdio_dev_t * const dev, const uint8_t op, void * const buf,
 	hc		= dev->hc;
 	dbuf	= NULL;
 
-	if( blkcnt > 1 ) return ( ENOTSUP );	// We only support maximum one block data
+	if( blkcnt > 1U ) return ( ENOTSUP );	// We only support maximum one block data
+
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	if( ( flgs & SCF_CTYPE_ADTC ) && ( buf == NULL ) ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: buf is NULL", __FUNCTION__ );
+		return ( EINVAL );
+	}
 
 	cmd = sdio_alloc_cmd( );
 	if( cmd == NULL ) {
@@ -546,37 +564,40 @@ int mmc_gen_man_cmd( sdio_dev_t * const dev, const uint8_t op, void * const buf,
 		if( blklen != SDIO_DFLT_BLKSZ ) {
 			status = _sdio_set_block_length( dev, blklen );
 			if( status != EOK ) {
+				//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 				sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_set_block_length", __FUNCTION__ );
 				sdio_free_cmd( cmd );
 				return( status );
 			}
 		}
 
-		dbuf = sdio_alloc( blklen * blkcnt );
+		dbuf = sdio_alloc( (size_t)blklen * blkcnt );
 		if( dbuf == NULL ) {
 			sdio_free_cmd( cmd );
 			return( ENOMEM );
 		}
 
-		if( !( flgs & SCF_DIR_IN ) ) {
-			memcpy( dbuf, buf, blklen * blkcnt );
+		if( ( flgs & SCF_DIR_IN ) == 0U ) {
+			memcpy( dbuf, buf, (size_t)blklen * blkcnt );
 		}
 
 		sge.sg_count	= blklen * blkcnt;
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 		sge.sg_address	= (paddr_t)dbuf;
 
 		sdio_setup_cmd_io( cmd, flgs & SCF_DATA_MSK, blkcnt, blklen, &sge, 1, NULL );
 	}
 
-	status = _sdio_send_cmd( dev, cmd, NULL, SDIO_TIME_DEFAULT * 5, 0 );
+	status = _sdio_send_cmd( dev, cmd, NULL, SDIO_TIME_DEFAULT * 5U, 0 );
 	if( ( flgs & SCF_CTYPE_ADTC ) ) {
-		if( ( status == EOK ) && ( flgs & SCF_DIR_IN ) ) {
-			memcpy( buf, dbuf, blklen * blkcnt );
+		if( ( status == EOK ) && (( flgs & SCF_DIR_IN ) != 0U) ) {
+			memcpy( buf, dbuf, (size_t)blklen * blkcnt );
 		}
-		sdio_free( dbuf, blklen * blkcnt );
+		sdio_free( dbuf, (size_t)blklen * blkcnt );
 		if( blklen != SDIO_DFLT_BLKSZ ) {
 			status = _sdio_set_block_length( dev, SDIO_DFLT_BLKSZ );
 			if( status != EOK ) {
+				//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 				sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_set_block_length", __FUNCTION__ );
 			}
 		}
@@ -595,6 +616,7 @@ int mmc_set_partition( sdio_dev_t *dev, const uint32_t partition )
 		return( EOK );
 	}
 
+	//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
 	status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_PART_CONFIG,
 				partition, MMC_PARTITION_SWITCH_TIMEOUT * dev->raw_ecsd[ECSD_PARTITION_SWITCH_TIME] );
 	if( status == EOK ) {
@@ -604,6 +626,7 @@ int mmc_set_partition( sdio_dev_t *dev, const uint32_t partition )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
 int mmc_sleep_awake( sdio_dev_t * const dev, const int flgs )
 {
 	struct sdio_cmd		*cmd;
@@ -618,16 +641,16 @@ int mmc_sleep_awake( sdio_dev_t * const dev, const int flgs )
 	arg		= dev->rca << 16;
 
 	if( flgs ) {
-		arg |= MMC_SA_SLEEP;
+		arg |= (uint32_t)MMC_SA_SLEEP;
 	}
 
 	sdio_setup_cmd( cmd, SCF_CTYPE_AC | SCF_RSP_R1B, MMC_SLEEP_AWAKE, arg );
 
 	status = _sdio_send_cmd( dev, cmd, NULL, SDIO_TIME_DEFAULT, 0 );
 	if( status == EOK ) {
-		if( !( dev->hc->caps & HC_CAP_BSY ) ) {
+		if( ( dev->hc->caps & HC_CAP_BSY ) == 0U ) {
 				// convert 100ns units to ms
-			delay( ( dev->ecsd.s_a_timeout + 10000 - 1 ) / 10000 );
+			delay( ( dev->ecsd.s_a_timeout + 10000U - 1U ) / 10000U );
 		}
 	}
 
@@ -676,9 +699,9 @@ int mmc_pwroff_notify( sdio_dev_t * const dev, int op, const int timeout )
 {
 	int				status;
 
-	if( ( status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_POWER_OFF_NOTIFICATION, op, timeout ) ) ) {
+	if( ( status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_POWER_OFF_NOTIFICATION, (uint32_t)op, (uint32_t)timeout ) ) ) {
 		if( ( status == ETIMEDOUT ) && ( op == ECSD_POWER_OFF_LONG ) ) {
-			delay( 10 * dev->raw_ecsd[ECSD_POWER_OFF_LONG_TIME] );
+			delay( (unsigned int)10 * dev->raw_ecsd[ECSD_POWER_OFF_LONG_TIME] );
 		}
 	}
 
@@ -694,36 +717,36 @@ uint64_t mmc_erase_timeout( sdio_dev_t * const dev, const uint32_t etype, const 
 
 	ecsd			= dev->raw_ecsd;
 	tmult			= MMC_ERASE_TIMEOUT;
-	erase_grp_size	= mmc_erase_grp_size( dev ) / 512;
+	erase_grp_size	= mmc_erase_grp_size( dev ) / 512U;
 
 	if( dev->ecsd.erase_grp_def ) {
 		switch( etype ) {
 			case MMC_ERASE_NORM:
-				tmult = MMC_ERASE_TIMEOUT * ecsd[ECSD_ERASE_MULT];
+				tmult = (uint32_t)MMC_ERASE_TIMEOUT * ecsd[ECSD_ERASE_MULT];
 				break;
 
 			case MMC_ERASE_TRIM:
 			case MMC_ERASE_DISCARD:
-				tmult = MMC_ERASE_TIMEOUT * ecsd[ECSD_TRIM_MULT];
+				tmult = (uint32_t)MMC_ERASE_TIMEOUT * ecsd[ECSD_TRIM_MULT];
 				break;
 
 			case MMC_ERASE_SECURE:
-				tmult = MMC_ERASE_TIMEOUT * ecsd[ECSD_ERASE_MULT] * ecsd[ECSD_SEC_ERASE_MULT];
+				tmult = (uint32_t)MMC_ERASE_TIMEOUT * ecsd[ECSD_ERASE_MULT] * ecsd[ECSD_SEC_ERASE_MULT];
 				break;
 
 			case MMC_ERASE_SECURE_TRIM:
 			case MMC_ERASE_SECURE_TRIM_PURGE:
-				tmult = MMC_ERASE_TIMEOUT * ecsd[ECSD_ERASE_MULT] * ecsd[ECSD_SEC_TRIM_MULT];
+				tmult = (uint32_t)MMC_ERASE_TIMEOUT * ecsd[ECSD_ERASE_MULT] * ecsd[ECSD_SEC_TRIM_MULT];
 				break;
 
 			default:
-				tmult = MMC_ERASE_TIMEOUT * ecsd[ECSD_ERASE_MULT];
+				tmult = (uint32_t)MMC_ERASE_TIMEOUT * ecsd[ECSD_ERASE_MULT];
 				break;
 		}
 	}
 
 		// +2 for potential TRIM/DISCARD aligment
-	timeout = tmult * ( ( nlba / erase_grp_size ) + 2 );
+	timeout = tmult * ( ( nlba / erase_grp_size ) + 2U );
 
 	timeout = max( timeout, MMC_ERASE_TIMEOUT_MIN );
 
@@ -748,31 +771,31 @@ int mmc_erase( sdio_dev_t * const dev, const uint32_t partition, const uint32_t 
 	}
 
 	while( nlba ) {
-		addr = ( dev->caps & DEV_CAP_HC ) ? lba : ( lba * dev->csd.blksz );
-		sdio_setup_cmd( cmd, SCF_CTYPE_AC | SCF_RSP_R1, MMC_TAG_ERASE_GROUP_START, addr );
+		addr = (( dev->caps & DEV_CAP_HC ) != 0U) ? lba : ( lba * dev->csd.blksz );
+		sdio_setup_cmd( cmd, SCF_CTYPE_AC | SCF_RSP_R1, MMC_TAG_ERASE_GROUP_START, (unsigned int)addr );
 		status = _sdio_send_cmd( dev, cmd, NULL, SDIO_TIME_DEFAULT, 0 );
 		if( status != EOK ) {
 			break;
 		}
 
 		timeout = mmc_erase_timeout( dev, flgs, nlba );
-		lba		+= nlba - 1;
-		nlba	-= nlba;
+		lba		+= (uint64_t)nlba - 1U;
+		nlba	= 0;
 
-		addr = ( dev->caps & DEV_CAP_HC ) ? lba : ( lba * dev->csd.blksz );
-		sdio_setup_cmd( cmd, SCF_CTYPE_AC | SCF_RSP_R1, MMC_TAG_ERASE_GROUP_END, addr );
+		addr = (( dev->caps & DEV_CAP_HC ) != 0U) ? lba : ( lba * dev->csd.blksz );
+		sdio_setup_cmd( cmd, SCF_CTYPE_AC | SCF_RSP_R1, MMC_TAG_ERASE_GROUP_END, (unsigned int)addr );
 		status = _sdio_send_cmd( dev, cmd, NULL, SDIO_TIME_DEFAULT, 0 );
 		if( status != EOK ) {
 			break;
 		}
 
 		sdio_setup_cmd( cmd, SCF_CTYPE_AC | SCF_RSP_R1B | SCF_WAIT_DRDY, MMC_ERASE, flgs );
-		status = _sdio_send_cmd( dev, cmd, NULL, timeout, 0 );
+		status = _sdio_send_cmd( dev, cmd, NULL, (uint32_t)timeout, 0 );
 		if( status != EOK ) {
 			break;
 		}
 
-		status = _sdio_wait_card_status( dev, NULL, CDS_READY_FOR_DATA | CDS_CUR_STATE_MSK, CDS_READY_FOR_DATA | CDS_CUR_STATE_TRAN, timeout );
+		status = _sdio_wait_card_status( dev, NULL, CDS_READY_FOR_DATA | CDS_CUR_STATE_MSK, CDS_READY_FOR_DATA | CDS_CUR_STATE_TRAN, (uint32_t)timeout );
 		if( status != EOK ) {
 			break;
 		}
@@ -783,6 +806,7 @@ int mmc_erase( sdio_dev_t * const dev, const uint32_t partition, const uint32_t 
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
 int mmc_send_ext_csd( sdio_dev_t * const dev, uint8_t * const csd )
 {
 	sdio_cmd_t		*cmd;
@@ -795,6 +819,7 @@ int mmc_send_ext_csd( sdio_dev_t * const dev, uint8_t * const csd )
 		return( ENOMEM );
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ecsd = sdio_alloc( MMC_EXT_CSD_SIZE );
 	if( ecsd == NULL ) {
 		sdio_free_cmd( cmd );
@@ -803,6 +828,7 @@ int mmc_send_ext_csd( sdio_dev_t * const dev, uint8_t * const csd )
 
 	sdio_setup_cmd( cmd, SCF_CTYPE_ADTC | SCF_RSP_R1, MMC_SEND_EXT_CSD, 0 );
 	sge.sg_count	= MMC_EXT_CSD_SIZE;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
 	sge.sg_address	= SDIO_DATA_PTR_P( ecsd );
 	sdio_setup_cmd_io( cmd, SCF_DIR_IN, 1, MMC_EXT_CSD_SIZE, &sge, 1, NULL );
 
@@ -817,6 +843,8 @@ int mmc_send_ext_csd( sdio_dev_t * const dev, uint8_t * const csd )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int mmc_set_relative_addr( sdio_dev_t * const dev, const uint32_t addr )
 {
 	sdio_cmd_t		*cmd;
@@ -834,6 +862,8 @@ static int mmc_set_relative_addr( sdio_dev_t * const dev, const uint32_t addr )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int mmc_send_op_cond( sdio_hc_t *hc, const uint32_t ocr, uint32_t *rocr )
 {
 	sdio_dev_t		*dev;
@@ -856,7 +886,7 @@ static int mmc_send_op_cond( sdio_hc_t *hc, const uint32_t ocr, uint32_t *rocr )
 			break;
 		}
 
-		if( !ocr ) {
+		if( ocr == 0U ) {
 			break;
 		}
 
@@ -867,19 +897,21 @@ static int mmc_send_op_cond( sdio_hc_t *hc, const uint32_t ocr, uint32_t *rocr )
 		delay( 10 );
 	}
 
-	if( rocr ) {
+	if( rocr != NULL ) {
 		*rocr = cmd->rsp[0];
 	}
 
 	sdio_free_cmd( cmd );
 
-	if( !retry ) {
+	if( retry == 0 ) {
 		status = ETIMEDOUT;
 	}
 
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int mmc_bus_test( sdio_dev_t * const dev, const uint32_t width )
 {
 	sdio_cmd_t				*cmd;
@@ -896,14 +928,16 @@ static int mmc_bus_test( sdio_dev_t * const dev, const uint32_t width )
 		return( ENOMEM );
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	data = sdio_alloc( width );
 	if( data == NULL ) {
 		sdio_free_cmd( cmd );
 		return( ENOMEM );
 	}
 
-	pattern			= ( width == 8 ) ? pattern8 : pattern4;
+	pattern			= ( width == 8U ) ? pattern8 : pattern4;
 	sge.sg_count	= width;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
 	sge.sg_address	= SDIO_DATA_PTR_P( data );
 	memcpy( data, pattern, width );
 	sdio_setup_cmd( cmd, SCF_CTYPE_ADTC | SCF_RSP_R1, MMC_BUSTEST_W, 0 );
@@ -914,8 +948,8 @@ static int mmc_bus_test( sdio_dev_t * const dev, const uint32_t width )
 	sdio_setup_cmd_io( cmd, SCF_DIR_IN, 1, width, &sge, 1, NULL );
 	status = _sdio_send_cmd( dev, cmd, NULL, SDIO_TIME_DEFAULT, 0 );
 	if( status == EOK ) {
-		for( idx = 0; idx < width / 4; idx++ ) {
-			if( ( pattern[idx] ^ data[idx] ) != 0xff ) {
+		for( idx = 0; idx < (int)width / 4; idx++ ) {
+			if( ( pattern[idx] ^ data[idx] ) != 0xffU ) {
 				status = EIO;
 				break;
 			}
@@ -927,6 +961,7 @@ static int mmc_bus_test( sdio_dev_t * const dev, const uint32_t width )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
 static uint32_t mmc_bus_width( sdio_dev_t * const dev, const int flg )
 {
 	sdio_hc_t	*hc;
@@ -945,13 +980,13 @@ static uint32_t mmc_bus_width( sdio_dev_t * const dev, const int flg )
 		return( BUS_WIDTH_1 );
 	}
 
-	if( !flg ) {
+	if( flg == 0 ) {
 		return( width );
 	}
 
 		// NOTE:  the BUSTEST_W seems to take about 3 seconds
-	for( ; width >= 4; width >>= 1 ) {
-		status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_BUS_WIDTH, width / 4, SDIO_TIME_DEFAULT );
+	for( ; width >= 4U; width >>= 1 ) {
+		status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_BUS_WIDTH, width / 4U, SDIO_TIME_DEFAULT );
 		if( status != EOK ) {
 			continue;
 		}
@@ -967,6 +1002,8 @@ static uint32_t mmc_bus_width( sdio_dev_t * const dev, const int flg )
 	return( BUS_WIDTH_1 );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int mmc_init_hs( sdio_hc_t *hc )
 {
 	sdio_dev_t		*dev;
@@ -981,11 +1018,13 @@ static int mmc_init_hs( sdio_hc_t *hc )
 	}
 
 	if( ( status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_HS_TIMING, ECSD_HS_TIMING_HS, SDIO_TIME_DEFAULT ) ) ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ECSD_HS_TIMING HS", __FUNCTION__ );
 		return( status );
 	}
 
 	if( ( status = sdio_timing( hc, TIMING_HS ) ) ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_timing (HS)", __FUNCTION__ );
 		return( status );
 	}
@@ -997,6 +1036,8 @@ static int mmc_init_hs( sdio_hc_t *hc )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int _mmc_init_hs200( sdio_hc_t *hc, const uint32_t bus_width )
 {
 	sdio_dev_t		*dev;
@@ -1007,8 +1048,9 @@ static int _mmc_init_hs200( sdio_hc_t *hc, const uint32_t bus_width )
 	status	= EINVAL;
 
 		// set bus width
-	bus_mode	= bus_width / 4;
+	bus_mode	= bus_width / 4U;
 	if( ( status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_BUS_WIDTH, bus_mode, SDIO_TIME_DEFAULT ) ) ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ext_csd_bus_width (%dbit)", __FUNCTION__, bus_width );
 		return( status );
 	}
@@ -1018,11 +1060,13 @@ static int _mmc_init_hs200( sdio_hc_t *hc, const uint32_t bus_width )
 		// set HS200
 	if( ( status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE,
 						ECSD_HS_TIMING, ( hc->drv_type << ECSD_HS_TIMING_DRV_TYPE_SHFT ) | ECSD_HS_TIMING_HS200, SDIO_TIME_DEFAULT ) ) ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ECSD_HS_TIMING HS200", __FUNCTION__ );
 		return( status );
 	}
 
 	if( ( status = sdio_timing( hc, TIMING_HS200 ) ) ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_timing (HS200)", __FUNCTION__ );
 		return( status );
 	}
@@ -1030,6 +1074,7 @@ static int _mmc_init_hs200( sdio_hc_t *hc, const uint32_t bus_width )
 	sdio_clock( hc, dev->ecsd.dtr_max_hs );
 
 	if( ( status = sdio_tune( hc, MMC_SEND_TUNING_BLOCK ) ) ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: tune failure", __FUNCTION__ );
 		return( status );
 	}
@@ -1037,6 +1082,7 @@ static int _mmc_init_hs200( sdio_hc_t *hc, const uint32_t bus_width )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
 static int mmc_init_hs200( sdio_hc_t *hc, const uint32_t bus_width )
 {
 	sdio_dev_t		*dev;
@@ -1045,16 +1091,18 @@ static int mmc_init_hs200( sdio_hc_t *hc, const uint32_t bus_width )
 	dev	= &hc->device;
 	status	= EINVAL;
 
-	if( ( dev->ecsd.card_type & ECSD_CARD_TYPE_HS200_1_2V ) && ( hc->caps & HC_CAP_SV_1_2V ) ) {
+	if( (( dev->ecsd.card_type & ECSD_CARD_TYPE_HS200_1_2V ) != 0U) && (( hc->caps & HC_CAP_SV_1_2V ) != 0U) ) {
 		status = sdio_signal_voltage( hc, SIGNAL_VOLTAGE_1_2 );
 		if( status != EOK ) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_signal_voltage 1.2V failure", __FUNCTION__ );
 		}
 	}
 
-	if( status && ( dev->ecsd.card_type & ECSD_CARD_TYPE_HS200_1_8V ) && ( hc->caps & HC_CAP_SV_1_8V ) ) {
+	if( (status != EOK) && (( dev->ecsd.card_type & ECSD_CARD_TYPE_HS200_1_8V ) != 0U) && (( hc->caps & HC_CAP_SV_1_8V ) != 0U) ) {
 		status = sdio_signal_voltage( hc, SIGNAL_VOLTAGE_1_8 );
 		if( status != EOK ) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_signal_voltage 1.8V failure", __FUNCTION__ );
 		}
 	}
@@ -1071,6 +1119,9 @@ static int mmc_init_hs200( sdio_hc_t *hc, const uint32_t bus_width )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int mmc_init_hs400es( sdio_hc_t *hc, const uint32_t bus_width )
 {
 	sdio_dev_t	*dev;
@@ -1080,16 +1131,18 @@ static int mmc_init_hs400es( sdio_hc_t *hc, const uint32_t bus_width )
     dev = &hc->device;
     status  = EINVAL;
 
-	if( ( dev->ecsd.card_type & ECSD_CARD_TYPE_HS400_1_2V ) && ( hc->caps & HC_CAP_SV_1_2V ) ) {
+	if( (( dev->ecsd.card_type & ECSD_CARD_TYPE_HS400_1_2V ) != 0U) && (( hc->caps & HC_CAP_SV_1_2V ) != 0U) ) {
 		status = sdio_signal_voltage( hc, SIGNAL_VOLTAGE_1_2 );
 		if( status != EOK ) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_signal_voltage 1.2V failure", __FUNCTION__ );
 		}
 	}
 
-	if( status && ( dev->ecsd.card_type & ECSD_CARD_TYPE_HS400_1_8V ) && ( hc->caps & HC_CAP_SV_1_8V ) ) {
+	if( (status != EOK) && (( dev->ecsd.card_type & ECSD_CARD_TYPE_HS400_1_8V ) != 0U) && (( hc->caps & HC_CAP_SV_1_8V ) != 0U) ) {
 		status = sdio_signal_voltage( hc, SIGNAL_VOLTAGE_1_8 );
 		if( status != EOK ) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_signal_voltage 1.8V failure", __FUNCTION__ );
 		}
 	}
@@ -1099,8 +1152,9 @@ static int mmc_init_hs400es( sdio_hc_t *hc, const uint32_t bus_width )
     }
 
  	   // set bus width
-    bus_mode    = bus_width / 4;
+    bus_mode    = bus_width / 4U;
     if( ( status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_BUS_WIDTH, bus_mode, SDIO_TIME_DEFAULT ) ) ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ext_csd_bus_width (%dbit)", __FUNCTION__, bus_width );
         return( status );
     }
@@ -1109,11 +1163,13 @@ static int mmc_init_hs400es( sdio_hc_t *hc, const uint32_t bus_width )
 
         // set HS
     if( ( status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_HS_TIMING, ECSD_HS_TIMING_HS, SDIO_TIME_DEFAULT ) ) ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ECSD_HS_TIMING (HS)", __FUNCTION__ );
         return( status );
     }
 
     if( ( status = sdio_timing( hc, TIMING_HS ) ) ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_timing (HS)", __FUNCTION__ );
         return( status );
     }
@@ -1122,17 +1178,20 @@ static int mmc_init_hs400es( sdio_hc_t *hc, const uint32_t bus_width )
 
         // set buswidth to 8bit DDR ES
     if( ( status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_BUS_WIDTH, ECSD_BUS_WIDTH_ES | ECSD_BUS_WIDTH_8 | ECSD_BUS_WIDTH_DDR, SDIO_TIME_DEFAULT ) ) ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ECDD_BUS_WIDTH (8bit ddr) with Enhanced Strobe", __FUNCTION__ );
         return( status );
     }
         // set HS400
     if( ( status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE,
                             ECSD_HS_TIMING, ( hc->drv_type << ECSD_HS_TIMING_DRV_TYPE_SHFT ) | ECSD_HS_TIMING_HS400, SDIO_TIME_DEFAULT ) ) ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ECSD_HS_TIMING (HS400)", __FUNCTION__ );
         return( status );
     }
 
     if( ( status = sdio_timing( hc, TIMING_HS400ES ) ) ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_timing (HS400ES)", __FUNCTION__ );
         return( status );
     }
@@ -1144,23 +1203,28 @@ static int mmc_init_hs400es( sdio_hc_t *hc, const uint32_t bus_width )
     return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int mmc_hs200_to_hs400( sdio_hc_t *hc )
 {
 	sdio_dev_t		*dev;
 	int			status;
 
 	dev	= &hc->device;
-	status	= EINVAL;
 
 		// set HS
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	status = _mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_HS_TIMING, ECSD_HS_TIMING_HS, SDIO_TIME_DEFAULT, SDIO_FALSE );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ECSD_HS_TIMING (HS)", __FUNCTION__ );
 		return( status );
 	}
 
 	status = sdio_timing( hc, TIMING_HS );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_timing (HS)", __FUNCTION__ );
 		return( status );
 	}
@@ -1169,12 +1233,14 @@ static int mmc_hs200_to_hs400( sdio_hc_t *hc )
 
 	status = _sdio_wait_card_status( dev, NULL, CDS_READY_FOR_DATA, CDS_READY_FOR_DATA, SDIO_TIME_DEFAULT );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: card not ready", __FUNCTION__ );
 	}
 
 		// set buswidth to 8bit DDR
 	status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_BUS_WIDTH, ECSD_BUS_WIDTH_8 | ECSD_BUS_WIDTH_DDR, SDIO_TIME_DEFAULT );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ECDD_BUS_WIDTH (8bit ddr)", __FUNCTION__ );
 		return( status );
 	}
@@ -1183,12 +1249,14 @@ static int mmc_hs200_to_hs400( sdio_hc_t *hc )
 	status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE,
 							ECSD_HS_TIMING, ( hc->drv_type << ECSD_HS_TIMING_DRV_TYPE_SHFT ) | ECSD_HS_TIMING_HS400, SDIO_TIME_DEFAULT );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ECSD_HS_TIMING (HS400)", __FUNCTION__ );
 		return( status );
 	}
 
 	status = sdio_timing( hc, TIMING_HS400 );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_timing (HS400)", __FUNCTION__ );
 		return( status );
 	}
@@ -1197,6 +1265,7 @@ static int mmc_hs200_to_hs400( sdio_hc_t *hc )
 
 	status = _sdio_wait_card_status( dev, NULL, CDS_READY_FOR_DATA, CDS_READY_FOR_DATA, SDIO_TIME_DEFAULT );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: card not ready", __FUNCTION__ );
 		return( status );
 	}
@@ -1207,6 +1276,7 @@ static int mmc_hs200_to_hs400( sdio_hc_t *hc )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
 static int mmc_init_hs400( sdio_hc_t *hc, const uint32_t bus_width )
 {
 	sdio_dev_t		*dev;
@@ -1215,18 +1285,20 @@ static int mmc_init_hs400( sdio_hc_t *hc, const uint32_t bus_width )
 	dev	= &hc->device;
 	status	= EINVAL;
 
-	if( ( dev->ecsd.card_type & ECSD_CARD_TYPE_HS400_1_2V ) &&
-			( dev->ecsd.card_type & ECSD_CARD_TYPE_HS200_1_2V ) && ( hc->caps & HC_CAP_SV_1_2V ) ) {
+	if( (( dev->ecsd.card_type & ECSD_CARD_TYPE_HS400_1_2V ) != 0U) &&
+			(( dev->ecsd.card_type & ECSD_CARD_TYPE_HS200_1_2V ) != 0U) && (( hc->caps & HC_CAP_SV_1_2V ) != 0U) ) {
 		status = sdio_signal_voltage( hc, SIGNAL_VOLTAGE_1_2 );
 		if( status != EOK ) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_signal_voltage 1.2V failure", __FUNCTION__ );
 		}
 	}
 
-	if( status && ( dev->ecsd.card_type & ECSD_CARD_TYPE_HS400_1_8V ) &&
-			( dev->ecsd.card_type & ECSD_CARD_TYPE_HS200_1_8V ) && ( hc->caps & HC_CAP_SV_1_8V ) ) {
+	if( (status != EOK) && (( dev->ecsd.card_type & ECSD_CARD_TYPE_HS400_1_8V ) != 0U) &&
+			(( dev->ecsd.card_type & ECSD_CARD_TYPE_HS200_1_8V ) != 0U) && (( hc->caps & HC_CAP_SV_1_8V ) != 0U) ) {
 		status = sdio_signal_voltage( hc, SIGNAL_VOLTAGE_1_8 );
 		if( status != EOK ) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_signal_voltage 1.8V failure", __FUNCTION__ );
 		}
 	}
@@ -1242,25 +1314,28 @@ static int mmc_init_hs400( sdio_hc_t *hc, const uint32_t bus_width )
 
 	status = mmc_hs200_to_hs400( hc );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch to hs400 failed", __FUNCTION__ );
 	}
 
 	return( status );
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
 static int mmc_hs400_to_hs200( sdio_hc_t *hc )
 {
 	sdio_dev_t		*dev;
 	int			status;
 
 	dev	= &hc->device;
-	status	= EINVAL;
 
 		// Reduce frequency to HS
 	sdio_clock( hc, DTR_MAX_HS52 );
 
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	status = _mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_HS_TIMING, ECSD_HS_TIMING_HS, SDIO_TIME_DEFAULT, SDIO_FALSE );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ECSD_HS_TIMING (HS)", __FUNCTION__ );
 		return( status );
 	}
@@ -1269,6 +1344,7 @@ static int mmc_hs400_to_hs200( sdio_hc_t *hc )
 
 	status = _sdio_wait_card_status( dev, NULL, CDS_READY_FOR_DATA, CDS_READY_FOR_DATA, SDIO_TIME_DEFAULT );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: card not ready", __FUNCTION__ );
 		return( status );
 	}
@@ -1276,18 +1352,21 @@ static int mmc_hs400_to_hs200( sdio_hc_t *hc )
 		// set buswidth to 8bit HS
 	status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_BUS_WIDTH, ECSD_BUS_WIDTH_8, SDIO_TIME_DEFAULT );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ECDD_BUS_WIDTH (8bit ddr)", __FUNCTION__ );
 		return( status );
 	}
 
 	status = _sdio_wait_card_status( dev, NULL, CDS_READY_FOR_DATA, CDS_READY_FOR_DATA, SDIO_TIME_DEFAULT );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: card not ready", __FUNCTION__ );
 		return( status );
 	}
 
 	status = sdio_timing( hc, TIMING_HS );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_timing (HS)", __FUNCTION__ );
 		return( status );
 	}
@@ -1296,18 +1375,21 @@ static int mmc_hs400_to_hs200( sdio_hc_t *hc )
 	status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE,
 						ECSD_HS_TIMING, ( hc->drv_type << ECSD_HS_TIMING_DRV_TYPE_SHFT ) | ECSD_HS_TIMING_HS200, SDIO_TIME_DEFAULT );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ECSD_HS_TIMING HS200", __FUNCTION__ );
 		return( status );
 	}
 
 	status = sdio_timing( hc, TIMING_HS200 );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_timing (HS200)", __FUNCTION__ );
 		return( status );
 	}
 
 	status = _sdio_wait_card_status( dev, NULL, CDS_READY_FOR_DATA, CDS_READY_FOR_DATA, SDIO_TIME_DEFAULT );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: card not ready", __FUNCTION__ );
 		return( status );
 	}
@@ -1323,7 +1405,7 @@ static int mmc_hs400_to_hs200( sdio_hc_t *hc )
 int mmc_retune( sdio_hc_t * const hc )
 {
 	int		status;
-	int		return_to_hs400;
+	bool	return_to_hs400;
 
 	return_to_hs400 = SDIO_FALSE;
 
@@ -1337,6 +1419,7 @@ int mmc_retune( sdio_hc_t * const hc )
 
 	status = sdio_tune( hc, MMC_SEND_TUNING_BLOCK );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: tune failure", __FUNCTION__ );
 		return( status );
 	}
@@ -1348,6 +1431,8 @@ int mmc_retune( sdio_hc_t * const hc )
 	return( status );
 }
 
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int mmc_init_ddr( sdio_hc_t *hc, const uint32_t bus_width )
 {
 	sdio_dev_t		*dev;
@@ -1357,21 +1442,23 @@ static int mmc_init_ddr( sdio_hc_t *hc, const uint32_t bus_width )
 
 	dev		= &hc->device;
 
-	sv		= ( ( dev->ecsd.card_type & ECSD_CARD_TYPE_DDR_1_2V ) && ( hc->caps & HC_CAP_SV_1_2V ) ) ?
+	sv		= ( (( dev->ecsd.card_type & ECSD_CARD_TYPE_DDR_1_2V ) != 0U) && (( hc->caps & HC_CAP_SV_1_2V ) != 0U) ) ?
 				SIGNAL_VOLTAGE_1_2 : SIGNAL_VOLTAGE_1_8;
 
 		// we only need to change voltage for 1_2V since 1_8V supports 1.8 to 3.3V
 	if( sv == SIGNAL_VOLTAGE_1_2 ) {
 		status = sdio_signal_voltage( hc, sv );
 		if( status != EOK ) {
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_signal_voltage %d failure", __FUNCTION__, sv );
 			return( status );
 		}
 	}
 
 		// set bus width/DDR
-	bus_mode = ( bus_width / 4 ) | ECSD_BUS_WIDTH_DDR;
+	bus_mode = ( bus_width / 4U ) | ECSD_BUS_WIDTH_DDR;
 	if( ( status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_BUS_WIDTH, bus_mode, SDIO_TIME_DEFAULT ) ) ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ECSD_BUS_WIDTH %x", __FUNCTION__, bus_mode );
 		return( status );
 	}
@@ -1384,6 +1471,8 @@ static int mmc_init_ddr( sdio_hc_t *hc, const uint32_t bus_width )
 	return( status );
 }
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
 static int mmc_init_bus( sdio_hc_t *hc )
 {
 	sdio_dev_t		*dev;
@@ -1395,22 +1484,22 @@ static int mmc_init_bus( sdio_hc_t *hc )
 	bus_width	= mmc_bus_width( dev, 0 );
 
 		// enable HS400ES if supported
-	if( ( dev->caps & DEV_CAP_HS400ES ) && ( dev->ecsd.dtr_max_hs > DTR_MAX_HS52 ) && bus_width >= BUS_WIDTH_8 ) {
+	if( (( dev->caps & DEV_CAP_HS400ES ) != 0U) && ( dev->ecsd.dtr_max_hs > DTR_MAX_HS52 ) && bus_width >= BUS_WIDTH_8 ) {
 		status = mmc_init_hs400es( hc, bus_width );
 	}
 
 		// enable HS400 if supported
-	if( !( dev->flags & DEV_FLAG_HS400ES ) && ( dev->caps & DEV_CAP_HS400 ) && ( dev->ecsd.dtr_max_hs > DTR_MAX_HS52 ) && bus_width >= BUS_WIDTH_8 ) {
+	if( (( dev->flags & DEV_FLAG_HS400ES ) == 0U) && (( dev->caps & DEV_CAP_HS400 ) != 0U) && ( dev->ecsd.dtr_max_hs > DTR_MAX_HS52 ) && bus_width >= BUS_WIDTH_8 ) {
 		status = mmc_init_hs400( hc, bus_width );
 	}
 
 		// enable HS200 if supported
-	if( !( dev->flags & ( DEV_FLAG_HS400 | DEV_FLAG_HS400ES ) ) && ( dev->caps & DEV_CAP_HS200 ) && ( dev->ecsd.dtr_max_hs > DTR_MAX_HS52 ) && bus_width >= BUS_WIDTH_4 ) {
+	if( (( dev->flags & ( DEV_FLAG_HS400 | DEV_FLAG_HS400ES ) ) == 0U) && (( dev->caps & DEV_CAP_HS200 ) != 0U) && ( dev->ecsd.dtr_max_hs > DTR_MAX_HS52 ) && bus_width >= BUS_WIDTH_4 ) {
 		status = mmc_init_hs200( hc, bus_width );
 	}
 
 		// enable HS if supported
-	if( !( dev->flags & ( DEV_FLAG_HS200 | DEV_FLAG_HS400 | DEV_FLAG_HS400ES ) ) && ( dev->caps & DEV_CAP_HS ) ) {
+	if( (( dev->flags & ( DEV_FLAG_HS200 | DEV_FLAG_HS400 | DEV_FLAG_HS400ES ) ) == 0U) && (( dev->caps & DEV_CAP_HS ) != 0U) ) {
 		status = mmc_init_hs( hc );
 	}
 
@@ -1420,10 +1509,11 @@ static int mmc_init_bus( sdio_hc_t *hc )
 				status = mmc_init_ddr( hc, bus_width );
 			}
 
-			if( !( dev->flags & DEV_FLAG_DDR ) ) {		// enable 4/8 bit mode
-				status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_BUS_WIDTH, bus_width / 4, SDIO_TIME_DEFAULT );
+			if( ( dev->flags & DEV_FLAG_DDR ) == 0U) {		// enable 4/8 bit mode
+				status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_BUS_WIDTH, bus_width / 4U, SDIO_TIME_DEFAULT );
 				if( status != EOK ) {
-					sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ECSD_BUS_WIDTH %x", __FUNCTION__, bus_width / 4 );
+					//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+					sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ECSD_BUS_WIDTH %x", __FUNCTION__, bus_width / 4U );
 				}
 				else {
 					sdio_bus_width( hc, bus_width );
@@ -1432,7 +1522,7 @@ static int mmc_init_bus( sdio_hc_t *hc )
 		}
 	}
 
-	if( !( dev->flags & ( DEV_FLAG_HS400ES | DEV_FLAG_HS400 | DEV_FLAG_HS200 | DEV_FLAG_HS ) ) ) {
+	if( ( dev->flags & ( DEV_FLAG_HS400ES | DEV_FLAG_HS400 | DEV_FLAG_HS200 | DEV_FLAG_HS ) ) == 0U) {
 			// we either have a device where dev->csd.spec_vers < CSD_SPEC_VER_4
 			// or all higher modes have failed, so set set max ls timing
 		sdio_timing( hc, TIMING_LS );
@@ -1441,6 +1531,7 @@ static int mmc_init_bus( sdio_hc_t *hc )
 
 	status = _sdio_set_block_length( dev, SDIO_DFLT_BLKSZ );
 	if( status != EOK ) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: sdio_set_block_length", __FUNCTION__ );
 		return( status );
 	}
@@ -1448,6 +1539,10 @@ static int mmc_init_bus( sdio_hc_t *hc )
     return( status );
 }
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_CYCLE_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
 int mmc_init_device( sdio_hc_t *hc, const uint32_t ocr, const int flgs )
 {
 	sdio_dev_t					*dev;
@@ -1476,7 +1571,7 @@ int mmc_init_device( sdio_hc_t *hc, const uint32_t ocr, const int flgs )
 
 	dev		= &hc->device;
 
-	if( !( hc->flags & HC_FLAG_SKIP_PWRUP ) ) {
+	if( ( hc->flags & HC_FLAG_SKIP_PWRUP ) == 0U ) {
 		if( ( status = sdio_go_idle( hc ) ) ) {
 			return( status );
 		}
@@ -1492,7 +1587,7 @@ int mmc_init_device( sdio_hc_t *hc, const uint32_t ocr, const int flgs )
 		return( status );
 	}
 
-	if( flgs && memcmp( dev->raw_cid, cid, sizeof( cid ) ) ) {
+	if( (flgs != 0) && (memcmp( dev->raw_cid, cid, sizeof( cid ) ) != 0) ) {
 		return( ENXIO );
 	}
 
@@ -1506,7 +1601,7 @@ int mmc_init_device( sdio_hc_t *hc, const uint32_t ocr, const int flgs )
 
 	sdio_bus_mode( hc, BUS_MODE_PUSH_PULL );
 
-	if( !flgs ) {
+	if( flgs == 0 ) {
 		status = sdio_send_csd( dev, dev->raw_csd );
 		if( status != EOK ) {
 			return( status );
@@ -1533,7 +1628,7 @@ int mmc_init_device( sdio_hc_t *hc, const uint32_t ocr, const int flgs )
 	}
 
 	if( dev->csd.spec_vers >= CSD_SPEC_VER_4 ) {
-		if( !flgs ) {
+		if( flgs == 0 ) {
 			status = mmc_send_ext_csd( dev, dev->raw_ecsd );
 			if( status != EOK ) {
 				return( status );
@@ -1545,9 +1640,10 @@ int mmc_init_device( sdio_hc_t *hc, const uint32_t ocr, const int flgs )
 			}
 		}
 
-		if( ( dev->raw_ecsd[ECSD_ERASE_GRP_SIZE] && dev->raw_ecsd[ECSD_ERASE_MULT] ) ) {
+		if( ( dev->raw_ecsd[ECSD_ERASE_GRP_SIZE] != 0U) && (dev->raw_ecsd[ECSD_ERASE_MULT] != 0U) ) {
 			status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_ERASE_GRP_DEF, ECSD_EGD_EN, SDIO_TIME_DEFAULT );
 			if( status != EOK ) {
+				//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 				sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ext_csd_erase_grp_def", __FUNCTION__ );
 				return( status );
 			}
@@ -1562,13 +1658,14 @@ int mmc_init_device( sdio_hc_t *hc, const uint32_t ocr, const int flgs )
 		if( ( dev->raw_ecsd[ECSD_HPI_FEATURES] & EXT_HPI_FEATURES_SUPPORTED ) ) {
 			status = mmc_switch( dev, MMC_SWITCH_CMDSET_DFLT, MMC_SWITCH_MODE_WRITE, ECSD_HPI_MGMT, ECSD_HPI_MGMT_EN, SDIO_TIME_DEFAULT );
 			if( status != EOK ) {
+				//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 				sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: switch ECSD_HPI_MGMT", __FUNCTION__ );
 				return( status );
 			}
 		}
 	}
 
-	if( !flgs ) {
+	if( flgs == 0 ) {
 		errata = sdio_device_errata( dev, mmc_errata );
 		if( errata != NULL ) {
 			sdio_reconcile_errata( dev, errata );
@@ -1578,8 +1675,8 @@ int mmc_init_device( sdio_hc_t *hc, const uint32_t ocr, const int flgs )
 		}
 	}
 
-	dev->wp_size	= mmc_wp_grp_size( dev );
-	dev->erase_size	= mmc_erase_grp_size( dev );
+	dev->wp_size	= (unsigned int)mmc_wp_grp_size( dev );
+	dev->erase_size	= (unsigned int)mmc_erase_grp_size( dev );
 
 	if( ( status = mmc_init_bus( hc ) ) ) {	// set bus width/timing
 		return( status );
@@ -1588,6 +1685,7 @@ int mmc_init_device( sdio_hc_t *hc, const uint32_t ocr, const int flgs )
 	return( status );
 }
 
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 int mmc_bus_error( sdio_dev_t *dev )
 {
 	sdio_ecsd_t		*ecsd;
@@ -1636,6 +1734,7 @@ int mmc_ident( sdio_hc_t *hc )
 	dev			= &hc->device;
 
 	if( ( hc->flags & HC_FLAG_SKIP_PWRUP ) ) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		if( ( mmc_init_device( hc, dev->ocr, SDIO_FALSE ) ) == EOK ) {
 			return( EOK );
 		}
@@ -1656,6 +1755,7 @@ int mmc_ident( sdio_hc_t *hc )
 		return( status );
 	}
 
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	status = mmc_init_device( hc, dev->ocr, SDIO_FALSE );
 	if( status != EOK ) {
 		return( status );

@@ -25,7 +25,10 @@
 #include "bpu_core.h"
 #include "bpu_ctrl.h"
 #include "bpu_core_hp.h"
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#include "hobot_j6b_rst.h"
+#include "hb_pd_reset_notify.h"
+#endif
 
 /* Use for diagnose report payload code */
 #define DIAG_ID	211
@@ -596,6 +599,64 @@ static int32_t check_core_ready(struct bpu_core_hp *core_hp)
 }
 
 /**
+ * @brief Get bpu core firmware heartbeat timestamp
+ *
+ * @param[in] core: bpu core  struct pointer
+ *
+ * @retval >0: timestamp
+ * @retval =0: get core timestamp failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+uint64_t bpu_core_fw_heartbeat_timestamp(struct bpu_core *core)
+{
+	int32_t retry_times = 0;
+	volatile uint64_t timestamp = 0;
+	volatile uint64_t timestamp_temp = 0;
+	struct bpu_core_hp *core_hp;
+
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+	if (core == NULL) {
+		return -EINVAL;
+	}
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+	core_hp = (struct bpu_core_hp *)core->hyper;
+	if (core_hp == NULL) {
+		return 0;
+	}
+
+	retry_times = CHECK_READY_TIMES;
+	do {
+
+		timestamp = ((uint64_t)bpu_core_hp_readl(core_hp, REG_BPU_SYS_REG_DUMMY2) << 32) | (uint64_t)bpu_core_hp_readl(core_hp, REG_BPU_SYS_REG_DUMMY3) ;
+		timestamp_temp = ((uint64_t)bpu_core_hp_readl(core_hp, REG_BPU_SYS_REG_DUMMY2) << 32) | (uint64_t)bpu_core_hp_readl(core_hp, REG_BPU_SYS_REG_DUMMY3) ;
+		//coverity[misra_c_2012_rule_13_2_violation:SUPPRESS] ## violation reason SYSSW_V_13.2_04
+		if (timestamp == timestamp_temp) {
+			break;
+		}
+		retry_times--;
+	} while(retry_times > 0);
+
+	if (retry_times <= 0) {
+#ifdef __linux__
+		dev_err(core_hp->dev, "Get bpu fw timestamp failed(0x%x)(0x%x)\n",
+				bpu_core_hp_readl(core_hp, REG_BPU_SYS_REG_DUMMY2),
+				bpu_core_hp_readl(core_hp, REG_BPU_SYS_REG_DUMMY3));
+#endif
+		return 0;
+	}
+
+	return timestamp;
+}
+EXPORT_SYMBOL(bpu_core_fw_heartbeat_timestamp);
+/**
  * @brief reset bpu core use count in hyper
  *
  * @param[in] core_hp: bpu core hyper struct pointer
@@ -761,6 +822,9 @@ int32_t bpu_core_hp_enable(struct bpu_core *core)
 			bpu_core_reset_use_count(core_hp);
 			return ret;
 		}
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		hb_reset_notify(RST_IDX_BPU, 0);
+#endif
 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 		(void)bpu_core_l2dma_iommu_domain_info_get(core);
@@ -843,6 +907,10 @@ int32_t bpu_core_hp_disable(struct bpu_core *core)
 			}
 		} while(((tmp_val & (uint32_t)BPU_STATUS_LOWPOWER_MASK) != 0u) && (delay_count < STATUS_CHECK_TIMES));
 		if (delay_count < STATUS_CHECK_TIMES) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			// disable cmm first
+			hb_reset_notify(RST_IDX_BPU, 1);
+#endif
 			bpu_core_hp_writel(core_hp, 0x0, 0x0);
 #if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
 			bpu_core_hp_writel(core_hp, 0x42335541, REG_BPU_CTRL_PASSWORD);

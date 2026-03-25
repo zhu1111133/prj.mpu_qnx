@@ -489,11 +489,13 @@ err_unprepare_pix_clk:
 	clk_disable_unprepare(hw->pix_clk);
 #else
 #ifndef CONFIG_DISP_SPARKLER_DEBUG
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	clk_disable_unprepare(hw->axi_clk);
 err_unprepare_apb_clk:
 	clk_disable_unprepare(hw->apb_clk);
 err_unprepare_dpi_clk:
 	clk_disable_unprepare(hw->dpi_clk);
+#endif
 #endif
 #endif
 
@@ -1363,7 +1365,7 @@ int32_t dc_hw_plane_commit(struct dc_hw *hw, uint32_t layer)
 	uint32_t idu_index = 0;
 
 	if (IS_ERR_OR_NULL(hw)) {
-		IDU_ERR("[P%d]struct dc_hw is NULL or ERR\n", hw->port);
+		IDU_ERR("struct dc_hw is NULL or ERR\n");
 		return -EINVAL;
 	}
 

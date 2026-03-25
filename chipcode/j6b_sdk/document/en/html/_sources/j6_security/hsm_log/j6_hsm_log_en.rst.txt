@@ -10,7 +10,7 @@ Currently, only HSM logs generated after the HSM log service starts are stored. 
 
 |image1|
 
-After the kernel starts, the HSM log service is launched. It initializes the log buffer and notifies the HSM to write the logs. The HSM log service periodically calls the optee interface to retrieve the logs. optee fetches the logs from DDR and returns them. The HSM log service then stores the logs in the /log partition.
+After the kernel starts, the HSM log service is launched. It initializes the log buffer and notifies the HSM to write the logs. The HSM log service periodically calls the OP-TEE interface to retrieve the logs. OP-TEE fetches the logs from DDR and returns them. The HSM log service then stores the logs in the /log partition.
 
 Usage Instructions
 =====================================================
@@ -21,19 +21,10 @@ You can check the status of the HSM log service using the following command:
 
 .. code:: shell
 
-    root@hobot:~# systemctl status hobot-log-hsm.service
-    ● hobot-log-hsm.service - Hobot log hsm
-         Loaded: loaded (/lib/systemd/system/hobot-log-hsm.service; enabled; preset: enabled)
-         Active: active (running) since Sun 2024-06-16 17:44:34 CST; 11h ago
-       Main PID: 1377 (hobot-init-hb_h)
-            Tasks: 3 (limit: 2087)
-         Memory: 6.1M
-         CGroup: /system.slice/hobot-log-hsm.service
-                 ├─1377 /bin/bash /usr/bin/hobot-init-hb_hsm_log_server.sh
-                 ├─1380 /bin/bash /usr/bin/hobot-log-start hsm
-                 └─1381 hsm_log -f /log/hsm/message -r 2048 -n 200
-    
-    Jun 16 17:44:34 hobot systemd[1]: Started hobot-log-hsm.service - Hobot log hsm.
+    root@hobot:/# ps -ef |grep hsm
+    0    2195513          1  - 00:00 ?        00:00:00 /bin/sh /system/bin/hobot-log-start hsm
+    0    2236482    2195513  - 00:00 ?        00:01:43 hsm_log -f /log/hsm/message -r 1024 -n 30
+    0 1375977547    1249329  - 23:21 ?        00:00:00 grep hsm
 
 To view the current HSM logs, you can use the following command:
 

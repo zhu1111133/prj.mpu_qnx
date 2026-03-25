@@ -25,7 +25,6 @@ General 页面
 
 * Provide I2c VersionInfo API：是否提供I2c Version API；
 * I2c Development Error Detection：错误检测支持；
-* I2c Enable User Mode Support：使能用户模式（预留宏）；
 * I2c Multicore Support：多核支持；
 * I2c DMA Support：DMA支持；
 * I2c Deadlock Inside Recovery Support：总线死锁后自动恢复支持；
@@ -55,7 +54,7 @@ I2cChannel 页面
 
 * I2c Channel ID: 标识ID；
 * I2c Hardware channel: 物理通道，对应每一个具体的I2c；
-* I2c Master/Slave configuration: Master模式或Slave模式选择；
+* I2c Master/Slave configuration: 模式选择（目前只支持Master模式）；
 * I2c Address Mode: I2c地址模式选择，七位地址或十位地址；
 * I2c Speed Mode: 三种速率模式选择（目前驱动不支持HIGH SPEED模式）；
 * I2c Slave Address : 如果是Slave模式，需要为其配置Slave地址，供其他Master通信；
@@ -144,7 +143,7 @@ Memmap
 
 此功能依赖EcuC模块，请参考 :ref:`Resource及EcuC用户手册 <section-resource-ecuc>` 首先对该模块进行配置。
 
-I2c模块支持多核配置，可通过“I2cEcucPartionRef”配置引脚可映射的Ecuc分区。当启用多核时：
+I2c模块支持多核配置，可通过“I2cEcucPartitionRef”配置引脚可映射的Ecuc分区。当启用多核时：
 
 - 在模块内部，使用API I2c_GetCoreID()返回运行核的CoreID；
 - 若启用了DET错误上报，模块将检查当前资源是否在核上可用；
@@ -156,12 +155,12 @@ I2c模块支持多核配置，可通过“I2cEcucPartionRef”配置引脚可映
 
 如要配置Ecuc Partition，首先需要在Ecuc模块添加Partition。
 
-然后在I2c模块里的I2cEcucPartionRef添加对应Partition，下图示例添加了Partition 0和Partition 1，即I2c的初始化函数可以在核0或者核1上进行。
+然后在I2c模块里的I2cEcucPartitionRef添加对应Partition，下图示例添加了Partition 0和Partition 1，即I2c的初始化函数可以在核0或者核1上进行。
 
 .. image:: media/i2c_multicore_0.png
     :align: center
 
-最后在I2c模块里的I2cChannelEcucPartionRef添加对应Partition，下图示例添加了Partition 0，即该I2c总线的通信接口只能在核0上调用。
+最后在I2c模块里的I2cChannelEcucPartitionRef添加对应Partition，下图示例添加了Partition 0，即该I2c总线的通信接口只能在核0上调用。
 
 .. image:: media/i2c_multicore_1.png
     :align: center

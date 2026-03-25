@@ -2300,7 +2300,7 @@ struct ion_handle *ion_alloc(struct ion_client *client, size_t len,
 		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		//get_task_comm(private_buffer->task_comm, current->group_leader);
-		snprintf(private_buffer->task_comm, TASK_COMM_LEN, "%s", client->name);
+		(void)snprintf(private_buffer->task_comm, sizeof(private_buffer->task_comm), "%s", client->name);
 		//private_buffer->hb_pid = task_pid_nr(current);
 	}
 
@@ -2407,7 +2407,7 @@ struct ion_handle *ion_alloc(struct ion_client *client, size_t len,
 	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	//(void)get_task_comm(buffer->task_comm, current->group_leader);
-	snprintf(buffer->task_comm, TASK_COMM_LEN, "%s", client->name);
+	(void)snprintf(buffer->task_comm, sizeof(buffer->task_comm), "%s", client->name);
 	//buffer->hb_pid = task_pid_nr(current);
 
 	handle = ion_handle_create(client, buffer);
@@ -4404,11 +4404,11 @@ struct ion_client *ion_client_create(struct ion_device *dev,
 	client->group_datas = RB_ROOT;
 	//client->task = task;
 	//client->hb_pid = gettid();
-	snprintf(client->name, sizeof(client->name), "%s", name);
+	(void)snprintf(client->name, sizeof(client->name), "%s", name);
 
 	down_write(&dev->lock);
 	client->display_serial = ion_get_client_serial(&dev->clients, (const unsigned char *)name);
-	snprintf(client->display_name, sizeof(client->display_name), "%s-%d",
+	(void)snprintf(client->display_name, sizeof(client->display_name), "%s-%d",
 		name, client->display_serial);
 	p = &dev->clients.rb_node;
 	while (*p != NULL) {
@@ -5701,6 +5701,7 @@ int32_t hb_mem_server_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_04
 		memcpy((void *)&data, _DEVCTL_DATA(msg->i), IOCPARM_LEN((uint64_t)msg->i.dcmd));
 	}
 	ret = 0;
@@ -5794,7 +5795,7 @@ int32_t hb_mem_server_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB
 		struct ion_handle *handle;
 		MEMLOG(TRACE, "%s <%s:%d> ION_IOC_IMPORT = 0x%x(%d).\n", TAG, __FUNCTION__, __LINE__, cmd, user_pid);
 		handle = ion_import_dma_buf(client, data.ion_fd.hb_fd);
-		if (IS_ERR(handle))
+		if (IS_ERR_OR_NULL(handle))
 			ret = (int)PTR_ERR(handle);
 		else
 			data.ion_fd.handle = handle->id;
@@ -6324,6 +6325,8 @@ RESMSG_OUT:
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		// coverity[overrun:SUPPRESS]
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_04
+		//coverity[cert_arr38_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_arr38_01
 		memcpy(_DEVCTL_DATA(msg->i), (void *)&data, _IOC_SIZE((uint64_t)cmd));
 	}
 

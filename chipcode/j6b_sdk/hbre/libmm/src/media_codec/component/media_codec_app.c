@@ -152,13 +152,14 @@ Int32 MCAppInitLocked(media_codec_id_t codecId)
 				return HB_MEDIA_ERR_UNKNOWN;
 			}
 			//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
+			//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 			fmPath = osal_getenv(s_systemEnv);
-			snprintf(s_appCtx[type].fwPath, MAX_FILE_PATH, "%s%s%s",
+			(void)snprintf(s_appCtx[type].fwPath, sizeof(s_appCtx[type].fwPath), "%s%s%s",
 				fmPath, "/", fmName);
 			//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 			if (access(s_appCtx[type].fwPath, R_OK) != 0) {
 				fmPath = s_fmPath;
-				snprintf(s_appCtx[type].fwPath, MAX_FILE_PATH, "%s%s%s",
+				(void)snprintf(s_appCtx[type].fwPath, sizeof(s_appCtx[type].fwPath), "%s%s%s",
 					fmPath, "/", fmName);
 				if (access(s_appCtx[type].fwPath, R_OK) != 0) {
 					VLOG(ERR, "%s <%s:%d> [HW%02d] No fimware %s in %s or env %s(%s)\n", FILE_TAG, __FUNCTION__, __LINE__,
@@ -266,7 +267,9 @@ Int32 MCAppAddTaskLocked(MCTaskContext * taskCtx)
 #else
 	taskCtx->chip_id = CHIP_ID_NONE;
 #endif
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_01
 	s_appCtx[type].taskList[id] = taskCtx;
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_01
 	s_appCtx[type].taskListKey[id] = key;
 	s_appCtx[type].numTasks++;
 	VLOG(INFO, "%s Success to add codec task(task=%p, core=%d, inst=%d) to app(total task=%d).\n",

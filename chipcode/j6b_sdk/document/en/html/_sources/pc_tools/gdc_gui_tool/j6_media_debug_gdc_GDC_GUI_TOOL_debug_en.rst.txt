@@ -15,15 +15,15 @@ GDC Tool Startup
 
 Installation Environment: Install Node.js first. Refer to the official website for installation instructions.
 
-Installation Dependency: In the Windows command line, go to the directory of the tool file (e.g., gdc-tool-gui-xxxx-windows) released by GDC and run npm install -production.
+Installation Dependency: In the Windows command line, go to the directory of the tool file (e.g., gdc-tool-gui-xxxx-windows) released by GDC and run npm install \-\-production.
 
 Application Startup: In the Windows command line, go to the file directory (e.g., gdc-tool-gui-xxxx-windows), run node app.js, and access \ http://localhost:3000/\ using Chrome browser.
 
 2. Linux
 
-Installation Environment: apt install nodejs-legacy
+Installation Environment: apt install nodejs
 
-Installation Dependency: In the file directory, run npm install -production.
+Installation Dependency: In the file directory, run npm install \-\-production.
 
 Application Startup: Run node app.js and access \ http://localhost:3000/\.
 
@@ -325,6 +325,11 @@ Keystone+Dewarping
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 [Function Description]
+
+First perform the Keystone transformation and then the Equidistant transformation. \
+Keystone distortion occurs when an image is projected onto an inclined surface, resulting in the image no longer being rectangular but trapezoidal. \
+The distortion parameters include the left base angle of the trapezoid and the right base angle of the trapezoid. \
+The remaining parameters are the same as those for the Equidistant transformation.
 
 |image22|
 

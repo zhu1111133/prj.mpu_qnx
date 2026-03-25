@@ -37,6 +37,10 @@ fastboot_flash_recovery() {
 		return
 	fi
 
+	if [ $lifecycle -ge 4 ]; then
+		return
+	fi
+
 	echo "this will flash recovery img to target device"
 	fastboot oem runcommand:setenv fastboot.recoverymode yes
 
@@ -294,23 +298,23 @@ fastboot_flash_app() {
 	if [ x"${slot_b}" == x"true" ];then
 		fastboot flash -S 32M bsw_b "${img_dir}/bsw.img"
 	fi
-	
+
 	if [ x"${slot_a}" == x"true" ];then
 		fastboot flash -S 32M dataset_a "${img_dir}/dataset.img"
 	fi
 	if [ x"${slot_b}" == x"true" ];then
 		fastboot flash -S 32M dataset_b "${img_dir}/dataset.img"
-	fi	
+	fi		
 }
 
 fastboot_flash_calib() {
 	if [ x"${mode_calib}" == x"false" ];then
 		return
 	fi
-	echo "this will flash calibration image"
+	echo "this will flash calibration and static configuration image"
 	fastboot oem interface:blk
 
-	fastboot flash -S 32M calib "${img_dir}/calib.img"
+	fastboot flash -S 32M calib "${img_dir}/calib_static.img"
 }
 
 mode_disk=" "

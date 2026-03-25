@@ -67,6 +67,8 @@
 
 #define DMA_TRANSFER_TIMEOUT_MS		1000	//1s
 
+#define HBMEM_THREAD_STACK_SIZE		(32 * 1024)
+
 #define HOBOT_ION_IN_RANGE(addr, start, len) ((addr) >= (start) && (addr) < ((start) + (len)))
 
 /**
@@ -1391,7 +1393,7 @@ static int32_t hb_mem_server_open(resmgr_context_t *ctp, io_open_t *msg,
 	}
 
 	if (get_process_name_by_pid(ctp->info.pid, debug_name, (int32_t)sizeof(debug_name))) {
-        snprintf(debug_name, sizeof(debug_name), "%u", ctp->info.pid);
+        (void)snprintf(debug_name, sizeof(debug_name), "%u", ctp->info.pid);
     }
 
 	client = ion_client_create(dev, debug_name); //这个函数需要check
@@ -1530,6 +1532,7 @@ struct hobot_ion * hb_mem_server_init(uint32_t default_perm)
 	struct hobot_ion *mem_server;
 	struct hb_mem_attr *mem_attr;
 	thread_pool_attr_t pool_attr;
+	pthread_attr_t pattr;
 	thread_pool_t *tpp;
 	int32_t i;
 	//int32_t j;
@@ -1622,6 +1625,10 @@ struct hobot_ion * hb_mem_server_init(uint32_t default_perm)
 	pool_attr.increment = 1;
 	pool_attr.maximum = 50;
 	pool_attr.tid_name = "hbmem_thread_pool";
+	pool_attr.attr = &pattr;
+
+	pthread_attr_init(pool_attr.attr);
+	pthread_attr_setstacksize(pool_attr.attr, HBMEM_THREAD_STACK_SIZE);
 
 	if((tpp = thread_pool_create(&pool_attr, POOL_FLAG_EXIT_SELF)) == NULL) {
 		for (i = 0; (size_t)i < ARRAY_SIZE(hobot_heaps); i++) {

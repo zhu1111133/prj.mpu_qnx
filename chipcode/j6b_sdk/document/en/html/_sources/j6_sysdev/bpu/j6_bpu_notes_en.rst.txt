@@ -5,4 +5,5 @@ BPU Usage Notes
 
    1. Forcibly exiting or powering off during BPU task processing may cause bus abnormalities or FUSA errors. When BPU is in a normal state, safe exit or power-off must be performed under the condition that no tasks are processing at BPU underlying layer. For example, the operation should be executed after waiting for the set BPU tasks to be completely processed.
    2. power_enable in sysfs is used for debugging functions. During normal operation, direct use of this node to operate BPU should be avoided.
+   3. During restart or shutdown procedures, unexpected resource behavior may cause abnormal log entries. Such log entries can be safely ignored as long as they do not affect business processes.
 

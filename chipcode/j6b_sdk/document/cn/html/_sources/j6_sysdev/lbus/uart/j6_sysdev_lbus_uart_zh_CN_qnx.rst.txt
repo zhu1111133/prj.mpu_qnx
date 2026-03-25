@@ -1,19 +1,18 @@
 UART使用说明
 ===============
 
-J6X芯片只有1路uart，即uart0。当uart0作为调试控制台使用时，需要通过控制Bootstrip pin决定波特率为115200或921600；
-当uart0用作数据传输功能时，支持用户通过软件配置为各种波特率，常用波特率为921600。uart0支持硬件流控功能。
+J6X芯片只有1路UART，即UART0。目前只将这一路UART作为控制台debug使用。
 
 代码路径
 -----------
 
 .. code:: text
 
-   hardware/bsp-qnx/src/hardware/devc/ser8250/main.c     #uart驱动主函数入口
-   hardware/bsp-qnx/src/hardware/devc/ser8250/init.c     #uart驱动初始化
-   hardware/bsp-qnx/src/hardware/devc/ser8250/options.c  #uart options处理
-   hardware/bsp-qnx/src/hardware/devc/ser8250/intr.c     #uart中断处理
-   hardware/bsp-qnx/src/hardware/devc/ser8250/tto.c      #uart端口操作
+   hardware/bsp-qnx/src/hardware/devc/ser8250/main.c     #UART驱动主函数入口
+   hardware/bsp-qnx/src/hardware/devc/ser8250/init.c     #UART驱动初始化
+   hardware/bsp-qnx/src/hardware/devc/ser8250/options.c  #UART options处理
+   hardware/bsp-qnx/src/hardware/devc/ser8250/intr.c     #UART中断处理
+   hardware/bsp-qnx/src/hardware/devc/ser8250/tto.c      #UART端口操作
 
 UART设备配置
 ------------------
@@ -22,12 +21,9 @@ QNX下UART硬件配置是通过命令行参数传入。
 
 .. code:: text
 
-   devc-ser8250-dw -b576000 -c18000000/16 -e -F 0x25005000^2,125
+   devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x25005000^2,125
 
-使用示例
------------
-
-检查uart节点
+检查UART节点
 ~~~~~~~~~~~~~~~
 
 .. code:: text
@@ -64,4 +60,4 @@ QNX下UART硬件配置是通过命令行参数传入。
 
 注意事项
 -----------
-由于UART本身功能限制，尽量不要在U-boot读秒之前（出现“Hit any key to stop autoboot”字样之前）频繁使用串口，否则可能会导致UART波特率设置出错的问题。
+由于UART本身功能限制，不要在U-Boot读秒之前（出现“Hit any key to stop autoboot”字样之前）频繁使用串口，否则可能会导致UART波特率设置出错的问题。

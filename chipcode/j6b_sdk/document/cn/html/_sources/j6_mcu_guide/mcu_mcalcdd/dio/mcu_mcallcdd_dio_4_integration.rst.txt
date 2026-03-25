@@ -35,7 +35,7 @@ channel group仅需配置Offset和Bit Number即可。Mask可通过点击配置�
 初始化和调度
 ---------------------------------------------------------------------
 通用I/O引脚的初始化不在DIO模块中。
-驱动程序的范围内，应由端口驱动程序完成。DIO驱动应该在PORT驱动初始化后使用。
+驱动程序的初始化应由PORT驱动完成。DIO驱动应该在PORT驱动初始化后使用。
 DIO 模块没有需要调度的函数。
 
 时序图
@@ -73,17 +73,17 @@ Memmap
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
 | DIO_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration Data | End of Memory Section for Config Data.                                                                     |     |
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| DIO_START_SEC_CODE                    | Code               | Start of memory Sectionfor Code.                                                                           |     |
+| DIO_START_SEC_CODE                    | Code               | Start of memory Section for Code.                                                                          |     |
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| DIO_STOP_SEC_CODE                     | Code               | End of memory Section forCode.                                                                             |     |
+| DIO_STOP_SEC_CODE                     | Code               | End of memory Section for Code.                                                                            |     |
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
 | DIO_START_SEC_VAR_CLEARED_UNSPECIFIED | Variable           | Used for variables,structures, arrays. Thesevariables are initializedwith zero after everyreset.           |     |
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
 | DIO_STOP_SEC_VAR_CLEARED_UNSPECIFIED  | Variable           | End of above section.                                                                                      |     |
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| DIO_START_SEC_VAR_CONST_UNSPECIFIED   | Constant           | Start of Memory Sectionfor Constant Data.                                                                  |     |
+| DIO_START_SEC_VAR_CONST_UNSPECIFIED   | Constant           | Start of Memory Section for Constant Data.                                                                 |     |
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| DIO_STOP_SEC_VAR_CONST_UNSPECIFIED    | Constant           | End of Memory Section forConstant Data.                                                                    |     |
+| DIO_STOP_SEC_VAR_CONST_UNSPECIFIED    | Constant           | End of Memory Section for Constant Data.                                                                   |     |
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
 | DIO_START_SEC_VAR_INIT_UNSPECIFIED    | Variable           | Used for variables,structures, arrays. Thesevariables are initializedwith certain values afterevery reset. |     |
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
@@ -92,7 +92,7 @@ Memmap
 
 多核支持
 ---------------------------------------------------------------------
-DIO模块支持多核配置，可通过“DioEcucPartionRef”配置引脚可映射的Ecuc分区。当启用多核时：
+DIO模块支持多核配置，可通过“DioEcucPartitionRef”配置引脚可映射的Ecuc分区。当启用多核时：
 
 - 在模块内部，将使用API Dio_GetCoreID()返回的CoreId来返回运行核Id；
 - 若启用了DET错误上报，模块将检查当前资源是否在核上可用；
@@ -102,12 +102,28 @@ DIO模块支持多核配置，可通过“DioEcucPartionRef”配置引脚可映
 - 打开宏DIO_SUPPORT_MULTICORE；
 - 在列表DioEcucPartitionRef中至少引用一个Ecuc分区；
 
+当DIO在多核下使用时，需要导入Os模块。
+Os模块下的OsApplication中添加OsApplication，如下图
+
+.. image:: media/os1.png
+    :align: center
+
+并在OsApplication中增加需要部署的Application，如下图
+
+.. image:: media/os2.png
+    :align: center
+
+在Application中配置EcucPartition 和 EcucCore的映射关系，如下图
+
+.. image:: media/os3.png
+    :align: center
+
 如要配置Ecuc Partition，首先需要在Ecuc模块如下位置添加Partition。
 
 .. image:: media/image20.png
     :align: center
 
-然后在DIO模块里的DioEcucPartionRef添加对应Partition，下图示例添加了Partition 0和Partition 2。
+然后在DIO模块里的DioEcucPartitionRef添加对应Partition，下图示例添加了Partition 0和Partition 2。
 
 .. image:: media/image21.png
     :align: center

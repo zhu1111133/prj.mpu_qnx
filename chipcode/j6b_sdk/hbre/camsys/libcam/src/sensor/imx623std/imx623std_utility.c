@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2019 Horizon Robotics.
@@ -152,6 +153,19 @@ static int32_t sensor_stream_on(sensor_info_t *sensor_info);
 static uint32_t ae_enable[CAM_MAX_NUM];
 static uint32_t awb_enable[CAM_MAX_NUM];
 sensor_turning_data_t tuning_data[CAM_MAX_NUM];
+static uint32_t ae_reg_array[CAM_MAX_NUM][BUF_LEN];
+static uint32_t bak_ae_reg_array[CAM_MAX_NUM][BUF_LEN] = {0};
+static uint32_t awb_reg_array[CAM_MAX_NUM][BUF_LEN];
+static uint32_t bak_awb_reg_array[CAM_MAX_NUM][BUF_LEN] = {0};
+static uint32_t again_tmp_buf[CAM_MAX_NUM];
+static uint32_t dgain_tmp_buf[CAM_MAX_NUM];
+static uint32_t line_tmp_buf[CAM_MAX_NUM];
+static uint32_t rgain_tmp_buf[CAM_MAX_NUM];
+static uint32_t bgain_tmp_buf[CAM_MAX_NUM];
+static uint32_t grgain_tmp_buf[CAM_MAX_NUM];
+static uint32_t gbgain_tmp_buf[CAM_MAX_NUM];
+static uint32_t ae_reg_state[CAM_MAX_NUM] = {0};
+static uint32_t awb_reg_state[CAM_MAX_NUM] = {0};
 
 static int32_t imx623_vin_write_array(uint32_t bus, uint32_t i2c_addr,
 		int reg_width, int setting_size, uint32_t *cam_setting)
@@ -1096,7 +1110,7 @@ int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 	}
 
 	if (deserial_if->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
-		vc = deserial_if->sensor_vc[sensor_info->deserial_port];
+		vc = DES_LINK_MAP_VC(deserial_if->link_map, sensor_info->deserial_port);
 		val = hb_vin_i2c_read_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr, imx623_vc_setting[2]);
 		if (vc != -1 && val != vc) {
 			memcpy(imx623_vc_data, imx623_vc_setting, sizeof(imx623_vc_data));
@@ -1241,7 +1255,21 @@ static int32_t sensor_start(sensor_info_t *sensor_info)
 	deserial_info_t *deserial_if = (deserial_info_t *)(sensor_info->deserial_info);
 	int32_t ret = RET_OK, tmp = 0;
 	int32_t entry_num = sensor_info->entry_num;
-
+	memcpy(ae_reg_array[sensor_info->dev_port], ae_reg_array_base,
+		sizeof(ae_reg_array_base));
+	memset(bak_ae_reg_array[sensor_info->port], 0, sizeof(ae_reg_array_base));
+	memcpy(awb_reg_array[sensor_info->dev_port], awb_reg_array_base,
+		sizeof(awb_reg_array_base));
+	memset(bak_awb_reg_array[sensor_info->port], 0, sizeof(awb_reg_array_base));
+	ae_reg_state[sensor_info->port] = 0;
+	awb_reg_state[sensor_info->port] = 0;
+	again_tmp_buf[sensor_info->port] = 0;
+	dgain_tmp_buf[sensor_info->port] = 0;
+	line_tmp_buf[sensor_info->port] = 0;
+	rgain_tmp_buf[sensor_info->port] = 0;
+	bgain_tmp_buf[sensor_info->port] = 0;
+	grgain_tmp_buf[sensor_info->port] = 0;
+	gbgain_tmp_buf[sensor_info->port] = 0;
 	if (sensor_info->extra_mode == LCE_GM24F100D12_S1T8E6R0X23 ||
 		sensor_info->extra_mode == LCE_GM24F60D12_S1T8E6R0X23) {
 		ret = hb_vin_i2c_write_reg16_data8(bus, sensor_addr, IMX623_MODE_SEL, IMX623_DEFAULT_MODE);
@@ -1359,6 +1387,115 @@ static int32_t sensor_stream_on(sensor_info_t *sensor_info)
 	return ret;
 }
 
+static int32_t write_awb_ae_block_with_valid(hal_control_info_t *info,
+						uint32_t *valid_reg_array,
+						uint32_t *psetting, int32_t s_size)
+{
+	int32_t reg_addr[BUF_LEN], dst_reg;
+	int32_t begin_idx, blk_size;
+	int32_t i, ret = 0, j = 0, o = 0, b = 0;
+	int8_t data[BUF_LEN] = {0};
+
+	begin_idx = 0;
+	for (i = 0; i < s_size; i++) {
+		if (valid_reg_array[i] == 0) {
+			continue;
+		}
+		reg_addr[j] = psetting[i * 2] & 0xFFFF;
+		data[j] = psetting[i * 2 + 1] & 0xFF;
+		blk_size = j - begin_idx;
+		/* not continuous reg iic write */
+		if (((j > 0) && (reg_addr[j] - reg_addr[j-1] != 1)) || (blk_size == I2C_SMBUS_BLOCK_MAX - 2)) {
+			dst_reg = reg_addr[begin_idx];
+			ret = vin_i2c_write_block(info->bus_num, REG_WIDTH_16bit, info->sensor_addr,
+						  dst_reg, &data[begin_idx], blk_size);
+			if (ret < 0)
+				return ret;
+			begin_idx += blk_size;
+			o += blk_size;
+			b++;
+		}
+		j++;
+	}
+
+	blk_size = j - begin_idx;
+	if (blk_size > 0) {
+		dst_reg = reg_addr[begin_idx];
+		ret = vin_i2c_write_block(info->bus_num, REG_WIDTH_16bit,
+					  info->sensor_addr, dst_reg,
+					  &data[begin_idx], blk_size);
+		if (ret < 0)
+			return ret;
+		o += blk_size;
+		b++;
+	}
+
+	if (b > 0)
+		vin_dbg("sensor%d write %d@%02x: %d block as %d\n", info->port,
+			info->bus_num, info->sensor_addr, o, b);
+
+	return ret;
+}
+
+static int write_ae_reg(hal_control_info_t *info, uint16_t setting_size)
+{
+	int ret = 0, len;
+	uint32_t port = info->port;
+	int32_t i;
+	uint32_t valid_reg_array[BUF_LEN] = {0};
+
+	/* write ae reg */
+	if (ae_reg_state[info->port] == 0) {
+		memset(valid_reg_array, -1, sizeof(valid_reg_array));
+	} else {
+		for (i = 0; i < setting_size; i++) {
+			valid_reg_array[i] =
+				!!(bak_ae_reg_array[info->port][2 * i + 1] - \
+				ae_reg_array[info->port][2 * i + 1]);
+			if (valid_reg_array[i] != 0)
+				vin_dbg("sensor%d ae %d: %d - %d delta %d", info->port, i,
+					bak_ae_reg_array[info->port][2 * i + 1],
+					ae_reg_array[info->port][2 * i + 1], valid_reg_array[i]);
+		}
+	}
+	ret = write_awb_ae_block_with_valid(info, valid_reg_array,
+			ae_reg_array[info->port], setting_size);
+	if (ret < 0) {
+		vin_warn("%s info->port [%d] ae reg array write, ret%d\n",
+			__func__, info->port, ret);
+		return ret;
+	}
+	memcpy(bak_ae_reg_array[info->port], ae_reg_array[info->port],
+			sizeof(ae_reg_array[info->port]));
+	ae_reg_state[info->port] = 1;
+	return 0;
+}
+
+static int32_t set_ae_reg(hal_control_info_t *info, uint16_t *ae_index, const line_gain_control_t *ae)
+{
+	int32_t ret = 0;
+	if (*ae_index == 0)
+		ae_reg_array[info->port][++(*ae_index)] = ae->sp1_high >> 8;
+	else
+		ae_reg_array[info->port][(*ae_index)+=2] = ae->sp1_high >> 8;
+	ae_reg_array[info->port][(*ae_index)+=2] = ae->sp1_high & 0xff;
+	ae_reg_array[info->port][(*ae_index)+=2] = ae->sp1_low >> 8;
+	ae_reg_array[info->port][(*ae_index)+=2] = ae->sp1_low & 0xff;
+	ae_reg_array[info->port][(*ae_index)+=2] = ae->sp2_high >> 8;
+	ae_reg_array[info->port][(*ae_index)+=2] = ae->sp2_high & 0xff;
+	ae_reg_array[info->port][(*ae_index)+=2] = ae->sp2_low >> 8;
+	ae_reg_array[info->port][(*ae_index)+=2] = ae->sp2_low & 0xff;
+	ae_reg_array[info->port][(*ae_index)+=2] = ae->again >> 8;
+	ae_reg_array[info->port][(*ae_index)+=2] = ae->again & 0xff;
+	ae_reg_array[info->port][(*ae_index)+=2] = ae->dgain >> 8;
+	ae_reg_array[info->port][(*ae_index)+=2] = ae->dgain & 0xff;
+	if (*ae_index > sizeof(ae_reg_array) / sizeof(uint32_t) - 1) {
+		vin_err("%s port %d ae_index out of range\n", __func__, info->port);
+		ret = -RET_ERROR;
+	}
+	return ret;
+}
+
 /**
  * @brief sensor_aexp_line_gain_control : calculate line & gain via isp param
  *
@@ -1382,25 +1519,30 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 	uint16_t gain_val = 0;
 	uint32_t line_val = 0;
 	uint16_t line_v[2] = {0};
+	uint16_t setting_size = 0;
+	uint16_t ae_index = 0;
+	line_gain_control_t normal;
 	// uint32_t norma_gain;
-
+	if((again[0] == again_tmp_buf[info->port]) &&
+		(dgain[0] == dgain_tmp_buf[info->port]) &&
+		(line[0] == line_tmp_buf[info->port]))
+		return 0;
+	again_tmp_buf[info->port] = again[0];
+	dgain_tmp_buf[info->port] = dgain[0];
+	line_tmp_buf[info->port] = line[0];
 	vin_dbg("port:%d, aexp mode %d, line:%d -> 0x%x, again:%d -> 0x%x, dgain:%d -> 0x%x\n",
 			info->port, mode, line[0], ntohl(line[0]),
 			again[0], imx623_again_lut[again[0]], dgain[0], imx623_dgain_lut[dgain[0]]);
 
 	if (PWL_M == info->sensor_mode) {
 		// again
-        curse_index = sizeof(imx623_again_lut) / sizeof(uint32_t) - 1;
-        if (again[0] > curse_index)
-            again[0] = curse_index;
-        else
-            curse_index = again[0];
+		curse_index = sizeof(imx623_again_lut) / sizeof(uint32_t) - 1;
+		if (again[0] > curse_index)
+			again[0] = curse_index;
+		else
+			curse_index = again[0];
 		gain_val = ntohs((uint16_t)imx623_again_lut[curse_index]);
-		ret = hb_vin_i2c_write_reg16_data16(bus, sensor_addr, FME_SENSAGAIN, gain_val);
-		if (ret < 0) {
-			vin_err("port:%d write AGAIN value: 0x%x fail !!!\n", info->port, gain_val);
-			return -RET_ERROR;
-		}
+		normal.again = gain_val;
 
 		// dgain
 		curse_index = sizeof(imx623_dgain_lut) / sizeof(uint32_t) - 1;
@@ -1409,34 +1551,73 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 		else
 			curse_index = dgain[0];
 		gain_val = ntohs((uint16_t)imx623_dgain_lut[curse_index]);
-		ret = hb_vin_i2c_write_reg16_data16(bus, sensor_addr, FME_SENSDGAIN, gain_val);
-		if (ret < 0) {
-			vin_err("port:%d write DGAIN value: 0x%x fail !!!\n", info->port, gain_val);
-			return -RET_ERROR;
-		}
+		normal.dgain = gain_val;
 
 		// line
 		line_val = ntohl(line[0]);
 		line_v[0] = (line_val >> 16) & 0xffff;
 		line_v[1] = line_val & 0xffff;
-		for(int i = 0; i < 2; i++) {
-			ret = hb_vin_i2c_write_reg16_data16(bus, sensor_addr, IMX623_SP1 + 2*i, line_v[i]);
-			if (ret < 0) {
-				vin_err("port:%d write SP1 value: 0x%x fail !!!\n", info->port, line_v[i]);
-				return -RET_ERROR;
-			}
-			ret = hb_vin_i2c_write_reg16_data16(bus, sensor_addr, IMX623_SP2 + 2*i, line_v[i]);
-			if (ret < 0) {
-				vin_err("port:%d write SP2 value: 0x%x fail !!!\n", info->port, line_v[i]);
-				return -RET_ERROR;
-			}
-		}
+		normal.sp1_high = line_v[0];
+		normal.sp2_high = line_v[0];
+		normal.sp1_low = line_v[1];
+		normal.sp2_low = line_v[1];
 	} else {
-        vin_err("Invid sensor mode: %d\n", info->sensor_mode);
+		vin_err("Invid sensor mode: %d\n", info->sensor_mode);
+		return -RET_ERROR;
+	}
+	ret = set_ae_reg(info, &ae_index, &normal);
+	if (ret < 0) {
+		vin_err("port [%d] set_ae_reg normal fail\n", info->port);
+		return -RET_ERROR;
+	}
+	setting_size = sizeof(ae_reg_array_base) / sizeof(uint32_t) / 2;
+	ret = write_ae_reg(info, setting_size);
+	if (ret < 0) {
+		vin_warn("port [%d] write_ae_reg ae_reg_array, ret%d\n", info->port, ret);
 		return -RET_ERROR;
 	}
 
 	return ret;
+}
+
+static int write_awb_reg(hal_control_info_t *info)
+{
+	int ret = 0, len, setting_size;
+	uint8_t crc_array[MAX_NUM_LENGTH];
+	static int crc_last_check[CAM_MAX_NUM];
+	uint32_t port = info->port;
+	uint32_t valid_reg_array[BUF_LEN] = {0};
+	int32_t i;
+
+	/* write awb reg */
+	setting_size = sizeof(awb_reg_array_base) / sizeof(uint32_t) / 2;
+	if (awb_reg_state[info->port] == 0) {
+		memset(valid_reg_array, -1, sizeof(valid_reg_array));
+	} else {
+		for (i = 0; i < setting_size; i++) {
+			valid_reg_array[i] =
+				!!(awb_reg_array[info->port][i * 2 + 1] -
+				bak_awb_reg_array[info->port][i * 2 + 1]);
+			if (valid_reg_array[i] != 0)
+				vin_dbg("sensor%d awb %d: %d - %d delta %d", info->port, i,
+				awb_reg_array[info->port][i * 2 + 1],
+				bak_awb_reg_array[info->port][i * 2 + 1],
+				valid_reg_array[i]);
+		}
+	}
+
+	ret = write_awb_ae_block_with_valid(info, valid_reg_array,
+			awb_reg_array[info->port], setting_size);
+	if (ret < 0) {
+		vin_warn("%s info->port [%d] awb reg array write, ret%d\n",
+			__func__, info->port, ret);
+		return -RET_ERROR;
+	}
+	memcpy(bak_awb_reg_array[info->port], awb_reg_array[info->port],
+		sizeof(awb_reg_array[info->port]));
+	awb_reg_state[info->port] = 1;
+
+	return 0;
 }
 
 /**
@@ -1457,39 +1638,43 @@ static int32_t sensor_awb_cct_control(hal_control_info_t *info, uint32_t mode, u
 {
 	int ret = RET_OK;
 	uint16_t val = 0;
-    int bus = info->bus_num;
-    uint8_t sensor_addr = info->sensor_addr;
+	int bus = info->bus_num;
+	uint8_t sensor_addr = info->sensor_addr;
+	uint32_t awb_index = 0;
+	if((rgain == rgain_tmp_buf[info->port]) &&
+		(bgain == bgain_tmp_buf[info->port]) &&
+		(grgain == grgain_tmp_buf[info->port]) &&
+		(gbgain == gbgain_tmp_buf[info->port]))
+		return 0;
+	rgain_tmp_buf[info->port] = rgain;
+	bgain_tmp_buf[info->port] = bgain;
+	grgain_tmp_buf[info->port] = grgain;
+	gbgain_tmp_buf[info->port] = gbgain;
 	vin_dbg("port:%d, awb rgain: %d, bgain: %d, grgain: %d, gbgain: %d, color_temp: %d\n",
 				info->port, rgain, bgain, grgain, gbgain, color_temper);
 	// rgain
 	val = ntohs((uint16_t)rgain);
-	ret = hb_vin_i2c_write_reg16_data16(bus, sensor_addr, FULLMWBGAIN_R, val);
-	if (ret < 0) {
-		vin_err("port:%d write RGAIN value: 0x%x fail !!!\n", info->port, val);
-		return -RET_ERROR;
-	}
-
-	// bgain
-	val = ntohs((uint16_t)bgain);
-	ret = hb_vin_i2c_write_reg16_data16(bus, sensor_addr, FULLMWBGAIN_B, val);
-	if (ret < 0) {
-		vin_err("port:%d write BGAIN value: 0x%x fail !!!\n", info->port, val);
-		return -RET_ERROR;
-	}
+	awb_reg_array[info->port][++(awb_index)] = val >> 8;
+	awb_reg_array[info->port][(awb_index)+=2] = val & 0xff;
 
 	// grgain
 	val = ntohs((uint16_t)grgain);
-	ret = hb_vin_i2c_write_reg16_data16(bus, sensor_addr, FULLMWBGAIN_GR, val);
-	if (ret < 0) {
-		vin_err("port:%d write GRGAIN value: 0x%x fail !!!\n", info->port, val);
-		return -RET_ERROR;
-	}
+	awb_reg_array[info->port][(awb_index)+=2] = val >> 8;
+	awb_reg_array[info->port][(awb_index)+=2] = val & 0xff;
 
 	// gbgain
 	val = ntohs((uint16_t)gbgain);
-	ret = hb_vin_i2c_write_reg16_data16(bus, sensor_addr, FULLMWBGAIN_GB, val);
+	awb_reg_array[info->port][(awb_index)+=2] = val >> 8;
+	awb_reg_array[info->port][(awb_index)+=2] = val & 0xff;
+
+	// bgain
+	val = ntohs((uint16_t)bgain);
+	awb_reg_array[info->port][(awb_index)+=2] = val >> 8;
+	awb_reg_array[info->port][(awb_index)+=2] = val & 0xff;
+
+	ret = write_awb_reg(info);
 	if (ret < 0) {
-		vin_err("port:%d write GBGAIN value: 0x%x fail !!!\n", info->port, val);
+		vin_warn("port [%d] write_awb_reg, ret%d\n", info->port, ret);
 		return -RET_ERROR;
 	}
 

@@ -9,7 +9,10 @@ define PINFO
 PINFO DESCRIPTION=J6 videosys driver
 endef
 
-LIBS+=drvr hbmem ion-client regmap qh of slog2 miscfs smmu hb_powman
+include $(PROJECT_ROOT)/../basesys-qnx/dynamic_debug/mk/dynamic_debug.mk
+
+LIBS+=drvr hbmem ion-client regmap qh of slog2 miscfs smmu hb_powman socket epoll
+LDFLAGS += -N32K
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 WARNING_SET= -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign -Wno-format

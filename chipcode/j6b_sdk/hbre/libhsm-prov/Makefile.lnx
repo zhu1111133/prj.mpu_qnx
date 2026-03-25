@@ -38,21 +38,21 @@ $(LIB_OBJECT_STC): $(OBJS)
 install:
 	@echo INSTALL package
 ifeq ($(HB_PKG_LIBHSM_PROV_RUNTIME_DEB), y)
-	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/lib/aarch64-linux-gnu/
-	install $(LIB_OBJECT) -m 644 ${MODULE_RUNTIME_DIR}/usr/lib/aarch64-linux-gnu/
-	ln -srf ${MODULE_RUNTIME_DIR}/usr/lib/aarch64-linux-gnu/$(SONAME) ${MODULE_RUNTIME_DIR}/usr/lib/aarch64-linux-gnu/$(SOVERSION)
+	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/hobot/lib/
+	install $(LIB_OBJECT) -m 644 ${MODULE_RUNTIME_DIR}/usr/hobot/lib/
+	ln -srf ${MODULE_RUNTIME_DIR}/usr/hobot/lib/$(SONAME) ${MODULE_RUNTIME_DIR}/usr/hobot/lib/$(SOVERSION)
 endif
 
 ifeq ($(HB_PKG_LIBHSM_PROV_DEV_DEB), y)
-	$(Q)install -d ${MODULE_DEV_DIR}/usr/lib/aarch64-linux-gnu/
-	install $(LIB_OBJECT) -m 644 ${MODULE_DEV_DIR}/usr/lib/aarch64-linux-gnu/
-	ln -srf ${MODULE_DEV_DIR}/usr/lib/aarch64-linux-gnu/$(SONAME) ${MODULE_DEV_DIR}/usr/lib/aarch64-linux-gnu/$(SOVERSION)
-	ln -srf ${MODULE_DEV_DIR}/usr/lib/aarch64-linux-gnu/$(SONAME) ${MODULE_DEV_DIR}/usr/lib/aarch64-linux-gnu/$(LIBNAME)
+	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/lib/
+	install $(LIB_OBJECT) -m 644 ${MODULE_DEV_DIR}/usr/hobot/lib/
+	ln -srf ${MODULE_DEV_DIR}/usr/hobot/lib/$(SONAME) ${MODULE_DEV_DIR}/usr/hobot/lib/$(SOVERSION)
+	ln -srf ${MODULE_DEV_DIR}/usr/hobot/lib/$(SONAME) ${MODULE_DEV_DIR}/usr/hobot/lib/$(LIBNAME)
 
-	install $(LIB_OBJECT_STC) -m 644 ${MODULE_DEV_DIR}/usr/lib/aarch64-linux-gnu/
+	install $(LIB_OBJECT_STC) -m 644 ${MODULE_DEV_DIR}/usr/hobot/lib/
 
-	$(Q)install -d ${MODULE_DEV_DIR}/usr/include/
-	install ${SRC_PATH}/include/hb_hsm_prov.h ${MODULE_DEV_DIR}/usr/include/
+	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/include/
+	install ${SRC_PATH}/include/hb_hsm_prov.h ${MODULE_DEV_DIR}/usr/hobot/include/
 endif
 
 	@if [ -n "${OUTPUT_HBROOTFS_DIR}" ]; then \
@@ -66,3 +66,4 @@ clean:
 	rm -rf ${MODULE_OUT_DIR}/*
 	rm -f ${PRODUCT_DEB_DIR}/*/${MODULE_NAME}*.deb
 	rm -f ${PRODUCT_DEB_DIR}/*/${MODULE_NAME}*.tar.xz
+

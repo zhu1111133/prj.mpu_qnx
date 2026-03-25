@@ -66,13 +66,13 @@ typedef struct _imx_usdhc_adma32_t {
 
 /** ADMA2 defines */
 #define IMX_USDHC_ADMA2_MAX_XFER        (1024 * 60)
-#define IMX_USDHC_ADMA2_VALID           (1 << 0)        /* Valid */
-#define IMX_USDHC_ADMA2_END             (1 << 1)        /* End of descriptor, transfer complete interrupt will be generated */
-#define IMX_USDHC_ADMA2_INT             (1 << 2)        /* Generate DMA interrupt, will not be used */
-#define IMX_USDHC_ADMA2_NOP             (0 << 4)        /* No OP, go to the next descriptor */
-#define IMX_USDHC_ADMA2_SET             (1 << 4)        /* No OP, go to the next descriptor */
-#define IMX_USDHC_ADMA2_TRAN            (2 << 4)        /* Transfer data */
-#define IMX_USDHC_ADMA2_LINK            (3 << 4)        /* Link to another descriptor */
+#define IMX_USDHC_ADMA2_VALID           (1U << 0)        /* Valid */
+#define IMX_USDHC_ADMA2_END             (1U << 1)        /* End of descriptor, transfer complete interrupt will be generated */
+#define IMX_USDHC_ADMA2_INT             (1U << 2)        /* Generate DMA interrupt, will not be used */
+#define IMX_USDHC_ADMA2_NOP             (0U << 4)        /* No OP, go to the next descriptor */
+#define IMX_USDHC_ADMA2_SET             (1U << 4)        /* No OP, go to the next descriptor */
+#define IMX_USDHC_ADMA2_TRAN            (2U << 4)        /* Transfer data */
+#define IMX_USDHC_ADMA2_LINK            (3U << 4)        /* Link to another descriptor */
 #define ADMA_DESC_MAX                   256
 
 /* Defines for flags field from 'Processor specific structure' */

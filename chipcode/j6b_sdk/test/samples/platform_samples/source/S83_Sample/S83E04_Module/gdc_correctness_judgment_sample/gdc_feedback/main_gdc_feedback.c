@@ -229,7 +229,7 @@ err1:
 
 int main(int argc, char *argv[])
 {
-    int ret = 0, size = 0, i = 0, index = 0;
+    int ret = 0;
 
 	signal(SIGINT, get_exit_signal);
 

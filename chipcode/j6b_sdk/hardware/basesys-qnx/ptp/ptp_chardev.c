@@ -20,6 +20,7 @@ long ptp_ioctl(struct posix_clock *pc, unsigned int cmd, unsigned long arg)
 	struct ptp_clock_info *ops = ptp->info;
 	struct ptp_clock_request req;
 	struct ptp_clock_caps caps;
+	struct ptp_shm shm;
 	int enable, err = 0;
 
 	switch (cmd) {
@@ -145,6 +146,18 @@ long ptp_ioctl(struct posix_clock *pc, unsigned int cmd, unsigned long arg)
 		osal_mutex_lock(&ptp->pincfg_mux);
 		err = ops->enable(ops, &req, enable);
 		osal_mutex_unlock(&ptp->pincfg_mux);
+		break;
+
+	case PTP_MMAP_MUNMAP_SHM:
+		if (copy_from_user(&shm, (void __user *)arg, sizeof(shm))) {
+			err = -EFAULT;
+			break;
+		}
+		err = ops->mmap_munmap_peer(ops, &shm);
+		if (copy_to_user((void __user *)arg, (void *)&shm, sizeof(shm))) {
+			err = -EFAULT;
+			break;
+		}
 		break;
 
 	case PTP_ENABLE_PPS:

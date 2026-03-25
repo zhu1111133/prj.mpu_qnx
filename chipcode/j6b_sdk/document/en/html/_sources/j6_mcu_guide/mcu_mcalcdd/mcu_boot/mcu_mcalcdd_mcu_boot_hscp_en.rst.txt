@@ -1,13 +1,13 @@
 MCU Boot Configuration HSCP Description
 ===========================================
 
-The HSCP partition of J6B EVM is updated by SBL configuration. The HSCP partition provides flash high-speed parameters for RomCode. When new flash particles are added, the HSCP parameters need to be updated synchronously in SBL.
+The HSCP partition of J6B is updated by SBL configuration. The HSCP partition provides flash high-speed parameters for RomCode. When new flash particles are added, the HSCP parameters need to be updated synchronously in SBL.
 
 
 Added FLASH configuration HSCP steps
 -------------------------------------------
 
-1) Generate the hscp.pkg file for the newly added flash. For the generation method, refer to :doc:`IVT and HSCP Packaging Tool Usage Steps <../../../j6_security/ivt_xspicp/j6_ivt_xspicp_qnx_en>` .
+1) Generate the hscp.pkg file for the newly added flash. For the generation method, refer to :doc:`IVT and HSCP Packaging Tool Usage Steps <../../../j6_security/ivt_xspicp/j6_ivt_xspicp_en>` .
 
 2) Extract the HSCP Cfg Param and HSCP Pattern from the generated hscp.pkg file. Refer to the following script.
 
@@ -16,17 +16,17 @@ Added FLASH configuration HSCP steps
     import sys
     import os
     import struct
-    
+
     def bin_to_c_uint32_array(data, array_name):
         if len(data) % 4 != 0:
             data += b'\x00' * (4 - (len(data) % 4))
-    
+
         values = [struct.unpack_from("<I", data, offset)[0] for offset in range(0, len(data), 4)]
         lines = []
         for i in range(0, len(values), 8):
             chunk = ", ".join(f"0x{val:08X}" for val in values[i:i+8])
             lines.append("    " + chunk)
-    
+
         c_code = f"const uint32_t {array_name}[{len(values)}] = {{\n"
         c_code += ",\n".join(lines)
         c_code += "\n};\n"
@@ -37,26 +37,26 @@ Added FLASH configuration HSCP steps
         if len(sys.argv) < 2:
             print("Usage: python bin_2arrays.py <bin_file>")
             sys.exit(1)
-    
+
         bin_file = sys.argv[1]
-    
+
         if not os.path.exists(bin_file):
             print("not exist file:", bin_file)
             sys.exit(1)
-    
+
         with open(bin_file, "rb") as f:
             data = f.read()
-    
+
         if len(data) != 448:
             print(f"Error: input file size = {len(data)} bytes, expected 448 bytes.")
             sys.exit(1)
-    
+
         data_cfg = data[0x10:0xAC]
         data_trn = data[0x100:0x200]
-    
+
         c_trn = bin_to_c_uint32_array(data_trn, "HscpTrnDataGlobal")
         c_cfg = bin_to_c_uint32_array(data_cfg, "HscpCfgParamGlobal")
-    
+
         print(c_cfg)
         print(c_trn)
 
@@ -147,7 +147,7 @@ Add the HSCP Pattern obtained by parsing the new flash HSCP file to the HscpTrnD
         uint8 Fls_IdLen;
         uint8 Fls_CfgIndex;
     } Fls_Cfg_Map_t;
-    
+
     Fls_Cfg_Map_t g_Fls_CfgMap[] =
     {
         {{0xc8, 0x68, 0x19, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, 0},   // GD25LX256EB2RY

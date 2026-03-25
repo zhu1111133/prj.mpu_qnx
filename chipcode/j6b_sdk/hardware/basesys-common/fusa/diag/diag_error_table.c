@@ -322,21 +322,16 @@ static void diag_set_time_by_errcode(uint16_t fchm_id, uint16_t fchm_err_code, i
     struct errcode_info *cb_info;
     uint8_t fusa_index;
 
-    if (fchm_id >= (uint16_t)g_acore_fchmid_max || fchm_id == (uint16_t)0) {
-        osal_pr_err("[%s, %d]fchm_id:%d is wrong!\n", __func__, __LINE__, fchm_id);
-        return;
-    }
-    if (fchm_err_code > diag_get_max_errorcod(fchm_id) || fchm_err_code == (uint16_t)0) {
-        osal_pr_err("[%s, %d]fchm_id:%d, fchm_err_code:%d is wrong!\n", __func__, __LINE__, fchm_id, fchm_err_code);
-        return;
-    }
     cb_info = diag_get_info_by_errcode(fchm_id, fchm_err_code);
+    if (cb_info == NULL) {
+        osal_pr_err("[%s, %d] cb_info NULL\n", __func__, __LINE__);
+        return;
+    }
     fusa_index = cb_info->fusa_index;
     errcode_table[fchm_id][fchm_err_code].fusa_time[fusa_index] = cur_time;
     return;
 }
-//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
-extern uint8_t diag_get_stl_phase(uint16_t module_id);
+
 extern uint32_t g_os_vm_id;
 void check_fusa_interrupt_storm(uint16_t fchm_id, uint16_t fchm_err_code, int64_t fusa_time)
 {
@@ -432,12 +427,12 @@ EXPORT_SYMBOL(diag_get_partion_id_by_errcode);
 int32_t diag_clear_ncf_errcode_count(uint16_t fchm_id, uint16_t fchm_err_code)
 {
     if (fchm_id >= (uint16_t)g_acore_fchmid_max  || fchm_id == (uint16_t)0) {
-        osal_pr_err("[%s, %d]magic1_id:%d or magic2_id:%d is wrong\n", __func__, __LINE__, fchm_id, fchm_err_code);
+        diag_debug_info("[%s, %d]magic1_id:%d or magic2_id:%d is wrong\n", __func__, __LINE__, fchm_id, fchm_err_code);
         return -1;
     }
 
     if (fchm_err_code > diag_get_max_errorcod(fchm_id) || fchm_err_code == (uint16_t)0) {
-        osal_pr_err("[%s, %d]magic1_id:%d, magic2_id:%d is wrong\n", __func__, __LINE__, fchm_id, fchm_err_code);
+        diag_debug_info("[%s, %d]magic1_id:%d, magic2_id:%d is wrong\n", __func__, __LINE__, fchm_id, fchm_err_code);
         return -2;
     }
     errcode_table[fchm_id][fchm_err_code].ncf_cnt = 0;
@@ -483,7 +478,7 @@ uint32_t diag_ncf_errcode_count_record(uint16_t fchm_id, uint16_t fchm_err_code)
 uint16_t diag_get_max_errorcod(uint16_t fchm_id)
 {
     if (fchm_id >= (uint16_t)g_acore_fchmid_max || fchm_id == (uint16_t)0) {
-        osal_pr_err("[%s, %d]magic1_id:%d is wrong\n", __func__, __LINE__, fchm_id);
+        diag_debug_info("[%s, %d]magic1_id:%d is wrong\n", __func__, __LINE__, fchm_id);
         return 0;
     }
     //coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01

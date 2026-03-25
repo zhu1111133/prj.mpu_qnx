@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2019 Horizon Robotics.
@@ -216,6 +217,7 @@ typedef struct fcnt_tv_s {
 #define JUNC_TEMPER_MIN         (-400 * JUNC_TEMPER_RATIO)
 #define CRC16_POLY              0x8005
 #define CRC8_POLY               0xF4
+#define BIST_CHECK_WAIT_TIME_US	1500U*1000U
 
 enum EXP_NUM {
 	HDR3 = 3,
@@ -245,6 +247,8 @@ typedef union diag_mask {
 typedef struct sensor_info_ex_s {
 	fcnt_check_t fcnt_check;
 	diag_mask_u diag_mask;
+	uint8_t	bist_check;
+	struct timespec start_tv;
 }sensor_info_ex_t;
 static sensor_info_ex_t sensor_info_exs[CAM_MAX_NUM];
 
@@ -1709,6 +1713,9 @@ static int32_t sensor_start(sensor_info_t *sensor_info)
 			sensor_info->port);
 	}
 
+	clock_gettime(CLOCK_MONOTONIC_RAW, &sensor_info_ex->start_tv);
+	sensor_info_ex->bist_check = 0;
+
 	return ret;
 }
 
@@ -3126,6 +3133,27 @@ static int32_t ov_sensor_diag_fault_inject(diag_node_info_t *node, int32_t injec
 static int32_t sensor_bist_check(diag_node_info_t *node)
 {
 	int32_t fault = RET_OK ,ret = 0;
+	struct timespec now;
+	int32_t time_us = 0;
+	sensor_info_ex_t *sensor_info_ex = NULL;
+	sensor_info_t *sensor_info = node->cb_data;
+
+	if (NULL == sensor_info) {
+		vin_err("sensor bist check failed\n");
+		return -RET_ERROR;
+	}
+	sensor_info_ex = &sensor_info_exs[sensor_info->dev_port];
+
+	if (sensor_info_ex->bist_check == 0) {
+		clock_gettime(CLOCK_MONOTONIC_RAW, &now);
+		time_us = ((now.tv_sec * 1000000 + now.tv_nsec / 1000) -
+				(sensor_info_ex->start_tv.tv_sec * 1000000 + sensor_info_ex->start_tv.tv_nsec / 1000));
+		if (time_us < BIST_CHECK_WAIT_TIME_US) {
+			return 0;
+		}
+		vin_dbg("sensor%d bist check begin...\n", sensor_info->dev_port);
+		sensor_info_ex->bist_check = 1;
+	}
 
 	ret = hb_vin_i2c_read_reg16_data8(node->diag_info.t.reg.reg_bus,
 		node->diag_info.t.reg.reg_dev, node->diag_info.t.reg.reg_addr);
@@ -3354,6 +3382,7 @@ static int32_t sensor_diag_nodes_init(sensor_info_t *sensor_info)
 	diag_node->diag_info.t.reg.reg_active = 0x19;
 	diag_node->fault_judging = sensor_bist_check;
 	diag_node->test_fault_inject  = NULL;
+	diag_node->cb_data = (void *)sensor_info;
 	cam_diag_node_register(diag_node);
 
 	//add camera serial diag

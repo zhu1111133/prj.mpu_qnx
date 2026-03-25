@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -405,13 +406,13 @@ int32_t cam_diag_info_dump(char *fname)
 		vin_err("failed to open %s\n", fname);
 		return -HBN_STATUS_CAM_NOT_PERM;
 	}
-	fprintf(pf, "diag id, diag status, diag valid, dev type, err subtype,"
+	(void)fprintf(pf, "diag id, diag status, diag valid, dev type, err subtype,"
 		"err subid, map to, module id, event id, count, tv\n");
 	dnodes = g_cam_diag_mgr->node_pool.dnode_array;
 	for (i = 0; i < (int32_t)g_cam_diag_mgr->node_pool.dnode_array_index; i++) {
 		cam_diag_mapping(dnodes[i].diag_id, &map, NULL);
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4.01
-		fprintf(pf, "0x%x, 0x%x, 0x%x, %s, %s, 0x%x, %s, 0x%x, 0x%x, 0x%x, %ld.%ld\n",
+		(void)fprintf(pf, "0x%x, 0x%x, 0x%x, %s, %s, 0x%x, %s, 0x%x, 0x%x, 0x%x, %ld.%ld\n",
 			dnodes[i].diag_id,
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4.01
 			(dnodes[i].stype_head != NULL) ? dnodes[i].stype_head->diag_status : -1,
@@ -426,7 +427,7 @@ int32_t cam_diag_info_dump(char *fname)
 			map.module_id, map.event_id,
 			dnodes[i].diag_count, dnodes[i].diag_tv.tv_sec, dnodes[i].diag_tv.tv_nsec);
 	}
-	fclose(pf);
+	(void)fclose(pf);
 	return RET_OK;
 }
 

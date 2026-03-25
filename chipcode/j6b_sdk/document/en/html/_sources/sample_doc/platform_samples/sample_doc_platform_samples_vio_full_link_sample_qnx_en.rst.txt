@@ -39,7 +39,7 @@ The hardware connection relationships are already marked in the diagrams for eac
 Code Location and Directory Structure
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-sample code location in the SDK project directory `{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample`.
+sample code location in the SDK project directory ``{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample``.
 
 
 The root directory contains ``Kconfig`` and the external interface's ``Makefile``, where ``Kconfig`` is used to control whether this sample is included in the overall build;
@@ -48,7 +48,7 @@ The lib directory contains the dynamic libraries used by this sample; the res di
 
 ``vio_full_link_sample.c`` is the file where the main entry point is located;
 
-``run_j6b_plus_vio_full_link_sample_2V.sh`` and ``run_j6b_plus_vio_full_link_sample_6V.sh`` are the runtime scripts for this sample on the board;
+``run_j6b_plus_vio_full_link_sample_1V.sh`` ``run_j6b_plus_vio_full_link_sample_2V.sh`` ``run_j6b_plus_vio_full_link_sample_6V.sh`` are the runtime scripts for this sample on the board;
 The include directory within the src directory contains the header files; the utils directory includes some functional code.
 
 
@@ -57,6 +57,8 @@ API Process Description
 The API flowchart is as follows:
 
 .. image:: media_en/vio_full_link_sample/api_flow.png
+
+Note that when a PYM frame is sent to the VPU for encoding, its buffer is first placed into the buf_ctl state queue and is released only after the encoding is completed.
 
 Trunk code:
 
@@ -388,11 +390,11 @@ Rear view Lianchuang imx623: LCE03324A11;
 
 Connection Method:
 
-The OVX8D FOV120 is connected to the DES1 on the board via the C port of the 4-in-1 cable.
+The OVX8D FOV120 is connected to the DES1 on the board via the C port of the 4-in-1 cable;
 
-The IMX623 FOV60 is connected to the DES1 on the board through the D port of the 4-in-1 harness.
+The IMX623 FOV60 is connected to the DES1 on the board through the D port of the 4-in-1 harness;
 
-The four ISX031 units are connected to the DES2 on the board through ports A, B, C, and D of the 4-in-1 harness.
+The four ISX031 sensors are connected to the DES2 on the board through ports A, B, C, and D of the 4-in-1 harness.
 
 
 Board Deployment and Configuration
@@ -401,8 +403,6 @@ Board Deployment and Configuration
 After flashing the system software image, the executable file for this sample is located on the board at: ``/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/bin/``;
 
 Resources needed:
-
-Please provide the full text to translate. The snippet you provided is quite short and seems to be just a heading or a part of a larger document. I'll be able to help more accurately if you can share the complete text.
 
 - The configuration files needed are located on the board at: ``/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/``;
 
@@ -420,7 +420,7 @@ Running Method
 
 .. code:: shell
 
-    bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_1V.sh
+    /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_1V.sh
 
 or use the full command:
 
@@ -437,7 +437,7 @@ or use the full command:
 
 .. code:: shell
 
-    bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_2V.sh
+    /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_2V.sh
 
 Or use the full command:
 
@@ -453,7 +453,7 @@ Or use the full command:
 
 .. code:: shell
 
-    bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_6V.sh
+    /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_6V.sh
 
 or use the full command:
 
@@ -465,28 +465,28 @@ or use the full command:
     -c /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_6V_cpex_cim04_pym04_sample/hb_j6dev.json \
     -O /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/fcos.hbm -m 63 -o 63 -j 63 -l 1000 -s 10 -f 10 -e 0
 
-Run command line instructions
+Running Command Line Instructions
 """"""""""""""""""""""""""""""""""
 
 ``vio_full_link_sample``: Application name.
 
 The following table provides explanations for specific parameters:
 
-================ ================================================================================================================== ==========================
-Parameter Name   Usage                                                                                                              Required
-================ ================================================================================================================== ==========================
-``-v``           Specify the VIO configuration file                                                                                 Yes
-``-c``           Specify the camera configuration file                                                                              Yes
-``-O``           Specify the hbm model file                                                                                         Required when BPU is enabled
-``-m``           Pipeline mask, bit0 represents pipeline0, bit1 represents pipeline1, and so on                                      Yes
-``-o``           BPU processing mask, bit0 represents processing pipeline0, bit1 represents processing pipeline1, and so on            Required when BPU is enabled
-``-j``           CODEC processing mask, bit0 represents processing pipeline0, bit1 represents processing pipeline1, and so on           Required when codec is enabled
-``-l``           Number of data frames to loop acquire                                                                              No
-``-s``           Enable dump, indicating the number of data frames to save to the current running directory                          No
-``-f``           Number of data frames to be saved with VPU hardware encoding                                                       No
-``-t``           Program running time (in milliseconds, not recommended to use with ``-l``, use only one)                            No
-``-e``           hbplayer PYM DS layer: -1=disabled (default); set to 0 when BPU/codec enabled                                      Required when BPU or codec is enabled
-================ ================================================================================================================== ==========================
+================ ================================================================================================================================================================ ==========================
+Parameter Name   Usage                                                                                                                                                             Required
+================ ================================================================================================================================================================ ==========================
+``-v``           Specify the VIO configuration file                                                                                                                                Yes
+``-c``           Specify the camera configuration file                                                                                                                             Yes
+``-O``           Specify the hbm model file                                                                                                                                        Required when BPU is enabled
+``-m``           Pipeline mask, bit0 represents pipeline0, bit1 represents pipeline1, and so on                                                                                    Yes
+``-o``           BPU processing mask, bit0 represents processing pipeline0, bit1 represents processing pipeline1, and so on                                                        Required when BPU is enabled
+``-j``           CODEC processing mask, bit0 represents processing pipeline0, bit1 represents processing pipeline1, and so on                                                      Required when codec is enabled
+``-l``           Number of data frames to loop acquire                                                                                                                             No
+``-s``           Enable dump, indicating the number of data frames to save to the current running directory                                                                        No
+``-f``           Number of data frames to be saved with VPU hardware encoding                                                                                                      No
+``-t``           Program running time (in milliseconds, not recommended to use with ``-l``, use only one)                                                                          No
+``-e``           Default is -1 (hbplayer disabled). When codec or BPU is enabled, it specifies the input PYM DS layer and should be set to 0 for the default sample configuration  Required when BPU or codec is enabled
+================ ================================================================================================================================================================ ==========================
 
 For example, the 2V test command above:
 
@@ -499,7 +499,7 @@ For example, the 2V test command above:
     -c /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_2V_cpe0_cim0_isp0_pym0_mode1_sample/hb_j6dev.json \
     -O /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/fcos.hbm -m 3 -o 3 -j 3 -l 1000 -s 10 -f 100 -e 0
 
-``-v`` parameter is ``/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_2V_cpe0_cim0_isp0_pym0_mode1_sample/vpm_config.json``, representing the location of the VIO configuration file. The specific configurations within the json can be referred to in the :ref:`VPS configuration <vps_config_description>`.
+``-v`` parameter is ``/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_2V_cpe0_cim0_isp0_pym0_mode1_sample/vpm_config.json``, representing the location of the VIO configuration file. The specific configurations within the json can be referred to in the :ref:`VPM Configuration <vps_config_description>`.
 
 ``-c`` parameter is ``/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_2V_cpe0_cim0_isp0_pym0_mode1_sample/hb_j6dev.json``, representing the location of the camera configuration file. The specific configurations within the JSON can be referenced in the J6X :ref:`Camera Configuration <vin_config>`.
 
@@ -545,7 +545,7 @@ The main execution log of the sample runtime is as follows:
 
 .. code:: bash
 
-	root@hobot:/ota# bash /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_2V.sh
+	root@hobot:/ota# /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_2V.sh
 	[DNN] HBTL_EXT_DNN log level:6
 	[INFO] model is: /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/fcos.hbm
 	[UCP]: log level = 3

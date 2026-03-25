@@ -70,20 +70,26 @@ static int32_t hb_poweroff_cpu(poweroff_info_t* poweroff_info)
 {
 	int32_t ret = 0;
 	osal_thread_t* thread;
-	osal_thread_attr_t* attr;
+	osal_thread_attr_t attr = {0};
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_01
-	thread   = osal_kzalloc(sizeof(osal_thread_t), OSAL_KMALLOC_KERNEL);
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_01
-	attr     = osal_kzalloc(sizeof(osal_thread_attr_t), OSAL_KMALLOC_KERNEL);
+	thread = osal_kzalloc(sizeof(osal_thread_t), OSAL_KMALLOC_KERNEL);
+	if (thread == NULL) {
+		printf("osal_kzalloc thread failed\n");
+		return -1;
+	}
 
-	memset(attr, 0, sizeof(osal_thread_attr_t));
-	snprintf(attr->name, sizeof(attr->name), "cpuoff_func%u", poweroff_info->cpuid);
-
-	ret = osal_thread_init(thread, attr, hb_poweroff_thread_func, poweroff_info);
+	//coverity[cert_err33_c_violation:SUPPRESS]
+	ret = snprintf(attr.name, sizeof(attr.name), "cpuoff_func%u", poweroff_info->cpuid);
+	if (ret <= 0) {
+		osal_free(thread);
+		printf("snprintf failed\n");
+		return -1;
+	}
+	//coverity[cert_exp34_c_violation:SUPPRESS]
+	ret = osal_thread_init(thread, &attr, hb_poweroff_thread_func, poweroff_info);
 	if (ret != 0) {
 		osal_free(thread);
-		osal_free(attr);
 		printf("osal_thread_init failed\n");
 		return -1;
 	}
@@ -91,7 +97,6 @@ static int32_t hb_poweroff_cpu(poweroff_info_t* poweroff_info)
 	ret = osal_thread_start(thread);
 	if (ret != 0) {
 		osal_free(thread);
-		osal_free(attr);
 		printf("osal_thread_start failed\n");
 		return -1;
 	}
@@ -136,11 +141,17 @@ static int32_t hb_poweroff_all_cpus(void* priv_data)
 		timeout = 0U;
 		ret = PSCI_0_2_AFFINITY_LEVEL_ON;
 		while ((ret != PSCI_0_2_AFFINITY_LEVEL_OFF) && (timeout < 1000U)) {
-			if (poweroff_info[cpu].mpidr == 0U)
-				continue;
-			ret = psci_affinity_info(poweroff_info[cpu].mpidr, 0);
-			osal_msleep(1);
 			timeout++;
+			osal_msleep(1);
+			if (poweroff_info[cpu].mpidr == 0U && timeout > 100U) {
+				printf("Cpu[%d] poweroff mpidr get failed\n", cpu);
+				continue;
+			}
+
+			ret = psci_affinity_info(poweroff_info[cpu].mpidr, 0);
+			if (timeout > 100U) {
+				printf("Cpu[%d] poweroff check ret=%d\n", cpu, ret);
+			}
 		}
 
 		if (timeout == 1000U) {
@@ -180,6 +191,7 @@ struct hb_powman_pm_ops pm_ops = {
 	.resume = cpupower_resume,
 };
 
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int32_t main(int argc, char **argv)
 {
 	struct device *dev;
@@ -191,7 +203,7 @@ int32_t main(int argc, char **argv)
 	if (dev == NULL)
 		return -ENOMEM;
 
-	snprintf(name, NAME_MAX_LEN, "cpupower");
+	(void)snprintf(name, NAME_MAX_LEN, "cpupower");
 
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS] ## violation reason SYSSW_V_5.7_01
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_01

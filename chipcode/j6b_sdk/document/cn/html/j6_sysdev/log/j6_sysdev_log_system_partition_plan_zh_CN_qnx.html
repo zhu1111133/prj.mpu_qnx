@@ -46,7 +46,7 @@
   
   
   
-    <title>16.1. log系统分区规划</title>
+    <title>16.1. Log系统分区规划</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -62,10 +62,10 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="16.2. log管理" href="j6_sysdev_log_management_zh_CN_qnx.html" />
+    <link rel="next" title="16.2. Log管理" href="j6_sysdev_log_management_zh_CN_qnx.html" />
     <link rel="prev" title="16. Log系统介绍" href="index.html" />
   
    
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 16.1. log系统分区规划 </span>
+          <span class="md-header-nav__topic"> 16.1. Log系统分区规划 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -317,19 +317,19 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 16.1. log系统分区规划 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 16.1. Log系统分区规划 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">16.1. log系统分区规划</a>
+      <a href="#" class="md-nav__link md-nav__link--active">16.1. Log系统分区规划</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-log-j6-sysdev-log-system-partition-plan-zh-cn-qnx--page-root" class="md-nav__link">16.1. log系统分区规划</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-log-j6-sysdev-log-system-partition-plan-zh-cn-qnx--page-root" class="md-nav__link">16.1. Log系统分区规划</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#log-partition" class="md-nav__link">16.1.1. log分区</a>
+        <li class="md-nav__item"><a href="#log-partition" class="md-nav__link">16.1.1. Log分区</a>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">16.1.2. log内容</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">16.1.2. Log内容</a>
         </li></ul>
             </nav>
         </li>
@@ -339,14 +339,14 @@
     <li class="md-nav__item">
     
     
-      <a href="#log-partition" class="md-nav__link">16.1.1. log分区</a>
+      <a href="#log-partition" class="md-nav__link">16.1.1. Log分区</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id2" class="md-nav__link">16.1.2. log内容</a>
+      <a href="#id2" class="md-nav__link">16.1.2. Log内容</a>
       
     
     </li></ul>
@@ -355,28 +355,28 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_log_management_zh_CN_qnx.html" class="md-nav__link">16.2. log管理</a>
+      <a href="j6_sysdev_log_management_zh_CN_qnx.html" class="md-nav__link">16.2. Log管理</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_log_interface_usage_recommendation_zh_CN_qnx.html" class="md-nav__link">16.3. log接口使用推荐</a>
+      <a href="j6_sysdev_log_interface_usage_recommendation_zh_CN_qnx.html" class="md-nav__link">16.3. Log接口使用推荐</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_log_usage_note_zh_CN_qnx.html" class="md-nav__link">16.4. log使用注意</a>
+      <a href="j6_sysdev_log_usage_note_zh_CN_qnx.html" class="md-nav__link">16.4. Log使用注意</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_log_debug_zh_CN_qnx.html" class="md-nav__link">16.5. log debug</a>
+      <a href="j6_sysdev_log_debug_zh_CN_qnx.html" class="md-nav__link">16.5. Log debug</a>
       
     
     </li></ul>
@@ -392,7 +392,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -489,6 +489,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -503,11 +517,11 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-log-j6-sysdev-log-system-partition-plan-zh-cn-qnx--page-root" class="md-nav__link">16.1. log系统分区规划</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-log-j6-sysdev-log-system-partition-plan-zh-cn-qnx--page-root" class="md-nav__link">16.1. Log系统分区规划</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#log-partition" class="md-nav__link">16.1.1. log分区</a>
+        <li class="md-nav__item"><a href="#log-partition" class="md-nav__link">16.1.1. Log分区</a>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">16.1.2. log内容</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">16.1.2. Log内容</a>
         </li></ul>
             </nav>
         </li>
@@ -521,9 +535,9 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="log">
-<h1 id="j6-sysdev-log-j6-sysdev-log-system-partition-plan-zh-cn-qnx--page-root"><span class="section-number">16.1. </span>log系统分区规划<a class="headerlink" href="#j6-sysdev-log-j6-sysdev-log-system-partition-plan-zh-cn-qnx--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-log-j6-sysdev-log-system-partition-plan-zh-cn-qnx--page-root"><span class="section-number">16.1. </span>Log系统分区规划<a class="headerlink" href="#j6-sysdev-log-j6-sysdev-log-system-partition-plan-zh-cn-qnx--page-root" title="Link to this heading">¶</a></h1>
 <section id="log-partition">
-<span id="id1"></span><h2 id="log-partition"><span class="section-number">16.1.1. </span>log分区<a class="headerlink" href="#log-partition" title="Link to this heading">¶</a></h2>
+<span id="id1"></span><h2 id="log-partition"><span class="section-number">16.1.1. </span>Log分区<a class="headerlink" href="#log-partition" title="Link to this heading">¶</a></h2>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"></th>
@@ -547,7 +561,7 @@
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>coredump</p></td>
-<td><p>/log/coredump</p></td>
+<td><p>/ota/coredump</p></td>
 <td><p>未限制</p></td>
 <td><p>未限制</p></td>
 <td><p>否</p></td>
@@ -575,7 +589,7 @@
 <td><p>2M</p></td>
 <td><p>30</p></td>
 <td><p>否</p></td>
-<td><p>mcu固件输出的log信息</p></td>
+<td><p>MCU固件输出的log信息</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
@@ -583,7 +597,7 @@
 <td><p>1M</p></td>
 <td><p>30</p></td>
 <td><p>否</p></td>
-<td><p>bpu固件输出的log信息</p></td>
+<td><p>BPU固件输出的log信息</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td></td>
@@ -591,7 +605,7 @@
 <td><p>1M</p></td>
 <td><p>30</p></td>
 <td><p>否</p></td>
-<td><p>hsm固件输出的log信息</p></td>
+<td><p>HSM固件输出的log信息</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
@@ -599,7 +613,7 @@
 <td><p>16KB</p></td>
 <td><p>30</p></td>
 <td><p>否</p></td>
-<td><p>uboot输出的log信息</p></td>
+<td><p>U-Boot输出的log信息</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>reset</p></td>
@@ -621,7 +635,7 @@
 </table>
 </section>
 <section id="id2">
-<h2 id="id2"><span class="section-number">16.1.2. </span>log内容<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h2 id="id2"><span class="section-number">16.1.2. </span>Log内容<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>Kernel log</p>
 <ul class="simple">
@@ -636,30 +650,31 @@
 <ul>
 <li><p>poweroff：断电后等待30s后正常上电（零下10度以下需要断电时间更长）</p></li>
 <li><p>hwreset：拉reset pin重启</p></li>
-<li><p>ddrtrainfail：ddr traing失败重启</p></li>
-<li><p>pmicwdt：pmic watchdog重启</p></li>
-<li><p>mreboot：mcu正常重启</p></li>
-<li><p>mpanic：mcu panic重启</p></li>
+<li><p>ddrtrainfail：DDR training失败重启</p></li>
+<li><p>pmicwdt：PMIC watchdog重启</p></li>
+<li><p>mreboot：MCU正常重启</p></li>
+<li><p>mpanic：MCU panic重启</p></li>
 <li><p>mwdt：系统各种原因导致的hang住引起的watchdog复位</p></li>
 <li><p>mhlost：Acore丢心跳重启</p></li>
 <li><p>mfchm：FCHM错误软件重启（与FCHM配置有关）</p></li>
 <li><p>deepsleep：深睡眠重启</p></li>
-<li><p>scpreboot：scp正常重启</p></li>
-<li><p>splreboot：spl正常重启</p></li>
-<li><p>splpanic：spl panic重启</p></li>
-<li><p>freboot：bl31正常重启</p></li>
-<li><p>fpanic：bl31 panic重启</p></li>
-<li><p>oreboot：optee正常重启</p></li>
-<li><p>opanic：optee panic重启</p></li>
-<li><p>ureboot：uboot正常重启</p></li>
-<li><p>upanic：uboot panic重启</p></li>
+<li><p>scpreboot：SCP正常重启</p></li>
+<li><p>scppanic: SCP panic重启</p></li>
+<li><p>splreboot：SPL正常重启</p></li>
+<li><p>splpanic：SPL panic重启</p></li>
+<li><p>freboot：BL31正常重启</p></li>
+<li><p>fpanic：BL31 panic重启</p></li>
+<li><p>oreboot：OP-TEE正常重启</p></li>
+<li><p>opanic：OP-TEE panic重启</p></li>
+<li><p>ureboot：U-Boot正常重启</p></li>
+<li><p>upanic：U-Boot panic重启</p></li>
 <li><p>kreboot：kernel正常重启</p></li>
 <li><p>kpanic：kernel panic重启</p></li>
-<li><p>lmbistfail：硬件bist失败重启</p></li>
-<li><p>sblpanic：sbl panic重启</p></li>
+<li><p>lmbistfail：硬件BIST失败重启</p></li>
+<li><p>sblpanic：SBL panic重启</p></li>
 <li><p>fchmhard：FCHM硬件错误重启</p></li>
 <li><p>mbdiso：bdiso错误重启</p></li>
-<li><p>offsleep：main off + mcu sleep重启</p></li>
+<li><p>offsleep：main off + MCU sleep重启</p></li>
 <li><p>mainreboot：main reboot重启</p></li>
 <li><p>invalidtemp：异常温度重启</p></li>
 </ul>
@@ -667,13 +682,14 @@
 <li><p>reset_count.txt：当前系统重启次数，0到9999循环计数</p></li>
 </ul>
 </li>
-<li><p>remoteproc log</p>
+<li><p>Remoteproc log</p>
 <ul class="simple">
 <li><p>dsp0：DSP0固件输出的log信息</p></li>
 <li><p>bl31：BL31固件输出的log信息</p></li>
-<li><p>mcu：mcu固件输出的log信息</p></li>
-<li><p>bpu0：bpu固件输出的log信息</p></li>
-<li><p>hsm：hsm固件输出的log信息</p></li>
+<li><p>mcu：MCU固件输出的log信息</p></li>
+<li><p>bpu0：BPU固件输出的log信息</p></li>
+<li><p>hsm：HSM固件输出的log信息</p></li>
+<li><p>uboot：U-Boot输出的log信息</p></li>
 </ul>
 </li>
 <li><p>ALOG系统</p>
@@ -684,7 +700,7 @@
 </li>
 <li><p>应用crash log</p>
 <ul class="simple">
-<li><p>coredump：储存进程运行时在突然崩溃的那一刻的一个内存快照，会把进程此刻内存、寄存器状态、运行堆栈等信息转储保存在该目录文件中，量产建议关闭</p></li>
+<li><p>coredump：存储进程崩溃时的内存快照，包括内存、寄存器状态和运行堆栈等信息，量产阶段建议关闭此功能</p></li>
 </ul>
 </li>
 </ol>
@@ -715,12 +731,12 @@
             </a>
           
           
-            <a href="j6_sysdev_log_management_zh_CN_qnx.html" title="16.2. log管理"
+            <a href="j6_sysdev_log_management_zh_CN_qnx.html" title="16.2. Log管理"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">16.2. </span>log管理 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">16.2. </span>Log管理 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

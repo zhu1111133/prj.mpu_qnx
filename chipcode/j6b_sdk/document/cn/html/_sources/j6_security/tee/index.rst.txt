@@ -6,4 +6,4 @@ OP-TEE开发使用手册
 .. toctree::
    :caption: Contents:
 
-   ./j6_security_tee_zh_CN_qnx.rst
+   ./j6_security_tee_zh_CN.rst

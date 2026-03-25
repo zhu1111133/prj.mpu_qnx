@@ -333,7 +333,7 @@ Mcu_GetResetReason
 +-----------------------+----------------------+-----------------------------+
 | **Return value**      | Mcu_ResetType        | PLL Status                  |
 +-----------------------+----------------------+-----------------------------+
-| **Description**       | This service reads the lreset type from            |
+| **Description**       | This service reads the reset type from             |
 |                       | the hardware, if supported.                        |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | Mcu.h                |                             |

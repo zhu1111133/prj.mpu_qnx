@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="2. CIM" href="../cim/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -290,9 +290,9 @@
         </li>
         <li class="md-nav__item"><a href="#camera-q-a" class="md-nav__link">1.7.2. Camera Q&A</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#q-ispyuv-stitchgdc" class="md-nav__link">1.7.2.1. Q： 自带isp的yuv的相机，能直接用stitch拼接或者直接gdc？</a>
+        <li class="md-nav__item"><a href="#q-ispyuv-gdc" class="md-nav__link">1.7.2.1. Q： 自带isp的yuv的相机，能直接用gdc拼接？</a>
         </li>
-        <li class="md-nav__item"><a href="#q-rx0-rx1-yuv-pym-pym" class="md-nav__link">1.7.2.2. Q：rx0 和rx1 yuv 直连pym，pym能拿到原始分辨率的数据吗？</a>
+        <li class="md-nav__item"><a href="#q-rx0-rx4-yuv-pym-pym" class="md-nav__link">1.7.2.2. Q：rx0 和rx4 yuv 直连pym，pym能拿到原始分辨率的数据吗？</a>
         </li>
         <li class="md-nav__item"><a href="#q-fps" class="md-nav__link">1.7.2.3. Q： 最多能同时处理多大数据带宽？（多少路摄像头，多少像素，fps）</a>
         </li>
@@ -495,6 +495,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -523,9 +537,9 @@
         </li>
         <li class="md-nav__item"><a href="#camera-q-a" class="md-nav__link">1.7.2. Camera Q&A</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#q-ispyuv-stitchgdc" class="md-nav__link">1.7.2.1. Q： 自带isp的yuv的相机，能直接用stitch拼接或者直接gdc？</a>
+        <li class="md-nav__item"><a href="#q-ispyuv-gdc" class="md-nav__link">1.7.2.1. Q： 自带isp的yuv的相机，能直接用gdc拼接？</a>
         </li>
-        <li class="md-nav__item"><a href="#q-rx0-rx1-yuv-pym-pym" class="md-nav__link">1.7.2.2. Q：rx0 和rx1 yuv 直连pym，pym能拿到原始分辨率的数据吗？</a>
+        <li class="md-nav__item"><a href="#q-rx0-rx4-yuv-pym-pym" class="md-nav__link">1.7.2.2. Q：rx0 和rx4 yuv 直连pym，pym能拿到原始分辨率的数据吗？</a>
         </li>
         <li class="md-nav__item"><a href="#q-fps" class="md-nav__link">1.7.2.3. Q： 最多能同时处理多大数据带宽？（多少路摄像头，多少像素，fps）</a>
         </li>
@@ -648,22 +662,22 @@ bus=0; i2cset -y -f $bus 0x28 0x01 0x5f; for n in $(seq 1 4); do r=$((0x05 + $n)
 </section>
 <section id="camera-q-a">
 <h2 id="camera-q-a"><span class="section-number">1.7.2. </span>Camera Q&amp;A<a class="headerlink" href="#camera-q-a" title="Link to this heading">¶</a></h2>
-<section id="q-ispyuv-stitchgdc">
-<h3 id="q-ispyuv-stitchgdc"><span class="section-number">1.7.2.1. </span>Q： 自带isp的yuv的相机，能直接用stitch拼接或者直接gdc？<a class="headerlink" href="#q-ispyuv-stitchgdc" title="Link to this heading">¶</a></h3>
+<section id="q-ispyuv-gdc">
+<h3 id="q-ispyuv-gdc"><span class="section-number">1.7.2.1. </span>Q： 自带isp的yuv的相机，能直接用gdc拼接？<a class="headerlink" href="#q-ispyuv-gdc" title="Link to this heading">¶</a></h3>
 <blockquote>
 <div><p>A：可以使用，支持格式一般是YUV420SP。</p>
 </div></blockquote>
 </section>
-<section id="q-rx0-rx1-yuv-pym-pym">
-<h3 id="q-rx0-rx1-yuv-pym-pym"><span class="section-number">1.7.2.2. </span>Q：rx0 和rx1 yuv 直连pym，pym能拿到原始分辨率的数据吗？<a class="headerlink" href="#q-rx0-rx1-yuv-pym-pym" title="Link to this heading">¶</a></h3>
+<section id="q-rx0-rx4-yuv-pym-pym">
+<h3 id="q-rx0-rx4-yuv-pym-pym"><span class="section-number">1.7.2.2. </span>Q：rx0 和rx4 yuv 直连pym，pym能拿到原始分辨率的数据吗？<a class="headerlink" href="#q-rx0-rx4-yuv-pym-pym" title="Link to this heading">¶</a></h3>
 <blockquote>
-<div><p>A：通过PYM取YUV原(原始分辨率)图是可以的，但取的数据是YUV420SP的，pym最大尺寸3840x2160。</p>
+<div><p>A：通过PYM取YUV原(原始分辨率)图是可以的，但取的数据是YUV420SP的，pym0最大尺寸5696x5696，PYM4最大尺寸是2592x2592。</p>
 </div></blockquote>
 </section>
 <section id="q-fps">
 <h3 id="q-fps"><span class="section-number">1.7.2.3. </span>Q： 最多能同时处理多大数据带宽？（多少路摄像头，多少像素，fps）<a class="headerlink" href="#q-fps" title="Link to this heading">¶</a></h3>
 <blockquote>
-<div><p>A：场景支持的最大通路能力，单RX0为2X4K(3840x2160)@30fps/RX1为4X4K(3840x2160)@30fps 或者2 RX共6V接入， 项目中实际能达到的帧率需要参考整体SOC的整体带宽压力。</p>
+<div><p>A：场景支持的最大通路能力，单RX0为IPI0(5696x5696)@30fps + IPI1(2592x2592)@30fps/RX4为IPI0(4096x4096)@30fps + IPI1~IPI3 (2592x2592)@30fps 或者2 RX共6V接入， 项目中实际能达到的帧率需要参考整体SOC的整体带宽压力。</p>
 </div></blockquote>
 </section>
 <section id="q-hdr-hdr-30fps">
@@ -696,7 +710,7 @@ bus=0; i2cset -y -f $bus 0x28 0x01 0x5f; for n in $(seq 1 4); do r=$((0x05 + $n)
 <div><p>A：ISP tuning提供有control-tool工具，可用于该类bayer pattern配置调试。</p>
 <p>在板上执行： cd /app/utils/tuning_tool/control_tool/; sh server_isp0_8000.sh</p>
 <p>通过浏览器登录： http://&lt;board IP&gt;:8000/</p>
-<p><img alt="image50" src="../../_images/image511.png"/></p>
+<p><img alt="image50" src="../../_images/image512.png"/></p>
 <p>更多请参考tuning官方的发布手册。</p>
 </div></blockquote>
 </section>

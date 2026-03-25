@@ -47,3 +47,4 @@ EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-common/libof/include
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/libfusa-driver/include/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../osal/common/inc/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/libregmap/include/
+include $(CURDIR)/../../../../basesys-qnx/dynamic_debug/mk/dynamic_debug_extra.mk

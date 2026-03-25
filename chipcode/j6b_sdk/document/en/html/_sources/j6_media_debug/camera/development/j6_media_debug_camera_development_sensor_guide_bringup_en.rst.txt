@@ -56,13 +56,13 @@ RX4        I2C1         MAX96724(0x27)    A          4 channels       DPHY
 
 **GPIO Connection and Status**
 
-There is a GPIO connection between the DES and J6. Before debugging, it is necessary to confirm the status of certain GPIO, as follows:
+There is a GPIO connection between the DES and J6X. Before debugging, it is necessary to confirm the status of certain GPIO, as follows:
 
 DES's **PWDNB**: should be set to 1 to make it work.
 
 POC's **EN** (if applicable): should be set to 1 to provide power to the sensor.
 
-For the index corresponding to each GPIO on the J6, refer to the GPIO-related documentation: :doc:`GPIO Usage <../../../j6_sysdev/soc/gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en>`.
+For the index corresponding to each GPIO on the J6X, refer to the GPIO-related documentation: :doc:`GPIO Usage <../../../j6_sysdev/soc/gpio/j6_sysdev_soc_gpio_debug_gpio_use_qnx_en>`.
 
 ..
 
@@ -598,25 +598,25 @@ sensor library: libdemoSnr.so -- hbre/camsys/libcam/src/sensor/demoSnr/demoSnr_u
    
        };
    
-       static uint32_t $ {NAME} _stream_on_setting[] = {
+       static uint32_t ${NAME}_stream_on_setting[] = {
    
            // setting to add.
    
        };
    
-       static uint32_t $ {NAME} _stream_off_setting[] = {
+       static uint32_t ${NAME}_stream_off_setting[] = {
    
            // setting to add.
    
        };
    
-       static uint32_t $ {DES} _init_setting[] = {
+       static uint32_t ${DES} _init_setting[] = {
    
            // setting to add.
    
        };
    
-       static uint32_t $ {DES} _stream_on_setting[] = {
+       static uint32_t ${DES} _stream_on_setting[] = {
    
            // setting to add.
    
@@ -632,7 +632,7 @@ sensor library: libdemoSnr.so -- hbre/camsys/libcam/src/sensor/demoSnr/demoSnr_u
    
    EOF
    
-   cat <<EOF > utility/sensor/$ {NAME} _utility.c
+   cat <<EOF > utility/sensor/${NAME}_utility.c
    
        /***************************************************************************
    
@@ -674,11 +674,11 @@ sensor library: libdemoSnr.so -- hbre/camsys/libcam/src/sensor/demoSnr/demoSnr_u
    
                 sensor_info->deserial_index, des->bus_num, des->deserial_addr);
    
-       setting_size = sizeof($ {DES} _init_setting)/sizeof(uint32_t)/2;
+       setting_size = sizeof(${DES} _init_setting)/sizeof(uint32_t)/2;
    
        ret = vin_write_array(sensor_info->bus_num, des->deserial_addr, REG16_VAL8,
    
-                             setting_size, $ {DES} _init_setting);
+                             setting_size, ${DES} _init_setting);
    
        if(ret < 0) {
    
@@ -708,11 +708,11 @@ sensor library: libdemoSnr.so -- hbre/camsys/libcam/src/sensor/demoSnr/demoSnr_u
    
        vin_info("start %s[%d]\n", des->deserial_name, sensor_info->deserial_index);
    
-       setting_size = sizeof($ {DES} _stream_on_setting)/sizeof(uint32_t)/2;
+       setting_size = sizeof(${DES} _stream_on_setting)/sizeof(uint32_t)/2;
    
        ret = vin_write_array(sensor_info->bus_num, des->deserial_addr, REG16_VAL8,
    
-                             setting_size, $ {DES} _stream_on_setting);
+                             setting_size, ${DES} _stream_on_setting);
    
        if(ret < 0) {
    
@@ -742,11 +742,11 @@ sensor library: libdemoSnr.so -- hbre/camsys/libcam/src/sensor/demoSnr/demoSnr_u
    
                 sensor_info->bus_num, sensor_info->sensor_addr);
    
-       setting_size = sizeof($ {NAME} _init_setting)/sizeof(uint32_t)/2;
+       setting_size = sizeof(${NAME}_init_setting)/sizeof(uint32_t)/2;
    
        ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, REG16_VAL16,
    
-                             setting_size, $ {NAME} _init_setting);
+                             setting_size, ${NAME}_init_setting);
    
        if(ret < 0) {
    
@@ -857,11 +857,11 @@ sensor library: libdemoSnr.so -- hbre/camsys/libcam/src/sensor/demoSnr/demoSnr_u
    
        vin_info("start %s\n", sensor_info->sensor_name);
    
-       setting_size = sizeof($ {NAME} _stream_on_setting)/sizeof(uint32_t)/2;
+       setting_size = sizeof(${NAME}_stream_on_setting)/sizeof(uint32_t)/2;
    
        ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, REG16_VAL16,
    
-                             setting_size, $ {NAME} _stream_on_setting);
+                             setting_size, ${NAME}_stream_on_setting);
    
        if(ret < 0) {
    
@@ -887,11 +887,11 @@ sensor library: libdemoSnr.so -- hbre/camsys/libcam/src/sensor/demoSnr/demoSnr_u
    
        vin_info("stop %s\n", sensor_info->sensor_name);
    
-       setting_size = sizeof($ {NAME} _stream_off_setting)/sizeof(uint32_t)/2;
+       setting_size = sizeof(${NAME}_stream_off_setting)/sizeof(uint32_t)/2;
    
        ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, REG16_VAL16,
    
-                             setting_size, $ {NAME} _stream_off_setting);
+                             setting_size, ${NAME}_stream_off_setting);
    
        if(ret < 0) {
    
@@ -1563,7 +1563,7 @@ First, place the libdemoSnr.so and libdemoDes.so generated by the compilation in
 
 By default, after debugging is completed and submitted, it will be compiled into an image and updated on the board for use.
 
-CAM_TEST for Debugging Purposes Only
+Cam_test for Debugging Access Only
 ```````````````````````````````````````````````````````````````````
 
 Prepare the JSON files mentioned above:
@@ -1592,13 +1592,13 @@ Prepare the JSON files mentioned above:
    - In the START phase, start the stream to let the MIPI in HS state.
 
 
-tuning_tool for Effect Verification
+Tuning_tool for Effect Verification
 ````````````````````````````````````````````````````````````````````````````````
 
 After successful raw data connection, you can use the tuning_tool to perform ISP tuning adaptation and effect verification.
 
 
-VPM_GTEST for Full-Channel Verification 
+Vio_scenario_sample for Full-Channel Verification
 ```````````````````````````````````````````````````````````
 
 Refer to the existing case: 
@@ -1751,11 +1751,6 @@ You can also directly view the dmesg and interrupt information.
 
    dmesg |grep mipi
 
-   # To view the MIPI interrupt count:
-
-   cat /proc/interrupts |grep mipi
-
-
 CIM Interrupt Monitoring
 ```````````````````````````````````````````````
 
@@ -1822,7 +1817,7 @@ In such cases, you should check the sensor's output resolution configuration. Yo
 
    # Resolution configuration with IPI:
 
-    [I|VPF|vio_hw_common_api.c+261]: [DUMP] reg:[IPI_IMG_SIZE][0x0004], value:[0x07800500] --> cim1-IPI1: 0x780->1920, 0x500->1280
+    [I|VPF|vio_hw_common_api.c+261]: [DUMP] reg:[IPI_IMG_SIZE][0x0004], value:[0x07800500] --> cim0-IPI0: 0x780->1920, 0x500->1280
 
 ..
 
@@ -1842,7 +1837,7 @@ If it's not possible to directly confirm the sensor output, you can use the debu
 
    # Receiver status with IPI:
 
-   [I|VPF|vio_hw_common_api.c+261]: [DUMP] reg:[IPI_DBG][0x0078], value:[0x07800500] --> cim1-IPI1: 0x780->1920, 0x500->1280
+   [I|VPF|vio_hw_common_api.c+261]: [DUMP] reg:[IPI_DBG][0x0078], value:[0x07800500] --> cim0-IPI0: 0x780->1920, 0x500->1280
 
 .. note::
    The DBG value provided is an instantaneous state and may not accurately reflect the actual received resolution. However, it can be used as a reference:
@@ -1878,6 +1873,8 @@ ISP provide nodes for viewing the running status, which can be used for debuggin
    0~1 -- Online channels of CIM, selected by isp_ch0~isp_ch1 configuration in CIM, and selected by VPM configuration.
    
    2~9 -- Offline channels of CIM, selected by ctx_id in the VPM configuration.
+
+   10~11 -- Not used; no need to pay attention.
 
 FPS Statistics
 ```````````````````````````````````````````````
@@ -1936,13 +1933,12 @@ During debugging, the default log level used is INFO. However, you can modify th
 
      # Collect logcat information to file: logcat.txt
 
-    slog2info -w > /app/logcat.txt
+    slog2info -w > /log/logcat.txt
 
 .. note::
    For the programs that have been executed, their log information will be automatically saved in the following directory, which can be used to check historical issues:
    
-   /log/usr/
-
+   /log/kernel
 
 ..
 
@@ -1979,8 +1975,5 @@ For the meaning of the registers and more information, refer to the SerDes relat
 
 
 .. |image29| image:: media_en/image31.png
-   :width: 5.90625in
-   :height: 4.10417in
+
 .. |image30| image:: media_en/image32.jpeg
-   :width: 5.90625in
-   :height: 6.07292in

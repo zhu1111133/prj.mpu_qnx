@@ -44,7 +44,7 @@ struct ddr_sys_para sys_para = {
 	.sys_get_misc_config = sys_get_misc_config,
 #endif
 #if defined(CONFIG_SIGIB)
-	.sys_get_asild_region_size = sys_get_asild_region_size,
+	.sys_get_config_val = sys_get_config_val_func,
 #endif
 
 };

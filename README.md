@@ -82,24 +82,14 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/enable_bosch_adap
 git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/provide_cpj_nissan.patch --whitespace=nowarn
 
 ```
-Viper patches were provided in these PRs:
-- https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/257
-- https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/261
-
-```sh
-git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libcam_src_sensor_ovx8dstd_hr0.6.0.patch
-git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/01_mirror_flip_settingfor2box_hr.0.6.0.patch
-git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libvpf_src_vpf_isp_tool_hb_isp_internal_data_hr.0.6.0.patch
-```
-
-```
 ## Arch patches
 Arch patches are provided in these PRs:<br>
-https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/484<br>
-https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/485<br>
-```
-git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
-git apply --directory=chipcode/j6b_sdk/ sdk_patches/arch_patches/arch_qnx_hang_fix.patch --whitespace=nowarn
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/932
+
+```sh
+git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_qnx_hang_secpol.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_max_vpu_instance.patch --whitespace=nowarn
 ```
 ## SECURITY patches
 Security patches were provided in this PR:<br>
@@ -273,20 +263,21 @@ Add the if it is not exists, or else, docs-as-code will not be able to find your
 
 MPU unit test framework
 =======================
+#### ppj_fvg4 variant
   Unit test build and execution for gcc on PC
    ```sh
-   conan install . -pr:h tools/conan/profiles/ut_gcc --build=missing
-   cmake --preset ut_gcc
-   cmake --build --preset ut_gcc --target mpc4_mcu_app_all_unit_tests
-   cmake --build --preset ut_gcc --target test
+   conan install . -pr:h tools/conan/profiles/ut_gcc_ppj_fvg4 --build=missing
+   cmake --preset ut_gcc_ppj_fvg4
+   cmake --build --preset ut_gcc_ppj_fvg4 --target mpc4_mcu_app_all_unit_tests
+   cmake --build --preset ut_gcc_ppj_fvg4 --target test
    ```
 
   Coco and unit test build and execution for gcc on PC
    ```sh
-   conan install . -pr:h tools/conan/profiles/coco_gcc --build=missing
-   cmake --preset coco_gcc
-   cmake --build --preset coco_gcc --target mpc4_mcu_app_all_unit_tests
-   cmake --build --preset coco_gcc --target test
+   conan install . -pr:h tools/conan/profiles/coco_gcc_ppj_fvg4 --build=missing
+   cmake --preset coco_gcc_ppj_fvg4
+   cmake --build --preset coco_gcc_ppj_fvg4 --target mpc4_mcu_app_all_unit_tests
+   cmake --build --preset coco_gcc_ppj_fvg4 --target test
    ```
   Doxygen build and execution on PC
    ```sh

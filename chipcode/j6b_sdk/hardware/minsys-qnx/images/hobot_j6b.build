@@ -22,9 +22,9 @@
     # Options specific to this BSP:
     #
     # [+raw]
-    [+keeplinked] startup-hobotj6x-evm -u arg -vvvvv -P4 -c clst0:0x03,clst1:0x0C,clst2:0x07,clst3:0x0B,clst4:0x0D,clst5:0x0E, -W20000
+    [+keeplinked] startup-hobotj6x-evm -u arg -vvvvv -P4 -F ~0x00008000 -c clst0:0x03,clst1:0x0C,clst2:0x07,clst3:0x0B,clst4:0x0D,clst5:0x0E, -W20000
     kdumper -C -v -w external
-    #kdumper-mem -b0x480000000 -l384 -v -c
+    #kdumper-mem -b0xB0000000 -l32 -v -c
 
     #######################################################################
     ## PATH set here is the *safe* path for executables.
@@ -35,7 +35,7 @@
     PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin
     # [+raw]
     LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci:/app/lib
-    [+keeplinked] procnto-smp-instr -v -mr -P 220
+    [+keeplinked] procnto-smp-instr -mr -bl -P 220
 }
 
 [+script] .script = {
@@ -53,7 +53,7 @@
 	QH_LOG_CONFIG_SLOG2__camsys="high:pages=8,min_sev=warning;low:pages=128;flags:discard_newline"
 	LIBC_STRINGS=aarch64_neon
 
-	secpolgenerate -u -t 50
+    secpolgenerate -u -t 50
 
 	hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
 
@@ -62,13 +62,15 @@
 	waitfor /dev/service_ctl 10
 
 	waitfor /dev/pf
-    #enable firewall
-    /etc/init.d/firewall.sh &
+	#pfctl -f /etc/pf.conf
+	#pfctl -e
 
 	[+session] ksh &
 
 	# For uptime command
 	touch /var/log/utmp
+
+	ksh -c "echo 1 > /proc/qga/qga_switch"
 
 	waitfor /system/sbin/io-sock -m fdt -m phy_fdt -d dwceqos
 
@@ -77,8 +79,6 @@
 	/bin/pinctrl.sh &
 
 	/etc/init.d/hobot-appinit.sh &
-
-	qconn port=8133
 }
 
 # Redirect console messages
@@ -275,18 +275,13 @@ fi
 [uid=0 gid=0 perms=644] /lib/dll/mods-fdt-diag.so.sym=mods-fdt-diag.so.sym
 [uid=0 gid=0 perms=644] /lib/dll/mods-phy_fdt-diag.so=mods-phy_fdt-diag.so
 [uid=0 gid=0 perms=644] /lib/dll/mods-phy_fdt-diag.so.sym=mods-phy_fdt-diag.so.sym
-#/lib/dll/mods-realtek.so=../../../install/aarch64le/lib/mods-realtek.so
 
-[uid=0 gid=0 perms=755] /sbin/dhcpcd-run-hooks=../../../install/aarch64le/bin/dhcpcd-run-hooks
-[uid=0 gid=0 perms=755] /sbin/dhcpcd-hooks/20-resolv.conf=../../../install/etc/dhcpcd-hooks/20-resolv.conf
-[uid=0 gid=0 perms=755] /sbin/prepare_dhcpcd=../../../install/etc/eth/prepare_dhcpcd.sh
 [uid=0 gid=0 perms=755] /sbin/eth_ip_cfg=../../../install/etc/eth/eth_ip_cfg.sh
 [uid=0 gid=0 perms=755] /sbin/start_sshd=../../../install/etc/eth/ssh-server.sh
 [uid=0 gid=0 perms=755] /sbin/eth_ready=../../../install/etc/eth/eth_ready.sh
 
 [uid=0 gid=0 perms=755] /usr/sbin/ptpd2=ptpd2
 
-[uid=0 gid=0 perms=644] /etc/dhcpcd.conf=../../../install/etc/dhcpcd.conf
 [uid=0 gid=0 perms=644] /etc/hosts=../../../install/etc/hosts
 [uid=0 gid=0 perms=644] /etc/netconfig=../../../install/etc/netconfig
 [uid=0 gid=0 perms=644] /etc/protocols=../../../install/etc/protocols
@@ -296,8 +291,8 @@ fi
 [uid=0 gid=0 perms=644] /etc/runtime_config=../../../install/etc/runtime_config
 [uid=0 gid=0 perms=644] /etc/pf.os=../../../install/etc/pf.os
 [uid=0 gid=0 perms=644] /etc/pf.conf=../../../install/etc/pf.conf
-[uid=0 gid=0 perms=644] /etc/pf_bosch.conf=../../../install/etc/pf_bosch.conf
 [uid=0 gid=0 perms=644] /etc/slm/init_qnx.rc=../../../install/etc/slm/init_qnx.rc
+[uid=0 gid=0 perms=755] /usr/bin/safety_check.sh=../../../install/aarch64le/bin/safety_check.sh
 ################################################################################################
 ## PCI
 ################################################################################################
@@ -315,8 +310,8 @@ fi
 ################################################################################################
 [uid=0 gid=0 perms=0755] /usr/sbin/sshd=sshd
 
-[uid=0 gid=0 perms=0755] /usr/libexec/sftp-server=${QNX_TARGET}/${PROCESSOR}/usr/libexec/sftp-server
-[uid=0 gid=0 perms=0755] /usr/libexec/sshd-session=${QNX_TARGET}/${PROCESSOR}/usr/libexec/sshd-session
+[uid=0 gid=0 perms=0755] /usr/libexec/sftp-server=${QNX_TARGET}/aarch64le/usr/libexec/sftp-server
+[uid=0 gid=0 perms=0755] /usr/libexec/sshd-session=${QNX_TARGET}/aarch64le/usr/libexec/sshd-session
 
 [uid=0 gid=0 perms=0755] /usr/bin/scp=scp
 [uid=0 gid=0 perms=0755] /usr/bin/ssh=ssh
@@ -415,7 +410,6 @@ qnxdriver:x:1001
 [uid=0 gid=0 perms=0744] /etc/init.d/pre_shutdown.sh=../../../install/etc/init.d/pre_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/secure_pre_shutdown.sh=../../../install/etc/init.d/secure_pre_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh
-[uid=0 gid=0 perms=0744] /etc/init.d/firewall.sh = ../../../install/etc/init.d/firewall.sh
 [uid=0 gid=0 perms=0755] /sbin/regmap=../../../install/aarch64le/sbin/regmap
 
 # for emmc booting and root fs mount
@@ -476,7 +470,7 @@ ldqnx-64.so.2=ldqnx-64.so.2
 /usr/lib/libcurl.so.12=libcurl.so.12
 /usr/lib/libcares.so.8=libcares.so.8
 
-[+optional] /lib/libfsnotify.so=libfsnotify.so
+/lib/libfsnotify.so=libfsnotify.so
 libcatalog.so
 libcatalog.so.1
 libxml2.so.2
@@ -528,7 +522,7 @@ libiconv.so.1
 
 [uid=0 gid=0 perms=755] /sbin/boardinfo=../../../install/aarch64le/sbin/boardinfo
 [uid=0 gid=0 perms=755] /sbin/hbinitrc=../../../install/aarch64le/sbin/hbinitrc
-[uid=0 gid=0 perms=755] /bin/bash=../../../install/aarch64le/bin/bash
+
 [uid=0 gid=0 perms=744] /bin/pinctrl.sh=../../../install/aarch64le/bin/pinctrl.sh
 
 ## UFS
@@ -576,7 +570,8 @@ libiconv.so.1
 [uid=0 gid=0 perms=755] /usr/sbin/reboot_ipc=reboot_ipc
 [uid=0 gid=0 perms=644] /lib/libhb_shutdown.so=libhb_shutdown.so
 [uid=0 gid=0 perms=644] /lib/libhb_powman.so.1=libhb_powman.so.1
-[uid=0 gid=0 perms=755] /usr/sbin/hb_powman=hb_powman
+[uid=0 gid=0 perms=755] /usr/sbin/hb_powman_bridge=hb_powman_bridge
+[uid=0 gid=0 perms=755] /usr/sbin/hb_powman_server=hb_powman_server
 
 [type=link] /usr/sbin/reboot=/usr/sbin/hb_reboot
 [type=link] /usr/sbin/poweroff=/usr/sbin/hb_reboot
@@ -595,7 +590,9 @@ libiconv.so.1
 /bin/pidin=pidin
 /bin/slay=slay
 /bin/slog2info=slog2info
-/bin/ps=ps
+[uid=0 gid=0 perms=755] /bin/rawps=${QNX_TARGET}/aarch64le/bin/ps
+[uid=0 gid=0 perms=755] /bin/ps=../../../install/aarch64le/bin/hbps
+[uid=0 gid=0 perms=755] /bin/server-monitor=${QNX_TARGET}/aarch64le/sbin/server-monitor
 /bin/slogger2=slogger2
 /bin/sync=sync
 /bin/umount=umount
@@ -630,10 +627,8 @@ libiconv.so.1
 /sbin/mkqnx6fs=mkqnx6fs
 /sbin/chkqnx6fs=chkqnx6fs
 /sbin/devb-ram=devb-ram
-/usr/bin/tftp_client=tftp_client
 
 /bin/devmem=devmem
-/bin/loglevel_util=loglevel_util
 /bin/uptime=uptime
 
 
@@ -773,6 +768,8 @@ export BOARD_SHUTDOWN_DLL=/lib/libhb_shutdown.so
 export VALGRIND_LIB=/system/lib/valgrind
 export LIBC_STRINGS=aarch64_neon
 export OPENSSL_CONF=/etc/init.d/openssl.cnf
+export LIBC_FATAL_STDERR_=1
+export LD_BIND_NOW=1
 }
 
 

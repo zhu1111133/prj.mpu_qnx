@@ -3711,9 +3711,9 @@ int32_t jpu_init_system_device(const struct platform_device *pdev,
 {
 	int32_t err;
 
-	snprintf(dev->dev_name, sizeof(dev->dev_name), "%s", JPU_DEV_NAME);
+	(void)snprintf(dev->dev_name, sizeof(dev->dev_name), "%s", JPU_DEV_NAME);
 	if (dev->hw_idx > 0) {
-		snprintf(dev->dev_name, sizeof(dev->dev_name), "%s%d", JPU_DEV_NAME, dev->hw_idx);
+		(void)snprintf(dev->dev_name, sizeof(dev->dev_name), "%s%d", JPU_DEV_NAME, dev->hw_idx);
 	}
 	dev->jpu_class = class_create(THIS_MODULE, dev->dev_name); /* PRQA S 1021,3469 */
 	if (IS_ERR((const void *)dev->jpu_class)) {
@@ -3822,11 +3822,11 @@ static int32_t __init jpu_setup_module(const struct platform_device *pdev,
 	(void)hb_jpu_clk_put(dev);
 #endif
 
-	snprintf(clientname, sizeof(clientname), "jpu%d", dev->hw_idx);
+	(void)snprintf(clientname, sizeof(clientname), "jpu%d", dev->hw_idx);
 	dev->jpu_ion_client = ion_client_create(hb_ion_dev, clientname);
 	if (IS_ERR((const void *)dev->jpu_ion_client)) {
 		JPU_ERR_DEV(&pdev->dev, "failed to ion_client_create\n");
-		err = (int32_t)PTR_ERR((const void *)dev->jpu_dev);
+		err = -ENOMEM;
 		jpu_destroy_resource(dev);
 		jpu_send_diag_error_event((u16)EventIdJPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
 		return err;
@@ -4001,16 +4001,17 @@ int32_t jpu_probe(struct platform_device *pdev)
 	dev->hw_idx = 0;
 #endif
 #ifdef __QNX__
-	snprintf(dev->dev_name, sizeof(dev->dev_name), "%s", JPU_DEV_NAME);
+	(void)snprintf(dev->dev_name, sizeof(dev->dev_name), "%s", JPU_DEV_NAME);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	if (dev->hw_idx > 0) {
-		snprintf(dev->dev_name, sizeof(dev->dev_name), "%s%d", JPU_DEV_NAME, dev->hw_idx);
+		(void)snprintf(dev->dev_name, sizeof(dev->dev_name), "%s%d", JPU_DEV_NAME, dev->hw_idx);
 	}
 #endif
 #endif
 
 	err = jpu_init_system_res(pdev, dev);
 	if (err != 0) {
+		jpu_destroy_resource(dev);
 		jpu_send_diag_error_event((u16)EventIdJPUDevProbeErr, (u8)ERR_SEQ_3, 0, __LINE__);
 		//coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1.01
 		return err;

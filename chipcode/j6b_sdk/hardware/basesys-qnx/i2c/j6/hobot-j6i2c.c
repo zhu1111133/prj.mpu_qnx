@@ -717,7 +717,7 @@ static int32_t hobot_j6i2c_suspend(struct device *device)
 		return -EBUSY;
 	}
 	dev->is_suspend = true;
-	mtx_unlock(&dev->lock);
+	(void)mtx_unlock(&dev->lock);
 	osal_spin_lock_irqsave(&(dev->i2c_stl_spinlock), &flags);
 	dev->is_assert = true;
 	osal_spin_unlock_irqrestore(&(dev->i2c_stl_spinlock), &flags);
@@ -735,9 +735,9 @@ static int32_t hobot_j6i2c_resume(struct device *device)
 	osal_spin_lock_irqsave(&(dev->i2c_stl_spinlock), &flags);
 	dev->is_assert = false;
 	osal_spin_unlock_irqrestore(&(dev->i2c_stl_spinlock), &flags);
-	mtx_lock(&dev->lock);
+	(void)mtx_lock(&dev->lock);
 	dev->is_suspend = false;
-	mtx_unlock(&dev->lock);
+	(void)mtx_unlock(&dev->lock);
 	dev_info(dev, "%s", __func__);
 	return 0;
 }
@@ -774,7 +774,7 @@ void * hobot_j6i2c_init(int argc, char *argv[])
 	memset(dev, 0, sizeof(hobot_j6i2c_t));
 	dev->verbose = _SLOG_DEBUG1;
 	if (-1 == hobot_j6i2c_parse_options(dev, argc, argv)) {
-		fprintf(stderr, "Incorrect arguments. Check the use message.");
+		(void)fprintf(stderr, "Incorrect arguments. Check the use message.");
 		dev_err(dev, "%s: fail i2c_parse_options", __func__);
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fail;

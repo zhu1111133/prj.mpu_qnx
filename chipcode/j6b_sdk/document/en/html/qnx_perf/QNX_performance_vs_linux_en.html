@@ -61,9 +61,10 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="J6X Platform Basic Debugging Guide" href="../qnx_debug/index.html" />
     <link rel="prev" title="1. QNX Performance Analysis Methods" href="QNX_performance_analysis_en.html" />
   
    
@@ -139,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -159,7 +160,7 @@
       <ul class="md-tabs__list">
             
             <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link">&lt;no title&gt;</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link">J6X QNX Performance Optimization Guide</a></li>
       </ul>
     </div>
   </nav>
@@ -191,7 +192,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -233,7 +234,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -265,6 +266,11 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
@@ -315,6 +321,8 @@
         <li class="md-nav__item"><a href="#high-precision-clock-issue" class="md-nav__link">2.5. High-Precision Clock Issue</a>
         </li>
         <li class="md-nav__item"><a href="#qnx-performance-optimization-recommendations" class="md-nav__link">2.6. QNX Performance Optimization Recommendations</a>
+        </li>
+        <li class="md-nav__item"><a href="#additional-notes" class="md-nav__link">2.7. Additional Notes</a>
         </li></ul>
             </nav>
         </li>
@@ -411,7 +419,30 @@
       <a href="#qnx-performance-optimization-recommendations" class="md-nav__link">2.6. QNX Performance Optimization Recommendations</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#additional-notes" class="md-nav__link">2.7. Additional Notes</a>
+      
+    
     </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
+      
     
     </li>
   </ul>
@@ -459,6 +490,8 @@
         <li class="md-nav__item"><a href="#high-precision-clock-issue" class="md-nav__link">2.5. High-Precision Clock Issue</a>
         </li>
         <li class="md-nav__item"><a href="#qnx-performance-optimization-recommendations" class="md-nav__link">2.6. QNX Performance Optimization Recommendations</a>
+        </li>
+        <li class="md-nav__item"><a href="#additional-notes" class="md-nav__link">2.7. Additional Notes</a>
         </li></ul>
             </nav>
         </li>
@@ -824,7 +857,7 @@ mlock
 <section id="memcpy">
 <h3 id="memcpy"><span class="section-number">2.1.3. </span>memcpy<a class="headerlink" href="#memcpy" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>In QNX, memcpy lacks Aarch64 optimizations, resulting in poor performance for addresses that are not 4-byte aligned.</p></li>
+<li><p>In QNX, memcpy lacks AArch64 optimizations, resulting in poor performance for addresses that are not 4-byte aligned.</p></li>
 <li><p>In the test program, there are two buffers: the source and destination buffers are both filled with non-zero data (because Linux optimizes for zero data).</p></li>
 <li><p>Comparison Data</p></li>
 </ul>
@@ -963,8 +996,7 @@ Size:<span class="w"> </span>4MB<span class="w">      </span><span class="p">|</
 </section>
 <section id="k-page-issue">
 <h2 id="k-page-issue"><span class="section-number">2.2. </span>4K Page Issue<a class="headerlink" href="#k-page-issue" title="Link to this heading">¶</a></h2>
-<p>The J6x Linux system is configured with 64KB pages, whereas QNX only supports 4KB pages. When accessing large memory blocks, this results in more TLB misses and increases CPU utilization.</p>
-<p>For comparison in the J6 Linux 7V Pilot application: 64KB (70.77%) vs 4KB(79.49%).</p>
+<p>Horizon J6X Linux system is configured with 64KB pages, whereas QNX only supports 4KB pages. When accessing large memory blocks, this results in more TLB misses and increases CPU utilization.</p>
 <p>It is expected that, in real-world scenarios, QNX will have roughly 10% higher CPU usage compared to Linux due to the 4K page issue.</p>
 </section>
 <section id="ipc-overhead">
@@ -982,8 +1014,10 @@ In QNX, when passing data for operations like ioctl, the first- and second-level
 </section>
 <section id="libhbmem-dynamic-allocation-issue">
 <h3 id="libhbmem-dynamic-allocation-issue"><span class="section-number">2.3.3. </span>libhbmem Dynamic Allocation Issue<a class="headerlink" href="#libhbmem-dynamic-allocation-issue" title="Link to this heading">¶</a></h3>
-<p>On QNX, each hbmem memory allocation involves four IPC operations, resulting in higher overhead for small memory allocations compared to Linux.
-- Time consumption of hb_mem_alloc_com_buf allocation</p>
+<p>On QNX, each hbmem memory allocation involves four IPC operations, resulting in higher overhead for small memory allocations compared to Linux.</p>
+<ul class="simple">
+<li><p>Time consumption of hb_mem_alloc_com_buf allocation</p></li>
+</ul>
 <table>
 <tbody>
 <tr class="row-odd"><td><p>size</p></td>
@@ -1035,8 +1069,10 @@ In QNX, when passing data for operations like ioctl, the first- and second-level
 </section>
 <section id="qnx-network-protocol-stack-performance-issue">
 <h2 id="qnx-network-protocol-stack-performance-issue"><span class="section-number">2.4. </span>QNX Network Protocol Stack Performance Issue<a class="headerlink" href="#qnx-network-protocol-stack-performance-issue" title="Link to this heading">¶</a></h2>
-<p>The network protocol stack performance in QNX is inferior to that in Linux.
-- When compiling libzmq and using its perf test program, the comparison results are as follows:</p>
+<p>The network protocol stack performance in QNX is inferior to that in Linux.</p>
+<ul class="simple">
+<li><p>When compiling libzmq and using its perf test program, the comparison results are as follows:</p></li>
+</ul>
 <table>
 <tbody>
 <tr class="row-odd"><td></td>
@@ -1083,9 +1119,7 @@ remote_thr ipc:///tmp/zmq_lat.ipc 1024 10000</p></td>
 </section>
 <section id="high-precision-clock-issue">
 <h2 id="high-precision-clock-issue"><span class="section-number">2.5. </span>High-Precision Clock Issue<a class="headerlink" href="#high-precision-clock-issue" title="Link to this heading">¶</a></h2>
-<p>In Linux, interfaces such as clock_nanosleep and timer are implemented based on a high-precision clock, so clock_nanosleep can achieve microsecond-level accuracy.
-In QNX, interfaces like clock_nanosleep, usleep, and select do not support high-precision clocks; their accuracy depends on the system tick (default 1ms), so the jitter of these sleep interfaces can exceed 2ms.
-The only way to use a high-precision clock in QNX is via the TIMER_TOLERANCE mechanism of POSIX timers.</p>
+<p>In Linux, interfaces such as clock_nanosleep and timer are implemented based on a high-precision clock, so clock_nanosleep can achieve microsecond-level accuracy.In QNX, interfaces like clock_nanosleep, usleep, and select do not support high-precision clocks; their accuracy depends on the system tick (default 1ms), so the jitter of these sleep interfaces can exceed 2ms.The only way to use a high-precision clock in QNX is via the TIMER_TOLERANCE mechanism of POSIX timers.</p>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gh">diff --git a/qnx/osal_time.h b/qnx/osal_time.h</span>
 <span class="gh">index dcfd86e..d64049e 100644</span>
 <span class="gd">--- a/qnx/osal_time.h</span>
@@ -1129,6 +1163,10 @@ static inline void osal_timer_start(osal_timer_t *timer, uint64_t interval_us)
 <li><p>Avoid using non-4-byte-aligned addresses with frequently called functions such as memcpy and strlen.</p></li>
 </ul>
 </section>
+<section id="additional-notes">
+<h2 id="additional-notes"><span class="section-number">2.7. </span>Additional Notes<a class="headerlink" href="#additional-notes" title="Link to this heading">¶</a></h2>
+<p>The performance tests in this document are based on a Arm Cortex-A78AE 2.0GHz system. Data on different SoCs may vary and is intended solely for comparison between QNX and Linux, not as specific performance figures for any particular SoC.</p>
+</section>
 </section>
 
 
@@ -1155,6 +1193,17 @@ static inline void osal_timer_start(osal_timer_t *timer, uint64_t interval_us)
             </a>
           
           
+            <a href="../qnx_debug/index.html" title="J6X Platform Basic Debugging Guide"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> J6X Platform Basic Debugging Guide </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
         </a>
         
       </nav>
@@ -1167,7 +1216,7 @@ static inline void osal_timer_start(osal_timer_t *timer, uint64_t interval_us)
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

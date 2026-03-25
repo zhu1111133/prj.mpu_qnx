@@ -8,15 +8,17 @@
 
 根据当前客户使用codec进行视频编码的场景，多将码率模式设置为CBR，当编码的场景较为复杂时，为了保证视频质量，硬件会自动提高码率值，导致输出的视频较预期更大。因此为了兼顾视频质量和实际码率，需要统筹bit_rate和max_qp_I/P值的设置。下面给出了全I帧模式下，不同复杂场景下，码率设置为15000kbps时，不同max_qp_I下实际码率和qp的情况（不同场景复杂程度不同，下列数据仅供参考）：
 
-====================================== ================== ================== ==================
-场景&参数                              J6室外白天复杂场景 J6室外白天复杂场景 J6室外白天复杂场景
-
-                                       bitrate(15000)     bitrate(15000)     bitrate(15000)
-
-                                       max_qp_I(35)       max_qp_I(38)       max_qp_I(39)
-Bit alloction(bps)（越大图像质量越高） 60300045           42186920           35898230
-Qp avg（越小图像质量越高）             35                 38                 39
-====================================== ================== ================== ==================
++-----------------------------------------+--------------------+--------------------+--------------------+
+| 场景&参数                               | J6室外白天复杂场景 | J6室外白天复杂场景 | J6室外白天复杂场景 |
+|                                         |                    |                    |                    |
+|                                         | bitrate(15000)     | bitrate(15000)     | bitrate(15000)     |
+|                                         |                    |                    |                    |
+|                                         | max_qp_I(35)       | max_qp_I(38)       | max_qp_I(39)       |
++-----------------------------------------+--------------------+--------------------+--------------------+
+| Bit allocation(bps)（越大图像质量越高） | 60300045           | 42186920           | 35898230           |
++-----------------------------------------+--------------------+--------------------+--------------------+
+| Qp avg（越小图像质量越高）              | 35                 | 38                 | 39                 |
++-----------------------------------------+--------------------+--------------------+--------------------+
 
 
 
@@ -136,7 +138,7 @@ VPU可以实现H265视频格式的编解码处理。用户通过Codec提供的�
          0    h265        Main unspecified  4096   2160       0          5               1           5   13271040      0      0 
    
    ----encode h265cbr param----
-   enc_idx rc_mode intra_period intra_qp bit_rate frame_rate initial_rc_qp vbv_buffer_size ctu_level_rc_enalbe min_qp_I max_qp_I min_qp_P max_qp_P min_qp_B max_qp_B hvs_qp_enable hvs_qp_scale qp_map_enable max_delta_qp
+   enc_idx rc_mode intra_period intra_qp bit_rate frame_rate initial_rc_qp vbv_buffer_size ctu_level_rc_enable min_qp_I max_qp_I min_qp_P max_qp_P min_qp_B max_qp_B hvs_qp_enable hvs_qp_scale qp_map_enable max_delta_qp
          0 h265cbr           20       30     5000         30            30            3000                   1        8       50        8       50        8       50             1            2             0           10 
    ----encode gop param----
    enc_idx  enc_id gop_preset_idx custom_gop_size decoding_refresh_type
@@ -227,7 +229,7 @@ encode h265cbr param     CBR码率控制参数     enc_idx：编码实例值
                                             
                                              vbv_buffer_size：VBV buffer的大小
                                             
-                                             ctu_level_rc_enalbe：码率控制是否工作在ctu级别
+                                             ctu_level_rc_enable：码率控制是否工作在ctu级别
                                             
                                              min_qp_I：I帧最小QP值
                                             

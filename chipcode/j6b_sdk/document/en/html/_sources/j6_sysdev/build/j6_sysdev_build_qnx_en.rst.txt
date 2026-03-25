@@ -17,8 +17,7 @@ Release
 1. Less log output and faster startup speed.
 2. U-Boot log output is disabled by default. To enable it, press and hold Enter during startup to enter U-Boot, then execute "setenv silent; saveenv" to display U-Boot logs during the boot process.
 3. The compiled ELF file contains less debugging information.
-4. Enables stack overflow protection, non-executable stack, read-only relocation, and enhanced Fortify Source compilation options in user space.
-5. Supports the /app/init.sh auto-start script.
+4. Supports the /app/init.sh auto-start script.
 
 .. _Build Environment Setup:
 
@@ -46,7 +45,7 @@ After setting up the development environment as described in :doc:`Development E
 
     You select CHIP=J6B Config=j6b_debug_defconfig
     #
-    # configuration written to .config
+    # configuration written to /home/users/xxx/qnx/out/.config
     #
 
 
@@ -126,7 +125,7 @@ Build all modules, package the compiled files, and generate images for each part
 
 **2. Build all modules and generate disk images**
 
-Build all modules, package the compiled files, generate images for each partition, and simultaneously generate full-package images such as flash_disk, emmc_disk, and ufs_disk.
+Build all modules, package the compiled files, generate images for each partition, and simultaneously generate full-package images such as flash_disk and emmc_disk.
 
 .. code:: shell
 
@@ -197,7 +196,7 @@ Package a single partition image. The corresponding partition's modules must be 
     bd img <part_name>           # Build with Docker
     ./build.sh img <part_name>   # Build in local environment
 
-    # For example, uboot
+    # For example, U-Boot
     bd img uboot_a                 # Build with Docker
     ./build.sh img uboot_a         # Build in local environment
 
@@ -209,7 +208,7 @@ Package a single partition image. The corresponding partition's modules must be 
 
 **3. Package all disk images**
 
-To generate partition images and full-package images such as flash_disk, emmc_disk, and ufs_disk, all partition images must be built and packaged first.
+To generate partition images and full-package images such as flash_disk and emmc_disk, all partition images must be built and packaged first.
 
 .. code:: shell
 
@@ -242,15 +241,6 @@ To package the emmc_disk image, all partition images must be built and packaged 
     ./build.sh disk
     ./build.sh img disk_emmc_normal
 
-To package the ufs_disk image, all partition images must be built and packaged first.
-
-.. code:: shell
-
-    bddisk
-    bd img disk_ufs_normal
-    or
-    ./build.sh disk
-    ./build.sh img disk_ufs_normal
 
 **5. Package map and app_param images into disk**
 
@@ -262,10 +252,8 @@ The build system supports packaging specific files into the app_param and map im
    2. Run ./build.sh all for a full build.
    3. Create app_param and map folders under ./out/debug-qnx-64/target/deploy/, and place the target files into these two folders.
    4. Run ./build.sh all for a full build.
-   5. Run ./build.sh disk to generate emmc disk and ufs disk images and flash them onto the device using a programmer.
-   6. After boot, execute the following commands (the build system generates the images based on the actual file sizes; this step is to expand the filesystem capacity):
-    resize2fs /dev/block/platform/by-name/app_param
-    resize2fs /dev/block/platform/by-name/map
+   5. Run ./build.sh disk to generate emmc disk images and flash them onto the device using a programmer.
+
 
 Create OTA Package
 -----------------------------------------------------------------------
@@ -292,13 +280,6 @@ To create an app package:
     or
     ./build.sh otapackage app
 
-To create a middleware package:
-
-.. code:: shell
-
-    bd otapackage middleware
-    or
-    ./build.sh otapackage middleware
 
 .. note::
 
@@ -591,7 +572,7 @@ Partition Table
 
 .. _section-fpt:
 
-The partition table is divided into the flash partition table and the eMMC/UFS partition table.
+The partition table is divided into the flash partition table and the eMMC partition table.
 
 **Flash Partition Table**
 
@@ -611,7 +592,7 @@ The partition table is divided into the flash partition table and the eMMC/UFS p
 \           \                          IVT_HSM_RAW              0x4800             128B         Plaintext copy of the IVT_HSM partition image. This image exists only in the non-secure version.
 \           \                          IVT_HSM_RAW_bak          0x4880             128B         Plaintext copy of the IVT_HSM_bak partition image. This image exists only in the non-secure version.
 2           IVF                                                 0x8000             32K          Stores jump information and other related data.
-3           IVF_BAK                                             0x10000            32K          Stores jump information and other related data.
+3           IVF_bak                                             0x10000            32K          Stores jump information and other related data.
 4           HB_APDP                                             0x18000            32K          Partition for customer debug switches, providing controls to enable or disable various debugging mechanisms.
 5           keystorage                                          0x20000            32K          Stores user keys.
 6           HSM_FW_a                                            0x28000            384K         HSM runtime image, partition A.
@@ -624,31 +605,30 @@ The partition table is divided into the flash partition table and the eMMC/UFS p
 13          spl_b                                               0x2D8000           384K         SPL partition, storing the Acore boot image, which includes DDR-related images during boot.
 14          MCU_a                                               0x338000           5.5M         MCU image, customized and developed by the customer.
 15          MCU_b                                               0x8B8000           5.5M         MCU image, customized and developed by the customer.
-16          noota                                               0xE38000           1825K        This area is visible to the MCU but not to Acore, and it is excluded from OTA updates.
+16          noota                                               0xE38000           1824K        This area is visible to the MCU but not to Acore, and it is excluded from OTA updates.
 \           \                          Board_Config             0xE38000           32K          Stores board ID, code table type, and other related information.
 \           \                          Board_Config_bak         0xE40000           32K          Stores board ID, code table type, and other related information.
 \           \                          XSPICP_a                 0xE48000           32K          Stores XSPI parameters.
 \           \                          XSPICP_bak               0xE50000           32K          Stores XSPI parameters.
-\           \                          XSPICP_bak               0xE50000           32K          Stores XSPI parameters.
-\           \                          XSPICP_bak               0xE50000           32K          Stores XSPI parameters.
-\           \                          quickboot_DDR            0xE58000           32K          DDR tuning high-speed parameters.
-\           \                          hsm_log_a                0xE60000           128K         Stores internal HSM logs.
-\           \                          hsm_log_b                0xE80000           128K         Stores customer HSM logs.
+\           \                          quickboot                0xE58000           32K          DDR tuning high-speed parameters.
+\           \                          hsm_log_hr               0xE60000           128K         Stores internal HSM logs.
+\           \                          hsm_log_cus              0xE80000           128K         Stores customer HSM logs.
+\           \                          Reserved                 0xEA0000           1408K        The area reserved for customer use.
 17          recovery                                            0x1000000          7200K        Recovery partition.
 \           \                          keyimage_r               0x1000000          32K          Image storing user keys, with the keys imported into the HSM at startup; partition A.
-\           \                          SBL_a                    0x1008000          768K         Boot image running on the MCU, responsible for loading AUTOSAR and Acore images.
-\           \                          HSM_FW_a                 0x10C8000          384K         HSM runtime image, partition A.
-\           \                          spl_a                    0x1128000          384K         SPL partition, storing the Acore boot image, which includes DDR-related images during boot.
-\           \                          MCU_a                    0x1188000          5.5M         MCU image, customized and developed by the customer.
+\           \                          SBL_r                    0x1008000          768K         Boot image running on the MCU, responsible for loading AUTOSAR and Acore images.
+\           \                          HSM_FW_r                 0x10C8000          384K         HSM runtime image, partition A.
+\           \                          spl_r                    0x1128000          384K         SPL partition, storing the Acore boot image, which includes DDR-related images during boot.
+\           \                          MCU_r                    0x1188000          5.5M         MCU image, customized and developed by the customer.
+18          recovery                                            0x1708000          9184K        This area is visible to the MCU but not to Acore, and it is excluded from OTA updates.
 =========== ========================== ======================== ================== ============ ============================================================================================================
 
-
-**EMMC/UFS Partition Table**
+**EMMC Partition Table**
 
 =========== =================== ============ ================= =======================================================================================
 **No.**     **Partition Name**  **Size**     **File System**   **Description**
 =========== =================== ============ ================= =======================================================================================
-1           gpt                 512K|4k      none              Common partition table header (emmc--512k | ufs--4k)
+1           gpt                 512K         none              Common partition table header (emmc--512k)
 2           veeprom             1M           none              Partition for storing system configuration (such as OTA flags, network settings, etc.).
 3           ubootenv            1M           none              U-Boot environment variable configuration partition.
 4           acore_cfg_a         2M           none              Acore configuration.
@@ -671,16 +651,15 @@ The partition table is divided into the flash partition table and the eMMC/UFS p
 21          app_b               2048M        QNX6FS
 22          ota                 1536M        none              Stores OTA update cache packages.
 23          log                 512M         none              Stores log files.
-24          userdata            128M         none              Stores user data.The specific size is determined based on the actual grain size of the eMMC, with GPT extension handled by uboot.
+24          userdata            128M         none              Stores user data.The specific size is determined based on the actual grain size of the eMMC, with GPT extension handled by U-Boot.
 =========== =================== ============ ================= =======================================================================================
 
 
 Partition Modification Instructions
 ------------------------------------------------------------------------------------------------------------------------------------------------
+J6X supports changing partitions on eMMC by adding, deleting, or modifying the corresponding partition fields in the partition configuration. For flash partitions, please contact Horizon if changes are required.
 
-J6X supports changing partitions on eMMC & UFS by adding, deleting, or modifying the corresponding partition fields in the partition configuration. For flash partitions, please contact Horizon if changes are required.
-
-When modifying partitions on eMMC & UFS, please note the following:
+When modifying partitions on eMMC, please note the following:
 
 -  Boot partitions: Partitions before the system partition in the partition table (including the system partition) are boot partitions and should generally not be modified. Developers who are familiar with the J6X boot process may attempt modifications, but Horizon does not provide technical support for such changes.
 
@@ -753,7 +732,7 @@ To build the recovery partition image, use the following commands:
       bd img recovery             # Build with Docker
       ./build.sh img recovery     # Local build
 
-When building the flash_disk, the recovery images in flash are automatically built. For emmc and ufs recovery images, they need to be built separately using the commands above.
+When building the flash_disk, the recovery images in flash are automatically built. For emmc recovery images, they need to be built separately using the commands above.
 
 Building the flash_disk image is as follows. It will automatically build the recovery image in flash:
 
@@ -775,7 +754,7 @@ The build entry points for modules support the following two types of files:
 
 1. build.sh: This has higher priority and is used as the default build entry.
 
-2. Makefil: If no build.sh is found in the code directory, the Makefile is used as the build entry point. The default build target is "all", meaning that at the start of the build, the default command is "make -C <module dir> all".
+2. Makefile: If no build.sh is found in the code directory, the Makefile is used as the build entry point. The default build target is "all", meaning that at the start of the build, the default command is "make -C <module dir> all".
 
 
 Introduction to the Build Entry File
@@ -953,33 +932,38 @@ Keys within the Build System
 
 Some keys exist both within the build system and in keyimage/efuse/code segments.
 
-The build system requires the use of keys from keyimage or efuse to encrypt or sign packages (i.e., some keys in the build system are the same as those in keyimage or efuse).
+The build system requires the use of keys from keyimage or eFuse to encrypt or sign packages (i.e., some keys in the build system are the same as those in keyimage or eFuse). The keys are listed below; key_dir is device/horizon/j6/secure_keys_files.
 
-+-------------------------------------------------------+-------------------------------------------------+-----------------------------------------------------------------------+----------------------+-----------------------------------------------------------------------+
-| Key                                                   | Key in Build System                             | Key in keyimage/efuse                                                 | Storage              | Replacement Method                                                    |
-+-------------------------------------------------------+-------------------------------------------------+-----------------------------------------------------------------------+----------------------+-----------------------------------------------------------------------+
-| Encrypted keyimage                                    | hobot_tools/keys/header_keyimage_aes128_ohp.key | misc_tools/provision_tool/efusemap\_parse_tool/efuse_keyregion.json:  | efuse                | Must be replaced with customer's own key.                             |
-| (lc >=ohp)(ktk)                                       |                                                 | ktk partial key                                                       |                      |                                                                       |
-+-------------------------------------------------------+-------------------------------------------------+-----------------------------------------------------------------------+----------------------+-----------------------------------------------------------------------+
-| Encrypted keyimage                                    | hobot_tools/keys/header_keyimage_aes128.key     | NA                                                                    | keyimage partition   | No need to replace. After the lifecycle is upgraded to OHP,           |
-| (lc<ohp)(all zeros)                                   |                                                 |                                                                       |                      | use the keyimage encrypted with KTK.                                  |
-+-------------------------------------------------------+-------------------------------------------------+-----------------------------------------------------------------------+----------------------+-----------------------------------------------------------------------+
-| Encrypted keyimage                                    | hobot_tools/keys/header_keyimage_r_aes128.key   | NA                                                                    | keyimage partition   | The key used in the keyimage within the recovery                      |
-| (recovery)                                            |                                                 |                                                                       |                      | must be different from the keys in the primary and backup partitions. |
-| (all zeros)                                           |                                                 |                                                                       |                      | Otherwise, there is a risk of key leakage.                            |
-+-------------------------------------------------------+-------------------------------------------------+-----------------------------------------------------------------------+----------------------+-----------------------------------------------------------------------+
-| Encryption/decryption for SBL                         | hobot_tools/keys/header_sbl_aes256.key          | hobot_tools/keyimage_tools/sym/AES_256_for_sbl_in_keyimage.txt        | keyimage partition   | Replace the target key file.                                          |
-+-------------------------------------------------------+-------------------------------------------------+-----------------------------------------------------------------------+----------------------+-----------------------------------------------------------------------+
-| Signature verification of the next-stage image by SBL | hobot_tools/keys/ia_p256\_private.pem           | hobot_tools/keyimage_tools/ecc/EC_P256_for_host_secureboot_verity.pem | keyimage partition   | Replace the target key file.                                          |
-+-------------------------------------------------------+-------------------------------------------------+-----------------------------------------------------------------------+----------------------+-----------------------------------------------------------------------+
-| Signature verification of the next-stage image by SPL | hobot_tools/keys/spl_rsa_common_img_priv.pem    | NA                                                                    | spl code section     | Replace the target key file.                                          |
-+-------------------------------------------------------+-------------------------------------------------+-----------------------------------------------------------------------+----------------------+-----------------------------------------------------------------------+
-| Block-based signature for OTA                         | hobot_tools/keys/ota_p256\_private.pem          | NA                                                                    | In the FPT partition | Replace the target key file.                                          |
-|                                                       |                                                 |                                                                       | (flash_key           |                                                                       |
-|                                                       |                                                 |                                                                       | secondary partition) |                                                                       |
-+-------------------------------------------------------+-------------------------------------------------+-----------------------------------------------------------------------+----------------------+-----------------------------------------------------------------------+
-| Module signature                                      | hobot_tools/keys/module_signature.pem           | NA                                                                    | kernel               | Replace the target key file.                                          |
-+-------------------------------------------------------+-------------------------------------------------+-----------------------------------------------------------------------+----------------------+-----------------------------------------------------------------------+
++-----------------+-------------------------------------------------+--------------------------------------------------------------+---------------+----------------------------------+
+| Key             | Key in build system                             | Key in keyimage/efuse                                        | Storage       | Replacement method               |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+---------------+----------------------------------+
+| Encrypt keyimage| key_dir/keyimage/header_keyimage_aes128_ohp.key | key_dir/efuse/efuse_keyregion.json: part of ktk              | eFuse         | Must be replaced with customer's |
+| (lc >= ohp)(ktk)|                                                 |                                                              |               | own key                          |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+---------------+----------------------------------+
+| Encrypt keyimage| key_dir/keyimage/header_keyimage_aes128.key     | NA                                                           | keyimage      | No need to replace; after life-  |
+| (lc < ohp)(all0)|                                                 |                                                              | partition     | cycle is upgraded to ohp, ktk-   |
+|                 |                                                 |                                                              |               | encrypted keyimage is used       |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+---------------+----------------------------------+
+| Encrypt keyimage| key_dir/keyimage/header_keyimage_r_aes128.key   | NA                                                           | keyimage      | Keys in recovery keyimage must   |
+| (recovery)      |                                                 |                                                              | partition     | differ from those in main/backup |
+| (all0)          |                                                 |                                                              |               | partitions, otherwise key leak   |
+|                 |                                                 |                                                              |               | risk exists                      |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+---------------+----------------------------------+
+| Encrypt/decrypt | key_dir/sbl/header_sbl_aes256.key               | key_dir/keyimage/sym/AES_256_for_sbl_in_keyimage.txt         | keyimage      | Replace target key file          |
+| sbl             |                                                 |                                                              | partition     |                                  |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+---------------+----------------------------------+
+| SBL verify next | key_dir/ia_p256_private.pem                     | key_dir/keyimage/ecc/EC_P256_for_host_secureboot_verity.pem  | keyimage      | Replace target key file          |
+| image signature |                                                 |                                                              | partition     |                                  |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+---------------+----------------------------------+
+| SPL verify next | key_dir/spl_rsa_common_img_priv.pem             | NA                                                           | SPL code      | Replace target key file          |
+| image signature |                                                 |                                                              | segment       |                                  |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+---------------+----------------------------------+
+| OTA block sign  | key_dir/ota/ota_p256_private.pem                | NA                                                           | FPT partition | Replace target key file          |
+|                 |                                                 |                                                              | (flash_key    |                                  |
+|                 |                                                 |                                                              | 2nd partition)|                                  |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+---------------+----------------------------------+
+| Module sign     | key_dir/module_signature.pem                    | NA                                                           | kernel        | Replace target key file          |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+---------------+----------------------------------+
 
 
 OTA Package Output
@@ -990,11 +974,294 @@ Currently, the OTA-related files generated by the build through ``bd otapackage 
 ==================================== ====================================================================================================
 **Filename**                         **Description**
 ==================================== ====================================================================================================
-all_in_one.zip                       Contains mcu nor flash unencrypted OTA image + Acore OTA system image, excluding app and middleware.
-all_in_one_signed.zip                Contains mcu nor flash encrypted OTA image + Acore OTA system image, excluding app and middleware.
-all_in_one_full.zip                  Contains mcu nor flash unencrypted OTA image + Acore OTA system image, including app and middleware.
-all_in_one_full_signed.zip           Contains mcu nor flash encrypted OTA image + Acore OTA system image, including app and middleware.
+all_in_one.zip                       Contains mcu nor flash unencrypted OTA image + Acore OTA system image, excluding app.
+all_in_one_signed.zip                Contains mcu nor flash encrypted OTA image + Acore OTA system image, excluding app.
+all_in_one_full.zip                  Contains mcu nor flash unencrypted OTA image + Acore OTA system image, including app.
+all_in_one_full_signed.zip           Contains mcu nor flash encrypted OTA image + Acore OTA system image, including app.
 ==================================== ====================================================================================================
+
+
+Remote encryption & signing migration
+--------------------------------------
+By default the build system performs local encryption and signing. To support remote encryption/signing, adapt as follows:
+
+**1. Collect programs that must run in the cloud**
+
+The cloud-side programs must provide:
+
+- hpack key-derivation tool
+- eFuse map generator
+- keyimage.bin generator & encryption tool
+- fpt generator
+
+After executing the complete compilation command (with the recovery feature enabled), you can collect the programs that need to be executed on the remote server by running the following command:
+
+.. code:: shell
+
+    user.name@HZ-CICD-1:~/work/dev-j6$ make menuconfig  # Enable PART_RECOVERY_ENABLE
+    user.name@HZ-CICD-1:~/work/dev-j6$ source envsetup.sh
+    user.name@HZ-CICD-1:~/work/dev-j6$ bdall
+    user.name@HZ-CICD-1:~/work/dev-j6$ hb_sec_pack.sh
+    /home/user.name/work/dev-j6
+    pack /home/user.name/work/dev-j6/out/debug-gcc_12.2.0-64/target/product/sec_pack.tar.gz done
+
+Extract the security package ``/home/user.name/work/dev-j6/out/debug-gcc_12.2.0-64/target/product/sec_pack.tar.gz`` on the remote server and integrate with the remote-service API.
+
+To use the package, install the full build environment (see :doc:`Development Environment Setup <../j6_sysdev_development_environment_en>`) plus:
+
+.. code:: shell
+
+    apt install xxd bsdextrautils
+
+
+Content of the security package:
+
+.. code:: shell
+
+    |-- config
+    |   |-- j6b-gpt-recovery.json
+    |   `-- j6b-gpt.json
+    |-- efusemap_parse_tool
+    |-- fpt
+    |-- hb_kms.sh
+    |-- hsm
+    |-- keyimage_tools
+    |-- nor_img
+    |   |-- hb_sec
+    |   |-- pack_flash_img.py
+    |   |-- pack_flash_img.sh
+    |   |-- parse_env.py
+    |   `-- part_env.json
+    `-- secure_keys_files
+
+Content of the security package:
+
+.. code:: shell
+
+    root@1c6715ac98ff:/opt# mkdir sec
+    root@1c6715ac98ff:/opt# tar -xf sec_pack.tar.gz -C sec/
+    root@1c6715ac98ff:/opt# cd sec
+    root@1c6715ac98ff:/opt/sec# ./hb_kms.sh help
+    hb_kms.sh hsm                  # invalid cmd
+    hb_kms.sh efuse                # generate eFuse binary
+    hb_kms.sh keyimage [part_conf] # generate & encrypt keyimage
+    hb_kms.sh fpt [fpt_conf]       # generate fpt
+    hb_kms.sh nor_header {part_conf} {img_name} # package nor img
+    hb_kms.sh help
+
+For infrequently changed images, keep a locally encrypted/signed copy instead of calling the remote API every time.
+
+**2. Write a local library that calls the remote encryption/signing API**
+
+The local encryption/signing library is ``build_tools/hobot_tools/secure_tools/hb_sec/hb_sec.py``. Create a new library (e.g. ``hb_sec_new.py``) in the same directory that calls the remote API, then set:
+
+.. code:: shell
+
+    class ota_pkg_sec(object):
+    def __init__(self, key_path):
+        # init for remote api init
+
+    def sign(self, data_hash):
+        # ota package sign api
+        # call remote api to sign ota HASH data, return signature
+
+**3. Local modifications**
+
+Because flash images need headers, some images require adjustments.
+
+1. Change the flash-image header function to call the remote server:
+
+.. code:: shell
+
+    # build_tools/hobot_tools/core/pack_flash_img.sh
+    function add_header()
+    {
+        local part_conf=$1
+        local img_name=$2
+        if [ x"${REMOTE_SECURE_SCRIPT_PATH}" != x"" ];then
+            # call remote api
+        else
+            python3 ${SRC_SECURE_TOOLS_DIR}/pack_flash_img.py add_header \
+                --image ${img_name} \
+                --part_file ${part_conf}
+        fi
+
+    }
+
+2. For images already headed (fpt, HSM_FW, misc, keyimage), add checks to avoid duplicate headers.
+
+
+.. _hpack tool usage:
+
+Hpack Tool Usage
+-------------------
+
+hpack is used in :doc:`IVT/HSCP Packing Tool Steps <../../j6_security/ivt_xspicp/j6_ivt_xspicp_en>`.
+
+**1. hpack Environment Preparation**
+
+The hpack tool script is written in Python 3 and requires the following Python 3 libraries to be installed:
+
+.. code:: bash
+
+    pip3 install fastecdsa==2.3.2 cryptography==44.0.2 bitstruct==8.21.0
+
+**2. hpack introduction**
+
+The hpack tool is divided into scripts and configuration files; the configuration files use the JSON format. The tool supports key derivation, encryption, signing, image packaging, and other functions.
+
+Taking fpt as an example, the directory layout is:
+
+.. code:: text
+
+    hbbin/fpt/hpack/
+    ├── configs
+    │   ├── common.json
+    │   └── fpt_gd25.json
+    ├── mk_pkg.sh
+    └── scripts
+        └── hb_pack.py
+
+    2 directories, 3 files
+
+================= ======================================================================================
+**File name**     **Description**
+================= ======================================================================================
+common.json       Common config: key-derivation params, original derivation keys, image structure info
+fpt_gd25.json     Image-packing info: cipher, key name, output name, output dir, non-zero members
+mk_pkg.sh         Wrapper script that calls hb_pack.py
+hb_pack.py        Packing script: derives keys then packs image using fpt_gd25.json
+================= ======================================================================================
+
+In common.json customers only need to care about the "keys" section:
+
+.. code:: json
+
+    "keys": {
+        "testkey": {
+            "type": "keydata",
+            "fips": {
+                "hck4": "a1990c1d57ad8377a0b9b188dc0bdd1b",
+                "hck6": "dbbca4af781269a19fd764bd1d63fcaf"
+            }
+        },
+        "efusekey": {
+            "type": "keyfile",
+            "fips": {
+                "hrk": "${HPACK_KEY_PATH}/keys/efusekey/efuse_hrk.key",
+                "hck": "${HPACK_KEY_PATH}/keys/efusekey/efuse_hck.key"
+            }
+        }
+    },
+
+"keys" supports two sub-members: "testkey" and "efusekey". Each supports three sub-members: "type" and "fips":
+
++-----------+-----------------------------------------------------------------------------------------------------------------------+
+| **Attr**  | **Description**                                                                                                       |
++===========+=======================================================================================================================+
+| type      | "keydata" = keys are inline; "keyfile" = keys are files. When "keydata", hpack will NOT derive the keys in fips       |
++-----------+-----------------------------------------------------------------------------------------------------------------------+
+| fips      | AES key-derivation & encryption keys. "keyfile" = original key name + file path; "keydata" = derived key name + value |
++-----------+-----------------------------------------------------------------------------------------------------------------------+
+
+fpt_gd25.json contains packing info. Excerpt for ivt:
+
+.. code:: json
+
+   "ivt": {
+       "info": {
+           "enc": "gcm_enc",                // security API: cmac, gcm_enc, sign
+           "iv": "common",                  // iv type (unused)
+           "raw_img": null,                 // raw binary (usually compiler output)
+           "base_name": "ivt",              // base name of output image
+           "out_dir": "${TARGET_DEPLOY_DIR}/fpt" // output dir; TARGET_DEPLOY_DIR is set during A-core build
+       },
+       "keys": {
+           "nose": {
+               "key": "nose",               // key name; "nose" = no encrypt/sign
+               "dir_suffix": "",            // output dir suffix
+               "img_suffix": "_nose.pkg"    // output file suffix
+           },
+           "L2": {
+               "key": "hck4",               // key name; here uses derived key hck4
+               "dir_suffix": "",
+               "img_suffix": "_se.pkg"
+           }
+       },
+       "layout": "ivt",                     // structure name (find all-zero template in common.json layout)
+       "data": {                            // non-zero members only
+           "tag": "TAG_IVT",
+           "version": 1,
+           "fpt_magic": "0x1fab",
+           "fpt_version": "0x0001"
+       }
+   },
+
+"info" holds common info per cipher key; "keys" holds key-specific info.
+
+hb_pack.py entry point; show help:
+
+.. code:: bash
+
+   $ python3 scripts/hb_pack.py
+   USAGE:
+       1: hb_pack.py pkgs {imgs} {config_file} [key_flags] [key_type]
+       imgs: 'ivt' in img_lists in conf_file, or 'all' to pkg all img
+       config_file: pkg file
+       key_flags: [efusekey|testkey] default is efusekey
+       key_type: [fips|oscca] default is fips
+   USAGE:
+       2: hb_pack.py add_mac:L0:fpt {img_path} {config_file}  # append MAC to fpt for lifecycle 0
+   USAGE:
+       3: hb_pack.py add_mac:L2:fpt {img_path} {config_file}  # append MAC to fpt for lifecycle 2
+
+**3. hpack tolls usage**
+
+Usually just run the wrapped mk_pkg.sh. In the fpt/hpack directory:
+
+.. code:: bash
+
+   $ ./mk_pkg.sh gd25
+   dict_keys(['ivt', 'hscp'])
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg done
+
+Direct hb_pack.py examples:
+
+.. code:: bash
+
+   $ export HPACK_KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/
+   $ python3 scripts/hb_pack.py pkgs all configs/fpt_gd25.json
+   dict_keys(['ivt', 'hscp'])
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg done
+
+   $ python3 scripts/hb_pack.py pkgs all configs/fpt_gd25.json testkey oscca
+   dict_keys(['ivt', 'hscp'])
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg done
+
+   $ python3 scripts/hb_pack.py pkgs ivt configs/fpt_gd25.json
+   ['ivt']
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_nose.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/ivt_se.pkg done
+
+   $ python3 scripts/hb_pack.py pkgs hscp configs/fpt_gd25.json
+   ['hscp']
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_nose.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se_L0.pkg done
+   img /home/user.name/work/sdk/out/debug-gcc_12.2.0-64/target/deploy/fpt/hscp_se.pkg done
+
+   $ python3 scripts/hb_pack.py add_mac:L2:fpt ${TARGET_DEPLOY_DIR}/fpt/fpt.bin configs/fpt_gd25.json
+   $
+
+
 
 Build FAQs
 ================================================================================================================================

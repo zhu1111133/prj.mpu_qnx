@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.3.3. Configuration Descriptions" href="mcu_mcallcdd_crypto_2_configuration_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -496,6 +496,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -509,7 +516,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -544,14 +551,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -604,11 +618,12 @@
 <li><p>The software is designed based on basic scenarios and is extensible but does not fully cover all product requirements.</p></li>
 <li><p>Complies with AUTOSAR 4.4.0 specifications.</p></li>
 <li><p>The address passed by the user to the Crypto interface must be located within the MCU SRAM (0x3FE00000~0x3FFFFFFF) or MCU DRAM (0x40000000~0x7FFFFFFF) address range. Furthermore, it must be a non-cacheable address and must not reside within the stack memory space; otherwise, operation may fail.</p></li>
-<li><p>AES/SM4/GCM/CCM: Input and output addresses must be 4-byte aligned, and the AAD input address for GCM/CCM is also 4-byte aligned.</p></li>
-<li><p>HASH/HMAC/CMAC/GMAC: Input addresses must be 4-byte aligned.</p></li>
+<li><p>AES/SM4/GCM/CCM: input and output addresses must be 4-byte aligned, and the AAD input address for GCM/CCM is also 4-byte aligned.</p></li>
+<li><p>HASH/HMAC/CMAC/GMAC: input addresses must be 4-byte aligned.</p></li>
+<li><p>RSA-OAEP encryption/decryption: the storage address for the Label must be 4-byte aligned.</p></li>
 <li><p>Structures within the Crypto module must be compiled using the default packing method.</p></li>
-<li><p>It is not allowed for multiple tasks to perform Crypto operations simultaneously using the same Job with the same JobId.</p></li>
-<li><p>The generation of RSA keys may take up to several seconds, please arrange task scheduling appropriately.</p></li>
+<li><p>It is not allowed for multiple Tasks to perform Crypto operations simultaneously using the same Job with the same Job ID.</p></li>
+<li><p>The generation of RSA keys may take up to several seconds, please arrange Task scheduling appropriately.</p></li>
 <li><p>Other constraints are detailed in the <a class="reference internal" href="mcu_mcallcdd_crypto_4_integration_en.html"><span class="doc">Integration Guide</span></a> under the section:  <a class="reference internal" href="mcu_mcallcdd_crypto_4_integration_en.html#section-constraints"><span class="std std-ref">Algorithm Input and Output Restrictions</span></a>.</p></li>
 <li><p>The driver-implemented interfaces for Crypto_CertificateVerify, Crypto_CertificateParse, and Crypto_RandomSeed only return E_NOT_OK and do not support actual functionality.</p></li>
 <li><p>In the CRYPTO_MACVERIFY service, the unit of the input parameter secondaryInputLength (used to pass the MAC length) is bits, not bytes. For example: if the MAC length to be passed is 16 bytes, the secondaryInputLength parameter should be 128 bits.</p></li>
@@ -685,7 +700,7 @@
 <h2 id="descriptions"><span class="section-number">3.3.2.4. </span>Descriptions<a class="headerlink" href="#descriptions" title="Link to this heading">¶</a></h2>
 <p>The modules included in the Crypto subsystem are of the standard AUTOSAR MCAL type.</p>
 <p>The overall architecture of the Crypto subsystem is shown in the following figure:</p>
-<img alt="../../../_images/overview7.png" class="align-center" src="../../../_images/overview7.png"/>
+<img alt="../../../_images/overview8.png" class="align-center" src="../../../_images/overview8.png"/>
 </section>
 </section>
 
@@ -736,7 +751,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

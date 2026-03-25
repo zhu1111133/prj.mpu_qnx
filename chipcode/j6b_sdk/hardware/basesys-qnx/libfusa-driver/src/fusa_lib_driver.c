@@ -280,16 +280,19 @@ static void *fusa_lib_handle_thread(void *arg) {
 			osal_pr_err("[%s, %d] Error! osal_wait_event_interruptible failed\n", __func__, __LINE__);
 			continue;
 		}
-
+		osal_spin_lock_irqsave(&s_fusa_lib.stl_ops_handle_spinlock, &flags);
 		if (osal_list_empty(&s_fusa_lib.stl_ops_handle_list)) {
 			osal_pr_err("[%s, %d] Error! s_fusa_lib.stl_ops_handle_list empty, s_fusa_lib.stl_ops_handle_num %d\n", __func__, __LINE__, osal_atomic_read(&s_fusa_lib.stl_ops_handle_num));
-			osal_atomic_dec(&s_fusa_lib.stl_ops_handle_num);
+			osal_atomic_set(&s_fusa_lib.stl_ops_handle_num, 0);
+			osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_handle_spinlock, &flags);
 			continue;
 		}
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		handle_list_first = osal_list_first_entry(&s_fusa_lib.stl_ops_handle_list, struct diag_qnx_stl_register, list);
+		osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_handle_spinlock, &flags);
+
 		module_id = handle_list_first->cb_info.module_id;
 		void* data = s_lib_register_info[module_id].data;
 
@@ -299,10 +302,17 @@ static void *fusa_lib_handle_thread(void *arg) {
 				ret_r, module_id);
 		}
 		osal_spin_lock_irqsave(&s_fusa_lib.stl_ops_handle_spinlock, &flags);
-        osal_list_del(&handle_list_first->list);
-		osal_kfree(handle_list_first);
-		osal_atomic_dec(&s_fusa_lib.stl_ops_handle_num);
-		osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_handle_spinlock, &flags);
+		if (osal_atomic_read(&s_fusa_lib.stl_ops_handle_num) > 0) {
+			osal_list_del(&handle_list_first->list);
+			osal_kfree(handle_list_first);
+			osal_atomic_dec(&s_fusa_lib.stl_ops_handle_num);
+			osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_handle_spinlock, &flags);
+		} else {
+			osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_handle_spinlock, &flags);
+			osal_pr_warn("[%s, %d] stl_ops_handle_num empty!\n", __func__, __LINE__);
+		}
+
+
 	}/* while 1 */
 
 	//coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.1_01
@@ -323,10 +333,11 @@ static void *fusa_lib_inject_thread(void *arg) {
 			osal_pr_err("[%s, %d] Error! osal_wait_event_interruptible failed\n", __func__, __LINE__);
 			continue;
 		}
-
+		osal_spin_lock_irqsave(&s_fusa_lib.stl_ops_inject_spinlock, &flags);
 		if (osal_list_empty(&s_fusa_lib.stl_ops_inject_list)) {
 			osal_pr_err("[%s, %d] Error! s_fusa_lib.stl_ops_inject_list empty, s_fusa_lib.stl_ops_inject_num %d\n", __func__, __LINE__, osal_atomic_read(&s_fusa_lib.stl_ops_inject_num));
-			osal_atomic_dec(&s_fusa_lib.stl_ops_inject_num);
+			osal_atomic_set(&s_fusa_lib.stl_ops_inject_num, 0);
+			osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_inject_spinlock, &flags);
 			continue;
 		}
 
@@ -334,6 +345,8 @@ static void *fusa_lib_inject_thread(void *arg) {
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		inject_list_first = osal_list_first_entry(&s_fusa_lib.stl_ops_inject_list, struct diag_qnx_stl_register, list);
+		osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_inject_spinlock, &flags);
+
 		module_id = inject_list_first->cb_info.module_id;
 		void* data = s_lib_register_info[module_id].data;
 
@@ -343,16 +356,22 @@ static void *fusa_lib_inject_thread(void *arg) {
 		}
 
 		osal_spin_lock_irqsave(&s_fusa_lib.stl_ops_inject_spinlock, &flags);
-        osal_list_del(&inject_list_first->list);
-		osal_kfree(inject_list_first);
-		osal_atomic_dec(&s_fusa_lib.stl_ops_inject_num);
-		osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_inject_spinlock, &flags);
+		if (osal_atomic_read(&s_fusa_lib.stl_ops_inject_num) > 0) {
+			osal_list_del(&inject_list_first->list);
+			osal_kfree(inject_list_first);
+			osal_atomic_dec(&s_fusa_lib.stl_ops_inject_num);
+			osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_inject_spinlock, &flags);
+		} else {
+			osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_inject_spinlock, &flags);
+			osal_pr_warn("[%s, %d] stl_ops_inject_num empty!\n", __func__, __LINE__);
+		}
 	}/* while 1 */
 
 	//coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.1_01
 	return NULL;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void *fusa_lib_selfcheck_thread(void *arg) {
 	int32_t ret_r;
 	uint16_t module_id;
@@ -366,10 +385,11 @@ static void *fusa_lib_selfcheck_thread(void *arg) {
 			osal_pr_err("[%s, %d] Error! osal_wait_event_interruptible failed\n", __func__, __LINE__);
 			continue;
 		}
-
+		osal_spin_lock_irqsave(&s_fusa_lib.stl_ops_selfcheck_spinlock, &flags);
 		if (osal_list_empty(&s_fusa_lib.stl_ops_selfcheck_list)) {
 			osal_pr_err("[%s, %d] Error! s_fusa_lib.stl_ops_selfcheck_list empty, s_fusa_lib.stl_ops_selfcheck_num %d\n", __func__, __LINE__, osal_atomic_read(&s_fusa_lib.stl_ops_selfcheck_num));
-			osal_atomic_dec(&s_fusa_lib.stl_ops_selfcheck_num);
+			osal_atomic_set(&s_fusa_lib.stl_ops_selfcheck_num, 0);
+			osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_selfcheck_spinlock, &flags);
 			continue;
 		}
 
@@ -377,6 +397,7 @@ static void *fusa_lib_selfcheck_thread(void *arg) {
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		selfcheck_list_first = osal_list_first_entry(&s_fusa_lib.stl_ops_selfcheck_list, struct diag_qnx_stl_register, list);
+		osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_selfcheck_spinlock, &flags);
 		module_id = selfcheck_list_first->cb_info.module_id;
 		void* data = s_lib_register_info[module_id].data;
 
@@ -391,37 +412,45 @@ static void *fusa_lib_selfcheck_thread(void *arg) {
 		}
 
 		osal_spin_lock_irqsave(&s_fusa_lib.stl_ops_selfcheck_spinlock, &flags);
-		osal_list_del(&selfcheck_list_first->list);
-		osal_kfree(selfcheck_list_first);
-		osal_atomic_dec(&s_fusa_lib.stl_ops_selfcheck_num);
-		osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_selfcheck_spinlock, &flags);
+		if (osal_atomic_read(&s_fusa_lib.stl_ops_selfcheck_num) > 0) {
+			osal_list_del(&selfcheck_list_first->list);
+			osal_kfree(selfcheck_list_first);
+			osal_atomic_dec(&s_fusa_lib.stl_ops_selfcheck_num);
+			osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_selfcheck_spinlock, &flags);
+		} else {
+			osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_selfcheck_spinlock, &flags);
+			osal_pr_warn("[%s, %d] stl_ops_selfcheck_num empty!\n", __func__, __LINE__);
+		}
 	}/* while 1 */
 
 	//coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.1_01
 	return NULL;
 }
 
-static int32_t diag_driver_get_period_permit(uint16_t module_id) 
+static int32_t diag_driver_get_period_permit(uint16_t module_id, enum stl_period_wakeup_flag flag)
 {
 	int32_t fd;
-    int32_t ret;
-    int32_t  flags;
-    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    flags = (int32_t)O_CREAT | (int32_t)O_TRUNC | (int32_t)O_RDWR;
-    if ((fd = open("/dev/diag_dev", flags)) < 0) {
-        osal_pr_err("open diag dev error\n");
-        return -1;
-    }
+	int32_t ret;
+	int32_t  flags;
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	flags = (int32_t)O_CREAT | (int32_t)O_TRUNC | (int32_t)O_RDWR;
+	if ((fd = open("/dev/diag_dev", flags)) < 0) {
+		osal_pr_err("open diag dev error\n");
+		return -1;
+	}
+	osal_mutex_lock(&s_fusa_lib_fd_lock);
 	s_fusa_lib.period_t.module_id = module_id;
-    ret = osal_ioctl(fd, IOCS_GET_PERIOD_PERMIT, &s_fusa_lib.period_t, sizeof(s_fusa_lib.period_t));
-    if (ret < 0) {
-        osal_pr_err("osal_ioctl IOCS_GET_PERIOD_PERMIT error, IOCS_GET_PERIOD_PERMIT\n");
-        close(fd);
-        return -1;
-    }
-
-    close(fd);
-    return 0;
+	s_fusa_lib.period_t.flag = flag;
+	ret = osal_ioctl(fd, IOCS_GET_PERIOD_PERMIT, &s_fusa_lib.period_t, sizeof(s_fusa_lib.period_t));
+	if (ret < 0) {
+		osal_pr_err("osal_ioctl IOCS_GET_PERIOD_PERMIT error, IOCS_GET_PERIOD_PERMIT\n");
+		osal_mutex_unlock(&s_fusa_lib_fd_lock);
+		close(fd);
+		return -1;
+	}
+	osal_mutex_unlock(&s_fusa_lib_fd_lock);
+	close(fd);
+	return 0;
 }
 
 static void fusa_driver_periodic_check(void)
@@ -534,9 +563,11 @@ static void *fusa_lib_assign_ops(void *arg) {
 			return NULL;
 		}
 
+		osal_spin_lock_irqsave(&s_fusa_lib.stl_ops_spinlock, &flags);
 		if (osal_list_empty(&s_fusa_lib.stl_ops_list)) {
 			osal_pr_err("[%s, %d] Error! s_fusa_lib.stl_ops_list empty, s_fusa_lib.stl_ops_num %d\n", __func__, __LINE__, osal_atomic_read(&s_fusa_lib.stl_ops_num));
-			osal_atomic_dec(&s_fusa_lib.stl_ops_num);
+			osal_atomic_set(&s_fusa_lib.stl_ops_num, 0);
+			osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_spinlock, &flags);
 			continue;
 		}
 
@@ -547,6 +578,7 @@ static void *fusa_lib_assign_ops(void *arg) {
             struct diag_qnx_stl_register, list);
 		osal_pr_debug("**[%s, %d] fusa_lib received! ops[%d] moudle_id[%d], fchm_id[%d], fchm_err_code[%d]**\n", __func__, __LINE__,
 			stl_register_info_first->ops, stl_register_info_first->cb_info.module_id, stl_register_info_first->cb_info.fchm_err.fchm_id,stl_register_info_first->cb_info.fchm_err.fchm_err_code);
+		osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_spinlock, &flags);
 
 		module_id = stl_register_info_first->cb_info.module_id;
 		if (module_id == (uint16_t)0 || module_id >= (uint16_t)ModuleId_Max) {
@@ -673,7 +705,7 @@ static void *fusa_lib_assign_ops(void *arg) {
 				break;
 			}
 			case PERIODIC_CHECK: {
-				ret_r = diag_driver_get_period_permit(module_id);
+				ret_r = diag_driver_get_period_permit(module_id, STL_PERIOD_WAKEUP);
 				if(ret_r != 0) {
 					osal_pr_debug("[%s, %d]get_period_permit of module_id (%d) id failed\n", __func__, __LINE__, module_id);
 					s_fusa_lib.period_t.all_period_permit = (uint32_t)TURN_OFF_DRIVER_PERIOD_CHECK;
@@ -691,10 +723,15 @@ static void *fusa_lib_assign_ops(void *arg) {
 
  fusa_lib_free:
 		osal_spin_lock_irqsave(&s_fusa_lib.stl_ops_spinlock, &flags);
-		osal_list_del(&stl_register_info_first->list);
-		osal_kfree(stl_register_info_first);
-		osal_atomic_dec(&s_fusa_lib.stl_ops_num);
-		osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_spinlock, &flags);
+		if (osal_atomic_read(&s_fusa_lib.stl_ops_num) > 0) {
+			osal_list_del(&stl_register_info_first->list);
+			osal_kfree(stl_register_info_first);
+			osal_atomic_dec(&s_fusa_lib.stl_ops_num);
+			osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_spinlock, &flags);
+		} else {
+			osal_spin_unlock_irqrestore(&s_fusa_lib.stl_ops_spinlock, &flags);
+			osal_pr_warn("[%s, %d] stl_ops_num empty!\n", __func__, __LINE__);
+		}
 	} /* while */
 
 	//coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.1_01
@@ -732,6 +769,7 @@ static void *fusa_lib_wait_event(void *arg) {
 		if ((pfds.revents & POLLIN) != 0) {
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 			stl_register_info_list = (struct diag_qnx_stl_register *)osal_kzalloc(sizeof(struct diag_qnx_stl_register), OSAL_KMALLOC_ATOMIC);
+			pfds.fd = s_fusa_fd;
 			ret_r = osal_ioctl(pfds.fd, DIAG_WAIT_EVENT, stl_register_info_list, sizeof(struct diag_qnx_stl_register));
 			if (ret_r < 0) {
 				if (ret_r == -2) {
@@ -828,8 +866,10 @@ int32_t diag_fusa_func_register(const struct diag_fusa_register *register_info) 
 		register_qnx.func_null_sign |= (uint32_t)FUNC_PERIODIC_NOTIFY_BIT;
 	}
 
+	osal_mutex_lock(&s_fusa_lib_fd_lock);
 	if (osal_atomic_read(&s_fusa_lib.init_once) != FUNC_REGIS_INIT_ONCE) {
 		osal_atomic_set(&s_fusa_lib.init_once, FUNC_REGIS_INIT_ONCE);
+		osal_mutex_unlock(&s_fusa_lib_fd_lock);
 		osal_waitqueue_init(&s_fusa_lib.stl_ops_queue);
 		osal_waitqueue_init(&s_fusa_lib.stl_ops_selfcheck_queue);
 		osal_waitqueue_init(&s_fusa_lib.stl_ops_handle_queue);
@@ -910,11 +950,14 @@ int32_t diag_fusa_func_register(const struct diag_fusa_register *register_info) 
 
 		parm.sched_priority = PERIODIC_CHECK_PRIORITY;
 		pthread_setschedparam(s_driver_thread.pth_periodic, SCHED_RR, &parm);
+	} else {
+		osal_mutex_unlock(&s_fusa_lib_fd_lock);
 	}
+
 
 	ret_r = osal_ioctl(s_fusa_fd, DIAG_FUSA_FUNC_REGISTER, &register_qnx, sizeof(struct func_register_qnx));
 	s_lib_register_status[register_qnx.module_id] = (uint8_t)STL_REGISTER_OK;
-	diag_driver_get_period_permit(module_id);
+	diag_driver_get_period_permit(module_id, STL_PERIOD_NOT_WAKEUP);
 	return ret_r;
 }
 

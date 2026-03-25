@@ -25,7 +25,7 @@ service boardinfo /sbin/boardinfo
     depend service slog
     depend service secpolpush
 
-service emmc /sbin/devb-sdmmc-hobotj6x cam async=25,bounce=1024k,maxio=512k:512K sdmmc partitions=on,priority=10 sdio pm=500:10000,addr=0x2500e200,irq=132,emmc,hs=ice_preserve:v4 blk cache=5M,naming=0#@
+service emmc /sbin/devb-sdmmc-hobotj6x cam cache async=25,maxio=512k:512K sdmmc partitions=on,priority=10 sdio pm=500:10000,addr=0x2500e200,irq=132,emmc,hs=ice_preserve:v4 blk cache=5m,maxio=1024,naming=0#@
     waitfor /dev/hd7
     class early
     depend service slog
@@ -52,7 +52,6 @@ service mount /etc/init.d/mountall.sh mount
 
 service uart1 /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x25005000^2,125
     waitfor /dev/ser1
-    depend service hb_powman
     depend service pinctrl
     type devc_ser8250_dw_t
 
@@ -162,6 +161,7 @@ service hb_mem_mgr /system/sbin/hb_mem_mgr
 
 service mailbox /system/sbin/mailbox
     depend service fusa
+    depend service hb_powman
     waitfor /dev/ipcdrv
     affinity 3
     type mailbox_t
@@ -187,6 +187,7 @@ service dumper /usr/sbin/dumper -d /log/coredump -N 5
 
 service eth /system/sbin/io-sock -m fdt -m phy_fdt -d dwceqos
     depend service pinctrl
+    depend service gpio
     waitfor /dev/io-sock/devs-dwceqos.so/dwceqos0
     type io_sock_t
 
@@ -207,12 +208,14 @@ service bpu  /system/sbin/bpu
     id 1001 1001
 
 service hobot_vspi /system/sbin/hobot_vspi
+    depend service hb_powman
     waitfor /sys/class/vspiflash/part
     type hobot_vspi_t
     id 1001 1001
 
 service byname /etc/init.d/mountall.sh byname
     depend service hobot_vspi
+    waitfor /tmp/byname_done
     oneshot
 
 service reset /system/sbin/reset
@@ -238,6 +241,7 @@ service tee_supp_sh /system/sbin/tee-supplicant-qnx.sh
     type tee_supp_sh_t
 
 service hb_optee_reefs_reinit /system/bin/hobot-optee-reefs-reinit.sh
+    waitfor /userdata/tmp/hobot_optee_reefs_reinit_finished
     depend service tee_supp_sh
     oneshot
     type optee_setup_sh_t
@@ -267,6 +271,7 @@ service remoteproc /system/sbin/remoteproc
     depend service hb_mem_mgr
     depend service interrupt
     depend service hb_powman
+    depend service mailbox
     type remoteproc_t
     id 1001 1001
 
@@ -292,6 +297,7 @@ service ddr_version /system/sbin/ddr_version
 
 service defaultip /system/bin/defaultip.sh
     depend service eth_ready
+    depend service byname
     oneshot
     type defaultip_t
 
@@ -309,7 +315,7 @@ service add_mdma /system/sbin/resource_seed dma=dwc-mdma,0,1
     type resource_seed_t
     id 1001 1001
 
-#service videosys /system/sbin/videosys
+#service videosys /system/sbin/videosys -i /userdata/vpu_instance.cfg
 #    depend service hb_mem_mgr
 #    depend service reset
 #    depend service hb_powman
@@ -323,6 +329,7 @@ service camsys /system/sbin/camsys -S /system/lib/libcamsys_stl.so
     depend service global_time
     depend service fusa
     depend service hb_powman
+    depend service ptp
     affinity 0
     type camsys_t
     id 1001 1001
@@ -402,13 +409,13 @@ service fusa_period_sh /system/bin/fusa_period_open.sh
 
 service reboot_ipc /usr/sbin/reboot_ipc
     depend service regmap
+    depend service hb_powman
     waitfor /sys/kernel/debug/reboot_reason/reboot_reason
     type reboot_ipc_t
 
-service hb_powman /usr/sbin/hb_powman
+service hb_powman /usr/sbin/hb_powman_server
     type hb_powman_t
     class early
-    waitfor /dev/name/local/pm_server
     depend service slog
     depend service secpolpush
 
@@ -416,3 +423,18 @@ service cpupower /system/sbin/cpupower
     depend service hb_powman
     type cpupower_t
     id 1001 1001
+
+service pwr_mgmt /system/sbin/pwr_mgmt
+    type pwr_mgmt_t
+
+#service hobot_qnx_kdump /system/bin/hobot-qnx-kdump
+#    depend service reboot_ipc
+#    waitfor /tmp/hb_kdumpflag
+#    oneshot
+
+service sbist /system/sbin/hb_a520_sbist
+    type hb_a520_sbist_t
+    id 1001 1001
+
+service safety_check /usr/bin/safety_check.sh
+    type safety_check_t

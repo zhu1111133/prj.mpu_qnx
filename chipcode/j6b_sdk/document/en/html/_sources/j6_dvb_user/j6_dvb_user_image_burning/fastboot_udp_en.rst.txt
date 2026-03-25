@@ -6,18 +6,18 @@ Entry Method
 
 .. _kernel内-1:
 
-Inside Kernel
+Kernel
 """"""""""""""""
 
 .. code:: shell
 
         reboot
 
-Press Enter to enter U-Boot.
+Press Enter to enter U-Boot
 
 .. _uboot内-1:
 
-Inside U-Boot
+U-Boot
 """"""""""""""""
 
 .. code:: shell
@@ -27,10 +27,10 @@ Inside U-Boot
 Usage
 ^^^^^^^^^^^
 
-Enter Fastboot mode on the development board using the method above, and connect the board to the PC via Ethernet; use Fastboot to flash images.
+Enter Fastboot mode on the development board using the method above, and connect the board to the PC via Ethernet, use Fastboot to flash images.
 
-Board-side Commands
-^^^^^^^^^^^^^^^^^^^^^^
+Board Terminal Command
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Configure board IP:
 
@@ -41,31 +41,31 @@ Configure board IP:
         setenv netmask xx.xx.xx.x
         saveenv
 
-View MMC partition table:
+View eMMC partition table:
 
 .. code:: shell
 
         mmc part
 
 
-View MTD partition table:
+View NOR Flash partition table:
 
 .. code:: shell
 
         mtd list
 
-PC-side Commands
-^^^^^^^^^^^^^^^^^^^^
+PC Terminal Command
+^^^^^^^^^^^^^^^^^^^^^^
 
 You can operate individual partitions. In the following commands, "xx.xx.xx.xx" refers to the board's IP address.
 
-Update NOR flash-related partitions:
+Update NOR Flash related partitions:
 
 .. code:: shell
 
         fastboot -s udp:xx.xx.xx.xx:5554 oem interface:mtd
 
-Update eMMC-related partitions:
+Update eMMC related partitions:
 
 .. code:: shell
 
@@ -79,7 +79,7 @@ Command to flash a single partition:
 
         fastboot -s udp:xx.xx.xx.xx:5554 flash -S 32M [part] [file]
 
-Where "part" is the partition name and "file" is the file to be flashed, for example:
+Where ``part`` is the partition name and ``file`` is the file to be flashed:
 
 .. code:: shell
 

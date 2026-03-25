@@ -113,7 +113,7 @@ static int32_t scmi_mb_shm_chan_init(struct scmi_mailbox *scmi_mb)
 	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS] ## violation reason SYSSW_V_11.2_01
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_01
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
-	writel(0U, ((uintptr_t)scmi_mb->shmem));
+	writel(0U, (void *)((uintptr_t)scmi_mb->shmem));
 
 	return 0;
 }
@@ -187,7 +187,7 @@ static int scmi_mb_chan_setup(struct scmi_chan *cinfo, struct device *dev, bool 
 	}
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_01
-	scmi_mb->version = readl(((uintptr_t)scmi_mb->shmem + 8U));
+	scmi_mb->version = readl((void *)((uintptr_t)scmi_mb->shmem + 8U));
 	if (scmi_mb->version == SCMI_VERSION_MAGIC)
 		ret = scmi_mb_shm_chan_init(scmi_mb);
 	else
@@ -281,11 +281,11 @@ static int scmi_mb_send_message(struct scmi_chan *cinfo,
 	if (scmi_mb->version == SCMI_VERSION_MAGIC) {
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-		writel(0x1U, (_Uintptrt)(scmi_mb->shmem));
+		writel(0x1U, (void *)(_Uintptrt)(scmi_mb->shmem));
 	} else {
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-		writel(0x1U, (_Uintptrt)scmi_mb->base + (_Uintptrt)IPCMxSEND(scmi_mb->tx_chn_id));
+		writel(0x1U, (void *)((uintptr_t)scmi_mb->base + (uintptr_t)IPCMxSEND(scmi_mb->tx_chn_id)));
 	}
 
 	return 0;

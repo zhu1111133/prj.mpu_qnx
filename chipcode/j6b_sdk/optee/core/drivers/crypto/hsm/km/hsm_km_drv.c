@@ -1980,6 +1980,8 @@ uint32_t hsm_km_key_export_enc(struct hsm_km_param *param, int64_t kek_id, uint8
 #endif
 		memcpy((void *)param->data_addr, va_addr, hsm_req->KeyContainer.KeyContainerLen);
 		param->data_len = hsm_req->KeyContainer.KeyContainerLen;
+	} else if (req_msg.Result == HSM_RSP_KM_ERR_PERMIT) {
+		res = TEE_ERROR_ACCESS_DENIED;
 	} else {
 		EMSG("%s:fail to handle in hsm (0x%x)\n",__func__,req_msg.Result);
 		res = TEE_ERROR_GENERIC;

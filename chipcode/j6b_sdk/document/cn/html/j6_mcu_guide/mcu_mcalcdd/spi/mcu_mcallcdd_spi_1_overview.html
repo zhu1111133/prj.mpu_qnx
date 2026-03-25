@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.12.3. 配置说明" href="mcu_mcallcdd_spi_2_configuration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -497,6 +497,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -546,6 +553,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -607,12 +628,6 @@
 <li><p>SPI作为Slave时，只能使用CS0；</p></li>
 <li><p>MCU侧SPI做Slave时，速率大于9M，只能采用DMA模式，建议使用DMA模式；</p></li>
 <li><p>当MCU作为SPI从设备时，其通信时钟由主设备提供。因此，从设备必须对主设备的每一次数据传输请求做出即时响应。若采用中断处理模式，需确保SPI中断服务程序的执行时间足够短。若中断被阻塞过久，未能及时处理数据寄存器，将导致接收缓冲区溢出。为此，强烈推荐使用DMA传输模式，以硬件方式自动完成数据搬运，从而保障通信的实时性与可靠性。</p></li>
-<li><p>MCU侧SPI在8位模式下工作时，具有以下限制：</p>
-<ol class="arabic simple">
-<li><p>1个SPI并行收发最大速度: 50M；</p></li>
-<li><p>2个SPI并行收发最大速度: 33.3M；</p></li>
-</ol>
-</li>
 <li><p>SPI外设只支持MSB；</p></li>
 <li><p>SPI SpiCsPolarity和spitimeclk2c都不支持配置，SpiCsPolarity默认为低电平有效；</p></li>
 <li><p>SPI SpiCsToggleEnable配置使能后，SPI传输完一个frame后，会拉高CS引脚，仅支持TRAILING模式，LEADING模式不支持；</p></li>
@@ -624,7 +639,7 @@
 <section id="id3">
 <h2 id="id3"><span class="section-number">3.12.2.2. </span>依赖<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>DET：DET模块DIO模块错误的监测与上报。</p></li>
+<li><p>DET：DET模块用于SPI模块错误的监测与上报。</p></li>
 <li><p>COMMON：COMMON模块包含所有MCAL模块所需的通用文件/定义。</p></li>
 <li><p>MCU：MCU 驱动程序为其他 MCAL 软件模块所需的基本微控制器初始化、关断功能、复位和微控制器特定功能提供服务。</p></li>
 <li><p>DMA：DMA 驱动提供数据搬运功能。</p></li>
@@ -659,13 +674,13 @@
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.12.2.3.2. </span>文件关系图<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/FileDiagram2.png" class="align-center" src="../../../_images/FileDiagram2.png"/>
+<img alt="../../../_images/FileDiagram4.png" class="align-center" src="../../../_images/FileDiagram4.png"/>
 </section>
 </section>
 <section id="id7">
 <h2 id="id7"><span class="section-number">3.12.2.4. </span>描述<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
 <p>SPI子系统即SPI Driver，抽象了SPI硬件的差异，向上层提供统一的SPI API。</p>
-<img alt="../../../_images/overview4.png" class="align-center" src="../../../_images/overview4.png"/>
+<img alt="../../../_images/overview7.png" class="align-center" src="../../../_images/overview7.png"/>
 </section>
 </section>
 

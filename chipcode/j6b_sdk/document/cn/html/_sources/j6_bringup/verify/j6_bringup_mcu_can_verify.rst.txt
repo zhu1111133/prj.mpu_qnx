@@ -1,13 +1,13 @@
-MCU MCAL Can 验证
+MCU MCAL CAN 验证
 ==============================
 
 
-- 用户根据自己板子的电路设计，配置好板级phy芯片，使phy能正常工作。
+- 用户根据电路板设计配置板级PHY芯片，确保PHY能正常工作。
 
-- 通过EB工具进行Can驱动的配置。
+- 通过EB工具配置CAN驱动。
 
-- 板子phy引出的Can线缆与上位机软件Tsmaster或者Canoe相连，并配置好上位机软件波特率。
+- 将板级PHY引出的CAN线缆连接到上位机（如TSMaster或者CANoe），并配置好上位机。
 
-- 调用Autosar标准Can API接口进行数据收发，查看是否与上位机软件正常通信。
+- 调用Autosar标准CAN API接口进行数据收发，验证与上位机软件正常通信。
 
-CAN驱动的使用方法细节参考 :doc:`CAN用户手册 <../../j6_mcu_guide/mcu_mcalcdd/can_pro/index>`
+CAN驱动的使用细节请参考 :doc:`CAN_Pro用户手册 <../../j6_mcu_guide/mcu_mcalcdd/can_pro/index>`
