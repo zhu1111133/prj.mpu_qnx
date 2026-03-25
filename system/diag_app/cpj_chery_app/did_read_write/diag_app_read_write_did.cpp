@@ -214,6 +214,12 @@ DiagCustomerDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
 
     ara::core::Promise<void> promise;
 
+    if (g_ipc_is_ready.load() == false)
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
+
     const int index = findDIDIndex(dataIdentifier);
     if (index < 0)
     {
