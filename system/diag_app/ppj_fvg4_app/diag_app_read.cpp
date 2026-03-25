@@ -12,6 +12,8 @@ using diagapp::POS_RESP_READ_DID;
 using diagapp::ARRAY_INDEX_0;
 using diagapp::MAX_RESP_BUFFER_SIZE;
 
+extern bool g_reset_flag;
+
 namespace diagapp {
 
 MyReadWrite::MyReadWrite(const ara::core::StringView& root_ctx) :
@@ -37,6 +39,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
 
     /* Set OTA flag using echo */
     (void)system("echo 1 > /ota/ota_update_request.txt");
+    g_reset_flag = 1;
 
     if (!g_ipc_is_ready) {
        

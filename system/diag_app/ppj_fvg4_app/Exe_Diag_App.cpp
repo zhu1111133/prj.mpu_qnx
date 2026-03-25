@@ -32,6 +32,8 @@
 #include <unistd.h>
 #include <sys/socket.h>
 
+bool g_reset_flag=0;
+
 // Define logging macros if not already defined
 #ifndef pr_debug_with_tag
 #define pr_debug_with_tag(tag, fmt, ...) printf("[DEBUG] " tag ": " fmt, ##__VA_ARGS__)
@@ -664,6 +666,11 @@ namespace Executable
 
         void Run()
         {
+            if(g_reset_flag == 1)
+            {
+                g_reset_flag = 0;
+                system("reboot");
+            }
         }
 
     private:
