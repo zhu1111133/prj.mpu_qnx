@@ -53,7 +53,7 @@ enum class IPCRequesID : UInt8
 };
 
 using ActualGearEnum = enum class ActualGearEnumType : UInt8 {
-    NotRequest = 0x00,
+    UNDEFINED = 0x00,
     GearP = 0x01,
     GearR = 0x02,
     GearN = 0x03,

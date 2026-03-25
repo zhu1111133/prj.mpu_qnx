@@ -51,7 +51,10 @@ steps:
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
-      ITEM_PATTERN: "out.zip"
+      ITEM_PATTERN: |
+        out.zip
+        startup.zip
+        install.zip
 
 
 - bash: |
