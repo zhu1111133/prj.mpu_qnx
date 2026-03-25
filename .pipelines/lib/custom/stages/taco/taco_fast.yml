@@ -58,8 +58,7 @@ stages:
       ${{ if eq(parameters.VARIANT.name, 'fast_poc') }}:
         condition: always()
       ${{ else }}:
-        dependsOn: build_${{ parameters.VARIANT.name }}
-        condition: succeeded()
+        condition: always()
       variables:
         - template: /.pipelines/vars/global_variables.yml
 
