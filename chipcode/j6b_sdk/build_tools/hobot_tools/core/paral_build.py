@@ -40,7 +40,7 @@ class env_build(env_setup):
         if not os.path.isfile(self.kconfig):
             print("Kconfig is not exists !")
             sys.exit(1)
-        self._config = self.src_topdir + "/.config"
+        self._config = self.src_topdir + "/out/.config"
         if not os.path.isfile(self._config):
             print(".config is not exists !")
             sys.exit(1)

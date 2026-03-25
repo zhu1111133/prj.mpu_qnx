@@ -1,11 +1,14 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2023 -2023 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ ***/
 /**
  * @file hb_secure_storage_host.c
  *
  * @NO{S06E03C05}
  * @ASIL{B}
- */
-/*
- * Copyright 2022 - 2023, Horizon Robotics
  */
 #include <err.h>
 #include <stdio.h>

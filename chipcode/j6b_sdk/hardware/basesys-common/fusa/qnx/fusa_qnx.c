@@ -9,7 +9,7 @@
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation; either version 2 of the License, or
  * (at your option) any later version.
- */	
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -104,7 +104,9 @@ static void stop_fusa(int signum)
     fusa_qnx_deinit();
     // coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
     // coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+    // coverity[cert_err33_c_violation:SUPPRESS]
     signal(signum, SIG_DFL);
+    // coverity[cert_err33_c_violation:SUPPRESS]
 	raise(signum);
 }
 

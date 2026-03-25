@@ -208,7 +208,7 @@ inline DiagFOTAStatus::DiagFOTAStatusDef upgradeResultType2DiagFOTAStatus(swupda
         {swupdate::com::UpgradeResultType::kPreInstallSucceed, DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress},
         {swupdate::com::UpgradeResultType::kPreInstallFailed, DiagFOTAStatus::DiagFOTAStatusDef::kIdle},
         {swupdate::com::UpgradeResultType::kInstalling, DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress},
-        {swupdate::com::UpgradeResultType::kInstallSucceed, DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress},
+        {swupdate::com::UpgradeResultType::kInstallSucceed, DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress},
         {swupdate::com::UpgradeResultType::kInstallFailed, DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress},
         // following states are under system restarts
         {swupdate::com::UpgradeResultType::kVerifying, DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress},

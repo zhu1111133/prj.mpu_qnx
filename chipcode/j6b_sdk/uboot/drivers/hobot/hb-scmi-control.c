@@ -13,15 +13,15 @@
 
 #include <dt-bindings/hobot/hb_scmi_control.h>
 
-struct hb_scmi_vairable_data {
+struct hb_scmi_variable_data {
 	uint32_t fid;
 	uint32_t g_cmd;
 	uint32_t s_cmd;
 	uint32_t v_cmd;
 };
 
-static int32_t hb_scmi_vairable_version_get(
-	struct hb_scmi_vairable_data *plat, uint32_t *version)
+static int32_t hb_scmi_variable_version_get(
+	struct hb_scmi_variable_data *plat, uint32_t *version)
 {
 	struct arm_smccc_res res;
 
@@ -39,9 +39,9 @@ static int hb_scmi_control_probe(struct udevice *dev)
 {
 	uint32_t version;
 	int32_t ret;
-	struct hb_scmi_vairable_data *plat = dev_get_plat(dev);
+	struct hb_scmi_variable_data *plat = dev_get_plat(dev);
 
-	ret = hb_scmi_vairable_version_get(plat, &version);
+	ret = hb_scmi_variable_version_get(plat, &version);
 	if (ret) {
 		dev_err(dev, "%s: failed to get version\n", __func__);
 		return ret;
@@ -64,7 +64,7 @@ static int hb_scmi_control_probe(struct udevice *dev)
 
 static int32_t hb_scmi_control_of_to_plat(struct udevice *dev)
 {
-	struct hb_scmi_vairable_data *plat = dev_get_plat(dev);
+	struct hb_scmi_variable_data *plat = dev_get_plat(dev);
 	int32_t ret;
 
 #define GET_OFNODE_U32(_name, dst)					\
@@ -96,16 +96,16 @@ U_BOOT_DRIVER(hb_scmi_control) = {
 	.id = UCLASS_MISC,
 	.of_match = scmi_control_ids,
 	.of_to_plat = hb_scmi_control_of_to_plat,
-	.plat_auto	= sizeof(struct hb_scmi_vairable_data),
+	.plat_auto	= sizeof(struct hb_scmi_variable_data),
 	.probe = hb_scmi_control_probe,
 };
 
-static int32_t hb_scmi_vairable_get(char *variable, uint32_t *value)
+int32_t hb_scmi_variable_get(char *variable, uint32_t *value)
 {
 	struct arm_smccc_res res;
 	phys_addr_t addr;
 	struct udevice *dev;
-	struct hb_scmi_vairable_data *plat;
+	struct hb_scmi_variable_data *plat;
 	int ret;
 
 	ret = uclass_get_device_by_driver(UCLASS_MISC,
@@ -138,12 +138,12 @@ static int32_t hb_scmi_vairable_get(char *variable, uint32_t *value)
 	return 0;
 }
 
-static int32_t hb_scmi_vairable_set(char *variable, uint32_t value)
+int32_t hb_scmi_variable_set(char *variable, uint32_t value)
 {
 	struct arm_smccc_res res;
 	phys_addr_t addr;
 	struct udevice *dev;
-	struct hb_scmi_vairable_data *plat;
+	struct hb_scmi_variable_data *plat;
 	int ret;
 
 	ret = uclass_get_device_by_driver(UCLASS_MISC,
@@ -174,7 +174,7 @@ static int32_t hb_scmi_vairable_set(char *variable, uint32_t value)
 	return 0;
 }
 
-static int32_t do_cmd_scmi_vairable_set(struct cmd_tbl *cmdtp, int32_t flag, int32_t argc, char *const argv[])
+static int32_t do_cmd_scmi_variable_set(struct cmd_tbl *cmdtp, int32_t flag, int32_t argc, char *const argv[])
 {
 	int32_t ret;
 	uint32_t value;
@@ -183,7 +183,7 @@ static int32_t do_cmd_scmi_vairable_set(struct cmd_tbl *cmdtp, int32_t flag, int
 		return CMD_RET_USAGE;
 
 	value = simple_strtoul(argv[2], NULL, 16);
-	ret = hb_scmi_vairable_set(argv[1], value);
+	ret = hb_scmi_variable_set(argv[1], value);
 	if (ret) {
 		pr_err("## Error: set scmi variable %s failed with %d\n",
 			argv[1], ret);
@@ -195,7 +195,7 @@ static int32_t do_cmd_scmi_vairable_set(struct cmd_tbl *cmdtp, int32_t flag, int
 	return CMD_RET_SUCCESS;
 }
 
-static int32_t do_cmd_scmi_vairable_get(
+static int32_t do_cmd_scmi_variable_get(
 	struct cmd_tbl *cmdtp, int32_t flag, int32_t argc, char *const argv[])
 {
 	uint32_t value;
@@ -204,7 +204,7 @@ static int32_t do_cmd_scmi_vairable_get(
         if (argc < 2)
 		return CMD_RET_USAGE;
 
-	ret = hb_scmi_vairable_get(argv[1], &value);
+	ret = hb_scmi_variable_get(argv[1], &value);
 	if (ret) {
 		pr_err("## Error: get scmi variable failed with %d\n", ret);
 		return CMD_RET_FAILURE;
@@ -216,8 +216,8 @@ static int32_t do_cmd_scmi_vairable_get(
 }
 
 static struct cmd_tbl cmdtbl_hb_scmi_control[] = {
-	U_BOOT_CMD_MKENT(get, 2, 1, do_cmd_scmi_vairable_get, "", ""),
-	U_BOOT_CMD_MKENT(set, 3, 1, do_cmd_scmi_vairable_set, "", ""),
+	U_BOOT_CMD_MKENT(get, 2, 1, do_cmd_scmi_variable_get, "", ""),
+	U_BOOT_CMD_MKENT(set, 3, 1, do_cmd_scmi_variable_set, "", ""),
 };
 
 static int32_t do_cmd_hb_scmi_control(struct cmd_tbl *cmdtp, int32_t flag, int32_t argc, char *const argv[])

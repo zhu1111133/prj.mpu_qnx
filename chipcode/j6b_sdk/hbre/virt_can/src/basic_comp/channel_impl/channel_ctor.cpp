@@ -1,6 +1,10 @@
-//
-// Copyright 2023 Horizon Robotics.
-//
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/*************************************************************************************
+ *                                COPYRIGHT NOTICE
+ *                 Copyright (C) 2022 -2024 Horizon Robotics, Inc.
+ *                                All rights reserved.
+ ************************************************************************************/
+
 
 #include "channel_ctor.h"
 

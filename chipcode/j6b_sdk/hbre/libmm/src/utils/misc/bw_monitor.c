@@ -511,15 +511,15 @@ BWMonitorSetup(
     }
 
     if (strLogDir) {
-		snprintf(path,  sizeof(path), "./report/bw/%s/", strLogDir);
+		(void)snprintf(path,  sizeof(path), "./report/bw/%s/", strLogDir);
 		MkDir(path);
-		snprintf(path,  sizeof(path),
+		(void)snprintf(path,  sizeof(path),
 			"./report/bw/%s/report_bandwidth_%ld_%u.txt",
-			strLogDir, gettid(), instIndex);
+			strLogDir, (Int64)gettid(), instIndex);
 	} else {
-		snprintf(path, sizeof(path),
+		(void)snprintf(path, sizeof(path),
 			"./report/bw/report_bandwidth_%ld_%u.txt",
-			gettid(), instIndex);
+			(Int64)gettid(), instIndex);
         MkDir("./report/bw/");
     }
 

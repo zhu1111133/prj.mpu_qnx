@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*
  * Horizon Robotics
  *
@@ -5,10 +6,7 @@
  *  All rights reserved.
  *  Author: zhe01.zhang<zhe01.zhang@horizon.cc>
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
+ * SPDX-License-Identifier: LicenseRef-HorizonRobotics-Proprietary
  */
 
 #ifndef __DIAG_LIB_H_
@@ -29,7 +27,7 @@
 
 #ifdef __QNX__
 #define FUSA_IOC_MAGIC	'r'
-#define IOCS_INJECT_CB              _IOWR(FUSA_IOC_MAGIC, 0x22, struct user_stl_func)
+#define IOCS_INJECT_CB              _IOWR(FUSA_IOC_MAGIC, 0x25, struct user_stl_func)
 #endif
 /*
  * stl run permit.

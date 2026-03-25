@@ -247,6 +247,9 @@ int32_t acamera_deinit(uint32_t hw_id)
 #if defined(ISP_HAS_MCFE_FSM)
 	module_mcfe_deinit(hw_id);
 #endif
+	/*sema deinit*/
+	osal_sema_destroy(&p_hw_ctx->acamera_isp.histogram_sem);
+	osal_sema_destroy(&p_hw_ctx->acamera_isp.awb_sem);
 
 	return 0;
 }
@@ -363,7 +366,7 @@ void acamera_process_interrupt(uint32_t hw_id, uint32_t slot_id, const irq_masks
 							if(p_hw_ctx->sched_mode == SCHED_MODE_MANUAL) {
 								isp_set_hw_free(acamera_isp_ctx_ptr->hw_id, p_hw_ctx->aid_mec.ref_slot_id);
 							} else if(p_hw_ctx->sched_mode == SCHED_MODE_PASS_THRU) {
-								if (HB_TRUE == p_isp_ctx->isp_attr.isp_sw_ctrl.ctx_buf_en
+								if (HB_TRUE == (p_isp_ctx->isp_attr.isp_sw_ctrl.ctx_buf_en & 0xffffu)
 									&& SAFETY_STATUS_START == p_hw_ctx->runtime_bist_status ) {
 									isp_dump_context(acamera_isp_ctx_ptr->hw_id, p_hw_ctx->aid_mec.ref_slot_id, ACAMERA_IRQ_BE_FRAME_END);
 								}

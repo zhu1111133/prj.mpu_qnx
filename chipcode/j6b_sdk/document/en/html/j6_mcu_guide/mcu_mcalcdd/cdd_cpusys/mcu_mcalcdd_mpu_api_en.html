@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.14.3. MPU Function Integration Guide" href="mcu_mcalcdd_mpu_usage_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -378,29 +378,35 @@
         </li>
         <li class="md-nav__item"><a href="#dumpdata" class="md-nav__link">3.14.2.1.8. DumpData</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-init" class="md-nav__link">3.14.2.1.9. MPU_Init</a>
+        <li class="md-nav__item"><a href="#mpu-access-permission" class="md-nav__link">3.14.2.1.9. MPU_Access_Permission</a>
+        </li></ul>
+            </nav>
         </li>
-        <li class="md-nav__item"><a href="#mpu-deinit" class="md-nav__link">3.14.2.1.10. MPU_Deinit</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.14.2.2. 函数定义</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mpu-init" class="md-nav__link">3.14.2.2.1. MPU_Init</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-enablecontroller" class="md-nav__link">3.14.2.1.11. MPU_EnableController</a>
+        <li class="md-nav__item"><a href="#mpu-deinit" class="md-nav__link">3.14.2.2.2. MPU_Deinit</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-disablecontroller" class="md-nav__link">3.14.2.1.12. MPU_DisableController</a>
+        <li class="md-nav__item"><a href="#mpu-enablecontroller" class="md-nav__link">3.14.2.2.3. MPU_EnableController</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-enableregion" class="md-nav__link">3.14.2.1.13. MPU_EnableRegion</a>
+        <li class="md-nav__item"><a href="#mpu-disablecontroller" class="md-nav__link">3.14.2.2.4. MPU_DisableController</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-disableregion" class="md-nav__link">3.14.2.1.14. MPU_DisableRegion</a>
+        <li class="md-nav__item"><a href="#mpu-enableregion" class="md-nav__link">3.14.2.2.5. MPU_EnableRegion</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-setregionaddr" class="md-nav__link">3.14.2.1.15. MPU_SetRegionAddr</a>
+        <li class="md-nav__item"><a href="#mpu-disableregion" class="md-nav__link">3.14.2.2.6. MPU_DisableRegion</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-setregionaccesspermission" class="md-nav__link">3.14.2.1.16. MPU_SetRegionAccessPermission</a>
+        <li class="md-nav__item"><a href="#mpu-setregionaddr" class="md-nav__link">3.14.2.2.7. MPU_SetRegionAddr</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-selectregiontattr" class="md-nav__link">3.14.2.1.17. MPU_SelectRegiontAttr</a>
+        <li class="md-nav__item"><a href="#mpu-setregionaccesspermission" class="md-nav__link">3.14.2.2.8. MPU_SetRegionAccessPermission</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-setregionshareability" class="md-nav__link">3.14.2.1.18. MPU_SetRegionShareability</a>
+        <li class="md-nav__item"><a href="#mpu-selectregiontattr" class="md-nav__link">3.14.2.2.9. MPU_SelectRegiontAttr</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-setregionexecutable" class="md-nav__link">3.14.2.1.19. MPU_SetRegionExecutable</a>
+        <li class="md-nav__item"><a href="#mpu-setregionshareability" class="md-nav__link">3.14.2.2.10. MPU_SetRegionShareability</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-dump" class="md-nav__link">3.14.2.1.20. MPU_Dump</a>
+        <li class="md-nav__item"><a href="#mpu-setregionexecutable" class="md-nav__link">3.14.2.2.11. MPU_SetRegionExecutable</a>
+        </li>
+        <li class="md-nav__item"><a href="#mpu-dump" class="md-nav__link">3.14.2.2.12. MPU_Dump</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -512,6 +518,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -525,7 +538,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -560,14 +573,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -605,29 +625,35 @@
         </li>
         <li class="md-nav__item"><a href="#dumpdata" class="md-nav__link">3.14.2.1.8. DumpData</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-init" class="md-nav__link">3.14.2.1.9. MPU_Init</a>
+        <li class="md-nav__item"><a href="#mpu-access-permission" class="md-nav__link">3.14.2.1.9. MPU_Access_Permission</a>
+        </li></ul>
+            </nav>
         </li>
-        <li class="md-nav__item"><a href="#mpu-deinit" class="md-nav__link">3.14.2.1.10. MPU_Deinit</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.14.2.2. 函数定义</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mpu-init" class="md-nav__link">3.14.2.2.1. MPU_Init</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-enablecontroller" class="md-nav__link">3.14.2.1.11. MPU_EnableController</a>
+        <li class="md-nav__item"><a href="#mpu-deinit" class="md-nav__link">3.14.2.2.2. MPU_Deinit</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-disablecontroller" class="md-nav__link">3.14.2.1.12. MPU_DisableController</a>
+        <li class="md-nav__item"><a href="#mpu-enablecontroller" class="md-nav__link">3.14.2.2.3. MPU_EnableController</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-enableregion" class="md-nav__link">3.14.2.1.13. MPU_EnableRegion</a>
+        <li class="md-nav__item"><a href="#mpu-disablecontroller" class="md-nav__link">3.14.2.2.4. MPU_DisableController</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-disableregion" class="md-nav__link">3.14.2.1.14. MPU_DisableRegion</a>
+        <li class="md-nav__item"><a href="#mpu-enableregion" class="md-nav__link">3.14.2.2.5. MPU_EnableRegion</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-setregionaddr" class="md-nav__link">3.14.2.1.15. MPU_SetRegionAddr</a>
+        <li class="md-nav__item"><a href="#mpu-disableregion" class="md-nav__link">3.14.2.2.6. MPU_DisableRegion</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-setregionaccesspermission" class="md-nav__link">3.14.2.1.16. MPU_SetRegionAccessPermission</a>
+        <li class="md-nav__item"><a href="#mpu-setregionaddr" class="md-nav__link">3.14.2.2.7. MPU_SetRegionAddr</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-selectregiontattr" class="md-nav__link">3.14.2.1.17. MPU_SelectRegiontAttr</a>
+        <li class="md-nav__item"><a href="#mpu-setregionaccesspermission" class="md-nav__link">3.14.2.2.8. MPU_SetRegionAccessPermission</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-setregionshareability" class="md-nav__link">3.14.2.1.18. MPU_SetRegionShareability</a>
+        <li class="md-nav__item"><a href="#mpu-selectregiontattr" class="md-nav__link">3.14.2.2.9. MPU_SelectRegiontAttr</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-setregionexecutable" class="md-nav__link">3.14.2.1.19. MPU_SetRegionExecutable</a>
+        <li class="md-nav__item"><a href="#mpu-setregionshareability" class="md-nav__link">3.14.2.2.10. MPU_SetRegionShareability</a>
         </li>
-        <li class="md-nav__item"><a href="#mpu-dump" class="md-nav__link">3.14.2.1.20. MPU_Dump</a>
+        <li class="md-nav__item"><a href="#mpu-setregionexecutable" class="md-nav__link">3.14.2.2.11. MPU_SetRegionExecutable</a>
+        </li>
+        <li class="md-nav__item"><a href="#mpu-dump" class="md-nav__link">3.14.2.2.12. MPU_Dump</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -821,11 +847,34 @@
 </tr>
 </tbody>
 </table>
-<p>Function Definition</p>
 </section>
-<hr class="docutils"/>
+<section id="mpu-access-permission">
+<h3 id="mpu-access-permission"><span class="section-number">3.14.2.1.9. </span>MPU_Access_Permission<a class="headerlink" href="#mpu-access-permission" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name:</strong></p></td>
+<td><p>MPU_Access_Permission</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Type:</strong></p></td>
+<td><p>struct</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Range:</strong></p></td>
+<td><p>Implementation specific</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description:</strong></p></td>
+<td><p>struct to store  access permission</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Available via:</strong></p></td>
+<td><p>MPU.h</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id1">
+<h2 id="id1"><span class="section-number">3.14.2.2. </span>函数定义<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <section id="mpu-init">
-<h3 id="mpu-init"><span class="section-number">3.14.2.1.9. </span>MPU_Init<a class="headerlink" href="#mpu-init" title="Link to this heading">¶</a></h3>
+<h3 id="mpu-init"><span class="section-number">3.14.2.2.1. </span>MPU_Init<a class="headerlink" href="#mpu-init" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
@@ -840,7 +889,7 @@ Instance);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -856,7 +905,7 @@ Instance);</p></td>
 <td><p>Instance</p></td>
 <td><p>represents Which MPU
 controller to
-be configured</p></td>
+be initialized</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters
 (inout)</strong></p></td>
@@ -876,7 +925,7 @@ value</strong></p></td>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>just check MPU constroller
+<td colspan="2"><p>just check MPU controller
 is support, with no actual functionality</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available
@@ -888,7 +937,7 @@ via</strong></p></td>
 </table>
 </section>
 <section id="mpu-deinit">
-<h3 id="mpu-deinit"><span class="section-number">3.14.2.1.10. </span>MPU_Deinit<a class="headerlink" href="#mpu-deinit" title="Link to this heading">¶</a></h3>
+<h3 id="mpu-deinit"><span class="section-number">3.14.2.2.2. </span>MPU_Deinit<a class="headerlink" href="#mpu-deinit" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
@@ -904,7 +953,7 @@ Instance);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -940,7 +989,7 @@ value</strong></p></td>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>just check MPU constroller
+<td colspan="2"><p>just check MPU controller
 is support, with no actual functionality</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available
@@ -952,7 +1001,7 @@ via</strong></p></td>
 </table>
 </section>
 <section id="mpu-enablecontroller">
-<h3 id="mpu-enablecontroller"><span class="section-number">3.14.2.1.11. </span>MPU_EnableController<a class="headerlink" href="#mpu-enablecontroller" title="Link to this heading">¶</a></h3>
+<h3 id="mpu-enablecontroller"><span class="section-number">3.14.2.2.3. </span>MPU_EnableController<a class="headerlink" href="#mpu-enablecontroller" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
@@ -968,7 +1017,7 @@ Instance);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1015,7 +1064,7 @@ via</strong></p></td>
 </table>
 </section>
 <section id="mpu-disablecontroller">
-<h3 id="mpu-disablecontroller"><span class="section-number">3.14.2.1.12. </span>MPU_DisableController<a class="headerlink" href="#mpu-disablecontroller" title="Link to this heading">¶</a></h3>
+<h3 id="mpu-disablecontroller"><span class="section-number">3.14.2.2.4. </span>MPU_DisableController<a class="headerlink" href="#mpu-disablecontroller" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
@@ -1031,7 +1080,7 @@ Instance);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1047,7 +1096,7 @@ Instance);</p></td>
 <td><p>Instance</p></td>
 <td><p>represents Which MPU
 controller to
-be enable</p></td>
+be disabled</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters
 (inout)</strong></p></td>
@@ -1078,7 +1127,7 @@ via</strong></p></td>
 </table>
 </section>
 <section id="mpu-enableregion">
-<h3 id="mpu-enableregion"><span class="section-number">3.14.2.1.13. </span>MPU_EnableRegion<a class="headerlink" href="#mpu-enableregion" title="Link to this heading">¶</a></h3>
+<h3 id="mpu-enableregion"><span class="section-number">3.14.2.2.5. </span>MPU_EnableRegion<a class="headerlink" href="#mpu-enableregion" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
@@ -1095,7 +1144,7 @@ uint8 RegionIndex);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1150,7 +1199,7 @@ via</strong></p></td>
 </table>
 </section>
 <section id="mpu-disableregion">
-<h3 id="mpu-disableregion"><span class="section-number">3.14.2.1.14. </span>MPU_DisableRegion<a class="headerlink" href="#mpu-disableregion" title="Link to this heading">¶</a></h3>
+<h3 id="mpu-disableregion"><span class="section-number">3.14.2.2.6. </span>MPU_DisableRegion<a class="headerlink" href="#mpu-disableregion" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
@@ -1167,7 +1216,7 @@ uint8 RegionIndex);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1222,7 +1271,7 @@ via</strong></p></td>
 </table>
 </section>
 <section id="mpu-setregionaddr">
-<h3 id="mpu-setregionaddr"><span class="section-number">3.14.2.1.15. </span>MPU_SetRegionAddr<a class="headerlink" href="#mpu-setregionaddr" title="Link to this heading">¶</a></h3>
+<h3 id="mpu-setregionaddr"><span class="section-number">3.14.2.2.7. </span>MPU_SetRegionAddr<a class="headerlink" href="#mpu-setregionaddr" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
@@ -1241,7 +1290,7 @@ uint32 EndAddr );</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1308,7 +1357,7 @@ via</strong></p></td>
 </table>
 </section>
 <section id="mpu-setregionaccesspermission">
-<h3 id="mpu-setregionaccesspermission"><span class="section-number">3.14.2.1.16. </span>MPU_SetRegionAccessPermission<a class="headerlink" href="#mpu-setregionaccesspermission" title="Link to this heading">¶</a></h3>
+<h3 id="mpu-setregionaccesspermission"><span class="section-number">3.14.2.2.8. </span>MPU_SetRegionAccessPermission<a class="headerlink" href="#mpu-setregionaccesspermission" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
@@ -1325,7 +1374,7 @@ MPU_Access_Permission AP);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1386,7 +1435,7 @@ via</strong></p></td>
 </table>
 </section>
 <section id="mpu-selectregiontattr">
-<h3 id="mpu-selectregiontattr"><span class="section-number">3.14.2.1.17. </span>MPU_SelectRegiontAttr<a class="headerlink" href="#mpu-selectregiontattr" title="Link to this heading">¶</a></h3>
+<h3 id="mpu-selectregiontattr"><span class="section-number">3.14.2.2.9. </span>MPU_SelectRegiontAttr<a class="headerlink" href="#mpu-selectregiontattr" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
@@ -1403,7 +1452,7 @@ AttrIndex AttrNum);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1464,7 +1513,7 @@ via</strong></p></td>
 </table>
 </section>
 <section id="mpu-setregionshareability">
-<h3 id="mpu-setregionshareability"><span class="section-number">3.14.2.1.18. </span>MPU_SetRegionShareability<a class="headerlink" href="#mpu-setregionshareability" title="Link to this heading">¶</a></h3>
+<h3 id="mpu-setregionshareability"><span class="section-number">3.14.2.2.10. </span>MPU_SetRegionShareability<a class="headerlink" href="#mpu-setregionshareability" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
@@ -1481,7 +1530,7 @@ MPU_Shareability SH);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1542,7 +1591,7 @@ via</strong></p></td>
 </table>
 </section>
 <section id="mpu-setregionexecutable">
-<h3 id="mpu-setregionexecutable"><span class="section-number">3.14.2.1.19. </span>MPU_SetRegionExecutable<a class="headerlink" href="#mpu-setregionexecutable" title="Link to this heading">¶</a></h3>
+<h3 id="mpu-setregionexecutable"><span class="section-number">3.14.2.2.11. </span>MPU_SetRegionExecutable<a class="headerlink" href="#mpu-setregionexecutable" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
@@ -1559,7 +1608,7 @@ MPU_Execute EX);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1604,7 +1653,7 @@ for the region</p></td>
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: set region executable OK</p>
-<p>E_NOT_OK: set region executable OK failed</p>
+<p>E_NOT_OK: set region executable failed</p>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
@@ -1620,7 +1669,7 @@ via</strong></p></td>
 </table>
 </section>
 <section id="mpu-dump">
-<h3 id="mpu-dump"><span class="section-number">3.14.2.1.20. </span>MPU_Dump<a class="headerlink" href="#mpu-dump" title="Link to this heading">¶</a></h3>
+<h3 id="mpu-dump"><span class="section-number">3.14.2.2.12. </span>MPU_Dump<a class="headerlink" href="#mpu-dump" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
@@ -1637,7 +1686,7 @@ DumpData *OutData);</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Autosar</p></td>
+<td><p>AUTOSAR</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sync/Async</strong></p></td>
@@ -1663,14 +1712,14 @@ dump</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters
 (inout)</strong></p></td>
-<td><p>EX</p></td>
+<td><p>OutData</p></td>
 <td><p>store the dump data</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Return
 value</strong></p></td>
 <td><p>Std_ReturnType</p></td>
 <td><p>E_OK: dump OK</p>
-<p>E_NOT_OK: dump failed failed</p>
+<p>E_NOT_OK: dump failed</p>
 </td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
@@ -1735,7 +1784,7 @@ via</strong></p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

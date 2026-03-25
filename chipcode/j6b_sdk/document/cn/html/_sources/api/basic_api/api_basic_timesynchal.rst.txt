@@ -9,17 +9,17 @@ TimesyncHal Userspace API说明
 --------------------------------
 
 应用背景：
-部分场景无法使用标准的gptp完成时间同步，如将MCU侧RTC时间同步到Acore 网卡phc clock等。此时需要基于pps秒脉冲的机制实现各个clock之间的时间同步。该机制依赖底软提供各个clock的若干硬件能力，如捕获pps时间戳、调频、调幅等。TimesyncHal负责提供上述能力。
+部分场景无法使用标准的gPTP完成时间同步，如将MCU侧RTC时间同步到Acore 网卡PHC clock等。此时需要基于PPS秒脉冲的机制实现各个clock之间的时间同步。该机制依赖底软提供各个clock的若干硬件能力，如捕获PPS时间戳、调频、调相等。TimesyncHal负责提供上述能力。
 
 基本特性：
 
-- 覆盖的clock包括：网卡phc clock、RTC clock、os系统时间。
-- 覆盖的硬件能力包括： 设置pps源、捕获pps时间戳、获取当前时间、获取snapshot时间、调频、调相。
-- 不同clock硬件能力存在差别，如网卡phc具备上述所有硬件能力，rtc只支持读取snapshot时间和当前时间的功能，可通过API查询各个clock的硬件能力。
+- 覆盖的clock包括：网卡PHC clock、RTC clock、OS系统时间。
+- 覆盖的硬件能力包括： 设置PPS源、捕获PPS时间戳、获取当前时间、获取snapshot时间、调频、调相。
+- 不同clock硬件能力存在差别，如网卡PHC具备上述所有硬件能力，RTC只支持读取snapshot时间和当前时间的功能，可通过API查询各个clock的硬件能力。
 - 对所有clock硬件资源提供统一接口，从而屏蔽底层硬件差异，让用户专注于编写时间同步业务代码。
 - 提供对PPS接口操作的统一接口。
 
-注意，由于pps信号较多，为了防止混乱，当前时间同步软件的pps信号统一来自MCU侧phc或者rtc，因此timesynchal配置Acore网卡输出pps的功能暂不启用。用户可参考pps说明章节，配置网卡pps输出，用于曝光同步等功能。
+注意，由于PPS信号较多，为了防止混乱，当前时间同步软件的PPS信号统一来自MCU侧PHC或者RTC，因此timesynchal配置Acore网卡输出PPS的功能暂不启用。用户可参考 :doc:`PPS说明 <../../j6_sysdev/timesync/j6_pps>` ，配置网卡PPS输出，用于曝光同步等功能。
 
 TimesyncHal Userspace API介绍
 --------------------------------
@@ -183,7 +183,6 @@ int32_t timesyncAdjClockTime(const timesyncClock \*hb_clock, int64_t step);
 
 .. code:: c
 
-   double freq;
    timesyncClock phc0_clock;
    enum timesynClockID phc_id = CLOCK_PHC0_ID;
    timesyncOpenClock(phc_id, &phc0_clock);
@@ -300,7 +299,7 @@ int32_t timesyncSetClockSnapshotSource(const timesyncClock \*hb_clock, enum time
 
 - [IN] hb_clock: 由timesyncOpenClock获取的指针对象
 
-- [IN] pps_source: pps触发源。支持类型参见 :ref:`timesyncSnapshotSource <timesyncSnapshotSource>`
+- [IN] pps_source: PPS触发源。支持类型参见 :ref:`timesyncSnapshotSource <timesyncSnapshotSource>`
 
 【返回值】
 
@@ -370,7 +369,7 @@ int32_t timesyncClockGeneratePPS(const timesyncClock \*hb_clock, int32_t enable)
 
 - [IN] hb_clock: 由timesyncOpenClock获取的指针对象
 
-- [IN] enable: 是否发出pps
+- [IN] enable: 是否发出PPS
 
 【返回值】
 
@@ -380,7 +379,7 @@ int32_t timesyncClockGeneratePPS(const timesyncClock \*hb_clock, int32_t enable)
 
 【功能描述】
 
-主动触发pps脉冲信号。注意：网卡已提供ethtool工具进行精细化的pps配置，此接口暂不启用，防止冲突。
+主动触发PPS脉冲信号。注意：网卡已提供ethtool工具进行精细化的PPS配置，此接口暂不启用，防止冲突。
 
 【示例代码】
 
@@ -403,7 +402,7 @@ int32_t timesyncOpenPPS(const char \*path, timesyncPPS \*hb_pps);
 
 【参数描述】
 
-- [IN] path: 指定打开的pps名称
+- [IN] path: 指定打开的PPS名称
 
 - [OUT] hb_pps: timesyncPPS指针对象
 
@@ -415,7 +414,7 @@ int32_t timesyncOpenPPS(const char \*path, timesyncPPS \*hb_pps);
 
 【功能描述】
 
-根据用户传入的pps_path，打开pps并创建对应pps，存入hb_pps指针对象
+根据用户传入的pps_path，打开PPS并创建对应PPS，存入hb_pps指针对象
 
 【示例代码】
 
@@ -437,7 +436,7 @@ int32_t timesyncFetchPPS(const timesyncPPS \*hb_pps, pps_info_t \*infobuf)
 
 - [IN] hb_pps: 由timesyncOpenPPS获取的hb_pps指针对象
 
-- [OUT] infobuf: pps中断触发，返回infobuf指针对象
+- [OUT] infobuf: PPS中断触发，返回infobuf指针对象
 
 【返回值】
 
@@ -447,7 +446,7 @@ int32_t timesyncFetchPPS(const timesyncPPS \*hb_pps, pps_info_t \*infobuf)
 
 【功能描述】
 
-睡眠等待pps信号到来，并将pps中断到来时的os系统时间存入infobuf
+睡眠等待PPS信号到来，并将PPS中断到来时的OS系统时间存入infobuf
 
 【示例代码】
 
@@ -533,13 +532,24 @@ int32_t timesyncGetClockCapability(const timesyncClock \*hb_clock, timesynCapabi
    enum timesynClockType {
     CLOCK_SYS,
     CLOCK_PHC,
-    CLOCK_PCIE,
     CLOCK_EXRTC_32000,
     CLOCK_EXRTC_32768,
     CLOCK_TYPE_RESERVED
    };
 
+
 .. _timesynClockID:
+
+.. code:: c
+
+   enum timesynClockID {
+      CLOCK_SYS_ID,
+      CLOCK_PHC0_ID,
+      CLOCK_PHC1_ID,
+      CLOCK_EXRTC_32000_ID,
+      CLOCK_EXRTC_32768_ID,
+      CLOCK_ID_RESERVED
+   };
 
 
 

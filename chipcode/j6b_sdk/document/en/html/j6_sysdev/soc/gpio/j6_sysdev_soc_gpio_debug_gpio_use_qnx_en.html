@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="7.1.2. Pinctrl User Guide" href="j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">7. </span>SoC</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">7. </span>SOC</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">7.1. </span>GPIO &amp; PinCtrl</a></li>
       </ul>
     </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">7. SoC</a>
+      <a href="../index.html" class="md-nav__link">7. SOC</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -325,7 +325,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../watchdog/index.html" class="md-nav__link">7.2. watchdog</a>
+      <a href="../watchdog/index.html" class="md-nav__link">7.2. Watchdog</a>
       
     
     </li></ul>
@@ -418,7 +418,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -462,7 +462,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -497,14 +497,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -619,7 +626,8 @@
 </section>
 <section id="value">
 <h4 id="value"><span class="section-number">7.1.1.1.1.4. </span>value<a class="headerlink" href="#value" title="Link to this heading">¶</a></h4>
-<p>When setting dir to in, value represents the input value (0-low, 1-high).</p>
+<p>When dir is set to in, the return value indicates the input level (0 = low, 1 = high).
+When dir is set to out, value specifies the output level (0 = low, 1 = high).</p>
 </section>
 <section id="mode">
 <h4 id="mode"><span class="section-number">7.1.1.1.1.5. </span>mode<a class="headerlink" href="#mode" title="Link to this heading">¶</a></h4>
@@ -673,6 +681,10 @@
 <p>At the user layer, the /sys/kernel/debug/gpio/request node can be used to view the status of requested GPIO pins.</p>
 <p>The following nodes exist under the sys node:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/userdata#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/gpio/request
+</pre></div>
+</div>
+<p>The following example shows the output when a requested GPIO exists:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/userdata#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/gpio/request
 gpio<span class="o">[</span><span class="m">503</span><span class="o">]</span><span class="w"> </span>request,<span class="w"> </span>Dir:<span class="o">[</span><span class="k">in</span><span class="o">]</span>,<span class="w"> </span>value:<span class="o">[</span><span class="m">0</span><span class="o">]</span>,<span class="w"> </span>irq:<span class="o">[</span>enable<span class="o">]</span>,<span class="w"> </span>mode:<span class="o">[</span>IRQF_TRIGGER_FALLING<span class="o">]</span>
 </pre></div>
 </div>
@@ -684,64 +696,17 @@ gpio<span class="o">[</span><span class="m">503</span><span class="o">]</span><s
 <p>Use gpio_debug to view usage instructions for gpio_debug:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/userdata#<span class="w"> </span>use<span class="w"> </span>gpio_debug
 GPIO<span class="w"> </span>Driver<span class="w"> </span>Debug<span class="w"> </span>App
-
-Syntax
-gpio_debug<span class="w"> </span>-l<span class="w"> </span>&lt;name&gt;<span class="p">|</span>-g<span class="w"> </span>&lt;gpio_num&gt;<span class="w"> </span><span class="o">[</span>&lt;direction&gt;<span class="w"> </span>&lt;value&gt;<span class="o">]</span>
-
-Options:
-<span class="w">   </span>-l:
-<span class="w">      </span>name:<span class="w"> </span>peri0<span class="p">|</span>peri1<span class="p">|</span>camsys<span class="p">|</span>video
-<span class="w">   </span>-g:
-<span class="w">      </span>gpio_num:<span class="w"> </span>GPIO<span class="w"> </span>number
-<span class="w">      </span>direction:<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">(</span>output<span class="o">)</span>,<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>input<span class="o">)</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">(</span>interrupt<span class="o">)</span>
-<span class="w">      </span>dinput/output:
-<span class="w">            </span>value:<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">(</span>low<span class="o">)</span>,<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>high<span class="o">)</span>
-<span class="w">      </span>interrupt:
-<span class="w">            </span>value:<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span>RISING<span class="o">)</span>,<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="o">(</span>FALLING<span class="o">)</span>,<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="o">(</span>both<span class="o">)</span>,<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="o">(</span>HIGH<span class="o">)</span>,<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="o">(</span>LOW<span class="o">)</span>
-
-Examples:
-<span class="w">   </span>list:<span class="w">       </span>./gpio_debug<span class="w"> </span>-l<span class="w"> </span>peri0
-<span class="w">   </span>read:<span class="w">       </span>./gpio_debug<span class="w"> </span>-g<span class="w"> </span><span class="m">503</span>
-<span class="w">   </span>write:<span class="w">      </span>./gpio_debug<span class="w"> </span>-g<span class="w"> </span><span class="m">503</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>
-<span class="w">   </span>interrupt:<span class="w">  </span>./gpio_debug<span class="w"> </span>-g<span class="w"> </span><span class="m">503</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="p">&amp;</span>
+...
 </pre></div>
 </div>
 </section>
 <section id="print-gpio-properties">
 <h4 id="print-gpio-properties"><span class="section-number">7.1.1.2.1.2. </span>Print GPIO Properties<a class="headerlink" href="#print-gpio-properties" title="Link to this heading">¶</a></h4>
+<p>For example:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/userdata#<span class="w"> </span>gpio_debug<span class="w"> </span>-l<span class="w"> </span>peri0
 Num:<span class="o">[</span><span class="m">480</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x3<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x32<span class="o">](</span>lo<span class="o">)</span>,<span class="w"> </span>Dir:<span class="o">[</span>out<span class="o">]</span>,<span class="w"> </span>value:<span class="o">[</span><span class="m">1</span><span class="o">]</span>
 Num:<span class="o">[</span><span class="m">481</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x3<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x32<span class="o">](</span>lo<span class="o">)</span>,<span class="w"> </span>Dir:<span class="o">[</span><span class="k">in</span><span class="o">]</span>,<span class="w"> </span>value:<span class="o">[</span><span class="m">0</span><span class="o">]</span>,<span class="w"> </span>irq:<span class="o">[</span>disable<span class="o">]</span>
-Num:<span class="o">[</span><span class="m">482</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x58<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">483</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x58<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">484</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x58<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">485</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x58<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">486</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x58<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">487</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x58<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">488</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x58<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">489</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x58<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">490</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x58<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">491</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x58<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">492</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x18<span class="o">]()</span>
-Num:<span class="o">[</span><span class="m">493</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x3<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x50<span class="o">](</span>hi<span class="o">)</span>,<span class="w"> </span>Dir:<span class="o">[</span><span class="k">in</span><span class="o">]</span>,<span class="w"> </span>value:<span class="o">[</span><span class="m">0</span><span class="o">]</span>,<span class="w"> </span>irq:<span class="o">[</span>disable<span class="o">]</span>
-Num:<span class="o">[</span><span class="m">494</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x50<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">495</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x32<span class="o">](</span>lo<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">496</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x32<span class="o">](</span>lo<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">497</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x40<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">498</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x40<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">499</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x40<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">500</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x50<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">501</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x40<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">502</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x40<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">503</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x40<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">504</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x40<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">505</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x50<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">506</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x40<span class="o">](</span>hi<span class="o">)</span>
-Num:<span class="o">[</span><span class="m">507</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x3<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x32<span class="o">](</span>lo<span class="o">)</span>,<span class="w"> </span>Dir:<span class="o">[</span><span class="k">in</span><span class="o">]</span>,<span class="w"> </span>value:<span class="o">[</span><span class="m">0</span><span class="o">]</span>,<span class="w"> </span>irq:<span class="o">[</span>enable<span class="o">]</span>,<span class="w"> </span>mode:<span class="o">[</span>both<span class="o">]</span>
-Num:<span class="o">[</span><span class="m">508</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x3<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x32<span class="o">](</span>lo<span class="o">)</span>,<span class="w"> </span>Dir:<span class="o">[</span><span class="k">in</span><span class="o">]</span>,<span class="w"> </span>value:<span class="o">[</span><span class="m">0</span><span class="o">]</span>,<span class="w"> </span>irq:<span class="o">[</span>disable<span class="o">]</span>
-Num:<span class="o">[</span><span class="m">509</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x3<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x32<span class="o">](</span>lo<span class="o">)</span>,<span class="w"> </span>Dir:<span class="o">[</span><span class="k">in</span><span class="o">]</span>,<span class="w"> </span>value:<span class="o">[</span><span class="m">0</span><span class="o">]</span>,<span class="w"> </span>irq:<span class="o">[</span>disable<span class="o">]</span>
-Num:<span class="o">[</span><span class="m">510</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x3<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x32<span class="o">](</span>lo<span class="o">)</span>,<span class="w"> </span>Dir:<span class="o">[</span><span class="k">in</span><span class="o">]</span>,<span class="w"> </span>value:<span class="o">[</span><span class="m">0</span><span class="o">]</span>,<span class="w"> </span>irq:<span class="o">[</span>disable<span class="o">]</span>
-Num:<span class="o">[</span><span class="m">511</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x0<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x32<span class="o">](</span>lo<span class="o">)</span>
+...
 </pre></div>
 </div>
 <p><strong>mux</strong></p>
@@ -802,7 +767,7 @@ Num:<span class="o">[</span><span class="m">511</span><span class="o">]</span>,<
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

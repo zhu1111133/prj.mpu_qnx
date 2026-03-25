@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.4. MCU调试器使用说明" href="j6_sysdev_mcu_2_debugger.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -344,6 +344,13 @@
       <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE开发手册</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -396,6 +403,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -435,15 +456,16 @@
 <li><p>上述流程执行完，从Acore的串口就可以看到uboot启动，在Acore串口 <cite>CTRL+C</cite> 可以进入命令行。</p></li>
 <li><p>在Acore串口命令行中输入：</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dcache<span class="w"> </span>off
-fastboot<span class="w"> </span><span class="m">0</span>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>udp
 </pre></div>
 </div>
 </div></blockquote>
 </li>
 <li><p>在发布镜像包的img_packages目录中执行以下命令：</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>oem<span class="w"> </span>interface:mtd
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ANDROID_SERIAL</span><span class="o">=</span>udp:xx.xx.xx.xx:5554
+<span class="c1"># Windows 环境使用 Git Bash 执行相关命令</span>
+fastboot<span class="w"> </span>oem<span class="w"> </span>interface:mtd
 <span class="c1"># Secure模式下烧写A分区SBL.img</span>
 fastboot<span class="w"> </span>flash<span class="w"> </span>SBL_a<span class="w"> </span>SBL.img
 <span class="c1"># Secure模式下烧写B分区SBL.img</span>

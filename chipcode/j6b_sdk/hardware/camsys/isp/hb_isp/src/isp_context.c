@@ -366,6 +366,8 @@ int32_t isp_context_mem_init(uint32_t hw_id, uint32_t slot_id)
 	void *vaddr = NULL;
 	phys_addr_t paddr = 0;
 	struct vbuf_group_info *p_group_info;
+	uint32_t buf_num;
+	uint32_t buf_en;
 
 	isp_context_node_t *p_isp_context_node = (isp_context_node_t *)HB_NULL;
 	isp_context_node_t *tmp_isp_context_node = (isp_context_node_t *)HB_NULL;
@@ -376,26 +378,41 @@ int32_t isp_context_mem_init(uint32_t hw_id, uint32_t slot_id)
 		return HB_FAILURE;
 	}
 
-	p_isp_ctx->ctx_buffer[slot_id].ion_cached = 0;
-	p_isp_ctx->ctx_buffer[slot_id].ion_mmap = 1;
-	p_group_info = &p_isp_ctx->ctx_buffer[slot_id].vgroup_info;
-	p_group_info->bit_map = 1;
-	p_group_info->is_alloc = 1;
-	p_group_info->vbuf_type_mask = ISP_CDMA_BUFFER_TYPE;
-	p_group_info->info[0].planeSize[0] = CONTEXT_ION_BUFFER_SIZE;
-	p_group_info->info[0].buf_attr.planecount = 1;
-
-	ret = vio_ion_alloc(&p_isp_ctx->ctx_buffer[slot_id]);
-	if (ret < 0) {
-		LOG(LOG_ERR, "[hw%d][slot%d]vio_ion_alloc fail, ret = %d", hw_id, slot_id, ret);
-		return HB_VIO_ISP_NOMEM;
+	memset(&p_isp_ctx->ctx_buffer[slot_id], 0, sizeof(struct vio_buffer));
+	buf_num = p_isp_ctx->isp_attr.isp_sw_ctrl.ctx_buf_en >> 16u;
+	buf_en = p_isp_ctx->isp_attr.isp_sw_ctrl.ctx_buf_en & 0xffffu;
+	if (buf_en == 0u) {
+		buf_num = 0u;
+	} else {
+		if (buf_num == 0u) {
+			buf_num = 12u;
+			LOG_PR_INFO("[hw%d][slot%d] Implicit allocate 12 ctx buffers", hw_id, slot_id);
+		}
 	}
 
-	vaddr = p_group_info->info[0].addr[0];
-	paddr = p_group_info->info[0].paddr[0];
+	if (buf_num != 0u) {
+		p_isp_ctx->ctx_buffer[slot_id].ion_cached = 0;
+		p_isp_ctx->ctx_buffer[slot_id].ion_mmap = 1;
+		p_group_info = &p_isp_ctx->ctx_buffer[slot_id].vgroup_info;
+		p_group_info->bit_map = 1;
+		p_group_info->is_alloc = 1;
+		p_group_info->vbuf_type_mask = ISP_CDMA_BUFFER_TYPE;
+		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS],	## violation reason SYSSW_V_10.6_01
+		p_group_info->info[0].planeSize[0] = (CONTEXT_SIZE * buf_num);
+		p_group_info->info[0].buf_attr.planecount = 1;
 
-	LOG(LOG_NOTICE, "[hw%d][slot%d]system_context_alloc: vaddr = %pK, paddr = %llu", hw_id, slot_id, vaddr,
-	    paddr);
+		ret = vio_ion_alloc(&p_isp_ctx->ctx_buffer[slot_id]);
+		if (ret < 0) {
+			LOG(LOG_ERR, "[hw%d][slot%d]vio_ion_alloc fail, ret = %d", hw_id, slot_id, ret);
+			return HB_VIO_ISP_NOMEM;
+		}
+
+		vaddr = p_group_info->info[0].addr[0];
+		paddr = p_group_info->info[0].paddr[0];
+
+		LOG_PR_INFO("[hw%d][slot%d]system_context_alloc: vaddr = %pK, paddr = 0x%llx", hw_id, slot_id, vaddr,
+			paddr);
+	}
 
 	osal_spin_init(&p_isp_ctx->isp_context_buf.isp_context_spinlock); /*PRQA S 3334*/
 
@@ -404,17 +421,16 @@ int32_t isp_context_mem_init(uint32_t hw_id, uint32_t slot_id)
 	osal_list_head_init(&p_isp_ctx->isp_context_buf.stBusyList);
 	osal_list_head_init(&p_isp_ctx->isp_context_buf.stUserList);
 	osal_list_head_init(&p_isp_ctx->isp_context_buf.stTempList);
-	p_isp_ctx->isp_attr.isp_sw_ctrl.ctx_buf_en = 1;
 	p_isp_ctx->isp_context_buf.u32BusyNum = 0;
 	p_isp_ctx->isp_context_buf.u32UserNum = 0;
 	p_isp_ctx->isp_context_buf.u32FreeNum = 0;
 	p_isp_ctx->isp_context_buf.u32TempNum = 0;
-	p_isp_ctx->isp_context_buf.u32TotalNum = PER_ZONE_NODES;
+	p_isp_ctx->isp_context_buf.u32TotalNum = buf_num;
 	osal_spin_unlock(&p_isp_ctx->isp_context_buf.isp_context_spinlock);
 
 	osal_waitqueue_init(&p_isp_ctx->isp_context_buf.context_wait);
 
-	for (i = 0; i < PER_ZONE_NODES; i++) {
+	for (i = 0; i < buf_num; i++) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 		p_isp_context_node = (isp_context_node_t *)osal_kzalloc(sizeof(isp_context_node_t), OSAL_KMALLOC_KERNEL);
@@ -435,25 +451,27 @@ int32_t isp_context_mem_init(uint32_t hw_id, uint32_t slot_id)
 		}
 	}
 
-	osal_spin_lock(&p_isp_ctx->isp_context_buf.isp_context_spinlock);
-	tmp_isp_context_node = context_get_free_node(p_isp_ctx);
-	if (tmp_isp_context_node == (isp_context_node_t *)HB_NULL) {
+	if (buf_num != 0u) {
+		osal_spin_lock(&p_isp_ctx->isp_context_buf.isp_context_spinlock);
+		tmp_isp_context_node = context_get_free_node(p_isp_ctx);
+		if (tmp_isp_context_node == (isp_context_node_t *)HB_NULL) {
+			osal_spin_unlock(&p_isp_ctx->isp_context_buf.isp_context_spinlock);
+			LOG(LOG_ERR, "[hw%d][slot%d]isp get free node failed", hw_id, slot_id);
+			return HB_FAILURE;
+		}
+		tmp_isp_context_node->frame_id = 1;
+		tmp_isp_context_node->timestamp = p_isp_ctx->frameid_sets.be_end_frameid.timestamps;
+
+		virt_base = (void *)p_acamera_ctx->settings.virt_isp_base;
+		memcpy((void *)tmp_isp_context_node->virt_addr, virt_base, 0x4000);
+
+		ret = context_put_temp_node(p_isp_ctx, tmp_isp_context_node);
+		if (ret) {
+			LOG(LOG_ERR, "[hw%d][slot%d]isp put temp node failed", hw_id, slot_id);
+		}
 		osal_spin_unlock(&p_isp_ctx->isp_context_buf.isp_context_spinlock);
-		LOG(LOG_ERR, "[hw%d][slot%d]isp get free node failed", hw_id, slot_id);
-		return HB_FAILURE;
 	}
-	tmp_isp_context_node->frame_id = 1;
-	tmp_isp_context_node->timestamp = p_isp_ctx->frameid_sets.be_end_frameid.timestamps;
-
-	virt_base = (void *)p_acamera_ctx->settings.virt_isp_base;
-	memcpy((void *)tmp_isp_context_node->virt_addr, virt_base, 0x4000);
-
-	ret = context_put_temp_node(p_isp_ctx, tmp_isp_context_node);
-	if (ret) {
-		LOG(LOG_ERR, "[hw%d][slot%d]isp put temp node failed", hw_id, slot_id);
-	}
-	osal_spin_unlock(&p_isp_ctx->isp_context_buf.isp_context_spinlock);
-	LOG(LOG_NOTICE, "[hw%d][slot%d] mem init successful", hw_id, slot_id);
+	LOG(LOG_NOTICE, "[hw%d][slot%d] ctx buf cnt %d", hw_id, slot_id, buf_num);
 	return HB_SUCCESS;
 }
 

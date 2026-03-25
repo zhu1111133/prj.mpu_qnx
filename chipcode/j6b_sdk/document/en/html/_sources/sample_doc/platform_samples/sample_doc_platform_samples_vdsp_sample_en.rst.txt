@@ -1,26 +1,26 @@
-vdsp sample
+VDSP sample
 ================
 
 Functional Overview
 --------------------------
-This document is a VDSP use case for the J6X series SOC chip platform, which implements VDSP start stop, inter core message transmission and reception, and VDSP image processing.
+This document is a VDSP use case for the J6X series SoC chip platform, which implements VDSP start/stop, inter-core message transmission and reception, and VDSP image processing.
 
 Software Architecture Description
 -----------------------------------------------------
-It is necessary to develop both ARM and VDSP sides simultaneously, and currently implement client/server business interaction logic based on RPMSG IPC communication mechanism.
+Development is required on both ARM and VDSP sides simultaneously, and currently implement client/server business interaction logic based on RPMSG IPC communication mechanism.
 
 .. image:: ./media_en/vdsp/vdsp1.png
 
 ARM side development process
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-ARM side users mainly load VDSP firmware and connect to VDSP side services, acting as clients to send rpmsg requests to the VDSP side.
+The ARM side loads VDSP firmware and connect to VDSP side services, sending RPMSG requests to the VDSP side.
 
 .. image:: ./media_en/vdsp/vdsp2.png
 
 VDSP side development process
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 The VDSP side mainly initializes its operating environment and starts related services (the VDSP side, as the server, can start multiple services and supports one-to-one communication mode),
-It can also receive and respond to messages from the client via the rpmsg mechanism, and may launch additional threads for business development.
+It can also receive and respond to messages from the client via the RPMSG mechanism, and may launch additional threads for application development.
 
 .. image:: ./media_en/vdsp/vdsp3.png
 
@@ -35,19 +35,19 @@ The interaction process between ARM side and VDSP is as follows:
 ARM side:
 
 (1) Start VDSP
-(2) Connect to rpmsg server (dcore0_rpmsg_op)
-(3) Send rpmsg to VDSP
-(4) Receive rpmsg sent by VDSP
-(5) Disconnect rpmsg server
+(2) Connect to RPMSG server (dcore0_rpmsg_op)
+(3) Send RPMSG to VDSP
+(4) Receive RPMSG sent by VDSP
+(5) Disconnect RPMSG server
 (6) Close VDSP
 
 VDSP side:
 
 (1) Initialize environment
-(2) Start rpmsg server (dcore0_rpmsg_op)
-(3) Receive rpmsg sent by ARM
-(4) Parse the received rpmsg data and execute the corresponding image processing functions
-(5) Send a reply via rpmsg to ARM, containing the execution result
+(2) Start RPMSG server (dcore0_rpmsg_op)
+(3) Receive RPMSG sent by ARM
+(4) Process the received RPMSG data and execute the corresponding image processing functions
+(5) Reply to via RPMSG to ARM, containing the execution result
 
 
 Code Location and Directory Structure
@@ -59,7 +59,7 @@ Code Path
 
     1. Code location:
        ARM side: {sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/
-       DSP side: {sdk_dir}/vdsp_fw/samples/libxi-sample/
+       VDSP side: {sdk_dir}/vdsp_fw/samples/libxi-sample/
 
     2. Directory structure:
 
@@ -68,7 +68,7 @@ Code Path
          └── src
              └── vdsp_sample.c
 
-      DSP:
+      VDSP:
          └── main.c
 
 Compilation
@@ -93,11 +93,12 @@ Compilation Commands
 	source envsetup.sh
 	bdm vdsp-sample
 
+
 .. hint::
-      | ARM side output file:
+	| ARM side output file:
 	| {sdk_dir}/out/{build_type}/target/deploy/app/sample/S83_Sample/S83E04_Module/vdsp_sample
 	| VDSP side output file:
-	| {sdk_dir}/vdsp_fw/samples/libxi-sample/vdsp0-{build_type}，will be installed in "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0"
+	| {sdk_dir}/vdsp_fw/samples/libxi-sample/vdsp0-{build_type}, will be installed in "/app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0"
 
 Run
 ----------
@@ -126,14 +127,14 @@ Run Guide
 Runtime Parameter Description
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The following lists some of the long parameters supported for input by vdsp sample, and the descriptions of all parameters can be obtained through ``--help``.
+The following lists some of the long parameters supported for input by VDSP sample, and the descriptions of all parameters can be obtained through ``--help``.
 
 ====================== =============================================================================== ================
   Parameter Name                                Usage                                                   Default Value
 ====================== =============================================================================== ================
       dsp_id            dsp_id=<0> VDSP 0                                                                    0
       vdsp_pathname     vdsp_pathname=*, specify VDSP firmware path                                     /app/sample/S83_Sample/S83E04_Module/vdsp_sample/res/vdsp0
-      sample-type       sample-type=<0,1>, specify sample type, 0: basic sample, 1: full link sample      1
+      sample-type       sample-type=<0|1>, specify sample type, 0: basic sample, 1: full link sample      1
       help              print help information
 ====================== =============================================================================== ================
 

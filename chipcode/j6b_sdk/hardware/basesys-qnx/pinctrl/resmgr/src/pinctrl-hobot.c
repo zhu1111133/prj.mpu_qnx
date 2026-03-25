@@ -262,7 +262,7 @@ static inline int32_t hobot_pincfg_getval(struct hobot_pinctrl *p,
 
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-	return (int32_t)(((value & cfg->mask) >> (uint32_t)ffs(cfg->mask)) - 1U);
+	return (int32_t)(((value & cfg->mask) >> (uint32_t)(ffs(cfg->mask) -1)));
 }
 
 static inline void hobot_pincfg_clearmask(struct hobot_pinctrl *p,
@@ -332,6 +332,7 @@ static int32_t hobot_pinconf_get_low_power(const struct hobot_pingroup *group,
 	return 0;
 }
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 static int32_t hobot_config_group_get(struct pinctrl_dev *pctldev,
 				      uint32_t group, unsigned long *config)
 {
@@ -401,6 +402,9 @@ static int32_t hobot_config_group_get(struct pinctrl_dev *pctldev,
 		break;
 	default:
 		return -ENOTSUPP;
+	}
+	if (param != PIN_CONFIG_DRIVE_STRENGTH && 0 == ret) {
+		ret = -EINVAL;
 	}
 	if (ret < 0)
 		return ret;
@@ -542,17 +546,17 @@ static void hobot_pin_config_dbg_show(struct pinctrl_dev *pctldev, struct seq_fi
 	}
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	value = hobot_pinctrl_read(pctrl->mux_reg + g->pmux_offset);
-	seq_printf(s, "), mux(%x: %x),",
+	seq_printf(s, "), mux(0x%x: 0x%x),",
 		   (uint32_t)pctrl->mux_res->start + g->pmux_offset, value);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	value = hobot_pinctrl_read(pctrl->conf_reg + g->pconf_offset);
-	seq_printf(s, " cfg(%x: %x),",
+	seq_printf(s, " cfg(0x%x: 0x%x),",
 		   (uint32_t)pctrl->conf_res->start + g->pconf_offset, value);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	value = (hobot_pinctrl_read(pctrl->mux_reg + g->pwr_reg_offset) >>
 		 g->pwr_bit_offset) &
 		0x1u;
-	seq_printf(s, " pwr(%x: %x)",
+	seq_printf(s, " pwr(0x%x: 0x%x)",
 		   (uint32_t)pctrl->mux_res->start + g->pwr_reg_offset, value);
 }
 
@@ -627,9 +631,11 @@ int32_t hobot_pinctrl_init(struct platform_device *pdev,
 	osal_spin_init(&pctrl->lock);
 
 	ret = hobot_pinctrl_get_resource(pdev, pctrl);
-	if (ret != 0)
-	//coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
+	if (ret != 0) {
+		//coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
+		osal_free(pctrl);
 		return ret;
+	}
 
 	pctrl->desc.owner = THIS_MODULE,
 	pctrl->desc.pctlops = &hobot_pinctrl_ops,
@@ -643,12 +649,14 @@ int32_t hobot_pinctrl_init(struct platform_device *pdev,
 					     &pctrl->pctrl);
 	if (ret) {
 		dev_err(&pdev->dev, "register failed\n");
+		osal_free(pctrl);
 		return ret;
 	}
 
 	ret = pinctrl_enable(pctrl->pctrl);
 	if (ret) {
 		dev_err(&pdev->dev, "enable failed\n");
+		osal_free(pctrl);
 		return ret;
 	}
 

@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.26.4. OTA自定义功能添加" href="mcu_service_ota_3_user_function.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -489,6 +489,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -541,6 +548,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -580,15 +601,75 @@
 <h2 id="mcal-flash"><span class="section-number">3.26.3.1. </span>Mcal Flash的驱动集成<a class="headerlink" href="#mcal-flash" title="Link to this heading">¶</a></h2>
 <p>OTA service中有flash的读、写、擦的相关操作，OTA的功能需要依赖flash的驱动被集成。
 集成参考HorizonTask.c，具体如下：</p>
+<p>在Target/Target_J6B/Target-hobot/target/HorizonBswTask.c中的TASK中增加Fls_Init(NULL_PTR)，如下所示：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TASK</span><span class="p">(</span><span class="n">Core0_OsTask_Init</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">    </span><span class="n">Fls_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>在Target/Target_J6B/Target-hobot/target/HorizonBswTask.c中的TASK中增加Fls_MainFunction()，如下所示：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TASK</span><span class="p">(</span><span class="n">Core0_OsTask_BswBg_10ms</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">    </span><span class="n">Fls_MainFunction</span><span class="p">();</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
 <section id="ota-service">
 <h2 id="ota-service"><span class="section-number">3.26.3.2. </span>OTA service的集成<a class="headerlink" href="#ota-service" title="Link to this heading">¶</a></h2>
 <p>集成ota service相关的初始化和mainloop函数。</p>
+<p>在Target/Target_J6B/Target-hobot/target/HorizonBswTask.c中的TASK中增加OtaFlashIpc_Init()，如下所示：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TASK</span><span class="p">(</span><span class="n">Core0_OsTask_Init</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">    </span><span class="n">OtaFlashIpc_Init</span><span class="p">();</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>在Target/Target_J6B/Target-hobot/target/HorizonBswTask.c中的TASK中增加OtaFlash_MainFunction()，如下所示：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TASK</span><span class="p">(</span><span class="n">Core0_OsTask_BswBg_10ms</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">    </span><span class="n">OtaFlash_MainFunction</span><span class="p">();</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 <p>需要注册中断处理函数：</p>
+<p>在Target/Target_J6B/Target-hobot/target/HorizonISR.c中的 ISR(Ipc_CpuIpc0Ch8Isr) 函数增加 Ipc_Driver_CpuIpc0Ch8Isr()，如下所示：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">Ipc_CpuIpc0Ch8Isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// LogSync("Ipc_CpuIpc0Ch8Isr\r\n");</span>
+<span class="w">    </span><span class="n">Ipc_Driver_CpuIpc0Ch8Isr</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
 <section id="crypto">
 <h2 id="crypto"><span class="section-number">3.26.3.3. </span>crypto的集成<a class="headerlink" href="#crypto" title="Link to this heading">¶</a></h2>
 <p>如果是secure版本，还需要依赖crypto驱动，集成步骤如下:</p>
+<p>在Target/Target_J6B/Target-hobot/target/HorizonBswTask.c中的TASK函数增加Ipc_Init(&amp;Ipc_PrivShmCfgInstance0, IpcConf_Priv_IpcInstance_IpcInstance_0)和Crypto_Init(NULL_PTR)，如下所示：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TASK</span><span class="p">(</span><span class="n">Core0_OsTask_Init</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">    </span><span class="n">Ipc_Init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Ipc_PrivShmCfgInstance0</span><span class="p">,</span><span class="w"> </span><span class="n">IpcConf_Priv_IpcInstance_IpcInstance_0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Crypto_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>另外需要注册一下中断处理函数，Target/Target_J6B/Target-hobot/target/HorizonISR.c中的 ISR(Ipc_HsmIpc1Ch4Isr)  函数增加 Ipc_Driver_HSMIpc1Ch4Isr，如下所示：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">Ipc_HsmIpc1Ch4Isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// LogSync("Ipc_HsmIpc1Ch4Isr\r\n");</span>
+<span class="w">    </span><span class="n">Ipc_Driver_HSMIpc1Ch4Isr</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
 </section>
 

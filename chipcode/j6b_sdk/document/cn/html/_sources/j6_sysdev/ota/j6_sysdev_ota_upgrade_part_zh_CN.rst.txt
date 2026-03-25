@@ -1,7 +1,7 @@
 J6X OTA升级端介绍
 ===================
 
-J6X 对外提供 libupdate.so，其中包含升级所需API， API定义请参考 :doc:`OTA api <../../api/basic_api/api_basic_ota>`
+J6X 对外提供 libupdate.so，其中包含升级所需API， API定义请参考 :doc:`J6X OTA API介绍 <../../api/basic_api/api_basic_ota>`
 
 ota_tool 使用
 -------------
@@ -13,7 +13,6 @@ ota_tool 是使用 libupdate.so API 实现的一个工具，用于板端手动�
    ota_tool Usage:
       -v, --version                      get this library's version, 
                                              system version, 
-                                             antirollback version
       -b, --boot                         check ota update status when boot.
       -s, --setpartition [partition]     set A/B slot partition, 0--A; 1--B.
       -g, --getpartition                 get A/B slot partition, 0--A; 1--B.
@@ -30,7 +29,7 @@ ota_tool 是使用 libupdate.so API 实现的一个工具，用于板端手动�
 
 -  -h 用于获取帮助信息
 
--  -v 用于获取 libupdate.so 版本、当前系统软件版本、antirollback版本
+-  -v 用于获取 libupdate.so 版本、当前系统软件版本
 
 -  -b 用于启动升级结果检查（系统启动后会自动启动，用户无需关心）
 
@@ -146,7 +145,7 @@ ota_update_all_img
 
 4. 等待 `otaGetResult` 的结果为 `OTA_UPGRADE_SUCCESS` 或 `OTA_UPGRADE_FAILED` 。等待过程中，调用 `otaGetProgress` 、 `otaGetResult` 、 `otaGetUpdatingImageName` 获取升级进度、升级结果、正在升级的镜像，并调用 `OTA_show_Process_Bar` 打印到控制台
 
-5. 若升级结果 `otaGetResult` 为 `OTA_UPGRADE_SUCCESS` ，则认为升级成功，调用 `otaSetPartition` 设置 ab slot 到对向 slot ，然后重启 SoC
+5. 若升级结果 `otaGetResult` 为 `OTA_UPGRADE_SUCCESS` ，则认为升级成功，调用 `otaSetPartition` 设置 ab slot 到对向 slot ，然后重启 SOC
 
 .. image:: media/otatool-ota_update_all_img.png
    :align: center
@@ -224,8 +223,13 @@ J6 启动后，会启动一个 `hobot-otatool.service` 服务，该服务调用�
 
 6. 调用 `otaMarkOTASuccessful` 标记启动成功
 
-7. 调用 `otaPartitionSync` 进行 AB 分区、 BAK 分区同步
+7. 调用 `otaPartitionSync` 进行 AB 分区同步
 
 .. image:: media/otatool-ota_boot_check.png
    :align: center
    :alt: Framework
+
+
+断电重启等OTA异常场景
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+仅保证能正常启动，需要重新开始OTA。

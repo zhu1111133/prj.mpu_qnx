@@ -15,7 +15,7 @@ This document focuses on the following WDG implementations:
 - J6X chip peripherals related to WDG.
 - The file structure of the WDG driver.
 - Configure WDG driver parameters.
-- Description of the WDG driven API.
+- Description of the WDG driver API.
 - Integration guidance.
 
 Abbreviations
@@ -23,7 +23,7 @@ Abbreviations
 +---------------+-----------------------------------+
 | Term/Acronym  | Definition & Abbreviated Terms    |
 +===============+===================================+
-| ECU           | Electric Control Unit             |
+| ECU           | Electronic Control Unit           |
 +---------------+-----------------------------------+
 | MCU           | Microcontroller Unit              |
 +---------------+-----------------------------------+

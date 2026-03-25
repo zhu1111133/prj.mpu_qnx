@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2020 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
 /**
  * @file: sth_vnode.c
  * @
@@ -42,9 +48,9 @@ int32_t sth_vnode_open(vnode_entity_t *vnode)
 	uint32_t i;
 	int32_t j;
 
-	snprintf(vnode->name, sizeof(vnode->name), "stitch%d", vnode->hw_id);
+	(void)snprintf(vnode->name, sizeof(vnode->name), "stitch%d", vnode->hw_id);
 	for (i = 0; i < MAX_STH_ICH; i++) {
-		snprintf(name, sizeof(name), "/dev/stitch%d_ich%d", vnode->hw_id, i);
+		(void)snprintf(name, sizeof(name), "/dev/stitch%d_ich%d", vnode->hw_id, i);
 		vnode->ichn_fd[i] = vpf_node_open(name);
 		if (vnode->ichn_fd[i] < 0) {
 			vpf_err("Can't open sth src fd [file path = %s]\n", name);
@@ -54,7 +60,7 @@ int32_t sth_vnode_open(vnode_entity_t *vnode)
 		}
 		vnode->ichn_active |= 1u << i;
 	}
-	snprintf(name, sizeof(name), "/dev/stitch%d_och", vnode->hw_id);
+	(void)snprintf(name, sizeof(name), "/dev/stitch%d_och", vnode->hw_id);
 	vnode->ochn_fd[0] = vpf_node_open(name);
 	if (vnode->ochn_fd[0] < 0) {
 		vpf_err("Can't open sth cap fd [file path = %s]\n", name);

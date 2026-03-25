@@ -6,8 +6,9 @@
 - 对于可勾选配置项，通过点击勾选框以决定功能是否在驱动中启用。
 - 对于可编辑数值配置项，通过编辑数值以决定参数在驱动中的具体值。
 - 对于下拉可选配置项，通过选择某一选项以决定参数在驱动中的生效类型。
+- Gpt使用的Timer的时钟频率参考：:ref:`配置 <Clock Config>`。
 
-Example：GptGeneral
+举例：GptGeneral
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 GptGeneral配置集为GPT模块不特定于硬件Channel的通用配置，以下为一种参考配置：
 
@@ -20,7 +21,7 @@ GptGeneral 参考配置
 .. image:: media/image3.png
     :align: center
 
-Example：GptChannelConﬁguration
+举例：GptChannelConﬁguration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 GptChannelConﬁguration配置集为Gpt Channel的相关配置，以下为一种参考配置：
 

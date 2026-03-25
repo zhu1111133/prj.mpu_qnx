@@ -11,7 +11,6 @@ When using it, in addition to the standard :ref:`Camera Configuration <vin_confi
 
 In the main architecture, only these two configuration items are defined, which can be obtained through JSON parsing and directly passed to the sensor library for use. The std driver library constrains these definitions. It is expected that subsequent module bringup will adhere to this standardization to reduce learning, usage, and communication costs. For details, refer to :ref:`Unified Sensor Library Implementation <sensore_lib_realization>`.
 
----------------------------------------------
 
 Some default configurations are built into the system test directory for direct use in camera connection testing. These configurations can be run directly and serve as a reference for testing.
 

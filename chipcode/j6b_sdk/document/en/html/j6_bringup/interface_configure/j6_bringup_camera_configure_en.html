@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="2.4. MIPI TX Display Adaptation" href="j6_bringup_mipitx_config_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -334,7 +334,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -369,14 +369,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -835,24 +842,21 @@ cam_sensor3_err:<span class="w"> </span>cam_sensor3_err_func<span class="w"> </s
 <span class="w">                </span>drive-strength<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">2</span>&gt;<span class="p">;</span>
 <span class="w">        </span><span class="o">}</span><span class="p">;</span>
 <span class="o">}</span><span class="p">;</span>
-
-At<span class="w"> </span>the<span class="w"> </span>same<span class="w"> </span>time,<span class="w"> </span>you<span class="w"> </span>need<span class="w"> </span>to<span class="w"> </span>fill<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>relevant<span class="w"> </span>information<span class="w"> </span><span class="k">in</span><span class="w"> </span>VCON<span class="w"> </span>DTS<span class="w"> </span><span class="o">(</span><span class="nb">source</span><span class="w"> </span>code<span class="w"> </span>path:<span class="w"> </span>hbbin/qnxdts/hobot-j6b-camsys.dtsi<span class="o">)</span>.<span class="w"> </span>The<span class="w"> </span>GPIO<span class="w"> </span>definition<span class="w"> </span>configuration<span class="w"> </span>is<span class="w"> </span>as<span class="w"> </span>follows,<span class="w"> </span>with<span class="w"> </span>the<span class="w"> </span>definitions<span class="w"> </span>as<span class="w"> </span>mentioned<span class="w"> </span>above.
-
-..<span class="w"> </span>code::<span class="w"> </span>bash
-<span class="w">                </span>/*<span class="w"> </span><span class="nv">bus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;bus_main<span class="w"> </span>bus_sec&gt;<span class="p">;</span><span class="w"> </span>*/
-<span class="w">        </span>/*<span class="w"> </span><span class="nv">gpio_poc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;pwren<span class="w"> </span>en<span class="w"> </span>int<span class="w"> </span>enc0<span class="w"> </span>enc1<span class="w"> </span>enc2<span class="w"> </span>enc3<span class="w"> </span>nc&gt;<span class="p">;</span><span class="w"> </span>*/
-<span class="w">        </span>/*<span class="w"> </span><span class="nv">gpio_des</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;pwren<span class="w"> </span>pwdn<span class="w"> </span>lock<span class="w"> </span>errb<span class="w"> </span>cfg0<span class="w"> </span>cfg1<span class="w"> </span>error0<span class="w"> </span>error1<span class="w"> </span>error2<span class="w"> </span>error3<span class="w"> </span>pwren2<span class="w"> </span>nc&gt;<span class="p">;</span><span class="w"> </span>*/
-<span class="w">        </span>/*<span class="w"> </span><span class="nv">gpio_ser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;pwren<span class="w"> </span>pwdn<span class="w"> </span>lock<span class="w"> </span>errb<span class="w"> </span>cfg0<span class="w"> </span>cfg1<span class="w"> </span>cfg2<span class="w"> </span>nc&gt;<span class="p">;</span><span class="w"> </span>*/
-<span class="w">        </span>/*<span class="w"> </span><span class="nv">gpio_oth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;oth0<span class="w"> </span>oth1<span class="w"> </span>oth2<span class="w"> </span>oth3&gt;<span class="p">;</span><span class="w"> </span>*/
-<span class="w">        </span>/*<span class="w"> </span><span class="nv">sensor_err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;pin0<span class="w"> </span>pin1<span class="w"> </span>pin2<span class="w"> </span>pin3&gt;<span class="p">;</span><span class="w"> </span>*/
-<span class="w">        </span>/*<span class="w"> </span><span class="nv">lpwm_chn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;chn0<span class="w"> </span>chn1<span class="w"> </span>chn2<span class="w"> </span>chn3&gt;<span class="p">;</span><span class="w"> </span>*/
-<span class="w">        </span>/*<span class="w"> </span><span class="nv">rx_phy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;mode<span class="o">(</span><span class="m">0</span>-notuse,1-dphy,2-cphy<span class="o">)</span><span class="w"> </span>index<span class="w"> </span>link&gt;<span class="p">;</span><span class="w"> </span>*/
-<span class="w">        </span>/*<span class="w"> </span><span class="nv">tx_phy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;mode<span class="o">(</span><span class="m">0</span>-notuse,1-csi,2-dsi<span class="o">)</span><span class="w"> </span>index<span class="w"> </span>link&gt;<span class="p">;</span><span class="w"> </span>*/
-
-..<span class="w"> </span>code::<span class="w"> </span>bash
-
-
-vin_vcon0<span class="w"> </span><span class="o">{</span>
+</pre></div>
+</div>
+<p>At the same time, you need to fill in the relevant information in VCON DTS (source code path: hbbin/qnxdts/hobot-j6b-camsys.dtsi). The GPIO definition configuration is as follows, with the definitions as mentioned above.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/*<span class="w"> </span><span class="nv">bus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;bus_main<span class="w"> </span>bus_sec&gt;<span class="p">;</span><span class="w"> </span>*/
+/*<span class="w"> </span><span class="nv">gpio_poc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;pwren<span class="w"> </span>en<span class="w"> </span>int<span class="w"> </span>enc0<span class="w"> </span>enc1<span class="w"> </span>enc2<span class="w"> </span>enc3<span class="w"> </span>nc&gt;<span class="p">;</span><span class="w"> </span>*/
+/*<span class="w"> </span><span class="nv">gpio_des</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;pwren<span class="w"> </span>pwdn<span class="w"> </span>lock<span class="w"> </span>errb<span class="w"> </span>cfg0<span class="w"> </span>cfg1<span class="w"> </span>error0<span class="w"> </span>error1<span class="w"> </span>error2<span class="w"> </span>error3<span class="w"> </span>pwren2<span class="w"> </span>nc&gt;<span class="p">;</span><span class="w"> </span>*/
+/*<span class="w"> </span><span class="nv">gpio_ser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;pwren<span class="w"> </span>pwdn<span class="w"> </span>lock<span class="w"> </span>errb<span class="w"> </span>cfg0<span class="w"> </span>cfg1<span class="w"> </span>cfg2<span class="w"> </span>nc&gt;<span class="p">;</span><span class="w"> </span>*/
+/*<span class="w"> </span><span class="nv">gpio_oth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;oth0<span class="w"> </span>oth1<span class="w"> </span>oth2<span class="w"> </span>oth3&gt;<span class="p">;</span><span class="w"> </span>*/
+/*<span class="w"> </span><span class="nv">sensor_err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;pin0<span class="w"> </span>pin1<span class="w"> </span>pin2<span class="w"> </span>pin3&gt;<span class="p">;</span><span class="w"> </span>*/
+/*<span class="w"> </span><span class="nv">lpwm_chn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;chn0<span class="w"> </span>chn1<span class="w"> </span>chn2<span class="w"> </span>chn3&gt;<span class="p">;</span><span class="w"> </span>*/
+/*<span class="w"> </span><span class="nv">rx_phy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;mode<span class="o">(</span><span class="m">0</span>-notuse,1-dphy,2-cphy<span class="o">)</span><span class="w"> </span>index<span class="w"> </span>link&gt;<span class="p">;</span><span class="w"> </span>*/
+/*<span class="w"> </span><span class="nv">tx_phy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;mode<span class="o">(</span><span class="m">0</span>-notuse,1-csi,2-dsi<span class="o">)</span><span class="w"> </span>index<span class="w"> </span>link&gt;<span class="p">;</span><span class="w"> </span>*/
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vin_vcon0<span class="w"> </span><span class="o">{</span>
 <span class="w">        </span><span class="nv">bus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span>&gt;<span class="p">;</span>
 <span class="w">        </span><span class="nv">gpio_poc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">480</span><span class="w"> </span><span class="m">503</span><span class="w"> </span><span class="m">491</span>&gt;<span class="p">;</span>
 <span class="w">        </span><span class="nv">gpio_des</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">0</span><span class="w"> </span><span class="m">500</span><span class="w"> </span><span class="m">489</span><span class="w"> </span><span class="m">490</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">453</span><span class="w"> </span><span class="m">454</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>&gt;<span class="p">;</span>
@@ -944,7 +948,7 @@ vin_vcon4<span class="w"> </span><span class="o">{</span>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

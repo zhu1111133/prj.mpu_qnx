@@ -61,10 +61,10 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="1.10. diagnose sample(acore)" href="sample_doc_platform_samples_diagnose_sample_qnx_en.html" />
+    <link rel="next" title="1.10. Diagnose Sample (Acore)" href="sample_doc_platform_samples_diagnose_sample_qnx_en.html" />
     <link rel="prev" title="1.8. IPC Sample" href="sample_doc_platform_samples_ipc_sample_en.html" />
   
    
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -235,7 +235,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -340,23 +340,23 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-high-temperature-sample-en--page-root" class="md-nav__link">1.9. high temperature sample</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#feature-review" class="md-nav__link">1.9.1. Feature Review</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#function-overview" class="md-nav__link">1.9.1. Function Overview</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#software-architecture" class="md-nav__link">1.9.1.1. Software Architecture</a>
+        <li class="md-nav__item"><a href="#software-architecture-description" class="md-nav__link">1.9.1.1. Software Architecture Description</a>
         </li>
-        <li class="md-nav__item"><a href="#code-directory" class="md-nav__link">1.9.1.2. Code Directory</a>
+        <li class="md-nav__item"><a href="#code-location-and-directory-structure" class="md-nav__link">1.9.1.2. Code Location and Directory Structure</a>
         </li>
         <li class="md-nav__item"><a href="#build-dependency" class="md-nav__link">1.9.1.3. Build Dependency</a>
         </li>
-        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.9.1.4. API</a>
+        <li class="md-nav__item"><a href="#api-process-description" class="md-nav__link">1.9.1.4. API Process Description</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#compile" class="md-nav__link">1.9.2. Compile</a>
+        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">1.9.2. Compilation</a>
         </li>
         <li class="md-nav__item"><a href="#running" class="md-nav__link">1.9.3. Running</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#support" class="md-nav__link">1.9.3.1. Support</a>
+        <li class="md-nav__item"><a href="#supported-platforms" class="md-nav__link">1.9.3.1. Supported Platforms</a>
         </li>
         <li class="md-nav__item"><a href="#board-side-deployment-and-configuration" class="md-nav__link">1.9.3.2. Board-Side Deployment and Configuration</a>
         </li>
@@ -372,14 +372,14 @@
     <li class="md-nav__item">
     
     
-      <a href="#feature-review" class="md-nav__link">1.9.1. Feature Review</a>
+      <a href="#function-overview" class="md-nav__link">1.9.1. Function Overview</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#compile" class="md-nav__link">1.9.2. Compile</a>
+      <a href="#compilation" class="md-nav__link">1.9.2. Compilation</a>
       
     
     </li>
@@ -395,147 +395,154 @@
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_diagnose_sample_qnx_en.html" class="md-nav__link">1.10. diagnose sample(acore)</a>
+      <a href="sample_doc_platform_samples_diagnose_sample_qnx_en.html" class="md-nav__link">1.10. Diagnose Sample (Acore)</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_mcu_provision_sample_en.html" class="md-nav__link">1.11. MCU Provision Sample</a>
+      <a href="sample_doc_platform_samples_mcu_camsys_en.html" class="md-nav__link">1.11. 4V surround view quick launch sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_mcu_store_hsmlog_to_flash_en.html" class="md-nav__link">1.12. Store HSM log to flash Sample</a>
+      <a href="sample_doc_platform_samples_mcu_construction_sample_en.html" class="md-nav__link">1.12. mcu construction sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_mcu_crypto_keystore_sample_en.html" class="md-nav__link">1.13. Crypto Keystore Sample</a>
+      <a href="sample_doc_platform_samples_mcu_provision_sample_en.html" class="md-nav__link">1.13. MCU Provision Sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_display_sample_qnx_en.html" class="md-nav__link">1.14. display sample</a>
+      <a href="sample_doc_platform_samples_mcu_store_hsmlog_to_flash_en.html" class="md-nav__link">1.14. Store HSM log to flash Sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_pym_sample_en.html" class="md-nav__link">1.15. pym sample</a>
+      <a href="sample_doc_platform_samples_mcu_crypto_keystore_sample_en.html" class="md-nav__link">1.15. Crypto Keystore Sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_isp_sample_qnx_en.html" class="md-nav__link">1.16. ISP Sample</a>
+      <a href="sample_doc_platform_samples_display_sample_qnx_en.html" class="md-nav__link">1.16. display sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_codec_decoder_sample_en.html" class="md-nav__link">1.17. Codec Decoder Sample</a>
+      <a href="sample_doc_platform_samples_pym_sample_en.html" class="md-nav__link">1.17. pym sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_codec_encoder_sample_en.html" class="md-nav__link">1.18. Codec Encoder Sample</a>
+      <a href="sample_doc_platform_samples_isp_sample_qnx_en.html" class="md-nav__link">1.18. ISP Sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_hbmem_sample_qnx_en.html" class="md-nav__link">1.19. Hbmem Sample</a>
+      <a href="sample_doc_platform_samples_codec_decoder_sample_en.html" class="md-nav__link">1.19. Codec Decoder Sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_can_sample_qnx_en.html" class="md-nav__link">1.20. Can Transfer Sample</a>
+      <a href="sample_doc_platform_samples_codec_encoder_sample_en.html" class="md-nav__link">1.20. Codec Encoder Sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_timesync_sample_qnx_en.html" class="md-nav__link">1.21. timesync sample</a>
+      <a href="sample_doc_platform_samples_hbmem_sample_qnx_en.html" class="md-nav__link">1.21. Hbmem Sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_vdsp_sample_en.html" class="md-nav__link">1.22. vdsp sample</a>
+      <a href="sample_doc_platform_samples_can_sample_qnx_en.html" class="md-nav__link">1.22. Can Transfer Sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_safetylib_sample_en.html" class="md-nav__link">1.23. Mcu SafetyLib Sample</a>
+      <a href="sample_doc_platform_samples_timesync_sample_qnx_en.html" class="md-nav__link">1.23. timesync sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_safetylib_sample_qnx_en.html" class="md-nav__link">1.24. MCU SafetyLib sample</a>
+      <a href="sample_doc_platform_samples_vdsp_sample_en.html" class="md-nav__link">1.24. VDSP sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_chip_log_sample_qnx_en.html" class="md-nav__link">1.25. Chip Log Sample</a>
+      <a href="sample_doc_platform_samples_safetylib_sample_qnx_en.html" class="md-nav__link">1.25. MCU SafetyLib sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_power_control_qnx_en.html" class="md-nav__link">1.26. power management sample</a>
+      <a href="sample_doc_platform_samples_chip_log_sample_qnx_en.html" class="md-nav__link">1.26. Chip Log Sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_crypto_sample_qnx_en.html" class="md-nav__link">1.27. Crypto Sample</a>
+      <a href="sample_doc_platform_samples_power_control_qnx_en.html" class="md-nav__link">1.27. Power Management Sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_cert_sample_qnx_en.html" class="md-nav__link">1.28. Cert Sample</a>
+      <a href="sample_doc_platform_samples_crypto_sample_qnx_en.html" class="md-nav__link">1.28. Crypto Sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_secure_storage_sample_qnx_en.html" class="md-nav__link">1.29. Secure Storage Sample</a>
+      <a href="sample_doc_platform_samples_cert_sample_qnx_en.html" class="md-nav__link">1.29. Cert Sample</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="sample_doc_platform_samples_crypted_file_sample_qnx_en.html" class="md-nav__link">1.30. crypted file sample</a>
+      <a href="sample_doc_platform_samples_secure_storage_sample_qnx_en.html" class="md-nav__link">1.30. Secure Storage Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypted_file_sample_qnx_en.html" class="md-nav__link">1.31. Crypted File Sample</a>
       
     
     </li></ul>
@@ -546,14 +553,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -573,23 +587,23 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-high-temperature-sample-en--page-root" class="md-nav__link">1.9. high temperature sample</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#feature-review" class="md-nav__link">1.9.1. Feature Review</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#function-overview" class="md-nav__link">1.9.1. Function Overview</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#software-architecture" class="md-nav__link">1.9.1.1. Software Architecture</a>
+        <li class="md-nav__item"><a href="#software-architecture-description" class="md-nav__link">1.9.1.1. Software Architecture Description</a>
         </li>
-        <li class="md-nav__item"><a href="#code-directory" class="md-nav__link">1.9.1.2. Code Directory</a>
+        <li class="md-nav__item"><a href="#code-location-and-directory-structure" class="md-nav__link">1.9.1.2. Code Location and Directory Structure</a>
         </li>
         <li class="md-nav__item"><a href="#build-dependency" class="md-nav__link">1.9.1.3. Build Dependency</a>
         </li>
-        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.9.1.4. API</a>
+        <li class="md-nav__item"><a href="#api-process-description" class="md-nav__link">1.9.1.4. API Process Description</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#compile" class="md-nav__link">1.9.2. Compile</a>
+        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">1.9.2. Compilation</a>
         </li>
         <li class="md-nav__item"><a href="#running" class="md-nav__link">1.9.3. Running</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#support" class="md-nav__link">1.9.3.1. Support</a>
+        <li class="md-nav__item"><a href="#supported-platforms" class="md-nav__link">1.9.3.1. Supported Platforms</a>
         </li>
         <li class="md-nav__item"><a href="#board-side-deployment-and-configuration" class="md-nav__link">1.9.3.2. Board-Side Deployment and Configuration</a>
         </li>
@@ -610,22 +624,23 @@
             
   <section id="high-temperature-sample">
 <h1 id="sample-doc-platform-samples-sample-doc-platform-samples-high-temperature-sample-en--page-root"><span class="section-number">1.9. </span>high temperature sample<a class="headerlink" href="#sample-doc-platform-samples-sample-doc-platform-samples-high-temperature-sample-en--page-root" title="Link to this heading">¶</a></h1>
-<section id="feature-review">
-<h2 id="feature-review"><span class="section-number">1.9.1. </span>Feature Review<a class="headerlink" href="#feature-review" title="Link to this heading">¶</a></h2>
+<section id="function-overview">
+<h2 id="function-overview"><span class="section-number">1.9.1. </span>Function Overview<a class="headerlink" href="#function-overview" title="Link to this heading">¶</a></h2>
 <p>This document demonstrates temperature polling and high-temperature anomaly handling through a demo sample.</p>
-<section id="software-architecture">
-<h3 id="software-architecture"><span class="section-number">1.9.1.1. </span>Software Architecture<a class="headerlink" href="#software-architecture" title="Link to this heading">¶</a></h3>
-<p>PVT Architecture:</p>
+<section id="software-architecture-description">
+<h3 id="software-architecture-description"><span class="section-number">1.9.1.1. </span>Software Architecture Description<a class="headerlink" href="#software-architecture-description" title="Link to this heading">¶</a></h3>
+<p>The PVT Architecture diagram is as follows:</p>
 <dl class="simple">
-<dt>The MCU will initiate periodic service monitoring for:</dt><dd><p>One temperature sensors in the Noc System;
-Two temperature sensors in the MCU System.</p>
+<dt>The MCU will monitor sensors in periodic service, for:</dt><dd><p>1 temperature sensor in the Noc System;
+2 temperature sensors in the MCU System.</p>
 </dd>
 </dl>
 <img alt="../../_images/J6B_PVT1.png" class="align-center" src="../../_images/J6B_PVT1.png"/>
 </section>
-<section id="code-directory">
-<h3 id="code-directory"><span class="section-number">1.9.1.2. </span>Code Directory<a class="headerlink" href="#code-directory" title="Link to this heading">¶</a></h3>
-<p>This sample code under: <code class="docutils literal notranslate"><span class="pre">mcu/samples/Pvt/src/</span></code>；</p>
+<section id="code-location-and-directory-structure">
+<h3 id="code-location-and-directory-structure"><span class="section-number">1.9.1.2. </span>Code Location and Directory Structure<a class="headerlink" href="#code-location-and-directory-structure" title="Link to this heading">¶</a></h3>
+<p>The sample code under: <code class="docutils literal notranslate"><span class="pre">mcu/samples/Pvt/src/</span></code>;</p>
+<p>The directory structure is as follows:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>src/
 ├──<span class="w"> </span>Pvt_Test.c
 </pre></div>
@@ -633,16 +648,16 @@ Two temperature sensors in the MCU System.</p>
 </section>
 <section id="build-dependency">
 <h3 id="build-dependency"><span class="section-number">1.9.1.3. </span>Build Dependency<a class="headerlink" href="#build-dependency" title="Link to this heading">¶</a></h3>
-<p>Need Pvt and Power Api:</p>
+<p>Interfaces related to Pvt and Power need to be invoked:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"Pvt.h"</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">"SystemPower.h"</span>
 </pre></div>
 </div>
 </section>
-<section id="api">
-<h3 id="api"><span class="section-number">1.9.1.4. </span>API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h3>
-<p>API flow chart:</p>
-<img alt="../../_images/image140.png" src="../../_images/image140.png"/>
+<section id="api-process-description">
+<h3 id="api-process-description"><span class="section-number">1.9.1.4. </span>API Process Description<a class="headerlink" href="#api-process-description" title="Link to this heading">¶</a></h3>
+<p>API flow chart is as follows:</p>
+<img alt="../../_images/image147.png" src="../../_images/image147.png"/>
 <p>Code main logic:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define Ts_Num              (3U)</span>
 <span class="cp">#define Ts_AlarmLine        (120000U)</span>
@@ -687,8 +702,8 @@ Two temperature sensors in the MCU System.</p>
 </div>
 </section>
 </section>
-<section id="compile">
-<h2 id="compile"><span class="section-number">1.9.2. </span>Compile<a class="headerlink" href="#compile" title="Link to this heading">¶</a></h2>
+<section id="compilation">
+<h2 id="compilation"><span class="section-number">1.9.2. </span>Compilation<a class="headerlink" href="#compilation" title="Link to this heading">¶</a></h2>
 <p>EVM onebox product as sample, add path in product-evm-onebox.yaml:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="nl">BuildPath</span><span class="p">:</span>
 <span class="w">    </span><span class="p">...</span>
@@ -703,8 +718,8 @@ Two temperature sensors in the MCU System.</p>
 </section>
 <section id="running">
 <h2 id="running"><span class="section-number">1.9.3. </span>Running<a class="headerlink" href="#running" title="Link to this heading">¶</a></h2>
-<section id="support">
-<h3 id="support"><span class="section-number">1.9.3.1. </span>Support<a class="headerlink" href="#support" title="Link to this heading">¶</a></h3>
+<section id="supported-platforms">
+<h3 id="supported-platforms"><span class="section-number">1.9.3.1. </span>Supported Platforms<a class="headerlink" href="#supported-platforms" title="Link to this heading">¶</a></h3>
 <p>EVM onebox/plus</p>
 </section>
 <section id="board-side-deployment-and-configuration">
@@ -714,23 +729,23 @@ Two temperature sensors in the MCU System.</p>
 <section id="operation-guide">
 <h3 id="operation-guide"><span class="section-number">1.9.3.3. </span>Operation Guide<a class="headerlink" href="#operation-guide" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>To modify the polling interval: Place Pvt_CheckTs into a task with a different execution period</p></li>
-<li><p>To adjust monitored temperature thresholds: Modify the temperature values in Pvt_CheckTs (unit: m°C)</p></li>
-<li><p>To add low-temperature anomaly handling: Implement low-temperature judgment logic in Pvt_CheckTs by replicating the high-temperature decision structure</p></li>
+<li><p>To modify the polling interval: Place Pvt_CheckTs into Tasks of other cycles.</p></li>
+<li><p>To adjust monitored temperature thresholds: Modify the temperature values in Pvt_CheckTs (unit: m°C).</p></li>
+<li><p>To add low-temperature anomaly handling: Implement low-temperature judgment logic in Pvt_CheckTs by replicating the high-temperature decision structure.</p></li>
 </ul>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define Ts_AlarmLine        (120000U)</span>
-<span class="cp">#define Ts_AlarmLine2       (-40000U) </span><span class="c1">//Add low temprature limit</span>
+<span class="cp">#define Ts_AlarmLine2       (-40000U) </span><span class="c1">//Add low temperature limit</span>
 
 <span class="kt">void</span><span class="w"> </span><span class="nf">Pvt_CheckTs</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="p">...</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Data</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Ts_AlarmLine</span><span class="p">)</span><span class="w"> </span><span class="c1">//High temprature handle</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Data</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Ts_AlarmLine</span><span class="p">)</span><span class="w"> </span><span class="c1">//High temperature handle</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="n">LogNotice</span><span class="p">(</span><span class="s">"Over Temperature Alarm: %d Celsius</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000</span><span class="p">);</span>
 <span class="w">        </span><span class="n">SysPower_InvalidTempHandle</span><span class="p">();</span>
 <span class="w">        </span><span class="k">break</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Data</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">Ts_AlarmLine2</span><span class="p">)</span><span class="w"> </span><span class="c1">//Add low temprature handle</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Data</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">Ts_AlarmLine2</span><span class="p">)</span><span class="w"> </span><span class="c1">//Add low temperature handle</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="n">LogNotice</span><span class="p">(</span><span class="s">"Under Temperature Alarm: %d Celsius</span><span class="se">\r\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000</span><span class="p">);</span>
 <span class="w">        </span><span class="n">SysPower_InvalidTempHandle</span><span class="p">();</span>
@@ -768,12 +783,12 @@ Two temperature sensors in the MCU System.</p>
             </a>
           
           
-            <a href="sample_doc_platform_samples_diagnose_sample_qnx_en.html" title="1.10. diagnose sample(acore)"
+            <a href="sample_doc_platform_samples_diagnose_sample_qnx_en.html" title="1.10. Diagnose Sample (Acore)"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.10. </span>diagnose sample(acore) </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.10. </span>Diagnose Sample (Acore) </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -791,7 +806,7 @@ Two temperature sensors in the MCU System.</p>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

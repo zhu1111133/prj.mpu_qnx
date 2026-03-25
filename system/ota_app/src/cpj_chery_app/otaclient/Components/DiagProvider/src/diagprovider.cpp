@@ -557,9 +557,9 @@ Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationP
     static UInt32 installProgress{0};
 
     // 100 would case vflash/tester stop, should report kInstallSucceed and 100 at the same time
-    // if (m_installStatus != DiagGetResultInd::DiagGetResultDef::kInstallSucceed && m_installProgress == 100) {
-    //     m_installProgress = 99;
-    // }
+    if (m_installStatus != DiagGetResultInd::DiagGetResultDef::kInstallSucceed && m_installProgress == 100) {
+        m_installProgress = 99;
+    }
 
     if (installProgress != static_cast<UInt32>(m_installProgress)) {
         Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "

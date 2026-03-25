@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -102,8 +103,10 @@ static int32_t reg_node_block_read(cam_diag_mon_s *mon_reg, diag_node_info_t *dn
 				cur->diag_info.t.reg.reg_addr;
 		if (offset == 0 || offset == DIAG_REG_DATA_LEN(cur->diag_info.t.reg.reg_type)) {
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			reg_addr_offset[continue_count] = offset;
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			reg_data_size[continue_count] = DIAG_REG_DATA_LEN(next->diag_info.t.reg.reg_type);
 			block_size += offset;
 			continue_count++;
@@ -291,7 +294,7 @@ static void *reg_polling_thread(void *reg_head)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
 		goto reg_exit;
 
-	snprintf(tname, sizeof(tname), "%s_bus%d", MON_I2C_TH, mon_reg->index);
+	(void)snprintf(tname, sizeof(tname), "%s_bus%d", MON_I2C_TH, mon_reg->index);
 	camera_prctl_setname(tname);
 	clock_gettime(CLOCK_MONOTONIC_RAW, &enter);
 	(void)hb_vin_i2c_init((uint32_t)mon_reg->index);

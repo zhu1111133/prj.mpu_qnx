@@ -16,18 +16,18 @@ GDC GUI TOOL是一种可在PC上进行处理效果仿真的工具。用户可准
 
 安装环境：依赖nodejs安装，如何安装参考官网。
 
-安装执行依赖：在win命令行，进入GDC发布的工具文件（如gdc-tool-gui-xxxx-windows）目录下，执行npm install —production。
+安装执行依赖：在win命令行，进入GDC发布的工具文件（如gdc-tool-gui-xxxx-windows）目录下，执行npm install \-\-production。
 
 启动应用：在win命令行进入文件目录（如gdc-tool-gui-xxxx-windows），执行node
-app.js，Chrome浏览器登陆\ http://localhost:3000/\ 。
+app.js，Chrome浏览器登录\ http://localhost:3000/\ 。
 
 2.linux环境
 
-安装环境：apt install nodejs-legacy。
+安装环境：apt install nodejs。
 
-安装执行依赖：文件目录下执行npm install —production。
+安装执行依赖：文件目录下执行npm install \-\-production。
 
-启动应用：执行node app.js，登陆\ http://localhost:3000/\ 。
+启动应用：执行node app.js，登录\ http://localhost:3000/\ 。
 
 GUI TOOL中的变换模式
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -319,7 +319,7 @@ GDC custom mode对input point的坐标的要求：
 
 3.不能相邻两行采样点重复。
 
-4.不能4个采样点组成三角形,尽量避免相邻点坐标重。
+4.不能4个采样点组成三角形,尽量避免相邻点坐标重复。
 
 5.如果采样精度不足（可能导致锯齿，扭曲等情况）：a.使用浮点坐标；b.增加采样点。
 
@@ -329,6 +329,8 @@ Keystone+dewarping
 ~~~~~~~~~~~~~~~~~~~~~
 
 【功能描述】
+
+先进行Keystone变换再进行Equidistant变换。Keystone畸变是由于图像投射到倾斜表面上造成的，因此图像不再为矩形而是梯形。失真参数包括左梯形底角和右梯形底角，其余参数与Equidistant变换相同。
 
 |image22|
 

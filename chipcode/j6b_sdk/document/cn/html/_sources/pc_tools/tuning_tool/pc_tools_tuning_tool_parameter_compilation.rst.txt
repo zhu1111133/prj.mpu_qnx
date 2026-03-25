@@ -13,11 +13,10 @@ calibration参数，保存json文件。保存示意如图所示。
 |image9|
 
 
-保存的json参数默认命名为static-calibrations.json和dynamic-calibrations.json。由于该名称不利于识别，故需要对命名进行修改。eg.
-可以按照模组名称+pattern个数+出图模式+模组厂家+dynamic/static.json
-方式命名，客户亦可根据自己喜好命名。但是需要注意的是需要是\*\_dynamic.json和\*\_static.json方式。
+保存的json参数默认命名为static-calibrations.json和dynamic-calibrations.json。由于默认名称不易识别，建议按照模组名称+pattern个数+出图模式+模组厂家+dynamic/static.json的格式重命名。
+客户也可以根据自己喜好命名，需要以_dynamic.json或_static.json结尾。
 
-参数编译
+编译流程
 -----------
 
 每个版本的sdk都提供了完整的编译工具。在hbre/camsys/libcam/src/tools/host_calibration/json2c中执行make编译出j2cf工具,
@@ -33,7 +32,7 @@ bd sys "cd hbre/camsys/libcam/src/tools/host_calibration/generate_lib; make all"
 参数部署
 -----------
 
-编译后将动态链接库\*.so放入开发板中。当calib\_lname不设置或者设置空，系统默认索引tuning参数库。当用户需要使用自定义tuning参数库，修改示意如图所示，修改calib\_lname字段。
+编译后将动态链接库\*.so放入开发板中。当calib\_lname不设置或者设置空，系统默认索引tuning参数库。若用户需要使用自定义tuning参数库，可以修改hb_j6dev.json中的calib\_lname字段，修改示意如图所示。
 
 |image11|
 

@@ -22,6 +22,9 @@ namespace diagapp {
     //Service identifier for Read DID service
     constexpr uint8_t SID_READ_DID = 0x22;
 
+    //Service identifier for Write DID service
+    constexpr uint8_t SID_WRITE_DID = 0x2E;
+
     //Service identifier for clear dtcservice
     constexpr uint8_t SID_CLEAR_DTC = 0x14;
 
@@ -39,6 +42,9 @@ namespace diagapp {
 
     //POSITIVE RESPONSE for Read DID
     constexpr uint8_t POS_RESP_READ_DID = 0x62;
+
+    //POSITIVE RESPONSE for Write DID
+    constexpr uint8_t POS_RESP_WRITE_DID = 0x6E;
 
     //POSITIVE RESPONSE for ECU Reset
     constexpr uint8_t POS_RESP_ECU_RESET = 0x51;
@@ -66,6 +72,10 @@ namespace diagapp {
     constexpr uint8_t SEC_LEVEL1_SUBFUN_02 = 0x02;
     // Error response code for pending request
     constexpr uint8_t NRC_78 = 0x78;
+
+    constexpr uint8_t NRC_31 = 0x31;
+
+    constexpr uint8_t NRC_72 = 0x72;
 
 } // namespace diagapp
 

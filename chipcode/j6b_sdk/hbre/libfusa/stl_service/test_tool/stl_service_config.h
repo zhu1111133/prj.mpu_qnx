@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/*************************************************************************
+ *                     COPYRIGHT NOTICE
+ *            Copyright 2022-2023 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ *************************************************************************/
 #include "diag_lib_id.h"
 
 #define STL_SERVICE_FILE    "/dev/stl_service"

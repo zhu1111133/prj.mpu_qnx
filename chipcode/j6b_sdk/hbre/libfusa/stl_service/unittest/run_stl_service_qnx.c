@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*
  * Horizon Robotics
  *
@@ -5,10 +6,7 @@
  *  All rights reserved.
  *  Author: zhe01.zhang<zhe01.zhang@horizon.auto>
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
+ * SPDX-License-Identifier: LicenseRef-HorizonRobotics-Proprietary
  */
 #include <stdio.h>
 #include <stdint.h>
@@ -77,6 +75,7 @@ static long stl_service_ioctl(struct file *file_t, uint32_t cmd, unsigned long a
     struct user_stl_func stl_info;
     struct timespec ts;
     int32_t ret = 0;
+    int32_t stl_status;
     switch (cmd) {
         case IOCS_GET_FCHM_INFO: {
             struct diag_fchm_info info;
@@ -106,6 +105,12 @@ static long stl_service_ioctl(struct file *file_t, uint32_t cmd, unsigned long a
 			}
             pr_debug("inject_err_thread, module_id:%d, magic1_id:%d, magic2_id:%d, err_source_id:%d\n",
                 stl_info.module_id, stl_info.fchm_info.fchm_id, stl_info.fchm_info.fchm_err_code, stl_info.source_id);
+            stl_status = stl_get_stl_status(stl_info.module_id);
+            if (STL_ON_SELFCHECK == stl_status) {
+                pr_err("user_stl_inject failed, module_id %d is still under selfcheck\n", stl_info.module_id);
+                ret = -EINVAL;
+                break;
+            }
             ret = user_stl_inject(&stl_info);
             if (ret) {
                 pr_err("user_stl_inject failed\n");
@@ -147,7 +152,9 @@ static void stop_stl_service(int signum)
     stl_service_deinit();
     // coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
     // coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+    //coverity[cert_err33_c_violation:SUPPRESS]
     signal(signum, SIG_DFL);
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	raise(signum);
 }
 

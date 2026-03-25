@@ -65,6 +65,7 @@ public:
         Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
         Promise<RID_FF12_VersionInstallationStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
+        Promise<RID_FF11_FileMD5ValidationStartAck>,
         Promise<void>>;  /// using ara::core::Variant
 
     /// Explicit parameterized constructor
@@ -95,7 +96,7 @@ public:
     Future<RID_FF13_SoftwareInstallProgressCheckStartAck> diagSoftwareInstallProgressCheck();
     Future<RID_FF14_SoftwareInstallStatusCheckStartAck> diagSoftwareInstallStatusCheck();
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
-
+    Future<RID_FF11_FileMD5ValidationStartAck> diagFileMd5Validation(const Vector<UInt8>& payload, const std::string& filePath);
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
 
     void diagVersionInstallationRes(const Message& msg);
@@ -107,6 +108,14 @@ public:
     void diagGetActiveBootChainRes(Message& msg);
     void diagGetVehicleStatusRes(Message& msg);
 
+     /// @brief Callback function to handle the MD5 validation result.
+     /// This function is called when an MD5 validation result message is received. It parses the message,
+     /// compares the actual file MD5 value with the expected value, and sets the validation status accordingly.
+     /// The validation result is returned via a Promise.
+     /// @param[in] msg The input message object containing the MD5 validation result.
+     /// @param [out] none
+    void diagFileMd5ValidationRes(Message& msg);
+    
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "DiagProvider"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
@@ -136,6 +145,7 @@ private:
 
     DiagGetResultInd::DiagGetResultDef m_installStatus{DiagGetResultInd::DiagGetResultDef::kInstalling};
     UInt8 m_installProgress{0};
+    Vector<UInt8> m_fileMD5ValueDiagReq{};
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};

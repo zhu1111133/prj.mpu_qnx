@@ -149,7 +149,7 @@ int32_t main(int argc, char *argv[])
 		switch (opt) {
 		case (int)'p':
 			if (optarg != NULL) {
-				snprintf(pipe_file, sizeof(pipe_file), "%s",
+				(void)snprintf(pipe_file, sizeof(pipe_file), "%s",
 					 optarg);
 			} else {
 				show_usage(argv[0]);
@@ -158,7 +158,7 @@ int32_t main(int argc, char *argv[])
 			break;
 		case (int)'z':
 			if (optarg != NULL) {
-				snprintf(zip_path, sizeof(zip_path), "%s",
+				(void)snprintf(zip_path, sizeof(zip_path), "%s",
 					 optarg);
 			} else {
 				show_usage(argv[0]);

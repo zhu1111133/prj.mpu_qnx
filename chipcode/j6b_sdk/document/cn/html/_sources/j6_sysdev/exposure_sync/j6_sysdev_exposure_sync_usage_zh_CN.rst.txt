@@ -43,7 +43,7 @@ LPWM dts路径
 
 .. code-block:: bash
 
-    hbbin/qnx-dts/hobot-j6b-camsys.dtsi
+    hbbin/qnxdts/hobot-j6b-camsys.dtsi
 
 该设备树应用于不同类型板端，板端实际配置由hobot-j6b-evm-onebox-camsys.dtsi、hobot-j6b-evm-plus-camsys.dtsi等子设备树区分。
 
@@ -58,24 +58,25 @@ LPWM dts配置
         reg = <0 0x24062000 0 0x1000>;
         pinctrl-names = "default";
         pinctrl-0 = <&cam_lpwm0>;
-        // clocks = <&peri_cmm0 4>;
-        // clock-names = "lpwm_clk";
+        clocks = <&scmi_smc_clk CLK_IDX_ISP_D2_CLK>;
+        clock-names = "lpwm_clk";
+        clock-frequency = <400000000>;
         // resets = <&rst_peri 0x8 8>;
         // reset-names = "rst_lpwm0";
         interrupt-parent = <&gic>;
-        interrupts = <GIC_SPI CAMERASYS_LPWM_INTR_0 CAMERASYS_LPWM_INTR_0_TRIG_TYPE>;
+        interrupts = <GIC_SPI CAMERASYS_LPWM_INTR CAMERASYS_LPWM_INTR_TRIG_TYPE>;
         offset = <1 1 1 1>;
         trigger-source = <4>;
         channel = <1 1 1 1>;
         // fusa-cfg = <&peri_sys>;
         // fusa-erm = <&peri_erm>;
-        status = "okay";
+        status = "okay"; 
     };
 
-    lpwmstl: lpwmstl@24040000 {                                                
-        compatible = "hobot,lpwm-stl";                                         
-        regmap-reg = <&cam_sys_reg>;                                           
-        status = "okay";                                                       
+    lpwmstl: lpwmstl@24040000 {
+        compatible = "hobot,lpwm-stl";
+        regmap-reg = <&cam_sys_reg>;
+        status = "okay";
     };
 
 .. note::
@@ -146,15 +147,15 @@ LPWM用户层JSON配置
 
 .. note::
 
-    vpm_config.json里面 lpwm_chn 标号为逻辑顺序从0-3， 分别对应vcon dts 里面的物理标号lpwn_chn， 比如：
-    
+    lpwm.json里面 lpwm_chn 标号为逻辑顺序从0-3， 分别对应vcon dts 里面的物理标号lpwm_chn， 比如：
+
     .. code-block:: dts
-    
+
         &vin_vcon0 {
-            lpwm_chn = <2 4>;  // vcon 使用lpwm0 的channel2 和 lpwm1 的channel0
+            lpwm_chn = <0 3>;  // vcon0 使用lpwm0 的channel0 和 channel3
         }
-    
-    vpm_config.json 里面的 lpwm_chn0 和 lpwm_ch1 分别对上面两个channel进行配置
+
+    lpwm.json 里面的 lpwm_chn0 和 lpwm_chn1 分别对上面两个channel进行配置
 
 
 JSON参数说明
@@ -244,12 +245,12 @@ pps sync失败之后会根据计算得出的jitter将period调整为 period ± a
 推荐使用配置
 ~~~~~~~~~~~~~~~~~~
 
-LPWM本身无精度误差，造成同步条件下帧率未达到期望值的原因为pps的误差，LPWM在acore，时钟来自26M晶振，MCU_PHC来自40M晶振，RTC来自32.768K晶振，三个晶振
+LPWM本身无精度误差，造成同步条件下帧率未达到期望值的原因为pps的误差，LPWM在Acore，时钟来自26M晶振，MCU_PHC来自40M晶振，RTC来自32.768K晶振，三个晶振
 频率都不一样，会引起较大的频率误差，因此最好使用相同晶振。实际使用需要确保pps稳定落在低电平区域，因此需要适当调大offset，有以下注意事项并给出推荐配置。
 
-- acore eth pps误差最小。
-- 全场景25/30fps，优先使用acore eth pps。
-- 其余混合场景例如10/30fps，非小数数值，优先使用acore eth pps。
+- Acore eth pps误差最小。
+- 全场景25/30fps，优先使用Acore eth pps。
+- 其余混合场景例如10/30fps，非小数数值，优先使用Acore eth pps。
 
 ============ ================== ============== =========== ======== ==============
 使用场景      trigger_source     trigger_mode   duty_time   offset   period

@@ -627,6 +627,8 @@ static void output_frame_hw_drop(struct vio_framemgr *framemgr)
 
 	vio_e_barrier_irqs(framemgr, flags);
 	frame = peek_frame(framemgr, FS_PROCESS);
+	//coverity[cert_exp34_c_violation:SUPPRESS]
+	//coverity[NULL_RETURNS:SUPPRESS]
 	if (frame->internal_buf != 0u)
 		trans_frame(framemgr, frame, FS_REQUEST);
 	else

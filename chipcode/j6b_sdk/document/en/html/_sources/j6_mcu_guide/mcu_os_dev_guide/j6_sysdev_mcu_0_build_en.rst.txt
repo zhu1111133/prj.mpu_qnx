@@ -70,6 +70,7 @@ Building an MCU Image
 			# Navigate to the Build/Autosar directory. If using the GreenHills toolchain:
 			python build_autosar.py product evm onebox j6b       # # 'evm onebox' indicates the board/project name (e.g., Horizon evm onebox board)
 			python build_autosar.py product evm onebox debug j6b # Equivalent to the above; default builds as a debug image using GreenHills
+
 	* Building a Lite Image (For detailed information about the Lite image, please refer to the section: :ref:`section-lite-introduction <section-lite-introduction>`)
 
 		- Building the ETAS variant of the Lite image (assuming you already have RTA-OS source code):
@@ -86,7 +87,7 @@ Building an MCU Image
 			# Navigate to the Build/FreeRtos directory. If using GreenHills:
 			python build_freertos.py lite evm onebox j6b
 
-     * Building the SBL (BootLoader) Image
+	* Building the SBL (BootLoader) Image
 
 		.. code:: bash
 
@@ -99,14 +100,15 @@ Building an MCU Image
 
 		.. code:: bash
 
+			# Navigate to the Build/Autosar directory
 			# Product image, using GreenHills
-			python build_autosar.py product evm onebox j6b
+			python build_autosar.py product evm onebox release j6b
 			# Lite image, using GreenHills
-			python build_autosar.py lite evm onebox j6b
+			python build_autosar.py lite evm onebox release j6b
 			# SBL image, using GreenHills
 			python build_autosar.py boot release j6b
 
-1. Compilation Success Output
+2. Compilation Success Output
 
 	If the build is successful, you will see output similar to the following:
 
@@ -139,23 +141,23 @@ Adding/Modifying MCU Image Compilation
 
 1. Build System Directory Structure
 
-	The build tools are located in:
+	The build tools are located in: mcu/Build/Autosar.
 
 	.. code:: bash
 
 		Autosar
-		├── build_autosar.py
-		├── build_config
+		├── build_autosar.py   # Compilation Scripts
+		├── build_config       # Configuration Directory for Compilation Commands
 		│   ├── J6B
 		│   └── ├── boot.yaml
 		│       ├── lite-evm-onebox.yaml
 		│       └── product-evm-onebox.yaml
-		├── Linker
+		├── Linker             # Link Script Directory
 		│   └── ghs
 		│       └── J6B
 		│           ├── link_boot.ld
 		│           └── link.ld
-		├── package_tools
+		├── package_tools      # Packaging Tools Directory
 		│   ├── app
 		│   │   ├── ia_p256_private.pem
 		│   │   └── pack_flash_img.py
@@ -165,13 +167,13 @@ Adding/Modifying MCU Image Compilation
 		│       ├── ia_p256_private.pem
 		│       ├── pack_flash_img_j6b.py
 		│       └── run_hbbin2img.py
-		├── SConstruct
+		├── SConstruct         # SCons Configuration Directory
 		├── setting_files
 		│   ├── ghs
 		│       ├── settings_boot.py
 		│       ├── settings_lite.py
 		│       ├── settings_product.py
-		└── site_scons
+		└── site_scons         # SCons Dependency Files Directory
 			├── scons_common.py
 			└── site_tools
 				├── ghs_arm.py
@@ -255,7 +257,6 @@ When users receive the SDK and need to integrate their own functionality, they t
 1. If you want to replace the OS, modify the following under the Build directory:
 
 	- Update the OS code path in the corresponding .yaml build configuration file;
-	- If the OS is delivered as a separate package or in a different form, you can usually specify the OS code path in build.bat.
 
 2. If you are using McalCdd-related modules, you need to modify the corresponding module’s PBcfg or related files under the Config directory according to the actual board's requirements. For example, which UART is used, what the baud rate is, etc.
 

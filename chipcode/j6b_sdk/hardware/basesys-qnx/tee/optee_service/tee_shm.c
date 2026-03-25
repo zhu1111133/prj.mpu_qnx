@@ -189,7 +189,9 @@ struct tee_shm *tee_shm_alloc_user_buf(struct tee_context *ctx, size_t size)
     /* id = idr_alloc(&teedev->idr, NULL, 1, 0, 0); */
 	if (idr_pre_get(&teedev->idr, 0) == 0) {
 		osal_pr_err("[%s:%d] Fail to do get alloc idr.\n", __func__, __LINE__);
-		return NULL;
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return ERR_PTR(-ENOMEM);
 	}
 
     if (idr_get_new_above(&teedev->idr, NULL, 1, &id) != 0) {
@@ -206,7 +208,9 @@ struct tee_shm *tee_shm_alloc_user_buf(struct tee_context *ctx, size_t size)
 		osal_mutex_lock(&teedev->mutex);
         idr_remove(&teedev->idr, id);
 		osal_mutex_unlock(&teedev->mutex);
-		return shm;
+		//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return ERR_PTR(-ENOMEM);
 	}
 
 	osal_mutex_lock(&teedev->mutex);
@@ -214,8 +218,9 @@ struct tee_shm *tee_shm_alloc_user_buf(struct tee_context *ctx, size_t size)
 	osal_mutex_unlock(&teedev->mutex);
 	if (IS_ERR(ret)) {
 		tee_shm_free(shm);
-        //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-		return ret;
+		//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return ERR_PTR(-ENOMEM);
 	}
 
 	return shm;
@@ -385,7 +390,9 @@ struct tee_shm *tee_shm_register_user_buf(struct tee_context *ctx,
 	/* id = idr_alloc(&teedev->idr, NULL, 1, 0, GFP_KERNEL); */
 	if (idr_pre_get(&teedev->idr, 0) == 0) {
 		osal_pr_err("[%s:%d] Fail to do get register idr.\n", __func__, __LINE__);
-		return NULL;
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return ERR_PTR(-ENOMEM);
 	}
     if (idr_get_new_above(&teedev->idr, NULL, 1, &id) != 0) {
         osal_pr_err("[%s:%d] get regiseter idr failed\n", __func__, __LINE__);
@@ -401,7 +408,9 @@ struct tee_shm *tee_shm_register_user_buf(struct tee_context *ctx,
 		osal_mutex_lock(&teedev->mutex);
         idr_remove(&teedev->idr, id);
 		osal_mutex_unlock(&teedev->mutex);
-		return shm;
+		//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return ERR_PTR(-ENOMEM);
 	}
 
 	osal_mutex_lock(&teedev->mutex);
@@ -410,7 +419,8 @@ struct tee_shm *tee_shm_register_user_buf(struct tee_context *ctx,
 	if (IS_ERR(ret)) {
 		tee_shm_free(shm);
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-		return ret;
+		//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+		return ERR_PTR(-ENOMEM);
 	}
 
 	return shm;

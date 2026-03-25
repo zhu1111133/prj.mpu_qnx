@@ -20,8 +20,13 @@
 /************************************************
 * Global variable
 ************************************************/
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+struct mipi_csi_dev_debug_pri_t *g_csi_debug[MAX_MIPI_TX] = {NULL};
+#else
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 struct mipi_csi_dev_debug_pri_t *g_csi_debug[MAX_MIPI_TX] = {NULL, NULL};
+#endif
 
 /************************************************
 * Functions

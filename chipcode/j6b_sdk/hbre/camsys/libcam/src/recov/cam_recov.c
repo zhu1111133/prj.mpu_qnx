@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -198,7 +199,7 @@ static void *cam_queue_manage_thread(void *queue_manage_work)
 
 	vin_info("enter queue manage work%d: 0x%x\n", work->work_id, work->port_mask);
 	work->thread_running = 1;
-	snprintf(tname, sizeof(tname), "recov_q:bus%d", work->work_id);
+	(void)snprintf(tname, sizeof(tname), "recov_q:bus%d", work->work_id);
 	camera_prctl_setname(tname);
 
 	while (((uint32_t)mgr->queue_manage_run & (uint32_t)workbit) != 0u) {
@@ -206,8 +207,11 @@ static void *cam_queue_manage_thread(void *queue_manage_work)
 		pthread_mutex_lock(&work->lock);
 		while (!cam_recov_queue_is_empty(work)) {
 			//Determines whether the queue is empty
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			link_status = work->list[work->used_idx].link_status;
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			port = work->list[work->used_idx].port;
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			queue_tv = work->list[work->used_idx].enqeue_tv;
 			work->used_idx = (work->used_idx + 1) % CAM_DIAG_STATUS_NUM;
 			pthread_mutex_unlock(&work->lock);

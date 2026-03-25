@@ -24,11 +24,13 @@ SecurityAccessAppl::SecurityAccessAppl( ara::core::String context,
                                         ara::core::String port_prototype,
                                         uint8_t get_seed_subfunc,
                                         uint8_t compare_key_subfunc )
-   : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/" + port_prototype))
+   : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/" + port_prototype)),
+     m_OEMSeed(),
+     m_OEMKey(),
+     m_getSeedSubfunc(get_seed_subfunc),
+     m_compareKeySubfunc(compare_key_subfunc),
+     m_getSeedCalled(0U)
 {
-   m_getSeedCalled = 0U;
-   m_getSeedSubfunc = get_seed_subfunc;
-   m_compareKeySubfunc = compare_key_subfunc;
 }
 
 SecurityAccessAppl::~SecurityAccessAppl()

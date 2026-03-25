@@ -725,7 +725,7 @@ static s32 stitch_device_node_init(struct hobot_stitch_dev *sth)
 		sth->vps_device[j].vnode = vnode;
 		sth->vps_device[j].max_ctx = (s32)MAX_STH_PROCESS_FLOW;
 		sth->vps_device[j].iommu_dev = &sth->pdev->dev;
-		sprintf(name, "stitch%d_ich%d", vnode->hw_id, j);
+		(void)sprintf(name, "stitch%d_ich%d", vnode->hw_id, j);
 #ifdef __linux__
 		sth->vps_device[j].osdev.owner = THIS_MODULE;
 #endif
@@ -751,7 +751,7 @@ static s32 stitch_device_node_init(struct hobot_stitch_dev *sth)
 #ifdef __linux__
 	sth->vps_device[STH_MAX_DEVICE - 1u].osdev.owner = THIS_MODULE;
 #endif
-	sprintf(name, "stitch%d_och", vnode->hw_id);
+	(void)sprintf(name, "stitch%d_och", vnode->hw_id);
 	ret = vio_register_device_node(name, &sth->vps_device[STH_MAX_DEVICE - 1u]);
 	if (ret < 0) {
 		sth_err("register cap device node fail, ret = %d", ret);

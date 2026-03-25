@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2020 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
 /**
  * @file: chip_j6_interface.c
  * @
@@ -271,7 +277,7 @@ int32_t vpf_init_ip_version(int32_t flow_fd)
 			vpf_err("get sys info failed");
 		} else if (ret == 1) {
 			vpf_warn("no sys info: use J6E as default");
-			snprintf(g_cam_ip_info.chip_name, 8, "J6E");
+			(void)snprintf(g_cam_ip_info.chip_name, 8, "J6E");
 		} else {
 			vpf_log("get sys info success");
 		}

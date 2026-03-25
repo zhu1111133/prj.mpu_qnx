@@ -1,9 +1,14 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+* COPYRIGHT NOTICE
+* Copyright 2019 Horizon Robotics, Inc.
+* All rights reserved.
+***************************************************************************/
 /**
  * @file: sth.c
  * @
  * @NO{S09E04C02}
  * @ASIL{B}
- * @Copyright (c) 2023 by horizon, All Rights Reserved.
  */
 #include <stdint.h>
 #include "hb_videostitch_interface.h"

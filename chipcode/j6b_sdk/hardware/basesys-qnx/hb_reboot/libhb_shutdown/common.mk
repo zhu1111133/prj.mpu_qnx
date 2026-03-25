@@ -8,7 +8,7 @@ include $(MKFILES_ROOT)/qmacros.mk
 
 PUBLIC_INCVPATH += $(PROJECT_ROOT)/include
 
-LIBS+=of hb_powman
+LIBS+=of
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=lib
 CCFLAGS += -g

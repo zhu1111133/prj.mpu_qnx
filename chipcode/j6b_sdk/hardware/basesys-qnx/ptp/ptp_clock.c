@@ -253,6 +253,7 @@ struct ptp_clock *ptp_clock_register(struct ptp_clock_info *info,
 	/* Initialize a new device of our class in our clock structure. */
 	ptp->dev.parent = parent;
 	dev_set_drvdata(&ptp->dev, ptp);
+	//coverity[cert_err33_c_violation:SUPPRESS], ## violation reason SYSSW_V_CERTC_err33_01
 	snprintf(ptp->dev.name, sizeof(ptp->dev.name), "ptp%d", ptp->index);
 
 	/* Create a posix clock and link it to the device. */

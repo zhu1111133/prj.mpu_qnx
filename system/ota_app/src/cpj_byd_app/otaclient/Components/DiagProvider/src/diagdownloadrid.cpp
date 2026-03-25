@@ -21,6 +21,7 @@
 #include "diagprovider.hpp"
 #include "typesdefine.hpp"
 #include "ridmessage.hpp"
+#include "otaclientpath.hpp"
 
 #include <ara/diag/generic_uds_service.h>       /*PRQA S 1012 ++*/
 #include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
@@ -153,10 +154,10 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() File MD5 validation";
+        const std::string swPackagePath = "/ota/bsw/update.zip";
         
-        RID_FF11_FileMD5ValidationStartAck fileMD5Validation{};
+        RID_FF11_FileMD5ValidationStartAck fileMD5Validation = m_providerPtr->diagFileMd5Validation(reqData, swPackagePath).get(); /*PRQA S 0469 ++*/
         Vector<UInt8> data{fileMD5Validation.getPayload()};
-
         operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() File MD5 validation end";

@@ -4,11 +4,11 @@ Hbmem API
 Hbmem Interface Description
 --------------------------------------------------------------------------------
 
-Hbmem is mainly used to implement features such as system memory allocation, memory sharing, memory queue management, memory pool, shared memory pool, and shared memory permission control, facilitating user operations on physical system memory.
+Hbmem is mainly used to implement features such as system memory allocation, memory sharing, memory queue management, memory pool, shared memory pool, and shared memory permission control, facilitating user operations on system's physical memory.
 
 The memory allocation feature provides users with an interface to allocate continuous physical memory from the built-in Heap; the memory sharing feature supports users to share memory space between different threads or processes using memory handles, and automatically manages memory reference counts to ensure that the memory in use is not accidentally released; the memory queue management feature provides input and output queue management, where the memory allocation end sends memory to the input queue for memory consumption end to use, and the memory consumption end sends unused memory to the output queue for the allocation end to release; the memory pool feature supports users to create a local memory pool through the memory allocation feature, and then allocate and release small blocks of memory from this memory pool.
 
-The shared memory permission control allows users to manage access permissions for other processes using that buffer.
+The shared memory permission control allows the owner process of the buffer to manage access permissions for other processes using that buffer.
 
 The generated link library of this module is libhbmem.so, and the required header files are: hb_mem_mgr.h, hbmem.h, and hb_mem_err.h.
 
@@ -103,7 +103,7 @@ hb_mem_buf_queue_t
     * Define the descriptor of buffer queue.
     */
     typedef struct hb_mem_buf_queue_t {
-        uint64_t unique_id;	/**< Uinque id specified by memory manager. Should no be modified.*/
+        uint64_t unique_id;	/**< Unique id specified by memory manager. Should no be modified.*/
         uint32_t count;		/**< Total items of the buffer queue.*/
         uint32_t item_size;	/**< Size of each item.*/
     } hb_mem_buf_queue_t;
@@ -157,7 +157,7 @@ hb_mem_get_version
 [Function Declaration]
 
 int32_t hb_mem_get_version(uint32_t \*major, uint32_t \*minor,
-uint32_t \*patch);
+uint32_t \*patch_version);
 
 [Parameter Description]
 
@@ -165,7 +165,7 @@ uint32_t \*patch);
 
 - [OUT] minor: Minor version number.
 
-- [OUT] patch: Patch version number.
+- [OUT] patch_version: Patch version number.
 
 ..
 
@@ -173,7 +173,7 @@ uint32_t \*patch);
 
 - 0: Success.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 ..
 
@@ -297,7 +297,7 @@ hb_mem_common_buf_t \* buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.
 
@@ -343,7 +343,7 @@ Allocate a common buffer.
         // test cached common buffer
         hb_mem_alloc_com_buf(size, flags, &com_buf);
         offset_size = size;
-        hb_mem_get_com_buf(&com_buf, &com_buf_info);
+        hb_mem_get_com_buf(com_buf.fd, &com_buf_info);
         hb_mem_invalidate_buf(com_buf.fd, offset, offset_size);
         hb_mem_free_buf(com_buf.fd);
         hb_mem_module_close();
@@ -371,7 +371,7 @@ int32_t hb_mem_get_com_buf(int32_t fd, hb_mem_common_buf_t \*buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -400,17 +400,17 @@ int64_t flags, int32_t stride, int32_t vstride, hb_mem_graphic_buf_t
 
 [Parameter Description]
 
-- [IN] w: Image width, with a value range of (0, ).
+- [IN] w: Image width, with a value range >0.
 
-- [IN] h: Image height, with a value range of (0, ).
+- [IN] h: Image height, with a value range >0.
 
 - [IN] format: Image format. Refer to :ref:`Hbmem Graphic Buffer Format <hbmem_alloc_format>`.
 
 - [IN] flags: Buffer attributes. Refer to :ref:`Hbmem Memory Allocation Attributes <hbmem_alloc_att>`.
 
-- [IN] stride: Image horizontal stride. Valid values: 0 or [w, ). A value of 0 indicates internal decision.
+- [IN] stride: Image horizontal stride. Valid values: 0 or >=w. A value of 0 indicates internal decision.
 
-- [IN] vstride: Image vertical stride. Valid values: 0 or [h, ). A value of 0 indicates internal decision.
+- [IN] vstride: Image vertical stride. Valid values: 0 or >=h. A value of 0 indicates internal decision.
 
 - [OUT] buf: Graphic buffer.
 
@@ -422,7 +422,7 @@ int64_t flags, int32_t stride, int32_t vstride, hb_mem_graphic_buf_t
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.
 
@@ -470,7 +470,7 @@ int32_t hb_mem_get_graph_buf(int32_t fd, hb_mem_graphic_buf_t \*buf);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor related to the buffer, with a value range of [0, ).
+- [IN] fd: File descriptor related to the buffer, with a value range >=0.
 
 - [OUT] buf: Graphic buffer.
 
@@ -482,7 +482,7 @@ int32_t hb_mem_get_graph_buf(int32_t fd, hb_mem_graphic_buf_t \*buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -509,7 +509,7 @@ int32_t hb_mem_free_buf(int32_t fd);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor related to the buffer, with a value range of [0, ).
+- [IN] fd: File descriptor related to the buffer, with a value range >=0.
 
 ..
 
@@ -519,7 +519,7 @@ int32_t hb_mem_free_buf(int32_t fd);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -547,11 +547,11 @@ size);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor related to the buffer, with a value range of [0, ).
+- [IN] fd: File descriptor related to the buffer, with a value range >=0.
 
-- [IN] offset: Buffer address offset that needs to be invalidated, with a value range of [0, ).
+- [IN] offset: Buffer address offset that needs to be invalidated, with a value range >=0.
 
-- [IN] size: Size of the buffer that needs to be invalidated, with a value range of (0, ).
+- [IN] size: Size of the buffer that needs to be invalidated, with a value range >0.
 
 ..
 
@@ -561,7 +561,7 @@ size);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -570,7 +570,7 @@ size);
 [Feature Description]
 
 Invalidate the buffer corresponding to the fd. When the buffer attributes allocated by the user, as seen in :ref:`Hbmem Memory Allocation Attributes <hbmem_alloc_att>`, include HB_MEM_USAGE_CACHED, it indicates that the buffer is cacheable. If there is data interaction between the CPU and IO for this buffer, the user needs to perform this operation before reading the buffer.
-It should also be noted that, due to the influence of the ARM instruction set, the interface actually performs the clean + invalid operation.
+It should also be noted that, due to the influence of the ARM instruction set, the interface actually performs the clean + invalid operation, rather than simply invalid.
 
 
 
@@ -588,11 +588,11 @@ int32_t hb_mem_flush_buf(int32_t fd, uint64_t offset, uint64_t size);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor related to the buffer, with a value range of [0, ).
+- [IN] fd: File descriptor related to the buffer, with a value range >=0.
 
-- [IN] offset: Buffer address offset that needs to be flushed, with a value range of [0, ).
+- [IN] offset: Buffer address offset that needs to be flushed, with a value range >=0.
 
-- [IN] size: Size of the buffer that needs to be flushed, with a value range of (0, ).
+- [IN] size: Size of the buffer that needs to be flushed, with a value range >0.
 
 ..
 
@@ -602,7 +602,7 @@ int32_t hb_mem_flush_buf(int32_t fd, uint64_t offset, uint64_t size);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -610,7 +610,7 @@ int32_t hb_mem_flush_buf(int32_t fd, uint64_t offset, uint64_t size);
 
 [Feature Description]
 
-Flush the buffer corresponding to fd. When the buffer attributes allocated by the user, as seen in :ref:`Hbmem Memory Allocation Attributes <hbmem_alloc_att>`, include HB_MEM_USAGE_CACHED, it indicates that the buffer is cacheable. If there is data interaction between the CPU and IO for this buffer, the user needs to perform this operation after writing to the buffer.
+Flush the buffer corresponding to file descriptor(fd). When the buffer attributes allocated by the user, as seen in :ref:`Hbmem Memory Allocation Attributes <hbmem_alloc_att>`, include HB_MEM_USAGE_CACHED, it indicates that the buffer is cacheable. If there is data interaction between the CPU and IO for this buffer, the user needs to perform this operation after writing to the buffer.
 
 
 
@@ -656,9 +656,9 @@ int32_t \*valid);
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
-- [IN] size: Buffer size, with a value range of (0, ).
+- [IN] size: Buffer size, with a value range >0.
 
 - [OUT] valid: Whether the virtual address is valid, 0: invalid, 1: valid.
 
@@ -670,7 +670,7 @@ int32_t \*valid);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 ..
 
@@ -696,9 +696,9 @@ phys_addr);
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
-- [OUT] phys_addr: Corresponding physical address, with a value range of (0, ).
+- [OUT] phys_addr: Corresponding physical address, with a value range >0.
 
 ..
 
@@ -708,7 +708,7 @@ phys_addr);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -736,11 +736,11 @@ uint64_t \*size, int64_t \*flags);
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
-- [OUT] start Corresponding start virtual address, with a value range of (0, ).
+- [OUT] start: Corresponding start virtual address, with a value range >0.
 
-- [OUT] siz: Corresponding buffer size, with a value range of (0, ).
+- [OUT] size: Corresponding buffer size, with a value range >0.
 
 - [OUT] flags: Corresponding buffer attribute. Refer to :ref:`Hbmem Memory Allocation Attributes <hbmem_alloc_att>`.
 
@@ -752,7 +752,7 @@ uint64_t \*size, int64_t \*flags);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -780,9 +780,9 @@ size);
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
-- [IN] size: Buffer size to invalidate, with a value range of (0, ).
+- [IN] size: Buffer size to invalidate, with a value range >0.
 
 ..
 
@@ -792,7 +792,7 @@ size);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -801,7 +801,7 @@ size);
 [Feature Description]
 
 Invalidate the buffer corresponding to the virtual address. When the buffer attributes allocated by the user, as seen in :ref:`Hbmem Memory Allocation Attributes <hbmem_alloc_att>`, include HB_MEM_USAGE_CACHED, it indicates that the buffer is cacheable. If there is data interaction between the CPU and IO for this buffer, the user needs to perform this operation before reading the buffer.
-It should also be noted that, due to the influence of the ARM instruction set, the interface actually performs the clean + invalid operation.
+It should also be noted that, due to the influence of the ARM instruction set, the interface actually performs the clean + invalid operation, rather than simply invalid.
 
 
 
@@ -834,9 +834,9 @@ size);
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
-- [IN] size: Size of the buffer to be flushed, with a value range of (0, ).
+- [IN] size: Size of the buffer to be flushed, with a value range >0.
 
 ..
 
@@ -846,7 +846,7 @@ size);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -892,7 +892,7 @@ hb_mem_common_buf_t \*buf);
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
 - [OUT] buf: Common buffer.
 
@@ -904,7 +904,7 @@ hb_mem_common_buf_t \*buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -934,7 +934,7 @@ hb_mem_graphic_buf_t \*buf);
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
 - [OUT] buf: Graphic buffer.
 
@@ -946,7 +946,7 @@ hb_mem_graphic_buf_t \*buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -993,7 +993,7 @@ int32_t hb_mem_free_buf_with_vaddr(uint64_t virt_addr);
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
 ..
 
@@ -1003,7 +1003,7 @@ int32_t hb_mem_free_buf_with_vaddr(uint64_t virt_addr);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -1043,7 +1043,7 @@ hb_mem_common_buf_t \* out_buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.
 
@@ -1164,7 +1164,7 @@ hb_mem_graphic_buf_t \* out_buf);
 
 - HB_MEM_ERR_NOT_ALLOW: Operation not allowed.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 ..
 
@@ -1284,9 +1284,9 @@ share_client_cnt);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor related to the buffer, with a value range of [0, ).
+- [IN] fd: File descriptor related to the buffer, with a value range >=0.
 
-- [OUT] share_client_cnt: The number of shared clients for the buffer associated with the fd, with a value range of [0, ).
+- [OUT] share_client_cnt: The number of shared clients for the buffer associated with the fd, with a value range >=0.
 
 ..
 
@@ -1296,7 +1296,7 @@ share_client_cnt);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -1364,9 +1364,9 @@ int32_t hb_mem_get_share_info_with_vaddr(uint64_t virt_addr, int32_t
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
-- [OUT] share_client_cnt: The number of shared clients for the buffer associated with the fd, with a value range of [0, ).
+- [OUT] share_client_cnt: The number of shared clients for the buffer associated with the fd, with a value range >=0.
 
 ..
 
@@ -1376,7 +1376,7 @@ int32_t hb_mem_get_share_info_with_vaddr(uint64_t virt_addr, int32_t
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -1421,9 +1421,9 @@ share_client_cnt, int64_t timeout);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor related to the buffer, with a value range of [0, ).
+- [IN] fd: File descriptor related to the buffer, with a value range >=0.
 
-- [IN] share_client_cnt: Number of target shared clients, with a value range of [0, ).
+- [IN] share_client_cnt: Number of target shared clients, with a value range >=0.
 
 - [IN] timeout: Timeout duration (ms). <0: Block and wait; =0: Return immediately; >0: Timeout duration.
 
@@ -1435,7 +1435,7 @@ share_client_cnt, int64_t timeout);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -1467,9 +1467,9 @@ int32_t share_client_cnt, int64_t timeout);
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
-- [IN] share_client_cnt: Number of target shared clients, with a value range of [0, ).
+- [IN] share_client_cnt: Number of target shared clients, with a value range >=0.
 
 - [IN] timeout: Timeout duration (ms). <0: Block and wait; =0: Return immediately; >0: Timeout duration.
 
@@ -1481,7 +1481,7 @@ int32_t share_client_cnt, int64_t timeout);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -1512,9 +1512,9 @@ int32_t hb_mem_create_buf_queue(hb_mem_buf_queue_t \*queue);
 
 [Parameter Description]
 
-- [IN] queue->count: Number of memory queue elements, with a value range of (0, ].
+- [IN] queue->count: Number of memory queue elements, with a value range >0.
 
-- [IN] queue->item_size: Size of memory queue elements, with a value range of (0, ].
+- [IN] queue->item_size: Size of memory queue elements, with a value range >0.
 
 - [OUT] queue->unique_id: Memory queue identifier.
 
@@ -1526,7 +1526,7 @@ int32_t hb_mem_create_buf_queue(hb_mem_buf_queue_t \*queue);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.
 
@@ -1608,7 +1608,7 @@ int32_t hb_mem_destroy_buf_queue(hb_mem_buf_queue_t \*queue);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_QUEUE_NOT_FOUND: The specified queue cannot be found. Please check if the queue parameters are normal.
 
@@ -1652,9 +1652,9 @@ int32_t hb_mem_dequeue_buf(hb_mem_buf_queue_t \* queue, int32_t
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
-- HB_MEM_ERR_QUEUE_NOT_FOUN: The specified queue cannot be found. Please check if the queue parameters are normal.
+- HB_MEM_ERR_QUEUE_NOT_FOUND: The specified queue cannot be found. Please check if the queue parameters are normal.
 
 - HB_MEM_ERR_QUEUE_DESTROYED: The queue has been destroyed. It is recommended to check the code logic.
 
@@ -1688,7 +1688,7 @@ const void \* buf);
 
 - [IN] queue: Memory queue. Parameters should not be empty.
 
-- [IN] slot: Index of the memory queue element, with a value range of [0, ).
+- [IN] slot: Index of the memory queue element, with a value range >=0.
 
 - [IN] buf: Element data with size equal to the item_size specified when creating the memory queue. The parameter should not be empty.
 
@@ -1700,7 +1700,7 @@ const void \* buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_QUEUE_NOT_FOUND: The specified queue cannot be found. Please check if the queue parameters are normal.
 
@@ -1748,7 +1748,7 @@ int32_t hb_mem_request_buf(hb_mem_buf_queue_t \* queue, int32_t
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_QUEUE_NOT_FOUND: The specified queue cannot be found. Please check if the queue parameters are normal.
 
@@ -1794,7 +1794,7 @@ slot);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_QUEUE_NOT_FOUND: The specified queue cannot be found. Please check if the queue parameters are normal.
 
@@ -1837,7 +1837,7 @@ int32_t hb_mem_cancel_buf(hb_mem_buf_queue_t \* queue, int32_t slot);
 
 - HB_MEM_ERR_UNKNOWN: Unknown error.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 ..
 
@@ -1863,7 +1863,7 @@ hb_mem_pool_t \* pool);
 
 [Parameter Description]
 
-- [IN] size: Size of the memory pool, with a value range of (0, ].
+- [IN] size: Size of the memory pool, with a value range >0.
 
 - [IN] flags: Buffer attributes for the memory pool. Refer to :ref:`Hbmem Memory Allocation Attributes <hbmem_alloc_att>`.
 
@@ -1877,7 +1877,7 @@ hb_mem_pool_t \* pool);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.
 
@@ -1940,7 +1940,7 @@ int32_t hb_mem_pool_destroy(int32_t fd);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor of the memory pool, with a value range of [0, ).
+- [IN] fd: File descriptor of the memory pool, with a value range >=0.
 
 ..
 
@@ -1950,7 +1950,7 @@ int32_t hb_mem_pool_destroy(int32_t fd);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -1982,9 +1982,9 @@ hb_mem_common_buf_t \* buf);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor of the memory pool, with a value range of [0, ).
+- [IN] fd: File descriptor of the memory pool, with a value range >=0.
 
-- [IN] size: Buffer size, with a value range of [0, ).
+- [IN] size: Buffer size, with a value range >=0.
 
 - [OUT] buf: Common buffer.
 
@@ -1996,7 +1996,7 @@ hb_mem_common_buf_t \* buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.
 
@@ -2027,7 +2027,7 @@ int32_t hb_mem_pool_free_buf(uint64_t virt_addr);
 
 [Parameter Description]
 
-- [IN] virt_addr: Vitural address, with a value range of (0, ].
+- [IN] virt_addr: Virtual address, with a value range >0.
 
 ..
 
@@ -2037,7 +2037,7 @@ int32_t hb_mem_pool_free_buf(uint64_t virt_addr);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -2068,7 +2068,7 @@ int32_t hb_mem_pool_get_info(int32_t fd, hb_mem_pool_t \* pool);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor of the memory pool, with a value range of [0, ).
+- [IN] fd: File descriptor of the memory pool, with a value range >=0.
 
 - [OUT] pool: Memory pool information.
 
@@ -2080,7 +2080,7 @@ int32_t hb_mem_pool_get_info(int32_t fd, hb_mem_pool_t \* pool);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_POOL_DESTROYED: The memory pool has been destroyed. It is recommended to check the code logic.
 
@@ -2110,9 +2110,9 @@ hb_mem_share_pool_t \* pool);
 
 [Parameter Description]
 
-- [IN] num: Number of buffers allocated by the memory share pool, with a value range of (0, ].
+- [IN] num: Number of buffers allocated by the memory share pool, with a value range >0.
 
-- [IN] size: Buffer size allocated by the memory share pool, with a value range of (0, ].
+- [IN] size: Buffer size allocated by the memory share pool, with a value range >0.
 
 - [IN] flags: Buffer attributes of the memory share pool. Refer to :ref:`Hbmem Memory Allocation Attributes <hbmem_alloc_att>`.
 
@@ -2126,7 +2126,7 @@ hb_mem_share_pool_t \* pool);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.
 
@@ -2182,7 +2182,7 @@ int32_t hb_mem_share_pool_destroy(int32_t fd);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor of the memory share pool, with a value range of [0, ).
+- [IN] fd: File descriptor of the memory share pool, with a value range >=0.
 
 ..
 
@@ -2192,7 +2192,7 @@ int32_t hb_mem_share_pool_destroy(int32_t fd);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -2224,7 +2224,7 @@ hb_mem_common_buf_t \* buf);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor of the memory share pool, with a value range of [0, ).
+- [IN] fd: File descriptor of the memory share pool, with a value range >=0.
 
 - [OUT] buf: Common buffer.
 
@@ -2236,7 +2236,7 @@ hb_mem_common_buf_t \* buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.
 
@@ -2267,7 +2267,7 @@ int32_t hb_mem_share_pool_free_buf(uint64_t virt_addr);
 
 [Parameter Description]
 
-- [IN] virt_addr: Vitural address, with a value range of (0, ].
+- [IN] virt_addr: Virtual address, with a value range >0.
 
 ..
 
@@ -2277,7 +2277,7 @@ int32_t hb_mem_share_pool_free_buf(uint64_t virt_addr);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -2308,7 +2308,7 @@ int32_t hb_mem_share_pool_get_info(int32_t fd, hb_mem_share_pool_t * pool);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor of the memory share pool, with a value range of [0, ).
+- [IN] fd: File descriptor of the memory share pool, with a value range >=0.
 
 - [OUT] pool: Memory share pool information.
 
@@ -2320,7 +2320,7 @@ int32_t hb_mem_share_pool_get_info(int32_t fd, hb_mem_share_pool_t * pool);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_POOL_DESTROYED: The memory pool has been destroyed. It is recommended to check the code logic.
 
@@ -2350,7 +2350,7 @@ int32_t hb_mem_get_buf_type_with_vaddr(uint64_t virt_addr, hb_mem_buffer_type_t 
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
 - [OUT] type: Buffer type.
 
@@ -2362,7 +2362,7 @@ int32_t hb_mem_get_buf_type_with_vaddr(uint64_t virt_addr, hb_mem_buffer_type_t 
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -2403,7 +2403,7 @@ int32_t hb_mem_get_buf_type_and_buf_with_vaddr(uint64_t virt_addr, hb_mem_buffer
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
 - [OUT] type: Buffer type.
 
@@ -2419,7 +2419,7 @@ int32_t hb_mem_get_buf_type_and_buf_with_vaddr(uint64_t virt_addr, hb_mem_buffer
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -2463,13 +2463,13 @@ int32_t hb_mem_get_buffer_process_info(uint64_t virt_addr, int32_t * pid, int32_
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
 - [IN] pid: Array of process PIDs used to store returned PIDs.
 
-- [IN] num: Size of the process PID array, with a value range of (0, ).
+- [IN] num: Size of the process PID array, with a value range >0.
 
-- [OUT] ret_num: The number of processes holding the buffer corresponding to the virt_addr, with a value range of [0, ).
+- [OUT] ret_num: The number of processes holding the buffer corresponding to the virt_addr, with a value range >=0.
 
 ..
 
@@ -2479,7 +2479,7 @@ int32_t hb_mem_get_buffer_process_info(uint64_t virt_addr, int32_t * pid, int32_
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -2522,13 +2522,13 @@ int32_t hb_mem_get_buffer_process_info_with_share_id(int32_t share_id, int32_t *
 
 [Parameter Description]
 
-- [IN] share_id: The value range is (0, ).
+- [IN] share_id: The value range >0.
 
 - [IN] pid: Array of process PIDs used to store returned PIDs.
 
-- [IN] num: Size of the process PID array, with a value range of (0, ).
+- [IN] num: Size of the process PID array, with a value range >0.
 
-- [OUT] ret_num: Number of processes holding the buffer corresponding to share_id, with a value range of [0, ).
+- [OUT] ret_num: Number of processes holding the buffer corresponding to share_id, with a value range >=0.
 
 ..
 
@@ -2538,7 +2538,7 @@ int32_t hb_mem_get_buffer_process_info_with_share_id(int32_t share_id, int32_t *
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 ..
 
@@ -2579,9 +2579,9 @@ int32_t hb_mem_get_consume_info(int32_t fd, int32_t * share_consume_cnt);
 
 [Parameter Description]
 
-- [IN] fd: Buffer fd, with a value range of (0, ).
+- [IN] fd: Buffer fd, with a value range >0.
 
-- [OUT] share_consume_cnt: Buffer consume count, with a value range of [0, ).
+- [OUT] share_consume_cnt: Buffer consume count, with a value range >=0.
 
 ..
 
@@ -2591,7 +2591,7 @@ int32_t hb_mem_get_consume_info(int32_t fd, int32_t * share_consume_cnt);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -2632,9 +2632,9 @@ int32_t hb_mem_get_consume_info_with_vaddr(uint64_t virt_addr, int32_t * share_c
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
-- [OUT] share_consume_cnt: Buffer consume count, with a value range of [0, ).
+- [OUT] share_consume_cnt: Buffer consume count, with a value range >=0.
 
 ..
 
@@ -2644,7 +2644,7 @@ int32_t hb_mem_get_consume_info_with_vaddr(uint64_t virt_addr, int32_t * share_c
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -2686,11 +2686,11 @@ int32_t hb_mem_wait_consume_status(int32_t fd, int32_t share_consume_cnt, int64_
 
 [Parameter Description]
 
-- [IN] fd: Buffer fd, with a value range of (0, ).
+- [IN] fd: Buffer fd, with a value range >0.
 
-- [IN] share_consume_cnt: Buffer consume count, with a value range of [0, ).
+- [IN] share_consume_cnt: Buffer consume count, with a value range >=0.
 
-- [IN] timeout: Timeout duration, with a value range o [0, ).
+- [IN] timeout: Timeout duration, with a value range >=0.
 
 ..
 
@@ -2700,7 +2700,7 @@ int32_t hb_mem_wait_consume_status(int32_t fd, int32_t share_consume_cnt, int64_
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -2745,11 +2745,11 @@ int32_t hb_mem_wait_consume_status_with_vaddr(uint64_t virt_addr, int32_t share_
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
-- [IN] share_consume_cnt: Consume count, with a value range of [0, ).
+- [IN] share_consume_cnt: Consume count, with a value range >=0.
 
-- [IN] timeout: Timeout duration, with a value range of [0, ).
+- [IN] timeout: Timeout duration, with a value range >=0.
 
 ..
 
@@ -2759,7 +2759,7 @@ int32_t hb_mem_wait_consume_status_with_vaddr(uint64_t virt_addr, int32_t share_
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -2814,7 +2814,7 @@ int32_t hb_mem_inc_com_buf_consume_cnt(hb_mem_common_buf_t * buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 ..
 
@@ -2868,7 +2868,7 @@ int32_t hb_mem_inc_graph_buf_consume_cnt(hb_mem_graphic_buf_t * buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 ..
 
@@ -2908,7 +2908,7 @@ int32_t hb_mem_dec_consume_cnt(int32_t fd);
 
 [Parameter Description]
 
-- [IN] fd: Buffer fd, with a value range of (0, ).
+- [IN] fd: Buffer fd, with a value range >0.
 
 ..
 
@@ -2918,7 +2918,7 @@ int32_t hb_mem_dec_consume_cnt(int32_t fd);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -2944,7 +2944,7 @@ int32_t hb_mem_dec_consume_cnt_with_vaddr(uint64_t virt_addr);
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
 ..
 
@@ -2954,7 +2954,7 @@ int32_t hb_mem_dec_consume_cnt_with_vaddr(uint64_t virt_addr);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -2997,11 +2997,11 @@ int32_t hb_mem_import_com_buf_with_paddr(uint64_t phys_addr,
 
 [Parameter Description]
 
-- [IN] phys_addr: The address of the buffer that needs to be imported can have an offset, with a value range of (0, ).
+- [IN] phys_addr: The address of the buffer that needs to be imported can have an offset, with a value range >0.
 
-- [IN] size: Size of the buffer to import, must be aligned to PAGE_SIZE, with a value range of (0, ).
+- [IN] size: Size of the buffer to import, must be aligned to PAGE_SIZE, with a value range >0.
 
-- [IN] flags: Flags for the buffer to import, with a value range of [0, ).
+- [IN] flags: Flags for the buffer to import, with a value range >=0.
 
 - [OUT] buf: The common buffer returned after import.
 
@@ -3013,7 +3013,7 @@ int32_t hb_mem_import_com_buf_with_paddr(uint64_t phys_addr,
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.
 
@@ -3036,14 +3036,14 @@ Since the upper layer cannot directly obtain the physical address, the sample co
     {
         uint32_t size = 1024 * 8, out_size; // 8k
         uint64_t flags;
-        const char * lable = NULL;
+        const char * label = NULL;
         hbmem_addr_t start, vaddr;
         uint64_t paddr = 0;
         hb_mem_common_buf_t com_buf = {0, };
         hb_mem_common_buf_t out_buf = {0, };
 
         flags = BACKEND_TYPE(BACKEND_ION_CMA) | MEM_CACHEABLE;
-        vaddr = hbmem_alloc(size, flags, lable);
+        vaddr = hbmem_alloc(size, flags, label);
         hbmem_info(vaddr, &start, &out_size);
         paddr = hbmem_phyaddr(vaddr);
         hb_mem_get_com_buf_with_vaddr(vaddr, &com_buf);
@@ -3064,11 +3064,11 @@ int32_t hb_mem_dma_copy(uint64_t dst_vaddr, uint64_t src_vaddr, uint64_t size);
 
 [Parameter Description]
 
-- [IN] dst_vaddr: The destination virtual address, which can be the offset virtual address, with a value range of (0, ).
+- [IN] dst_vaddr: The destination virtual address, which can be the offset virtual address, with a value range >0.
 
-- [IN] src_vaddr: Source virtual address, which can be the offset virtual address, with a value range of (0, ).
+- [IN] src_vaddr: Source virtual address, which can be the offset virtual address, with a value range >0.
 
-- [IN] size: Size of memory for DMA, with a value range of (0, ).
+- [IN] size: Size of memory for DMA, with a value range >0.
 
 ..
 
@@ -3078,7 +3078,7 @@ int32_t hb_mem_dma_copy(uint64_t dst_vaddr, uint64_t src_vaddr, uint64_t size);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -3145,7 +3145,7 @@ int32_t hb_mem_alloc_graph_buf_group(int32_t * w, int32_t * h, int32_t * format,
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.
 
@@ -3157,7 +3157,7 @@ int32_t hb_mem_alloc_graph_buf_group(int32_t * w, int32_t * h, int32_t * format,
 
 [Feature Description]
 
-Request a group of graphic buffers.
+Allocate a group of graphic buffers.
 
 
 
@@ -3234,7 +3234,7 @@ int32_t hb_mem_import_graph_buf_group(hb_mem_graphic_buf_group_t * in_group, hb_
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.
 
@@ -3383,7 +3383,7 @@ int32_t hb_mem_get_graph_buf_group(int32_t fd, hb_mem_graphic_buf_group_t * buf_
 
 [Parameter Description]
 
-- [IN] fd: Buffer fd, any fd within the graphic buffer group, with a value range of (0, ).
+- [IN] fd: Buffer fd, any fd within the graphic buffer group, with a value range >0.
 
 - [OUT] buf_group: The graphic buffer group obtained using the fd.
 
@@ -3395,7 +3395,7 @@ int32_t hb_mem_get_graph_buf_group(int32_t fd, hb_mem_graphic_buf_group_t * buf_
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -3420,7 +3420,7 @@ int32_t hb_mem_get_graph_buf_group_with_vaddr(uint64_t virt_addr, hb_mem_graphic
 
 [Parameter Description]
 
-- [IN] virt_addr: Vitural address, any vitural address in graphic buffer group, which may be an offset virtual address, with a value range of (0, ).
+- [IN] virt_addr: Virtual address, any virtual address in graphic buffer group, which may be an offset virtual address, with a value range >0.
 
 - [OUT] buf_group: The graphic buffer group obtained through the virtual address.
 
@@ -3432,7 +3432,7 @@ int32_t hb_mem_get_graph_buf_group_with_vaddr(uint64_t virt_addr, hb_mem_graphic
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -3467,7 +3467,7 @@ int32_t hb_mem_inc_graph_buf_group_consume_cnt(hb_mem_graphic_buf_group_t * buf_
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 ..
 
@@ -3491,7 +3491,7 @@ hb_mem_graphic_buf_t * graph_buf, hb_mem_graphic_buf_group_t * graph_group);
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
 - [OUT] type: Buffer type.
 
@@ -3509,7 +3509,7 @@ hb_mem_graphic_buf_t * graph_buf, hb_mem_graphic_buf_group_t * graph_group);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -3569,7 +3569,7 @@ Allocate hobot memory, which allocates physically contiguous memory space on the
         uint32_t major, minor, patch;
         uint32_t size = 1024 * 8, i, out_size, size2; // 8k
         uint64_t flags = BACKEND_ION_CMA;
-        const char * lable = NULL;
+        const char * label = NULL;
         hbmem_addr_t dst_vaddr, src_vaddr, start, vaddr, vaddr2, vaddr_out;
         uint64_t paddr = 0;
         uint8_t *tmp_vaddr;
@@ -3578,7 +3578,7 @@ Allocate hobot memory, which allocates physically contiguous memory space on the
         hb_mem_common_buf_t com_buf = {0, };
         flags = BACKEND_TYPE(BACKEND_ION_CMA) | MEM_CACHEABLE;
         hbmem_version(&major, &minor, &patch);
-        vaddr = hbmem_alloc(size, flags, lable);
+        vaddr = hbmem_alloc(size, flags, label);
         hbmem_info(vaddr, &start, &out_size);
         paddr = hbmem_phyaddr(vaddr);
         vaddr_out = hbmem_virtaddr(vaddr);
@@ -3594,8 +3594,8 @@ Allocate hobot memory, which allocates physically contiguous memory space on the
         vaddr2 = hbmem_mmap(paddr, size, flags);
         hbmem_munmap(vaddr2);
         hbmem_free(vaddr);
-        dst_vaddr = hbmem_alloc(size, flags, lable);
-        src_vaddr = hbmem_alloc(size, flags, lable);
+        dst_vaddr = hbmem_alloc(size, flags, label);
+        src_vaddr = hbmem_alloc(size, flags, label);
         tmp_vaddr = (uint8_t *)src_vaddr;
         for (i = 0; i < size; i++) {
             tmp_vaddr[i] = value;
@@ -3667,7 +3667,7 @@ flag);
 
 [Feature Description]
 
-Map a memory space with a known physical address to hbmem. This interface is only allowed for memory located within the ion heap (compatibility interface, not recommended for use in new feature development).
+Map a memory space with a known physical address to hbmem. This interface is only allowed for memory located within the ION heap (compatibility interface, not recommended for use in new feature development).
 
 
 
@@ -3755,7 +3755,7 @@ size);
 
 - [IN] src: Starting address of the source Hbmem space.
 
-- [IN] sizee: Size of the memory space to be copied.
+- [IN] size: Size of the memory space to be copied.
 
 ..
 
@@ -3856,7 +3856,7 @@ hbmem_version
 [Function Declaration]
 
 int32_t hbmem_version(uint32_t \*major, uint32_t \*minor, uint32_t
-\*patch);
+\*patch_version);
 
 [Parameter Description]
 
@@ -3864,7 +3864,7 @@ int32_t hbmem_version(uint32_t \*major, uint32_t \*minor, uint32_t
 
 - [OUT] minor: Minor value of version.
 
-- [OUT] patch: Patch value of version.
+- [OUT] patch_version: Patch value of version.
 
 ..
 
@@ -3963,7 +3963,7 @@ void hbmem_cache_clean(hbmem_addr_t addr, uint32_t size);
 
 [Parameter Description]
 
-- [IN] add: Valid hbmem_addr_t.
+- [IN] addr: Valid hbmem_addr_t.
 
 - [IN] size: Size of the operation space.
 
@@ -4081,7 +4081,7 @@ int32_t hb_mem_inc_user_consume_cnt(int32_t hb_fd);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -4185,7 +4185,7 @@ int32_t hb_mem_dec_user_consume_cnt(int32_t hb_fd);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -4210,7 +4210,7 @@ int32_t hb_mem_inc_user_consume_cnt_with_vaddr(uint64_t virt_addr);
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
 ..
 
@@ -4220,7 +4220,7 @@ int32_t hb_mem_inc_user_consume_cnt_with_vaddr(uint64_t virt_addr);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -4245,7 +4245,7 @@ int32_t hb_mem_dec_user_consume_cnt_with_vaddr(uint64_t virt_addr);
 
 [Parameter Description]
 
-- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range of (0, ).
+- [IN] virt_addr: Virtual address. It can be an offset virtual address, with a valid value range >0.
 
 ..
 
@@ -4255,7 +4255,7 @@ int32_t hb_mem_dec_user_consume_cnt_with_vaddr(uint64_t virt_addr);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_VADDR: Invalid virtual address. There is an invalid virtual address, and the corresponding buffer information cannot be found. Please refer to the log for detailed information (increase the log level).
 
@@ -4296,7 +4296,7 @@ int32_t hb_mem_set_buf_rw_permission(int32_t fd, int64_t owner_flags, int64_t gr
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -4367,7 +4367,7 @@ int32_t hb_mem_set_buf_gid(int32_t fd, gid_t hb_gid);
 
 [Parameter Description]
 
-- [IN] fd: file descriptor related to the buffer.
+- [IN] fd: File descriptor related to the buffer.
 
 - [IN] hb_gid: Group ID that the current process is expected to switch to.
 
@@ -4379,7 +4379,7 @@ int32_t hb_mem_set_buf_gid(int32_t fd, gid_t hb_gid);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
 
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log messages.
 
 - HB_MEM_ERR_INVALID_FD: Invalid file descriptor. There is an invalid file descriptor, and the corresponding buffer information cannot be found. Please refer to the log for detailed information.
 
@@ -4438,271 +4438,6 @@ Modify the group ID of the buffer owner through fd.
         }
 
         return 0;
-    }
-
-hb_mem_get_heap_size
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-[Function Declaration]
-
-int32_t hb_mem_get_heap_size(uint64_t flag, uint64_t \*size);
-
-[Parameter Description]
-
-- [IN] flag: heap flag
-
-- [OUT] size: the heap total size
-
-..
-
-[Return Value]
-
-- 0: Success.
-
-- HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
-
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
-
-..
-
-[Feature Description]
-
-Get heap total size by heap flag.
-
-
-.. _hb_mem_get_heap_size:
-
-[Sample Code]
-
-.. code:: c
-
-    int main(int argc, char *argv[])
-    {
-        uint64_t flag = HB_MEM_USAGE_PRIV_HEAP_DMA;
-        uint64_t size;
-
-        ret = hb_mem_module_open();
-        if (ret != 0) {
-            printf("hb_mem_module_open failed\n");
-            return ret;
-        }
-
-        ret = hb_mem_get_heap_size(flag, &size);
-        if (ret != 0) {
-            printf("hb_mem_get_heap_size failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_module_close();
-        if (ret != 0) {
-            printf("hb_mem_module_close failed\n");
-            return ret;
-        }
-    }
-
-
-hb_mem_scatter_alloc_com_buf_with_label
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-[Function Declaration]
-
-int32_t hb_mem_scatter_alloc_com_buf_with_label(uint64_t* sizes, int64_t* flags, uint32_t num, const char* label, bool shared, hb_mem_common_buf_t * buf);
-
-[Parameter Description]
-
-- [IN] sizes: the alloc size array ptr
-
-- [IN] flags: the heap flag array ptr. Refer to :ref:`Hbmem Memory Allocation Attributes <hbmem_alloc_att>`.
-
-- [IN] num: the scatter buffer num, range [1,1]
-
-- [IN] label: Label to identify the memory space
-
-- [IN] shared: Whether shared
-
-- [OUT] buf: the output common buffer
-
-..
-
-[Return Value]
-
-- 0: Success.
-
-- HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
-
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
-
-- HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.
-
-- HB_MEM_ERR_TOO_MANY_FD: The file descriptor limit has been exceeded. No additional descriptors can be allocated. It is recommended to increase the maximum number of open file descriptors for the user by using ulimit.
-
-..
-
-[Feature Description]
-
-Alloc for memory of a specified size, or import the corresponding buffer. When shared is false, only memory is applied; when shared is true, if a buffer associated with the corresponding label already exists, memory sharing is performed, otherwise memory application is performed.
-
-.. _hb_mem_scatter_alloc_com_buf_with_label:
-
-[Sample Code]
-
-.. code:: c
-
-    int main(int argc, char *argv[])
-    {
-        uint64_t sizes[2];
-        int64_t flags[2];
-        uint32_t num;
-        const char *test_label = "horizon";
-        hb_mem_common_buf_t buf = {0, };
-        bool shared;
-
-        ret = hb_mem_module_open();
-        if (ret != 0) {
-            printf("hb_mem_module_open failed\n");
-            return ret;
-        }
-
-        shared = false;
-        num = 1;
-        sizes[0] = 64 * 1024;
-        flags[0] = HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN;
-
-        ret = hb_mem_scatter_alloc_com_buf_with_label(sizes, flags, num, test_label, shared, &buf);
-        if (ret != 0) {
-            printf("hb_mem_scatter_alloc_com_buf_with_label failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_free_buf(buf.fd);
-        if (ret != 0) {
-            printf("hb_mem_free_buf failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-
-        ret = hb_mem_module_close();
-        if (ret != 0) {
-            printf("hb_mem_module_close failed\n");
-            return ret;
-        }
-    }
-
-
-hb_mem_get_buffer_process_cons_info_with_share_id
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-[Function Declaration]
-
-int32_t hb_mem_get_buffer_process_cons_info_with_share_id(int32_t share_id, int32_t * hb_pid, int32_t * cnt, int32_t num, int32_t * ret_num);
-
-[Parameter Description]
-
-- [IN] share_id: The shared ID of the buffer has a value range of (0, ).
-
-- [OUT] hb_pid: The process ID holding the specified buffer consume cnt
-
-- [OUT] cnt: Holds the value of the specified buffer consume cnt
-
-- [IN] num: The expected number of processes to be acquired, with a value range of [1:16].
-
-- [OUT] ret_num: The actual number of processes holding consume cnt
-
-..
-
-[Return Value]
-
-- 0: Success.
-
-- HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
-
-- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
-
-..
-
-[Feature Description]
-
-Based on the share id of the input buffer, obtain the process information and corresponding count value of the consume cnt that holds the buffer.
-
-.. _hb_mem_get_buffer_process_cons_info_with_share_id:
-
-[Sample Code]
-
-.. code:: c
-
-    int main(int argc, char *argv[])
-    {
-        uint64_t size = 64 * 1024;
-        int64_t flags = HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN;
-        hb_mem_common_buf_t com_buf = {0, };
-        hb_mem_common_buf_t out_buf = {0, };
-        int32_t hb_pid[16] = {0};
-        int32_t cnt[16] = {0};
-        int32_t ret_num = -1;
-
-        ret = hb_mem_module_open();
-        if (ret != 0) {
-            printf("hb_mem_module_open failed\n");
-            return ret;
-        }
-
-        ret = hb_mem_alloc_com_buf(size, flags, &com_buf);
-        if (ret != 0) {
-            printf("hb_mem_alloc_com_buf failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_import_com_buf(&com_buf, &out_buf);
-        if (ret != 0) {
-            printf("hb_mem_import_com_buf failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_inc_com_buf_consume_cnt(&com_buf);
-        if (ret != 0) {
-            printf("hb_mem_inc_com_buf_consume_cnt failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_get_buffer_process_cons_info_with_share_id(com_buf.share_id, hb_pid, cnt, 16, &ret_num);
-        if (ret != 0) {
-            printf("hb_mem_get_buffer_process_cons_info_with_share_id failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_dec_consume_cnt(com_buf.fd);
-        if (ret != 0) {
-            printf("hb_mem_dec_consume_cnt failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_free_buf(out_buf.fd);
-        if (ret != 0) {
-            printf("hb_mem_free_buf import buffer failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_free_buf(com_buf.fd);
-        if (ret != 0) {
-            printf("hb_mem_free_buf alloca buffer failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_module_close();
-        if (ret != 0) {
-            printf("hb_mem_module_close failed\n");
-            return ret;
-        }
     }
 
 
@@ -4790,7 +4525,7 @@ Memory allocation attributes reference.
 |                                      | It does not affect memory allocation, used for debugging purposes.                                                                                    |
 +--------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
 | HB_MEM_USAGE_HW_STITCH               | Indicates the memory is used for stitch-related modules. It does not affect memory allocation, used for debugging purposes.                           |
-|                                      |                                                                                                                                                       |
+|                                      | The J6B does not support Stitch functions; this attribute is included for compatibility purposes only.                                                |
 |                                      |                                                                                                                                                       |
 +--------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
 | HB_MEM_USAGE_HW_OPTICAL_FLOW         | Indicates the memory is used for optical flow-related modules. It does not affect memory allocation, used for debugging purposes.                     |
@@ -4812,8 +4547,10 @@ Memory allocation attributes reference.
 | HB_MEM_USAGE_HW_IPC                  | Indicates the memory is used for IPC-related modules. It does not affect memory allocation, used for debugging purposes.                              |
 +--------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
 | HB_MEM_USAGE_HW_PCIE                 | Indicates the memory is used for PCIe-related modules. It does not affect memory allocation, used for debugging purposes.                             |
+|                                      | The J6B does not support PCIe  functions; this attribute is included for compatibility purposes only.                                                 |
 +--------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
 | HB_MEM_USAGE_HW_YNR                  | Indicates the memory is used for YNR-related modules. It does not affect memory allocation, used for debugging purposes.                              |
+|                                      | The J6B does not support YNR   functions; this attribute is included for compatibility purposes only.                                                 |
 +--------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
 | HB_MEM_USAGE_HW_MASK                 | A mask for obtaining hardware-related attributes. The attributes under this mask are mutually exclusive, and priority decreases from top to bottom.   |
 |                                      |                                                                                                                                                       |
@@ -4957,3 +4694,7 @@ Hbmem graphic buffer supports format list.
 +----------------------------+-------+-------------------------------------------------------------------------------------+
 | MEM_PIX_FMT_TOTAL          | 36    | total format count                                                                  |
 +----------------------------+-------+-------------------------------------------------------------------------------------+
+
+Attention
+----------------
+1. The BPU needs to specify that memory should be allocated from either the carveout heap or the CMA heap. When calling the memory allocation interface of libhbmem, the flags parameter must include HB_MEM_USAGE_PRIV_HEAP_RESERVERD.

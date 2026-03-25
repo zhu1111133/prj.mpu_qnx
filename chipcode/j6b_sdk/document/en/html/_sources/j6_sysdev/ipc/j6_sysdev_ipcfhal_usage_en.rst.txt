@@ -57,7 +57,7 @@ Device Tree Configuration Description
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The ipcfhal_cfg node in the device tree is preconfigured with the attributes of certain instances by default. The first column in the attributes represents the instance ID, which must be unique and within the valid range. The second column indicates the number of channels assigned to the instance. This can be configured by the user, with a maximum of 32 channels.
-The third column specifies the number of per channel. This value is configurable by the user, with a maximum of 1024, though it is constrained by the available control space. The fourth column defines the buffer size in bytes. This is also user-configurable. However, the total memory required - calculated as number of channels * number of buffers * buffer size - must not exceed 0.5 MB. (each instance is currently pre-allocated 1MB of data space with no current expansion planned).
+The third column specifies the number of buffers per channel. This value is configurable by the user, with a maximum of 1024, though it is constrained by the available control space. The fourth column defines the buffer size in bytes. This is also user-configurable. However, the total memory required - calculated as number of channels * number of buffers * buffer size - must not exceed 0.5 MB. (each instance is currently pre-allocated 1MB of data space with no current expansion planned).
 
 The device tree node for a single instance is as follows:
 
@@ -113,9 +113,9 @@ Since instances 5 and 6 are used internally for testing, external customers who 
 Device Tree Configuration Precautions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
--  Instances 0 to 10 have a default data segment pre-allocated with 1MB space. Acore uses 0.5MB and MCU uses 0.5MB. Therefore, (number of channels)*(number of buffers)*(buffer size) must be less than or equal to 0.5MB.
--  Instances 0 to 10 have a default control segment pre-allocated with 5KB space. Acore uses 2.5KB and MCU uses 2.5KB. This segment stores control and status information for the ring buffers. Thus, "(number of buffers + 2) * 16 * number of channels + 8" must be less than or equal to 2.5KB,
--  Instances 5 and 6 are used internally by Horizon for testing. Users can configure them by modifying the device tree nodes according to the above rules.
+-  Instances 0~10 have a default data segment pre-allocated with 1MB space. Acore uses 0.5MB and MCU uses 0.5MB. Therefore, (number of channels)*(number of buffers)*(buffer size) must be less than or equal to 0.5MB.
+-  Instances 0~10 have a default control segment pre-allocated with 5KB space. Acore uses 2.5KB and MCU uses 2.5KB. This segment stores control and status information for the ring buffers. Thus, "(number of buffers + 2) * 16 * number of channels + 8" must be less than or equal to 2.5KB,
+-  Instances 5~6 are used internally by Horizon for testing. Users can configure them by modifying the device tree nodes according to the above rules.
 -  The number of channels per instance must be less than or equal to 32; the number of buffers must be less than or equal to 1024, and both must satisfy the above formulas.
 -  Using multiple services on different channels of the same instance or on different instances has little impact on transmission. The main considerations are whether the buffer size and buffer count fit the service needs and ease of development and maintenance.
 -  The underlying mailbox interrupt assignment cannot be modified.
@@ -295,7 +295,7 @@ It prints timestamps during data transmission and reception on a per-channel bas
 wdump Debug Node
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-It print the sent data on a per-channel basis.
+It prints the sent data on a per-channel basis.
 
 [Node Path]
 

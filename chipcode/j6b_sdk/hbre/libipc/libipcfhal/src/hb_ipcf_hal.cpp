@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*************************************************************************
  *                     COPYRIGHT NOTICE
  *            Copyright 2021-2023 Horizon Robotics, Inc.
@@ -92,8 +93,8 @@ int32_t hb_ipcfhal_getchan_byjson(const char *name,
 	int32_t log_level = 0;  ///< log_level setup by json
 	int32_t number = 0, number_max = 0;
 	Json::CharReaderBuilder json_builder;
-	Json::Value jsonRoot;
-	Json::Value jsonConfig;
+	Json::Value jsonRoot = Json::Value::null;
+	Json::Value jsonConfig = Json::Value::null;
 	std::string errs;
 
 	if (channel == NULL || name == NULL || filename == NULL) {

@@ -11,7 +11,6 @@
 #include <stdbool.h>
 #include <libgpio.h>
 #include <errno.h>
-#include "linux_compat.h"
 
 #define GPIO_NAME "/dev/gpio"
 

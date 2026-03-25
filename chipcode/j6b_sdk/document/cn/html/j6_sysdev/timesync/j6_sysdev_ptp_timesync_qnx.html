@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="12.3. 全局时间源配置" href="j6_sysdev_global_time.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -435,7 +435,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -532,6 +532,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -589,15 +603,15 @@
 <h1 id="j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx--page-root"><span class="section-number">12.2. </span>ptp时间同步<a class="headerlink" href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx--page-root" title="Link to this heading">¶</a></h1>
 <section id="id1">
 <h2 id="id1"><span class="section-number">12.2.1. </span>功能<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
-<p>该软件包含两个程序：ptp4l和ptpd2。这两个软件结合使用，就可以实现从master获取时间，同步J6X的PHC时间和QNX系统时间。</p>
+<p>该软件包含两个程序： <code class="docutils literal notranslate"><span class="pre">ptp4l</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ptpd2</span></code>。这两个软件结合使用，就可以实现从master获取时间，同步J6X的PHC时间和QNX系统时间。</p>
 </section>
 <section id="ptp4l">
 <h2 id="ptp4l"><span class="section-number">12.2.2. </span>ptp4l使用方法<a class="headerlink" href="#ptp4l" title="Link to this heading">¶</a></h2>
 <section id="id2">
 <h3 id="id2"><span class="section-number">12.2.2.1. </span>命令行参数<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
-<p>ptp4l支持gptp功能，主要作为master功能使用。</p>
-<p>可以通过ptp4l -h查看帮助信息：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@:~#<span class="w"> </span>ptp4l<span class="w"> </span>-h
+<p><code class="docutils literal notranslate"><span class="pre">ptp4l</span></code> 支持gPTP功能，主要作为master功能使用。</p>
+<p>可以通过 <code class="docutils literal notranslate"><span class="pre">ptp4l</span> <span class="pre">-h</span></code> 查看帮助信息：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@:~#<span class="w"> </span>/app/sample/S83_Sample/S83E10_Timesync/timesync_sample/third_party/bin/ptp4l<span class="w"> </span>-h
 
 usage:<span class="w"> </span>ptp4l<span class="w"> </span><span class="o">[</span>options<span class="o">]</span>
 
@@ -638,7 +652,7 @@ usage:<span class="w"> </span>ptp4l<span class="w"> </span><span class="o">[</sp
 </section>
 <section id="id3">
 <h3 id="id3"><span class="section-number">12.2.2.2. </span>配置文件的使用<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
-<p>ptp4l可以通过-f参数指定配置文件。</p>
+<p><code class="docutils literal notranslate"><span class="pre">ptp4l</span></code> 可以通过-f参数指定配置文件。</p>
 <p>配置文件按段划分，空行和#开头的行会被忽略。</p>
 <p>有三种段类型：</p>
 <ol class="arabic simple">
@@ -688,35 +702,25 @@ inhibit_delay_req<span class="w">       </span><span class="m">1</span>
 <h2 id="ptpd2"><span class="section-number">12.2.3. </span>ptpd2使用方法<a class="headerlink" href="#ptpd2" title="Link to this heading">¶</a></h2>
 <section id="id4">
 <h3 id="id4"><span class="section-number">12.2.3.1. </span>命令行参数<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
-<p>ptpd2支持gptp功能，主要作为slave功能使用，从master获取时间，同步J6X的PHC时间和系统时间。</p>
-<p>可以通过use ptpd2查看帮助信息：</p>
+<p><code class="docutils literal notranslate"><span class="pre">ptpd2</span></code> 支持gPTP功能，主要作为slave功能使用，从master获取时间，同步J6X的PHC时间和系统时间。</p>
+<p>可以通过 <code class="docutils literal notranslate"><span class="pre">use</span> <span class="pre">ptpd2</span></code> 查看帮助信息（以下仅列出关键参数说明）：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>use<span class="w"> </span>ptpd2
-ptpd<span class="o">(</span><span class="m">8</span><span class="o">)</span><span class="w">                                                                              </span>Precision<span class="w"> </span>Time<span class="w"> </span>Protocol<span class="w"> </span>daemon<span class="w">                               </span><span class="o">)</span>
+ptpd2<span class="o">(</span><span class="m">8</span><span class="o">)</span><span class="w">                </span>Precision<span class="w"> </span>Time<span class="w"> </span>Protocol<span class="w"> </span>daemon<span class="w">                </span>ptpd2<span class="o">(</span><span class="m">8</span><span class="o">)</span>
+
+
 
 NAME
-<span class="w">       </span>ptpd<span class="w"> </span>-<span class="w"> </span>Precision<span class="w"> </span>Time<span class="w"> </span>Protocol<span class="w"> </span>daemon<span class="w"> </span><span class="o">(</span><span class="m">1588</span>-2008<span class="o">)</span>
+<span class="w">       </span>ptpd2<span class="w"> </span>-<span class="w"> </span>Precision<span class="w"> </span>Time<span class="w"> </span>Protocol<span class="w"> </span>daemon<span class="w"> </span><span class="o">(</span><span class="m">1588</span>-2008<span class="o">)</span>
 
 SYNOPSIS
-<span class="w">       </span>ptpd<span class="w"> </span><span class="o">[</span><span class="w"> </span>-?hH<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-e<span class="w"> </span>SETTING<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-kvOLAlK<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-smMyEPanCVTN<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-F<span class="w"> </span>CLOCKID:PORTID<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-X<span class="w"> </span>NUMBER<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-J<span class="w"> </span>NUMBER<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-c<span class="w"> </span>FILE<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-R<span class="w"> </span>DIR<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>FE
+<span class="w">       </span>ptpd2<span class="w"> </span><span class="o">[</span><span class="w"> </span>-?hH<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-e<span class="w"> </span>SETTING<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-kvOLAl<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-smMyEPanCV<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-c<span class="w"> </span>FILE<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span>
+<span class="w">       </span>-R<span class="w"> </span>DIR<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>FILE<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-S<span class="w"> </span>FILE<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-d<span class="w"> </span>DOMAIN<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-u<span class="w"> </span>ADDRESS<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-r<span class="w"> </span>NUM-
+<span class="w">       </span>BER<span class="w"> </span><span class="o">]</span><span class="w"> </span>-i<span class="w"> </span>INTERFACE
 
-DESCRIPTION
-<span class="w">       </span>PTPd<span class="w">  </span>is<span class="w">  </span>a<span class="w"> </span>daemon<span class="w"> </span>that<span class="w"> </span>implements<span class="w"> </span>the<span class="w"> </span>Precision<span class="w"> </span>Time<span class="w"> </span>Protocol<span class="w"> </span><span class="o">(</span>PTP<span class="o">)</span><span class="w"> </span>Version<span class="w"> </span><span class="m">2</span><span class="w"> </span>as<span class="w"> </span>defined<span class="w"> </span>by<span class="w"> </span>the<span class="w"> </span>IEEE<span class="w"> </span><span class="m">1588</span>-2008<span class="w"> </span>standard.<span class="w"> </span>PTP<span class="w"> </span>was<span class="w"> </span>developed‐
-<span class="w">       </span>nected<span class="w"> </span>computers.<span class="w">  </span>The<span class="w"> </span>daemon<span class="w"> </span>must<span class="w"> </span>run<span class="w"> </span>as<span class="w"> </span>root<span class="w"> </span><span class="k">in</span><span class="w"> </span>order<span class="w"> </span>to<span class="w"> </span>be<span class="w"> </span>able<span class="w"> </span>to<span class="w"> </span>manipluate<span class="w"> </span>the<span class="w"> </span>system<span class="w"> </span>clock<span class="w"> </span>and<span class="w"> </span>use<span class="w"> </span>low<span class="w"> </span>port<span class="w"> </span>numbers.<span class="w">  </span>PTPd<span class="w"> </span>is<span class="w"> </span>featurd
-<span class="w">       </span>mode<span class="w">  </span><span class="o">(</span>mixed<span class="o">)</span><span class="w">  </span>operation,<span class="w">  </span>as<span class="w">  </span>well<span class="w">  </span>as<span class="w"> </span>Ethernet<span class="w"> </span>mode.<span class="w"> </span>Even<span class="w"> </span>without<span class="w"> </span>hardware<span class="w"> </span>assistance,<span class="w"> </span>PTPd<span class="w"> </span>is<span class="w"> </span>able<span class="w"> </span>to<span class="w"> </span>achieve<span class="w"> </span>and<span class="w"> </span>maintain<span class="w"> </span>millisecond<span class="w"> </span>lP
-<span class="w">       </span>Grandmaster<span class="w"> </span>failovers,<span class="w"> </span>link<span class="w"> </span>failures<span class="w"> </span>and<span class="w"> </span>restarts<span class="w"> </span>with<span class="w"> </span>minimal<span class="w"> </span>impact<span class="w"> </span>to<span class="w"> </span>timing<span class="w"> </span>performance.<span class="w"> </span>With<span class="w"> </span>hardware<span class="w"> </span>assistance,<span class="w"> </span>PTPd<span class="w"> </span>is<span class="w"> </span>able<span class="w"> </span>to<span class="w"> </span>achig
-<span class="w">       </span>precision.
-
-COMMAND-LINE<span class="w"> </span>CONFIGURATION
-<span class="w">       </span>As<span class="w">  </span>of<span class="w">  </span>version<span class="w">  </span><span class="m">2</span>.3.0,<span class="w"> </span>configuration<span class="w"> </span>file<span class="w"> </span>is<span class="w"> </span>the<span class="w"> </span>preferred<span class="w"> </span>mechanism<span class="w"> </span><span class="k">for</span><span class="w"> </span>configuring<span class="w"> </span>PTPd,<span class="w"> </span>therefore<span class="w"> </span>the<span class="w"> </span>options<span class="w"> </span>available<span class="w"> </span>as<span class="w"> </span>short<span class="w"> </span><span class="o">(</span>-x<span class="o">)</span><span class="w"> </span>al
-<span class="w">       </span>over<span class="w"> </span>the<span class="w"> </span>daemon<span class="w"> </span>operation,<span class="w"> </span>and<span class="w"> </span>only<span class="w"> </span>provide<span class="w"> </span>the<span class="w"> </span>very<span class="w"> </span>basic<span class="w"> </span>PTP<span class="w"> </span>protocol<span class="w"> </span>settings.<span class="w"> </span>The<span class="w"> </span>rest<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>settings<span class="w"> </span><span class="o">(</span>see<span class="w"> </span>ptpd2<span class="w"> </span>-H<span class="o">)</span><span class="w"> </span>can<span class="w"> </span>also<span class="w"> </span>be<span class="w"> </span>specig
-<span class="w">       </span>--key:section<span class="o">=</span><span class="s2">"value"</span><span class="w"> </span>form.
 
 BASIC<span class="w"> </span>DAEMON<span class="w"> </span>OPTIONS
 <span class="w">       </span>-c<span class="w"> </span>--config-file<span class="w"> </span>PATH
 <span class="w">              </span>Path<span class="w"> </span>to<span class="w"> </span>configuration<span class="w"> </span>file<span class="w"> </span><span class="o">(</span>see<span class="w"> </span>ptpd2<span class="w"> </span>-H<span class="o">)</span>
-
-<span class="w">       </span>-k<span class="w"> </span>--check-config
-<span class="w">              </span>Check<span class="w"> </span>configuration<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span><span class="w"> </span>-<span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="k">if</span><span class="w"> </span>configuration<span class="w"> </span>is<span class="w"> </span>correct.
 
 <span class="w">       </span>-v<span class="w"> </span>--version
 <span class="w">              </span>Print<span class="w"> </span>version<span class="w"> </span>string<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span>
@@ -724,39 +728,11 @@ BASIC<span class="w"> </span>DAEMON<span class="w"> </span>OPTIONS
 <span class="w">       </span>-h<span class="w"> </span>--help
 <span class="w">              </span>Show<span class="w"> </span><span class="nb">help</span><span class="w"> </span>screen
 
-<span class="w">       </span>-H<span class="w"> </span>--long-help
-<span class="w">              </span>Show<span class="w"> </span>detailed<span class="w"> </span><span class="nb">help</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>all<span class="w"> </span>settings<span class="w"> </span>and<span class="w"> </span>behaviours
-
-<span class="w">       </span>-e<span class="w"> </span>--explain<span class="w"> </span>SETTING
-<span class="w">              </span>Show<span class="w"> </span><span class="nb">help</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>a<span class="w"> </span>single<span class="w"> </span>setting<span class="w"> </span><span class="o">(</span>section:key<span class="o">)</span>
-
-<span class="w">       </span>-O<span class="w"> </span>--default-config
-<span class="w">              </span>Show<span class="w"> </span>default<span class="w"> </span>configuration<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="o">(</span>output<span class="w"> </span>usable<span class="w"> </span>as<span class="w"> </span>a<span class="w"> </span>configuration<span class="w"> </span>file<span class="o">)</span>
-
-<span class="w">       </span>-L<span class="w"> </span>--ignore-lock
-<span class="w">              </span>Skip<span class="w"> </span>lock<span class="w"> </span>file<span class="w"> </span>checks<span class="w"> </span>and<span class="w"> </span>locking<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>global:ignore_lock<span class="o">)</span>
-
-<span class="w">       </span>-A<span class="w"> </span>--auto-lockfile
-<span class="w">              </span>Use<span class="w"> </span>preset<span class="w"> </span>/<span class="w"> </span>port<span class="w"> </span>mode<span class="w"> </span>specific<span class="w"> </span>lock<span class="w"> </span>file<span class="w"> </span>names<span class="w"> </span>-<span class="w"> </span>useful<span class="w"> </span>when<span class="w"> </span>running<span class="w"> </span>multiple<span class="w"> </span>instances
-
-<span class="w">       </span>-l<span class="w"> </span>--lockfile
-<span class="w">              </span>Specify<span class="w"> </span>lock<span class="w"> </span>file<span class="w"> </span>path<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>global:lock_file<span class="o">)</span>
-
-<span class="w">       </span>-p<span class="w"> </span>--print-lockfile
-<span class="w">              </span>Print<span class="w"> </span>path<span class="w"> </span>to<span class="w"> </span>lock<span class="w"> </span>file<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="o">(</span>useful<span class="w"> </span><span class="k">for</span><span class="w"> </span>init<span class="w"> </span>scripts<span class="w"> </span><span class="k">in</span><span class="w"> </span>combination<span class="w"> </span>with<span class="w"> </span>auto<span class="w"> </span>lock<span class="w"> </span>files<span class="o">)</span>
-
-<span class="w">       </span>-R<span class="w"> </span>--lock-directory<span class="w"> </span>DIR
-<span class="w">              </span>Directory<span class="w"> </span>to<span class="w"> </span>store<span class="w"> </span>lock<span class="w"> </span>files<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>global:lock_directory<span class="o">)</span>
-
 <span class="w">       </span>-f<span class="w"> </span>--log-file<span class="w"> </span>PATH
 <span class="w">              </span>Path<span class="w"> </span>to<span class="w"> </span>log<span class="w"> </span>file<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>global:logfile<span class="o">)</span>
 
 <span class="w">       </span>-S<span class="w"> </span>--statistics-file<span class="w"> </span>PATH
 <span class="w">              </span>Path<span class="w"> </span>to<span class="w"> </span>statistics<span class="w"> </span>file<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>global:statistics_file<span class="o">)</span>
-
-<span class="w">       </span>-K<span class="w"> </span>--resmgr
-<span class="w">              </span>Enable<span class="w"> </span>the<span class="w"> </span>ptpd2<span class="w"> </span>resmgr
-
 
 BASIC<span class="w"> </span>PTP<span class="w"> </span>PROTOCOL<span class="w"> </span>OPTIONS
 <span class="w">       </span>-i<span class="w"> </span>--interface<span class="w"> </span>DEV
@@ -769,255 +745,71 @@ BASIC<span class="w"> </span>PTP<span class="w"> </span>PROTOCOL<span class="w">
 <span class="w">              </span>Slave<span class="w"> </span>only<span class="w"> </span>mode<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>ptpengine:preset<span class="o">=</span>slaveonly<span class="o">)</span>
 
 <span class="w">       </span>-m<span class="w"> </span>--masterslave
-<span class="w">              </span>Full<span class="w"> </span>IEEE<span class="w"> </span><span class="m">1588</span><span class="w"> </span>implementation:<span class="w"> </span>master,<span class="w"> </span>slave<span class="w"> </span>when<span class="w"> </span>not<span class="w"> </span>best<span class="w"> </span>GM<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>ptpengine:preset<span class="o">=</span>masterslave<span class="o">)</span>
+<span class="w">              </span>Full<span class="w">  </span>IEEE<span class="w">  </span><span class="m">1588</span><span class="w">  </span>implementation:<span class="w"> </span>master,<span class="w"> </span>slave<span class="w"> </span>when<span class="w"> </span>not<span class="w"> </span>best<span class="w"> </span>GM
+<span class="w">              </span><span class="o">(</span>also<span class="w"> </span>ptpengine:preset<span class="o">=</span>masterslave<span class="o">)</span>
 
 <span class="w">       </span>-M<span class="w"> </span>--masteronly
-<span class="w">              </span>Master<span class="w"> </span>only<span class="w"> </span>mode:<span class="w"> </span>passive<span class="w"> </span>when<span class="w"> </span>not<span class="w"> </span>best<span class="w"> </span>GM<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>ptpengine:preset<span class="o">=</span>masteronly<span class="o">)</span>
-
-<span class="w">       </span>-y<span class="w"> </span>--hybrid
-<span class="w">              </span>Hybrid<span class="w"> </span>mode<span class="w"> </span>-<span class="w"> </span>mixed<span class="w"> </span>multicast<span class="w"> </span>and<span class="w"> </span>unicast<span class="w"> </span>operation<span class="w"> </span><span class="o">(</span>multicast<span class="w"> </span><span class="k">for</span><span class="w"> </span>sync<span class="w"> </span>and<span class="w"> </span>announce,<span class="w"> </span>unicast<span class="w"> </span><span class="k">for</span><span class="w"> </span>delay<span class="w"> </span>request<span class="w"> </span>and<span class="w"> </span>response<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>p<span class="o">)</span>
-
-<span class="w">       </span>-U<span class="w"> </span>--unicast
-<span class="w">              </span>Unicast<span class="w">  </span>operation<span class="w">  </span>-<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>ptpengine:ip_mode<span class="o">=</span>unicast<span class="o">)</span>.<span class="w"> </span>For<span class="w"> </span>a<span class="w"> </span>GM,<span class="w"> </span>unicast<span class="w"> </span>destinations<span class="w"> </span>must<span class="w"> </span>be<span class="w"> </span>specified<span class="w"> </span><span class="o">(</span>-u,<span class="w"> </span>--unicast-destinationst
-<span class="w">              </span>negotiation<span class="w"> </span><span class="o">(</span>-g,<span class="w"> </span>--unicast-negotiation,<span class="w"> </span>ptpengine:unicast_negotiation<span class="o">=</span>y<span class="o">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>delay<span class="w"> </span>request<span class="w"> </span>and<span class="w"> </span>response<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>ptpengine:ip_mode<span class="o">=</span>hybr‐
-<span class="w">              </span>fied<span class="w"> </span><span class="k">if</span><span class="w"> </span>not<span class="w"> </span>using<span class="w"> </span>unicast<span class="w"> </span>negotiation.
-
-<span class="w">       </span>-g<span class="w"> </span>--unicast-negotiation
-<span class="w">              </span>Enable<span class="w"> </span>unicast<span class="w"> </span>message<span class="w"> </span>delivery<span class="w"> </span>and<span class="w"> </span>interval<span class="w"> </span>negotiation<span class="w"> </span>usin<span class="w"> </span>signaling<span class="w"> </span>messages,<span class="w"> </span>as<span class="w"> </span>used<span class="w"> </span>by<span class="w"> </span>the<span class="w"> </span>Telecom<span class="w"> </span>profile<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>enables<span class="w"> </span>ptpen<span class="o">)</span>
-
-<span class="w">       </span>-u<span class="w"> </span>--unicast-destinations<span class="w"> </span>ip/host,<span class="w"> </span>ip/host,<span class="w"> </span>...
-<span class="w">              </span>List<span class="w"> </span>of<span class="w"> </span>unicast<span class="w"> </span>destinations<span class="w"> </span>-<span class="w"> </span>see<span class="w"> </span>--unicast<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>ptpengine:ip_mode<span class="o">=</span>unicast<span class="w"> </span>+<span class="w"> </span>ptpengine:unicast_destinations<span class="o">)</span>
+<span class="w">              </span>Master<span class="w"> </span>only<span class="w"> </span>mode:<span class="w"> </span>passive<span class="w"> </span>when<span class="w"> </span>not<span class="w"> </span>best<span class="w"> </span>GM<span class="w"> </span><span class="o">(</span>also<span class="w">  </span>ptpengine:pre-
+<span class="w">              </span><span class="nv">set</span><span class="o">=</span>masteronly<span class="o">)</span>
 
 <span class="w">       </span>-E<span class="w"> </span>--e2e
 <span class="w">              </span>End<span class="w"> </span>to<span class="w"> </span>end<span class="w"> </span>delay<span class="w"> </span>mechanism<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>ptpengine:delay_mechanism<span class="o">=</span>E2E<span class="o">)</span>
 
 <span class="w">       </span>-P<span class="w"> </span>--p2p
-<span class="w">              </span>Peer<span class="w"> </span>to<span class="w"> </span>peer<span class="w"> </span>delay<span class="w"> </span>mechanism<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>ptpengine:delay_mechanism<span class="o">=</span>P2P<span class="o">)</span>
-
-<span class="w">       </span>-a<span class="w"> </span>--delay-override
-<span class="w">              </span>In<span class="w"> </span>slave<span class="w"> </span>state,<span class="w"> </span>override<span class="w"> </span>delay<span class="w"> </span>request<span class="w"> </span>interval<span class="w"> </span>announced<span class="w"> </span>by<span class="w"> </span>master<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>ptpengine:log_delayreq_override<span class="o">)</span><span class="w"> </span>-<span class="w"> </span>the<span class="w"> </span>value<span class="w"> </span>of<span class="w"> </span>ptpengine:d
-
-<span class="w">       </span>-r<span class="w"> </span>--delay-interval<span class="w"> </span>NUMBER
-<span class="w">              </span>Specify<span class="w"> </span>delay<span class="w"> </span>request<span class="w"> </span>message<span class="w"> </span>interval<span class="w"> </span><span class="o">(</span>log<span class="w"> </span><span class="m">2</span><span class="o">)</span><span class="w"> </span>-<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>ptpengine:log_delayreq_interval<span class="o">)</span>
+<span class="w">              </span>Peer<span class="w">  </span>to<span class="w">  </span>peer<span class="w">  </span>delay<span class="w">  </span>mechanism<span class="w">  </span><span class="o">(</span>also<span class="w">   </span>ptpengine:delay_mecha-
+<span class="w">              </span><span class="nv">nism</span><span class="o">=</span>P2P<span class="o">)</span>
 
 <span class="w">       </span>-n<span class="w"> </span>--clock:no_adjust
 <span class="w">              </span>Do<span class="w"> </span>not<span class="w"> </span>adjust<span class="w"> </span>the<span class="w"> </span>clock<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>clock:no_adjust<span class="o">)</span>
 
 <span class="w">       </span>-D&lt;DD...&gt;<span class="w"> </span>--debug
-<span class="w">              </span>Debug<span class="w"> </span>level<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>global:debug_level<span class="o">)</span><span class="w"> </span>-<span class="w"> </span>only<span class="w"> </span><span class="k">if</span><span class="w"> </span>compiled<span class="w"> </span>with<span class="w"> </span>RUNTIME_DEBUG
+<span class="w">              </span>Debug<span class="w"> </span>level<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>global:debug_level<span class="o">)</span><span class="w"> </span>-<span class="w"> </span>only<span class="w">  </span><span class="k">if</span><span class="w">  </span>compiled<span class="w">  </span>with
+<span class="w">              </span>RUNTIME_DEBUG
 
 <span class="w">       </span>-C<span class="w"> </span>--foreground
-<span class="w">              </span>Don<span class="s1">'t run in background (also global:foreground=Y)</span>
+<span class="w">              </span>Don<span class="err">'</span>t<span class="w"> </span>run<span class="w"> </span><span class="k">in</span><span class="w"> </span>background<span class="w"> </span><span class="o">(</span>also<span class="w"> </span>global:foreground<span class="o">=</span>Y<span class="o">)</span>
 
-<span class="s1">       -V --verbose</span>
-<span class="s1">              Run in foreground, log all the messages to standard output (also global:verbose_foreground=Y)</span>
+<span class="w">       </span>-V<span class="w"> </span>--verbose
+<span class="w">              </span>Run<span class="w"> </span><span class="k">in</span><span class="w"> </span>foreground,<span class="w"> </span>log<span class="w"> </span>all<span class="w"> </span>the<span class="w"> </span>messages<span class="w"> </span>to<span class="w"> </span>standard<span class="w"> </span>output<span class="w"> </span><span class="o">(</span>also
+<span class="w">              </span>global:verbose_foreground<span class="o">=</span>Y<span class="o">)</span>
 
-<span class="s1">       -T --dot2as</span>
-<span class="s1">              Enable 802.1AS support</span>
+<span class="w">       </span>-T<span class="w"> </span>--dot2as
+<span class="w">              </span>Enable<span class="w"> </span><span class="m">802</span>.1AS<span class="w"> </span>support
 
-<span class="s1">       -N --noswitch</span>
-<span class="s1">              Enable no switch mode</span>
+<span class="w">       </span>-X<span class="w"> </span>NUMBER
+<span class="w">              </span>Correction<span class="w"> </span><span class="o">(</span>ns<span class="o">)</span><span class="w"> </span>to<span class="w"> </span>add<span class="w"> </span>to<span class="w"> </span>offset<span class="w"> </span>when<span class="w"> </span>stepping<span class="w"> </span>the<span class="w"> </span>clock
 
-<span class="s1">       -F --fp ClockId:PortId</span>
-<span class="s1">              As a slave:</span>
-<span class="s1">                  Force Master Clock Identity and ignore announce</span>
-<span class="s1">                  packets. 0000000000000000:0 is a wildcard to</span>
-<span class="s1">                  use the Clock Identity from the first received</span>
-<span class="s1">                  sync packet.</span>
-<span class="s1">              As a master:</span>
-<span class="s1">                  Don'</span>t<span class="w"> </span>run<span class="w"> </span>BMCA,<span class="w"> </span>immediately<span class="w"> </span>go<span class="w"> </span>to<span class="w"> </span>master<span class="w"> </span>status.
-<span class="w">                  </span>ClockId:PortId<span class="w"> </span>are<span class="w"> </span>ignored<span class="w"> </span><span class="k">in</span><span class="w"> </span>master<span class="w"> </span>mode.
-
-<span class="w">       </span>-X<span class="w"> </span>NUMBER<span class="w">    </span>Correction<span class="w"> </span><span class="o">(</span>ns<span class="o">)</span><span class="w"> </span>to<span class="w"> </span>add<span class="w"> </span>to<span class="w"> </span>offset<span class="w"> </span>when<span class="w"> </span>stepping<span class="w"> </span>the<span class="w"> </span>clock
-
-<span class="w">       </span>-J<span class="w"> </span>NUMBER<span class="w">    </span>Maximum<span class="w"> </span>offset<span class="w"> </span><span class="k">in</span><span class="w"> </span>ns<span class="w"> </span>before<span class="w"> </span>stepping<span class="w"> </span>the<span class="w"> </span>clock
-
-<span class="w">       </span>-I<span class="w"> </span>--reqannounceinterval
-<span class="w">              </span>Request<span class="w"> </span>announce<span class="w"> </span>interval<span class="w"> </span>of<span class="w"> </span>-1<span class="w"> </span>by<span class="w"> </span>issuing<span class="w"> </span>a<span class="w"> </span>signaling<span class="w"> </span>message<span class="w"> </span>after<span class="w"> </span>the<span class="w"> </span>first<span class="w"> </span>sync
+<span class="w">       </span>-J<span class="w"> </span>NUMBER
+<span class="w">              </span>Maximum<span class="w"> </span>offset<span class="w"> </span><span class="k">in</span><span class="w"> </span>ns<span class="w"> </span>before<span class="w"> </span>stepping<span class="w"> </span>the<span class="w"> </span>clock
 
 <span class="w">       </span>-Q<span class="w"> </span>--sw-timestamps-only
-<span class="w">              </span>Only<span class="w"> </span>use<span class="w"> </span>SW<span class="w"> </span>timestamping.<span class="w"> </span>Will<span class="w"> </span>not<span class="w"> </span>attempt<span class="w"> </span>to<span class="w"> </span>init<span class="w"> </span>HW<span class="w"> </span>timestamping.
-
-<span class="w">       </span>-q<span class="w"> </span>--disable-signaling
-<span class="w">              </span>Do<span class="w"> </span>not<span class="w"> </span>handle<span class="w"> </span>signaling<span class="w"> </span>messages
+<span class="w">              </span>Only<span class="w"> </span>use<span class="w"> </span>SW<span class="w"> </span>timestamping.<span class="w"> </span>Will<span class="w"> </span>not<span class="w"> </span>attempt<span class="w"> </span>to<span class="w"> </span>init<span class="w"> </span>HW<span class="w"> </span>timestamp-
+<span class="w">              </span>ing.
 
 <span class="w">       </span>-o<span class="w"> </span>--servo-optimization
 <span class="w">              </span>Enable<span class="w"> </span>experimental<span class="w"> </span>servo<span class="w"> </span>optimizations.<span class="w"> </span>HW<span class="w"> </span>support<span class="w"> </span>required.
 
 <span class="w">       </span>-x<span class="w"> </span>--extra-opts<span class="w"> </span>STRING<span class="o">[</span>,STRING<span class="o">]</span>
 <span class="w">              </span>Various<span class="w"> </span>configuration<span class="w"> </span>parameters<span class="w"> </span>using<span class="w"> </span>suboptions:
-<span class="w">                     </span>noSysClkAdj<span class="w">          </span>Disable<span class="w"> </span>adjustments<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>system<span class="w"> </span>clock.
-<span class="w">                     </span>noPTPClkAdj<span class="w">          </span>Disable<span class="w"> </span>adjustments<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>PTP<span class="w"> </span>clock<span class="w"> </span>with<span class="w"> </span>supported<span class="w"> </span>hardware.
-<span class="w">                     </span>noSetPTPTimeFromSys<span class="w">  </span>Disable<span class="w"> </span>initialization<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>PTP<span class="w"> </span>clock<span class="w"> </span>from<span class="w"> </span>the<span class="w"> </span>system<span class="w"> </span>clock<span class="w"> </span>with<span class="w"> </span>supported<span class="w"> </span>hardware.
-<span class="w">                     </span>&lt;FILENAME&gt;<span class="w">           </span>The<span class="w"> </span>path<span class="w"> </span>and<span class="w"> </span>filename<span class="w"> </span>to<span class="w"> </span>an<span class="w"> </span>.ini<span class="w"> </span>file.<span class="w"> </span>The<span class="w"> </span>ini<span class="w"> </span>file<span class="w"> </span>is<span class="w"> </span><span class="k">for</span><span class="w"> </span>configuring<span class="w"> </span>extra<span class="w"> </span>features<span class="w"> </span>added<span class="w"> </span>to<span class="w"> </span>ptpd2.
 
-COMPATIBILITY<span class="w"> </span>OPTIONS
-<span class="w">       </span>PTPd<span class="w"> </span>supports<span class="w"> </span>the<span class="w"> </span>following<span class="w"> </span>options<span class="w"> </span>compatible<span class="w"> </span>with<span class="w"> </span>versions<span class="w"> </span>before<span class="w"> </span><span class="m">2</span>.3.0:
+<span class="w">               </span>noSysClkAdj
+<span class="w">                      </span>Disable<span class="w"> </span>adjustments<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>system<span class="w"> </span>clock.
 
-<span class="w">               </span>-b<span class="w"> </span>DEV<span class="w">  </span>Network<span class="w"> </span>interface<span class="w"> </span>to<span class="w"> </span>use
+<span class="w">               </span>noPTPClkAdj
+<span class="w">                      </span>Disable<span class="w">  </span>adjustments<span class="w">  </span>to<span class="w">  </span>the<span class="w">  </span>PTP<span class="w">  </span>clock<span class="w"> </span>with<span class="w"> </span>supported
+<span class="w">                      </span>hardware.
 
-<span class="w">               </span>-i<span class="w"> </span>NUMBER
-<span class="w">                       </span>PTP<span class="w"> </span>domain<span class="w"> </span>number
+<span class="w">               </span>noSetPTPTimeFromSys
+<span class="w">                      </span>Disable<span class="w"> </span>initialization<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>PTP<span class="w"> </span>clock<span class="w"> </span>from<span class="w"> </span>the<span class="w">  </span>system
+<span class="w">                      </span>clock<span class="w"> </span>with<span class="w"> </span>supported<span class="w"> </span>hardware.
 
-<span class="w">               </span>-g<span class="w">      </span>Slave<span class="w"> </span>only<span class="w"> </span>mode
+<span class="w">               </span>&lt;FILENAME&gt;
+<span class="w">                      </span>The<span class="w">  </span>path<span class="w">  </span>and<span class="w"> </span>filename<span class="w"> </span>to<span class="w"> </span>an<span class="w"> </span>.ini<span class="w"> </span>file.<span class="w"> </span>The<span class="w"> </span>ini<span class="w"> </span>file<span class="w"> </span>is
+<span class="w">                      </span><span class="k">for</span><span class="w"> </span>configuring<span class="w"> </span>extra<span class="w"> </span>features<span class="w"> </span>added<span class="w"> </span>to<span class="w"> </span>ptpd2.
 
-<span class="w">               </span>-G<span class="w">      </span>▒´Master<span class="w"> </span>mode<span class="w"> </span>with<span class="w"> </span>NTP▒´<span class="w"> </span><span class="o">(</span>master<span class="w"> </span>only<span class="w"> </span>mode<span class="o">)</span>
 
-<span class="w">               </span>-W<span class="w">      </span>▒´Master<span class="w"> </span>mode<span class="w"> </span>without<span class="w"> </span>NTP▒´<span class="w"> </span><span class="o">(</span>master<span class="w"> </span>/<span class="w"> </span>slave<span class="w"> </span>mode<span class="o">)</span>
 
-<span class="w">               </span>-U<span class="w">      </span>Hybrid<span class="w"> </span>mode<span class="w"> </span><span class="o">(</span>mixed<span class="w"> </span>unicast<span class="w"> </span>+<span class="w"> </span>multicast<span class="w"> </span>operation<span class="o">)</span>
-
-<span class="w">               </span>-Y<span class="w"> </span>NUMBER
-<span class="w">                       </span>Delay<span class="w"> </span>request<span class="w"> </span>interval<span class="w"> </span><span class="o">(</span>log<span class="w"> </span><span class="m">2</span><span class="o">)</span>
-
-<span class="w">               </span>-t<span class="w">      </span>Do<span class="w"> </span>not<span class="w"> </span>adjust<span class="w"> </span>the<span class="w"> </span>clock
-
-<span class="w">       </span>NOTE:<span class="w"> </span>the<span class="w"> </span>above<span class="w"> </span>options<span class="w"> </span>are<span class="w"> </span>deprecated<span class="w"> </span>and<span class="w"> </span>will<span class="w"> </span>be<span class="w"> </span>removed<span class="w"> </span><span class="k">in</span><span class="w"> </span>subsequent<span class="w"> </span>versions.<span class="w"> </span>Until<span class="w"> </span><span class="k">then</span>,<span class="w"> </span>their<span class="w"> </span>use<span class="w"> </span>will<span class="w"> </span>issue<span class="w"> </span>a<span class="w"> </span>warning.
-
-PTPD<span class="w"> </span>PORT<span class="w"> </span>STATES
-<span class="w">               </span>init<span class="w">   </span>INITIALIZING
-
-<span class="w">               </span>flt<span class="w">    </span>FAULTY
-
-<span class="w">               </span>lstn_init
-<span class="w">                      </span>LISTENING<span class="w"> </span><span class="o">(</span>first<span class="w"> </span><span class="nb">time</span><span class="o">)</span>
-
-<span class="w">               </span>lstn_reset
-<span class="w">                      </span>LISTENING<span class="w"> </span><span class="o">(</span>subsequent<span class="w"> </span>reset<span class="o">)</span>
-
-<span class="w">               </span>pass<span class="w">   </span>PASSIVE<span class="w"> </span><span class="o">(</span>not<span class="w"> </span>best<span class="w"> </span>master,<span class="w"> </span>not<span class="w"> </span>announcing<span class="o">)</span>
-
-<span class="w">               </span>uncl<span class="w">   </span>UNCALIBRATED
-
-<span class="w">               </span>slv<span class="w">    </span>SLAVE
-
-<span class="w">               </span>pmst<span class="w">   </span>PRE-MASTER
-
-<span class="w">               </span>mst<span class="w">    </span>MASTER<span class="w"> </span><span class="o">(</span>active<span class="o">)</span>
-
-<span class="w">               </span>dsbl<span class="w">   </span>DISABLED
-
-<span class="w">               </span>?<span class="w"> </span><span class="o">(</span>unk<span class="o">)</span>
-<span class="w">                      </span>UNKNOWN<span class="w"> </span>state
-
-STATISTICS<span class="w"> </span>LOG<span class="w"> </span>FILE<span class="w"> </span>FORMAT
-<span class="w">       </span>When<span class="w">  </span>the<span class="w"> </span>statistics<span class="w"> </span>log<span class="w"> </span>is<span class="w"> </span>enabled<span class="w"> </span><span class="o">(</span>ptpengine:log_statistics,<span class="w"> </span>verbose<span class="w"> </span>foreground<span class="w"> </span>mode<span class="w"> </span>or<span class="w"> </span>log<span class="w"> </span>file<span class="w"> </span>-<span class="w"> </span>ptpengine:statistics_file<span class="o">)</span>,<span class="w"> </span>a<span class="w"> </span>PTPd<span class="w"> </span>slaf
-<span class="w">       </span>every<span class="w"> </span>Sync<span class="w"> </span>and<span class="w"> </span>Delay<span class="w"> </span>Response<span class="w"> </span>message.<span class="w">  </span>When<span class="w"> </span>PTPd<span class="w"> </span>starts<span class="w"> </span>up<span class="w"> </span>or<span class="w"> </span>flushes<span class="w"> </span>the<span class="w"> </span>log,<span class="w"> </span>a<span class="w"> </span>comment<span class="w"> </span>line<span class="w"> </span><span class="o">(</span>starting<span class="w"> </span>with<span class="w"> </span><span class="c1">#) will be logged, containinga</span>
-<span class="w">       </span>series<span class="w">  </span>of<span class="w"> </span>comma-separated<span class="w"> </span>values<span class="w"> </span><span class="o">(</span>CSV<span class="o">)</span><span class="w"> </span>and<span class="w"> </span>can<span class="w"> </span>be<span class="w"> </span>easily<span class="w"> </span>imported<span class="w"> </span>into<span class="w"> </span>statistics<span class="w"> </span>tools<span class="w"> </span>and<span class="w"> </span>most<span class="w"> </span>spreadsheet<span class="w"> </span>software<span class="w"> </span>packages<span class="w"> </span><span class="k">for</span><span class="w"> </span>analysi‐
-<span class="w">       </span>ning<span class="w"> </span>PTPd<span class="w"> </span><span class="k">for</span><span class="w"> </span>longer<span class="w"> </span>periods<span class="w"> </span>of<span class="w"> </span><span class="nb">time</span><span class="w"> </span>and<span class="w"> </span>with<span class="w"> </span>high<span class="w"> </span>message<span class="w"> </span>rates,<span class="w"> </span>therefore<span class="w"> </span>to<span class="w"> </span>reduce<span class="w"> </span>the<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>messages<span class="w"> </span>logged,<span class="w"> </span>the<span class="w"> </span>global:statistics_g
-<span class="w">       </span>output<span class="w"> </span>to<span class="w"> </span>one<span class="w"> </span>message<span class="w"> </span>per<span class="w"> </span>configured<span class="w"> </span>interval<span class="w"> </span>only.<span class="w"> </span>The<span class="w"> </span>size<span class="w"> </span>and<span class="w"> </span>maximum<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>statistics<span class="w"> </span>log<span class="w"> </span>can<span class="w"> </span>also<span class="w"> </span>be<span class="w"> </span>controlled<span class="w"> </span>-<span class="w"> </span><span class="o">(</span>see<span class="w"> </span>ptpd2<span class="w"> </span>-.
-
-<span class="w">       </span>The<span class="w"> </span>meaning<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>columns<span class="w"> </span>is<span class="w"> </span>as<span class="w"> </span>follows:
-
-<span class="w">               </span>Timestamp
-<span class="w">                       </span>Time<span class="w">  </span>when<span class="w">  </span>message<span class="w">  </span>received.<span class="w">  </span>This<span class="w"> </span>can<span class="w"> </span>take<span class="w"> </span>the<span class="w"> </span>form<span class="w"> </span>of<span class="w"> </span>text<span class="w"> </span>date<span class="w"> </span>/<span class="w"> </span><span class="nb">time</span><span class="w"> </span>or<span class="w"> </span>Unix<span class="w"> </span>timestamp<span class="w"> </span><span class="o">(</span>with<span class="w"> </span>fractional<span class="w"> </span>seconds<span class="o">)</span>,<span class="w"> </span>or<span class="w"> </span>g
-<span class="w">                       </span>onthe<span class="w"> </span>global:statistics_timestamp_format<span class="w"> </span>setting<span class="w"> </span><span class="o">(</span>see<span class="w"> </span>ptpd2<span class="w"> </span>-H<span class="o">)</span>.<span class="w">  </span>When<span class="w"> </span>importing<span class="w"> </span>the<span class="w"> </span>log<span class="w"> </span>into<span class="w"> </span>plotting<span class="w"> </span>software,<span class="w"> </span><span class="k">if</span><span class="w"> </span>the<span class="w"> </span>soft
-<span class="w">                       </span>the<span class="w"> </span>timestamp<span class="w"> </span>format<span class="w"> </span>to<span class="w"> </span>unix<span class="w"> </span>or<span class="w"> </span>both,<span class="w"> </span>as<span class="w"> </span>some<span class="w"> </span>software<span class="w"> </span>will<span class="w"> </span>not<span class="w"> </span>properly<span class="w"> </span>deal<span class="w"> </span>with<span class="w"> </span>the<span class="w"> </span>fractional<span class="w"> </span>part<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>second<span class="w"> </span>when<span class="w"> </span>c.
-
-<span class="w">               </span>State<span class="w">   </span>Port<span class="w"> </span>state<span class="w"> </span><span class="o">(</span>see<span class="w"> </span>PTP<span class="w"> </span>PORT<span class="w"> </span>STATES<span class="o">)</span>.
-
-<span class="w">               </span>Clock<span class="w"> </span>ID
-<span class="w">                       </span>Port<span class="w"> </span>identity<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>current<span class="w"> </span>best<span class="w"> </span>master,<span class="w"> </span>as<span class="w"> </span>defined<span class="w"> </span>by<span class="w"> </span>IEEE<span class="w"> </span><span class="m">1588</span>.<span class="w"> </span>This<span class="w"> </span>will<span class="w"> </span>be<span class="w"> </span>the<span class="w"> </span><span class="nb">local</span><span class="w"> </span>clock<span class="err">'</span>s<span class="w"> </span>ID<span class="w"> </span><span class="k">if</span><span class="w"> </span>the<span class="w"> </span><span class="nb">local</span><span class="w"> </span>clock<span class="w"> </span>is<span class="w"> </span>t
-<span class="w">                       </span>is<span class="w"> </span>the<span class="w"> </span>PTP<span class="w"> </span>clock<span class="w"> </span>port<span class="w"> </span>number,<span class="w"> </span>not<span class="w"> </span>to<span class="w"> </span>be<span class="w"> </span>confused<span class="w"> </span>with<span class="w"> </span>UDP<span class="w"> </span>ports.<span class="w"> </span>The<span class="w"> </span>clock<span class="w"> </span>ID<span class="w"> </span>is<span class="w"> </span>an<span class="w"> </span>EUI-64<span class="w"> </span><span class="m">64</span>-bit<span class="w"> </span>ID,<span class="w"> </span>usually<span class="w"> </span>converted<span class="w"> </span>fron
-<span class="w">                       </span>the<span class="w">  </span>lower<span class="w"> </span>and<span class="w"> </span>upper<span class="w"> </span>half<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>MAC<span class="w"> </span>address.<span class="w"> </span>PTPd<span class="w"> </span>will<span class="w"> </span>attempt<span class="w"> </span>to<span class="w"> </span>convert<span class="w"> </span>the<span class="w"> </span>clock<span class="w"> </span>ID<span class="w"> </span>back<span class="w"> </span>to<span class="w"> </span>MAC<span class="w"> </span>address<span class="w"> </span>and<span class="w"> </span>look<span class="w"> </span>up<span class="w"> </span>theg
-<span class="w">                       </span>the<span class="w"> </span>ethers<span class="w"> </span>file<span class="w"> </span>will<span class="w"> </span><span class="nb">help</span><span class="w"> </span>the<span class="w"> </span>administrator<span class="w"> </span>recognise<span class="w"> </span>the<span class="w"> </span>masters<span class="w"> </span>by<span class="w"> </span>familiar<span class="w"> </span>hostnames.
-
-<span class="w">               </span>One<span class="w"> </span>Way<span class="w"> </span>Delay
-<span class="w">                       </span>Current<span class="w"> </span>value<span class="w"> </span>of<span class="w"> </span>one-way<span class="w"> </span>delay<span class="w"> </span><span class="o">(</span>or<span class="w"> </span>mean<span class="w"> </span>path<span class="w"> </span>delay<span class="o">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>seconds,<span class="w"> </span>calculated<span class="w"> </span>by<span class="w"> </span>PTPd<span class="w"> </span><span class="k">in</span><span class="w"> </span>slave<span class="w"> </span>state<span class="w"> </span>from<span class="w"> </span>the<span class="w"> </span>Delay<span class="w"> </span>Request<span class="w"> </span>-<span class="w"> </span>e
-<span class="w">                       </span>remains<span class="w"> </span>at<span class="w"> </span>zero,<span class="w"> </span>this<span class="w"> </span>usually<span class="w"> </span>means<span class="w"> </span>that<span class="w"> </span>no<span class="w"> </span>Delay<span class="w"> </span>Response<span class="w"> </span>messages<span class="w"> </span>are<span class="w"> </span>being<span class="w"> </span>received,<span class="w"> </span>likely<span class="w"> </span>due<span class="w"> </span>to<span class="w"> </span>a<span class="w"> </span>network<span class="w"> </span>issue.
-
-<span class="w">               </span>Offset<span class="w"> </span>From<span class="w"> </span>Master
-<span class="w">                       </span>Current<span class="w">  </span>value<span class="w">  </span>of<span class="w"> </span>offset<span class="w"> </span>from<span class="w"> </span>master<span class="w"> </span><span class="k">in</span><span class="w"> </span>seconds<span class="w"> </span>-<span class="w"> </span>this<span class="w"> </span>is<span class="w"> </span>the<span class="w"> </span>main<span class="w"> </span>output<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>PTP<span class="w"> </span>engine<span class="w"> </span><span class="k">in</span><span class="w"> </span>slave<span class="w"> </span>state,<span class="w"> </span>which<span class="w"> </span>is<span class="w"> </span>the<span class="w"> </span>is
-<span class="w">                       </span>the<span class="w"> </span>value<span class="w"> </span>typically<span class="w"> </span>observed<span class="w"> </span>when<span class="w"> </span>estimating<span class="w"> </span>the<span class="w"> </span>slave<span class="w"> </span>performance.
-
-<span class="w">               </span>Slave<span class="w"> </span>to<span class="w"> </span>Master
-<span class="w">                       </span>Intermediate<span class="w"> </span>offset<span class="w"> </span>value<span class="w"> </span><span class="o">(</span>seconds<span class="o">)</span><span class="w"> </span>extracted<span class="w"> </span>from<span class="w"> </span>the<span class="w"> </span>Delay<span class="w"> </span>Request<span class="w"> </span>-<span class="w"> </span>Delay<span class="w"> </span>Response<span class="w"> </span>message<span class="w"> </span>exchange,<span class="w"> </span>used<span class="w"> </span><span class="k">for</span><span class="w"> </span>computing<span class="w"> </span>a
-<span class="w">                       </span>filter,<span class="w"> </span>the<span class="w"> </span>previous<span class="w"> </span>value<span class="w"> </span>will<span class="w"> </span>be<span class="w"> </span>shown<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>log.<span class="w"> </span>This<span class="w"> </span>value<span class="w"> </span>will<span class="w"> </span>also<span class="w"> </span>be<span class="w"> </span>zero<span class="w"> </span><span class="k">if</span><span class="w"> </span>no<span class="w"> </span>Delay<span class="w"> </span>Response<span class="w"> </span>messages<span class="w"> </span>are<span class="w"> </span>being<span class="w"> </span>r.
-
-<span class="w">               </span>Master<span class="w"> </span>to<span class="w"> </span>Slave
-<span class="w">                       </span>Intermediate<span class="w">  </span>offset<span class="w"> </span>value<span class="w"> </span><span class="o">(</span>seconds<span class="o">)</span><span class="w"> </span>extracted<span class="w"> </span>from<span class="w"> </span>the<span class="w"> </span>Sync<span class="w"> </span>messages,<span class="w"> </span>used<span class="w"> </span><span class="k">for</span><span class="w"> </span>computing<span class="w"> </span>the<span class="w"> </span>offset<span class="w"> </span>from<span class="w"> </span>master.<span class="w">  </span>If<span class="w"> </span>the<span class="w"> </span>le
-<span class="w">                       </span>will<span class="w"> </span>be<span class="w"> </span>shown<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>log.
-
-<span class="w">               </span>Observed<span class="w"> </span>Drift
-<span class="w">                       </span>The<span class="w"> </span>integral<span class="w"> </span>accumulator<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>clock<span class="w"> </span>control<span class="w"> </span>PI<span class="w"> </span>servo<span class="w"> </span>model<span class="w"> </span>-<span class="w"> </span>frequency<span class="w"> </span>difference<span class="w"> </span>between<span class="w"> </span>the<span class="w"> </span>slave<span class="w"> </span>clock<span class="w"> </span>and<span class="w"> </span>master<span class="w"> </span>clocs
-<span class="w">                       </span>stabilised,<span class="w"> </span>and<span class="w"> </span>can<span class="w"> </span>be<span class="w"> </span>used<span class="w"> </span><span class="o">(</span>and<span class="w"> </span>is<span class="o">)</span><span class="w"> </span>to<span class="w"> </span>detect<span class="w"> </span>clock<span class="w"> </span>stability.
-
-<span class="w">               </span>Last<span class="w"> </span>Packet<span class="w"> </span>Received
-<span class="w">                       </span>This<span class="w">  </span>field<span class="w">  </span>shows<span class="w">  </span>what<span class="w"> </span>message<span class="w"> </span>was<span class="w"> </span>received<span class="w"> </span>last<span class="w"> </span>-<span class="w"> </span>this<span class="w"> </span>will<span class="w"> </span>be<span class="w"> </span>S<span class="w"> </span><span class="k">for</span><span class="w"> </span>Sync<span class="w"> </span>and<span class="w"> </span>D<span class="w"> </span><span class="k">for</span><span class="w"> </span>Delay<span class="w"> </span>Response.<span class="w"> </span>If<span class="w"> </span>a<span class="w"> </span>slave<span class="w"> </span>logs<span class="w"> </span>no<span class="w"> </span>De
-<span class="w">                       </span>messages,<span class="w"> </span>which<span class="w"> </span>could<span class="w"> </span>be<span class="w"> </span>a<span class="w"> </span>network<span class="w"> </span>issue.
-
-<span class="w">               </span>One<span class="w"> </span>Way<span class="w"> </span>Delay<span class="w"> </span>Mean
-<span class="w">                       </span>One-way<span class="w"> </span>delay<span class="w"> </span>mean<span class="w"> </span>computed<span class="w"> </span>over<span class="w"> </span>the<span class="w"> </span>last<span class="w"> </span>sampling<span class="w"> </span>window.
-
-<span class="w">               </span>One<span class="w"> </span>Way<span class="w"> </span>Delay<span class="w"> </span>Std<span class="w"> </span>Dev
-<span class="w">                       </span>One-way<span class="w"> </span>delay<span class="w"> </span>standard<span class="w"> </span>deviation<span class="w"> </span>computed<span class="w"> </span>over<span class="w"> </span>the<span class="w"> </span>last<span class="w"> </span>sampling<span class="w"> </span>window.
-
-<span class="w">               </span>Offset<span class="w"> </span>From<span class="w"> </span>Master<span class="w"> </span>Mean
-<span class="w">                       </span>Offset<span class="w"> </span>from<span class="w"> </span>master<span class="w"> </span>mean<span class="w"> </span>computed<span class="w"> </span>over<span class="w"> </span>the<span class="w"> </span>last<span class="w"> </span>sampling<span class="w"> </span>window.
-
-<span class="w">               </span>Offset<span class="w"> </span>From<span class="w"> </span>Master<span class="w"> </span>Std<span class="w"> </span>Dev
-<span class="w">                       </span>Offset<span class="w"> </span>from<span class="w"> </span>master<span class="w"> </span>standard<span class="w"> </span>deviation<span class="w"> </span>computed<span class="w"> </span>over<span class="w"> </span>the<span class="w"> </span>last<span class="w"> </span>sampling<span class="w"> </span>window.
-
-<span class="w">               </span>Observed<span class="w"> </span>Drift<span class="w"> </span>Mean
-<span class="w">                       </span>Observed<span class="w"> </span>drift<span class="w"> </span>/<span class="w"> </span><span class="nb">local</span><span class="w"> </span>clock<span class="w"> </span>frequency<span class="w"> </span>adjustment<span class="w"> </span>mean<span class="w"> </span>computed<span class="w"> </span>over<span class="w"> </span>the<span class="w"> </span>last<span class="w"> </span>sampling<span class="w"> </span>window.
-
-<span class="w">               </span>Observed<span class="w"> </span>Drift<span class="w"> </span>Std<span class="w"> </span>Dev
-<span class="w">                       </span>Observed<span class="w"> </span>drift<span class="w"> </span>/<span class="w"> </span><span class="nb">local</span><span class="w"> </span>clock<span class="w"> </span>frequency<span class="w"> </span>adjustment<span class="w"> </span>standard<span class="w"> </span>deviation<span class="w"> </span>computed<span class="w"> </span>over<span class="w"> </span>the<span class="w"> </span>last<span class="w"> </span>sampling<span class="w"> </span>window.<span class="w">  </span>The<span class="w"> </span>lower<span class="w"> </span>the‐
-<span class="w">                       </span>trolled<span class="w"> </span>and<span class="w"> </span>therefore<span class="w"> </span>the<span class="w"> </span>more<span class="w"> </span>stable<span class="w"> </span>it<span class="w"> </span>is.
-
-<span class="w">               </span>raw<span class="w"> </span>delayMS
-<span class="w">                       </span>Raw<span class="w"> </span><span class="o">(</span>unfiltered<span class="o">)</span><span class="w"> </span>delayMS<span class="w"> </span>value<span class="w"> </span>-<span class="w"> </span>useful<span class="w"> </span><span class="k">for</span><span class="w"> </span>evaluating<span class="w"> </span>outliers<span class="w"> </span>and<span class="w"> </span>filter<span class="w"> </span>performance.
-
-<span class="w">               </span>raw<span class="w"> </span>delaySM
-<span class="w">                       </span>Raw<span class="w"> </span><span class="o">(</span>unfiltered<span class="o">)</span><span class="w"> </span>delaySM<span class="w"> </span>value<span class="w"> </span>-<span class="w"> </span>useful<span class="w"> </span><span class="k">for</span><span class="w"> </span>evaluating<span class="w"> </span>outliers<span class="w"> </span>and<span class="w"> </span>filter<span class="w"> </span>performance.
-
-<span class="w">       </span>NOTE:<span class="w">  </span>All<span class="w"> </span>the<span class="w"> </span>statistical<span class="w"> </span>measures<span class="w"> </span><span class="o">(</span>mean<span class="w"> </span>and<span class="w"> </span>std<span class="w"> </span>dev<span class="o">)</span><span class="w"> </span>will<span class="w"> </span>only<span class="w"> </span>be<span class="w"> </span>computed<span class="w"> </span>and<span class="w"> </span>displayed<span class="w"> </span><span class="k">if</span><span class="w"> </span>PTPd<span class="w"> </span>was<span class="w"> </span>built<span class="w"> </span>without<span class="w"> </span>--disable-statistics.<span class="w"> </span>h
-<span class="w">       </span>the<span class="w"> </span>global:statistics_update_interval<span class="w"> </span>setting<span class="w"> </span>-<span class="w"> </span><span class="o">(</span>see<span class="w"> </span>ptpd2<span class="w"> </span>-H<span class="o">)</span>.
-
-HANDLED<span class="w"> </span>SIGNALS
-<span class="w">       </span>PTPd<span class="w"> </span>handles<span class="w"> </span>the<span class="w"> </span>following<span class="w"> </span>signals:
-
-<span class="w">               </span>SIGHUP<span class="w">  </span>Reload<span class="w"> </span>configuration<span class="w"> </span>file<span class="w"> </span><span class="o">(</span><span class="k">if</span><span class="w"> </span>used<span class="o">)</span><span class="w"> </span>and<span class="w"> </span>reopen<span class="w"> </span>log<span class="w"> </span>files
-
-<span class="w">               </span>SIGUSR1<span class="w"> </span>When<span class="w"> </span><span class="k">in</span><span class="w"> </span>slave<span class="w"> </span>state,<span class="w"> </span>force<span class="w"> </span>clock<span class="w"> </span>step<span class="w"> </span>to<span class="w"> </span>current<span class="w"> </span>Offset<span class="w"> </span>from<span class="w"> </span>Master<span class="w"> </span>value
-
-<span class="w">               </span>SIGUSR2<span class="w"> </span>Dump<span class="w"> </span>all<span class="w"> </span>PTP<span class="w"> </span>protocol<span class="w"> </span>counters<span class="w"> </span>to<span class="w"> </span>current<span class="w"> </span>log<span class="w"> </span>target<span class="w"> </span><span class="o">(</span>and<span class="w"> </span>clear<span class="w"> </span><span class="k">if</span><span class="w"> </span>ptpengine:sigusr2_clears_counters<span class="w"> </span><span class="nb">set</span><span class="o">)</span>
-
-<span class="w">               </span>SIGINT<span class="p">|</span>SIGTERM
-<span class="w">                       </span>Clean<span class="w"> </span><span class="nb">exit</span><span class="w"> </span>-<span class="w"> </span>close<span class="w"> </span>logs<span class="w"> </span>and<span class="w"> </span>other<span class="w"> </span>open<span class="w"> </span>files,<span class="w"> </span>clean<span class="w"> </span>up<span class="w"> </span>lock<span class="w"> </span>file<span class="w"> </span>and<span class="w"> </span>exit.
-
-<span class="w">               </span>SIGKILL<span class="w"> </span>Force<span class="w"> </span>an<span class="w"> </span>unclean<span class="w"> </span>exit.
-
-EXIT<span class="w"> </span>CODES
-<span class="w">       </span>Upon<span class="w"> </span>exit,<span class="w"> </span>ptpd2<span class="w"> </span>returns<span class="w"> </span><span class="m">0</span><span class="w"> </span>on<span class="w"> </span>success<span class="w"> </span>-<span class="w"> </span>either<span class="w"> </span>successfully<span class="w"> </span>started<span class="w"> </span><span class="k">in</span><span class="w"> </span>daemon<span class="w"> </span>mode,<span class="w"> </span>or<span class="w"> </span>otherwise<span class="w"> </span>exited<span class="w"> </span>cleanly.<span class="w">  </span><span class="m">0</span><span class="w"> </span>is<span class="w">  </span>also<span class="w"> </span>returned<span class="w"> </span>when<span class="w"> </span>‐
-<span class="w">       </span>uration<span class="w">  </span>was<span class="w">  </span>correct.<span class="w">  </span>A<span class="w">  </span>non-zero<span class="w"> </span><span class="nb">exit</span><span class="w"> </span>code<span class="w"> </span>is<span class="w"> </span>returned<span class="w"> </span>on<span class="w"> </span>errors.<span class="w">  </span><span class="m">3</span><span class="w"> </span>is<span class="w"> </span>returned<span class="w"> </span>on<span class="w"> </span>lock<span class="w"> </span>file<span class="w"> </span>errors<span class="w"> </span>and<span class="w"> </span>when<span class="w"> </span>ptpd2<span class="w"> </span>could<span class="w"> </span>not<span class="w"> </span>be<span class="w"> </span>starteds
-<span class="w">       </span>during<span class="w"> </span>startup.<span class="w"> </span>For<span class="w"> </span>all<span class="w"> </span>other<span class="w"> </span>error<span class="w"> </span>conditions<span class="w"> </span>such<span class="w"> </span>as<span class="w"> </span>configuration<span class="w"> </span>errors,<span class="w"> </span>running<span class="w"> </span>ptpd2<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="nb">help</span><span class="w"> </span>mode<span class="w"> </span>or<span class="w"> </span>with<span class="w"> </span>no<span class="w"> </span>parameters,<span class="w"> </span>on<span class="w"> </span>self<span class="w"> </span>shuto
-<span class="w">       </span>run<span class="w"> </span>ptpd2<span class="w"> </span>as<span class="w"> </span>non-root<span class="w"> </span>-<span class="w">  </span><span class="m">1</span><span class="w"> </span>is<span class="w"> </span>returned.
-
-BUGS
-<span class="w">       </span>As<span class="w">  </span>of<span class="w">  </span>ptpd<span class="w">  </span><span class="m">2</span>.3.1,<span class="w">  </span>the<span class="w"> </span><span class="o">(</span>Open<span class="o">)</span>Solaris<span class="w"> </span><span class="o">(</span><span class="m">11</span><span class="o">)</span><span class="w"> </span>OS<span class="w"> </span>family<span class="w"> </span>is<span class="w"> </span>supported,<span class="w"> </span>but<span class="w"> </span>libpcap<span class="w"> </span>functionality<span class="w"> </span>is<span class="w"> </span>currently<span class="w"> </span>broken<span class="w"> </span>-<span class="w"> </span>IPv4/pcap<span class="w"> </span>and<span class="w"> </span>Ethernetl
-<span class="w">       </span>compile<span class="w"> </span>and<span class="w"> </span>run,
-<span class="w">        </span>but<span class="w"> </span>will<span class="w"> </span>not<span class="w"> </span>receive<span class="w"> </span>any<span class="w"> </span>data.
-
-<span class="w">       </span>Please<span class="w"> </span>report<span class="w"> </span>any<span class="w"> </span>bugs<span class="w"> </span>using<span class="w"> </span>the<span class="w"> </span>bug<span class="w"> </span>tracker<span class="w"> </span>on<span class="w"> </span>the<span class="w"> </span>SourceForge<span class="w"> </span>page:<span class="w"> </span>http://sourceforge.net/projects/ptpd/
-
-SEE<span class="w"> </span>ALSO
-<span class="w">       </span>ptpd2<span class="w"> </span>-H
-
-AUTHORS
-<span class="w">       </span>Gael<span class="w"> </span>Mace<span class="w"> </span>&lt;gael_mace@users.sourceforge.net&gt;
-
-<span class="w">       </span>Alexandre<span class="w"> </span>Van<span class="w"> </span>Kempen
-
-<span class="w">       </span>Steven<span class="w"> </span>Kreuzer<span class="w"> </span>&lt;skreuzer@freebsd.org&gt;
-
-<span class="w">       </span>George<span class="w"> </span>Neville-Neil<span class="w"> </span>&lt;gnn@freebsd.org&gt;
-
-<span class="w">       </span>Wojciech<span class="w"> </span>Owczarek<span class="w"> </span>&lt;wojciech@owczarek.co.uk&gt;
-
-<span class="w">       </span>ptpd2<span class="o">(</span><span class="m">8</span><span class="o">)</span><span class="w"> </span>man<span class="w"> </span>page<span class="w"> </span>was<span class="w"> </span>written<span class="w"> </span>by<span class="w"> </span>Wojciech<span class="w"> </span>Owczarek<span class="w"> </span><span class="k">for</span><span class="w"> </span>ptpd<span class="w"> </span><span class="m">2</span>.3.0<span class="w"> </span><span class="k">in</span><span class="w"> </span>November<span class="w"> </span><span class="m">2013</span>
-
-version<span class="w"> </span><span class="m">2</span>.3.1
+version<span class="w"> </span><span class="m">2</span>.3.1<span class="w">                     </span>June,<span class="w"> </span><span class="m">2015</span><span class="w">                          </span>ptpd2<span class="o">(</span><span class="m">8</span><span class="o">)</span>
 </pre></div>
 </div>
 </section>
@@ -1026,9 +818,9 @@ version<span class="w"> </span><span class="m">2</span>.3.1
 <h2 id="id5"><span class="section-number">12.2.4. </span>综合示例<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <section id="id6">
 <h3 id="id6"><span class="section-number">12.2.4.1. </span>命令行参数<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<p>下面示范如何通过ptpd2，将master的网卡时间同步到slave的网卡时间和系统时间。用户需要保证master设备和slave设备之间网络联通。</p>
+<p>下面示范如何通过 <code class="docutils literal notranslate"><span class="pre">ptpd2</span></code>，将master的网卡时间同步到slave的网卡时间和系统时间。用户需要保证master设备和slave设备之间网络连通。</p>
 <p>Master端执行如下命令:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ptp4l<span class="w"> </span>-P<span class="w"> </span>-2<span class="w"> </span>-H<span class="w"> </span>-i<span class="w"> </span>dwceqos1<span class="w"> </span>-m<span class="w"> </span>-l<span class="w"> </span><span class="m">7</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E10_Timesync/timesync_sample/third_party/bin/ptp4l<span class="w"> </span>-P<span class="w"> </span>-2<span class="w"> </span>-H<span class="w"> </span>-i<span class="w"> </span>dwceqos1<span class="w"> </span>-m<span class="w"> </span>-l<span class="w"> </span><span class="m">7</span>
 </pre></div>
 </div>
 <p>Slave端执行如下命令:</p>

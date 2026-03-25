@@ -28,10 +28,13 @@ This annotation only illustrates the use of 1 MIPI RX interface as an example, b
 
 For the convenience of viewing Camera access data, this sample also supports using the hbplayer tool to view the data stream online (add the -s 1 parameter).
 
+MIPI RX data also supports being bypassed to MIPI TX via IDI, connecting to an external RX device.
+
 
 Code Location and Directory Structure
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
+The sample code location is as follows:
 
 ======================= ===================================================================================== =======================================================================================================
 \                       Description                                                                           Notes
@@ -45,11 +48,11 @@ Code structure          camera_sample
 
                         ├── cfg                                                                                            
 
-                        ├── common.mk                                                                            commom.mk is the build rule, including deployment;
+                        ├── common.mk                                                                         common.mk is the build rule, including deployment;
 
                         ├── extra.mk
 
-                        ├── Kconfig
+                        ├── Kconfig                                                                           Kconfig is the build system configuration, which can be configured to be included in the overall build;
 
                         ├── Makefile
 
@@ -59,7 +62,7 @@ Code structure          camera_sample
 
                         ├── scripts 
 
-                        └── src                                                                                  src contains the sample source code, with the entry point being main();
+                        └── src                                                                               src contains the sample source code, with the entry point being main();
                              ├── camera_sample.c 
 
                              └── Makefile
@@ -187,8 +190,6 @@ Running Method
 
 Explanation of Runtime Parameters
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-
-Please provide the full text for a complete translation.
 
 The sample runtime parameters are as follows:
 
@@ -323,7 +324,7 @@ After running, the following will occur: The first 10 frames of image data will 
 
 You can view and use the above raw data.
 
-If you need to dump the normal brightness raw image from the CIM, you need to configure the CIM DDR to ISP in the vpm_config.json. For specific configuration of vpm_config.json, refer to :ref:`vpm channel configuration <vpm_channel_configuration>`.
+If you need to dump the normal brightness raw image from the CIM, you need to configure the CIM DDR to ISP in the vpm_config.json. For specific configuration of vpm_config.json, refer to :ref:`VPS Channel Configuration <vps_channel_configuration>`.
 
 cim ddr to isp configuration file reference is as follows:
 

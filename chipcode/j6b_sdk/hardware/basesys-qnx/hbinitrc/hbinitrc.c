@@ -43,6 +43,7 @@
 #define QNX_DRIVER_UID      1001U
 #define QNX_USER_ATTR       (PROCMGR_ADN_NONROOT|PROCMGR_AOP_ALLOW|PROCMGR_AOP_INHERIT_YES|PROCMGR_AID_EOL)
 #define QNX_DRIVER_ATTR     (PROCMGR_ADN_NONROOT|PROCMGR_AOP_ALLOW|PROCMGR_AOP_INHERIT_YES|PROCMGR_AID_MEM_PHYS|PROCMGR_AID_IO|PROCMGR_AID_EOL)
+#define INITRC_THREAD_STACK_SIZE    (64 * 1024)
 
 typedef struct send_buf
 {
@@ -89,6 +90,9 @@ typedef struct Service {
     char board_name[MAX_NAME_LEN];
     pthread_t heartbeat_thread;
     uint64_t limit_mem;
+#ifdef RECORD_BOOTTIME
+    uint64_t boottime;
+#endif
 } Service;
 
 typedef struct {
@@ -131,7 +135,11 @@ static pthread_t services_thread[MAX_SERVICES];
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static pthread_mutex_t mutex_run_state = PTHREAD_MUTEX_INITIALIZER;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
-static pthread_t monitor_service_thread, monitor_memory_thread, control_thread, heartbeat_service_thread;
+static pthread_t monitor_service_thread, control_thread, heartbeat_service_thread;
+#ifdef LOW_MEMORY_DETECT
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
+static pthread_t monitor_memory_thread;
+#endif
 void start_service(Service *local_services, bool boot_flag);
 void stop_service(Service *local_services);
 void restart_service(Service *local_services);
@@ -167,7 +175,10 @@ pthread_t start_by_thread(Service* local_services) {
     args->boot_flag = true;
 
     pthread_t thread;
-    int ret = pthread_create(&thread, NULL, thread_start, args);
+    pthread_attr_t pattr;
+    pthread_attr_init(&pattr);
+    pthread_attr_setstacksize(&pattr, INITRC_THREAD_STACK_SIZE);
+    int ret = pthread_create(&thread, &pattr, thread_start, args);
     if (ret != 0) {
         printf("pthread_create failed");
         //coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
@@ -186,6 +197,8 @@ uint64_t parse_size(const char *str) {
     //coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_02
     //coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_02
     //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+    //coverity[cert_str31_c_violation:SUPPRESS]
+    //coverity[cert_err33_c_violation:SUPPRESS]
     uint64_t tmp_value = strtoull(str, &endptr, 10);
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     while (*endptr && isspace((unsigned char)*endptr)) {
@@ -215,8 +228,8 @@ void print_log_to_file(const char *log_path, const char *format, ...) {
     FILE *log_file = fopen(log_path, "a");
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
     if (log_file) {
-        vfprintf(log_file, format, args);
-        fclose(log_file);
+        (void)vfprintf(log_file, format, args);
+        (void)fclose(log_file);
     } else {
         osal_pr_err("Failed to open log file %s\n", log_path);
     }
@@ -229,8 +242,13 @@ void print_log_to_file(const char *log_path, const char *format, ...) {
 int is_process_alive(pid_t pid) {
     char proc_path[64];
     struct stat st;
+    int32_t ret;
 
-    snprintf(proc_path, sizeof(proc_path), "/proc/%d", pid);
+    ret = snprintf(proc_path, sizeof(proc_path), "/proc/%d", pid);
+    if (ret <= 0) {
+        osal_pr_err("snprintf failed\n");
+        return -1;
+    }
 
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -262,6 +280,9 @@ void print_status(Service *local_services) {
     printf("  Id: %d %d\n", local_services->uid, local_services->gid);
     printf("  Type: %s\n", local_services->type_name);
     printf("  Limit: %ld\n", local_services->limit_mem);
+#ifdef RECORD_BOOTTIME
+    printf("  Boottime: %ldms\n", local_services->boottime);
+#endif
     printf("  Dependencies: ");
     if (local_services->dep_count == 0) {
         printf("None");
@@ -292,7 +313,7 @@ void print_status(Service *local_services) {
 void handle_command(const char *cmd) {
     char operation[16], target[50];
     int recursive = 0;
-    sscanf(cmd, "%s %s %d", operation, target, &recursive);
+    (void)sscanf(cmd, "%s %s %d", operation, target, &recursive);
 
     if (strcmp(operation, "status") == 0) {
         if (strcmp(target, "all") == 0) {
@@ -373,6 +394,7 @@ int io_write(resmgr_context_t *ctp, io_write_t *msg, iofunc_ocb_t *ocb) {
     char buffer[256];
     int nbytes = (int)resmgr_msgread(ctp, buffer, sizeof(buffer), sizeof(msg->i));
     if (nbytes == -1) return errno;
+    //coverity[cert_str31_c_violation:SUPPRESS]
     buffer[nbytes] = '\0';
 
     iofunc_attr_unlock(ocb->attr);
@@ -387,10 +409,16 @@ int io_write(resmgr_context_t *ctp, io_write_t *msg, iofunc_ocb_t *ocb) {
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
 int io_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb) {
+    int32_t ret;
     int nbytes;
     char buffer[64];
 
-    snprintf(buffer, sizeof(buffer), "%lu\n", heartcount);
+    ret = snprintf(buffer, sizeof(buffer), "%lu\n", heartcount);
+    if (ret <= 0) {
+        osal_pr_err("snprintf failed\n");
+        return -1;
+    }
+
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
     nbytes = strlen(buffer);
 
@@ -480,6 +508,8 @@ void *heartbeat_recv_thread(void *arg) {
     recv_buf_t rec_data;
     struct sigevent event;
     struct itimerspec timeout;
+    //coverity[cert_str31_c_violation:SUPPRESS]
+    //coverity[cert_err33_c_violation:SUPPRESS]
     time_t last_heartbeat_time = time(NULL);
     timer_t timer_id;
 
@@ -512,6 +542,8 @@ void *heartbeat_recv_thread(void *arg) {
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
         rcvid = MsgReceive(attach->chid, &rec_data, sizeof(rec_data), NULL);
         //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+        //coverity[cert_str31_c_violation:SUPPRESS]
+        //coverity[cert_err33_c_violation:SUPPRESS]
         now = time(NULL);
         //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
         //coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
@@ -567,11 +599,11 @@ static int check_pid_file(const char *filepath) {
     if (fscanf(fp, "%d", &pid) != 1)
         pid = -2;
 
-    fclose(fp);
+    (void)fclose(fp);
 
     fp = fopen(filepath, "w");
     if (fp != NULL)
-        fclose(fp);
+        (void)fclose(fp);
 
     return pid;
 }
@@ -588,26 +620,26 @@ int read_sysfs_value(const char *path, char *buf, size_t buflen) {
 
     FILE *fp = fopen(path, "r");
     if (fp == NULL) {
-        osal_pr_err(stderr, "Failed to open %s: %s\n", path, strerror(errno));
+        osal_pr_err("Failed to open %s: %s\n", path, strerror(errno));
         return -1;
     }
 
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
     if (fgets(buf, buflen, fp) == NULL) {
-        osal_pr_err(stderr, "Failed to read from %s: %s\n", path, strerror(errno));
-        fclose(fp);
+        osal_pr_err("Failed to read from %s: %s\n", path, strerror(errno));
+        (void)fclose(fp);
         return -1;
     }
 
     if (strcspn(buf, "\n") >= strlen(buf)) {
         osal_pr_err("empty buffer or error buffer!\n");
-        fclose(fp);
+        (void)fclose(fp);
         return -1;
     }
 
     buf[strcspn(buf, "\n")] = '\0';
 
-    fclose(fp);
+    (void)fclose(fp);
     return 0;
 }
 
@@ -635,7 +667,9 @@ void start_service(Service *local_services, bool boot_flag) {
     runmask = BIT(local_services->affinity);
     struct timespec start, now;
     char *exec_args[local_services->arg_count + 1];
-
+#ifdef RECORD_BOOTTIME
+    uint64_t record_time;
+#endif
     // If this service is running, it seems the depend is already.
     if (local_services->is_running) {
         osal_pr_info("Service %s is already running.\n", local_services->name);
@@ -669,7 +703,7 @@ void start_service(Service *local_services, bool boot_flag) {
         posix_spawnattr_setxflags(&attr, POSIX_SPAWN_EXPLICIT_CPU);
         ret = pthread_spawnattr_setrunmask_np(&attr, runmask);
         if (ret != 0)
-            osal_pr_info("%s posix_spawnattr_setrunmask failed %d\n", local_services->name, runmask);
+            osal_pr_err("%s posix_spawnattr_setrunmask failed %d\n", local_services->name, runmask);
     }
 
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -696,7 +730,7 @@ void start_service(Service *local_services, bool boot_flag) {
     posix_spawnattr_setxflags(&attr, POSIX_SPAWN_SETSCHEDPARAM);
     ret = posix_spawnattr_setschedparam(&attr, &param);
     if (ret != 0)
-        osal_pr_info("%s posix_spawnattr_setschedparam failed %d\n", local_services->name, local_services->priority);
+        osal_pr_err("%s posix_spawnattr_setschedparam failed %d\n", local_services->name, local_services->priority);
 
     if (local_services->sched != 0xFFFFU) {
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -707,7 +741,7 @@ void start_service(Service *local_services, bool boot_flag) {
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         ret = posix_spawnattr_setschedpolicy(&attr, local_services->sched);
         if (ret != 0)
-            osal_pr_info("%s posix_spawnattr_setschedpolicy failed %d\n", local_services->name, local_services->sched);
+            osal_pr_err("%s posix_spawnattr_setschedpolicy failed %d\n", local_services->name, local_services->sched);
     }
 
     if (local_services->uid != 0xFFFFU && local_services->gid != 0xFFFFU) {
@@ -732,12 +766,15 @@ void start_service(Service *local_services, bool boot_flag) {
         ret = posix_spawnattr_setxflags(&attr, POSIX_SPAWN_SETTYPEID);
         ret = posix_spawnattr_settypeid(&attr, type_id);
         if (ret != 0)
-            osal_pr_info("%s posix_spawnattr_settypeid failed %s\n", local_services->name, local_services->type_name);
+            osal_pr_err("%s posix_spawnattr_settypeid failed %s\n", local_services->name, local_services->type_name);
     }
 
     local_services->heartbeat_run_flag = true;
     if (local_services->is_heartbeat == true) {
-        (void)pthread_create(&local_services->heartbeat_thread, NULL, heartbeat_recv_thread, (void *)local_services);
+        pthread_attr_t pattr;
+        pthread_attr_init(&pattr);
+        pthread_attr_setstacksize(&pattr, INITRC_THREAD_STACK_SIZE);
+        (void)pthread_create(&local_services->heartbeat_thread, &pattr, heartbeat_recv_thread, (void *)local_services);
     }
 
     // different privilege for different process
@@ -753,7 +790,10 @@ void start_service(Service *local_services, bool boot_flag) {
             return;
         }
     }
-
+#ifdef RECORD_BOOTTIME
+    if (boot_flag == true)
+        record_time = osal_time_get_ns();
+#endif
     posix_spawnattr_setxflags(&attr, flags);
     ret = posix_spawn(&local_services->pid, exec_args[0], NULL, &attr, exec_args, NULL);
     if (ret != 0) {
@@ -775,15 +815,22 @@ void start_service(Service *local_services, bool boot_flag) {
                             (now.tv_nsec - start.tv_nsec) / 1000000;
             //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
             if (elapsed_ms >= local_services->waitfor_time) {
-                osal_pr_info("Timeout: File %s not created within %ldms\n", local_services->waitfor, local_services->waitfor_time);
+                osal_pr_err("Timeout: File %s not created within %ldms\n", local_services->waitfor, local_services->waitfor_time);
                 local_services->is_running = false;
                 break;
             }
             osal_usleep(1000);
         }
     }
-
-    snprintf(pidfile_path, sizeof(pidfile_path), "/tmp/initrc/%d.pid", local_services->pid);
+#ifdef RECORD_BOOTTIME
+    if (boot_flag == true)
+        local_services->boottime = (osal_time_get_ns() - record_time) / 1000000U;
+#endif
+    ret = snprintf(pidfile_path, sizeof(pidfile_path), "/tmp/initrc/%d.pid", local_services->pid);
+    if (ret <= 0) {
+        osal_pr_err("snprintf failed\n");
+        return;
+    }
 
     if (local_services->is_rawoneshot) {
         pid = check_pid_file(pidfile_path);
@@ -791,6 +838,7 @@ void start_service(Service *local_services, bool boot_flag) {
             waitpid(local_services->pid, NULL, 0);
             local_services->pid = pid;
             local_services->is_oneshot = false;
+            unlink(pidfile_path);
             osal_pr_info("Service: %s Get Pid:%d\n", local_services->name, pid);
         }
     }
@@ -812,7 +860,7 @@ void start_service(Service *local_services, bool boot_flag) {
         if (read_sysfs_value("/sys/class/boardinfo/hw_name", real_board_name, sizeof(real_board_name)) == 0) {
             osal_pr_info("hbinitrc get boardinfo %s\n", real_board_name);
         } else {
-            osal_pr_info("hbinitrc get boardinfo failed\n");
+            osal_pr_err("hbinitrc get boardinfo failed\n");
         }
     }
 
@@ -962,7 +1010,7 @@ void monitor_service(Service *local_services) {
 
     waitpid(local_services->pid, NULL, 0);
 
-    (void)diag_send_event_software_payload((uint16_t)ModuleId_APPInitrc, (uint16_t)EventId_LostHeartErr, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail, payload);
+    (void)diag_send_event_software_payload((uint16_t)ModuleId_Sw_AppInitrc0, (uint16_t)EventId_LostHeartErr, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail, payload);
 
     // reboot no recover
     if (strcmp(local_services->recover_command, "reboot") == 0) {
@@ -981,7 +1029,7 @@ void monitor_service(Service *local_services) {
         pid_t child_pid;
         int ret = posix_spawn(&child_pid, exec_args[0], NULL, NULL, exec_args, NULL);
         if (ret != EOK) {
-            osal_pr_info("Service %s's recover failed\n", local_services->name);
+            osal_pr_err("Service %s's recover failed\n", local_services->name);
         }
     }
 
@@ -990,7 +1038,7 @@ void monitor_service(Service *local_services) {
     stop_service(local_services);
     osal_msleep(1000);
     restart_service(local_services);
-    (void)diag_send_event_software_payload((uint16_t)ModuleId_APPInitrc, (uint16_t)EventId_LostHeartErr, (uint8_t)NCF_LEVEL, (uint8_t)EventStaSuccess, payload);
+    (void)diag_send_event_software_payload((uint16_t)ModuleId_Sw_AppInitrc0, (uint16_t)EventId_LostHeartErr, (uint8_t)NCF_LEVEL, (uint8_t)EventStaSuccess, payload);
 }
 
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
@@ -1078,13 +1126,14 @@ void parse_init_rc(const char *filename) {
         if (strncmp(line_trimmed, "service", 7) == 0) {
             current_service = &services[service_count++];
             char command_with_args[256];
-            sscanf(line_trimmed, "service %s %[^\n]", current_service->name, command_with_args);
+            (void)sscanf(line_trimmed, "service %s %[^\n]", current_service->name, command_with_args);
 
             strcpy(current_service->command, command_with_args);
 
             current_service->arg_count = 0;
             char *token = strtok(command_with_args, " ");
             while (token != NULL) {
+                //coverity[cert_str31_c_violation:SUPPRESS]
                 strcpy(current_service->args[current_service->arg_count++], token);
                 token = strtok(NULL, " ");
             }
@@ -1104,7 +1153,7 @@ void parse_init_rc(const char *filename) {
         } else if ((strncmp(line_trimmed, "class", 5) == 0) && (current_service != NULL)) {
             //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_02
             char class[MAX_NAME_LEN];
-            sscanf(line_trimmed, "class %s", class);
+            (void)sscanf(line_trimmed, "class %s", class);
             //coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
             if (strncmp(class, "early", 5) == 0) {
                 current_service->start_priority_flag = START_PRIORITY_FLAG_EARLY;
@@ -1125,7 +1174,7 @@ void parse_init_rc(const char *filename) {
             current_service = &services[service_count++];
         } else if ((strncmp(line_trimmed, "depend", 6) == 0) && (current_service != NULL)) {
             char dependency[MAX_NAME_LEN];
-            sscanf(line_trimmed, "depend service %s", dependency);
+            (void)sscanf(line_trimmed, "depend service %s", dependency);
             for (int i = 0; i < MAX_SERVICES; i++) {
                 if (strcmp(dependency, services[i].name) == 0 && \
                     services[i].start_priority_flag == current_service->start_priority_flag) {
@@ -1142,11 +1191,11 @@ void parse_init_rc(const char *filename) {
         } else if ((strncmp(line_trimmed, "heartbeat", 9) == 0) && (current_service != NULL)) {
             current_service->is_heartbeat = true;
         } else if ((strncmp(line_trimmed, "affinity", 8) == 0) && (current_service != NULL)) {
-            sscanf(line_trimmed, "affinity %d", &current_service->affinity);
+            (void)sscanf(line_trimmed, "affinity %d", &current_service->affinity);
         } else if ((strncmp(line_trimmed, "sched", 5) == 0) && (current_service != NULL)) {
-            sscanf(line_trimmed, "sched %d %d", &current_service->sched, &current_service->priority);
+            (void)sscanf(line_trimmed, "sched %d %d", &current_service->sched, &current_service->priority);
         } else if ((strncmp(line_trimmed, "id", 2) == 0) && (current_service != NULL)) {
-            sscanf(line_trimmed, "id %d %d", &current_service->uid, &current_service->gid);
+            (void)sscanf(line_trimmed, "id %d %d", &current_service->uid, &current_service->gid);
         } else if ((strncmp(line_trimmed, "waitfor", 7) == 0) && (current_service != NULL)) {
             char waitfor[MAX_NAME_LEN];
             //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
@@ -1158,7 +1207,7 @@ void parse_init_rc(const char *filename) {
             }
         } else if ((strncmp(line_trimmed, "recover", 7) == 0) && (current_service != NULL)) {
             char recover[MAX_NAME_LEN];
-            sscanf(line_trimmed, "recover %[^\n]", recover);
+            (void)sscanf(line_trimmed, "recover %[^\n]", recover);
             strcpy(current_service->recover_command, recover);
             current_service->recover_arg_count = 0;
             char *token = strtok(recover, " ");
@@ -1168,15 +1217,15 @@ void parse_init_rc(const char *filename) {
             }
         } else if ((strncmp(line_trimmed, "type", 4) == 0) && (current_service != NULL)) {
             char type[MAX_NAME_LEN];
-            sscanf(line_trimmed, "type %[^\n]", type);
+            (void)sscanf(line_trimmed, "type %[^\n]", type);
             strcpy(current_service->type_name, type);
         } else if ((strncmp(line_trimmed, "limit", 5) == 0) && (current_service != NULL)) {
             char tmp_limit[16];
-            sscanf(line_trimmed, "limit %s", tmp_limit);
+            (void)sscanf(line_trimmed, "limit %s", tmp_limit);
             current_service->limit_mem = parse_size(tmp_limit);
         } else if ((strncmp(line_trimmed, "board", 5) == 0) && (current_service != NULL)) {
             char board_name[MAX_NAME_LEN];
-            sscanf(line_trimmed, "board %[^\n]", board_name);
+            (void)sscanf(line_trimmed, "board %[^\n]", board_name);
             strcpy(current_service->board_name, board_name);
         }
     }
@@ -1193,7 +1242,7 @@ void parse_init_rc(const char *filename) {
         }
     }
 
-    fclose(file);
+    (void)fclose(file);
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
@@ -1215,8 +1264,6 @@ void start_service_by_priority(int priority) {
 
     // begin wait all this group's services start
     for (int i = 0; i < service_count; i++) {
-        //coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
-        int ret = 0;
         if (services[i].start_priority_flag != priority) {
             continue;
         }
@@ -1228,22 +1275,26 @@ void start_service_by_priority(int priority) {
             osal_msleep(1);
         }
         if (wait_timeout == 0) {
-            osal_pr_err("Service %s(%d) start failed\n", services[i].name, i);
-            //coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
-            exit(EXIT_FAILURE);
+            osal_pr_info("Service %s(%d) start not in default timeout\n", services[i].name, i);
         }
     }
 }
 
+#ifdef LOW_MEMORY_DETECT
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
 void *monitor_proc_memory(void *arg) {
+    int32_t ret;
     char proc_path[32];
     char tmp_log_path[64];
     while(1) {
         for (int i = 0; i < service_count; i++) {
             if (!services[i].is_oneshot && services[i].is_running) {
-                snprintf(proc_path, sizeof(proc_path), "/proc/%d/ctl", services[i].pid);
+                ret = snprintf(proc_path, sizeof(proc_path), "/proc/%d/ctl", services[i].pid);
+                if (ret <= 0) {
+                    osal_pr_err("snprintf failed\n");
+                    continue;
+                }
 
                 int proc_fd = open(proc_path, O_RDONLY);
                 if (proc_fd == -1) {
@@ -1259,7 +1310,11 @@ void *monitor_proc_memory(void *arg) {
                     continue;
                 }
 
-                snprintf(tmp_log_path, sizeof(tmp_log_path), "%s/%d_%s.log", PROC_LOG_PATH, services[i].pid, services[i].name);
+                ret = snprintf(tmp_log_path, sizeof(tmp_log_path), "%s/%d_%s.log", PROC_LOG_PATH, services[i].pid, services[i].name);
+                if (ret <= 0) {
+                    osal_pr_err("snprintf failed\n");
+                    continue;
+                }
                 print_log_to_file(tmp_log_path, "%ld\n", (uint64_t)proc_info.private_mem);
                 close(proc_fd);
             }
@@ -1331,12 +1386,17 @@ void *monitor_allmemory_thread(void *arg) {
         //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
         goto exit_event;
 	}
+
+    pthread_attr_t pattr;
+    pthread_attr_init(&pattr);
+    pthread_attr_setstacksize(&pattr, INITRC_THREAD_STACK_SIZE);
+
     //coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
     if (log_mode == 1) {
-        (void)pthread_create(&write_syslog_thread, NULL, write_log_thread_func, (void *)&handle);
+        (void)pthread_create(&write_syslog_thread, &pattr, write_log_thread_func, (void *)&handle);
     } else if (log_mode == 2) {
-        (void)pthread_create(&write_syslog_thread, NULL, write_log_thread_func, (void *)&handle);
-        (void)pthread_create(&write_proclog_thread, NULL, monitor_proc_memory, NULL);
+        (void)pthread_create(&write_syslog_thread, &pattr, write_log_thread_func, (void *)&handle);
+        (void)pthread_create(&write_proclog_thread, &pattr, monitor_proc_memory, NULL);
     }
 
 	while (1) {
@@ -1365,6 +1425,7 @@ exit_channal:
     //coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.1_0
 	return NULL;
 }
+#endif
 
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
@@ -1424,7 +1485,7 @@ void *service_control_thread(void *arg) {
                 POOL_FLAG_CALL_BLOCK_ERRF | POOL_FLAG_CALL_HANDLE_ERRF)) == NULL ) {
         osal_pr_err( "Unable to initialize thread pool for initrc .\n");
     //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-        return -EFAULT;
+        return NULL;
     }
     thread_pool_start(tpp);
 
@@ -1439,8 +1500,12 @@ void start_services() {
     start_service_by_priority(START_PRIORITY_FLAG_EARLY);
     start_service_by_priority(START_PRIORITY_FLAG_NORMAL);
 
+    pthread_attr_t pattr;
+    pthread_attr_init(&pattr);
+    pthread_attr_setstacksize(&pattr, INITRC_THREAD_STACK_SIZE);
+
     // creat /dev/service_ctl node
-    int ret = pthread_create(&control_thread, NULL, service_control_thread, NULL);
+    int ret = pthread_create(&control_thread, &pattr, service_control_thread, NULL);
     if (ret != 0) {
         printf("pthread_create failed");
         //coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
@@ -1500,14 +1565,18 @@ static long initrc_ioctl(struct file *filp, uint32_t cmd, ulong args)
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		pid_t* list = osal_kzalloc(sizeof(pid_t) * service_count, OSAL_KMALLOC_KERNEL);
+
 		for (int32_t i = 0; i < service_count; i++) {
+			//coverity[cert_str31_c_violation:SUPPRESS]
 			//coverity[NULL_RETURNS], ## violation reason:
+            //coverity[cert_exp34_c_violation:SUPPRESS]
 			list[i] = services[i].pid;
 		}
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if (copy_to_user((void __user *)args, (void *)list, sizeof(pid_t) * service_count))
-			osal_pr_info("Copy to user failed");
+			osal_pr_err("Copy to user failed");
+        	osal_free(list);
         //coverity[resource_leak], ## violation reason:
         //coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
 		break;
@@ -1590,7 +1659,7 @@ int main(int argc, char *argv[]) {
         printf("Open securepolicy\n");
     }
 
-    printf("Filename: %s\nSec_Mode: %d\nMonitor_memory_mode: %d", filename, sec_mode, monitor_memory_mode);
+    printf("Filename: %s\nSec_Mode: %d\nMonitor_memory_mode: %d\n", filename, sec_mode, monitor_memory_mode);
 
     (void)qnx_drv_register_ops(&cdev, "initrc", 0, &fops);
 
@@ -1600,10 +1669,16 @@ int main(int argc, char *argv[]) {
 
     print_dependencies();
 
+    pthread_attr_t pattr;
+    pthread_attr_init(&pattr);
+    pthread_attr_setstacksize(&pattr, INITRC_THREAD_STACK_SIZE);
+
+#ifdef LOW_MEMORY_DETECT
     if (monitor_memory_mode != -1)
-        (void)pthread_create(&monitor_memory_thread, NULL, monitor_allmemory_thread, (void *)&monitor_memory_mode);
-    (void)pthread_create(&monitor_service_thread, NULL, monitor_services_thread, NULL);
-    (void)pthread_create(&heartbeat_service_thread, NULL, heartbeat_services_thread, NULL);
+        (void)pthread_create(&monitor_memory_thread, &pattr, monitor_allmemory_thread, (void *)&monitor_memory_mode);
+#endif
+    (void)pthread_create(&monitor_service_thread, &pattr, monitor_services_thread, NULL);
+    (void)pthread_create(&heartbeat_service_thread, &pattr, heartbeat_services_thread, NULL);
 
     pthread_join(monitor_service_thread, NULL);
     pthread_join(control_thread, NULL);

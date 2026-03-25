@@ -1,65 +1,32 @@
 Display Application Scenarios
-=============================================
+===============================
 
-Front View Display via MIPI TX to the Vehicle System (Single IDU)
----------------------------------------------------------------------------------------------------
+Front View to Vehicle Infotainment via MIPI TX (Single IDU)
+--------------------------------------------------------------
 
--  The front view display without GDC is shown below:
+-  The display scenario for front view without GDC is shown in the figure below:
 
 .. image:: ./media_en/image4_zh_CN.png
    :align: center
    :alt:
 
--  Data stream channel:
+-  Data flow path is as follows:
 
-   + Front Camera Input->Deserializer->MIPI Rx0->ISP0->PYM0->DDR->IDU0->MIPI Tx0->Serializer->Vehicle System.
+   + Front view input -> Deserializer -> MIPI RX0 -> CIM0 -> ISP0 -> PYM0 -> DDR -> IDU0 -> MIPI TX0 -> Serializer -> Vehicle Infotainment
 
-   + 8M front camera data is processed online by CPE0, with PYM0 outputting 1080P NV12 data to DDR. IDU0 reads YUV data from DDR to Layer0 and outputs YUV422 data via MIPI CSI TX0 to the vehicle system. The vehicle system outputs the front camera data (or front camera data combined with perception results) to the display.
+   + The 8M main front view data is processed online by CPE0, and PYM0 outputs 1080P NV12 data to DDR. IDU0 reads YUV data from DDR into Layer0, then sends YUV422 data via MIPI CSI TX0 to the vehicle infotainment system, which outputs the front view data (or front view data with perception results) to the display.
 
-..   + IDU and MIPI CSI TX configuration can be referenced::ref:`单路回环sample <display_loopback_sample0-1>`.
+..   + For IDU and MIPI CSI TX configuration, refer to: :ref:`Single-loop sample <display_loopback_sample0-1>`
 
--  The front view display with GDC is shown below:
+-  The display scenario for front view with GDC is shown in the figure below:
 
 .. image:: ./media_en/image5_zh_CN.png
    :align: center
    :alt:
 
--  Data stream channel:
+-  Data flow path is as follows:
 
-   + Front Camera Input->Deserializer->MIPI Rx0->ISP0->PYM0->DDR->GDC->DDR->IDU0->MIPI Tx0->Serializer->Vehicle System.
+   + Front view input -> Deserializer -> MIPI RX0 -> CIM0 -> ISP0 -> PYM0 -> DDR -> GDC -> DDR -> IDU0 -> MIPI TX0 -> Serializer -> Vehicle Infotainment
 
-   + The vehicle system outputs the de-distorted front view data (or de-distorted front view data combined with perception results) to the display.
+   + The vehicle infotainment system outputs the dewarped front view data (or dewarped front view data with perception results) to the display.
 
-Dual Side View Display via MIPI TX to the Vehicle System (Single IDU)
----------------------------------------------------------------------------------------------------------------------------
-
--  The side view display scenario is shown below:
-
-.. image:: ./media_en/image7_zh_CN.png
-   :align: center
-   :alt:
-
--  Data stream channel:
-
-   + 4 Channels of Side Camera Inputs->MIPI Rx1->CIM1->DDR->ISP1->DDR->PYM1->DDR->IDU1->MIPI Tx1->Serializer->Vehicle System.
-
-   + IDU reads the left rear and right rear side view cameras to Layer0 and Layer1 respectively, setting the display position for each layer. The two streams of data are stitched into a 1920x2160 image and sent to the vehicle system via MIPI CSI TX1.
-
-..   + IDU and MIPI CSI TX configuration can be referenced::ref:`单路回环sample <display_loopback_sample0-1>`.
-
-Front View and Dual Side View Display via MIPI TX to the Vehicle System (Dual IDU)
----------------------------------------------------------------------------------------------------------------------------------------
-
--  The front and side view display scenario is shown below:
-
-.. image:: ./media_en/image9_zh_CN.png
-   :align: center
-   :alt:
-
--  Data stream channel:
-
-   + Front View: Front Camera Input->Deserializer->MIPI Rx0->ISP0->PYM0->DDR->GDC->DDR->IDU0->MIPI Tx0->Serializer->Vehicle System.
-
-   + Side View: 4 Channels of Side Camera Inputs->Deserializer->MIPI Rx1->CIM1->DDR->ISP1->DDR->PYM1->DDR->GDC->DDR->IDU1->MIPI Tx1->Serializer->Vehicle System.
-
-..   + IDU and MIPI CSI TX configuration can be referenced::ref:`两路回环sample <display_loopback_sample01>`.

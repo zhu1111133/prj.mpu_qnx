@@ -195,6 +195,36 @@ public:
     IndicatesType installStatus{IndicatesType::Successful};
 };
 
+class RID_FF11_FileMD5ValidationStart : public RID_MessageBaseStart
+{
+public:
+    RID_FF11_FileMD5ValidationStart()
+        : RID_MessageBaseStart{RID_FILE_MD5_VALIDATION}
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(m_start);
+        std::ignore = setValue(m_rid);
+        std::ignore = setValue(fileMD5Value);
+        return Serialzers::serialzeMsg();
+    }
+
+protected:
+    bool parseMsg(const Vector<UInt8>& buffer) override
+    {
+        STUB;
+        Bool bRet = Deserialzers::parseMsg(buffer);
+        bRet = bRet && getValue(fileMD5Value, buffer.size()); /* PRQA S 3230 EOF #RB_DEVIATION_PJ-W3_qacpp_3230 */
+        return bRet;
+    }
+
+public:
+    Vector<UInt8> fileMD5Value{};
+};
+
 class RID_FF11_FileMD5ValidationStartAck : public RID_MessageBaseStartAck
 {
 public:
@@ -211,6 +241,7 @@ public:
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_indicateStatus);
+        std::ignore = setValue(m_md5Value);
         return Serialzers::serialzeMsg();
     }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -220,6 +251,7 @@ public:
         return UDSMessage::getPayload();
     }
     IndicatesType m_indicateStatus{IndicatesType::Successful};
+    Vector<UInt8> m_md5Value{};
 };
 
 class RID_0204_DigitalSignatureStartAck : public RID_MessageBaseStartAck

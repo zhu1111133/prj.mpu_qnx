@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.2.4. Application Programming Interface (API)" href="mcu_mcallcdd_can_3_api_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -447,9 +447,9 @@
         </li>
         <li class="md-nav__item"><a href="#ar-release-revision-version" class="md-nav__link">3.2.3.3.3.3. Ar Release Revision Version</a>
         </li>
-        <li class="md-nav__item"><a href="#vendor-id" class="md-nav__link">3.2.3.3.3.4. Vendor Id</a>
+        <li class="md-nav__item"><a href="#vendor-id" class="md-nav__link">3.2.3.3.3.4. Vendor ID</a>
         </li>
-        <li class="md-nav__item"><a href="#module-id" class="md-nav__link">3.2.3.3.3.5. Module Id</a>
+        <li class="md-nav__item"><a href="#module-id" class="md-nav__link">3.2.3.3.3.5. Module ID</a>
         </li>
         <li class="md-nav__item"><a href="#sw-major-version" class="md-nav__link">3.2.3.3.3.6. Sw Major Version</a>
         </li>
@@ -660,6 +660,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -673,7 +680,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -708,14 +715,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -899,9 +913,9 @@
         </li>
         <li class="md-nav__item"><a href="#ar-release-revision-version" class="md-nav__link">3.2.3.3.3.3. Ar Release Revision Version</a>
         </li>
-        <li class="md-nav__item"><a href="#vendor-id" class="md-nav__link">3.2.3.3.3.4. Vendor Id</a>
+        <li class="md-nav__item"><a href="#vendor-id" class="md-nav__link">3.2.3.3.3.4. Vendor ID</a>
         </li>
-        <li class="md-nav__item"><a href="#module-id" class="md-nav__link">3.2.3.3.3.5. Module Id</a>
+        <li class="md-nav__item"><a href="#module-id" class="md-nav__link">3.2.3.3.3.5. Module ID</a>
         </li>
         <li class="md-nav__item"><a href="#sw-major-version" class="md-nav__link">3.2.3.3.3.6. Sw Major Version</a>
         </li>
@@ -953,7 +967,7 @@ during the linking phase.</p></td>
 code after the compilation and linking is
 completed, but the code point to a flash
 address by means of a pointer, and the data is
-usually provide during the manufacture process
+usually provided during the manufacture process
 or at a later stage.</p></td>
 </tr>
 </tbody>
@@ -968,11 +982,10 @@ or at a later stage.</p></td>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>V
-ARIANT-PRE-COMPILE</p></td>
+<tr class="row-even"><td><p>VARIANT-PRE-COMPILE</p></td>
 <td><p>This variant is only allowed to include
 parameters that are configured to be
-pre-compile time.</p></td>
+Pre-compile time.</p></td>
 </tr>
 <tr class="row-odd"><td><p>VARIANT-LINK-TIME</p></td>
 <td><p>This variant is only allowed to include
@@ -1002,13 +1015,13 @@ time, Link time and Post-build time.</p></td>
 <tr class="row-even"><td><p>CAN_VENDOR_ID</p></td>
 <td><p>Can.h</p></td>
 <td><p>196</p></td>
-<td><p>Vendor Id according to
+<td><p>Vendor ID according to
 AUTOSAR vendor list</p></td>
 </tr>
 <tr class="row-odd"><td><p>CAN_MODULE_ID</p></td>
 <td><p>Can.h</p></td>
 <td><p>80</p></td>
-<td><p>Module Id according to
+<td><p>Module ID according to
 AUTOSAR module list</p></td>
 </tr>
 <tr class="row-even"><td><p>CAN_AR_RELEASE_MAJOR_VERSION_C</p></td>
@@ -1071,7 +1084,7 @@ module.</p></td>
 <tr class="row-odd"><td><p><strong>Post-Build
 Variant
 Support</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1147,8 +1160,7 @@ Parameters</strong></p></td>
 parameters for conﬁguration the
 Timestamp feature.</p></td>
 </tr>
-<tr class="row-even"><td><p>CanMai
-nFunctionRWPeriods</p></td>
+<tr class="row-even"><td><p>CanMainFunctionRWPeriods</p></td>
 <td><p>1</p></td>
 <td><p>This container contains the parameter
 for configuring the period for cyclic
@@ -1173,9 +1185,9 @@ the referring item.</p></td>
 <td colspan="3"><p>Switches the development
 error detection and
 notification on or off.</p>
-<p>true: detection and
+<p>TRUE: detection and
 notification is enabled.</p>
-<p>false: detection and
+<p>FALSE: detection and
 notification is
 disabled.</p>
 </td>
@@ -1208,7 +1220,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1256,7 +1268,7 @@ Class</strong></p></td>
 of this module instance.</p>
 <p>If only one instance is
 present it shall have the
-Id 0.</p>
+ID 0.</p>
 </td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
@@ -1287,7 +1299,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1363,7 +1375,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1439,7 +1451,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1515,7 +1527,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1565,10 +1577,10 @@ transmission</p></td>
 Can_SetBaudrate API is
 optional.</p>
 <p>If this parameter is set
-to true the
+to TRUE, the
 Can_SetBaudrate API
 shall be supported.
-Otherwise the API is not
+Otherwise, the API is not
 supported.</p>
 </td>
 </tr>
@@ -1600,7 +1612,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1679,7 +1691,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1758,7 +1770,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1837,7 +1849,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1883,7 +1895,7 @@ Class</strong></p></td>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="3"><p>Conﬁgures the timeout
 method.</p>
-<p>Based on this selection
+<p>Based on this selection,
 a certain timeout method
 from OsHal will be used
 in the driver.</p>
@@ -1919,7 +1931,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1963,13 +1975,10 @@ Class</strong></p></td>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Conﬁgures the timeout
-method.</p>
-<p>Based on this selection
-a certain timeout method
-from OsHal will be used
-in the driver.</p>
-</td>
+<td colspan="3"><p>Specifies the maximum time
+for blocking function
+until a timeout is detected.
+Unit is seconds.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
 <td><p>AUTOSAR specification</p></td>
@@ -1999,7 +2008,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2082,7 +2091,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2171,13 +2180,13 @@ timestamp of mailbox</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2278,7 +2287,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2394,8 +2403,7 @@ SubContainers</strong></p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-odd"><td><p>CanContr
-ollerBaudrateConﬁg</p></td>
+<tr class="row-odd"><td><p>CanControllerBaudrateConﬁg</p></td>
 <td><p>1</p></td>
 <td><p>This container contains bit timing
 related Conﬁguration parameters of
@@ -2458,7 +2466,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2467,8 +2475,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -2478,8 +2485,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>ECU</p></td>
@@ -2530,13 +2536,13 @@ the configuration.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2612,7 +2618,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2657,7 +2663,7 @@ Class</strong></p></td>
 <tbody>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="3"><p>This parameter provides
-the controller ID which
+the controller ID, which
 is unique in a given CAN
 Driver. The value for
 this parameter starts
@@ -2692,7 +2698,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2771,7 +2777,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2850,7 +2856,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2927,7 +2933,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2975,9 +2981,9 @@ Class</strong></p></td>
 service
 Can_CheckWakeup() from
 the code.</p>
-<p>True: Can_CheckWakeup
+<p>TRUE: Can_CheckWakeup
 can be used.</p>
-<p>False: Can_CheckWakeup
+<p>FALSE: Can_CheckWakeup
 cannot be used.</p>
 </td>
 </tr>
@@ -3003,13 +3009,13 @@ cannot be used.</p>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -3088,7 +3094,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -3157,13 +3163,13 @@ wakeup over CAN Bus.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -3232,13 +3238,13 @@ in Loop Back Mode.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -3307,13 +3313,13 @@ BusOﬀ recovery</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -3383,13 +3389,13 @@ non-ISO.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -3468,7 +3474,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -3477,8 +3483,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -3488,8 +3493,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -3556,7 +3560,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -3634,7 +3638,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -3717,7 +3721,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -3792,7 +3796,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -3915,7 +3919,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -3993,7 +3997,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -4002,8 +4006,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -4013,8 +4016,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -4071,7 +4073,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -4080,8 +4082,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -4091,8 +4092,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -4151,7 +4151,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -4160,8 +4160,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -4171,8 +4170,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>ECU</p></td>
@@ -4229,7 +4227,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -4238,8 +4236,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -4249,8 +4246,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -4307,7 +4303,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -4316,8 +4312,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -4327,8 +4322,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -4384,7 +4378,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -4393,8 +4387,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -4404,8 +4397,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -4465,7 +4457,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -4474,8 +4466,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -4485,8 +4476,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -4546,7 +4536,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -4555,8 +4545,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -4566,8 +4555,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -4629,7 +4617,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -4638,8 +4626,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -4649,8 +4636,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -4734,7 +4720,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -4743,8 +4729,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -4754,8 +4739,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -4771,7 +4755,7 @@ ANT-POST-BUILD</p></td>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
-<th class="head"><p>CanControllerSyncSeg</p></th>
+<th class="head"><p>CanControllerFdSyncSeg</p></th>
 <th class="head"></th>
 <th class="head"></th>
 </tr>
@@ -4810,7 +4794,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -4819,8 +4803,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -4830,8 +4813,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -4885,7 +4867,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -4894,8 +4876,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -4905,8 +4886,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -4960,7 +4940,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -4969,8 +4949,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -4980,8 +4959,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -5035,7 +5013,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -5044,8 +5022,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -5055,8 +5032,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -5112,7 +5088,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -5121,8 +5097,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -5132,8 +5107,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -5230,7 +5204,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -5239,8 +5213,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -5250,8 +5223,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -5304,13 +5276,13 @@ bit rate switching.</p>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -5319,8 +5291,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -5330,8 +5301,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -5496,7 +5466,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -5505,8 +5475,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -5516,8 +5485,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>ECU</p></td>
@@ -5596,7 +5564,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -5605,8 +5573,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -5616,8 +5583,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>ECU</p></td>
@@ -5687,7 +5653,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -5696,8 +5662,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -5707,8 +5672,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>ECU</p></td>
@@ -5776,7 +5740,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -5853,7 +5817,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -5862,8 +5826,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -5873,8 +5836,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>ECU</p></td>
@@ -5930,7 +5892,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -5939,8 +5901,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -5950,8 +5911,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>–</p></td>
@@ -6007,13 +5967,13 @@ this handle.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -6090,7 +6050,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -6099,8 +6059,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -6110,8 +6069,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -6169,7 +6127,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -6178,8 +6136,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -6189,8 +6146,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -6251,7 +6207,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -6260,8 +6216,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -6271,8 +6226,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -6329,7 +6283,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -6338,8 +6292,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -6349,8 +6302,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -6376,7 +6328,7 @@ ANT-POST-BUILD</p></td>
 <tbody>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="3"><p>Enable Timestamp for the
-Hoh</p></td>
+HOH</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
 <td><p>Horizon Robotics specification</p></td>
@@ -6400,13 +6352,13 @@ Hoh</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>false</p></td>
+<td><p>FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -6415,8 +6367,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -6426,8 +6377,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -6453,7 +6403,7 @@ Name</strong></p></th>
 <tbody>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td><p>This container is only valid for HRHs and contains
-the configuration(parameters) of one hardware
+the configuration (parameters) of one hardware
 filter.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Configuration
@@ -6507,7 +6457,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -6516,8 +6466,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -6527,8 +6476,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -6602,7 +6550,7 @@ Value</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Post-Build
 Variant Value</strong></p></td>
-<td><p>true</p></td>
+<td><p>TRUE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -6611,8 +6559,7 @@ Configuration
 Class</strong></p></td>
 <td><p>Pre-compile time</p></td>
 <td><p>X</p></td>
-<td><p>VARIA
-NT-PRE-COMPILE</p></td>
+<td><p>VARIANT-PRE-COMPILE</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>Link time</p></td>
@@ -6622,8 +6569,7 @@ NT-PRE-COMPILE</p></td>
 <tr class="row-odd"><td></td>
 <td><p>Post-build time</p></td>
 <td><p>X</p></td>
-<td><p>VARI
-ANT-POST-BUILD</p></td>
+<td><p>VARIANT-POST-BUILD</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>–</p></td>
@@ -6778,23 +6724,23 @@ Value</strong></p></td>
 </table>
 </section>
 <section id="vendor-id">
-<h4 id="vendor-id"><span class="section-number">3.2.3.3.3.4. </span>Vendor Id<a class="headerlink" href="#vendor-id" title="Link to this heading">¶</a></h4>
+<h4 id="vendor-id"><span class="section-number">3.2.3.3.3.4. </span>Vendor ID<a class="headerlink" href="#vendor-id" title="Link to this heading">¶</a></h4>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
-<th class="head"><p>Vendor Id</p></th>
+<th class="head"><p>Vendor ID</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td><p>Vendor Id according to AUTOSAR vendor
+<td><p>Vendor ID according to AUTOSAR vendor
 list</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
 <td><p>AUTOSAR specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0..255</p></td>
+<td><p>0 .. 255</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>196</p></td>
@@ -6809,23 +6755,23 @@ list</p></td>
 </table>
 </section>
 <section id="module-id">
-<h4 id="module-id"><span class="section-number">3.2.3.3.3.5. </span>Module Id<a class="headerlink" href="#module-id" title="Link to this heading">¶</a></h4>
+<h4 id="module-id"><span class="section-number">3.2.3.3.3.5. </span>Module ID<a class="headerlink" href="#module-id" title="Link to this heading">¶</a></h4>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
-<th class="head"><p>Module Id</p></th>
+<th class="head"><p>Module ID</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td><p>Module Id according to AUTOSAR module
+<td><p>Module ID according to AUTOSAR module
 list</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
 <td><p>AUTOSAR specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0..255</p></td>
+<td><p>0 .. 255</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>80</p></td>
@@ -6855,7 +6801,7 @@ list</p></td>
 <td><p>AUTOSAR specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0..255</p></td>
+<td><p>0 .. 255</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>1</p></td>
@@ -6885,7 +6831,7 @@ list</p></td>
 <td><p>AUTOSAR specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0..255</p></td>
+<td><p>0 .. 255</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>0</p></td>
@@ -6915,7 +6861,7 @@ list</p></td>
 <td><p>AUTOSAR specification</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0..255</p></td>
+<td><p>0 .. 255</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
 <td><p>0</p></td>
@@ -6980,7 +6926,7 @@ list</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

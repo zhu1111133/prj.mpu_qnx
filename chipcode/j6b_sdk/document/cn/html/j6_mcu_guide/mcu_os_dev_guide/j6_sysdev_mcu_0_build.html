@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.2. MCU镜像烧写指南" href="j6_sysdev_mcu_1_img_download.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -377,6 +377,13 @@
       <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE开发手册</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -426,6 +433,20 @@
     
     
       <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -537,7 +558,7 @@ python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </s
 <ul>
 <li><p>编译product（product镜像是指完整的AUTOSAR产品镜像，需要您根据自己的工程场景自行补充BSW/RTE/SWC等相关源码，并根据您的实际工程修改编译配置文件，以解决可能遇到的编译问题）</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入Build/Autosar目录,如果使用GreenHills工具链编译</span>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入Build/Autosar目录，如果使用GreenHills工具链编译</span>
 python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 硬件板或者项目名，比如evm onebox表示地平线EVM板，默认使用GreenHills工具链编译</span>
 python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>debug<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 与上述命令等效，即默认编译为debug镜像，默认使用GreenHills工具链编译</span>
 </pre></div>
@@ -549,14 +570,14 @@ python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<sp
 <div><ul class="simple">
 <li><p>编译lite的ETAS镜像版本（假如您已有RTA-OS源码）</p></li>
 </ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入Build/Autosar目录,如果使用GreenHills工具链编译</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入Build/Autosar目录，如果使用GreenHills工具链编译</span>
 python<span class="w"> </span>build_autosar.py<span class="w"> </span>lite<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 硬件板或者项目名，比如evm onebox表示地平线EVM板，默认使用GreenHills工具链编译</span>
 </pre></div>
 </div>
 <ul class="simple">
 <li><p>编译lite的FreeRtos镜像版本</p></li>
 </ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入Build/FreeRtos目录,如果使用GreenHills工具链编译</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入Build/FreeRtos目录，如果使用GreenHills工具链编译</span>
 python<span class="w"> </span>build_freertos.py<span class="w"> </span>lite<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 硬件板或者项目名，比如evm onebox表示地平线EVM板，默认使用GreenHills工具链编译</span>
 </pre></div>
 </div>
@@ -564,7 +585,7 @@ python<span class="w"> </span>build_freertos.py<span class="w"> </span>lite<span
 </li>
 <li><p>编译SBL镜像（BootLoader镜像）</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入Build/Autosar目录,如果使用GreenHills工具链编译</span>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入Build/Autosar目录，如果使用GreenHills工具链编译</span>
 python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 默认使用GreenHills工具链编译</span>
 </pre></div>
 </div>
@@ -573,9 +594,9 @@ python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot<span 
 <li><p>所有镜像的release镜像（该镜像在保证mcu功能完整正常的前提下，只打印少数关键日志，停止打印多余日志，您可以参考其中的编译脚本，自行定制符合您需求的release镜像编译方式）</p>
 <blockquote>
 <div><p>只需要在原有输入命令的后面加入release命令，例如：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入Build/Autosar目录,如果使用GreenHills工具链编译</span>
-python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 默认使用GreenHills工具链编译</span>
-python<span class="w"> </span>build_autosar.py<span class="w"> </span>lite<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 默认使用GreenHills工具链编译</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入Build/Autosar目录，如果使用GreenHills工具链编译</span>
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>release<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 默认使用GreenHills工具链编译</span>
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>lite<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>release<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 默认使用GreenHills工具链编译</span>
 python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot<span class="w"> </span>release<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 默认使用GreenHills工具链编译</span>
 </pre></div>
 </div>
@@ -615,7 +636,7 @@ MCU_J6B_EVM_ONEBOX_V1.0.img<span class="w"> </span><span class="c1"># 最终生�
 <ol class="arabic">
 <li><p>编译系统目录结构</p>
 <blockquote>
-<div><p>编译工具位于mcu/Build/Autosar。</p>
+<div><p>编译工具位于：mcu/Build/Autosar。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Autosar
 ├──<span class="w"> </span>build_autosar.py<span class="w"> </span><span class="c1"># 编译脚本</span>
 ├──<span class="w"> </span>build_config<span class="w">     </span><span class="c1"># 编译命令对应的配置所在目录</span>

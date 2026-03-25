@@ -97,7 +97,7 @@ struct proc_dir_entry *proc_create_data(const char *name, umode_t mode,
 	}
 
 	memset(entry, 0, sizeof(*entry));
-	snprintf(entry->name, PROC_NAME_MAX, "%s", name);
+	(void)snprintf(entry->name, PROC_NAME_MAX, "%s", name);
 	entry->proc_ops = proc_ops_flag;
 	entry->data = data;
 
@@ -122,7 +122,7 @@ struct proc_dir_entry *proc_create_data(const char *name, umode_t mode,
 		memset(sys_fs, 0, sizeof(*sys_fs));
 		entry->sys_fs = sys_fs;
 
-		snprintf(sys_fs->path, sizeof(sys_fs->path), "%s/%s", PROCFS_ROOT_DIR, name);
+		(void)snprintf(sys_fs->path, sizeof(sys_fs->path), "%s/%s", PROCFS_ROOT_DIR, name);
 
 		sys_fs->self = sys_node;
 		sys_fs->nbytes = PAGE_SIZE * 4;
@@ -185,7 +185,7 @@ struct proc_dir_entry *proc_mkdir(const char *name,
 	}
 
 	memset(entry, 0, sizeof(*entry));
-	snprintf(entry->name, PROC_NAME_MAX, "%s", name);
+	(void)snprintf(entry->name, PROC_NAME_MAX, "%s", name);
 	entry->proc_ops = NULL;
 
 	osal_spin_init(&entry->d_lock);
@@ -201,7 +201,7 @@ struct proc_dir_entry *proc_mkdir(const char *name,
 
 	memset(sys_fs, 0, sizeof(*sys_fs));
 	entry->sys_fs = sys_fs;
-	snprintf(sys_fs->path, sizeof(sys_fs->path), "%s/%s", PROCFS_ROOT_DIR, entry->name);
+	(void)snprintf(sys_fs->path, sizeof(sys_fs->path), "%s/%s", PROCFS_ROOT_DIR, entry->name);
 
 	sys_fs->nbytes = PAGE_SIZE * 4;
 	sys_fs->isparam = 0;

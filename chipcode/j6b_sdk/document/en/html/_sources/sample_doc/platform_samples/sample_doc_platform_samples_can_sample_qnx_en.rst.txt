@@ -139,9 +139,9 @@ CAN2IPC Source Code Location on MCU Side: mcu/Service/HouseKeeping/can_ipc/src/h
 
 - In the source code, the hb_CAN2IPC_MainFunction function is called periodically by the OS. It internally calls the hb_CAN2IPC_Proc function to forward data from the specified CAN controller to Acore via IPC.
 
-- The three input parameters in the hb_CAN2IPC_Proc function are: the CAN controller, the ipc instance, and the virtual channel under the IPC-specified instance.
+- The three input parameters in the hb_CAN2IPC_Proc function are: the CAN controller, the IPC instance, and the virtual channel under the IPC-specified instance.
 
-The following sample code forwards CAN4 and CAN6 to Acore through channel 4 of ipc intance0 and channel 6 of intance0, respectively.
+The following sample code forwards CAN4 and CAN5 to Acore through channel 4 of IPC intance0 and channel 6 of intance0, respectively.
 
 .. code:: shell
 
@@ -188,7 +188,7 @@ Note that the etc directory contains JSON configuration files, and by default, t
 
 node.json is responsible for creating virtual CAN device nodes for CANHAL API access. Key configuration options include:
 
-- The channel_id specifies which node in the IPC configuration file ipcf_channel.json the virtual CAN device retrieves data from.
+- The channel_id specifies which node in the ipcf configuration file ipcf_channel.json the virtual CAN device retrieves data from.
 
 - The target field indicates the name of the virtual CAN device node, which CANHAL API uses to access the specified node.
 
@@ -199,30 +199,30 @@ node.json is responsible for creating virtual CAN device nodes for CANHAL API ac
         {
           "nodes" : [
             {
-             "id" : 0,
+              "id" : 0,
               "enable" : true,
               "mode_comment" : "value_table: R, W, RW",
               "mode" : "R",
               "target" : "chassis",
               "io_channel" : {
-               "device_type_comment" : "value_table: can, eth, ipcf, spi",
-               "device_type" : "ipcf",
-               "channel_id" : 0
-             },
-             "raw_protocol" : "built_1.0"
+              "device_type_comment" : "value_table: can, eth, ipcf, spi",
+              "device_type" : "ipcf",
+              "channel_id" : 0
+              },
+              "raw_protocol" : "built_1.0"
            },
            {
-             "id" : 1,
-             "enable" : false,
-             "mode_comment" : "value_table: R, W, RW",
-             "mode" : "R",
-            "target" : "radar",
-            "io_channel" : {
+              "id" : 1,
+              "enable" : false,
+              "mode_comment" : "value_table: R, W, RW",
+              "mode" : "R",
+              "target" : "radar",
+              "io_channel" : {
               "device_type_comment" : "value_table: can, eth, ipcf, spi",
-               "device_type" : "ipcf",
-               "channel_id" : 1
-             },
-             "raw_protocol" : "built_1.0"
+              "device_type" : "ipcf",
+              "channel_id" : 1
+              },
+              "raw_protocol" : "built_1.0"
            }
          ]
         }
@@ -238,43 +238,354 @@ The ipcf_channel.json maps the IPC nodes used in node.json to specific instances
             {
               "id" : 0,
               "channel" : {
-               "name" : "chassis",
-               "instance": 0,
-               "channel": 4,
-               "fifo_size": 64000,
-              "fifo_type": 0,
-               "pkg_size_max": 4096,
-               "dev_path":"/dev/ipcdrv",
-               "dev_name":"ipcdrv",
-               "recv_timeout" : 4000
-              }
-            },
-            {
-             "id" : 1,
-             "channel" : {
-                "name" : "radar",
+              "name" : "chassis",
               "instance": 0,
-               "channel": 6,
-               "fifo_size": 64000,
+              "channel": 4,
+              "fifo_size": 64000,
               "fifo_type": 0,
               "pkg_size_max": 4096,
               "dev_path":"/dev/ipcdrv",
               "dev_name":"ipcdrv",
               "recv_timeout" : 4000
-             }
+              }
+            },
+            {
+              "id" : 1,
+              "channel" : {
+              "name" : "radar",
+              "instance": 0,
+              "channel": 6,
+              "fifo_size": 64000,
+              "fifo_type": 0,
+              "pkg_size_max": 4096,
+              "dev_path":"/dev/ipcdrv",
+              "dev_name":"ipcdrv",
+              "recv_timeout" : 4000
+              }
             }
-        ]
+          ]
         }
 
-The channels.json specifies the IPC configuration file, and users generally do not need to modify it.
+The channels.json specifies the ipcf configuration file, and users generally do not need to modify it.
 
 .. code:: shell
 
         {
           "io_channels" : {
-           "ipcf" : "./config/ipcf_channel.json"
-         }
+          "ipcf" : "./config/ipcf_channel.json"
+          }
         }
+
+API description
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+Basic features of the CanHal API:
+
+- Supports multi-channel parallel transmission. CanHal determines from which CAN channel to get data via the target parameter.
+
+- Supports multiple processes. Each process can read CAN data from different channels. However, multiple processes or threads reading data from the same CAN channel are not supported.
+
+- Supports obtaining CAN frame data by passing in the target parameter (core function).
+
+- Supports obtaining raw data by passing in the target parameter (debugging function, currently not enabled).
+
+- Supports sending raw data by passing in the target parameter (debugging function, currently not enabled).
+
+- Supports sending CAN frame data by passing in the target parameter (debugging function, currently not enabled).
+
+- Supports CAN/CANFD type data.
+
+- Since the forwarded data comes from the MCU side, the Acore CanHal must work together with the MCU-side firmware. The MCU firmware configures which CAN channels to forward and the forwarding period, and so on.
+
+The pseudocode for Acore applications to obtain MCU-side CAN frames through CanHal is as follows:
+
+.. code:: shell
+
+        int main(int argc, char *argv[])
+        {
+            canInit();
+            while(Is_running)
+            {
+                struct canframe *frame = malloc(MAX_RX_BUF_SIZE);
+                canRecvMsgFrame(target, frame, &pack);
+                printf("*********************************************\n");
+                printf("[%s] [pack]length: %d soc_ts: %ld mcu_ts: %ld\n", target, pack.data_num, pack.soc_ts, pack.mcu_ts);
+                struct canframe *frame_1 = frame;
+                for (int frame = 0; frame < pack.data_num; frame++)
+                {
+                    /*Echo received data info*/
+                    printf("[canhal_get] [%s] [canframe] canid is 0x%08x timestamp is 0x%lx data is:\n",\
+                            target, frame_1->canid,frame_1->time_stamp);
+                    for(int byte = 0; byte < frame_1->len; byte++){
+                        printf(" 0x%x ",frame_1->data[byte]);
+                    }
+                    printf("\n");
+                    frame_1++;
+                }
+                free(frame);
+            }
+            canDeInit();
+            return 0;
+        }
+
+- First, call canInit() to complete initialization. Then call canRecvMsgFrame() to obtain a packet of CAN data from the specified channel. The target parameter is the channel name configured in the JSON file.
+
+- Among them, the pack information contains the information of this packet of data, including the number of CAN frames, the MCU-side timestamp, and the Acore-side monotonic timestamp.
+
+- CanHal parses CAN frames from this packet of IPC data, and users read all CAN frames through the frame pointer.
+
+- Finally, call canDeInit() to release resources.
+
+The specific descriptions of each CanHal API are as follows:
+
+canInit
+"""""""""""""""""
+
+[Function declaration]
+
+int canInit();
+
+[Parameter description]
+
+- N/A
+
+[Return value]
+
+- 0: Success
+
+- Non-zero: Failure, returns error code
+
+..
+
+[Function description]
+
+Initialization of the task, allocation of related resources
+
+[Sample code]
+
+.. code:: c
+
+   ret = canInit();
+   if (ret < 0)
+   {
+      printf("INIT ERROR!\n");
+      return ret;
+   }
+
+canDeInit
+"""""""""""""""""
+
+[Function declaration]
+
+void canDeInit();
+
+[Parameter description]
+
+- [IN] N/A
+
+..
+
+[Return value]
+
+- N/A
+
+..
+
+[Function description]
+
+Function de-initialization, releasing related resources
+
+[Sample code]
+
+.. code:: c
+      
+   ret = canInit();
+   if (ret < 0)
+   {
+      printf("INIT ERROR!\n");
+      return ret;
+   }
+   canDeInit();
+
+canRecvMsgRaw
+"""""""""""""""""
+
+[Function declaration]
+
+int canRecvMsgRaw(const char \*target, uint8_t \*rx_buf, struct pack_info \*pack);
+
+[Parameter description]
+
+- [IN] target: Target node
+
+- [OUT] rx_buf: Pointer to receive data
+
+- [OUT] pack: Pointer to packet information
+
+..
+
+[Return value]
+
+- 0: Success
+
+- Non-zero: Failure, returns error code
+
+[Function description]
+
+Receive raw data (debugging function, currently not enabled)
+
+[Sample code]
+
+.. code:: c
+      
+   strcpy(target, argv[1]);
+   canRecvMsgRaw(target, rx_buf, &pack);
+
+canSendMsgRaw
+"""""""""""""""""
+
+[Function declaration]
+
+int canSendMsgRaw(const char \*target, uint8_t \*tx_buf, struct pack_info \*pack);
+
+[Parameter description]
+
+- [IN] target: Target node
+
+- [IN] tx_buf: Pointer to data to send
+
+- [IN] pack: Pointer to packet information
+
+..
+
+[Return value]
+
+- 0 or positive number: Amount of data sent successfully
+
+- Negative number: Failure
+
+..
+
+[Function description]
+
+Send raw data (debugging function, currently not enabled)
+
+[Sample code]
+
+.. code:: c
+      
+   strcpy(target, argv[1]);
+   canSendMsgRaw(target, rx_buf, &pack);
+
+canRecvMsgFrame
+"""""""""""""""""
+
+[Function declaration]
+
+int canRecvMsgFrame(const char \*target, struct canframe \*frame, struct pack_info \*pack);
+
+[Parameter description]
+
+- [IN] target: Target node
+
+- [OUT] frame: CAN frame address
+
+- [OUT] pack: Pointer to packet information
+
+..
+
+[Return value]
+
+- 0: Success
+
+- Non-zero: Failure, returns error code
+
+[Function description]
+
+Receive CAN frame data
+
+[Sample code]
+
+.. code:: c
+      
+   strcpy(target, argv[1]);
+   canRecvMsgFrame(target, frame, &pack);
+
+canSendMsgFrame
+"""""""""""""""""
+
+[Function declaration]
+
+int canSendMsgFrame(const char \*target, struct canframe \*frame, struct pack_info \*pack);
+
+[Parameter description]
+
+- [IN] target: Target node
+
+- [IN] tx_buf: Pointer to data to send
+
+- [IN] pack: Pointer to packet information
+
+..
+
+[Return value]
+
+- 0 or positive number: Amount of data sent successfully
+
+- Negative number: Failure
+
+..
+
+[Function description]
+
+Send CAN frame data (debugging function, currently not enabled)
+
+[Sample code]
+
+.. code:: c
+      
+   strcpy(target, argv[1]);
+   canSendMsgFrame(target, tx_buf, &pack);
+
+.. _CanHal_Error_code:
+
+CanHal API Error code
+"""""""""""""""""""""""""
+
+.. code:: c
+
+         ERROR_CODE_UNKNOWN = -1,                     /* unknow error                */
+         ERROR_CODE_SUCCESS = 0,                      /* no error                    */
+         ERROR_CODE_CONFIG_FILE_INVALID = -100,       /* config file invalid         */
+         ERROR_CODE_CONFIG_FILE_NOT_EXIST = -101,     /* config file not exist       */
+         ERROR_CODE_TARGET_NOT_EXIST = -200,          /* target name not exist       */
+         ERROR_CODE_IO_CHANNEL_INVALID_ID = -201,     /* io channel invalid          */
+         ERROR_CODE_IO_CHANNEL_NOT_EXIST = -202,      /* io channel not exist        */
+         ERROR_CODE_IO_CHANNEL_CONFIG_INVALID = -203, /* io channel config invalid   */
+         ERROR_CODE_IO_CHANNEL_NOT_INITED = -204,     /* io channel not inited       */
+         ERROR_CODE_IO_CHANNEL_INITED_ALREDY = -205,  /* io channel inited already   */
+         ERROR_CODE_IO_CHANNEL_INIT_FAILED = -206,    /* io channel init failed      */
+         ERROR_CODE_INIT_HAL_GROUP_FAILED = -301,     /* init hal group failed       */
+         ERROR_CODE_CONFIG_HAL_GROUP_FAILED = -302,   /* config hal group failed     */
+         ERROR_CODE_DEV_BSP_API_FAILED = -303,        /* dev bsp api failed          */
+         ERROR_CODE_DEV_NO_CHANNEL_CONFIG = -304,     /* no dev channel config       */
+         ERROR_CODE_DEV_CONFIG_NO_GROUP = -305,       /* dev config need group       */
+         ERROR_CODE_DEV_CONFIG_NO_MSGS = -306,        /* dev config need msgs        */
+         ERROR_CODE_DEV_CONFIG_NO_FILTERS = -307,     /* dev config need filters     */
+         ERROR_CODE_DEV_INITED_ALREADY = -308,        /* dev inited already          */
+         ERROR_CODE_DEV_NOT_INITED = -309,            /* dev not inited              */
+         ERROR_CODE_DEV_RECONNECT = -310,             /* dev reconnected             */
+         ERROR_CODE_BASIC_COM_LOAD_DEV_FAILED = -311, /* basic com load dev failed   */
+         ERROR_CODE_SEND_INVALID_PTR = -400,          /* send invalid pointer        */
+         ERROR_CODE_SEND_BUFFER_OVERFLOW = -401,      /* send buffer overflow        */
+         ERROR_CODE_PROTO_INVALID = -402,             /* proto invalid               */
+         ERROR_CODE_PROTO_NOT_SUPPORT = -403,         /* proto not support           */
+         ERROR_CODE_CACHE_INVALID = -404,             /* cache invalid               */
+         ERROR_CODE_CHECKSUM_ABNORMAL = -405,         /* checksum abnormal           */
+         ERROR_CODE_SEQUENCE_ABNORMAL = -406,         /* sequence abnormal           */
+         ERROR_CODE_CACHE_TOO_SMALL = -407            /* cache too small             */
+         ERROR_CODE_LATENCY_TOO_LARGE = -408,         /* transfer latency too large  */
+         ERROR_CODE_CRC_ERROR = -409                  /* checksum error*/
 
 
 API Flow Description
@@ -313,7 +624,7 @@ The pseudocode for the process of Acore application retrieving CAN frames from t
 
 - First, execute canInit() to complete the initialization, and then call canRecvMsgFrame() to retrieve the current packet of CAN data transmitted from the specified channel, where the target parameter corresponds to the channel configured in the JSON file.
 
-- The pack information contains the data about the packet, including the number of CAN frames, the timestamp on the MCU side, and the monotic timestamp on the Acore side.
+- The pack information contains the data about the packet, including the number of CAN frames, the timestamp on the MCU side, and the Monotonic timestamp on the Acore side.
 
 - CANHAL parses the CAN frames from the IPC data packet, and the user can read all the CAN frames through the frame pointer.
 
@@ -355,7 +666,7 @@ The following preparations are required:
 
 - Ensure that the MCU firmware includes the CAN2IPC service, and that the Autosar MCAL CAN driver EB configuration and deployment are completed.
 
-- Connect the MCU's CAN4 and CAN6 to the chassis and radar, respectively (Alternatively, you can use tools like tsmaster or canoe to provide fillback data).
+- Connect the MCU's CAN4 and CAN5 to the chassis and radar, respectively (Alternatively, you can use tools like tsmaster or canoe to provide fillback data).
 
 Running Guide
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -397,7 +708,7 @@ Running Result Description
    [canhal_get] [chassis] [canframe] canid is 0x00000123 timestamp is 0x30fd5b data is:
    0x1  0x2  0x3  0x4  0x5  0x6  0x7  0x8
 
-The above printout shows multiple CAN frames obtained from a single IPC transmission packet. In the pack, the length field indicates the number of CAN frames, the soc_ts field is the monotic time, and the mcu_ts is the timestamp stamped on the MCU side for the CAN frame.
+The above printout shows multiple CAN frames obtained from a single IPC transmission packet. In the pack, the length field indicates the number of CAN frames, the soc_ts field is the Monotonic time, and the mcu_ts is the timestamp stamped on the MCU side for the CAN frame.
 
 
 Notes

@@ -321,7 +321,6 @@ int main(int argc, char *argv[])
 		ret = 0;
 		if (nmsgs == 1) {
 			ret = hb_i2c_send(i2cbus, msgs[0].addr, msgs[0].buf, msgs[0].len);
-			printf("ret is %d\n",ret);
 			if (ret != 0) {
 				fprintf(stderr, "Error: i2c%d addr%02x send len %d failed\n",
 						i2cbus, msgs[0].addr, msgs[0].len);
@@ -338,8 +337,8 @@ int main(int argc, char *argv[])
 					goto err_out;
 				}
 			} else if (msgs[0].len == 2) {
-				reg_addr |= (msgs[0].buf[0] && 0xFF); 	
-				reg_addr |= (msgs[0].buf[1] && 0xFF) << 8;	
+				reg_addr |= (msgs[0].buf[1] & 0xFF);
+				reg_addr |= (msgs[0].buf[0] & 0xFF) << 8;
 				ret = hb_i2c_read_block_reg16(i2cbus, msgs[0].addr, reg_addr,
 						(char *)msgs[1].buf, msgs[1].len);
 				if (ret != 0) {

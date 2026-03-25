@@ -409,7 +409,7 @@ hb_s32 mr_audio_encoder_release(MRTaskContext *task)
 	}
 #else
 	if (inputFp != NULL) {
-		fclose(inputFp);
+		(void)fclose(inputFp);
 		inputFp = NULL;
 	}
 #endif

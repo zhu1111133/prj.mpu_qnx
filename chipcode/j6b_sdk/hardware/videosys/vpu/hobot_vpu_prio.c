@@ -626,6 +626,7 @@ int32_t vpu_prio_update_expect_process(hb_vpu_dev_t *dev, int32_t inst, hb_vpu_s
 		return 0;
 	}
 
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_01
 	if ((!dev->vpu_ctx[inst].context.encoder) &&
 		((dev->vpu_status[inst].frame_info.display_height != status->frame_info.display_height) ||
 		 (dev->vpu_status[inst].frame_info.display_width != status->frame_info.display_width))) {
