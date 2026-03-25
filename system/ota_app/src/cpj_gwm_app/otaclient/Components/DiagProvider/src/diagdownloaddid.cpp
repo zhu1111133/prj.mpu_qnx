@@ -499,44 +499,48 @@ case DID_SW_VERSION_gwm: {
 
             const UInt8 actualProgress = data[5];
             const UInt8 actualStatus = data[4];
+            bool needReboot = false;
+
+            if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)
+                && actualStatus != 0x00) {
+                OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
+                OtaPersistence::setInstallFirst97(m_paraRef.persistence, false);
+                Log_Info(m_paraRef.log) << "[DiagDownloadDid] New installation detected (status=0x"
+                                        << std::hex << static_cast<int>(actualStatus) << std::dec
+                                        << "), reset flags from previous cycle.";
+            }
 
             if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
-                // rebooted, return 100%
-                if (data.size() > 5 && data[4] == 0x00) {
-                    data[5] = 0x64;
-                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] rebooted, sent 100%.";
-                }
-            }
-            else if (actualProgress >= 0x61 && actualProgress < 0x64) {
-                data[4] = 0x02;
-                data[5] = 0x61;
-                Log_Info(m_paraRef.log) << "[DiagDownloadDid] First time >=97%, sent 97% (0x61).";
-                if (!OtaPersistence::getInstallFirst97(m_paraRef.persistence, false)) {
-                    OtaPersistence::setInstallFirst97(m_paraRef.persistence, true);
-                }
+                data[4] = 0x00;
+                data[5] = 0x64;
+                Log_Info(m_paraRef.log) << "[DiagDownloadDid] Rebooted, sent 100% (0x64).";
             }
             else if (actualProgress >= 0x64) {
-                if (OtaPersistence::getInstallFirst97(m_paraRef.persistence, true)) {
+                if (!OtaPersistence::getInstallFirst97(m_paraRef.persistence, false)) {
                     data[4] = 0x02;
-                    data[5] = 0x61; 
-                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] First time >=100%, sent 97% (0x61) to trigger reboot.";
-                    OtaPersistence::setInstallFirst97(m_paraRef.persistence, false);
+                    data[5] = 0x61;
+                    OtaPersistence::setInstallFirst97(m_paraRef.persistence, true);
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] First time >=100%, sent 97% (0x61).";
                 } else {
                     data[4] = 0x02;
                     data[5] = 0x62;
                     OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, true);
-                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Reach 100% second time, sent 98% with status 0x02, triggering reboot.";
-                    triggerReboot();
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Second time >=100%, sent 98% (0x62), will trigger reboot.";
+                    needReboot = true;
                 }
             }
+            else if (actualProgress >= 0x61) {
+                data[4] = 0x02;
+                data[5] = 0x61;
+                Log_Info(m_paraRef.log) << "[DiagDownloadDid] Progress 97-99%, sent 97% (0x61).";
+            }
             else {
-                // normal status.
-                Log_Info(m_paraRef.log) << "[DiagDownloadDid] Normal progress, sent actual value: " 
+                Log_Info(m_paraRef.log) << "[DiagDownloadDid] Normal progress, sent actual value: "
                                         << static_cast<int>(actualProgress) << "%.";
-                if (!OtaPersistence::getInstallFirst97(m_paraRef.persistence, true)) {
-                    OtaPersistence::setInstallFirst97(m_paraRef.persistence, true);
+                if (OtaPersistence::getInstallFirst97(m_paraRef.persistence, false)) {
+                    OtaPersistence::setInstallFirst97(m_paraRef.persistence, false);
                 }
-                if (!OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
+                if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
                     OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
                 }
             }
@@ -545,6 +549,10 @@ case DID_SW_VERSION_gwm: {
             promise.set_value(operationOutput);
 
             Log_Trace(m_paraRef.log) << toString(data);
+
+            if (needReboot) {
+                triggerReboot();
+            }
         }
         else {
             Log_Error(m_paraRef.log) << "m_providerPtr is Null";
