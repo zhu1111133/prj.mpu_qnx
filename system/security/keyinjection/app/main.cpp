@@ -156,6 +156,7 @@ static void KeyinjectIPCCmd(security_app::KeyInjectHandle& handle)
                     g_sec_rpmb_Msg.subfunc = subfunc;
                     g_sec_rpmb_Msg.data = result;
                     handle.ipc_send_keyinject((reinterpret_cast<uint8_t*>(&g_sec_rpmb_Msg)), sizeof(sec_rpmb_Msg_st), &ipcf_generic_ch_tx);
+                    handle.security_app_injection(payload_ptr);
                     break;
                 }
                 case 0x03: // Subfunction 03 — query injection status

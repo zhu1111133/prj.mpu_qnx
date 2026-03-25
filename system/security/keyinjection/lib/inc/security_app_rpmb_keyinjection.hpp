@@ -22,7 +22,7 @@ class KeyInjectHandle {
     // Return values for RPMB key injection operations
     enum class E_rpmb_keyinject_ret_value : uint8_t
     {
-        E_RESP_OK = 0x20,             // Operation successful
+        E_RESP_OK = 0x00,             // Operation successful
         E_KEYID_INVALID = 0x01,       // Invalid key ID
         E_KEY_TYPE_INVALID = 0x02,    // Invalid key type
         E_RESP_GENERAL_ERROR = 0x03,  // General error
@@ -62,6 +62,9 @@ class KeyInjectHandle {
 
     // Subfunction 01 for key injection 
     uint8_t security_app_subfunc01(uint8_t* f_key_payload);
+
+    // Main injection function that performs the key injection operation
+    void security_app_injection(uint8_t* f_key_payload);
 
     // Subfunction 03 for key injection 
     uint8_t security_app_subfunc03();

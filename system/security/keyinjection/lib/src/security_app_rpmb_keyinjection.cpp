@@ -216,14 +216,23 @@ uint8_t KeyInjectHandle::security_app_subfunc01(uint8_t* f_key_payload)
 {
     // Initialize key injection
     uint8_t retVal = InitKeyInjection(f_key_payload);
-    if (retVal != 0x20) {
+    if (retVal != 0x00) {
         std::cout << "InitKeyInjection failed with return value " << retVal << std::endl;
-        return retVal;
+    }
+    return retVal;
+}
+
+void KeyInjectHandle::security_app_injection(uint8_t* f_key_payload)
+{
+    // Pass pointer to payload directly, skipping metadata (3 bytes)
+    uint8_t retVal = InjectKeyIntoRPMB(f_key_payload + 3, key_len);
+        if (retVal != 0x00) {
+        std::cout << "InitKeyInjection failed with return value " << retVal << std::endl;
+    }
+    else{
+        std::cout <<"Key injection completed"<< std::endl;
     }
 
-    // Pass pointer to payload directly, skipping metadata (3 bytes)
-    retVal = InjectKeyIntoRPMB(f_key_payload + 3, key_len);
-    return retVal;
 }
 
 // Return last RPMB response for subfunction 03
