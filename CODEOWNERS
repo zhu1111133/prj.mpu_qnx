@@ -43,3 +43,6 @@ chipcode/j6b_sdk/** @mpc4/sw-arch @mpc4/bsp
 
 # Enablers
 *.rst @mpc4/Enablers
+
+# If the parent or grandparent folder name contains BYD (case insensitive)
+**/*[bB][yY][dD]*/** @mpc4/coem_sw-arch @mpc4/coem_int
