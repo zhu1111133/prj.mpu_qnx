@@ -129,6 +129,13 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     }
     case RID_VERSION_INSTALLATION_gwm: {
         // Response data of positive respone message
+        // reset flag
+        if (OtaPersistence::getInstallFirst97(m_paraRef.persistence, false)) {
+            OtaPersistence::setInstallFirst97(m_paraRef.persistence, false);
+        }
+        if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
+            OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
+        }
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Install";
 

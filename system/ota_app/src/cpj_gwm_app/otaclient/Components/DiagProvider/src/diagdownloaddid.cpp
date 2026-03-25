@@ -537,12 +537,6 @@ case DID_SW_VERSION_gwm: {
             else {
                 Log_Info(m_paraRef.log) << "[DiagDownloadDid] Normal progress, sent actual value: "
                                         << static_cast<int>(actualProgress) << "%.";
-                if (OtaPersistence::getInstallFirst97(m_paraRef.persistence, false)) {
-                    OtaPersistence::setInstallFirst97(m_paraRef.persistence, false);
-                }
-                if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
-                    OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
-                }
             }
 
             operationOutput.responseData.assign(data.begin(), data.end());
