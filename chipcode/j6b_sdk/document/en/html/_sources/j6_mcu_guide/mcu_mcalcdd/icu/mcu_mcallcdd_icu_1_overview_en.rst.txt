@@ -64,7 +64,7 @@ When the PWM channel is used as the input capture mode, the hardware has the fol
 - Support target pulse capture, high-level pulse, and low-level pulse
 - Support timestamp capture
 - Support edge counting
-- Support generating an irq req or dma req at a specified number of edge occurrences
+- Support generating an irq req or DMA req at a specified number of edge occurrences
 - Support hardware trigger pulse output
 - Each channel has its own independent clock division register
 - All channels share one interrupt

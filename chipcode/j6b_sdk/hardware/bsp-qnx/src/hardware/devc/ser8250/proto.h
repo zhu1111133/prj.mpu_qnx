@@ -43,13 +43,10 @@
 #include <variant.h>
 #include <hw/dma.h>
 #include "externs.h"
-
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 #define dma_addr_t _dma_addr_t
 #include "osal.h"
 #undef dma_addr_t
-
-
-extern struct hb_powman_pm_ops uart_pm_ops;
 
 #ifndef DEV_8250				/* Can be defined in variant.h to override default */
 typedef struct dev_8250 {
@@ -79,6 +76,7 @@ typedef struct dev_8250 {
 
 struct dev_list {
 	struct dev_list	*next;
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	DEV_8250		*device;
 	int				iid;
 };
@@ -106,6 +104,7 @@ struct dev_list {
 
 DEV_8250 *create_device(const TTYINIT* const dip);
 void ser_stty(DEV_8250* const dev);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void ser_ctrl(DEV_8250 *dev, unsigned flags);
 
 #if defined(__X86_64__)
@@ -117,8 +116,12 @@ void set_port(uintptr_t port, unsigned mask, unsigned data);
 
 int interrupt_event_handler(message_context_t * msgctp, int code, unsigned flags, void *handle);
 
-unsigned options(const int argc, char *argv[]);
+void dw8250_clear_fifos(const DEV_8250* const dev);
 
-void ser_detach_intr(DEV_8250 *dev);
+void dw8250_reinit_fifos(const DEV_8250* const dev);
+
+int serial8250_request_dma(DEV_8250*  dev);
+
+unsigned options(const int argc, char *argv[]);
 
 #endif /* PROTO_H_ */

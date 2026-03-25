@@ -1,0 +1,14 @@
+menu "librtcclock"
+
+config HB_PKG_LIBRTCCLOCK
+    depends on  HB_COMP_HARDWARE
+    select HB_PKG_LIBOF
+    bool "Build librtcclock driver"
+    default y
+
+config HB_PKG_LIBRTCCLOCK_PATH
+    depends on HB_PKG_LIBRTCCLOCK
+    string "Path to librtcclock driver"
+    default "hardware/basesys-qnx/librtcclock"
+
+endmenu

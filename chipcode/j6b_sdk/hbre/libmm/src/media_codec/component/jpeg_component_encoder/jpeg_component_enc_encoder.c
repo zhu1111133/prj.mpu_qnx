@@ -1060,6 +1060,7 @@ static JpgRet encodeJpg(ComponentImpl *com, PortContainerYuv *in, PortContainerE
 	}
 
 	if ((in->last == TRUE) && (ctx->stateDoing == FALSE)) {
+		//coverity[cert_exp34_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_exp34_01
 		return processLastInputFrame(com, in, out, outBuf);
 	}
 
@@ -1079,7 +1080,7 @@ static JpgRet encodeJpg(ComponentImpl *com, PortContainerYuv *in, PortContainerE
 			ctx->stateDoing = FALSE;
 			return ret;
 		}
-
+		//coverity[cert_exp34_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_exp34_01
 		ret = processPreEncoding(com, in, out, outBuf);
 		if (ret != JPG_RET_SUCCESS) {
 			JLOG(ERR, "%s[core%02d]%02d Fail to process preencoding.\n",

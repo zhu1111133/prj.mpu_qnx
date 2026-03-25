@@ -21,7 +21,7 @@ J6的Sensor接入属于图像处理子系统中的Camera部分，各模块间有
 
 - 用户层封装为libcam，其代码仓库位于: hbre/camsys/libcam。
 
-- 驱动层则由各子模块驱动实现，代码位于kernel: hobot-drivers/camsys。
+- 驱动层则由各子模块驱动实现，代码位于: hardware/camsys。
 
 - libcam内有多个so库，用于灵活适配接入多种Sensor接入场景：
 
@@ -624,8 +624,7 @@ Sensor的同步方式也有多种，为使得输出图像到J6时的时间一致
    外设配置: 调试可用software的trigger_mode，实际验证还需连接外设使能同步。
 
 
-.. |image0| image:: media/image1.jpeg
-
+.. |image0| image:: media/image1_6b.png
 
 .. |image1| image:: media/image2.jpeg
 

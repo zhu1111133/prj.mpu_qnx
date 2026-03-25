@@ -608,26 +608,17 @@ static void reserved_uboot_memory(void *blob)
 
 int ft_board_setup(void *blob, struct bd_info *bd)
 {
-#ifdef __QNX__
-	struct fdt_memory console_tables;
-#endif
 	int ret;
 	/*
 	 * Add a subnode(membuff) under the soc node
 	 */
 #ifdef CONFIG_CONSOLE_RECORD
 	membuff_setup(blob);
-#ifdef __QNX__
-	console_tables.start = (u64)(gd->console_out.start);
-	console_tables.end = (u64)(gd->console_out.start) + CONFIG_CONSOLE_RECORD_OUT_SIZE - 1;
-	fdtdec_add_reserved_memory(blob, "bootloader-recoder", &console_tables, NULL, 0, NULL, 0);
-#else
 #if defined(CONFIG_HOBOT_CONSOLE_RECORD) && (CONFIG_CONSOLE_RECORD_OUT_ADDR > 0)
 	debug("Kernel dts to reserve this region\n");
 #else
 	fdt_add_mem_rsv(blob, (uintptr_t) gd->console_out.start,
 	                (uint64_t)CONFIG_CONSOLE_RECORD_OUT_SIZE);
-#endif
 #endif
 #endif
 #if defined(CONFIG_FDT_FIXUP_PARTITIONS)

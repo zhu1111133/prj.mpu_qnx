@@ -1,6 +1,9 @@
-/*
- * Copyright 2022 - 2023, Horizon Robotics
- */
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2023 -2023 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ ***/
 /**
  * @file hb_st_server.c
  *
@@ -67,30 +70,40 @@ static int fbe_get_key(uint8_t raw_key[FSCRYPT_MAX_KEY_SIZE])
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 int main(int argc, char *argv[])
 {
-    uint8_t key[FSCRYPT_MAX_KEY_SIZE];
-    char *name = "fbe_key";
+	uint8_t key[FSCRYPT_MAX_KEY_SIZE];
+	char *name = "fbe_key";
+	size_t written = 0;
+	int err = 0;
 
-    if (argc != 1) {
-        printf("Usage: %s <no argument>\n", argv[0]);
-        return 1;
-    }
+	if (argc != 1) {
+	printf("Usage: %s <no argument>\n", argv[0]);
+	return 1;
+	}
 
-    int ret = fbe_get_key(key);
-    if (ret != 0) {
-        printf("Failed to generate key\n");
-        return 1;
-    }
+	int ret = fbe_get_key(key);
+	if (ret != 0) {
+	printf("Failed to generate key\n");
+	return 1;
+	}
 
-    //coverity[misra_c_2012_rule_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
-    FILE *fp = fopen(name, "wb");
-    if (fp == NULL) {
-        printf("Failed to open file\n");
-        return 1;
-    }
+	//coverity[misra_c_2012_rule_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
+	FILE *fp = fopen(name, "wb");
+	if (fp == NULL) {
+	printf("Failed to open file\n");
+	return 1;
+	}
 
-    fwrite(key, 1, FSCRYPT_MAX_KEY_SIZE, fp);
-    fclose(fp);
+	written = fwrite(key, 1, FSCRYPT_MAX_KEY_SIZE, fp);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (written != FSCRYPT_MAX_KEY_SIZE) {
+		printf("fwrite error\n");
+		err = 1;
+	}
+	if(fclose(fp) != 0) {
+		printf("fclose error\n");
+		err = 1;
+	}
 
-    return 0;
+	return err;
 }
 

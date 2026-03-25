@@ -9,7 +9,7 @@ This sample implements the access and processing of single and multiple VIO chan
 Software Architecture Description
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-Call the VIO API to implement the entire data path, enabling multiple camera inputs. It also allows dumping of images from each input.
+Call the VIO API to implement the entire data channel, enabling multiple camera inputs. It also allows dumping of images from each input.
 The software control diagram is as follows:
 
 .. image:: media_en/vio_scenario_sample/vio_scenario_sample_soft.png
@@ -22,10 +22,10 @@ The hardware connection relationships are already marked in the diagrams for eac
 
 .. note::
 
-    Running the sample requires that the hardware peripherals adhere to the hardware connectivity described in the scenario diagram. \
-		If the current hardware setup does not match, you must either modify the configuration file ``hb_j6dev.json`` according to your actual \
-		hardware connections or replace the peripheral hardware accordingly. For guidance on modifying the configuration file, \
-		refer to the section: ::doc:`VIN Configuration  <../../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_vin_en>`
+	Running the sample requires that the hardware peripherals adhere to the hardware connectivity described in the scenario diagram. \
+	If the current hardware setup does not match, you must either modify the configuration file ``hb_j6dev.json`` according to your actual \
+	hardware connections or replace the peripheral hardware accordingly. For guidance on modifying the configuration file, \
+	refer to the section: ::doc:`VIN Configuration  <../../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_vin_en>`
 
 1V Scenario is as follows:
 
@@ -309,12 +309,11 @@ Module: Lianchuang Module OVX8D, IMX623, LONGHORN-ISX031.
 
 Connection method:
 
-One OVX8D FOV120 is connected to the board's DES1 via the C port of a 4-in-1 cable harness;
+The OVX8D FOV120 is connected to the DES1 on the board via the C port of the 4-in-1 cable;
 
-The IMX623 FOV60 is connected to the DES1 on the board through port D of the 4-in-1 harness.
+The IMX623 FOV60 is connected to the DES1 on the board through the D port of the 4-in-1 harness;
 
-Four ISX031 units are connected to the DES2 on the board through ports A, B, C, and D of the 4-in-1 harness.
-
+The four ISX031 sensors are connected to the DES2 on the board through ports A, B, C, and D of the 4-in-1 harness.
 
 Board Deployment and Configuration
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -364,18 +363,18 @@ vio_scenario_sample: Application name.
 
 The following table describes the specific parameters:
 
-================ ================================================================================= ================
-   Parameter                             Description                                                 Mandatory
-================ ================================================================================= ================
-  -v                Specifying the VIO configuration file.                                               Yes
-  -c                Specifying the camera configuration file.                                            Yes
-  -m                Pipeline mask, bit 0 represents pipe0, bit 1 represents pipe1, and so forth.        Yes
-  -l                Loops for acquiring the number of data frames.                                      No
-  -s                Enabling dump, indicating the number of frames to be saved.                         No
-  -t                Execution time in milliseconds. Not recommended to use together with the -l         No
-  -e                Hbplayer show, -1: off; > 0: layer                                                  No
-  -r                Enabling recovery mode, 0: off; 1: enable, default is 0                             No
-================ ================================================================================= ================
+================ ======================================================================================== ================
+Parameter        Usage                                                                                     Required
+================ ======================================================================================== ================
+``-v``           Specify the VIO configuration file                                                        Yes
+``-c``           Specify the camera configuration file                                                     Yes
+``-m``           Pipeline mask; bit0 represents pipeline0, bit1 represents pipeline1, etc.                 Yes
+``-l``           Number of frames to loop and retrieve                                                     No
+``-s``           Enable dump; specifies the number of frames to save to the current run directory          No
+``-t``           Program running time (in milliseconds; not recommended to use with ``-l``, use only one)  No
+``-e``           Specify hbplayer display PYM ds layer; if not set or default is -1, hbplayer not used     No
+``-r``           Enable self-recovery mode; 0: disabled, 1: enabled; default is 0 (disabled)               No
+================ ======================================================================================== ================
 
 For example, the 1V test command above:
 
@@ -386,7 +385,7 @@ For example, the 1V test command above:
 		-c /app/sample/S83_Sample/S83E04_Module/vio_scenario_sample/cfg/case_j6evm/1V_OVX8D_RX0/hb_j6dev_plus.json -m 1 -l 1000 -s 10
 
 
-``-v`` parameter is ``/app/sample/S83_Sample/S83E04_Module/vio_scenario_sample/cfg/Scenario_1V_cpe0_sen_cim0_isp0_pym0_mode2_sample/vpm_config.json``, representing the location of the VIO configuration file. The specific configurations within the json can be referred to in the :ref:`VPS Configuration <vps_config_description>`;
+``-v`` parameter is ``/app/sample/S83_Sample/S83E04_Module/vio_scenario_sample/cfg/Scenario_1V_cpe0_sen_cim0_isp0_pym0_mode2_sample/vpm_config.json``, representing the location of the VIO configuration file. The specific configurations within the json can be referred to in the :ref:`VPM Configuration <vps_config_description>`;
 
 ``-c`` parameter is ``/app/sample/S83_Sample/S83E04_Module/vio_scenario_sample/cfg/case_j6evm/1V_OVX8D_RX0/hb_j6dev_plus.json``, representing the location of the camera configuration file. The specific configurations within the json can be referred to in the J6X :ref:`Camera Configuration <vin_config>`;
 
@@ -412,7 +411,7 @@ When the program is running, you can see the frame rate for each IP using the fo
 
     cat  /sys/class/vps/flow/fps
 
-The above command can only be executed once per second or more. Executing it too quickly will result in the frame rate data becoming 0.
+This command should be executed with an interval of at least one second. Executing it too frequently may result in zero frame rate readings.
 
 1V Test Results:
 
@@ -459,9 +458,9 @@ If you choose to view images using the hbplayer tool, hbplayer will continue to 
 
 In other scenarios, the behavior of using the ``-r`` parameter to select whether to enable self-recovery mode is similar, and will not be elaborated further.
 
-Running Change Instructions
+Runtime Modifiable Settings
 """"""""""""""""""""""""""""""""""
-Frame Rate Change
+Frame Rate Adjustment
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
@@ -558,8 +557,6 @@ The dumped data is saved in the current directory. For example, after executing 
 
 Taking ``960x640_pipe5_pym_ds1_f2_roi_2.yuv`` as an example, the filename specifically represents a 960 wide by 640 high image output from the pipe5 PYM ds1 layer, for the 2nd frame (f2), corresponding to a loop count of 2 (roi_2).
 
-
-Taking ``1920x1080_pipe5_pym_ds1_f2_roi_2.yuv`` as an example, the filename specifically represents a 1920 width and 1080 height image output from the pipe5 PYM ds1 layer, for the 2nd frame (f2), corresponding to a loop count of 2 (roi_2).
 It should be noted that due to convergence time, the first few frames of each pipe may exhibit poor quality, which is a normal phenomenon. The specific number of frames also varies with the actual module. Users can focus on and use the subsequent normal frames.
 
 Additionally, since the actual allocation of the buffer requires 16-byte alignment, when the image dimensions set in the user configuration file are not 16-byte aligned, the dumped image will have invalid data on the right side, \

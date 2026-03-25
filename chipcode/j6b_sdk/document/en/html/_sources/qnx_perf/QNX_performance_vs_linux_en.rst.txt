@@ -129,7 +129,7 @@ This behavior in QNX slows down the malloc interface, but it reduces runtime dyn
 memcpy
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
--  In QNX, memcpy lacks Aarch64 optimizations, resulting in poor performance for addresses that are not 4-byte aligned.
+-  In QNX, memcpy lacks AArch64 optimizations, resulting in poor performance for addresses that are not 4-byte aligned.
 
 -  In the test program, there are two buffers: the source and destination buffers are both filled with non-zero data (because Linux optimizes for zero data).
 
@@ -231,9 +231,7 @@ QNX's memmove is slower than Linux's.
 4K Page Issue
 --------------------------------------------------------
 
-The J6x Linux system is configured with 64KB pages, whereas QNX only supports 4KB pages. When accessing large memory blocks, this results in more TLB misses and increases CPU utilization.
-
-For comparison in the J6 Linux 7V Pilot application: 64KB (70.77%) vs 4KB(79.49%).
+Horizon J6X Linux system is configured with 64KB pages, whereas QNX only supports 4KB pages. When accessing large memory blocks, this results in more TLB misses and increases CPU utilization.
 
 It is expected that, in real-world scenarios, QNX will have roughly 10% higher CPU usage compared to Linux due to the 4K page issue.
 
@@ -260,6 +258,7 @@ In QNX, when passing data for operations like ioctl, the first- and second-level
 libhbmem Dynamic Allocation Issue
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 On QNX, each hbmem memory allocation involves four IPC operations, resulting in higher overhead for small memory allocations compared to Linux.
+
 - Time consumption of hb_mem_alloc_com_buf allocation
 
 +------+--------------+--------------+-------+
@@ -287,6 +286,7 @@ QNX Network Protocol Stack Performance Issue
 ----------------------------------------------------------------------------------------
 
 The network protocol stack performance in QNX is inferior to that in Linux.
+
 - When compiling libzmq and using its perf test program, the comparison results are as follows:
 
 +----------------+---------------+---------------+-------------------------------------------------+
@@ -312,9 +312,7 @@ The network protocol stack performance in QNX is inferior to that in Linux.
 High-Precision Clock Issue
 --------------------------------------------------------------------------------
 
-In Linux, interfaces such as clock_nanosleep and timer are implemented based on a high-precision clock, so clock_nanosleep can achieve microsecond-level accuracy.
-In QNX, interfaces like clock_nanosleep, usleep, and select do not support high-precision clocks; their accuracy depends on the system tick (default 1ms), so the jitter of these sleep interfaces can exceed 2ms.
-The only way to use a high-precision clock in QNX is via the TIMER_TOLERANCE mechanism of POSIX timers.
+In Linux, interfaces such as clock_nanosleep and timer are implemented based on a high-precision clock, so clock_nanosleep can achieve microsecond-level accuracy.In QNX, interfaces like clock_nanosleep, usleep, and select do not support high-precision clocks; their accuracy depends on the system tick (default 1ms), so the jitter of these sleep interfaces can exceed 2ms.The only way to use a high-precision clock in QNX is via the TIMER_TOLERANCE mechanism of POSIX timers.
 
 .. code:: diff
 
@@ -361,3 +359,9 @@ QNX Performance Optimization Recommendations
 .. |image0| image:: media_en/qnx.ipc.png
    :width: 5.75in
    :height: 2.75in
+
+
+Additional Notes
+----------------
+
+The performance tests in this document are based on a Arm Cortex-A78AE 2.0GHz system. Data on different SoCs may vary and is intended solely for comparison between QNX and Linux, not as specific performance figures for any particular SoC.

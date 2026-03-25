@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="2.2. CAN" href="can.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -161,7 +161,7 @@
       <ul class="md-tabs__list">
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X开发板系统软件用户手册</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X开发板用户手册</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">2. </span>镜像烧写工具使用</a></li>
       </ul>
     </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../index.html" class="md-nav__link">J6X开发板用户手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -218,10 +218,51 @@
       
         
 <nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-dvb-user-j6-dvb-user-image-burning-uart--page-root" class="md-nav__link">2.1. UART</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">2.1.1. 烧录准备</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">2.1.2. 脚本自带说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#acoreu-bootflash" class="md-nav__link">2.1.3. 空板烧录（ACORE启动到U-Boot进行FLASH镜像刷写）</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">2.1.4. 使用举例</a>
+        </li></ul>
+            </nav>
+        </li>
   </ul>
 </nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">2.1.1. 烧录准备</a>
       
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">2.1.2. 脚本自带说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#acoreu-bootflash" class="md-nav__link">2.1.3. 空板烧录（ACORE启动到U-Boot进行FLASH镜像刷写）</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id3" class="md-nav__link">2.1.4. 使用举例</a>
+      
+    
+    </li></ul>
     
     </li>
     <li class="md-nav__item">
@@ -265,13 +306,6 @@
     
     
       <a href="../j6_dvb_user_camera_usage.html" class="md-nav__link">5. 摄像头使用方法</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../j6_dvb_bench_tools_qnx.html" class="md-nav__link">6. 静态指标工具介绍</a>
       
     
     </li></ul>
@@ -354,6 +388,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -366,7 +414,20 @@
               <div class="md-sidebar__inner">
                 
 <nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-dvb-user-j6-dvb-user-image-burning-uart--page-root" class="md-nav__link">2.1. UART</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">2.1.1. 烧录准备</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">2.1.2. 脚本自带说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#acoreu-bootflash" class="md-nav__link">2.1.3. 空板烧录（ACORE启动到U-Boot进行FLASH镜像刷写）</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">2.1.4. 使用举例</a>
+        </li></ul>
+            </nav>
+        </li>
   </ul>
 </nav>
               </div>
@@ -378,16 +439,114 @@
             
   <section id="uart">
 <h1 id="j6-dvb-user-j6-dvb-user-image-burning-uart--page-root"><span class="section-number">2.1. </span>UART<a class="headerlink" href="#j6-dvb-user-j6-dvb-user-image-burning-uart--page-root" title="Link to this heading">¶</a></h1>
-<p>在单板无法正常启动时，可以使用uart启动到uboot下，再使用fastboot烧录所需镜像。</p>
-<p>烧录准备：</p>
+<p>在单板无法正常启动时，可以使用UART启动到U-Boot下，再使用fastboot烧录所需镜像。</p>
+<section id="id1">
+<h2 id="id1"><span class="section-number">2.1.1. </span>烧录准备<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>调整板上DIP开关至UART启动模式，波特率921600，具体可参看 <a class="reference internal" href="../j6_dvb_user_quick_start.html"><span class="doc">快速部署指南</span></a> 。</p></li>
 <li><p>下载并解压发布包。</p></li>
-<li><p>找到xmodem_tools目录并执行如下命令启动到uboot（COM1:MCU串口，COM2:Acore串口）：</p></li>
+<li><p>找到xmodem_tools目录，里面包含UART下载相关文件如下：</p></li>
 </ol>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>xmodem_sbl_boot.py<span class="w"> </span>j6b_sbl_xmodem_config.json<span class="w"> </span>COM1<span class="w"> </span>COM2
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>xmodem_sbl_boot.py<span class="w">                </span><span class="c1"># xmodem下载脚本</span>
+j6b_sbl_xmodem_config.json<span class="w">        </span><span class="c1"># 下载配置文件（默认使用）</span>
+j6b_secure_xmodem_config.json<span class="w">     </span><span class="c1"># (Secure)OHP之前版本下载配置文件</span>
+j6b_secure_ohp_xmodem_config.json<span class="w"> </span><span class="c1"># (Secure)OHP版本下载配置文件</span>
 </pre></div>
 </div>
+<p>该工具可以在自动下载的同时打印串口输出的log，并兼容Linux/Windows平台。</p>
+</section>
+<section id="id2">
+<h2 id="id2"><span class="section-number">2.1.2. </span>脚本自带说明<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>xmodem_sbl_boot.py<span class="w"> </span>-h
+
+usage:<span class="w"> </span>xmodem_sbl_boot.py<span class="w"> </span><span class="o">[</span>-h<span class="o">]</span><span class="w"> </span><span class="o">[</span>-m<span class="w"> </span>MCU_IMG_NAME<span class="o">]</span><span class="w"> </span><span class="o">[</span>-c<span class="w"> </span>CONFIG_FILE<span class="o">]</span><span class="w"> </span>-mp<span class="w"> </span>MCU_UART_PORT<span class="w"> </span>-ap
+<span class="w">                       </span>ACORE_UART_PORT<span class="w"> </span><span class="o">[</span>-ml<span class="w"> </span>MCU_LOG_PATH<span class="o">]</span><span class="w"> </span><span class="o">[</span>-al<span class="w"> </span>ACORE_LOG_PATH<span class="o">]</span>
+<span class="w">                       </span><span class="o">[</span>-bp<span class="w"> </span>BASE_DIR_PATH<span class="o">]</span><span class="w"> </span><span class="o">[</span>-dm<span class="w"> </span>DOWNLOAD_MODE<span class="o">]</span><span class="w"> </span><span class="o">[</span>-mt<span class="w"> </span>MCU_TEST_TIME<span class="o">]</span>
+<span class="w">                       </span><span class="o">[</span>-se<span class="o">]</span><span class="w"> </span><span class="o">[</span>-pr<span class="o">]</span>
+
+XMODEM<span class="w"> </span>SBL<span class="w"> </span>loader
+
+options:
+-h,<span class="w"> </span>--help<span class="w">            </span>show<span class="w"> </span>this<span class="w"> </span><span class="nb">help</span><span class="w"> </span>message<span class="w"> </span>and<span class="w"> </span><span class="nb">exit</span>
+-m<span class="w"> </span>MCU_IMG_NAME,<span class="w"> </span>--mcu_img_name<span class="w"> </span>MCU_IMG_NAME
+<span class="w">                        </span>mcu<span class="w"> </span>img<span class="w"> </span>name<span class="w"> </span>used,<span class="w"> </span><span class="k">if</span><span class="w"> </span>not,<span class="w"> </span>it<span class="w"> </span>will<span class="w"> </span>use<span class="w"> </span>the<span class="w"> </span>config<span class="w"> </span>file.
+-c<span class="w"> </span>CONFIG_FILE,<span class="w"> </span>--config_file<span class="w"> </span>CONFIG_FILE
+<span class="w">                        </span>config<span class="w"> </span>file<span class="w"> </span>used,<span class="w"> </span>default<span class="w"> </span>is<span class="w"> </span>j6b_sbl_xmodem_config.json
+-mp<span class="w"> </span>MCU_UART_PORT,<span class="w"> </span>--mcu_uart_port<span class="w"> </span>MCU_UART_PORT
+<span class="w">                        </span>mcu<span class="w"> </span>uart<span class="w"> </span>port
+-ap<span class="w"> </span>ACORE_UART_PORT,<span class="w"> </span>--acore_uart_port<span class="w"> </span>ACORE_UART_PORT
+<span class="w">                        </span>acore<span class="w"> </span>uart<span class="w"> </span>port
+-ml<span class="w"> </span>MCU_LOG_PATH,<span class="w"> </span>--mcu_log_path<span class="w"> </span>MCU_LOG_PATH
+<span class="w">                        </span>mcu<span class="w"> </span>log<span class="w"> </span>storage<span class="w"> </span>path
+-al<span class="w"> </span>ACORE_LOG_PATH,<span class="w"> </span>--acore_log_path<span class="w"> </span>ACORE_LOG_PATH
+<span class="w">                        </span>acore<span class="w"> </span>log<span class="w"> </span>storage<span class="w"> </span>path
+-bp<span class="w"> </span>BASE_DIR_PATH,<span class="w"> </span>--base_dir_path<span class="w"> </span>BASE_DIR_PATH
+<span class="w">                        </span>image<span class="w"> </span>files<span class="w"> </span>base<span class="w"> </span>path
+-dm<span class="w"> </span>DOWNLOAD_MODE,<span class="w"> </span>--download_mode<span class="w"> </span>DOWNLOAD_MODE
+<span class="w">                        </span>download<span class="w"> </span>mode:<span class="w"> </span>kernel/uboot/mcu_only,<span class="w"> </span>default<span class="w"> </span>is<span class="w"> </span>kernel
+-mt<span class="w"> </span>MCU_TEST_TIME,<span class="w"> </span>--mcu_test_time<span class="w"> </span>MCU_TEST_TIME
+<span class="w">                        </span>mcu<span class="w"> </span><span class="nb">test</span><span class="w"> </span>time,<span class="w"> </span><span class="k">if</span><span class="w"> </span>not,<span class="w"> </span>it<span class="w"> </span>will<span class="w"> </span>use<span class="w"> </span>the<span class="w"> </span>config<span class="w"> </span>file
+-se,<span class="w"> </span>--security_mode<span class="w">  </span><span class="k">if</span><span class="w"> </span>use<span class="w"> </span>secure<span class="w"> </span>mode
+-pr,<span class="w"> </span>--log_to_screen<span class="w">  </span><span class="k">if</span><span class="w"> </span>print<span class="w"> </span>log<span class="w"> </span>to<span class="w"> </span>screen<span class="w"> </span>when<span class="w"> </span>downloading
+</pre></div>
+</div>
+</section>
+<section id="acoreu-bootflash">
+<h2 id="acoreu-bootflash"><span class="section-number">2.1.3. </span>空板烧录（ACORE启动到U-Boot进行FLASH镜像刷写）<a class="headerlink" href="#acoreu-bootflash" title="Link to this heading">¶</a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># J6B-EVM BASE(no-secure)</span>
+python3<span class="w"> </span>xmodem_sbl_boot.py<span class="w"> </span>-mp<span class="w"> </span>&lt;mcu<span class="w"> </span>uart<span class="w"> </span>port&gt;<span class="w"> </span>-ap<span class="w"> </span>&lt;acore<span class="w"> </span>uart<span class="w"> </span>port&gt;<span class="w"> </span>-dm<span class="w"> </span>uboot<span class="w"> </span>-m<span class="w"> </span>J6B_MCU_EVM_ONEBOX_V1.0.bin<span class="w"> </span>-c<span class="w"> </span>j6b_sbl_xmodem_config.json
+<span class="c1"># J6B-EVM BASE(secure)</span>
+python3<span class="w"> </span>xmodem_sbl_boot.py<span class="w"> </span>-mp<span class="w"> </span>&lt;mcu<span class="w"> </span>uart<span class="w"> </span>port&gt;<span class="w"> </span>-ap<span class="w"> </span>&lt;acore<span class="w"> </span>uart<span class="w"> </span>port&gt;<span class="w"> </span>-dm<span class="w"> </span>uboot<span class="w"> </span>-m<span class="w"> </span>MCU_J6B_EVM_ONEBOX_V1.0.img<span class="w"> </span>-c<span class="w"> </span>j6b_secure_xmodem_config.json<span class="w"> </span>-se
+<span class="c1"># J6B-EVM PLUS(no-secure)</span>
+python3<span class="w"> </span>xmodem_sbl_boot.py<span class="w"> </span>-mp<span class="w"> </span>&lt;mcu<span class="w"> </span>uart<span class="w"> </span>port&gt;<span class="w"> </span>-ap<span class="w"> </span>&lt;acore<span class="w"> </span>uart<span class="w"> </span>port&gt;<span class="w"> </span>-dm<span class="w"> </span>uboot<span class="w"> </span>-m<span class="w"> </span>J6B_MCU_EVM_PLUS_V1.0.bin<span class="w"> </span>-c<span class="w"> </span>j6b_sbl_xmodem_config.json
+<span class="c1"># J6B-EVM PLUS(secure)</span>
+python3<span class="w"> </span>xmodem_sbl_boot.py<span class="w"> </span>-mp<span class="w"> </span>&lt;mcu<span class="w"> </span>uart<span class="w"> </span>port&gt;<span class="w"> </span>-ap<span class="w"> </span>&lt;acore<span class="w"> </span>uart<span class="w"> </span>port&gt;<span class="w"> </span>-dm<span class="w"> </span>uboot<span class="w"> </span>-m<span class="w"> </span>MCU_J6B_EVM_PLUS_V1.0.img<span class="w"> </span>-c<span class="w"> </span>j6b_secure_xmodem_config.json<span class="w"> </span>-se
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2 id="id3"><span class="section-number">2.1.4. </span>使用举例<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>若烧录一块onebox nosecure板子，不打印启动过程中的log：</p></li>
+</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>xmodem_sbl_boot.py<span class="w"> </span>-mp<span class="w"> </span>/dev/evm6b_onebox_v1p0_0_mcu<span class="w"> </span>-ap<span class="w"> </span>/dev/evm6b_onebox_v1p0_0_acore
+</pre></div>
+</div>
+<p>该命令等同于：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>xmodem_sbl_boot.py<span class="w"> </span>-mp<span class="w"> </span>/dev/evm6b_onebox_v1p0_0_mcu<span class="w"> </span>-ap<span class="w"> </span>/dev/evm6b_onebox_v1p0_0_acore<span class="w"> </span>-m<span class="w"> </span>J6B_MCU_EVM_ONEBOX_V1.0.bin<span class="w"> </span>-c<span class="w"> </span>j6b_sbl_xmodem_config.json<span class="w"> </span>-dm<span class="w"> </span>kernel
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>若烧录一块plus secure板子，打印启动过程中的log：</p></li>
+</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>xmodem_sbl_boot.py<span class="w"> </span>-mp<span class="w"> </span>/dev/evm6b_plus_v1p0_0_mcu<span class="w"> </span>-ap<span class="w"> </span>/dev/evm6b_plus_v1p0_0_acore<span class="w"> </span>-m<span class="w"> </span>MCU_J6B_EVM_PLUS_V1.0.img<span class="w"> </span>-se<span class="w"> </span>-c<span class="w"> </span>j6b_secure_xmodem_config.json<span class="w"> </span>-pr
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>若烧录一块plus ohp secure板子，打印启动过程中的log，并将其log转存到对应目录：</p></li>
+</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>xmodem_sbl_boot.py<span class="w"> </span>-mp<span class="w"> </span>/dev/evm6b_plus_v1p0_1_mcu<span class="w"> </span>-ap<span class="w"> </span>/dev/evm6b_plus_v1p0_1_acore<span class="w"> </span>-m<span class="w"> </span>MCU_J6B_EVM_PLUS_V1.0_ohp.img<span class="w"> </span>-se<span class="w"> </span>-c<span class="w"> </span>j6b_secure_ohp_xmodem_config.json<span class="w"> </span>-pr<span class="w"> </span>-ml<span class="w"> </span>mcu.log<span class="w"> </span>-al<span class="w"> </span>acore.log
+</pre></div>
+</div>
+<ol class="arabic simple" start="4">
+<li><p>若烧录一块onebox nosecure板子，但sbl等所有下载镜像放在自己的目录，例如/home/user：</p></li>
+</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>xmodem_sbl_boot.py<span class="w"> </span>-mp<span class="w"> </span>/dev/evm6b_onebox_v1p0_0_mcu<span class="w"> </span>-ap<span class="w"> </span>/dev/evm6b_onebox_v1p0_0_acore<span class="w"> </span>-bp<span class="w"> </span>/home/user
+</pre></div>
+</div>
+<ol class="arabic simple" start="5">
+<li><p>若烧录一块onebox nosecure板子，但需要acore停留在U-Boot阶段：</p></li>
+</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>xmodem_sbl_boot.py<span class="w"> </span>-mp<span class="w"> </span>/dev/evm6b_onebox_v1p0_0_mcu<span class="w"> </span>-ap<span class="w"> </span>/dev/evm6b_onebox_v1p0_0_acore<span class="w"> </span>-dm<span class="w"> </span>uboot
+</pre></div>
+</div>
+<ol class="arabic simple" start="6">
+<li><p>若烧录一块onebox nosecure板子，但需要让mcu停留特定时间(30s)，不使用配置中的时间，且不启动acore：</p></li>
+</ol>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>xmodem_sbl_boot.py<span class="w"> </span>-mp<span class="w"> </span>/dev/evm6b_onebox_v1p0_0_mcu<span class="w"> </span>-ap<span class="w"> </span>/dev/evm6b_onebox_v1p0_0_acore<span class="w"> </span>-mt<span class="w"> </span><span class="m">30</span><span class="w"> </span>-dm<span class="w"> </span>mcu_only
+</pre></div>
+</div>
+</section>
 </section>
 
 

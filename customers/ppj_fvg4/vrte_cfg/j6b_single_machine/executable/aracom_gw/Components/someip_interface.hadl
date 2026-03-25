@@ -26,7 +26,7 @@ package RB.VRTE.ADCC {
 	typedef PosLampReq_Cmd of uint8_t
 	typedef PosLampReq_Priority of uint8_t
 	typedef PosLampReq_Source of uint8_t
-	struct LowBeamReq_S{
+	struct LowBeamReq_S{ 
 		m_target of LowBeamReq_target
 		m_Cmd of LowBeamReq_Cmd
 		m_Priority of LowBeamReq_Priority

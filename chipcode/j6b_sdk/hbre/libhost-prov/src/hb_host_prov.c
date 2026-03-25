@@ -1,4 +1,9 @@
-
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2023 - 2023 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ ***/
 #include <stdlib.h>
 #include <stdio.h>
 #include <tee_client_api.h>

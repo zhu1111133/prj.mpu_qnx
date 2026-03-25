@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="6.4. OTA Upgrade Package Introduction" href="j6_sysdev_ota_package_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -399,7 +399,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -490,7 +490,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -534,7 +534,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -569,14 +569,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -694,20 +701,8 @@ J6B supports only zip format.</p>
 </pre></div>
 </div>
 <p>Typically, <cite>ota_pack_tool.sh</cite> is used to create the required OTA update package, supporting unpacking of OTA update packages, repackaging after unpacking, creating update packages, and creating differential packages, etc. Usage is as follows:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Usage: ./ota_pack_tool.sh [OPTIONS]...
-Options:
--c, -create &lt;pack_type&gt; -d &lt;source_dir&gt;
-    Generate OTA package by source dir or img_packages.
-    &lt;pack_type&gt;: middleware, app, sys, full ... etc.
-    &lt;source_dir&gt;: app and middleware require the fs dir or xxx.img, sys and full require img dir.
-    (e.g.)run "./ota_pack_tool.sh -c app -d /root/app/".
-    (e.g.)run "./ota_pack_tool.sh -c sys -d /root/img_packages/"
--i, -inc &lt;pack_type&gt; -old &lt;old_pkg&gt; -new &lt;new_pkg&gt;
-    Create an incremental OTA package.
-    &lt;pack_type&gt;: sys, full, middleware, app ... etc.
-    &lt;old_pkg&gt;, &lt;new_pkg&gt;: ota pack, xxx.zip.
-    (e.g.)run "./ota_pack_tool.sh -inc app -old /old/app.zip -new /new/app.zip".
--h, -help                        Display this help message.
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Usage: ./ota_pack_tool.sh -h
+...
 </pre></div>
 </div>
 <p>When using ota_pack_tool.sh, ensure the GPT_CONFIG environment variable is correctly set, with its value being the GPT json file under the “img_packages” directory. If not set, it must be manually configured, as shown in the example below:</p>
@@ -748,7 +743,7 @@ unzip<span class="w"> </span>xxx.zip<span class="w"> </span>-d<span class="w"> <
 # Create a full package (all_in_one_full.zip) from partition images under /root/img_packages/
 ./ota_pack_tool.sh -c full -d /root/img_packages/
 
-# Create an MCU_ONLY package (mcu_all_ine_one.zip) from images stored in norflash under /root/img_packages/
+# Create an MCU_ONLY package (mcu_all_in_one.zip) from images stored in norflash under /root/img_packages/
 ./ota_pack_tool.sh -c mcu -d /root/img_packages/
 
 # Create an MCU_ONLY package (mcu_all_in_one_signed.zip) from images stored in norflash under /root/img_packages/
@@ -816,7 +811,7 @@ unzip<span class="w"> </span>xxx.zip<span class="w"> </span>-d<span class="w"> <
 <section id="upgrading-mcu-only-package">
 <h4 id="upgrading-mcu-only-package"><span class="section-number">6.3.5.3.2. </span>Upgrading MCU_ONLY Package:<a class="headerlink" href="#upgrading-mcu-only-package" title="Link to this heading">¶</a></h4>
 <ol class="arabic simple">
-<li><p>Upgrade: Same as all_in_one_singed.zip, upgrade via command ota_tool -p xxx.zip.</p></li>
+<li><p>Upgrade: Same as all_in_one_signed.zip, upgrade via command ota_tool -p xxx.zip.</p></li>
 <li><p>Image matching issue: Not handled by OTA; customers must ensure the current slot’s A-core image matches the MCU image to be upgraded.</p></li>
 <li><p>After flashing MCU image, OTA automatically copies the current slot’s A-core image to the target slot, preventing the target slot’s A-core image from failing to boot.</p></li>
 </ol>
@@ -932,7 +927,7 @@ ota_tool<span class="w">  </span>-p<span class="w">   </span>/map/mcu_all_in_one
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

@@ -72,17 +72,17 @@ Memmap
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
 | DIO_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration Data | End of Memory Section for Config Data.                                                                     |     |
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| DIO_START_SEC_CODE                    | Code               | Start of memory Sectionfor Code.                                                                           |     |
+| DIO_START_SEC_CODE                    | Code               | Start of memory Section for Code.                                                                          |     |
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| DIO_STOP_SEC_CODE                     | Code               | End of memory Section forCode.                                                                             |     |
+| DIO_STOP_SEC_CODE                     | Code               | End of memory Section for Code.                                                                            |     |
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
 | DIO_START_SEC_VAR_CLEARED_UNSPECIFIED | Variable           | Used for variables,structures, arrays. Thesevariables are initializedwith zero after everyreset.           |     |
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
 | DIO_STOP_SEC_VAR_CLEARED_UNSPECIFIED  | Variable           | End of above section.                                                                                      |     |
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| DIO_START_SEC_VAR_CONST_UNSPECIFIED   | Constant           | Start of Memory Sectionfor Constant Data.                                                                  |     |
+| DIO_START_SEC_VAR_CONST_UNSPECIFIED   | Constant           | Start of Memory Section for Constant Data.                                                                 |     |
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| DIO_STOP_SEC_VAR_CONST_UNSPECIFIED    | Constant           | End of Memory Section forConstant Data.                                                                    |     |
+| DIO_STOP_SEC_VAR_CONST_UNSPECIFIED    | Constant           | End of Memory Section for Constant Data.                                                                   |     |
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
 | DIO_START_SEC_VAR_INIT_UNSPECIFIED    | Variable           | Used for variables,structures, arrays. Thesevariables are initializedwith certain values afterevery reset. |     |
 +---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
@@ -101,7 +101,24 @@ Configuration Requirements for MultiCore Support:
 - Enable the macro DIO_SUPPORT_MULTICORE.
 - Reference at least one Ecuc Partition in the DioEcucPartitionRef list.
 
+When DIO is used in a multi-core environment, the Os module needs to be imported.
+In the OsApplication of the Os module, add OsApplication as shown in the following figure.
+
+.. image:: media_en/os1.png
+    :align: center
+
+And add the Application that needs to be deployed in OsApplication, as shown in the following figure.
+
+.. image:: media_en/os2.png
+    :align: center
+
+In the Application, configure the mapping relationship between EcucPartition and EcucCore, as shown in the following figure.
+
+.. image:: media_en/os3.png
+    :align: center
+
 To configure the Ecuc Partition, you need to add the Partition at the following location in the Ecuc module.
+
 
 .. image:: media_en/image20.png
     :align: center

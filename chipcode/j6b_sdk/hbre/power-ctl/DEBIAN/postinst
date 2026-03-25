@@ -4,9 +4,9 @@ systemctl daemon-reload
 
 # log
 echo "start power management service ..."
-# hobot-fstab
-systemctl enable hobot_pms.service
-systemctl start hobot_pms.service
+# hobot-powman-server
+systemctl enable hb_powman_server.service
+systemctl start hb_powman_server.service
 
 
 exit 0

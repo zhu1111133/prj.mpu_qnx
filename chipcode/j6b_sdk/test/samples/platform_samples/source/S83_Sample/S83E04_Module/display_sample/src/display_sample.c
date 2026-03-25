@@ -1574,8 +1574,7 @@ int32_t hb_display_sample_work_func()
 	if (loop_back) {
 		signal(SIGINT, intHandler);
 
-		while (((params[0].flow_end == 0) && (camera_param->param[0] != NULL)) ||
-			((params[1].flow_end == 0) && (camera_param->param[1] != NULL))) {
+		while (((params[0].flow_end == 0) && (camera_param->param[0] != NULL))) {
 			usleep(100000);
 		}
 	}

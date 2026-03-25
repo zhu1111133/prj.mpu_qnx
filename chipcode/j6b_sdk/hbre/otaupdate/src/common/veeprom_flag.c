@@ -341,6 +341,7 @@ static int32_t set_veeprom_update_status(ota_veeprom_type_e flag,
 	case OTA_VEEPROM_SYS_VER:
 		memset(status.current_sys_ver, 0, sizeof(status.current_sys_ver));
 		//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS] ## violation reason SYSSW_V_21.15_01
+		// coverity[cert_str31_c_violation:SUPPRESS]
 		memcpy(status.current_sys_ver, value, strlen((char *)value));
 		break;
 	#endif
@@ -445,6 +446,7 @@ static int32_t get_veeprom_update_status(ota_veeprom_type_e flag,
 		break;
 	case OTA_VEEPROM_SYS_VER:
 		//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS] ## violation reason SYSSW_V_21.15_01
+		// coverity[cert_str32_c_violation:SUPPRESS]
 		memcpy(value, status.current_sys_ver, strlen(status.current_sys_ver));
 		break;
 	#endif

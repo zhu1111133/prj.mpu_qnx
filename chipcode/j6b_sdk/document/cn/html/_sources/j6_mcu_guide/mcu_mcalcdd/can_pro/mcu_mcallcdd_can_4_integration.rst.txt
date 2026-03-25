@@ -18,7 +18,7 @@ CanGeneral：
 Timestamp：
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Can支持配置CanTimeStamp，使能CanTimeStamp后，配置Can High Resolution Timestamp Source以及回调函数CanRxTimestampNotification & CanTxTimestampNotification；
+Can支持配置CanTimeStamp，使能CanTimeStamp后，配置Can High Resolution Timestamp Source以及回调函数CanRxTimestampNotification & CanTxTimestampNotification。
 
 .. image:: media/can_timestamp.png
     :align: center
@@ -37,7 +37,10 @@ ControllerGeneral configuration：
 .. image:: media/image4.png
     :align: center
 
-选择当前配置的对应于硬件哪路CAN；配置处理模式Polling/interrupt；勾选各feature特性是否使能；配置Can模块的参考时钟。
+- 选择当前配置的对应于硬件哪路CAN；
+- 配置处理模式Polling/interrupt；
+- 勾选各feature特性是否使能；
+- 配置Can模块的参考时钟，CAN模块参考时钟频率：:ref:`参考时钟频率 <Clock Config>`。
 
 Busoff 恢复处理：
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -73,7 +76,7 @@ CANFD（500k+2M，采样点80%）配置举例：
 .. image:: media/image8.png
     :align: center
 
-激活FD部分的参数，根据时钟及波特率配置合适的分频及参数即可。若不配置CanFd部分的分频，则会默认使用与仲裁场相同的分频系数。
+激活FD部分的参数，根据时钟及波特率配置合适的分频及参数即可。若不配置CANFD部分的分频，则会默认使用与仲裁场相同的分频系数。
 
 5M及以上波特率配置:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -107,13 +110,13 @@ RamBlock可选择不同的layout（8/16/32/64byte），各个RamBlock可配置�
 
 激活 FIFO 及 FIFO Filter类型配置（Optional）
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Controller 若使用 fifo，须使用 enhenced fifo。
+Controller 若使用 FIFO，须使用 Enhanced FIFO。
 例如：
 
 .. image:: media/image11.png
     :align: center
 
-每个Controller标准帧的filter最多可配置128个，扩展帧的filter最多可配置64个，如果同一个controller的Rx既使用了Mailbox又使用了Enhanced Fifo，此时对于同时满足的filter，Enhanced fifo 优先级高于 Mailbox，可选择的filter类型如下：
+每个Controller标准帧的filter最多可配置128个，扩展帧的filter最多可配置64个，如果同一个controller的Rx既使用了Mailbox又使用了Enhanced FIFO，此时对于同时满足的filter，Enhanced FIFO 优先级高于 Mailbox，可选择的filter类型如下：
 
 MASK_FILTER_SCHEME：指定ID并可配置MASK来忽略ID中的哪些bit进行过滤，
 
@@ -129,7 +132,7 @@ TWO_FILTER_SCHEME：指定两个ID进行过滤。
 
 当选择RANGE_FILTER_SCHEME时需要至少配置2对filter，每对中一个为id范围的low，一个为id范围的high。
 驱动实际工作中，会逐个检索每对配置，如果接收ID不在范围内，则会检索第二对filter对应的id范围，直至检索完毕所有的filter对。
-上述图中的举例，第一对id filter范围为：0x0~0x7ff（不区分can或canfd），已经包含了标准帧所有的正常通信id范围，因此不会向0x600~0x7ff检索。
+上述图中的举例，第一对id filter范围为：0x0~0x7ff（不区分CAN或CANFD），已经包含了标准帧所有的正常通信id范围，因此不会向0x600~0x7ff检索。
 
 **TWO_FILTER_SCHEME**
 
@@ -150,7 +153,7 @@ CanController配置的Default Baudrate决定了该路是CAN还是CANFD。
 
 Hrh 使用 Mailbox
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-HrH若使用Mailbox，则类型配置为仅可配置为FULL，Count数量配置为 1：
+Hrh若使用Mailbox，则类型配置仅可配置为FULL，Count数量配置为 1：
 
 .. image:: media/image14.png
     :align: center
@@ -263,7 +266,7 @@ CAN模块相关的所有配置集合，在Can_PBcfg.c生成文件中定义，外
             Can_aHwObjIDToCtrlIDMap,
             /* Pointer point to Can Hw Object Config */
             Can_aHwObjectConfig,
-            /* Array of Pointer to Controller infomation have aligned by Controller ID */
+            /* Array of Pointer to Controller information have aligned by Controller ID */
             Can_apController
         };
 
@@ -272,7 +275,7 @@ CAN模块相关的所有配置集合，在Can_PBcfg.c生成文件中定义，外
 通用I/O引脚的初始化不在CAN驱动程序的范围内，应由端口驱动程序完成。CAN驱动应该在Port驱动初始化后使用。
 CAN驱动初始化函数为Can_Init(...);
 当使用轮询模式时，需使用调度函数：
-Can_MainFunction_Write();和Can_MainFunction_Read();
+Can_MainFunction_Write()和Can_MainFunction_Read()。
 
 时序图
 ---------------------------------------------------------------------
@@ -361,7 +364,7 @@ Memmap
 ---------------------------------------------------------------------
 Can根据类型II实现“Autosar4.4 MCAL多核分配”，其中可映射元素设置为HW单元。有关更多详细信息，请参阅AUTOSAR_EXP_BSWDistributionGuide。
 
-1. Can和可映射元素可以通过“CanEcucPartionRef”分配给零个、一个或多个ECUC分区。如果Can映射到零个ECUC分区，则Can行为将恢复为单核实现。如果Can映射到一个或多个ECUC分区，则Can强制执行以下多核假设：假设EcucCoreID以紧凑/连续的顺序定义，从零开始。其原理EcucPartitions的数量用于确定Can内部数组的大小，而EcucCoreID用于索引这些变量。
+1. Can和可映射元素可以通过“CanEcucPartitionRef”分配给零个、一个或多个ECUC分区。如果Can映射到零个ECUC分区，则Can行为将恢复为单核实现。如果Can映射到一个或多个ECUC分区，则Can强制执行以下多核假设：假设EcucCoreID以紧凑/连续的顺序定义，从零开始。其原理EcucPartitions的数量用于确定Can内部数组的大小，而EcucCoreID用于索引这些变量。
 
 2. 假设每个核心分配一个EcucPartition。在Can驱动内，模块将使用GetCoreID API返回的核心ID来引用配置。
 
@@ -375,7 +378,7 @@ Can根据类型II实现“Autosar4.4 MCAL多核分配”，其中可映射元素
 
 示例：EcuC
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-当CAN在多核下使用时，需要在导入Ecu模块。  
+当CAN在多核下使用时，需要在导入EcuC模块。  
 
 EcuC模块下的EcucHardware中定义使用到的coreid，如下图
 
@@ -414,10 +417,10 @@ Os模块下的OsApplication中添加OsApplication，如下图
 .. image:: media/image28.png
     :align: center
 
-示例：CanEcucPartionRef
+示例：CanEcucPartitionRef
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-为了将CAN通道绑定在不同核心上，需要在CanEcucPartionRef中进一步关联所使用的分区配置。
+为了将CAN通道绑定在不同核心上，需要在CanEcucPartitionRef中进一步关联所使用的分区配置。
 值得注意的是，若关联的配置未进行使用，工具会进行报错，下图表示CAN通道仅绑定在了core0及core1上
 
 .. image:: media/image29.png

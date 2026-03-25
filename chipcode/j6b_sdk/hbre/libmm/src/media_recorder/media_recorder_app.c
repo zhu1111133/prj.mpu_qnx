@@ -91,7 +91,7 @@ hb_s32 MRAppDeleteTaskLocked(MRTaskContext * taskCtx)
 {
 	int32_t id;
 
-	if (taskCtx == NULL) {
+	if (taskCtx == NULL || taskCtx->instIdx < 0) {
 		VLOG(ERR, "%s <%s:%d> Invalid recorder task.\n", FILE_TAG, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}

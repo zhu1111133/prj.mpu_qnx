@@ -14,7 +14,7 @@ Main node cim_stat:
 
     ------------------- flow0 info -------------------                                                                                
     source_input:   mipi:1 test_pattern:0 ddr_in:0                        # CIM access mode, mipi or tp or ddrin                                                                                   
-                    mipi_rx:1 vc_index:0 ipi_channels:1                   # Index of the connected mipi_rx, ipi index, and number of ipi                                                            
+                    mipi_rx:0 vc_index:0 ipi_channels:1                   # Index of the connected mipi_rx, ipi index, and number of ipi                                                            
                     input_size: 640x480 format 0x2c                       # Input size and format                                                            
     online_output:  isp_flyby:0 pym_flyby:0                               # Whether online output is enabled                                                            
 

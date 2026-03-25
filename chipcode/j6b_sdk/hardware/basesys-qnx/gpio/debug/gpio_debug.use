@@ -5,18 +5,18 @@ Syntax
 
 Options:
     -l:
-        name: peri0|peri1|camsys|video
+        name: peri0|peri1|camsys|video (when existing)
     -g:
         gpio_num: GPIO number
         direction: 0 (output), 1 (input) 2 (interrupt)
-        dinput/output:
+        input/output:
             value: 0 (low), 1 (high)
         interrupt:
             value: 1 (RISING), 2 (FALLING), 3（both）, 4 (HIGH), 8 (LOW)
 
 Examples:
-    list:       ./gpio_debug -l peri0
-    read:       ./gpio_debug -g 503
-    write:      ./gpio_debug -g 503 0 0
-    interrupt:  ./gpio_debug -g 503 2 2 &
+    list:       gpio_debug -l peri0
+    read:       gpio_debug -g 503
+    write:      gpio_debug -g 503 0 0
+    interrupt:  gpio_debug -g 503 2 2 &
 

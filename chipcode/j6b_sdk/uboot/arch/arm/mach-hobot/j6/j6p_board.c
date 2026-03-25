@@ -28,6 +28,7 @@
 #include <blk.h>
 #include <bootstage.h>
 #include <configs/hobot-j6p.h>
+#include <hobot/hb_scmi_control.h>
 
 
 #define CONFIG_SYS_J6P_LOW_DDR_BASE 0x80000000
@@ -458,7 +459,9 @@ static void hb_lantin_sys_mem_setup(void)
 	u32 pg_map = hb_get_pg_map();
 	int bank;
 	struct bd_info *bd = gd->bd;
-	int idx, i;
+	int idx, i, j;
+	uint32_t lockstep_conf = 0;
+
 #if CONFIG_IS_ENABLED(HOBOT_PROTECT_SECURE_MEMORY)
 	sys_region_t mmap_low_ddr_regions[] = {
 		{MMAP_LOW_DDR_BASE1, MMAP_LOW_DDR_SIZE1},
@@ -507,12 +510,26 @@ static void hb_lantin_sys_mem_setup(void)
 	cpu_cluster_bitmaps_ptr->cpu_cluster_version = CPU_CLUSTER_BITMAPS_VERSION;
 	cpu_cluster_bitmaps_ptr->cpu_cluster_level = 4;
 	cpu_cluster_bitmaps_ptr->cpu_cluster_max_id = 5;
-
-	for (i = 0; i < MP4_CLUSTER_COUNT; i++) {
-		if (pg_map & BIT(PGMAP_FIRST_MP4_BIT+i))
+#ifdef CONFIG_HOBOT_LOCKSTEP
+	{
+		int ret;
+		ret = hb_scmi_variable_get("hb_lockstep_conf", &lockstep_conf);
+		if (ret) {
+			printf("get hb_lockstep_conf failed with status %d\n", ret);
+		} else {
+			printf("%s: lockstep_conf = 0x%08x\n", __func__, lockstep_conf);
+		}
+	}
+#endif
+	for (i = 0, j = 0; i < MP4_CLUSTER_COUNT; i++) {
+		if (pg_map & BIT(PGMAP_FIRST_MP4_BIT+i)) {
 			cpu_cluster_bitmaps_ptr->cpu_cluster_bitmaps[i] = MP4_CLUSTER_DISABLE;
-		else
+		} else {
 			cpu_cluster_bitmaps_ptr->cpu_cluster_bitmaps[i] = MP4_CLUSTER_ENABLE;
+			if (lockstep_conf & (1 << j))
+				cpu_cluster_bitmaps_ptr->cpu_cluster_bitmaps[i] = MP4_CLUSTER_LOCKSTEP;
+			j++;
+		}
 	}
 
 	cpu_cluster_bitmaps_ptr->cpu_cluster_bitmaps[4] = MP2_CLUSTER_ENABLE;

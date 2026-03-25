@@ -946,6 +946,7 @@ static Int32 mc_video_setup_jpgenc_openParams(media_codec_context_t * ctx,
 		len = (int32_t)read(fd, buf, sizeof(buf));
 		if (len > 0) {
 			errno = 0;
+			//coverity[cert_str32_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str32_01
 			debug_level = (int32_t)strtol(buf, &endptr, 10);
 			if (errno != 0) {
 				VLOG(ERR, "%s [ERROR] String is not an invalid integer.\n", FILE_TAG);
@@ -1094,6 +1095,7 @@ static Int32 mc_video_setup_jpgdec_openParams(media_codec_context_t * ctx,
 		len = (int32_t)read(fd, buf, sizeof(buf));
 		if (len > 0) {
 			errno = 0;
+			//coverity[cert_str32_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str32_01
 			debug_level = (int32_t)strtol(buf, &endptr, 10);
 			if (errno != 0) {
 				VLOG(ERR, "%s [ERROR] String is not an invalid integer.\n", FILE_TAG);

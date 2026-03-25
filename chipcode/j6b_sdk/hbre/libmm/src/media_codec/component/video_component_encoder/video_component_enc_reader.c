@@ -130,6 +130,12 @@ static BOOL VideoEncExecuteReader(ComponentImpl * com, PortContainer * in,
 			if (ctx->ringBuffer == TRUE) {
 				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 				Uint8 *buf = (Uint8 *) osal_malloc(srcData->size);
+				if (buf == NULL) {
+					VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to allocate ringBuffer!\n",
+						FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
+					return FALSE;
+				}
+				osal_memset(buf, 0x0, srcData->size);
 				PhysicalAddress rd, paBsBufStart, paBsBufEnd;
 				Uint32 readSize, room;
 
@@ -331,6 +337,7 @@ static Component VideoEncCreateReader(ComponentImpl * com,
 	}
 	osal_memset((void *)ctx, 0, sizeof(VideoEncReaderContext));
 
+	//coverity[cert_arr38_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_arr38_01
 	strncpy(ctx->bitstreamFileName,
 		componentParam->videoEncConfig.bitstreamFileName, sizeof(ctx->bitstreamFileName));
 	ctx->handle = NULL;
@@ -349,6 +356,7 @@ static Component VideoEncCreateReader(ComponentImpl * com,
 
 	com->context = ctx;
 	com->numSinkPortQueue = ctx->streamBufCount;
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 	com->cache_invalid_en = osal_getenv(ENV_VPU_ENC_OUT_CACHE_NO_INVALIDATE);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	com->debugLevel = componentParam->encOpenParam.debug;

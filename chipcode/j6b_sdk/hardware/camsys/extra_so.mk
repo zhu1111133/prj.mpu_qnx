@@ -87,3 +87,6 @@ EXTRA_INCVPATH += $(PROJECT_ROOT)/../ide/mipi-tx-dphy/hardware/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/hbmemmgr/client_lib
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/pinctrl/pinctrl_client/public/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../hbre/libhbmem/src/mem_allocator/linux/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../hbbin/qnxdts/include/
+
+include $(CURDIR)/../../../basesys-qnx/dynamic_debug/mk/dynamic_debug_extra.mk

@@ -233,6 +233,7 @@ static int32_t get_gpio_resource(gpio_cdev_t *j6_gpio_cdev, int argc, char* argv
 //coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
 //coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 //coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	j6_gpio_cdev->qnx_dev.version = (unsigned int)strtoul(optarg, NULL, 0);
 	break;
 			default:

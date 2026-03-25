@@ -41,41 +41,42 @@ J6X 提供底层刷写库 libupdate.so，实现了一套跨平台的API，用于
 Interface List
 -----------------
 
-+---------------------------------------------------------+-----------------------------+
-| 接口原型                                                | 描述                        |
-+---------------------------------------------------------+-----------------------------+
-| int32_t otaInitLib(void);                               | 动态库初始化                |
-+---------------------------------------------------------+-----------------------------+
-| int32_t otaDeinitLib(void);                             | 动态库反初始化              |
-+---------------------------------------------------------+-----------------------------+
-| int32_t otaGetLibVersion(char \*version, int32_t len);  | 获取动态库版本              |
-+---------------------------------------------------------+-----------------------------+
-| int32_t otaRequestStart(const char \*image_name,        | 启动升级线程                |
-|                         enum ota_update_owner owner);   |                             |
-+---------------------------------------------------------+-----------------------------+
-| int32_t otaGetResult(void);                             | 获取升级状态和结果          |
-+---------------------------------------------------------+-----------------------------+
-| int32_t otaGetProgress(void);                           | 获取升级进度                |
-+---------------------------------------------------------+-----------------------------+
-| int32_t otaGetUpdatingImageName(char \*image_name ,     | 获取正在升级的包            |
-|                                 int32_t len);           |                             |
-+---------------------------------------------------------+-----------------------------+
-| int32_t otaGetSysVersion(char \*version, int32_t len);  | 获取当前系统版本            |
-+---------------------------------------------------------+-----------------------------+
-| int32_t otaGetPartition(uint8_t \*partition);           | 获取当前启动的 AB 分区      |
-+---------------------------------------------------------+-----------------------------+
-| int32_t otaSetPartition(uint8_t partition);             | 设置下次启动的 AB 分区      |
-+---------------------------------------------------------+-----------------------------+
-| int32_t otaGetOwnerFlag(enum ota_update_owner \*owner); | 获取 OTA owner（重启后）    |
-+---------------------------------------------------------+-----------------------------+
-| int32_t otaMarkOTASuccessful();                         | 标记 OTA 升级成功（重启后） |
-+---------------------------------------------------------+-----------------------------+
-| int32_t otaCheckUpdate();                               | 检查是否升级成功（重启后）  |
-+---------------------------------------------------------+-----------------------------+
-| int32_t otaPartitionSync(void);                         | AB分区、bak分区同步         |
-+---------------------------------------------------------+-----------------------------+
-| void otaClearFlags(void);                               | 结束升级，清除 ota 标志     |
-+---------------------------------------------------------+-----------------------------+
+.. list-table:: 接口函数说明
+   :widths: 40 60
+   :header-rows: 1
+
+   * - 接口原型
+     - 描述
+   * - ``int32_t otaInitLib(void);``
+     - 动态库初始化
+   * - ``int32_t otaDeinitLib(void);``
+     - 动态库反初始化
+   * - ``int32_t otaGetLibVersion(char *version, int32_t len);``
+     - 获取动态库版本
+   * - ``int32_t otaRequestStart(const char *image_name, enum ota_update_owner owner);``
+     - 启动升级线程
+   * - ``int32_t otaGetResult(void);``
+     - 获取升级状态和结果
+   * - ``int32_t otaGetProgress(void);``
+     - 获取升级进度
+   * - ``int32_t otaGetUpdatingImageName(char *image_name, int32_t len);``
+     - 获取正在升级的包
+   * - ``int32_t otaGetSysVersion(char *version, int32_t len);``
+     - 获取当前系统版本
+   * - ``int32_t otaGetPartition(uint8_t *partition);``
+     - 获取当前启动的 AB 分区
+   * - ``int32_t otaSetPartition(uint8_t partition);``
+     - 设置下次启动的 AB 分区
+   * - ``int32_t otaGetOwnerFlag(enum ota_update_owner *owner);``
+     - 获取 OTA owner（重启后，需要确保重启前 OTA API 全部成功）
+   * - ``int32_t otaMarkOTASuccessful();``
+     - 标记 OTA 升级成功（重启后，需要确保重启前 OTA API 全部成功）
+   * - ``int32_t otaCheckUpdate();``
+     - 检查是否升级成功（重启后，需要确保重启前 OTA API 全部成功）
+   * - ``int32_t otaPartitionSync(void);``
+     - AB分区、bak分区同步
+   * - ``void otaClearFlags(void);``
+     - 结束升级，清除 ota 标志
 
 Interface:  otaInitLib
 ++++++++++++++++++++++++

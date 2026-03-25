@@ -1,12 +1,12 @@
 本文档主要介绍J6X
-main域信息安全密码学算法。包括J6X支持的算法类型、使用方法、示例代码。
+main域信息安全密码学算法，涵盖支持的算法类型、使用方法及示例代码。
 
-J6X的密钥学算法分为三类，一类由Arm Cryptographic
+J6X的密码学算法分为三类，一类由Arm Cryptographic
 Extension（下文简称为ARM-CE）提供，一类由硬件安全模块（Hardware Security
 Module，下文简称为HSM）提供，一类为OP-TEE中软件算法库。
 
 其中，ARM-CE在OS中提供AES对称加解密和SHA2哈希算法；
-HSM中包含了hsm crypto，支持使用硬件加解密引擎来调用对称算法、哈希算法、非对称算法、密钥协商算法等，用户可以使用hsm crypto或者libhb_crypto来调用HSM算法，libhb_crypto用来补充一些算法类型：比如ECIES等；
+HSM中包含了hsm crypto，支持使用硬件加解密引擎来调用对称算法、哈希算法、非对称算法、密钥协商算法等，用户可以通过hsm crypto或者libhb_crypto来调用HSM算法，libhb_crypto补充了如ECIES等算法；
 OP-TEE中的软件算法库为libtomcrypt。
 
 支持算法
@@ -106,7 +106,7 @@ HSM
                     <td>AES</td>
                     <td>cbc(aes)、ecb(aes)、ctr(aes)、xts(aes)、cfb(aes)、ofb(aes)</td>
                     <td>/</td>
-                    <td rowspan="11">openssl</td>
+                    <td rowspan="11">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>SM4</td>
@@ -117,12 +117,12 @@ HSM
                     <td rowspan="2">认证加密算法</td>
                     <td>CCM</td>
                     <td>ccm-aes、ccm-sm4</td>
-                    <td>aad len最大支持1KB，iv长度支持7-13，tag长度支持4，6，8，10，12，14，16</td>
+                    <td>AAD长度≤1KB，IV长度支持7-13字节，标签（tag）长度支持4，6，8，10，12，14，16字节</td>
                 </tr>
                 <tr>
                     <td>GCM</td>
                     <td>gcm-aes、gcm-sm4</td>
-                    <td>aad len最大支持1KB，iv长度支持12，tag长度支持12-16</td>
+                    <td>AAD长度≤1KB，IV长度支持12字节，标签（tag）长度支持12-16字节</td>
                 </tr>
                 <tr>
                     <td rowspan="3">摘要算法</td>
@@ -172,7 +172,7 @@ HSM
                     <td>RSA加解密</td>
                     <td>rsa-v1.5-es、rsa-oaep-sha256、rsa-oaep-sha384、rsa-oaep-sha512</td>
                     <td>/</td>
-                    <td rowspan="3">openssl</td>
+                    <td rowspan="3">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>RSA签名验签</td>
@@ -194,7 +194,7 @@ HSM
                     <td>ED25519</td>
                     <td>ed25519、ed25519ph、ed25519ctx</td>
                     <td>最大签名长度1KB</td>
-                    <td rowspan="4">openssl</td>
+                    <td rowspan="4">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>ED448</td>
@@ -216,7 +216,7 @@ HSM
                     <td>ECDH</td>
                     <td>ecdh-p256、ecdh-p384、ecdh-p521</td>
                    <td>/</td>
-                    <td rowspan="4">openssl</td>
+                    <td rowspan="4">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>X25519</td>
@@ -269,7 +269,7 @@ OP-TEE
                     <td>x25519</td>
                     <td>/</td>
                     <td>/</td>
-                    <td rowspan="2">openssl</td>
+                    <td rowspan="2">OpenSSL</td>
                 </tr>
             </table>
          </body>
@@ -315,23 +315,19 @@ libarmce是OS kernel推荐的用户层访问接口。
                 uint8_t *dst)
    {
             struct armce_aes_cbc_ctx *ctx;
-            int ret = armce_aes_cbc_alloc_ctx(struct armce_aes_cbc_ctx **ctx);
+            int ret = armce_aes_cbc_alloc_ctx(&ctx);
             if (ret)
                 return ret;
-            int ret = armce_aes_cbc_init(struct armce_aes_cbc_ctx *ctx,
-                                    int mode, const uint8_t *key1,
-                                    size_t key1_len,
-                                    const uint8_t *iv, size_t iv_len);
+            ret = armce_aes_cbc_init(ctx, mode, key1, key1_len,
+                                    iv, iv_len);
             if (ret)
                 return ret;
-            ret = armce_aes_cbc_update(struct armce_aes_cbc_ctx *c,
-                                     const uint8_t *data, size_t len,
-                                     uint8_t *dst);
+            ret = armce_aes_cbc_update(ctx, data, len, dst);
             if (ret)
                 return ret;
 
-           armce_aes_cbc_final(struct armce_aes_cbc_ctx *ctx);
-           armce_aes_cbc_free_ctx(struct armce_aes_cbc_ctx *ctx);
+           armce_aes_cbc_final(ctx);
+           armce_aes_cbc_free_ctx(ctx);
            return ret;
    }
 
@@ -347,26 +343,22 @@ libarmce是OS kernel推荐的用户层访问接口。
                              uint8_t *output)
    {
            armce_sha256_context *ctx;
-            int ret = armce_sha256_init(armce_sha256_context *ctx);
+            int ret = armce_sha256_init(&ctx);
             if (ret)
                 return ret;
 
-            ret = armce_sha256_starts(armce_sha256_context *ctx,
-                            int is224);
+            ret = armce_sha256_starts(ctx, is224);
             if (ret)
                 return ret;
 
-            ret = armce_sha256_update(armce_sha256_context *ctx,
-                            const unsigned char *input,
-                            size_t ilen);
+            ret = armce_sha256_update(ctx, input, ilen);
             if (ret)
                 return ret;
 
-            ret = armce_sha256_final(armce_sha256_context *ctx,
-                            unsigned char output[32]);
+            ret = armce_sha256_final(ctx, output);
             if (ret)
                 return ret;
-            ret = armce_sha256_free(armce_sha256_context *ctx);
+            ret = armce_sha256_free(ctx);
             if (ret)
                 return ret;
 
@@ -420,7 +412,7 @@ AES CBC
     :widths: 30, 20, 20, 20
 
     "int armce_aes_cbc_init(struct armce_aes_cbc_ctx \*c,int mode, const uint8_t \*key1,size_t key1_len,const uint8_t \*iv, size_t iv_len);", "c:加密上下文、mode：模式(加密/解密)、
-    key1: 密钥、key1_len：密钥长度、iv iv_len", "0：成功、其他值：失败", "初始化"
+    key1: 密钥、key1_len：密钥长度、iv、iv_len", "0：成功、其他值：失败", "初始化"
 	"int armce_aes_cbc_update(struct armce_aes_cbc_ctx \*c, const uint8_t \*data, size_t len, uint8_t \*dst);", "c:加密上下文、data:加密数据、len:长度、dst：输出", "0：成功、其他值：失败", "加解密"
 	"void armce_aes_cbc_final(struct armce_aes_cbc_ctx \*ctx);", "ctx：加密上下文", "None", "加解密完成释放"
 	"int armce_aes_cbc_alloc_ctx(struct armce_aes_cbc_ctx \**ctx_ret);", "ctx_ret：加密上下文", "0：成功、其他值：失败", "申请加解密上下文"
@@ -474,7 +466,7 @@ AES XTS
     :widths: 30, 20, 20, 20
 
     "int armce_aes_xts_init(struct armce_aes_xts_ctx \*c, const uint8_t \*key1, size_t key1_len, const uint8_t \*key2, size_t key2_len,
-    const uint8_t \*iv, size_t iv_len);", "c:加密上下文、mode：模式(加密/解密)、key1：密钥、key1_len：密钥长度、key2:密钥、key2_len：密钥长度、iv
+    const uint8_t \*iv, size_t iv_len);", "c:加密上下文、mode：模式(加密/解密)、key1：密钥、key1_len：密钥长度、key2:密钥、key2_len：密钥长度、iv、
     iv_len", "0：成功、其他值：失败", "初始化"
 	"int armce_aes_xts_update(struct armce_aes_xts_ctx \*c, int mode, const uint8_t \*data, size_t len, uint8_t \*dst);", "c:加密上下文、
     data：加密数据、len：长度、dst：输出", "0：成功、其他值：失败", "加解密"
@@ -529,18 +521,18 @@ J6X提供三种方式调用HSM加解密算法：
 
 第一种为hsm crypto执行加解密相关操作，支持的算法包括AES、SM4、HASH、HMAC、CMAC、CCM、GCM、RSA、ECDSA等。
 
-第二种方式为libhb_crypto，libhb_crypto为地平线自主开发的动态库，用户可以通过此动态库来调用openssl
+第二种方式为libhb_crypto，libhb_crypto为地平线自主开发的动态库，用户可以通过此动态库来调用OpenSSL
 API不支持的算法，例如：ECIES等。
 
 第三种为hsm provider执行加解密相关操作，支持的算法包括AES、SM4、HASH、HMAC、CMAC、CCM、GCM、RSA、ECDSA等。
 
-用户调用HSM算法时，使用的密钥均为keyid格式，HSM会根据keyid获取到密钥数据，进行后续计算。
+用户调用HSM算法时需使用keyid格式的密钥标识符（非密钥明文），HSM据此获取密钥数据，进行后续计算。
 
 用户程序注册keyid之前需要检查keyid是否已经注册，避免重复注册导致keyid泄漏，如果keyid注册之后没有释放会导致keyid（注册keyid数量有上限）被用尽导致无法注册keyid， 因此用户需要自己管理keyid。
 
 hsm crypto
 ~~~~~~~~~~
-libhsm_crypto.so提供加解密API，该包提供的API为底层API，openssl hsm provider会对这些接口进行封装，建议客户使用opessl hsm provider。具体算法见hsm provider。
+libhsm_crypto.so提供加解密API，该包提供的API为底层API，OpenSSL hsm provider会对这些接口进行封装，建议客户使用opessl hsm provider。具体算法见hsm provider。
 
 skcipher
 ^^^^^^^^^^^^
@@ -570,7 +562,7 @@ skcipher
     :widths: 20, 40, 20, 20
 
 	"void hb_skcipher_destroy(struct hb_crypto_st \*context);", "context: CA crypto context", "None", "free resources and close the connection with TEE"
-	"TEEC_Result hb_skcipher_init(struct hb_crypto_st \*context, const hb_skcipher_config \*cipher_config);", "context：CA crypto context、cipher_config： ciphering init configure", "TEEC_SUCCESS: success、
+	"TEEC_Result hb_skcipher_init(struct hb_crypto_st \*context, const hb_skcipher_config \*cipher_config);", "context：CA crypto context、cipher_config： cipher Initialization configuration", "TEEC_SUCCESS: success、
     others: fail", "allocate TEE resources required for the skcipher operation and init the operation"
 	"TEEC_Result hb_skcipher_update(struct hb_crypto_st \*context, const uint8_t \*in, size_t inlen, uint8_t \*out, size_t \*outlen);", "context: CA crypto context、in: input data、
     inlen: length of input data in bytes、out: output data、outlen: length of returned output data in bytes", "TEEC_SUCCESS: success、others: fail", "encrypt or decrypt input data"
@@ -611,7 +603,7 @@ aead
 	"TEEC_Result hb_aead_set_aad(struct hb_crypto_st \*context, const uint8_t \*aad, size_t aad_len);", "context: CA crypto context、aad: associated data buffer、aad_len: length of associated data length, must be equal with the length in struct hb_aead_config", "TEEC_SUCCESS: success、others: fail", "set authentication data"
 	"TEEC_Result hb_aead_set_tag(struct hb_crypto_st \*context, const uint8_t \*tag, uint32_t tag_len);", "context: CA crypto context、tag: tag buffer、tag_len: length of tag length", "TEEC_SUCCESS: success、
     others: fail", "set taglen for encryption and tag can be NULL; set tag and taglen for decryption"
-	"TEEC_Result hb_aead_get_tag(struct hb_crypto_st \*context, uint8_t \*tag, uint32_t tag_len);", "context: CA crypto context、tag: tag buffer、tag_len: length of tag length, must be equel to the setted taglen", "TEEC_SUCCESS: success、
+	"TEEC_Result hb_aead_get_tag(struct hb_crypto_st \*context, uint8_t \*tag, uint32_t tag_len);", "context: CA crypto context、tag: tag buffer、tag_len: length of tag length, must be equal to the setted taglen", "TEEC_SUCCESS: success、
     others: fail", "get tag data after encryption"
 	"TEEC_Result hb_aead_update_data(struct hb_crypto_st \*context, const uint8_t \*in, size_t inlen, uint8_t \*out, size_t \*outlen);", "context: CA crypto context、in: input data、
     inlen: length of input data in bytes、out: output data、outlen: length of returned output data in bytes", "TEEC_SUCCESS: success、others: fail", "encrypt or decrypt input data"
@@ -633,7 +625,7 @@ md
      * @NO{S06E02C02}
   */
   typedef struct hb_md_config {
-            uint32_t    algo;       /**< md algo, hash or hmac or cmac or gmac */
+            uint32_t    algo;       /**< md algo, HASH or hmac or cmac or gmac */
             uint8_t     *key;       /**< key id, provided by key management module , used by hmac, cmac, gmac */
             uint32_t    keylen;     /**< key length, keylen = sizeof(key_id) */
             uint8_t     reserve[4]; /**< reserved */
@@ -788,7 +780,7 @@ kpp
 
 	"void hb_kpp_destroy(struct hb_crypto_st \*context);", "context: CA crypto context", "None", "free resources and close the connection with TEE"
 	"TEEC_Result hb_kpp_init(struct hb_crypto_st \*context, const hb_kpp_config \*kpp_config);", "context: CA crypto context、kpp_config: kpp init configure, see struct hb_kpp_config", "TEEC_SUCCESS: success、
-    others: fail", "Allocate TEE resources required for the kpp operation and init the opperation"
+    others: fail", "Allocate TEE resources required for the kpp operation and init the operation"
 	"TEEC_Result hb_kpp_sm2_set_param(struct hb_crypto_st \*context, const struct hb_sm2_kep_param \*param);", "context: CA crypto context、initiatorid initiator identity、initiatoridlen initiator identity length、
     responderid reponseder identity、responderidlen reponseder identity length、role role of API user, SM2_INITIATOR or SM2_RESPONDER", "TEEC_SUCCESS: success、others: fail", "set identity params for SM2_KEP"
 	"TEEC_Result hb_kpp_derive_key(struct hb_crypto_st \*context, const uint8_t \*peer_key, uint32_t peer_keylen, uint8_t \*derive_key, uint32_t \*derive_key_len);", "context: CA crypto context、peer_key：peerkey、
@@ -798,7 +790,7 @@ kpp
 
 libhb_crypto
 ~~~~~~~~~~~~~~~~~~~~
-对于openssl不支持的算法，我们提供了libhb_crypto动态库，支持的算法包括ECIES、GMAC、TRNG。用户可调用libhb_crypto中的对外API来使用HSM中的这几类算法。
+对于OpenSSL不支持的算法，我们提供了libhb_crypto动态库，支持的算法包括ECIES、GMAC、TRNG。用户可调用libhb_crypto中的对外API来使用HSM中的这几类算法。
 
 .. raw:: html
 
@@ -871,7 +863,7 @@ libhb_crypto
 hsm provider
 ~~~~~~~~~~~~~~~~~~~~
 
-使用openssl API时，首先会调用openssl
+使用OpenSSL API时，首先会调用OpenSSL
 provider库，然后调用TA，进入到OP-TEE内核中，将加解密请求发送给HSM，HSM调用crypto
 provider进行计算。
 
@@ -883,7 +875,7 @@ provider进行计算。
 
 
 hsm provider头文件：hsm_provider.h，链接库-lhsm_provider -lhsm_crypto
--lsecure_storage -lteec。除此之外，还应该增加openssl的头文件和动态库。
+-lsecure_storage -lteec。除此之外，还应该增加OpenSSL的头文件和动态库。
 
 使用示例如下：
 
@@ -995,7 +987,7 @@ g_libctx和provider_name为全局变量。
                     <td>AES</td>
                     <td>cbc(aes)、ecb(aes)、ctr(aes)、xts(aes)、cfb(aes)、ofb(aes)</td>
                     <td>/</td>
-                    <td rowspan="2">openssl</td>
+                    <td rowspan="2">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>GM/T 0002</td>
@@ -1118,7 +1110,7 @@ g_libctx和provider_name为全局变量。
                     <td>SHA2</td>
                     <td>sha224、sha256、sha384、sha512</td>
                     <td>/</td>
-                    <td rowspan="3">openssl</td>
+                    <td rowspan="3">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>FIPS 202</td>
@@ -1229,7 +1221,7 @@ g_libctx和provider_name为全局变量。
                     <td>HMAC(SHA2)</td>
                     <td>hmac-sha224、hmac-sha256、hmac-sha384、hmac-sha512</td>
                     <td>/</td>
-                    <td rowspan="3">openssl</td>
+                    <td rowspan="3">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>FIPS 198</td>
@@ -1419,7 +1411,7 @@ g_libctx和provider_name为全局变量。
                     <td>CMAC</td>
                     <td>cmac-aes-cbc、cmac-sm4-cbc</td>
                     <td>/</td>
-                    <td rowspan="1">openssl</td>
+                    <td rowspan="1">OpenSSL</td>
                 </tr>
             </table>
          </body>
@@ -1603,14 +1595,14 @@ g_libctx和provider_name为全局变量。
                     <td>NIST SP800-38C</td>
                     <td>CCM</td>
                     <td>ccm-aes、ccm-sm4</td>
-                    <td>aad len最大支持1KB，iv长度支持7-13，tag长度支持4，6，8，10，12，14，16</td>
-                    <td rowspan="2">openssl</td>
+                    <td>AAD长度≤1KB，IV长度支持7-13字节，标签（tag）长度支持4，6，8，10，12，14，16字节</td>
+                    <td rowspan="2">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>NIST SP800-38D</td>
                     <td>GCM</td>
                     <td>gcm-aes、gcm-sm4</td>
-                    <td>aad len最大支持1KB，iv长度支持12，tag长度支持12-16</td>
+                    <td>AAD长度≤1KB，IV长度支持12字节，标签（tag）长度支持12-16字节</td>
                 </tr>
             </table>
          </body>
@@ -1803,7 +1795,7 @@ g_libctx和provider_name为全局变量；
                     <td>RSA加解密</td>
                     <td>rsa-v1.5-es、rsa-oaep-sha256、rsa-oaep-sha384、rsa-oaep-sha512</td>
                     <td>/</td>
-                    <td rowspan="7">openssl</td>
+                    <td rowspan="7">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>RFC 3447</td>
@@ -2562,7 +2554,7 @@ g_libctx和provider_name为全局变量。
                     <td>ECDH</td>
                     <td>ecdh-p256、ecdh-p384、ecdh-p521</td>
                    <td>/</td>
-                    <td rowspan="4">openssl</td>
+                    <td rowspan="4">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>RFC 7748</td>
@@ -2589,6 +2581,7 @@ g_libctx和provider_name为全局变量。
 - ecdh的密钥长度为256/384/512bit，密钥类型为TEE_TYPE_ECDSA_KEYPAIR/TEE_TYPE_ECDSA_PUBLIC_KEY
 - x25519的密钥长度为256bit，密钥类型为TEE_TYPE_X25519_KEYPAIR/TEE_TYPE_X25519_PUBLIC_KEY
 - x448的密钥长度为448bit，密钥类型为TEE_TYPE_X448_KEYPAIR/TEE_TYPE_X448_PUBLIC_KEY
+- sm2的密钥长度为256bit，密钥类型为TEE_TYPE_SM2_KEP_KEYPAIR/TEE_TYPE_SM2_KEP_PUBLIC_KEY
 
 以X25519为例：
 
@@ -2729,7 +2722,7 @@ g_libctx和provider_name为全局变量。
     }
 
 
-openssl 支持
+OpenSSL 支持
 ^^^^^^^^^^^^^^^^^
 当前provider目前支持以下接口，其他未包含的接口暂未适配或者未测试，后续会进一步更新。
 
@@ -2737,10 +2730,10 @@ common：
 
 .. code:: c
 
-    OSSL_LIB_CTX_new
-    OSSL_LIB_CTX_load_config
-    OSSL_LIB_CTX_free
-    OSSL_PARAM_construct_octet_string
+    OSSL_LIB_CTX *OSSL_LIB_CTX_new(void);
+    int OSSL_LIB_CTX_load_config(OSSL_LIB_CTX *ctx, const char *config_file);
+    void OSSL_LIB_CTX_free(OSSL_LIB_CTX *);
+    OSSL_PARAM OSSL_PARAM_construct_octet_string(const char *key, void *buf,size_t bsize);
 
 Digest：
 
@@ -2767,13 +2760,13 @@ API
 
 .. code:: c
 
-    EVP_MD_fetch
-    EVP_MD_CTX_new
-    EVP_DigestInit_ex2
-    EVP_DigestUpdate
-    EVP_DigestFinal_ex
-    EVP_MD_CTX_free
-    EVP_MD_free
+    EVP_MD *EVP_MD_fetch(OSSL_LIB_CTX *ctx, const char *algorithm,const char *properties);
+    EVP_MD_CTX *EVP_MD_CTX_new(void);
+    int EVP_DigestInit_ex2(EVP_MD_CTX *ctx, const EVP_MD *type,const OSSL_PARAM params[]);
+    int EVP_DigestUpdate(EVP_MD_CTX *ctx, const void *d,size_t cnt);
+    int EVP_DigestFinal_ex(EVP_MD_CTX *ctx, unsigned char *md,unsigned int *s);
+    void EVP_MD_CTX_free(EVP_MD_CTX *ctx);
+    void EVP_MD_free(EVP_MD *md);
 
 Cipher：
 
@@ -2817,37 +2810,53 @@ API
 
 .. code:: c
 
-    EVP_CIPHER_fetch
-    EVP_CIPHER_CTX_new
-    EVP_CipherInit_ex
-    EVP_EncryptInit_ex2
-    EVP_EncryptFinal_ex
-    EVP_CIPHER_CTX_set_params
-    EVP_CIPHER_CTX_set_padding
-    EVP_EncryptUpdate
-    EVP_CIPHER_CTX_free
-    EVP_CIPHER_free
-    EVP_DecryptInit_ex2
-    EVP_DecryptUpdate
-    EVP_DecryptFinal_ex
+    EVP_CIPHER *EVP_CIPHER_fetch(OSSL_LIB_CTX *ctx, const char *algorithm,
+                             const char *properties);
+    EVP_CIPHER_CTX *EVP_CIPHER_CTX_new(void);
+    int EVP_CipherInit_ex(EVP_CIPHER_CTX *ctx,
+                             const EVP_CIPHER *cipher, ENGINE *impl,
+                             const unsigned char *key,
+                             const unsigned char *iv, int enc);
+    int EVP_EncryptInit_ex2(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *cipher,
+                           const unsigned char *key,
+                           const unsigned char *iv,
+                           const OSSL_PARAM params[]);
+    int EVP_EncryptFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                               int *outl);
+    int EVP_CIPHER_CTX_set_params(EVP_CIPHER_CTX *ctx, const OSSL_PARAM params[]);
+    int EVP_CIPHER_CTX_set_padding(EVP_CIPHER_CTX *c, int pad);
+    int EVP_EncryptUpdate(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                               int *outl, const unsigned char *in, int inl);
+    void EVP_CIPHER_CTX_free(EVP_CIPHER_CTX *c);
+    void EVP_CIPHER_free(EVP_CIPHER *cipher);
+    int EVP_DecryptInit_ex2(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *cipher,
+                           const unsigned char *key,
+                           const unsigned char *iv,
+                           const OSSL_PARAM params[]);
+    int EVP_DecryptUpdate(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                             int *outl, const unsigned char *in, int inl);
+    int EVP_DecryptFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *outm,
+                               int *outl);
 
 Pkey：
 
 .. code:: c
 
-    EVP_PKEY_CTX_new_from_name
-    EVP_PKEY_keygen_init
-    EVP_PKEY_CTX_set_params
-    EVP_PKEY_generate
-    EVP_PKEY_fromdata_init
-    EVP_PKEY_fromdata
-    EVP_PKEY_free
-    EVP_PKEY_CTX_free
+    EVP_PKEY_CTX *EVP_PKEY_CTX_new_from_name(OSSL_LIB_CTX *libctx,
+                                         const char *name,
+                                         const char *propquery);
+    int EVP_PKEY_keygen_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_CTX_set_params(EVP_PKEY_CTX *ctx, const OSSL_PARAM *params);
+    int EVP_PKEY_generate(EVP_PKEY_CTX *ctx, EVP_PKEY **ppkey);
+    int EVP_PKEY_fromdata_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_fromdata_init(EVP_PKEY_CTX *ctx);
+    void EVP_PKEY_free(EVP_PKEY *pkey);
+    void EVP_PKEY_CTX_free(EVP_PKEY_CTX *ctx);
 
 Cmac/Hmac：
 
-目前Hsm cmac仅支持AES-128-CBC、AES-192-CBC、AES-256-CBC、SM4-CBC；
-Hsm hmac仅支持SHA2-224、SHA2-256、SHA2-384、SHA2-512、SHA3-224、SHA3-256、SHA3-384、SHA3-512、SM3
+目前HSM cmac仅支持AES-128-CBC、AES-192-CBC、AES-256-CBC、SM4-CBC；
+HSM hmac仅支持SHA2-224、SHA2-256、SHA2-384、SHA2-512、SHA3-224、SHA3-256、SHA3-384、SHA3-512、SM3
 
 算法名称
 
@@ -2874,10 +2883,16 @@ API
 
 .. code:: c
 
-    EVP_DigestSignInit_ex
-    EVP_DigestSignUpdate
-    EVP_DigestSignFinal
-    EVP_DigestSign
+    int EVP_DigestSignInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                          const char *mdname, OSSL_LIB_CTX *libctx,
+                          const char *props, EVP_PKEY *pkey,
+                          const OSSL_PARAM params[]);
+    int EVP_DigestSignUpdate(EVP_MD_CTX *ctx, const void *data, size_t dsize);
+    int EVP_DigestSignFinal(EVP_MD_CTX *ctx, unsigned char *sigret,
+                               size_t *siglen);
+    int EVP_DigestSign(EVP_MD_CTX *ctx, unsigned char *sigret,
+                          size_t *siglen, const unsigned char *tbs,
+                          size_t tbslen);
 
 Gcm/Ccm：
 
@@ -2905,17 +2920,28 @@ API
 
 .. code:: c
 
-    EVP_CIPHER_CTX_new
-    EVP_CIPHER_fetch
-    EVP_EncryptInit_ex2
-    EVP_CIPHER_CTX_ctrl
-    EVP_EncryptUpdate
-    EVP_EncryptFinal_ex
-    EVP_CIPHER_CTX_free
-    EVP_CIPHER_free
-    EVP_DecryptInit_ex2
-    EVP_DecryptUpdate
-    EVP_DecryptFinal_ex
+    EVP_CIPHER_CTX *EVP_CIPHER_CTX_new(void);
+    EVP_CIPHER *EVP_CIPHER_fetch(OSSL_LIB_CTX *ctx, const char *algorithm,
+                             const char *properties);
+    int EVP_EncryptInit_ex2(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *cipher,
+                               const unsigned char *key,
+                               const unsigned char *iv,
+                               const OSSL_PARAM params[]);
+    int EVP_CIPHER_CTX_ctrl(EVP_CIPHER_CTX *ctx, int type, int arg, void *ptr);
+    int EVP_EncryptUpdate(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                               int *outl, const unsigned char *in, int inl);
+    int EVP_EncryptFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                                   int *outl);
+    void EVP_CIPHER_CTX_free(EVP_CIPHER_CTX *c);
+    void EVP_CIPHER_free(EVP_CIPHER *cipher);
+    int EVP_DecryptInit_ex2(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *cipher,
+                               const unsigned char *key,
+                               const unsigned char *iv,
+                               const OSSL_PARAM params[]);
+    int EVP_DecryptUpdate(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                                 int *outl, const unsigned char *in, int inl);
+    int EVP_DecryptFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *outm,
+                                   int *outl);
 
 Ecdh：
 
@@ -2939,10 +2965,10 @@ API
 
 .. code:: c
 
-    EVP_PKEY_CTX_new
-    EVP_PKEY_derive_init_ex
-    EVP_PKEY_derive
-    EVP_PKEY_CTX_free
+    EVP_PKEY_CTX *EVP_PKEY_CTX_new(EVP_PKEY *pkey, ENGINE *e);
+    int EVP_PKEY_derive_init_ex(EVP_PKEY_CTX *ctx, const OSSL_PARAM params[]);
+    int EVP_PKEY_derive(EVP_PKEY_CTX *ctx, unsigned char *key, size_t *keylen);
+    void EVP_PKEY_CTX_free(EVP_PKEY_CTX *ctx);
 
 Ecdsa：
 
@@ -2964,18 +2990,32 @@ API
 
 .. code:: c
 
-    EVP_MD_CTX_new
-    EVP_DigestSignInit_ex
-    EVP_DigestSign
-    EVP_DigestVerifyInit_ex
-    EVP_DigestVerify
-    EVP_MD_CTX_free
-    EVP_PKEY_CTX_new
-    EVP_PKEY_sign_init
-    EVP_PKEY_sign
-    EVP_PKEY_verify_init
-    EVP_PKEY_verify
-    EVP_PKEY_CTX_free
+    EVP_MD_CTX *EVP_MD_CTX_new(void);
+    int EVP_DigestSignInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                          const char *mdname, OSSL_LIB_CTX *libctx,
+                          const char *props, EVP_PKEY *pkey,
+                          const OSSL_PARAM params[]);
+    int EVP_DigestSign(EVP_MD_CTX *ctx, unsigned char *sigret,
+                          size_t *siglen, const unsigned char *tbs,
+                          size_t tbslen);
+    int EVP_DigestVerifyInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                            const char *mdname, OSSL_LIB_CTX *libctx,
+                            const char *props, EVP_PKEY *pkey,
+                            const OSSL_PARAM params[]);
+    int EVP_DigestVerify(EVP_MD_CTX *ctx, const unsigned char *sigret,
+                            size_t siglen, const unsigned char *tbs,
+                            size_t tbslen);
+    void EVP_MD_CTX_free(EVP_MD_CTX *ctx);
+    EVP_PKEY_CTX *EVP_PKEY_CTX_new(EVP_PKEY *pkey, ENGINE *e);
+    int EVP_PKEY_sign_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_sign(EVP_PKEY_CTX *ctx,
+                  unsigned char *sig, size_t *siglen,
+                  const unsigned char *tbs, size_t tbslen);
+    int EVP_PKEY_verify_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_verify(EVP_PKEY_CTX *ctx,
+                    const unsigned char *sig, size_t siglen,
+                    const unsigned char *tbs, size_t tbslen);
+    void EVP_PKEY_CTX_free(EVP_PKEY_CTX *ctx);
 
 Ecx：
 
@@ -2992,10 +3032,10 @@ API
 
 .. code:: c
 
-    EVP_PKEY_CTX_new
-    EVP_PKEY_derive_init_ex
-    EVP_PKEY_derive
-    EVP_PKEY_CTX_free
+    EVP_PKEY_CTX *EVP_PKEY_CTX_new(EVP_PKEY *pkey, ENGINE *e);
+    int EVP_PKEY_derive_init_ex(EVP_PKEY_CTX *ctx, const OSSL_PARAM params[]);
+    int EVP_PKEY_derive(EVP_PKEY_CTX *ctx, unsigned char *key, size_t *keylen);
+    void EVP_PKEY_CTX_free(EVP_PKEY_CTX *ctx);
 
 
 Eddsa：
@@ -3013,16 +3053,26 @@ API
 
 .. code:: c
 
-    EVP_MD_CTX_new
-    EVP_DigestSignInit_ex
-    EVP_DigestSign
-    EVP_MD_CTX_free
-    EVP_DigestVerifyInit_ex
-    EVP_DigestVerify
+    EVP_MD_CTX *EVP_MD_CTX_new(void);
+    int EVP_DigestSignInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                          const char *mdname, OSSL_LIB_CTX *libctx,
+                          const char *props, EVP_PKEY *pkey,
+                          const OSSL_PARAM params[]);
+    int EVP_DigestSign(EVP_MD_CTX *ctx, unsigned char *sigret,
+                          size_t *siglen, const unsigned char *tbs,
+                          size_t tbslen);
+    void EVP_MD_CTX_free(EVP_MD_CTX *ctx);
+    int EVP_DigestVerifyInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                            const char *mdname, OSSL_LIB_CTX *libctx,
+                            const char *props, EVP_PKEY *pkey,
+                            const OSSL_PARAM params[]);
+    int EVP_DigestVerify(EVP_MD_CTX *ctx, const unsigned char *sigret,
+                            size_t siglen, const unsigned char *tbs,
+                            size_t tbslen);
 
 SM2：
 
-Hsm sm2算法仅支持sm3(md)+sm2的算法。
+HSM sm2算法仅支持sm3(md)+sm2的算法。
 
 算法名称
 
@@ -3034,28 +3084,46 @@ API
 
 .. code:: c
 
-    EVP_PKEY_CTX_new
-    EVP_PKEY_derive_init_ex
-    EVP_PKEY_derive
-    EVP_PKEY_CTX_free
-    EVP_MD_CTX_new
-    EVP_DigestSignInit_ex
-    EVP_DigestSign
-    EVP_MD_CTX_free
-    EVP_DigestVerifyInit_ex
-    EVP_DigestVerify
-    EVP_PKEY_sign_init
-    EVP_PKEY_sign
-    EVP_PKEY_verify_init
-    EVP_PKEY_verify
-    EVP_PKEY_encrypt_init
-    EVP_PKEY_encrypt
-    EVP_PKEY_decrypt_init
-    EVP_PKEY_decrypt
+    EVP_PKEY_CTX *EVP_PKEY_CTX_new(EVP_PKEY *pkey, ENGINE *e);
+    int EVP_PKEY_derive_init_ex(EVP_PKEY_CTX *ctx, const OSSL_PARAM params[]);
+    int EVP_PKEY_derive(EVP_PKEY_CTX *ctx, unsigned char *key, size_t *keylen);
+    void EVP_PKEY_CTX_free(EVP_PKEY_CTX *ctx);
+    EVP_MD_CTX *EVP_MD_CTX_new(void);
+    int EVP_DigestSignInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                          const char *mdname, OSSL_LIB_CTX *libctx,
+                          const char *props, EVP_PKEY *pkey,
+                          const OSSL_PARAM params[]);
+    int EVP_DigestSign(EVP_MD_CTX *ctx, unsigned char *sigret,
+                          size_t *siglen, const unsigned char *tbs,
+                          size_t tbslen);
+    void EVP_MD_CTX_free(EVP_MD_CTX *ctx);
+    int EVP_DigestVerifyInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                            const char *mdname, OSSL_LIB_CTX *libctx,
+                            const char *props, EVP_PKEY *pkey,
+                            const OSSL_PARAM params[]);
+    int EVP_DigestVerify(EVP_MD_CTX *ctx, const unsigned char *sigret,
+                            size_t siglen, const unsigned char *tbs,
+                            size_t tbslen);
+    int EVP_PKEY_sign_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_sign(EVP_PKEY_CTX *ctx,
+                  unsigned char *sig, size_t *siglen,
+                  const unsigned char *tbs, size_t tbslen);
+    int EVP_PKEY_verify_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_verify(EVP_PKEY_CTX *ctx,
+                    const unsigned char *sig, size_t siglen,
+                    const unsigned char *tbs, size_t tbslen);
+    int EVP_PKEY_encrypt_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_encrypt(EVP_PKEY_CTX *ctx,
+                     unsigned char *out, size_t *outlen,
+                     const unsigned char *in, size_t inlen);
+    int EVP_PKEY_decrypt_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_decrypt(EVP_PKEY_CTX *ctx,
+                     unsigned char *out, size_t *outlen,
+                     const unsigned char *in, size_t inlen);
 
 RSA：
 
-Hsm RSA仅支持RSA_PKCS1_PADDING、RSA_PKCS1_OAEP_PADDING,RSA_PKCS1_PSS_PADDING。
+HSM RSA仅支持RSA_PKCS1_PADDING、RSA_PKCS1_OAEP_PADDING,RSA_PKCS1_PSS_PADDING。
 
 算法名称
 
@@ -3067,19 +3135,37 @@ API
 
 .. code:: c
     
-    EVP_MD_CTX_new
-    EVP_DigestSignInit_ex
-    EVP_DigestSign
-    EVP_MD_CTX_free
-    EVP_DigestVerifyInit_ex
-    EVP_DigestVerify
-    EVP_PKEY_sign_init
-    EVP_PKEY_sign
-    EVP_PKEY_verify_init
-    EVP_PKEY_verify
-    EVP_PKEY_CTX_new
-    EVP_PKEY_encrypt_init
-    EVP_PKEY_encrypt
-    EVP_PKEY_CTX_free
-    EVP_PKEY_decrypt_init
-    EVP_PKEY_decrypt
+    EVP_MD_CTX *EVP_MD_CTX_new(void);
+    int EVP_DigestSignInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                          const char *mdname, OSSL_LIB_CTX *libctx,
+                          const char *props, EVP_PKEY *pkey,
+                          const OSSL_PARAM params[]);
+    int EVP_DigestSign(EVP_MD_CTX *ctx, unsigned char *sigret,
+                          size_t *siglen, const unsigned char *tbs,
+                          size_t tbslen);
+    void EVP_MD_CTX_free(EVP_MD_CTX *ctx);
+    int EVP_DigestVerifyInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                            const char *mdname, OSSL_LIB_CTX *libctx,
+                            const char *props, EVP_PKEY *pkey,
+                            const OSSL_PARAM params[]);
+    int EVP_DigestVerify(EVP_MD_CTX *ctx, const unsigned char *sigret,
+                            size_t siglen, const unsigned char *tbs,
+                            size_t tbslen);
+    int EVP_PKEY_sign_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_sign(EVP_PKEY_CTX *ctx,
+                  unsigned char *sig, size_t *siglen,
+                  const unsigned char *tbs, size_t tbslen);
+    int EVP_PKEY_verify_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_verify(EVP_PKEY_CTX *ctx,
+                    const unsigned char *sig, size_t siglen,
+                    const unsigned char *tbs, size_t tbslen);
+    EVP_PKEY_CTX *EVP_PKEY_CTX_new(EVP_PKEY *pkey, ENGINE *e);
+    int EVP_PKEY_encrypt_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_encrypt(EVP_PKEY_CTX *ctx,
+                     unsigned char *out, size_t *outlen,
+                     const unsigned char *in, size_t inlen);
+    void EVP_PKEY_CTX_free(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_decrypt_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_decrypt(EVP_PKEY_CTX *ctx,
+                     unsigned char *out, size_t *outlen,
+                     const unsigned char *in, size_t inlen);

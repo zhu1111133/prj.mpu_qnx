@@ -32,7 +32,7 @@ Definition of Diagnostic Event Types
 	 *
 	 * @param[in] module_id:(range: 0x1FFF - 0xFFFF)
 	 * @param[in] event_id: (range: 1 - 0xFFFF)
-	 * @param[in] event_status; EventStaFixed : error recovery, EventStaFail : error happened
+	 * @param[in] event_status: EventStaFixed(error recovery), EventStaFail(error happened)
 	 * @param[out] None
 	 *
 	 * @retval =0: mean succ!
@@ -55,7 +55,8 @@ Definition of Diagnostic Event Types
 	 *
 	 * @param[in] module_id:(range: 0x1FFF - 0xFFFF)
 	 * @param[in] event_id: (range: 1 - 0xFFFF)
-	 * @param[in] event_status; EventStaFixed : error recovery, EventStaFail : error happened
+	 * @param[in] event_status: EventStaFixed(error recovery), EventStaFail(error happened)
+	 * @param[out] None
 	 * @param[in] payload: payload info
 	 * @param[out] None
 	 *
@@ -110,7 +111,6 @@ This interface is provided for application-layer programs to report diagnostic i
     -2 /* invalid fchm code */
     -3 /* open fd failed */
     -4 /* ioctl failed */
-    -9 /* payload is null */
 
 
 [Sample Code]

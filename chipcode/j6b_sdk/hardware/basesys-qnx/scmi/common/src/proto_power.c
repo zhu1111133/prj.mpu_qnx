@@ -284,14 +284,18 @@ int scmi_proto_power_init(struct scmi_drv *scmi_drv)
 		return -ENOMEM;
 
 	ret = scmi_power_attributes_get(proto, pinfo);
-	if (ret)
+	if (ret) {
+		free(pinfo);
 		return ret;
+	}
 
 	osal_pr_info("scmi power proto, support %d power\n", pinfo->num_domains);
 
 	pinfo->dom_info = calloc(pinfo->num_domains, sizeof(*pinfo->dom_info));
-	if (!pinfo->dom_info)
+	if (!pinfo->dom_info) {
+		free(pinfo);
 		return -ENOMEM;
+	}
 
 	for (domain = 0; domain < pinfo->num_domains; domain++) {
 		struct power_dom_info *dom = pinfo->dom_info + domain;

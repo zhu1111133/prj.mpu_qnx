@@ -31,6 +31,7 @@ function build
 		PLATFORM=${OPTEE_PLATFORM} \
 		PLATFORM_FLAVOR=${OPTEE_FLAVOR} \
 		ARCH=arm USE_MINI_HSM=${USE_MINI_HSM} TEE_CRYPTO_ENABLE=${TEE_CRYPTO_ENABLE} \
+		TA_SIGN_KEY=${PART_CRYPT_KEY_PATH}/optee/default_ta.pem \
 		O=${OUT_DIR} DEBUG=0 || {
 			echo "make ${OPTEE_PLATFORM}-${OPTEE_FLAVOR} failed"
 			exit 1
@@ -42,6 +43,7 @@ function build
 		PLATFORM=${OPTEE_PLATFORM} \
 		PLATFORM_FLAVOR=${OPTEE_FLAVOR} \
 		ARCH=arm USE_MINI_HSM=${USE_MINI_HSM} TEE_CRYPTO_ENABLE=${TEE_CRYPTO_ENABLE} \
+		TA_SIGN_KEY=${PART_CRYPT_KEY_PATH}/optee/default_ta.pem \
 		O=${OUT_DIR} DEBUG=1 || {
 			echo "make ${OPTEE_PLATFORM}-${OPTEE_FLAVOR} failed"
 			exit 1
@@ -118,10 +120,6 @@ cd ${SRC_OPTEE_DIR}
 # export OUT_DIR
 set_out_path
 cmd=$1
-
-if [ -f "${PART_CRYPT_KEY_PATH}/optee/default_ta.pem" ];then
-	cp ${PART_CRYPT_KEY_PATH}/optee/default_ta.pem $PWD/keys/default_ta.pem
-fi
 
 if [ "$cmd" = "clean" ]
 then

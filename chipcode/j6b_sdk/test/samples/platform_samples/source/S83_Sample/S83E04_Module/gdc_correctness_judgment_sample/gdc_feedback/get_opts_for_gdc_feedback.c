@@ -18,8 +18,9 @@ static void print_opts(const char *prog)
          "  -y --input_yuv_img_file       input yuv420sp file\n"
          "  -I --input_yuv_img_size       yuv img size, eg., 1920x1080\n"
          "  -s --save_to_yuvfile          0: off, 1: save 1 yuv file\n"
+         "  -h                            help\n"
          "Example: \n"
-         "   ./gdc_feedback -v vpm.json -g gdc.json -y 1080p.yuv -I 1920x1080 -h 0 -s 1\n");
+         "   ./gdc_feedback -v vpm.json -g gdc.json -y 1080p.yuv -I 1920x1080 -h -s 1\n");
          printf("********************show help end********************\n");
     exit(1);
 }
@@ -61,7 +62,7 @@ int get_opts_for_gdc(int argc, char *argv[])
 
     while (1) {
         static const char short_options[] =
-        "v:g:y:I:h:s:";
+        "v:g:y:I:hs:";
         static const struct option long_options[] = {
             {"vpm_config_file",     1, 0, 'v'},
             {"gdc_config_file",     1, 0, 'g'},

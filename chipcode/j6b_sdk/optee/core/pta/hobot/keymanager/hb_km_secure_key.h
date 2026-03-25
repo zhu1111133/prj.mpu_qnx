@@ -96,6 +96,7 @@ TEE_Result hobot_km_add_key_entry_full(int64_t key_id, uint8_t *desc, uint32_t k
 				uint32_t key_type, uint32_t part_id, int64_t *optee_key_id,
 				uint8_t key_workspace, struct hsm_key_obj *key_obj);
 int64_t hobot_km_trans_opteekeyid2hsmkeyid(uint32_t optee_keyid);
+int64_t hobot_km_trans_opteekeyid2hsmkeyidwithmagic(uint32_t optee_keyid);
 TEE_Result hobot_km_suspend(void);
 TEE_Result hobot_km_resume(void);
 

@@ -1,6 +1,9 @@
-/*
-  (C) 2020-2023, Horizon Robotics Co., Ltd.
-*/
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/*************************************************************************
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2020-2023, Horizon Robotics Co., Ltd.
+ *                    All rights reserved.
+ *************************************************************************/
 
 #include "rb_tree.h"
 /* PRQA S 3108,3673,4542,1841,3120,5209,0306,4532,1821,1831,2890,3219,3469,3344,3326 ++ */

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/zsh
 
 param=""
 
@@ -9,5 +9,5 @@ cat /sys/class/boardinfo/bootdevice_name | grep -q scsi && {
 
 type="-emu-rpmb"
 
-/usr/sbin/tee-supplicant${type} ${param}
+/usr/sbin/tee-supplicant${type} ${(z)param}
 

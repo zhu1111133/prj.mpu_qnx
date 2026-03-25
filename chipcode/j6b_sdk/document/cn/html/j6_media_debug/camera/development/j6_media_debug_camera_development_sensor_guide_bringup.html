@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="1.4.5. tuning适配" href="j6_media_debug_camera_development_sensor_guide_tuning_adaptation.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -513,6 +513,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -1458,25 +1472,25 @@ extern "C" {
 
     };
 
-    static uint32_t $ {NAME} _stream_on_setting[] = {
+    static uint32_t ${NAME}_stream_on_setting[] = {
 
         // setting to add.
 
     };
 
-    static uint32_t $ {NAME} _stream_off_setting[] = {
+    static uint32_t ${NAME}_stream_off_setting[] = {
 
         // setting to add.
 
     };
 
-    static uint32_t $ {DES} _init_setting[] = {
+    static uint32_t ${DES}_init_setting[] = {
 
         // setting to add.
 
     };
 
-    static uint32_t $ {DES} _stream_on_setting[] = {
+    static uint32_t ${DES}_stream_on_setting[] = {
 
         // setting to add.
 
@@ -1492,7 +1506,7 @@ extern "C" {
 
 EOF
 
-cat &lt;&lt;EOF &gt; utility/sensor/$ {NAME} _utility.c
+cat &lt;&lt;EOF &gt; utility/sensor/${NAME}_utility.c
 
     /***************************************************************************
 
@@ -1534,11 +1548,11 @@ cat &lt;&lt;EOF &gt; utility/sensor/$ {NAME} _utility.c
 
              sensor_info-&gt;deserial_index, des-&gt;bus_num, des-&gt;deserial_addr);
 
-    setting_size = sizeof($ {DES} _init_setting)/sizeof(uint32_t)/2;
+    setting_size = sizeof(${DES} _init_setting)/sizeof(uint32_t)/2;
 
     ret = vin_write_array(sensor_info-&gt;bus_num, des-&gt;deserial_addr, REG16_VAL8,
 
-                          setting_size, $ {DES} _init_setting);
+                          setting_size, ${DES} _init_setting);
 
     if(ret &lt; 0) {
 
@@ -1568,11 +1582,11 @@ static int32_t sensor_des_start(sensor_info_t *sensor_info)
 
     vin_info("start %s[%d]\n", des-&gt;deserial_name, sensor_info-&gt;deserial_index);
 
-    setting_size = sizeof($ {DES} _stream_on_setting)/sizeof(uint32_t)/2;
+    setting_size = sizeof(${DES} _stream_on_setting)/sizeof(uint32_t)/2;
 
     ret = vin_write_array(sensor_info-&gt;bus_num, des-&gt;deserial_addr, REG16_VAL8,
 
-                          setting_size, $ {DES} _stream_on_setting);
+                          setting_size, ${DES} _stream_on_setting);
 
     if(ret &lt; 0) {
 
@@ -1602,11 +1616,11 @@ static int32_t sensor_setting_init(sensor_info_t *sensor_info)
 
              sensor_info-&gt;bus_num, sensor_info-&gt;sensor_addr);
 
-    setting_size = sizeof($ {NAME} _init_setting)/sizeof(uint32_t)/2;
+    setting_size = sizeof(${NAME}_init_setting)/sizeof(uint32_t)/2;
 
     ret = vin_write_array(sensor_info-&gt;bus_num, sensor_info-&gt;sensor_addr, REG16_VAL16,
 
-                          setting_size, $ {NAME} _init_setting);
+                          setting_size, ${NAME}_init_setting);
 
     if(ret &lt; 0) {
 
@@ -1717,11 +1731,11 @@ static int32_t sensor_stream_on(sensor_info_t *sensor_info)
 
     vin_info("start %s\n", sensor_info-&gt;sensor_name);
 
-    setting_size = sizeof($ {NAME} _stream_on_setting)/sizeof(uint32_t)/2;
+    setting_size = sizeof(${NAME}_stream_on_setting)/sizeof(uint32_t)/2;
 
     ret = vin_write_array(sensor_info-&gt;bus_num, sensor_info-&gt;sensor_addr, REG16_VAL16,
 
-                          setting_size, $ {NAME} _stream_on_setting);
+                          setting_size, ${NAME}_stream_on_setting);
 
     if(ret &lt; 0) {
 
@@ -1747,11 +1761,11 @@ static int32_t sensor_stream_off(sensor_info_t *sensor_info)
 
     vin_info("stop %s\n", sensor_info-&gt;sensor_name);
 
-    setting_size = sizeof($ {NAME} _stream_off_setting)/sizeof(uint32_t)/2;
+    setting_size = sizeof(${NAME}_stream_off_setting)/sizeof(uint32_t)/2;
 
     ret = vin_write_array(sensor_info-&gt;bus_num, sensor_info-&gt;sensor_addr, REG16_VAL16,
 
-                          setting_size, $ {NAME} _stream_off_setting);
+                          setting_size, ${NAME}_stream_off_setting);
 
     if(ret &lt; 0) {
 
@@ -2120,7 +2134,7 @@ EOF
 <section id="id10">
 <h3 id="id10"><span class="section-number">1.4.4.3.4. </span>基本流程要求<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
 <p>下为上述sensor实现的4个基础API在整个Camera lib流程中的位置:</p>
-<p><img alt="image30" src="../../../_images/image321.jpeg"/></p>
+<p><img alt="image30" src="../../../_images/image32.jpeg"/></p>
 <p>此处主要需要注意的流程要求是:</p>
 <ul class="simple">
 <li><p>init内需完成几乎所有需要的初始化配置，并在 <strong>init结束时为关流</strong> ，保证MIPI为LP状态。</p></li>
@@ -2535,10 +2549,6 @@ EOF
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># 查看mipi驱动的打印: 主要关注相关fatal的错误打印</span>
 
 <span class="n">dmesg</span> <span class="o">|</span><span class="n">grep</span> <span class="n">mipi</span>
-
-<span class="c1"># 查看mipi中断计数:</span>
-
-<span class="n">cat</span> <span class="o">/</span><span class="n">proc</span><span class="o">/</span><span class="n">interrupts</span> <span class="o">|</span><span class="n">grep</span> <span class="n">mipi</span>
 </pre></div>
 </div>
 </section>
@@ -2588,7 +2598,7 @@ EOF
 
 <span class="c1"># 有IPI的分辨率配置:</span>
 
-<span class="p">[</span><span class="n">I</span><span class="o">|</span><span class="n">VPF</span><span class="o">|</span><span class="n">vio_hw_common_api</span><span class="o">.</span><span class="n">c</span><span class="o">+</span><span class="mi">261</span><span class="p">]:</span> <span class="p">[</span><span class="n">DUMP</span><span class="p">]</span> <span class="n">reg</span><span class="p">:[</span><span class="n">IPI_IMG_SIZE</span><span class="p">][</span><span class="mh">0x0004</span><span class="p">],</span> <span class="n">value</span><span class="p">:[</span><span class="mh">0x07800500</span><span class="p">]</span> <span class="o">--&gt;</span> <span class="n">cim1</span><span class="o">-</span><span class="n">IPI1</span><span class="p">:</span> <span class="mh">0x780</span><span class="o">-&gt;</span><span class="mi">1920</span><span class="p">,</span> <span class="mh">0x500</span><span class="o">-&gt;</span><span class="mi">1280</span>
+<span class="p">[</span><span class="n">I</span><span class="o">|</span><span class="n">VPF</span><span class="o">|</span><span class="n">vio_hw_common_api</span><span class="o">.</span><span class="n">c</span><span class="o">+</span><span class="mi">261</span><span class="p">]:</span> <span class="p">[</span><span class="n">DUMP</span><span class="p">]</span> <span class="n">reg</span><span class="p">:[</span><span class="n">IPI_IMG_SIZE</span><span class="p">][</span><span class="mh">0x0004</span><span class="p">],</span> <span class="n">value</span><span class="p">:[</span><span class="mh">0x07800500</span><span class="p">]</span> <span class="o">--&gt;</span> <span class="n">cim0</span><span class="o">-</span><span class="n">IPI0</span><span class="p">:</span> <span class="mh">0x780</span><span class="o">-&gt;</span><span class="mi">1920</span><span class="p">,</span> <span class="mh">0x500</span><span class="o">-&gt;</span><span class="mi">1280</span>
 </pre></div>
 </div>
 <p>上述为分辨率配置在cim配置json中的height/width配置，在确认sensor输出后可修改。</p>
@@ -2603,7 +2613,7 @@ EOF
 
 <span class="c1"># 有IPI的接收状态:</span>
 
-<span class="p">[</span><span class="n">I</span><span class="o">|</span><span class="n">VPF</span><span class="o">|</span><span class="n">vio_hw_common_api</span><span class="o">.</span><span class="n">c</span><span class="o">+</span><span class="mi">261</span><span class="p">]:</span> <span class="p">[</span><span class="n">DUMP</span><span class="p">]</span> <span class="n">reg</span><span class="p">:[</span><span class="n">IPI_DBG</span><span class="p">][</span><span class="mh">0x0078</span><span class="p">],</span> <span class="n">value</span><span class="p">:[</span><span class="mh">0x07800500</span><span class="p">]</span> <span class="o">--&gt;</span> <span class="n">cim1</span><span class="o">-</span><span class="n">IPI1</span><span class="p">:</span> <span class="mh">0x780</span><span class="o">-&gt;</span><span class="mi">1920</span><span class="p">,</span> <span class="mh">0x500</span><span class="o">-&gt;</span><span class="mi">1280</span>
+<span class="p">[</span><span class="n">I</span><span class="o">|</span><span class="n">VPF</span><span class="o">|</span><span class="n">vio_hw_common_api</span><span class="o">.</span><span class="n">c</span><span class="o">+</span><span class="mi">261</span><span class="p">]:</span> <span class="p">[</span><span class="n">DUMP</span><span class="p">]</span> <span class="n">reg</span><span class="p">:[</span><span class="n">IPI_DBG</span><span class="p">][</span><span class="mh">0x0078</span><span class="p">],</span> <span class="n">value</span><span class="p">:[</span><span class="mh">0x07800500</span><span class="p">]</span> <span class="o">--&gt;</span> <span class="n">cim0</span><span class="o">-</span><span class="n">IPI0</span><span class="p">:</span> <span class="mh">0x780</span><span class="o">-&gt;</span><span class="mi">1920</span><span class="p">,</span> <span class="mh">0x500</span><span class="o">-&gt;</span><span class="mi">1280</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -2633,6 +2643,7 @@ EOF
 <p>每个ISP有10个ctx，在vmp_config.json内配置ctx_id使用，与CIM有一定对应关系。</p>
 <p>0~1 – CIM的online的通路，由CIM配置中的isp_ch0~isp_ch1选通，并由VPM配置选用。</p>
 <p>2~9 – CIM的offline通路，由VPM配置 上的ctx_id选用。</p>
+<p>10~11 – 没有用到，无需关注</p>
 </div>
 </section>
 <section id="fps">
@@ -2703,13 +2714,13 @@ EOF
 
  <span class="c1"># 收集logcat信息到文件: logcat.txt</span>
 
- <span class="n">slog2info</span> <span class="o">-</span><span class="n">w</span> <span class="o">&gt;</span> <span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">logcat</span><span class="o">.</span><span class="n">txt</span>
+ <span class="n">slog2info</span> <span class="o">-</span><span class="n">w</span> <span class="o">&gt;</span> <span class="o">/</span><span class="n">log</span><span class="o">/</span><span class="n">logcat</span><span class="o">.</span><span class="n">txt</span>
 </pre></div>
 </div>
 <div class="admonition note">
 <p class="admonition-title">备注</p>
 <p>对于已运行过的程序，其log信息会自动保存如下目录，可供查历史问题使用:</p>
-<p>/log/usr/</p>
+<p>/log/kernel</p>
 </div>
 </section>
 <section id="id16">

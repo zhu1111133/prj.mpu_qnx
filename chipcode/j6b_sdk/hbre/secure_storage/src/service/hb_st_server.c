@@ -1,6 +1,9 @@
-/*
- * Copyright 2022 - 2023, Horizon Robotics
- */
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2023 -2023 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ ***/
 /**
  * @file hb_st_server.c
  *
@@ -30,7 +33,7 @@
 #include <log.h>
 
 #ifdef __QNX__
-#define STORAGE_SOCKET_PATH	"/userdata/optee/storage_socket"	        /**< socket used file path */
+#define STORAGE_SOCKET_PATH	"/userdata/tmp/storage_socket"	        /**< socket used file path */
 #define USERINFO_FILE_PATH 	"/system/bin/userlist.txt"	                /**< accecpt user list */
 #define USERKEYLIST_FILE_PATH "/userdata/optee/userkeylist"             /**< userkey list */
 #define USERKEYLIST_TMP_FILE_PATH "/userdata/optee/userkeylist_tmp"     /**< userkey list */
@@ -142,15 +145,18 @@ static int64_t hb_st_read_buffer(char **buffer, int32_t *buflen)
 		ALOGE("%s:%d open file failed!\n", __func__, __LINE__);
 		return -1;
 	}
+	// coverity[cert_err33_c_violation:SUPPRESS]
 	fseek(fp, 0L, SEEK_END);
 	errno = 0;
 	datalen = (int32_t)ftell(fp);
 	*buflen = datalen;
 	if(datalen < 0) {
 		ALOGE("%s:%d fseek error %d\n", __func__, __LINE__, datalen);
+		// coverity[cert_err33_c_violation:SUPPRESS]
 		fclose(fp);
 		return -1;
 	}
+	// coverity[cert_err33_c_violation:SUPPRESS]
 	fseek(fp, 0L, SEEK_SET);
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
@@ -158,11 +164,13 @@ static int64_t hb_st_read_buffer(char **buffer, int32_t *buflen)
 	tmpbuf = malloc((size_t)datalen + 1u);
 	if (tmpbuf == NULL) {
 		ALOGE("%s:%d malloc error!\n", __func__, __LINE__);
+		// coverity[cert_err33_c_violation:SUPPRESS]
 		fclose(fp);
 		return -1;
 	}
 	tmpbuf[datalen] = '\0';
 	ret = (int32_t)fread(tmpbuf, 1, (size_t)datalen, fp);
+	// coverity[cert_err33_c_violation:SUPPRESS]
 	fclose(fp);
 	if(ret < 0) {
 		ALOGE("%s:%d read file failed!\n", __func__, __LINE__);
@@ -187,12 +195,13 @@ static int64_t hb_st_read_buffer(char **buffer, int32_t *buflen)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int64_t hb_st_import_userslist(void)
 {
 	char uidbuf[64] = {0};
 	char gidbuf[64] = {0};
 	persist_userinfo_t *puserinfo;
-	int32_t templen;
+	uint32_t templen;
 	char *buffer = NULL;
 	int32_t buflen, i, start;
 	int64_t status;/*-1 表示是空的表，-2 表示失败, 0 表示成功获取*/
@@ -212,6 +221,8 @@ static int64_t hb_st_import_userslist(void)
 		}
 		/*保存uid信息*/
 		if(buffer[i] == ',') {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			templen = i - start;
 			if(templen >= 64  || templen == 0) {
 				status = -2;
@@ -225,6 +236,8 @@ static int64_t hb_st_import_userslist(void)
 		}
 		/*保存gid信息*/
 		if(buffer[i] == ':') {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			templen = i - start;
 			if(templen >= 64  || templen == 0) {
 				status = -2;
@@ -238,6 +251,8 @@ static int64_t hb_st_import_userslist(void)
 		}
 		/*保存name信息,向链表添加节点信息*/
 		if(buffer[i] == ';') {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			templen = i - start;
 			if(templen >= 64 || templen == 0) {
 				status = -2;
@@ -255,7 +270,9 @@ static int64_t hb_st_import_userslist(void)
 			init_list_head(&puserinfo->node);
 			// puserinfo->uid = (uid_t)atoi(uidbuf);
 			// puserinfo->gid = (gid_t)atoi(gidbuf);
+			// coverity[cert_err33_c_violation:SUPPRESS]
 			sscanf(uidbuf, "%d", &puserinfo->uid);
+			// coverity[cert_err33_c_violation:SUPPRESS]
 			sscanf(gidbuf, "%d", &puserinfo->gid);
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 			memcpy(puserinfo->name, buffer + start, (size_t)templen);
@@ -710,16 +727,20 @@ static int64_t hb_remove_userkeyid(pid_t pid)
 					}
 					fpout = fopen(USERKEYLIST_TMP_FILE_PATH, "w");
 					if (fpout == NULL) {
+						// coverity[cert_err33_c_violation:SUPPRESS]
 						fclose(fpin);
 						pthread_mutex_unlock(&s_stUserPersitstListMutex);
 						return HB_PERSIST_ERROR_DELETE;
 					}
 					while(fscanf(fpin, "%ld", &keyid) == 1) {
 						if (keyid != userkeyinfo->keyid) {
+							// coverity[cert_err33_c_violation:SUPPRESS]
 							fprintf(fpout, "%ld ", keyid);
 						}
 					}
+					// coverity[cert_err33_c_violation:SUPPRESS]
 					fclose(fpin);
+					// coverity[cert_err33_c_violation:SUPPRESS]
 					fclose(fpout);
 					if(rename(USERKEYLIST_TMP_FILE_PATH, USERKEYLIST_FILE_PATH) != 0) {
 						ALOGE("rename failed\n");
@@ -778,6 +799,7 @@ static bool hb_st_connect_import_key(st_msg_t *msg, st_msg_t *st_sendmsg, user_p
 			ALOGE("%s:%d malloc space failed\n", __func__, __LINE__);
 			st_sendmsg->ret = HB_PERSIST_ERROR_IMPORTKEY;
 			ret = hb_st_server_send_data(msg->client_fd, st_sendmsg, sizeof(st_msg_t));
+			// coverity[cert_err33_c_violation:SUPPRESS]
 			fclose(fp);
 			return false;
 		}
@@ -801,6 +823,7 @@ static bool hb_st_connect_import_key(st_msg_t *msg, st_msg_t *st_sendmsg, user_p
 				__func__, __LINE__, ret, keyid);
 			//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 			free(key_meta_data);
+			// coverity[cert_err33_c_violation:SUPPRESS]
 			fclose(fp);
 			return false;
 		}
@@ -812,6 +835,7 @@ static bool hb_st_connect_import_key(st_msg_t *msg, st_msg_t *st_sendmsg, user_p
 	ret = hb_st_server_send_data(msg->client_fd, st_sendmsg, sizeof(st_msg_t));
 	if (ret != HB_PERSIST_OK) {
 		ALOGE("%s:%d recv msg failed \n", __func__, __LINE__);
+		// coverity[cert_err33_c_violation:SUPPRESS]
 		fclose(fp);
 		return false;
 	}
@@ -824,6 +848,7 @@ static bool hb_st_connect_import_key(st_msg_t *msg, st_msg_t *st_sendmsg, user_p
 			ALOGE("%s:%d malloc space failed\n", __func__, __LINE__);
 			st_sendmsg->ret = HB_PERSIST_ERROR_IMPORTKEY;
 			ret = hb_st_server_send_data(msg->client_fd, st_sendmsg, sizeof(st_msg_t));
+			// coverity[cert_err33_c_violation:SUPPRESS]
 			fclose(fp);
 			return false;
 		}
@@ -833,6 +858,7 @@ static bool hb_st_connect_import_key(st_msg_t *msg, st_msg_t *st_sendmsg, user_p
 			//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 			free(key_meta_data);
 			ALOGE("%s:%d recv msg failed \n", __func__, __LINE__);
+			// coverity[cert_err33_c_violation:SUPPRESS]
 			fclose(fp);
 			return false;
 		}
@@ -841,6 +867,7 @@ static bool hb_st_connect_import_key(st_msg_t *msg, st_msg_t *st_sendmsg, user_p
 			ret = hb_st_server_send_data(msg->client_fd, st_sendmsg, sizeof(st_msg_t));
 			//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 			free(key_meta_data);
+			// coverity[cert_err33_c_violation:SUPPRESS]
 			fclose(fp);
 			return false;
 		}
@@ -852,17 +879,20 @@ static bool hb_st_connect_import_key(st_msg_t *msg, st_msg_t *st_sendmsg, user_p
 			ret = hb_st_server_send_data(msg->client_fd, st_sendmsg, sizeof(st_msg_t));
 			if (ret != HB_PERSIST_OK) {
 				ALOGE("%s:%d recv msg failed \n", __func__, __LINE__);
+				// coverity[cert_err33_c_violation:SUPPRESS]
 				fclose(fp);
 				return false;
 			}
 		} else {
 			st_sendmsg->ret = HB_PERSIST_ERROR_IMPORTKEY;
 			ret = hb_st_server_send_data(msg->client_fd, st_sendmsg, sizeof(st_msg_t));
+			// coverity[cert_err33_c_violation:SUPPRESS]
 			fclose(fp);
 			return false;
 		}
 	}
 	fprintf(fp, "%ld ", keyid);
+	// coverity[cert_err33_c_violation:SUPPRESS]
 	fclose(fp);
 	userkeyinfoptr->keyid = keyid;
 	userkeyinfoptr->keyid_inited = 1;
@@ -1449,6 +1479,7 @@ inline static int64_t hb_st_free_userkey()
 	while(fscanf(fp, "%ld", &keyid) == 1) {
 		hb_st_key_invalidate(keyid);
 	}
+	// coverity[cert_err33_c_violation:SUPPRESS]
 	fclose(fp);
 	ret = remove(USERKEYLIST_FILE_PATH);
 	pthread_mutex_unlock(&s_stUserPersitstListMutex);

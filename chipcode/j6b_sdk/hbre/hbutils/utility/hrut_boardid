@@ -1,3 +1,3 @@
-#!/bin/bash
+#!/bin/ksh
 
 cat /sys/class/boardinfo/adc_boardid

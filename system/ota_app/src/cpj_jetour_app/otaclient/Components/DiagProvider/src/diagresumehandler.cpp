@@ -53,6 +53,7 @@ DiagResumeHandler::DiagResumeHandler(ComponentParameterRef& paraRef, std::shared
                                          std::bind(&DiagResumeHandler::diagRequestingtoExitDownloadingModeRes, this, std::placeholders::_1));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_38_RequestingtoTransferFileAck> DiagResumeHandler::transferFile(UDS_38_RequestingtoTransferFile& transferFile)
 {
     STUB;
@@ -81,6 +82,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagResumeHandler::transferFile(UDS_3
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_34_RequestingtoDownloadAck> DiagResumeHandler::transferReq(UDS_34_RequestingtoDownload& transferReq)
 {
     STUB;
@@ -89,7 +91,15 @@ Future<UDS_34_RequestingtoDownloadAck> DiagResumeHandler::transferReq(UDS_34_Req
 
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
     Log_Info(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
-    msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+
+    const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+    if(SecureBootMode == 0U)
+    {
+        msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+    } else {
+        msgPtr->setFilepath(ota_paths::SECURE_CONTAINER_PATH);
+    }
+    
     // ToDo get the file size
     msgPtr->setFileSize(transferReq.fileSize);
 
@@ -102,6 +112,7 @@ Future<UDS_34_RequestingtoDownloadAck> DiagResumeHandler::transferReq(UDS_34_Req
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_36_TransmittingDataAck> DiagResumeHandler::transferData(UDS_36_TransmittingData& transmittingData)
 {
     Promise<UDS_36_TransmittingDataAck> p;
@@ -143,6 +154,7 @@ Future<UDS_36_TransmittingDataAck> DiagResumeHandler::transferData(UDS_36_Transm
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagResumeHandler::transferExit(UInt64 size)
 {
     STUB;
@@ -181,6 +193,7 @@ Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagResumeHandler::transferExi
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagResumeHandler::diagRequestingtoDownloadRes(const Message& msg)
 {
     STUB;
@@ -200,6 +213,7 @@ void DiagResumeHandler::diagRequestingtoDownloadRes(const Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagResumeHandler::diagRequestingtoFileResumeRes(const Message& msg)
 {
     STUB;
@@ -234,6 +248,7 @@ void DiagResumeHandler::diagRequestingtoFileResumeRes(const Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagResumeHandler::diagTransmittingDataRes(Message& msg)
 {
     STUB;
@@ -266,6 +281,7 @@ void DiagResumeHandler::diagTransmittingDataRes(Message& msg)
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagResumeHandler::diagRequestingtoExitDownloadingModeRes(const Message& msg)
 {
     STUB;

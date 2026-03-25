@@ -72,12 +72,12 @@ static void ion_printf(int32_t level, const char *format, ...)
 		break;
 	}
 
-	snprintf(secPrefix, MAX_PRINT_LENGTH, "[%.5lf][%d:%d]",
+	(void)snprintf(secPrefix, sizeof(secPrefix), "[%.5lf][%d:%d]",
 		(double)gettime_us()/1000000.0, getpid(), gettid());
 
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_start(ptr, format);
-	vsnprintf(logBuf, MAX_LARGE_PRINT_LENGTH, format, ptr);
+	(void)vsnprintf(logBuf, sizeof(logBuf), format, ptr);
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_end(ptr);
 

@@ -954,6 +954,7 @@ static ssize_t cim_tp_blank_show(struct device *dev,
 {
 	int32_t len;
 
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(buf, PAGE_SIZE, "cim tp blank 0x%x\n", g_cim_tp_blank);
 
 	return (ssize_t)len;
@@ -979,6 +980,7 @@ static ssize_t cim_simu_size_err_show(struct device *dev,
 {
 	int32_t len;
 
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(buf, PAGE_SIZE, "not support currently\n");
 
 	return len;
@@ -1169,35 +1171,41 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 			continue;
 
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"-------------------CIM IPI%d INFO -------------------\n", i);
 		offset += len;
 
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"source_input:\tmipi:%d test_pattern:%d ddr_in:%d \n",
 			cim_priv_attr->mipi_en, cim_priv_attr->tpg_en, cim_priv_attr->ddr_in_en);
 		offset += len;
 
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"\t\tmipi_rx:%d vc_index:%d ipi_channels:%d\n",
 			cim_attr->mipi_rx, cim_attr->vc_index, cim_attr->ipi_channels);
 		offset += len;
 
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"\t\tinput_size: %dx%d format 0x%x\n",
 			vin_ichn_attr->width, vin_ichn_attr->height, vin_ichn_attr->format);
 		offset += len;
 
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"online_output:\tisp_flyby:%d pym_flyby:%d\n\n",
 			cim_attr->cim_isp_flyby, cim_attr->cim_pym_flyby);
 		offset += len;
 		/* main frame */
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"main_channel:\tddr_en:%d rawds_en:%d format:0x%x pack_mode:%d bufnum:%d\n",
 			main_ochn_attr->ddr_en, main_ochn_attr->rawds_en,
@@ -1207,6 +1215,7 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 		offset += len;
 
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"\t\troi_en:%d x:%d y:%d width:%d height:%d\n\n",
 			main_ochn_attr->roi_en,
@@ -1218,6 +1227,7 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 
 		/* roi channel */
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"roi_channel:\troi_en:%d x:%d y:%d width:%d height:%d\n\n",
 			roi_ochn_attr->roi_en,
@@ -1228,6 +1238,7 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 		offset += len;
 		/* emb channel */
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"emb_channel:\temb_en:%d emb_dep%d emb_width%d emb_height%d\n",
 			emb_ochn_attr->emb_en,
@@ -1236,6 +1247,7 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 			emb_ochn_attr->emb_attr.embeded_height);
 		offset += len;
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"\t\troi_en:%d x:%d y:%d width:%d height:%d\n",
 			emb_ochn_attr->roi_en,
@@ -1246,12 +1258,14 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 		offset += len;
 
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"\nstatistics:\tfs_cnt:%lld fe_cnt:%lld ipi_drop_cnt:%lld drop_done_cnt:%lld\n",
 			stat->fs_cnt, stat->fe_cnt, stat->ipi_drop_cnt, stat->ipi_drop_done_cnt);
 		offset += len;
 
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"\t\tw_err_cnt:%lld h_err_cnt:%lld emb_size_error_cnt:%lld\n",
 			stat->w_err_cnt, stat->h_err_cnt, stat->emb_err_cnt);
@@ -1259,6 +1273,7 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 
 		if (cim_priv_attr->ddr_en) {
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 				"\t\tmain:\tdma_done_cnt:%lld dma_drop_cnt:%lld dma_disable_cnt:%lld\n",
 				stat->dma_done_cnt[MAIN_WR_CH],
@@ -1269,6 +1284,7 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 			vdev = vnode->och_subdev[VIN_MAIN_FRAME];
 			framemgr = vdev->cur_fmgr;
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 				"\t\t\tbuf queue: free%d request%d process%d done%d used%d\n",
 				framemgr->queued_count[FS_FREE],
@@ -1281,6 +1297,7 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 
 		if (cim_priv_attr->roi_en[VIN_ROI]) {
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 				"\t\troi :\tdma_done_cnt:%lld dma_drop_cnt:%lld dma_disable_cnt:%lld\n",
 				stat->dma_done_cnt[ROI_WR_CH],
@@ -1291,6 +1308,7 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 			vdev = vnode->och_subdev[VIN_ROI];
 			framemgr = vdev->cur_fmgr;
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 				"\t\t\tbuf queue: free%d request%d process%d done%d used%d\n",
 				framemgr->queued_count[FS_FREE],
@@ -1303,6 +1321,7 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 
 		if (cim_priv_attr->embeded_en) {
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 				"\t\temb :\tdma_done_cnt:%lld dma_drop_cnt:%lld dma_disable_cnt:%lld\n",
 				stat->dma_done_cnt[EMB_WR_CH],
@@ -1313,6 +1332,7 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 			vdev = vnode->och_subdev[VIN_EMB];
 			framemgr = vdev->cur_fmgr;
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 				"\t\t\tbuf queue: free%d request%d process%d done%d used%d\n",
 				framemgr->queued_count[FS_FREE],
@@ -1325,6 +1345,7 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 
 		if (cim_priv_attr->ddr_in_en) {
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 				"\t\trdma:\tdma_done_cnt:%lld\n",
 				stat->rdma_done_cnt);
@@ -1371,6 +1392,7 @@ static ssize_t cim_sync_show(struct device *dev, struct device_attribute *attr, 
 	u32 ms;
 	char sync_line[COLLECT_TIMES + 1];
 
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset, "CIM SYNC INFO:\n");
 	offset += len;
 
@@ -1431,6 +1453,7 @@ static ssize_t cim_sync_show(struct device *dev, struct device_attribute *attr, 
 					sync_line[(sync_info[ms].ipi_info[hw_id].pipe_info[ipi].fe_time - standard_fs) / 1000000u / COLLECT_MS] = 'E';
 				}
 			}
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
 				"S%02d cim%d ipi%d: %s\n", sync_info[0].ipi_info[hw_id].pipe_info[ipi].flow_id,
 				hw_id, ipi, sync_line);
@@ -1476,10 +1499,12 @@ static ssize_t cim_caps_show(struct device *dev, struct device_attribute *attr, 
 		if (cim == NULL)
 			continue;
 		cim_cap = &cim->cim_cap;
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - offset,
 			"=========== CIM%d %dMhz==========\n", i, cim_cap->max_frequency / 1000000u);
 		offset += (size_t)len;
 		for (j = 0; j < CIM_IPI_MAX_NUM; j++) {
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], (size_t)PAGE_SIZE - offset,
 			"IPI%d: %d x %d\n", j, cim_cap->max_width[j], cim_cap->max_width[j]);
 			offset += (size_t)len;

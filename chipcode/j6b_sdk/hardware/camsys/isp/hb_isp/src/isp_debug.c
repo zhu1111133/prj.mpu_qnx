@@ -305,7 +305,7 @@ ssize_t isp_v3a_show(struct device *dev,
 
 		return (ssize_t)HB_FAILURE;
 	}
-
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[0], ISP_3A_VER_LENGTH, "%s\n", p_fw_ctx->arm3a_version);
 
 	return (ssize_t)len;

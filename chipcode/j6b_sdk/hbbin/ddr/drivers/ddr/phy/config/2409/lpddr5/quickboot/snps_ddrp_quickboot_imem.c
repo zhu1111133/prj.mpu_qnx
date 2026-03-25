@@ -27,7 +27,7 @@
 /*********************************************************************
  *************************** Global Variable  ************************
  *********************************************************************/
-
+#if !(defined(CONFIG_SIGIB) && !defined(CONFIG_DIAGNOSTIC))
 static uint16_t quickboot_imem_lpddr5[] = {
 	0x01fc, 0x0000, 0x017c, 0x0000, 0x017c, 0x0000, 0x017c, 0x0000,
 	0x017c, 0x0000, 0x017c, 0x0000, 0x017c, 0x0000, 0x017c, 0x0000,
@@ -1647,3 +1647,4 @@ const struct ddr_phy_offset_value quickboot_imem_lpddr5_pair = {
 	.config_offset = 0,
 	.total_size = (uint32_t)ARRAY_SIZE(quickboot_imem_lpddr5),
 };
+#endif

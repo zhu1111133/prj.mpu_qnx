@@ -64,6 +64,8 @@ extern int32_t	debug_reg_dump;
  #define GMAC_MII_CLK_35_60M_DIV26	0x3
  #define GMAC_MII_CLK_150_250M_DIV102	0x4
  #define GMAC_MII_CLK_250_300M_DIV124	0x5
+ #define GMAC_MII_CLK_300_500M_DIV204	0x6
+ #define GMAC_MII_CLK_500_800M_DIV324	0x7
  #define GMAC_MII_CLK_DIV4		0x8
  #define GMAC_MII_CLK_DIV6		0x9
  #define GMAC_MII_CLK_DIV8		0xa

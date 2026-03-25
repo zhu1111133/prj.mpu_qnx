@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/ksh
 
 TEST_DIR=/app/sample/S83_Sample/S83E04_Module/vio_scenario_sample
 

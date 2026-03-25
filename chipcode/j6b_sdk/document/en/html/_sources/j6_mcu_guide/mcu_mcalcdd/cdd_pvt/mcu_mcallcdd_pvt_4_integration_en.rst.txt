@@ -6,7 +6,7 @@ Configurations
 
 General
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-By enabling the **PvtDevErrorDetect** option, you can determine whether to enable error detection.  
+By enabling the PvtDevErrorDetect option, you can determine whether to enable error detection.  
 
 .. image:: media_en/image3.png
     :align: center
@@ -34,11 +34,11 @@ Initialization
 ---------------------------------------------------------------------
 
 
-The initialization of PVT resources for the MCU domain is implemented in `Pvt_Init`, while the initialization of resources for the NOC domain is handled in the **Power** callback.
+The initialization of PVT resources for the MCU domain is implemented in `Pvt_Init`, while the initialization of resources for the NOC domain is handled in the Power callback.
 
-* Pvt_ReportPowerOnEventCallback() executes after “Power On Done”
+* Pvt_ReportPowerOnEventCallback() executes after "Power On Done"
 
-* Pvt_ReportPowerOffEventCallback() executes before “Power Off Start”
+* Pvt_ReportPowerOffEventCallback() executes before "Power Off Start"
 
 .. image:: media_en/J6B_PVT.png
     :align: center
@@ -61,7 +61,7 @@ Software Monitoring Solution
 ---------------------------------------------------------------------
 * Temperature software alarm thresholds can be configured via the EB tool, while the voltage software alarm thresholds and base values are not allowed.
 
-Temperature monitoring and protection can be implemented by Software Monitoring Solution, calling the `Task_SoftAlarm()` function in `./Service/PvtMonitor/src/PvtM.c`.
+Temperature monitoring and protection can be implemented by Software Monitoring Solution, calling the `Task_SoftAlarm()` function in `mcu/Service/PvtMonitor/src/PvtM.c`.
 
 .. attention::
 
@@ -97,7 +97,7 @@ System Integration Notes for Software Monitoring
 ---------------------------------------------------------------------
 
 
-* Horizon's default periodic scheduling PVT software monitoring feature is implemented in `Task_SoftAlarm()` within the file `./Service/PvtMonitor/src/PvtM.c`.
+* Horizon's default periodic scheduling PVT software monitoring feature is implemented in `Task_SoftAlarm()` within the file `mcu/Service/PvtMonitor/src/PvtM.c`.
 
 * `Task_SoftAlarm()` must be integrated into the system. In addition to implementing software alarm monitoring for sensor data, `Task_SoftAlarm()` will also update the data to a cache array.
 

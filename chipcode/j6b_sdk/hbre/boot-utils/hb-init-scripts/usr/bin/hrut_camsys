@@ -1,264 +1,248 @@
-#!/bin/bash
+#!/bin/zsh
 
+# =======================
 # Command registry
+# =======================
 declare -A COMMANDS
 declare -A COMMANDS_HELP
 declare -A COMMANDS_TAGS
 declare -A TAGGED_COMMANDS
-declare -a COMMAND_ORDER
 declare -A COMMAND_INDEX
 declare -A TAGGED_PARAMETERS
+declare -a COMMAND_ORDER
+
 g_parameters=$2
 
-# Register a new command with optional tags
+# =======================
+# Register command
+# =======================
 register_command() {
     local name=$1
     local func=$2
     local help=$3
     local tags=${4:-""}
     local parameters=$5
-    COMMANDS["$name"]="$func"
-    COMMANDS_HELP["$name"]="$help"
-    COMMANDS_TAGS["$name"]="$tags"
-    TAGGED_PARAMETERS["$name"]="$parameters"
-    # Add to command order and index
+
+    name=${name//$'\r'/}
+    name=${name//$'\n'/}
+    name=${name##[[:space:]]#}
+    name=${name%%[[:space:]]#}
+
+    tags=${tags//$'\r'/}
+    tags=${tags//$'\n'/}
+    tags=${tags##[[:space:]]#}
+    tags=${tags%%[[:space:]]#}
+
+
+    COMMANDS[$name]=$func
+    COMMANDS_HELP[$name]=$help
+    COMMANDS_TAGS[$name]=$tags
+    TAGGED_PARAMETERS[$name]=$parameters
+
+
     COMMAND_ORDER+=("$name")
-    COMMAND_INDEX["$name"]=${#COMMAND_ORDER[@]}
-    
-    # Add to tag index
-    if [[ -n "$tags" ]]; then
-        IFS=',' read -ra tag_array <<< "$tags"
-        for tag in "${tag_array[@]}"; do
-            TAGGED_COMMANDS["$tag"]="${TAGGED_COMMANDS[$tag]} $name"
+    COMMAND_INDEX[$name]=${#COMMAND_ORDER}
+
+
+    if [[ -n $tags ]]; then
+        local tag
+        for tag in ${(s:,:)tags}; do
+            TAGGED_COMMANDS[$tag]="${TAGGED_COMMANDS[$tag]} $name"
         done
     fi
 }
 
-# Execute the specified command with parameter substitution
+
+# =======================
+# Execute command
+# =======================
 execute_command() {
     local cmd=$1
     shift
-    
+
     if [[ -z "${COMMANDS[$cmd]}" ]]; then
         echo "Error: Unknown command '$cmd'"
         show_help
         exit 1
     fi
-    
-    # Get the command string
+
     local cmd_string="${COMMANDS[$cmd]}"
 
-    # Check if parameters are needed
     if [[ "$cmd_string" == *"{parameters}"* ]]; then
         if [[ -n "$g_parameters" ]]; then
-            # Use global parameters if defined
             cmd_string="${cmd_string/\{parameters\}/$g_parameters}"
         else
-            # Prompt user for parameters
             echo -n ">> ($cmd, ${TAGGED_PARAMETERS[$cmd]}): "
             read -r user_parameters
-            if [[ -n "$user_parameters" ]]; then
-                cmd_string="${cmd_string/\{parameters\}/$user_parameters}"
-            else
-                echo "No parameters provided, command execution cancelled."
+            [[ -z "$user_parameters" ]] && {
+                echo "No parameters provided."
                 exit 1
-            fi
+            }
+            cmd_string="${cmd_string/\{parameters\}/$user_parameters}"
         fi
     fi
-    
-    # Default to showing command execution unless DEBUG_DISABLE is set
-    if [[ -n "${DEBUG_ENABLE+x}" ]]; then
-        echo "execute command: $cmd_string"
-    fi
-    
-    bash -c "$cmd_string"
-    if [[ $? -ne 0 ]]; then
+
+    [[ -n "$DEBUG_ENABLE" ]] && echo "execute command: $cmd_string"
+
+    zsh -c "$cmd_string" || {
         echo "Error: Command failed."
         exit 1
-    fi
+    }
 }
 
-# Display help information with command indices
+# =======================
+# Help
+# =======================
 show_help() {
-    echo "Usage: $0 <command> [options]"
-    echo "       $0 <tag>"
-    echo "       $0 <command_index> [options]"
+    echo "Usage:"
+    echo "  $0 <command>"
+    echo "  $0 <tag>"
+    echo "  $0 <index>"
     echo
-    echo "Available commands:"
     printf "  %s\t %-25s %s\n" "G_IDX" "NAME" "INFO"
     for cmd in "${COMMAND_ORDER[@]}"; do
-        if [[ -n "${TAGGED_PARAMETERS[$cmd]}" ]]; then
-            printf "  %d\t %-25s %s\n" "${COMMAND_INDEX[$cmd]}" "$cmd" "${COMMANDS_HELP[$cmd]} [${COMMANDS_TAGS[$cmd]}] [${TAGGED_PARAMETERS[$cmd]}]"
-        else
-            printf "  %d\t %-25s %s\n" "${COMMAND_INDEX[$cmd]}" "$cmd" "${COMMANDS_HELP[$cmd]} [${COMMANDS_TAGS[$cmd]}]"
-        fi
+        printf "  %d\t %-25s %s\n" \
+            "${COMMAND_INDEX[$cmd]}" \
+            "$cmd" \
+            "${COMMANDS_HELP[$cmd]} [${COMMANDS_TAGS[$cmd]}] ${TAGGED_PARAMETERS[$cmd]}"
     done
 }
 
-# Show commands by tag with indices and allow execution
+# =======================
+# Show tag
+# =======================
 show_tag() {
     local tag=$1
-    if [[ -z "${TAGGED_COMMANDS[$tag]}" ]]; then
+    [[ -z "${TAGGED_COMMANDS[$tag]}" ]] && {
         echo "No commands found with tag: $tag"
         return 1
-    fi
-    
-    # Create array of commands in this tag
+    }
+
     local -a tag_commands
-    for cmd in ${TAGGED_COMMANDS[$tag]}; do
+    for cmd in ${(z)TAGGED_COMMANDS[$tag]}; do
         tag_commands+=("$cmd")
     done
-    
-    # Handle single command case
+
     if [[ ${#tag_commands[@]} -eq 1 ]]; then
-        local cmd=${tag_commands[0]}
-        echo "Only one command found with tag '$tag':"
-        printf "  %s\t %-25s %s\n" "G_IDX" "NAME" "INFO"
-        printf "  %d\t %-25s %s\n" "${COMMAND_INDEX[$cmd]}" "$cmd" "${COMMANDS_HELP[$cmd]}"
-        echo -e "\nExecuting command..."
+        local cmd=${tag_commands[1]}
+        echo "Only one command found:"
+        printf "  %d\t %-25s %s\n" \
+            "${COMMAND_INDEX[$cmd]}" "$cmd" "${COMMANDS_HELP[$cmd]}"
+        echo
         execute_command "$cmd"
         return
     fi
-    
-    # Display multiple commands
+
     echo "Commands with tag '$tag':"
     printf "  [%s]\t %s\t %-25s %s\n" "IDX" "G_IDX" "NAME" "INFO"
-    for ((i=0; i<${#tag_commands[@]}; i++)); do
-        local cmd=${tag_commands[$i]}
-        printf "  [%d]\t %d\t %-25s %s\n" "$((i+1))" "${COMMAND_INDEX[$cmd]}" "$cmd" "${COMMANDS_HELP[$cmd]}"
+
+    local i=1
+    for cmd in "${tag_commands[@]}"; do
+        printf "  [%d]\t %d\t %-25s %s\n" \
+            "$i" "${COMMAND_INDEX[$cmd]}" "$cmd" "${COMMANDS_HELP[$cmd]}"
+        ((i++))
     done
-    
-    # Allow execution by index
-    echo -e "\n>> (q to quit):"
+
+    echo
+    echo ">> (q to quit):"
     read -r input
-    
-    if [[ "$input" == "q" ]]; then
-        exit 0
-    elif [[ "$input" == "0" ]]; then
-        return
-    elif [[ "$input" =~ ^[0-9]+$ && "$input" -ge 1 && "$input" -le ${#tag_commands[@]} ]]; then
-        local cmd=${tag_commands[$((input-1))]}
-        execute_command "$cmd"
-    else
-        echo "Invalid selection"
-    fi
+
+    [[ "$input" == "q" ]] && exit 0
+    [[ "$input" =~ ^[0-9]+$ && "$input" -ge 1 && "$input" -le ${#tag_commands[@]} ]] \
+        && execute_command "${tag_commands[$input]}" \
+        || echo "Invalid selection"
 }
 
-
-
-
-# Source command definitions
-if [[ -n "$COMMAND_DEFINITIONS_FILE" ]]; then
-    source "$COMMAND_DEFINITIONS_FILE"
-else
-    source camsys_command_definitions.sh
-fi
-
-if [[ -n "$HL_COMMAND_DEFINITIONS_EN" ]]; then
-    source camsys_hl_command_definitions.sh
-fi
-
-
-
+# =======================
 # Get command by index
+# =======================
 get_command_by_index() {
     local idx=$1
-    if [[ $idx -gt 0 && $idx -le ${#COMMAND_ORDER[@]} ]]; then
-        echo "${COMMAND_ORDER[$((idx-1))]}"
-        return 0
-    fi
-    return 1
+    [[ $idx -ge 1 && $idx -le ${#COMMAND_ORDER[@]} ]] \
+        && echo "${COMMAND_ORDER[$idx]}"
 }
 
-# Show all available tags with numbers and wait for input
+# =======================
+# Show all tags
+# =======================
 show_all_tags() {
-    echo "Available tags:"
-    local idx=1
-    declare -a tags
-    for tag in "${!TAGGED_COMMANDS[@]}"; do
+    local -a tags sorted_tags
+    for tag in "${(@k)TAGGED_COMMANDS}"; do
         tags+=("$tag")
     done
-    
-    # Sort tags alphabetically
-    IFS=$'\n' sorted_tags=($(sort <<<"${tags[*]}"))
-    unset IFS
-    
-    # Display sorted tags with numbers
+
+    sorted_tags=($(print -rl -- "${tags[@]}" | sort))
+
     printf "  [%s]\t %s\n" "IDX" "TAG"
+    local i=1
     for tag in "${sorted_tags[@]}"; do
-        printf "  %d\t %s\n" "$idx" "$tag"
-        ((idx++))
+        printf "  %d\t %s\n" "$i" "$tag"
+        ((i++))
     done
-    
-    # Wait for user input
-    echo -e "\n>> (q to quit): "
+
+    echo
+    echo ">> (q to quit):"
     read -r input
-    
-    if [[ "$input" == "q" ]]; then
-        exit 0
-    elif [[ "$input" =~ ^[0-9]+$ && "$input" -ge 1 && "$input" -le ${#sorted_tags[@]} ]]; then
-        show_tag "${sorted_tags[$((input-1))]}"
-    else
-        echo "Invalid selection"
-    fi
+
+    [[ "$input" == "q" ]] && exit 0
+    [[ "$input" =~ ^[0-9]+$ && "$input" -ge 1 && "$input" -le ${#sorted_tags[@]} ]] \
+        && show_tag "${sorted_tags[$input]}" \
+        || echo "Invalid selection"
 }
 
-# Show commands by keyword with sorting and user selection
+# =======================
+# Keyword search
+# =======================
 show_key_word() {
     local keyword=$1
     local -a matched_commands
-    
-    # Find commands that contain the keyword
+
     for cmd in "${COMMAND_ORDER[@]}"; do
-        if [[ "$cmd" == *"$keyword"* ]]; then
-            matched_commands+=("$cmd")
-        fi
+        [[ "$cmd" == *"$keyword"* ]] && matched_commands+=("$cmd")
     done
-    
-    if [[ ${#matched_commands[@]} -eq 0 ]]; then
-        echo "No commands found matching '$keyword'"
+
+    [[ ${#matched_commands[@]} -eq 0 ]] && {
+        echo "No commands match '$keyword'"
         show_help
         return 1
-    fi
-    # Handle single command case
+    }
+
     if [[ ${#matched_commands[@]} -eq 1 ]]; then
-        local cmd=${matched_commands[0]}
-        echo "Only one command found with keyword '$keyword':"
-        printf "  [%s]\t %s\t %-25s %s\n" "IDX" "G_IDX" "NAME" "INFO"
-        printf "  [%d]\t %d\t %-25s %s\n" "$((i+1))" "${COMMAND_INDEX[$cmd]}" "$cmd" "${COMMANDS_HELP[$cmd]}"
-        echo -e "\nExecuting command..."
-        execute_command "$cmd"
+        execute_command "${matched_commands[1]}"
         return
     fi
-    
-    # Sort matched commands alphabetically
-    # IFS=$'\n' sorted_matched=($(sort <<<"${matched_commands[*]}"))
-    # unset IFS
-    
-    echo "Commands matching '$keyword':"
+
     printf "  [%s]\t %s\t %-25s %s\n" "IDX" "G_IDX" "NAME" "INFO"
-    for ((i=0; i<${#matched_commands[@]}; i++)); do
-        local cmd=${matched_commands[$i]}
-        printf "  [%d]\t %d\t %-25s %s\n" "$((i+1))" "${COMMAND_INDEX[$cmd]}" "$cmd" "${COMMANDS_HELP[$cmd]}"
+    local i=1
+    for cmd in "${matched_commands[@]}"; do
+        printf "  [%d]\t %d\t %-25s %s\n" \
+            "$i" "${COMMAND_INDEX[$cmd]}" "$cmd" "${COMMANDS_HELP[$cmd]}"
+        ((i++))
     done
-    
-    # Allow execution by sorted index
-    echo -e "\n>> (q to quit):"
+
+    echo
+    echo ">> (q to quit):"
     read -r input
-    
-    if [[ "$input" == "q" ]]; then
-        exit 0
-    elif [[ "$input" == "0" ]]; then
-        return
-    elif [[ "$input" =~ ^[0-9]+$ && "$input" -ge 1 && "$input" -le ${#matched_commands[@]} ]]; then
-        local cmd=${matched_commands[$((input-1))]}
-        execute_command "$cmd"
-    else
-        echo "Invalid selection"
-    fi
+
+    [[ "$input" == "q" ]] && exit 0
+    [[ "$input" =~ ^[0-9]+$ && "$input" -ge 1 && "$input" -le ${#matched_commands[@]} ]] \
+        && execute_command "${matched_commands[$input]}" \
+        || echo "Invalid selection"
 }
 
-# Main entry point
+# =======================
+# Load definitions
+# =======================
+[[ -n "$COMMAND_DEFINITIONS_FILE" ]] \
+    && source "$COMMAND_DEFINITIONS_FILE" \
+    || source camsys_command_definitions.sh
+
+[[ -n "$HL_COMMAND_DEFINITIONS_EN" ]] \
+    && source camsys_hl_command_definitions.sh
+
+# =======================
+# Main
+# =======================
 main() {
     if [[ $# -eq 0 ]]; then
         show_all_tags
@@ -277,7 +261,7 @@ main() {
         show_tag "$tag"
         exit 0
     fi
-    
+
     # Handle run by index (both --run N and just N)
     if [[ ("$1" == "--run" && -n "$2") || ($1 =~ ^[0-9]+$) ]]; then
         local index=$1
@@ -285,7 +269,7 @@ main() {
             index=$2
             shift
         fi
-        
+
         local cmd=$(get_command_by_index "$index")
         if [[ -z "$cmd" ]]; then
             echo "Error: Invalid command index $index"
@@ -296,14 +280,15 @@ main() {
         execute_command "$cmd" "$@"
         exit 0
     fi
-    
+
     # If argument is neither a valid tag nor a command, show key word search
     if [[ -z "${COMMANDS[$1]}" ]]; then
         show_key_word "$1"
         exit 0
     fi
-    
+
     execute_command "$@"
 }
+
 
 main "$@"

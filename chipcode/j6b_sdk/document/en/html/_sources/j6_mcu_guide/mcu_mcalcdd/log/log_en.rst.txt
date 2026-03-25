@@ -98,12 +98,8 @@ Log_Send_To_Acore continuously updates MCU_Log_WRITE_INDEX_REG to record the cur
 	# Pseudo-code describes the main logic
 	Std_ReturnType Log_Send_To_Acore(uint8 *Data, uint32 Num)
 	{
-		# Initialize data pointer
-		uint8 *Ptr;
-		# Determine the remaining bytes to write
-		uint32 Remaining = Num;
-		# Initialize writable data size
-		uint32 WriteSize;
+		...
+
 		# Determine the starting write position
 		uint32 Pos = (*(volatile uint32 *)(MCU_LOG_WRITE_INDEX_REG)) % MCU_LOG_SIZE;
 
@@ -131,6 +127,9 @@ Log_Send_To_Acore continuously updates MCU_Log_WRITE_INDEX_REG to record the cur
 			# Update write index register data
 			*(volatile uint32 *)(MCU_LOG_WRITE_INDEX_REG) = *(volatile uint32 *)(MCU_LOG_WRITE_INDEX_REG) + WriteSize;
 		}
+		...
+
+		return E_OK;
 	}
 
 As the MCU Log transfer API to Acore, you only need to include the header file "Log_Acore.h". The API information is shown in the table below:
@@ -143,7 +142,7 @@ Log_Send_To_Acore
 +-----------------+--------------------------+--------------------------+
 | **Syntax**      | Std_ReturnType           |                          |
 |                 | Log_Send_To_Acore(       |                          |
-|                 | uint8\* Data, uint32 Num |                          |
+|                 | uint8 \*Data, uint32 Num |                          |
 |                 | )                        |                          |
 +-----------------+--------------------------+--------------------------+
 | **Service       | 0x00                     |                          |
@@ -213,7 +212,7 @@ Acore Side Log Reading
 
 
 
-The logic on the Acore side is located in the Acore Linux kernel under hardware/basesys-common/remoteproc/hobot_mcu_remoteproc.c and is represented on the board side through the sysfs node /sys/class/remoteproc/remoteproc0/log.
+The Acore side logic is located in the hardware/basesys-common/remoteproc/hobot_mcu_remoteproc.c file of the Acore driver code. On the board side, it is reflected through the sysfs node /sys/class/remoteproc/remoteproc0/log.
 
 
 Acore refreshes the MCU-side logs to the sysfs node by calling the hobot_log_show function:

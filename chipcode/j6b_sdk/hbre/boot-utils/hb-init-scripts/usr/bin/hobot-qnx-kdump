@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/ksh
 KDUMP_LOG_DIR="/log/kdump"
 RESET_COUNT_NOW=""
 RESET_LOG_DIR="/log"
@@ -22,14 +22,23 @@ set_qnx_kdump()
 			RESET_COUNT_NOW=$(expr ${RESET_COUNT_LAST} + 1)
 		fi
 	fi
+
+	local soc_name=$(cat /sys/class/boardinfo/soc_name)
+
+	if [ "$soc_name" = "J6B" ]; then
+		ion_reg=0xB0000000
+	else
+		ion_reg=0x480000000
+	fi
+
 	local BOOTREASON=$(cat /sys/kernel/debug/reboot_reason/reboot_reason | awk '{print $3}')
 	if [ "${BOOTREASON}" == "kpanic" ]; then
 		local kdump_date=$(date +%Y_%m_%d_%H_%M_%S)
 		local kdump_dir="${KDUMP_LOG_DIR}"
-		local kdump_addr=0x480000010
-		local kdump_size_addr=`devmem 0x480000008 | awk -F = '{print $2}'`
+		local kdump_addr=$(printf "0x%X" $((ion_reg + 0x10)))
+		local kdump_size_addr=`devmem $(printf "0x%X" $((ion_reg + 0x08))) | awk -F = '{print $2}'`
 		local kdump_size=`echo "$kdump_size_addr" | awk '{printf "%d\n",$0}'`
-		local kdump_size_check_addr=`devmem 0x480000000 | awk -F = '{print $2}'`
+		local kdump_size_check_addr=`devmem $ion_reg | awk -F = '{print $2}'`
 		local kdump_size_check=`echo "$kdump_size_addr" | awk '{printf "%d\n",$0}'`
 		if [ "${kdump_size}" == "${kdump_size_check}" ]; then
 			mem-dumper $kdump_addr $kdump_size  ${kdump_dir}/${SOC}_Kdump-${RESET_COUNT_NOW}-${kdump_date}.uuencoded
