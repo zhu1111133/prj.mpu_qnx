@@ -559,6 +559,7 @@ FuncId FuncDownload::diagTransferData(Message& msg)
         if (m_fs != nullptr && m_fs->is_open()) {
             /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
             std::ignore = m_fs->write(reinterpret_cast<const char*>(diagTransferDataReq->data().data()), static_cast<std::streamsize>(diagTransferDataReq->data().size()));  // PRQA S 3080 #RB_DEVIATION_PJ-W3_qacpp_3080
+            m_fs->flush();
             m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagTransferDataRes>(diagTransferDataReq->blockCounter()));
             incExpectedTransferDataSeq();
         }
