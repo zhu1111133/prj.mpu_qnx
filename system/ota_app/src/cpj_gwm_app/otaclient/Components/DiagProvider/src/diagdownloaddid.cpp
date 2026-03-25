@@ -501,15 +501,6 @@ case DID_SW_VERSION_gwm: {
             const UInt8 actualStatus = data[4];
             bool needReboot = false;
 
-            if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)
-                && actualStatus != 0x00) {
-                OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
-                OtaPersistence::setInstallFirst97(m_paraRef.persistence, false);
-                Log_Info(m_paraRef.log) << "[DiagDownloadDid] New installation detected (status=0x"
-                                        << std::hex << static_cast<int>(actualStatus) << std::dec
-                                        << "), reset flags from previous cycle.";
-            }
-
             if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
                 data[4] = 0x00;
                 data[5] = 0x64;
