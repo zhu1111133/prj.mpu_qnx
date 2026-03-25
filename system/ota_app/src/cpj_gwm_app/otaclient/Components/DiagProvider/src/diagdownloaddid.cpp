@@ -502,9 +502,16 @@ case DID_SW_VERSION_gwm: {
             bool needReboot = false;
 
             if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
-                data[4] = 0x00;
-                data[5] = 0x64;
-                Log_Info(m_paraRef.log) << "[DiagDownloadDid] Rebooted, sent 100% (0x64).";
+                if (actualStatus == 0x02) {
+                    // return 0x62 if progress not complete
+                    data[4] = 0x02;
+                    data[5] = 0x62;
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Return 98% (0x62). by first rebooted read deploy progress...";
+                } else {
+                    data[4] = 0x00;
+                    data[5] = 0x64;
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Rebooted, sent 100% (0x64).";
+                }
             }
             else if (actualProgress >= 0x64) {
                 if (!OtaPersistence::getInstallFirst97(m_paraRef.persistence, false)) {
