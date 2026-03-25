@@ -49,12 +49,12 @@ steps:
 
 - bash: |
     set -exo pipefail
-    DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
-    SMT_VARIANT=$(echo "${{ parameters.VARIANT.build.smt }}" | tr '[:upper:]' '[:lower:]')
-    Series=$(echo "${{ parameters.VARIANT.build.series }}" | tr '[:upper:]' '[:lower:]')
+    DV_VARIANT=$(echo "${{ coalesce(parameters.VARIANT.build.dv, 'false') }}" | tr '[:upper:]' '[:lower:]')
+    SMT_VARIANT=$(echo "${{ coalesce(parameters.VARIANT.build.smt, 'false') }}" | tr '[:upper:]' '[:lower:]')
+    Series=$(echo "${{ coalesce(parameters.VARIANT.build.series, 'false') }}" | tr '[:upper:]' '[:lower:]')
 
     # Use parameter if provided, otherwise use Build.BuildNumber
-    SW_RELEASE_VERSION="${{ parameters.SW_RELEASE_VERSION }}"
+    SW_RELEASE_VERSION="${{ coalesce(parameters.SW_RELEASE_VERSION, '') }}"
     
     if [ -z "$SW_RELEASE_VERSION" ]; then
       SW_RELEASE_VERSION="$(Build.BuildNumber)"
