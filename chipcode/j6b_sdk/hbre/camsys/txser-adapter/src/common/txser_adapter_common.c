@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2020 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
 #include <dlfcn.h>
 #include <string.h>
 
@@ -16,8 +22,20 @@
 	out = ((tmp_node = cJSON_GetObjectItem(n, #f)) == NULL) ? 0 : (int32_t)strtol(tmp_node->valuestring, NULL, 0)
 
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define STRCPY_JSON_STRING(n, f, out) \
-	((tmp_node = cJSON_GetObjectItem(n, #f)) == NULL) ? 0 : strncpy(out, tmp_node->valuestring, sizeof(out) - 1U)
+#define STRCPY_JSON_STRING(node, field, out_buf) \
+		do { \
+				cJSON *___tmp = cJSON_GetObjectItem((node), #field); \
+				if (___tmp == NULL || !cJSON_IsString(___tmp) || ___tmp->valuestring == NULL) { \
+						(out_buf)[0] = '\0'; \
+				} else { \
+						const char *___src = ___tmp->valuestring; \
+						size_t ___len = strlen(___src); \
+						size_t ___n = sizeof(out_buf) - 1u; \
+						if (___len > ___n) ___len = ___n; \
+						(void)memcpy((out_buf), ___src, ___len); \
+						(out_buf)[___len] = '\0'; \
+				} \
+		} while(0)
 
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
@@ -80,7 +98,7 @@ static int32_t txser_adapter_parse_txser_cfg(const cJSON *node, uint32_t port)
 	txser_if = txs_adapter_g_info(port);
 	txs_cfg = txs_adapter_g_cfg(port);
 
-	snprintf(txser_port, sizeof(txser_port), "txser_%d", port);
+	(void)snprintf(txser_port, sizeof(txser_port), "txser_%d", port);
 	node = cJSON_GetObjectItem(node, txser_port);
 	if (node == NULL) {
 		cam_warn("can't get port config for txser\n");
@@ -93,6 +111,7 @@ static int32_t txser_adapter_parse_txser_cfg(const cJSON *node, uint32_t port)
 	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	STRCPY_JSON_STR2VAL(node, txser_addr, txs_cfg->addr);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	txs_cfg->gpio_enable = vpf_get_json_value(node, "gpio_enable");
@@ -209,7 +228,7 @@ int32_t txser_adapter_cfg_init(uint32_t port, const cJSON *board_node)
 	txser_config_t *txs_cfg = NULL;
 	camera_module_lib_t *txs_mod = NULL;
 	camera_global_config_t *gcfg = NULL;
-	char so_name[128];
+	char so_name[CAM_MODULE_SOLIB_LEN];
 	txser_module_t *m;
 	void *tfd;
 	int32_t ret = 0;
@@ -246,7 +265,7 @@ int32_t txser_adapter_cfg_init(uint32_t port, const cJSON *board_node)
 	}
 	txser_if->reset_delay = txs_cfg->reset_delay;
 
-	snprintf(so_name, sizeof(so_name), "lib%s.so", txser_if->txser_name);
+	(void)snprintf(so_name, sizeof(so_name), "lib%s.so", txser_if->txser_name);
 	tfd = dlopen(so_name, RTLD_LAZY);
 	if (tfd == NULL) {
 		cam_err("can't open %s\n", txser_if->txser_name);
@@ -302,7 +321,7 @@ int32_t txser_adapter_init(uint32_t port)
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	m = TXSER_MODULE_T(txs_if->txser_ops);
-	if (m->init == NULL) {
+	if (m == NULL || m->init == NULL) {
 		cam_err("txser%d %s module init call invalid error\n",
 			tindex, tname);
 		return -HBN_STATUS_CAM_NOT_SUPPORT;
@@ -403,7 +422,7 @@ int32_t txser_adapter_deinit(uint32_t port)
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	m = TXSER_MODULE_T(txs_if->txser_ops);
-	if (m->deinit == NULL) {
+	if (m == NULL || m->deinit == NULL) {
 		cam_err("txser%d %s module init call invalid error\n",
 			tindex, tname);
 		return -HBN_STATUS_CAM_NOT_SUPPORT;
@@ -429,8 +448,11 @@ int32_t txser_adapter_deinit(uint32_t port)
 		txs_adapter_diag_destroy();
 	}
 
-	if (txs_mod->so_fd != NULL)
+	if (txs_mod->so_fd != NULL) {
 		dlclose(txs_mod->so_fd);
+		txs_if->txser_ops = NULL;
+	}
+
 
 	return 0;
 }

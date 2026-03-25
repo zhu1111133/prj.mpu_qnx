@@ -30,7 +30,7 @@
 
 	"port_1": {
 		"sensor_name": "dummystd",
-		"calib_lname": "lib_CW_OX8DGB_AST1_065_L.so",
+		"calib_lname": "lib_CO_OX8DGB_A120_055_M_N.so",
 		"serial_addr": "0xff",
 		"sensor_addr": "0xff",
 		"eeprom_addr": "0xff",

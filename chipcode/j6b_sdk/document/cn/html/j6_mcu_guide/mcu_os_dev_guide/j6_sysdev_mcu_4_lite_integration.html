@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.7. MCU 软件框架" href="j6_sysdev_mcu_5_software_framework.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -388,6 +388,13 @@
       <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE开发手册</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -437,6 +444,20 @@
     
     
       <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -503,7 +524,7 @@
 <span id="section-lite-introduction"></span><h1 id="j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-4-lite-integration--page-root"><span class="section-number">1.6. </span>MCU Lite镜像说明<a class="headerlink" href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-4-lite-integration--page-root" title="Link to this heading">¶</a></h1>
 <p>MCU Lite镜像分为两种：基于ETAS RTA-OS的编译方式，基于FreeRTOS的编译方式。两种镜像拥有相同的功能，以地平线J6X MCU平台为基础，在保证基本功能的前提下，尽力做到轻量化。</p>
 <p>Lite镜像是地平线提供的参考编译工程。目的在于提供一个最基础（仅保证MCU与Main域正常上电启动）的项目工程，加快客户开发速度。</p>
-<p>客户可以根据自己的项目工程管理方式和镜像编译方式，基于Lite镜像做加法，进行功能添加，即在Lite版本上已有的基础功能上添加自己需要的功能，以提高开发的效率。</p>
+<p>客户可以根据自己的项目工程管理方式和镜像编译方式，基于Lite镜像进行功能添加，即在Lite版本上已有的基础功能上添加自己需要的功能，以提高开发的效率。</p>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
 <p><strong>Lite镜像功能有限，不支持量产，只作为项目构建Demo，客户可以通过该版本熟悉基本的MCU运行及启动Acore的过程。</strong></p>
@@ -546,7 +567,7 @@
 <span class="n">Crypto_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>这个是FreeRTOS中任务中有的模块初始化，因为部分模块初始化可能有依赖关系，建议不要变动顺序。</p>
+<p>以上是FreeRTOS任务中包含的模块初始化，部分模块初始化可能存在依赖关系，建议不要变动顺序。</p>
 </section>
 <section id="firewall">
 <h3 id="firewall"><span class="section-number">1.6.2.2. </span>Firewall相关功能函数如下：<a class="headerlink" href="#firewall" title="Link to this heading">¶</a></h3>
@@ -589,6 +610,13 @@
 <h3 id="ota"><span class="section-number">1.6.2.5. </span>OTA相关功能函数如下：<a class="headerlink" href="#ota" title="Link to this heading">¶</a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//初始化函数，放在初始化task中</span>
 <span class="n">Fls_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+
+<span class="c1">//功能函数，放在循环task中</span>
+<span class="n">OtaFlash_MainFunction</span><span class="p">();</span>
+<span class="k">while</span><span class="p">(</span><span class="n">MEMIF_IDLE</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Fls_GetStatus</span><span class="p">())</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Fls_MainFunction</span><span class="p">();</span>
+<span class="p">}</span>
 </pre></div>
 </div>
 </section>

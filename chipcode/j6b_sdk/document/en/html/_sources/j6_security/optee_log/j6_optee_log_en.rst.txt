@@ -3,14 +3,14 @@ Overview
 
 Implement the transfer of OP-TEE log to the log partition for easy viewing and analysis.
 
-After the OS starts, the optee log service will be started. The optee log service will poll the OP-TEE interface to obtain the log. The OP-TEE will return the log, and the optee log service will store the log in the /log partition.
+After the OS starts, the OP-TEE log service will be started. The OP-TEE log service will poll the OP-TEE interface to obtain the log. The OP-TEE will return the log, and the OP-TEE log service will store the log in the /log partition.
 
 Instructions
 ==============
 
 The OP-TEE log is stored in the /log/optee/ directory, where /log/optee/message is the current log and the /log/optee/archive/ directory stores the previous OP-TEE log of the board.
 
-To view the current optee log, you can use the following command:
+To view the current OP-TEE log, you can use the following command:
 
 .. code:: shell
 

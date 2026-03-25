@@ -549,6 +549,7 @@ static int rcar_sdmmc_event(sdio_hc_t *const hc, sdio_event_t * const ev)
             InterruptUnmask(sdmmc->irq, hc->hc_iid);
             break;
         default:
+            //coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
             break;
     }
 
@@ -682,6 +683,7 @@ static int rcar_sdmmc_cmd(sdio_hc_t * const hc, sdio_cmd_t * const cmd)
             command |= SDH_CMD_RSPR3;
             break;
         default:
+            //coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
             break;
     }
 
@@ -1624,7 +1626,8 @@ static int rcar_sdmmc_pm(sdio_hc_t * const hc, const uint32_t action)
 			rcar_sdmmc_suspend(hc);
 			break;
 		default:
-			break;
+			//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
+            break;
 	}
 
 	return (EOK);

@@ -286,7 +286,7 @@ static void *mr_muxing_thread(void *arg)
 		VLOG(ERR, "%s <%s:%d> Invalid NULL task.\n", FILE_TAG, __FUNCTION__, __LINE__);
 		return NULL;
 	}
-	snprintf(tname, sizeof(tname), "mr_muxing-%d", ctx->instIdx);
+	(void)snprintf(tname, sizeof(tname), "mr_muxing-%d", ctx->instIdx);
 #if defined(__linux__)
 	prctl(PR_SET_NAME, tname);
 #else

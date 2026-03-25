@@ -437,6 +437,7 @@ static int32_t hb_syscon_reboot_mode_info_probe(struct platform_device *pdev, st
 	for (i = 0; i < mode_info_max; i++) {
 		mode_info = &reboot_mode_arr[i];
 		memset(dts_mode_str, 0, DTS_MODE_NAME_LEN);
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		snprintf(dts_mode_str, DTS_MODE_NAME_LEN, "mode-%s", mode_info->mode_name);
 		READ_OFPROP_U32(dev_node, dts_mode_str, (&(mode_info->magic)));
 		// osal_pr_err("dts:%s, magic:0x%x\n", dts_mode_str, mode_info->magic);

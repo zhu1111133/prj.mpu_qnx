@@ -12,18 +12,18 @@ For mass production, it is recommended to upgrade the Lifecycle to IFD.
     :header: "Lifecycle", "Description", "Upgrade Method", "Customer Active Participation Required"
     :widths: 10, 30, 30, 20
 
-    "ATE", "Horizon completes chip testing and injects basic information into efuse", "Chip initial stage", "No customer-driven evolution required"
+    "ATE", "Horizon completes chip testing and injects basic information into eFuse", "Chip initial stage", "No customer-driven evolution required"
     "HKP", "Not currently used, customers need not concern themselves", "", ""
     "RKG", "Not currently used, customers need not concern themselves", "", ""
-    "HIP", "Indicates efuse programming is complete; firmware is re-encrypted", "Customer production-line upgrade: Horizon-supplied Provision tool used to advance to this lifecycle", "Automatically upgraded during provision flow; refer to provision chapter for details"
-    "OHP", "Indicates provision is finished", "Customer production-line upgrade: Horizon-supplied Provision tool used to advance to this lifecycle", "Upgraded during provision flow; refer to provision chapter for details"
+    "HIP", "Indicates eFuse programming is complete; firmware is re-encrypted", "Customer production-line upgrade: Horizon-supplied provision tool used to advance to this lifecycle", "Automatically upgraded during provision flow; refer to :doc:`provision_tool Function Overview <../provision/j6_security_provision-tool_en>`"
+    "OHP", "Indicates provision is finished", "Customer production-line upgrade: Horizon-supplied provision tool used to advance to this lifecycle", "Upgraded during provision flow; refer to :doc:`provision_tool Function Overview <../provision/j6_security_provision-tool_en>`"
     "IFD", "Functionality is ready; Host-side JTAG debug requires authentication before being enabled; final product delivered to customer", "Customer may choose whether to enable this lifecycle based on their needs; customer can use provision_tool command to upgrade to this stage", "Customers are advised to upgrade to this lifecycle"
     "RMA", "Return-to-factory stage: chip returned to Horizon for defect analysis", "Upgrade method provided by Horizon", "Horizon provides method to upgrade to RMA"
     "RIP", "Permanent scrap stage: once upgraded to this stage, software can never boot again—use with extreme caution", "Customer may choose whether to enable this lifecycle based on their needs; upgrading to this lifecycle requires permission check", "Customer-specific choice"
 
 .. _Lifecycleusage:
 
-Usage
+How to use Lifecycle
 ============================================
 
 Note: Once the lifecycle is written, it cannot be rolled back. Please use with caution.
@@ -32,14 +32,13 @@ When the lifecycle is less than or equal to LIFECYCLE_IFD, use the hb_lifecycle_
 
 When the lifecycle to be written is greater than LIFECYCLE_IFD, the hb_lifecycle_auth_write interface must be used to write the lifecycle.
 
-Note: Once upgraded to LIFECYCLE_RMA or LIFECYCLE_RIP, the software will never boot again. If customers choose to use these two lifecycles, please confirm the requirements with Horizon first.
+Note: Once upgraded to LIFECYCLE_RMA or LIFECYCLE_RIP, the software will never boot again. If customers choose to use these two lifecycles, please confirm the requirements with Horizon.
 
 [Lifecycle Definition]
 
 .. code:: shell
 
-    typedef enum
-    {
+    enum lifecycle_state {
         LIFECYCLE_ATE = 0,
         LIFECYCLE_HKP,
         LIFECYCLE_RKG,
@@ -48,7 +47,7 @@ Note: Once upgraded to LIFECYCLE_RMA or LIFECYCLE_RIP, the software will never b
         LIFECYCLE_IFD,
         LIFECYCLE_RMA,
         LIFECYCLE_RIP
-    } LifecyleState;
+    };
 
 Lifecycle Library
 ---------------------------------------------------------
@@ -196,7 +195,7 @@ uint32_t hb_lifecycle_auth_write(const uint32_t state, uint8_t \*nouce,
 
 When the Lifecycle value (state) to be written is greater than LIFECYCLE_IFD, this interface must be used.
 
-Note: Once upgraded to LIFECYCLE_RMA or LIFECYCLE_RIP, the software will never boot again. If the customer chooses to use these two lifecycles, please confirm their requirements with Horizon first.
+Note: Once upgraded to LIFECYCLE_RMA or LIFECYCLE_RIP, the software will never boot again. If the customer chooses to use these two lifecycles, please confirm their requirements with Horizon.
 
 .. hb_lifecycle_write:
 
@@ -269,7 +268,7 @@ uint32_t hb_debugctrl_read(uint32_t state);
 
 [Feature Description]
 
-It reads the value of the debugctrl register. If the read value is 0xC, the efuse autosense value remains unchanged during reboot.
+It reads the value of the debugctrl register. If the read value is 0xC, the eFuse autosense value remains unchanged during reboot.
 
 .. hb_debugctrl_read:
 

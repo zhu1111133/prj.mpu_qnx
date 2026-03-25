@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*
  * Horizon Robotics
  *
@@ -5,10 +6,7 @@
  *  All rights reserved.
  *  Author: zhe01.zhang<zhe01.zhang@horizon.cc>
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
+ * SPDX-License-Identifier: LicenseRef-HorizonRobotics-Proprietary
  */
 #include "logging.h"
 #include <string.h>
@@ -16,9 +14,7 @@
 #include "../include/diag_lib_internal.h"
 #include "../include/diag_lib.h"
 #include "../include/diag_lib_osal.h"
-#ifdef __QNX__
-#include "../include/diag_lib_id_qnx.h"
-#endif
+
 
 static int32_t send_switch = 1;
 
@@ -554,17 +550,11 @@ int32_t hb_diag_send_event(uint16_t module_id, uint16_t event_id, uint8_t event_
     struct diag_user_msg msg;
     int32_t ret;
 
-#ifdef __QNX__
-    if (module_id < (uint16_t)ModuleDiag_APPMax) {
-        pr_err("[%s, %d]module_id is wrong, the range of moduleid: 0x1FFF - 0xFFFF\n", __func__, __LINE__);
-        return DIAGLIB_EINVAL;
-    }
-#else
     if (module_id < (uint16_t)ModuleDiag_KernelMax) {
         pr_err("[%s, %d]module_id is wrong, the range of moduleid: 0x0FFF - 0xFFFF\n", __func__, __LINE__);
         return DIAGLIB_EINVAL;
     }
-#endif
+
     msg.module_id = module_id;
     msg.event_id = event_id;
     msg.event_level = (uint8_t)NCF_LEVEL;
@@ -616,17 +606,10 @@ int32_t hb_diag_send_event_payload(uint16_t module_id, uint16_t event_id, uint8_
         return DIAGLIB_PAYLOAD_NULL;
     }
 
-#ifdef __QNX__
-    if (module_id < (uint16_t)ModuleDiag_APPMax) {
-        pr_err("[%s, %d]module_id is wrong, the range of moduleid: 0x1FFF - 0xFFFF\n", __func__, __LINE__);
-        return DIAGLIB_EINVAL;
-    }
-#else
     if (module_id < (uint16_t)ModuleDiag_KernelMax) {
         pr_err("[%s, %d]module_id is wrong, the range of moduleid: 0x0FFF - 0xFFFF\n", __func__, __LINE__);
         return DIAGLIB_EINVAL;
     }
-#endif
 
     msg.module_id = module_id;
     msg.event_id = event_id;

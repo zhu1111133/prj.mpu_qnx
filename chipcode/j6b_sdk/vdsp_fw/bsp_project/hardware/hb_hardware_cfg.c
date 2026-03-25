@@ -20,17 +20,26 @@
 #include "hb_time_sync.h"
 #include "wwdt.h"
 #include "stl_utils.h"
+#include "dsp_log.h"
 
 static uint32_t g_write_index = 0;
 static uint32_t g_mbox_log_inited = 0U;
 static XosEvent g_event_sync;
+static XosMutex g_mbox_boot_lock;
+static XosMutex g_mbox_log_lock;
 
 static void xthal_mpu_set_region_attribute_with_rc_check(
-	void* vaddr, uint32_t size, uint32_t accessRights, uint32_t memoryType, uint32_t flags)
+	void* vaddr, uint32_t size, uint32_t accessRights, uint32_t memoryType, uint32_t flags, int32_t log_en, int32_t line_num)
 {
-	int32_t err;
+	int32_t err = 0;
+
 	err = xthal_mpu_set_region_attribute(vaddr, size, accessRights, memoryType, flags);
 	if (err != 0) {
+		if (log_en != 0) {
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+			printf("%s()[%d] mpu set failed, err=%d, addr=0x%x, size=0x%x, line=%d\n",
+				__func__, __LINE__, err, (uint32_t)vaddr, size, line_num);
+		}
 		hb_stl_inject_pfatal();
 	}
 }
@@ -48,40 +57,40 @@ void config_reg_mpu_region_attr(void)
 {
 	/* config mpu region attr for mcu uart0 */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-	xthal_mpu_set_region_attribute((void*)MCU_UART0_REG_BASE, MCU_UART0_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+	xthal_mpu_set_region_attribute((void*)MCU_UART0_REG_BASE, MCU_UART0_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT, 0, __LINE__);
 	/* config mpu region attr for mcu uart1 */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-	xthal_mpu_set_region_attribute((void*)MCU_UART1_REG_BASE, MCU_UART1_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+	xthal_mpu_set_region_attribute((void*)MCU_UART1_REG_BASE, MCU_UART1_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT, 0, __LINE__);
 	/* config mpu region attr for cpu uart0 */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-	xthal_mpu_set_region_attribute((void*)CPU_UART0_REG_BASE, CPU_UART0_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+	xthal_mpu_set_region_attribute((void*)CPU_UART0_REG_BASE, CPU_UART0_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT, 0, __LINE__);
 	/* config mpu region attr for cpu uart1 */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-	xthal_mpu_set_region_attribute((void*)CPU_UART1_REG_BASE, CPU_UART1_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+	xthal_mpu_set_region_attribute((void*)CPU_UART1_REG_BASE, CPU_UART1_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT, 0, __LINE__);
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIP
 	/* config mpu region attr for cpu mbox0 */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-	xthal_mpu_set_region_attribute((void*)CPU_MBOX0_REG_BASE, CPU_MBOX0_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+	xthal_mpu_set_region_attribute((void*)CPU_MBOX0_REG_BASE, CPU_MBOX0_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT, 1, __LINE__);
 #endif
 	/* config mpu region attr for cpu mbox1 */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-	xthal_mpu_set_region_attribute((void*)CPU_MBOX1_REG_BASE, CPU_MBOX1_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+	xthal_mpu_set_region_attribute((void*)CPU_MBOX1_REG_BASE, CPU_MBOX1_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT, 1, __LINE__);
 #if !defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 	/* config mpu region attr for cpu RTC */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-	xthal_mpu_set_region_attribute((void*)CPU_RTC_REG_BASE, CPU_RTC_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+	xthal_mpu_set_region_attribute((void*)CPU_RTC_REG_BASE, CPU_RTC_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT, 1, __LINE__);
 #endif
 	/* config mpu region attr for cpu hwspinlock ins0 */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-	xthal_mpu_set_region_attribute((void*)CPU_HWSPINLOCK_INS0_REG_BASE, CPU_HWSPINLOCK_INS0_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+	xthal_mpu_set_region_attribute((void*)CPU_HWSPINLOCK_INS0_REG_BASE, CPU_HWSPINLOCK_INS0_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT, 1, __LINE__);
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIP || defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 	/* config mpu region attr for cpu hwspinlock ins1 */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-	xthal_mpu_set_region_attribute((void*)CPU_HWSPINLOCK_INS1_REG_BASE, CPU_HWSPINLOCK_INS1_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+	xthal_mpu_set_region_attribute((void*)CPU_HWSPINLOCK_INS1_REG_BASE, CPU_HWSPINLOCK_INS1_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT, 1, __LINE__);
 #endif
 	/* config mpu region attr for cpusys router */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-	xthal_mpu_set_region_attribute((void*)CPUSYS_ROUTER_REG_BASE, CPUSYS_ROUTER_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+	xthal_mpu_set_region_attribute((void*)CPUSYS_ROUTER_REG_BASE, CPUSYS_ROUTER_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT, 1, __LINE__);
 }
 
 /* get ipcm base*/
@@ -104,7 +113,7 @@ static void mbox_rxcb_handler_boot(void *cb_arg, uint8_t ipcm_id, uint8_t chan_i
 	(void)cb_arg;
 	(void)data;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 void mbox_config_chan_boot(void)
 {
 	/*mbox channel information*/
@@ -130,12 +139,14 @@ void mbox_config_chan_boot(void)
 	if (ret < 0)
 		DSP_ERR("%s[%d]:err: hb_mbox_open_chan failed: %d\n",
 						__func__, __LINE__, ret);
+	(void)xos_mutex_create(&g_mbox_boot_lock, 0, 0);
 }
 
 void mbox_deconfig_chan_boot(void)
 {
 	uint32_t ipcm_base = get_ipcmbase();
 
+	(void)xos_mutex_delete(&g_mbox_boot_lock);
 	(void)hb_mbox_close_chan(MBOX_BOOT_IPCM, MBOX_BOOT_CHAN);
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	(void)com_clear_src((uint8_t *)ipcm_base, MBOX_BOOT_SEND_MBOX, MBOX_BOOT_LOCAL_ID);
@@ -146,18 +157,22 @@ static int32_t mbox_send_notify_boot(uint32_t reason)
 	uint32_t tmp_data[NUM_DATA_PER_IPCM] = {0, 0, 0, 0, 0, 0, NUM_DATA_PER_IPCM};
 	int32_t ret = 0;
 
+	(void)xos_mutex_lock(&g_mbox_boot_lock);
 	ret = hb_mbox_send(MBOX_BOOT_IPCM, MBOX_BOOT_CHAN, (void *)tmp_data);
 	if (ret < 0) {
 		printf("%s[%d]: hb_mbox_send failed: %d\n",
 						__func__, __LINE__, ret);
+		(void)xos_mutex_unlock(&g_mbox_boot_lock);
 		return ret;
 	}
 	ret = hb_mbox_flush(MBOX_BOOT_IPCM, MBOX_BOOT_CHAN, MBOX_BOOT_TIMEOUT);
 	if (ret < 0) {
 		printf("%s[%d]:hb_mbox_flush failed: %d\n",
 						__func__, __LINE__, ret);
+		(void)xos_mutex_unlock(&g_mbox_boot_lock);
 		return ret;
 	}
+	(void)xos_mutex_unlock(&g_mbox_boot_lock);
 
 	return 0;
 }
@@ -196,7 +211,7 @@ static void mbox_rxcb_handler_log(void *cb_arg, uint8_t ipcm_id, uint8_t chan_id
 	(void)cb_arg;
 	(void)data;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 void mbox_config_chan_log(void)
 {
 	/*mbox channel information*/
@@ -222,12 +237,14 @@ void mbox_config_chan_log(void)
 	if (ret < 0)
 		DSP_ERR("%s[%d]:err: hb_mbox_open_chan failed: %d\n",
 						__func__, __LINE__, ret);
+	(void)xos_mutex_create(&g_mbox_log_lock, 0, 0);
 }
 
 void mbox_deconfig_chan_log(void)
 {
 	uint32_t ipcm_base = get_ipcmbase();
 
+	(void)xos_mutex_delete(&g_mbox_log_lock);
 	mbox_log_disable();
 	(void)hb_mbox_close_chan(MBOX_LOG_IPCM, MBOX_LOG_CHAN);
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
@@ -241,18 +258,22 @@ static int32_t mbox_send_notify_log(uint32_t reason)
 
 	tmp_data[1] = g_write_index;
 
+	(void)xos_mutex_lock(&g_mbox_log_lock);
 	ret = hb_mbox_send(MBOX_LOG_IPCM, MBOX_LOG_CHAN, (void *)tmp_data);
 	if (ret < 0) {
 		printf("%s[%d]: hb_mbox_send failed: %d\n",
 						__func__, __LINE__, ret);
+		(void)xos_mutex_unlock(&g_mbox_log_lock);
 		return ret;
 	}
 	ret = hb_mbox_flush(MBOX_LOG_IPCM, MBOX_LOG_CHAN, MBOX_LOG_TIMEOUT);
 	if (ret < 0) {
 		printf("%s[%d]:hb_mbox_flush failed: %d\n",
 						__func__, __LINE__, ret);
+		(void)xos_mutex_unlock(&g_mbox_log_lock);
 		return ret;
 	}
+	(void)xos_mutex_unlock(&g_mbox_log_lock);
 
 	return 0;
 }
@@ -266,7 +287,7 @@ static void mbox_rxcb_handler_rpmsg(void *cb_arg, uint8_t ipcm_id, uint8_t chan_
 	(void)cb_arg;
 	(void)data;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 void mbox_config_chan_rpmsg(void)
 {
 	/*mbox channel information*/
@@ -418,7 +439,7 @@ void hb_vdsp_reginter_trig(uint32_t intidx)
 	uint32_t retint_trigrreg = CPUSYS_ROUTER_REG_BASE + CPUSYS_ROUTER_TRIG_VDSP_OFFSET + (intidx - CPU_TRIG_VDSP_INTERRUPT0) * 4U;
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	*(volatile uint32_t *)(retint_trigrreg) = (1U);
-	printf("%s-%d intidx=%d trigrreg=0x%x.\n", __func__, __LINE__, intidx, retint_trigrreg);
+	DSP_UART_OUT("%s-%d intidx=%d trigrreg=0x%x.\n", __func__, __LINE__, intidx, retint_trigrreg);
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
@@ -427,7 +448,7 @@ void hb_vdsp_reginter_clear(uint32_t intidx)
 	uint32_t retint_clearreg = CPUSYS_ROUTER_REG_BASE + CPUSYS_ROUTER_TRIG_VDSP_OFFSET + (intidx - CPU_TRIG_VDSP_INTERRUPT0) * 4U;
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	*(volatile uint32_t *)(retint_clearreg) = (0U);
-	printf("%s-%d intidx=%d clearreg=0x%x.\n", __func__, __LINE__, intidx, retint_clearreg);
+	DSP_UART_OUT("%s-%d intidx=%d clearreg=0x%x.\n", __func__, __LINE__, intidx, retint_clearreg);
 }
 
 //int handler: only use printf,
@@ -436,24 +457,33 @@ static void hb_vdsp_reginter_handler0(void * arg)
 	uint32_t ps;
 
 	int32_t irq = (int32_t)arg;
-	printf("%s irq is %d.\n", __func__, irq);
+	DSP_UART_OUT("%s irq is %d.\n", __func__, irq);
 
 	//1. clear reg interrupt
 	hb_vdsp_reginter_clear(irq);
 
 	//2. disable all interrupts
-	printf("%s disable all interrupts.\n", __func__);
+	DSP_UART_OUT("%s disable all interrupts.\n", __func__);
 	ps = xos_disable_interrupts();
 
-	printf("%s cache invalidate.\n", __func__);
+	DSP_UART_OUT("%s cache invalidate.\n", __func__);
 	xthal_icache_all_invalidate();
 	xthal_dcache_all_writeback_inv();
 
 	//3. waiti and send intr to acore
-	printf("%s sync stop to acore and then waiti(0).\n", __func__);
+	DSP_UART_OUT("%s sync stop to acore.\n", __func__);
 	hb_vdsp_sync_stop();
-	XT_WAITI(0);
-	printf("%s XT_WAITI 0.\n", __func__);
+
+	//4. force to waiti
+	DSP_UART_OUT("%s force to waiti.\n", __func__);
+	while(1) {
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+		XT_WAITI(0xF);
+#else
+		XT_WAITI(0x0);
+#endif
+	}
+	DSP_UART_OUT("%s XT_WAITI 0xF exit.\n", __func__);//Should never get here.
 }
 
 int32_t hb_vdsp_reg_interrupt_for_waiti(void)
@@ -488,7 +518,7 @@ else
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 void NMI_Handler()
 {
-	printf("NMI_Handler WWDT_READ_COUNTDOWN=0x%x\n", WWDT_READ_COUNTDOWN());
+	DSP_UART_OUT("NMI_Handler WWDT_READ_COUNTDOWN=0x%x\n", WWDT_READ_COUNTDOWN());
 	hb_vdsp_reginter_handler0((void*)CPU_TRIG_VDSP_INTERRUPT0);
 }
 #endif

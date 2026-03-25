@@ -588,6 +588,7 @@ void *vio_worker_thread(void *arg) {
   uint32_t pipe_id;
 	struct sched_param s_parm;
 
+	memset(&s_parm, 0, sizeof(s_parm));
 	s_parm.sched_priority = 60;
 	pthread_setschedparam(pthread_self(), SCHED_FIFO, &s_parm);
 
@@ -688,7 +689,7 @@ void *idu_feedback_loopback_work_func(void *data) {
   param->flow_end = 0;
   param->flow_ready = 0;
   hb_vio_buffer_t dst_buf = {0};
-  queue_node_t *stitch_dst_node;
+  queue_node_t *stitch_dst_node = NULL;
   result_addr_t *result_addr;
   dp_info_t dump_info = {0};
   memset(ichn_cfg, 0, sizeof(ichn_cfg));
@@ -939,7 +940,7 @@ err_idu_loopback:
 int32_t disp_init(void) {
 
   vio_print_info("disp_init start\n");
-  disp_sample_params_t params[MAX_DISP_NUM] = {0, 0};
+  disp_sample_params_t params[MAX_DISP_NUM] = {{0}, {0}};
   int32_t ret;
   uint32_t i;
 

@@ -32,9 +32,15 @@ static uint32_t hb_trace_is_enabled(void)
 
 void hb_trace_enable(uint32_t addr, uint32_t size)
 {
+	int32_t ret = 0;
+
 	if (0u == hb_trace_is_enabled()) {
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-		xthal_mpu_set_region_attribute((void*)addr, size, XTHAL_AR_RWXrwx, XTHAL_MEM_NON_CACHEABLE, XTHAL_CAFLAG_EXACT);
+		ret = xthal_mpu_set_region_attribute((void*)addr, size, XTHAL_AR_RWXrwx, XTHAL_MEM_NON_CACHEABLE, XTHAL_CAFLAG_EXACT);
+		if (ret < 0) {
+			DSP_ERR("%s()[%d] trace enable failed, xthal_mpu_set_region_attribute ret = %d\n",__func__, __LINE__, ret);
+			return;
+		}
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 		g_trace_cxt.mngr = (frame_manager_t *)addr;
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01

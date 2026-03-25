@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/*************************************************************************
+ *                     COPYRIGHT NOTICE
+ *            Copyright 2022-2023 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ *************************************************************************/
 #ifndef __WATCHDOG_H
 #define __WATCHDOG_H /* PRQA S ALL */
 

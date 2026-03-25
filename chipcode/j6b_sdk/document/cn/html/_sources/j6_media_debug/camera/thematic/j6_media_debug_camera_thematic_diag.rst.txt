@@ -4,7 +4,7 @@ Camera专题: 诊断实现与使用说明
 简述
 -------
 
-对于车载系统，Camera子系统有功能安全需求，其内的的多种相关外设：Sensor，Deserializer及POC等，其都有相应的功能安全设计，在系统软件内实现了Camera功能安全诊断框架和部分诊断示例。
+对于车载系统，Camera子系统有功能安全需求，其内的多种相关外设：Sensor，Deserializer及POC等，其都有相应的功能安全设计，在系统软件内实现了Camera功能安全诊断框架和部分诊断示例。
 
 Camera诊断主要覆盖的功能有：
 
@@ -436,7 +436,7 @@ POC Diag 注册了以下节点：
 
 - 输出过热（TS）
 
-- 输入节点故障：
+输入节点故障：
 
 - VIN 输入过压（OVIN）
 
@@ -881,7 +881,6 @@ Camera诊断故障信息如下表。
                     <td>DES_LFLT_INT</td>
                     <td>0xC01B</td>
                     <td rowspan="4">0x000f RX0, SERDES<br />
-                    0x001f RX1, SERDES<br />
                     0x004f RX4, SERDES</td>
                     <td>硬件LVDS线的检测</td>
                     <td>NA</td>
@@ -932,11 +931,6 @@ Camera诊断故障信息如下表。
                     0x0003 RX0, LINKC<br />
                     0x0004 RX0, LINKD<br />
                     0x000f RX0, LINKS<br />
-                    0x0011 RX1, LINKA<br />
-                    0x0012 RX1, LINKB<br />
-                    0x0013 RX1, LINKC<br />
-                    0x0014 RX1, LINKD<br />
-                    0x001f RX1, LINKS<br />
                     0x0041 RX4, LINKA<br />
                     0x0042 RX4, LINKB<br />
                     0x0043 RX4, LINKC<br />
@@ -1230,11 +1224,11 @@ Camera诊断故障信息如下表。
                     <td>0xC020</td>
                     <td rowspan="8">对于输出故障：<br />
                     event_id = rx &lt;&lt; 4 + id[1/2/3/4]<br />
-                    如 RX1 连接 POC 输出通道 4 报故障，则为 0x0014<br />
+                    如 RX4 连接 POC 输出通道 4 报故障，则为 0x0044<br />
                     <br />
                     对于输入故障：<br />
                     event_id = rx &lt;&lt; 4，<br />
-                    如 RX1 则为 0x0010</td>
+                    如 RX4 则为 0x0040</td>
                     <td>输出欠压</td>
                     <td rowspan="8">关断 POC 输出，尝试重新开启，若故障仍然存在，关断输出后检查硬件连接</td>
                     <td>POC 输出电压低，通道负载过大、短路或者被关闭</td>

@@ -141,7 +141,8 @@ void *osal_iomap(uint64_t paddr, size_t size)
 	osal_mutex_unlock(&init_lock);
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	vaddr = (void *)mmap_device_memory(NULL, size, prot, 0, paddr);
-	if (vaddr == NULL) {
+	if (vaddr == MAP_FAILED) {
+		osal_pr_err("Failed to map memory, paddr:0x%lx, size:0x%lx, %s\n", paddr, size, strerror(errno));
 		return NULL;
 	}
 

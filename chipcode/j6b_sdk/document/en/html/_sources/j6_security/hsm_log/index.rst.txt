@@ -1,6 +1,6 @@
 .. generated toc file
 
-hsm log
+HSM log
 ========
 
 .. toctree::

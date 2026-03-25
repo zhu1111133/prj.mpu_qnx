@@ -302,7 +302,7 @@ Eth_TimeStampQualType
 | **Description:**   | on the                             |
 |                    | HW,                                |
 |                    | quality                            |
-|                    | in                                 |
+|                    | in\                                |
 |                    | formation                          |
 |                    | regarding                          |
 |                    | the                                |
@@ -380,7 +380,7 @@ Eth_TimeStampType
 |                    | C9FF]                                                                                   |
 |                    | invalid                                                                                 |
 |                    | value in                                                                                |
-|                    | nan                                                                                     |
+|                    | nan\                                                                                    |
 |                    | oseconds:                                                                               |
 |                    | [0x3B9A                                                                                 |
 |                    | CA00] to                                                                                |
@@ -504,12 +504,12 @@ Eth_MacVlanType
 |                    | Port, Bit                                                           |
 |                    | 0                                                                   |
 |                    | represents                                                          |
-|                    | EthSwic                                                             |
-|                    | htPortIdx                                                           |
+|                    | EthSwitc\                                                           |
+|                    | hPortIdx                                                            |
 |                    | = 0 , Bit                                                           |
 |                    | 1                                                                   |
 |                    | represents                                                          |
-|                    | EthSwichtPortIdx                                                    |
+|                    | EthSwitchPortIdx                                                    |
 |                    | = 1 and                                                             |
 |                    | so on.                                                              |
 |                    |                                                                     |
@@ -941,7 +941,7 @@ Eth_TxErrorCounterValuesType
 |                    |                              |                      | MIB dot3StatsLateCollisions.                   |
 +--------------------+------------------------------+----------------------+------------------------------------------------+
 |                    | uint32                       |                      | A count of frames for which                    |
-|                    |                              | TxExcessiveCollison  | transmission on a particular                   |
+|                    |                              | TxExcessiveCollision | transmission on a particular                   |
 |                    |                              |                      | interface fails due to excessive               |
 |                    |                              |                      | collisions. Also described in                  |
 |                    |                              |                      | IETF RFC1643 MIB dot3StatsExcessiveCollisions. |
@@ -1709,7 +1709,7 @@ Eth_GetTxStats
 +-----------------+------------------------+---------------------------+
 | **Return        | Std_ReturnType         | E_OK: success             |
 | value**         |                        |                           |
-|                 |                        | E_NOTOK: Tx-statistics    |
+|                 |                        | E_NOT_OK: Tx-statistics   |
 |                 |                        | could not be obtained     |
 +-----------------+------------------------+---------------------------+
 |                 | Returns the list of                                |
@@ -1764,7 +1764,7 @@ Eth_GetTxErrorCounterValues
 +-----------------+--------------------------------+---------------------------+
 | **Return        | Std_ReturnType                 | E_OK: success             |
 | value**         |                                |                           |
-|                 |                                | E_NOTOK: Tx-statistics    |
+|                 |                                | E_NOT_OK: Tx-statistics   |
 |                 |                                | could not be obtained     |
 +-----------------+--------------------------------+---------------------------+
 |                 | Returns the list of                                        |
@@ -1823,7 +1823,7 @@ Eth_GetCurrentTime
 +-----------------+-------------------------+-----------------------------+
 |                 | timeStampPtr            | Current time stamp          |
 +-----------------+-------------------------+-----------------------------+
-| **Return        | Std_ReturnType          | E_OK: successE_OK           |
+| **Return        | Std_ReturnType          | E_OK: success: E_OK         |
 | value**         |                         |                             |
 |                 |                         | E_NOT_OK: failed            |
 +-----------------+-------------------------+-----------------------------+
@@ -1839,7 +1839,7 @@ Eth_GetCurrentTime
 |                 | resolution resp.                                      |
 |                 | range,                                                |
 |                 |                                                       |
-|                 | than an the remaining                                 |
+|                 | then the remaining                                    |
 |                 | bits will be filled                                   |
 |                 | with 0.                                               |
 |                 |                                                       |
@@ -2203,7 +2203,7 @@ Eth_Receive
 | **Service       | Eth_Receive            |                             |
 | Name**          |                        |                             |
 +-----------------+------------------------+-----------------------------+
-| **Syntax**      | Void Eth_Receive(      |                             |
+| **Syntax**      | void Eth_Receive(      |                             |
 |                 |                        |                             |
 |                 | uint8 CtrlIdx,         |                             |
 |                 |                        |                             |
@@ -2495,7 +2495,7 @@ Eth_RxIrqCallback
 |                 | uint8 CtrlIdx, const           |                      |
 |                 | uint8 DMAChannel)              |                      |
 +-----------------+--------------------------------+----------------------+
-| **Service       |                                |                      |
+| **Service       | 0x26                           |                      |
 | Id[hex]**       |                                |                      |
 +-----------------+--------------------------------+----------------------+
 | **Source**      | Horizon Robotics specification |                      |
@@ -2539,7 +2539,7 @@ Eth_TxIrqCallback
 |                 | uint8 CtrlIdx, const           |                      |
 |                 | uint8 DMAChannel)              |                      |
 +-----------------+--------------------------------+----------------------+
-| **Service       |                                |                      |
+| **Service       | 0x27                           |                      |
 | Id[hex]**       |                                |                      |
 +-----------------+--------------------------------+----------------------+
 | **Source**      | Horizon Robotics specification |                      |

@@ -623,8 +623,8 @@ static void mipi_dsi_stl_write_ide_reg(struct mipi_dsi_stl_priv_s *stl, enum ide
 	osal_raw_spin_lock_irqsave(ide_hw_lock, &flags);
 	reg_base = ide_get_ioreg_addr();
 	if (reg_base == NULL) {
-		MIPI_ERR("[MIPIDSI STL]IDE base addr is NULL\n");
 		osal_raw_spin_unlock_irqrestore(ide_hw_lock, &flags);
+		MIPI_ERR("[MIPIDSI STL]IDE base addr is NULL\n");
 		return;
 	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -670,7 +670,9 @@ __attribute__((unused)) static uint32_t mipi_dsi_stl_read_ide_field(enum ide_fie
 	osal_raw_spin_lock_irqsave(ide_hw_lock, &flags);
 	reg_base = ide_get_ioreg_addr();
 	if (reg_base == NULL) {
+#ifdef __linux__
 		MIPI_ERR("[MIPIDSI STL]IDE base addr is NULL\n");
+#endif
 	} else {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
@@ -696,8 +698,8 @@ __attribute__((unused)) static void mipi_dsi_stl_write_ide_field(enum ide_field_
 
 	reg_base = ide_get_ioreg_addr();
 	if (reg_base == NULL) {
-		MIPI_ERR("[MIPIDSI STL]IDE base addr is NULL\n");
 		osal_raw_spin_unlock_irqrestore(ide_hw_lock, &flags);
+		MIPI_ERR("[MIPIDSI STL]IDE base addr is NULL\n");
 		return;
 	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02

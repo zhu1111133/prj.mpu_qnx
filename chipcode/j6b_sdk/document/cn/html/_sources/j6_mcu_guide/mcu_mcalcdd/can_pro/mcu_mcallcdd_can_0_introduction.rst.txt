@@ -21,14 +21,14 @@ CAN驱动依据AUTOSAR标准实现，适用于地平线J6X芯片。
 +================+=====================================================+
 | CAN            | Controller Area Network.                            |
 +----------------+-----------------------------------------------------+
-| ECU            | Electric Control Unit.                              |
+| ECU            | Electronic Control Unit.                            |
 +----------------+-----------------------------------------------------+
 | MCU            | Microcontroller Unit.                               |
 +----------------+-----------------------------------------------------+
 | CAN controller | A CAN controller serves exactly one physical        |
 |                | channel.                                            |
 +----------------+-----------------------------------------------------+
-| CAN Hardware   | A CAN Hardware Unit may consists of one or multiple |
+| CAN Hardware   | A CAN Hardware Unit may consist of one or multiple  |
 | Unit           | CAN controllers of the same type and one or         |
 |                | multiple CAN RAM areas. The CAN Hardware Unit is    |
 |                | either on-chip, or an external device. The CAN      |

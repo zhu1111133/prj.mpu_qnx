@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2019 Horizon Robotics.
@@ -138,7 +139,6 @@ static void max96724_get_pipe_vc(deserial_info_t *deserial_if, pipe_info_t *pipe
 		tmp_val = pipe_arr[i];
 		if ((deserial_if->sensor_info[tmp_val] != NULL)) {
 			link_vc_arry[i][0] = vc++;
-			deserial_if->sensor_vc[i] = link_vc_arry[i][0];
 			if (SENSOR_INFO(tmp_val)->config_index & BIT(B_DUAL_ROI)){
 				link_vc_arry[i][1] = vc++;
 			}
@@ -148,7 +148,6 @@ static void max96724_get_pipe_vc(deserial_info_t *deserial_if, pipe_info_t *pipe
 		}
 		if (deserial_if->port_desp[tmp_val] != NULL) {
 			link_vc_arry[i][0] = vc++;
-			deserial_if->sensor_vc[i] = link_vc_arry[i][0];
 			ret = vin_string_parse(deserial_if->port_desp[tmp_val], PDESP_F_SEN_CONFIG_INDEX);
 			if ((ret > 0) && (ret & BIT(B_DUAL_ROI))) {
 				link_vc_arry[i][1] = vc++;
@@ -159,7 +158,6 @@ static void max96724_get_pipe_vc(deserial_info_t *deserial_if, pipe_info_t *pipe
 		}
 		link_vc_arry[i][0] = -1;
 		link_vc_arry[i][1] = -1;
-		deserial_if->sensor_vc[i] = -1;
 	}
 	(void)memcpy(pipe_info->pipe_vc_arry, link_vc_arry, sizeof(link_vc_arry));
 	return;
@@ -689,7 +687,8 @@ static int32_t max96724_phy_speed_cfg(deserial_info_t *deserial_if, uint32_t lin
 	/* auto speed2 add if cphy+dphy */
 	phy_speed2 = ((phy_mode >= 2U) && (phy_type != phy_type2)) ?
 		(((phy_speed + 5U) <= 25U) ? (phy_speed + 5U) : 25U) : 0;
-	deskew = ((phy_speed2 > 15U) || ((phy_type == 0U) && (phy_speed > 15U))) ? 1U : 0U;
+	/* if lane_speed <=1.5G do not deskew */
+	deskew = ((phy_speed2 > 15U) || (((phy_type == 0U) && (phy_speed >= 15U) && (deserial_if->lane_speed != 1500)))) ? 1U : 0U;
 	vin_info("deserial%d %s %u link %u00Mbps%s%s\n", deserial_if->index, deserial_if->deserial_name,
 			link_num, phy_speed, (deskew) ? " deskew" : "", (phy_copy) ? " copy" : "");
 	/* phy deskew config */
@@ -958,7 +957,7 @@ static int32_t deserializer_stream_on(deserial_info_t *max96724_info, uint32_t p
 	int32_t setting_size;
 	uint32_t *pdata = NULL;
 	uint32_t *stream_ctrl_data = NULL;
-	uint32_t phy_type;
+	uint32_t phy_type, phy_mode;
 
 	if (max96724_addr_check(max96724_info->deserial_addr) < 0) {
 		vin_dbg("deserial%d %s addr 0x%02x invalid\n",
@@ -967,10 +966,20 @@ static int32_t deserializer_stream_on(deserial_info_t *max96724_info, uint32_t p
 	}
 
 	phy_type = DES_LANE_MODE_CPHY(max96724_info->lane_mode);
-	if ((max96724_info->deserial_attr & DES_ATTR_FORCEON_DISABLE) || (phy_type != 0)) {
-		setting_size = sizeof(max96724_stream_on_setting) / sizeof(uint32_t) / 3;
-		pdata = max96724_stream_on_setting;
-	} else {
+	phy_mode = DES_LANE_MODE_MODE(max96724_info->lane_mode);
+	if(phy_mode >= 2) {
+		if (phy_type == 0)
+			max96724_info->deserial_attr &= ~(DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE);
+		else
+			max96724_info->deserial_attr |= DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE;
+	}
+	// 4+2x2 mode, deafult force enable
+	// dphy, DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE=0, set force streamon(default)
+	// cphy, DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE=1, set force streamon
+	// Otherwise, set normal streamon
+	if(((phy_type == 0) && ((max96724_info->deserial_attr & DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE) == 0)) ||
+		((phy_type != 0) && ((max96724_info->deserial_attr & DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE) != 0))) {
+
 		if (max96724_info->deserial_attr & DES_ATTR_MCU_INIT_ENABLE) {
 			stream_ctrl_data = max96724_force_stream_off_on_setting;
 			ret = camera_i2c_write_reg16_data8(max96724_info->bus_num, max96724_info->deserial_addr,
@@ -991,6 +1000,9 @@ static int32_t deserializer_stream_on(deserial_info_t *max96724_info, uint32_t p
 		ret = hb_vin_i2c_read_reg16_data8(max96724_info->bus_num, max96724_info->deserial_addr, pdata[0]);
 		if ((ret >= 0) && (ret & pdata[1]) == pdata[2])
 			return RET_OK;
+	} else {
+		setting_size = sizeof(max96724_stream_on_setting) / sizeof(uint32_t) / 3;
+		pdata = max96724_stream_on_setting;
 	}
 	/* oneshot reset all pipeline, clear bad data before stream on */
 	ret = max96724_one_shot_reset(max96724_info, LINK_ALL);
@@ -1021,7 +1033,8 @@ static int32_t deserializer_stream_off(deserial_info_t *max96724_info, uint32_t 
 	}
 
 	phy_type = DES_LANE_MODE_CPHY(max96724_info->lane_mode);
-	if ((max96724_info->deserial_attr & DES_ATTR_FORCEON_DISABLE) || (phy_type != 0)) {
+	if (((phy_type == 0) && ((max96724_info->deserial_attr & DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE) != 0)) ||
+		((phy_type != 0) && ((max96724_info->deserial_attr & DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE) == 0))) {
 		setting_size = sizeof(max96724_stream_off_setting) / sizeof(uint32_t) / 2;
 		pdata = max96724_stream_off_setting;
 	} else if (max96724_info->deserial_attr & DES_ATTR_FORCEOFF_ENABLE) {
@@ -1040,14 +1053,9 @@ static int32_t max96724_tunnel_config(deserial_info_t *deserial_if, pipe_info_t 
 {
 	int32_t ret = RET_OK;
 	int32_t setting_size = 0;
-	int32_t pipe_config_index = 0;
 	uint32_t *pdata = NULL;
 	uint32_t bus = deserial_if->bus_num;
 	uint8_t slave_addr = (uint8_t)deserial_if->deserial_addr;
-
-	pipe_config_index = pipe_info->pipe_config_index;
-	max96724_get_pipe_vc(deserial_if, pipe_info, max96724_pipe_map[pipe_config_index]);
-
 
 	pdata = max96724_tunnel_mode_config;
 	setting_size = sizeof(max96724_tunnel_mode_config)/sizeof(uint32_t)/2;

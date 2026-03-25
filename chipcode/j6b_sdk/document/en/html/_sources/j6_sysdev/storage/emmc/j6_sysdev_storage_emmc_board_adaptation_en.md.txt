@@ -4,7 +4,7 @@ The eMMC board-level adaptation testing primarily determines the SD delay and in
 
 - The host PHY has a delay adjustment mechanism that allows for phase shifting of input and output signals.
 
-- In low-speed modes (Legacy, HS, DDR), the clock rate is relatively low, the data width is wide, and the noise immunity is strong. Additionally, in the SoC design, the SD delay is already set to the optimal value (allowing the card to sample data at the midpoint when the clock rises). Backward adjustment of the delay may degrade signal quality; therefore, this part can be fixed to a default value of 0. The input delay can be obtained through training to configure an appropriate value (midpoint) into the device tree.
+- In low-speed modes (Legacy, HS, DDR), the clock rate is relatively low, the data width is wide, and the noise immunity is strong. Additionally, in the SOC design, the SD delay is already set to the optimal value (allowing the card to sample data at the midpoint when the clock rises). Backward adjustment of the delay may degrade signal quality; therefore, this part can be fixed to a default value of 0. The input delay can be obtained through training to configure an appropriate value (midpoint) into the device tree.
 
 - In high-speed modes (HS200, HS400), the clock rate is 200 MHz, and adjusting the SD delay and input delay can significantly alter the signal sampling timing. The principle of training is to fix the SD delay, and based on that, to obtain the optimal sampling timing by training the input delay each time it is started. The optimal SD delay may vary for different chip types, and this value is also obtained through training, but it only needs to be done once during the initial board-level adaptation for the chip.
 
@@ -16,7 +16,7 @@ The eMMC board-level adaptation testing primarily determines the SD delay and in
 
 ## SD Delay Configuration Rules
 
-SD delay refers to the delay of the signal data path from the chip's SoC (System on Chip) to the eMMC card relative to the sampling clock. Since the sampling clock is also sent from the chip's host side to the card side and is in the same direction as the signal, the default design value for SD delay typically satisfies the optimal sampling condition.
+SD delay refers to the delay of the signal data path from the chip's SOC (System on Chip) to the eMMC card relative to the sampling clock. Since the sampling clock is also sent from the chip's host side to the card side and is in the same direction as the signal, the default design value for SD delay typically satisfies the optimal sampling condition.
 
 | speed mode    | sdclk delay                                                  | Device tree configuration      |
 | ------------- | ------------------------------------------------------------ | ------------------------------ |
@@ -28,15 +28,15 @@ SD delay refers to the delay of the signal data path from the chip's SoC (System
 
 ## Input Delay Configuration Rules
 
-Input delay refers to the delay of the signal data path from the eMMC card side to the SoC (System on Chip) side relative to the sampling clock. Since the sampling clock is sent from the chip's host side to the card side and is in the opposite direction to the signal, it is relatively more affected by hardware factors. This effect is usually more pronounced in high-speed modes (for example, the eMMC protocol has a tuning mechanism designed for HS200).
+Input delay refers to the delay of the signal data path from the eMMC card side to the SOC (System on Chip) side relative to the sampling clock. Since the sampling clock is sent from the chip's host side to the card side and is in the opposite direction to the signal, it is relatively more affected by hardware factors. This effect is usually more pronounced in high-speed modes (for example, the eMMC protocol has a tuning mechanism designed for HS200).
 
 | speed mode    | input delay                                                  | Device tree configuration          |
 | ------------- | ------------------------------------------------------------ | ---------------------------------- |
 | legacy        | Fixed value(Initial training to obtain configuration and add it to the device tree) | cdns,phy-input-delay-legacy        |
 | HS SDR（50M） | Fixed value(Initial training to obtain configuration and add it to the device tree) | cdns,phy-input-delay-mmc-highspeed |
 | HS DDR（50M） | Fixed value(Initial training to obtain configuration and add it to the device tree) | cdns,phy-input-delay-mmc-ddr       |
-| HS200         | tuning(Initial training to obtain configuration and add it to the device tree) | hs200-tuning-point                 |
-| HS400         | training(Initial training to obtain configuration and add it to the device tree) | cdns,phy-dll-delay-strobe          |
+| HS200         | tuning(Configure fast tuning points here each time tuning starts) | hs200-tuning-point                 |
+| HS400         | training(Configure fast training points here each time training starts) | cdns,phy-dll-delay-strobe          |
 
 ## Fast Training
 
@@ -237,7 +237,7 @@ sdhci_hobot_phy_hs400_training: test delay[127]: set delay ret[0], training ret[
 - Through the previous process, the SD delay for both high-speed HS200 and HS400 modes has been determined. After fixing the SD delay, a suitable input delay can be obtained through training as the quick tuning parameter for HS200. According to the eMMC protocol, tuning supports adjusting up to 40 points. (In the example below, the final selection is 24.)
 - This quick tuning parameter is intended solely to accelerate the startup speed. If environmental issues such as high or low temperatures cause the quick tuning point to become invalid, the system will dynamically retrain to obtain a new value after the fast training fails.
 
-```javascript
+```
 Hobot$ hb_mmc setdelay 5 28   ## Set the high-speed SD delay to the previously obtained training value.
 hb_mmc: phy mode 5 set delay 28 success 
 Hobot$ hb_mmc training 2  ## Switch the training mode to perform only input training.
@@ -293,7 +293,26 @@ sdhci_hobot_phy_input_training: test delay[127]: set delay ret[0], training ret[
 mmc set read input delay=26(start_val=4, end_val=49)
 ```
 
+## Drive strength configuration method
+The eMMC pin drive strength configuration is used to adjust the signal output capability to match different trace lengths and load conditions, improving signal integrity, reducing overshoot, crosstalk, and timing risks, and enhancing the stability and reliability of high-speed communication. The driver strength configuration is accomplished by modifying the DS_X value in the sdemmc_pins array under uboot.
 
+```
+// drivers/mmc/hobot_mmc_pinmux.h
+
+static const struct pinreg sdemmc_pins[] = {
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_5, SD_CLK_FUNC, SD_CLK_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_6, SD_CMD_FUNC, SD_CMD_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA0_FUNC, SD_DATA0_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA1_FUNC, SD_DATA1_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA2_FUNC, SD_DATA2_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA3_FUNC, SD_DATA3_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA4_FUNC, SD_DATA4_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA5_FUNC, SD_DATA5_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA6_FUNC, SD_DATA6_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA7_FUNC, SD_DATA7_CTRL),
+       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_8, SD_DATA_STRB_FUNC, SD_DATA_STRB_CTRL),
+};
+```
 
 ## Example of parameter configuration items in the device tree
 

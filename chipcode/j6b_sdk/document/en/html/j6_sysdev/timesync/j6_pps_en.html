@@ -46,7 +46,7 @@
   
   
   
-    <title>12.5. PPS Descriptions</title>
+    <title>12.5. PPS Description</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="12.6. Overall Time Synchronization Solution" href="j6_sysdev_timesync_solution_en.html" />
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 12.5. PPS Descriptions </span>
+          <span class="md-header-nav__topic"> 12.5. PPS Description </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -316,15 +316,15 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 12.5. PPS Descriptions </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 12.5. PPS Description </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">12.5. PPS Descriptions</a>
+      <a href="#" class="md-nav__link md-nav__link--active">12.5. PPS Description</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-pps-en--page-root" class="md-nav__link">12.5. PPS Descriptions</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-pps-en--page-root" class="md-nav__link">12.5. PPS Description</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#j6x-pps-introduction" class="md-nav__link">12.5.1. J6X PPS Introduction</a>
         </li>
@@ -332,17 +332,15 @@
         </li>
         <li class="md-nav__item"><a href="#pps-source" class="md-nav__link">12.5.3. PPS Source</a>
         </li>
-        <li class="md-nav__item"><a href="#pps-pad-configurations" class="md-nav__link">12.5.4. PPS Pad Configurations</a>
+        <li class="md-nav__item"><a href="#pps-pad-configuration" class="md-nav__link">12.5.4. PPS PAD configuration</a>
         </li>
         <li class="md-nav__item"><a href="#acore-eth-pps-descriptions" class="md-nav__link">12.5.5. Acore Eth PPS Descriptions</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#configurations-for-exact-second-output-in-pps" class="md-nav__link">12.5.5.1. Configurations for Exact-Second Output in PPS</a>
-        </li>
-        <li class="md-nav__item"><a href="#acore-eth-pps-output-configurations" class="md-nav__link">12.5.5.2. Acore Eth PPS Output Configurations</a>
+        <li class="md-nav__item"><a href="#configuration-method-for-pps-integer-second-output-requirement" class="md-nav__link">12.5.5.1. Configuration method for PPS integer-second output requirement:</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#mcu-eth-pps-configurations" class="md-nav__link">12.5.6. MCU Eth PPS Configurations</a>
+        <li class="md-nav__item"><a href="#configuration-method-for-mcu-eth-pps" class="md-nav__link">12.5.6. Configuration method for MCU Eth PPS</a>
         </li></ul>
             </nav>
         </li>
@@ -373,7 +371,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#pps-pad-configurations" class="md-nav__link">12.5.4. PPS Pad Configurations</a>
+      <a href="#pps-pad-configuration" class="md-nav__link">12.5.4. PPS PAD configuration</a>
       
     
     </li>
@@ -387,7 +385,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#mcu-eth-pps-configurations" class="md-nav__link">12.5.6. MCU Eth PPS Configurations</a>
+      <a href="#configuration-method-for-mcu-eth-pps" class="md-nav__link">12.5.6. Configuration method for MCU Eth PPS</a>
       
     
     </li></ul>
@@ -454,7 +452,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -498,7 +496,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -533,14 +531,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -558,7 +563,7 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-pps-en--page-root" class="md-nav__link">12.5. PPS Descriptions</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-pps-en--page-root" class="md-nav__link">12.5. PPS Description</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#j6x-pps-introduction" class="md-nav__link">12.5.1. J6X PPS Introduction</a>
         </li>
@@ -566,17 +571,15 @@
         </li>
         <li class="md-nav__item"><a href="#pps-source" class="md-nav__link">12.5.3. PPS Source</a>
         </li>
-        <li class="md-nav__item"><a href="#pps-pad-configurations" class="md-nav__link">12.5.4. PPS Pad Configurations</a>
+        <li class="md-nav__item"><a href="#pps-pad-configuration" class="md-nav__link">12.5.4. PPS PAD configuration</a>
         </li>
         <li class="md-nav__item"><a href="#acore-eth-pps-descriptions" class="md-nav__link">12.5.5. Acore Eth PPS Descriptions</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#configurations-for-exact-second-output-in-pps" class="md-nav__link">12.5.5.1. Configurations for Exact-Second Output in PPS</a>
-        </li>
-        <li class="md-nav__item"><a href="#acore-eth-pps-output-configurations" class="md-nav__link">12.5.5.2. Acore Eth PPS Output Configurations</a>
+        <li class="md-nav__item"><a href="#configuration-method-for-pps-integer-second-output-requirement" class="md-nav__link">12.5.5.1. Configuration method for PPS integer-second output requirement:</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#mcu-eth-pps-configurations" class="md-nav__link">12.5.6. MCU Eth PPS Configurations</a>
+        <li class="md-nav__item"><a href="#configuration-method-for-mcu-eth-pps" class="md-nav__link">12.5.6. Configuration method for MCU Eth PPS</a>
         </li></ul>
             </nav>
         </li>
@@ -589,84 +592,71 @@
         <div class="md-content">
           <article class="md-content__inner md-typeset" role="main">
             
-  <section id="pps-descriptions">
-<h1 id="j6-sysdev-timesync-j6-pps-en--page-root"><span class="section-number">12.5. </span>PPS Descriptions<a class="headerlink" href="#j6-sysdev-timesync-j6-pps-en--page-root" title="Link to this heading">¶</a></h1>
+  <section id="pps-description">
+<h1 id="j6-sysdev-timesync-j6-pps-en--page-root"><span class="section-number">12.5. </span>PPS Description<a class="headerlink" href="#j6-sysdev-timesync-j6-pps-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="j6x-pps-introduction">
 <h2 id="j6x-pps-introduction"><span class="section-number">12.5.1. </span>J6X PPS Introduction<a class="headerlink" href="#j6x-pps-introduction" title="Link to this heading">¶</a></h2>
 <img alt="" class="align-center" src="../../_images/image431.png"/>
-<p>As shown above, the PPS on J6X is divided into PPS Source and PPS Target. The PPS Source generates PPS, which is sent through the Trigger Bus to the PPS Target. The PPS Target uses the incoming PPS to generate a snapshot or LPWM waveform.</p>
+<p>As shown in the figure above, PPS on J6X can be divided into PPS Source and PPS Target. The PPS Source generates PPS, which is sent to the PPS Target through the intermediate trigger bus. The PPS Target uses the incoming PPS to generate snapshots or LPWM waveforms.</p>
 </section>
 <section id="pps-target">
 <h2 id="pps-target"><span class="section-number">12.5.2. </span>PPS Target<a class="headerlink" href="#pps-target" title="Link to this heading">¶</a></h2>
-<p>The PPS Target refers to objects triggered by PPS, used to generate snapshots or LPWM waveforms. The main PPS-triggered objects on J6X include:</p>
+<p>PPS Target refers to the object triggered by PPS, which is used to generate snapshots or LPWM waveforms. On J6X, the main objects triggered by PPS are as follows:</p>
 <ul class="simple">
-<li><p>PPS OUT: The PPS2 pin is multiplexed as PPS OUT in the current software version, namely, this pad can be used to output the PPS from inside the chip to the outside.</p></li>
-<li><p>GIC: In the current software version, MCU RTC, PPS0, PPS1, PPS2, and MCU ETH PPS interrupts are routed to GIC by default.</p></li>
-<li><p>Acore ETH: Acore ETH can accept a PPS source and use it to timestamp its hardware snapshot time.</p></li>
-<li><p>LPWM: LPWM can accept a PPS source input and generate a corresponding LPWM waveform based on the PPS.</p></li>
+<li><p>PPS OUT: The pin of PPS2 is multiplexed and by default configured as PPS OUT in the current software version, that is, PPS inside the chip can be output to the outside through this pad pin.</p></li>
+<li><p>GIC: In the current software version, interrupts of MCU RTC, PPS0, PPS1, PPS2 and MCU ETH PPS are routed to the GIC.</p></li>
+<li><p>Acore ETH: Acore ETH can receive a PPS source and use PPS to take hardware snapshot timestamps.</p></li>
+<li><p>LPWM: LPWM can receive a PPS source input and generate the corresponding LPWM waveform based on PPS.</p></li>
 </ul>
 </section>
 <section id="pps-source">
 <h2 id="pps-source"><span class="section-number">12.5.3. </span>PPS Source<a class="headerlink" href="#pps-source" title="Link to this heading">¶</a></h2>
-<p>The J6X PPS source offers multiple options, with the commonly used ones listed below (others are reserved):</p>
+<p>J6X has multiple selectable PPS sources. The commonly used sources are as follows, others are reserved:</p>
 <ul class="simple">
-<li><p># 0: MCU RTC PPS, output by the MCU-side RTC. The current software version has output by default, with a period of 1 second per cycle.</p></li>
-<li><p># 2: PPS0, the PPS pad, can be used to input external PPS sources such as GPS PPS into the chip.</p></li>
-<li><p># 3: PPS1, the PPS pad, can be used to input external PPS sources such as GPS PPS into the chip.</p></li>
-<li><p># 4: PPS2, the PPS pad, can be used to input external PPS sources such as GPS PPS into the chip, and can also be used to output the internal PPS to the outside.</p></li>
-<li><p># 8: Acore Eth0 PPS, the PPS generated by Acore Eth0, with flexible time cycles, such as 1 second per cycle, 400 milliseconds per cycle, etc.</p></li>
-<li><p># 9: Acore Eth1 PPS, the PPS generated by Acore Eth1, with flexible time cycles, such as 1 second per cycle, 400 milliseconds per cycle, etc.</p></li>
-<li><p># 10: MCU Eth PPS, the PPS output from the MCU-side Eth, with a default output in the current software version, period of 1 second per cycle.</p></li>
+<li><p>Index 0: MCU RTC PPS. This is the PPS output from the MCU-side RTC. In the current software version, it is already output by default, with a period of once per second.</p></li>
+<li><p>Index 2: PPS1, a PPS pad that can be used to input external PPS sources such as GPS PPS into the chip.</p></li>
+<li><p>Index 4: PPS0, a PPS pad that can be used to input external PPS sources such as GPS PPS into the chip, and can also be used to output internal PPS to the outside.</p></li>
+<li><p>Index 8: Acore Eth0 PPS. This is the PPS generated by Acore Eth0. The period can be flexibly configured, for example once per second, once every 400 ms, and so on.</p></li>
+<li><p>Index 9: Acore Eth1 PPS. This is the PPS generated by Acore Eth1. The period can also be flexibly configured, for example once per second, once every 400 ms, and so on.</p></li>
+<li><p>Index 10: MCU Eth PPS. This is the PPS output from the MCU-side Ethernet. In the current software version, it is already output by default, with a period of once per second.</p></li>
 </ul>
 </section>
-<section id="pps-pad-configurations">
-<h2 id="pps-pad-configurations"><span class="section-number">12.5.4. </span>PPS Pad Configurations<a class="headerlink" href="#pps-pad-configurations" title="Link to this heading">¶</a></h2>
-<p>In the current software version:
-PPS0 and PPS1 are configured as PPS IN for external PPS inputs like GPS PPS.
-PPS2 is configured as PPS OUT for J6X PPS output.
-Modifications, if needed, should be made in the MCU-side Port module.</p>
+<section id="pps-pad-configuration">
+<h2 id="pps-pad-configuration"><span class="section-number">12.5.4. </span>PPS PAD configuration<a class="headerlink" href="#pps-pad-configuration" title="Link to this heading">¶</a></h2>
+<p>In the current software version, PPS0 is configured as PPS IN by default, that is, they are used to receive external PPS inputs such as GPS PPS.
+PPS1 is configured as GPIO.
+All of these configurations are done by the Port module on the MCU side. If modification is needed, please change it in the Port module.</p>
 </section>
 <section id="acore-eth-pps-descriptions">
 <span id="acore-eth-pps-description"></span><h2 id="acore-eth-pps-descriptions"><span class="section-number">12.5.5. </span>Acore Eth PPS Descriptions<a class="headerlink" href="#acore-eth-pps-descriptions" title="Link to this heading">¶</a></h2>
-<p>Acore Eth PPS supports two output methods: flex mode and fixed mode. Configure the mode in the kernel DTS using <cite>hobot,pps = &lt;0&gt;</cite> (0: flex mode, 1: fixed mode). The default is flex mode.</p>
+<p>Acore Eth PPS has two output methods: flex mode and fixed mode, which can be selected in the kernel DTS by configuring “hobot,pps = &lt;0&gt;;”. 0 means using flex mode, 1 means fixed mode. The current system uses fixed mode by default.</p>
 <ul class="simple">
-<li><p>flex mode: Flexible PPS mode with adjustable start/end time, period, and duty cycle. The rising edge aligns with the exact second. The PPS output will not be unaffected by PHC time changes. In the current software version, its duty cycle is one-hundredth, and the period can be flexibly configured according to the configuration method below. Common periods include 1 second and 400 milliseconds.</p></li>
-<li><p>fixed mode: In fixed PPS mode, its period is fixed, and its rising edge does not occur at the exact second; the exact second is marked by the falling edge. The PPS output will change with the PHC time. In the current software version, it supports a 1-second period, with the waveform’s exact second marked by the falling edge, followed by 537ms of low level and then 463ms of high level.</p></li>
+<li><p>flex mode: A flexible PPS mode whose start/end time, period, and duty cycle can all be flexibly configured. Its rising edge is at the integer second, and the PPS output does not change with the PHC time. In the current software version, its duty cycle is 1%, and the period can be flexibly configured according to the configuration method below. Common periods include 1 s and 400 ms.</p></li>
+<li><p>fixed mode: A fixed PPS mode whose period is fixed and whose duty cycle is also fixed at 46.3%. The PPS output changes with the PHC time. In the current software version, it supports a 1 s period. The integer second corresponds to the falling edge, followed by 537 ms of low level and then 463 ms of high level.</p></li>
 </ul>
-<section id="configurations-for-exact-second-output-in-pps">
-<h3 id="configurations-for-exact-second-output-in-pps"><span class="section-number">12.5.5.1. </span>Configurations for Exact-Second Output in PPS<a class="headerlink" href="#configurations-for-exact-second-output-in-pps" title="Link to this heading">¶</a></h3>
+<section id="configuration-method-for-pps-integer-second-output-requirement">
+<h3 id="configuration-method-for-pps-integer-second-output-requirement"><span class="section-number">12.5.5.1. </span>Configuration method for PPS integer-second output requirement:<a class="headerlink" href="#configuration-method-for-pps-integer-second-output-requirement" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>If there is a need to output PPS at the exact second in flex mode, the PPS output should be configured after the gPTP time synchronization is completed.</p></li>
-<li><p>If there is a need to output PPS at the exact second in fixed mode, you can refer to the diagram below and adjust the LPWM offset. For example, in the case of a camera with 30 frames per second, the PPS rising edge occurs at 537ms, and the falling edge is at the 1-second mark. To output at the exact second, the offset = 463, and the remainder of 463 modulo 33.333 = 29.671ms.</p></li>
+<li><p>If there is a requirement for PPS to be output at the integer second in flex mode, PPS output must be configured after gPTP time synchronization is completed.</p></li>
+<li><p>If there is a requirement for PPS to be output at the integer second in fixed mode, note that the integer second of ETH occurs at the falling edge, while LPWM is synchronized to the rising edge of ETH. Therefore, the LPWM offset needs to be adjusted with reference to the figure below. Taking a camera with 30 frames per second as an example: the PPS rising edge is at 537 ms, the falling edge is at the 1 s integer second. If frames are required to appear at the integer second, then offset = 463, when divided by 33.333, the remainder = 29.671 ms.</p></li>
 </ul>
 <img alt="" class="align-center" src="../../_images/image441.png"/>
 </section>
-<section id="acore-eth-pps-output-configurations">
-<h3 id="acore-eth-pps-output-configurations"><span class="section-number">12.5.5.2. </span>Acore Eth PPS Output Configurations<a class="headerlink" href="#acore-eth-pps-output-configurations" title="Link to this heading">¶</a></h3>
-<p>Use the <cite>ethtool</cite> tool with the following commands:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Configure<span class="w"> </span>Eth0<span class="w"> </span>PPS<span class="w"> </span>output<span class="w"> </span>with<span class="w"> </span>a<span class="w"> </span>1s<span class="w"> </span>period:<span class="w"> </span>ethtool<span class="w"> </span>hobot_gmac<span class="w"> </span>--set-flex-pps<span class="w"> </span>eth0<span class="w"> </span>index<span class="w"> </span><span class="m">0</span><span class="w"> </span>fpps<span class="w"> </span>on<span class="w"> </span>interval<span class="w"> </span><span class="m">1000000000</span>.
-Configure<span class="w"> </span>Eth1<span class="w"> </span>PPS<span class="w"> </span>output<span class="w"> </span>with<span class="w"> </span>a<span class="w"> </span>1s<span class="w"> </span>period:<span class="w"> </span>ethtool<span class="w"> </span>hobot_gmac<span class="w"> </span>--set-flex-pps<span class="w"> </span>eth1<span class="w"> </span>index<span class="w"> </span><span class="m">0</span><span class="w"> </span>fpps<span class="w"> </span>on<span class="w"> </span>interval<span class="w"> </span><span class="m">1000000000</span>.
-</pre></div>
-</div>
-<p>To change the period, adjust the last parameter <cite>&lt;1000000000&gt;</cite> , and the unit of this parameter is ns (e.g., <cite>&lt;400000000&gt;</cite> for 400ms).</p>
 </section>
-</section>
-<section id="mcu-eth-pps-configurations">
-<h2 id="mcu-eth-pps-configurations"><span class="section-number">12.5.6. </span>MCU Eth PPS Configurations<a class="headerlink" href="#mcu-eth-pps-configurations" title="Link to this heading">¶</a></h2>
-<p>The signal period and pulse width of MCU Eth PPS need to be configured in EB. After generating the replacement configuration file and recompiling the image, the settings will take effect. The parameter paths are as follows:</p>
+<section id="configuration-method-for-mcu-eth-pps">
+<h2 id="configuration-method-for-mcu-eth-pps"><span class="section-number">12.5.6. </span>Configuration method for MCU Eth PPS<a class="headerlink" href="#configuration-method-for-mcu-eth-pps" title="Link to this heading">¶</a></h2>
+<p>The signal period and pulse width of MCU Eth PPS need to be configured in EB. The changes take effect after generating and replacing the configuration files and rebuilding the image. The parameter paths are:</p>
 <ul class="simple">
 <li><p>/Hobot_Eth/Eth/EthConfigSet/EthCtrlConfig/EthCtrlVendorSpecific/EthCtrlConfigGeneral/EthPpsInterval</p></li>
 <li><p>/Hobot_Eth/Eth/EthConfigSet/EthCtrlConfig/EthCtrlVendorSpecific/EthCtrlConfigGeneral/EthPpsWidth</p></li>
 </ul>
-<p>Limitations:</p>
+<p>Constraints:</p>
 <ul class="simple">
-<li><p><cite>EthGlobalTimeSupport</cite> must be enabled.</p></li>
-<li><p>Both <cite>EthPpsInterval</cite> and <cite>EthPpsWidth</cite> must be enabled simultaneously.</p></li>
-<li><p><cite>EthPpsWidth</cite> must be less than <cite>EthPpsInterval</cite>.</p></li>
+<li><p>The configuration item EthGlobalTimeSupport must be enabled.</p></li>
+<li><p>The configuration items EthPpsInterval and EthPpsWidth must both be enabled.</p></li>
+<li><p>The value of parameter EthPpsWidth must be less than EthPpsInterval.</p></li>
 </ul>
-<p>Default values:
-- <cite>EthPpsInterval</cite>: 1000ms.
-- <cite>EthPpsWidth</cite>: 10ms.</p>
+<p>The default value of parameter EthPpsInterval is 1000 (ms), and the default value of parameter EthPpsWidth is 10 (ms).</p>
 </section>
 </section>
 
@@ -717,7 +707,7 @@ Configure<span class="w"> </span>Eth1<span class="w"> </span>PPS<span class="w">
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

@@ -219,7 +219,7 @@ static s32 j6_pym_device_node_init(struct j6_pym_dev *pym)
 	pym->vps_device[0].max_ctx = PYM_CTX_MAXIMUM;
 
 
-	snprintf(name, sizeof(name), "pym%d_src", pym->hw_id);
+	(void)snprintf(name, sizeof(name), "pym%d_src", pym->hw_id);
 	ret = vio_register_device_node(name, &pym->vps_device[0]);
 	if (ret < 0)
 		goto err;
@@ -228,7 +228,7 @@ static s32 j6_pym_device_node_init(struct j6_pym_dev *pym)
 	pym->vps_device[1].vid = VNODE_ID_CAP;
 	pym->vps_device[1].vnode = vnode;
 	pym->vps_device[1].max_ctx = PYM_CTX_MAXIMUM;
-	snprintf(name, sizeof(name), "pym%d_cap", pym->hw_id);
+	(void)snprintf(name, sizeof(name), "pym%d_cap", pym->hw_id);
 	ret = vio_register_device_node(name, &pym->vps_device[1]);
 	if (ret < 0)
 		goto err1;

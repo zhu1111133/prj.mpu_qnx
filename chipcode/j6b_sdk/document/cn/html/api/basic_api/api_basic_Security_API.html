@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.5. Hbmem API" href="api_basic_hbmem.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -322,6 +322,8 @@
         <li class="md-nav__item"><a href="#hb-st-file-store" class="md-nav__link">1.4.2.18. hb_st_file_store</a>
         </li>
         <li class="md-nav__item"><a href="#hb-st-file-load" class="md-nav__link">1.4.2.19. hb_st_file_load</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-st-get-keyid-by-usage" class="md-nav__link">1.4.2.20. hb_st_get_keyid_by_usage</a>
         </li></ul>
             </nav>
         </li>
@@ -473,6 +475,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -540,6 +556,8 @@
         <li class="md-nav__item"><a href="#hb-st-file-store" class="md-nav__link">1.4.2.18. hb_st_file_store</a>
         </li>
         <li class="md-nav__item"><a href="#hb-st-file-load" class="md-nav__link">1.4.2.19. hb_st_file_load</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-st-get-keyid-by-usage" class="md-nav__link">1.4.2.20. hb_st_get_keyid_by_usage</a>
         </li></ul>
             </nav>
         </li>
@@ -609,12 +627,12 @@ Scheme)采用的标准为ANSIX9.63，支持的曲线类型包括NIST-P-256、NIS
 </pre></div>
 </div>
 <p id="id2"><strong>数据结构定义</strong></p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define TA_ALGO_AES_GMAC                0x100</span>
-<span class="cp">#define TA_ALGO_SM4_GMAC                0x101</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define TA_ALGO_AES_GMAC                0x100U</span>
+<span class="cp">#define TA_ALGO_SM4_GMAC                0x101U</span>
 
-<span class="cp">#define TA_ALGO_ECIES_P256              0x100</span>
-<span class="cp">#define TA_ALGO_ECIES_P384              0x101</span>
-<span class="cp">#define TA_ALGO_ECIES_P521              0x102</span>
+<span class="cp">#define TA_ALGO_ECIES_P256              0x100U</span>
+<span class="cp">#define TA_ALGO_ECIES_P384              0x101U</span>
+<span class="cp">#define TA_ALGO_ECIES_P521              0x102U</span>
 
 <span class="k">struct</span><span class="w"> </span><span class="nc">hb_crypto_st</span><span class="w"> </span><span class="p">{</span>
 <span class="w">   </span><span class="n">TEEC_Context</span><span class="w"> </span><span class="n">ctx</span><span class="p">;</span><span class="w">              </span><span class="cm">/**&lt; represents a connection between CA and TEE */</span>
@@ -1029,8 +1047,8 @@ outlen：输入为out的申请内存长度，输出为out明文的实际长度�
 <span class="cm">   2 从RPMB读出后，注入二级kek密文encryptedAesKey及二级kek明文签名aesKeySign进入tee :key_st_type= 0xa = 0b1010，需要使用security_pri_key(rsa2048私钥)解密，使用客户公钥验证明文签名.</span>
 <span class="cm">   3 从RPMB读出后，注入CMAC_AES_Key:key_st_type=0xc=0b1100，需要tee使用二级 KEK解密，使用客户公钥验证明文签名.</span>
 <span class="cm">   4 从RPMB读出后，注入IOT密钥：key_st_type=0xc=0b1100，需要tee使用二级 KEK解密，使用客户公钥验证明文签名.</span>
-<span class="cm">   5 从RPMB读出后，注入TEE新生密钥Encrypt_AES_Key：key_st_type==0x1=0b0001，需要tee使用J6X KEK解密</span>
-<span class="cm">   6 从RPMB读出后，注入TEE新生密钥Reset_AES_Key：key_st_type==0x1=0b0001,需要tee使用J6X KEK解密</span>
+<span class="cm">   5 从RPMB读出后，注入TEE新生密钥Encrypt_AES_Key：key_st_type=0x1=0b0001，需要tee使用J6X KEK解密</span>
+<span class="cm">   6 从RPMB读出后，注入TEE新生密钥Reset_AES_Key：key_st_type=0x1=0b0001,需要tee使用J6X KEK解密</span>
 <span class="cm">   */</span>
 <span class="w">   </span><span class="kt">uint32_t</span><span class="w">  </span><span class="n">key_st_type</span><span class="p">;</span><span class="w">    </span><span class="cm">/**&lt; key store type, need to decrypt by which key</span>
 <span class="cm">               * range:[0,31]; default:0</span>
@@ -1144,8 +1162,6 @@ ringid);</p>
 <p>【功能描述】</p>
 <p>使用J6 keymaster创建一个给定key type的密钥，并返回该密钥的key
 id。</p>
-<p>若option为new类型，则在给定keyring上，创建一个给定key
-type类型的密钥，且密钥名为description指定的内容。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] const char *type：密钥类型，当前只支持固定值secure-key</p></li>
@@ -1156,6 +1172,8 @@ type类型的密钥，且密钥名为description指定的内容。</p>
 <p>new [keylen] keytype=[type]</p>
 <p>示例：new 1024 keytype= A1000030</p>
 <p>1024指定key长度，keytype指定密钥的类型，密钥类型定义参考 <a class="reference internal" href="#secure-storage"><span class="std std-ref">密钥类型</span></a></p>
+<p>若option为new类型，则在给定keyring上，创建一个给定key
+type类型的密钥，且密钥名为description指定的内容。</p>
 <ul class="simple">
 <li><p>[IN] size_t plen：创建密钥时为输入的option长度</p></li>
 <li><p>[IN] key_serial_t ringid：keyring的id，当前支持user keyring，该值取-4</p></li>
@@ -1197,7 +1215,7 @@ key中。调用者需要具有该key的read权限或search权限。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] key_serial_t id：key id</p></li>
-<li><p>[OUT] char *buffer：用于返回读取的key内容，该内容可通过hb_st_key_import或hb_st_key_update接口导入到同一块芯片的secure key</p></li>
+<li><p>[OUT] char *buffer：用于返回读取的key密钥的payload内容，该内容可通过hb_st_key_import或hb_st_key_update接口导入到同一块芯片的secure key</p></li>
 <li><p>[IN] size_t buflen：buffer的长度，应当是buffer到\0的长度</p></li>
 </ul>
 <p>【返回值】</p>
@@ -1238,7 +1256,7 @@ key密钥的公钥payload，导出的payload格式为pem格式。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] key_serial_t id：key id</p></li>
-<li><p>[OUT] char *buffer：用于返回读取的key内容</p></li>
+<li><p>[OUT] char *buffer：用于返回读取的key密钥的payload内容</p></li>
 <li><p>[IN] size_t buflen：buffer的长度</p></li>
 </ul>
 <p>【返回值】</p>
@@ -1272,7 +1290,7 @@ key密钥的公钥payload，导出的payload格式为pem格式。</p>
 <p>【函数声明】</p>
 <p>int64_t hb_st_key_update(key_serial_t id, const void *payload, size_t plen);</p>
 <p>【功能描述】</p>
-<p>这个函数用于更新TEE中secure key密钥的信息，密钥需要使用skey_read导出的密文密钥</p>
+<p>这个函数用于更新TEE中secure key密钥的信息，密钥需要使用hb_st_skey_read导出的密文密钥</p>
 <p>注意：调用者需要具有该key的write权限。</p>
 <p>【参数描述】</p>
 <ul class="simple">
@@ -1295,7 +1313,7 @@ key密钥的公钥payload，导出的payload格式为pem格式。</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int64_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="kt">int64_t</span><span class="w"> </span><span class="n">key_ser1</span><span class="p">,</span><span class="w"> </span><span class="n">key_ser2</span><span class="p">;</span>
 <span class="kt">uint8_t</span><span class="w"> </span><span class="n">read_buf</span><span class="p">[</span><span class="mi">4096</span><span class="p">],</span><span class="w"> </span><span class="n">read_buf2</span><span class="p">[</span><span class="mi">4096</span><span class="p">];</span>
-<span class="kt">size_t</span><span class="w"> </span><span class="n">buflen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4096</span><span class="p">,</span><span class="w"> </span><span class="n">buflen2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
+<span class="kt">size_t</span><span class="w"> </span><span class="n">buflen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
 <span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">pload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"new 4096 keytype=0xA1000030"</span><span class="p">;</span>
 <span class="kt">int</span><span class="w"> </span><span class="n">pload_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">pload</span><span class="p">);</span>
 <span class="kt">char</span><span class="w"> </span><span class="n">update_pload</span><span class="p">[</span><span class="mi">8192</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
@@ -1335,7 +1353,7 @@ key密钥，读出的密钥内容是被客户定制密钥加密过的。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] key_serial_t id：key id</p></li>
-<li><p>[OUT] char *buffer：用于返回读取的key内容</p></li>
+<li><p>[OUT] char *buffer：用于返回读取的TEE中secure key密钥</p></li>
 <li><p>[IN] size_t buflen：buffer的长度</p></li>
 <li><p>[IN] unsigned char cmd：特殊读取的指令，目前只支持0</p></li>
 </ul>
@@ -1374,7 +1392,7 @@ key密钥，读出的密钥内容是被客户定制密钥加密过的。</p>
 </ul>
 <p>【示例代码】</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">long</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
-<span class="kt">int64_t</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+<span class="n">key_serial_t</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
 <span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_st_key_invalidate</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
 </pre></div>
 </div>
@@ -1385,7 +1403,6 @@ key密钥，读出的密钥内容是被客户定制密钥加密过的。</p>
 <p>int64_t hb_st_key_clear_all(void);</p>
 <p>【功能描述】</p>
 <p>这个函数用于清除所有OPTEE中管理的密钥。</p>
-<p>【参数描述】</p>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>成功：返回HBST_OK。</p></li>
@@ -1393,7 +1410,7 @@ key密钥，读出的密钥内容是被客户定制密钥加密过的。</p>
 </ul>
 <p>【示例代码】</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">long</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_st_key_clear_all</span><span class="p">();</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">   </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_st_key_clear_all key fail</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="p">}</span>
 <span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
@@ -1510,7 +1527,7 @@ key密钥的信息。</p>
 <span class="kt">int64_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_st_key_info_read</span><span class="p">(</span><span class="s">"/storage/secure/servicepubsig"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">meta_data</span><span class="p">);</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">HBST_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">   </span><span class="n">free</span><span class="p">(</span><span class="n">key_meta_data</span><span class="p">);</span>
+<span class="w">   </span><span class="n">free</span><span class="p">(</span><span class="n">meta_data</span><span class="p">);</span>
 <span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
@@ -1522,7 +1539,7 @@ key密钥的信息。</p>
 <p>int64_t hb_st_data_delete(const char *data_name, hb_key_meta_data
 *key_data);</p>
 <p>【功能描述】</p>
-<p>用户服务程序把data_name指定的文件删除。</p>
+<p>用户服务程序把入参指定的密钥数据删除。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] char *data_name：密钥保存名称</p></li>
@@ -1547,7 +1564,7 @@ key密钥的信息。</p>
 <p>int64_t hb_st_key_delete(const char *key_name, hb_key_meta_data
 *key_data);</p>
 <p>【功能描述】</p>
-<p>用户服务程序把key_name指定的文件删除。</p>
+<p>用户服务程序把入参指定的密钥删除。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] char *key_name：密钥保存名称</p></li>
@@ -1560,7 +1577,7 @@ key密钥的信息。</p>
 </ul>
 <p>【示例代码】</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">long</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="n">data_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/storage/secure/servicepubsig"</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">data_name</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/storage/secure/servicepubsig"</span><span class="p">;</span>
 <span class="n">hb_key_meta_data</span><span class="w"> </span><span class="n">meta_data</span><span class="p">;</span>
 <span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_st_key_delete</span><span class="p">(</span><span class="n">data_name</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">meta_data</span><span class="p">);</span>
 </pre></div>
@@ -1585,7 +1602,10 @@ key密钥的信息。</p>
 <p>【示例代码】</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int64_t</span><span class="w"> </span><span class="n">key_ser</span><span class="p">;</span>
 <span class="n">hb_key_meta_data</span><span class="w"> </span><span class="o">*</span><span class="n">key_meta_data</span><span class="p">;</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">keydata_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">serpublen</span><span class="p">;</span>
+<span class="kt">size_t</span><span class="w"> </span><span class="n">keylen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kt">size_t</span><span class="w"> </span><span class="n">siglen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kt">char</span><span class="w"> </span><span class="n">custom_sig_data</span><span class="p">[</span><span class="mi">4096</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="n">hb_st_key_type_test</span><span class="w"> </span><span class="n">key_type_test</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="n">key_meta_data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">hb_key_meta_data</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">keylen</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">siglen</span><span class="p">);</span>
 <span class="n">memset</span><span class="p">(</span><span class="n">key_meta_data</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">hb_key_meta_data</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">keylen</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">siglen</span><span class="p">);</span>
 
@@ -1655,7 +1675,7 @@ key密钥的信息。</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int64_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_st_key_init</span><span class="p">(</span><span class="nb">NULL</span><span class="p">,</span><span class="nb">NULL</span><span class="p">);</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">   </span><span class="n">ALOGE</span><span class="p">(</span><span class="s">"hb_st_key_init failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">   </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_st_key_init failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
@@ -1667,10 +1687,6 @@ key密钥的信息。</p>
 <p>int64_t hb_st_key_deinit(void);</p>
 <p>【功能描述】</p>
 <p>反初始化</p>
-<p>【参数描述】</p>
-<ul class="simple">
-<li><p>无</p></li>
-</ul>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>成功：HBST_OK</p></li>
@@ -1680,7 +1696,7 @@ key密钥的信息。</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int64_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_st_key_deinit</span><span class="p">();</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="n">ALOGE</span><span class="p">(</span><span class="s">"hb_st_key_deinit failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">      </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_st_key_deinit failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
@@ -1724,7 +1740,7 @@ key密钥的信息。</p>
 <ul class="simple">
 <li><p>[IN] const char *data_name：文件名</p></li>
 <li><p>[IN] hb_key_meta_data *file_data：文件信息描述</p></li>
-<li><p>[OUT] unsigned char **outbuf：只进行加密时输出的数据</p></li>
+<li><p>[OUT] unsigned char **outbuf：解密后的输出数据，附带hb_key_meta_data的头</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1752,12 +1768,12 @@ key密钥的信息。</p>
 <p>【函数声明】</p>
 <p>int64_t hb_st_file_load(const char *data_name, hb_key_meta_data *file_data, unsigned char **outbuf);</p>
 <p>【功能描述】</p>
-<p>对于储存的敏感数据进行读取，读取出的outbuf为一个指向hb_key_meta_data *的指针，敏感数据明文长度在outbuf的keydata_len当中，敏感数据明文在outbufpayload当中</p>
+<p>对于储存的敏感数据进行读取，读取出的outbuf为一个指向hb_key_meta_data *的指针，敏感数据明文长度在outbuf的keydata_len当中，敏感数据明文在outbuf-&gt;payload当中</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] const char *data_name：文件名</p></li>
 <li><p>[IN] hb_key_meta_data *file_data：文件信息描述</p></li>
-<li><p>[OUT] unsigned char **outbuf：解密输出的数据</p></li>
+<li><p>[OUT] unsigned char **outbuf：解密后的输出数据，附带hb_key_meta_data的头</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1779,6 +1795,33 @@ key密钥的信息。</p>
 <span class="n">EXPECT_EQ</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">ret</span><span class="p">);</span>
 <span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_st_file_load</span><span class="p">(</span><span class="s">"/storage/secure/test"</span><span class="p">,</span><span class="w"> </span><span class="n">key_meta_data</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">decrypt_data</span><span class="p">);</span>
 <span class="n">EXPECT_EQ</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">ret</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="hb-st-get-keyid-by-usage">
+<h3 id="hb-st-get-keyid-by-usage"><span class="section-number">1.4.2.20. </span>hb_st_get_keyid_by_usage<a class="headerlink" href="#hb-st-get-keyid-by-usage" title="Link to this heading">¶</a></h3>
+<p>【函数声明】</p>
+<p>int64_t hb_st_get_keyid_by_usage(uint32_t key_flag, uint32_t key_usage)</p>
+<p>【功能描述】</p>
+<p>获取同时满足key_flag与key_usage要求的keyid</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] uint32_t key_flag：查询的密钥具有的flag，密钥的flag需要至少有一个bit满足key_flag的要求</p></li>
+</ul>
+<p>key_flag支持的标志，参考 <a class="reference internal" href="../../j6_security/key_manager/j6_key_manager.html#keyflag"><span class="std std-ref">密钥权限标志位</span></a></p>
+<ul class="simple">
+<li><p>[IN] uint32_t key_usage：密钥的usage，密钥的usage与key_usage相同时满足key_usage</p></li>
+</ul>
+<p>key_usage支持的用途，参考 <a class="reference internal" href="../../j6_security/key_manager/j6_key_manager.html#keyusage"><span class="std std-ref">使用场景</span></a></p>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>成功：返回keyid</p></li>
+<li><p>失败：返回-1，代表没有查询到符合要求的密钥</p></li>
+</ul>
+<p>【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">key_serial_t</span><span class="w"> </span><span class="n">keyid</span><span class="p">;</span>
+<span class="n">keyid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_st_get_keyid_by_usage</span><span class="p">(</span><span class="mh">0x1</span><span class="p">,</span><span class="w"> </span><span class="mh">0x11</span><span class="p">);</span>
+<span class="n">EXPECT_GE</span><span class="p">(</span><span class="n">keyid</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 </pre></div>
 </div>
 </section>
@@ -1821,7 +1864,6 @@ key密钥的信息。</p>
 <p>int32_t hb_persist_register(void);</p>
 <p>【功能描述】</p>
 <p>向安全存储服务注册。</p>
-<p>【参数描述】</p>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>成功：注册成功返回fd</p></li>
@@ -1916,7 +1958,7 @@ key密钥的信息。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] fd：与安全存储服务建立起来的连接</p></li>
-<li><p>[INOUT] file_name：需要删除的文件名称。</p></li>
+<li><p>[IN] file_name：需要删除的文件名称。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1941,7 +1983,7 @@ key密钥的信息。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] fd：与安全存储服务建立起来的连接。</p></li>
-<li><p>[INOUT] file_name：需要删除的文件名称。</p></li>
+<li><p>[IN] file_name：需要删除的文件名称。</p></li>
 <li><p>[IN] persistdata：需要删除的文件信息。</p></li>
 </ul>
 <p>【返回值】</p>

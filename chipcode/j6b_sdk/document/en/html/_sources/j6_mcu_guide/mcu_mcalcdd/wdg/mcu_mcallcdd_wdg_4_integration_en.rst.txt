@@ -7,7 +7,7 @@ Configurations
 
 Reference Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-- In a single core scenario, only CPU0 is available. Users can add the WDG instance module they need to use to the project, and configure parameters directly for each instance without enabling the binding option.
+- In a single core scenario, only Core0 is available. Users can add the WDG instance module they need to use to the project, and configure parameters directly for each instance without enabling the binding option.
 
 1.General:
 
@@ -25,7 +25,7 @@ Reference Configuration
     :align: center
 
 
-- In a multi-core scenario, users add the WDG instance module they need to use to the project, enable the binding option for each instance's configuration.
+- In a multicore scenario, users add the WDG instance module they need to use to the project, enable the binding option for each instance's configuration.
 
 - After binding cores is enabled, the configuration of CoreId for different instances needs to be referred to: :doc:`Integration Guide <../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration_en>`.
 
@@ -112,7 +112,7 @@ Memmap
 
 Multicore Support
 ---------------------------------------------------------------------
-WDG supports multi-core deployment. After binding each Wd instance to the core, API calls such as Wdgx_Init/Wdgx_SetMode/Wdgx_SetTriggerCondition need to be made in the Task of the corresponding core.
+WDG supports multicore deployment. After binding each Wd instance to the core, API calls such as Wdgx_Init/Wdgx_SetMode/Wdgx_SetTriggerCondition need to be made in the Task of the corresponding core.
 
 Other
 ---------------------------------------------------------------------

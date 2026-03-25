@@ -792,6 +792,7 @@ static Component VideoDecCreateRenderer(ComponentImpl * com,
 
 	com->context = ctx;
 	com->numSinkPortQueue = (Uint32)ctx->videoDecConfig.frameBufCount;
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 	com->cache_invalid_en = osal_getenv(ENV_VPU_DEC_OUT_CACHE_NO_INVALIDATE);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	com->debugLevel = componentParam->decOpenParam.debug;

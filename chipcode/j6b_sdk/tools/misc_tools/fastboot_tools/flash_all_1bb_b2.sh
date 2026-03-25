@@ -37,6 +37,10 @@ fastboot_flash_recovery() {
 		return
 	fi
 
+	if [ $lifecycle -ge 4 ]; then
+		return
+	fi
+
 	echo "this will flash recovery img to target device"
 	fastboot oem runcommand:setenv fastboot.recoverymode yes
 

@@ -202,20 +202,24 @@ typedef union _sim_bus_access
 		_uint8 	BusNumber;			/* Bus number 0-255 */
 		_uint8 	DevFuncNumber;		/* Device (bits 7:3) and function (in bits 2:0) IDs */
 		_uint16 PCIreserved;			
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	} PCIAccess;
 	struct	EISAAccess {
 		_uint8 	SlotNumber;			/* Card slot number */
 		_uint8	FunctionNumber;		/* (E)ISA sub-function number on multi function card */
 		_uint16	EISAreserved;		
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	} EISAAccess;
 	struct	PnPAccess {
 		_uint8 	CSN;				/* Card slot number determined during ISA isolation */
 		_uint8	LogicalDevNumber;	/* Logical device number */
 		_uint16	Read_data_port;		/* Read data I/O port determined during ISA isolation */
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	} PnPAccess;
 	struct	PCMCIAAccess {
 		_uint16 	LogicalSocket;		/* Card logical socket # */
 		_uint16 	PCMCIAReserved1;	/* Reserved */
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	} PCMCIAAccess;
 } SIM_BUS_ACCESS;
 

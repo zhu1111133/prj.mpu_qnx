@@ -3,9 +3,9 @@ Boardinfo API Introduction
 
 J6 provides the Boardinfo API to facilitate the access of application layer to board-level information.
 
-Header File: boardinfo.h
+Header File: ``boardinfo.h``
 
-Link Library: libboardinfo.so
+Link Library: ``libboardinfo.so``
 
 Horizon Hardware Information Unified Naming and Return Value Tracking Table (J6X)
 -----------------------------------------------------------------------------------
@@ -117,8 +117,6 @@ Interface: hb_get_boardinfo
 +-------------+-------------------------------------------------------------------------------------+
 | Description | Get board information of key, store the result in dst, and return an error code     |
 |             |                                                                                     |
-|             | Please refer to the board level information table supported by J6X:                 |
-|             | Horizon Hardware Information Unified Naming and Return Value Tracking Table (J6X)   |
 +-------------+-------------------------------------------------------------------------------------+
 
 【Example Code】

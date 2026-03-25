@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.19.5. Integration Guide" href="mcu_mcallcdd_uart_4_integration_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -508,6 +508,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -521,7 +528,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -556,14 +563,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -755,7 +769,7 @@ Uart_BaudrateType Baudrate )</p></td>
 E_NOT_OK: set failed</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Set baud for an UART channel.</p></td>
+<td colspan="2"><p>Set baud for a UART channel.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via</strong></p></td>
 <td><p>Uart.h</p></td>
@@ -807,7 +821,7 @@ uint32* Baudrate )</p></td>
 E_NOT_OK: get failed</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Get baud for an UART channel.</p></td>
+<td colspan="2"><p>Get baud for a UART channel.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via</strong></p></td>
 <td><p>Uart.h</p></td>
@@ -859,7 +873,7 @@ uint8 Databits )</p></td>
 E_NOT_OK: set failed</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Set Databits for an UART channel.</p></td>
+<td colspan="2"><p>Set Databits for a UART channel.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via</strong></p></td>
 <td><p>Uart.h</p></td>
@@ -911,7 +925,7 @@ uint8 Stopbit )</p></td>
 E_NOT_OK: set failed</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Set Stopbit for an UART channel.</p></td>
+<td colspan="2"><p>Set Stopbit for a UART channel.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via</strong></p></td>
 <td><p>Uart.h</p></td>
@@ -963,7 +977,7 @@ Uart_ParityType CurParity )</p></td>
 E_NOT_OK: set failed</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Set Parity type for an UART channel.</p></td>
+<td colspan="2"><p>Set Parity type for a UART channel.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via</strong></p></td>
 <td><p>Uart.h</p></td>
@@ -985,7 +999,7 @@ Name</strong></p></th>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>Uart_StatusType
 Uart_StatusGet ( uint8 Channel,
-uint32* BytesTransfered,
+uint32* BytesTransferred,
 Uart_DataDirectionType TransferType )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
@@ -1003,8 +1017,14 @@ Uart_DataDirectionType TransferType )</p></td>
 <td><p>UART channel</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
-<td><p>BytesTransfered</p></td>
-<td><p>Byte has transfered</p></td>
+<td colspan="2"><dl>
+<dt>BytesTransferred      | Byte has transferred,</dt><dd><div class="line-block">
+<div class="line">recommended to use in</div>
+<div class="line">callback for accuracy</div>
+</div>
+</dd>
+</dl>
+</td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters(in)</strong></p></td>
 <td><p>TransferType</p></td>
@@ -1023,7 +1043,7 @@ Uart_DataDirectionType TransferType )</p></td>
 <td><p>UART current state</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Gets the status of an UART channel.</p></td>
+<td colspan="2"><p>Gets the status of a UART channel.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via</strong></p></td>
 <td><p>Uart.h</p></td>
@@ -1072,7 +1092,7 @@ uint32 Timeout )</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>Timeout</p></td>
-<td><p>Timeout value</p></td>
+<td><p>Timeout value (us)</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters(inout)</strong></p></td>
 <td><p>None</p></td>
@@ -1094,7 +1114,7 @@ command has not been
 accepted</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Sends an UART message blocking.</p></td>
+<td colspan="2"><p>Sends a UART message blocking.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via</strong></p></td>
 <td><p>Uart.h</p></td>
@@ -1143,7 +1163,7 @@ uint32 Timeout )</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>Timeout</p></td>
-<td><p>Timeout value</p></td>
+<td><p>Timeout value (us)</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters(inout)</strong></p></td>
 <td><p>None</p></td>
@@ -1165,7 +1185,7 @@ command has not been
 accepted</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Receive an UART message blocking.</p></td>
+<td colspan="2"><p>Receive a UART message blocking.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via</strong></p></td>
 <td><p>Uart.h</p></td>
@@ -1231,7 +1251,7 @@ command has not been
 accepted</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Sends an UART message async.</p></td>
+<td colspan="2"><p>Sends a UART message async.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td><p>Uart.h</p></td>
@@ -1297,7 +1317,7 @@ command has not been
 accepted</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Receive an UART message async.</p></td>
+<td colspan="2"><p>Receive a UART message async.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td><p>Uart.h</p></td>
@@ -1408,7 +1428,7 @@ this module</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

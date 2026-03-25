@@ -1,11 +1,14 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2023 -2023 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ ***/
 /**
  * @file hb_keymanager.c
  *
  * @NO{S06E02C01}
  * @ASIL{B}
- */
-/*
- * Copyright 2022 - 2023, Horizon Robotics
  */
 #include <err.h>
 #include <stdio.h>
@@ -515,6 +518,59 @@ key_serial_t hb_km_key_derive(void *payload, size_t plen, void *data_addr, size_
 	op.params[2].tmpref.size = data_len;
 
 	res = TEEC_InvokeCommand(&ctx.sess, HB_KM_PTA_CMD_DERIVE_KEY,
+				 &op, &origin);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (res != TEEC_SUCCESS) {
+		ret = HB_INVALID_KEY_ID;
+	}
+	else {
+		ret = (key_serial_t)op.params[0].value.a;
+	}
+	hb_keymanager_terminate_tee_session(&ctx);
+
+err_exit:
+	return ret;
+}
+
+/**
+ * @NO{S06E02C01I}
+ * @brief Get key id.
+ *
+ * @param[in] key_flag: key flag.
+ * @param[in] key_usage: key usage
+ *
+ * @retval > 0: key id
+ * @retval < 0: fail
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+key_serial_t hb_km_get_keyid_by_usage(uint32_t key_flag, uint32_t key_usage)
+{
+	TEEC_Operation op;
+	uint32_t origin;
+	TEEC_Result res;
+	key_serial_t ret;
+	struct optee_ctx ctx = {0};
+
+	res = hb_keymanager_prepare_tee_session(&ctx);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (res != TEEC_SUCCESS) {
+		ALOGE("init failed\n");
+		ret = HB_INVALID_KEY_ID;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	memset(&op, 0, sizeof(op));
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	op.paramTypes = TEEC_PARAM_TYPES(TEEC_VALUE_OUTPUT,
+					 TEEC_VALUE_INPUT, TEEC_NONE, TEEC_NONE);
+	op.params[1].value.a = key_flag;
+	op.params[1].value.b = key_usage;
+
+	res = TEEC_InvokeCommand(&ctx.sess, HB_KM_PTA_GET_KEYID_BY_USAGE,
 				 &op, &origin);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEEC_SUCCESS) {

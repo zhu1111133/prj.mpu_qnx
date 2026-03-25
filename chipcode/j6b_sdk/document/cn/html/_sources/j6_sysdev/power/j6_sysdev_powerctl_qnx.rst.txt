@@ -10,90 +10,37 @@ J6X电源状态控制架构如下图所示：
 
 其中各模块介绍如下：
 
-- HSM Power Service，主要在休眠场景下，hsm监控到所有MCU core都进入wfi后，hsm core进行wfi动作，完成最后的休眠流程。
-- SCMI service，MCU域内高优先级task调用，给main域提供SCMI服务，当main域发起SCMI请求时，由该服务进行协议解析及处理。
+- SCMI service，MCU域内高优先级task调用，给Main域提供SCMI服务，当Main域发起SCMI请求时，由该服务进行协议解析及处理。
 - pwr_state，MCU域内低优先级task调用，完成各电源状态机过程流转。
-- PMIC drv，MCU域pmic驱动，实现对芯片及外设的供电控制。
-- reboot_ipc，核间通信模块，MCU域main域之间通过IPC进行相互通讯，接受来自MCU域的重启/关机/休眠等指令，并实现对应功能。
-- reboot，由libshutdown.a和libhb_shutdown.so组成
-    - libshutdown.a实现系统中除process manager外所有进程的关闭；
-    - libhb_shutdown.so，提供pre_shutdown.sh和post_shutdown.sh的调用，并支持reboot reason的记录和获取功能，支持使用psci通知BL31功能。
+- PMIC drv，MCU域PMIC驱动，实现对芯片及外设的供电控制。
+- reboot_ipc，核间通信模块，MCU域Main域之间通过IPC进行相互通讯，接受来自MCU域的重启/关机等指令，并实现对应功能。
+- reboot，由 ``libshutdown.a`` 和 ``libhb_shutdown.so`` 组成
+    - ``libshutdown.a`` 实现系统中除process manager外所有进程的关闭；
+    - ``libhb_shutdown.so`` 提供pre_shutdown.sh的调用，并支持reboot reason的记录和获取功能，支持使用psci通知BL31功能。
 - BL31，运行在EL3的固件，提供PSCI lib等功能。
 
-J6X关机/重启/休眠流程控制
-=================================
-
-Acore
+J6X关机/重启流程控制
 -------------------------
 
-Acore应用
+Acore
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-QNX使用libshutdown.a来进行系统服务的关闭处理，相关的关机或重启流程如下：
-
-- 关机：当Acore收到关机指令(poweroff/shutdown)时，会调用libshutdown的shutdown_system接口，类型为SHUTDOWN_SYSTEM，该接口会向所有服务发送信号，并等待服务退出，然后调用hb_shutdown.so的board_shutdown接口，通知BL31，再由BL31通知MCU，完成关机流程。
-- 重启：当Acore收到重启指令(reboot)时，会调用libshutdown的shutdown_system接口，类型为SHUTDOWN_REBOOT，该接口会向所有服务发送信号，并等待服务退出，然后调用hb_shutdown.so的board_shutdown接口，通知BL31，再由BL31通知MCU，完成重启流程。
-
-.. - 休眠：当Acore收到休眠指令(systemctl suspend)时，会调用systemd的suspend接口，该接口会向所有服务发送信号，并等待服务退出，然后调用kernel的suspend接口，完成休眠流程。
-
-关机与重启回调
+Acore应用
 ^^^^^^^^^^^^^^^^^^^^
 
-目前系统内已注册了关机和重启回调，当Acore收到关机或重启指令时，会在关闭进程前调用pre_shutdown.sh脚本，
-在进程退出后，board重新前执行post_shutdown.sh脚本。用户可以根据自己的需求在pre_shutdown.sh和
-post_shutdown.sh脚本中，进行需要的操作。
+QNX使用 ``libshutdown.a`` 来进行系统服务的关闭处理，相关的关机或重启流程如下：
 
-.. 休眠唤醒回调
-.. ^^^^^^^^^^^^^^^^^^^^
-
-.. 当系统进入或退出休眠时, 所有在/usr/lib/systemd/system-sleep/目录下的可执行程序将会运行, 系统会传递两个参数给这些可执行程序。
-.. 目录下所有的脚本都是并行处理的，只有当所有的程序都执行完成之后，系统才会进行接下来的动作。
-
-.. +----------+------------------------+----------------+
-.. | 参数类型 | 取值范围               | 解释           |
-.. +----------+------------------------+----------------+
-.. | argv[1]  | pre                    | 休眠前         |
-.. +----------+------------------------+----------------+
-.. |          | post                   | 唤醒之后       |
-.. +----------+------------------------+----------------+
-.. | argv[2]  | suspend                | Suspend to ram |
-.. +----------+------------------------+----------------+
-.. |          | hibernate              | 不支持         |
-.. +----------+------------------------+----------------+
-.. |          | hybrid-sleep           | 不支持         |
-.. +----------+------------------------+----------------+
-.. |          | suspend-then-hibernate | 不支持         |
-.. +----------+------------------------+----------------+
+- 关机：当Acore收到关机指令(poweroff/shutdown)时，会调用libshutdown的shutdown_system接口，类型为SHUTDOWN_SYSTEM，该接口会向所有服务发送信号，并等待服务退出，然后调用 ``libhb_shutdown.so`` 的board_shutdown接口，通知BL31，再由BL31通知MCU，完成关机流程。
+- 重启：当Acore收到重启指令(reboot)时，会调用libshutdown的shutdown_system接口，类型为SHUTDOWN_REBOOT，该接口会向所有服务发送信号，并等待服务退出，然后调用 ``libhb_shutdown.so`` 的board_shutdown接口，通知BL31，再由BL31通知MCU，完成重启流程。
 
 
-.. 如果需要在休眠唤醒前关闭service，在休眠唤醒后打开service，可以将控制逻辑添加到/usr/lib/systemd/system-sleep/example.sh下
+关机与重启回调
+"""""""""""""""""
 
-.. .. code:: shell
-
-.. 	#!/bin/bash
-
-.. 	PATH=/sbin:/usr/sbin:/bin:/usr/bin
-
-.. 	case "$1" in
-.. 	pre)
-.. 		echo "==========handle before suspend==========" > /dev/kmsg
-.. 		systemctl stop hobot-example.service
-.. 		;;
-.. 	post)
-.. 		echo "==========handle after wakeup==========" > /dev/kmsg
-.. 		systemctl start hobot-example.service
-.. 		;;
-.. 	*)
-.. 		echo "Usage: $0 {pre|post}"
-.. 		exit 1
-.. 		;;
-.. 	esac
-
-.. 	exit 0
-
+目前系统内已注册了关机和重启回调，当Acore收到关机或重启指令时，会在关闭进程前调用pre_shutdown.sh脚本。用户可以根据自己的需求在pre_shutdown.sh脚本中，进行需要的操作。
 
 Acore关机
-~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^
 
 - 命令：poweroff/reboot etc
 - 实现内容：整机下电
@@ -102,54 +49,42 @@ Acore关机
 .. image:: ./media/acore_shutdown_qnx.png
 
 Acore重启
-~~~~~~~~~~~~~~~~~~~~~~~~~
-
-在Acore启动与运行过程中，有多种场景都可能发起重启流程。目前J6x方案中，Acore发起的重启默认都是整机重启，或使用不同的reboot参数指定实现不同类型的重启。
-
-Spl fail
 ^^^^^^^^^^^^^^^^^^^^
 
-MCU在加载spl镜像并拉起Acore后，会进行ddr初始化状态的监控。当spl阶段初始化ddr超时后，即MCU在task轮询ddr初始化标志位超时后，MCU认为此次初始化异常，记录异常重启原因并调用整机重启。
+在Acore启动与运行过程中，有多种场景都可能发起重启流程。目前J6X方案中，Acore发起的重启默认都是整机重启，或使用不同的reboot参数指定实现不同类型的重启。
+
+SPL fail
+""""""""""""""
+
+MCU在加载SPL镜像并拉起Acore后，会进行DDR初始化状态的监控。当SPL阶段初始化DDR超时后，即MCU在task轮询DDR初始化标志位超时后，MCU认为此次初始化异常，记录异常重启原因并调用整机重启。
 
 .. image:: ./media/spl_fail.png
 
-Bl31/optee panic
-^^^^^^^^^^^^^^^^^^^^
+BL31/OP-TEE panic
+""""""""""""""""""""""
 
-在bl31或optee初始化过程中，如果出现了panic错误，会通过bl31与MCU之间的SCMI通讯写入panic重启原因并发起整机重启。
+在BL31或OP-TEE初始化过程中，如果出现了panic错误，会通过BL31与MCU之间的SCMI通讯写入panic重启原因并发起整机重启。
 
 .. image:: ./media/bl31_optee_panic.png
 
-Uboot panic
-^^^^^^^^^^^^^^^^^^^^
+U-Boot panic
+""""""""""""""""""""""
 
-在uboot初始化过程中，如果出现了panic或内核镜像加载或校验失败时，会通过bl31写入panic重启应用并发起整机重启。
+在U-Boot初始化过程中，如果出现了panic或内核镜像加载或校验失败时，会通过BL31写入panic重启应用并发起整机重启。
 
 .. image:: ./media/uboot_panic.png
 
-.. Kernel panic
-.. ^^^^^^^^^^^^^^^^^^^^
-
-.. 当kernel panic时，会通过内核panic标准流程进行错误状态记录并调用注册的panic_notifier_list事件，然后发起重启。调用时序如下：
-
-.. .. image:: ./media/kernel_panic.png
 
 Watchdog timeout
-^^^^^^^^^^^^^^^^^^^^
+""""""""""""""""""""""
 
-当监控Acore的watchdog timeout时，会触发中断发送到mcu的fchm，然后发起重启。调用时序如下：
+当监控Acore的watchdog timeout时，会触发中断发送到MCU的FCHM，然后发起重启。调用时序如下：
 
 .. image:: ./media/watchdog_timeout_qnx.png
 
-.. Kernel reboot
-.. ^^^^^^^^^^^^^^^^^^^^
-
-.. 当用户从应用层发起重启时，调用时序如下：
-
-.. .. image:: ./media/kernel_reboot_qnx.png
 
 Reboot mode
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+""""""""""""""""""""""
 
 目前在重启时，默认为整机重启。但我们可能需要在一些特殊场景下，需要实现不同类型的重启，如整机关机等，此时就需要通过reboot mode实现不同的重启调用。
 
@@ -180,16 +115,16 @@ Reboot mode
 		SHUTDOWN_MODE_SYS_OFF,
 	};
 
-+-----------------------------------+----------------------+
-| 命令                              | 实现内容             |
-+-----------------------------------+----------------------+
-| reboot/reboot -S reboot           | 整机重启             |
-+-----------------------------------+----------------------+
-| poweroff/reboot -S system         | 整机关机             |
-+-----------------------------------+----------------------+
++----------+----------+
+| 命令     | 实现内容 |
++----------+----------+
+| reboot   | 整机重启 |
++----------+----------+
+| poweroff | 整机关机 |
++----------+----------+
 
 Kernel reboot reason
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+""""""""""""""""""""""
 
 在发起重启时，需要记录当前重启原因。目前由int32_t shutdown_reason_set(uint32_t reason)接口设置的重启原因就panic与reboot两种，在触发panic异常后，记录kpanic，其他重启记录为kreboot。
 
@@ -209,19 +144,19 @@ Kernel reboot reason
 	shutdown_reason_set(SHUTDOWN_REASON_REBOOT);
 
 MCU
--------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
-MCU在通知Acore进行关机或重启或休眠时，调用流程如下：
+MCU在通知Acore进行关机或重启时，调用流程如下：
 
 .. image:: ./media/mcu_notify_acore_qnx.png
 
 主要分为以下步骤：
 
-- pwr_state通过IPC向Acore发起重启关机或休眠通知。
-- reboot_ipc接收到消息后，解析消息并处理。如果为预期的关机或重启或休眠指令，则调用相应的命令。
-- libshutdown.a和libhb_shutdown.so处理重启关机或休眠流程。
-- libhb_shutdown.so使用PSCI框架处理重启关机或休眠流程。
-- Bl31 PSCI lib处理重启关机或休眠流程，并通过IPC向MCU发起SCMI通知。
+- pwr_state通过IPC向Acore发起重启关机通知。
+- reboot_ipc接收到消息后，解析消息并处理。如果为预期的关机或重启指令，则调用相应的命令。
+- ``libshutdown.a`` 和 ``libhb_shutdown.so`` 处理重启关机流程。
+- ``libhb_shutdown.so`` 使用PSCI框架处理重启关机流程。
+- BL31 PSCI lib处理重启关机流程，并通过IPC向MCU发起SCMI通知。
 - MCU SCMI service解析SCMI消息，并通知pwr_state进行相应的状态处理。
 - 调用PMIC驱动，完成电源控制。
 
@@ -230,7 +165,7 @@ MCU在通知Acore进行关机或重启或休眠时，调用流程如下：
 MCU sample请参考 :doc:`电源管理使用示例 <../../sample_doc/platform_samples/sample_doc_platform_samples_power_control_qnx>`
 
 SCMI
-~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^
 
 SCMI(System Control and Management Interface)，是由ARM提供的标准化协议，用于系统中进行多处理器和系统管理组件之间进行通讯。
 在J6X系统中，基于Acore与MCU之间的IPC核间通讯实现了SCMI协议，Acore作为SCMI客户端，MCU提供SCMI服务，为Acore提供电源管理相关的处理。

@@ -12,11 +12,11 @@ Lifecycle整体说明
     :header: "生命周期", "描述", "升级方式", "是否需要客户主动参与"
     :widths: 10, 30, 30, 20
 
-    "ATE", "地平线完成芯片测试，以及efuse中基本信息的注入", "芯片初始阶段", "不需要客户主动演进"
+    "ATE", "地平线完成芯片测试，以及eFuse中基本信息的注入", "芯片初始阶段", "不需要客户主动演进"
     "HKP", "暂未用到，客户无需关心", "", ""
     "RKG", "暂未用到，客户无需关心", "", ""
-    "HIP", "代表efuse烧写完毕，进行固件重加密", "客户产线升级：地平线提供的Provision工具，用于演进到该生命周期", "provision流程中自动升级，具体参考provision章节"
-    "OHP", "代表provision结束", "客户产线升级：地平线提供的Provision工具，用于演进到该生命周期", "provision流程中升级，具体参考provision章节"
+    "HIP", "代表eFuse烧写完毕，进行固件重加密", "客户产线升级：地平线提供的provision工具，用于演进到该生命周期", "provision流程中自动升级，具体参考：:doc:`provision_tool功能简介 <../provision/j6_security_provision-tool>`"
+    "OHP", "代表provision结束", "客户产线升级：地平线提供的provision工具，用于演进到该生命周期", "provision流程中升级，具体参考：:doc:`provision_tool功能简介 <../provision/j6_security_provision-tool>`"
     "IFD", "功能已经准备就绪，需要鉴权才能开启Host侧jtag debug，产品最终交到客户手中", "客户可根据自身需求决定是否启用该生命周期，客户可以使用provision_tool命令升级到该周期", "建议客户升级到该生命周期"
     "RMA", "返厂阶段：芯片返回地平线用于缺陷分析", "地平线提供方式升级", "地平线提供方式升级到RMA"
     "RIP", "永久报废阶段：一旦升级到该阶段，软件将永远无法启动，请谨慎使用", "客户可根据自身需求决定是否启用该生命周期，升级到该生命周期需要权限检查", "客户定制选择"
@@ -38,8 +38,7 @@ Lifecycle使用方法
 
 .. code:: shell
 
-    typedef enum
-    {
+    enum lifecycle_state {
         LIFECYCLE_ATE = 0,
         LIFECYCLE_HKP,
         LIFECYCLE_RKG,
@@ -48,7 +47,7 @@ Lifecycle使用方法
         LIFECYCLE_IFD,
         LIFECYCLE_RMA,
         LIFECYCLE_RIP
-    } LifecyleState;
+    };
 
 Lifecycle库
 -------------------
@@ -269,7 +268,7 @@ uint32_t hb_debugctrl_read(uint32_t state);
 
 【功能描述】
 
-读取debugctrl寄存器的值，如果读取到的值是0xc，reboot的时候，efuse autosense的值保持不变。
+读取debugctrl寄存器的值，如果读取到的值是0xc，reboot的时候，eFuse autosense的值保持不变。
 
 .. hb_debugctrl_read:
 

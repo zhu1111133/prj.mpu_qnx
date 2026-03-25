@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.24. MCU Boot User Manual" href="../mcu_boot/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -513,6 +513,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -526,7 +533,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -561,14 +568,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -627,7 +641,12 @@
 <h1 id="j6-mcu-guide-mcu-mcalcdd-eb-installation-mcu-mcallcdd-eb-installation-en--page-root"><span class="section-number">3.23.1. </span>Preparation (Installation Package and Permissions)<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-eb-installation-mcu-mcallcdd-eb-installation-en--page-root" title="Link to this heading">¶</a></h1>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Request installation permissions from your company’s IT department to <strong>avoid installation issues caused by .exe tools being blocked</strong>, which could lead to installation failures or improper functionality post-installation.</p>
+<ol class="arabic simple">
+<li><p>Request installation permissions from your company’s IT department.</p></li>
+<li><p>Do not rename the software package, but you may rename its parent folder as desired.</p></li>
+<li><p>If the installed environment becomes corrupted (e.g., the contents under the <cite>plugins</cite> path are unrecognized), double-click the <cite>.exe</cite> file in the compressed package to automatically uninstall and reinstall the software.</p></li>
+<li><p>If you previously installed older versions of EB Tresos (e.g., 28.0), you still need to install the provided updated version. For J6x-related projects, make sure you use the Horizon-designated <strong>29.3 version</strong>.</p></li>
+</ol>
 </div>
 <p>The software can be directly installed in the local Windows environment.</p>
 <p><strong>Obtain the Installation Package</strong></p>
@@ -635,12 +654,6 @@
 <p><strong>Installation Package</strong></p>
 <p>ACG-8_8_11_WIN32X86__2024-05-13.zip</p>
 <p>LicenseAdministrator_1_5_1.zip</p>
-<p>Notes:</p>
-<ul class="simple">
-<li><p>Do not rename the software package, but you may rename its parent folder as desired.</p></li>
-<li><p>If the installed environment becomes corrupted (e.g., the contents under the <cite>plugins</cite> path are unrecognized), double-click the <cite>.exe</cite> file in the compressed package to automatically uninstall and reinstall the software.</p></li>
-<li><p>If you previously installed older versions of EB Tresos (e.g., 28.0), you still need to install the provided updated version. For J6x-related projects, make sure you use the Horizon-designated <strong>29.3 version</strong>.</p></li>
-</ul>
 </section>
 <section id="eb-tresos-studio-29-3-installation">
 <h1 id="eb-tresos-studio-29-3-installation"><span class="section-number">3.23.2. </span>EB Tresos Studio 29.3 Installation<a class="headerlink" href="#eb-tresos-studio-29-3-installation" title="Link to this heading">¶</a></h1>
@@ -655,24 +668,24 @@
 </ol>
 <img alt="../../../_images/image116.png" class="align-center" src="../../../_images/image116.png"/>
 <p>A shortcut will be automatically created on the desktop.</p>
-<img alt="../../../_images/image210.png" class="align-center" src="../../../_images/image210.png"/>
+<img alt="../../../_images/image216.png" class="align-center" src="../../../_images/image216.png"/>
 </section>
 <section id="licenseadministrator-1-5-1-installation">
 <h1 id="licenseadministrator-1-5-1-installation"><span class="section-number">3.23.3. </span>LicenseAdministrator_1_5_1 Installation<a class="headerlink" href="#licenseadministrator-1-5-1-installation" title="Link to this heading">¶</a></h1>
 <p><strong>Important</strong></p>
-<p>If a different version of the EB tool corresponding to another chip vendor was previously installed, you must install version _1_5_1.</p>
+<p>If a different version of the EB tool corresponding to another chip vendor was previously installed, you must install version 1_5_1.</p>
 <p><strong>Only V1.5.1 is compatible. Otherwise, the license will not work.</strong></p>
 <ol class="arabic simple">
 <li><p>Extract the <cite>LicenseAdministrator_1_5_1.zip</cite> file.</p></li>
-<li><p>Double-click <cite>EB_**Client**_License_Administrator_1_5_1_Setup.exe</cite> to start the installation.</p></li>
+<li><p>Double-click <cite>EB_Client_License_Administrator_1_5_1_Setup.exe</cite> to start the installation.</p></li>
 <li><p>Choose the installation path, preferably in the same directory as the installed EB version. For example,</p></li>
 </ol>
-<img alt="../../../_images/image37.png" class="align-center" src="../../../_images/image37.png"/>
+<img alt="../../../_images/image314.png" class="align-center" src="../../../_images/image314.png"/>
 <ol class="arabic simple" start="4">
 <li><p>Proceed by clicking “Next” through the prompts.</p></li>
 </ol>
-<img alt="../../../_images/image45.png" class="align-center" src="../../../_images/image45.png"/>
-<img alt="../../../_images/image55.png" class="align-center" src="../../../_images/image55.png"/>
+<img alt="../../../_images/image47.png" class="align-center" src="../../../_images/image47.png"/>
+<img alt="../../../_images/image56.png" class="align-center" src="../../../_images/image56.png"/>
 <img alt="../../../_images/image63.png" class="align-center" src="../../../_images/image63.png"/>
 <ol class="arabic simple" start="5">
 <li><p>Optionally, create a desktop shortcut based on personal preference.</p></li>
@@ -681,7 +694,7 @@
 <ol class="arabic simple" start="6">
 <li><p>Keep the default license activation method.</p></li>
 </ol>
-<img alt="../../../_images/image84.png" class="align-center" src="../../../_images/image84.png"/>
+<img alt="../../../_images/image85.png" class="align-center" src="../../../_images/image85.png"/>
 <ol class="arabic simple" start="7">
 <li><p>Wait for the installation to complete.</p></li>
 </ol>
@@ -693,7 +706,7 @@
 <ol class="arabic simple">
 <li><p>Open the license management software installed in the previous step.</p></li>
 </ol>
-<img alt="../../../_images/image94.png" class="align-center" src="../../../_images/image94.png"/>
+<img alt="../../../_images/image910.png" class="align-center" src="../../../_images/image910.png"/>
 <ol class="arabic simple" start="2">
 <li><p>Select a license type, either <strong>C3928_Single-User</strong> or <strong>C3928_Single-User_Evaluation</strong> (which requires a new activation code every 3 months).</p></li>
 </ol>
@@ -717,18 +730,18 @@
 <ol class="arabic simple">
 <li><p>Enter the activation code in the Activation Code window and click <strong>“Create Activation Request”</strong>.</p></li>
 </ol>
-<img alt="../../../_images/image123.png" class="align-center" src="../../../_images/image123.png"/>
+<img alt="../../../_images/image124.png" class="align-center" src="../../../_images/image124.png"/>
 <p>Choose the path to generate the activation request file, e.g., save it to the desktop (default file name):</p>
-<img alt="../../../_images/image132.png" class="align-center" src="../../../_images/image132.png"/>
+<img alt="../../../_images/image133.png" class="align-center" src="../../../_images/image133.png"/>
 <ol class="arabic simple" start="3">
 <li><p>Send the activation request file (.xml) to Horizon. Horizon will process the file and provide an authorization file for each.</p></li>
 <li><p>On the offline computer, use the received authorization file by clicking <strong>“Process Activation”</strong> and selecting the file.</p></li>
 </ol>
-<img alt="../../../_images/image142.png" class="align-center" src="../../../_images/image142.png"/>
+<img alt="../../../_images/image143.png" class="align-center" src="../../../_images/image143.png"/>
 <ol class="arabic simple" start="5">
 <li><p>Confirm activation success.</p></li>
 </ol>
-<img alt="../../../_images/image151.png" class="align-center" src="../../../_images/image151.png"/>
+<img alt="../../../_images/image152.png" class="align-center" src="../../../_images/image152.png"/>
 <p><strong>Note:</strong></p>
 <p>The “Expire Date” field shows the license expiration date.</p>
 <p><strong>Do not activate unnecessarily unless required for work.</strong></p>
@@ -743,7 +756,7 @@
 </pre></div>
 </div>
 <p>Confirm the configuration in the <cite>.gitconfig</cite> file under your user account.</p>
-<img alt="../../../_images/image161.png" class="align-center" src="../../../_images/image161.png"/>
+<img alt="../../../_images/image162.png" class="align-center" src="../../../_images/image162.png"/>
 <p><strong>Make sure that `core.autocrlf` is configured successfully.</strong></p>
 <p><strong>It is recommended to pull and commit EB tool-related development content in Windows.</strong></p>
 </section>
@@ -754,7 +767,7 @@
 <h2 id="open-the-software"><span class="section-number">3.23.6.1. </span>Open the Software<a class="headerlink" href="#open-the-software" title="Link to this heading">¶</a></h2>
 <p>Double-click the EB Tresos Studio 29.3 shortcut.
 - If no errors occur, the installation was successful.</p>
-<img alt="../../../_images/image171.png" class="align-center" src="../../../_images/image171.png"/>
+<img alt="../../../_images/image173.png" class="align-center" src="../../../_images/image173.png"/>
 <ul class="simple">
 <li><p>If license activation fails or mismatches, errors may occur.</p></li>
 </ul>
@@ -763,7 +776,7 @@
 <li><p>Click <strong>Return</strong> to remove the mismatched license.</p></li>
 <li><p>Use the new activation code to reactivate. Failing to <strong>Return</strong> will waste license count resources.</p></li>
 </ol>
-<img alt="../../../_images/image181.png" class="align-center" src="../../../_images/image181.png"/>
+<img alt="../../../_images/image183.png" class="align-center" src="../../../_images/image183.png"/>
 <p>Limit <strong>Return</strong> operations to three or fewer.</p>
 </section>
 <section id="import-a-project">
@@ -772,13 +785,13 @@
 <li><p>Copy the plugin package from the repository into the <cite>plugin</cite> directory of the installed EB path. You can import existing projects to verify whether the configuration, compilation, and other functionalities are working correctly.</p></li>
 </ol>
 <p>The folders under dev_j6\mcu\McalCdd represent the EB plugin packages for various modules. Copy them to the plugin path. For example:</p>
-<img alt="../../../_images/image191.png" class="align-center" src="../../../_images/image191.png"/>
+<img alt="../../../_images/image192.png" class="align-center" src="../../../_images/image192.png"/>
 <ol class="arabic simple" start="2">
 <li><p>Restart the EB tool and import an existing project.</p></li>
 </ol>
 <img alt="../../../_images/image202.png" class="align-center" src="../../../_images/image202.png"/>
 <p>No errors during import:</p>
-<img alt="../../../_images/image212.png" class="align-center" src="../../../_images/image212.png"/>
+<img alt="../../../_images/image217.png" class="align-center" src="../../../_images/image217.png"/>
 <p>No errors during compilation:</p>
 <img alt="../../../_images/image221.png" class="align-center" src="../../../_images/image221.png"/>
 <p>The installation validation for J6 EB is complete.</p>
@@ -832,7 +845,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

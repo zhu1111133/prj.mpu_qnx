@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.10. J6X Flash 使用汇总说明" href="j6_sysdev_mcu_8_flash_usage.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -373,6 +373,13 @@
       <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE开发手册</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -422,6 +429,20 @@
     
     
       <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -494,7 +515,7 @@
 <p>它表示镜像layout中有实际数据的开始地址。</p>
 <p>这个地址和mcu/Build/Autosar/Linker/ghs/J6B/link.ld中的MCU_DATA这个memory block地址必现一致，如下图所示：</p>
 <img alt="../../_images/j6b_bin_addr.png" src="../../_images/j6b_bin_addr.png"/>
-<p>这个地址在编译流程的最后用于注入mcu版本号。地址不匹配会导致mcu镜像无法正确运行。</p>
+<p>这个地址在编译流程的最后用于注入MCU版本号。地址不匹配会导致MCU镜像无法正确运行。</p>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
 <p>如果需要调整MCU_DATA这个memory block，请确保该block的地址始终在前。</p>
@@ -539,7 +560,7 @@ int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class=
 <p class="admonition-title">注意</p>
 <p>LOG区域要扩充，那么SBL区域也要同时变动，SBL的修改请参考 <a class="reference internal" href="#sbl"><span class="std std-ref">SBL区域调整</span></a>。</p>
 </div>
-<p>LOG区域的8K，按照规划，前6K用来存放Log，1K用来存Index，1K给Shell输入命令使用。所以涉及到Log和Shell相关的代码文件修改。</p>
+<p>LOG区域的8KB，按照规划，前6KB用来存放Log，1KB用来存Index，1KB给Shell输入命令使用。所以涉及到Log和Shell相关的代码文件修改。</p>
 <section id="id5">
 <h4 id="id5"><span class="section-number">1.9.2.3.1. </span>Log代码修改<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
 <p>修改mcu/Service/Log/Common/inc/Log_Acore.h中的MCU_LOG_ADDR宏定义地址为新地址：</p>

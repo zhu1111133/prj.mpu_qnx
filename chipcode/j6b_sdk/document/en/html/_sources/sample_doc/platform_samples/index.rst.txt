@@ -16,6 +16,8 @@ Platform Sample
    ./sample_doc_platform_samples_ipc_sample_en.rst
    ./sample_doc_platform_samples_high_temperature_sample_en.rst
    ./sample_doc_platform_samples_diagnose_sample_qnx_en.rst
+   ./sample_doc_platform_samples_mcu_camsys_en.rst
+   ./sample_doc_platform_samples_mcu_construction_sample_en.rst
    ./sample_doc_platform_samples_mcu_provision_sample_en.rst
    ./sample_doc_platform_samples_mcu_store_hsmlog_to_flash_en.rst
    ./sample_doc_platform_samples_mcu_crypto_keystore_sample_en.rst
@@ -28,7 +30,6 @@ Platform Sample
    ./sample_doc_platform_samples_can_sample_qnx_en.rst
    ./sample_doc_platform_samples_timesync_sample_qnx_en.rst
    ./sample_doc_platform_samples_vdsp_sample_en.rst
-   ./sample_doc_platform_samples_safetylib_sample_en.rst
    ./sample_doc_platform_samples_safetylib_sample_qnx_en.rst
    ./sample_doc_platform_samples_chip_log_sample_qnx_en.rst
    ./sample_doc_platform_samples_power_control_qnx_en.rst

@@ -37,7 +37,7 @@ ComponentsManager::ComponentsManager(std::unique_ptr<ara::exec::ExecutionClient>
 void ComponentsManager::start(FunctionManager::Ptr functionManager,
                               DiagProvider::Ptr diagProvider,
                               //DaProvider::Ptr daProvider,
-                              StmRequester::Ptr stmRequester,
+                              //StmRequester::Ptr stmRequester,
                               UCMMRequester::Ptr ucmmRequester,
                               //VariantRequester::Ptr variantRequester,
                               VehicleDataRequester::Ptr vehicleDataRequester,
@@ -52,7 +52,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     m_functionManager = std::move(functionManager);
     m_diagProvider = std::move(diagProvider);
     //m_daProvider = std::move(daProvider);
-    m_stmRequester = std::move(stmRequester);
+    //m_stmRequester = std::move(stmRequester);
     m_ucmmRequester = std::move(ucmmRequester);
     //m_variantRequester = std::move(variantRequester);
     m_vehicleDataRequester = std::move(vehicleDataRequester);
@@ -92,7 +92,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     //m_securityRequester->start();
     m_bootChainProvider->start();
     //// the last one, for waiting UCMM ready for service
-    m_stmRequester->start();
+    //m_stmRequester->start();
 }
 bool ComponentsManager::reportExecutionState(ara::exec::ExecutionState state) const
 {
@@ -109,7 +109,7 @@ void ComponentsManager::stop() const
     m_vehicleDataRequester->stop();
     //m_variantRequester->stop();
     m_ucmmRequester->stop();
-    m_stmRequester->stop();
+    //m_stmRequester->stop();
     //m_daProvider->stop();
     m_diagProvider->stop();
     m_functionManager->stop();

@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="12. Time Sync Solutions" href="../timesync/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -280,7 +280,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_ipc_introduce_en.html" class="md-nav__link">11.1. IPC Introduce</a>
+      <a href="j6_sysdev_ipc_introduce_en.html" class="md-nav__link">11.1. IPC Introduction</a>
       
     
     </li>
@@ -319,7 +319,7 @@
         </li>
         <li class="md-nav__item"><a href="#sysfs-debug-nodes-acore-side" class="md-nav__link">11.3.4.3. Sysfs Debug Nodes (Acore Side)</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#statistic-debug-nodes" class="md-nav__link">11.3.4.3.1. Statistic Debug Nodes</a>
+        <li class="md-nav__item"><a href="#statistics-debug-nodes" class="md-nav__link">11.3.4.3.1. Statistics Debug Nodes</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -421,7 +421,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -465,7 +465,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -500,14 +500,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -541,7 +548,7 @@
         </li>
         <li class="md-nav__item"><a href="#sysfs-debug-nodes-acore-side" class="md-nav__link">11.3.4.3. Sysfs Debug Nodes (Acore Side)</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#statistic-debug-nodes" class="md-nav__link">11.3.4.3.1. Statistic Debug Nodes</a>
+        <li class="md-nav__item"><a href="#statistics-debug-nodes" class="md-nav__link">11.3.4.3.1. Statistics Debug Nodes</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -635,9 +642,9 @@
 </section>
 <section id="sysfs-debug-nodes-acore-side">
 <h3 id="sysfs-debug-nodes-acore-side"><span class="section-number">11.3.4.3. </span>Sysfs Debug Nodes (Acore Side)<a class="headerlink" href="#sysfs-debug-nodes-acore-side" title="Link to this heading">¶</a></h3>
-<section id="statistic-debug-nodes">
-<h4 id="statistic-debug-nodes"><span class="section-number">11.3.4.3.1. </span>Statistic Debug Nodes<a class="headerlink" href="#statistic-debug-nodes" title="Link to this heading">¶</a></h4>
-<p>It prints statistical communication information, including send_frame_count, recv_frame_count .eg.</p>
+<section id="statistics-debug-nodes">
+<h4 id="statistics-debug-nodes"><span class="section-number">11.3.4.3.1. </span>Statistics Debug Nodes<a class="headerlink" href="#statistics-debug-nodes" title="Link to this heading">¶</a></h4>
+<p>It prints statistical communication information, including send_frame_count, recv_frame_count etc.</p>
 <p>[Node Path]</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#dcore0_rpmsg_bpu represents the service channel. You can choose any one of the five service channels.</span>
 /proc/dcore0_rpmsg_bpu/statistics
@@ -716,7 +723,7 @@ cat<span class="w"> </span>/proc/dcore0_rpmsg_bpu/statistics
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

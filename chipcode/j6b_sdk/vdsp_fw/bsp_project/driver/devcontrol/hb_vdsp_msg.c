@@ -320,7 +320,7 @@ static void vdsp_ipcfhal_deinit()
 		}
 	}
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t vdsp_ipcfhal_init()
 {
 	int32_t ret = 0;

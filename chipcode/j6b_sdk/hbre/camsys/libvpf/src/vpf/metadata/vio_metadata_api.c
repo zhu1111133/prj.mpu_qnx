@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2020 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
 /**
  * @file: vio_metadata_api.c
  * @
@@ -6,11 +12,6 @@
  * @Copyright (c) 2023 by horizon, All Rights Reserved.
  */
 
-/***************************************************************************
- *                      COPYRIGHT NOTICE
- *             Copyright 2019 Horizon Robotics, Inc.
- *                     All rights reserved.
- ***************************************************************************/
 #include "hbn_metadata_api.h"
 #include "vpf_log.h"
 

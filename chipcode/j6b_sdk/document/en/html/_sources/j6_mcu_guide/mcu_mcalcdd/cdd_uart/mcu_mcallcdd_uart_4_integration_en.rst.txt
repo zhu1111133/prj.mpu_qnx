@@ -26,13 +26,13 @@ GeneralConfiguration
     :align: center
 
 * UART Timeout Duration (0 -> 4294967295): Represents the range for UART timeout.
-* UART System Clk (0 -> 4294967295): Specifies the clock frequency passed to the UART for baud rate calculation.
+* UART System Clk (0 -> 4294967295): Specifies the clock frequency passed to the UART for baud rate calculation(The Uart module's reference clock frequency is: :ref:`Reference Clock Frequency <Clock Config>`).
 * UART DMA Enable: Enables or disables DMA functionality, affecting whether DMA-related functions are compiled.
 * UART Enable User Mode Support: Enables user mode (reserved macro).
 * UART Multicore Support: Enables multicore support.
 * UART Development Error Detection: Enables error detection support.
 * Disable UART Runtime Error Detection: Disables runtime error detection.
-* Provide UART Versionlnfo Api: Specifies whether to provide the UART version API.
+* Provide UART VersionInfo Api: Specifies whether to provide the UART version API.
 * UART Callback Capability: Enables or disables callback functionality.
 * UART Callback: Sets the name of the callback function.
 
@@ -63,7 +63,7 @@ UartChannel Page
 * UART Channel ID: Identifier for the UART channel.
 * UART Hardware channel: Represents the physical channel corresponding to a specific UART.
 * UART Stop Bit Number: Configures the stop bits.
-* UART World Length: Configures the data bit.
+* UART Word Length: Configures the data bit.
 * DesireBaudrate: Configures the baud rate.
 * UART Parity Type:  Configures parity.
 * UART Asynchronous Method: Selects between interrupt mode and DMA mode.

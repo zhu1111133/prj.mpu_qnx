@@ -1,0 +1,33 @@
+Security功能集成指导
+======================
+
+.. attention::
+
+   请在对基础功能已经有所了解的情况下，再尝试进行扩展功能的集成。
+
+   基础功能正常可以说明security相关功能集成没有问题，这是扩展功能的底层依赖。
+
+基础功能集成指导
+------------------
+
+eFuse功能集成指导
+~~~~~~~~~~~~~~~~~~~~
+
+在进行eFuse操作之前需要进行eFuse的上电，eFuse操作完成之后需要进行eFuse的下电，eFuse上下电是通过gpio进行控制，gpio的适配在Acore侧相关命令如下：
+
+.. code:: shell
+    
+   echo 1 > /sys/kernel/debug/pd_notify/gpio_notify  # eFuse上电
+   echo 0 > /sys/kernel/debug/pd_notify/gpio_notify  # eFuse下电
+
+
+eFuse的上电gpio的适配在MCU实现，参考：:ref:`eFuse电源控制 <section-efusepwr>` 。
+
+涉及到eFuse操作的功能包括lifecycle和provision，相关章节是：:doc:`Lifecycle介绍 <./lifecycle/index>` 和 :doc:`provision_tool使用说明 <./provision/index>` 。
+
+
+OP-TEE功能集成指导
+~~~~~~~~~~~~~~~~~~~~~~
+
+如果有服务需要访问OP-TEE，比如使用加解密、安全存储等，需要在tee-supplicant之后启动。
+

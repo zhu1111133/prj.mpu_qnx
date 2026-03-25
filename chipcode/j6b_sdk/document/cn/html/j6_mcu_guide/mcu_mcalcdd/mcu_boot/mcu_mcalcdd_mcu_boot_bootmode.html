@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.24.3. SBL 编译打包工具" href="mcu_mcalcdd_mcu_boot_buildtools.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -521,6 +521,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -573,6 +580,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -620,6 +641,8 @@
 <h2 id="serial-nonsecure-boot"><span class="section-number">3.24.2.2. </span>Serial NonSecure Boot<a class="headerlink" href="#serial-nonsecure-boot" title="Link to this heading">¶</a></h2>
 <p>Serial NonSecure Boot由BootRom直接加载SBL镜像，SBL镜像依次加载SPL、MCU镜像，MCU镜像中启动SPL，由SPL镜像引导Acore Boot。</p>
 <img alt="../../../_images/Nonsecure_Serial.png" class="align-center" src="../../../_images/Nonsecure_Serial.png"/>
+<p>Serial NonSecure CAN Boot由BootRom直接加载SBL镜像，SBL镜像依次下载SPL、MCU、DTB、BL31、Optee、Uboot镜像，再执行MCU镜像，在MCU镜像中启动SPL，SPL镜像不加载Acore Boot相关镜像，直接执行Acore Boot操作。</p>
+<img alt="../../../_images/Nonsecure_Serial_CAN.png" class="align-center" src="../../../_images/Nonsecure_Serial_CAN.png"/>
 </section>
 <section id="flash-nonsecure-boot">
 <h2 id="flash-nonsecure-boot"><span class="section-number">3.24.2.3. </span>Flash NonSecure Boot<a class="headerlink" href="#flash-nonsecure-boot" title="Link to this heading">¶</a></h2>
@@ -630,6 +653,8 @@
 <h2 id="serial-secure-boot"><span class="section-number">3.24.2.4. </span>Serial Secure Boot<a class="headerlink" href="#serial-secure-boot" title="Link to this heading">¶</a></h2>
 <p>Serial Secure Boot模式下，BootRom先加载HSM FW，由HSM FW加载SBL镜像，SBL镜像再依次加载SPL、MCU镜像，MCU镜像中启动SPL，由SPL镜像引导Acore Boot。</p>
 <img alt="../../../_images/Secure_Serial.png" class="align-center" src="../../../_images/Secure_Serial.png"/>
+<p>Serial Secure CAN Boot模式下，BootRom先加载HSM FW，由HSM FW加载SBL镜像，SBL镜像依次下载SPL、MCU、DTB、BL31、Optee、Uboot镜像，再执行MCU镜像，在MCU镜像中启动SPL，SPL镜像不加载Acore Boot相关镜像，直接执行Acore Boot操作。</p>
+<img alt="../../../_images/Secure_Serial_CAN.png" class="align-center" src="../../../_images/Secure_Serial_CAN.png"/>
 </section>
 <section id="flash-secure-boot">
 <h2 id="flash-secure-boot"><span class="section-number">3.24.2.5. </span>Flash Secure Boot<a class="headerlink" href="#flash-secure-boot" title="Link to this heading">¶</a></h2>

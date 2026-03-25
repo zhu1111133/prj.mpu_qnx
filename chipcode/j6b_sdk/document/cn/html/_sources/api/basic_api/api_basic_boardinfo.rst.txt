@@ -3,9 +3,9 @@ Boardinfo API 介绍
 
 J6X 提供 Boardinfo API 方便应用层访问板级信息。
 
-头文件：boardinfo.h
+头文件：``boardinfo.h``
 
-链接库：libboardinfo.so
+链接库：``libboardinfo.so``
 
 地平线硬件信息统一命名与返回值跟踪表（J6X）
 -------------------------------------------
@@ -113,7 +113,7 @@ Interface: hb_get_boardinfo
 |          |                                                                   |
 |          | HB_BINFO_SHORT_BUF：       缓存空间过小                           |
 |          |                                                                   |
-|          | HB_BINFO_PLAT_NOT_SUPPORT: 本平台不支持的板级信息                 |
+|          | HB_BINFO_PLAT_NOT_SUPPORT： 本平台不支持的板级信息                |
 +----------+-------------------------------------------------------------------+
 | 描述     | 获取板级信息key，结果将存入dst，并返回错误代码。                  |
 |          |                                                                   |

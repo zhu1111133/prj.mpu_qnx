@@ -1,4 +1,4 @@
-secure storage sample
+Secure Storage Sample
 =============================
 
 功能概述
@@ -24,23 +24,27 @@ secure storage sample
 
 .. code:: shell
 
-	$HR_TOP_DIR/test/samples/platform_samples/source/S83_Sample/S83E04_Module/secure_storage_sample
+	${sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/secure_storage_sample
 
 目录结构如下：
 
 .. code:: shell
 
 	.
-	├── Kconfig.qnx                 #sample编译框架
-	├── Makefile                    #sample编译框架
+	├── Kconfig                     #编译框架配置
+	├── Kconfig.qnx                 #编译框架配置
+	├── Makefile                    #编译框架配置
+	├── Makefile.in                 #编译框架配置
+	├── Makefile.lnx                #编译框架配置
 	├── persistence_sample_src
-	│   ├── Kconfig.qnx             #sample编译框架
-	│   ├── extra.mk                #sample编译框架
-	│   ├── common.mk               #sample编译框架
-	│   ├── hb_st_client_sample.use	#sample编译框架
-	│   ├── aarch64                 #sample编译框架
+	│   ├── Kconfig.qnx             #编译框架配置
+	│   ├── extra.mk                #编译框架配置
+	│   ├── common.mk               #编译框架配置
+	│   ├── hb_st_client_sample.use	#编译框架配置
+	│   ├── aarch64                 #编译框架配置
 	│   ├── key_store_sample.c      #主函数
-	│   └── Makefile                #sample编译框架
+	│   ├── Makefile.lnx            #编译框架配置
+	│   └── Makefile                #编译框架配置
 	└── secure_storage_api_sample
 	    ├── hbst                    #使用的密钥文件
 	    │   ├── aes128
@@ -117,13 +121,14 @@ secure storage sample
 	    │   ├── x25519keksign
 	    │   ├── x25519pub
 	    │   └── x25519sign
-	    ├── hb_st_api_sample.c        #主函数
-	    │   ├── Kconfig.qnx           #sample编译框架
-	    │   ├── extra.mk              #sample编译框架
-	    │   ├── common.mk             #sample编译框架
-	    │   ├── hb_st_api_sample.use  #sample编译框架
-	    │   ├── aarch64               #sample编译框架
-	    └── Makefile                  #sample编译框架
+	    ├── hb_st_api_sample.c    #主函数
+	    ├── Kconfig.qnx           #编译框架配置
+	    ├── extra.mk              #编译框架配置
+	    ├── common.mk             #编译框架配置
+	    ├── hb_st_api_sample.use  #编译框架配置
+	    ├── aarch64               #编译框架配置
+	    ├── Makefile.lnx          #编译框架配置
+	    └── Makefile              #编译框架配置
 
 
 编译
@@ -138,7 +143,7 @@ secure storage sample
 
 .. code:: bash
 
-        # 进入SDK所有目录{sdk_dir}，并source构建环境（参见上）。
+        # 进入SDK所在目录{sdk_dir}，并source构建环境（参见上）。
         # 编译本sample:
          bdm hb_st_api_sample
          bdm hb_st_client_sample
@@ -205,6 +210,8 @@ hb_st_api_sample：
 	-----Pass 11 fileStoreLoadinRPMBTest
 	-----Pass 12 fileStoreLoadinREETest
 	-----Pass 13 GenkeyExportStoreImportToOpteeTest
+	-----Pass 14 KeyimageKeyTest
+
 
 hb_st_client_sample：
 

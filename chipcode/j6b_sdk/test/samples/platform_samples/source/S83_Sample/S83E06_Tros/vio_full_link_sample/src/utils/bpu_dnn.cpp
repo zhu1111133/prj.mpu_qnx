@@ -1,4 +1,7 @@
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
 #include <iostream>
+#pragma GCC diagnostic pop
 #include <opencv2/opencv.hpp>
 #include <string>
 #include <vector>
@@ -168,11 +171,11 @@ template <typename T> struct Parsing_s {
   int32_t height = 0;
 };
 
-static uint8_t bgr_putpalette[] = {
-    128, 64,  128, 244, 35,  232, 70,  70,  70,  102, 102, 156, 190, 153, 153,
-    153, 153, 153, 250, 170, 30,  220, 220, 0,   107, 142, 35,  152, 251, 152,
-    0,   130, 180, 220, 20,  60,  255, 0,   0,   0,   0,   142, 0,   0,   70,
-    0,   60,  100, 0,   80,  100, 0,   0,   230, 119, 11,  32};
+// static uint8_t bgr_putpalette[] = {
+//     128, 64,  128, 244, 35,  232, 70,  70,  70,  102, 102, 156, 190, 153, 153,
+//     153, 153, 153, 250, 170, 30,  220, 220, 0,   107, 142, 35,  152, 251, 152,
+//     0,   130, 180, 220, 20,  60,  255, 0,   0,   0,   0,   142, 0,   0,   70,
+//     0,   60,  100, 0,   80,  100, 0,   0,   230, 119, 11,  32};
 
 #define BSWAP_32(x) static_cast<int32_t>(__builtin_bswap32(x))
 
@@ -367,7 +370,7 @@ int Fcos_PostProcess(hbDNNTensor *tensors,
     int feature_width = fcos_config_.feat_size[i][1];
  
     auto box_num = tensors[i * 6].properties.validShape.dimensionSize[0];
-    auto max_value = reinterpret_cast<int16_t*>(tensors[i*6].sysMem.virAddr);
+    // auto max_value = reinterpret_cast<int16_t*>(tensors[i*6].sysMem.virAddr);
     auto max_ids =  reinterpret_cast<int16_t*>(tensors[i*6 + 1].sysMem.virAddr);
 
     auto coords = reinterpret_cast<int16_t*>(tensors[i*6 + 2].sysMem.virAddr);
@@ -496,8 +499,8 @@ int32_t bpu_dnn_process(uint32_t pipe_id, char *address, uint16_t width,
 	int32_t ret = 0;
 	vio_print_dbg("start pipe_id=%d\n", pipe_id);
     int32_t copy_from_pym = 0;
-    void * tmp_input_y_address;
-    void * tmp_input_uv_address;
+    // void * tmp_input_y_address;
+    // void * tmp_input_uv_address;
 	char *uv_address;
 	int32_t stride;
 	int output_height;
@@ -523,8 +526,8 @@ int32_t bpu_dnn_process(uint32_t pipe_id, char *address, uint16_t width,
 	output_tensors.resize(output_count);
 	prepare_tensor(input_tensors.data(), output_tensors.data(), g_dnn_handle, pipe_id);
 
-	tmp_input_y_address = input_tensors[0].sysMem.virAddr;
-	tmp_input_uv_address = input_tensors[1].sysMem.virAddr;
+	// tmp_input_y_address = input_tensors[0].sysMem.virAddr;
+	// tmp_input_uv_address = input_tensors[1].sysMem.virAddr;
 
 	ret = read_pym_y_data(&input_tensors[0], address, width, height, copy_from_pym);
 	if (ret < 0)
@@ -586,7 +589,7 @@ int32_t bpu_dnn_process(uint32_t pipe_id, char *address, uint16_t width,
 	Perception *p_perception =  new Perception;
 	p_perception->type = Perception::DET;
 	Fcos_PostProcess(output, width, height, p_perception);
-	vio_print_dbg("pipe_id = %d, detection size =%lu", pipe_id, p_perception->det.size());
+	vio_print_dbg("pipe_id = %u, detection size =%lu", pipe_id, p_perception->det.size());
 
 	//draw line
 	char *y_addr = address;
@@ -611,7 +614,7 @@ int32_t bpu_dnn_process(uint32_t pipe_id, char *address, uint16_t width,
 	Bbox bbox;
 	int div = 1;
 
-	for (int i = 0; i < p_perception->det.size(); i++) {
+	for (size_t i = 0; i < p_perception->det.size(); i++) {
 
 		if (strcmp(p_perception->det[i].class_name, "person") == 0 &&
 		    p_perception->det[i].score > score_threshold_) {
@@ -622,8 +625,8 @@ int32_t bpu_dnn_process(uint32_t pipe_id, char *address, uint16_t width,
 		  rect_right = (uInt16)bbox.xmax / div,
 		  rect_bottom = (uInt16)bbox.ymax / div;
 
-		  vio_print_dbg("person_box %d Draw Rect: left: %d, top: %d,"
-		                 "right: %d, bottom: %d\n",
+		  vio_print_dbg("person_box %lu Draw Rect: left: %u, top: %u,"
+		                 "right: %u, bottom: %u\n",
 		                 i, rect_left, rect_top, rect_right, rect_bottom);
 
 		  yuv_draw_rect(&yuvBuffInfo, rect_left, rect_top, rect_right, rect_bottom,
@@ -638,7 +641,7 @@ int32_t bpu_dnn_process(uint32_t pipe_id, char *address, uint16_t width,
 		  rect_right = (uInt16)bbox.xmax / div,
 		  rect_bottom = (uInt16)bbox.ymax / div;
 
-		  vio_print_dbg("car_box %d Draw Rect: left: %d, top: %d,"
+		  vio_print_dbg("car_box %lu Draw Rect: left: %d, top: %d,"
 		                 "right: %d, bottom: %d\n",
 		                 i, rect_left, rect_top, rect_right, rect_bottom);
 

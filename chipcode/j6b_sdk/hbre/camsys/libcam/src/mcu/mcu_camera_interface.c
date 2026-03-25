@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -22,7 +23,6 @@
 #include "cam_vpf.h"
 #include "cam_debug.h"
 
-#include "osal.h"
 #include "camsys_common_dev.h"
 #include "mcu_camera_sensor.h"
 #include "mcu_camera_deserial.h"
@@ -194,7 +194,8 @@ static int32_t camera_txser_create(txser_config_t *txs_config, int32_t index)
 static int32_t camera_txser_destroy(int32_t index)
 {
 	if (index < CAM_CONFIG_TXSER_MAX) {
-		if (g_camera_data.txs[index] != NULL) {
+		if (g_camera_data.txs[index] != NULL) 
+{
 			osal_free(g_camera_data.txs[index]);
 		}
 	}

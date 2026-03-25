@@ -1,4 +1,5 @@
 
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***
  *                     COPYRIGHT NOTICE
  *            Copyright (C) 2019 -2023, Horizon Robotics Co., Ltd.
@@ -30,9 +31,9 @@ static int32_t adapter_board_init(enum interface_type_e interface_type, struct p
 
 	if (OPEN_LDI == interface_type || FPD_LINK == interface_type) {
 		ide_i2c_init(port_info->serial_info->bus_num);
-		snprintf(name_buff, sizeof(name_buff),  "lib%s.so", port_info->serial_info->serial_name);
+		(void)snprintf(name_buff, sizeof(name_buff),  "lib%s.so", port_info->serial_info->serial_name);
 	} else if (HDMI == interface_type) {
-		snprintf(name_buff, sizeof(name_buff),  "lib%s.so", port_info->dsi2hdmi_info->dsi2hdmi_name);
+		(void)snprintf(name_buff, sizeof(name_buff),  "lib%s.so", port_info->dsi2hdmi_info->dsi2hdmi_name);
 	} else {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
