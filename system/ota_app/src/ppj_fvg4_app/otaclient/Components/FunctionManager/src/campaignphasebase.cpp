@@ -95,8 +95,12 @@ void CampaignPhaseBase::notifyProgress() const
     auto msgPtr = std::make_unique<DiagGetResultInd>(diagResult, progress);
     msgPtr->setErrCode(errorCode);
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
+    #ifdef Enable_DoipFlash
     m_event.sendEvent(swupdate::com::kNewSeqId, EventId::EventDiagProvider, std::make_unique<DiagGetResultInd>(diagResult, progress));
+    #endif
+    #ifdef Enable_CANFlash
     m_event.sendEvent(swupdate::com::kNewSeqId, EventId::EventMcuCanFlash, std::move(msgPtr));
+    #endif
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
