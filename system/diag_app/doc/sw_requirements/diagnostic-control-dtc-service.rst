@@ -9,8 +9,8 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
 .. req-sw:: Control DTC setting in an unsupported session
    :id: REQ_SW_DIAG_CONTROLDTC_01
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment: Reviewed by NJR5KOR-dev team
+   :derives: 275020
+   :da_general_comment: Reviewed by NJR5KOR-dev team and VMT2KOR-systemtest team.
    :da_test_platform: BSW_HoL
    :da_feature_name: Control DTC setting
    :da_safety_relevance: NO
@@ -27,8 +27,8 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
 .. req-sw:: Control DTC setting in invalid subfunction
    :id: REQ_SW_DIAG_CONTROLDTC_02
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment: Reviewed by NJR5KOR-dev team
+   :derives: 275020
+   :da_general_comment: Reviewed by NJR5KOR-dev team and VMT2KOR-systemtest team.
    :da_test_platform: BSW_HoL
    :da_feature_name: Control DTC setting
    :da_safety_relevance: NO
@@ -46,8 +46,8 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
 .. req-sw:: Control DTC setting with an invalid length
    :id: REQ_SW_DIAG_CONTROLDTC_03
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment: Reviewed by NJR5KOR-dev team
+   :derives: 275020
+   :da_general_comment: Reviewed by NJR5KOR-dev team and VMT2KOR-systemtest team.
    :da_test_platform: BSW_HoL
    :da_feature_name: Control DTC setting
    :da_safety_relevance: NO
@@ -66,7 +66,7 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
    :id: REQ_SW_DIAG_CONTROLDTC_04
    :da_req_category: req
    :da_safety_integrity: QM
-   :derives:
+   :derives: 275020
    :da_general_comment: Reviewed by NJR5KOR-dev team and VMT2KOR-systemtest team.
    :da_test_platform: BSW_HoL
    :da_feature_name: Control DTC setting
