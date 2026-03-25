@@ -14,6 +14,10 @@ extern "C"
 {
 #endif
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define OPEN_INLINE_ECC
+#endif
+
 /**
  * @NO{S05E01C01I}
  * @ASIL{B}
@@ -64,6 +68,30 @@ void rpmsg_lib_deinit(void);
  * @design
  */
 void wait_link_up(void);
+
+#if defined OPEN_INLINE_ECC
+/**
+ * @NO{S05E03C01U}
+ * @ASIL{B}
+ * @brief Memcpy 64bit.
+ *
+ * @param[in] dst: dst addr
+ * @param[in] src: src addr
+ * @param[in] len: length
+ *
+ * @retval None
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+void memcpy_64bit_ivp(void *dst, const void *src, uint32_t len);
+#endif
 
 #ifdef __cplusplus
 }

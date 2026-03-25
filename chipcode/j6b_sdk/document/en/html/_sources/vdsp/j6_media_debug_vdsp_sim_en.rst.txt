@@ -8,7 +8,7 @@ Simulation Environment and Hardware Performance
 Simulation Analysis
 -------------------------------------------------------
 
-Users can directly perform hardware-independent software simulation in Xplorer. The main difference from running on actual hardware lies in the need to select a different LSP. For details, please refer to the Xtensa® Instruction Set Simulator (ISS) User's Guide: <VDSP Installation Path>/xtensa/XtDevTools/downloads/<version>/docs/inst_set_sim_ug.pdf.
+Users can directly perform hardware-independent software simulation in Xplorer. The main difference from running on actual hardware lies in the need to select a different LSP(Linker Support Packages). For details, please refer to the Xtensa® Instruction Set Simulator (ISS) User's Guide: <VDSP Installation Path>/xtensa/XtDevTools/downloads/<version>/docs/inst_set_sim_ug.pdf.
 
 .. _header_vdsp_lsp_select:
 

@@ -12,8 +12,6 @@ Execute the following commands in the Build/Autosar directory in the MCU code re
 
      # If compiling with the GreenHills toolchain
      python build_autosar.py boot j6b
-     # If compiling with the hightec toolchain
-     python build_autosar.py boot j6b hightec
 
 - Release version compilation (while retaining full debug version functionality, but without serial log printing):
 
@@ -21,8 +19,6 @@ Execute the following commands in the Build/Autosar directory in the MCU code re
 
      # If compiling with the GreenHills toolchain
      python build_autosar.py boot j6b release
-     # If compiling with the hightec toolchain
-     python build_autosar.py boot j6b release hightec
 
 After executing the compilation command, SBL will be generated in the ``output/dbg`` directory.
 Serial NonSecure Boot use cmd_load_sbl, cmd_exit, sbl.pkg.

@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="10.4. Debug Information" href="j6_sysdev_hbmem_debug_qnx_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -450,7 +450,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -494,7 +494,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -529,14 +529,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -682,7 +689,7 @@
 </tr>
 <tr class="row-even"><td></td>
 <td><p>hb_mem_get_buffer_process_info</p></td>
-<td><p>Get process PID holding the buffer via virtual addr.</p></td>
+<td><p>Get process PID holding the buffer by  virtual addr.</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>hb_mem_get_buffer_process_info_with_share_id</p></td>
@@ -752,123 +759,111 @@
 <td><p>hb_mem_set_buf_gid</p></td>
 <td><p>Change buffer owner’s GID by fd.</p></td>
 </tr>
-<tr class="row-even"><td></td>
-<td><p>hb_mem_get_heap_size</p></td>
-<td><p>Get heap size</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p>hb_mem_scatter_alloc_com_buf_with_label</p></td>
-<td><p>Alloc memory or share memory</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p>hb_mem_get_buffer_process_cons_info_with_share_id</p></td>
-<td><p>Get consume cnt process information for the specified buffer</p></td>
-</tr>
-<tr class="row-odd"><td><p>Memory Pool: hb_mem_pool.c</p></td>
+<tr class="row-even"><td><p>Memory Pool: hb_mem_pool.c</p></td>
 <td><p>hb_mem_pool_create</p></td>
 <td><p>Create memory pool.</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_pool_destroy</p></td>
 <td><p>Destroy memory pool.</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_pool_alloc_buf</p></td>
 <td><p>Allocate buffer from pool.</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_pool_free_buf</p></td>
 <td><p>Free buffer from pool.</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_pool_get_info</p></td>
 <td><p>Get memory pool info.</p></td>
 </tr>
-<tr class="row-even"><td><p>Shared Memory Pool: hb_mem_share_pool.c</p></td>
+<tr class="row-odd"><td><p>Shared Memory Pool: hb_mem_share_pool.c</p></td>
 <td><p>hb_mem_share_pool_create</p></td>
 <td><p>Create shared memory pool.</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_share_pool_destroy</p></td>
 <td><p>Destroy shared memory pool.</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_share_pool_alloc_buf</p></td>
 <td><p>Allocate buffer from shared memory pool.</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_share_pool_free_buf</p></td>
 <td><p>Free buffer from shared memory pool.</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_share_pool_get_info</p></td>
 <td><p>Get shared memory pool info.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Memory Queue: hb_mem_queue.c</p></td>
+<tr class="row-even"><td><p>Memory Queue: hb_mem_queue.c</p></td>
 <td><p>hb_mem_create_buf_queue</p></td>
 <td><p>Create buffer queue.</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_destroy_buf_queue</p></td>
 <td><p>Destroy buffer queue.</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_dequeue_buf</p></td>
 <td><p>Dequeue available slot from queue.</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_queue_buf</p></td>
 <td><p>Enqueue buffer into queue.</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_request_buf</p></td>
 <td><p>Request buffer from queue.</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_release_buf</p></td>
 <td><p>Free requested buffer.</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_cancel_buf</p></td>
 <td><p>Cancel queue operation.</p></td>
 </tr>
-<tr class="row-even"><td><p>Memory Sharing: hb_mem_share.c</p></td>
+<tr class="row-odd"><td><p>Memory Sharing: hb_mem_share.c</p></td>
 <td><p>hb_mem_import_com_buf</p></td>
 <td><p>Import com_buf.</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_import_graph_buf</p></td>
 <td><p>Import graph_buf.</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_inc_com_buf_consume_cnt</p></td>
 <td><p>Increase com_buf consume count.</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_dec_consume_cnt</p></td>
 <td><p>Decrease consume count.</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_dec_consume_cnt_with_vaddr</p></td>
 <td><p>Decrease consume count by virtual addr.</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_inc_graph_buf_consume_cnt</p></td>
 <td><p>Increase graph_buf consume count.</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_import_com_buf_with_paddr</p></td>
 <td><p>Import com_buf by physical address.</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_import_graph_buf_group</p></td>
 <td><p>Import graphic buffer group.</p></td>
 </tr>
-<tr class="row-even"><td></td>
+<tr class="row-odd"><td></td>
 <td><p>hb_mem_inc_graph_buf_group_consume_cnt</p></td>
 <td><p>Increase graphic buffer group consume count.</p></td>
 </tr>
-<tr class="row-odd"><td></td>
+<tr class="row-even"><td></td>
 <td><p>hb_mem_dma_copy</p></td>
 <td><p>dma copy</p></td>
 </tr>
@@ -889,7 +884,8 @@
 <td><p>CPU frequently reads this memory; the memory will be assigned read attributes.</p></td>
 </tr>
 <tr class="row-even"><td><p>HB_MEM_USAGE_CPU_READ_MASK</p></td>
-<td><p>Used to obtain the mask for read-related attributes; HB_MEM_USAGE_CPU_READ_OFTEN attributetakes precedence over HB_MEM_USAGE_CPU_READ_NEVER.</p></td>
+<td><p>Used to obtain the mask for read-related attributes; HB_MEM_USAGE_CPU_READ_OFTEN attribute
+takes precedence over HB_MEM_USAGE_CPU_READ_NEVER.</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_MEM_USAGE_CPU_WRITE_NEVER</p></td>
 <td><p>CPU will never write to this memory; the memory will not be assigned write attributes.</p></td>
@@ -918,7 +914,8 @@ module; has no effect on memory allocation, used for debugging.</p></td>
 has no effect on memory allocation, used for debugging.</p></td>
 </tr>
 <tr class="row-even"><td><p>HB_MEM_USAGE_HW_STITCH</p></td>
-<td><p>The memory is used by stitch module; has no effect on memory allocation, used for debugging.</p></td>
+<td><p>The memory is used by stitch module; has no effect on memory allocation, used for debugging.
+The J6B does not support Stitch functions; this attribute is included for compatibility purposes only.</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_MEM_USAGE_HW_OPTICAL_FLOW</p></td>
 <td><p>The memory is used by optical flow module; has no effect on memory allocation, used for debugging.</p></td>
@@ -945,13 +942,16 @@ has no effect on memory allocation, used for debugging.</p></td>
 <td><p>The memory is used by IPC module; has no effect on memory allocation, used for debugging.</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_MEM_USAGE_HW_PCIE</p></td>
-<td><p>The memory is used by PCIe module; has no effect on memory allocation, used for debugging.</p></td>
+<td><p>The memory is used by PCIe module; has no effect on memory allocation, used for debugging.
+The J6B does not support PCIe functions; this attribute is included for compatibility purposes only.</p></td>
 </tr>
 <tr class="row-even"><td><p>HB_MEM_USAGE_HW_YNR</p></td>
-<td><p>The memory is used by YNR module; has no effect on memory allocation, used for debugging.</p></td>
+<td><p>The memory is used by YNR module; has no effect on memory allocation, used for debugging.
+The J6B does not support YNR functions; this attribute is included for compatibility purposes only.</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_MEM_USAGE_HW_MASK</p></td>
-<td><p>Used to obtain the mask for hardware-related attributes. Attributes under this mask are mutually exclusive, withdescending priority from top to bottom.
+<td><p>Used to obtain the mask for hardware-related attributes. Attributes under this mask are mutually exclusive, with
+descending priority from top to bottom.
 If multiple attributes or undefined values are set, the default will be “other”.</p></td>
 </tr>
 <tr class="row-even"><td><p>HB_MEM_USAGE_MAP_INITIALIZED</p></td>
@@ -1002,7 +1002,7 @@ and is <strong>not recommended for use</strong>.</p></td>
 <td><p>Allocate memory from Carveout heap2, This is the latest definition and is <strong>recommended for use</strong>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_MEM_USAGE_PRIV_MASK</p></td>
-<td><p>Used to obtain the mask for private attributes. The attributes under this mask are mutually exclusive,with priorities decreasing from top to bottom. If multiple attributes are specified, the one with the highest priority
+<td><p>Used to obtain the mask for private attributes. The attributes under this mask are mutually exclusive, with priorities decreasing from top to bottom. If multiple attributes are specified, the one with the highest priority
 will be selected by default. If the specified value does not match any of the above, the buffer will be allocated
 from the DMA heap by default.</p></td>
 </tr>
@@ -1067,7 +1067,7 @@ from the DMA heap by default.</p></td>
 <h2 id="memory-allocation-principle"><span class="section-number">10.3.5. </span>Memory Allocation Principle<a class="headerlink" href="#memory-allocation-principle" title="Link to this heading">¶</a></h2>
 <p>When allocating memory via the ION driver in Hbmem, it first checks whether the expected heap has sufficient memory.
 If not, allocation from other heap is required. The allocation logic is as follows:
-(cma_reserved=&gt;cma or carveout =&gt;cma or cma).</p>
+(If memory allocation is requested from the cma_reserved heap, and it is insufficient, then memory will be allocated from the cma heap; similarly, if memory allocation is requested from the carveout heap, and it is insufficient, then memory will be allocated from the cma heap).</p>
 </section>
 <section id="header-file-description">
 <h2 id="header-file-description"><span class="section-number">10.3.6. </span>Header File Description<a class="headerlink" href="#header-file-description" title="Link to this heading">¶</a></h2>
@@ -1078,7 +1078,7 @@ If not, allocation from other heap is required. The allocation logic is as follo
 </section>
 <section id="static-and-dynamic-library-description">
 <h2 id="static-and-dynamic-library-description"><span class="section-number">10.3.7. </span>Static and Dynamic Library Description<a class="headerlink" href="#static-and-dynamic-library-description" title="Link to this heading">¶</a></h2>
-<p>The compilation output of libhbmem includes one static library <cite>libhbmemS.a</cite> and two dynamic libraries: <cite>libhbmem.so.1</cite> and <cite>libhbmem.so</cite>.</p>
+<p>The compilation output of libhbmem includes one static library <cite>libhbmem.a</cite> and two dynamic libraries: <cite>libhbmem.so.1</cite> and <cite>libhbmem.so</cite>.</p>
 </section>
 </section>
 
@@ -1129,7 +1129,7 @@ If not, allocation from other heap is required. The allocation logic is as follo
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

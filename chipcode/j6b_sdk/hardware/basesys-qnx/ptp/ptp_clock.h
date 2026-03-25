@@ -200,6 +200,12 @@ struct ptp_pin_desc {
 	unsigned int rsv[5];
 };
 
+typedef struct ptp_shm {
+    bool is_mmap;
+    pid_t pid;
+    void *vaddr;
+} ptp_shm_t;
+
 #define PTP_CLK_MAGIC '='
 
 #define PTP_CLOCK_GETCAPS  _IOR(PTP_CLK_MAGIC, 1, struct ptp_clock_caps)
@@ -228,6 +234,7 @@ struct ptp_pin_desc {
 #define PTP_CLOCK_GETTIME _IOR(PTP_CLK_MAGIC, 19, struct timespec)
 #define PTP_CLOCK_SETTIME _IOW(PTP_CLK_MAGIC, 20, struct timespec)
 #define PTP_CLOCK_ADJTIME _IOWR(PTP_CLK_MAGIC, 21, struct __kernel_timex)
+#define PTP_MMAP_MUNMAP_SHM _IOWR(PTP_CLK_MAGIC, 22, struct ptp_shm)
 
 struct ptp_extts_event {
 	struct ptp_clock_time t; /* Time event occured. */

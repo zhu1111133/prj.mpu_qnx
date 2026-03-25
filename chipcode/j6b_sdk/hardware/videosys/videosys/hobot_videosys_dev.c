@@ -203,11 +203,11 @@ static int32_t videosys_init_resource(struct platform_device *pdev,
 	(void)pm_runtime_enable(&pdev->dev);
 #endif
 
-	snprintf(rst_name, VIDEOSYS_RST_NAME_MAX, "vpu_rst");
+	(void)snprintf(rst_name, sizeof(rst_name), "vpu_rst");
 	for (i = 0; i < MAX_NUM_VPU_RST; i++) {
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 		if (i > 0) {
-			snprintf(rst_name, VIDEOSYS_RST_NAME_MAX, "vpu_rst%d", i);
+			(void)snprintf(rst_name, sizeof(rst_name), "vpu_rst%d", i);
 		}
 #endif
 		videosys->vpu_rst[i] = devm_reset_control_get(&pdev->dev, rst_name);
@@ -219,11 +219,12 @@ static int32_t videosys_init_resource(struct platform_device *pdev,
 		}
 	}
 
-	snprintf(rst_name, VIDEOSYS_RST_NAME_MAX, "jpu_rst");
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	(void)snprintf(rst_name, sizeof(rst_name), "jpu_rst");
 	for (i = 0; i < MAX_NUM_JPU_RST; i++) {
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 		if (i > 0) {
-			snprintf(rst_name, VIDEOSYS_RST_NAME_MAX, "jpu_rst%d", i);
+			(void)snprintf(rst_name, sizeof(rst_name), "jpu_rst%d", i);
 		}
 #endif
 		videosys->jpu_rst[i] = devm_reset_control_get(&pdev->dev, rst_name);
@@ -234,13 +235,16 @@ static int32_t videosys_init_resource(struct platform_device *pdev,
 			return -EINVAL;
 		}
 	}
+#endif
 
 	for (i = 0; i < MAX_NUM_VPU_RST; i++) {
 		videosys_ip_reset(videosys, (uint32_t)i, VIDEOSYS_MODULE_VPU);
 	}
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	for (i = 0; i < MAX_NUM_JPU_RST; i++) {
 		videosys_ip_reset(videosys, (uint32_t)i, VIDEOSYS_MODULE_JPU);
 	}
+#endif
 	return ret;
 }
 

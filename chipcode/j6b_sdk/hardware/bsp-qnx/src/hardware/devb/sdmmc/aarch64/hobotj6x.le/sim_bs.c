@@ -32,7 +32,7 @@ int sim_bs_args( const SIM_HBA * const hba, char *options )
     int           opt;
     static char   *opts[] = { NULL };
 
-    while( options && (*options != '\0') ) {
+    while( (options != NULL) && (*options != '\0') ) {
         opt = getsubopt( &options, opts, &value );
         if( opt == -1 ) {
         }

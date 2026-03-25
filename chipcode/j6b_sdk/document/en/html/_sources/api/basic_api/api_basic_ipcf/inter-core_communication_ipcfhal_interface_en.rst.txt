@@ -35,7 +35,7 @@ Inter-core Communication IPCFHAL - API Return Values
 	#define IPCF_HAL_E_BUFFER_OVERFLOW	9/**< Source address or destination address Buffer overflow*/
 	#define IPCF_HAL_E_ALLOC_FAIL		10/**< Source alloc fail*/
 	#define IPCF_HAL_E_TIMEOUT		11/**< Expired the time out*/
-	#define IPCF_HAL_E_REINIT		12/**< Re initilize*/
+	#define IPCF_HAL_E_REINIT		12/**< Re initialize*/
 	#define IPCF_HAL_E_BUSY			13/**< Busy*/
 	#define IPCF_HAL_E_CHANNEL_INVALID	14/**< Channel is invalid*/
 
@@ -199,7 +199,7 @@ Initialize the IPCFHAL.
 			ret = hb_ipcfhal_send(tx_data, pth_arg->data_len, &pth_arg->ch);
 			if (ret != (int32_t)pth_arg->data_len) {/*return data_len*/
 				printf("Ins[%u]Ch[%u]TxCnt[%u] send failed\n",
-					pth_arg->ch.instance, pth_arg->ch.id, tx_cnt[0])
+					pth_arg->ch.instance, pth_arg->ch.id, tx_cnt[0]);
 			} else {
 				if (tx_cnt[0] % SMP_100CNT == 0) {
 					printf("\tIns[%u]Ch[%u]\tTxCnt[%u]\t-------\n",
@@ -286,7 +286,7 @@ Initialize the IPCFHAL.
 		if (ret < 0) {
 			return ret;
 		} else {
-			printf("ipcfhal verion: %u.%u.%u\n", major, minor, patch);
+			printf("ipcfhal version: %u.%u.%u\n", major, minor, patch);
 		}
 		/*step1: get channel info by json file*/
 		ret = hb_ipcfhal_getchan_byjson(
@@ -368,7 +368,7 @@ hb_ipcfhal_getchan_byjson
 
 [Return Value]
 
-- Success: ≥0.
+- Success: >=0.
 
 - Failure: <0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <ipchal_api_return>`.
 
@@ -401,7 +401,7 @@ hb_ipcfhal_config
 
 [Return Value]
 
-- Success: ≥0.
+- Success: >=0.
 
 - Failure: <0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <ipchal_api_return>`.
 
@@ -462,7 +462,7 @@ hb_ipcfhal_recv
 
 [Parameter Description]
 
-- [IN] length: Maximum buffer length.
+- [IN] length: Maximum receiving buffer length.
 
 - [IN] timeout: 0 means non-blocking, >0 means timeout spent in blocking mode (unit: ms), -1 means blocking.
 
@@ -484,7 +484,9 @@ hb_ipcfhal_recv
 
 Receive messages via IPCFHAL.
 
+[Explanation]
 
+The same channel does not support multi-threaded reception.
 
 [Sample Code]
 
@@ -750,7 +752,7 @@ Initialize IPCF HorizonHal.
 			ret = HorizonHal_IPCF_Send(tx_data, pth_arg->data_len, &pth_arg->ch);
 			if (ret != (int32_t)pth_arg->data_len) {/*return data_len*/
 				printf("Ins[%u]Ch[%u]TxCnt[%u] send failed\n",
-					pth_arg->ch.instance, pth_arg->ch.id, tx_cnt[0])
+					pth_arg->ch.instance, pth_arg->ch.id, tx_cnt[0]);
 			} else {
 				if (tx_cnt[0] % SMP_100CNT == 0) {
 					printf("\tIns[%u]Ch[%u]\tTxCnt[%u]\t-------\n",
@@ -906,7 +908,7 @@ HorizonHal_IPCF_GetChannelbyJson
 
 [Return Value]
 
-- Success: ≥0.
+- Success: >=0.
 
 - Failure: <0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <ipchal_api_return>`.
 
@@ -939,7 +941,7 @@ HorizonHal_IPCF_Config
 
 [Return Value]
 
-- Success: ≥0.
+- Success: >=0.
 
 - Failure: <0, Refer to :ref:`Inter-core Communication IPCFHAL - API Return Values <ipchal_api_return>`.
 
@@ -1003,7 +1005,7 @@ HorizonHal_IPCF_Recv
 
 [Parameter Description]
 
-- [IN] length: Maximum buffer length.
+- [IN] length: Maximum receiving buffer length.
 
 - [IN] timeout: 0 means non-blocking, >0 means timeout spent in blocking mode (unit: ms), -1 means blocking.
 
@@ -1025,7 +1027,9 @@ HorizonHal_IPCF_Recv
 
 IPCF HorizonHal receives messages.
 
+[Explanation]
 
+The same channel does not support multi-threaded reception.
 
 [Sample Code]
 
@@ -1057,8 +1061,6 @@ HorizonHal_IPCF_Deinit
 [Feature Description]
 
 Deinitialize IPCF HorizonHal.
-
-
 
 [Sample Code]
 

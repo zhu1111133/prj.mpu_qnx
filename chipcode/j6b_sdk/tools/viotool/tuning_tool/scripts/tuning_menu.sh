@@ -1,5 +1,3 @@
-#!/bin/sh
-
 # menu for j5 tuning.
 # sourced by run_tuning.sh.
 # -- by lmg 20210521.
@@ -11,13 +9,13 @@ boardid=`hrut_boardid`
 soc_name=`cat /sys/class/boardinfo/soc_name`
 folder=''
 
-if [ $boardid == "0xE8" ]; then
+if [ $boardid = "0xE8" ]; then
 	folder='starfish'
-elif [ $boardid == "0xDB" ]; then
+elif [ $boardid = "0xDB" ]; then
 	folder='brandy'
-elif [ $soc_name == "J6P" ]; then
+elif [ $soc_name = "J6P" ]; then
 	folder='j6p'
-elif [ $soc_name == "J6B" ]; then
+elif [ $soc_name = "J6B" ]; then
 	folder='j6b'
 else
 	folder='j6e'
@@ -63,19 +61,19 @@ setup_case()
 # $8 - rgbir: rgbir/NULL
 setup_feedback()
 {
-	if [ "$8" == "rgbir" ]; then
-		if [ "$7" == "disable" ]; then
+	if [ "$8" = "rgbir" ]; then
+		if [ "$7" = "disable" ]; then
 			setup_case ${folder}/tuning_feedback_ddr_rgbir_isp_common
-		elif [ "$7" == "enable" ]; then
+		elif [ "$7" = "enable" ]; then
 			setup_case ${folder}/tuning_feedback_ddr_rgbir_isp_ynr_common
 			YNR=1
 		else
 			echo "ynr setup error"
 		fi
 	else
-		if [ "$7" == "disable" ]; then
+		if [ "$7" = "disable" ]; then
 			setup_case ${folder}/tuning_feedback_ddr_isp_common
-		elif [ "$7" == "enable" ]; then
+		elif [ "$7" = "enable" ]; then
 			setup_case ${folder}/tuning_feedback_ddr_isp_ynr_common
 			YNR=1
 		else
@@ -86,7 +84,7 @@ setup_feedback()
 	if [ -f ${VPATH}/${VJSON} ]; then
 		if [ ! -z "$1" ]; then
 			json_setval ${VPATH}/${VJSON} width $1
-			if [[ "$7" == "enable"  && "$8" != "rgbir" ]]; then
+			if [ "$7" = "enable" ] && [ "$8" != "rgbir" ]; then
 				json_setval ${VPATH}/${VJSON} src_in_width $1
 				json_setval ${VPATH}/${VJSON} src_in_stride_y $1
 				json_setval ${VPATH}/${VJSON} src_in_stride_uv $1
@@ -98,17 +96,17 @@ setup_feedback()
 		fi
 		if [ ! -z "$2" ]; then
 			json_setval ${VPATH}/${VJSON} height $2
-			if [[ "$7" == "enable" && "$8" != "rgbir" ]]; then
+			if [ "$7" = "enable" ] && [ "$8" != "rgbir" ]; then
 				json_setval ${VPATH}/${VJSON} src_in_height $2
 				json_setval ${VPATH}/${VJSON} ds_roi_region_height $2
 				json_setval ${VPATH}/${VJSON} ds_roi_out_height $2
 			fi
 		fi
 
-		if [ "$8" == "rgbir" ]; then
-			if [ "$3" == "10" ]; then
+		if [ "$8" = "rgbir" ]; then
+			if [ "$3" = "10" ]; then
 				json_setval ${VPATH}/${VJSON} format 43
-			elif [ "$3" == "12" ]; then
+			elif [ "$3" = "12" ]; then
 				json_setval ${VPATH}/${VJSON} format 44
 			fi
 		fi

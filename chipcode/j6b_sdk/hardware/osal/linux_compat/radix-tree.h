@@ -238,10 +238,6 @@ static inline int radix_tree_exception(void *arg)
 	return (int)rc;
 }
 
-static inline void __rcu **idr_get_free(struct radix_tree_root *root,
-			      struct radix_tree_iter *iter, gfp_t gfp,
-			      unsigned long max);
-
 enum {
 	RADIX_TREE_ITER_TAG_MASK = 0x0f,	/* tag index in lower nybble */
 	RADIX_TREE_ITER_TAGGED   = 0x10,	/* lookup tagged slots */
@@ -1103,7 +1099,7 @@ static inline  bool delete_node(struct radix_tree_root *root,
 		if (node->count) {
 			if (node_to_entry(node) ==
 					rcu_dereference_raw(root->xa_head)) {
-				rc |= (true == radix_tree_shrink(root) ? 1U : 0U);
+				rc |= (radix_tree_shrink(root) ? 1U : 0U);
 			}
 			return (rc != 0U);
 		}

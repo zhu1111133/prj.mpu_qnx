@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.11.3. Configuration Description" href="mcu_mcallcdd_port_2_configuration_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -496,6 +496,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -509,7 +516,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -544,14 +551,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -601,8 +615,8 @@
 <section id="assumptions-and-limitations">
 <h2 id="assumptions-and-limitations"><span class="section-number">3.11.2.1. </span>Assumptions and Limitations<a class="headerlink" href="#assumptions-and-limitations" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Each pin of the MCU can be multiplexed for up to four functions. For detailed information, refer to the “intergration” section.</p></li>
-<li><p>The PORT can only configure certain pins for functions such as working voltage, drive strength, schmitt enable, slew rate, etc.</p></li>
+<li><p>Each pin of the MCU can be multiplexed for up to four functions. For detailed information, refer to the “integration” section.</p></li>
+<li><p>The PORT can only configure certain pins for functions such as “Working Voltage”, “Drive Strength”, “Schmitt Enable”, “Slew Rate”, etc.</p></li>
 </ul>
 </section>
 <section id="dependencies">
@@ -627,13 +641,13 @@
 <li><p>McalCdd\Common\Register\inc\Port_Register.h</p></li>
 <li><p>Config\McalCdd\gen\Port\inc\Port_Cfg.h</p></li>
 <li><p>Config\McalCdd\gen\Port\inc\Port_PBcfg.h</p></li>
-<li><p>Config\McalCdd\gen\Port\inc\Port_PBcfg.c</p></li>
+<li><p>Config\McalCdd\gen\Port\src\Port_PBcfg.c</p></li>
 </ul>
 <p>The name of the “gen” directory will be adjusted according to the actual situation</p>
 </section>
 <section id="file-relationship-diagram">
 <h3 id="file-relationship-diagram"><span class="section-number">3.11.2.3.2. </span>File Relationship Diagram<a class="headerlink" href="#file-relationship-diagram" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image01.png" class="align-center" src="../../../_images/image01.png"/>
+<img alt="../../../_images/image08.png" class="align-center" src="../../../_images/image08.png"/>
 </section>
 </section>
 <section id="description">
@@ -649,7 +663,7 @@ Assign various functions to ports and port pins.</p>
 <li><p>PORT needs to complete the overall configuration and initialization of the port structure used in the DIO driver module. The work of the DIO driver will depend on the pins and ports configured by the PORT driver.</p></li>
 </ol>
 <p>The following figure shows the functions of the PORT driver and the structure of the PORT driver and DIO driver. It comes from the AUTOSAR_SWS_PortDriver document.</p>
-<img alt="../../../_images/image112.png" class="align-center" src="../../../_images/image112.png"/>
+<img alt="../../../_images/image150.png" class="align-center" src="../../../_images/image150.png"/>
 </section>
 </section>
 
@@ -700,7 +714,7 @@ Assign various functions to ports and port pins.</p>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

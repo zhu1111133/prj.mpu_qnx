@@ -1,0 +1,10 @@
+.. generated toc file
+
+J6X Platform Basic Debugging Guide
+===================================
+
+.. toctree::
+   :numbered:
+   :caption: Contents:
+
+   ./basic_dynamic_debug_en.rst

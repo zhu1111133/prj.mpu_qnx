@@ -37,5 +37,5 @@ EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/helper/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../osal/linux_compat/
 
 ifeq ($(HR_TARGET_PROJECT),j6b)
-EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/libhb_powman/include
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../install/usr/include/
 endif

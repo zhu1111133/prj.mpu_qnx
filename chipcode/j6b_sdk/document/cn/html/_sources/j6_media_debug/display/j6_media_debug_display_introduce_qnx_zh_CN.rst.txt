@@ -5,7 +5,7 @@ IDE介绍
 J6 IDE架构图
 ---------------
 
-IDE（Image Display Engine）包含图像显示单元（Image Display Unit）、图像数据输出模块（MIPI CSI2 Device）。通过IDU从内存中读取图像数据进行处理，在IDE内部支持像素格式转换和像素结构转换，使IDU的输出数据能够通过MIPI CSI2 Device输出。
+IDE（Image Display Engine）包含图像显示单元（Image Display Unit）、图像数据输出模块（MIPI CSI-2 Device）。通过IDU从内存中读取图像数据进行处理，在IDE内部支持像素格式转换和像素结构转换，使IDU的输出数据能够通过MIPI CSI-2 Device输出。
 
 .. image:: ./media/j6b_image1_zh_CN.png
    :align: center
@@ -16,9 +16,9 @@ IDU支持的功能
 
 -  IDU模块支持1个YUV通道。
 
--  每个通道支持最大输入分辨率为3840x2160。
+-  输入通道支持最大分辨率为3840x2160。
 
--  支持输入Crop功能，支持Crop宽高配置，支持crop顶点坐标配置。
+-  支持输入Crop功能，支持Crop宽高配置，支持Crop顶点坐标配置。
 
 -  YUV图层支持UYVY Interleaved YUV422、VYUY Interleaved
    YUV422、YUYV Interleaved YUV422、YVYU Interleaved YUV422、UV
@@ -31,7 +31,7 @@ IDU支持的功能
 
 -  IDU输出支持格式YUV422。
 
--  最大pixel rate: 400MHz或450MHz，不可调，最大输出分辨率: 3840x2160。
+-  最大pixel rate: BASE版本400MHz，PLUS版本450MHz，均为固定值，不可调整，最大输出分辨率: 3840x2160。
 
 MIPI TX支持的功能
 ------------------------------

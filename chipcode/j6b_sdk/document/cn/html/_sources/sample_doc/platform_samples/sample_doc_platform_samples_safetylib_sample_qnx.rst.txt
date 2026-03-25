@@ -1,16 +1,15 @@
-mcu safetylib sample
+MCU SafetyLib Sample
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 功能概述
 ---------------------------------------------------------------------------------------------------
 
-本文的safetylib sample实现MCU Domain FCHM硬件故障、软件故障的注入和处理，此处主要介绍该sample的实现与使用方法。
+本示例实现MCU Domain FCHM硬件故障、软件故障的注入和处理，此处主要介绍本示例的实现与使用方法。
 
 软件架构说明
 >>>>>>>>>>>>>>>>>>>>>>>>
 
-本sample基于MCU CDD FCHM和SafetyLib实现，在示例OS的task文件中，调用SafetyLib的初始化接口，在ISR文件中，调用
-CF/NCF中断处理函数，并在NCF中断处理函数中，激活NCF下半部task处理函数。
+本示例基于MCU CDD FCHM和SafetyLib实现。
 
 NCF故障注入和处理流程图：
 
@@ -43,7 +42,7 @@ CF实际发生时处理流程图：
 代码路径
 
 .. attention::
-        本sample和MCU主线共代码，无专用特殊代码，其中，FuSa功能实现路径为SafetyLib目录，集成代码为Target目录。
+        本示例和MCU主线共代码，无专用特殊代码，其中，FuSa功能实现路径为SafetyLib目录，集成代码为Target目录。
 
 
 编译
@@ -52,8 +51,7 @@ CF实际发生时处理流程图：
 编译环境
 >>>>>>>>>>>>>>>>>>>>>>>>
 
-编译依赖GreenHill编译器或HighTech编译器。
-
+编译依赖GreenHill编译器。
 
 编译说明
 >>>>>>>>>>>>>>>>>>>>>>>>
@@ -84,7 +82,6 @@ PC串口连接单板MCU串口，启动单板。
 运行指南
 >>>>>>>>>>>>>>>>>>>>>>>>
 
-运行方法
 
 在MCU串口执行命令。
 
@@ -117,8 +114,8 @@ MCU Domain CF测试命令：
 
         horizon:/$ stl_faultinject 1 1 0 //注入Main Domain CF示例
         [010570.529467 0]Inject fault, FchmId:1, ErrCode:1, ErrSrc:0
-        [010570.578461 0][M][time_1: 010570 s, 530 ms] Fchm Info occur (1, 1, 709, 96)
-        [010570.579329 0][M][time_2: 010570 s, 530 ms] 96-1-CF Occur (1, 1, 709), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [010570.578461 0][M][time_1: 010570 s, 530 ms] Fchm Info occur (1, 1, 100, 96)
+        [010570.579329 0][M][time_2: 010570 s, 530 ms] 96-1-CF Occur (1, 1, 100), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
         [010570.580761 0]Customer handle(40, 1, 2)
 
         horizon:/$ stl_faultinject 12 1 0 //注入MCU Domain CF示例
@@ -136,8 +133,13 @@ MCU Domain CF测试命令：
         [010593.639180 0]Customer handle(0, 65535, 1)
 
         故障处理日志中：
-                (1, 1, 709, 96)四个数据，分别为FchmId、ErrCode、FaultSeq、ModuleId。FaultSeq表示当前系统自启动以来，共触发过CF的累计次数
-                96-1-CF/108-1-NCF，96和108表示ModuleId, 1表示EventId
+                CF错误码time_1日志中，字段(1, 1, 100, 96)依次表示FchmId、ErrCode、FaultSeq、ModuleId。
+
+                NCF错误码time_1日志中，字段(12, 2, 27)依次表示FchmId、ErrCode、FaultSeq。
+
+                FaultSeq表示当前系统自启动以来，累计触发CF或NCF的次数。
+
+                96-1-CF/108-1-NCF日志中，96和108表示ModuleId, 1表示EventId。
 
 
 .. attention::
@@ -148,7 +150,7 @@ MCU Domain CF测试命令：
 运行参数说明
 >>>>>>>>>>>>
 
-本stl_faultinject运行参数如下：
+stl_faultinject程序运行参数如下：
 
 ============= ===================================================================== =============== ================
 参数名         说明                                                                    是否必须         备注
@@ -161,5 +163,5 @@ MCU Domain CF测试命令：
 注意事项
 >>>>>>>>
 
-此处sample基于指定平台对故障注入和故障处理进行示例，但实际SafetyLib还支持故障开机自检，Main Domain和MCU Domain心跳，Event存储和外发等功能，
+本示例基于指定平台，展示了故障注入和故障处理的实现，
 更多详细信息，请参考 :doc:`J6X MCU域STL功能和集成介绍 <../../j6_safety/stl/j6_safty_mcu_stl>`。

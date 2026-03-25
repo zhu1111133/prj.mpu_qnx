@@ -239,21 +239,14 @@ To use the Camera module correctly, it needs to be configured correctly. You can
 
 
 .. |image32| image:: media_en/image33.png
-   :width: 5.90625in
-   :height: 1.59375in
+
 .. |image33| image:: media_en/image34.jpeg
-   :width: 5.90625in
-   :height: 1.59375in
+
 .. |image34| image:: media_en/image35.jpeg
-   :width: 5.90625in
-   :height: 1.59375in
+
 .. |image35| image:: media_en/image36.jpeg
-   :width: 5.90625in
-   :height: 1.59375in
+
 .. |image36| image:: media_en/image37.jpeg
-   :width: 5.90625in
-   :height: 1.84375in
+
 .. |image37| image:: media_en/image38.jpeg
-   :width: 5.90625in
-   :height: 1.83333in
 

@@ -21,7 +21,7 @@ The Camera part mainly includes: SENSOR, DESERIAL, POC, and TXSER. The system st
 
 - The user-layer encapsulation is libcam, and its code library is located at: hbre/camsys/libcam.
 
-- The driver layer is implemented by each submodule driver, and the code is located in the kernel: hobot-drivers/camsys.
+- The driver layer is implemented by each submodule driver, and the code is located at: hardware/camsys.
 
 - There are multiple so libraries in libcam, which are used to flexibly adapt to various sensor connection scenarios:
 
@@ -508,7 +508,7 @@ For more information about the MIPI-CSI protocol, refer to the MIPI Alliance's p
 
 J6 MIPI RX
 `````````````````````````````
-J6 has 3 RX devices, and their internal structure is shown below:
+J6 has 2 RX devices, and their internal structure is shown below:
 
 |image23|
 
@@ -520,14 +520,14 @@ RX#  Back-end Module   EMB       To ISP                                 Dump RAW
 ==== ================= ========= ====================================== ================== =============================================== ======= ====================================
 RX0  CIM0: IPI0~1      Support   online ISP0: ctx_id=0~1 / offline 2~9  CIM/ISP can dump   yuv can only be single-channel if it is online  TX0     Independent 4lane
 
-                                                                                                                                                   Up to 4.5Gbps/lane
+                                                                                                                                                   Up to 2.5Gbps/lane
 
                                                                                                                                                    With 2 channel IPI (2VC) connection
 
                                                                                                                                                    Up to 4096pixel wide
 RX4  CMI4: IPI0~3      Support   offline ISP0/1: ctx_id=2~9             CIM/ISP can dump   yuv can only be multi-channel if it is offline  TX0     Independent 4lane
 
-                                                                                                                                                   Up to 4.5Gbps/lane
+                                                                                                                                                   Up to 2.5Gbps/lane
 
                                                                                                                                                    With 4 channel IPI (4VC) connection
 ==== ================= ========= ====================================== ================== =============================================== ======= ====================================
@@ -620,79 +620,65 @@ There are multiple ways to synchronize sensors. To ensure that the output image 
    Peripheral configuration: The debugging can use software trigger_mode, but actual verification requires connecting the peripheral to enable synchronization.
 
 
-.. |image0| image:: media_en/image1.jpeg
-   :width: 5.90625in
-   :height: 1.45833in
-.. |image1| image:: media_en/image2.jpeg
-   :width: 7.16142in
-   :height: 3.20472in
-.. |image2| image:: media_en/image3.jpeg
-   :width: 2.95042in
-   :height: 5.62338in
-.. |image3| image:: media_en/image4.png
-   :width: 6.33333in
-   :height: 5.86467in
-.. |image4| image:: media_en/image5.png
-   :width: 5.1875in
-   :height: 3.88542in
-.. |image5| image:: media_en/image6.png
-   :width: 5.90625in
-   :height: 2.58333in
-.. |image6| image:: media_en/image7.png
-   :width: 5.90625in
-   :height: 2.09375in
-.. |image7| image:: media_en/image8.png
-   :width: 5.90625in
-   :height: 1.64583in
-.. |image8| image:: media_en/image9.png
-   :width: 5.90625in
-   :height: 4.13542in
-.. |image9| image:: media_en/image10.png
-   :width: 5in
-   :height: 3.52083in
-.. |image10| image:: media_en/image11.png
-   :width: 5.90625in
-   :height: 5.52083in
-.. |image11| image:: media_en/image12.png
-   :width: 5.90625in
-   :height: 3.30208in
-.. |image12| image:: media_en/image13.png
-   :width: 5.90625in
-   :height: 3.88542in
-.. |image13| image:: media_en/image14.png
-   :width: 5.90625in
-   :height: 3.75in
-.. |image14| image:: media_en/image15.png
-   :width: 5.90625in
-   :height: 1.98958in
-.. |image15| image:: media_en/image16.png
-   :width: 5.90625in
-   :height: 1.16667in
-.. |image16| image:: media_en/image17.jpeg
-   :width: 5.90625in
-   :height: 2.98958in
-.. |image17| image:: media_en/image18.png
-   :width: 5.90625in
-   :height: 6.03125in
-.. |image18| image:: media_en/image19.png
-   :width: 5.90625in
-   :height: 3.57292in
-.. |image19| image:: media_en/image20.png
-   :width: 5.90625in
-   :height: 1.46875in
-.. |image20| image:: media_en/image21.png
-   :width: 5.90625in
-   :height: 1.03125in
-.. |image21| image:: media_en/image22.png
-   :width: 5.79167in
-   :height: 3.40164in
-.. |image22| image:: media_en/image23.png
-   :width: 5.90625in
-   :height: 1.95833in
-.. |image23| image:: media_en/image24_j6b.png
-   :width: 5.90625in
-   :height: 4.32292in
-.. |image24| image:: media_en/image25.jpeg
-   :width: 6.96132in
-   :height: 5.09375in
+.. |image0| image:: media_en/image1_6b.png
 
+.. |image1| image:: media_en/image2.jpeg
+
+.. |image2| image:: media_en/image3.jpeg
+
+.. |image3| image:: media_en/image4.png
+
+.. |image4| image:: media_en/image5.png
+
+.. |image5| image:: media_en/image6.png
+
+.. |image6| image:: media_en/image7.png
+
+.. |image7| image:: media_en/image8.png
+
+
+.. |image8| image:: media_en/image9.png
+
+.. |image9| image:: media_en/image10.png
+
+.. |image10| image:: media_en/image11.png
+
+
+.. |image11| image:: media_en/image12.png
+
+
+.. |image12| image:: media_en/image13.png
+
+
+.. |image13| image:: media_en/image14.png
+
+.. |image14| image:: media_en/image15.png
+
+
+.. |image15| image:: media_en/image16.png
+
+
+.. |image16| image:: media_en/image17.jpeg
+
+
+.. |image17| image:: media_en/image18.png
+
+
+.. |image18| image:: media_en/image19.png
+
+
+.. |image19| image:: media_en/image20.png
+
+
+.. |image20| image:: media_en/image21.png
+
+.. |image21| image:: media_en/image22.png
+
+
+.. |image22| image:: media_en/image23.png
+
+
+.. |image23| image:: media_en/image24_j6b.png
+
+
+.. |image24| image:: media_en/image25.jpeg

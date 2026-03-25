@@ -1,6 +1,6 @@
 .. generated toc file
 
-Efuse介绍
+eFuse介绍
 ==========
 
 .. toctree::

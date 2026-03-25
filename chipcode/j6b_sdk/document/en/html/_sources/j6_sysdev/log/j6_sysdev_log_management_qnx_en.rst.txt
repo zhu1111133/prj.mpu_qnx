@@ -40,7 +40,7 @@ Log Process
 
    -  remoteproc_log: hrut_remoteproc_log, hsm_log, optee_log processes
 
-      -  Retrieves log information from MCU, DSP, BL31, BPU, HSM, and OPTEE via the remoteproc node and writes it into files.
+      -  Retrieves log information from MCU, DSP, BL31, BPU, HSM, and OP-TEE via the remoteproc node and writes it into files.
 
    -  Log management: hobot-log and hobot-log-rename.py
 

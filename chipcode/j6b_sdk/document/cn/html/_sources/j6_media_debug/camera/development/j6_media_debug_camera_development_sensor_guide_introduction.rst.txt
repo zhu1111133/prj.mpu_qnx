@@ -28,6 +28,5 @@ PYM    Pyramid                                金字塔处理模块: 图像缩�
 GDC    Geometric Distortion Correction        几何畸变校正模块
 VPF    Video Process Framework(VIN+ISP+PYM..) 视频处理管理模块
 VIO    Video In/Out (VIN+VPM)                 视频输入/输出模块
-STITCH Stitch hardware Module                 图像拼接处理模块
 CAMSYS Camera System (Camera+VPF)             相机图像系统
 ====== ====================================== ==========================================

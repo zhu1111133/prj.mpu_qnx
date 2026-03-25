@@ -1,6 +1,8 @@
 Camera Access Verification
 **************************
 
+Hardware Environment Setup
+============================
 
 For the J6B Evm hardware platform, the terminal connection definitions are as follows:
 
@@ -44,7 +46,7 @@ Please provide the specific command or further text for translation.
 
 .. code:: bash
 
-    app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c ./4V_4xISX031_RX4/hb_j6dev.json -v ./4V_4xISX031_RX4/vpm_config.json -r 10 -t b25
+    /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c ./4V_4xISX031_RX4/hb_j6dev.json -v ./4V_4xISX031_RX4/vpm_config.json -r 10 -t b25
 
 The following is the normal log for 1Vcase:
 

@@ -1,8 +1,9 @@
-/*
- *    COPYRIGHT NOTICE
- *    Copyright 2020 Horizon Robotics, Inc.
- *    All rights reserved.
- */
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2019 -2023, Horizon Robotics Co., Ltd.
+ *                   All rights reserved.
+ ***/
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -52,7 +53,7 @@ int main(int argc, char **argv)
 	char log[32] = { 0 };
 	char *addr = NULL;
 	char *p;
-	int i = 0;
+	unsigned int i = 0;
 	int ret;
 	FILE* outfile;
         int mac_offset;
@@ -149,7 +150,7 @@ int main(int argc, char **argv)
 
 		p = strtok(addr, ":");
 		while (p != NULL) {
-			if (i == 6) {
+			if (i == (unsigned int)6) {
 				printf("Error: invalid MAC value %s !\n", addr);
 				help();
                 veeprom_exit();

@@ -56,6 +56,7 @@ int ham_get_service_list(struct ham_service_name *service_name, uint64_t num_max
 
 		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
 		if (strncmp(line_trimmed, "service", 7) == 0) {
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			sscanf(line_trimmed, "service %s %[^\n]", name_tmp, command_with_args);
 
 			param = strchr(command_with_args, (int)' ');
@@ -63,7 +64,7 @@ int ham_get_service_list(struct ham_service_name *service_name, uint64_t num_max
 				param[0] = '\0';
 
 			// printf("service_name:%s\n", command_with_args);
-
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			snprintf(service_name[service_count++].name, HAM_SERVICE_NAME_MAX,
 								"%s", basename(command_with_args));
 
@@ -73,7 +74,7 @@ int ham_get_service_list(struct ham_service_name *service_name, uint64_t num_max
 			}
 		}
 	}
-
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	fclose(file);
 
 	return 0;

@@ -7,4 +7,5 @@
    :caption: Contents:
 
    ./power_management_0_introduction.rst
+   ./power_management_1_api_v2.rst
    ./power_management_2_integration.rst

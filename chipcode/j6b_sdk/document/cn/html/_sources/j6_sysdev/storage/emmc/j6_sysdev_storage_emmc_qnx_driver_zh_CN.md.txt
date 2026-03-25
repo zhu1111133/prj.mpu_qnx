@@ -1,6 +1,6 @@
 # QNX使用eMMC
 
-J6X qnx 系统原生支持eMMC驱动，通过以下命令可以初始化eMMC并加载eMMC的分区：
+J6X QNX 系统原生支持eMMC驱动，通过以下命令可以初始化eMMC并加载eMMC的分区：
 
 ```
 devb-sdmmc-hobotj6x sdio addr=0x2500e200,irq=132,emmc blk naming=0#@ &
@@ -16,13 +16,13 @@ naming=0#@        Set the partition name with GPT part name
 
 ```
 
-关于devb-sdmmc-hobotj6x程序的使用说明，可以参考qnx源码中的~/hardware/bsp-qnx/src/hardware/devb/sdmmc/devb-sdmmc.use。
+关于devb-sdmmc-hobotj6x程序的使用说明，可以参考QNX源码中的~/hardware/bsp-qnx/src/hardware/devb/sdmmc/devb-sdmmc.use。
 
 
 
 - 驱动能力的修改
 
-  在qnx使用eMMC之前，uboot已经初始化过eMMC并配置过驱动强度。当需要修改驱动强度时可以直接修改uboot mmc pinmux 驱动中涉及驱动强度的部分。
+  在QNX使用eMMC之前，uboot已经初始化过eMMC并配置过驱动强度。当需要修改驱动强度时可以直接修改U-Boot eMMC pinmux 驱动中涉及驱动强度的部分。
 
   代码位置：uboot/drivers/mmc/hobot_mmc_pinmux.h
 

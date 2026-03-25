@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -1430,7 +1431,7 @@ void camera_debug_i2c_record(uint8_t bus, uint8_t addr, uint8_t op,
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define camera_debug_do_pr(fp, do_pr, fmt, ...) do { \
 		if (fp != NULL) \
-			fprintf(fp, fmt, ##__VA_ARGS__); \
+			(void)fprintf(fp, fmt, ##__VA_ARGS__); \
 		else \
 			do_pr(fmt, ##__VA_ARGS__); \
 	} while(0)
@@ -1869,7 +1870,7 @@ static void camera_debug_get_proc_info(int32_t *pid, char *name, uint32_t size)
 		}
 	}
 #elif defined __QNX__
-	sprintf(proc_file_path, "/proc/%d/exefile", npid);
+	(void)sprintf(proc_file_path, "/proc/%d/exefile", npid);
 	fp = fopen(proc_file_path, "r");
 	if (fp == NULL)
 		return;
@@ -1883,7 +1884,7 @@ static void camera_debug_get_proc_info(int32_t *pid, char *name, uint32_t size)
 		pname[strcspn(pname, "\n")] = '\0'; // remove the trailing newline
 		strncpy(name, pname, ((uint64_t)size - (uint64_t)1U));
 	}
-	fclose(fp);
+	(void)fclose(fp);
 
 	return;
 }
@@ -2072,14 +2073,14 @@ void camera_debug_dump(const char *file_ptr)
 #else
 	if (file_ptr == NULL) {
 		/* auto gen dump file name */
-		snprintf(file_name, sizeof(file_name), "%s/camdump-%s-%d-%ld.log",
+		(void)snprintf(file_name, sizeof(file_name), "%s/camdump-%s-%d-%ld.log",
 			CAM_CONFIG_DEBUG_DUMP_PATH, p_name, pid, cur_us);
 	} else if ((file_ptr[0] == '.') || (file_ptr[0] == '/')) {
 		/* this file */
 		strncpy(file_name, file_ptr, sizeof(file_name) - 1U);
 	} else {
 		/* path add file */
-		snprintf(file_name, sizeof(file_name), "%s/%s",
+		(void)snprintf(file_name, sizeof(file_name), "%s/%s",
 			CAM_CONFIG_DEBUG_DUMP_PATH, file_ptr);
 	}
 #endif

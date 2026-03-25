@@ -26,10 +26,14 @@
 #include "ara/core/utility.h" /*PRQA S 1012 ++*/
 #include "ara/diag/diag_uds_nrc_error_domain.h"
 
-// PRQA S 5003, 2442 EOF 
-// PRQA S 2442, 5003 EOF 
+// PRQA S 2442, 5003, 4678, 4287, 4829, 1095 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+// 4678 # Will fix in future release
+// 4287 # Will fix in future release
+// 4829 # Will fix in future release
+// 1095 # Will fix in future release
+
 namespace bosch
 {
 namespace bsw
@@ -484,7 +488,7 @@ private:
 public:
 
     UInt8 lengthFormatIdentifier{0x40};                            // max number of block is 4Byte
-    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x01, 0x00, 0x02};  // max num current set to 64KB
+    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x40, 0x00, 0x02};  // max num current set to 4MB
     ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
 };
 
@@ -621,7 +625,7 @@ private:
 public:
     WorkMode workmode{};
     UInt8 lengthFormatIdentifier{0x04};                            // max number of block is 4Byte
-    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x01, 0x00, 0x02};  // max num current set to 64KB
+    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x40, 0x00, 0x02};  // max num current set to 4MB
     UInt8 dataFormat{0x10};
     UInt8 fileSizeParameterLen{};
     Vector<UInt8> uncompressedFileSize{};

@@ -141,6 +141,24 @@ DumpData
 | **Available via:** |                                                     |
 +--------------------+-----------------------------------------------------+
 
+MPU_Access_Permission
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
++--------------------+-----------------------------------------------------+
+| **Name:**          | MPU_Access_Permission                               |
++--------------------+-----------------------------------------------------+
+| **Type:**          | struct                                              |
++--------------------+-----------------------------------------------------+
+| **Range:**         | Implementation specific                             |
++--------------------+-----------------------------------------------------+
+| **Description:**   | struct to store  access permission                  |
++--------------------+-----------------------------------------------------+
+|                    | MPU.h                                               |
+|                    |                                                     |
+| **Available via:** |                                                     |
++--------------------+-----------------------------------------------------+
+
+
 函数定义
 ----------------------
 
@@ -156,7 +174,7 @@ MPU_Init
 |                 |Instance);              |                         |
 |                 |                        |                         |
 +-----------------+------------------------+-------------------------+
-| **Source**      | Autosar                |                         |
+| **Source**      | AUTOSAR                |                         |
 +-----------------+------------------------+-------------------------+
 |                 | Synchronous            |                         |
 | **Sync/Async**  |                        |                         |
@@ -166,7 +184,7 @@ MPU_Init
 +-----------------+------------------------+-------------------------+
 | **Parameters    | Instance               |represents Which MPU     |
 | (in)**          |                        |controller to            |
-|                 |                        |be configured            |
+|                 |                        |be initialized           |
 +-----------------+------------------------+-------------------------+
 | **Parameters    | None                   |                         |
 | (inout)**       |                        |                         |
@@ -178,7 +196,7 @@ MPU_Init
 | value**         |                        |                         |
 |                 |                        |E_NOT_OK: MPU init failed|
 +-----------------+------------------------+-------------------------+
-|                 | just check MPU constroller                       |
+|                 | just check MPU controller                        |
 | **Description** | is support, with no actual functionality         |
 +-----------------+------------------------+-------------------------+
 | **Available     | MPU.h                  |                         |
@@ -196,7 +214,7 @@ MPU_Deinit
 |                 |MPU_Controller          |                               |
 |                 |Instance);              |                               |
 +-----------------+------------------------+-------------------------------+
-| **Source**      | Autosar                |                               |
+| **Source**      | AUTOSAR                |                               |
 +-----------------+------------------------+-------------------------------+
 |                 | Synchronous            |                               |
 | **Sync/Async**  |                        |                               |
@@ -218,7 +236,7 @@ MPU_Deinit
 | value**         |                        |                               |
 |                 |                        |E_NOT_OK: MPU deinit failed    |
 +-----------------+------------------------+-------------------------------+
-|                 | just check MPU constroller                             |
+|                 | just check MPU controller                              |
 | **Description** | is support, with no actual functionality               |
 +-----------------+------------------------+-------------------------------+
 | **Available     | MPU.h                  |                               |
@@ -236,7 +254,7 @@ MPU_EnableController
 |                 |MPU_Controller          |                                        |
 |                 |Instance);              |                                        |
 +-----------------+------------------------+----------------------------------------+
-| **Source**      | Autosar                |                                        |
+| **Source**      | AUTOSAR                |                                        |
 +-----------------+------------------------+----------------------------------------+
 |                 | Synchronous            |                                        |
 | **Sync/Async**  |                        |                                        |
@@ -276,7 +294,7 @@ MPU_DisableController
 |                 |MPU_Controller          |                                       |
 |                 |Instance);              |                                       |
 +-----------------+------------------------+---------------------------------------+
-| **Source**      | Autosar                |                                       |
+| **Source**      | AUTOSAR                |                                       |
 +-----------------+------------------------+---------------------------------------+
 |                 | Synchronous            |                                       |
 | **Sync/Async**  |                        |                                       |
@@ -286,7 +304,7 @@ MPU_DisableController
 +-----------------+------------------------+---------------------------------------+
 | **Parameters    | Instance               |represents Which MPU                   |
 | (in)**          |                        |controller to                          |
-|                 |                        |be enable                              |
+|                 |                        |be disabled                            |
 +-----------------+------------------------+---------------------------------------+
 | **Parameters    | None                   |                                       |
 | (inout)**       |                        |                                       |
@@ -317,7 +335,7 @@ MPU_EnableRegion
 |                 |Instance,               |                                    |
 |                 |uint8 RegionIndex);     |                                    |
 +-----------------+------------------------+------------------------------------+
-| **Source**      | Autosar                |                                    |
+| **Source**      | AUTOSAR                |                                    |
 +-----------------+------------------------+------------------------------------+
 |                 | Synchronous            |                                    |
 | **Sync/Async**  |                        |                                    |
@@ -362,7 +380,7 @@ MPU_DisableRegion
 |                 |Instance,               |                                        |
 |                 |uint8 RegionIndex);     |                                        |
 +-----------------+------------------------+----------------------------------------+
-| **Source**      | Autosar                |                                        |
+| **Source**      | AUTOSAR                |                                        |
 +-----------------+------------------------+----------------------------------------+
 |                 | Synchronous            |                                        |
 | **Sync/Async**  |                        |                                        |
@@ -410,7 +428,7 @@ MPU_SetRegionAddr
 |                 |uint32 StartAddr,       |                                                    |
 |                 |uint32 EndAddr );       |                                                    |
 +-----------------+------------------------+----------------------------------------------------+
-| **Source**      | Autosar                |                                                    |
+| **Source**      | AUTOSAR                |                                                    |
 +-----------------+------------------------+----------------------------------------------------+
 |                 | Synchronous            |                                                    |
 | **Sync/Async**  |                        |                                                    |
@@ -463,7 +481,7 @@ MPU_SetRegionAccessPermission
 |                 |uint8 RegionIndex,             |                                               |
 |                 |MPU_Access_Permission AP);     |                                               |
 +-----------------+-------------------------------+-----------------------------------------------+
-| **Source**      | Autosar                       |                                               |
+| **Source**      | AUTOSAR                       |                                               |
 +-----------------+-------------------------------+-----------------------------------------------+
 |                 | Synchronous                   |                                               |
 | **Sync/Async**  |                               |                                               |
@@ -511,7 +529,7 @@ MPU_SelectRegiontAttr
 |                 |uint8 RegionIndex,             |                                          |
 |                 |AttrIndex AttrNum);            |                                          |
 +-----------------+-------------------------------+------------------------------------------+
-| **Source**      | Autosar                       |                                          |
+| **Source**      | AUTOSAR                       |                                          |
 +-----------------+-------------------------------+------------------------------------------+
 |                 | Synchronous                   |                                          |
 | **Sync/Async**  |                               |                                          |
@@ -560,7 +578,7 @@ MPU_SetRegionShareability
 |                 |uint8 RegionIndex,             |                                          |
 |                 |MPU_Shareability SH);          |                                          |
 +-----------------+-------------------------------+------------------------------------------+
-| **Source**      | Autosar                       |                                          |
+| **Source**      | AUTOSAR                       |                                          |
 +-----------------+-------------------------------+------------------------------------------+
 |                 | Synchronous                   |                                          |
 | **Sync/Async**  |                               |                                          |
@@ -610,7 +628,7 @@ MPU_SetRegionExecutable
 |                 |uint8 RegionIndex,             |                                          |
 |                 |MPU_Execute EX);               |                                          |
 +-----------------+-------------------------------+------------------------------------------+
-| **Source**      | Autosar                       |                                          |
+| **Source**      | AUTOSAR                       |                                          |
 +-----------------+-------------------------------+------------------------------------------+
 |                 | Synchronous                   |                                          |
 | **Sync/Async**  |                               |                                          |
@@ -638,7 +656,7 @@ MPU_SetRegionExecutable
 +-----------------+-------------------------------+------------------------------------------+
 | **Return        | Std_ReturnType                |E_OK: set region executable OK            |
 | value**         |                               |                                          |
-|                 |                               |E_NOT_OK: set region executable OK failed |
+|                 |                               |E_NOT_OK: set region executable failed    |
 +-----------------+-------------------------------+------------------------------------------+
 |                 | this will set the executable attribute for                               |
 | **Description** | the MPU Controller's corresponding region                                |
@@ -659,7 +677,7 @@ MPU_Dump
 |                 |MPU_Dump_Type DumpType,        |                               |
 |                 |DumpData \*OutData);           |                               |
 +-----------------+-------------------------------+-------------------------------+
-| **Source**      | Autosar                       |                               |
+| **Source**      | AUTOSAR                       |                               |
 +-----------------+-------------------------------+-------------------------------+
 |                 | Synchronous                   |                               |
 | **Sync/Async**  |                               |                               |
@@ -674,12 +692,12 @@ MPU_Dump
 | **Parameters    | DumpType                      |which data type to be          |
 | (in)**          |                               |dump                           |
 +-----------------+-------------------------------+-------------------------------+
-| **Parameters    | EX                            |store the dump data            |
+| **Parameters    | OutData                       |store the dump data            |
 | (inout)**       |                               |                               |
 +-----------------+-------------------------------+-------------------------------+
 | **Return        | Std_ReturnType                |E_OK: dump OK                  |
 | value**         |                               |                               |
-|                 |                               |E_NOT_OK: dump failed failed   |
+|                 |                               |E_NOT_OK: dump failed          |
 +-----------------+-------------------------------+-------------------------------+
 |                 | this will dump the data from MPU                              |
 | **Description** | corresponding to the type                                     |

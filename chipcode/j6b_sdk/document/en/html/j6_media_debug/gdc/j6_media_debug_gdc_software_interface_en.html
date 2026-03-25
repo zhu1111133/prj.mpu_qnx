@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="6.3. Application scenarios" href="j6_media_debug_gdc_application_scenario_scheme_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -430,7 +430,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -465,14 +465,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -564,7 +571,7 @@ For detailed explanations, refer to <a class="reference internal" href="../../ap
 <h3 id="feedback-process"><span class="section-number">6.2.2.1. </span>Feedback Process<a class="headerlink" href="#feedback-process" title="Link to this heading">¶</a></h3>
 <p>Feedback process, refers to the process of reading a file from the system storage and using it as the input image for GDC processing. The typical call flow diagram is as follows:</p>
 <img alt="" class="align-center" src="../../_images/gdc_feedback_flow.png"/>
-<p>The difference between using the custom GDC configuration and the default configuration is that the content of hb_vio_set_gdc_cfg is directly passed through the interface without the need for the hb_vio_set_gdc_cfg function. The core processing function hb_vio_run_gdc is replaced with hb_vio_run_gdc_adv.</p>
+<p>The main difference between hb_vio_run_gdc_adv and hb_vio_run_gdc lies in that the former can simultaneously complete the tasks of the hb_vio_set_gdc_cfg interface.</p>
 <p>The call flow diagram is as follows:</p>
 <img alt="" class="align-center" src="../../_images/gdc_feedback_selfcfg_flow.png"/>
 <p>The call flow diagram for using custom GDC configuration, along with the allocation of output buffer by the layer, is as follows:</p>
@@ -1223,7 +1230,7 @@ src_img_info, hb_vio_buffer_t * dst_img_info, int32_t rotate)</strong></p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>HB_VIO_GDC_SET_CF</p></td>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
 <td><p>The pointer to the input GDC configuration memory is null.</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
@@ -1308,7 +1315,7 @@ uint64_t cfg_size)</strong></p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>HB_VIO_GDC_SET_CF</p></td>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
 <td><p>The pointer to the input GDC configuration memory is null.</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
@@ -1343,7 +1350,7 @@ cfg_buf, uint64_t cfg_size)</strong></p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>HB_VIO_GDC_SET_CF</p></td>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
 <td><p>The pointer to the input GDC configuration memory is null.</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
@@ -1382,7 +1389,7 @@ int32_t rotate)</strong></p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>HB_VIO_GDC_SET_CF</p></td>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
 <td><p>The pointer to the input GDC configuration memory is null.</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
@@ -1436,7 +1443,7 @@ hb_vio_buffer_t *dst_img_info, int32_t rotate)</strong></p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>HB_VIO_GDC_SET_CF</p></td>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
 <td><p>The pointer to the input GDC configuration memory is null.</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
@@ -1493,7 +1500,7 @@ hb_vio_buffer_t *dst_img_info, int32_t rotate)</strong></p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>HB_VIO_GDC_SET_CF</p></td>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
 <td><p>The pointer to the input GDC configuration memory is null.</p></td>
 </tr>
 <tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
@@ -1618,7 +1625,7 @@ For the instructions of each mode, please refer to <a class="reference internal"
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

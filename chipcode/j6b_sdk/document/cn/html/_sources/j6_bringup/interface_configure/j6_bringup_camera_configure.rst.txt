@@ -4,7 +4,7 @@ Camera接入适配
 MIPI设备使能
 ============
 
-在J6X qnx 工程目录hardware/camsys/main/camsys.h 里面配置mipi设备相关config
+在J6X qnx 工程目录hardware/camsys/main/camsys.h 里面配置MIPI设备相关config
 
 .. code:: c
 
@@ -257,7 +257,7 @@ DTS文件位于仓库代码 hbbin/qnxdts 目录
 	};
 
 .. note::
-	不同的硬件设计，会有不同的板级适配，如J6B Plus Evm为: hbbin/qnxdts/hobot-j6b-evm-plus-camsys.dtsi，其他新增硬件可参考该配置自定义生成并引用。。
+	不同的硬件设计，会有不同的板级适配，如J6B Plus Evm为: hbbin/qnxdts/hobot-j6b-evm-plus-camsys.dtsi，其他新增硬件可参考该配置自定义生成并引用。
 
 Camera
 =========

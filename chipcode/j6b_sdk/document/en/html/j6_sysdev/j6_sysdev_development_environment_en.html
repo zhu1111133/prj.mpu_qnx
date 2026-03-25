@@ -61,7 +61,7 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="3. Building and Image Generation" href="build/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -192,7 +192,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -325,7 +325,7 @@
     <li class="md-nav__item">
     
     
-      <a href="soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -416,7 +416,7 @@
     <li class="md-nav__item">
     
     
-      <a href="recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -460,7 +460,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -495,14 +495,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -551,12 +558,12 @@
             
   <section id="development-environment-preparation">
 <h1 id="j6-sysdev-j6-sysdev-development-environment-en--page-root"><span class="section-number">2. </span>Development Environment Preparation<a class="headerlink" href="#j6-sysdev-j6-sysdev-development-environment-en--page-root" title="Link to this heading">¶</a></h1>
-<p>The source code supports both Docker containers and local environments for compilation and packaging. The toolchain is provided in the library. To compile using Docker, you need a host machine capable of running Docker containers and the Docker image.</p>
+<p>The source code supports both Docker containers and local environments for compilation and packaging. The toolchain is provided in the source code library. To compile using Docker, you need a host machine capable of running Docker containers and the Docker image.</p>
 <p>When compiling their own source code into applications using AppSDK, customers can use the toolchain provided in the AppSDK.</p>
 <p>Recommended development environment versions:</p>
 <ul class="simple">
-<li><p>Host OS version: ≥ ubuntu22.04</p></li>
-<li><p>Docker version: ≥ 24.0.0</p></li>
+<li><p>Host OS version: &gt;= ubuntu22.04</p></li>
+<li><p>Docker version: &gt;= 24.0.0</p></li>
 </ul>
 <section id="docker-environment-compilation">
 <h2 id="docker-environment-compilation"><span class="section-number">2.1. </span>Docker Environment Compilation<a class="headerlink" href="#docker-environment-compilation" title="Link to this heading">¶</a></h2>
@@ -604,7 +611,7 @@ rsync<span class="w"> </span>lz4<span class="w"> </span>u-boot-tools<span class=
 <p>The Python environment must be version 3.8 or later. Required libraries include:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cat<span class="w"> </span>requirements.txt
 <span class="nv">cffi</span><span class="o">==</span><span class="m">1</span>.15.1
-<span class="nv">cryptography</span><span class="o">=</span><span class="m">42</span>.0.8
+<span class="nv">cryptography</span><span class="o">==</span><span class="m">42</span>.0.8
 <span class="nv">progressbar</span><span class="o">==</span><span class="m">2</span>.5
 <span class="nv">pycparser</span><span class="o">==</span><span class="m">2</span>.21
 <span class="nv">pyelftools</span><span class="o">==</span><span class="m">0</span>.29
@@ -636,17 +643,17 @@ ln<span class="w"> </span>-sf<span class="w"> </span>/opt/build-python3-env<span
 </section>
 <section id="qcc-toolchain-description">
 <h2 id="qcc-toolchain-description"><span class="section-number">2.3. </span>qcc Toolchain Description<a class="headerlink" href="#qcc-toolchain-description" title="Link to this heading">¶</a></h2>
-<p>Most modules in the build environment are compiled using the QNX 8.0.2 toolchain. Please download it from BlackBerry’s Software Center according to the Patchlist in SDK.</p>
-<p>Note: For latest version, parallel compilation is enabled. You need to comment out <cite>unset PYTHONPATH</cite> in the <cite>build_tools/Compiler/qnx800/qnxsdp-env.sh</cite> file. Otherwise, QNX will corrupt Horizon’s Python environment variables.</p>
+<p>Most modules in the build environment are compiled using the QNX-official 8.0.2 toolchain. Please download it from BlackBerry’s Software Center according to the Patchlist in SDK.</p>
+<p>Note: For latest version, parallel compilation is enabled. You need to comment out the <cite>unset PYTHONPATH</cite> line in the <cite>build_tools/Compiler/qnx800/qnxsdp-env.sh</cite> file. Otherwise, QNX will break Horizon’s Python environment variables.</p>
 </section>
 <section id="gcc-toolchain-description">
 <h2 id="gcc-toolchain-description"><span class="section-number">2.4. </span>gcc Toolchain Description<a class="headerlink" href="#gcc-toolchain-description" title="Link to this heading">¶</a></h2>
 <p>Some modules in the build environment (e.g., U-Boot) use the gcc 12.2 toolchain. It can be downloaded from the ARM official website: <a class="reference external" href="https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads">https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads</a>.</p>
-<p>The ARM-provided gcc toolchain is compatible with many server systems. Horizon’development server uses Ubuntu. Toolchains extracted from Debian may have stability issues.</p>
+<p>The ARM-provided gcc toolchain is compatible with many server systems. The development server of horizon is Ubuntu. Toolchains extracted from Debian may have stability issues.</p>
 </section>
 <section id="appsdk-application-compilation">
 <h2 id="appsdk-application-compilation"><span class="section-number">2.5. </span>AppSDK Application Compilation<a class="headerlink" href="#appsdk-application-compilation" title="Link to this heading">¶</a></h2>
-<p>The following shows the AppSDK directory structure compiled using the QNX 8.0.2 cross-compilation toolchain:</p>
+<p>The following shows the AppSDK directory structure compiled using the QNX-official 8.0.2 cross-compilation toolchain:</p>
 <blockquote>
 <div><p>├── Appsdk.7z</p>
 <p>├── bin</p>
@@ -709,7 +716,7 @@ lib: Stores dynamic libraries.</p>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

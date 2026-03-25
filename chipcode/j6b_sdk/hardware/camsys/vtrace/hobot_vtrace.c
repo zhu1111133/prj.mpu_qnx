@@ -659,7 +659,7 @@ static int32_t vtrace_cdev_init(vtrace_cdev_s *vcdev)
 	int ret = 0;
 	struct device *devf = NULL;
 
-	snprintf(vcdev->name, sizeof(vcdev->name), "%s", VTRACE_NAME);
+	(void)snprintf(vcdev->name, sizeof(vcdev->name), "%s", VTRACE_NAME);
 	ret = alloc_chrdev_region(&vcdev->devt, 0, 1, vcdev->name);
 	if (!ret) {
 		vcdev->major = MAJOR(vcdev->devt);

@@ -9,19 +9,19 @@ PC Environment Setup
 Serial Port / Network Port Connection Software
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The PC connected to the development board needs to be equipped with software that can communicate with the board:
+The PC needs to be equipped with software that supports the following two communication methods to achieve connection with the development board:
 
-- via USB through the serial port;
+- Communicate with the development board through USB serial port.
 
-- via the network port using the SSH protocol.
+- Communicate with the development board via SSH protocol through the network port.
 
-When using Windows to connect to the J6X, Please note the following matters:
+When using Windows to connect J6X development board via serial port, Please note the following matters:
 
 1. Need to install the corresponding driver, driver download link: \ http://www.ftdichip.cn/Drivers/VCP.htm\ .
 
-2. the correshe COM ports are numbered starting from one, the third one is used for acore, the last one is used for mcu.
+2. Four COM ports identified after driver installation, the corresponding COM ports are numbered starting from one, the third one is used for ACORE, the last one is used for MCU.
 
-3. serial port baudrate: 921600.
+3. Serial port baudrate: 921600.
 
 Horizon Burning Tool
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -67,7 +67,7 @@ Configure the PC's IP address as xx.xx.xx.xx, preferably in the same subnet as t
 
 .. code:: shell
 
-	ifconfig xx.xx.xx.xx
+	ifconfig {eth_device} xx.xx.xx.xx
 
 Restart the TFTP server and apply the configuration:
 
@@ -94,8 +94,8 @@ In some network environments, the MAC address needs to be set. You can use the f
 
 .. code:: shell
 
-	env del -f ethaddr
-	setenv ethaddr xx:xx:xx:xx:xx:xx
+	env del -f ethaddr  # del ethaddr env
+	setenv ethaddr xx:xx:xx:xx:xx:xx  # set ethaddr env
 
 
 
@@ -164,7 +164,7 @@ Mount the PC server folder to a specified directory, for example, "/map/nfs":
 	mkdir -p /map/nfs
 	fs-nfs3 xx.xx.xx.xx:/home/$USER/nfs /map/nfs
 
-After a successful mount, the files in the NFS folder on the PC can be directly read, written, and executed on the board (after permission configuration).
+After a successful mount, the files in the nfs folder on the PC can be directly read, written, and executed on the board (after permission configuration).
 
 J6X Platform Overview
 -----------------------------------------------------------------
@@ -213,7 +213,7 @@ Software Environment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-The following three sections respectively introduce the software directory structure and the setup of the compilation environments for Acore and VDSP. For detailed compilation methods, please refer to: :doc:`Building and Image Generation <../j6_sysdev/build/index>`.
+The following three sections respectively introduce the software directory structure and the setup of the compilation environments for ACORE and VDSP. For detailed compilation methods, please refer to: :doc:`Building and Image Generation <../j6_sysdev/build/index>`.
 
 Software Directory Structure
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -243,7 +243,7 @@ vdsp_fw                    vdsp_fw module source code
 
 .. Since the MCU-related environment and development content are extensive, please refer directly to :doc:`MCU Development Manual <../j6_mcu_guide/mcu_os_dev_guide/index_en>`.
 
-Acore Image Compilation Environment Setup
+ACORE Image Compilation Environment Setup
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Before starting the compilation, you need to configure the QNX license and toolchain, for example, by executing: source build_tools/Compiler/qnx800/qnxsdp-env.sh.

@@ -16,7 +16,7 @@ SRAM Region Adjustment
 
 .. _Linker script and YAML special address:
 
-Linker script and YAML special address
+Linker script and yaml special address
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 on J6B, Bin_StartAddr in yaml files under directory mcu/Build/Autosar/build_config/J6B must be proceed with extreme caution.
@@ -91,7 +91,7 @@ LOG Region Adjustment
 
     If the LOG area needs to be expanded, then the SBL area should also be adjusted simultaneously. For the modifications to the SBL, please refer to :ref:`SBL Region Adjustment <SBL Region Adjustment>`.
 
-The 8K LOG region is planned as follows: the first 6K is used to store logs, 1K is used to store the index, and the remaining 1K is reserved for shell input commands. Therefore, this involves modifying code files related to logs and the shell.
+The 8KB LOG region is planned as follows: the first 6KB is used to store logs, 1KB is used to store the index, and the remaining 1KB is reserved for shell input commands. Therefore, this involves modifying code files related to logs and the shell.
 
 Log Code Modification
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

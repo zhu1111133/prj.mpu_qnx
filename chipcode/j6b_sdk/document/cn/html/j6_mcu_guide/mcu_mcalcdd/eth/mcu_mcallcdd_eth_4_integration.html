@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.6. PWM用户手册" href="../pwm/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -359,7 +359,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.5.5.6.1. 示例：EthGeneral</a>
         </li>
-        <li class="md-nav__item"><a href="#ethecucpartionref" class="md-nav__link">3.5.5.6.2. 示例：EthEcucPartionRef</a>
+        <li class="md-nav__item"><a href="#ethecucpartitionref" class="md-nav__link">3.5.5.6.2. 示例：EthEcucPartitionRef</a>
         </li>
         <li class="md-nav__item"><a href="#id13" class="md-nav__link">3.5.5.6.3. 示例：EthCtrlConfig</a>
         </li></ul>
@@ -529,6 +529,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -578,6 +585,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -637,7 +658,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.5.5.6.1. 示例：EthGeneral</a>
         </li>
-        <li class="md-nav__item"><a href="#ethecucpartionref" class="md-nav__link">3.5.5.6.2. 示例：EthEcucPartionRef</a>
+        <li class="md-nav__item"><a href="#ethecucpartitionref" class="md-nav__link">3.5.5.6.2. 示例：EthEcucPartitionRef</a>
         </li>
         <li class="md-nav__item"><a href="#id13" class="md-nav__link">3.5.5.6.3. 示例：EthCtrlConfig</a>
         </li></ul>
@@ -666,7 +687,7 @@
 <section id="ethgeneral">
 <h3 id="ethgeneral"><span class="section-number">3.5.5.1.1. </span>示例：EthGeneral<a class="headerlink" href="#ethgeneral" title="Link to this heading">¶</a></h3>
 <p>EthGeneral配置集为Eth模块不特定于控制器的通用配置，以下为一种参考配置：</p>
-<img alt="../../../_images/image230.png" class="align-center" src="../../../_images/image230.png"/>
+<img alt="../../../_images/image236.png" class="align-center" src="../../../_images/image236.png"/>
 <ul class="simple">
 <li><p>ETH模块索引号EthIndex和最大控制器数EthMaxCtrlsSupported为不可配置参数。</p></li>
 <li><p>ETH主函数周期EthMainFunctionPeriod以实际调度为准，该项配置在代码中不生效。</p></li>
@@ -691,17 +712,17 @@
 <li><p>根据硬件上信号接口RMII的设计，应将MAC类型EthCtrlMacLayerType选为ETH_MAC_LAYER_TYPE_XMII，子类型EthCtrlMacLayerSubType选为REDUCED。速率最高支持100M，这里将EthCtrlMacLayerSpeed选为ETH_MAC_LAYER_SPEED_100M。</p></li>
 <li><p>可以通过使能或禁用接收/发送中断来选择中断或轮询的工作模式。</p></li>
 <li><p>MDIO的接口类型clause22/clause45可通过EthCtrlEnableMii/EthCtrlEnableMmd来使能或禁用。</p></li>
-<li><p>Ecuc分区只在多核配置场景下需要被引用，此处为禁用状态。</p></li>
+<li><p>EcuC分区只在多核配置场景下需要被引用，此处为禁用状态。</p></li>
 </ul>
 </section>
 <section id="ethctrlconfigegressfifo">
 <h3 id="ethctrlconfigegressfifo"><span class="section-number">3.5.5.1.3. </span>示例：EthCtrlConﬁgEgressFifo<a class="headerlink" href="#ethctrlconfigegressfifo" title="Link to this heading">¶</a></h3>
 <p>EthCtrlConﬁgEgressFifo配置集为控制器出口端FIFO的配置，以下为一种参考配置：</p>
-<img alt="../../../_images/image522.png" class="align-center" src="../../../_images/image522.png"/>
+<img alt="../../../_images/image521.png" class="align-center" src="../../../_images/image521.png"/>
 <ul class="simple">
-<li><p>出口端FIFO共有4个，每个FIFO的buffer可单独配置。每个buffer的长度范围为64-1536(Bytes)，推荐配置为1536(Bytes)，长度必须为8字节的整数倍。Buffer个数的可配范围为4-2048。Buffer的总大小应小于SRAM为ETH模块分配的空间大小。出口端FIFO的索引号范围为0-3。每个FIFO的发送回调函数为Eth_TxIrqCallback。</p></li>
+<li><p>出口端FIFO共有4个，每个FIFO的buffer可单独配置。每个buffer的长度范围为64-1536(bytes)，推荐配置为1536(bytes)，长度必须为8字节的整数倍。Buffer个数的可配范围为4-2048。Buffer的总大小应小于SRAM为ETH模块分配的空间大小。出口端FIFO的索引号范围为0-3。每个FIFO的发送回调函数为Eth_TxIrqCallback。</p></li>
 </ul>
-<img alt="../../../_images/image616.png" class="align-center" src="../../../_images/image616.png"/>
+<img alt="../../../_images/image614.png" class="align-center" src="../../../_images/image614.png"/>
 <ul class="simple">
 <li><p>FIFO的优先级可配范围为0-7。优先级为非必要配置项，若FIFO不设置优先级，则所有FIFO的默认优先级为0。</p></li>
 <li><p>这里若配置了两个FIFO，可将FIFO_0的优先级配置为0，为优先级较高的模块使用，将FIFO_1的优先级配置为1，为优先级较低的模块使用。</p></li>
@@ -710,29 +731,21 @@
 <section id="ethctrlvendorspecific">
 <h3 id="ethctrlvendorspecific"><span class="section-number">3.5.5.1.4. </span>示例：EthCtrlVendorSpecific<a class="headerlink" href="#ethctrlvendorspecific" title="Link to this heading">¶</a></h3>
 <p>EthCtrlVendorSpecific是一套包含供应商特定特性的参数集。以下为一种参考配置：</p>
-<img alt="../../../_images/image716.png" class="align-center" src="../../../_images/image716.png"/>
+<img alt="../../../_images/image714.png" class="align-center" src="../../../_images/image714.png"/>
 <ul class="simple">
 <li><p>可通过配置参数EthDuplexMode选择全双工/半双工的工作模式，推荐使用全双工。</p></li>
 <li><p>在EthGlobalTimeSupport被使能的条件下，时间戳精度需要被定义，单位为纳秒。</p></li>
 </ul>
-<img alt="../../../_images/image816.png" class="align-center" src="../../../_images/image816.png"/>
-<ul class="simple">
-<li><p>以上配置项为MAC硬件特性的功能使能项，灰色框为不可配置项，例如CRC剥离使能，具体含义可以参考 <a class="reference internal" href="mcu_mcallcdd_eth_2_configuration.html#eth"><span class="std std-ref">ETH配置说明</span></a>。</p></li>
-</ul>
-<img alt="../../../_images/image918.png" class="align-center" src="../../../_images/image918.png"/>
-<ul class="simple">
-<li><p>以上配置项为MAC过滤器的功能使能项，灰色框为不可配置项，具体含义可以参考 <a class="reference internal" href="mcu_mcallcdd_eth_2_configuration.html#eth"><span class="std std-ref">ETH配置说明</span></a>。</p></li>
-</ul>
-<img alt="../../../_images/image1014.png" class="align-center" src="../../../_images/image1014.png"/>
+<img alt="../../../_images/image1013.png" class="align-center" src="../../../_images/image1013.png"/>
 <ul class="simple">
 <li><p>这是出口端调度器的引用，一个控制器只支持一个调度器。</p></li>
 </ul>
-<img alt="../../../_images/image1120.png" class="align-center" src="../../../_images/image1120.png"/>
+<img alt="../../../_images/image1117.png" class="align-center" src="../../../_images/image1117.png"/>
 <ul class="simple">
 <li><p>调度器为必要配置项，MAC支持Qos多种调度算法，推荐使用SP严格优先级调度。</p></li>
 <li><p>参数EthTotalPacketsPerCycle只在调度算法为WEIGHTED_ROUND_ROBIN时可配置，EthTotalQuantumPerCycle只在调度算法为DEFICIT_WEIGHTED_ROUND_ROBIN时可配置，具体含义可以参考 <a class="reference internal" href="mcu_mcallcdd_eth_2_configuration.html#eth"><span class="std std-ref">ETH配置说明</span></a>。</p></li>
 </ul>
-<img alt="../../../_images/image1215.png" class="align-center" src="../../../_images/image1215.png"/>
+<img alt="../../../_images/image1211.png" class="align-center" src="../../../_images/image1211.png"/>
 <ul class="simple">
 <li><p>每个配置的TX FIFO都需要被调度器引用。</p></li>
 </ul>
@@ -740,7 +753,7 @@
 <section id="ethctrlconfigshaper">
 <h3 id="ethctrlconfigshaper"><span class="section-number">3.5.5.1.5. </span>示例：EthCtrlConﬁgShaper<a class="headerlink" href="#ethctrlconfigshaper" title="Link to this heading">¶</a></h3>
 <p>EthCtrlConﬁgShaper 配置集为支持CBS流量整形的一套参数配置，这是非必要配置项，以下为一种参考配置：</p>
-<img alt="../../../_images/image1312.png" class="align-center" src="../../../_images/image1312.png"/>
+<img alt="../../../_images/image1311.png" class="align-center" src="../../../_images/image1311.png"/>
 <ul class="simple">
 <li><p>每个整形器需要引用一个FIFO，但是FIFO_0不可被引用（FIFO_0的默认优先级最高，不作限流）。</p></li>
 <li><p>整形器的空闲斜率的单位为bits/s，发送斜率为Port速率减去空闲斜率。</p></li>
@@ -760,7 +773,7 @@
 <ul class="simple">
 <li><p>每个门控列表的间隔可单独配置，为EthCtrlConfigInterval。</p></li>
 </ul>
-<img alt="../../../_images/image168.png" class="align-center" src="../../../_images/image168.png"/>
+<img alt="../../../_images/image167.png" class="align-center" src="../../../_images/image167.png"/>
 <ul class="simple">
 <li><p>在每个门控列表中，每个FIFO的状态可配置OPEN/CLOSE状态。</p></li>
 </ul>
@@ -780,11 +793,11 @@ EthIf_MainFunctionTx() 和 EthIf_MainFunctionRx_xxx()。</p>
 <p>如下序列图来自AUTOSAR_SWS_EthernetInterface.pdf。</p>
 <section id="id5">
 <h3 id="id5"><span class="section-number">3.5.5.3.1. </span>通信初始化<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image177.png" class="align-center" src="../../../_images/image177.png"/>
+<img alt="../../../_images/image176.png" class="align-center" src="../../../_images/image176.png"/>
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.5.5.3.2. </span>轮询模式下的数据传输<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image189.png" class="align-center" src="../../../_images/image189.png"/>
+<img alt="../../../_images/image188.png" class="align-center" src="../../../_images/image188.png"/>
 </section>
 <section id="id7">
 <h3 id="id7"><span class="section-number">3.5.5.3.3. </span>中断模式下的数据传输<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
@@ -792,11 +805,11 @@ EthIf_MainFunctionTx() 和 EthIf_MainFunctionRx_xxx()。</p>
 </section>
 <section id="id8">
 <h3 id="id8"><span class="section-number">3.5.5.3.4. </span>轮询模式下的数据接收<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image209.png" class="align-center" src="../../../_images/image209.png"/>
+<img alt="../../../_images/image208.png" class="align-center" src="../../../_images/image208.png"/>
 </section>
 <section id="id9">
 <h3 id="id9"><span class="section-number">3.5.5.3.5. </span>中断模式下的数据接收<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image2115.png" class="align-center" src="../../../_images/image2115.png"/>
+<img alt="../../../_images/image2114.png" class="align-center" src="../../../_images/image2114.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -913,7 +926,7 @@ every reset.</p></td>
 </section>
 <section id="id11">
 <h2 id="id11"><span class="section-number">3.5.5.6. </span>多核支持<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
-<p>以太网驱动支持多核，驱动及其配置元素可通过“EthEcucPartionRef”被映射到EcuC分区。当启用多核时,
+<p>以太网驱动支持多核，驱动及其配置元素可通过“EthEcucPartitionRef”被映射到EcuC分区。当启用多核时,
 以下假设将被执行：</p>
 <ul class="simple">
 <li><p>模块初始化函数Eth_Init使用用于特定核的配置结构作为输入；</p></li>
@@ -931,16 +944,16 @@ every reset.</p></td>
 <p>为了使能ETH的多核支持功能，需要在EthGeneral中勾选Eth Multicore Support选项，如下图</p>
 <img alt="../../../_images/image2210.png" class="align-center" src="../../../_images/image2210.png"/>
 </section>
-<section id="ethecucpartionref">
-<h3 id="ethecucpartionref"><span class="section-number">3.5.5.6.2. </span>示例：EthEcucPartionRef<a class="headerlink" href="#ethecucpartionref" title="Link to this heading">¶</a></h3>
-<p>为了将ETH驱动绑定在其他核心上，需要在EthEcucPartionRef中进一步关联所使用的分区配置。
+<section id="ethecucpartitionref">
+<h3 id="ethecucpartitionref"><span class="section-number">3.5.5.6.2. </span>示例：EthEcucPartitionRef<a class="headerlink" href="#ethecucpartitionref" title="Link to this heading">¶</a></h3>
+<p>为了将ETH驱动绑定在其他核心上，需要在EthEcucPartitionRef中进一步关联所使用的分区配置。
 值得注意的是，若关联的配置未进行使用，工具会进行报错，下图表示ETH驱动绑定在EcuC分区1(映射至core1)</p>
-<img alt="../../../_images/image236.png" class="align-center" src="../../../_images/image236.png"/>
+<img alt="../../../_images/image237.png" class="align-center" src="../../../_images/image237.png"/>
 </section>
 <section id="id13">
 <h3 id="id13"><span class="section-number">3.5.5.6.3. </span>示例：EthCtrlConfig<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
 <p>在EthCtrlConfig配置中使能EthCtrlEcucPartitionRef选项并选择关联的分区配置即可将该ETH控制器驱动绑定在EcuC分区1(即core1)，如下图</p>
-<img alt="../../../_images/image246.png" class="align-center" src="../../../_images/image246.png"/>
+<img alt="../../../_images/image245.png" class="align-center" src="../../../_images/image245.png"/>
 </section>
 </section>
 </section>

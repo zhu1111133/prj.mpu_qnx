@@ -61,11 +61,11 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="11.3. RPMSG Development Guide" href="j6_sysdev_rpmsg_usage_en.html" />
-    <link rel="prev" title="11.1. IPC Introduce" href="j6_sysdev_ipc_introduce_en.html" />
+    <link rel="prev" title="11.1. IPC Introduction" href="j6_sysdev_ipc_introduce_en.html" />
   
    
 
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -280,7 +280,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_ipc_introduce_en.html" class="md-nav__link">11.1. IPC Introduce</a>
+      <a href="j6_sysdev_ipc_introduce_en.html" class="md-nav__link">11.1. IPC Introduction</a>
       
     
     </li>
@@ -450,7 +450,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -494,7 +494,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -529,14 +529,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -653,7 +660,7 @@ hbbin/qnxdts/include/hobot_j6b_ipc.h
 <section id="device-tree-configuration-description">
 <h4 id="device-tree-configuration-description"><span class="section-number">11.2.2.1.1. </span>Device Tree Configuration Description<a class="headerlink" href="#device-tree-configuration-description" title="Link to this heading">¶</a></h4>
 <p>The ipcfhal_cfg node in the device tree is preconfigured with the attributes of certain instances by default. The first column in the attributes represents the instance ID, which must be unique and within the valid range. The second column indicates the number of channels assigned to the instance. This can be configured by the user, with a maximum of 32 channels.
-The third column specifies the number of per channel. This value is configurable by the user, with a maximum of 1024, though it is constrained by the available control space. The fourth column defines the buffer size in bytes. This is also user-configurable. However, the total memory required - calculated as number of channels * number of buffers * buffer size - must not exceed 0.5 MB. (each instance is currently pre-allocated 1MB of data space with no current expansion planned).</p>
+The third column specifies the number of buffers per channel. This value is configurable by the user, with a maximum of 1024, though it is constrained by the available control space. The fourth column defines the buffer size in bytes. This is also user-configurable. However, the total memory required - calculated as number of channels * number of buffers * buffer size - must not exceed 0.5 MB. (each instance is currently pre-allocated 1MB of data space with no current expansion planned).</p>
 <p>The device tree node for a single instance is as follows:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#Not used, User can apply for it</span>
 ipc_instance3:<span class="w"> </span>ipc_instance3<span class="w"> </span><span class="o">{</span>
@@ -705,9 +712,9 @@ ipc_instance6:<span class="w"> </span>ipc_instance6<span class="w"> </span><span
 <section id="device-tree-configuration-precautions">
 <h4 id="device-tree-configuration-precautions"><span class="section-number">11.2.2.1.2. </span>Device Tree Configuration Precautions<a class="headerlink" href="#device-tree-configuration-precautions" title="Link to this heading">¶</a></h4>
 <ul class="simple">
-<li><p>Instances 0 to 10 have a default data segment pre-allocated with 1MB space. Acore uses 0.5MB and MCU uses 0.5MB. Therefore, (number of channels)*(number of buffers)*(buffer size) must be less than or equal to 0.5MB.</p></li>
-<li><p>Instances 0 to 10 have a default control segment pre-allocated with 5KB space. Acore uses 2.5KB and MCU uses 2.5KB. This segment stores control and status information for the ring buffers. Thus, “(number of buffers + 2) * 16 * number of channels + 8” must be less than or equal to 2.5KB,</p></li>
-<li><p>Instances 5 and 6 are used internally by Horizon for testing. Users can configure them by modifying the device tree nodes according to the above rules.</p></li>
+<li><p>Instances 0~10 have a default data segment pre-allocated with 1MB space. Acore uses 0.5MB and MCU uses 0.5MB. Therefore, (number of channels)*(number of buffers)*(buffer size) must be less than or equal to 0.5MB.</p></li>
+<li><p>Instances 0~10 have a default control segment pre-allocated with 5KB space. Acore uses 2.5KB and MCU uses 2.5KB. This segment stores control and status information for the ring buffers. Thus, “(number of buffers + 2) * 16 * number of channels + 8” must be less than or equal to 2.5KB,</p></li>
+<li><p>Instances 5~6 are used internally by Horizon for testing. Users can configure them by modifying the device tree nodes according to the above rules.</p></li>
 <li><p>The number of channels per instance must be less than or equal to 32; the number of buffers must be less than or equal to 1024, and both must satisfy the above formulas.</p></li>
 <li><p>Using multiple services on different channels of the same instance or on different instances has little impact on transmission. The main considerations are whether the buffer size and buffer count fit the service needs and ease of development and maintenance.</p></li>
 <li><p>The underlying mailbox interrupt assignment cannot be modified.</p></li>
@@ -858,7 +865,7 @@ ipc_instance6:<span class="w"> </span>ipc_instance6<span class="w"> </span><span
 </section>
 <section id="wdump-debug-node">
 <h4 id="wdump-debug-node"><span class="section-number">11.2.5.3.3. </span>wdump Debug Node<a class="headerlink" href="#wdump-debug-node" title="Link to this heading">¶</a></h4>
-<p>It print the sent data on a per-channel basis.</p>
+<p>It prints the sent data on a per-channel basis.</p>
 <p>[Node Path]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//ins-X represents the instance ID. If the instance ID is 5, it will be ins-5.</span>
 <span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">kernel</span><span class="o">/</span><span class="n">debug</span><span class="o">/</span><span class="n">ipcdrv</span><span class="o">-</span><span class="n">ins</span><span class="mi">-5</span><span class="o">/</span><span class="n">wdump</span>
@@ -1027,7 +1034,7 @@ ipc_instance6:<span class="w"> </span>ipc_instance6<span class="w"> </span><span
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="j6_sysdev_ipc_introduce_en.html" title="11.1. IPC Introduce"
+            <a href="j6_sysdev_ipc_introduce_en.html" title="11.1. IPC Introduction"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -1036,7 +1043,7 @@ ipc_instance6:<span class="w"> </span>ipc_instance6<span class="w"> </span><span
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">11.1. </span>IPC Introduce </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">11.1. </span>IPC Introduction </span>
               </div>
             </a>
           
@@ -1064,7 +1071,7 @@ ipc_instance6:<span class="w"> </span>ipc_instance6<span class="w"> </span><span
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

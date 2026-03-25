@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -91,10 +92,10 @@ extern "C" {
 #define GPIO_NUMBER 6
 #endif
 
-#define DES_ATTR_TUNNEL_ENABLE		(0x1U << 0U)
-#define DES_ATTR_SKIP_INIT		(0x1U << 1U)
-#define DES_ATTR_LDO_ENABLE		(0x1U << 2U)
-#define DES_ATTR_FORCEON_DISABLE	(0x1U << 3U)
+#define DES_ATTR_TUNNEL_ENABLE                      (0x1U << 0U)
+#define DES_ATTR_SKIP_INIT							(0x1U << 1U)
+#define DES_ATTR_LDO_ENABLE							(0x1U << 2U)
+#define DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE	(0x1U << 3U)
 #define DES_ATTR_FORCEOFF_ENABLE	(0x1U << 4U)
 #define DES_ATTR_MCU_INIT_ENABLE	(0x1U << 5U)
 #define DES_ATTR_I2C1_ENABLE		(0x1U << 6U)
@@ -156,7 +157,7 @@ typedef struct deserial_info_s {
 	int32_t gpio_levels;
 	int32_t reset_delay;
 	void *poc_info;
-	int8_t sensor_vc[DES_LINK_NUM_MAX];
+	uint32_t link_map;
 	uint32_t poc_bus;
 	uint32_t poc_mode;
 	uint32_t reserved[5];
@@ -191,6 +192,20 @@ typedef struct maxdes_ops_s {
 	int32_t (*get_pipe_info)(deserial_info_t *deserial_if, deserial_pipe_info_t *epipe_info);
 } maxdes_ops_t;
 
+#ifdef RLC_SERDES_SUPPORT
+/**
+ * @struct rlcdes_ops_s
+ * resemi deserial operation functions struct
+ * @NO{S10E02C05}
+ */
+typedef struct rlcdes_ops_s {
+	int32_t (*link_enable)(deserial_info_t *deserial_info, uint8_t link_mask);
+	int32_t (*remote_control)(deserial_info_t *deserial_info, uint8_t link_mask);
+	int32_t (*mfp_cfg)(deserial_info_t *deserial_if, uint8_t mfp_mode, uint8_t gpio_id, uint8_t deserial_link);
+	int32_t (*get_pipe_info)(deserial_info_t *deserial_if, deserial_pipe_info_t *epipe_info);
+} rlcdes_ops_t;
+#endif
+
 /**
  * @union deserial_ops_u
  * deserial operation functions union
@@ -198,6 +213,9 @@ typedef struct maxdes_ops_s {
  */
 typedef union deserial_ops_u {
 	maxdes_ops_t max;
+#ifdef RLC_SERDES_SUPPORT   
+	rlcdes_ops_t rlc;
+#endif
 } deserial_ops_t;
 
 #ifdef __cplusplus

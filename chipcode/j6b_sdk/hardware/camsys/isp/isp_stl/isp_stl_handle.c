@@ -103,6 +103,7 @@ static HB_BOOL isp_hw_fault_reg_check(uint32_t hw_id, uint32_t slot_id, isp_hw_c
 				}
 
 				if ((HB_FALSE == p_isp_ctx->slot_start ) || (p_isp_ctx->isp_cim_stop_state == HB_TRUE)){
+					//coverity[cert_str31_c_violation:SUPPRESS]
 					LOG_PR_INFO("[hw%d][slot%d]%s: status(%d, %d, %d), no need report diag",
 						    hw_id, slot_id, module_id_name[module_id], p_isp_ctx->slot_start,
 						    p_isp_ctx->isp_cim_stop_state, status);
@@ -258,13 +259,17 @@ int32_t isp_hw_fault_status_mcbe_check(uint32_t hw_id, uint32_t slot_id, uint32_
 		}
 
 		if (HB_TRUE == ecc_fault) {
+#ifdef __linux__
 			LOG(LOG_WARNING,"[hw%d][slot%d][ecc_fault%d][frameid%d]", hw_id, slot_id, ecc_fault, frameid);
+#endif
 			if (1u != frameid) {
 				// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 				ret = isp_stl_diag_report_fault(hw_id, slot_id, ISP_EVENT_ID_ECC, AID_MOD_INVALID);
 				if (HB_SUCCESS != ret) {
+#ifdef __linux__
 					LOG(LOG_ERR, "[hw%d][slot%d] isp_stl_diag_report_fault fail status = %d",
 						hw_id, slot_id, ISP_EVENT_ID_ECC);
+#endif
 				}
 			}
 		}

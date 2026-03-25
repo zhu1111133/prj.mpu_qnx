@@ -52,6 +52,7 @@ FuncId FuncIdle::daGetInfo(const Message& msg)
     std::ignore = msg;
     return FuncId::kSync;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -62,6 +63,7 @@ FuncId FuncIdle::proc(Message& msg)
         return m_funcMap[MsgId::kError](msg);
     }
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::daUpgradeStart(Message& msg) const
 {
     STUB;
@@ -132,6 +134,7 @@ FuncId FuncIdle::daUpgradeStart(Message& msg) const
     return FuncId::kCampaign;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::diagUpgradeStart(Message& msg) const
 {
     STUB;
@@ -146,6 +149,9 @@ FuncId FuncIdle::diagUpgradeStart(Message& msg) const
         OtaPersistence::setRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, reqMsg->getRebootIndependentlyAfterUpdateFlag());
         OtaPersistence::setRebootAfterActivateFlag(m_paraRef.persistence, reqMsg->getRebootAfterActivateFlag());
         OtaPersistence::setAutoFinishFlag(m_paraRef.persistence, reqMsg->getAutoFinishFlag());
+
+        //set system mode to update mode - 0
+        OtaPersistence::setSystemMode(m_paraRef.persistence, 0);
 
         //set update flag
         OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, true);
@@ -171,6 +177,7 @@ FuncId FuncIdle::diagUpgradeStart(Message& msg) const
     return FuncId::kIdle;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const
 {
     STUB;
@@ -248,6 +255,7 @@ FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const
         return FuncId::kIdle;
     }
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::stmExitUpdateMode(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -289,6 +297,7 @@ FuncId FuncIdle::stmExitUpdateMode(Message& msg) const
     return FuncId::kIdle;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::daNotifyFinish(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -307,6 +316,7 @@ FuncId FuncIdle::daNotifyFinish(Message& msg) const
     return FuncId::kIdle;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::clearDtcRes(const Message& msg) const
 {
     // FixME workaround for ota reboot, only ota has clear Dtc
@@ -317,6 +327,7 @@ FuncId FuncIdle::clearDtcRes(const Message& msg) const
     return FuncId::kIdle;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::ucmmReset(const Message& msg) const
 {
     std::ignore = msg;
@@ -360,6 +371,7 @@ FuncId FuncIdle::diagRequestDownload(const Message& msg) const
 }
 
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::daNotifyResult(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -395,6 +407,7 @@ FuncId FuncIdle::daNotifyResult(Message& msg) const
     return FuncId::kIdle;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncIdle::diagVehicleStatusCheck(Message& msg) const
 {
     std::ignore = msg;

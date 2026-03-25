@@ -448,7 +448,7 @@ static int camera_ctrl_init(void)
 		return -ENOMEM;
 	}
 	memset(camera_ctrl, 0, sizeof(camera_ctrlmod_s));
-	snprintf(camera_ctrl->name, CTRL_DEVNAME_LEN, "sensor_ctrl");
+	(void)snprintf(camera_ctrl->name, CTRL_DEVNAME_LEN, "sensor_ctrl");
 	camera_ctrl->camera_chardev.name = camera_ctrl->name;
 	camera_ctrl->camera_chardev.minor = MISC_DYNAMIC_MINOR;
 	camera_ctrl->camera_chardev.fops = &camera_ctrl_fops;

@@ -1,6 +1,10 @@
-//
-// Copyright 2023 Horizon Robotics.
-//
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/*************************************************************************************
+ *                                COPYRIGHT NOTICE
+ *                 Copyright (C) 2022 -2024 Horizon Robotics, Inc.
+ *                                All rights reserved.
+ ************************************************************************************/
+
 
 #ifndef INCLUDE_CANHAL_CAN_DEV_H_
 #define INCLUDE_CANHAL_CAN_DEV_H_

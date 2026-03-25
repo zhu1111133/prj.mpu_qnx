@@ -1101,6 +1101,11 @@ static void DoYourJob(ComponentImpl * com)
 	}
 
 	if (com->terminate == TRUE) {
+		if (com->success != TRUE) {
+			VLOG(ERR, "%s[core%02d]%02d The component(%s) abnormal quit!",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name);
+			(void)com->Destroy(com);
+		}
 		com->state = COMPONENT_STATE_TERMINATED;
 	}
 }
@@ -1165,11 +1170,13 @@ static int SelectFd(ComponentImpl * component) {
 
 	uint64_t lastTime = 0;
 	uint16_t tmp = 0;
-
+	//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
 	if (filterCom->type != CNM_COMPONENT_TYPE_FILTER) {
 		VLOG(ERR, "%s[core%02d]%02d Invalid com(%s) type %d.\n",
 			FILE_TAG, filterCom->coreIdx, filterCom->instIdx, filterCom->name, filterCom->type);
 		return -1;
+	} else if (filterCom->state == COMPONENT_STATE_TERMINATED) {
+		return 0;
 	}
 	HasPortData(filterCom, &in, &out);
 
@@ -1379,7 +1386,7 @@ static void DoThreadWork(void *arg)
 		return;
 	}
 
-	snprintf(name, MAX_FILE_PATH, "%s-%d", com->name, com->instIdx);
+	(void)snprintf(name, sizeof(name), "%s-%d", com->name, com->instIdx);
 #if defined(__linux__)
 	prctl(PR_SET_NAME, name);
 #else

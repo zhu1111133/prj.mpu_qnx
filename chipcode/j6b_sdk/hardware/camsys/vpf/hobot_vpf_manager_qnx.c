@@ -33,7 +33,10 @@
  */
 static int vio_mp_en = 0;
 static int g_debug_en = 1;
-
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int g_metadate_en = 0;
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+osal_module_param(g_metadate_en, int, 0644);/*PRQA S 0605,0636,4501*/
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 osal_module_param(g_debug_en, int, 0644);
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
@@ -44,7 +47,7 @@ osal_module_param(vio_mp_en, int, 0644);/*PRQA S 0605,0636,4501*/
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
-osal_module_param_define(hobot_vio_common, MODULE_PARAM(g_debug_en), MODULE_PARAM(vio_mp_en));
+osal_module_param_define(hobot_vio_common, MODULE_PARAM(g_debug_en), MODULE_PARAM(vio_mp_en), MODULE_PARAM(g_metadate_en));
 
 /**
  * Purpose: point to hobot_vpf_dev struct, for extern interface
@@ -460,6 +463,10 @@ static s32 vpf_request_hw_resource(struct vpf_device *vdevice)
 	if (vresource == NULL) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_03
 		vresource = osal_kzalloc(sizeof(struct vio_hw_resource), OSAL_KMALLOC_ATOMIC);
+		if (vresource == NULL) {
+			dev_err(dev, "%s: kzalloc vresource failed\n", __func__);
+			return -ENOMEM;
+		}
 
 		// pm_runtime_use_autosuspend(dev);
 		// pm_runtime_set_autosuspend_delay(dev, 500);
@@ -843,7 +850,7 @@ static int32_t hobot_vpf_device_node_init(struct hobot_vpf_dev *vpf_dev)
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	vpf_dev->osdev.devno = MKDEV(0U, vpf_alloc_minor_number(vpf_dev));
 	vpf_dev->osdev.vpf_cdev.pool_attr.hi_water = 6U;
-	snprintf(name, sizeof(name), "flow");
+	(void)snprintf(name, sizeof(name), "flow");
 	ret = qnx_drv_register_ops_unlocked(&vpf_dev->osdev.vpf_cdev, name, vpf_dev->osdev.devno, &hobot_vpf_manager_fops);
 	if (ret != 0) {
 		vio_err("%s: add vpf cdev failed, ret(%d)\n", __func__, ret);
@@ -858,7 +865,7 @@ static int32_t hobot_vpf_device_node_init(struct hobot_vpf_dev *vpf_dev)
 	kobj = &dev->kobj;
 	kobj->dev = dev;
 	kobj->sfs.nbytes = VIO_DEBUG_PAGE_SIZE_64K;
-	snprintf(kobj->sfs.path, sizeof(kobj->sfs.path), "/sys/class/vps/flow/");
+	(void)snprintf(kobj->sfs.path, sizeof(kobj->sfs.path), "/sys/class/vps/flow/");
 	dev_set_drvdata(dev, vdevice);
 	ret = vio_debug_create(dev);
 	if (ret < 0)

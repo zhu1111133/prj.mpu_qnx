@@ -9,7 +9,7 @@ Configuration and Usage
 Video Encoding Performance Specification Issue
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Issue Background: For 4K@30FPS encoding on J6, does it support encoding into four independent 1080p@30fps streams?
+Issue Background: For 4K\@30FPS encoding on J6, does it support encoding into four independent 1080p\@30fps streams?
 
 Issue Solution: The J6 codec supports multi-stream encoding, but the codec itself does not support cropping. To achieve 4-channel 1080p encoding, the input streams should be four 1080p sized streams.
 
@@ -19,7 +19,7 @@ GOP Configuration Issue
 
 Issue Background: When publishing H265 frames on J6, how are the groups of pictures (GOPs) arranged? Are P-frames used? Can each frame be independently decoded? Are SPS and PPS inserted in each frame?
 
-Issue Solution: The GOP structure needs to be configured by the user. The module supports a full I-frame  and IP-frame structure. If it's an all IDR frame, independent decoding is supported by configuring an all I-frame GOP structure and setting Intra period=1. Whether each IDR frame should insert SPS/PPS/VPS can be selected using the interface hb_mm_mc_request_idr_header, which is enabled by default.
+Issue Solution: The GOP structure needs to be configured by the user. The module supports a all-I-frame or IPPP-frame structure. If it's an all IDR frame, independent decoding is supported by configuring an all I-frame GOP structure and setting Intra period=1. Whether each IDR frame should insert SPS/PPS/VPS can be selected using the interface hb_mm_mc_request_idr_header, which is enabled by default.
 
 
 
@@ -110,28 +110,28 @@ Issue Solution: When the header information and IDR frame of the first frame are
 
 
 
-The Error *FAILED TO DEC_PIC_HDR: ret(1) SEQERR(00005000)* Appeared During Decoding
+The Error "FAILED TO DEC_PIC_HDR: ret(1) SEQERR(00005000)" Appeared During Decoding
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Issue Background: During the video decoding process, the error *FAILED TO DEC_PIC_HDR: ret(1) SEQERR(00005000)* appeared.
+Issue Background: During the video decoding process, the error "FAILED TO DEC_PIC_HDR: ret(1) SEQERR(00005000)" appeared.
 
 Issue Solution:
 
 This is caused by an error in parsing the frame header information. During decoding, the first frame should contain VPS SPS PPS information, but for some streams, if VPS SPS PPS are given separately, it cannot be decoded properly. Instead, VPS+SPS+PPS+IDR should be given.
 
 
-The Error *Bitstream buffer is too small* Appeared During Encoding
+The Error "Bitstream buffer is too small" Appeared During Encoding
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Issue Background: During the encoding process, the error *Bitstream buffer is too small* appeared.
+Issue Background: During the encoding process, the error "Bitstream buffer is too small" appeared.
 
 Issue Solution: Increase the size of the bitstream_buf_size to resolve the issue.
 
 
-During the Encoding Process, the Error *Failed to VPU_EncRegisterFrameBuffer (1)* Appeared
+During the Encoding Process, the Error "Failed to VPU_EncRegisterFrameBuffer (1)" Appeared
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Issue Background: During the encoding process, the error *Failed to VPU_EncRegisterFrameBuffer (1)* appeared.
+Issue Background: During the encoding process, the error "Failed to VPU_EncRegisterFrameBuffer (1)" appeared.
 
 Issue Solution: Increase the size of vlc_buf_size to resolve the issue.
 
@@ -183,6 +183,25 @@ The SSD result of H265 VBR encoding is zero
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If the input YUV is too simple, H265 VBR may be encoded with a very small QP. In this case, it is normal for the VPU to report an SSD of 0. This indicates that the encoder has efficiently compressed the simple content and the reconstructed data is consistent with the original input data.
+
+
+
+Driver Reserved ION Memory Optimization Issues
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The videosys process requests two types of reserved memory by default when it starts up:
+
+1. **Code Buffer (fixed 3MB):** Used to run VPU firmware code; there is no room for optimization.
+
+2. **Work Buffer (1.875MB * instance count):** Used to store the state of each instance in the VPU. This can be adjusted based on the application scenario.
+
+Optimization Method Description:
+
+.. code:: shell
+
+   The driver startup command in init.rc is "videosys -i /userdata/vpu_instance.cfg". If the file does not exist or the value exceeds the range of (1, 32], the default is 16.
+
+When memory resources are tight, you can modify /userdata/vpu_instance.cfg to adjust the upper limit of the number of instances according to the application scenario, thereby reducing the ION memory reservation.
 
 
 

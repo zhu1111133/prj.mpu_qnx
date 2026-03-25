@@ -15,11 +15,11 @@ DDR驱动通过MCU上的ADC来判断当前硬件上的DDR信息，硬件设计�
 
 DDR驱动关注如下三个信息：
 
-- DDR Type： DDR颗粒类型，指LPDDR4、LPDDR4X、LPDDR5。
+- DDR Type： DDR颗粒类型：LPDDR5。
 - Rank： DDR颗粒的Rank类型，分为Single Rank和Dual Rank。
 - Swap： 主控芯片与DDR颗粒的管脚连接关系。DDR颗粒的多根线可以与DDR主控灵活连接，但为了统一DDR驱动，地平线会给出连接的参考设计。参考设计最多有2种（目前只有一种），这里的Swap指示采用哪种参考设计。
 
-DDR Type有3种，Rank有2种，Swap有2种，而LPDDR4/LPDDR4X类型的颗粒只支持Single Rank，所以目前最多有8种组合。地平线将1.8V分出8个电压范围，不同的电压范围分别指示硬件上DDR的信息。
+DDR Type有1种，Rank有2种，Swap有2种。地平线将1.8V分出8个电压范围，不同的电压范围分别指示硬件上DDR的信息。其中0x0 – 0x3对应可用的LPDDR5配置，其余电压范围保留，用于后续扩展。
 
 ADC值与DDR类型的对应关系如下表所示：
 
@@ -29,10 +29,10 @@ ADC值与DDR类型的对应关系如下表所示：
 |   181~360   | 0x1  |  LPDDR5  |        Dual Rank         |  Swap0   |
 |   361~560   | 0x2  |  LPDDR5  |       Single Rank        |  Swap1   |
 |   561~780   | 0x3  |  LPDDR5  |        Dual Rank         |  Swap1   |
-|   781~1010  | 0x4  |  LPDDR4X |       Single Rank        |  Swap0   |
-|   1011~1250 | 0x5  |  LPDDR4X |       Single Rank        |  Swap1   |
-|   1251~1490 | 0x6  |  LPDDR4  |       Single Rank        |  Swap0   |
-|   1491~1800 | 0x7  |  LPDDR4  |       Single Rank        |  Swap1   |
+|   781~1010  | 0x4  | Reserved |         Reserved         | Reserved |
+|   1011~1250 | 0x5  | Reserved |         Reserved         | Reserved |
+|   1251~1490 | 0x6  | Reserved |         Reserved         | Reserved |
+|   1491~1800 | 0x7  | Reserved |         Reserved         | Reserved |
 
 
 ## 不使用ADC，利用MR5-MR8自动探测RANK信息
@@ -59,15 +59,15 @@ DDR镜像（DDR驱动）分为DDR控制逻辑和DDR参数两部分。
 
 ## DDRC
 
-DDR控制逻辑称为DDRC，主要用来控制DDR控制器和DDR Phy，从DDR参数镜像中获取必要的参数，实现DDR初始化、DDR休眠唤醒等流程。
+DDR控制逻辑称为DDRC，主要用来控制DDR控制器和DDR Phy，从DDR参数镜像中获取必要的参数，实现DDR初始化流程。
 
-该镜像为SDK中的`hbbin/ddr/ddrc_bin/j6b/ddrc_init_r52.bin`文件，代码闭源。
+该镜像为SDK中的`hbbin/ddr/ddrc_bin/j6b/ddrc_init_r52.bin`文件。
 
 
 
 ## DDRP
 
-DDR参数称为DDRP，DDRP包含初始化和休眠唤醒流程中DDR控制器和DDR Phy所需参数。
+DDR参数称为DDRP，DDRP包含初始化流程中DDR控制器和DDR Phy所需参数。
 
 该镜像代码存放在SDK中的`hbbin/ddr`路径下，DDRP的配置文件为`hbbin/ddr/configs`目录下的`board_j6b_r52_defconfig`文件，用户可以根据需要修改该配置文件。该配置文件中可以配置的选项将在下述章节中描述。
 
@@ -121,7 +121,7 @@ DDRC: INFO: ddr init spend time 0x000000000008b388
 - ddrp_sw_v：表示DDRP镜像信息，含义同`ddrc_sw_v`。
 - CS Num：DDR颗粒的Rank类型。
 - BOOT DATARATE： DDR初始化频率。
-- DDR Type： DDR的类型，有LPDDR5、LPDDR4X、LPDDR4，目前只支持LPDDR5。
+- DDR Type： DDR的类型，如LPDDR5。
 - Swap Type： DDR颗粒与主控的连接类型，目前只有swap0。
 - Board ID： 调用者传递给DDR驱动的Board信息。
 - DDRSys：1个DDRSys控制32bit数据的传输。
@@ -150,86 +150,111 @@ DDRC: INFO: ddr init spend time 0x000000000008b388
 
 # DDR快速启动（Quickboot）
 
-## 流程
+在DDR初始化过程中，DDR Phy需要执行一系列Training步骤以获得稳定的采样窗口与时序参数。尤其在LPDDR5最高可达6400Mbps的速率下，为保证信号质量，LPDDR5相比LPDDR4引入了更多训练/校准环节，导致首次初始化耗时更长。
 
-在DDR初始化过程中，DDR Phy对DDR的Training过程包含诸多步骤，特别是在LPDDR5高达6400Mbps的速率下，为了保证DDR的信号质量，LPDDR5的Training过程比LPDDR4多了几个流程，这就导致LPDDR5初始化速度较慢。
+为缩短启动时间，DDR驱动提供Quickboot机制：
 
-DDR驱动采用Quickboot流程来加快启动速度。Quickboot的基本原理是DDR驱动可以使用第一次正常启动（Normalboot）的结果来加速DDR Training。如下是Quickboot流程：
+- 第一次正常启动（Normalboot）：执行完整Training，并把关键训练结果保存下来。
+- 后续启动（Quickboot）：在满足一致性校验的前提下，复用已保存的训练结果，跳过/压缩部分耗时步骤，从而显著加速DDR初始化。
 
-1. 每次DDR初始化时，调用DDR初始化的调用者（如SBL）需要从Flash中读出Quickboot所需数据，存放到SRAM中，该数据格式参考hbbin/ddr/scripts/parser_ddr_log/parser_raw_bin.c，如下所示：
+## Quickboot总体流程
 
-   ```c
-   struct ddr_quickboot_save_buffer_head
-   {
-   	uint32_t magic;
-   	uint32_t valid;
-   	uint32_t ddrc_version;
-   	uint32_t ddrp_version;
-   	uint32_t board_id;
-   	uint32_t crc;
-   	uint32_t reserved[32];
-   };
+### 调用者准备Quickboot数据
 
-   struct ddr_quickboot_save_buffer
-   {
-   	struct ddr_quickboot_save_buffer_head head;
-   	struct ddr_quickboot_save_buffer_data data[0];
-   };
-   ```
+1. 每次DDR初始化前，调用者从Flash读取Quickboot数据（上次 Normalboot生成的数据）。
 
-   Quickboot数据以Head + Data格式组成，head中的各个字段定义如下：
+2. 将Quickboot数据放入SRAM，并把SRAM地址传给DDR驱动初始化接口。
 
-   - magic：魔术字。在初始化时写入`deadbeef`，在读取校验时会比较该魔术字。
+### DDR驱动内部判定：走Quickboot还是Normalboot
 
-   - valid：指示是否有效。在初始化时写入1，在读取校验时会比较该值是否为1。
+DDR驱动会对Quickboot数据做完整性与一致性校验。
 
-   - ddrc_version：DDRC中Quickboot逻辑的版本。在初始化时写入，在读取校验时会比较该值是否等于DDRC中的Quickboot逻辑版本。
+- 若任一字段校验失败，则进入Normalboot（完整 Training）。
 
-     如果DDRC Quickboot逻辑发生变化，该值校验不过，会使得DDRC认为Quickboot数据无效。
+- 若全部校验通过，则进入Quickboot（快速启动）。
 
-   - ddrp_version：DDRP中的Quickboot数据的版本。在初始化时写入，在读取校验时会比较该值是否等于DDRP中的Quickboot数据版本。
+1. Normalboot（完整Training）
 
-     如果DDRP Quickboot数据发生变化，该值校验不过，会使得DDRC认为Quickboot数据无效。
+- 执行完整DDR Training流程。
 
-   - board_id：该Quickboot数据对应的board_id。在初始化时写入，在读取校验时会比较该值是否与当前board_id相等。
+- Training成功后，将Quickboot所需的训练结果/参数写回到调用者提供的SRAM buffer，并更新头部信息（如版本、计数器、CRC 等）。
 
-     不同DDR类型的Quickboot数据不兼容，该字段是为了防止硬件更换DDR颗粒导致Quickboot失败。
+- 驱动返回时告知调用者：需要将更新后的Quickboot数据写入Flash（以便下次启动使用）。
 
-   - crc：对head + data区域的crc校验值。在初始化时写入，在读取时会将Quickboot数据计算crc，并与该记录值进行比较。
+2. Quickboot（快速启动）
 
-   - reserved：预留未来使用。
+- 使用Quickboot中保存的训练结果加速初始化。
 
-2. 调用DDR驱动的调用者执行DDR初始化，并传入存放Quickboot数据的SRAM地址。
+- 仍会执行必要的“再校准/补偿”步骤，典型包括：
 
-   DDRC会对Quickboot的每一个字段进行校验比较，如果任何一个字段校验失败，则会进入Normalboot流程。
+  - PHY内部PLL/DLL等重新校准（确保上电后的环路稳定）。
 
-   如果校验通过，则认为Quickboot数据有效，进入Quickboot流程。
+  - 针对电压/温度变化的偏移校准或补偿。
 
-   - Normalboot流程：
+3. 调用者决定是否写回Flash
 
-     DDR驱动执行完整的DDR Training逻辑，当Training成功后，会将Quickboot所需数据更新到调用者传入的SRAM地址中，并更新head信息。
+调用者根据DDR驱动返回状态判断是否需要更新Flash：
 
-     DDR驱动在返回时告知调用者需要将更新后的数据写入到Flash中。
+- 若本次是Normalboot（或 Quickboot 数据被更新/重建），则写回Flash。
 
-   - Quickboot流程：
+- 若本次Quickboot且无需更新，可不写回，减少Flash擦写次数。
 
-     DDR驱动采用Quickboot数据进行快速启动，在快速启动流程中，会执行必要的步骤，如重新校准Phy内部的PLL、DLL等，并会校准电压和温度偏移。
-
-3. 调用DDR驱动的调用者需要根据DDR驱动的返回结果，判断是否将Quickboot数据写入到Flash中。
-
-## 配置
+## 配置项说明（DDRP）
 
 DDRP的配置文件中有如下几个配置和Quickboot相关：
 
-- CONFIG_QUICKBOOT： 该配置是Quickboot特性的总开关。
+- CONFIG_QUICKBOOT：Quickboot特性总开关
 
-  如果开启，则会使能Quickboot流程。
+  - 开启：允许Quickboot判定流程，校验通过则走快速启动。
 
-  如果关闭，则DDR驱动初始化DDR时都会进入Normalboot流程。
+  - 关闭：每次都走Normalboot（完整 Training）。
 
-- CONFIG_QUICKBOOT_VERSION：DDRP中的Quickboot版本号。
+- CONFIG_QUICKBOOT_VERSION：Quickboot 数据格式/策略版本号（DDRP 侧）
 
-  如果Quickboot的数据格式发生了变化，需要递增该版本号，使DDR镜像放弃旧的Quickboot数据。
+  - 当Quickboot数据结构、参数含义、生成规则发生变化时，需要递增该版本号。
+  - 版本不匹配会触发放弃旧数据，转为Normalboot，以避免误用旧训练结果。
+
+## 重新进行完整Training逻辑
+
+### 原则
+
+Quickboot的前提是训练结果可复用且适用于当前环境。因此只要出现以下任一情况，系统就必须放弃Quickboot，执行完整Training（Normalboot），并重新生成/更新Quickboot数据。
+
+### 判定顺序
+
+DDR初始化时，对Quickboot数据通常按如下顺序进行判定：
+
+1. 基础完整性校验
+
+  - Magic Number是否匹配。
+
+  - CRC是否匹配（防止Flash/SRAM数据损坏）。
+  如果任一失败，则进行Normalboot流程。
+
+2. 版本与计数器一致性校验
+
+  - DDRC侧Quickboot参数计算逻辑计数器是否一致
+  若DDRC端逻辑变更导致计数器递增，而Flash中保存的计数器与当前驱动期望不一致，则会进行Normalboot。
+
+
+  - DDRP侧CONFIG_QUICKBOOT_VERSION是否一致
+  若Flash中保存的版本号与当前镜像配置不一致，则会进行Normalboot。
+
+### 换颗粒/变更硬件后的推荐操作
+
+当板子更换贴装颗粒，而Flash中已保存旧颗粒的Quickboot参数时，必须强制触发一次 Normalboot。推荐方式：
+
+- 递增CONFIG_QUICKBOOT_VERSION
+
+  1. 将CONFIG_QUICKBOOT_VERSION加1，烧写镜像。
+
+  2. 上电启动，版本不匹配自动走Normalboot，生成新Quickboot数据并写入Flash。
+
+  3. 若希望恢复原版本号策略，可在确认新数据已生成后再回退版本号。
+
+- 破坏/清除Flash中的Quickboot数据块
+ 擦除Quickboot数据，使其校验失败，启动自动走Normalboot，并重建数据。
+
 
 # DDR系统地址与交织
 
@@ -340,7 +365,7 @@ Target:
 - `hrut_ddr_ecc h`：查看工具的使用方法。
 - `hrut_ddr_ecc g`：查看当前的配置。
 - `hrut_ddr_ecc s on` ： 开启Inline ECC功能，该命令只会修改开关，不会影响granu、map、map_other配置。当设备第一次配置时，granu、map、map_other可能为随机值，需要通过工具的其他选项进行配置。
-- `hrut_ddr_ecc s off` ： 关闭inlin ECC功能。
+- `hrut_ddr_ecc s off` ： 关闭Inline ECC功能。
 - `hrut_ddr_ecc s invalid` ： 无效该工具的配置，Inline ECC的配置由DDRP编译时决定。
 - `hrut_ddr_ecc s gran 0`： 将保护粒度granularity设置为0，即最小粒度为DDR总容量的1/8。该参数取值范围为[0 - 3]。
 - `hrut_ddr_ecc s map 0x7f`： 该命令将最低的7个区域设置为Inline ECC保护区域。该参数取值范围为[0 - 0x7f]。
@@ -678,7 +703,7 @@ DDR诊断支持多个选项，以下说明了支持的诊断选项。当打开�
 
 该测试向指定的Rank和channel发出 MRR 命令，以便读取给定的模式寄存器（MR）。
 
-1. 配置选项： CONFIG_MR_RAED。
+1. 配置选项： CONFIG_MR_READ。
 
 2. 详细配置：路径为hbbin/ddr/drivers/ddr/phy/common/diags/snps_ddrp_diags_config.c，如下所示：
 
@@ -706,12 +731,12 @@ DDR诊断支持多个选项，以下说明了支持的诊断选项。当打开�
 
 ### 配置文件修改示例
 
-以下示例了一份对于配置文件的修改，该示例中打开了诊断的总开关，并且关闭了CONFIG_MR_RAED选项，其他所有的诊断选项将会打开。
+以下示例了一份对于配置文件的修改，该示例中打开了诊断的总开关，并且关闭了CONFIG_MR_READ选项，其他所有的诊断选项将会打开。
 
 ```
 ...
 CONFIG_DIAGNOSTIC=y
-# CONFIG_MR_RAED is not set
+# CONFIG_MR_READ is not set
 ```
 
 
@@ -719,7 +744,7 @@ CONFIG_DIAGNOSTIC=y
 
 诊断信息会直接输出到串口上，所以需要连接到MCU串口，并且版本编译时需要选择Debug版本。
 
-当诊断逻辑运行完毕后，DDR会无法使用，所以需要重启设备，并在开机之前就在MCU串口长按'o'键，跳过诊断逻辑，避免设备无法启动。当测试完毕后，通过刷写关闭CONFIG_DIAGNOSTIC选项的镜像，回到正常的启动逻辑。
+当诊断逻辑运行完毕后，DDR会无法使用，所以需要重启设备，并在开机之前就在MCU串口长按键盘上的'o'键，跳过诊断逻辑，避免设备无法启动。当测试完毕后，通过刷写关闭CONFIG_DIAGNOSTIC选项的镜像，回到正常的启动逻辑。
 
 # DDR 展频
 
@@ -729,7 +754,7 @@ CONFIG_DIAGNOSTIC=y
 
 1. ## 通过工具hrut_ddr_ssmod
 
-在板端可以通过hrut_ddr_ssmod工具配置展频参数，该工具一般用于确定合适的展频参数。源码位于SDK中的`hbre/hbutils/hrut_ddr/hrut_ddr_ssmod.c`路径。
+在板端可以通过hrut_ddr_ssmod工具配置展频参数，该工具一般用于确定合适的展频参数。源码位于SDK中的`hbre/hbutils/hrut_ddr_ecc/hrut_ddr_ssmod.c`路径。
 
 该工具支持选项如下：
 
@@ -738,13 +763,16 @@ Usage:  hrut_ddr_ssmod [OPTIONS] <target> <value>
 Example:
     hrut_ddr_ssmod g
     hrut_ddr_ssmod s on|off|invalid
+    hrut_ddr_ssmod s down 0
+    hrut_ddr_ssmod s div 1
+    hrut_ddr_ssmod s spread 1
 Options:
     g   Get ddr ssmod config
     s   Set ddr ssmod config
     h   Display this help text
 Target:
     [ on|off|invalid]  Enable or disable or invalid downspread function, default off
-    [ downspread ]  DDR downspread option
+    [ down ]  DDR downspread option
             0 : Center spread
             1 : Down spread
     [ div ]  Define Modulation Rate(MR), Max val is 0x3F.

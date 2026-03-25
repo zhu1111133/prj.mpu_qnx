@@ -46,7 +46,7 @@ dwceqos_set_pinctrl_by_index(int index)
 }
 
 static int
-dwceqos_gpio_reset(uint32_t gpio)
+dwceqos_gpio_reset(uint32_t gpio, uint32_t delay_ms)
 {
 	int ret = 0;
 	ret = gpio_request(gpio);
@@ -54,9 +54,17 @@ dwceqos_gpio_reset(uint32_t gpio)
 		printf("gpio_request error ret = %d \n", ret);
 		return -1;
 	}
+	ret = gpio_direction_output(gpio, GPIO_LOW);
+	if (ret) {
+		printf("gpio_direction_output low error\n");
+		return -1;
+	}
+
+	osal_mdelay(delay_ms);
+
 	ret = gpio_direction_output(gpio, GPIO_HIGH);
 	if (ret) {
-		printf("gpio_direction_output error\n");
+		printf("gpio_direction_output high error\n");
 		return -1;
 	}
 	ret = gpio_free(gpio);
@@ -74,8 +82,8 @@ dwceqos_gpio_rest_by_index(int index)
 	struct device_node *dev_node = NULL;
 	struct resource res;
 	uint32_t gpio;
+	uint32_t delay_ms;
 	int alias;
-	struct property *prop = NULL;
 
 	if (index == -1) {
 		printf("Eth not set index\n");
@@ -96,18 +104,18 @@ dwceqos_gpio_rest_by_index(int index)
 		alias = of_alias_get_id(dev_node, "ethernet");
 		if (alias == index) {
 			printf("Eth index %d matched, begin gpio reset\n", alias);
-
-			prop = of_property_read_u32(dev_node, "phy-reset", &gpio);
-			if (prop) {
-				if (dwceqos_gpio_reset(gpio)) {
-					printf("Eth set eth %d gpio failed\n", alias);
-				}
-				else {
-					printf("Eth set eth %d gpio success\n", alias);
+			ret = of_property_read_u32(dev_node, "phy-reset", &gpio);
+			if (ret == 0) {
+				ret = of_property_read_u32(dev_node, "phy-reset-delay", &delay_ms);
+				if (ret == 0) {
+					ret = dwceqos_gpio_reset(gpio, delay_ms);
+					if (ret == 0) {
+						printf("Eth %d phy gpio reset successed", alias);
+						return 0;
+					}
 				}
 			}
-			printf("Eth set eth %d pinctrl successed", alias);
-			return 0;
+			return -1;
 		}
 	}
 

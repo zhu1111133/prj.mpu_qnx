@@ -26,7 +26,7 @@ EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/sysfs
 #$(HOME) == /home/qnx8test
 #BSP_ROOT=/home/qnx8test/workspace/wyk/j6e_qnx800_prj/bsp
 
-EXTRA_SRCVPATH += $(BSP_ROOT)/hardware/basesys-common/libof/libfdt
-EXTRA_SRCVPATH += $(BSP_ROOT)/hardware/basesys-common/libof/src
+# EXTRA_SRCVPATH += $(BSP_ROOT)/hardware/basesys-common/libof/libfdt
+# EXTRA_SRCVPATH += $(BSP_ROOT)/hardware/basesys-common/libof/src
 EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-common/include
 EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-common/libof/include

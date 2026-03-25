@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/hbsh
 echo "System resumed at $(date)" >> /var/log/system-resume.log
 
 ### clear the boot count ###

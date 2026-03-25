@@ -163,6 +163,10 @@
 			clock-names = "tx";
 		};
 
+		canfd_eth0: canfd-eth {
+			compatible = "hobot,canfd-eth";
+		};
+
 		ipc_mcu_ddr_reserved: ipc_mcu_ddr_reserved@B4000000 {
 			compatible = "ipc_mcu_ddr";
 			start = /bits/ 64 <IPC_DDR_MCU_START_ADDR>;

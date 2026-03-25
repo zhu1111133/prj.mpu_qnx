@@ -1010,7 +1010,8 @@ int acamera_fsmgr_process_event(acamera_fsmgr_t *p_fsmgr)
 			LOG(LOG_ERR, "[hw%d][slot%d]p_isp_ctx is = %pK null", p_fsmgr->acamera_isp_ctx_ptr->hw_id, p_fsmgr->acamera_isp_ctx_ptr->slot_id, p_isp_ctx);
 			return -1;
 		}
-		if (HB_TRUE == p_isp_ctx->isp_attr.isp_sw_ctrl.ctx_buf_en && p_hw_ctx->sched_mode != SCHED_MODE_PASS_THRU) {
+		if (HB_TRUE == (p_isp_ctx->isp_attr.isp_sw_ctrl.ctx_buf_en & 0xffff)
+				&& p_hw_ctx->sched_mode != SCHED_MODE_PASS_THRU) {
 			isp_dump_context(p_fsmgr->acamera_isp_ctx_ptr->hw_id, p_fsmgr->acamera_isp_ctx_ptr->slot_id, ACAMERA_IRQ_BE_FRAME_END);
 		}
 	}

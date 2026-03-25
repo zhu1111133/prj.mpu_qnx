@@ -62,10 +62,10 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="19.4. J6X PMIC适配" href="j6_sysdev_pmic.html" />
+    <link rel="next" title="19.3. J6X PMIC适配" href="j6_sysdev_pmic.html" />
     <link rel="prev" title="19.1. J6X电源状态" href="j6_sysdev_powerstate_qnx.html" />
   
    
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -325,7 +325,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -356,42 +356,42 @@
         <li class="md-nav__item"><a href="#j6-sysdev-power-j6-sysdev-powerctl-qnx--page-root" class="md-nav__link">19.2. J6X电源状态控制</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id1" class="md-nav__link">19.2.1. J6X电源状态控制架构</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">19.2.2. J6X关机/重启流程控制</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#acore" class="md-nav__link">19.2.2.1. Acore</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">19.2.2.1.1. Acore应用</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">19.2.2.1.1.1. 关机与重启回调</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">19.3. J6X关机/重启/休眠流程控制</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">19.2.2.1.2. Acore关机</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">19.2.2.1.3. Acore重启</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#acore" class="md-nav__link">19.3.1. Acore</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">19.3.1.1. Acore应用</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">19.3.1.1.1. 关机与重启回调</a>
-        </li></ul>
-            </nav>
+        <li class="md-nav__item"><a href="#spl-fail" class="md-nav__link">19.2.2.1.3.1. SPL fail</a>
         </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">19.3.1.2. Acore关机</a>
+        <li class="md-nav__item"><a href="#bl31-op-tee-panic" class="md-nav__link">19.2.2.1.3.2. BL31/OP-TEE panic</a>
         </li>
-        <li class="md-nav__item"><a href="#id6" class="md-nav__link">19.3.1.3. Acore重启</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#spl-fail" class="md-nav__link">19.3.1.3.1. Spl fail</a>
+        <li class="md-nav__item"><a href="#u-boot-panic" class="md-nav__link">19.2.2.1.3.3. U-Boot panic</a>
         </li>
-        <li class="md-nav__item"><a href="#bl31-optee-panic" class="md-nav__link">19.3.1.3.2. Bl31/optee panic</a>
+        <li class="md-nav__item"><a href="#watchdog-timeout" class="md-nav__link">19.2.2.1.3.4. Watchdog timeout</a>
         </li>
-        <li class="md-nav__item"><a href="#uboot-panic" class="md-nav__link">19.3.1.3.3. Uboot panic</a>
+        <li class="md-nav__item"><a href="#reboot-mode" class="md-nav__link">19.2.2.1.3.5. Reboot mode</a>
         </li>
-        <li class="md-nav__item"><a href="#watchdog-timeout" class="md-nav__link">19.3.1.3.4. Watchdog timeout</a>
-        </li>
-        <li class="md-nav__item"><a href="#reboot-mode" class="md-nav__link">19.3.1.3.5. Reboot mode</a>
-        </li>
-        <li class="md-nav__item"><a href="#kernel-reboot-reason" class="md-nav__link">19.3.1.3.6. Kernel reboot reason</a>
+        <li class="md-nav__item"><a href="#kernel-reboot-reason" class="md-nav__link">19.2.2.1.3.6. Kernel reboot reason</a>
         </li></ul>
             </nav>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">19.3.2. MCU</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">19.2.2.2. MCU</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#scmi" class="md-nav__link">19.3.2.1. SCMI</a>
+        <li class="md-nav__item"><a href="#scmi" class="md-nav__link">19.2.2.2.1. SCMI</a>
+        </li></ul>
+            </nav>
         </li></ul>
             </nav>
         </li></ul>
@@ -406,25 +406,11 @@
       <a href="#id1" class="md-nav__link">19.2.1. J6X电源状态控制架构</a>
       
     
-    </li></ul>
-    
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id2" class="md-nav__link">19.3. J6X关机/重启/休眠流程控制</a>
-      <ul class="md-nav__list"> 
-    <li class="md-nav__item">
-    
-    
-      <a href="#acore" class="md-nav__link">19.3.1. Acore</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="#mcu" class="md-nav__link">19.3.2. MCU</a>
+      <a href="#id2" class="md-nav__link">19.2.2. J6X关机/重启流程控制</a>
       
     
     </li></ul>
@@ -433,7 +419,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_pmic.html" class="md-nav__link">19.4. J6X PMIC适配</a>
+      <a href="j6_sysdev_pmic.html" class="md-nav__link">19.3. J6X PMIC适配</a>
       
     
     </li></ul>
@@ -525,6 +511,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -542,42 +542,42 @@
         <li class="md-nav__item"><a href="#j6-sysdev-power-j6-sysdev-powerctl-qnx--page-root" class="md-nav__link">19.2. J6X电源状态控制</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id1" class="md-nav__link">19.2.1. J6X电源状态控制架构</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">19.2.2. J6X关机/重启流程控制</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#acore" class="md-nav__link">19.2.2.1. Acore</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">19.2.2.1.1. Acore应用</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">19.2.2.1.1.1. 关机与重启回调</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">19.3. J6X关机/重启/休眠流程控制</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">19.2.2.1.2. Acore关机</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">19.2.2.1.3. Acore重启</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#acore" class="md-nav__link">19.3.1. Acore</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">19.3.1.1. Acore应用</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">19.3.1.1.1. 关机与重启回调</a>
-        </li></ul>
-            </nav>
+        <li class="md-nav__item"><a href="#spl-fail" class="md-nav__link">19.2.2.1.3.1. SPL fail</a>
         </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">19.3.1.2. Acore关机</a>
+        <li class="md-nav__item"><a href="#bl31-op-tee-panic" class="md-nav__link">19.2.2.1.3.2. BL31/OP-TEE panic</a>
         </li>
-        <li class="md-nav__item"><a href="#id6" class="md-nav__link">19.3.1.3. Acore重启</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#spl-fail" class="md-nav__link">19.3.1.3.1. Spl fail</a>
+        <li class="md-nav__item"><a href="#u-boot-panic" class="md-nav__link">19.2.2.1.3.3. U-Boot panic</a>
         </li>
-        <li class="md-nav__item"><a href="#bl31-optee-panic" class="md-nav__link">19.3.1.3.2. Bl31/optee panic</a>
+        <li class="md-nav__item"><a href="#watchdog-timeout" class="md-nav__link">19.2.2.1.3.4. Watchdog timeout</a>
         </li>
-        <li class="md-nav__item"><a href="#uboot-panic" class="md-nav__link">19.3.1.3.3. Uboot panic</a>
+        <li class="md-nav__item"><a href="#reboot-mode" class="md-nav__link">19.2.2.1.3.5. Reboot mode</a>
         </li>
-        <li class="md-nav__item"><a href="#watchdog-timeout" class="md-nav__link">19.3.1.3.4. Watchdog timeout</a>
-        </li>
-        <li class="md-nav__item"><a href="#reboot-mode" class="md-nav__link">19.3.1.3.5. Reboot mode</a>
-        </li>
-        <li class="md-nav__item"><a href="#kernel-reboot-reason" class="md-nav__link">19.3.1.3.6. Kernel reboot reason</a>
+        <li class="md-nav__item"><a href="#kernel-reboot-reason" class="md-nav__link">19.2.2.1.3.6. Kernel reboot reason</a>
         </li></ul>
             </nav>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">19.3.2. MCU</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">19.2.2.2. MCU</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#scmi" class="md-nav__link">19.3.2.1. SCMI</a>
+        <li class="md-nav__item"><a href="#scmi" class="md-nav__link">19.2.2.2.1. SCMI</a>
+        </li></ul>
+            </nav>
         </li></ul>
             </nav>
         </li></ul>
@@ -600,15 +600,14 @@
 <img alt="../../_images/PowerArchitecture_qnx.png" src="../../_images/PowerArchitecture_qnx.png"/>
 <p>其中各模块介绍如下：</p>
 <ul class="simple">
-<li><p>HSM Power Service，主要在休眠场景下，hsm监控到所有MCU core都进入wfi后，hsm core进行wfi动作，完成最后的休眠流程。</p></li>
-<li><p>SCMI service，MCU域内高优先级task调用，给main域提供SCMI服务，当main域发起SCMI请求时，由该服务进行协议解析及处理。</p></li>
+<li><p>SCMI service，MCU域内高优先级task调用，给Main域提供SCMI服务，当Main域发起SCMI请求时，由该服务进行协议解析及处理。</p></li>
 <li><p>pwr_state，MCU域内低优先级task调用，完成各电源状态机过程流转。</p></li>
-<li><p>PMIC drv，MCU域pmic驱动，实现对芯片及外设的供电控制。</p></li>
-<li><p>reboot_ipc，核间通信模块，MCU域main域之间通过IPC进行相互通讯，接受来自MCU域的重启/关机/休眠等指令，并实现对应功能。</p></li>
+<li><p>PMIC drv，MCU域PMIC驱动，实现对芯片及外设的供电控制。</p></li>
+<li><p>reboot_ipc，核间通信模块，MCU域Main域之间通过IPC进行相互通讯，接受来自MCU域的重启/关机等指令，并实现对应功能。</p></li>
 <li><dl class="simple">
-<dt>reboot，由libshutdown.a和libhb_shutdown.so组成</dt><dd><ul>
-<li><p>libshutdown.a实现系统中除process manager外所有进程的关闭；</p></li>
-<li><p>libhb_shutdown.so，提供pre_shutdown.sh和post_shutdown.sh的调用，并支持reboot reason的记录和获取功能，支持使用psci通知BL31功能。</p></li>
+<dt>reboot，由 <code class="docutils literal notranslate"><span class="pre">libshutdown.a</span></code> 和 <code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code> 组成</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">libshutdown.a</span></code> 实现系统中除process manager外所有进程的关闭；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code> 提供pre_shutdown.sh的调用，并支持reboot reason的记录和获取功能，支持使用psci通知BL31功能。</p></li>
 </ul>
 </dd>
 </dl>
@@ -616,27 +615,24 @@
 <li><p>BL31，运行在EL3的固件，提供PSCI lib等功能。</p></li>
 </ul>
 </section>
-</section>
 <section id="id2">
-<h1 id="id2"><span class="section-number">19.3. </span>J6X关机/重启/休眠流程控制<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h1>
+<h2 id="id2"><span class="section-number">19.2.2. </span>J6X关机/重启流程控制<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <section id="acore">
-<h2 id="acore"><span class="section-number">19.3.1. </span>Acore<a class="headerlink" href="#acore" title="Link to this heading">¶</a></h2>
+<h3 id="acore"><span class="section-number">19.2.2.1. </span>Acore<a class="headerlink" href="#acore" title="Link to this heading">¶</a></h3>
 <section id="id3">
-<h3 id="id3"><span class="section-number">19.3.1.1. </span>Acore应用<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
-<p>QNX使用libshutdown.a来进行系统服务的关闭处理，相关的关机或重启流程如下：</p>
+<h4 id="id3"><span class="section-number">19.2.2.1.1. </span>Acore应用<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h4>
+<p>QNX使用 <code class="docutils literal notranslate"><span class="pre">libshutdown.a</span></code> 来进行系统服务的关闭处理，相关的关机或重启流程如下：</p>
 <ul class="simple">
-<li><p>关机：当Acore收到关机指令(poweroff/shutdown)时，会调用libshutdown的shutdown_system接口，类型为SHUTDOWN_SYSTEM，该接口会向所有服务发送信号，并等待服务退出，然后调用hb_shutdown.so的board_shutdown接口，通知BL31，再由BL31通知MCU，完成关机流程。</p></li>
-<li><p>重启：当Acore收到重启指令(reboot)时，会调用libshutdown的shutdown_system接口，类型为SHUTDOWN_REBOOT，该接口会向所有服务发送信号，并等待服务退出，然后调用hb_shutdown.so的board_shutdown接口，通知BL31，再由BL31通知MCU，完成重启流程。</p></li>
+<li><p>关机：当Acore收到关机指令(poweroff/shutdown)时，会调用libshutdown的shutdown_system接口，类型为SHUTDOWN_SYSTEM，该接口会向所有服务发送信号，并等待服务退出，然后调用 <code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code> 的board_shutdown接口，通知BL31，再由BL31通知MCU，完成关机流程。</p></li>
+<li><p>重启：当Acore收到重启指令(reboot)时，会调用libshutdown的shutdown_system接口，类型为SHUTDOWN_REBOOT，该接口会向所有服务发送信号，并等待服务退出，然后调用 <code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code> 的board_shutdown接口，通知BL31，再由BL31通知MCU，完成重启流程。</p></li>
 </ul>
 <section id="id4">
-<h4 id="id4"><span class="section-number">19.3.1.1.1. </span>关机与重启回调<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h4>
-<p>目前系统内已注册了关机和重启回调，当Acore收到关机或重启指令时，会在关闭进程前调用pre_shutdown.sh脚本，
-在进程退出后，board重新前执行post_shutdown.sh脚本。用户可以根据自己的需求在pre_shutdown.sh和
-post_shutdown.sh脚本中，进行需要的操作。</p>
+<h5 id="id4"><span class="section-number">19.2.2.1.1.1. </span>关机与重启回调<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h5>
+<p>目前系统内已注册了关机和重启回调，当Acore收到关机或重启指令时，会在关闭进程前调用pre_shutdown.sh脚本。用户可以根据自己的需求在pre_shutdown.sh脚本中，进行需要的操作。</p>
 </section>
 </section>
 <section id="id5">
-<h3 id="id5"><span class="section-number">19.3.1.2. </span>Acore关机<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<h4 id="id5"><span class="section-number">19.2.2.1.2. </span>Acore关机<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p>命令：poweroff/reboot etc</p></li>
 <li><p>实现内容：整机下电</p></li>
@@ -645,30 +641,30 @@ post_shutdown.sh脚本中，进行需要的操作。</p>
 <img alt="../../_images/acore_shutdown_qnx.png" src="../../_images/acore_shutdown_qnx.png"/>
 </section>
 <section id="id6">
-<h3 id="id6"><span class="section-number">19.3.1.3. </span>Acore重启<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<p>在Acore启动与运行过程中，有多种场景都可能发起重启流程。目前J6x方案中，Acore发起的重启默认都是整机重启，或使用不同的reboot参数指定实现不同类型的重启。</p>
+<h4 id="id6"><span class="section-number">19.2.2.1.3. </span>Acore重启<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h4>
+<p>在Acore启动与运行过程中，有多种场景都可能发起重启流程。目前J6X方案中，Acore发起的重启默认都是整机重启，或使用不同的reboot参数指定实现不同类型的重启。</p>
 <section id="spl-fail">
-<h4 id="spl-fail"><span class="section-number">19.3.1.3.1. </span>Spl fail<a class="headerlink" href="#spl-fail" title="Link to this heading">¶</a></h4>
-<p>MCU在加载spl镜像并拉起Acore后，会进行ddr初始化状态的监控。当spl阶段初始化ddr超时后，即MCU在task轮询ddr初始化标志位超时后，MCU认为此次初始化异常，记录异常重启原因并调用整机重启。</p>
+<h5 id="spl-fail"><span class="section-number">19.2.2.1.3.1. </span>SPL fail<a class="headerlink" href="#spl-fail" title="Link to this heading">¶</a></h5>
+<p>MCU在加载SPL镜像并拉起Acore后，会进行DDR初始化状态的监控。当SPL阶段初始化DDR超时后，即MCU在task轮询DDR初始化标志位超时后，MCU认为此次初始化异常，记录异常重启原因并调用整机重启。</p>
 <img alt="../../_images/spl_fail.png" src="../../_images/spl_fail.png"/>
 </section>
-<section id="bl31-optee-panic">
-<h4 id="bl31-optee-panic"><span class="section-number">19.3.1.3.2. </span>Bl31/optee panic<a class="headerlink" href="#bl31-optee-panic" title="Link to this heading">¶</a></h4>
-<p>在bl31或optee初始化过程中，如果出现了panic错误，会通过bl31与MCU之间的SCMI通讯写入panic重启原因并发起整机重启。</p>
+<section id="bl31-op-tee-panic">
+<h5 id="bl31-op-tee-panic"><span class="section-number">19.2.2.1.3.2. </span>BL31/OP-TEE panic<a class="headerlink" href="#bl31-op-tee-panic" title="Link to this heading">¶</a></h5>
+<p>在BL31或OP-TEE初始化过程中，如果出现了panic错误，会通过BL31与MCU之间的SCMI通讯写入panic重启原因并发起整机重启。</p>
 <img alt="../../_images/bl31_optee_panic.png" src="../../_images/bl31_optee_panic.png"/>
 </section>
-<section id="uboot-panic">
-<h4 id="uboot-panic"><span class="section-number">19.3.1.3.3. </span>Uboot panic<a class="headerlink" href="#uboot-panic" title="Link to this heading">¶</a></h4>
-<p>在uboot初始化过程中，如果出现了panic或内核镜像加载或校验失败时，会通过bl31写入panic重启应用并发起整机重启。</p>
+<section id="u-boot-panic">
+<h5 id="u-boot-panic"><span class="section-number">19.2.2.1.3.3. </span>U-Boot panic<a class="headerlink" href="#u-boot-panic" title="Link to this heading">¶</a></h5>
+<p>在U-Boot初始化过程中，如果出现了panic或内核镜像加载或校验失败时，会通过BL31写入panic重启应用并发起整机重启。</p>
 <img alt="../../_images/uboot_panic.png" src="../../_images/uboot_panic.png"/>
 </section>
 <section id="watchdog-timeout">
-<h4 id="watchdog-timeout"><span class="section-number">19.3.1.3.4. </span>Watchdog timeout<a class="headerlink" href="#watchdog-timeout" title="Link to this heading">¶</a></h4>
-<p>当监控Acore的watchdog timeout时，会触发中断发送到mcu的fchm，然后发起重启。调用时序如下：</p>
+<h5 id="watchdog-timeout"><span class="section-number">19.2.2.1.3.4. </span>Watchdog timeout<a class="headerlink" href="#watchdog-timeout" title="Link to this heading">¶</a></h5>
+<p>当监控Acore的watchdog timeout时，会触发中断发送到MCU的FCHM，然后发起重启。调用时序如下：</p>
 <img alt="../../_images/watchdog_timeout_qnx.png" src="../../_images/watchdog_timeout_qnx.png"/>
 </section>
 <section id="reboot-mode">
-<h4 id="reboot-mode"><span class="section-number">19.3.1.3.5. </span>Reboot mode<a class="headerlink" href="#reboot-mode" title="Link to this heading">¶</a></h4>
+<h5 id="reboot-mode"><span class="section-number">19.2.2.1.3.5. </span>Reboot mode<a class="headerlink" href="#reboot-mode" title="Link to this heading">¶</a></h5>
 <p>目前在重启时，默认为整机重启。但我们可能需要在一些特殊场景下，需要实现不同类型的重启，如整机关机等，此时就需要通过reboot mode实现不同的重启调用。</p>
 <p>通过int32_t shutdown_mode_set(uint32_t mode)接口实现reboot mode 设置功能，它通过SCMI向MCU通知此次需要实现的重启类型。</p>
 <p>实现参考代码如下：</p>
@@ -696,17 +692,17 @@ post_shutdown.sh脚本中，进行需要的操作。</p>
 <tr class="row-odd"><td><p>命令</p></td>
 <td><p>实现内容</p></td>
 </tr>
-<tr class="row-even"><td><p>reboot/reboot -S reboot</p></td>
+<tr class="row-even"><td><p>reboot</p></td>
 <td><p>整机重启</p></td>
 </tr>
-<tr class="row-odd"><td><p>poweroff/reboot -S system</p></td>
+<tr class="row-odd"><td><p>poweroff</p></td>
 <td><p>整机关机</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="kernel-reboot-reason">
-<h4 id="kernel-reboot-reason"><span class="section-number">19.3.1.3.6. </span>Kernel reboot reason<a class="headerlink" href="#kernel-reboot-reason" title="Link to this heading">¶</a></h4>
+<h5 id="kernel-reboot-reason"><span class="section-number">19.2.2.1.3.6. </span>Kernel reboot reason<a class="headerlink" href="#kernel-reboot-reason" title="Link to this heading">¶</a></h5>
 <p>在发起重启时，需要记录当前重启原因。目前由int32_t shutdown_reason_set(uint32_t reason)接口设置的重启原因就panic与reboot两种，在触发panic异常后，记录kpanic，其他重启记录为kreboot。</p>
 <p>实现参考代码如下：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/hardware/basesys-qnx/hb_reboot/libhb_shutdown/hb-syscon-reboot-reason.c
@@ -724,28 +720,29 @@ post_shutdown.sh脚本中，进行需要的操作。</p>
 </section>
 </section>
 <section id="mcu">
-<h2 id="mcu"><span class="section-number">19.3.2. </span>MCU<a class="headerlink" href="#mcu" title="Link to this heading">¶</a></h2>
-<p>MCU在通知Acore进行关机或重启或休眠时，调用流程如下：</p>
+<h3 id="mcu"><span class="section-number">19.2.2.2. </span>MCU<a class="headerlink" href="#mcu" title="Link to this heading">¶</a></h3>
+<p>MCU在通知Acore进行关机或重启时，调用流程如下：</p>
 <img alt="../../_images/mcu_notify_acore_qnx.png" src="../../_images/mcu_notify_acore_qnx.png"/>
 <p>主要分为以下步骤：</p>
 <ul class="simple">
-<li><p>pwr_state通过IPC向Acore发起重启关机或休眠通知。</p></li>
-<li><p>reboot_ipc接收到消息后，解析消息并处理。如果为预期的关机或重启或休眠指令，则调用相应的命令。</p></li>
-<li><p>libshutdown.a和libhb_shutdown.so处理重启关机或休眠流程。</p></li>
-<li><p>libhb_shutdown.so使用PSCI框架处理重启关机或休眠流程。</p></li>
-<li><p>Bl31 PSCI lib处理重启关机或休眠流程，并通过IPC向MCU发起SCMI通知。</p></li>
+<li><p>pwr_state通过IPC向Acore发起重启关机通知。</p></li>
+<li><p>reboot_ipc接收到消息后，解析消息并处理。如果为预期的关机或重启指令，则调用相应的命令。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libshutdown.a</span></code> 和 <code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code> 处理重启关机流程。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">libhb_shutdown.so</span></code> 使用PSCI框架处理重启关机流程。</p></li>
+<li><p>BL31 PSCI lib处理重启关机流程，并通过IPC向MCU发起SCMI通知。</p></li>
 <li><p>MCU SCMI service解析SCMI消息，并通知pwr_state进行相应的状态处理。</p></li>
 <li><p>调用PMIC驱动，完成电源控制。</p></li>
 </ul>
 <p>MCU sample请参考 <a class="reference internal" href="../../sample_doc/platform_samples/sample_doc_platform_samples_power_control_qnx.html"><span class="doc">电源管理使用示例</span></a></p>
 <section id="scmi">
-<h3 id="scmi"><span class="section-number">19.3.2.1. </span>SCMI<a class="headerlink" href="#scmi" title="Link to this heading">¶</a></h3>
+<h4 id="scmi"><span class="section-number">19.2.2.2.1. </span>SCMI<a class="headerlink" href="#scmi" title="Link to this heading">¶</a></h4>
 <p>SCMI(System Control and Management Interface)，是由ARM提供的标准化协议，用于系统中进行多处理器和系统管理组件之间进行通讯。
 在J6X系统中，基于Acore与MCU之间的IPC核间通讯实现了SCMI协议，Acore作为SCMI客户端，MCU提供SCMI服务，为Acore提供电源管理相关的处理。</p>
 <p>SCMI Service实现代码路径： <code class="docutils literal notranslate"><span class="pre">mcu/McalCdd/Common/Power/scp/PowerManagement/Scmi</span></code>。</p>
 <p>ARM 官方文档链接：
 <a class="reference external" href="https://developer.arm.com/documentation/den0056/e/?lang=en">Arm System Control and Management Interface
 Platform Design Document</a></p>
+</section>
 </section>
 </section>
 </section>
@@ -774,12 +771,12 @@ Platform Design Document</a></p>
             </a>
           
           
-            <a href="j6_sysdev_pmic.html" title="19.4. J6X PMIC适配"
+            <a href="j6_sysdev_pmic.html" title="19.3. J6X PMIC适配"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">19.4. </span>J6X PMIC适配 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">19.3. </span>J6X PMIC适配 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

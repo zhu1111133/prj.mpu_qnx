@@ -71,5 +71,6 @@
 		ctrl_size = <0>;
 		num_bufs = /bits/ 16 <1>;
 		buf_size = <512>;
+		switch_ctl = <1>;
 	};
 };

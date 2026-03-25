@@ -61,7 +61,7 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="4. FAQ" href="j6_media_debug_vdsp_faq_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -192,7 +192,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -234,7 +234,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -374,14 +374,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -431,17 +438,14 @@
 <section id="viewing-logs">
 <h2 id="viewing-logs"><span class="section-number">3.1. </span>Viewing Logs<a class="headerlink" href="#viewing-logs" title="Link to this heading">¶</a></h2>
 <p>The logs of VDSP FW are not output to the serial port by default. Users can configure the startup parameters through the command line to choose whether to output logs to the serial port. Configuration command:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># enabled vdsp fw log to uart</span>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># enabled VDSP fw log to uart</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"uartlog.state=1"</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/module/hobot_remoteproc/parameters/bootargs
-<span class="c1"># disabled vdsp fw log to uart</span>
+<span class="c1"># disabled VDSP fw log to uart</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"uartlog.state=0"</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/module/hobot_remoteproc/parameters/bootargs
 </pre></div>
 </div>
 <p>It should be noted that the VDSP FW shares a serial port with other modules, such as BL31 and optee.
-If the VDSP FW outputs too many logs, it may block the log output of these modules and cause a watchdog. In addition, both the VDSP FW log and the kernel log are output to the serial port, which causes mutual interference. Users can prevent log interference by reducing the kernel log level:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>&gt;<span class="w"> </span>/proc/sys/kernel/printk
-</pre></div>
-</div>
+If the VDSP FW outputs too many logs, it may block the log output of these modules and cause a watchdog.</p>
 <p>If there is no available serial port, users can log in to the board via SSH and the hrut_remoteproc_log service will be started by default in the background:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#hrut_remoteproc_log --help can be used to view the parameter meanings and instructions</span>
 <span class="c1">#Default startup command executed at boot for J6X VDSP0, log path: /log/dsp0/message</span>
@@ -499,7 +503,7 @@ hb_enable_coredump<span class="o">()</span><span class="p">;</span>
 /*<span class="w">  </span>Reserved<span class="w"> </span><span class="m">9</span>-15<span class="w">  </span>*/
 </pre></div>
 </div>
-<p>Exception handlers should not be registered on V130 for exception reasons 4 (Debug Exception), 5 (SYSCALL Exception), or 8 (Coprocessor Exception), as these are reserved for system use.
+<p>Exception handlers should not be registered on V130(Vision_130) for exception reasons 4 (Debug Exception), 5 (SYSCALL Exception), or 8 (Coprocessor Exception), as these are reserved for system use.
 It should be noted that: 9-15 are reserved types and should also be skipped.</p>
 <p>Offline debugging method:
 When VDSP encounters a coredump, Acore will write all possible memory spaces (dram0/dram1/reserved ddr) used by VDSP into the specified file system, with the following path: (The V130 does not have iram, ignore it)</p>
@@ -557,7 +561,8 @@ restore<span class="w"> </span>vdsp0_dram1_1970-01-07-00-31-06.hex<span class="w
 python<span class="w"> </span>thread_aware_rtos.k.rtos_support.XOS_initialized<span class="w"> </span><span class="o">=</span><span class="w"> </span>True
 </pre></div>
 </div>
-<p>Open the xt-gdb command line (either using Xplorer or command line mode), and perform the following operations in order:</p>
+<p>Open the xt-gdb command line (either using Xplorer or command line mode).
+If the execution environment lacks dependencies, install the dependencies based on the error message. After the preparation is completed, perform the following operations in order:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>xt-gdb<span class="w"> </span>vdsp0<span class="w"> </span><span class="o">(</span>Target<span class="w"> </span>executable<span class="w"> </span>file<span class="o">)</span>
 <span class="o">(</span>xt-gdb<span class="o">)</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="nb">source</span><span class="w"> </span>restore.script.sh
 ctrl+c<span class="w"> </span>//Cancel<span class="w"> </span>execution
@@ -570,7 +575,7 @@ ctrl+c<span class="w"> </span>//Cancel<span class="w"> </span>execution
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">(</span>xt-gdb<span class="o">)</span><span class="w"> </span>bt
 <span class="c1">#0  _RMCDump () at /vdsp/bsp_project/coredump/RegDump.S:90</span>
 <span class="c1">#1  0xf0050192 in Exc_Dump_Regs () at bsp_project/coredump/Exc_Dump_Regs.c:110</span>
-<span class="c1">#2  0xf00502a8 in dafault_exchandler (frame=0xf3fddf10) at bsp_project/coredump/coredump.c:125</span>
+<span class="c1">#2  0xf00502a8 in default_exchandler (frame=0xf3fddf10) at bsp_project/coredump/coredump.c:125</span>
 <span class="c1">#3  0x0808100f in _GeneralException (cause=..., exccause=...) at ./xos_vectors_xea3_v2.S</span>
 <span class="c1">#4  0xf00504b8 in hb_platform_init () at bsp_project/driver/devcontrol/devcontrol.c:152</span>
 <span class="c1">#5  0xf0030306 in main (argc=1, argv=0xf0073704) at main.c:68</span>
@@ -597,7 +602,7 @@ ctrl+c<span class="w"> </span>//Cancel<span class="w"> </span>execution
 </section>
 <section id="operator-development">
 <h2 id="operator-development"><span class="section-number">3.6. </span>Operator Development<a class="headerlink" href="#operator-development" title="Link to this heading">¶</a></h2>
-<p>For operator development, please refer to the following link: <a class="reference external" href="http://j6.doc.oe.hobot.cc/guide/ucp/plugin/dsp_develop/dsp_intro.html">http://j6.doc.oe.hobot.cc/guide/ucp/plugin/dsp_develop/dsp_intro.html</a></p>
+<p>For operator development, please refer to the following link: <a class="reference external" href="http://j6.doc.oe.hobot.cc/en/guide/ucp/plugin/dsp_develop/dsp_intro.html">http://j6.doc.oe.hobot.cc/en/guide/ucp/plugin/dsp_develop/dsp_intro.html</a></p>
 <p>Alternatively, refer to: <a class="reference internal" href="../sample_doc/platform_samples/sample_doc_platform_samples_vdsp_sample_en.html"><span class="doc">VDSP Sample</span></a></p>
 </section>
 <section id="cadence-documentation-path">
@@ -653,7 +658,7 @@ ctrl+c<span class="w"> </span>//Cancel<span class="w"> </span>execution
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

@@ -6,6 +6,7 @@ Configurations
 - For the checkable configuration items, click the checkbox to determine whether the feature is enabled in the driver.
 - For the editable configuration items, the value is edited to determine the specific value of the parameter in the driver.
 - For drop-down optional configuration items, select an option to determine the type of parameter that takes effect in the driver.
+- The clock frequency of the Timer used by GPT: See: :ref:`Configurations <Clock Config>`.
 
 Example: GptGeneral
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -116,7 +117,7 @@ GPT Multicore Support
 Multicore Restrictions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* Core0 calls Gpt_Init to complete the initialization of all Gpt Channels.
+* Core0 calls Gpt_Init to complete the initialization of all Gpt channels. The use of Gpt requires that the initialization process be completed first.
 
 * Each GPT Timer resource (Instance) contains four Channel resources. Channels are the smallest granularity and can be independently called by tasks without being bound to a core. For example:
 

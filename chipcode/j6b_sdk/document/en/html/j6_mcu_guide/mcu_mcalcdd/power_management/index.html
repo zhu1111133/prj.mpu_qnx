@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.25.1. Introduction" href="power_management_0_introduction_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -434,7 +434,14 @@
     <li class="md-nav__item">
     
     
-      <a href="power_management_2_integration_en.html" class="md-nav__link">3.25.2. Integration Guide</a>
+      <a href="power_management_1_api_v2_en.html" class="md-nav__link">3.25.2. API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="power_management_2_integration_en.html" class="md-nav__link">3.25.3. Integration Guide</a>
       
     
     </li></ul>
@@ -455,6 +462,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -468,7 +482,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -503,14 +517,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -547,8 +568,61 @@
 <li class="toctree-l2"><a class="reference internal" href="power_management_0_introduction_en.html#limitations">3.25.1.3. Limitations</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="power_management_2_integration_en.html">3.25.2. Integration Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="power_management_2_integration_en.html#example-code">3.25.2.1. Example Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="power_management_1_api_v2_en.html">3.25.2. API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="power_management_1_api_v2_en.html#mcu-controls-power-on-off-for-acore">3.25.2.1. MCU Controls Power on/off for Acore</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2_en.html#function-definition">3.25.2.1.1. Function Definition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2_en.html#hb-pm-requestst">3.25.2.1.1.1. hb_PM_RequestSt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2_en.html#hb-pm-getcurrst">3.25.2.1.1.2. hb_PM_GetCurrSt</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2_en.html#state-definition">3.25.2.1.2. State definition</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="power_management_1_api_v2_en.html#id1">3.25.2.2. MCU Controls Power on/off for Acore</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2_en.html#id2">3.25.2.2.1. Function definition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2_en.html#pmu-performmaindomainoff">3.25.2.2.1.1. Pmu_PerformMainDomainOff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2_en.html#pmu-performmaindomainon">3.25.2.2.1.2. Pmu_PerformMainDomainOn</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2_en.html#execution-process">3.25.2.2.2. Execution Process</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="power_management_1_api_v2_en.html#mcu-read-bootflag">3.25.2.3. MCU read bootflag</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2_en.html#id3">3.25.2.3.1. Function Definition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2_en.html#bl-maindomainbootflagset">3.25.2.3.1.1. Bl_MainDomainBootFlagSet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2_en.html#bl-maindomainbootflagget">3.25.2.3.1.2. Bl_MainDomainBootFlagGet</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2_en.html#id4">3.25.2.3.2. State Definition</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="power_management_1_api_v2_en.html#mcu-retrieves-acore-power-status">3.25.2.4. MCU Retrieves Acore Power Status</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2_en.html#id5">3.25.2.4.1. Function Definition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2_en.html#pmu-maindomainstatusget">3.25.2.4.1.1. Pmu_MainDomainStatusGet</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2_en.html#id6">3.25.2.4.2. State Definition</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="power_management_1_api_v2_en.html#completely-power-off-j6x">3.25.2.5. Completely Power off J6X</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2_en.html#id7">3.25.2.5.1. Function Definition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2_en.html#syspower-shutdown">3.25.2.5.1.1. SysPower_Shutdown</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="power_management_1_api_v2_en.html#mcu-notifies-acore-to-system-reboot-shutdown">3.25.2.6. MCU Notifies Acore to System Reboot/Shutdown</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2_en.html#id8">3.25.2.6.1. Function Definition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power_management_1_api_v2_en.html#syspower-mainstateswitchnotify">3.25.2.6.1.1. SysPower_MainStateSwitchNotify</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="power_management_1_api_v2_en.html#id9">3.25.2.6.2. State Definition</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="power_management_2_integration_en.html">3.25.3. Integration Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="power_management_2_integration_en.html#example-code">3.25.3.1. Example Code</a></li>
 </ul>
 </li>
 </ul>
@@ -602,7 +676,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

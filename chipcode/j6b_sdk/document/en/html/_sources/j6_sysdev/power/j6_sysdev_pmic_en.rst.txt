@@ -1,7 +1,7 @@
 J6X PMIC Adaptation
 =================================
 
-In certain scenarios, the PMIC driver accompanying J6X is provided for reference only. Under this premise, it becomes necessary to add respective implementation code to the PMIC driver. The following sections describe the content and locations that require adaptation and implementation related to the PMIC.
+In certain scenarios, the PMIC driver accompanying J6X is provided for reference only. Therefore, custom implementation code must be added to the PMIC driver. The following sections describe the content and locations that require adaptation and implementation related to the PMIC.
 
 .. attention::
 
@@ -10,7 +10,7 @@ In certain scenarios, the PMIC driver accompanying J6X is provided for reference
 SBL
 -------------------------
 
-According to the hardware design, if powering the main domain is required during DFU boot, the SBL must implement power-on control for the main PMIC (by pulling the GPIO high) as shown below:
+According to the hardware design, if powering the Main domain is required during DFU boot, the SBL must implement power-on control for the Main PMIC (by pulling the GPIO high) as shown below:
 
 .. code:: shell
 
@@ -24,7 +24,7 @@ According to the hardware design, if powering the main domain is required during
 		switch (boardid)
 		{
 			case 0xXX:
-			/** control pmic en*/
+			/** control PMIC EN*/
 			break;
 			...
 		}
@@ -53,7 +53,7 @@ In the SBL, operations like DDR initialization and Flash erasure can be time-con
 
 The corresponding driver functions need to be implemented according to the specific PMIC device. The provided file offers reference implementation code for PMIC70170.
 
-This feature is controlled by the macro "SBL_PMIC_WDT_ENABLE". To enable it, define this macro in the build configuration. Reference usage locations:
+This feature is controlled by the macro ``SBL_PMIC_WDT_ENABLE``. To enable it, define this macro in the build configuration. Reference usage locations:
 
 .. code:: c
 
@@ -110,6 +110,97 @@ MCU-related PMIC Initialization
 Main-related PMIC Initialization
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+
+Parameter Pre-configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To meet system hardware design requirements, pre-configuration of onboard PMIC register parameters is supported. Configuration file paths are as follows:
+
+.. code:: shell
+
+	Config/McalCdd/gen_boardname/PwrIf/inc/PwrM_Cfg.h # Header file (configuration declaration)
+	Config/McalCdd/gen_boardname/PwrIf/src/PwrM_Cfg.c # Source file (configuration implementation)
+
+Header file configuration ``PwrM_Cfg.h``:
+
+.. code:: c
+
+	/* Pre-configuration enable switch:
+	 * - STD_ON:            Enable
+	 * - STD_OFF/Undefined: Disable
+	 */
+	#define PMIC_PRECONFIG_SUPPORT            (STD_ON)
+
+	/* Pre-configuration version identifiers (extend as needed) */
+	#define PMIC_PRECONFIG_ID_SETTING0        ((uint32)0)
+	#define PMIC_PRECONFIG_ID_SETTING1        ((uint32)1)
+
+	/* Maximum supported versions */
+	#define PMIC_PRECONFIG_SETTING_MAX_NUM    ((uint32)2)
+
+	/* Actual active configuration version */
+	#define PMIC_PRECONFIG_SETTING_USED       PMIC_PRECONFIG_ID_SETTING0
+
+Source file configuration ``PwrM_Cfg.c``:
+
+.. code:: c
+
+	#if (STD_ON == PMIC_PRECONFIG_SUPPORT)
+
+	/* Version 0 register configuration table:
+	 * Site - PMIC device ID registered in PmicDevConfig0 array
+	 * DevAddr - PMIC device I2C address
+	 * RegAddr - Target register address
+	 * RegData - Target register write data
+	 * Size - Write data length in bytes
+	 */
+
+	static const Pmic_PreConfigType PmicPreConfig_Setting0[] = {
+		/*                        Site DevAddr RegAddr RegData Size*/
+		DECLARE_PMIC_PRECONFIG_SET(2U, 0x13,   0x409U, 0x0U,   1U),
+		DECLARE_PMIC_PRECONFIG_SET(2U, 0x4c,   0x19U,  0x3U,   1U),
+		DECLARE_PMIC_PRECONFIG_SET(2U, 0x4c,   0x1bU,  0x3U,   1U),
+	};
+
+	/* Version 1 register configuration table */
+	static const Pmic_PreConfigType PmicPreConfig_Setting1[] = {
+		/*                        Site DevAddr RegAddr RegData Size*/
+		DECLARE_PMIC_PRECONFIG_SET(2U, 0x4c,   0x18U,  0x2U,   1U),
+		DECLARE_PMIC_PRECONFIG_SET(2U, 0x4c,   0x19U,  0x2U,   1U),
+		DECLARE_PMIC_PRECONFIG_SET(2U, 0x4c,   0x1aU,  0x2U,   1U),
+		DECLARE_PMIC_PRECONFIG_SET(2U, 0x4c,   0x1bU,  0x2U,   1U),
+	};
+
+	/* Pre-configuration version mapping table (version count must match PMIC_PRECONFIG_SETTING_MAX_NUM) */
+	const Pmic_PreConfigSettingType Pmic_PreConfig[PMIC_PRECONFIG_SETTING_MAX_NUM] = {
+		[PMIC_PRECONFIG_ID_SETTING0] = {
+			.PreConfig = PmicPreConfig_Setting0,
+			.Size = sizeof(PmicPreConfig_Setting0) / sizeof(Pmic_PreConfigType),
+		},
+		[PMIC_PRECONFIG_ID_SETTING1] = {
+			.PreConfig = PmicPreConfig_Setting1,
+			.Size = sizeof(PmicPreConfig_Setting1) / sizeof(Pmic_PreConfigType),
+		},
+	};
+
+	#endif /* PMIC_PRECONFIG_SUPPORT */
+
+Register pre-configuration is executed during the ``Pmic_Init`` initialization process. Call hierarchy:
+
+.. code:: text
+
+	Pmic_Init()
+		└──Pmic_Lld_Init()
+			└──Pmic_PreConfigSet()  // Pre-configuration implementation point
+
+.. attention::
+
+    - Pre-configuration is controlled by macro ``PMIC_PRECONFIG_SUPPORT``:
+        * Enable: Define as ``STD_ON``
+        * Disable: Define as ``STD_OFF`` or remove definition
+    - When enabled, ensure:
+        1. Version identifiers are consecutively defined (e.g., SETTING0, SETTING1)
+        2. Configuration table size matches ``PMIC_PRECONFIG_SETTING_MAX_NUM``
 
 Operating Scenarios
 ~~~~~~~~~~~~~~~~~~~~~~~~~

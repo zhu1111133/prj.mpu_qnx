@@ -5,9 +5,8 @@ QCONFIG=qconfig.mk
 endif
 include $(QCONFIG)
 
-include $(MKFILES_ROOT)/qtargets.mk
-
-LIBS+=drvr of fusa-driver miscfs regmap qh slog2
+LIBS+=drvr of fusa-driver miscfs regmap qh slog2 hb_powman socket epoll
+LDFLAGS += -N32K
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 CCFLAGS = -g -DIPC_QNX

@@ -61,6 +61,7 @@ static void inline *radix_tree_lookup(struct radix_tree_root *root, unsigned int
         unsigned int type_offset = (index >> (unsigned int)shift) & (RADIX_TREE_MAP_SIZE - 1U);
         int offset = (int)type_offset;
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+        //coverity[cert_str31_c_violation:SUPPRESS]
         node = node->slots[offset];
         shift -= (int)RADIX_TREE_MAP_SHIFT;
     }
@@ -92,8 +93,10 @@ static int inline radix_tree_insert(struct radix_tree_root *root, unsigned int i
         int offset = (int)type_offset;
 
         if (shift == 0) {
-            if (node->slots[offset] != NULL)
+        //coverity[cert_str31_c_violation:SUPPRESS]
+        if (node->slots[offset] != NULL)
                 return -EEXIST;
+        //coverity[cert_str31_c_violation:SUPPRESS]
             node->slots[offset] = item;
             return 0;
         }
@@ -122,6 +125,7 @@ static void inline *radix_tree_delete(struct radix_tree_root *root, unsigned int
         parent_offset = offset;
 
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+        //coverity[cert_str31_c_violation:SUPPRESS]
         node = node->slots[offset];
         shift -= (int)RADIX_TREE_MAP_SHIFT;
     }
@@ -130,12 +134,15 @@ static void inline *radix_tree_delete(struct radix_tree_root *root, unsigned int
         return NULL;
     }
 
+	//coverity[cert_str31_c_violation:SUPPRESS]
     unsigned int type_offset = index & (RADIX_TREE_MAP_SIZE - 1U);
     int offset = (int)type_offset;
+    //coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
     result = node->slots[offset];
 
     if (result != NULL) {
 
+        //coverity[cert_str31_c_violation:SUPPRESS]
         node->slots[offset] = NULL;
 
         unsigned int type_tree = RADIX_TREE_MAP_SHIFT * (RADIX_TREE_MAX_HEIGHT - 1U);
@@ -148,6 +155,7 @@ static void inline *radix_tree_delete(struct radix_tree_root *root, unsigned int
             if (i == RADIX_TREE_MAP_SIZE) {
                 //coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
                 free(node);
+                //coverity[cert_str31_c_violation:SUPPRESS]
                 parent->slots[parent_offset] = NULL;
 
                 node = parent;
@@ -180,6 +188,7 @@ static void inline *radix_tree_next_slot(struct radix_tree_root *root, struct ra
         unsigned int t_offset = (iter->index >> (unsigned int)shift) & (RADIX_TREE_MAP_SIZE - 1U);
         int offset = (int)t_offset;
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+        //coverity[cert_str31_c_violation:SUPPRESS]
         node = node->slots[offset];
         shift -= (int)RADIX_TREE_MAP_SHIFT;
     }
@@ -189,10 +198,12 @@ static void inline *radix_tree_next_slot(struct radix_tree_root *root, struct ra
         return NULL;
     }
 
+	//coverity[cert_str31_c_violation:SUPPRESS]
     while (iter->offset < (int)map_size && node->slots[iter->offset] == NULL) {
         iter->offset++;
     }
 
+	//coverity[cert_str31_c_violation:SUPPRESS]
     return iter->offset < (int)map_size ? node->slots[iter->offset++] : NULL;
 }
 

@@ -1,6 +1,9 @@
-//
-// Copyright 2023 Horizon Robotics.
-//
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/*************************************************************************************
+ *                                COPYRIGHT NOTICE
+ *                 Copyright (C) 2022 -2024 Horizon Robotics, Inc.
+ *                                All rights reserved.
+ ************************************************************************************/
 
 #define HOBOT_CAN_HAL_STD_PROTO "standard"
 #define HOBOT_CAN_HAL_DEFAULT_VALUE_FOR_INT32 0

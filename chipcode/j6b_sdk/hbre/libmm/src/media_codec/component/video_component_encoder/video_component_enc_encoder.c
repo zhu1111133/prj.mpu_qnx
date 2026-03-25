@@ -456,6 +456,7 @@ static void setEncPicParam(ComponentImpl * com, PortContainerYuv * in,
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	productId = VPU_GetProductId(ctx->encOpenParam.coreIdx);
 
+	//coverity[cert_exp34_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_exp34_01
 	encParam->picStreamBufferAddr = buf->iova;
 	encParam->picStreamBufferSize = (Int32)buf->size;
 	encParam->srcIdx = in->srcFbIndex;
@@ -701,7 +702,7 @@ static void setEncPicParam(ComponentImpl * com, PortContainerYuv * in,
 				((Uint32)ctx->encOpenParam.EncStdParam.waveParam.internalBitDepth +
 				6U)) - 1U);
 			if (NULL != fgets(lineStr, 256, videoEncConfig->wp_param_file)) {
-				sscanf(lineStr, "%d %d %d %d %d %d\n", &meanY, &meanCb,
+				(void)sscanf(lineStr, "%d %d %d %d %d %d\n", &meanY, &meanCb,
 					&meanCr, &sigmaY, &sigmaCb, &sigmaCr);
 			}
 
@@ -1349,6 +1350,7 @@ static VideoEncIntStatus handlingInterruptFlag(ComponentImpl * com)
 				}
 				ctx->startTimeout = 0ULL;
 				status = VIDEO_ENC_INT_STATUS_TIMEOUT;
+				PrintEncVpuStatus(ctx->handle);
 				break;
 			}
 #ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
@@ -1409,9 +1411,9 @@ static VideoEncIntStatus handlingInterruptFlag(ComponentImpl * com)
 				status = VIDEO_ENC_INT_STATUS_NONE;
 			}
 		}
-		if (taskCtx->status.cur_input_buf_cnt == 0U) {
-			ctx->startTimeout = 0ULL;
-		}
+		// if (taskCtx->status.cur_input_buf_cnt == 0U) {
+		// 	ctx->startTimeout = 0ULL;
+		// }
 	} while (FALSE);
 
 	return status;
@@ -1529,6 +1531,7 @@ static BOOL encodeHeader(ComponentImpl * com)
 	buf = Queue_Dequeue(ctx->encOutQ);
 	osal_memset(&encHeaderParam, 0x00, sizeof(EncHeaderParam));
 
+	//coverity[cert_exp34_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_exp34_01
 	encHeaderParam.buf = buf->iova;
 	encHeaderParam.size = buf->size;
 	encHeaderParam.encodeAUD = ctx->videoEncConfig.encAUD != 0 ? TRUE : FALSE;
@@ -1546,6 +1549,7 @@ static BOOL encodeHeader(ComponentImpl * com)
 		ret = VPU_EncGiveCommand(handle, ENC_PUT_VIDEO_HEADER,
 				&encHeaderParam);
 		if (ret != RETCODE_QUEUEING_FAILURE) {
+			ctx->numReadyEncode++;
 			break;
 		}
 #if defined(HAPS_SIM) || defined(CNM_SIM_DPI_INTERFACE)
@@ -2183,6 +2187,14 @@ static BOOL encodeVideo(ComponentImpl * com, PortContainerYuv * in,
 		}
 	}
 
+	if (ctx->numReadyEncode == 0U) {
+		/* all commonds done! will skip waitinterrupt and getoutput */
+		VLOG(TRACE, "%s[core%02d]%02d doEncode=%d, srcEndFlag=%d, InstanceQueue: cmd=%d, report=%d.\n",
+					FILE_TAG, com->coreIdx, com->instIdx,
+					doEncode, encParam->srcEndFlag, qStatus.instanceQueueCount, qStatus.reportQueueCount);
+		return TRUE;
+	}
+
 	ctx->curIntStatus = handlingInterruptFlag(com);
 	intStatus = ctx->curIntStatus;
 	if (intStatus == VIDEO_ENC_INT_STATUS_TIMEOUT) {
@@ -2567,6 +2579,11 @@ static BOOL writeUserVuiRbsp(VideoEncEncoderCtx * ctx) {
 	osal_memset(pVuiRbspBuf, 0, VUI_HRD_RBSP_BUF_SIZE);
 
 	context = spp_enc_init(pVuiRbspBuf, VUI_HRD_RBSP_BUF_SIZE, 0);
+	if (context == NULL) {
+		osal_free(pVuiRbspBuf);
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate spp enc context!\n", FILE_TAG, com->coreIdx, com->instIdx);
+		return FALSE;
+	}
 	spp_enc_init_rbsp(context);
 	if (ctx->videoEncConfig.stdMode == STD_AVC) {
 		spp_enc_put_bits(context, h264_vui.aspect_ratio_info_present_flag, 1);
@@ -2770,6 +2787,7 @@ static BOOL getScalingList(UserScalingList * sl, CodStd stdMode,
 							"to 4\n", FILE_TAG, size_id, sclaing_list_array[i]);
 						return FALSE;
 					}
+					//coverity[cert_exp34_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_exp34_01
 					src[i] = sclaing_list_array[i];
 				}
 			}
@@ -2791,10 +2809,12 @@ static BOOL getScalingList(UserScalingList * sl, CodStd stdMode,
 				if (size_id == (int32_t)SCALING_LIST_32x32 && (mat_id % 3U != 0U)) {	// derive scaling list of chroma32x32 from that of chrom16x16
 					ref = GetSLAddr(sl, (Uint32)SCALING_LIST_16x16, mat_id);
 					for (i = 0; i < num_coef; i++) {
+						//coverity[cert_exp34_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_exp34_01
 						src[i] = ref[i];
 					}
 				} else {
 					for (i = 0; i < num_coef; i++) {
+						//coverity[cert_exp34_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_exp34_01
 						src[i] = sclaing_list_array[i];
 					}
 					if (size_id == (int32_t)SCALING_LIST_16x16) {
@@ -2935,6 +2955,23 @@ static BOOL openEncoder(ComponentImpl * com)
 	return TRUE;
 }
 
+static void check_user_modified_vlcbufsize(ComponentImpl *com, Uint32 width, Uint32 height, Uint32 fwVlcBufSize, Uint32 userVlcBufSize)
+{
+	// up to 10KB, for codec handle
+	Uint32 res_param_bufsize = 10 * 1024;
+	// ALIGN64(seq->width_in_mb* seq->height_in_mb) * AVC_ENC_INFO_FIFO_MB_SIZE
+	Uint32 vcore_param_bufsize = VPU_ALIGN64(width/16U * height/16U) * 8U;
+	Uint32 fw_min_vlcBufSize = (fwVlcBufSize / (Uint32)VLC_BUF_NUM) +
+		(res_param_bufsize + vcore_param_bufsize) * COMMAND_QUEUE_DEPTH;
+
+	if (userVlcBufSize < fw_min_vlcBufSize) {
+		VLOG(TRACE, "%s[core%02d]%02d FW Report vlcBufSize=%d, User Modified vlcBufSize=%d!\n",
+			FILE_TAG, com->coreIdx, com->instIdx, fwVlcBufSize, userVlcBufSize);
+		VLOG(WARN, "%s[core%02d]%02d Notes: The vlcBufSize shouldn't be less than %d\n",
+			FILE_TAG, com->coreIdx, com->instIdx, fw_min_vlcBufSize);
+	}
+}
+
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static BOOL VideoEncExecuteEncoder(ComponentImpl * com, PortContainer * in,
 				PortContainer * out)
@@ -2976,6 +3013,9 @@ static BOOL VideoEncExecuteEncoder(ComponentImpl * com, PortContainer * in,
 				taskCtx->vlcBufCallback.on_vlc_buffer_message(
 					taskCtx->vlcUserdata, (hb_s32*)&vlcBufSize);
 				if (vlcBufSize > 0U) {
+					check_user_modified_vlcbufsize(com,
+						(Uint32)ctx->videoEncConfig.picWidth, (Uint32)ctx->videoEncConfig.picHeight,
+						pEncInfo->vlcBufSize, vlcBufSize);
 					pEncInfo->vlcBufSize = vlcBufSize;
 				} else {
 					VLOG(ERR, "%s[core%02d]%02d Invalid User VLC buffer size %d!\n",

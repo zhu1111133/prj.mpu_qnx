@@ -104,11 +104,6 @@ Supported Platforms
 J6B Evm
 
 
-Hardware Environment Setup
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-NA
-
 Running Guide
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -124,10 +119,6 @@ MCU Command to Erase Flash Logs
 
 	hl_eraseflash
 
-Running Parameter Description
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-NA
 
 Running Result Description
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -135,7 +126,7 @@ Note: The following log is for reference only. Actual runtime logs from the user
 
 MCU Runtime Output for Reading Flash Logs
 
-.. code:: bash
+.. code:: console
 
         horizon:/$ hl_getflashlog
         [0340.080290 0][HSM:1970:1:1:0:5:36:858318] [Hsm_ImportSymKeyRaw, 403]fail SlotId=7
@@ -156,7 +147,7 @@ Program output result description
 
 MCU Runtime Output During Flash Log Erasure
 
-.. code:: bash
+.. code:: console
 
         horizon:/$ hl_eraseflash
 
@@ -177,26 +168,26 @@ Notes
 - This sample requires a secure boot environment to run. Under non-secure boot, this sample cannot function properly.
 - In secure boot scenarios, when the following log appears on the MCU serial port, it indicates an anomaly in the HSM logs in the MCU SRAM. At this time, the MCU will report an error, discard all logs in the current MCU SRAM, and the logs in flash may be incomplete. In non-secure boot scenarios, ignore the following log.
 
-    .. code:: bash
+    .. code:: console
 
         [0540.714905 0]HSM logs out of order, discard
 
 - If the following log appears during startup, it indicates that the HSM log flash partition is missing a partition header. This sample successfully rewrites the partition header.
 
-    .. code:: bash
+    .. code:: console
 
         Rewrite the HSM log partition header.
 
 - If the log shown below appears when using hl_getflashlog, it indicates that the HSM has not reported any errors, which is a normal behavior.
 
-    .. code:: bash
+    .. code:: console
 
         horizon:/$ hl_getflashlog
         [0136.959198 0]There is no hsm log
 
 - If the following log appears, it indicates that the HSM log flash partition is full. At this point, new HSM error logs cannot be saved to the flash, and the user needs to actively erase the flash.
 
-    .. code:: bash
+    .. code:: console
 
         [00.525854 0]hsm log flash is full.
         [00.636148 0]hsm log flash is full.
@@ -210,7 +201,7 @@ Notes
 
 -  When the following log appears after using hl_eraseflash, it indicates that the log partition header was not written back to FLASH after flash erasure — this is expected behavior. Simply write the log partition header back to FLASH. For details, refer to the  :ref:`Erase Log Partition <section-hlerase-en>`  section.
 
-    .. code:: bash
+    .. code:: console
 
         horizon:/$ [0126.105713 0]Start to earse hsm log partition
         [0126.434688 0]Erase hsm log partition Done

@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/*************************************************************************
+ *                     COPYRIGHT NOTICE
+ *            Copyright 2022-2023 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ *************************************************************************/
 #include <osal.h>
 #include "hobot-uio.h"
 #include "test_libs.h"
@@ -16,6 +22,11 @@ static int32_t hobot_uio_probe(struct platform_device *pdev)
     struct device *dev = &pdev->dev;
 
     res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+    if (res == NULL) {
+        pr_err("[hobot-uio] failed to get res failed\n");
+        return -ENOENT;
+    }
+
     // ret = of_property_read_string(uio_dev->of_node, "tag", &name);
     // if (ret) {
     //     printf(pdev->dev, "[hobot-uio] failed to get tag properity\n");

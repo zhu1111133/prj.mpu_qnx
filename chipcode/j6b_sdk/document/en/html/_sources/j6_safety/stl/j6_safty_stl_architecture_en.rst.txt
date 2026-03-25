@@ -8,14 +8,14 @@ The existing QNX basic solution for J6X: The Acore runs the QNX operating system
 
 ASIL-D related tasks on the L2-L3 domain controllers are all executed by the internal ASIL-D MCU.
 
-.. image:: ./media_en/J6b-qnx-bsp.png
+.. image:: ./media_en/J6X-qnx-bsp.png
 
 
 .. _lable-FuSa Diagnostic Software Architecture Overview:
 
 FuSa Diagnostic Software Architecture Overview
 -----------------------------------------------------------------------------------------------------------
-.. image:: ./media_en/3-2-1-FuSaDiagnoseSWFrame_qnx.jpg
+.. image:: ./media_en/3-2-1-FuSaDiagnoseSWFrame-qnx.png
    :class: img-zoomable
    :align: center
    :alt:
@@ -199,7 +199,7 @@ The diagnostic driver is the core of the Acore driver-layer functional safety so
 
 (6) Acore heartbeat.
 
-.. image:: ./media_en/3-4-3-DiagDriver_qnx.jpg
+.. image:: ./media_en/3-4-3-DiagDriver.jpg
    :align: center
    :alt:
 
@@ -219,7 +219,7 @@ The components include Diaglib and STL Service. Its main functions are:
 
 (5) Interaction with the diagnostic driver.
 
-.. image:: ./media_en/3-4-3-STLService_qnx.jpg
+.. image:: ./media_en/3-4-3-STLService.jpg
    :align: center
    :alt:
 
@@ -245,4 +245,4 @@ AFCHM is the J6X Acore IP NCF hardware error collection and handling module, res
 IP STL
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-IP STL is the execution unit of IP FuSa software functions and plays a critical role within the FuSa software architecture. For more details, please refer to :doc:`Main Domain SafetyLib Main Function Introduction <./j6_safty_main_stl_en>`.
+IP STL is the execution unit of IP FuSa software functions and plays a critical role within the FuSa software architecture. For more details, please refer to :doc:`J6X Main Domain SafetyLib Main Function Introduction <./j6_safty_main_stl_en>`.

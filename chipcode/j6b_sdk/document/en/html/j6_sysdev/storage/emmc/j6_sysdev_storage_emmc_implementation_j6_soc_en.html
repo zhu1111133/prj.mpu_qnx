@@ -46,7 +46,7 @@
   
   
   
-    <title>15.2.2. J6X SoC Implementation</title>
+    <title>15.2.2. J6X SOC Implementation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="15.2.3. How to use eMMC in QNX" href="j6_sysdev_storage_emmc_qnx_driver_en.html" />
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 15.2.2. J6X SoC Implementation </span>
+          <span class="md-header-nav__topic"> 15.2.2. J6X SOC Implementation </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -329,9 +329,9 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 15.2.2. J6X SoC Implementation </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 15.2.2. J6X SOC Implementation </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">15.2.2. J6X SoC Implementation</a>
+      <a href="#" class="md-nav__link md-nav__link--active">15.2.2. J6X SOC Implementation</a>
       
         
 <nav class="md-nav md-nav--secondary">
@@ -381,7 +381,14 @@
     <li class="md-nav__item">
     
     
-      <a href="../flash/index.html" class="md-nav__link">15.3. User Guide for Virtual xSPI NOR Flash</a>
+      <a href="../norflash/index.html" class="md-nav__link">15.3. Flash</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../flash/index.html" class="md-nav__link">15.4. User Guide for Virtual xSPI NOR Flash</a>
       
     
     </li></ul>
@@ -418,7 +425,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -462,7 +469,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -497,14 +504,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -531,8 +545,8 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="j6x-soc-implementation">
-<h1 id="j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-implementation-j6-soc-en--page-root"><span class="section-number">15.2.2. </span>J6X SoC Implementation<a class="headerlink" href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-implementation-j6-soc-en--page-root" title="Link to this heading">¶</a></h1>
-<p>The J6X SoC integrates an MMC controller that supports up to 8 lines, with a typical configuration used to connect eMMC.</p>
+<h1 id="j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-implementation-j6-soc-en--page-root"><span class="section-number">15.2.2. </span>J6X SOC Implementation<a class="headerlink" href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-implementation-j6-soc-en--page-root" title="Link to this heading">¶</a></h1>
+<p>The J6X SOC integrates an MMC controller that supports up to 8 lines, with a typical configuration used to connect eMMC.</p>
 </section>
 
 
@@ -582,7 +596,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

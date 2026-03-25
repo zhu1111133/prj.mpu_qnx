@@ -309,7 +309,8 @@ static int dumpToFile(char *filename, char *srcBuf, unsigned int size)
 	return 0;
 }
 
-
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-function"
 static void dump_pym_buf(uint32_t pipe_id, pym_buffer_v3_t *pym_buf, int count)
 {
 	char file_name[128];
@@ -338,6 +339,7 @@ static void dump_pym_buf(uint32_t pipe_id, pym_buffer_v3_t *pym_buf, int count)
 		}
 	}
 }
+#pragma GCC diagnostic pop
 
 int vio_worker_func(uint32_t pipe_id, int loop_count)
 {
@@ -528,7 +530,7 @@ int main(int argc, char *argv[])
 					 (void *)(&pipe_id[id]));
 		vio_print_dbg("pipe(%d)Test encode work thread---running.\n", id);
 #endif
-		ret = pthread_create(&thid[id], NULL, vio_worker_thread,
+		(void)pthread_create(&thid[id], NULL, vio_worker_thread,
 					 (void *)(&pipe_id[id]));
 
 		vio_print_dbg("pipe(%d)Test vio work thread---running.\n", id);

@@ -35,41 +35,41 @@
 #define DW_CLKGEN_DIVRATIO		2
 
 #define DW_CTRL					0x000			// Control Register
-	#define DW_CTRL_USE_IDMAC		(1 << 25)
-	#define DW_CTRL_CEATA_INT_EN	(1 << 11)
-	#define DW_CTRL_SEND_AS_CCSD	(1 << 10)
-	#define DW_CTRL_SEND_CCSD		(1 << 9)
-	#define DW_CTRL_ABRT_READ_DATA	(1 << 8)
-	#define DW_CTRL_SEND_IRQ_RESP	(1 << 7)
-	#define DW_CTRL_READ_WAIT		(1 << 6)
-	#define DW_CTRL_DMA_ENABLE		(1 << 5)
-	#define DW_CTRL_INT_ENABLE		(1 << 4)
-	#define DW_CTRL_DMA_RESET		(1 << 2)
-	#define DW_CTRL_FIFO_RESET		(1 << 1)
-	#define DW_CTRL_RESET			(1 << 0)
+	#define DW_CTRL_USE_IDMAC		(1U << 25)
+	#define DW_CTRL_CEATA_INT_EN	(1U << 11)
+	#define DW_CTRL_SEND_AS_CCSD	(1U << 10)
+	#define DW_CTRL_SEND_CCSD		(1U << 9)
+	#define DW_CTRL_ABRT_READ_DATA	(1U << 8)
+	#define DW_CTRL_SEND_IRQ_RESP	(1U << 7)
+	#define DW_CTRL_READ_WAIT		(1U << 6)
+	#define DW_CTRL_DMA_ENABLE		(1U << 5)
+	#define DW_CTRL_INT_ENABLE		(1U << 4)
+	#define DW_CTRL_DMA_RESET		(1U << 2)
+	#define DW_CTRL_FIFO_RESET		(1U << 1)
+	#define DW_CTRL_RESET			(1U << 0)
 	#define DW_CTRL_RESET_ALL		( DW_CTRL_RESET | DW_CTRL_FIFO_RESET | DW_CTRL_DMA_RESET )
 
 #define DW_PWREN				0x004
-	#define DW_PWREN_POWER_ENABLE	( 1 << 0 )
+	#define DW_PWREN_POWER_ENABLE	( 1U << 0 )
 
 #define DW_CLKDIV				0x008
 #define DW_CLKSRC				0x00c
 
 #define DW_CLKENA				0x010
-	#define DW_CLKEN_LOW_PWR		(1 << 16)
-	#define DW_CLKEN_ENABLE			(1 << 0)
+	#define DW_CLKEN_LOW_PWR		(1U << 16)
+	#define DW_CLKEN_ENABLE			(1U << 0)
 
 #define DW_TMOUT				0x014
 	#define DW_TMOUT_DATA(n)		((n) << 8)
 	#define DW_TMOUT_DATA_MSK		0xFFFFFF00
 	#define DW_TMOUT_DATA_MAX		0xFFFFFF00
-	#define DW_TMOUT_RESP(n)		((n) & 0xFF)
+	#define DW_TMOUT_RESP(n)		((n) & 0xFFU)
 	#define DW_TMOUT_RESP_MSK		0xFF
 	#define DW_TMOUT_RESP_MAX		0xFF
 
 #define DW_CTYPE				0x018
-	#define DW_CTYPE_8BIT			(1 << 16)
-	#define DW_CTYPE_4BIT			(1 << 0)
+	#define DW_CTYPE_8BIT			(1U << 16)
+	#define DW_CTYPE_4BIT			(1U << 0)
 	#define DW_CTYPE_1BIT			0
 
 #define DW_BLKSIZ				0x01c
@@ -77,23 +77,23 @@
 #define DW_INTMASK				0x024
 #define DW_CMDARG				0x028
 #define DW_CMD					0x02c
-	#define DW_CMD_START			(1 << 31)
-	#define DW_CMD_USE_HOLD_REG		(1 << 29)
-	#define DW_CMD_VOLT_SWITCH		(1 << 28)
-	#define DW_CMD_CCS_EXP			(1 << 23)
-	#define DW_CMD_CEATA_RD			(1 << 22)
-	#define DW_CMD_UPD_CLK			(1 << 21)
-	#define DW_CMD_INIT				(1 << 15)
-	#define DW_CMD_STOP				(1 << 14)
-	#define DW_CMD_PRV_DAT_WAIT		(1 << 13)
-	#define DW_CMD_SEND_STOP		(1 << 12)
-	#define DW_CMD_STRM_MODE		(1 << 11)
-	#define DW_CMD_DAT_WR			(1 << 10)
-	#define DW_CMD_DAT_EXP			(1 << 9)
-	#define DW_CMD_RESP_CRC			(1 << 8)
-	#define DW_CMD_RESP_LONG		(1 << 7)
-	#define DW_CMD_RESP_EXP			(1 << 6)
-	#define DW_CMD_INDX(n)			((n) & 0x1F)
+	#define DW_CMD_START			(1U << 31)
+	#define DW_CMD_USE_HOLD_REG		(1U << 29)
+	#define DW_CMD_VOLT_SWITCH		(1U << 28)
+	#define DW_CMD_CCS_EXP			(1U << 23)
+	#define DW_CMD_CEATA_RD			(1U << 22)
+	#define DW_CMD_UPD_CLK			(1U << 21)
+	#define DW_CMD_INIT				(1U << 15)
+	#define DW_CMD_STOP				(1U << 14)
+	#define DW_CMD_PRV_DAT_WAIT		(1U << 13)
+	#define DW_CMD_SEND_STOP		(1U << 12)
+	#define DW_CMD_STRM_MODE		(1U << 11)
+	#define DW_CMD_DAT_WR			(1U << 10)
+	#define DW_CMD_DAT_EXP			(1U << 9)
+	#define DW_CMD_RESP_CRC			(1U << 8)
+	#define DW_CMD_RESP_LONG		(1U << 7)
+	#define DW_CMD_RESP_EXP			(1U << 6)
+	#define DW_CMD_INDX(n)			((n) & 0x1FU)
 
 #define DW_RESP0				0x030
 #define DW_RESP1				0x034
@@ -102,24 +102,24 @@
 
 #define DW_MINTSTS				0x040
 #define DW_RINTSTS				0x044
-	#define DW_INT_SDIO(n)		((1 << 16) + (n))
-	#define DW_INT_EBE			(1 << 15)		// End Bit Error
-	#define DW_INT_ACD			(1 << 14)		// Auto Command Done
-	#define DW_INT_SBE			(1 << 13)		// Start Bit Error
-	#define DW_INT_HLE			(1 << 12)		// Hardware Locked Write Error
-	#define DW_INT_FRUN			(1 << 11)		// FIFO underrun/overrun error
-	#define DW_INT_HTO			(1 << 10)		// Data starvation by Host Timeout
-	#define DW_INT_VOLT_SWITCH	(1 << 10)		// Voltage Switch (same as HTO)
-	#define DW_INT_DRTO			(1 << 9)		// Data Read Timeout
-	#define DW_INT_RTO			(1 << 8)		// Response Timeout
-	#define DW_INT_DCRC			(1 << 7)		// Data CRC Error
-	#define DW_INT_RCRC			(1 << 6)		// Response CRC Error
-	#define DW_INT_RXDR			(1 << 5)		// Receive FIFO Data Request
-	#define DW_INT_TXDR			(1 << 4)		// Transmit FIFO Data Request
-	#define DW_INT_DTO			(1 << 3)		// Data Transfer Over
-	#define DW_INT_CD			(1 << 2)		// Command Done
-	#define DW_INT_RE			(1 << 1)		// Response Error
-	#define DW_INT_CDET			(1 << 0)		// Card Detect
+	#define DW_INT_SDIO(n)		((1U << 16) + (n))
+	#define DW_INT_EBE			(1U << 15)		// End Bit Error
+	#define DW_INT_ACD			(1U << 14)		// Auto Command Done
+	#define DW_INT_SBE			(1U << 13)		// Start Bit Error
+	#define DW_INT_HLE			(1U << 12)		// Hardware Locked Write Error
+	#define DW_INT_FRUN			(1U << 11)		// FIFO underrun/overrun error
+	#define DW_INT_HTO			(1U << 10)		// Data starvation by Host Timeout
+	#define DW_INT_VOLT_SWITCH	(1U << 10)		// Voltage Switch (same as HTO)
+	#define DW_INT_DRTO			(1U << 9)		// Data Read Timeout
+	#define DW_INT_RTO			(1U << 8)		// Response Timeout
+	#define DW_INT_DCRC			(1U << 7)		// Data CRC Error
+	#define DW_INT_RCRC			(1U << 6)		// Response CRC Error
+	#define DW_INT_RXDR			(1U << 5)		// Receive FIFO Data Request
+	#define DW_INT_TXDR			(1U << 4)		// Transmit FIFO Data Request
+	#define DW_INT_DTO			(1U << 3)		// Data Transfer Over
+	#define DW_INT_CD			(1U << 2)		// Command Done
+	#define DW_INT_RE			(1U << 1)		// Response Error
+	#define DW_INT_CDET			(1U << 0)		// Card Detect
 	#define DW_INT_ERRORS		( DW_INT_RCRC | DW_INT_DCRC |	\
 									DW_INT_RTO | DW_INT_DRTO | DW_INT_HTO |		\
 									DW_INT_FRUN | DW_INT_HLE | DW_INT_SBE |		\
@@ -128,21 +128,21 @@
 
 
 #define DW_STATUS					0x048
-	#define DW_STATUS_FIFO_COUNT( _x )	( ( ( _x ) >> 17 ) & 0x1FFF )
-	#define DW_STATUS_FIFO_FULL			(1 << 3)
-	#define DW_STATUS_FIFO_EMPTY		(1 << 2)
+	#define DW_STATUS_FIFO_COUNT( _x )	( ( ( _x ) >> 17 ) & 0x1FFFU )
+	#define DW_STATUS_FIFO_FULL			(1U << 3)
+	#define DW_STATUS_FIFO_EMPTY		(1U << 2)
 
 #define DW_FIFOTH					0x04c
       	#define DW_FIFOTH_RX_WMARK( _fifoth )	( ( ( _fifoth ) >> 16 ) & 0xfff )
 	#define DW_FIFOTH_RX_WMARK_SHFT			16
-	#define DW_FIFOTH_MSIZE_1				(0<<28)
-	#define DW_FIFOTH_MSIZE_4				(1<<28)
-	#define DW_FIFOTH_MSIZE_8				(2<<28)
-	#define DW_FIFOTH_MSIZE_16				(3<<28)
-	#define DW_FIFOTH_MSIZE_32				(4<<28)
-	#define DW_FIFOTH_MSIZE_64				(5<<28)
-	#define DW_FIFOTH_MSIZE_128				(6<<28)
-	#define DW_FIFOTH_MSIZE_256				(7<<28)
+	#define DW_FIFOTH_MSIZE_1				(0U<<28)
+	#define DW_FIFOTH_MSIZE_4				(1U<<28)
+	#define DW_FIFOTH_MSIZE_8				(2U<<28)
+	#define DW_FIFOTH_MSIZE_16				(3U<<28)
+	#define DW_FIFOTH_MSIZE_32				(4U<<28)
+	#define DW_FIFOTH_MSIZE_64				(5U<<28)
+	#define DW_FIFOTH_MSIZE_128				(6U<<28)
+	#define DW_FIFOTH_MSIZE_256				(7U<<28)
 	#define DW_FIFO_SZ_128					0x80
 	#define DW_FIFO_SZ_32					0x20
 
@@ -157,30 +157,30 @@
 #define DW_USRID					0x068
 #define DW_VERID					0x06c
 	#define DW_VERID_CID(_x)		( (_x) >> 16 )
-	#define DW_VERID_CREV(_x)		( (_x) & 0xffff )
+	#define DW_VERID_CREV(_x)		( (_x) & 0xffffU )
 	#define DW_VERID_CREV_240A		0x240a
 
 #define DW_HCON						0x070
-	#define DW_HCON_DATA_WIDTH( _hcon )		( ( ( _hcon ) >> 7 ) & 0x7 )
+	#define DW_HCON_DATA_WIDTH( _hcon )		( ( ( _hcon ) >> 7 ) & 0x7U )
 	#define DW_HCON_DATA_WIDTH16			0x00
 	#define DW_HCON_DATA_WIDTH32			0x01
 	#define DW_HCON_DATA_WIDTH64			0x02
 
-#define DW_HCON_NUM_CARD( _hcon )		( ( ( _hcon ) >> 1 ) & 0x1f )
+#define DW_HCON_NUM_CARD( _hcon )		( ( ( _hcon ) >> 1 ) & 0x1fU )
 
 #define DW_UHS_REG					0x074
-	#define DW_DDR(_x)				( ( 1 << ((_x) + 16) ) )
-	#define DW_DDR_REG_MSK(_x)		( ~( 1 << ((_x) + 16) ) )
-	#define DW_VOLT_1_8(_x)			( ( 1 << (_x) ) )
-	#define DW_VOLT_REG_MSK(_x)		( ~( 1 << (_x) ) )
+	#define DW_DDR(_x)				( ( 1U << ((_x) + 16) ) )
+	#define DW_DDR_REG_MSK(_x)		( ~( 1U << ((_x) + 16) ) )
+	#define DW_VOLT_1_8(_x)			( ( 1U << (_x) ) )
+	#define DW_VOLT_REG_MSK(_x)		( ~( 1U << (_x) ) )
 
 #define DW_RST						0x078
 	#define DW_RST_ACTIVE			0x01
 
 #define DW_BMOD						0x080			// Bus Mode
-	#define DW_IDMAC_ENABLE			(1 << 7)
-	#define DW_IDMAC_FB				(1 << 1)
-	#define DW_IDMAC_SWRESET		(1 << 0)
+	#define DW_IDMAC_ENABLE			(1U << 7)
+	#define DW_IDMAC_FB				(1U << 1)
+	#define DW_IDMAC_SWRESET		(1U << 0)
 
 #define DW_PLDMND					0x084
 	#define DW_PLDMND_PD			1
@@ -188,25 +188,25 @@
 #define DW_DBADDR					0x088
 
 #define DW_IDSTS					0x08c
-	#define DW_IDSTS_FSM_MSK			(0xf << 13)
-	#define DMAC_FSM_DMA_IDLE			(0 << 13)
-	#define DMAC_FSM_DMA_SUSPEND		(1 << 13)
-	#define DMAC_FSM_DESC_RD			(2 << 13)
-	#define DMAC_FSM_DESC_CHK			(3 << 13)
-	#define DMAC_FSM_DMA_RD_REQ_WAIT	(4 << 13)
-	#define DMAC_FSM_DMA_WR_REQ_WAIT	(5 << 13)
-	#define DMAC_FSM_DMA_RD				(6 << 13)
-	#define DMAC_FSM_DMA_WR				(7 << 13)
-	#define DMAC_FSM_DESC_CLOSE			(8 << 13)
+	#define DW_IDSTS_FSM_MSK			(0xfU << 13)
+	#define DMAC_FSM_DMA_IDLE			(0U << 13)
+	#define DMAC_FSM_DMA_SUSPEND		(1U << 13)
+	#define DMAC_FSM_DESC_RD			(2U << 13)
+	#define DMAC_FSM_DESC_CHK			(3U << 13)
+	#define DMAC_FSM_DMA_RD_REQ_WAIT	(4U << 13)
+	#define DMAC_FSM_DMA_WR_REQ_WAIT	(5U << 13)
+	#define DMAC_FSM_DMA_RD				(6U << 13)
+	#define DMAC_FSM_DMA_WR				(7U << 13)
+	#define DMAC_FSM_DESC_CLOSE			(8U << 13)
 
 #define DW_IDINTEN					0x090	// Internal DMAC Interrupt Enable
-	#define DW_IDMAC_INT_AI			(1 << 9)
-	#define DW_IDMAC_INT_NI			(1 << 8)
-	#define DW_IDMAC_INT_CES		(1 << 5)
-	#define DW_IDMAC_INT_DU			(1 << 4)
-	#define DW_IDMAC_INT_FBE		(1 << 2)
-	#define DW_IDMAC_INT_RI			(1 << 1)
-	#define DW_IDMAC_INT_TI			(1 << 0)
+	#define DW_IDMAC_INT_AI			(1U << 9)
+	#define DW_IDMAC_INT_NI			(1U << 8)
+	#define DW_IDMAC_INT_CES		(1U << 5)
+	#define DW_IDMAC_INT_DU			(1U << 4)
+	#define DW_IDMAC_INT_FBE		(1U << 2)
+	#define DW_IDMAC_INT_RI			(1U << 1)
+	#define DW_IDMAC_INT_TI			(1U << 0)
 	#define DW_IDMAC_INT_MSK		(	DW_IDMAC_INT_TI | DW_IDMAC_INT_RI |	\
 										DW_IDMAC_INT_FBE | DW_IDMAC_INT_DU	| \
 										DW_IDMAC_INT_CES | DW_IDMAC_INT_NI	| \
@@ -221,7 +221,7 @@
 	#define DW_CLK_SMPL_MAX			0x07
 
 #define DW_CARDTHRCTL				0x100
-	#define DW_CARDTHRCTL_EN		(1 << 0)
+	#define DW_CARDTHRCTL_EN		(1U << 0)
 	#define DW_CARDTHRCTL_THRES(_x)	( (_x) << 16 )
 
 #define DW_BACK_END_POWER			0x104
@@ -236,13 +236,13 @@
 
 typedef struct _dw_idmac_desc {
 	uint32_t		des0;				// Control Descriptor
-#define IDMAC_DES0_DIC	(1 << 1)		// Disable Interrupt on Completion
-#define IDMAC_DES0_LD	(1 << 2)		// Last Descriptor
-#define IDMAC_DES0_FD	(1 << 3)		// First Descriptor
-#define IDMAC_DES0_CH	(1 << 4)		// Second Address Chained
-#define IDMAC_DES0_ER	(1 << 5)		// End of Ring
-#define IDMAC_DES0_CES	(1 << 30)		// Card Error Summary
-#define IDMAC_DES0_OWN	(1 << 31)		// IDMAC Descriptor Owned
+#define IDMAC_DES0_DIC	(1U << 1)		// Disable Interrupt on Completion
+#define IDMAC_DES0_LD	(1U << 2)		// Last Descriptor
+#define IDMAC_DES0_FD	(1U << 3)		// First Descriptor
+#define IDMAC_DES0_CH	(1U << 4)		// Second Address Chained
+#define IDMAC_DES0_ER	(1U << 5)		// End of Ring
+#define IDMAC_DES0_CES	(1U << 30)		// Card Error Summary
+#define IDMAC_DES0_OWN	(1U << 31)		// IDMAC Descriptor Owned
 
 	uint32_t		des1;				// Buffer Sizes 1 & 2
 

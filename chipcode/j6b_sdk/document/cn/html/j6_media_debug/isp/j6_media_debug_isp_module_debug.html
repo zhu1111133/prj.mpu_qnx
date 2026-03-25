@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="4. IDE" href="../display/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -368,6 +368,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -394,28 +408,28 @@
 <h1 id="j6-media-debug-isp-j6-media-debug-isp-module-debug--page-root"><span class="section-number">3.4. </span>调试方法<a class="headerlink" href="#j6-media-debug-isp-j6-media-debug-isp-module-debug--page-root" title="Link to this heading">¶</a></h1>
 <ul>
 <li><dl class="simple">
-<dt>查看ISP工作状态：</dt><dd><p>cat /proc/hb_isp</p>
+<dt>查看ISP工作状态：</dt><dd><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/proc/hb_isp</span></code></p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt>查看正在使用的tuning参数库：</dt><dd><p>cat /sys/class/misc/ac_isp/param/calib_info。</p>
+<dt>查看正在使用的tuning参数库：</dt><dd><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/sys/class/misc/ac_isp/param/calib_info</span></code></p>
 </dd>
 </dl>
 </li>
 <li><dl>
-<dt>查看combine模式下状态：</dt><dd><p>切换显示的flow_id通路echo * &gt; /sys/class/misc/ac_isp/param/flow_id。</p>
-<p>查看状态 cat /sys/class/misc/ac_isp/param/combine_perfor_info。</p>
+<dt>查看combine模式下状态：</dt><dd><p>切换显示的flow_id通路 <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">*</span> <span class="pre">&gt;</span> <span class="pre">/sys/class/misc/ac_isp/param/flow_id</span></code></p>
+<p>查看状态 <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/sys/class/misc/ac_isp/param/combine_perfor_info</span></code></p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt>查看当前log打印等级：</dt><dd><p>cat /sys/class/misc/ac_isp/param/log_level。</p>
+<dt>查看当前log打印等级：</dt><dd><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/sys/class/misc/ac_isp/param/log_level</span></code></p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt>查看当前log打印模块：</dt><dd><p>cat /sys/class/misc/ac_isp/param/log_mask。</p>
+<dt>查看当前log打印模块：</dt><dd><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/sys/class/misc/ac_isp/param/log_mask</span></code></p>
 </dd>
 </dl>
 </li>

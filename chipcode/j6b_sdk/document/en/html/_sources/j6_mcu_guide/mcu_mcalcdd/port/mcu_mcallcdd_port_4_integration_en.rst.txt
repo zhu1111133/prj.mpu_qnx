@@ -8,7 +8,7 @@ Example: PortGeneral
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 By selecting the corresponding functions in PortGeneral, you can decide whether features such as DET, multicore, and various API functions are enabled in the PORT driver.
 
-In NotUsedPortPin, you can configure the pull-up/down, direction, and voltage level for unused pins samely.
+In NotUsedPortPin, you can configure the pull-up/down, direction, and voltage level for unused pins similarly.
 
 In PortPps, you can configure whether PPS is enabled and select the PPS source.
 
@@ -114,7 +114,7 @@ Memmap
 | PORT_START_SEC_VAR_CLEARED_UNSPECIFIED |               | structures, arrays.     |
 |                                        |               | These variables are     |
 |                                        |               | initialized with zero   |
-|                                        |               | afte every reset.       |
+|                                        |               | after every reset.      |
 +----------------------------------------+---------------+-------------------------+
 |                                        | Variable      | End of above section.   |
 | PORT_STOP_SEC_VAR_CLEARED_UNSPECIFIED  |               |                         |
@@ -129,7 +129,7 @@ Memmap
 | PORT_START_SEC_VAR_INIT_UNSPECIFIED    |               | structures, arrays.     |
 |                                        |               | These variables are     |
 |                                        |               | initialized with        |
-|                                        |               | certain values afte     |
+|                                        |               | certain values after    |
 |                                        |               | every reset.            |
 +----------------------------------------+---------------+-------------------------+
 |                                        | Variable      | End of above section.   |
@@ -138,7 +138,7 @@ Memmap
 
 Multicore
 ---------------------------------------------------------------------
-The PORT module supports multicore configuration, and the pin-mappable Ecuc partition can be configured through "PortEcucPartionRef". When multicore is enabled:
+The PORT module supports multicore configuration, and the pin-mappable Ecuc partition can be configured through "PortEcucPartitionRef". When multicore is enabled:
 
 - Inside the module, the CoreId returned by API Port_GetCoreID() will be used to return the running core ID
 - If DET error reporting is enabled, the module will check whether the current resources are available on the core
@@ -153,7 +153,9 @@ To configure an Ecuc partition, you first need to add a partition in the Ecuc mo
 .. image:: media_en/image20.png
     :align: center
 
-Then, add the corresponding partition in the PortEcucPartionRef of the PORT module. The example below adds Partition 0 and Partition 2.
+Then, add the corresponding partition in the PortEcucPartitionRef of the PORT module. The example below adds Partition 0 and Partition 2.
+
+Partition related configuration needs to be referred to: :doc:`Resource/EcuC/Os User Manual - Integration Guide <../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration_en>`.
 
 .. image:: media_en/image21.png
     :align: center
@@ -508,13 +510,13 @@ SDIO and GPIO represent two types of IO, with the primary difference being the c
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
 | 52     | 1#20             | XSPI_RST_N         | XSPI_RST_N    | Reserved      | Reserved      | GPIO_MCU      | GPIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
-| 53     | 1#21             | XSPI_ECC_FAIL      | XSPI_ECC_FAIL | Reserved      | Reserved      | Reserved      | GPIO    |
+| 53     | 1#21             | XSPI_ECC_FAIL      | XSPI_ECC_FAIL | Reserved      | Reserved      | GPIO_MCU      | GPIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
 | 54     | XXXX             | CLKIN_40M          | CLKIN_40M     | Reserved      | Reserved      | Reserved      | GPIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
 | 55     | XXXX             | HARD_RST_N         | HARD_RST_N    | Reserved      | Reserved      | Reserved      | GPIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
-| 56     | XXXX             | WAKEUP_IO          | WAKEUP_IO     | Reserved      | Reserved      | GPIO_AON      | GPIO    |
+| 56     | XXXX             | WAKEUP_IO          | WAKEUP_IO     | Reserved      | Reserved      | Reserved      | GPIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
 | 57     | 2#0              | CAN0_RX            | CAN0_RX       | UART1_RXD     | UART2_RXD     | GPIO_AON      | SDIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
@@ -524,9 +526,9 @@ SDIO and GPIO represent two types of IO, with the primary difference being the c
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
 | 60     | 2#3              | CAN4_RX            | CAN4_RX       | Reserved      | PIN_KEEP      | GPIO_AON      | SDIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
-| 61     | 2#4              | CAN5_RX            | CAN5_RX       | Reserved      | PIN_KEEP      | Reserved      | SDIO    |
+| 61     | 2#4              | CAN5_RX            | CAN5_RX       | Reserved      | PIN_KEEP      | GPIO_AON      | SDIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
-| 62     | XXXX             | VDD_MCU_EN         | VDD_MCU_EN    | Reserved      | Reserved      | GPIO_AON      | SDIO    |
+| 62     | XXXX             | VDD_MCU_EN         | VDD_MCU_EN    | Reserved      | Reserved      | Reserved      | SDIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
 | 63     | 2#5              | CAN3_RX            | CAN3_RX       | Reserved      | PIN_KEEP      | GPIO_AON      | SDIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+

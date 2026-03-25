@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="J6X功能安全指导手册" href="../../j6_safety/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -439,6 +439,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -560,22 +574,22 @@
 <p>int32_t hb_disp_init_dev_cfg(uint32_t disp_id, const char *cfg_file)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] const char *cfg_file：显示系统配置文件</p></li>
-<li><p>[IN] uint32_t disp_id：显示模块硬件号（0）</p></li>
+<li><p>[IN] const char *cfg_file：显示系统配置文件。</p></li>
+<li><p>[IN] uint32_t disp_id：显示模块硬件号（0）。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>初始化DISP模块，根据配置文件配置指定DISP模块各图层和输出通道，建议优先使用该接口进行初始化</p>
+<p>初始化DISP模块，根据配置文件配置指定DISP模块各图层和输出通道，建议优先使用该接口进行初始化。</p>
 <p id="id3">【示例代码】</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#include "idu_interface.h"</span>
 int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </span>argc,<span class="w"> </span>char<span class="w"> </span>*argv<span class="o">[])</span>
 <span class="o">{</span>
 <span class="w">    </span>int<span class="w"> </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
-<span class="w">    </span>char<span class="w"> </span>*idu_cfg_file<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/idu_plane1_nv12_wb_nv12_1080p_30fps/idu_config.json"</span>
+<span class="w">    </span>char<span class="w"> </span>*idu_cfg_file<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"</span>
 
 <span class="w">    </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hb_disp_init_dev_cfg<span class="o">(</span><span class="m">0</span>,<span class="w"> </span>idu_cfg_file<span class="o">)</span><span class="p">;</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">(</span>ret<span class="w"> </span>&lt;<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
@@ -601,21 +615,21 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 <p>int32_t hb_disp_init_cfg(const char *cfg_file)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] const char *cfg_file：显示系统配置文件</p></li>
+<li><p>[IN] const char *cfg_file：显示系统配置文件。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>初始化DISP0模块，根据配置文件配置各图层和输出通道</p>
+<p>初始化DISP0模块，根据配置文件配置各图层和输出通道。</p>
 <p id="id4">【示例代码】</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#include "idu_interface.h"</span>
 int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </span>argc,<span class="w"> </span>char<span class="w"> </span>*argv<span class="o">[])</span>
 <span class="o">{</span>
 <span class="w">    </span>int<span class="w"> </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
-<span class="w">    </span>char<span class="w"> </span>*idu_cfg_file<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/idu_plane1_nv12_wb_nv12_1080p_30fps/idu_config.json"</span>
+<span class="w">    </span>char<span class="w"> </span>*idu_cfg_file<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"</span>
 
 <span class="w">    </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hb_disp_init_cfg<span class="o">(</span>idu_cfg_file<span class="o">)</span><span class="p">;</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">(</span>ret<span class="w"> </span>&lt;<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
@@ -645,12 +659,12 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>启动DISP0模块</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id4"><span class="std std-ref">hb_disp_init_cfg</span></a></p>
+<p>启动DISP0模块。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id4"><span class="std std-ref">hb_disp_init_cfg</span></a>。</p>
 </section>
 <section id="hb-disp-start-id">
 <h3 id="hb-disp-start-id"><span class="section-number">2.3.2.4. </span>hb_disp_start_id<a class="headerlink" href="#hb-disp-start-id" title="Link to this heading">¶</a></h3>
@@ -658,16 +672,16 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 <p>int32_t hb_disp_start_id(uint32_t disp_id)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号</p></li>
+<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>启动指定DISP模块</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id3"><span class="std std-ref">hb_disp_init_dev_cfg</span></a></p>
+<p>启动指定DISP模块。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id3"><span class="std std-ref">hb_disp_init_dev_cfg</span></a>。</p>
 </section>
 <section id="hb-disp-stop">
 <h3 id="hb-disp-stop"><span class="section-number">2.3.2.5. </span>hb_disp_stop<a class="headerlink" href="#hb-disp-stop" title="Link to this heading">¶</a></h3>
@@ -679,12 +693,12 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>停止DISP0模块</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id4"><span class="std std-ref">hb_disp_init_cfg</span></a></p>
+<p>停止DISP0模块。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id4"><span class="std std-ref">hb_disp_init_cfg</span></a>。</p>
 </section>
 <section id="hb-disp-stop-id">
 <h3 id="hb-disp-stop-id"><span class="section-number">2.3.2.6. </span>hb_disp_stop_id<a class="headerlink" href="#hb-disp-stop-id" title="Link to this heading">¶</a></h3>
@@ -692,16 +706,16 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 <p>int32_t hb_disp_stop_id(uint8_t disp_id)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号</p></li>
+<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>停止指定DISP模块</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id3"><span class="std std-ref">hb_disp_init_dev_cfg</span></a></p>
+<p>停止指定DISP模块。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id3"><span class="std std-ref">hb_disp_init_dev_cfg</span></a>。</p>
 </section>
 <section id="hb-disp-close">
 <h3 id="hb-disp-close"><span class="section-number">2.3.2.7. </span>hb_disp_close<a class="headerlink" href="#hb-disp-close" title="Link to this heading">¶</a></h3>
@@ -713,12 +727,12 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>释放初始化中申请的DISP0各种资源，关闭打开的设备文件</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id4"><span class="std std-ref">hb_disp_init_cfg</span></a></p>
+<p>释放初始化中申请的DISP0各种资源，关闭打开的设备文件。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id4"><span class="std std-ref">hb_disp_init_cfg</span></a>。</p>
 </section>
 <section id="hb-disp-close-id">
 <h3 id="hb-disp-close-id"><span class="section-number">2.3.2.8. </span>hb_disp_close_id<a class="headerlink" href="#hb-disp-close-id" title="Link to this heading">¶</a></h3>
@@ -726,16 +740,16 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 <p>int32_t hb_disp_close_id(uint32_t disp_id)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号</p></li>
+<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>释放初始化中申请的各种资源，关闭打开的设备文件</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id3"><span class="std std-ref">hb_disp_init_dev_cfg</span></a></p>
+<p>释放初始化中申请的各种资源，关闭打开的设备文件。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id3"><span class="std std-ref">hb_disp_init_dev_cfg</span></a>。</p>
 </section>
 <section id="hb-disp-layer-on">
 <h3 id="hb-disp-layer-on"><span class="section-number">2.3.2.9. </span>hb_disp_layer_on<a class="headerlink" href="#hb-disp-layer-on" title="Link to this heading">¶</a></h3>
@@ -743,15 +757,15 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 <p>int32_t hb_disp_layer_on(uint32_t layer_number)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t layer_number：要使能的层号（0）</p></li>
+<li><p>[IN] uint32_t layer_number：要使能的层号（0）。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>DISP0使能图层控制（0为YUV图层）</p>
+<p>DISP0使能图层控制（0为YUV图层）。</p>
 <p id="id5">【示例代码】</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="c1">#include "idu_interface.h"</span>
 <span class="w">  </span><span class="c1">#define TEST_YUVIMAGE1_PATH "./800_400yuv8.yuv"</span>
@@ -783,7 +797,7 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 <span class="w">      </span>channel_base_cfg_t<span class="w"> </span>ichn_cfg<span class="o">[</span>IDU_ICHN_NUM<span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span><span class="m">0</span>,<span class="w"> </span><span class="o">}</span><span class="p">;</span>
 <span class="w">      </span>hb_mem_graphic_buf_t<span class="w"> </span><span class="nv">out_buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">}</span><span class="p">;</span>
 <span class="w">      </span>int64_t<span class="w"> </span><span class="nv">alloc_flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
-<span class="w">      </span>char<span class="w"> </span>*idu_cfg_file<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/idu_plane1_nv12_wb_nv12_1080p_30fps/idu_config.json"</span>
+<span class="w">      </span>char<span class="w"> </span>*idu_cfg_file<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"</span>
 
 <span class="w">      </span><span class="nv">alloc_flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>HB_MEM_USAGE_MAP_INITIALIZED<span class="w"> </span><span class="p">|</span><span class="w"> </span>HB_MEM_USAGE_PRIV_HEAP_2_RESERVERD<span class="w"> </span><span class="p">|</span><span class="w"> </span>HB_MEM_USAGE_CPU_READ_OFTEN<span class="w"> </span><span class="p">|</span>
 <span class="w">              </span>HB_MEM_USAGE_CPU_WRITE_OFTEN<span class="w"> </span><span class="p">|</span><span class="w"> </span>HB_MEM_USAGE_HW_DISPLAY<span class="w"> </span><span class="p">|</span><span class="w"> </span>HB_MEM_USAGE_GRAPHIC_CONTIGUOUS_BUF<span class="p">;</span>
@@ -876,16 +890,16 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 <p>int32_t hb_disp_layer_on_id(uint32_t layer_number, uint32_t disp_id)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t layer_number：要使能的层号（0）</p></li>
-<li><p>[IN] uint32_t disp_id： 要操作的显示模块硬件编号</p></li>
+<li><p>[IN] uint32_t layer_number：要使能的层号（0）。</p></li>
+<li><p>[IN] uint32_t disp_id： 要操作的显示模块硬件编号。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>使能图层控制（0为YUV图层）</p>
+<p>使能图层控制（0为YUV图层）。</p>
 <p id="id6">【示例代码】</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="c1">#include "idu_interface.h"</span>
 <span class="w">  </span><span class="c1">#define TEST_YUVIMAGE1_PATH "./400_240yuv8.yuv"</span>
@@ -917,7 +931,7 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 <span class="w">      </span>channel_base_cfg_t<span class="w"> </span>ichn_cfg<span class="o">[</span>IDU_ICHN_NUM<span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span><span class="m">0</span>,<span class="w"> </span><span class="o">}</span><span class="p">;</span>
 <span class="w">      </span>hb_mem_graphic_buf_t<span class="w"> </span><span class="nv">out_buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">}</span><span class="p">;</span>
 <span class="w">      </span>int64_t<span class="w"> </span><span class="nv">alloc_flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
-<span class="w">      </span>char<span class="w"> </span>*idu_cfg_file<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/idu_plane1_nv12_wb_nv12_1080p_30fps/idu_config.json"</span>
+<span class="w">      </span>char<span class="w"> </span>*idu_cfg_file<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"</span>
 
 <span class="w">      </span><span class="nv">alloc_flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>HB_MEM_USAGE_MAP_INITIALIZED<span class="w"> </span><span class="p">|</span><span class="w"> </span>HB_MEM_USAGE_PRIV_HEAP_2_RESERVERD<span class="w"> </span><span class="p">|</span><span class="w"> </span>HB_MEM_USAGE_CPU_READ_OFTEN<span class="w"> </span><span class="p">|</span>
 <span class="w">              </span>HB_MEM_USAGE_CPU_WRITE_OFTEN<span class="w"> </span><span class="p">|</span><span class="w"> </span>HB_MEM_USAGE_HW_DISPLAY<span class="w"> </span><span class="p">|</span><span class="w"> </span>HB_MEM_USAGE_GRAPHIC_CONTIGUOUS_BUF<span class="p">;</span>
@@ -1010,16 +1024,16 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 <p>int32_t hb_disp_layer_off(uint32_t layer_number)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t layer_number：要关闭的层号（0）</p></li>
+<li><p>[IN] uint32_t layer_number：要关闭的层号（0）。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>DISP0关闭图层控制（0为YUV图层）</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id5"><span class="std std-ref">hb_disp_layer_on</span></a></p>
+<p>DISP0关闭图层控制（0为YUV图层）。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id5"><span class="std std-ref">hb_disp_layer_on</span></a>。</p>
 </section>
 <section id="hb-disp-layer-off-id">
 <h3 id="hb-disp-layer-off-id"><span class="section-number">2.3.2.12. </span>hb_disp_layer_off_id<a class="headerlink" href="#hb-disp-layer-off-id" title="Link to this heading">¶</a></h3>
@@ -1027,17 +1041,17 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 <p>int32_t hb_disp_layer_off_id(uint32_t layer_number, uint32_t disp_id)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t layer_number：要关闭的层号（0）</p></li>
-<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号</p></li>
+<li><p>[IN] uint32_t layer_number：要关闭的层号（0）。</p></li>
+<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>关闭图层控制（0为YUV图层）</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id6"><span class="std std-ref">hb_disp_layer_on_id</span></a></p>
+<p>关闭图层控制（0为YUV图层）。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id6"><span class="std std-ref">hb_disp_layer_on_id</span></a>。</p>
 </section>
 <section id="hb-disp-get-output-cfg">
 <h3 id="hb-disp-get-output-cfg"><span class="section-number">2.3.2.13. </span>hb_disp_get_output_cfg<a class="headerlink" href="#hb-disp-get-output-cfg" title="Link to this heading">¶</a></h3>
@@ -1045,15 +1059,15 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 <p>int32_t hb_disp_get_output_cfg(output_cfg_t *cfg)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[OUT] output_cfg_t *cfg：输出配置的结构体指针</p></li>
+<li><p>[OUT] output_cfg_t *cfg：输出配置的结构体指针。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为HB_DISP_SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为HB_DISP_SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>获取DISP0当前显示子系统的输出配置</p>
+<p>获取DISP0当前显示子系统的输出配置。</p>
 <p id="id7">【示例代码】</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#include "idu_interface.h"</span>
 <span class="c1">#define TEST_YUVIMAGE1_PATH "./400_240yuv8.yuv"</span>
@@ -1089,7 +1103,7 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 <span class="w">    </span>output_cfg_t<span class="w"> </span><span class="nv">out_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span><span class="m">0</span><span class="o">}</span><span class="p">;</span>
 <span class="w">    </span>upsacling_cfg_t<span class="w"> </span><span class="nv">upscale_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span><span class="m">0</span><span class="o">}</span><span class="p">;</span>
 <span class="w">    </span>upsacling_cfg_t<span class="w"> </span><span class="nv">get_upscale_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span><span class="m">0</span><span class="o">}</span><span class="p">;</span>
-<span class="w">    </span>char<span class="w"> </span>*idu_cfg_file<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/idu_plane1_nv12_wb_nv12_1080p_30fps/idu_config.json"</span>
+<span class="w">    </span>char<span class="w"> </span>*idu_cfg_file<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"</span>
 
 <span class="w">    </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hb_disp_init_dev_cfg<span class="o">(</span><span class="m">0</span>,<span class="w"> </span>idu_cfg_file<span class="o">)</span><span class="p">;</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">(</span>ret<span class="w"> </span>&lt;<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
@@ -1209,16 +1223,16 @@ err:
 <p>int32_t hb_disp_get_output_cfg_id(output_cfg_t *cfg, uint32_t disp_id)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[OUT] output_cfg_t *cfg：输出配置的结构体指针</p></li>
-<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号</p></li>
+<li><p>[OUT] output_cfg_t *cfg：输出配置的结构体指针。</p></li>
+<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为HB_DISP_SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为HB_DISP_SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>获取当前显示子系统的输出配置</p>
+<p>获取当前显示子系统的输出配置。</p>
 <p id="id8">【示例代码】</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#include "idu_interface.h"</span>
 <span class="c1">#define TEST_YUVIMAGE1_PATH "./400_240yuv8.yuv"</span>
@@ -1254,7 +1268,7 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 <span class="w">    </span>output_cfg_t<span class="w"> </span><span class="nv">out_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span><span class="m">0</span><span class="o">}</span><span class="p">;</span>
 <span class="w">    </span>upsacling_cfg_t<span class="w"> </span><span class="nv">upscale_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span><span class="m">0</span><span class="o">}</span><span class="p">;</span>
 <span class="w">    </span>upsacling_cfg_t<span class="w"> </span><span class="nv">get_upscale_cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span><span class="m">0</span><span class="o">}</span><span class="p">;</span>
-<span class="w">    </span>char<span class="w"> </span>*idu_cfg_file<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/idu_plane1_nv12_wb_nv12_1080p_30fps/idu_config.json"</span>
+<span class="w">    </span>char<span class="w"> </span>*idu_cfg_file<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"</span>
 
 <span class="w">    </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hb_disp_init_dev_cfg<span class="o">(</span><span class="m">0</span>,<span class="w"> </span>idu_cfg_file<span class="o">)</span><span class="p">;</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">(</span>ret<span class="w"> </span>&lt;<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
@@ -1374,16 +1388,16 @@ err:
 <p>int32_t hb_disp_set_output_cfg(output_cfg_t *cfg)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] output_cfg_t *cfg：要配置的输出结构体指针</p></li>
+<li><p>[IN] output_cfg_t *cfg：要配置的输出结构体指针。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为HB_DISP_SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为HB_DISP_SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>配置DISP0的输出配置，该接口只能在start之前调用</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id7"><span class="std std-ref">hb_disp_get_output_cfg</span></a></p>
+<p>配置DISP0的输出配置，该接口只能在start之前调用。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id7"><span class="std std-ref">hb_disp_get_output_cfg</span></a>。</p>
 </section>
 <section id="hb-disp-set-output-cfg-id">
 <h3 id="hb-disp-set-output-cfg-id"><span class="section-number">2.3.2.16. </span>hb_disp_set_output_cfg_id<a class="headerlink" href="#hb-disp-set-output-cfg-id" title="Link to this heading">¶</a></h3>
@@ -1392,17 +1406,17 @@ err:
 disp_id)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] const output_cfg_t *cfg：要配置的输出结构体指针</p></li>
-<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号</p></li>
+<li><p>[IN] const output_cfg_t *cfg：要配置的输出结构体指针。</p></li>
+<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为HB_DISP_SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为HB_DISP_SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>配置显示模块的输出配置，该接口只能在start之前调用</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id8"><span class="std std-ref">hb_disp_get_output_cfg_id</span></a></p>
+<p>配置显示模块的输出配置，该接口只能在start之前调用。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id8"><span class="std std-ref">hb_disp_get_output_cfg_id</span></a>。</p>
 </section>
 <section id="hb-disp-get-channel-cfg">
 <h3 id="hb-disp-get-channel-cfg"><span class="section-number">2.3.2.17. </span>hb_disp_get_channel_cfg<a class="headerlink" href="#hb-disp-get-channel-cfg" title="Link to this heading">¶</a></h3>
@@ -1410,17 +1424,17 @@ disp_id)</p>
 <p>int32_t hb_disp_get_channel_cfg(uint32_t chn, channel_base_cfg_t *cfg)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[OUT] channel_base_cfg_t *cfg：要获取的通道配置结构体指针</p></li>
-<li><p>[IN] uint32_t chn：显示图层（0，1，2，3，4，5）</p></li>
+<li><p>[OUT] channel_base_cfg_t *cfg：要获取的通道配置结构体指针。</p></li>
+<li><p>[IN] uint32_t chn：显示图层（0，1，2，3，4，5）。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为HB_DISP_SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为HB_DISP_SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>获取DISP0某个图层的配置</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id7"><span class="std std-ref">hb_disp_get_output_cfg</span></a></p>
+<p>获取DISP0某个图层的配置。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id7"><span class="std std-ref">hb_disp_get_output_cfg</span></a>。</p>
 </section>
 <section id="hb-disp-get-channel-cfg-id">
 <h3 id="hb-disp-get-channel-cfg-id"><span class="section-number">2.3.2.18. </span>hb_disp_get_channel_cfg_id<a class="headerlink" href="#hb-disp-get-channel-cfg-id" title="Link to this heading">¶</a></h3>
@@ -1429,18 +1443,18 @@ disp_id)</p>
 *cfg, uint32_t disp_id)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[OUT] channel_base_cfg_t *cfg：要获取的通道配置结构体指针</p></li>
-<li><p>[IN] uint32_t chn：显示图层（0）</p></li>
-<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号</p></li>
+<li><p>[OUT] channel_base_cfg_t *cfg：要获取的通道配置结构体指针。</p></li>
+<li><p>[IN] uint32_t chn：显示图层（0）。</p></li>
+<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为HB_DISP_SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为HB_DISP_SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>获取显示某个图层的配置</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id8"><span class="std std-ref">hb_disp_get_output_cfg_id</span></a></p>
+<p>获取显示某个图层的配置。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id8"><span class="std std-ref">hb_disp_get_output_cfg_id</span></a>。</p>
 </section>
 <section id="hb-disp-set-channel-cfg">
 <h3 id="hb-disp-set-channel-cfg"><span class="section-number">2.3.2.19. </span>hb_disp_set_channel_cfg<a class="headerlink" href="#hb-disp-set-channel-cfg" title="Link to this heading">¶</a></h3>
@@ -1449,17 +1463,17 @@ disp_id)</p>
 *cfg)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] const channel_base_cfg_t *cfg：要配置的通道配置结构体指针</p></li>
-<li><p>[IN] uint32_t chn：显示图层（0）</p></li>
+<li><p>[IN] const channel_base_cfg_t *cfg：要配置的通道配置结构体指针。</p></li>
+<li><p>[IN] uint32_t chn：显示图层（0）。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为HB_DISP_SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为HB_DISP_SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>配置DISP0某个图层</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id7"><span class="std std-ref">hb_disp_get_output_cfg</span></a></p>
+<p>配置DISP0某个图层。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id7"><span class="std std-ref">hb_disp_get_output_cfg</span></a>。</p>
 </section>
 <section id="hb-disp-set-channel-cfg-id">
 <h3 id="hb-disp-set-channel-cfg-id"><span class="section-number">2.3.2.20. </span>hb_disp_set_channel_cfg_id<a class="headerlink" href="#hb-disp-set-channel-cfg-id" title="Link to this heading">¶</a></h3>
@@ -1468,18 +1482,18 @@ disp_id)</p>
 channel_base_cfg_t *cfg, uint32_t disp_id)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] const channel_base_cfg_t *cfg：要配置的通道配置结构体指针</p></li>
-<li><p>[IN] uint32_t chn：显示图层（0）</p></li>
-<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号</p></li>
+<li><p>[IN] const channel_base_cfg_t *cfg：要配置的通道配置结构体指针。</p></li>
+<li><p>[IN] uint32_t chn：显示图层（0）。</p></li>
+<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为HB_DISP_SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为HB_DISP_SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>配置显示某个图层</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id8"><span class="std std-ref">hb_disp_get_output_cfg_id</span></a></p>
+<p>配置显示某个图层。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id8"><span class="std std-ref">hb_disp_get_output_cfg_id</span></a>。</p>
 </section>
 <section id="hb-disp-set-layer-cfg">
 <h3 id="hb-disp-set-layer-cfg"><span class="section-number">2.3.2.21. </span>hb_disp_set_layer_cfg<a class="headerlink" href="#hb-disp-set-layer-cfg" title="Link to this heading">¶</a></h3>
@@ -1488,20 +1502,20 @@ channel_base_cfg_t *cfg, uint32_t disp_id)</p>
 uint32_t height, uint32_t x_pos, uint32_t y_pos)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t layer_no：显示图层（0）</p></li>
-<li><p>[IN] uint32_t width：输入图像的宽度(参数范围：(0,3840]; width*height &lt;= 3840*2160)</p></li>
-<li><p>[IN] uint32_t height：输入图像的高度(参数范围：(0,2160]; width*height &lt;= 3840*2160)</p></li>
-<li><p>[IN] uint32_t x_pos：显示图像相对于panel左上角的横向偏移(参数范围：(0,3840])</p></li>
-<li><p>[IN] uint32_t y_pos：显示图像相对于panel左上角的纵向偏移(参数范围：(0,2160])</p></li>
+<li><p>[IN] uint32_t layer_no：显示图层（0）。</p></li>
+<li><p>[IN] uint32_t width：输入图像的宽度（参数范围：(0,3840]; width*height &lt;= 3840*2160）。</p></li>
+<li><p>[IN] uint32_t height：输入图像的高度（参数范围：(0,2160]; width*height &lt;= 3840*2160）。</p></li>
+<li><p>[IN] uint32_t x_pos：显示图像相对于panel左上角的横向偏移（参数范围：(0,3840]）。</p></li>
+<li><p>[IN] uint32_t y_pos：显示图像相对于panel左上角的纵向偏移（参数范围：(0,2160]）。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为HB_DISP_SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为HB_DISP_SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>配置DISP0某个图层的基本配置，包括输入图像的宽高以及要显示的位置</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id5"><span class="std std-ref">hb_disp_layer_on</span></a></p>
+<p>配置DISP0某个图层的基本配置，包括输入图像的宽高以及要显示的位置。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id5"><span class="std std-ref">hb_disp_layer_on</span></a>。</p>
 </section>
 <section id="hb-disp-set-layer-cfg-id">
 <h3 id="hb-disp-set-layer-cfg-id"><span class="section-number">2.3.2.22. </span>hb_disp_set_layer_cfg_id<a class="headerlink" href="#hb-disp-set-layer-cfg-id" title="Link to this heading">¶</a></h3>
@@ -1510,21 +1524,21 @@ uint32_t height, uint32_t x_pos, uint32_t y_pos)</p>
 uint32_t height, uint32_t x_pos, uint32_t y_pos, uint32_t disp_id)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t layer_no：显示图层（0）</p></li>
-<li><p>[IN] uint32_t width：输入图像的宽度(参数范围：(0,3840]; width*height &lt;= 3840*2160)</p></li>
-<li><p>[IN] uint32_t height：输入图像的高度(参数范围：(0,2160]; width*height &lt;= 3840*2160)</p></li>
-<li><p>[IN] uint32_t x_pos：显示图像相对于panel左上角的横向偏移(参数范围：(0,3840])</p></li>
-<li><p>[IN] uint32_t y_pos：显示图像相对于panel左上角的纵向偏移(参数范围：(0,2160])</p></li>
+<li><p>[IN] uint32_t layer_no：显示图层（0）。</p></li>
+<li><p>[IN] uint32_t width：输入图像的宽度（参数范围：(0,3840]; width*height &lt;= 3840*2160）。</p></li>
+<li><p>[IN] uint32_t height：输入图像的高度（参数范围：(0,2160]; width*height &lt;= 3840*2160）。</p></li>
+<li><p>[IN] uint32_t x_pos：显示图像相对于panel左上角的横向偏移（参数范围：(0,3840]）。</p></li>
+<li><p>[IN] uint32_t y_pos：显示图像相对于panel左上角的纵向偏移（参数范围：(0,2160]）。</p></li>
 <li><p>[IN] uint8_t disp_id： 要操作的显示模块硬件编号</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为HB_DISP_SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为HB_DISP_SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>配置某个图层的基本配置，包括输入图像的宽高以及要显示的位置</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id6"><span class="std std-ref">hb_disp_layer_on_id</span></a></p>
+<p>配置某个图层的基本配置，包括输入图像的宽高以及要显示的位置。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id6"><span class="std std-ref">hb_disp_layer_on_id</span></a>。</p>
 </section>
 <section id="hb-disp-set-video-bufaddr">
 <h3 id="hb-disp-set-video-bufaddr"><span class="section-number">2.3.2.23. </span>hb_disp_set_video_bufaddr<a class="headerlink" href="#hb-disp-set-video-bufaddr" title="Link to this heading">¶</a></h3>
@@ -1532,18 +1546,18 @@ uint32_t height, uint32_t x_pos, uint32_t y_pos, uint32_t disp_id)</p>
 <p>int32_t hb_disp_set_video_bufaddr(uint32_t layer_no, void *addr_y, void *addr_c)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t layer_no：显示图层编号</p></li>
-<li><p>[IN] void *addr_y：显示的图像的c地址，需要传递hbmem graphic buffer的虚拟地址</p></li>
-<li><p>[IN] void *addr_c：视频层1要显示的图像的c地址（如果图像连续，该地址可传NULL）</p></li>
+<li><p>[IN] uint32_t layer_no：显示图层编号。</p></li>
+<li><p>[IN] void *addr_y：显示的图像的y地址，需要传递hbmem graphic buffer的虚拟地址</p></li>
+<li><p>[IN] void *addr_c：无需设置，该地址可传NULL。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为HB_DISP_SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为HB_DISP_SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>设置DISP0要显示的视频或图像的地址</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id5"><span class="std std-ref">hb_disp_layer_on</span></a></p>
+<p>设置DISP0要显示的视频或图像的地址。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id5"><span class="std std-ref">hb_disp_layer_on</span></a>。</p>
 </section>
 <section id="hb-disp-set-video-bufaddr-id">
 <h3 id="hb-disp-set-video-bufaddr-id"><span class="section-number">2.3.2.24. </span>hb_disp_set_video_bufaddr_id<a class="headerlink" href="#hb-disp-set-video-bufaddr-id" title="Link to this heading">¶</a></h3>
@@ -1551,19 +1565,19 @@ uint32_t height, uint32_t x_pos, uint32_t y_pos, uint32_t disp_id)</p>
 <p>int32_t hb_disp_set_video_bufaddr_id(uint32_t disp_id, uint32_t layer_no， void *addr_y, void *addr_c)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t disp_id：要操作的显示模块编号</p></li>
-<li><p>[IN] uint32_t layer_no：显示图层编号</p></li>
-<li><p>[IN] void *addr_y：显示的图像的y地址，需要传递hbmem graphic buffer的虚拟地址</p></li>
-<li><p>[IN] void *addr_c：视频层1要显示的图像的c地址（如果图像连续，该地址可传NULL）</p></li>
+<li><p>[IN] uint32_t disp_id：要操作的显示模块编号。</p></li>
+<li><p>[IN] uint32_t layer_no：显示图层编号。</p></li>
+<li><p>[IN] void *addr_y：显示的图像的y地址，需要传递hbmem graphic buffer的虚拟地址。</p></li>
+<li><p>[IN] void *addr_c：无需设置，该地址可传NULL。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为HB_DISP_SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为HB_DISP_SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>设置要显示的视频或图像的地址</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id6"><span class="std std-ref">hb_disp_layer_on_id</span></a></p>
+<p>设置要显示的视频或图像的地址。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id6"><span class="std std-ref">hb_disp_layer_on_id</span></a>。</p>
 </section>
 <section id="hb-disp-check-video-bufaddr-valid">
 <h3 id="hb-disp-check-video-bufaddr-valid"><span class="section-number">2.3.2.25. </span>hb_disp_check_video_bufaddr_valid<a class="headerlink" href="#hb-disp-check-video-bufaddr-valid" title="Link to this heading">¶</a></h3>
@@ -1572,18 +1586,18 @@ uint32_t height, uint32_t x_pos, uint32_t y_pos, uint32_t disp_id)</p>
 disp_layer_no)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] size_t graphic_size：用户读入图像的大小</p></li>
-<li><p>[IN] uint32_t disp_layer_no：显示图层（0）</p></li>
+<li><p>[IN] size_t graphic_size：用户读入图像的大小。</p></li>
+<li><p>[IN] uint32_t disp_layer_no：显示图层（0）。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为HB_DISP_SUCCESS 0</p></li>
-<li><p>失败：-HB_DISP_CHN_SIZE_LARGE_THAN_IMAGE_SIZE 表示用户要显示的图像大小小于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会导致系统崩溃</p></li>
-<li><p>失败：-HB_DISP_CHN_SIZE_SMALL_THAN_IMAGE_SIZE 表示用户要显示的图像大小大于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会显示异常，但不会使系统崩溃</p></li>
+<li><p>成功：正常为HB_DISP_SUCCESS 0。</p></li>
+<li><p>失败：-HB_DISP_CHN_SIZE_LARGE_THAN_IMAGE_SIZE 表示用户要显示的图像大小大于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会导致系统崩溃。</p></li>
+<li><p>失败：-HB_DISP_CHN_SIZE_SMALL_THAN_IMAGE_SIZE 表示用户要显示的图像大小小于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会显示异常，但不会使系统崩溃。</p></li>
 </ul>
 <p>【功能描述】</p>
 <p>检查用户想要显示的图像与DISP0当前图层通道的配置是否匹配，如果用户不确定是否匹配的情况下需要在调用hb_set_video_bufaddr之前调用下该函数进行检查，然后根据返回值进行相应的操作，要显示图像与图层通道的配置完全匹配时返回0，可正确显示图像。</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id5"><span class="std std-ref">hb_disp_layer_on</span></a></p>
+<p>【示例代码】参考 <a class="reference internal" href="#id5"><span class="std std-ref">hb_disp_layer_on</span></a>。</p>
 </section>
 <section id="hb-disp-check-video-bufaddr-valid-id">
 <h3 id="hb-disp-check-video-bufaddr-valid-id"><span class="section-number">2.3.2.26. </span>hb_disp_check_video_bufaddr_valid_id<a class="headerlink" href="#hb-disp-check-video-bufaddr-valid-id" title="Link to this heading">¶</a></h3>
@@ -1592,19 +1606,19 @@ disp_layer_no)</p>
 uint32_t disp_layer_no, uint8_t disp_id)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] size_t graphic_size：用户读入图像的大小</p></li>
-<li><p>[IN] uint32_t disp_layer_no：显示图层（0）</p></li>
-<li><p>[IN] uint8_t disp_id：要操作的显示模块硬件编号</p></li>
+<li><p>[IN] size_t graphic_size：用户读入图像的大小。</p></li>
+<li><p>[IN] uint32_t disp_layer_no：显示图层（0）。</p></li>
+<li><p>[IN] uint8_t disp_id：要操作的显示模块硬件编号。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为HB_DISP_SUCCESS 0</p></li>
-<li><p>失败：-HB_DISP_CHN_SIZE_LARGE_THAN_IMAGE_SIZE 表示用户要显示的图像大小小于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会导致系统崩溃</p></li>
-<li><p>失败：-HB_DISP_CHN_SIZE_SMALL_THAN_IMAGE_SIZE 表示用户要显示的图像大小大于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会显示异常，但不会使系统崩溃</p></li>
+<li><p>成功：正常为HB_DISP_SUCCESS 0。</p></li>
+<li><p>失败：-HB_DISP_CHN_SIZE_LARGE_THAN_IMAGE_SIZE 表示用户要显示的图像大小大于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会导致系统崩溃。</p></li>
+<li><p>失败：-HB_DISP_CHN_SIZE_SMALL_THAN_IMAGE_SIZE 表示用户要显示的图像大小小于该图层通道buffer的大小，调用hb_set_video_bufaddr可能会显示异常，但不会使系统崩溃。</p></li>
 </ul>
 <p>【功能描述】</p>
 <p>检查用户想要显示的图像与当前图层通道的配置是否匹配，如果用户不确定是否匹配的情况下需要在调用hb_set_video_bufaddr之前调用下该函数进行检查，然后根据返回值进行相应的操作，要显示图像与图层通道的配置完全匹配时返回0，可正确显示图像。</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id6"><span class="std std-ref">hb_disp_layer_on_id</span></a></p>
+<p>【示例代码】参考 <a class="reference internal" href="#id6"><span class="std std-ref">hb_disp_layer_on_id</span></a>。</p>
 </section>
 <section id="hb-disp-set-timing">
 <h3 id="hb-disp-set-timing"><span class="section-number">2.3.2.27. </span>hb_disp_set_timing<a class="headerlink" href="#hb-disp-set-timing" title="Link to this heading">¶</a></h3>
@@ -1612,16 +1626,16 @@ uint32_t disp_layer_no, uint8_t disp_id)</p>
 <p>int32_t hb_disp_set_timing(struct disp_timing *user_timing)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] struct disp_timing *user_timing：要设置的时序结构体指针</p></li>
+<li><p>[IN] struct disp_timing *user_timing：要设置的时序结构体指针。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为HB_DISP_SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为HB_DISP_SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>设置显示模块DISP0的时序参数，该接口只能在start之前调用</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id7"><span class="std std-ref">hb_disp_get_output_cfg</span></a></p>
+<p>设置显示模块DISP0的时序参数，该接口只能在start之前调用。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id7"><span class="std std-ref">hb_disp_get_output_cfg</span></a>。</p>
 </section>
 <section id="hb-disp-set-timing-id">
 <h3 id="hb-disp-set-timing-id"><span class="section-number">2.3.2.28. </span>hb_disp_set_timing_id<a class="headerlink" href="#hb-disp-set-timing-id" title="Link to this heading">¶</a></h3>
@@ -1630,17 +1644,17 @@ uint32_t disp_layer_no, uint8_t disp_id)</p>
 disp_id)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] struct disp_timing *user_timing：要设置的时序结构体指针</p></li>
-<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号</p></li>
+<li><p>[IN] struct disp_timing *user_timing：要设置的时序结构体指针。</p></li>
+<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：正常为HB_DISP_SUCCESS 0</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：正常为HB_DISP_SUCCESS 0。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>设置显示模块时序参数，该接口只能在start之前调用</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id8"><span class="std std-ref">hb_disp_get_output_cfg_id</span></a></p>
+<p>设置显示模块时序参数，该接口只能在start之前调用。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id8"><span class="std std-ref">hb_disp_get_output_cfg_id</span></a>。</p>
 </section>
 <section id="hb-disp-get-display-done">
 <h3 id="hb-disp-get-display-done"><span class="section-number">2.3.2.29. </span>hb_disp_get_display_done<a class="headerlink" href="#hb-disp-get-display-done" title="Link to this heading">¶</a></h3>
@@ -1652,12 +1666,12 @@ disp_id)</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：返回0（未完成），返回1（完成）</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：返回0（未完成），返回1（完成）。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>获取DISP0当前帧显示是否完成</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id7"><span class="std std-ref">hb_disp_get_output_cfg</span></a></p>
+<p>获取DISP0当前帧显示是否完成。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id7"><span class="std std-ref">hb_disp_get_output_cfg</span></a>。</p>
 </section>
 <section id="hb-disp-get-display-done-id">
 <h3 id="hb-disp-get-display-done-id"><span class="section-number">2.3.2.30. </span>hb_disp_get_display_done_id<a class="headerlink" href="#hb-disp-get-display-done-id" title="Link to this heading">¶</a></h3>
@@ -1665,16 +1679,16 @@ disp_id)</p>
 <p>int32_t hb_disp_get_display_done_id(uint32_t disp_id)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号</p></li>
+<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：返回0（未完成），返回1（完成）</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：返回0（未完成），返回1（完成）。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>获取当前帧显示是否完成</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id9"><span class="std std-ref">hb_disp_set_disp_oneshot_trigger_id</span></a></p>
+<p>获取当前帧显示是否完成。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id9"><span class="std std-ref">hb_disp_set_disp_oneshot_trigger_id</span></a>。</p>
 </section>
 <section id="hb-disp-get-disp-done-sync-id">
 <h3 id="hb-disp-get-disp-done-sync-id"><span class="section-number">2.3.2.31. </span>hb_disp_get_disp_done_sync_id<a class="headerlink" href="#hb-disp-get-disp-done-sync-id" title="Link to this heading">¶</a></h3>
@@ -1682,17 +1696,17 @@ disp_id)</p>
 <p>int32_t hb_disp_get_disp_done_sync_id(uint32_t disp_id, uint64_t rel_seq)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号</p></li>
-<li><p>[IN] uint64_t rel_seq：等待vsync个数</p></li>
+<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号。</p></li>
+<li><p>[IN] uint64_t rel_seq：等待vsync个数。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：返回0（成功等待vsync同步信号），返回负值（未等到完成信号）</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：返回0（成功等待vsync同步信号），返回负值（未等到完成信号）。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>阻塞方式等待vsync同步</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id6"><span class="std std-ref">hb_disp_layer_on_id</span></a></p>
+<p>阻塞方式等待vsync同步。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id6"><span class="std std-ref">hb_disp_layer_on_id</span></a>。</p>
 </section>
 <section id="hb-disp-get-video-display-done">
 <h3 id="hb-disp-get-video-display-done"><span class="section-number">2.3.2.32. </span>hb_disp_get_video_display_done<a class="headerlink" href="#hb-disp-get-video-display-done" title="Link to this heading">¶</a></h3>
@@ -1700,16 +1714,16 @@ disp_id)</p>
 <p>int32_t hb_disp_get_video_display_done(uint32_t video_layer)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t video_layer：要查看状态的图层编号</p></li>
+<li><p>[IN] uint32_t video_layer：要查看状态的图层编号。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：返回0（未完成），返回1（完成）</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：返回0（未完成），返回1（完成）。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>获取DISP0当前帧显示是否完成</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id9"><span class="std std-ref">hb_disp_set_disp_oneshot_trigger_id</span></a></p>
+<p>获取DISP0当前帧显示是否完成。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id9"><span class="std std-ref">hb_disp_set_disp_oneshot_trigger_id</span></a>。</p>
 </section>
 <section id="hb-disp-get-video-display-done-id">
 <h3 id="hb-disp-get-video-display-done-id"><span class="section-number">2.3.2.33. </span>hb_disp_get_video_display_done_id<a class="headerlink" href="#hb-disp-get-video-display-done-id" title="Link to this heading">¶</a></h3>
@@ -1717,17 +1731,17 @@ disp_id)</p>
 <p>int32_t hb_disp_get_video_display_done_id(uint32_t video_layer, uint32_t disp_id)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t video_layer：要查看状态的图层编号</p></li>
-<li><p>[IN] uint32_t disp_id： 要操作的显示模块硬件编号</p></li>
+<li><p>[IN] uint32_t video_layer：要查看状态的图层编号。</p></li>
+<li><p>[IN] uint32_t disp_id： 要操作的显示模块硬件编号。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：返回0（未完成），返回1（完成）</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：返回0（未完成），返回1（完成）。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>获取当前帧显示是否完成</p>
-<p>【示例代码】参考 <a class="reference internal" href="#id9"><span class="std std-ref">hb_disp_set_disp_oneshot_trigger_id</span></a></p>
+<p>获取当前帧显示是否完成。</p>
+<p>【示例代码】参考 <a class="reference internal" href="#id9"><span class="std std-ref">hb_disp_set_disp_oneshot_trigger_id</span></a>。</p>
 </section>
 <section id="hb-disp-set-disp-oneshot-trigger-id">
 <h3 id="hb-disp-set-disp-oneshot-trigger-id"><span class="section-number">2.3.2.34. </span>hb_disp_set_disp_oneshot_trigger_id<a class="headerlink" href="#hb-disp-set-disp-oneshot-trigger-id" title="Link to this heading">¶</a></h3>
@@ -1735,22 +1749,22 @@ disp_id)</p>
 <p>int32_t hb_disp_set_disp_oneshot_trigger_id(uint32_t disp_id)</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号</p></li>
+<li><p>[IN] uint32_t disp_id：要操作的显示模块硬件编号。</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：返回0（未完成），返回1（完成）</p></li>
-<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a></p></li>
+<li><p>成功：返回0（未完成），返回1（完成）。</p></li>
+<li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#display-return"><span class="std std-ref">显示子系统返回值说明</span></a>。</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>单次触发显示模块输出</p>
+<p>单次触发显示模块输出一帧图像。</p>
 <p id="id9">【示例代码】</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#include "idu_interface.h"</span>
 int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </span>argc,<span class="w"> </span>char<span class="w"> </span>*argv<span class="o">[])</span>
 <span class="o">{</span>
 <span class="w">    </span>int<span class="w"> </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
 <span class="w">    </span>uint32_t<span class="w"> </span><span class="nv">disp_done</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
-<span class="w">    </span>char<span class="w"> </span>*idu_cfg_file<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/idu_plane1_nv12_wb_nv12_1080p_30fps/idu_config.json"</span>
+<span class="w">    </span>char<span class="w"> </span>*idu_cfg_file<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/app/sample/S83_Sample/S83E04_Module/display_sample/cfg/ovx8d_1v_4k_rx0_cim_isp_pym_idu_tx_tmax96717/idu_config.json"</span>
 
 <span class="w">    </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hb_disp_init_dev_cfg<span class="o">(</span><span class="m">0</span>,<span class="w"> </span>idu_cfg_file<span class="o">)</span><span class="p">;</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">(</span>ret<span class="w"> </span>&lt;<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
@@ -1975,7 +1989,7 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 </section>
 <section id="idu-config-description">
 <span id="id12"></span><h2 id="idu-config-description"><span class="section-number">2.3.5. </span>显示子系统配置文件说明<a class="headerlink" href="#idu-config-description" title="Link to this heading">¶</a></h2>
-<p>配置文件中带IDU节点的编号，可以两个IDU同时存在，也可以只有其中某一个，可以调用hb_disp_init_dev_cfg指定设备编号进行初始化，也可以调用hb_disp_init_cfg初始化所有设备，示例如下：</p>
+<p>配置文件中带IDU节点的编号，可以调用hb_disp_init_dev_cfg指定设备编号进行初始化，也可以调用hb_disp_init_cfg初始化所有设备，示例如下：</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="s">"idu0"</span><span class="o">:</span><span class="w"> </span><span class="cm">/* idu硬件通路编号 */</span>
 <span class="w">    </span><span class="p">{</span>
@@ -2018,7 +2032,7 @@ int<span class="w"> </span>main<span class="o">(</span>int<span class="w"> </spa
 <span class="w">            </span><span class="s">"csi_tx_channel"</span><span class="o">:</span>
 <span class="w">            </span><span class="p">{</span>
 <span class="w">                </span><span class="s">"enable"</span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="cm">/* MIPI CSI TX输出使能 */</span>
-<span class="w">                </span><span class="s">"lanes"</span><span class="o">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="cm">/* lane数量 */</span>
+<span class="w">                </span><span class="s">"lanes"</span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="cm">/* lane数量 */</span>
 <span class="w">                </span><span class="s">"fps"</span><span class="o">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="cm">/* 帧率 */</span>
 <span class="w">                </span><span class="s">"datatype"</span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="cm">/* MIPI CSI datatype 2: YUV422_8，5: RGB888 */</span>
 <span class="w">                </span><span class="s">"mipiclk"</span><span class="o">:</span><span class="w"> </span><span class="mi">2500</span><span class="p">,</span><span class="w"> </span><span class="cm">/* MIPICLK units: Mbps*/</span>

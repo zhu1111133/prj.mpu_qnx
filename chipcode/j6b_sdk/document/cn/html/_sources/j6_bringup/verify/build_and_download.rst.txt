@@ -4,14 +4,14 @@
 编译/烧写细节可参考 :doc:`刷写方案 <../../j6_sysdev/download/index>`，基本命令如下：
 
 编译：
-在编译qnx镜像前，请先参考qnx官方说明安装好license。
+在编译QNX镜像前，请先参考QNX官方说明安装好license。
 
 .. code:: bash
 
 	source envsetup.sh lunch
 	bdall
 
-编译生成文件在$TOP/out/debug-qnx-64/target/product/img_packages/目录下
+编译生成文件在 ``$TOP/out/debug-qnx-64/target/product/img_packages/`` 目录下
 
 烧写：
 

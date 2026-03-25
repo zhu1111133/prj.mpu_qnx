@@ -663,7 +663,11 @@ static int32_t rpmsg_lite_format_message(struct rpmsg_lite_instance *rpmsg_lite_
 	rpmsg_msg->hdr.flags = (uint16_t)flags;
 
 	/* Copy data to rpmsg buffer. */
+#if defined OPEN_INLINE_ECC
+	memcpy_64bit_ivp(rpmsg_msg->data, data, size);
+#else
 	env_memcpy(rpmsg_msg->data, data, size);
+#endif
 
 	env_lock_mutex(rpmsg_lite_dev->lock);
 

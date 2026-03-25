@@ -62,10 +62,10 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
-    <link rel="next" title="15.3. 虚拟xSPI NOR Flash使用指南" href="../flash/index.html" />
+    <link rel="next" title="15.3. flash" href="../norflash/index.html" />
     <link rel="prev" title="15.2.6. eMMC可靠性评估（寿命分析）" href="j6_sysdev_storage_emmc_lifecycle_reliability_zh_CN.html" />
   
    
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -249,7 +249,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -329,7 +329,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_emmc_implementation_j6_soc_zh_CN.html" class="md-nav__link">15.2.2. J6X SoC实现</a>
+      <a href="j6_sysdev_storage_emmc_implementation_j6_soc_zh_CN.html" class="md-nav__link">15.2.2. J6X SOC实现</a>
       
     
     </li>
@@ -399,7 +399,9 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">15.2.7.5. 设备树中参数配置项示例</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">15.2.7.5. 驱动强度配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">15.2.7.6. 设备树中参数配置项示例</a>
         </li></ul>
             </nav>
         </li>
@@ -413,7 +415,14 @@
     <li class="md-nav__item">
     
     
-      <a href="../flash/index.html" class="md-nav__link">15.3. 虚拟xSPI NOR Flash使用指南</a>
+      <a href="../norflash/index.html" class="md-nav__link">15.3. flash</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../flash/index.html" class="md-nav__link">15.4. 虚拟xSPI NOR Flash使用指南</a>
       
     
     </li></ul>
@@ -436,7 +445,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -533,6 +542,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -573,7 +596,9 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">15.2.7.5. 设备树中参数配置项示例</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">15.2.7.5. 驱动强度配置方法</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">15.2.7.6. 设备树中参数配置项示例</a>
         </li></ul>
             </nav>
         </li>
@@ -590,11 +615,11 @@
 <h1 id="j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-board-adaptation--page-root"><span class="section-number">15.2.7. </span>eMMC 颗粒板级适配<a class="headerlink" href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-board-adaptation--page-root" title="Link to this heading">¶</a></h1>
 <p>eMMC板级适配测试主要通过training来确定如下各个模式下phy的sd delay和input delay值，以获得合适的timing时序，提高eMMC数据采样的稳定性。</p>
 <ul class="simple">
-<li><p>host phy 拥有调整delay机制，可以对输入和输出信号进行调相</p></li>
+<li><p>host phy 拥有调整delay机制，可以对输入和输出信号进行调相。</p></li>
 <li><p>低速（legacy，HS，DDR）模式的clk速率较低，数据宽度较宽，抗干扰性强。且soc设计上sd delay已经处于最佳值（能让卡在clk上升沿采数据时处于数据的中间），向后调delay会降低信号质量，故该部分可以固定用默认值0。对于input delay可以用training的方式获取一个合适的值（中间值）配置到设备树中。</p></li>
-<li><p>高速（HS200，HS400）模式的clk速率为200M，调整sd delay和input delay能显著改变信号采样时序。trainning原则是固定sd delay，并在此基础上每次启动通过training input delay来获得最佳的采样时序。不同颗粒的最佳sd delay可能不同，这个值也通过training获得，但只需在颗粒板级首次适配时做一次。</p></li>
+<li><p>高速（HS200，HS400）模式的clk速率为200M，调整sd delay和input delay能显著改变信号采样时序。training原则是固定sd delay，并在此基础上每次启动通过training input delay来获得最佳的采样时序。不同颗粒的最佳sd delay可能不同，这个值也通过training获得，但只需在颗粒板级首次适配时做一次。</p></li>
 <li><p>不同型号厂商的eMMC颗粒对于参数影响较大。</p></li>
-<li><p>不同板子对于参数的影响较小（实测颗粒不变情况下，低速参数几乎不变，高速参数仅有小幅波动）</p></li>
+<li><p>不同板子对于参数的影响较小（实测颗粒不变情况下，低速参数几乎不变，高速参数仅有小幅波动）。</p></li>
 </ul>
 <section id="sd-delay">
 <h2 id="sd-delay"><span class="section-number">15.2.7.1. </span>sd delay配置规则<a class="headerlink" href="#sd-delay" title="Link to this heading">¶</a></h2>
@@ -670,7 +695,7 @@
 </tr>
 <tr>
 <td>HS400</td>
-<td>trainng（每次启动training，此处配置快速training点）</td>
+<td>training（每次启动training，此处配置快速training点）</td>
 <td>cdns,phy-dll-delay-strobe</td>
 </tr>
 </tbody>
@@ -709,7 +734,7 @@ hb_mmc setdelay [mode] [value] - set mode phy delay value
 </div>
 <section id="traininglegacy-mode-input-delay">
 <h3 id="traininglegacy-mode-input-delay"><span class="section-number">15.2.7.4.1. </span>training获取legacy mode 的input delay<a class="headerlink" href="#traininglegacy-mode-input-delay" title="Link to this heading">¶</a></h3>
-<p>legacy模式clk很慢，数据宽度非常宽,调整delay对数据采样影响很小。最多可调20个点位，一般所有的点位都能pass，故维持默认值0。</p>
+<p>legacy模式clk很慢，数据宽度非常宽，调整delay对数据采样影响很小。最多可调20个点位，一般所有的点位都能pass，故维持默认值0。</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ mmc rescan 0  ##强制初始化为legacy模式
 sdhci_hobot_phy_input_training: test delay[0]: set delay ret[0], training ret[0]  ##ret为0代表成功，其它表示失败
 sdhci_hobot_phy_input_training: test delay[1]: set delay ret[0], training ret[0]
@@ -737,7 +762,7 @@ mmc set read input delay=0(start_val=0, end_val=19)
 </section>
 <section id="traininghs-modeinput-delay">
 <h3 id="traininghs-modeinput-delay"><span class="section-number">15.2.7.4.2. </span>training获取HS mode的input delay<a class="headerlink" href="#traininghs-modeinput-delay" title="Link to this heading">¶</a></h3>
-<p>HS模式数据宽度也相对较宽,时钟是50M，最多可调20个点位，最佳选取点是最大成功范围的中间值。（下面的示例最终选取3）</p>
+<p>HS模式数据宽度也相对较宽，时钟是50MHZ，最多可调20个点位，最佳选取点是最大成功范围的中间值（下面的示例最终选取3）。</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ mmc rescan 3   ##强制初始化为HS模式
 sdhci_hobot_phy_input_training: test delay[0]: set delay ret[0], training ret[0]
 sdhci_hobot_phy_input_training: test delay[1]: set delay ret[0], training ret[0]
@@ -765,7 +790,7 @@ mmc set read input delay=3(start_val=0, end_val=6)
 </section>
 <section id="traininghs-ddr-modeinput-delay">
 <h3 id="traininghs-ddr-modeinput-delay"><span class="section-number">15.2.7.4.3. </span>training获取HS DDR mode的input delay<a class="headerlink" href="#traininghs-ddr-modeinput-delay" title="Link to this heading">¶</a></h3>
-<p>DDR模式数据宽度也相对较宽,时钟是50M，调整delay一般会出现连续4个成功，连续4个失败交叉出现(最多可调20个点位）。最佳选取点是最大成功范围的中间值。（下面的示例最终选取1）</p>
+<p>DDR模式数据宽度也相对较宽，时钟是50MHZ，调整delay一般会交替出现连续4个成功和连续4个失败（最多可调20个点位）。最佳选取点是最大成功范围的中间值（下面的示例最终选取1）。</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ mmc rescan 4   ##强制初始化为HS DDR模式
 sdhci_hobot_phy_input_training: test delay[0]: set delay ret[0], training ret[0]
 sdhci_hobot_phy_input_training: test delay[1]: set delay ret[0], training ret[0]
@@ -795,7 +820,7 @@ mmc set read input delay=1(start_val=0, end_val=3)
 <h3 id="traininghs-200sd-delay"><span class="section-number">15.2.7.4.4. </span>training获取HS 200的sd delay<a class="headerlink" href="#traininghs-200sd-delay" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>hs 200的sd delay 最多可以调整128个点位</p></li>
-<li><p>对于sd delay， 由于hs200与hs400共用,故需要选择在这两种模式下都兼容的最大区间，并取其中间值</p></li>
+<li><p>对于sd delay， 由于hs200与hs400共用，故需要选择在这两种模式下都兼容的最大区间，并取其中间值</p></li>
 <li><p>下述日志中hs200 sd delay的training成功区间为（0～55）（62～127）</p></li>
 </ul>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ mmc rescan 10
@@ -834,7 +859,7 @@ sdhci_hobot_phy_hs200_training: test delay[127]: set delay ret[0], training ret[
 <h3 id="traininghs-400sd-delay"><span class="section-number">15.2.7.4.5. </span>training获取HS 400的sd delay<a class="headerlink" href="#traininghs-400sd-delay" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>hs400 的input delay最多可调128个点位，hs 400的sd delay 也最多可以调整128个点位</p></li>
-<li><p>对于sd delay，由于hs200与hs400共用,故需要选择在这两种模式下都兼容的最大区间，并取其中间值</p></li>
+<li><p>对于sd delay，由于hs200与hs400共用，故需要选择在这两种模式下都兼容的最大区间，并取其中间值</p></li>
 <li><p>下述日志中hs400 sd delay的training成功区间为（0～56）（126～127），结合hs200的training结果，sd delay应该选取区间（0～55）的中间值（下面的示例最终选取28）</p></li>
 </ul>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ mmc rescan 11
@@ -870,10 +895,10 @@ sdhci_hobot_phy_hs400_training: test delay[127]: set delay ret[0], training ret[
 <li><p>通过之前的流程已经确定了高速HS200和HS400模式下的sd delay，在固定sd delay之后，可以再通过training来获取一个合适的input delay作为HS200的快速tuning参数。tuning 按照emmc协议，最多支持调整40个点位。（下面的示例最终选取24）</p></li>
 <li><p>此快速tuning参数只是为了加快启动速度，如果因为高低温等环境问题导致快速tuning point点失效，系统会在fast training失败后动态重新training出来一个值</p></li>
 </ul>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="nx">Hobot$</span><span class="w"> </span><span class="nx">hb_mmc</span><span class="w"> </span><span class="nx">setdelay</span><span class="w"> </span><span class="mf">5</span><span class="w"> </span><span class="mf">28</span><span class="w">   </span><span class="err">##</span><span class="w"> </span><span class="nx">设置高速sd</span><span class="w"> </span><span class="nx">delay为之前的training值</span>
-<span class="nx">hb_mmc</span><span class="o">:</span><span class="w"> </span><span class="nx">phy</span><span class="w"> </span><span class="nx">mode</span><span class="w"> </span><span class="mf">5</span><span class="w"> </span><span class="nx">set</span><span class="w"> </span><span class="nx">delay</span><span class="w"> </span><span class="mf">28</span><span class="w"> </span><span class="nx">success</span><span class="w"> </span>
-<span class="nx">Hobot$</span><span class="w"> </span><span class="nx">hb_mmc</span><span class="w"> </span><span class="nx">training</span><span class="w"> </span><span class="mf">2</span><span class="w">  </span><span class="err">##</span><span class="w"> </span><span class="nx">切换training模式为仅做input</span><span class="w"> </span><span class="nx">training</span>
-<span class="nx">hb_mmc</span><span class="o">:</span><span class="nx">set</span><span class="w"> </span><span class="nx">phy</span><span class="w"> </span><span class="nx">training</span><span class="w"> </span><span class="nx">mode</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="mf">2</span><span class="w"> </span><span class="nx">success</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ hb_mmc setdelay 5 28   ## 设置高速sd delay为之前的training值
+hb_mmc: phy mode 5 set delay 28 success 
+Hobot$ hb_mmc training 2  ## 切换training模式为仅做input training
+hb_mmc:set phy training mode to 2 success
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ mmc rescan 10
@@ -928,7 +953,28 @@ mmc set read input delay=26(start_val=4, end_val=49)
 </section>
 </section>
 <section id="id2">
-<h2 id="id2"><span class="section-number">15.2.7.5. </span>设备树中参数配置项示例<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h2 id="id2"><span class="section-number">15.2.7.5. </span>驱动强度配置方法<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>eMMC管脚驱动强度配置用于调节信号输出能力，匹配不同走线长度和负载条件，改善信号完整性，降低过冲、串扰和时序风险，提升高速通信的稳定性与可靠性。通过修改uboot下sdemmc_pins数组的DS_X来完成驱动强度配置。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">//</span> <span class="n">drivers</span><span class="o">/</span><span class="n">mmc</span><span class="o">/</span><span class="n">hobot_mmc_pinmux</span><span class="o">.</span><span class="n">h</span>
+
+<span class="n">static</span> <span class="n">const</span> <span class="n">struct</span> <span class="n">pinreg</span> <span class="n">sdemmc_pins</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_5</span><span class="p">,</span> <span class="n">SD_CLK_FUNC</span><span class="p">,</span> <span class="n">SD_CLK_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_6</span><span class="p">,</span> <span class="n">SD_CMD_FUNC</span><span class="p">,</span> <span class="n">SD_CMD_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA0_FUNC</span><span class="p">,</span> <span class="n">SD_DATA0_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA1_FUNC</span><span class="p">,</span> <span class="n">SD_DATA1_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA2_FUNC</span><span class="p">,</span> <span class="n">SD_DATA2_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA3_FUNC</span><span class="p">,</span> <span class="n">SD_DATA3_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA4_FUNC</span><span class="p">,</span> <span class="n">SD_DATA4_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA5_FUNC</span><span class="p">,</span> <span class="n">SD_DATA5_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA6_FUNC</span><span class="p">,</span> <span class="n">SD_DATA6_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_4</span><span class="p">,</span> <span class="n">SD_DATA7_FUNC</span><span class="p">,</span> <span class="n">SD_DATA7_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_8</span><span class="p">,</span> <span class="n">SD_DATA_STRB_FUNC</span><span class="p">,</span> <span class="n">SD_DATA_STRB_CTRL</span><span class="p">),</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2 id="id3"><span class="section-number">15.2.7.6. </span>设备树中参数配置项示例<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>通过上述步骤最终会获取到各个模式下的phy参数值，将其配置到uboot和内核设备树eMMC节点中完成整个eMMC参数的板级适配过程。</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>            <span class="n">cdns</span><span class="p">,</span><span class="n">phy</span><span class="o">-</span><span class="nb">input</span><span class="o">-</span><span class="n">delay</span><span class="o">-</span><span class="n">legacy</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;</span><span class="p">;</span>                                    
             <span class="n">cdns</span><span class="p">,</span><span class="n">phy</span><span class="o">-</span><span class="nb">input</span><span class="o">-</span><span class="n">delay</span><span class="o">-</span><span class="n">mmc</span><span class="o">-</span><span class="n">highspeed</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">3</span><span class="o">&gt;</span><span class="p">;</span>                               
@@ -967,12 +1013,12 @@ mmc set read input delay=26(start_val=4, end_val=49)
             </a>
           
           
-            <a href="../flash/index.html" title="15.3. 虚拟xSPI NOR Flash使用指南"
+            <a href="../norflash/index.html" title="15.3. flash"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">15.3. </span>虚拟xSPI NOR Flash使用指南 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">15.3. </span>flash </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
