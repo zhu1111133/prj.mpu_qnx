@@ -234,7 +234,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() File MD5 validation";
-        const std::string swPackagePath = "/ota/bsw/update.zip";
+        const std::string swPackagePath = std::string(ota_paths::SW_PACKAGE_PATH.c_str());
         
         RID_FF11_FileMD5ValidationStartAck fileMD5Validation = m_providerPtr->diagFileMd5Validation(reqData, swPackagePath).get(); /*PRQA S 0469 ++*/
         Vector<UInt8> data{fileMD5Validation.getPayload()};

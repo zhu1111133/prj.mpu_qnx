@@ -128,6 +128,10 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     //}
     Log_Info(m_paraRef.log) << "sync update state to --> " << static_cast<UInt32>(m_installStatus) << " " << DiagGetResultInd::str(m_installStatus);
 
+    //reset the flag for resume feature, NRC24- When file transfer finished and 38 06 return NRC24
+    OtaPersistence::setFileTransferFinishedFlag(m_paraRef.persistence, false);
+    Log_Info(m_paraRef.log) << "Reset File transfer finished flag to false";
+
     registerEventCallback(MsgId::kDiagGetResultInd,
                           std::bind(&DiagProvider::diagInstallationProgressandResultObtainingInd, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart,

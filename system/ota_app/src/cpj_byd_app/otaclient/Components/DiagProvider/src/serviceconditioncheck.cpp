@@ -157,7 +157,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         };
         
         auto unknownRidCheck = [](const CheckContext&) -> UdsNrc { 
-            return UdsNrc::kSubfunctionNotSupported; 
+            return UdsNrc::kRequestOutOfRange; 
         };
 
         strategy.globalChecks = {
@@ -428,7 +428,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
 
             // Validate Total Length consistency
             // Required: CurrentOffset + FSL(byte) + FSUC(fsl bytes) + FSC(fsl bytes)
-            size_t expectedTotalLen = offsetFSL + 1u + (2u * static_cast<size_t>(fsl));
+            size_t expectedTotalLen = offsetFSL + 1u + (1u * static_cast<size_t>(fsl));//BYD requirement, only one file size
             
             if (ctx.reqDataLen < expectedTotalLen) {
                 return UdsNrc::kRequestOutOfRange;
@@ -489,14 +489,6 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
             return kNoError;
         };
 
-        // --- Mode 01: Add File ---
-        strategy.subFunctionRules[0x01u] = {
-            writeOpLengthCheck,  // NRC 0x13 
-            MakeSessionCheck({0x02u}), // NRC 0x7F
-            MakeSecurityCheck(0x02u), // NRC 0x33
-            writeOpLogicCheck,   // NRC 0x31 
-        };
-
         // --- Mode 03: Replace File ---
         strategy.subFunctionRules[0x03u] = {
             writeOpLengthCheck,
@@ -511,14 +503,6 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
             MakeSessionCheck({PROGRAMMING_SESSION}),
             MakeSecurityCheck(SECURITY_LEVEL2),
             writeOpLogicCheck
-        };
-
-        // --- Mode 04: Read File ---
-        strategy.subFunctionRules[0x04u] = {
-            readOpLengthCheck,   // NRC 0x13 if fail
-            MakeSessionCheck({0x02u}),
-            MakeSecurityCheck(0x02u),
-            readOpLogicCheck,    // NRC 0x31 if fail
         };
 
         strategy.defaultSubFunctionRule = { nosubfunctioncheck };
