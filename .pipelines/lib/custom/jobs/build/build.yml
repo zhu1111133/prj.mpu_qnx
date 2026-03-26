@@ -91,7 +91,7 @@ steps:
     set -exo pipefail
     # Search and replace in all compile_commands.json files in the chipcode directory
     container_user=$(whoami)
-    find $(Build.Repository.LocalPath)/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
+    find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
       echo "Processing: $file"
       sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$file"
       sed -i "s|/home/${container_user}|AGENT_CONTAINER_HOME|g" "$file"
@@ -102,7 +102,7 @@ steps:
 - bash: |
     set -exo pipefail
     # Combine all compile_commands.json files into one using the script
-    $(COMPILE_COMMANDS_COMBINE_SCRIPT) '$(Build.Repository.LocalPath)/boschadpter/packages' '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json'
+    $(COMPILE_COMMANDS_COMBINE_SCRIPT) '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages' '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json'
   displayName: Combine all compile_commands.json files inside boschadpter into one for archiving
   continueOnError: true
 
