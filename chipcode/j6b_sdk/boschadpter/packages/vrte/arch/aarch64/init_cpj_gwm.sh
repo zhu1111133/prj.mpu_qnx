@@ -24,6 +24,18 @@ pfctl -d
 # Temporary remount to rw : to be fixed
 mount -o remount,rw /opt/ /opt/
 
+REBOOT_GAP_FILE="/ota/bsw/persist/reboot_gap"
+if [ ! -f "$REBOOT_GAP_FILE" ]; then
+	echo "0" > "$REBOOT_GAP_FILE"
+	echo "REBOOT_GAP: created $REBOOT_GAP_FILE with 0"
+fi
+GAP_VAL=$(cat "$REBOOT_GAP_FILE")
+if [ "$GAP_VAL" != "0" ]; then
+	GAP_VAL=$((GAP_VAL + 1))
+	echo "$GAP_VAL" > "$REBOOT_GAP_FILE"
+	echo "REBOOT_GAP: incremented to $GAP_VAL"
+fi
+
 if [ -f /opt/vrte/etc/startup.sh ]; then
 	echo "VRTE: startup found, executing..."
 	/opt/vrte/etc/startup.sh

@@ -92,6 +92,26 @@ inline int hexNibble(const char c)
     return -1;
 }
 
+constexpr const char* REBOOT_GAP_FILE_PATH = "/ota/bsw/persist/reboot_gap";
+
+inline int readRebootGapFlag()
+{
+    std::ifstream f(REBOOT_GAP_FILE_PATH);
+    int val = 0;
+    if (f.is_open()) {
+        f >> val;
+    }
+    return val;
+}
+
+inline void writeRebootGapFlag(int val)
+{
+    std::ofstream f(REBOOT_GAP_FILE_PATH, std::ios::trunc);
+    if (f.is_open()) {
+        f << val;
+    }
+}
+
 inline bool hexToBytes(const bosch::bsw::String& hex, bosch::bsw::Vector<bosch::bsw::UInt8>& out)
 {
     if (hex.empty() || (hex.size() % 2U != 0U)) {
@@ -502,14 +522,19 @@ case DID_SW_VERSION_gwm: {
             bool needReboot = false;
 
             if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
-                if (OtaPersistence::getSystemMode(m_paraRef.persistence, 0) == 0) {
-                    data[4] = 0x02;
-                    data[5] = 0x62;
-                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] SystemMode need change, still need reboot...";
-                } else {
+                const int rebootGapVal = readRebootGapFlag();
+                Log_Info(m_paraRef.log) << "[DiagDownloadDid] Rebooted, reboot_gap flag value: " << rebootGapVal;
+                if (rebootGapVal >= 3) {
                     data[4] = 0x00;
                     data[5] = 0x64;
-                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Rebooted, sent 100% (0x64).";
+                    writeRebootGapFlag(0);
+                    OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
+                    OtaPersistence::setInstallFirst97(m_paraRef.persistence, false);
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Second reboot done (gap=" << rebootGapVal << "), sent 0x0064, cleared flag.";
+                } else {
+                    data[4] = 0x02;
+                    data[5] = 0x62;
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] First reboot done (gap=" << rebootGapVal << "), sent 0x0262, waiting for second reboot.";
                 }
             }
             else if (actualProgress >= 0x64) {
@@ -522,7 +547,8 @@ case DID_SW_VERSION_gwm: {
                     data[4] = 0x02;
                     data[5] = 0x62;
                     OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, true);
-                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Second time >=100%, sent 98% (0x62), will trigger reboot.";
+                    writeRebootGapFlag(1);
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Second time >=100%, sent 98% (0x62), set reboot_gap=1, will trigger reboot.";
                     needReboot = true;
                 }
             }
