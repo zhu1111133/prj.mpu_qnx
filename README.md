@@ -182,6 +182,13 @@ To build DV_TEST variant add option **-d true** to the build commands. Refer bel
 ./build.sh -P ppj_fvg4 -d true
 ```
 
+#### Build Series variant
+To build Series variant add option **-b true** to the build commands. Refer below as example
+
+```sh
+./build.sh -P ppj_fvg4 -b true
+```
+
 #### cpj_nissan variant
 Compile in devcontainer and build SW from root
 
