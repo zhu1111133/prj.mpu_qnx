@@ -10,7 +10,7 @@ else
   REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 fi
 
-PACKAGES_DIR="${REPO_ROOT}/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages"
+PACKAGES_DIR="${REPO_ROOT}/chipcode/j6b_sdk/out/debug-qnx-64/boschadpter/packages"
 OUTPUT_JSON="${REPO_ROOT}/build/ppj_fvg4/compile_commands_combined.json"
 COMPILE_COMMANDS_COMBINE_SCRIPT="${REPO_ROOT}/.pipelines/lib/custom/jobs/build/combine_compile_commands.sh"
 
