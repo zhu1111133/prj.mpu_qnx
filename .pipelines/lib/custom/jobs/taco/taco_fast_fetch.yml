@@ -18,8 +18,6 @@ parameters:
 
 steps:
 
-  - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-
   - ${{ each target in parameters.fast_targets }}:
     - ${{ each config in target}}:
       - bash: |
