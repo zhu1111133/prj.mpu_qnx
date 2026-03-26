@@ -87,7 +87,7 @@ DiagnosticCommunicationControlHandler::HandleMessage(std::uint8_t sid,
     // return promise.get_future();
 
 
-    promise.set_value();
+    promise.set_value(operationOutput);
     return promise.get_future();
 }
 
