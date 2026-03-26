@@ -32,6 +32,9 @@
 #include <unistd.h>
 #include <sys/socket.h>
 
+// Add for STM state request
+#include "sm_manager.hpp"
+
 bool g_reset_flag=0;
 #include <ara/diag/conversation.h>  
 static constexpr std::uint8_t kProgrammingSession = 0x02U;
@@ -85,12 +88,44 @@ static void CyclicCheckAndSetFlag()
     if(g_enteredProgrammingSession.exchange(false, std::memory_order_acq_rel))
     {
         SetOtaUpdateRequestFile();
+        // Add for STM state request
+    // ============================================================
+    // Once Session changes to Programming session, will check current state first
+    // if S_On, trigger S_On -> S_Ota
+    // if S_Ota, do nothing
+    // ============================================================
+    if (SMManager::Instance().IsReady()) {
+        
+        // 1. get current state
+        std::string currentState;
+        bool inTransition = false;
+        bool getStateSuccess = SMManager::Instance().GetCurrentState(currentState, inTransition);
+
+        if (getStateSuccess) {
+            // check current
+            bool isAlreadyOta = (currentState.find("S_Ota") != std::string::npos);
+
+            if (isAlreadyOta) {
+                printf("[DIAG_SM] DID 0x0458 Read: Already in OTA mode ('%s'). Skipping transition.\n", currentState.c_str());
+            } else {
+                // trigger state change
+                printf("[DIAG_SM] DID 0x0458 Read: Current state is '%s'. Triggering ON->OTA...\n", currentState.c_str());
+                std::string switchResult = SMManager::Instance().TriggerOnToOta();
+                
+                printf("[DIAG_SM] DID 0x0458 Read: Transition Result=%s\n", switchResult.c_str());
+            }
+        } else {
+            // error case
+            printf("[DIAG_SM] DID 0x0458 Read: Failed to read current state. Attempting transition anyway...\n");
+            std::string switchResult = SMManager::Instance().TriggerOnToOta();
+            printf("[DIAG_SM] DID 0x0458 Read: Transition Result=%s\n", switchResult.c_str());
+        }
+
+    } else {
+        printf("[DIAG_SM] Warning: State Machine not ready, skipping transition logic.\n");
+    }
     }
 }
-
-
-// Add for STM state request
-#include "sm_manager.hpp"
 
 // Define logging macros if not already defined
 #ifndef pr_debug_with_tag
@@ -724,12 +759,16 @@ namespace Executable
 
         void Run()
         {
+            
+            // Check whether a system reset has been requested.
+            // If so, clear the reset flag to avoid repeated resets
+            // and trigger a system reboot
             if(g_reset_flag == 1)
             {
                 g_reset_flag = 0;
                 system("reboot");
             }
-
+            // Execute cyclic monitoring logic for session change and update internal flags
             CyclicCheckAndSetFlag();
         }
 
