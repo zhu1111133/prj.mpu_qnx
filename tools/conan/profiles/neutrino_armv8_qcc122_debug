@@ -12,3 +12,4 @@ CC=$QNX_HOST/usr/bin/qcc
 CXX=$QNX_HOST/usr/bin/q++
 CFLAGS=-Vgcc_ntoaarch64le
 CXXFLAGS=-Vgcc_ntoaarch64le
+CMAKE_ASM_FLAGS=-Vgcc_ntoaarch64le
