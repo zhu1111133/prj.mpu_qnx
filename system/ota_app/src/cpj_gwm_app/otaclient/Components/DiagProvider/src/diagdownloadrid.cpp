@@ -133,7 +133,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     }
     case RID_VERSION_INSTALLATION_gwm: {
         // Response data of positive respone message
-        OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, "".c_str());
+        OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, "");
         Log_Info(m_paraRef.log) << "[DiagDownloadrid] Reset MD5 data";
         // reset flag
         if (OtaPersistence::getInstallFirst97(m_paraRef.persistence, false)) {
