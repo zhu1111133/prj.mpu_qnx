@@ -146,24 +146,25 @@ stages:
               DOWNSTREAM_BRANCH="${DOWNSTREAM_BRANCH#refs/heads/}"
               
               FEATURE_BRANCH="feature/MPCGIV-3738-mcu-sync-$(date +%Y%m%d-%H%M%S)"
+              cp tools/conan/extract_conan_versioninfo.py $(Build.ArtifactStagingDirectory)/extract_conan_versioninfo.py
               git checkout -b "$FEATURE_BRANCH" "origin/$DOWNSTREAM_BRANCH"
               mkdir -p mcubin/ppj_fvg4/
               if [ "${{ parameters.conan_version }}" != "latest" ]; then
-                python3 tools/conan/extract_conan_versioninfo.py \
+                python3 $(Build.ArtifactStagingDirectory)/extract_conan_versioninfo.py \
                   --package-name ppj_fvg4_sbl \
                   --channel ${{ parameters.conan_channel }} \
                   --remote ${{ parameters.conan_registry }} \
                   --output-path ${{ parameters.conan_version_file }} \
                   --input-version ${{ parameters.conan_version }}
               else
-                python3 tools/conan/extract_conan_versioninfo.py \
+                python3 $(Build.ArtifactStagingDirectory)/extract_conan_versioninfo.py \
                   --package-name ppj_fvg4_sbl \
                   --channel ${{ parameters.conan_channel }} \
                   --remote ${{ parameters.conan_registry }} \
                   --output-path ${{ parameters.conan_version_file }}
               fi
               cat ${{ parameters.conan_version_file }}
-              
+
               # Verify conan version file exists and create standardized name
               if [ ! -f "${{ parameters.conan_version_file }}" ]; then
                 echo "Error: conan_version_file not found at ${{ parameters.conan_version_file }}"
