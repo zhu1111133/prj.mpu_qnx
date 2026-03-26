@@ -44,7 +44,8 @@ class KeyInjectHandle {
         E_RPMB_ERR_CIPHER = 0x13,     // Cipher error
         E_RPMB_ERR_HASH = 0x14,       // Hash error
         E_RESP_PENDING = 0x15,        // Operation pending
-        E_RESP_NOT_OK = 0x16          // Operation not successful
+        E_RESP_NOT_OK = 0x16,        // Operation not successful
+        E_RESP_AES_ENCRYPT_ERR = 0x17   // AES key encryption with KEK error
     };
 
     E_rpmb_keyinject_ret_value g_respRPMB; // Last response code

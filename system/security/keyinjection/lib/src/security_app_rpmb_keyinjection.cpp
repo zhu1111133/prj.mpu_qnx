@@ -110,7 +110,7 @@ uint8_t KeyInjectHandle::InitKeyInjection(uint8_t* f_key_payload) {
 // Inject key into RPMB secure storage
 uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size) {
     std::cout << "Entering InjectKeyIntoRPMB" << std::endl;
-    int64_t hb_res = 0x00u;
+    int64_t hb_res = HBST_STORE_ERR_GENERIC;
     // Compose key file name using key id
     std::string key_file_name = STORAGE_PREFIX + std::to_string(keyid);
     KeyInjectHandle::E_rpmb_keyinject_ret_value retVal = E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR;
@@ -141,7 +141,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
         if (key_ser < 0) {
             std::cout << "hb_st_key_import (plaintext) failed: " << key_ser << std::endl;
             hb_st_key_deinit();
-            return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR);
+            return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RESP_AES_ENCRYPT_ERR);
         }
 
         // Step 2: Read the device-KEK-encrypted out of TEE via hb_st_skey_read.
@@ -153,7 +153,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
         if (enc_len < 0) {
             std::cout << "hb_st_skey_read failed: " << enc_len << std::endl;
             hb_st_key_deinit();
-            return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR);
+            return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RESP_AES_ENCRYPT_ERR);
         }
 
         // Step 3: Store the device-KEK-encrypted key to RPMB.
