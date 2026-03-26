@@ -90,6 +90,8 @@ namespace diagapp {
 
     constexpr uint8_t NRC_72 = 0x72;
 
+    constexpr uint8_t NRC_10 = 0x10;
+
 } // namespace diagapp
 
 

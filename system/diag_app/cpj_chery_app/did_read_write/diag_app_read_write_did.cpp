@@ -250,7 +250,7 @@ DiagCustomerDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
     {
         txid = response_msg[1];
 
-        std::cout << "[INFO] response_msg 1: " << txid << std::endl;
+        std::cout << "[INFO] response_msg 1: " << static_cast<int>(txid) << std::endl;
 
         while (response_msg[0] == NRC_78)
         {
@@ -258,6 +258,7 @@ DiagCustomerDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
             std::vector<uint8_t> poll_msg;
             poll_msg.push_back(SID_WRITE_DID);
             poll_msg.push_back(txid);
+            response_msg.resize(MAX_RESP_BUFFER_SIZE);
             int poll_result = ipc_request_response(poll_msg, response_msg);
             std::ignore = poll_result;
             if (response_msg[0] == NRC_78)

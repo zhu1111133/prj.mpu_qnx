@@ -10,7 +10,7 @@
 
 namespace diagapp {
 
-constexpr auto kPollTimeout = std::chrono::milliseconds(10000);
+constexpr auto kPollTimeout = std::chrono::milliseconds(25000);
 constexpr auto kPollInterval = std::chrono::milliseconds(10);
 
 bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
@@ -40,8 +40,8 @@ bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
         return false;
     }
 
-    const uint8_t txid = response_msg[ARRAY_INDEX_1];
-    std::cout << "[INFO] response_msg 1: " << txid << std::endl;
+    uint8_t txid = response_msg[ARRAY_INDEX_1];
+    std::cout << "[INFO] response_msg 1: " << static_cast<int>(txid) << std::endl;
 
     const auto poll_start_time = std::chrono::high_resolution_clock::now();
     while (response_msg[ARRAY_INDEX_0] == NRC_78)
@@ -49,19 +49,25 @@ bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
         const auto elapsed = std::chrono::high_resolution_clock::now() - poll_start_time;
         if (elapsed > kPollTimeout)
         {
-            std::cout << "[ERROR] Polling timeout (10s) exceeded, returning NRC10 " << std::endl;
-            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralReject));
-            return false;
+            std::cout << "[ERROR] Polling timeout exceeded " << std::endl;
+            txid++;
+            // if txid reaches 0, reset to 1
+            if (txid == 0)
+            {
+                txid = 1;
+            }
         }
 
         std::vector<uint8_t> poll_msg;
         poll_msg.push_back(SID_ROUTINE_CONTROL);
         poll_msg.push_back(txid);
 
+        response_msg.resize(MAX_RESP_BUFFER_SIZE);
         const int poll_result = ipc_request_response(poll_msg, response_msg);
         if (poll_result != 0)
         {
-            std::cout << "ipc_request_response:" << poll_result << std::endl;
+            std::cout << "[INFO] ipc_request_response:" << poll_result << std::endl;
+            std::cout << "[INFO] response_msg 1: " << static_cast<int>(response_msg[ARRAY_INDEX_1]) << std::endl;
         }
 
         if (poll_result <= 0 || response_msg.empty())
@@ -105,7 +111,7 @@ DiagCustomerRid::DiagCustomerRid(ara::core::InstanceSpecifier insSpecifier)
 ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
 DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
-    std::cout << "Start() rid is" << routineId << std::endl;
+    std::cout << "Start() rid is: " << routineId << std::endl;
 
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
@@ -130,10 +136,8 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     else
     {
         /// do nothing
-
     }
 
-    //    std::vector<uint8_t> data(requestData.begin(), requestData.end());
     switch (routineId)
     {
         case RID_0203:
@@ -200,6 +204,11 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
                     std::cout << "[INFO] response_msg 0 is NRC31 " << std::endl;
                     promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
                 }
+                else if (response_msg[0] == NRC_10)
+                {
+                    std::cout << "[INFO] response_msg 0 is NRC10 " << std::endl;
+                    promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralReject));
+                }
                 else
                 {
                     std::cout << "[INFO] response_msg 0 is 71 " << std::endl;
@@ -254,7 +263,7 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
 DiagCustomerRid::Stop(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
-    std::cout << "Stop() rid is" << routineId << std::endl;
+    std::cout << "Stop() rid is: " << routineId << std::endl;
 
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
@@ -263,7 +272,6 @@ DiagCustomerRid::Stop(std::uint16_t routineId, ara::core::Span<const std::uint8_
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
 
-    //    std::vector<uint8_t> data(requestData.begin(), requestData.end());
     switch (routineId)
     {
         case RID_4081:
@@ -289,6 +297,11 @@ DiagCustomerRid::Stop(std::uint16_t routineId, ara::core::Span<const std::uint8_
                     std::cout << "[INFO] response_msg 0 is NRC31 " << std::endl;
                     promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
                 }
+                else if (response_msg[0] == NRC_10)
+                {
+                    std::cout << "[INFO] response_msg 0 is NRC10 " << std::endl;
+                    promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralReject));
+                }
                 else
                 {
                     std::cout << "[INFO] response_msg 0 is 71 " << std::endl;
@@ -313,7 +326,7 @@ DiagCustomerRid::Stop(std::uint16_t routineId, ara::core::Span<const std::uint8_
 ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
 DiagCustomerRid::RequestResults(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
-    std::cout << "RequestResults() rid is" << routineId << std::endl;
+    std::cout << "RequestResults() rid is: " << routineId << std::endl;
 
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
@@ -322,7 +335,6 @@ DiagCustomerRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
 
-    //    std::vector<uint8_t> data(requestData.begin(), requestData.end());
     switch (routineId)
     {
         case RID_4081:
@@ -347,6 +359,11 @@ DiagCustomerRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
                 {
                     std::cout << "[INFO] response_msg 0 is NRC31 " << std::endl;
                     promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
+                }
+                else if (response_msg[0] == NRC_10)
+                {
+                    std::cout << "[INFO] response_msg 0 is NRC10 " << std::endl;
+                    promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralReject));
                 }
                 else
                 {
