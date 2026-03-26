@@ -1,13 +1,11 @@
-Uboot DTS Definition And Adaptation
-**************************************************
-The `$TOPDIR/uboot/arch/arm/dts/hobot-j6b-evm.dts` is our reference configuration for the J6 series chip Uboot DTS. You may modify it according to the actual hardware board to generate a dedicated DTS file.
-The reference DTS is as follows:
+U-Boot DTS Definition And Adaptation
+*****************************************
 
-.. code:: bash
+The reference configuration for U-Boot DTS is located at ``$TOPDIR/uboot/arch/arm/dts/hobot-[chip]-[board].dts``.
 
-	#include "hobot-j6b-soc.dtsi"
+.. note::
 
-	&mmc0 {
-		status = "okay";
-	...
+	1. ``$TOPDIR`` is an environment variable indicating the SDK root directory.
+	2. chip: chip type.
+	3. board: board type.
 

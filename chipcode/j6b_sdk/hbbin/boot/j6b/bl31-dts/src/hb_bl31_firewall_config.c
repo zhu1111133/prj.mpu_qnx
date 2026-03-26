@@ -89,6 +89,8 @@ static void hb_fw_fdt_parse_id_remap(void *fdt, int node,
 	uint64_t maxnum;
 	const fdt32_t *prop;
 	conf_firewall_idremap_t *remap = instance->remaps.idremaps;
+	uint32_t ori_id;
+	uint32_t remap_id;
 	/* coverity[misra_c_2012_rule_11_5_violation], ## violation reason SYSSW_V_11.5_01 */
 	prop = (const fdt32_t *) fdt_getprop(fdt, node, "hobot,id_remap", &len);
 	if (prop == NULL) {
@@ -112,12 +114,19 @@ static void hb_fw_fdt_parse_id_remap(void *fdt, int node,
 		return;
 	}
 
-	for (i = 0; i <= len; i++) {
-		INIT_TPD_MEMBER(&remap[i], ori_id, CONF_FIREWALL_TYPE_INS_REMAP_ORI_ID);
-		SET_TPD_MEMBER(&remap[i], ori_id, fdt32_to_cpu(prop[i * (mc + rmc)]));
+	for (i = 0; i < len; i++) {
+		SET_TP_HEADER(remap[i].header,
+					CONF_FIREWALL_TYPE_INS_REMAPS,
+					TPD_PROPERTY_ONE(sizeof(conf_firewall_idremap_t)));
 
+		ori_id = fdt32_to_cpu(prop[i * (mc + rmc)]);
+		INIT_TPD_MEMBER(&remap[i], ori_id, CONF_FIREWALL_TYPE_INS_REMAP_ORI_ID);
+		SET_TPD_MEMBER(&remap[i], ori_id, ori_id);
+
+		remap_id = fdt32_to_cpu(prop[i * (mc + rmc) + mc]);
 		INIT_TPD_MEMBER(&remap[i], remap_id, CONF_FIREWALL_TYPE_INS_REMAP_REMAP_ID);
-		SET_TPD_MEMBER(&remap[i], remap_id, fdt32_to_cpu(prop[i * (mc + rmc) + mc]));
+		SET_TPD_MEMBER(&remap[i], remap_id, remap_id);
+		printf("id remap %d: ori_id 0x%x, remap_id 0x%x\n", i, ori_id, remap_id);
 	}
 
 	instance->num_remaps.data[0] = (uint32_t) len;
@@ -339,6 +348,12 @@ static int32_t hb_fw_fdt_parse_region(void *fdt, int node, uint32_t type,
 				  TPD_PROPERTY_MULTI(sizeof(conf_fw_master_disable_t), HB_FW_MAX_MASTER_REGS));
 	hb_fdt_parse_master_write_cfg(fdt, node, cchar,
 					  region->master_write_disable.master_disable, type);
+
+	TPD_POPULATE(region->boardid, CONF_FIREWALL_TYPE_REGION_NONE, CONF_FIREWALL_REGION_BOARDID_DEFAULT);
+	if (fdt_read_uint32(fdt, node, "boardid", (uint32_t *) &region->boardid.data) == 0) {
+		printf("Boardid 0x%x\n", region->boardid.data[0]);
+	}
+	SET_TPD_TYPE(&region->boardid, CONF_FIREWALL_TYPE_REGION_BOARDID);
 
 	printf("Setup %s Region %u\n", cchar, region->index.data[0]);
 

@@ -22,8 +22,8 @@ static void print_opts(const char *prog)
          "  -O --output_yuv_img_size    GDC output buf size, mandatory for Mode 2, eg., -O 1920x1080\n"
          "  -r --config_crop_roi        ROI to crop custom GDC mapping config, cv::Rect roi(x, y, w, h), only supported in Mode 0, eg., -r 0,0,960,540\n"
          "  -f --full_tile_calc         1: enable or 2: disable full tile calculation in pixels, only supported in Mode 0, default is 1\n"
-         "  -k --pixels_to_skip         specifie the number of pixels to skip, only supported in Mode 0, default is 50,50, eg., -k 50,50\n"
-         "  -t --ssim_threshold         judgment is inconsistent when ssim is below than threshold, only supported in Mode 1 and 2, default is 0.85\n"
+         "  -k --pixels_to_skip         specify the number of pixels to skip, only supported in Mode 0, default is 50,50, eg., -k 50,50\n"
+         "  -t --ssim_threshold         judgment is inconsistent when ssim is below the threshold, only supported in Mode 1 and 2, default is 0.85\n"
          "Example: \n"
          "   ./gdc_opencv -m 0 -l calib_near.yml -I 1920x1080 -c custom_config_0_0.txt\n"
          "   ./gdc_opencv -m 0 -l calib_near.yml -I 1920x1080 -r 500,500,960,540 -c custom_config_0_1.txt -y 1920x1080.yuv\n"
@@ -67,7 +67,7 @@ static void show_opts()
 static int get_x_y_size(char *size_string, int *x_size, int *y_size)
 {
     if (size_string == NULL) {
-        printf("[ERROR] gdc_opencv: Get size err! please check:%s\n", size_string);
+        printf("[ERROR] gdc_opencv: Get size err! please check!\n");
         return ERR;
     }
 
@@ -85,7 +85,7 @@ static int get_x_y_size(char *size_string, int *x_size, int *y_size)
 static int get_x_y_w_h_size(char *size_string, int *x_size, int *y_size, int *w_size, int *h_size)
 {
     if (size_string == NULL) {
-        printf("[ERROR] gdc_opencv: Get size err! please check:%s\n", size_string);
+        printf("[ERROR] gdc_opencv: Get size err! please check!\n");
         return ERR;
     }
 

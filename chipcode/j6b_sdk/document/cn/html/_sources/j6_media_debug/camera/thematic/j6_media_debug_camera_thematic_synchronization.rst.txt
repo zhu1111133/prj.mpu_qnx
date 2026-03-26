@@ -59,7 +59,6 @@ LPWM工作原理：LPWM 受PPS触发源trigger，其作为Trigger Bus的Target�
 
    -  多种外部trigger源为多选1，一个LPWM模块只能选其中一种使用。
 
-   -  不同的LPWM间通过外部trigger源来同步，选用同一源后可同步。
 
    -  同一LPWM模块的不同channel使用同一trigger源，可配不同的offset/period/duty参数。
 
@@ -77,7 +76,6 @@ LPWM工作原理：LPWM 受PPS触发源trigger，其作为Trigger Bus的Target�
 
 -  MCU与J6之间也可同步。
 
--  同J6内的不同LPWM之间可选同一同步源实现。
 
 -  不同的DES可以连接不同的LPWM通道。
 

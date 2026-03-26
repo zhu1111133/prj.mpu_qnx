@@ -7,7 +7,6 @@ Assumptions and Limitations
 - The software is designed based on basic scenarios and is extensible but does not fully cover all product requirements.
 - Development platform/operating system: AUTOSAR.
 - Development/compilation tools: ETAS/GreenHills.
-- Alarm-related function interfaces (Rtc_StartAlarm, Rtc_StopAlarm, Rtc_ReadAlarm) are only permitted to be used for configuring the RTC alarm as a wake-up source during the sleep wake-up process. For the sleep/wakeup process, please strictly follow the original Horizon code. It is generally not recommended to operate the RTC during sleep/wakeup.
 
 File Structure
 ---------------------------------------------------------------------

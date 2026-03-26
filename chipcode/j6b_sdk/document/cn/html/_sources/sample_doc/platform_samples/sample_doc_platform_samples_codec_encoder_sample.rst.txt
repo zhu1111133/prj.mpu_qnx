@@ -46,9 +46,9 @@ sample代码位置在工程目录{sdk_dir}/test/samples/platform_samples/source/
         │   └── input_1920x1300_nv12.yuv
         └── ...
 
-根目录包含Kconfig、codec_sample.sh和外部接口的makefile，Kconfig用于控制该demo是否加入整体编译，codec_sample.sh提供几种编解码执行脚本。
+根目录包含Kconfig、codec_sample.sh和外部接口的Makefile，Kconfig用于控制该demo是否加入整体编译，codec_sample.sh提供几种编解码执行脚本。
 
-src目录下的makefile用于src目录下的编译。src目录下的sample.c是main入口的所在文件，sample_common包含了一些共用的api，sample_venc.c包含编码相关函数，sample_vdec.c包含解码相关函数。
+src目录下的Makefile用于src目录下的编译。src目录下的sample.c是main入口的所在文件，sample_common.c包含了一些共用的api，sample_venc.c包含编码相关函数，sample_vdec.c包含解码相关函数。
 
 编译
 ----
@@ -80,8 +80,8 @@ src目录下的makefile用于src目录下的编译。src目录下的sample.c是m
 
 .. code:: bash
 
-        # 进入SDK所有目录{sdk_dir}，并source构建环境（参见上）。
-        # 编译本sample:
+        # 进入SDK所在目录{sdk_dir},并source构建环境（参考上文）。
+        # 编译此sample:
         bdm libmm-sample
         # 输出文件:
         {sdk_dir}/out/debug-qnx-64/build/test/samples/platform_samples/source/S83_Sample/S83E04_Module/codec_sample
@@ -106,7 +106,7 @@ J6B Evm
 - 输入YUV图像可使用脚本或者用户自行准备。
 
 
-运行指南
+使用指南
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
 运行参数说明
@@ -121,14 +121,14 @@ J6B Evm
 	参数名           								用法											 是否必需
 ================ ================================================================================= ================
   -m				编码或解码，默认编码， 0： encoder 1： decoder                                      否
-  -c				编解码器类型，默认H264， 0：H264 1：H265								否
+  -c				编解码器类型，默认h264， 0：h264 1：h265								否
   -w                图像宽度，默认3840                                                                  否
   -h                图像高度，默认2160                                                                  否
   -p				编解码图像格式，默认nv12， 0：yuv420p 1：nv12 2：nv21                               否
   -n				测试线程数量，默认1个                                                               否
   -i                输入文件的路径，默认./input_${w}x${h}_${pixfmt}<_thread_idx>.yuv                    是
   -o                输出文件的路径，默认./output_${w}x${h}_${pixfmt}<_thread_idx>.{code_type}           否
-  -u                指定硬件单元                                                                        否
+  -u                指定硬件核单元，默认0                                                               否
   -H                打印帮助信息                                                                        否
 ================ ================================================================================= ================
 
@@ -204,7 +204,7 @@ VPU CROP读入并编码：将1920x1300（图像尺寸不满足对齐要求）输
 
 .. image:: media/encoder3.png
 
-查看生成的h264/h265是否正常：
+查看生成的H264/H265是否正常：
 
 .. image:: media/encoder4.png
 

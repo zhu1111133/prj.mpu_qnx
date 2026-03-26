@@ -3,6 +3,7 @@ menu "libipcfhal"
 config HB_PKG_LIBIPCFHAL
     depends on HB_COMP_HBRE
     select HB_PKG_LIBLOG
+    select HB_PKG_LIBJSONCPP if HB_PKG_KERNEL
     bool "Build package libipcfhal"
     default y
 

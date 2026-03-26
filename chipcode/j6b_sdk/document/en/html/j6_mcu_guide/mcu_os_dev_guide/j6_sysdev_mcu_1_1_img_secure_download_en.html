@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.4. MCU Debugger Description" href="j6_sysdev_mcu_2_debugger_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -343,6 +343,13 @@
       <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -356,7 +363,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -391,14 +398,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -437,19 +451,20 @@
 <p>This section focuses on the MCU image flashing in Secure mode, providing methods for quickly flashing MCU images as well as blank chip flashing and bricked device recovery.</p>
 <ol class="arabic">
 <li><p>Refer to the Serial Uart Secure Boot download procedure up to the MCU stage, see <a class="reference internal" href="../mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_downloadflow_en.html#serial-uart-secure-boot"><span class="std std-ref">Serial Uart Secure Boot</span></a>.</p></li>
-<li><p>On the Acore serial port, sequentially load the following files acore_cfg.img、bl31.img、optee.img、uboot.img.</p></li>
+<li><p>On the Acore serial port, sequentially load the following files acore_cfg.img, bl31.img, optee.img, uboot.img.</p></li>
 <li><p>After completing the above steps, you should see U-Boot start from the Acore serial port.Press <cite>CTRL+C</cite> on the Acore serial port to enter the command line.</p></li>
 <li><p>On the Acore serial command line, enter:</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dcache<span class="w"> </span>off
-fastboot<span class="w"> </span><span class="m">0</span>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>udp
 </pre></div>
 </div>
 </div></blockquote>
 </li>
 <li><p>In the img_packages directory of the released image package, execute the following commands:</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>fastboot<span class="w"> </span>oem<span class="w"> </span>interface:mtd
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">ANDROID_SERIAL</span><span class="o">=</span>udp:xx.xx.xx.xx:5554
+<span class="c1"># In a Windows environment, use Git Bash to execute the relevant commands</span>
+fastboot<span class="w"> </span>oem<span class="w"> </span>interface:mtd
 <span class="c1"># Flash partition A SBL.img in Secure mode</span>
 fastboot<span class="w"> </span>flash<span class="w"> </span>SBL_a<span class="w"> </span>SBL.img
 <span class="c1"># Flash partition B SBL.img in Secure mode</span>
@@ -513,7 +528,7 @@ fastboot<span class="w"> </span>flash<span class="w"> </span>SBL_b<span class="w
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

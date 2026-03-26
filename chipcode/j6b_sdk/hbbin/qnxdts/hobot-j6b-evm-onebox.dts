@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Horizon Robotics J6E Matrix Development Board device tree
+ * Horizon Robotics J6B EVM Development Board device tree
  *
  * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
  */
@@ -20,7 +20,7 @@
 
 		ion_reserved: ion_reserved@400000000 {
 			compatible = "ion-pool";
-			reg = <0x0 0xC0000000 0x0 0x10000000>;
+			reg = <0x0 0xE0000000 0x0 0xFF00000>;
 			status = "okay";
 		};
 
@@ -32,7 +32,7 @@
 
 		ion_cma: ion_cma@C80000000 {
 			compatible = "ion-cma";
-			reg = <0x0 0xE0000000 0x0 0xFF00000>;
+			reg = <0x0 0xC0000000 0x0 0x10000000>;
 			status = "okay";
 		};
 	};
@@ -44,4 +44,8 @@
 
 &i2c3 {
 	status = "disabled";
+};
+
+&remoteproc_vdsp0 {
+	clock_max_freq = <800000000>;
 };

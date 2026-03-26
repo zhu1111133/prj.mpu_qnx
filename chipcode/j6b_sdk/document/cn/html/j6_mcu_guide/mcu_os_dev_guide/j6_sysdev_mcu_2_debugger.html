@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.5. MCU最小系统开发" href="j6_sysdev_mcu.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -353,6 +353,13 @@
       <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE开发手册</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -405,6 +412,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -438,9 +459,9 @@
             
   <section id="mcu">
 <h1 id="j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-2-debugger--page-root"><span class="section-number">1.4. </span>MCU调试器使用说明<a class="headerlink" href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-2-debugger--page-root" title="Link to this heading">¶</a></h1>
-<p>如下是在地平线J6B板上的调试器连接示例：</p>
+<p>以下是在地平线J6B板上的调试器连接示例：</p>
 <img alt="../../_images/j6b_debugger_cn.png" src="../../_images/j6b_debugger_cn.png"/>
-<p>在拿到的MCU软件包中，会有一个Tools目录，如下有这三份劳德巴赫脚本：</p>
+<p>在提供的MCU软件包中，Tools目录包含以下三个Lauterbach脚本：</p>
 <blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Tools
 ├──<span class="w"> </span>Lauterbach_Script
@@ -454,7 +475,7 @@
 <h2 id="id1"><span class="section-number">1.4.1. </span>MCU已经运行后调试器连接<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p>针对这种情况，调试器连接不能影响当前MCU的运行。需要通过j6b_hsm_auth.cmm和j6b_attach_mcu.cmm两个脚本完成：</p>
 <ol class="arabic">
-<li><p>先让trace32软件和调试器硬件连上，这一部分不涉及到和J6X MCU的连接：</p>
+<li><p>首先，确保trace32软件与调试器硬件连接。这一部分不涉及到和J6X MCU的连接：</p>
 <blockquote>
 <div><img alt="../../_images/debugger_step1.png" src="../../_images/debugger_step1.png"/>
 </div></blockquote>
@@ -491,9 +512,9 @@ data.load.elf<span class="w"> </span><span class="o">[</span>bin对应的elf<spa
 </ol>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>请注意，当MCU起来之后，只能用调试器attach，并且一定要带上 /nocode /noregister 参数。
+<p>请注意，当MCU启动后，只能用调试器attach，并且一定要带上 /nocode /noregister 参数。
 这两个参数是告诉调试器，加载elf的时候，不要根据elf中的entry函数地址去修改当前MCU的PC指针。
-如果不加这两个参数，调试器会默认根据elf，修改PC指针。而由于MCU已经运行起来，
+如果不加这两个参数，调试器会默认根据elf修改PC指针。而由于MCU已经运行起来，
 调试器这个行为就很可能会导致MCU出现异常。</p>
 </div>
 </section>

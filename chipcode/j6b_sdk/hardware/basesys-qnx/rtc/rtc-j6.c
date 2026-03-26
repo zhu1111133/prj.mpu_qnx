@@ -382,10 +382,11 @@ static long hobot_rtc_ioctl(struct file *filp, uint32_t cmd, ulong args)
     struct rtc_wkalrm alarm = {0};
     struct rtc_binary_time bin_tm;
     struct timespec timespec;
+    struct rtc_shm shm;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
     struct j6_rtc_dev *rtc = (struct j6_rtc_dev *)filp->private_data;
 
-    osal_mutex_lock(&rtc->lock);
+    //osal_mutex_lock(&rtc->lock);
 
     switch (cmd) {
     case RTC_ALM_READ:
@@ -394,7 +395,7 @@ static long hobot_rtc_ioctl(struct file *filp, uint32_t cmd, ulong args)
             pr_err("Failed to read rtc alarm\n");
             return ret;
         }
-        osal_mutex_unlock(&rtc->lock);
+        //osal_mutex_unlock(&rtc->lock);
         //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
         ret = copy_to_user((void __user *)args, (void *)&alarm.time, sizeof(tm));
         if (ret) {
@@ -404,7 +405,7 @@ static long hobot_rtc_ioctl(struct file *filp, uint32_t cmd, ulong args)
 	    break;
 
 	case RTC_ALM_SET:
-        osal_mutex_unlock(&rtc->lock);
+        //osal_mutex_unlock(&rtc->lock);
         //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
         ret = copy_from_user((void *)&alarm.time, (void __user *)args, sizeof(tm));
         if (ret) {
@@ -457,9 +458,9 @@ static long hobot_rtc_ioctl(struct file *filp, uint32_t cmd, ulong args)
             }
         }
 
-        osal_mutex_lock(&rtc->lock);
+        //osal_mutex_lock(&rtc->lock);
         ret = j6_rtc_set_alarm(rtc, &alarm);
-        osal_mutex_unlock(&rtc->lock);
+        //osal_mutex_unlock(&rtc->lock);
         if (ret) {
             pr_err("Failed to set rtc alarm\n");
             return ret;
@@ -472,7 +473,7 @@ static long hobot_rtc_ioctl(struct file *filp, uint32_t cmd, ulong args)
             pr_err("Failed to read rtc time\n");
             return ret;
         }
-        osal_mutex_unlock(&rtc->lock);
+        //osal_mutex_unlock(&rtc->lock);
         //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
         ret = copy_to_user((void __user *)args, (void *)&tm, sizeof(tm));
         if (ret) {
@@ -482,15 +483,15 @@ static long hobot_rtc_ioctl(struct file *filp, uint32_t cmd, ulong args)
 	    break;
 
 	case RTC_SET_TIME:
-        osal_mutex_unlock(&rtc->lock);
+        //osal_mutex_unlock(&rtc->lock);
         //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
         ret = copy_from_user((void *)&tm, (void __user *)args, sizeof(tm));
         if (ret) {
             pr_err("Failed to copy from app\n");
         }
-        osal_mutex_lock(&rtc->lock);
+        //osal_mutex_lock(&rtc->lock);
 	    ret = j6_rtc_set_time(rtc, &tm);
-        osal_mutex_unlock(&rtc->lock);
+        //osal_mutex_unlock(&rtc->lock);
         if (ret) {
             pr_err("Failed to set rtc time\n");
             return ret;
@@ -499,7 +500,7 @@ static long hobot_rtc_ioctl(struct file *filp, uint32_t cmd, ulong args)
 
 	case RTC_AIE_ON:
 	    ret = j6_rtc_alarm_irq_enable(rtc, 1);
-        osal_mutex_unlock(&rtc->lock);
+        //osal_mutex_unlock(&rtc->lock);
         if (ret) {
             pr_err("Failed to enable or disable rtc alarm irq\n");
             return ret;
@@ -508,7 +509,7 @@ static long hobot_rtc_ioctl(struct file *filp, uint32_t cmd, ulong args)
 
 	case RTC_AIE_OFF:
 	    ret = j6_rtc_alarm_irq_enable(rtc, 0);
-        osal_mutex_unlock(&rtc->lock);
+        //osal_mutex_unlock(&rtc->lock);
         if (ret) {
             pr_err("Failed to enable or disable rtc alarm irq\n");
             return ret;
@@ -516,16 +517,16 @@ static long hobot_rtc_ioctl(struct file *filp, uint32_t cmd, ulong args)
 	    break;
 
     case RTC_WKALM_SET:
-        osal_mutex_unlock(&rtc->lock);
+        //osal_mutex_unlock(&rtc->lock);
         //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
         ret = copy_from_user((void *)&alarm, (void __user *)args, sizeof(alarm));
         if (ret) {
             pr_err("Failed to copy from app\n");
             return ret;
         }
-        osal_mutex_lock(&rtc->lock);
+        //osal_mutex_lock(&rtc->lock);
 	    ret = j6_rtc_set_alarm(rtc, &alarm);
-        osal_mutex_unlock(&rtc->lock);
+        //osal_mutex_unlock(&rtc->lock);
         if (ret) {
             pr_err("Failed to set rtc alarm\n");
             return ret;
@@ -534,7 +535,7 @@ static long hobot_rtc_ioctl(struct file *filp, uint32_t cmd, ulong args)
 
     case RTC_WKALM_RD:
 	    ret = j6_rtc_read_alarm(rtc, &alarm);
-        osal_mutex_unlock(&rtc->lock);
+        //osal_mutex_unlock(&rtc->lock);
         if (ret) {
             pr_err("Failed to read rtc alarm\n");
             return ret;
@@ -550,7 +551,7 @@ static long hobot_rtc_ioctl(struct file *filp, uint32_t cmd, ulong args)
 
 	case RTC_RD_BINARY_TIME:
 	    (void)j6_rtc_binary_time_read(rtc, &bin_tm);
-        osal_mutex_unlock(&rtc->lock);
+        //osal_mutex_unlock(&rtc->lock);
         if (ret < 0) {
             pr_err("Failed to read rtc binary time\n");
             return ret;
@@ -565,7 +566,7 @@ static long hobot_rtc_ioctl(struct file *filp, uint32_t cmd, ulong args)
 
     case RTC_RD_SNAPSHOT_TIME:
         ret = j6_rtc_snapshot_time_read(rtc, &bin_tm);
-        osal_mutex_unlock(&rtc->lock);
+        //osal_mutex_unlock(&rtc->lock);
         if (ret) {
             pr_err("Failed to read rtc snapshot time\n");
             return ret;
@@ -580,7 +581,7 @@ static long hobot_rtc_ioctl(struct file *filp, uint32_t cmd, ulong args)
 
     case RTC_RD_TIMESPEC_TIME:
         ret = hobot_get_rtc_timespec(rtc, &timespec);
-        osal_mutex_unlock(&rtc->lock);
+        //osal_mutex_unlock(&rtc->lock);
         if (ret) {
             pr_err("Failed to read rtc timespec time\n");
             return ret;
@@ -593,8 +594,38 @@ static long hobot_rtc_ioctl(struct file *filp, uint32_t cmd, ulong args)
         }
         break;
 
+    case RTC_MMAP_MUNMAP_SHM:
+        //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+        ret = copy_from_user((void *)&shm, (void __user *)args, sizeof(shm));
+        if (ret) {
+            pr_err("Failed to copy from app\n");
+            return ret;
+        }
+        if (shm.is_mmap) {
+            //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+            shm.vaddr = mmap_peer(shm.pid, NULL, 0x1000, PROT_NOCACHE|PROT_READ,
+                                    MAP_SHARED|MAP_PHYS,
+                                    NOFD,
+                                    (off_t)rtc->res->start);
+            //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+            if (shm.vaddr == MAP_FAILED) {
+                pr_err("Failed to mmap_peer errno=%d\n", errno);
+                return -EFAULT;
+            }
+            shm.period = rtc->period;
+            //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+            ret = copy_to_user((void __user *)args, (void *)&shm, sizeof(shm));
+            if (ret) {
+                pr_err("Failed to copy to app\n");
+                return ret;
+            }
+        } else {
+            munmap_peer(shm.pid, shm.vaddr, 0x1000);
+        }
+        break;
+
 	default:
-        osal_mutex_unlock(&rtc->lock);
+        //osal_mutex_unlock(&rtc->lock);
 	    pr_err("Ioctl error cmd %d\n", cmd);
 		return -EFAULT;
 	}
@@ -714,7 +745,7 @@ static int32_t j6_rtc_get_platform_resource(struct platform_device *pdev, struct
 #endif
     struct resource *res;
 
-    res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+    rtc_dev->res = res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
     if (NULL == res) {
         dev_warn(&pdev->dev, "Can't get io mem resource.\n");
         return -ENODEV;
@@ -913,7 +944,7 @@ int32_t j6_rtc_probe(struct platform_device *pdev)
 #endif
 
 #ifdef __QNX__
-	ret =  qnx_drv_register_ops(&rtc_dev->_cdev, "rtc0", 0, &fops);
+	ret =  qnx_drv_register_ops_unlocked(&rtc_dev->_cdev, "rtc0", 0, &fops);
 	if (ret) {
 		pr_err("Failed register char device rtc");
         //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01

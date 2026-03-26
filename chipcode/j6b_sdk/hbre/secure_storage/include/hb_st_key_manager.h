@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2023 -2023 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ ***/
 /**
  * @file hb_st_key_manager.h
  *
@@ -284,7 +290,7 @@ typedef struct {
 							 */
 
 			/* 选择的hash类型 参考 hb_persist_hash_type */
-			uint32_t	hash;		/**< data degist used hash
+			uint32_t	hash;		/**< data digest used hash
 							 * range:[1,2]; default: 1
 							 */
 		};
@@ -740,6 +746,24 @@ int64_t hb_st_key_init(const char *main_prefix, const char *backup_prefix);
  * @design
  */
 int64_t hb_st_key_deinit(void);
+
+/**
+ * @NO{S21E05C02I}
+ * @brief get keyid by key info 通过密钥信息获取keyid
+ *
+ * @param[in] key_flag: functionality supported by the key 密钥支持的功能
+ * @param[in] key_usage: the purpose of key support 密钥支持的用途
+ *
+ * @compatibility HW: J6
+ *
+ * @compatibility SW: 1.1.0
+ *
+ * @return key_id: key create success key的创建成功，返回keyid, errno: fail key的创建失败
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int64_t hb_st_get_keyid_by_usage(uint32_t key_flag, uint32_t key_usage);
 
 #ifdef __cplusplus
 }

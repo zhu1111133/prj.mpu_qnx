@@ -15,6 +15,11 @@
 #include "hobot_vpf_ops.h"
 #include "hobot_vpf_manager.h"
 #include "vio_debug_api.h"
+#ifdef  __QNX__
+#include <sys/neutrino.h>
+#include <sys/trace.h>
+#endif
+
 #ifdef ENABLE_VIOTRACE
 #define CREATE_TRACE_POINTS
 #include "vio_trace.h"
@@ -187,7 +192,7 @@ void vio_fps_calculate(struct frame_debug *fdebug, struct frame_id_desc *frameid
 
 #ifdef __QNX__
 	if (vpf_get_debug_en() == 2) {
-		(void)osal_pr_info("[vps frmae info] flow_id: %d, module_id: %d, chnid: %d, type: %d, frame_id: %d, timestamps: %lld, ts: %lld",
+		(void)trace_logf((int32_t)_NTO_TRACE_USERFIRST , "[vps frmae info] flow_id: %d, module_id: %d, chnid: %d, type: %d, frame_id: %d, timestamps: %lld, ts: %lld",
 		(u8)idset->flow_id, (u8)(idset->module_id << 4 | idset->hw_id), (u8)idset->chn_id, type,
 							fdebug->frame_id, frameid->timestamps, osal_time_get_ns());
 	}
@@ -245,7 +250,7 @@ void vio_drop_calculate(struct frame_debug *fdebug, enum vio_drop_type drop_type
 	idset = &fdebug->idset;
 #ifdef __QNX__
 	if (vpf_get_debug_en() == 2) {
-		(void)osal_pr_info("[vps frmae info] flow_id: %d, module_id: %d, chnid: %d, type: %d, frame_id: %d, timestamps: %lld, ts: %lld",
+		(void)trace_logf((int32_t)_NTO_TRACE_USERFIRST , "[vps frmae info] flow_id: %d, module_id: %d, chnid: %d, type: %d, frame_id: %d, timestamps: %lld, ts: %lld",
 		(u8)idset->flow_id, (u8)(idset->module_id << 4 | idset->hw_id), (u8)idset->chn_id, DROP_EVENT,
 							fdebug->frame_id, frameid->timestamps, osal_time_get_ns());
 	}
@@ -347,12 +352,15 @@ s32 vio_fps_snapshot(char* buf, size_t size, u64 flowid_mask)
 		if (vchain == NULL)
 			continue;
 
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], size - offset,
 					"-------------------------------------------------------------------\n");
 		offset += (size_t)len;
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], size - offset,
 					"                              Flow%d FPS                            \n", flow_id);
 		offset += (size_t)len;
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], size - offset,
 					"-------------------------------------------------------------------\n");
 		offset += (size_t)len;
@@ -366,6 +374,7 @@ s32 vio_fps_snapshot(char* buf, size_t size, u64 flowid_mask)
 
 				if (size <= offset)
 					break;
+				//coverity[cert_err33_c_violation:SUPPRESS]
 				len = snprintf(&buf[offset], size - (size_t)offset,
 							"%6s ctx%2d: | ", vnode->name, vnode->ctx_id);
 				offset += (size_t)len;
@@ -376,6 +385,7 @@ s32 vio_fps_snapshot(char* buf, size_t size, u64 flowid_mask)
 
 					if (size <= offset)
 						break;
+					//coverity[cert_err33_c_violation:SUPPRESS]
 					len = snprintf(&buf[offset], size - offset,
 								"ich%d %3d | ", k, fdebug->fps.last_frame_count);
 					offset += (size_t)len;
@@ -387,6 +397,7 @@ s32 vio_fps_snapshot(char* buf, size_t size, u64 flowid_mask)
 
 					if (size <= offset)
 						break;
+					//coverity[cert_err33_c_violation:SUPPRESS]
 					len = snprintf(&buf[offset], size - offset,
 								"och%d %3d | ", k, fdebug->fps.last_frame_count);
 					offset += (size_t)len;
@@ -394,6 +405,7 @@ s32 vio_fps_snapshot(char* buf, size_t size, u64 flowid_mask)
 
 				if (size <= offset)
 					break;
+				//coverity[cert_err33_c_violation:SUPPRESS]
 				len = snprintf(&buf[offset], size - (size_t)offset, "\n");
 				offset += (size_t)len;
 			}
@@ -468,13 +480,16 @@ s32 vio_fps_stats(char* buf, size_t size, u64 flowid_mask)
 	struct vio_chain *vchain;
 	struct frame_debug *fdebug;
 
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[offset], size - offset,
 				"-------------------------------------------------------------------\n");
 	offset += (size_t)len;
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[offset], size - offset,
 				"%-10s%-10s%-10s%-5s%10s%10s%10s\n",
 				"flowid", "module", "ctx_id", "chn", "fcount", "avg_fps", "cur_fps");
 	offset += (size_t)len;
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[offset], size - offset,
 				"-------------------------------------------------------------------\n");
 	offset += (size_t)len;
@@ -496,6 +511,7 @@ s32 vio_fps_stats(char* buf, size_t size, u64 flowid_mask)
 
 				if (size <= offset)
 					break;
+				//coverity[cert_err33_c_violation:SUPPRESS]
 				len = snprintf(&buf[offset], size - offset,
 							"%-10d%-10s%-10d\n", flow_id, vnode->name, vnode->ctx_id);
 				offset += (size_t)len;
@@ -512,6 +528,7 @@ s32 vio_fps_stats(char* buf, size_t size, u64 flowid_mask)
 
 					if (size <= offset)
 						break;
+					//coverity[cert_err33_c_violation:SUPPRESS]
 					len = snprintf(&buf[offset], size - offset,
 								"%-10s%-10s%-10s", " ", " ", " ");
 					offset += (size_t)len;
@@ -526,6 +543,7 @@ s32 vio_fps_stats(char* buf, size_t size, u64 flowid_mask)
 
 					if (size <= offset)
 						break;
+					//coverity[cert_err33_c_violation:SUPPRESS]
 					len = snprintf(&buf[offset], size - offset,
 								"%-5d%10d%6d.%03d%6d.%03d\n", k, fdebug->fcount,
 								avg_fps / 1000u, avg_fps % 1000u, cur_fps / 1000u, cur_fps % 1000u);
@@ -534,6 +552,7 @@ s32 vio_fps_stats(char* buf, size_t size, u64 flowid_mask)
 
 				if (size <= offset)
 					break;
+				//coverity[cert_err33_c_violation:SUPPRESS]
 				len = snprintf(&buf[offset], size - offset, "\n");
 				offset += (size_t)len;
 			}
@@ -571,13 +590,16 @@ s32 vio_delay_stats(char* buf, size_t size, u64 flowid_mask)
 	struct vio_chain *vchain;
 	struct frame_debug *fdebug;
 
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[offset], size - offset,
 				"---------------------------------------------------------------------------------------\n");
 	offset += (size_t)len;
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[offset], size - offset,
 				"%-10s%-10s%-10s%-5s%13s%13s%13s%13s\n",
 				"flowid", "module", "ctx_id", "chn", "cur_delay_ms", "min_delay_ms", "avg_delay_ms", "max_delay_ms");
 	offset += (size_t)len;
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[offset], size - offset,
 				"---------------------------------------------------------------------------------------\n");
 	offset += (size_t)len;
@@ -598,6 +620,7 @@ s32 vio_delay_stats(char* buf, size_t size, u64 flowid_mask)
 
 				if (size <= offset)
 					break;
+				//coverity[cert_err33_c_violation:SUPPRESS]
 				len = snprintf(&buf[offset], size - offset,
 							"%-10d%-10s%-10d\n", flow_id, vnode->name, vnode->ctx_id);
 				offset += (size_t)len;
@@ -614,12 +637,14 @@ s32 vio_delay_stats(char* buf, size_t size, u64 flowid_mask)
 
 					if (size <= offset)
 						break;
+					//coverity[cert_err33_c_violation:SUPPRESS]
 					len = snprintf(&buf[offset], size - offset,
 								"%-10s%-10s%-10s", " ", " ", " ");
 					offset += (size_t)len;
 
 					if (size <= offset)
 						break;
+					//coverity[cert_err33_c_violation:SUPPRESS]
 					len = snprintf(&buf[offset], size - offset,
 								"%-5d%13d%13d%13lld%13d\n", k, fdebug->fdelay.cur_delay_ns / 1000000u,
 								fdebug->fdelay.min_delay_ns / 1000000u, fdebug->fdelay.avg_delay_ns / 1000000u,
@@ -629,6 +654,7 @@ s32 vio_delay_stats(char* buf, size_t size, u64 flowid_mask)
 
 				if (size <= offset)
 					break;
+				//coverity[cert_err33_c_violation:SUPPRESS]
 				len = snprintf(&buf[offset], size - offset, "\n");
 				offset += (size_t)len;
 			}
@@ -669,13 +695,16 @@ s32 vio_drop_stats(char* buf, size_t size, u64 flowid_mask)
 	struct vio_chain *vchain;
 	struct frame_debug *fdebug;
 
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[offset], size - offset,
 				"------------------------------------------------------------------------------\n");
 	offset += (size_t)len;
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[offset], size - offset,
 				"%-10s%-10s%-10s%-5s%-10s%10s%10s%10s\n",
 				"flowid", "module", "ctx_id", "chn", "drop_type", "drop_cnt", "avg_fps", "cur_fps");
 	offset += (size_t)len;
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[offset], size - offset,
 				"------------------------------------------------------------------------------\n");
 	offset += (size_t)len;
@@ -696,6 +725,7 @@ s32 vio_drop_stats(char* buf, size_t size, u64 flowid_mask)
 
 				if (size <= offset)
 					break;
+				//coverity[cert_err33_c_violation:SUPPRESS]
 				len = snprintf(&buf[offset], size - offset,
 							"%-10d%-10s%-10d\n", flow_id, vnode->name, vnode->ctx_id);
 				offset += (size_t)len;
@@ -707,6 +737,7 @@ s32 vio_drop_stats(char* buf, size_t size, u64 flowid_mask)
 					for (m = 0; m < (u32)DROP_TYPE_NUM; m++) {
 						if (size <= offset)
 							break;
+						//coverity[cert_err33_c_violation:SUPPRESS]
 						len = snprintf(&buf[offset], size - offset,
 									"%-10s%-10s%-10s", " ", " ", " ");
 						offset += (size_t)len;
@@ -722,6 +753,7 @@ s32 vio_drop_stats(char* buf, size_t size, u64 flowid_mask)
 
 						if (size <= offset)
 							break;
+						//coverity[cert_err33_c_violation:SUPPRESS]
 						len = snprintf(&buf[offset], size - offset,
 									"%-5d%-10s%10d%6d.%03d%6d.%03d\n", k, drop_name[m],
 									fdebug->drop_stats[m].drop_count, avg_fps / 1000u, avg_fps % 1000u,
@@ -733,6 +765,7 @@ s32 vio_drop_stats(char* buf, size_t size, u64 flowid_mask)
 
 				if (size <= offset)
 					break;
+				//coverity[cert_err33_c_violation:SUPPRESS]
 				len = snprintf(&buf[offset], size - offset, "\n");
 				offset += (size_t)len;
 			}
@@ -772,13 +805,16 @@ s32 vio_fmgr_stats(char* buf, size_t size, u32 head_index, u64 flowid_mask)
 	struct vio_framemgr *framemgr;
 
 	if (head_index == 0u) {
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], size - offset,
 					"----------------------------------------------------------\n");
 		offset += (size_t)len;
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], size - offset,
 					"%-10s%-10s%-4s%-4s%6s%6s%6s%6s%6s\n",
 					"flowid", "module", "cid", "chn", "FREE", "REQ", "PRO", "COM", "USED");
 		offset += (size_t)len;
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], size - offset,
 					"----------------------------------------------------------\n");
 		offset += (size_t)len;
@@ -814,12 +850,14 @@ s32 vio_fmgr_stats(char* buf, size_t size, u32 head_index, u64 flowid_mask)
 
 					if (size <= offset)
 						break;
+					//coverity[cert_err33_c_violation:SUPPRESS]
 					len = snprintf(&buf[offset], size - offset,
 								"%-10d%-10s%-4d", flow_id, vnode->name, vnode->ctx_id);
 					offset += (size_t)len;
 
 					if (size <= offset)
 						break;
+					//coverity[cert_err33_c_violation:SUPPRESS]
 					len = snprintf(&buf[offset], size - offset,
 								"%-4d%6d%6d%6d%6d%6d\n", k, framemgr->queued_count[FS_FREE],
 								framemgr->queued_count[FS_REQUEST], framemgr->queued_count[FS_PROCESS],
@@ -829,6 +867,7 @@ s32 vio_fmgr_stats(char* buf, size_t size, u32 head_index, u64 flowid_mask)
 
 				if (size <= offset)
 					break;
+				//coverity[cert_err33_c_violation:SUPPRESS]
 				len = snprintf(&buf[offset], size - offset, "\n");
 				offset += (size_t)len;
 			}
@@ -974,17 +1013,20 @@ static s32 vpf_gtask_dbg_info(struct vio_chain *vchain, s8 *buf)
 
 			if (vnode->leader == 1u) {
 				gtask = vnode->gtask;
+				//coverity[cert_err33_c_violation:SUPPRESS]
 				len = snprintf(&buf[offset], DEBUG_SIZE, "gtask-%s: res %d rcnt %d ",
 					gtask->name, gtask->hw_resource_en, gtask->rcount);
 				offset += len;
 				tmp_vnode = vnode;
 				do {
+					//coverity[cert_err33_c_violation:SUPPRESS]
 					len = snprintf(&buf[offset], DEBUG_SIZE, "[%s:%d]",
 						tmp_vnode->name, tmp_vnode->frame_done_flag);
 					offset += len;
 					tmp_vnode = tmp_vnode->next;
 				} while (tmp_vnode != NULL && tmp_vnode->leader == 0u);
 			}
+			//coverity[cert_err33_c_violation:SUPPRESS]
 			len = snprintf(&buf[offset], DEBUG_SIZE, "\n");
 			offset += len;
 		}
@@ -1023,6 +1065,7 @@ static s32 vpf_dbg_get_path_info(struct vio_video_ctx *vctx, unsigned long arg)
 		return ret;
 
 	buf = vchain->debug_buf;
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[offset], DEBUG_SIZE, "%s", vchain->vpath);
 	offset += (size_t)len;
 

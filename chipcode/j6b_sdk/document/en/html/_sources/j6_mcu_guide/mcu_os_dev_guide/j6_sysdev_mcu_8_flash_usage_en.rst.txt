@@ -91,19 +91,9 @@ HSM-related code is managed as closed-source and only performs read operations f
 Main Domain-related
 -------------------------
 
-The main domain performs Flash read/write operations through mtd file nodes. Besides the dd command described above, the following common commands are also used:
 
-hb_version
-~~~~~~~~~~~~~~~~~~~
+The main domain performs Flash read/write operations through mtd file nodes. Besides the dd command described above, the following common command also used:
 
-The hb_version command mainly retrieves version information of various images. When querying the SPL image version, hb_version reads the SPL partition from the Flash image.
-
-.. code-block:: C
-
-    # get all version
-    ...
-    spl_ver=$(strings /dev/block/platform/by-name/spl_cur | grep -m 1 "U-Boot SPL")
-    ...
 
 ota_tool
 ~~~~~~~~~~~~~~~~~~~

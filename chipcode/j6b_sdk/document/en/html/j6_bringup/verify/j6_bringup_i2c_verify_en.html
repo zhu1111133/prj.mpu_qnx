@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="3.3. MCU Verification" href="j6_bringup_mcu_verify_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -319,7 +319,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_bringup_mcu_can_verify_en.html" class="md-nav__link">3.5. MCU MCAL Can Verification</a>
+      <a href="j6_bringup_mcu_can_verify_en.html" class="md-nav__link">3.5. MCU MCAL CAN Verification</a>
       
     
     </li>
@@ -365,7 +365,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -400,14 +400,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -501,12 +508,12 @@
 <p>QNX provides an <cite>i2c-master</cite> driver framework. The J6X Acore I2C driver is implemented based on this framework.</p>
 <p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.custom_bsp/topic/i2c/i2c.html">https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.custom_bsp/topic/i2c/i2c.html</a></p>
 <p><strong>Code Path</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hardware/basesys-qnx/i2c/devctl.c<span class="w">  </span><span class="c1">#QNX i2c-master driver interface registration</span>
-hardware/basesys-qnx/i2c/options.c<span class="w"> </span><span class="c1">#QNX i2c-master driver parameter parsing</span>
-hardware/basesys-qnx/i2c/wait.c<span class="w">    </span><span class="c1">#QNX i2c-master interrupt handling</span>
-hardware/basesys-qnx/i2c/hobot-j6i2c.c<span class="w">        </span><span class="c1">#I2C initialization and interface definition</span>
-hardware/basesys-qnx/i2c/hobot-j6i2c-common.c<span class="w"> </span><span class="c1">#Common I2C interface</span>
-hardware/basesys-qnx/i2c/hobot-j6i2c-master.c<span class="w"> </span><span class="c1">#I2C master control code</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hardware/basesys-qnx/i2c/j6/devctl.c<span class="w">  </span><span class="c1">#QNX i2c-master driver interface registration</span>
+hardware/basesys-qnx/i2c/j6/options.c<span class="w"> </span><span class="c1">#QNX i2c-master driver parameter parsing</span>
+hardware/basesys-qnx/i2c/j6/wait.c<span class="w">    </span><span class="c1">#QNX i2c-master interrupt handling</span>
+hardware/basesys-qnx/i2c/j6/hobot-j6i2c.c<span class="w">        </span><span class="c1">#I2C initialization and interface definition</span>
+hardware/basesys-qnx/i2c/j6/hobot-j6i2c-common.c<span class="w"> </span><span class="c1">#Common I2C interface</span>
+hardware/basesys-qnx/i2c/j6/hobot-j6i2c-master.c<span class="w"> </span><span class="c1">#I2C master control code</span>
 </pre></div>
 </div>
 <p><strong>Base Address Description</strong></p>
@@ -553,22 +560,23 @@ hardware/basesys-qnx/i2c/hobot-j6i2c-master.c<span class="w"> </span><span class
 <p><strong>DTS Device Node Configuration</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/*hbbin/qnxdts/hobot-j6b-soc.dtsi*/
    i2c0: i2c0 {
-      status = "okay";
-      compatible = "snps,designware-i2c";
-      #address-cells = &lt;1&gt;;
-      #size-cells = &lt;0&gt;;
-      reg = &lt;0x0 0x25001000 0x0 0x1000&gt;;
-      interrupts = &lt;0 94 4&gt;;
-      clocks = &lt;&amp;clk_18m&gt;, &lt;&amp;clk_18m&gt;;
-      clock-names = "i2c", "pclk";
-      clock-frequency = &lt;100000&gt;;
-      pinctrl-names = "default", "gpio";
-      pinctrl-0 = &lt;&amp;peri_i2c0&gt;;
-      pinctrl-1 = &lt;&amp;peri_i2c0_gpio&gt;;
-      scl-gpios = &lt;&amp;peri_gpio0 3 GPIO_ACTIVE_HIGH&gt;;
-      sda-gpios = &lt;&amp;peri_gpio0 4 GPIO_ACTIVE_HIGH&gt;;
-      i2c-gpios = &lt;483 484&gt;;
-      //i2c-sda-hold-time-ns = &lt;300&gt;;
+       status = "okay";
+       compatible = "snps,designware-i2c";
+       #address-cells = &lt;1&gt;;
+       #size-cells = &lt;0&gt;;
+       reg = &lt;0x0 0x25001000 0x0 0x1000&gt;;
+       interrupts = &lt;GIC_SPI PERISYS_I2C_INTR_0 PERISYS_I2C_INTR_0_TRIG_TYPE&gt;;
+       clocks = &lt;&amp;scmi_smc_clk CLK_IDX_I2C_CLK&gt;;
+       clock-names = "apb_pclk";
+       clock-frequency = &lt;400000&gt;;
+       pinctrl-names = "default", "gpio";
+       pinctrl-0 = &lt;&amp;peri_i2c0&gt;;
+       pinctrl-1 = &lt;&amp;peri_i2c0_gpio&gt;;
+       scl-gpios = &lt;&amp;peri_gpio0 3 GPIO_ACTIVE_HIGH&gt;;
+       sda-gpios = &lt;&amp;peri_gpio0 4 GPIO_ACTIVE_HIGH&gt;;
+       i2c-gpios = &lt;483 484&gt;;
+       module-id = &lt;ModuleId_I2c0&gt;;
+       //i2c-sda-hold-time-ns = &lt;300&gt;;
    };
 </pre></div>
 </div>
@@ -811,7 +819,7 @@ ff
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

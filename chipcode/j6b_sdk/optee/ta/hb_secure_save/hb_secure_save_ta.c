@@ -2166,6 +2166,7 @@ static TEE_Result hobot_secsave_get_export_key_from_pta(TEE_Param *params,
 					TEE_PARAM_TYPE_NONE, TEE_PARAM_TYPE_NONE);
 	params_in[0].value.a = params[0].value.a;
 	*params_in1_memref_buffer = desc;
+	desc->magic = HB_KM_HEAD_MAGIC;
 	*params_in1_memref_size = (uint32_t)sizeof(hb_key_desc);
 	res = TEE_InvokeTACommand(session_in, TEE_TIMEOUT_INFINITE, HB_KM_PTA_CMD_GET_KEY_INFO, params_types_in, params_in, NULL);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01

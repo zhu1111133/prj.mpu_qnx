@@ -605,25 +605,25 @@ sensor库: libdemoSnr.so -- hbre/camsys/libcam/src/sensor/demoSnr/demoSnr_utilit
 
        };
 
-       static uint32_t $ {NAME} _stream_on_setting[] = {
+       static uint32_t ${NAME}_stream_on_setting[] = {
 
            // setting to add.
 
        };
 
-       static uint32_t $ {NAME} _stream_off_setting[] = {
+       static uint32_t ${NAME}_stream_off_setting[] = {
 
            // setting to add.
 
        };
 
-       static uint32_t $ {DES} _init_setting[] = {
+       static uint32_t ${DES}_init_setting[] = {
 
            // setting to add.
 
        };
 
-       static uint32_t $ {DES} _stream_on_setting[] = {
+       static uint32_t ${DES}_stream_on_setting[] = {
 
            // setting to add.
 
@@ -639,7 +639,7 @@ sensor库: libdemoSnr.so -- hbre/camsys/libcam/src/sensor/demoSnr/demoSnr_utilit
 
    EOF
 
-   cat <<EOF > utility/sensor/$ {NAME} _utility.c
+   cat <<EOF > utility/sensor/${NAME}_utility.c
 
        /***************************************************************************
 
@@ -681,11 +681,11 @@ sensor库: libdemoSnr.so -- hbre/camsys/libcam/src/sensor/demoSnr/demoSnr_utilit
 
                 sensor_info->deserial_index, des->bus_num, des->deserial_addr);
 
-       setting_size = sizeof($ {DES} _init_setting)/sizeof(uint32_t)/2;
+       setting_size = sizeof(${DES} _init_setting)/sizeof(uint32_t)/2;
 
        ret = vin_write_array(sensor_info->bus_num, des->deserial_addr, REG16_VAL8,
 
-                             setting_size, $ {DES} _init_setting);
+                             setting_size, ${DES} _init_setting);
 
        if(ret < 0) {
 
@@ -715,11 +715,11 @@ sensor库: libdemoSnr.so -- hbre/camsys/libcam/src/sensor/demoSnr/demoSnr_utilit
 
        vin_info("start %s[%d]\n", des->deserial_name, sensor_info->deserial_index);
 
-       setting_size = sizeof($ {DES} _stream_on_setting)/sizeof(uint32_t)/2;
+       setting_size = sizeof(${DES} _stream_on_setting)/sizeof(uint32_t)/2;
 
        ret = vin_write_array(sensor_info->bus_num, des->deserial_addr, REG16_VAL8,
 
-                             setting_size, $ {DES} _stream_on_setting);
+                             setting_size, ${DES} _stream_on_setting);
 
        if(ret < 0) {
 
@@ -749,11 +749,11 @@ sensor库: libdemoSnr.so -- hbre/camsys/libcam/src/sensor/demoSnr/demoSnr_utilit
 
                 sensor_info->bus_num, sensor_info->sensor_addr);
 
-       setting_size = sizeof($ {NAME} _init_setting)/sizeof(uint32_t)/2;
+       setting_size = sizeof(${NAME}_init_setting)/sizeof(uint32_t)/2;
 
        ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, REG16_VAL16,
 
-                             setting_size, $ {NAME} _init_setting);
+                             setting_size, ${NAME}_init_setting);
 
        if(ret < 0) {
 
@@ -864,11 +864,11 @@ sensor库: libdemoSnr.so -- hbre/camsys/libcam/src/sensor/demoSnr/demoSnr_utilit
 
        vin_info("start %s\n", sensor_info->sensor_name);
 
-       setting_size = sizeof($ {NAME} _stream_on_setting)/sizeof(uint32_t)/2;
+       setting_size = sizeof(${NAME}_stream_on_setting)/sizeof(uint32_t)/2;
 
        ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, REG16_VAL16,
 
-                             setting_size, $ {NAME} _stream_on_setting);
+                             setting_size, ${NAME}_stream_on_setting);
 
        if(ret < 0) {
 
@@ -894,11 +894,11 @@ sensor库: libdemoSnr.so -- hbre/camsys/libcam/src/sensor/demoSnr/demoSnr_utilit
 
        vin_info("stop %s\n", sensor_info->sensor_name);
 
-       setting_size = sizeof($ {NAME} _stream_off_setting)/sizeof(uint32_t)/2;
+       setting_size = sizeof(${NAME}_stream_off_setting)/sizeof(uint32_t)/2;
 
        ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, REG16_VAL16,
 
-                             setting_size, $ {NAME} _stream_off_setting);
+                             setting_size, ${NAME}_stream_off_setting);
 
        if(ret < 0) {
 
@@ -1757,10 +1757,6 @@ MIPI配置及状态
 
    dmesg |grep mipi
 
-   # 查看mipi中断计数:
-
-   cat /proc/interrupts |grep mipi
-
 
 CIM中断查看
 ``````````````
@@ -1828,7 +1824,7 @@ CIM接收状态
 
     # 有IPI的分辨率配置:
 
-    [I|VPF|vio_hw_common_api.c+261]: [DUMP] reg:[IPI_IMG_SIZE][0x0004], value:[0x07800500] --> cim1-IPI1: 0x780->1920, 0x500->1280
+    [I|VPF|vio_hw_common_api.c+261]: [DUMP] reg:[IPI_IMG_SIZE][0x0004], value:[0x07800500] --> cim0-IPI0: 0x780->1920, 0x500->1280
 
 ..
 
@@ -1848,7 +1844,7 @@ CIM接收状态
 
     # 有IPI的接收状态:
 
-    [I|VPF|vio_hw_common_api.c+261]: [DUMP] reg:[IPI_DBG][0x0078], value:[0x07800500] --> cim1-IPI1: 0x780->1920, 0x500->1280
+    [I|VPF|vio_hw_common_api.c+261]: [DUMP] reg:[IPI_DBG][0x0078], value:[0x07800500] --> cim0-IPI0: 0x780->1920, 0x500->1280
 
 .. note::
    该DBG值为瞬时状态，不能精确的反馈实际接收分辨率，但可以作为参考:
@@ -1883,6 +1879,8 @@ ISP提供运行状态查看节点，用于调试使用，可查看当前配置�
    0~1 -- CIM的online的通路，由CIM配置中的isp_ch0~isp_ch1选通，并由VPM配置选用。
 
    2~9 -- CIM的offline通路，由VPM配置 上的ctx_id选用。
+
+   10~11 -- 没有用到，无需关注
 
 帧率FPS统计
 ``````````````
@@ -1941,12 +1939,12 @@ Camera子系统内默认使用alog进行打印输出，分不同LOG等级输出�
 
     # 收集logcat信息到文件: logcat.txt
 
-    slog2info -w > /app/logcat.txt
+    slog2info -w > /log/logcat.txt
 
 .. note::
    对于已运行过的程序，其log信息会自动保存如下目录，可供查历史问题使用:
 
-   /log/usr/
+   /log/kernel
 
 
 ..

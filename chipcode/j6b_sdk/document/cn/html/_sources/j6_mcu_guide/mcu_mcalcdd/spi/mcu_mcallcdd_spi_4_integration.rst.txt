@@ -6,9 +6,9 @@ EB 配置
 
 
 
-J6X spi eb配置只包含mcu spi配置（对于J6B，spi2-spi3为mcu spi，eb配置只包含mcu spi，即eb spi0 –> J6x spi2，以此类推）。
+J6X SPI EB配置只包含MCU SPI配置（对于J6B，SPI2-SPI3为MCU SPI，EB配置只包含MCU SPI，即EB SPI0 对应 J6B SPI2，以此类推）。
 
-Spi 页面
+SPI 页面
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Config Variant & Post Build Variant Used
@@ -34,7 +34,7 @@ DemEvent
 
 SpiDriver
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-* SpiMaxChannel、SpiMaxSequence、SpiMaxJob表示最大的channnel、最大的sequence、最大的job；保持默认不更改。
+* SpiMaxChannel、SpiMaxSequence、SpiMaxJob表示最大的channel、最大的sequence、最大的job；保持默认不更改。
 
 * 使用默认配置即可。如下图示例:
 
@@ -48,10 +48,10 @@ SpiGeneral
 .. image:: media/Intergra-SpiGeneral-EB.png
     :align: center
 
-* SpiDevErrorDetect：是否打开spi的dev error detect功能
+* SpiDevErrorDetect：是否打开SPI的dev error detect功能
 * SpiMulticore Support：是否打开多核支持
 * SpiGlobalDmaEnable ：是否打开全局Dma功能
-* SpiClockRef：Spi可以选择配置的时钟
+* SpiClockRef：SPI可以选择配置的时钟
 * Spi Kernel Ecuc Partition Ref ：暂时不关注
 * SpiHwStatusApi：是否打开SpiHwStatusApi功能
 * SpiCancelApi ：是否打开SpiCancelApi 功能
@@ -59,10 +59,10 @@ SpiGeneral
 * SpiMainFunctionPeriod (0.0000001 -> 1)  ：SpiMainFunctionPeriod调用周期，暂时不关注
 * SpiTransmitTimeout (1 -> 900000) ：同步传输超时时间
 * Spi Timeout Method：超时计算用的方法
-* SpiInterruptibleSeqAllowed：Spi sequence是否允许被中断
-* SpiSupportConcurrentSyncTransmit ：Spi支持并发的同步传输
-* SpiLevelDelivered (0 -> 2) ：Spi传输Level等级选择（0：同步、1：异步、2：同步or异步）
-* SpiChannelBuffersAllowed (0 -> 2) ：Spi 通道buffer类型选择（0：IB、1：EB、2：IB or EB）
+* SpiInterruptibleSeqAllowed：SPI sequence是否允许被中断
+* SpiSupportConcurrentSyncTransmit ：SPI支持并发的同步传输
+* SpiLevelDelivered (0 -> 2) ：SPI传输Level等级选择（0：同步、1：异步、2：同步or异步）
+* SpiChannelBuffersAllowed (0 -> 2) ：SPI 通道buffer类型选择（0：IB、1：EB、2：IB or EB）
 
 SpiMaxHwUnit
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -76,18 +76,18 @@ SpiPhyUnit 页面
 .. image:: media/Intergra-SpiPhyUnit01-EB.png
     :align: center
 
-* 双击对应行的Index既可进入以下页面，以下页面主要描述Spi的配置信息
+* 双击对应行的Index既可进入以下页面，以下页面主要描述SPI的配置信息
 
 .. image:: media/Intergra-SpiPhyUnit02-EB.png
     :align: center
 
-* SpiPhyUnitMapping：使用的Spi映射
-* SpiPhyUnitMode ：Spi的工作模式（master or slave）
-* SpiPhyUnitAsyncUseDma ：该路Spi是否使用dma功能，需要与General中全局dma配合使用
-* SpiSamplePoint (0 -> 255)  ：Spi Sample delay的值
-* SpiTestModeEnable：Spi是否使用内部回环功能，用于前期debug
-* SpiModifiedTransferFormatEnable：Spi 是否支持动态修改传输format，暂时不关注
-* SpiPhyUnitSync  ：Spi采用同步传输
+* SpiPhyUnitMapping：使用的SPI映射
+* SpiPhyUnitMode ：SPI的工作模式（master or slave）
+* SpiPhyUnitAsyncUseDma ：该路SPI是否使用dma功能，需要与General中全局dma配合使用
+* SpiSamplePoint (0 -> 255)  ：SPI Sample delay的值
+* SpiTestModeEnable：SPI是否使用内部回环功能，用于前期debug
+* SpiModifiedTransferFormatEnable：SPI 是否支持动态修改传输format，暂时不关注
+* SpiPhyUnitSync  ：SPI采用同步传输
 
 
 SpiExternalDevice
@@ -95,21 +95,21 @@ SpiExternalDevice
 .. image:: media/Intergra-SpiExternalDevice01-EB.png
     :align: center
 
-* 双击对应行的Index既可进入以下页面，以下页面主要描述Spi与外部设备通信的配置信息
+* 双击对应行的Index既可进入以下页面，以下页面主要描述SPI与外部设备通信的配置信息
 
 .. image:: media/Intergra-SpiExternalDevice02-EB.png
     :align: center
 
-* SpiShiftClockIdleLevel ：Spi Clock初始电平状态，CPOL，极性
-* SpiDataShiftEdge ：Spi在第几个边沿移位，CPHA，相位
-* SpiCsIdentifier ：Spi所用的cs
-* SpiBaudrate ：配置Spi传输使用的波特率，spi时钟源为200M，spi分频系数只能为偶数，因此200M/波特率需要为偶数，如果不是偶数，则会向下取满足条件的波特率，例如如果配置的是11M，实际配置的则是10M。
-* SpiHwUnit ：对应映射到的硬件Spi的Index号
-* SpiEnableCs：是否是能对cs配置的修改（Ip不支持），不关注
-* SpiCsToggleEnable：Spi传输完一个frame后，拉高CS引脚，仅支持TRAILING模式，LEADING模式不支持。
-* SpiCsPolarity ：Spi cs的默认初始电平（Ip不支持配置），不关注
+* SpiShiftClockIdleLevel ：SPI Clock初始电平状态，CPOL，极性
+* SpiDataShiftEdge ：SPI在第几个边沿移位，CPHA，相位
+* SpiCsIdentifier ：SPI所用的cs
+* SpiBaudrate ：配置SPI传输使用的波特率，SPI时钟源默认为200M，（参考：:ref:`参考时钟频率 <Clock Config>`）SPI分频系数只能为偶数，因此200M/波特率需要为偶数，如果不是偶数，则会向下取满足条件的波特率，例如如果配置的是11M，实际配置的则是10M。
+* SpiHwUnit ：对应映射到的硬件SPI的Index号
+* SpiEnableCs：是否开启对cs配置的修改（Ip不支持），不关注
+* SpiCsToggleEnable：SPI传输完一个frame后，拉高CS引脚，仅支持TRAILING模式，LEADING模式不支持。
+* SpiCsPolarity ：SPI cs的默认初始电平（Ip不支持配置），不关注
 * SpiCsSelection ：SpiCsSelection（Ip不支持配置），不关注
-* SpiTimeClk2Cs (0 -> 0.0001)：Spi CS间隔（Ip不支持配置），不可配置，硬件固定为1.5个时钟周期。
+* SpiTimeClk2Cs (0 -> 0.0001)：SPI CS间隔（Ip不支持配置），不可配置，硬件固定为1.5个时钟周期。
 
 
 SpiChannel 页面
@@ -117,18 +117,18 @@ SpiChannel 页面
 .. image:: media/Intergra-SpiChannel01-EB.png
     :align: center
 
-* 双击对应行的Index既可进入以下页面，以下页面主要描述Spi各个Channel配置信息
+* 双击对应行的Index既可进入以下页面，以下页面主要描述SPI各个Channel配置信息
 
 .. image:: media/Intergra-SpiChannel02-EB.png
     :align: center
 
-* SpiDefaultData ：Spi默认传输数据的值
-* SpiChannelId ：Spi Channel的Id
-* SpiTransferStart：  Spi传输字序，目前芯片只支持MSB
-* SpiDataWidth (4 -> 32)：Spi传输数据的宽度（支持8、16、32）
-* SpiChannelType：Spi Channel使用的buffer类型
-* SpiEbMaxLength (0 -> 65535) ：Spi使用EB buffer时的最大传输长度
-* SpiIbNBuffers (0 -> 65535) ：Spi使用IB buffer时的最大传输长度
+* SpiDefaultData ：SPI默认传输数据的值
+* SpiChannelId ：SPI Channel的Id
+* SpiTransferStart：  SPI传输字序，目前芯片只支持MSB
+* SpiDataWidth (4 -> 32)：SPI传输数据的宽度（支持8、16、32）
+* SpiChannelType：SPI Channel使用的buffer类型
+* SpiEbMaxLength (0 -> 65535) ：SPI使用EB buffer时的最大传输长度
+* SpiIbNBuffers (0 -> 65535) ：SPI使用IB buffer时的最大传输长度
 
 
 SpiJob 页面
@@ -143,8 +143,8 @@ General
 .. image:: media/Intergra-SpiJob02-EB.png
     :align: center
 
-* SpiDeviceAssignment  :该Job所使用的Spi 对外通信配置信息
-* SpiJobId：Spi Job的Id
+* SpiDeviceAssignment  :该Job所使用的SPI 对外通信配置信息
+* SpiJobId：SPI Job的Id
 * SpiJobEndNotification：该Job传输完成的回调函数，可以为NULL or 回调函数名
 * SpiJobPriority ：该Job的传输优先级
 
@@ -166,7 +166,7 @@ SpiSequence 页面
 .. image:: media/Intergra-SpiSequence01-EB.png
     :align: center
 
-* 双击对应行的Index既可进入以下页面，以下页面主要描述Spi各个Sequence配置信息
+* 双击对应行的Index既可进入以下页面，以下页面主要描述SPI各个Sequence配置信息
 
 General
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -175,7 +175,7 @@ General
 
 * SpiSeqEndNotification：该Sequence传输完成的回调函数，可以为NULL or 回调函数名
 * SpiInterruptibleSequence：该Sequence是否是可被中断的
-* SpiSequenceId ：Spi sequence的Id
+* SpiSequenceId ：SPI sequence的Id
 
 SpiJobAssignment
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -194,7 +194,7 @@ PublishedInformation 页面
 初始化和调度
 ---------------------------------------------------------------------
 
-通用I/O引脚的初始化不在SPI驱动程序的范围内，应由PORT驱动先完成IO初始化，然后使用SPI驱动。 SPI驱动初始化函数为Spi_Init(…)。 当Spi模块使用轮询模式时，需使用调度函数Spi_MainFunction_Handling完成Job的调度，使用Spi_GetSequenceResult查询Sequence是否完成。
+通用I/O引脚的初始化不在SPI驱动程序的范围内，应由PORT驱动先完成IO初始化，然后使用SPI驱动。 SPI驱动初始化函数为Spi_Init(…)。 当SPI模块使用轮询模式时，需使用调度函数Spi_MainFunction_Handling完成Job的调度，使用Spi_GetSequenceResult查询Sequence是否完成。
 
 时序图
 ---------------------------------------------------------------------
@@ -277,26 +277,26 @@ Memmap
 +----------------------------------+-----------+-------------------+
 |        **ISR Function**          |  **IRQ**  | **Description**   |
 +----------------------------------+-----------+-------------------+
-|       Spi_IrqHandler_0           |   119     |    Spi0 Irq       |
+|       Spi_IrqHandler_0           |   119     |    SPI0 Irq       |
 +----------------------------------+-----------+-------------------+
-|       Spi_IrqHandler_1           |   120     |    Spi1 Irq       |
+|       Spi_IrqHandler_1           |   120     |    SPI1 Irq       |
 +----------------------------------+-----------+-------------------+
-|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   138     |   Pdma Core0 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   138     |   PDMA Core0 Irq  |
 +----------------------------------+-----------+-------------------+
-|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   139     |   Pdma Core1 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   139     |   PDMA Core1 Irq  |
 +----------------------------------+-----------+-------------------+
-|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   140     |   Pdma Core2 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   140     |   PDMA Core2 Irq  |
 +----------------------------------+-----------+-------------------+
-|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   141     |   Pdma Core3 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   141     |   PDMA Core3 Irq  |
 +----------------------------------+-----------+-------------------+
-|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   142     |   Pdma Core4 Irq  |
+|  Dma_IrqHandler(MCU_PDMA_SPIx)   |   142     |   PDMA Core4 Irq  |
 +----------------------------------+-----------+-------------------+
 
-Spi中断非DMA模式: 只需添加Spi中断。
+SPI中断非DMA模式: 只需添加SPI中断。
 
-Spi中断DMA模式: 需添加Spi中断和Pdma中断。
+SPI中断DMA模式: 需添加SPI中断和PDMA中断。
 
-Dma_IrqHandler(MCU_PDMA_SPIx): x对应Spix。
+Dma_IrqHandler(MCU_PDMA_SPIx): x对应SPI实例序数。
 
 
 多核支持
@@ -305,11 +305,11 @@ Dma_IrqHandler(MCU_PDMA_SPIx): x对应Spix。
 限制性说明
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* Core0调用spi_init，完成所有的spi初始化。
+* Core0调用Spi_Init，完成所有的SPI初始化。
 
-* 同一个spi ip不能跨核使用，不同的核使用不同的spi ip。
+* 同一个SPI IP不能跨核使用，不同的核使用不同的SPI IP。
 
-* 异步模式多核使用，需要把spi中断和spi pdma中断绑定到对应的核上去。
+* 异步模式多核使用，需要把SPI中断和SPI PDMA中断绑定到对应的核上去。
 
 * 其余限制性说明请参考：:ref:`假设和限制 <spilimit>`
 
@@ -320,14 +320,14 @@ SPI相关中断绑核说明
 PDMA中断绑核方法
 ^^^^^^^^^^^^^^^^^^^^^
 
-Pdma中断号分配说明
+PDMA中断号分配说明
 """""""""""""""""""
 
-* Core0上的Spi dma传输使用pdmach0_isr；
+* Core0上的SPI DMA传输使用pdmach0_isr；
 
-* Core1上的Spi dma传输使用pdmach1_isr；
+* Core1上的SPI DMA传输使用pdmach1_isr；
 
-* Core2上的Spi dma传输使用pdmach2_isr；
+* Core2上的SPI DMA传输使用pdmach2_isr；
 
 .. image:: media/spi_muticore.png
     :align: center
@@ -338,28 +338,28 @@ Pdma中断号分配说明
 
 .. attention::
 
-    J6B只有两个Spi ip，下述举例三个spi是为了演示多核配置。
+    J6B 仅支持两个 SPI IP 和最多两个核。以下示例中使用的三个 SPI 和三个核仅用于演示多核配置方法，实际应用中可依据核数和 SPI 数量限制类推调整。
 
-Pdma中断号绑核
+PDMA中断号绑核
 """""""""""""""""
 
-使用OS配置工具配置pdma中断绑核, 如下所示：
+使用OS配置工具配置PDMA中断绑核, 如下所示：
 
 .. image:: media/spi_muticore1.png
     :align: center
 
 举例：
 
-* core0使用spi0 dma传输
+* core0使用SPI0 DMA传输
 
-* core1使用spi1 dma传输
+* core1使用SPI1 DMA传输
 
-* core2使用spi3 dma传输
+* core2使用SPI3 DMA传输
 
 .. image:: media/spi_muticore2.png
     :align: center
 
-Pdma中断处理函数
+PDMA中断处理函数
 """""""""""""""""
 
 在HorizonISR.c中实现对应的中断处理函数。
@@ -367,26 +367,26 @@ Pdma中断处理函数
 
 .. code:: c
 
-    函数说明: 根据Handshake, 响应对应的pdma外设中断
+    函数说明: 根据Handshake, 响应对应的PDMA外设中断
 
     void Dma_IrqHandler(DmaHs_t Handshake);
 
     Handshake:
 
-        Uart对应: MCU_PDMA_UARTx, x代表Uart编号
-        Spi对应 : MCU_PDMA_SPIx, x代表Spi编号
-        I2c对应 : MCU_PDMA_I2Cx, x代表I2c编号
-        Pwm对应 : MCU_PDMA_PWMx, x代表Pwm通道编号
-        Adc对应 : MCU_PDMA_ADCx, x代表Adc编号
+        UART对应: MCU_PDMA_UARTx, x代表UART编号
+        SPI对应 : MCU_PDMA_SPIx, x代表SPI编号
+        I2C对应 : MCU_PDMA_I2Cx, x代表I2C编号
+        PWM对应 : MCU_PDMA_PWMx, x代表PWM通道编号
+        ADC对应 : MCU_PDMA_ADCx, x代表ADC编号
 
 
 举例：HorizonISR.c：
 
-* core0使用spi0
+* core0使用SPI0
 
-* core1使用spi1
+* core1使用SPI1
 
-* core2使用spi3
+* core2使用SPI3
 
 .. code:: c
 
@@ -406,27 +406,27 @@ Pdma中断处理函数
     }
 
 
-Spi中断绑核方法
+SPI中断绑核方法
 ^^^^^^^^^^^^^^^^^^^^^
 
-Spi中断号分配
+SPI中断号分配
 """""""""""""""""
 
-默认每个spi ip都有一个中断号：
+默认每个SPI IP都有一个中断号：
 
 .. image:: media/spi_muticore3.png
     :align: center
 
-Spi中断号绑核
+SPI中断号绑核
 """""""""""""""""
 
-使用OS配置工具配置spi中断绑核，例如：
+使用OS配置工具配置SPI中断绑核，例如：
 
-* core0使用spi0
+* core0使用SPI0
 
-* core1使用spi1
+* core1使用SPI1
 
-* core2使用spi3
+* core2使用SPI3
 
 .. image:: media/spi_muticore4.png
     :align: center
@@ -434,12 +434,12 @@ Spi中断号绑核
 .. image:: media/spi_muticore5.png
     :align: center
 
-Spi中断处理函数
+SPI中断处理函数
 """""""""""""""""
 
 在HorizonISR.c实现对应SPI中断处理函数
 
-spi驱动提供了对应的spi ip的中断处理函数：
+SPI驱动提供了对应的SPI IP的中断处理函数：
 
 .. code:: c
 
@@ -452,11 +452,11 @@ spi驱动提供了对应的spi ip的中断处理函数：
 
 举例：HorizonISR.c：实现对应SPI中断处理函数
 
-* core0使用spi0
+* core0使用SPI0
 
-* core1使用spi1
+* core1使用SPI1
 
-* core2使用spi3
+* core2使用SPI3
 
 .. code:: c
 
@@ -507,17 +507,17 @@ sample内容如下：
 
 * Core0不使用SPI通道。
 
-* Core1用spi0 spi1 dma方式。
+* Core1用SPI0 SPI1 DMA方式。
 
-* Core2用spi3中断方式或者同步模式。
+* Core2用SPI3中断方式或者同步模式。
 
 根据以上场景，中断分配情况如下：
 
-* Core0不需要处理spi中断，但是其它外设默认使用pdmach0_isr，且默认在core0上，因此需要pdmach0_isr绑在core0。
+* Core0不需要处理SPI中断，但是其它外设默认使用pdmach0_isr，且默认在core0上，因此需要pdmach0_isr绑在core0。
 
-* Core1需要处理spi0 spi1 spi中断和pdmach1_isr。
+* Core1需要处理SPI0 SPI1 SPI中断和pdmach1_isr。
 
-* Core2需要处理spi3的spi中断，dma中断无需处理，因为没有使用dma方式。
+* Core2需要处理SPI3的SPI中断，DMA中断无需处理，因为没有使用DMA方式。
 
 EB配置
 ^^^^^^^^^^^^^^^^^^^^^
@@ -527,23 +527,23 @@ EB配置
 .. image:: media/spi_muticore10.png
     :align: center
 
-* 添加需要使用spi的core。
+* 添加需要使用SPI的core。
 
 .. image:: media/spi_muticore11.png
     :align: center
 
-* SpiExternalDevic引用相应的core。
+* SpiExternalDevice引用相应的core。
 
 .. image:: media/spi_muticore12.png
     :align: center
 
-Pdma中断绑核
+PDMA中断绑核
 ^^^^^^^^^^^^^^^^^^^^^
 
-Pdma中断绑核
+PDMA中断绑核
 """""""""""""""""
 
-使用OS配置工具配置pdma中断绑核，如下所示：
+使用OS配置工具配置PDMA中断绑核，如下所示：
 
 .. image:: media/spi_muticore13.png
     :align: center
@@ -553,7 +553,7 @@ Pdma中断绑核
 .. image:: media/spi_muticore14.png
     :align: center
 
-Pdma中断处理函数
+PDMA中断处理函数
 """""""""""""""""
 
 HorizonISR.c：
@@ -571,13 +571,13 @@ HorizonISR.c：
         Dma_IrqHandler(MCU_PDMA_SPI1);
     }
 
-Spi中断绑核
+SPI中断绑核
 ^^^^^^^^^^^^^^^^^^^^^
 
-Spi中断绑核
+SPI中断绑核
 """""""""""""""""
 
-使用OS配置工具配置spi中断绑核：
+使用OS配置工具配置SPI中断绑核：
 
 .. image:: media/spi_muticore15.png
     :align: center
@@ -587,12 +587,12 @@ Spi中断绑核
 .. image:: media/spi_muticore16.png
     :align: center
 
-Spi中断处理函数
+SPI中断处理函数
 """""""""""""""""
 
 在HorizonISR.c实现对应SPI中断处理函数
 
-spi驱动提供了对应的spi ip的中断处理函数：
+SPI驱动提供了对应的SPI ip的中断处理函数：
 
 .. code:: c
 
@@ -625,7 +625,7 @@ spi驱动提供了对应的spi ip的中断处理函数：
 调用相关函数发送
 ^^^^^^^^^^^^^^^^^^^^^
 
-core上调用相关spi Sequence传输，注意不要跨核使用
+core上调用相关SPI Sequence传输，注意不要跨核使用
 
 core1发送函数示例：
 
@@ -637,8 +637,8 @@ core1发送函数示例：
         Spi_SetupEB(1u, TxChBuf1, RxChBuf1, 72);
 
         Spi_SetAsyncMode(SPI_INTERRUPT_MODE);
-        Spi_AsyncTransmit(SpiConf_SpiSequence_0);   /*core1 seq0 -> spi0 */
-        Spi_AsyncTransmit(SpiConf_SpiSequence_1);   /*core1 seq1 -> spi1 */
+        Spi_AsyncTransmit(SpiConf_SpiSequence_0);   /*core1 seq0 -> SPI0 */
+        Spi_AsyncTransmit(SpiConf_SpiSequence_1);   /*core1 seq1 -> SPI1 */
 
         while (SPI_SEQ_OK != Spi_GetSequenceResult(SpiConf_SpiSequence_0))
         {
@@ -662,12 +662,12 @@ core2发送函数示例：
         {
             if(testmode == 0)
             {
-                Spi_SyncTransmit(SpiConf_SpiSequence_2);   /*core2 seq2 -> spi3 */
+                Spi_SyncTransmit(SpiConf_SpiSequence_2);   /*core2 seq2 -> SPI3 */
             }
             else
             {
                 Spi_SetAsyncMode(SPI_INTERRUPT_MODE);
-                Spi_AsyncTransmit(SpiConf_SpiSequence_2);   /*core2 seq2 -> spi3 */
+                Spi_AsyncTransmit(SpiConf_SpiSequence_2);   /*core2 seq2 -> SPI3 */
             }
             while (SPI_SEQ_OK != Spi_GetSequenceResult(SpiConf_SpiSequence_2))
             {

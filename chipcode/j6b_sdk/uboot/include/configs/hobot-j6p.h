@@ -255,6 +255,7 @@
 #define MP4_CLUSTER_COUNT              4
 #define MP4_CLUSTER_DISABLE            0x0
 #define MP4_CLUSTER_ENABLE             0xf
+#define MP4_CLUSTER_LOCKSTEP           0x3
 #define MP2_CLUSTER_ENABLE             0x3
 #define PGMAP_FIRST_MP4_BIT            PGMAP_MP4_0
 

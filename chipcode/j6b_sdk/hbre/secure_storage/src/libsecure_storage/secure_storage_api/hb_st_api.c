@@ -1,6 +1,9 @@
-/*
- * Copyright 2022 - 2023, Horizon Robotics
- */
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2023 -2023 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ ***/
 /**
  * @file hb_st_api.c
  *
@@ -915,7 +918,8 @@ int64_t hb_st_key_search(key_serial_t ringid, const char *type, const char *desc
 		goto err_exit;
 	}
 
-	strncpy(key_info.srv.search_req.key_name, description, HB_MAX_PATH_LEN);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	strncpy(key_info.srv.search_req.key_name, description, HB_MAX_PATH_LEN - 1);
 	//key_info.srv.search_req.key_type = strtoul(type, NULL, 16);
 	key_info.srv.search_req.key_id_target = destringid;
 
@@ -3109,4 +3113,26 @@ int64_t hb_st_file_load(const char *data_name, hb_key_meta_data *file_data, unsi
 	}
 	*outbuf = load_buf;
 	return HBST_OK; /* 读取并解密成功 解密后的数据有头信息，无需数据长度 */
+}
+
+/**
+ * @NO{S21E05C02I}
+ * @brief get keyid by key info 通过密钥信息获取keyid
+ *
+ * @param[in] key_flag: functionality supported by the key 密钥支持的功能
+ * @param[in] key_usage: the purpose of key support 密钥支持的用途
+ *
+ * @compatibility HW: J6
+ *
+ * @compatibility SW: 1.1.0
+ *
+ * @return key_id: key create success key的创建成功，返回keyid, errno: fail key的创建失败
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int64_t hb_st_get_keyid_by_usage(uint32_t key_flag, uint32_t key_usage)
+{
+	return hb_km_get_keyid_by_usage(key_flag, key_usage);
 }

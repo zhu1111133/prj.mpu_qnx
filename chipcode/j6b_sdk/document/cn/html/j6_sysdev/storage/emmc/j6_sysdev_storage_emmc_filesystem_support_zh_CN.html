@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="15.2.5. 适配新的eMMC" href="j6_sysdev_storage_emmc_add_new_device_zh_CN.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -249,7 +249,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -329,7 +329,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_emmc_implementation_j6_soc_zh_CN.html" class="md-nav__link">15.2.2. J6X SoC实现</a>
+      <a href="j6_sysdev_storage_emmc_implementation_j6_soc_zh_CN.html" class="md-nav__link">15.2.2. J6X SOC实现</a>
       
     
     </li>
@@ -399,7 +399,14 @@
     <li class="md-nav__item">
     
     
-      <a href="../flash/index.html" class="md-nav__link">15.3. 虚拟xSPI NOR Flash使用指南</a>
+      <a href="../norflash/index.html" class="md-nav__link">15.3. flash</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../flash/index.html" class="md-nav__link">15.4. 虚拟xSPI NOR Flash使用指南</a>
       
     
     </li></ul>
@@ -422,7 +429,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -519,6 +526,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -565,35 +586,35 @@
 <section id="ext4">
 <h3 id="ext4"><span class="section-number">15.2.4.1.1. </span>ext4<a class="headerlink" href="#ext4" title="Link to this heading">¶</a></h3>
 <p>U-Boot下支持常用的ext4 ls/load/write命令：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Hobot$<span class="w"> </span>ext4load
-ext4load<span class="w"> </span>-<span class="w"> </span>load<span class="w"> </span>binary<span class="w"> </span>file<span class="w"> </span>from<span class="w"> </span>a<span class="w"> </span>Ext4<span class="w"> </span>filesystem
-Usage:
-ext4load<span class="w"> </span>&lt;interface&gt;<span class="w"> </span><span class="o">[</span>&lt;dev<span class="o">[</span>:part<span class="o">]</span>&gt;<span class="w"> </span><span class="o">[</span>addr<span class="w"> </span><span class="o">[</span>filename<span class="w"> </span><span class="o">[</span>bytes<span class="w"> </span><span class="o">[</span>pos<span class="o">]]]]]</span>
-<span class="w">    </span>-<span class="w"> </span>load<span class="w"> </span>binary<span class="w"> </span>file<span class="w"> </span><span class="s1">'filename'</span><span class="w"> </span>from<span class="w"> </span><span class="s1">'dev'</span><span class="w"> </span>on<span class="w"> </span><span class="s1">'interface'</span>
-<span class="w">      </span>to<span class="w"> </span>address<span class="w"> </span><span class="s1">'addr'</span><span class="w"> </span>from<span class="w"> </span>ext4<span class="w"> </span>filesystem
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">Hobot$ ext4load</span>
+<span class="go">ext4load - load binary file from a Ext4 filesystem</span>
+<span class="go">Usage:</span>
+<span class="go">ext4load &lt;interface&gt; [&lt;dev[:part]&gt; [addr [filename [bytes [pos]]]]]</span>
+<span class="go">    - load binary file 'filename' from 'dev' on 'interface'</span>
+<span class="go">      to address 'addr' from ext4 filesystem</span>
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Hobot$<span class="w"> </span>ext4ls
-ext4ls<span class="w"> </span>-<span class="w"> </span>list<span class="w"> </span>files<span class="w"> </span><span class="k">in</span><span class="w"> </span>a<span class="w"> </span>directory<span class="w"> </span><span class="o">(</span>default<span class="w"> </span>/<span class="o">)</span>
-Usage:
-ext4ls<span class="w"> </span>&lt;interface&gt;<span class="w"> </span>&lt;dev<span class="o">[</span>:part<span class="o">]</span>&gt;<span class="w"> </span><span class="o">[</span>directory<span class="o">]</span>
-<span class="w">    </span>-<span class="w"> </span>list<span class="w"> </span>files<span class="w"> </span>from<span class="w"> </span><span class="s1">'dev'</span><span class="w"> </span>on<span class="w"> </span><span class="s1">'interface'</span><span class="w"> </span><span class="k">in</span><span class="w"> </span>a<span class="w"> </span><span class="s1">'directory'</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">Hobot$ ext4ls</span>
+<span class="go">ext4ls - list files in a directory (default /)</span>
+<span class="go">Usage:</span>
+<span class="go">ext4ls &lt;interface&gt; &lt;dev[:part]&gt; [directory]</span>
+<span class="go">    - list files from 'dev' on 'interface' in a 'directory'</span>
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Hobot$<span class="w"> </span>ext4size
-ext4size<span class="w"> </span>-<span class="w"> </span>determine<span class="w"> </span>a<span class="w"> </span>file<span class="s1">'s size</span>
-<span class="s1">Usage:</span>
-<span class="s1">ext4size &lt;interface&gt; &lt;dev[:part]&gt; &lt;filename&gt;</span>
-<span class="s1">    - Find file '</span>filename<span class="s1">' from '</span>dev<span class="s1">' on '</span>interface<span class="err">'</span>
-<span class="w">      </span>and<span class="w"> </span>determine<span class="w"> </span>its<span class="w"> </span>size.
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">Hobot$ ext4size</span>
+<span class="go">ext4size - determine a file's size</span>
+<span class="go">Usage:</span>
+<span class="go">ext4size &lt;interface&gt; &lt;dev[:part]&gt; &lt;filename&gt;</span>
+<span class="go">    - Find file 'filename' from 'dev' on 'interface'</span>
+<span class="go">      and determine its size.</span>
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Hobot$<span class="w"> </span>ext4write
-ext4write<span class="w"> </span>-<span class="w"> </span>create<span class="w"> </span>a<span class="w"> </span>file<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>root<span class="w"> </span>directory
-Usage:
-ext4write<span class="w"> </span>&lt;interface&gt;<span class="w"> </span>&lt;dev<span class="o">[</span>:part<span class="o">]</span>&gt;<span class="w"> </span>&lt;addr&gt;<span class="w"> </span>&lt;absolute<span class="w"> </span>filename<span class="w"> </span>path&gt;
-<span class="w">    </span><span class="o">[</span>sizebytes<span class="o">]</span><span class="w"> </span><span class="o">[</span>file<span class="w"> </span>offset<span class="o">]</span>
-<span class="w">    </span>-<span class="w"> </span>create<span class="w"> </span>a<span class="w"> </span>file<span class="w"> </span><span class="k">in</span><span class="w"> </span>/<span class="w"> </span>directory
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">Hobot$ ext4write</span>
+<span class="go">ext4write - create a file in the root directory</span>
+<span class="go">Usage:</span>
+<span class="go">ext4write &lt;interface&gt; &lt;dev[:part]&gt; &lt;addr&gt; &lt;absolute filename path&gt;</span>
+<span class="go">    [sizebytes] [file offset]</span>
+<span class="go">    - create a file in / directory</span>
 </pre></div>
 </div>
 </section>
@@ -603,11 +624,11 @@ ext4write<span class="w"> </span>&lt;interface&gt;<span class="w"> </span>&lt;de
 <section id="qnx6fs">
 <h3 id="qnx6fs"><span class="section-number">15.2.4.2.1. </span>qnx6fs<a class="headerlink" href="#qnx6fs" title="Link to this heading">¶</a></h3>
 <p>QNX下eMMC支持使用qnx6fs文件系统，以下是常见的用法：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">##假设qnx下eMMC目标分区设备为/dev/mmc0.ms.32</span>
-格式化：mkqnx6fs<span class="w"> </span>-q<span class="w"> </span>/dev/mmc0.ms.32<span class="w"> </span>-v<span class="w"> </span>userdata
-文件系统检查：chkqnx6fs<span class="w"> </span>-vf<span class="w"> </span>/dev/mmc0.ms.32
-挂载：mount<span class="w"> </span>-t<span class="w"> </span>qnx6<span class="w"> </span>-o<span class="w"> </span>noatime<span class="w"> </span>/dev/mmc0.ms.32<span class="w"> </span>/userdata
-卸载：umount<span class="w"> </span>/dev/mmc0.ms.32
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">#</span><span class="c1">#假设qnx下eMMC目标分区设备为/dev/mmc0.ms.32</span>
+<span class="go">格式化：mkqnx6fs -q /dev/mmc0.ms.32 -v userdata</span>
+<span class="go">文件系统检查：chkqnx6fs -vf /dev/mmc0.ms.32</span>
+<span class="go">挂载：mount -t qnx6 -o noatime /dev/mmc0.ms.32 /userdata</span>
+<span class="go">卸载：umount /dev/mmc0.ms.32</span>
 </pre></div>
 </div>
 </section>

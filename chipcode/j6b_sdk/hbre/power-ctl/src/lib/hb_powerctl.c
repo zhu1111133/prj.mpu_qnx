@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /************************************************************************
  *                     COPYRIGHT NOTICE
  *            Copyright 2016-2022 Horizon Robotics, Inc.
@@ -34,15 +35,18 @@ int32_t hb_powerctl_reboot(uint32_t cmd, char *arg)
 
 	switch (cmd) {
 	case RESTART:
+		// coverity[cert_env33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_env33_01
 		ret = system("reboot");
 		break;
 
 	case POWEROFF:
+		// coverity[cert_env33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_env33_01
 		ret = system("poweroff");
 		break;
 
 	default:
 		ret = -EINVAL;
+		// coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 		fprintf(stderr, "Invalid command %d\n", cmd);
 		break;
 	}

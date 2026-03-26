@@ -1,6 +1,6 @@
 #include "diag_app_soft_reset.h" 
 #include "diag_app_ipc.h"
-
+//PRQA S 1060 EOF
 #include "ara/diag/diag_error_domain.h"
 #include "ara/diag/diag_uds_nrc_error_domain.h"
 
@@ -13,6 +13,10 @@
 #include <chrono> 
 #include <thread> 
 
+using diagapp::SID_ECU_RESET;
+using diagapp::POS_RESP_ECU_RESET;
+using diagapp::ARRAY_INDEX_0;
+using diagapp::MAX_RESP_BUFFER_SIZE;
 
 namespace diagapp { 
 
@@ -34,8 +38,12 @@ EcuResetSoftResetHandler::~EcuResetSoftResetHandler()
  
 }
 
+//PRQA S 2008 EOF
 ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
+    std::ignore = enable;
+    std::ignore = metaInfo;
+    std::ignore = cancellationHandler;
     std::cout << "EnableRapidShutdown called (dummy success)." << std::endl;
     ara::core::Promise<void> promise;
     promise.set_value();
@@ -46,18 +54,14 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
   
-     std::cout << "[INFO] EcuResetSoftResetHandler::RequestReset called, resetType: "
+    std::cout << "[INFO] EcuResetSoftResetHandler::RequestReset called, resetType: "
               << static_cast<uint32_t>(resetType) << ", id: ";
 
-  
-
-
+    std::ignore = id;
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
 
     ara::core::Promise<void, ara::core::ErrorCode> promise;
-    
-
       
     // UDS ECU Reset request (SID + subfunction)
     std::vector<uint8_t> request_msg;

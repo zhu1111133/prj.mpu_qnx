@@ -451,6 +451,8 @@ static u32 vio_check_pingpong_ring(struct vio_subdev *vdev)
 		vio_x_barrier_irqr(framemgr, flags);
 
 		if (pingpong_ring == 1u) {
+			//coverity[NULL_RETURNS:SUPPRESS]
+			//coverity[cert_exp34_c_violation:SUPPRESS]
 			update_frame(vdev, done_frame);
 			vio_drop_calculate(&vdev->fdebug, SW_DROP, &vnode->frameid);
 			osal_clear_bit((u32)VIO_NODE_SHOT, &vnode->state);

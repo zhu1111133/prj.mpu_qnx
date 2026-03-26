@@ -28,7 +28,7 @@
 #include <openssl/evp.h>
 #include <openssl/hmac.h>
 
-#define RPMB_DEBUG
+/* #define RPMB_DEBUG */
 
 /*
  * Request and response definitions must be in sync with the secure side
@@ -358,7 +358,7 @@ static TEEC_Result read_rel_wr_sec_c(uint16_t dev_id, uint8_t *value)
 	return TEEC_SUCCESS;
 }
 
-static int rpmb_program_key(int fd, const uint8_t *key)
+static int rpmb_program_key(int fd, const uint8_t *key, struct rpmb_data_frame *rsp_frm)
 {
 	rpmb_frame_jedec_t *frame = calloc(RPMB_FRAME_SIZE, 1);
 
@@ -377,12 +377,14 @@ static int rpmb_program_key(int fd, const uint8_t *key)
 		status = rpmb_result(frame, RPMB_PROGRAM_KEY, NULL);
 	}
 
+	memcpy(rsp_frm, frame, sizeof(rpmb_frame_jedec_t));
+
 	free(frame);
 
 	return (status);
 }
 
-
+#ifdef RPMB_DEBUG
 static void hexdump(void *ptr, int size, int show_ascii, const char *name)
 {
 	int i = 0;
@@ -416,6 +418,7 @@ static void hexdump(void *ptr, int size, int show_ascii, const char *name)
 		fprintf(stderr, "\n");
 	}
 }
+#endif
 
 static int rpmb_write_data(int fd, struct rpmb_data_frame *req_frm,
 			size_t req_nfrm, struct rpmb_data_frame *rsp_frm,
@@ -514,7 +517,7 @@ static uint32_t rpmb_data_req(int fd, struct rpmb_data_frame *req_frm,
 #ifdef RPMB_DEBUG
 		hexdump(req_frm->key_mac, sizeof(req_frm->key_mac), 1, "key_mac");
 #endif
-		if (rpmb_program_key(fd, (const uint8_t *)req_frm->key_mac) != EOK) {
+		if (rpmb_program_key(fd, (const uint8_t *)req_frm->key_mac, rsp_frm) != EOK) {
 			EMSG("program authentication key failed\n");
 			break;
 		}

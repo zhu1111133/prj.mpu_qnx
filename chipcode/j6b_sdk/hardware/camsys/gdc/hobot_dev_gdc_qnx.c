@@ -226,6 +226,7 @@ static s32 hobot_gdc_probe(struct platform_device *pdev)
 	gdc->base_reg = (void __iomem *)mmap_device_io(resource_size(mem_res), mem_res->start);
 	if (gdc->base_reg == NULL) {
 		vio_err("Failed to remap io region(%pK)", gdc->base_reg);
+		osal_kfree(gdc);
 		ret = -ENOMEM;
 		return ret;
 	}

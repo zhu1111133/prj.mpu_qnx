@@ -94,7 +94,7 @@ ifeq ($(SO_VERSION_MAJOR),)
 endif
 
 # source files
-SO_SRCS = $(wildcard ./*.c ./src/*.c)
+SO_SRCS = $(filter-out $(wildcard ./rlc*.c ./src/rlc*.c), $(wildcard ./*.c ./src/*.c))
 SO_OBJS = $(patsubst ./%,${BUILD_OUTPUT_PATH}/%,$(SO_SRCS:.c=.o))
 
 # builid params

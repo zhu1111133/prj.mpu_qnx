@@ -3,7 +3,7 @@
 		"pre_cmd": [
 			"[ -d ${DEPLOY_BASESYS_DIR}/ ] || mkdir -p ${DEPLOY_BASESYS_DIR}/",
 			"[ ! -d ${SRC_INSTALL_DIR}/hobot ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/hobot/* ${DEPLOY_BASESYS_DIR}",
-			"mk_qtd_fs.sh ${DEPLOY_BASESYS_DIR} basesystem 20"
+			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/basesystem.build ${DEPLOY_BASESYS_DIR} ${PRODUCT_IMAGE_DIR}/basesystem.img"
 		],
 		"depends": ["boot_a"],
 		"medium": "emmc",

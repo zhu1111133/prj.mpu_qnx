@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/hbsh
 
 # close coredump
 ulimit -c 0

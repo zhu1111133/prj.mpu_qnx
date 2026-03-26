@@ -1,0 +1,531 @@
+Introduction
+================
+
+Overview
+--------------
+
+This document describes how to use J6X Secure Debug, focusing on Host Secure Debug authentication, the Boot Debug flow, and the eFuse settings related to debugging.
+
+Terms
+-----------------
+
+================ ==================================
+Term/Acronym     Definition & Abbreviated Terms
+================ ==================================
+JTAG             Joint Test Action Group
+DAP              Debug Adapter Protocol
+LC               LifeCycle
+================ ==================================
+
+Host Secure Debug Authentication
+==================================
+
+Solution
+---------------
+
+.. image:: media_en/image1_j6b.jpg
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+JTAG can connect to three DAPs: HSM DAP, MCU DAP, and MAIN DAP.  
+JTAG accesses the auth_reg (authentication register set) and auth_ram (authentication SRAM) through the HSM DAP to perform authentication.  
+After Host-side authentication passes, JTAG can access the MCU DAP and MAIN DAP to debug cores and IPs.
+
+
+LC and eFuse Control over Host Secure Debug
+---------------------------------------------------
+
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+|  LC  |  Password(Hardware Implementation)                                         |  Software Authentication                      |
++      +------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+|      |  Debug_Disable                                                             |  Debug_Disable                                |
++      +------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+|      | 2'b00                              | 2'b01                      | 2'b1x    | 2'b00   | 2'b01                    | 2'b1x    |
++======+====================================+============================+==========+=========+==========================+==========+
+| ATE  | Enable                             | Enable                     | Disable  | Enable  | Enable                   | Disable  |
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+| HKP  | Enable                             | Enable                     | Disable  | Enable  | Enable                   | Disable  |
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+| RKG  | Enable                             | Enable                     | Disable  | Enable  | Enable                   | Disable  |
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+| HIP  | Enable                             | Enable                     | Disable  | Enable  | Enable                   | Disable  |
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+| OHP  | Enable                             | Enable                     | Disable  | Enable  | Enable                   | Disable  |
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+| IFD  | Enable                             | Debug Authentication Key   | Disable  | Enable  | Software Authentication  | Disable  |
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+| RMA  | Enable                             | Debug Authentication Key   | Disable  | Enable  | Software Authentication  | Disable  |
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+| RIP  | Disable                            | Disable                    | Disable  | Disable | Disable                  | Disable  |
++------+------------------------------------+----------------------------+----------+---------+--------------------------+----------+
+
+When Debug_Disable is 2'b1x, the debug path cannot be opened.  
+When LC reaches RIP, the debug path cannot be opened either.  
+When Debug_Disable is 2'b00, the debug path can be opened directly before LC reaches RIP without authentication.  
+When Debug_Disable is 2'b01 and LC is at or before OHP, the debug path can be opened directly without authentication.  
+When Debug_Disable is 2'b01 and LC is at IFD or RMA, the corresponding debug path can be opened through the relevant authentication method.
+
+In summary, if debugging is required only after authentication, LC must be advanced to IFD or RMA and Debug_Disable must be burned to 2'b01.  
+If LC is not advanced and Debug_Disable is not burned, debugging can be performed without authentication, which may introduce security risks.
+
+To advance LC to IFD, refer to :ref:`Lifecycle Usage <Lifecycleusage>`.
+
+If the four eFuse bits dap_dbgen_disable, dap_niden_disable, dap_spiden_disable, and dap_spniden_disable are all set to 1, the Host Debug function will be permanently disabled.
+
+Introduction to auth_reg and auth_ram
+--------------------------------------
+
+auth_reg
+++++++++++++++
+
+auth_reg is a set of registers used for Secure Debug, supporting both hardware and software authentication.  
+The detailed flow is already encapsulated in the Secure Debug scripts; the following is for reference only.
+
+Function of each offset in auth_reg:
+
+
+020h-02Fh: Stores the UID obtained by hardware.  
+
+030h-033h: Stores the CHIPID obtained by hardware.
+
+
+040h-04Fh: Used for the debugger to write the password (for hardware authentication) or cipher text (symmetric challenge-response) for the authentication module to verify identity.  
+
+050h-05Fh: Used to Store the random number generated during software authentication for the debugger to read and then encrypt (symmetric challenge-response) or sign (asymmetric challenge-response). Also stores the UID obtained by software.  
+
+060h: Stores the authentication command to be issued by the debugger.  
+
+ bit[9]: Command to obtain UID.  
+
+ bit[8]: Key type for symmetric authentication, 1 for AES key, 0 for SM4 key.  
+
+ bit[7:5]: Debug region to open. 3'b001 for Host Debug.  
+
+ bit[4:3]: Authentication method. 2'b00 for password, 2'b01 for symmetric challenge-response, 2'b10 for asymmetric challenge-response.  
+
+ bit[2:1]: Current instruction. 2'b00 for obtaining random number, 2'b01 for opening debug path, 2'b10 for closing debug path, 2'b11 for certificate authentication (valid only in asymmetric challenge-response).  
+
+064h: Records current authentication status.  
+
+ bit[22]: Configuration error. The last issued command is illegal.  
+
+ bit[21]: Random-number result. 1 means obtaining random number failed.  
+
+ bit[20]: Certificate check result. 1 means certificate check passed.  
+
+ bit[18]: host debug result. 1 means host debug passed.  
+
+068h: Debug command processing flag. 1 means the last command is still being processed.
+
+
+06Ch: Authentication trigger. Write 1 to start authentication.
+
+100h-10Fh: High 128-bit of host password authentication.
+
+
+auth_ram
+++++++++++++++++++
+
+auth_ram is an SRAM mainly used to hold long data generated during asymmetric authentication, including certificates, random numbers, and signatures.
+
+Authentication Flow
+--------------------
+
+Authenticating with Password
+++++++++++++++++++++++++++++
+
+Operation Steps
+*******************
+
+Take Lauterbach as an example.
+
+
+Required tools are in {sdk_dir}/tools/debugger_tools/trace32/j6b.  
+
+For the case where 0x20240084 has NOT been written with 0x40:  
+
+First run j6b_hsm_auth.cmm to open Host debug permission control.  
+
+To debug the MCU Domain, run j6b_attach_mcu.cmm to connect to the Host MCU core.  
+
+To debug the Main Domain, set the software connection to system.down and execute in the MCU shell:
+
+.. code:: bash
+
+   regwrite 0x20240084 0x40
+
+Then run j6b_a520_4core_attach.cmm to connect to the Host Main core.  
+
+Note: When halting the Main Domain CPU, disable the watchdog first to avoid reset:
+
+.. code:: bash
+
+   regwrite 0x21030004 0xf
+   regwrite 0x21030004 0x0
+
+For the case where 0x20240084 has already been written with 0x40:  
+
+First run j6b_hsm_auth_3dap.cmm to open Host debug permission control.  
+
+To debug the MCU Domain, run j6b_mcu_attach_3dap.cmm to connect to the Host MCU core.  
+
+To debug the Main Domain, run j6b_a520_4core_attach.cmm to connect to the Host Main core.  
+
+Note: When halting the Main Domain CPU, disable the watchdog first to avoid reset:
+
+.. code:: bash
+
+   regwrite 0x21030004 0xf
+   regwrite 0x21030004 0x0
+
+
+Debug Content Changes
+**************************************
+
+
+When LC enters IFD and RMA, key authentication is required to open the debug path. The j6b_hsm_auth.cmm script needs to be updated to write the pre-burned Debug Authentication Key from eFuse into the Password register before triggering hardware authentication. The format of the added key-related section after modification is as follows.
+
+.. code:: bash
+
+   Data.Set APB3:0x20C15040 %Long 0x00000000
+   Data.Set APB3:0x20C15044 %Long 0x00000000
+   Data.Set APB3:0x20C15048 %Long 0x00000000
+   Data.Set APB3:0x20C1504c %Long 0x00000000
+
+   Data.Set APB3:0x20C15060 %Long 0x00000022
+   Data.Set APB3:0x20C1506c %Long 0x1
+
+   Data.Set APB3:0x20C15060 %Long 0x00000042
+   Data.Set APB3:0x20C1506c %Long 0x1
+
+
+
+Content Summary
+*******************
+
+
+j6b_hsm_auth.cmm and j6b_hsm_auth_3dap.cmm are used to perform authentication by accessing auth_reg. When LC is at or before OHP, it writes the corresponding authentication command into the register, configures the command as Host passwd authentication, and then triggers hardware authentication.
+
+j6b_attach_mcu.cmm and j6b_mcu_attach_3dap.cmm are used to connect to the MCU Domain.
+
+j6b_a520_4core_attach.cmm is used to connect to the Main Domain.
+
+
+Authentication Using Non-Certified Software
+++++++++++++++++++++++++++++++++++++++++++++++++
+
+For life cycles at or below OHP, when Debug_Method_Select in eFuse is non-zero, authentication can be performed using non-certified software.
+
+Operation Method
+**************************************
+
+Take Lauterbach as an example.
+
+
+The required tools are located in {sdk_dir}/tools/debugger_tools/trace32/j6b.
+
+For cases where 0x40 has not been written to 0x20240084.
+
+First execute j6b_hsm_auth_soft.cmm to open debug permission control for the Host.
+
+Then, if debugging the MCU Domain, execute j6b_attach_mcu.cmm to connect to the Host MCU core.
+
+If debugging the Main Domain, set the software connection status to system.down and execute in the MCU shell.
+
+.. code:: bash
+
+   regwrite 0x20240084 0x40
+
+Execute j6b_a520_4core_attach.cmm to connect to the Host Main core.
+
+Note: When debugging the Main Domain and pausing the CPU, first execute the following commands to disable the watchdog to avoid triggering a restart.
+
+.. code:: bash
+
+   regwrite 0x21030004 0xf
+   regwrite 0x21030004 0x0
+
+For cases where 0x40 has been written to 0x20240084 in advance.
+
+First execute j6b_hsm_auth_soft_3dap.cmm to open debug permission control for the Host.
+
+Then, if debugging the MCU Domain, execute j6b_mcu_attach_3dap.cmm to connect to the Host MCU core.
+
+If debugging the Main Domain, execute j6b_a520_4core_attach.cmm to connect to the Host Main core.
+
+Note: When debugging the Main Domain and pausing the CPU, first execute the following commands to disable the watchdog to avoid triggering a restart.
+
+.. code:: bash
+
+   regwrite 0x21030004 0xf
+   regwrite 0x21030004 0x0
+
+Content Summary
+**************************************
+
+
+j6b_hsm_auth_soft.cmm and j6b_hsm_auth_soft_3dap.cmm are used to perform authentication by accessing auth_reg. When LC is at or before OHP, it writes the corresponding authentication command into the register, writes the corresponding authentication command into the register, configures the command as Host software authentication, and then triggers software authentication.
+
+j6b_attach_mcu.cmm and j6b_mcu_attach_3dap.cmm are used to connect to the MCU Domain.
+
+j6b_a520_4core_attach.cmm is used to connect to the Main Domain.
+
+Symmetric Authentication
++++++++++++++++++++++++++++++++
+
+Operation Method
+*******************
+
+Take the Windows TRACE32 debugger as an example.
+
+
+The required tools are located in {sdk_dir}/tools/debugger_tools/trace32/j6b.
+
+Replace the DLL path in ctypes.cdll.LoadLibrary('xxx/t32api64.dll') inside sysdebug.py with your own path, usually under the TRACE32 installation.
+
+For the case where 0x40 has not been written to 0x20240084.
+
+First run sysdebug.py to enable Debug permission control for the Host.
+
+If debugging the MCU Domain, execute j6b_attach_mcu.cmm to connect to the Host MCU core.
+
+If debugging the Main Domain, set the software connection state to system.down and execute in the MCU shell:
+
+.. code:: bash
+
+   regwrite 0x20240084 0x40
+
+Then execute j6b_a520_4core_attach.cmm to connect to the Host Main core.
+
+Note: When pausing the CPU while debugging the Main Domain, first run the following commands to disable the watchdog to prevent a reboot.
+
+.. code:: bash
+
+   regwrite 0x21030004 0xf
+   regwrite 0x21030004 0x0
+
+For the case where 0x40 has already been written to 0x20240084 in advance.
+
+Modify the script executed in sysdebug.py from sysdebug_part1.cmm to sysdebug_part1_3dap.cmm.
+
+Run sysdebug.py to enable Debug permission control for the Host.
+
+If debugging the MCU Domain, execute j6b_mcu_attach_3dap.cmm to connect to the Host MCU core.
+
+If debugging the Main Domain, execute j6b_a520_4core_attach.cmm to connect to the Host Main core.
+
+Note: When pausing the CPU while debugging the Main Domain, first run the following commands to disable the watchdog to prevent a reboot.
+
+.. code:: bash
+
+   regwrite 0x21030004 0xf
+   regwrite 0x21030004 0x0
+
+
+Changes to Debug Content
+**************************************
+
+To ensure the correctness of the encryption result, the variable key in sysdebug.py must match the Debug Authentication Key stored on the board.
+
+To guarantee the security of the Debug Authentication Key, the encrypt function in sysdebug.py should be replaced by a program executed on a server isolated from the operator; the script should only exchange random numbers and ciphertext.
+
+Workflow Diagram
+*******************
+
+The symmetric authentication challenge-response flow is shown below.
+
+.. image:: media_en/image4.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+Asymmetric Authentication
+++++++++++++++++++++++++++++++
+
+Operating Procedure
+**************************************
+
+Take the Windows TRACE32 debugger as an example.
+
+
+The required tools are located in {sdk_dir}/tools/debugger_tools/trace32/j6b.
+
+Replace the DLL path in ctypes.cdll.LoadLibrary('xxx/t32api64.dll') inside asydebug.py with your own path, usually under the TRACE32 installation.
+
+For the case where 0x40 has not been written to 0x20240084.
+
+First run asydebug.py to enable Debug permission control for the Host.
+
+If debugging the MCU Domain, execute j6b_attach_mcu.cmm to connect to the Host MCU core.
+
+If debugging the Main Domain, set the software connection state to system.down and execute in the MCU shell:
+
+.. code:: bash
+
+   regwrite 0x20240084 0x40
+
+Then execute j6b_a520_4core_attach.cmm to connect to the Host Main core.
+
+Note: When pausing the CPU while debugging the Main Domain, first run the following commands to disable the watchdog to prevent a reboot.
+
+.. code:: bash
+
+   regwrite 0x21030004 0xf
+   regwrite 0x21030004 0x0
+
+For the case where 0x40 has already been written to 0x20240084 in advance.
+
+Modify the script executed in asydebug.py from asydebug_part1.cmm to asydebug_part1_3dap.cmm.
+
+Run asydebug.py to enable Debug permission control for the Host.
+
+If debugging the MCU Domain, execute j6b_mcu_attach_3dap.cmm to connect to the Host MCU core.
+
+If debugging the Main Domain, execute j6b_a520_4core_attach.cmm to connect to the Host Main core.
+
+Note: When pausing the CPU while debugging the Main Domain, first run the following commands to disable the watchdog to prevent a reboot.
+
+.. code:: bash
+
+   regwrite 0x21030004 0xf
+   regwrite 0x21030004 0x0
+
+
+
+Changes to Debug Content
+**************************************
+
+At `asydebug/ec_usercertificate.der` in `asydebug_part1.cmm`, a DER-format certificate is required. This certificate is signed by the ecdsa-p256 certificate in keyimage. The private key used in the `asydebug.py` script is the one paired with this certificate.
+
+To keep the private key secure, the `secure_debug_sign` function in `asydebug.py` should be replaced by a program that runs on a server isolated from the operator; the script should exchange only the random number and the signature.
+
+Workflow Diagram
+**************************************
+
+The flow of the asymmetric authentication challenge-response is shown below.
+
+.. image:: media_en/image5.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+Boot Debug
+===================
+
+Overall Scheme
+--------------------
+
+J6X provides a mechanism to configure a debug switch that validates partitions. During boot, J6X reads the HB_APDP partition, verifies it with the ecdsa-p256 certificate in keyimage and the Unique ID. If verification passes, the debug-switch information in HB_APDP is read out so that later programs can check whether to enter debug mode.
+
+.. _HB_APDP:
+
+Generating HB_APDP
+--------------------
+
+.. image:: media_en/image6.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+`uidlist.txt` lists every UID that the generated HB_APDP partition image supports for this run. `perm` stores permission information. Run the `make_hb_apdp.sh` script to produce the corresponding HB_APDP partition image. In addition, the private key paired with the ecdsa-p256 certificate in keyimage is required to sign the image for verification.
+
+Where:
+
+`perm` is a 32-bit binary file; each bit represents the permission for a configurable feature. See :ref:`Supported Permission Controls <support_apdp_perm>` for details.
+
+`uidlist.txt` is a list of UIDs to be supported; every UID is 16 bytes long. It can be obtained from `/sys/class/boardinfo/soc_uid` and converted to the format required by the packaging script as follows.
+
+.. code:: bash
+
+  cat /sys/class/boardinfo/soc_uid
+  // obtain uid xxxxxxx
+  echo xxxxxxx >> uidlist.txt
+
+.. _support_apdp_perm:
+
+Supported Permission Controls
+----------------------------------
+
+The software currently does not check HB_APDP permission information.
+
+eFuse Bits Used for Debug
+==================================
+
+The following eFuse fields control secure-debug features; refer to :doc:`J6X eFuse Overview <../efuse/j6_efuse_op_en>` for usage.
+
+
++---------------+------------------------------------------------------+--------------------------+
+| Bank number   | Description                                          | Region name              |
++===============+======================================================+==========================+
+| Bank37-Bank44 | HostDebug Key                                        | HostDebug_auth_passwd    |
++---------------+------------------------------------------------------+--------------------------+
+|  Bank57       |  [10:9]:Debug_Disable                                |  CustomerConfBank57      |
+|               |                                                      |                          |
+|               |  2'b00:enable debug without authentication           |                          |
+|               |                                                      |                          |
+|               |  2'b01:enable debug when authentication passed       |                          |
+|               |                                                      |                          |
+|               |  2'b1x:disable debug                                 |                          |
+|               |                                                      |                          |
+|               |  [11]:Debug_Method_Select                            |                          |
+|               |                                                      |                          |
+|               |  1'b0:magic number password authentication           |                          |
+|               |                                                      |                          |
+|               |  1'b1:challenge-response authentication              |                          |
+|               |                                                      |                          |
+|               |  [12]:hsm_debug_disable                              |                          |
+|               |                                                      |                          |
+|               |  1'b0:enable HSM debug                               |                          |
+|               |                                                      |                          |
+|               |  1'b1:disable HSM debug                              |                          |
+|               |                                                      |                          |
+|               |  [13]:ap_dbgen_disable                               |                          |
+|               |                                                      |                          |
+|               |  1'b0:ap dbgen enable                                |                          |
+|               |                                                      |                          |
+|               |  1'b1:ap dbgen disable                               |                          |
+|               |                                                      |                          |
+|               |  [14]:ap_niden_disable                               |                          |
+|               |                                                      |                          |
+|               |  1'b0:ap niden enable                                |                          |
+|               |                                                      |                          |
+|               |  1'b1:ap niden disable                               |                          |
+|               |                                                      |                          |
+|               |  [15]:ap_spiden_disable                              |                          |
+|               |                                                      |                          |
+|               |  1'b0:ap spiden enable                               |                          |
+|               |                                                      |                          |
+|               |  1'b1:ap spiden disable                              |                          |
+|               |                                                      |                          |
+|               |  [16]:ap_spniden_disable                             |                          |
+|               |                                                      |                          |
+|               |  1'b0:ap spniden enable                              |                          |
+|               |                                                      |                          |
+|               |  1'b1:ap spniden disable                             |                          |
+|               |                                                      |                          |
+|               |  [17]:dap_dbgen_disable                              |                          |
+|               |                                                      |                          |
+|               |  1'b0:dap dbgen enable                               |                          |
+|               |                                                      |                          |
+|               |  1'b1:dap dbgen disable                              |                          |
+|               |                                                      |                          |
+|               |  [18]:dap_niden_disable                              |                          |
+|               |                                                      |                          |
+|               |  1'b0:dap niden enable                               |                          |
+|               |                                                      |                          |
+|               |  1'b1:dap niden disable                              |                          |
+|               |                                                      |                          |
+|               |  [19]:dap_spiden_disable                             |                          |
+|               |                                                      |                          |
+|               |  1'b0:dap spiden enable                              |                          |
+|               |                                                      |                          |
+|               |  1'b1:dap spiden disable                             |                          |
+|               |                                                      |                          |
+|               |  [20]:dap_spniden_disable                            |                          |
+|               |                                                      |                          |
+|               |  1'b0:dap spniden enable                             |                          |
+|               |                                                      |                          |
+|               |  1'b1:dap spniden disable                            |                          |
++---------------+------------------------------------------------------+--------------------------+
+

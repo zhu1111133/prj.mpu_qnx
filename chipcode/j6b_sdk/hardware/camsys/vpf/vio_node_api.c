@@ -36,7 +36,7 @@
 void vio_vnode_init(struct vio_node *vnode)
 {
 	if (strlen(vnode->name) == 0u) {
-		snprintf(vnode->name, sizeof(vnode->name), "%s%d",
+		(void)snprintf(vnode->name, sizeof(vnode->name), "%s%d",
 			vio_get_ip_name(vnode->id), vnode->hw_id);
 		if (vnode->gtask != NULL)
 			vnode->gtask->name = vnode->name;

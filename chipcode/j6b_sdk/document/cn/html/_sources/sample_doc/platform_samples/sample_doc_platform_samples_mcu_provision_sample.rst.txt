@@ -4,7 +4,7 @@ MCU Provision Sample
 功能概述
 ----------
 
-本文的Sample在MCU侧提供命令实现Provision功能。
+本文的sample在MCU侧提供命令实现provision功能。
 
 软件架构说明
 ~~~~~~~~~~~~~~~
@@ -15,7 +15,7 @@ Sample软件架构
    :align: center
    :alt: 
 
-Sample软件架构图中MCU调用Service中提供的接口，通过crypto和HSM通信，实现provision功能。
+Sample软件架构图中MCU调用service中提供的接口，通过Crypto和HSM通信，实现provision功能。
 
 硬件数据流说明
 ~~~~~~~~~~~~~~~
@@ -26,14 +26,14 @@ Sample的数据流
    :align: center
    :alt: 
 
-- MCU调用Service中的接口，通过crypto和HSM通信，实现Efuse读写。
-- MCU调用Service中的接口，通过fls驱动，实现flash读写。
-- MCU调用Service中的接口，通过crypto和HSM通信，实现镜像的重加密。
+- MCU调用service中的接口，通过Crypto和HSM通信，实现eFuse读写。
+- MCU调用service中的接口，通过FLS驱动，实现flash读写。
+- MCU调用service中的接口，通过Crypto和HSM通信，实现镜像的重加密。
 
 代码位置与目录结构
 ~~~~~~~~~~~~~~~~~~~
 
-MCU侧Sample代码位置与目录结构
+MCU侧sample代码位置与目录结构
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 代码路径
@@ -62,8 +62,8 @@ API流程说明
    :align: center
    :alt: 
 
-- 通过Provision_SetMode设置当前属于debug模式还是normal模式。debug模式下，efuse操作不会真实的写到efuse硬件中。normal模式下，efuse操作会真实写到efuse硬件中，无法恢复。
-- Debug模式下，通过Provision_KeepReset保证当前的efuse操作在重启后依然生效。
+- 通过Provision_SetMode设置当前属于debug模式还是normal模式。debug模式下，eFuse操作不会真实的写到eFuse硬件中。normal模式下，eFuse操作会真实写到eFuse硬件中，无法恢复。
+- Debug模式下，通过Provision_KeepReset保证当前的eFuse操作在重启后依然生效。
 - 通过Provision_GetLifecycle接口获取当前lifecycle。
 - Debug模式下，通过Provision_ImageEfuse完成provision流程。
 
@@ -100,7 +100,7 @@ J6B Evm
 硬件环境搭建
 ~~~~~~~~~~~~~~~~~~~
 
-NA
+使用对应平台的硬件即可
 
 运行指南
 ~~~~~~~~~~~~~~~~~~~
@@ -109,9 +109,13 @@ MCU侧提供以下命令：
 
 .. code:: bash
 
-        prov_setmode 0 #设置当前属于debug模式，efuse操作不会实际烧写efuse硬件，供功能开发调试使用
+        prov_eFusepwron #Provision前使用此命令给eFuse上电，仅在J6B Plus Evm镜像中提供。
 
-        prov_setmode 1 #设置当前属于normal模式，efuse操作会实际烧写efuse硬件
+        prov_eFusepwroff #Provision前使用此命令给eFuse下电，仅在J6B Plus Evm镜像中提供。
+
+        prov_setmode 0 #设置当前属于debug模式，eFuse操作不会实际烧写eFuse硬件，供功能开发调试使用
+
+        prov_setmode 1 #设置当前属于normal模式，eFuse操作会实际烧写eFuse硬件
 
         prov_startprov 0 #以非一机一密的方案，准备开始provision流程
 
@@ -121,20 +125,16 @@ MCU侧提供以下命令：
 
         prov_getlifecycle #获取lifecycle
 
-        prov_keepautosense #Debug模式下，保证当前的efuse操作在重启后依然生效
+        prov_keepautosense #Debug模式下，保证当前的eFuse操作在重启后依然生效
 
-运行参数说明
-~~~~~~~~~~~~~~~~~~~
-
-NA
 
 运行结果说明
 ~~~~~~~~~~~~~~~~~~~
-注意，如下Log仅供参考，用户实际运行的Log和本文Log可能会有一些差异，以实际运行为主。
+注意，如下log仅供参考，用户实际运行的log和本文log可能会有一些差异，以实际运行为主。
 
 MCU侧模式设置
 
-.. code:: bash
+.. code:: console
 
         horizon:/$ prov_setmode 0
         [013.438882 0][Prov Sam] Start setting the mode to debug mode.
@@ -150,7 +150,7 @@ MCU侧模式设置
 
 MCU侧获取lifecycle
 
-.. code:: bash
+.. code:: console
 
         horizon:/$ prov_getlifecycle
         [0226.423871 0][Prov Sam] Start to get lifecycle.
@@ -160,11 +160,11 @@ MCU侧获取lifecycle
 
 程序输出结果的说明
 
-- 此命令会获取当前的lifecycle。上述log含义为当前硬件的lifecycle为0，即LIFECYCLE_ATE。
+- 此命令会获取当前的lifecycle。上述log含义为当前硬件的lifecycle为0，即 ``LIFECYCLE_ATE``。
 
-MCU侧debug模式下保持efuse操作
+MCU侧debug模式下保持eFuse操作
 
-.. code:: bash
+.. code:: console
 
         horizon:/$ prov_keepautosense
         [07251.306885 0][Prov Sam] Start to keep autosense.
@@ -175,11 +175,37 @@ MCU侧debug模式下保持efuse操作
 
 程序输出结果的说明
 
-- 此命令可以在debug模式下保存调试用的efuse值（debug模式下这些值不会写入到efuse硬件中）。此时reboot后，上次调试用的efuse值还会生效。
+- 此命令可以在debug模式下保存调试用的eFuse值（debug模式下这些值不会写入到eFuse硬件中）。此时reboot后，上次调试用的eFuse值还会生效。
+
+
+MCU侧给eFuse上电（仅供J6B Plus Evm板子使用）
+
+.. code:: console
+
+        horizon:/$ prov_eFusepwron 
+        [036.408101 0][Prov Sam] eFuse is powered on.
+        Return: 0, 0x00000000
+
+程序输出结果的说明
+
+- 此命令可以给eFuse上电。此sample中使用delay固定时间确保硬件已上电，推荐使用ADC等功能确认硬件是否上电。
+
+MCU侧给eFuse下电（仅供J6B Plus Evm板子使用）
+
+.. code:: console
+
+        horizon:/$ prov_eFusepwroff
+        [020.946511 0][Prov Sam] eFuse is powered off.
+        Return: 0, 0x00000000
+
+
+程序输出结果的说明
+
+- 此命令可以给eFuse下电。此sample中使用delay固定时间确保硬件已下电，推荐使用ADC等功能确认硬件是否下电。
 
 MCU侧开始非一机一密provision
 
-.. code:: bash
+.. code:: console
 
         horizon:/$ prov_startprov 0
         [019.330281 0]!!!!!!! Attention: !!!!!!!!!
@@ -191,7 +217,7 @@ MCU侧开始非一机一密provision
         [042.272782 0]start provisioning using a non-unique key per device scheme in debug mode.
         Return: 1, 0x00000001
 
-        horizon:/$ [075.182098 0][Prov Sam] Start to provision image and efuse.
+        horizon:/$ [075.182098 0][Prov Sam] Start to provision image and eFuse.
         [HSM:1970:1:1:0:1:15:241733] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-3ff81ca8
         [HSM:1970:1:1:0:1:15:243075] [HSM_HostProv_IpcDist, 386]HSM_HostProv_IpcDist 386:efusemap Fw Addr 0x3ff81ca8, Paddr 0x3ff81ca8, size 0xe0, crc 0xa4290f56
         [HSM:1970:1:1:0:1:15:244937] [HSM_HCK_prov, 325]HCK provision start
@@ -309,15 +335,15 @@ MCU侧开始非一机一密provision
         [HSM:1970:1:1:0:1:39:483038] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
         [HSM:1970:1:1:0:1:39:484412] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
         [HSM:1970:1:1:0:1:44:336247] [HSM_FwProv_ProvFwFinish, 491]CUSTOMER_LOCKBANK: 0
-        [0104.280329 0][Prov Sam] Provision image and efuse Done.
+        [0104.280329 0][Prov Sam] Provision image and eFuse Done.
 
 程序输出结果的说明
 
-- 此命令会实现非一机一密provision的完整流程。provision流程使用的efusemap为数组形式固化到MCU sample代码中，客户可以根据实际情况进行适配。
+- 此命令会实现非一机一密provision的完整流程。Provision流程使用的eFuse map为数组形式固化到MCU sample代码中，客户可以根据实际情况进行适配。
 
 MCU侧开始一机一密provision
 
-.. code:: bash
+.. code:: console
 
         horizon:/$ prov_startprov 1
         [026.094313 0]!!!!!!! Attention: !!!!!!!!!
@@ -329,7 +355,7 @@ MCU侧开始一机一密provision
         [033.925226 0]start provisioning using the unique key per device scheme in debug mode.
         Return: 1, 0x00000001
 
-        horizon:/$ [092.317966 0][Prov Sam] Start to provision image and efuse.
+        horizon:/$ [092.317966 0][Prov Sam] Start to provision image and eFuse.
         [HSM:1970:1:1:0:1:32:374394] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-3ff81bc8
         [HSM:1970:1:1:0:1:32:375737] [HSM_HostProv_IpcDist, 386]HSM_HostProv_IpcDist 386:efusemap Fw Addr 0x3ff81bc8, Paddr 0x3ff81bc8, size 0xe0, crc 0xd81b0e95
         [HSM:1970:1:1:0:1:32:377599] [HSM_HCK_prov, 325]HCK provision start
@@ -446,29 +472,26 @@ MCU侧开始一机一密provision
         [HSM:1970:1:1:0:1:56:701028] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage
         [HSM:1970:1:1:0:1:56:702402] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips
         [HSM:1970:1:1:0:2:1:560249] [HSM_FwProv_ProvFwFinish, 491]CUSTOMER_LOCKBANK: 0
-        [0121.509737 0][Prov Sam] Provision image and efuse Done.
+        [0121.509737 0][Prov Sam] Provision image and eFuse Done.
 
 程序输出结果的说明
 
-- 此命令会实现一机一密provision的完整流程。provision流程使用的efusemap为数组形式固化到MCU sample代码中，客户可以根据实际情况进行适配。
+- 此命令会实现一机一密provision的完整流程。Provision流程使用的eFuse map为数组形式固化到MCU sample代码中，客户可以根据实际情况进行适配。
 
 注意事项
 ~~~~~~~~~~~~~~~~~~~
 
-- 在使用该sample进行provision操作时，由于过程中涉及efuse的烧写，必须确保efuse模块已稳定上电。请客户根据具体的板级电气设计，提前拉高相应的efuse电源使能管脚，
-  并按照需求增加必要的上电延时，确保efuse电源达到稳定状态后再执行后续操作。
-
-- 此sample默认不编译进镜像。如果需要使用此sample，可以修改Target/Target_J6B/Target-hobot/target/SoftwareFeatures.h文件，将下述宏改成STD_ON。
+- 此sample默认不编译进镜像。如果需要使用此sample，可以修改 ``Target/Target_J6B/Target-hobot/target/SoftwareFeatures.h`` 文件，将下述宏改成STD_ON。
 
 .. code:: c
 
         /* mcu provision support */
         #define HORIZON_PROVISION_ENABLE        (STD_OFF)
 
-- Normal模式下，所有的efuse操作都是不可逆的。实际操作前请确保待写入值是正确的。
+- Normal模式下，所有的eFuse操作都是不可逆的。实际操作前请确保待写入值是正确的。
 - 软件调试阶段，可以使用Provision_SetMode接口将当前模式设置为debug模式。
-- Provision_ImageEfuse接口中包含大量的flash读写操作，耗时较长。推荐放在低优任务中调用。flash有使用限制（见flash文档的 :ref:`假设和限制 <section-fls-constraints>` 章节和 :ref:`多核支持 <section-fls-Multicore>` 章节），因此Provision功能需要和其他flash操作放到同一个task里。 
-- Provision功能依赖多个模块，使用provision功能时需要确保以下接口成功调用。具体调用方式可以参考Target/Target_J6B/Target-hobot/target/HorizonBswTask.c。对于ota模块，Provision功能仅依赖MCU ota在初始化阶段获取的分区表，和Acore的ota无关。
+- Provision_ImageEfuse接口中包含大量的flash读写操作，耗时较长。推荐放在低优任务中调用。Flash有使用限制（见flash文档的 :ref:`假设和限制 <section-fls-constraints>` 章节和 :ref:`多核支持 <section-fls-Multicore>` 章节），因此provision功能需要和其他flash操作放到同一个task里。 
+- Provision功能依赖多个模块，使用provision功能时需要确保以下接口成功调用。具体调用方式可以参考 ``Target/Target_J6B/Target-hobot/target/HorizonBswTask.c``。对于OTA模块，provision功能仅依赖MCU OTA在初始化阶段获取的分区表，和Acore的OTA无关。
 
 .. code:: c
 
@@ -478,7 +501,7 @@ MCU侧开始一机一密provision
         Crypto_Init(NULL_PTR);
         OtaFlash_MainFunction();
 
-- 此Sample中使用的efusemap是以数组形式固化到MCU代码中。客户也可以通过其他方式从外部接收efusemap进行provision。根据实际需求进行适配改造即可。
+- 此sample中使用的eFuse map是以数组形式固化到MCU代码中。客户也可以通过其他方式从外部接收eFuse map进行provision。根据实际需求进行适配改造即可。
 
 .. code:: c
 
@@ -520,7 +543,7 @@ MCU侧开始一机一密provision
                 0x18, 0x6F, 0x90, 0xEB, 0x9D, 0xD5, 0xB7, 0xF3, 0x1E, 0x17, 0xE6, 0xB5, 0x71, 0x90, 0x81, 0x1A,
         };
 
-- 基于此sample使用非一机一密方式进行provision调试时，可以使用以下命令组合。
+- 基于此sample使用非一机一密方式进行provision调试时，J6B Base Evm板子可以使用以下命令组合。
 
 .. code:: bash
 
@@ -529,10 +552,10 @@ MCU侧开始一机一密provision
         prov_startprov 0       # 准备使用非一机一密方式进行provision
         prov_confirmstartprov  # 执行完prov_startprov指令后，需要再执行此指令确认进行provision
         prov_getlifecycle      # 获取当前lifecycle，当前lifecycle应该是4
-        prov_keepautosense     # debug模式下保持reboot后之前的efuse操作依旧生效
+        prov_keepautosense     # debug模式下保持reboot后之前的eFuse操作依旧生效
         mcureboot              # reboot
 
-- 基于此sample使用一机一密方式进行provision调试时，可以使用以下命令组合。
+- 基于此sample使用一机一密方式进行provision调试时，J6B Base Evm板子可以使用以下命令组合。
 
 .. code:: bash
 
@@ -541,12 +564,12 @@ MCU侧开始一机一密provision
         prov_startprov 1       # 准备使用一机一密方式进行provision
         prov_confirmstartprov  # 执行完prov_startprov指令后，需要再执行此指令确认进行provision
         prov_getlifecycle      # 获取当前lifecycle，当前lifecycle应该是4
-        prov_keepautosense     # debug模式下保持reboot后之前的efuse操作依旧生效
+        prov_keepautosense     # debug模式下保持reboot后之前的eFuse操作依旧生效
         mcureboot              # reboot
 
-- 基于此sample使用非一机一密方式进行正式provision时，可以使用以下命令组合。
+- 基于此sample使用非一机一密方式进行正式provision时，J6B Base Evm板子可以使用以下命令组合。
 
-.. attention:: 正式provision会烧写efuse硬件，不可恢复，请确保使用的efusemap数据正确。
+.. attention:: 正式provision会烧写eFuse硬件，不可恢复，请确保使用的eFuse map数据正确。
 
 .. code:: bash
 
@@ -557,9 +580,9 @@ MCU侧开始一机一密provision
         prov_getlifecycle      # 获取当前lifecycle，当前lifecycle应该是4
         mcureboot              # reboot
 
-- 基于此sample使用一机一密方式进行正式provision时，可以使用以下命令组合。
+- 基于此sample使用一机一密方式进行正式provision时，J6B Base Evm板子可以使用以下命令组合。
 
-.. attention:: 正式provision会烧写efuse硬件，不可恢复，请确保使用的efusemap数据正确。
+.. attention:: 正式provision会烧写eFuse硬件，不可恢复，请确保使用的eFuse map数据正确。
 
 .. code:: bash
 
@@ -570,8 +593,71 @@ MCU侧开始一机一密provision
         prov_getlifecycle      # 获取当前lifecycle，当前lifecycle应该是4
         mcureboot              # reboot
 
-- 如果板端有recovery分区，Provision功能要求板端已成功烧写A/B/R三个分区的镜像，否则provision功能可能会有异常。如果板端没有recovery分区，Provision功能要求板端已成功烧写A/B两个分区的镜像，否则provision功能可能会有异常。
-- 当前provision功能使用分区名查找各分区参数，如果分区名有改动，需要修改以下宏。代码路径：Service/Provision/inc/Provision.h。
+- 基于此sample使用非一机一密方式进行provision调试时，J6B Plus Evm板子可以使用以下命令组合。
+
+.. attention:: J6B Plus Evm板子的eFuse需要使用GPIO进行上下电，因此在provision前后需要使用 `prov_eFusepwron` 、 `prov_eFusepwroff` 命令给eFuse上下电。
+
+.. code:: bash
+
+        prov_getlifecycle      # 获取当前lifecycle，当前lifecycle应该是0
+        prov_setmode 0         # 设置当前为debug模式
+        prov_eFusepwron        # 给eFuse上电
+        prov_startprov 0       # 准备使用非一机一密方式进行provision
+        prov_confirmstartprov  # 执行完prov_startprov指令后，需要再执行此指令确认进行provision
+        prov_getlifecycle      # 获取当前lifecycle，当前lifecycle应该是4
+        prov_eFusepwroff       # 给eFuse下电
+        prov_keepautosense     # debug模式下保持reboot后之前的eFuse操作依旧生效
+        mcureboot              # reboot
+
+- 基于此sample使用一机一密方式进行provision调试时，J6B Plus Evm板子可以使用以下命令组合。
+
+.. attention:: J6B Plus Evm板子的eFuse需要使用GPIO进行上下电，因此在provision前后需要使用 `prov_eFusepwron` 、 `prov_eFusepwroff` 命令给eFuse上下电。
+
+.. code:: bash
+
+        prov_getlifecycle      # 获取当前lifecycle，当前lifecycle应该是0
+        prov_setmode 0         # 设置当前为debug模式
+        prov_eFusepwron        # 给eFuse上电
+        prov_startprov 1       # 准备使用一机一密方式进行provision
+        prov_confirmstartprov  # 执行完prov_startprov指令后，需要再执行此指令确认进行provision
+        prov_getlifecycle      # 获取当前lifecycle，当前lifecycle应该是4
+        prov_eFusepwroff       # 给eFuse下电
+        prov_keepautosense     # debug模式下保持reboot后之前的eFuse操作依旧生效
+        mcureboot              # reboot
+
+- 基于此sample使用非一机一密方式进行正式provision时，J6B Plus Evm板子可以使用以下命令组合。
+
+.. attention:: J6B Plus Evm板子的eFuse需要使用GPIO进行上下电，因此在provision前后需要使用 `prov_eFusepwron` 、 `prov_eFusepwroff` 命令给eFuse上下电。正式provision会烧写eFuse硬件，不可恢复，请确保使用的eFuse map数据正确。
+
+.. code:: bash
+
+        prov_getlifecycle      # 获取当前lifecycle，当前lifecycle应该是0
+        prov_setmode 1         # 设置当前为normal模式
+        prov_eFusepwron        # 给eFuse上电
+        prov_startprov 0       # 准备使用非一机一密方式进行provision
+        prov_confirmstartprov  # 执行完prov_startprov指令后，需要再执行此指令确认进行provision
+        prov_eFusepwroff       # 给eFuse下电
+        prov_getlifecycle      # 获取当前lifecycle，当前lifecycle应该是4
+        mcureboot              # reboot
+
+- 基于此sample使用一机一密方式进行正式provision时，J6B Plus Evm板子可以使用以下命令组合。
+
+.. attention:: J6B Plus Evm板子的eFuse需要使用GPIO进行上下电，因此在provision前后需要使用 `prov_eFusepwron` 、 `prov_eFusepwroff` 命令给eFuse上下电。正式provision会烧写eFuse硬件，不可恢复，请确保使用的eFuse map数据正确。
+
+.. code:: bash
+
+        prov_getlifecycle      # 获取当前lifecycle，当前lifecycle应该是0
+        prov_setmode 1         # 设置当前为normal模式
+        prov_eFusepwron        # 给eFuse上电
+        prov_startprov 1       # 准备使用非一机一密方式进行provision
+        prov_confirmstartprov  # 执行完prov_startprov指令后，需要再执行此指令确认进行provision
+        prov_eFusepwroff       # 给eFuse下电
+        prov_getlifecycle      # 获取当前lifecycle，当前lifecycle应该是4
+        mcureboot              # reboot
+
+
+- 如果板端有recovery分区，provision功能要求板端已成功烧写A/B/R三个分区的镜像，否则provision功能可能会有异常。如果板端没有recovery分区，provision功能要求板端已成功烧写A/B两个分区的镜像，否则provision功能可能会有异常。
+- 当前provision功能使用分区名查找各分区参数，如果分区名有改动，需要修改以下宏。代码路径： ``Service/Provision/inc/Provision.h``。
 
 .. code:: c
 
@@ -588,10 +674,91 @@ MCU侧开始一机一密provision
         #define XSPI_MCU_B_NAME             ((uint8 *)"MCU_b")
         #define XSPI_RECOVERY_NAME          ((uint8 *)"recovery")
 
+.. _section-efusepwr:
+
+eFuse电源控制
+~~~~~~~~~~~~~~~~~~~
+
+- 在使用该sample进行provision操作时，由于过程中涉及eFuse的烧写，必须确保eFuse模块已稳定上电。请客户根据具体的板级电气设计，提前拉高相应的eFuse电源使能管脚，
+  并按照需求增加必要的上电延时，确保eFuse电源达到稳定状态后再执行后续操作。
+
+- 在此sample中，J6B Plus Evm使用扩展IO控制eFuse上下电，即下述宏。用户需要根据自己实现的硬件设计确认具体的IO。同时在此sample中，实现了Sam_OperateIO函数，用于控制GPIO状态。这个接口属于实现示例，用户需要根据实现情况参考此函数进行适配。
+  如果使用的是J6 MCU的GPIO，可以调用Dio_WriteChannel接口控制GPIO输出电平；如果使用的是扩展GPIO，需要参考TCA9539_WriteChannel实现扩展GPIO的控制驱动。
+
+.. code:: c
+
+        /*The GPIO number controls the eFuse power sequencing.It must be adapted to the actual hardware configuration.*/
+
+        #define SAM_EFUSE_POWER_IO    (75U)
+
+        /*
+        This function is a sample implementation.
+        If controlling the eFuse power via the MCU's GPIO, the correct pin ID (PinId) must be provided
+        according to the actual hardware configuration. If using expanded GPIO to control the eFuse power,
+        the expanded GPIO driver adaptation must be implemented independently.
+        */
+
+        static Std_ReturnType Sam_OperateIO(uint32 PinId, uint8 Level)
+        {
+                Std_ReturnType RetVal = E_NOT_OK;
+                if (Level == STD_LOW || Level == STD_HIGH)
+                {
+                        if (PinId < J6_GPIO_MCU_CHANNEL_NUM + J6_GPIO_AON_CHANNEL_NUM)
+                        {
+                                // coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+                                Dio_WriteChannel(PinId, Level);
+                                RetVal = E_OK;
+                        }
+                        else if (PinId < J6_GPIO_MCU_CHANNEL_NUM + J6_GPIO_AON_CHANNEL_NUM + TCA9539_CHANNEL_NUM * (uint8)TCA9539_DEVICE_MAX)
+                        {
+                                /*If using expanded GPIO to control the eFuse power, the expanded GPIO driver adaptation must be implemented independently.*/
+                                PinId -= J6_GPIO_MCU_CHANNEL_NUM + J6_GPIO_AON_CHANNEL_NUM;
+                                // coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+                                // coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+                                TCA9539_DEVICE DeviceId = (TCA9539_DEVICE)(PinId / 16U);
+                                // coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+                                uint8 TCA9539_PinId = PinId % 16U;
+                                RetVal = TCA9539_WriteChannel(DeviceId, TCA9539_PinId, Level);
+                        }
+                        else
+                        {
+                                RetVal = E_NOT_OK;
+                        }
+                }
+                return RetVal;
+        }
+
+
+- 在此sample中，控制eFuse上电后，delay 5ms后便认为硬件完成上电；控制eFuse下电后，delay 5ms后便认为硬件完成下电。
+
+.. attention:: 在实际量产中不推荐使用delay固定时长的方案，推荐使用ADC等方式检查硬件是否真正完成上下电。在确认硬件真正完成上下电后再执行后续流程。
+
+.. code:: c
+
+        /*
+        Power-on/off delay time.
+        Due to hardware characteristics, a delay is required after operating the GPIO
+        for power switching to ensure the power state transition is fully completed.
+        This waiting period must be adjusted according to the actual hardware.
+        It is recommended to use hardware such as ADC to verify power state completion, rather than relying solely on a fixed delay.
+        */
+        #define SAM_EFUSE_PWROP_DELAY (5*1000U)/*5000us*/
+
+- 在此sample中，对于J6B Plus Evm硬件使用 ``prov_eFusepwron`` 、 ``prov_eFusepwroff`` 实现eFuse上下电。在 ``prov_startprov`` 和 ``prov_confirmstartprov`` 命令里检查是否运行过 ``prov_eFusepwron`` ，只有运行过 ``prov_eFusepwron`` ，才允许继续provision。通过这种方式确保provision开始前eFuse已正确上电。用户也可以使用状态机等其他方案实现此逻辑。
+
+.. attention:: Provision运行前后需要确保eFuse供电状态正常，在确认硬件真正完成上下电后再执行后续流程。Provision和eFuse上下电示意：
+
+.. image:: ./media/mcu_prov/efuse_on_off_flow.png
+   :align: center
+   :alt: 
+
+- J6B支持从acore侧或MCU侧执行provision操作，但二者只能选其一，不允许同时从acore和MCU侧进行provision。
+
+
 更多
 ----------
 
-此Sample中MCU侧将功能放到了当前系统中Core0_OsTask_BswBg_10ms中。如果不使用此Sample功能，可以删除对应的函数。
+此sample中MCU侧将功能放到了当前系统中Core0_OsTask_BswBg_10ms中。如果不使用此sample功能，可以删除对应的函数。
 
 .. code:: c
 

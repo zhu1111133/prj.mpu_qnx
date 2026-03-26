@@ -1,0 +1,54 @@
+IVT and HSCP Packaging Tool Usage Steps
+=========================================
+
+The directory tree based on the software SDK is defined as follows:
+
+.. code:: shell
+
+   # hbbin directory
+   hbbin_Dir={sdk_dir}/hbbin/
+   # device configuration directory
+   config_Dir={sdk_dir}/device/horizon/j6/
+   # output directory, HR_TARGET_MODE can be debug or release
+   out_Dir={sdk_dir}/out/{HR_TARGET_MODE}-qnx-64/
+
+
+1. Confirm the flash model and create a json file; for example, if the flash is gd25, create a file named {hbbin_Dir}/fpt/hpack/configs/fpt_gd25.json. The file content must be modified according to the specific flash parameters and partition table.
+
+.. code:: shell
+
+   touch {hbbin_Dir}/fpt/hpack/configs/fpt_gd25.json
+
+2. In {config_Dir}/kconfigs/partition_Kconfig, change the default value of FLASH_MODEL to the flash model; the default is gd25.
+
+3. Enter {hbbin_Dir}/fpt/hpack/ and run ./mk_pkg.sh gd25 to generate the ivt and hscp image packages. The output image packages are located at: {out_Dir}/target/deploy/fpt/. For hpack environment setup, refer to :ref:`hpack tool usage<hpack tool usage>`.
+
+.. code:: shell
+
+    cd {hbbin_Dir}/fpt/hpack
+    ./mk_pkg.sh gd25
+
+
+4. Enter the {sdk_dir} directory and execute the following commands:
+
+
+.. code:: shell
+
+    cd {sdk_dir}
+    source build_tools/Compiler/qnx800/qnxsdp-env.sh
+    make lunch
+    source  envsetup.sh
+    bdm hbbin  # A full build must be done first; the full build command is bdall
+    bd img flash_disk
+
+
+
+5. The images are packaged into fpt.img and fpt_nose.img; the output images are in the following directory:
+
+
+.. code:: shell
+
+    {out_Dir}/target/product/img_packages
+
+
+6. Note: The current hpack is for engineering samples, not for mass production. For mass production, use the mass-production version of hpack.

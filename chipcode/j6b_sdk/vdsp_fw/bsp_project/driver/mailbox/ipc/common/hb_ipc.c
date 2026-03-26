@@ -77,7 +77,7 @@ static int32_t check_shm_cfg(const struct ipc_instance_info *cfg, int32_t instan
 #endif
 	return 0;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t custom_mode_check_param(const struct ipc_instance_info *cfg, int32_t instance)
 {
 	struct ipc_channel_info *chan;

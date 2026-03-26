@@ -1,11 +1,11 @@
 工具功能介绍
 ===============
 
-control-tool工具
+control-tool
 -------------------
 
 control-tool
-可以查阅/修改ISP的hardware寄存器，API参数及calibration-lut表参数。contorl-tool界面如下图所示，分别点击对应的框体即可进入对应的控制栏。由于不同的控制参数间具有关联性，故修改参数的方法见图像调试指南。该工具除保存上文介绍的calibration参数亦可保存hardware寄存器参数，api参数，方法同保存calibration方式，保存文件为json格式。寄存器参数保存为settings.json
+可以查阅/修改ISP的hardware寄存器，API参数及calibration-lut表参数。contorl-tool界面如下图所示，分别点击对应的框体即可进入对应的控制栏。该工具除保存上文介绍的calibration参数亦可保存hardware寄存器参数，api参数，方法同保存calibration方式，保存文件为json格式。寄存器参数保存为settings.json
 文件，api参数保存为api-values.json，该参数可在debug异常状态时使用。保存hardware寄存器参数，api参数保存示意如图所示，点击图标1，打开对话框，选择图标2对应的项。
 
 |image12|
@@ -40,7 +40,7 @@ control-tool界面示意图
 算法参数调整
 ~~~~~~~~~~~~~~~
 
-点击图中图标1（\*calibraiton）进入寄存器修改页，在图中图标2罗列了不同的calibration参数索引项，图中图标3为具体的calibration参数。点击（\ |image20|\ ）刷新calibration参数。用户可以点击（\ |image21|\ ）批量修改参数。批量修改页面用户点击load from text file导入本地txt中文件，点击reload重新更新参数，点击Apply将修改后的参数作用于系统。
+点击图中图标1（\*calibraition）进入寄存器修改页，在图中图标2罗列了不同的calibration参数索引项，图中图标3为具体的calibration参数。点击（\ |image20|\ ）刷新calibration参数。用户可以点击（\ |image21|\ ）批量修改参数。批量修改页面用户点击load from text file导入本地txt中文件，点击reload重新更新参数，点击Apply将修改后的参数作用于系统。
 
 |image22|
 
@@ -66,7 +66,7 @@ API参数调整
 多路切换操作示意图
 
 点击图中API选择LOGLIST页面，可以选择不同模块的不同打印等级。打印等级有DEBUG(D),
-INFO(I), NOTICE(N), WARING(W), ERROR(W), CTITICAL(C), ALERT(A), 不同状态。其中DEBUG打印所有LOG信息，NOTHING不打印任何信息。打印模块有AWB,
+INFO(I), NOTICE(N), WARNING(W), ERROR(E), CRITICAL(C), ALERT(A), 不同状态。其中DEBUG打印所有LOG信息，NOTHING不打印任何信息。打印模块有AWB,
 AE, IRIDIX等模块。当用户选中该模块且选中对应的打印等级会打印相应的LOG信息，用户可以根据需求选择不同模块和不同等级。
 
 |image27|
@@ -77,7 +77,7 @@ LOG打印控制操作示意图
 
 LOG打印示意图
 
-Control-tool页面重建
+control-tool页面重建
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 点击图中Upload New XML
@@ -95,7 +95,7 @@ Software API从本地导入command.json文件重建API页面和\*.calibration页
 页面重建示意图
 
 
-hbplayer工具
+hbplayer
 ---------------
 
 hbplayer版本以项目发布为准，版本向前兼容，高版本会包含更多的功能。hbplayer可以预览保存yuv及raw图像信息。工具界面示意如图所示。图中各配置选项的说明如表所示。
@@ -188,7 +188,7 @@ config)信息后点击apply，同时点击图标3选择需要查看的图片即�
 +----------------+-------------------------------+-------------------------------------------------------------------------------------------------------------------+
 | width          |                               | 图像宽度                                                                                                          |
 +----------------+-------------------------------+-------------------------------------------------------------------------------------------------------------------+
-| heigth         |                               | 图像高度                                                                                                          |
+| height         |                               | 图像高度                                                                                                          |
 +----------------+-------------------------------+-------------------------------------------------------------------------------------------------------------------+
 || stride        ||                              || pic\_raw 时使用，主要用于pic\_raw 每行后有若干nop 字符填充。                                                     |
 ||               ||                              ||                                                                                                                  |
@@ -275,7 +275,11 @@ hbplayer查看静态图像时支持简单的图像显示调整功能。点击图
 
 静态图像显示调整示意图
 
-hbplayer支持显示ISP的metadata参数。启动数据流，在板端执行“echo 1 > /sys/class/misc/ac_isp/param/metadata_2a_info“开启metadata信息采集。用户可以勾选需要显示的参数。同时点击“开始保存”会将metadata参数存入excel表格中。
+hbplayer支持显示ISP的metadata参数。启动数据流，在板端执行下面命令开启metadata信息采集。用户可以勾选需要显示的参数，同时点击“开始保存”会将metadata参数存入excel表格中。
+
+.. code:: bash
+
+        echo 1 > /sys/class/misc/ac_isp/param/metadata_2a_info
 
 |image42|
 

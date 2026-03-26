@@ -223,6 +223,10 @@ static RetCode InitializeVPU(Uint32 coreIdx, const Uint16* code,
         ret = ProductVpuReInit(coreIdx, (void *)s_pusBitCode[coreIdx],
             s_bitCodeSize[coreIdx]);
         if (ret == RETCODE_SUCCESS) {
+#if defined(SUPPORT_SW_UART) || defined(SUPPORT_SW_UART_V2)
+            create_sw_uart_thread(coreIdx);
+            usleep(500*1000);
+#endif
             LeaveLock(coreIdx);
             return RETCODE_CALLED_BEFORE;
         } else {

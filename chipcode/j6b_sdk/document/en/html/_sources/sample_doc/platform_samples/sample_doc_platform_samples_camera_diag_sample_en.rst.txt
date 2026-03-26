@@ -22,7 +22,7 @@ Diagnostic Function Description
 
 The camera peripheral diagnostics are implemented within libcam, with default diagnostic functionalities for some Sensor/Serdes/Poc devices already in place. Internally, these diagnostic functions are predefined and uniquely identified by `diag_id`, whose value is determined by the implementation of the diagnostic function and the actual usage of the hardware. It can describe a specific failure of a designated peripheral hardware. For its definition, see: :ref:`Diag id <camera_diag_id>`.
 
-The camera peripheral diagnostics defined here are implemented as a framework in the main libcam library, with specific peripheral diagnostics customized and implemented by individual Sensor/Deserial sub-libraries: according to the requirements of the main framework and the description in the peripheral functional safety manual, define the diagnostic node and register it with the main framework. For the specific implementation and development of camera diagnostics, please refer to: :doc:`Topic: Diagnostic Implementation and User Guide for Camera <../../j6_media_debug/camera/thematic/j6_media_debug_camera_thematic_diag_en>`.
+The camera peripheral diagnostics defined here are implemented as a framework in the main libcam library, with specific peripheral diagnostics customized and implemented by individual Sensor/Deserial sub-libraries: according to the requirements of the main framework and the description in the peripheral functional safety manual, define the diagnostic node and register it with the main framework. For the specific implementation and development of camera diagnostics, please refer to: :doc:`Camera Topic: Diagnostic Implementation and User Guide for Camera <../../j6_media_debug/camera/thematic/j6_media_debug_camera_thematic_diag_en>`.
 
 Users can customize and develop their own implementations based on actual application needs.
 
@@ -36,19 +36,18 @@ Code Location and Directory Structure
 The location of the camera diagnostic code in this sample is as follows:
 
 ============= ===================================================================================== ===========================================
-\              Description                                                                            Notes
-sample         camera diag
-Code location         {sdk_dir}hbre/camsys/libcam/src/diag
+\             Description                                                                           Notes
+sample        camera diag
+Code location {sdk_dir}hbre/camsys/libcam/src/diag                                                     
+Code struct   diag                                                                                  Camera diagnostic code
 
-               diag                                                                                   Camera diagnostic code
+              ├── cam_diag.c                                                                        Camera diagnostic main framework
 
-               ├── cam_diag.c                                                                         camera diagnostic main framework
+              ├── cam_diag_list.c                                                                   Implementation of diagnostic linked list
 
-               ├── cam_diag_list.c                                                                    Implementation of diagnostic linked list
+              ├── mon/                                                                              Diagnostic monitoring function implementation subdirectory
 
-               ├── mon/                                                                               Diagnostic monitoring function implementation subdirectory
-
-               └── report/                                                                            Subdirectory for implementing the diagnostic report function
+              └── report/                                                                           Subdirectory for implementing the diagnostic report function
 ============= ===================================================================================== ===========================================
 
 API Process Description
@@ -91,7 +90,7 @@ Here, the diagnostic report in libcam by default uses the diagnostic API for rep
     LIBS += -ldiaglib
 
 .. note::
-    More about Diagnosis api please refs to： :doc:`Diagnostic API <../../api/basic_api/api_basic_diagnosis_en>`。
+    More about Diagnosis API please refs to： :doc:`Diagnostic API <../../api/basic_api/api_basic_diagnosis_en>`。
 
 The sending of the aforementioned diagnostic report can be disabled by configuring the macro `CAM_CONFIG_LIBDIAG_EN` in the header file `libcam/src/inc/private/cam_config.h`:
 
@@ -106,7 +105,7 @@ Diagnostic Information Mapping
 
 The camera diagnosis is uniquely defined internally by `diag_id`. When reporting to the MCU or user, it can be mapped according to actual needs and converted into `module_id/event_id` for reporting.
 
-Currently, there is a set of default mapping relationships. For details, see: :ref:`Diagnostic Relationship in Diagnosis Report <camera_diag_mapping>`.
+Currently, there is a set of default mapping relationships. For details, see: :ref:`Mapping Relationship in Diagnosis Report <camera_diag_mapping>`.
 
 The default mapping relationship of this group consists of two parts, which can be modified according to actual needs: the BASE value of `module_id` defined by diagnostic type, is defined in `libcam/src/diag/report/report.h`:
 
@@ -219,7 +218,7 @@ If the diagnostic transmission function is enabled, the diagnostic information w
             return RetVal;
     }
 
-The above is an example of the implementation on the MCU side. For more details, see: :doc:`J6X FUSA error integration strategy <../../j6_safety/stl/j6_safty_stl_handler_strategy_en>`.
+The above is an example of the implementation on the MCU side. For more details, see: :doc:`J6X FUSA Error integration strategy <../../j6_safety/stl/j6_safty_stl_handler_strategy_en>`.
 
 .. _Test Usage:
 
@@ -285,10 +284,7 @@ With the diagnostic feature enabled, the handling of diagnostic reports supports
 
 .. code:: bash
 
-    # Execute before running. Select the diagnostic report mode (numeric): 0 – Not sent, recoverable (default)
-                                                                           1 – Sent, recoverable
-                                                                           2 – Not sent, non-recoverable
-                                                                           3 – Sent, non-recoverable
+    # Execute before running. Select the diagnostic report mode (numeric): 0 – Not sent, recoverable (default),1 – Sent, recoverable,2 – Not sent, non-recoverable,3 – Sent, non-recoverable
     
     export CAM_DIAG_REPORT=1
 

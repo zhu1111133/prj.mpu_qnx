@@ -46,7 +46,7 @@ extern const struct file_operations diag_dev_fops;
 extern void diag_inject_result_init(void);
 
 #define DIAG_RIGISTER_WAIT_TIME  1000 //ms
-#define DIAG_PERIODIC_WAIT_TIME  100 //ms
+#define DIAG_PERIODIC_WAIT_TIME  300 //ms
 
 #define DIAG_QNX_THREAD_SCHED_PRIORITY  70
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
@@ -123,8 +123,7 @@ struct hobot_diag_dev_os {
 static struct hobot_diag_dev_os osdiag;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static struct hobot_diag_dev_os osdiagdev;
-//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
-extern uint8_t diag_get_stl_phase(uint16_t module_id);
+
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t diag_qnx_handle_get_restart_status(unsigned long arg) {
     int32_t ret = 0;
@@ -238,11 +237,14 @@ void diag_notify_stl_period_info(void)
             continue;
         }
         error.module_id = diag_module_t->module_id;
+        if (diag_get_stl_phase(error.module_id) == (uint8_t)SELFCHECK_PHASE) {
+            continue;
+        }
         iofunc_attr_unlock(&osdiagdev.diag_cdev.iofunc_attr);
 
         ret = diag_module_t->periodic_check(diag_module_t->data, &error);
         if(ret != 0) {
-            osal_pr_warn("module_id [%d] periodic_check failed\n", diag_module_t->module_id);
+            diag_debug_info("module_id [%d] periodic_check failed\n", diag_module_t->module_id);
         }
         iofunc_attr_lock(&osdiagdev.diag_cdev.iofunc_attr);
     }
@@ -389,7 +391,7 @@ static int32_t fusa_qnx_stl_clear_cb(void *data, struct diag_cb_info* cb_info) {
 }
 
 
-void diag_wake_up_peiodic_notify(uint16_t module_id) {
+void diag_wake_up_period_notify(uint16_t module_id) {
     osal_atomic_set(&stl_wait_periodic_signal[module_id], 1);
     osal_wake_up(&stl_wait_periodic_notify[module_id]);
     return;
@@ -410,7 +412,7 @@ static int32_t fusa_qnx_stl_periodic_notify(void *data, struct diag_cb_info* cb_
             (osal_atomic_read(&stl_wait_periodic_signal[module_id]) == 1),
             DIAG_PERIODIC_WAIT_TIME);
     if (remain_time <= 0) {
-        osal_pr_warn("[%s, %d]: stl_wait_periodic_notify[%d] wait timeout!\n", __func__, __LINE__, cb_info->module_id);
+        diag_debug_info("[%s, %d]: stl_wait_periodic_notify[%d] wait timeout!\n", __func__, __LINE__, cb_info->module_id);
         ret_r = DIAG_EINVAL;
     } else {
         ret_r = DIAG_SUCC;
@@ -887,7 +889,7 @@ static int32_t diag_qnx_probe(struct platform_device *pdev)
         osal_pr_err("diag_probe failed\n");
         return ret;
     }
-
+	//coverity[cert_err33_c_violation:SUPPRESS]
     snprintf(osdiag.name, sizeof(osdiag.name), "diag_ipc");
     ret = qnx_drv_register_ops(&osdiag.diag_cdev, osdiag.name, 0, &diag_ipc_fops);
     if (ret != 0) {
@@ -921,6 +923,7 @@ int32_t diag_dev_res_init(void)
 {
     int32_t ret;
     diag_inject_result_init();
+	//coverity[cert_err33_c_violation:SUPPRESS]
     snprintf(osdiagdev.name, sizeof(osdiagdev.name), "diag_dev");
 
     ret = qnx_drv_register_ops(&osdiagdev.diag_cdev, osdiagdev.name, 0, &diag_dev_fops);
@@ -1020,6 +1023,7 @@ int32_t diag_rt_handle_thread_init(void)
 
     if (osal_thread_id(&g_diag_info->ncf_event_handle_thread) == 0U) {
         memset(&attr, 0, sizeof(attr));
+        //coverity[cert_err33_c_violation:SUPPRESS]
         snprintf(attr.name, sizeof(attr.name), "ncf_handler");
         attr.stack_size = FUSA_QNX_THREAD_STACK_SIZE;
         ret = osal_thread_init(&g_diag_info->ncf_event_handle_thread, &attr, diag_ncf_handler_thread, NULL);
@@ -1037,6 +1041,7 @@ int32_t diag_rt_handle_thread_init(void)
 
     if (osal_thread_id(&g_diag_info->cf_event_handle_thread) == 0U) {
         memset(&attr, 0, sizeof(attr));
+    	//coverity[cert_err33_c_violation:SUPPRESS]
         snprintf(attr.name, sizeof(attr.name), "cf_handler");
         attr.stack_size = FUSA_QNX_THREAD_STACK_SIZE;
         ret = osal_thread_init(&g_diag_info->cf_event_handle_thread, &attr, diag_cf_handler_thread, NULL);

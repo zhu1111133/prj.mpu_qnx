@@ -214,7 +214,11 @@ static ssize_t disabled_show(struct device *dev,
 {
 	if (buf == NULL)
 		return 0;
-	snprintf(buf, BUF_LEN, "%d\n", s_cpusbist->is_disabled);
+	int32_t ret = snprintf(buf, BUF_LEN, "%d\n", s_cpusbist->is_disabled);
+	if (ret <= 0) {
+		osal_pr_err("snprintf failed\n");
+		return 0;
+	}
 
 	return (ssize_t)strlen(buf);
 }
@@ -240,7 +244,11 @@ static ssize_t interval_show(struct device *dev,
 {
 	if (buf == NULL)
 		return 0;
-	snprintf(buf, BUF_LEN, "%d\n", s_cpusbist->interval);
+	int32_t ret = snprintf(buf, BUF_LEN, "%d\n", s_cpusbist->interval);
+	if (ret <= 0) {
+		osal_pr_err("snprintf failed\n");
+		return 0;
+	}
 
 	return (ssize_t)strlen(buf);
 }
@@ -276,7 +284,7 @@ static struct attribute *sbist_attributes[] = {
 static const struct attribute_group sbist_group = {
 	.attrs = sbist_attributes,
 };
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int __init hb_a520_sbist_probe(struct platform_device *pdev)
 {
 	int32_t ret = 0;
@@ -305,13 +313,23 @@ static int __init hb_a520_sbist_probe(struct platform_device *pdev)
 
 	/* create manager thread, bind it on main cpu and wake up it */
 	memset(&attr_main, 0, sizeof(attr_main));
-	snprintf(attr_main.name, sizeof(attr_main.name), "main_sbist");
+	ret = snprintf(attr_main.name, sizeof(attr_main.name), "main_sbist");
+	if (ret <= 0) {
+		osal_pr_err("snprintf failed\n");
+		return 0;
+	}
+
 	ret = osal_thread_init(&s_cpusbist->manager_thread, &attr_main, manage_thread_func, NULL);
 
 	/* create per cpu task */
 	for (index = 0; index < CORE_MAX_NUM; index++) {
 		memset(&attr_sbist, 0, sizeof(attr_sbist));
-		snprintf(attr_sbist.name, sizeof(attr_sbist.name), "cpusbist%u", index);
+		ret = snprintf(attr_sbist.name, sizeof(attr_sbist.name), "cpusbist%u", index);
+		if (ret <= 0) {
+			osal_pr_err("snprintf failed\n");
+			return -1;
+		}
+
 		ret = osal_complete_init(&s_cpusbist->sbist_complete[index]);
 		ret = osal_thread_init(&s_cpusbist->sbist_thread[index], &attr_sbist, cpusbist_thread_fun, &core_index[index]);
 	}

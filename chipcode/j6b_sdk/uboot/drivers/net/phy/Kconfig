@@ -321,4 +321,7 @@ config PHY_NCSI
 	bool "NC-SI based PHY"
 	depends on DM_ETH
 
+config PHY_YT
+	bool "Yotta Microelectronics Ethernet PHYs support"
+
 endif #PHYLIB

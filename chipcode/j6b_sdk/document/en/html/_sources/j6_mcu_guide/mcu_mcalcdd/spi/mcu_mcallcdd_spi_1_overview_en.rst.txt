@@ -17,12 +17,6 @@ Assumptions and Limitations
 * Support SPI as a slave
 * When the MCU side SPI is used as a slave, the rate is greater than 9M and only DMA mode can be used. It is recommended to use DMA mode. 
 * When an MCU operates as an SPI slave device, the communication clock is provided by the master device. Consequently, the slave must respond immediately to every data transfer request from the master. If using interrupt handling mode, it is necessary to ensure that the execution time of the SPI interrupt service program is sufficiently short. If the interrupt is blocked for too long and fails to process the data register in a timely manner, it will cause the receive buffer to overflow. Therefore, it is highly recommended to use the DMA transfer mode. This allows data to be moved automatically by hardware, thereby ensuring real-time communication and reliability.
-* When the MCU's SPI operates in 8-bit mode, it has the following limitations:
-
-
-  1. Maximum speed of 1 SPI parallel transceiver: 50M;
-  2. Maximum speed of 2 SPI parallel transceivers: 33.3M;
-
 * The J6X SPI peripheral supports only MSB;
 * The SPI SpiCsPolarity and spitimeclk2c configurations are not supported. SpiCsPolarity defaults to active-low.
 * After enabling the SPI SpiCsToggleEnable configuration,the CS pin will be pulled up after transferring a frame, and only the TRAILING mode is supported, not the LEADING mode.
@@ -33,7 +27,7 @@ Assumptions and Limitations
 Dependencies
 ---------------------------------------------------------------------
 
-- DET: Monitoring and reporting of DET module DIO module errors.
+- DET: The DET module monitors and reports errors in the SPI module.
 - COMMON: The COMMON module contains the common files/definitions required for all MCAL modules.
 - MCU: The MCU driver provides services for basic microcontroller initialization, shutdown, reset, and microcontroller specific functions required by other MCAL software modules.
 - DMA: DMA driver provides data transfer function.

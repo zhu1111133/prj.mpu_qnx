@@ -115,7 +115,7 @@ static inline bool queue_delayed_work(
 	if (1 == osal_timer_active(&dwork->timer)) {
 		return 0;
 	}
-	osal_timer_start(&dwork->timer, delay*1000u);
+	osal_timer_restart(&dwork->timer, delay*1000u);
 	return 1;
 }
 
@@ -282,6 +282,12 @@ struct hwspinlock* devm_hwspin_lock_request_specific(struct device *dev, uint32_
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_03
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	struct hwspinlock* hwlock = (struct hwspinlock*)calloc(sizeof(struct hwspinlock), 1);
+	if (hwlock == NULL) {
+		pr_err("alloc hwspinlock failed\n");
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_03
+		return ERR_PTR(-ENOMEM);
+	}
 
 	hwlock->lock_id = lock_id;
 	hwlock->timeout = 500; // unit: ms
@@ -306,11 +312,6 @@ static inline void hwspin_unlock_irqrestore(struct hwspinlock *hwlock, unsigned 
 		(void)hb_hwspinlock_unlock(hwlock->lock_id);
 	}
 }
-
-// irq
-#define enable_irq osal_enable_irq
-#define disable_irq osal_disable_irq
-#define disable_irq_nosync osal_disable_irq
 
 // task/thread
 #define TASK_RUNNING          0x00000000U
@@ -345,8 +346,22 @@ static inline struct task_struct* kthread_run(int32_t(*threadfn)(void*), void* d
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_03
 	struct task_struct *t = (struct task_struct *)calloc(sizeof(struct task_struct), 1);
+	int32_t ret = 0;
+	if (t == NULL) {
+		pr_err("alloc task_struct failed\n");
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_03
+		return ERR_PTR(-ENOMEM);
+	}
 	get_task_struct(t);
-	osal_thread_init(&t->th, &t->th_attr, threadfn, data);
+	ret = osal_thread_init(&t->th, &t->th_attr, threadfn, data);
+	if (ret != 0) {
+		put_task_struct(t);
+		pr_err("osal_thread_init failed, ret %d\n", ret);
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_03
+		return ERR_PTR(-EINVAL);
+	}
 	pthread_setname_np(t->th.handle, namefmt);
 	t->__state = TASK_RUNNING;
 	osal_thread_start(&t->th);
@@ -404,6 +419,14 @@ static inline struct file* filp_open(const char *filename, int flags, umode_t mo
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_03
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	struct file *fp = calloc(sizeof(struct file), 1);
+	if (fp == NULL) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		close(fd);
+		pr_err("alloc file struct failed\n");
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_03
+		return ERR_PTR(-ENOMEM);
+	}
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	fp->private_data = (void*)fd;
 	fp->f_pos = 0;

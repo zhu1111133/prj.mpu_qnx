@@ -91,6 +91,7 @@ TEE_Result TA_OpenSessionEntryPoint(uint32_t __unused param_types,
 }
 
 /**
+ * @NO{S06E05C04U}
  * @brief GP API, close a client session
  *
  * @param[in] session: pointer set by the Trusted Application in the function TA_OpenSessionEntryPoint for this session
@@ -192,6 +193,51 @@ static TEE_Result ta2tee_skcipher_param(TEE_Param params[4], uint32_t *algo, TEE
 	}
 }
 
+#define MAX_KEYID_SLOT 200u
+
+/**
+ * @NO{S06E05C04U}
+ * @brief Change keyid info
+ *
+ * @param[inout] key: pointer of the keyid
+ * @param[in] key_len: keyid lenth
+ *
+ * @retval TEE_SUCCESS: success
+ * @retval others: fail
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static TEE_Result crypto_add_magic_to_keyid(uint8_t *key, uint32_t __unused key_len)
+{
+	TEE_Result res = TEE_ERROR_GENERIC;
+	TEE_PropSetHandle h = TEE_HANDLE_NULL;
+	TEE_Identity id = { };
+
+	res = TEE_AllocatePropertyEnumerator(&h);
+	if (res)
+		return TEE_ERROR_STORAGE_NO_SPACE;
+
+	TEE_StartPropertyEnumerator(h, TEE_PROPSET_CURRENT_CLIENT);
+
+	res = TEE_GetPropertyAsIdentity(h, NULL, &id);
+	if (res) {
+		TEE_FreePropertyEnumerator(h);
+		return TEE_ERROR_BAD_PARAMETERS;
+	}
+
+	if (id.login != TEE_LOGIN_TRUSTED_APP) {
+		if (*(int64_t *)(void *)key < MAX_KEYID_SLOT) {
+			*(int64_t *)(void *)key = *(int64_t *)(void *)key + 2 * MAX_KEYID_SLOT;
+		}
+	}
+
+	TEE_FreePropertyEnumerator(h);
+
+	return res;
+}
+
 /**
  * @brief Allocate resources required for the skcipher operation
  *
@@ -217,7 +263,7 @@ static TEE_Result TA_skcipher_init(void *session, uint32_t param_types, TEE_Para
 	TEE_Result res;
 	uint32_t algo;
 	TEE_OperationMode mode;
-	const uint8_t *key;
+	uint8_t *key;
 	uint32_t key_len;
 	const uint8_t *iv;
 	uint32_t iv_len;
@@ -244,6 +290,11 @@ static TEE_Result TA_skcipher_init(void *session, uint32_t param_types, TEE_Para
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	iv = params[2].memref.buffer;
 	iv_len = params[2].memref.size;
+
+	res = crypto_add_magic_to_keyid(key, key_len);
+	if (res != TEE_SUCCESS) {
+		return res;
+	}
 
 	res = crypto_skcipher_init(ctx, algo, mode, key, key_len, iv, iv_len);
 	return res;

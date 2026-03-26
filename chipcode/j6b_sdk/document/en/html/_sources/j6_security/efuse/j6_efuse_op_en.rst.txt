@@ -1,28 +1,28 @@
-J6X Efuse Overall Introduction
+J6X eFuse Overall Introduction
 ==================================
 
-Efuse Overall Distribution
+eFuse Overall Distribution
 ----------------------------
 
 .. csv-table::
-    :header: "Bank Number", "Size(bit)", "Description", "Programming Owner", "Programming Method"
-    :widths: 15, 10, 30, 30, 30
+    :header: "Bank Number", "Size(bit)", "Description", "Programming Owner", "Programming Method", "Bank Authority Description"
+    :widths: 15, 10, 30, 30, 30, 30
 
-    "0-31", 1024, "Horizon area: customers can ignore", "Programmed by Horizon", "Programmed during ATE on production line"
-    "32-60", 928, "Customer area: see provision-tool user guide, efuse programming chapter", "Programmed by customer", "Customer uses Horizon provision-tool on production line"
-    "61-63", 96, "Life-cycle & anti-rollback number area", "No pre-programming required", "Customer calls Horizon API to advance life-cycle or anti-rollback number"
+    "0-32", 1056, "Horizon area: customers can ignore", "Programmed by Horizon", "Programmed during ATE on production line", "0-8: Readable; 9-32: No permission"
+    "33-60", 896, "Customer area: see provision_tool user guide, eFuse programming chapter", "Programmed by customer", "Customer uses Horizon provision_tool on production line", "33-48: writable; 49-58: readable and writable; 59-60: Readable"
+    "61-63", 96, "Life-cycle & anti-rollback number area", "No pre-programming required", "Customer calls Horizon API to advance life-cycle or anti-rollback number", "61: readable; 62-63: No permission"
 
-Note 1. J6X Efuse total size is 2048 bits, i.e. 64 banks. One bank contains 32 bits.
+Note 1. J6X eFuse total size is 2048 bits, i.e. 64 banks. One bank contains 32 bits.
 
-Note 2. Customer area totals 928 bits, of which 256 bits are truly available for user customization.
+Note 2. Customer area totals 896 bits, of which 256 bits are truly available for user customization.
 
 
-For detailed description and programming method of customer-area efuse, refer to :doc:`Provision-tool User Guide <../provision/index>`.
+For detailed description and programming method of customer-area eFuse, refer to :doc:`provision_tool User Manual <../provision/index>`.
 
-Efuse ChipId Example
+eFuse ChipId Example
 ---------------------
 
-Example showing ChipId distribution in EFUSE.
+Example showing ChipId distribution in eFuse.
 
 .. table::
 
@@ -54,12 +54,12 @@ Example showing ChipId distribution in EFUSE.
     |              |               |            |ChipId7[31:28]   |      0     |    
     +--------------+---------------+------------+-----------------+------------+
 
-J6X Efuse Usage
+J6X eFuse Usage
 ===================
 
-1. Efuse write and lock operations are irreversible; use related APIs with caution.
+1. eFuse write and lock operations are irreversible; use related APIs with caution.
 
-2. One Efuse bank corresponds to 32 bits (4 bytes), stored in little-endian, example below:
+2. One eFuse bank corresponds to 32 bits (4 bytes), stored in little-endian, example below:
 
 .. code:: c
 
@@ -67,16 +67,16 @@ J6X Efuse Usage
 
     uint32_t debug_key32[] ={0x4783eb94, 0x154c9fb8,0x19920aed,0xca974eb7};
 
-Efuse Library
+eFuse Library
 ----------------
 
 Header: hb_efuse.h
 
 Library: libefuse.so.1
 
-Description: libefuse.so.1 provides read/write interfaces for customer-area efuse.
+Description: libefuse.so.1 provides read/write interfaces for customer-area eFuse.
 
-Efuse API
+eFuse API
 ----------------
 
 hb_efuse_read
@@ -100,15 +100,15 @@ uint32_t hb_efuse_read(const uint32_t bank, uint32_t \*value);
 
 - Other: Read failed, as follows.
 
-- 0xFFFF0009 (TEE_ERROR_NOT_IMPLEMENTED): Read failed, efuse not ready.
+- 0xFFFF0009 (TEE_ERROR_NOT_IMPLEMENTED): Read failed, eFuse not ready.
 
 - 0xFFFF0001 (TEE_ERROR_ACCESS_DENIED): Read failed, no read permission.
 
-- 0xFFFF0006 (TEE_ERROR_BAD_PARAMETERS): Read failed, not reached efuse read stage, e.g. IPC failure.
+- 0xFFFF0006 (TEE_ERROR_BAD_PARAMETERS): Read failed, not reached eFuse read stage, e.g. IPC failure.
 
 【Description】
 
-Read value of the specified Efuse bank. Due to limited Efuse endurance, hardware copies Efuse values to Autosense at boot; software can read Autosense directly.
+Read value of the specified eFuse bank. Due to limited eFuse endurance, hardware copies eFuse values to Autosense at boot; software can read Autosense directly.
 
 【Example】
 
@@ -125,10 +125,10 @@ Read value of the specified Efuse bank. Due to limited Efuse endurance, hardware
         res = hb_efuse_read(bank_num, &bank_value);
         if(res != 0)
         {
-            printf("efuse rd  fail,res=0x%x\n",res);
+            printf("eFuse rd  fail,res=0x%x\n",res);
             return res;
         }
-        printf("efuse rd=0x%x success\n",bank_value);
+        printf("eFuse rd=0x%x success\n",bank_value);
         return res;
     }
 
@@ -153,15 +153,15 @@ uint32_t hb_efuse_write(const uint32_t bank, const uint32_t value);
 
 - Other: Write failed, as follows.
 
-- 0xFFFF0009 (TEE_ERROR_NOT_IMPLEMENTED): Write failed, efuse not ready.
+- 0xFFFF0009 (TEE_ERROR_NOT_IMPLEMENTED): Write failed, eFuse not ready.
 
 - 0xFFFF0001 (TEE_ERROR_ACCESS_DENIED): Write failed, no write permission.
 
-- 0xFFFF0006 (TEE_ERROR_BAD_PARAMETERS): Write failed, not reached efuse write stage, e.g. IPC failure.
+- 0xFFFF0006 (TEE_ERROR_BAD_PARAMETERS): Write failed, not reached eFuse write stage, e.g. IPC failure.
 
 【Description】
 
-Write to the specified Efuse bank. Efuse writes are irreversible; use only when absolutely certain.
+Write to the specified eFuse bank. eFuse writes are irreversible; use only when absolutely certain.
 
 【Example】
 
@@ -178,10 +178,10 @@ Write to the specified Efuse bank. Efuse writes are irreversible; use only when 
         res = hb_efuse_write(bank_num, bank_value);
         if(res != 0)
         {
-            printf("efuse wr bank(%d) fail,res=0x%x\n",bank_num,res);
+            printf("eFuse wr bank(%d) fail,res=0x%x\n",bank_num,res);
             return res;
         }
-        printf("efuse wr bank(%d) val=0x%x success\n",bank_num,bank_value);
+        printf("eFuse wr bank(%d) val=0x%x success\n",bank_num,bank_value);
         return res;
     }
 
@@ -223,10 +223,10 @@ Lock the specified bank; after success the bank cannot be written again. Lock is
         res = hb_efuse_lock(bank_num);
         if(res != 0)
         {
-            printf("efuse lock bank(%d) fail,res=0x%x\n",bank_num,res);
+            printf("eFuse lock bank(%d) fail,res=0x%x\n",bank_num,res);
             return res;
         }
-        printf("efuse lock bank(%d) success\n",bank_num);
+        printf("eFuse lock bank(%d) success\n",bank_num);
         return res;
     }
 
@@ -239,7 +239,7 @@ uint32_t hb_efuse_get_lock_status(const uint32_t bank, uint32_t \*status);
 
 【Parameters】
 
-- [IN] bank: Efuse bank number.
+- [IN] bank: eFuse bank number.
 
 - [OUT] status: Address to store lock status.
 
@@ -271,10 +271,10 @@ Get lock status of the specified bank.
         res = hb_efuse_get_lock_status(bank_num, &value);
         if(res != 0)
         {
-            printf("efuse get lockstatus bank(%d) fail,res=0x%x\n",bank_num,res);
+            printf("eFuse get lockstatus bank(%d) fail,res=0x%x\n",bank_num,res);
             return res;
         }
-        printf("efuse get lockstatus bank(%d)=(0x%x) success\n",bank_num,value);
+        printf("eFuse get lockstatus bank(%d)=(0x%x) success\n",bank_num,value);
 
         return res;
     }
@@ -324,7 +324,6 @@ Write host firmware anti-rollback number; authentication required. Irreversible 
 
     #include <hb_efuse.h>
 
-    uint8_t hsm_debug_ktk_key[] = {0x94,0xeb,0x83,0x47,0xb8,0x9f,0x4c,0x15,0xed,0x0a,0x92,0x19,0xb7,0x4e,0x97,0xca};
     uint8_t hsm_debug_ktk_iv[] = {0xd6,0x9b,0xca,0xee,0xc3,0x92,0xaf,0x9a,0x54,0x86,0xde,0xee};
     uint8_t hsm_debug_nouce[] =  {0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44,
 				0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44};
@@ -402,7 +401,7 @@ uint32_t hb_efuse_get_permissions(const uint32_t bank, uint32_t \*permission);
 
 【Parameters】
 
-- [IN] bank: Efuse bank number.
+- [IN] bank: eFuse bank number.
 
 - [OUT] permission: Address to store bank permission.
 
@@ -434,10 +433,10 @@ Get access permission of the specified bank.
         res = hb_efuse_get_permissions(bank_num, &value);
         if(res != 0)
         {
-            printf("efuse get perm bank(%d) fail,res=0x%x\n",bank_num,res);
+            printf("eFuse get perm bank(%d) fail,res=0x%x\n",bank_num,res);
             return res;
         }
-        printf("efuse get perm bank(%d)=(0x%x) success\n",bank_num,value);
+        printf("eFuse get perm bank(%d)=(0x%x) success\n",bank_num,value);
 
         return res;
     }
@@ -471,12 +470,12 @@ uint32_t hb_efuse_destroy_key(uint8_t \*nouce, uint32_t nouce_size,
 
 - 0: Success.
 
-- Other: Failed to destroy efuse key.
+- Other: Failed to destroy eFuse key.
 
 
 【Description】
 
-Destroy key in efuse; authentication required. Once executed software cannot boot and device is bricked; use only when absolutely certain.
+Destroy key in eFuse; authentication required. Once executed software cannot boot and device is bricked; use only when absolutely certain.
 
 【Example】
 
@@ -484,7 +483,6 @@ Destroy key in efuse; authentication required. Once executed software cannot boo
 
     #include <hb_efuse.h>
     
-    uint8_t hsm_debug_ktk_key[] = {0x94,0xeb,0x83,0x47,0xb8,0x9f,0x4c,0x15,0xed,0x0a,0x92,0x19,0xb7,0x4e,0x97,0xca};
     uint8_t hsm_debug_ktk_iv[] = {0xd6,0x9b,0xca,0xee,0xc3,0x92,0xaf,0x9a,0x54,0x86,0xde,0xee};
     uint8_t hsm_debug_nouce[] =  {0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44,
 				0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44};
@@ -506,6 +504,62 @@ Destroy key in efuse; authentication required. Once executed software cannot boo
 
         return res;
     }
+
+hb_efuse_get_uid
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【Function Declaration】
+
+uint32_t hb_efuse_get_uid(uint8_t \*uid_buf, uint8_t uid_buf_len);
+
+【Parameters】
+
+- [OUT] uid_buf: A buffer used to return the obtained unique ID.
+
+- [IN] uid_buf_len: The length of the buffer used to retrieve the unique ID.
+
+..
+
+【Return】
+
+- 0: Success.
+
+- Other: get unique id failed.
+
+
+【Description】
+
+get device unique id。
+
+【Example】
+
+.. code:: c
+
+    #include <stdbool.h>
+    #include <stdio.h>
+    #include <hb_efuse.h>
+
+    int main(int32_t argc, char *argv[])
+    {
+        uint32_t res;
+        uint32_t buf[4];
+        int i;
+
+        res = hb_efuse_get_uid((uint8_t *)buf, 16);
+        if(res != 0)
+        {
+            printf("hb_efuse_get_uid fail,res=0x%x\n",res);
+            return res;
+        }
+        printf("hb_efuse_get_uid success uid: 0x");
+        for (i = 0; i < 4; i++) {
+            printf("%08x", buf[i]);
+        }
+        printf("\n");
+
+        return res;
+    }
+
 
 Autosense Library
 ------------------
@@ -543,7 +597,7 @@ uint32_t hb_autosense_read(const uint32_t bank, uint32_t \*value);
 
 【Description】
 
-Read value of the specified Autosense bank. Due to limited Efuse endurance, hardware copies Efuse values to Autosense at boot; software can read Autosense directly.
+Read value of the specified Autosense bank. Due to limited eFuse endurance, hardware copies eFuse values to Autosense at boot; software can read Autosense directly.
 
 【Example】
 

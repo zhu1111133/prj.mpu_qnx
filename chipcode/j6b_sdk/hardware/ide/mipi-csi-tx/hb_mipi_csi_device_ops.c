@@ -20,6 +20,9 @@
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 #include "hobot_j6p_rst.h"
 #endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#include "hobot_j6b_rst.h"
+#endif
 
 #ifdef  MIPI_PRINT_INFO
 #undef MIPI_PRINT_INFO
@@ -129,6 +132,81 @@ static struct intr_mask_t g_intr_mask[] = {
 };
 
 static osal_spinlock_t csi_io_lock;
+
+
+struct mipi_tx_lanerate_table_s {
+	uint32_t lower;	/*lowe boundary of birate range*/
+	uint32_t upper;	/*upper boundary of birate range*/
+	uint32_t val;	/*value of field*/
+};
+
+/* Refer to Table A-4 High-Speed Transition Times */
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],  ## violation reason SYSSW_V_8.9_03
+static struct mipi_tx_lanerate_table_s val_phy_stop_wait_time_reg[] = {
+	{2450,	2500, 67},
+	{2400,	2450, 66},
+	{2350,	2400, 66},
+	{2300,	2350, 65},
+	{2250,	2300, 63},
+	{2200,	2250, 62},
+	{2150,	2200, 61},
+	{2100,	2150, 59},
+	{2050,	2100, 58},
+	{2000,	2050, 56},
+	{1950,	2000, 56},
+	{1900,	1950, 55},
+	{1850,	1900, 54},
+	{1800,	1850, 54},
+	{1750,	1800, 53},
+	{1700,	1750, 53},
+	{1650,	1700, 53},
+	{1600,	1650, 52},
+	{1550,	1600, 52},
+	{1500,	1550, 52},
+	{1450,	1500, 49},
+	{1400,	1450, 49},
+	{1350,	1400, 47},
+	{1300,	1350, 46},
+	{1250,	1300, 45},
+	{1200,	1250, 43},
+	{1150,	1200, 42},
+	{1100,	1150, 39},
+	{1050,	1100, 38},
+	{1000,	1050, 38},
+	{950,	1000, 36},
+	{900,	950,  35},
+	{850,	900,  32},
+	{800,	850,  32},
+	{750,	800,  31},
+	{700,	750,  29},
+	{650,	700,  28},
+	{600,	650,  27},
+	{550,	600,  26},
+	{500,	550,  24},
+	{450,	500,  23},
+	{400,	450,  21},
+	{350,	400,  20},
+	{325,	350,  18},
+	{300,	325,  19},
+	{275,	300,  18},
+	{250,	275,  17},
+	{235,	250,  16},
+	{220,	235,  15},
+	{205,	220,  13},
+	{190,	205,  13},
+	{180,	190,  13},
+	{170,	180,  13},
+	{160,	170,  13},
+	{150,	160,  13},
+	{140,	150,  12},
+	{130,	140,  11},
+	{120,	130,  11},
+	{110,	120,  11},
+	{100,	110,  11},
+	{90,	100,  10},
+	{80,	90,   10},
+	{0,	80,   10},
+};
 
 static uint32_t mipi_csi_dev_read_reg(uint32_t id, void *regbase, enum mipi_csi_dev_reg_name reg)
 {
@@ -257,14 +335,41 @@ static void mipi_csi_dev_irq_disable(uint32_t id, void *regbase)
 		mipi_csi_dev_write_reg(id, regbase, g_intr_mask[i].reg, temp);
 	}
 }
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
-void mipi_csi_dev_cmm_ctrl(uint32_t id, uint32_t on_off)
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+void mipi_csi_dev_cmm_assert_ctrl(uint32_t id, uint32_t on_off)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	uint32_t cmm_reg[] = {RST_IDX_CMM_MIPI_TX0_LANEBYTE , RST_IDX_CMM_MIPI_TX1_LANEBYTE};
+#else
+	uint32_t cmm_reg[] = {RST_IDX_CMM_MIPI_TX0_LANEBYTE};
+#endif
 
 	hb_reset_notify(cmm_reg[id], on_off);
 }
 #endif
+
+static uint32_t mipi_csi_dev_get_phy_stop_wait_time(uint32_t id, uint16_t mipiclk, uint16_t lanenum)
+{
+	uint16_t lanerate = mipiclk / lanenum;
+	uint32_t phy_stop_wait_time = 0;
+	uint16_t i;
+
+	if (lanenum == 1U) {
+		return 0;
+	}
+
+	for (i = 0; i < sizeof(val_phy_stop_wait_time_reg) / sizeof(struct mipi_tx_lanerate_table_s); i++) {
+		if ((lanerate >= val_phy_stop_wait_time_reg[i].lower) &&
+		    (lanerate <= val_phy_stop_wait_time_reg[i].upper)) {
+			phy_stop_wait_time = val_phy_stop_wait_time_reg[i].val;
+			return phy_stop_wait_time;
+		}
+	}
+
+	MIPI_ERR("[TX%d]can't find correct phy_stop_wait_time!", id);
+	return 0;
+}
+
 /**
  * @brief mipi_csi_dev_get_hline : get hline time in vpg mode
  *
@@ -590,8 +695,8 @@ static int32_t mipi_csi_dev_start(uint32_t id, void *regbase, struct mipi_csi_de
 			return ret;
 		}
 	}
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
-	mipi_csi_dev_cmm_ctrl(id, 0);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	mipi_csi_dev_cmm_assert_ctrl(id, 0);
 #endif
 	/* Configure the High-Speed clock */
 	if (config->lpclk_mode)
@@ -605,8 +710,17 @@ static int32_t mipi_csi_dev_start(uint32_t id, void *regbase, struct mipi_csi_de
 
 	if (csi_priv[id].fusa_ops.fusa_clear != NULL)
 		csi_priv[id].fusa_ops.fusa_clear(id);
-	if (csi_priv[id].fusa_ops.fusa_start != NULL)
-		csi_priv[id].fusa_ops.fusa_start(id, 0U);
+	if (csi_priv[id].fusa_ops.fusa_start != NULL) {
+
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+		// j6b enable all fusa when set idi_enable flag, because idi_enable register moved to cam_top
+		// otherwise， only enable fusa mask other than idi path
+		if (config->idi_enable == 1U)
+			csi_priv[id].fusa_ops.fusa_start(id, 1U);
+		else
+#endif
+			csi_priv[id].fusa_ops.fusa_start(id, 0U);
+}
 
 	return 0;
 }
@@ -614,6 +728,7 @@ static int32_t mipi_csi_dev_start(uint32_t id, void *regbase, struct mipi_csi_de
 static int32_t mipi_csi_dev_connector_start(uint32_t id, void *regbase, struct mipi_csi_dev_cfg_t *config)
 {
 	int32_t ret = 0;
+	int32_t i = 0;
 
 	if (BIT(MIPI_CSI_DEV_STOP) != csi_priv[id].status && BIT(MIPI_CSI_DEV_INIT) != csi_priv[id].status) {
 		MIPI_WARN("[P%d]mipi dev can't start, because status=0x%x\n", id, csi_priv[id].status);
@@ -621,6 +736,12 @@ static int32_t mipi_csi_dev_connector_start(uint32_t id, void *regbase, struct m
 	}
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 #if IS_ENABLED(CONFIG_HOBOT_IDE_WRAPPER)
+	//1. mask all vc, Avoid conflicts by vin data
+	for (i = 0; i < (int32_t)VC_ID_MAX; i++) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		hb_ide_wrapper_idi_vc_mask(id, i, 1);
+	}
+	// 2. change to idi, avoid ipi overflow
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	ret = hb_ide_wrapper_path_cfg((uint32_t)id, TX_IDI, (int8_t)RGB2YUV_OUT_DT_YUV422_8BIT, 0);	//close ipi wait phy stop
 	if (0 != ret) {
@@ -653,6 +774,7 @@ static int32_t mipi_csi_dev_connector_start(uint32_t id, void *regbase, struct m
 	}
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 #if IS_ENABLED(CONFIG_HOBOT_IDE_WRAPPER)
+	// 3. change to ipi, streamon
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	ret = hb_ide_wrapper_path_cfg((uint32_t)id, TX_IPI, (int8_t)RGB2YUV_OUT_DT_YUV422_8BIT, 0);
 	if (0 != ret) {
@@ -687,8 +809,8 @@ static int32_t mipi_csi_dev_stop(uint32_t id, void *regbase)
 		return 0;
 	}
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
-	mipi_csi_dev_cmm_ctrl(id, 1);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	mipi_csi_dev_cmm_assert_ctrl(id, 1);
 #endif
 
 	if (csi_priv[id].fusa_ops.fusa_stop != NULL)
@@ -911,6 +1033,7 @@ static void mipi_csi_dev_dphy_reset(uint32_t id)
 static int32_t mipi_csi_dev_init(uint32_t id, void *regbase, void *phy_regbase, struct mipi_csi_dev_cfg_t *config)
 {
 	int32_t ret = 0;
+	uint32_t phy_stop_wait_time = 0;
 	int32_t i;
 
 	if (BIT(MIPI_CSI_DEV_STOP) != csi_priv[id].status && BIT(MIPI_CSI_DEV_DEINIT) != csi_priv[id].status) {
@@ -933,8 +1056,9 @@ static int32_t mipi_csi_dev_init(uint32_t id, void *regbase, void *phy_regbase, 
 	/* Configure PPI width */
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY_MODE_F_TXDATAWIDTHHS, TXDATAWIDTH_8BIT);
 #endif
-	/* Configure the number of lanes */
-	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_PHY_IF_CFG, ((uint32_t)config->lanes - (uint32_t)1U));
+	/* Configure PHY_IF */
+	phy_stop_wait_time = mipi_csi_dev_get_phy_stop_wait_time(id, config->mipiclk, config->lanes);
+	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_PHY_IF_CFG, ((uint32_t)config->lanes - (uint32_t)1U) | (phy_stop_wait_time << 8U));
 
 	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_CLKMGR_CFG, CLKMGR_RAISE);
 
@@ -943,7 +1067,7 @@ static int32_t mipi_csi_dev_init(uint32_t id, void *regbase, void *phy_regbase, 
 		MIPI_ERR("[P%d]mipi dev initialize error!\n", id);
 		return ret;
 	}
-#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	if (csi_priv[id].gp_lanebyte_clk != NULL) {
 		//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		clk_set_rate(csi_priv[id].gp_lanebyte_clk, (config->mipiclk  / config->lanes / 8UL) * 1000UL * 1000UL);

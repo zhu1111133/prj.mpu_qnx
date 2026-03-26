@@ -658,7 +658,7 @@ static s32 stitch_device_node_init(struct hobot_stitch_dev *sth)
 		sth->vps_device[j].vnode = vnode;
 		sth->vps_device[j].max_ctx = (s32)MAX_STH_PROCESS_FLOW;
 		sth->vps_device[j].iommu_dev = &sth->pdev->dev;
-		sprintf(name, "stitch%d_ich%d", vnode->hw_id, j);
+		(void)sprintf(name, "stitch%d_ich%d", vnode->hw_id, j);
 #ifdef __linux__
 		sth->vps_device[j].osdev.owner = THIS_MODULE;
 #elif defined(__QNX__)
@@ -688,7 +688,7 @@ static s32 stitch_device_node_init(struct hobot_stitch_dev *sth)
 #elif defined(__QNX__)
 	sth->vps_device[STH_MAX_DEVICE - 1u].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
-	sprintf(name, "stitch%d_och", vnode->hw_id);
+	(void)sprintf(name, "stitch%d_och", vnode->hw_id);
 	ret = vio_register_device_node(name, &sth->vps_device[STH_MAX_DEVICE - 1u]);
 	if (ret < 0) {
 		sth_err("register cap device node fail, ret = %d", ret);
@@ -873,7 +873,7 @@ static s32 hobot_stitch_remove(struct platform_device *pdev)/*PRQA S 3673*/
 void *stitch_thread(void *arg)
 {
 	u32 index;
-	static char sth_of_node[STITCH_MAX_NUM][32] = {"videostitch"};
+	static char sth_of_node[STITCH_MAX_NUM + 1][32] = {"videostitch"};
 	struct platform_device *pdev = NULL;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct camsys_thread_entity* sth_entity = (struct camsys_thread_entity *)arg;

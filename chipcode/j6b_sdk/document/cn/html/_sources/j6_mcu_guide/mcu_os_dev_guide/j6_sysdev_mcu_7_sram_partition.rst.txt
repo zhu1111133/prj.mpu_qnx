@@ -26,7 +26,7 @@ SRAM区域调整
 
 .. image:: media/j6b_bin_addr.png
 
-这个地址在编译流程的最后用于注入mcu版本号。地址不匹配会导致mcu镜像无法正确运行。
+这个地址在编译流程的最后用于注入MCU版本号。地址不匹配会导致MCU镜像无法正确运行。
 
 .. attention::
 
@@ -91,7 +91,7 @@ LOG区域调整
 
     LOG区域要扩充，那么SBL区域也要同时变动，SBL的修改请参考 :ref:`SBL区域调整 <SBL区域调整>`。
 
-LOG区域的8K，按照规划，前6K用来存放Log，1K用来存Index，1K给Shell输入命令使用。所以涉及到Log和Shell相关的代码文件修改。
+LOG区域的8KB，按照规划，前6KB用来存放Log，1KB用来存Index，1KB给Shell输入命令使用。所以涉及到Log和Shell相关的代码文件修改。
 
 Log代码修改
 ^^^^^^^^^^^^^^^^^^^^^^^^^^

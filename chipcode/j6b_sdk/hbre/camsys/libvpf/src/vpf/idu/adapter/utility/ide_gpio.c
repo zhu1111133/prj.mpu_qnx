@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***
  *                     COPYRIGHT NOTICE
  *            Copyright (C) 2019 -2023, Horizon Robotics Co., Ltd.
@@ -188,7 +189,7 @@ int32_t ide_gpio_set_dir(uint32_t gpio, uint32_t out_flag)
 	disp_log("set gpio %d dir %d\n", gpio, out_flag);
 	return HB_DISP_SUCCESS;
 #endif
-	snprintf(buf, sizeof(buf), SYSFS_GPIO_DIR  "/gpio%d/direction", gpio);
+	(void)snprintf(buf, sizeof(buf), SYSFS_GPIO_DIR  "/gpio%d/direction", gpio);
 
 	fd = open(buf, O_WRONLY);
 	if (fd < 0) {
@@ -222,7 +223,7 @@ int32_t ide_gpio_set_value(uint32_t gpio, uint32_t value)
 	disp_log("set gpio %d value %d\n", gpio, value);
 	return HB_DISP_SUCCESS;
 #endif
-	snprintf(buf, sizeof(buf), SYSFS_GPIO_DIR "/gpio%d/value", gpio);
+	(void)snprintf(buf, sizeof(buf), SYSFS_GPIO_DIR "/gpio%d/value", gpio);
 
 	fd = open(buf, O_WRONLY);
 	if (fd < 0) {
@@ -258,7 +259,7 @@ int32_t ide_gpio_get_value(uint32_t gpio, uint32_t *value)
 	disp_log("get gpio %d value\n", gpio);
 	return HB_DISP_SUCCESS;
 #endif
-	snprintf(buf, sizeof(buf), SYSFS_GPIO_DIR "/gpio%d/value", gpio);
+	(void)snprintf(buf, sizeof(buf), SYSFS_GPIO_DIR "/gpio%d/value", gpio);
 
 	fd = open(buf, O_RDONLY);
 	if (fd < 0) {
@@ -297,7 +298,7 @@ int32_t ide_gpio_set_edge(uint32_t gpio, char *edge)
 	int32_t fd;
 	char buf[IDE_GPIO_MAX_BUF];
 
-	snprintf(buf, sizeof(buf), SYSFS_GPIO_DIR "/gpio%d/edge", gpio);
+	(void)snprintf(buf, sizeof(buf), SYSFS_GPIO_DIR "/gpio%d/edge", gpio);
 
 	fd = open(buf, O_WRONLY);
 	if (fd < 0) {

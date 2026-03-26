@@ -1,7 +1,7 @@
 This document mainly introduces the cryptographic algorithms used for cybersecurity in the J6X main domain, including the types of algorithms supported by J6X, usage methods, and sample code.
 
 The cryptographic algorithms in J6X are divided into three categories: those provided by the Arm Cryptographic Extension (hereinafter referred to as ARM-CE), those provided by the Hardware Security Module (hereinafter referred to as HSM), and those from the software algorithm library in OP-TEE.
-Among them, ARM-CE provides AES symmetric encryption/decryption and SHA2 hash algorithms within the OS. The HSM includes hsm crypto, which supports symmetric algorithms, hash algorithms, asymmetric algorithms, and key agreement algorithms using the hardware encryption/decryption engine. Users can call HSM algorithms using hsm crypto or libhb_crypto. The libhb_crypto supplements additional algorithm types, such as ECIES. The software algorithm library in OP-TEE is libtomcrypt.
+Among them, ARM-CE provides AES symmetric encryption/decryption and SHA2 HASH algorithms within the OS. The HSM includes hsm crypto, which supports symmetric algorithms, HASH algorithms, asymmetric algorithms, and key agreement algorithms using the hardware encryption/decryption engine. Users can call HSM algorithms using hsm crypto or libhb_crypto. The libhb_crypto supplements additional algorithm types, such as ECIES. The software algorithm library in OP-TEE is libtomcrypt.
 
 Supported Algorithms
 ======================================================================================================
@@ -100,7 +100,7 @@ HSM
                     <td>AES</td>
                     <td>cbc(aes)、ecb(aes)、ctr(aes)、xts(aes)、cfb(aes)、ofb(aes)</td>
                     <td>/</td>
-                    <td rowspan="11">openssl</td>
+                    <td rowspan="11">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>SM4</td>
@@ -111,12 +111,12 @@ HSM
                     <td rowspan="2">Authenticated encryption algorithm</td>
                     <td>CCM</td>
                     <td>ccm-aes、ccm-sm4</td>
-                    <td>Maximum AAD length: 1 KB; IV length: 7-13 bytes; Tag length: 4, 6, 8, 10, 12, 14, and 16 bytes</td>
+                    <td>The AAD length is ≤ 1KB, the IV length supports 7-13 bytes, and the tag length supports 4, 6, 8, 10, 12, 14, and 16 bytes</td>
                 </tr>
                 <tr>
                     <td>GCM</td>
                     <td>gcm-aes、gcm-sm4</td>
-                    <td>Maximum AAD length: 1 KB; IV length: 12 bytes; Tag length: 12-16 bytes</td>
+                    <td>The AAD length is ≤ 1KB, the IV length supports 12 bytes, and the tag length supports 12-16 bytes</td>
                 </tr>
                 <tr>
                     <td rowspan="3">Hash algorithm</td>
@@ -166,7 +166,7 @@ HSM
                     <td>RSA encryption and decryption</td>
                     <td>rsa-v1.5-es、rsa-oaep-sha256、rsa-oaep-sha384、rsa-oaep-sha512</td>
                     <td>/</td>
-                    <td rowspan="3">openssl</td>
+                    <td rowspan="3">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>RSA signature and verification</td>
@@ -188,7 +188,7 @@ HSM
                     <td>ED25519</td>
                     <td>ed25519、ed25519ph、ed25519ctx</td>
                     <td>Maximum signature length: 1KB</td>
-                    <td rowspan="4">openssl</td>
+                    <td rowspan="4">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>ED448</td>
@@ -210,7 +210,7 @@ HSM
                     <td>ECDH</td>
                     <td>ecdh-p256、ecdh-p384、ecdh-p521</td>
                    <td>/</td>
-                    <td rowspan="4">openssl</td>
+                    <td rowspan="4">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>X25519</td>
@@ -263,7 +263,7 @@ OP-TEE
                     <td>x25519</td>
                     <td>/</td>
                     <td>/</td>
-                    <td rowspan="2">openssl</td>
+                    <td rowspan="2">OpenSSL</td>
                 </tr>
             </table>
          </body>
@@ -308,29 +308,25 @@ Symmetric Algorithms
                 uint8_t *dst)
    {
             struct armce_aes_cbc_ctx *ctx;
-            int ret = armce_aes_cbc_alloc_ctx(struct armce_aes_cbc_ctx **ctx);
+            int ret = armce_aes_cbc_alloc_ctx(&ctx);
             if (ret)
                 return ret;
-            int ret = armce_aes_cbc_init(struct armce_aes_cbc_ctx *ctx,
-                                    int mode, const uint8_t *key1,
-                                    size_t key1_len,
-                                    const uint8_t *iv, size_t iv_len);
+            ret = armce_aes_cbc_init(ctx, mode, key1, key1_len,
+                                    iv, iv_len);
             if (ret)
                 return ret;
-            ret = armce_aes_cbc_update(struct armce_aes_cbc_ctx *c,
-                                     const uint8_t *data, size_t len,
-                                     uint8_t *dst);
+            ret = armce_aes_cbc_update(ctx, data, len, dst);
             if (ret)
                 return ret;
 
-           armce_aes_cbc_final(struct armce_aes_cbc_ctx *ctx);
-           armce_aes_cbc_free_ctx(struct armce_aes_cbc_ctx *ctx);
+           armce_aes_cbc_final(ctx);
+           armce_aes_cbc_free_ctx(ctx);
            return ret;
    }
 
 .. _Hash algorithm-1:
 
-Hash Algorithms
+HASH Algorithms
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code:: c
@@ -340,26 +336,22 @@ Hash Algorithms
                              uint8_t *output)
    {
            armce_sha256_context *ctx;
-            int ret = armce_sha256_init(armce_sha256_context *ctx);
+            int ret = armce_sha256_init(&ctx);
             if (ret)
                 return ret;
 
-            ret = armce_sha256_starts(armce_sha256_context *ctx,
-                            int is224);
+            ret = armce_sha256_starts(ctx, is224);
             if (ret)
                 return ret;
 
-            ret = armce_sha256_update(armce_sha256_context *ctx,
-                            const unsigned char *input,
-                            size_t ilen);
+            ret = armce_sha256_update(ctx, input, ilen);
             if (ret)
                 return ret;
 
-            ret = armce_sha256_final(armce_sha256_context *ctx,
-                            unsigned char output[32]);
+            ret = armce_sha256_final(ctx, output);
             if (ret)
                 return ret;
-            ret = armce_sha256_free(armce_sha256_context *ctx);
+            ret = armce_sha256_free(ctx);
             if (ret)
                 return ret;
 
@@ -515,16 +507,17 @@ Data Structure
 HSM
 ------------------------------------------------
 
-J6X has an integrated HSM crypto module within the HSM, including SKE, HASH, PKE, and TRNG, providing hardware implementations of symmetric algorithms, hash algorithms, asymmetric algorithms, and true random number generation for the entire SoC. In scenarios with high security requirements, users can call encryption and decryption algorithms inside the HSM.
+J6X has an integrated HSM crypto module within the HSM, including SKE, HASH, PKE, and TRNG, providing hardware implementations of symmetric algorithms, HASH algorithms, asymmetric algorithms, and true random number generation for the entire SOC. In scenarios with high security requirements, users can call encryption and decryption algorithms inside the HSM.
 
 J6X offers three methods to call HSM encryption and decryption algorithms:
 
 The first method uses hsm crypto to perform encryption/decryption operations, supporting algorithms such as AES, SM4, HASH, HMAC, CMAC, CCM, GCM, RSA, ECDSA, etc.
-The second method is libhb_crypto, a dynamic library independently developed by Horizon. Users can use this library to call algorithms not supported by the openssl API, such as ECIES.
+
+The second method is libhb_crypto, a dynamic library independently developed by Horizon. Users can use this library to call algorithms not supported by the OpenSSL API, such as ECIES.
 
 The third method uses the hsm provider to perform encryption/decryption operations, supporting algorithms including AES, SM4, HASH, HMAC, CMAC, CCM, GCM, RSA, ECDSA, etc.
 
-When users call HSM algorithms, the keys used are all in keyid format. The HSM retrieves the key data based on the keyid for subsequent computations.
+When users invoke the HSM algorithm, they must use a key identifier in keyid format (not the plaintext key). The HSM uses this identifier to retrieve the key data and perform subsequent calculations.
 
 Before registering a keyid, the user program needs to check whether the keyid has already been registered to avoid duplicate registration and keyid leakage. If the keyid is not released after registration, the number of keyids (there is a limit to the number of keyids that can be registered) will be exhausted, making it impossible to register a new keyid. Therefore, users need to manage their keyids themselves.
 
@@ -560,7 +553,7 @@ Data Structure
     :widths: 20, 40, 20, 20
 
 	"void hb_skcipher_destroy(struct hb_crypto_st \*context);", "context: CA crypto context", "None", "free resources and close the connection with TEE"
-	"TEEC_Result hb_skcipher_init(struct hb_crypto_st \*context, const hb_skcipher_config \*cipher_config);", "context: CA crypto context; cipher_config: ciphering init configure", "TEEC_SUCCESS: success, 
+	"TEEC_Result hb_skcipher_init(struct hb_crypto_st \*context, const hb_skcipher_config \*cipher_config);", "context: CA crypto context; cipher_config: cipher Initialization configuration", "TEEC_SUCCESS: success, 
     others: fail", "allocate TEE resources required for the skcipher operation and init the operation"
 	"TEEC_Result hb_skcipher_update(struct hb_crypto_st \*context, const uint8_t \*in, size_t inlen, uint8_t \*out, size_t \*outlen);", "context: CA crypto context、in: input data、
     inlen: length of input data in bytes、out: output data、outlen: length of returned output data in bytes", "TEEC_SUCCESS: success、others: fail", "encrypt or decrypt input data"
@@ -601,7 +594,7 @@ Data Structure
 	"TEEC_Result hb_aead_set_aad(struct hb_crypto_st \*context, const uint8_t \*aad, size_t aad_len);", "context: CA crypto context、aad: associated data buffer、aad_len: length of associated data length, must be equal with the length in struct hb_aead_config", "TEEC_SUCCESS: success、others: fail", "set authentication data"
 	"TEEC_Result hb_aead_set_tag(struct hb_crypto_st \*context, const uint8_t \*tag, uint32_t tag_len);", "context: CA crypto context、tag: tag buffer、tag_len: length of tag length", "TEEC_SUCCESS: success、
     others: fail", "set taglen for encryption and tag can be NULL; set tag and taglen for decryption"
-	"TEEC_Result hb_aead_get_tag(struct hb_crypto_st \*context, uint8_t \*tag, uint32_t tag_len);", "context: CA crypto context、tag: tag buffer、tag_len: length of tag length, must be equel to the setted taglen", "TEEC_SUCCESS: success、
+	"TEEC_Result hb_aead_get_tag(struct hb_crypto_st \*context, uint8_t \*tag, uint32_t tag_len);", "context: CA crypto context、tag: tag buffer、tag_len: length of tag length, must be equal to the setted taglen", "TEEC_SUCCESS: success、
     others: fail", "get tag data after encryption"
 	"TEEC_Result hb_aead_update_data(struct hb_crypto_st \*context, const uint8_t \*in, size_t inlen, uint8_t \*out, size_t \*outlen);", "context: CA crypto context、in: input data、
     inlen: length of input data in bytes、out: output data、outlen: length of returned output data in bytes", "TEEC_SUCCESS: success、others: fail", "encrypt or decrypt input data"
@@ -623,7 +616,7 @@ Data Structure
      * @NO{S06E02C02}
   */
   typedef struct hb_md_config {
-            uint32_t    algo;       /**< md algo, hash or hmac or cmac or gmac */
+            uint32_t    algo;       /**< md algo, HASH or hmac or cmac or gmac */
             uint8_t     *key;       /**< key id, provided by key management module , used by hmac, cmac, gmac */
             uint32_t    keylen;     /**< key length, keylen = sizeof(key_id) */
             uint8_t     reserve[4]; /**< reserved */
@@ -778,7 +771,7 @@ Data Structure
 
 	"void hb_kpp_destroy(struct hb_crypto_st \*context);", "context: CA crypto context", "None", "free resources and close the connection with TEE"
 	"TEEC_Result hb_kpp_init(struct hb_crypto_st \*context, const hb_kpp_config \*kpp_config);", "context: CA crypto context、kpp_config: kpp init configure, see struct hb_kpp_config", "TEEC_SUCCESS: success、
-    others: fail", "Allocate TEE resources required for the kpp operation and init the opperation"
+    others: fail", "Allocate TEE resources required for the kpp operation and init the operation"
 	"TEEC_Result hb_kpp_sm2_set_param(struct hb_crypto_st \*context, const struct hb_sm2_kep_param \*param);", "context: CA crypto context、initiatorid initiator identity、initiatoridlen initiator identity length、
     responderid reponseder identity、responderidlen reponseder identity length、role role of API user, SM2_INITIATOR or SM2_RESPONDER", "TEEC_SUCCESS: success、others: fail", "set identity params for SM2_KEP"
 	"TEEC_Result hb_kpp_derive_key(struct hb_crypto_st \*context, const uint8_t \*peer_key, uint32_t peer_keylen, uint8_t \*derive_key, uint32_t \*derive_key_len);", "context: CA crypto context; peer_key: peerkey;
@@ -983,7 +976,7 @@ g_libctx and provider_name are global variables.
                     <td>AES</td>
                     <td>cbc(aes)、ecb(aes)、ctr(aes)、xts(aes)、cfb(aes)、ofb(aes)</td>
                     <td>/</td>
-                    <td rowspan="2">openssl</td>
+                    <td rowspan="2">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>GM/T 0002</td>
@@ -1061,10 +1054,10 @@ g_libctx and provider_name are global variables.
 
 .. _Hash algorithm-2:
 
-Hash Algorithms
+HASH Algorithms
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-After loading the HSM provider, the hash algorithms in the HSM can be called using the EVP\* interfaces.
+After loading the HSM provider, the HASH algorithms in the HSM can be called using the EVP\* interfaces.
 g_libctx and provider_name are global variables.
 
 .. raw:: html
@@ -1106,7 +1099,7 @@ g_libctx and provider_name are global variables.
                     <td>SHA2</td>
                     <td>sha224、sha256、sha384、sha512</td>
                     <td>/</td>
-                    <td rowspan="3">openssl</td>
+                    <td rowspan="3">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>FIPS 202</td>
@@ -1217,7 +1210,7 @@ g_libctx and provider_name are global variables.
                     <td>HMAC(SHA2)</td>
                     <td>hmac-sha224、hmac-sha256、hmac-sha384、hmac-sha512</td>
                     <td>/</td>
-                    <td rowspan="3">openssl</td>
+                    <td rowspan="3">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>FIPS 198</td>
@@ -1406,7 +1399,7 @@ g_libctx and provider_name are global variables.
                     <td>CMAC</td>
                     <td>cmac-aes-cbc、cmac-sm4-cbc</td>
                     <td>/</td>
-                    <td rowspan="1">openssl</td>
+                    <td rowspan="1">OpenSSL</td>
                 </tr>
             </table>
          </body>
@@ -1590,14 +1583,14 @@ g_libctx and provider_name are global variables.
                     <td>NIST SP800-38C</td>
                     <td>CCM</td>
                     <td>ccm-aes、ccm-sm4</td>
-                    <td>Maximum AAD length: 1 KB; IV length: 7-13 bytes; Tag length: 4, 6, 8, 10, 12, 14, and 16 bytes</td>
-                    <td rowspan="2">openssl</td>
+                    <td>The AAD length is ≤ 1KB, the IV length supports 7-13 bytes, and the tag length supports 4, 6, 8, 10, 12, 14, and 16 bytes</td>
+                    <td rowspan="2">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>NIST SP800-38D</td>
                     <td>GCM</td>
                     <td>gcm-aes、gcm-sm4</td>
-                    <td>Maximum AAD length: 1 KB; IV length: 12 bytes; Tag length: 12-16 bytes</td>
+                    <td>The AAD length is ≤ 1KB, the IV length supports 12 bytes, and the tag length supports 12-16 bytes</td>
                 </tr>
             </table>
          </body>
@@ -1789,7 +1782,7 @@ g_libctx and provider_name are global variables.
                     <td>RSA encryption and decryption</td>
                     <td>rsa-v1.5-es、rsa-oaep-sha256、rsa-oaep-sha384、rsa-oaep-sha512</td>
                     <td>/</td>
-                    <td rowspan="7">openssl</td>
+                    <td rowspan="7">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>RFC 3447</td>
@@ -2102,7 +2095,7 @@ Using SM2 as an example:
 
 Signature and Verification
 
-Signature and verification interfaces are divided into two categories: EVP_PKEY_sign/EVP_PKEY_verify and EVP_DigestSign/EVP_DigestVerify. EVP_PKEY_sign and EVP_PKEY_verify directly perform signature and verification on the input data, while EVP_DigestSign and EVP_DigestVerify first compute the hash of the input data, then perform signature and verification on the hash value.
+Signature and verification interfaces are divided into two categories: EVP_PKEY_sign/EVP_PKEY_verify and EVP_DigestSign/EVP_DigestVerify. EVP_PKEY_sign and EVP_PKEY_verify directly perform signature and verification on the input data, while EVP_DigestSign and EVP_DigestVerify first compute the HASH of the input data, then perform signature and verification on the HASH value.
 
 After loading the HSM provider, you can use EVP_PKEY\* or EVP_Digest\* interfaces to call asymmetric signature and verification algorithms in the HSM.
 
@@ -2550,7 +2543,7 @@ g_libctx and provider_name are global variables.
                     <td>ECDH</td>
                     <td>ecdh-p256、ecdh-p384、ecdh-p521</td>
                    <td>/</td>
-                    <td rowspan="4">openssl</td>
+                    <td rowspan="4">OpenSSL</td>
                 </tr>
                 <tr>
                     <td>RFC 7748</td>
@@ -2577,6 +2570,7 @@ g_libctx and provider_name are global variables.
 - ECDH key lengths are 256/384/512 bits, and key types are TEE_TYPE_ECDSA_KEYPAIR/TEE_TYPE_ECDSA_PUBLIC_KEY
 - X25519 key length is 256 bits, and key types are TEE_TYPE_X25519_KEYPAIR/TEE_TYPE_X25519_PUBLIC_KEY
 - X448 key length is 448 bits, and key types are TEE_TYPE_X448_KEYPAIR/TEE_TYPE_X448_PUBLIC_KEY
+- sm2key length is 256 bits，and key types are TEE_TYPE_SM2_KEP_KEYPAIR/TEE_TYPE_SM2_KEP_PUBLIC_KEY
 
 Using X25519 as an example:
 
@@ -2725,10 +2719,10 @@ common:
 
 .. code:: c
 
-    OSSL_LIB_CTX_new
-    OSSL_LIB_CTX_load_config
-    OSSL_LIB_CTX_free
-    OSSL_PARAM_construct_octet_string
+    OSSL_LIB_CTX *OSSL_LIB_CTX_new(void);
+    int OSSL_LIB_CTX_load_config(OSSL_LIB_CTX *ctx, const char *config_file);
+    void OSSL_LIB_CTX_free(OSSL_LIB_CTX *);
+    OSSL_PARAM OSSL_PARAM_construct_octet_string(const char *key, void *buf,size_t bsize);
 
 Digest:
 
@@ -2755,13 +2749,13 @@ API
 
 .. code:: c
 
-    EVP_MD_fetch
-    EVP_MD_CTX_new
-    EVP_DigestInit_ex2
-    EVP_DigestUpdate
-    EVP_DigestFinal_ex
-    EVP_MD_CTX_free
-    EVP_MD_free
+    EVP_MD *EVP_MD_fetch(OSSL_LIB_CTX *ctx, const char *algorithm,const char *properties);
+    EVP_MD_CTX *EVP_MD_CTX_new(void);
+    int EVP_DigestInit_ex2(EVP_MD_CTX *ctx, const EVP_MD *type,const OSSL_PARAM params[]);
+    int EVP_DigestUpdate(EVP_MD_CTX *ctx, const void *d,size_t cnt);
+    int EVP_DigestFinal_ex(EVP_MD_CTX *ctx, unsigned char *md,unsigned int *s);
+    void EVP_MD_CTX_free(EVP_MD_CTX *ctx);
+    void EVP_MD_free(EVP_MD *md);
 
 Cipher:
 
@@ -2805,32 +2799,48 @@ API
 
 .. code:: c
 
-    EVP_CIPHER_fetch
-    EVP_CIPHER_CTX_new
-    EVP_CipherInit_ex
-    EVP_EncryptInit_ex2
-    EVP_EncryptFinal_ex
-    EVP_CIPHER_CTX_set_params
-    EVP_CIPHER_CTX_set_padding
-    EVP_EncryptUpdate
-    EVP_CIPHER_CTX_free
-    EVP_CIPHER_free
-    EVP_DecryptInit_ex2
-    EVP_DecryptUpdate
-    EVP_DecryptFinal_ex
+    EVP_CIPHER *EVP_CIPHER_fetch(OSSL_LIB_CTX *ctx, const char *algorithm,
+                             const char *properties);
+    EVP_CIPHER_CTX *EVP_CIPHER_CTX_new(void);
+    int EVP_CipherInit_ex(EVP_CIPHER_CTX *ctx,
+                             const EVP_CIPHER *cipher, ENGINE *impl,
+                             const unsigned char *key,
+                             const unsigned char *iv, int enc);
+    int EVP_EncryptInit_ex2(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *cipher,
+                           const unsigned char *key,
+                           const unsigned char *iv,
+                           const OSSL_PARAM params[]);
+    int EVP_EncryptFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                               int *outl);
+    int EVP_CIPHER_CTX_set_params(EVP_CIPHER_CTX *ctx, const OSSL_PARAM params[]);
+    int EVP_CIPHER_CTX_set_padding(EVP_CIPHER_CTX *c, int pad);
+    int EVP_EncryptUpdate(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                               int *outl, const unsigned char *in, int inl);
+    void EVP_CIPHER_CTX_free(EVP_CIPHER_CTX *c);
+    void EVP_CIPHER_free(EVP_CIPHER *cipher);
+    int EVP_DecryptInit_ex2(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *cipher,
+                           const unsigned char *key,
+                           const unsigned char *iv,
+                           const OSSL_PARAM params[]);
+    int EVP_DecryptUpdate(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                             int *outl, const unsigned char *in, int inl);
+    int EVP_DecryptFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *outm,
+                               int *outl);
 
 Pkey:
 
 .. code:: c
 
-    EVP_PKEY_CTX_new_from_name
-    EVP_PKEY_keygen_init
-    EVP_PKEY_CTX_set_params
-    EVP_PKEY_generate
-    EVP_PKEY_fromdata_init
-    EVP_PKEY_fromdata
-    EVP_PKEY_free
-    EVP_PKEY_CTX_free
+    EVP_PKEY_CTX *EVP_PKEY_CTX_new_from_name(OSSL_LIB_CTX *libctx,
+                                         const char *name,
+                                         const char *propquery);
+    int EVP_PKEY_keygen_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_CTX_set_params(EVP_PKEY_CTX *ctx, const OSSL_PARAM *params);
+    int EVP_PKEY_generate(EVP_PKEY_CTX *ctx, EVP_PKEY **ppkey);
+    int EVP_PKEY_fromdata_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_fromdata_init(EVP_PKEY_CTX *ctx);
+    void EVP_PKEY_free(EVP_PKEY *pkey);
+    void EVP_PKEY_CTX_free(EVP_PKEY_CTX *ctx);
 
 CMAC/HMAC:
 
@@ -2862,10 +2872,16 @@ API
 
 .. code:: c
 
-    EVP_DigestSignInit_ex
-    EVP_DigestSignUpdate
-    EVP_DigestSignFinal
-    EVP_DigestSign
+    int EVP_DigestSignInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                          const char *mdname, OSSL_LIB_CTX *libctx,
+                          const char *props, EVP_PKEY *pkey,
+                          const OSSL_PARAM params[]);
+    int EVP_DigestSignUpdate(EVP_MD_CTX *ctx, const void *data, size_t dsize);
+    int EVP_DigestSignFinal(EVP_MD_CTX *ctx, unsigned char *sigret,
+                               size_t *siglen);
+    int EVP_DigestSign(EVP_MD_CTX *ctx, unsigned char *sigret,
+                          size_t *siglen, const unsigned char *tbs,
+                          size_t tbslen);
 
 GCM/CCM:
 
@@ -2893,17 +2909,28 @@ API
 
 .. code:: c
 
-    EVP_CIPHER_CTX_new
-    EVP_CIPHER_fetch
-    EVP_EncryptInit_ex2
-    EVP_CIPHER_CTX_ctrl
-    EVP_EncryptUpdate
-    EVP_EncryptFinal_ex
-    EVP_CIPHER_CTX_free
-    EVP_CIPHER_free
-    EVP_DecryptInit_ex2
-    EVP_DecryptUpdate
-    EVP_DecryptFinal_ex
+    EVP_CIPHER_CTX *EVP_CIPHER_CTX_new(void);
+    EVP_CIPHER *EVP_CIPHER_fetch(OSSL_LIB_CTX *ctx, const char *algorithm,
+                             const char *properties);
+    int EVP_EncryptInit_ex2(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *cipher,
+                               const unsigned char *key,
+                               const unsigned char *iv,
+                               const OSSL_PARAM params[]);
+    int EVP_CIPHER_CTX_ctrl(EVP_CIPHER_CTX *ctx, int type, int arg, void *ptr);
+    int EVP_EncryptUpdate(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                               int *outl, const unsigned char *in, int inl);
+    int EVP_EncryptFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                                   int *outl);
+    void EVP_CIPHER_CTX_free(EVP_CIPHER_CTX *c);
+    void EVP_CIPHER_free(EVP_CIPHER *cipher);
+    int EVP_DecryptInit_ex2(EVP_CIPHER_CTX *ctx, const EVP_CIPHER *cipher,
+                               const unsigned char *key,
+                               const unsigned char *iv,
+                               const OSSL_PARAM params[]);
+    int EVP_DecryptUpdate(EVP_CIPHER_CTX *ctx, unsigned char *out,
+                                 int *outl, const unsigned char *in, int inl);
+    int EVP_DecryptFinal_ex(EVP_CIPHER_CTX *ctx, unsigned char *outm,
+                                   int *outl);
 
 ECDH:
 
@@ -2927,10 +2954,10 @@ API
 
 .. code:: c
 
-    EVP_PKEY_CTX_new
-    EVP_PKEY_derive_init_ex
-    EVP_PKEY_derive
-    EVP_PKEY_CTX_free
+    EVP_PKEY_CTX *EVP_PKEY_CTX_new(EVP_PKEY *pkey, ENGINE *e);
+    int EVP_PKEY_derive_init_ex(EVP_PKEY_CTX *ctx, const OSSL_PARAM params[]);
+    int EVP_PKEY_derive(EVP_PKEY_CTX *ctx, unsigned char *key, size_t *keylen);
+    void EVP_PKEY_CTX_free(EVP_PKEY_CTX *ctx);
 
 ECDSA:
 
@@ -2952,18 +2979,32 @@ API
 
 .. code:: c
 
-    EVP_MD_CTX_new
-    EVP_DigestSignInit_ex
-    EVP_DigestSign
-    EVP_DigestVerifyInit_ex
-    EVP_DigestVerify
-    EVP_MD_CTX_free
-    EVP_PKEY_CTX_new
-    EVP_PKEY_sign_init
-    EVP_PKEY_sign
-    EVP_PKEY_verify_init
-    EVP_PKEY_verify
-    EVP_PKEY_CTX_free
+    EVP_MD_CTX *EVP_MD_CTX_new(void);
+    int EVP_DigestSignInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                          const char *mdname, OSSL_LIB_CTX *libctx,
+                          const char *props, EVP_PKEY *pkey,
+                          const OSSL_PARAM params[]);
+    int EVP_DigestSign(EVP_MD_CTX *ctx, unsigned char *sigret,
+                          size_t *siglen, const unsigned char *tbs,
+                          size_t tbslen);
+    int EVP_DigestVerifyInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                            const char *mdname, OSSL_LIB_CTX *libctx,
+                            const char *props, EVP_PKEY *pkey,
+                            const OSSL_PARAM params[]);
+    int EVP_DigestVerify(EVP_MD_CTX *ctx, const unsigned char *sigret,
+                            size_t siglen, const unsigned char *tbs,
+                            size_t tbslen);
+    void EVP_MD_CTX_free(EVP_MD_CTX *ctx);
+    EVP_PKEY_CTX *EVP_PKEY_CTX_new(EVP_PKEY *pkey, ENGINE *e);
+    int EVP_PKEY_sign_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_sign(EVP_PKEY_CTX *ctx,
+                  unsigned char *sig, size_t *siglen,
+                  const unsigned char *tbs, size_t tbslen);
+    int EVP_PKEY_verify_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_verify(EVP_PKEY_CTX *ctx,
+                    const unsigned char *sig, size_t siglen,
+                    const unsigned char *tbs, size_t tbslen);
+    void EVP_PKEY_CTX_free(EVP_PKEY_CTX *ctx);
 
 ECX:
 
@@ -2980,10 +3021,10 @@ API
 
 .. code:: c
 
-    EVP_PKEY_CTX_new
-    EVP_PKEY_derive_init_ex
-    EVP_PKEY_derive
-    EVP_PKEY_CTX_free
+    EVP_PKEY_CTX *EVP_PKEY_CTX_new(EVP_PKEY *pkey, ENGINE *e);
+    int EVP_PKEY_derive_init_ex(EVP_PKEY_CTX *ctx, const OSSL_PARAM params[]);
+    int EVP_PKEY_derive(EVP_PKEY_CTX *ctx, unsigned char *key, size_t *keylen);
+    void EVP_PKEY_CTX_free(EVP_PKEY_CTX *ctx);
 
 
 EDDSA:
@@ -3001,12 +3042,22 @@ API
 
 .. code:: c
 
-    EVP_MD_CTX_new
-    EVP_DigestSignInit_ex
-    EVP_DigestSign
-    EVP_MD_CTX_free
-    EVP_DigestVerifyInit_ex
-    EVP_DigestVerify
+    EVP_MD_CTX *EVP_MD_CTX_new(void);
+    int EVP_DigestSignInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                          const char *mdname, OSSL_LIB_CTX *libctx,
+                          const char *props, EVP_PKEY *pkey,
+                          const OSSL_PARAM params[]);
+    int EVP_DigestSign(EVP_MD_CTX *ctx, unsigned char *sigret,
+                          size_t *siglen, const unsigned char *tbs,
+                          size_t tbslen);
+    void EVP_MD_CTX_free(EVP_MD_CTX *ctx);
+    int EVP_DigestVerifyInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                            const char *mdname, OSSL_LIB_CTX *libctx,
+                            const char *props, EVP_PKEY *pkey,
+                            const OSSL_PARAM params[]);
+    int EVP_DigestVerify(EVP_MD_CTX *ctx, const unsigned char *sigret,
+                            size_t siglen, const unsigned char *tbs,
+                            size_t tbslen);
 
 SM2:
 
@@ -3022,28 +3073,46 @@ API
 
 .. code:: c
 
-    EVP_PKEY_CTX_new
-    EVP_PKEY_derive_init_ex
-    EVP_PKEY_derive
-    EVP_PKEY_CTX_free
-    EVP_MD_CTX_new
-    EVP_DigestSignInit_ex
-    EVP_DigestSign
-    EVP_MD_CTX_free
-    EVP_DigestVerifyInit_ex
-    EVP_DigestVerify
-    EVP_PKEY_sign_init
-    EVP_PKEY_sign
-    EVP_PKEY_verify_init
-    EVP_PKEY_verify
-    EVP_PKEY_encrypt_init
-    EVP_PKEY_encrypt
-    EVP_PKEY_decrypt_init
-    EVP_PKEY_decrypt
+    EVP_PKEY_CTX *EVP_PKEY_CTX_new(EVP_PKEY *pkey, ENGINE *e);
+    int EVP_PKEY_derive_init_ex(EVP_PKEY_CTX *ctx, const OSSL_PARAM params[]);
+    int EVP_PKEY_derive(EVP_PKEY_CTX *ctx, unsigned char *key, size_t *keylen);
+    void EVP_PKEY_CTX_free(EVP_PKEY_CTX *ctx);
+    EVP_MD_CTX *EVP_MD_CTX_new(void);
+    int EVP_DigestSignInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                          const char *mdname, OSSL_LIB_CTX *libctx,
+                          const char *props, EVP_PKEY *pkey,
+                          const OSSL_PARAM params[]);
+    int EVP_DigestSign(EVP_MD_CTX *ctx, unsigned char *sigret,
+                          size_t *siglen, const unsigned char *tbs,
+                          size_t tbslen);
+    void EVP_MD_CTX_free(EVP_MD_CTX *ctx);
+    int EVP_DigestVerifyInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                            const char *mdname, OSSL_LIB_CTX *libctx,
+                            const char *props, EVP_PKEY *pkey,
+                            const OSSL_PARAM params[]);
+    int EVP_DigestVerify(EVP_MD_CTX *ctx, const unsigned char *sigret,
+                            size_t siglen, const unsigned char *tbs,
+                            size_t tbslen);
+    int EVP_PKEY_sign_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_sign(EVP_PKEY_CTX *ctx,
+                  unsigned char *sig, size_t *siglen,
+                  const unsigned char *tbs, size_t tbslen);
+    int EVP_PKEY_verify_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_verify(EVP_PKEY_CTX *ctx,
+                    const unsigned char *sig, size_t siglen,
+                    const unsigned char *tbs, size_t tbslen);
+    int EVP_PKEY_encrypt_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_encrypt(EVP_PKEY_CTX *ctx,
+                     unsigned char *out, size_t *outlen,
+                     const unsigned char *in, size_t inlen);
+    int EVP_PKEY_decrypt_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_decrypt(EVP_PKEY_CTX *ctx,
+                     unsigned char *out, size_t *outlen,
+                     const unsigned char *in, size_t inlen);
 
 RSA:
 
-Hsm RSA only supports RSA_PKCS1_PADDING, RSA_PKCS1_OAEP_PADDING, and RSA_PKCS1_PSS_PADDING.
+HSM RSA only supports RSA_PKCS1_PADDING, RSA_PKCS1_OAEP_PADDING, and RSA_PKCS1_PSS_PADDING.
 
 Algorithm Name
 
@@ -3055,19 +3124,37 @@ API
 
 .. code:: c
     
-    EVP_MD_CTX_new
-    EVP_DigestSignInit_ex
-    EVP_DigestSign
-    EVP_MD_CTX_free
-    EVP_DigestVerifyInit_ex
-    EVP_DigestVerify
-    EVP_PKEY_sign_init
-    EVP_PKEY_sign
-    EVP_PKEY_verify_init
-    EVP_PKEY_verify
-    EVP_PKEY_CTX_new
-    EVP_PKEY_encrypt_init
-    EVP_PKEY_encrypt
-    EVP_PKEY_CTX_free
-    EVP_PKEY_decrypt_init
-    EVP_PKEY_decrypt
+    EVP_MD_CTX *EVP_MD_CTX_new(void);
+    int EVP_DigestSignInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                          const char *mdname, OSSL_LIB_CTX *libctx,
+                          const char *props, EVP_PKEY *pkey,
+                          const OSSL_PARAM params[]);
+    int EVP_DigestSign(EVP_MD_CTX *ctx, unsigned char *sigret,
+                          size_t *siglen, const unsigned char *tbs,
+                          size_t tbslen);
+    void EVP_MD_CTX_free(EVP_MD_CTX *ctx);
+    int EVP_DigestVerifyInit_ex(EVP_MD_CTX *ctx, EVP_PKEY_CTX **pctx,
+                            const char *mdname, OSSL_LIB_CTX *libctx,
+                            const char *props, EVP_PKEY *pkey,
+                            const OSSL_PARAM params[]);
+    int EVP_DigestVerify(EVP_MD_CTX *ctx, const unsigned char *sigret,
+                            size_t siglen, const unsigned char *tbs,
+                            size_t tbslen);
+    int EVP_PKEY_sign_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_sign(EVP_PKEY_CTX *ctx,
+                  unsigned char *sig, size_t *siglen,
+                  const unsigned char *tbs, size_t tbslen);
+    int EVP_PKEY_verify_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_verify(EVP_PKEY_CTX *ctx,
+                    const unsigned char *sig, size_t siglen,
+                    const unsigned char *tbs, size_t tbslen);
+    EVP_PKEY_CTX *EVP_PKEY_CTX_new(EVP_PKEY *pkey, ENGINE *e);
+    int EVP_PKEY_encrypt_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_encrypt(EVP_PKEY_CTX *ctx,
+                     unsigned char *out, size_t *outlen,
+                     const unsigned char *in, size_t inlen);
+    void EVP_PKEY_CTX_free(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_decrypt_init(EVP_PKEY_CTX *ctx);
+    int EVP_PKEY_decrypt(EVP_PKEY_CTX *ctx,
+                     unsigned char *out, size_t *outlen,
+                     const unsigned char *in, size_t inlen);

@@ -40,7 +40,7 @@ EthCtrlConfig配置集为特定于控制器的配置，以下为一种参考配�
 - 根据硬件上信号接口RMII的设计，应将MAC类型EthCtrlMacLayerType选为ETH_MAC_LAYER_TYPE_XMII，子类型EthCtrlMacLayerSubType选为REDUCED。速率最高支持100M，这里将EthCtrlMacLayerSpeed选为ETH_MAC_LAYER_SPEED_100M。
 - 可以通过使能或禁用接收/发送中断来选择中断或轮询的工作模式。
 - MDIO的接口类型clause22/clause45可通过EthCtrlEnableMii/EthCtrlEnableMmd来使能或禁用。
-- Ecuc分区只在多核配置场景下需要被引用，此处为禁用状态。
+- EcuC分区只在多核配置场景下需要被引用，此处为禁用状态。
 
 示例：EthCtrlConﬁgEgressFifo
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -49,7 +49,7 @@ EthCtrlConﬁgEgressFifo配置集为控制器出口端FIFO的配置，以下为�
 .. image:: media/image5.png
     :align: center
 
-- 出口端FIFO共有4个，每个FIFO的buffer可单独配置。每个buffer的长度范围为64-1536(Bytes)，推荐配置为1536(Bytes)，长度必须为8字节的整数倍。Buffer个数的可配范围为4-2048。Buffer的总大小应小于SRAM为ETH模块分配的空间大小。出口端FIFO的索引号范围为0-3。每个FIFO的发送回调函数为Eth_TxIrqCallback。
+- 出口端FIFO共有4个，每个FIFO的buffer可单独配置。每个buffer的长度范围为64-1536(bytes)，推荐配置为1536(bytes)，长度必须为8字节的整数倍。Buffer个数的可配范围为4-2048。Buffer的总大小应小于SRAM为ETH模块分配的空间大小。出口端FIFO的索引号范围为0-3。每个FIFO的发送回调函数为Eth_TxIrqCallback。
 
 .. image:: media/image6.png
     :align: center
@@ -66,16 +66,6 @@ EthCtrlVendorSpecific是一套包含供应商特定特性的参数集。以下�
 
 - 可通过配置参数EthDuplexMode选择全双工/半双工的工作模式，推荐使用全双工。
 - 在EthGlobalTimeSupport被使能的条件下，时间戳精度需要被定义，单位为纳秒。
-
-.. image:: media/image8.png
-    :align: center
-
-- 以上配置项为MAC硬件特性的功能使能项，灰色框为不可配置项，例如CRC剥离使能，具体含义可以参考 :ref:`ETH配置说明 <ETH配置说明>`。
-
-.. image:: media/image9.png
-    :align: center
-
-- 以上配置项为MAC过滤器的功能使能项，灰色框为不可配置项，具体含义可以参考 :ref:`ETH配置说明 <ETH配置说明>`。
 
 .. image:: media/image10.png
     :align: center
@@ -239,7 +229,7 @@ Memmap
 
 多核支持
 ---------------------------------------------------------------------
-以太网驱动支持多核，驱动及其配置元素可通过“EthEcucPartionRef”被映射到EcuC分区。当启用多核时,
+以太网驱动支持多核，驱动及其配置元素可通过“EthEcucPartitionRef”被映射到EcuC分区。当启用多核时,
 以下假设将被执行：
 
 - 模块初始化函数Eth_Init使用用于特定核的配置结构作为输入；
@@ -260,10 +250,10 @@ Memmap
 .. image:: media/image22.png
     :align: center
 
-示例：EthEcucPartionRef
+示例：EthEcucPartitionRef
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-为了将ETH驱动绑定在其他核心上，需要在EthEcucPartionRef中进一步关联所使用的分区配置。
+为了将ETH驱动绑定在其他核心上，需要在EthEcucPartitionRef中进一步关联所使用的分区配置。
 值得注意的是，若关联的配置未进行使用，工具会进行报错，下图表示ETH驱动绑定在EcuC分区1(映射至core1)
 
 .. image:: media/image23.png

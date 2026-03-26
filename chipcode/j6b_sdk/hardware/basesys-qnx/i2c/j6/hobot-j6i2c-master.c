@@ -449,10 +449,10 @@ int32_t hobot_j6i2c_xfer(hobot_j6i2c_t *dev, struct i2c_msg *msg, int num)
 {
 	int32_t ret = 0;
 
-	mtx_lock(&dev->lock);
+	(void)mtx_lock(&dev->lock);
 	if (dev->is_suspend == true) {
 		dev_warn(dev, "hobot j6i2c in suspend mode, exit %s", __func__);
-		mtx_unlock(&dev->lock);
+		(void)mtx_unlock(&dev->lock);
 		return 0;
 	}
 
@@ -537,7 +537,7 @@ done:
 #endif
 
 	dev->status |= (uint32_t)I2C_STATUS_DONE;
-	mtx_unlock(&dev->lock);
+	(void)mtx_unlock(&dev->lock);
 	return ret;
 }
 

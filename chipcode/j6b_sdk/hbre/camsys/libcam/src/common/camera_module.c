@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -178,11 +179,14 @@ static void camera_module_lib_pre_show(const char *so_name, camera_module_type_t
 				/* the last path string */
 				strncpy(so_path, s_path, sizeof(so_path) - 1U);
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	//coverity[cert_str32_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str32_01
 				n = strlen(so_path);
 				s_path = NULL;
 			}
 			if (so_path[n] != '/')
 				strcat(so_path, "/");
+
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_01
 			strcat(so_path, so_name);
 	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 			if (access(so_path, F_OK) == 0) {
@@ -250,7 +254,7 @@ int32_t camera_module_lib_pre(const char *name, camera_module_type_t type, camer
 	if (name_islib != 0)
 		strncpy(so_name, name, sizeof(so_name) - (size_t)1);
 	else
-		snprintf(so_name, sizeof(so_name), CAM_MODULE_SOLIB_NAME, name);
+		(void)snprintf(so_name, sizeof(so_name), CAM_MODULE_SOLIB_NAME, name);
 
 	/* dlopen so */
 	so_fd =  dlopen((const char *)so_name, RTLD_LAZY);
@@ -295,11 +299,13 @@ int32_t camera_module_lib_pre(const char *name, camera_module_type_t type, camer
 	}
 
 	memset(lib, 0, sizeof(camera_module_lib_t));
-	strncpy(lib->so_name, so_name, sizeof(lib->so_name));
+	//coverity[cert_str32_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str32_01
+	(void)snprintf(lib->so_name, sizeof(lib->so_name), "%s", so_name);
 	lib->so_fd = so_fd;
 	lib->module = module_ptr;
 	lib->body = body;
 
+	//coverity[cert_str32_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str32_01
 	camera_module_lib_pre_show(so_name, type);
 
 	if (name_islib != 0)
@@ -339,5 +345,3 @@ void camera_module_lib_post(camera_module_lib_t *lib)
 
 	return;
 }
-
-

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/zsh
 
 function veritysetup_mount () {
 	local PART_NAME=$1

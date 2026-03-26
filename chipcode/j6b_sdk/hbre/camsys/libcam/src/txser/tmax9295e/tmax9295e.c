@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -32,14 +33,13 @@ static void sub_node_init(txser_info_t *max9295e_info, diag_node_info_t *parent_
 		node_info_t sub_node)
 {
 	int32_t entry_num;
-	uint32_t i, link, bit_field, link_mask, m_port_mask, m_diag_id;
+	uint32_t i, link, bit_field, m_port_mask, m_diag_id;
 	diag_node_info_t *sub_reg_node = NULL;
 	entry_num = max9295e_info->index;
 	for (i = 0, bit_field = 0; i < MAX_BIT_NUM; i++) {
 		if ((sub_node.mask & ((uint8_t)1u << i)) != 0) {
 			link = (sub_node.subevent_id) ? (sub_node.subevent_id + bit_field) : (i+1);
 			m_diag_id = CAM_TXS_DIAG_ID(entry_num, link, sub_node.subtype, sub_node.subid);
-			link_mask = (sub_node.subevent_id == LINK_ALL_FLAG) ? LINK_ALL_FLAG : BIT(link-1);
 			m_port_mask = 0x0F;
 			sub_reg_node = cam_diag_get_nodes(1);
 			if (sub_reg_node == NULL) {
@@ -81,14 +81,13 @@ static void sub_node_init(txser_info_t *max9295e_info, diag_node_info_t *parent_
 static void node_init(txser_info_t *max9295e_info, node_info_t node)
 {
 	int32_t entry_num;
-	uint32_t i, link, bit_field, link_mask, m_port_mask, m_diag_id;
+	uint32_t i, link, bit_field, m_port_mask, m_diag_id;
 	diag_node_info_t *reg_node = NULL;
 	entry_num = max9295e_info->index;
 	for (i = 0, bit_field = 0; i < MAX_BIT_NUM; i++) {
 		if ((node.mask & ((uint8_t)1u << i)) != 0) {
 			link = (node.subevent_id) ? (node.subevent_id + bit_field) : (i+1);
 			m_diag_id = CAM_TXS_DIAG_ID(entry_num, link, node.subtype, node.subid);
-			link_mask = (node.subevent_id == LINK_ALL_FLAG) ? LINK_ALL_FLAG : BIT(link-1);
 			m_port_mask = 0x0F;
 			reg_node = cam_diag_get_nodes(1);
 			if (reg_node == NULL) {
@@ -321,10 +320,8 @@ static void max_setting_modify(uint8_t *pdata, uint32_t size, uint8_t addr, uint
 static int32_t max_setting_write_regs(txser_info_t *txser_info, int32_t modify, uint8_t *pdata, uint32_t setting_size)
 {
 	int32_t ret;
-	uint32_t index = txser_info->index;
 	uint32_t bus = txser_info->bus_num;
 	uint32_t txser_addr = txser_info->txser_addr;
-	uint16_t numa, numb;
 
 	if (modify) {
 		if (txser_info->lane_mode) {
@@ -598,7 +595,6 @@ static void video_lock_diag_init(txser_info_t *max9295e_info)
 
 static int32_t mipi_err_fault_clear(struct diag_node_info_s * node)
 {
-	uint8_t i;
 	int32_t bus, dev, reg;
 	unsigned char val[PHY_LP_ERR_MAX9295EREG_N];
 	bus = node->diag_info.t.reg.reg_bus;
@@ -648,6 +644,7 @@ static void link_lock_diag_init(txser_info_t *max9295e_info, diag_node_info_t *p
 	}
 }
 
+#if 0
 static void errb_diag_init(txser_info_t *max9295e_info, diag_node_info_t *parent_node)
 {
 	node_info_t sub_node_info;
@@ -661,13 +658,13 @@ static void errb_diag_init(txser_info_t *max9295e_info, diag_node_info_t *parent
 		sub_node_init(max9295e_info, parent_node, sub_node_info);
 	}
 }
+#endif
 
 static int32_t serial_diag_nodes_init(txser_info_t *max9295e_info)
 {
 	int32_t entry_num;
 	int32_t ret = RET_OK;
 	int32_t gpio_index = -1;
-	sensor_info_t *sensor_info = NULL;
 	diag_node_info_t *parent_node = NULL;
 	diag_node_info_t *parent_node1 = NULL;
 

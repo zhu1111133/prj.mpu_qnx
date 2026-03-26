@@ -96,6 +96,10 @@ static int32_t hobot_remoteproc_sysfs_state_show(struct sysfs *sys, const char* 
 	struct hobot_rproc_vdsp_pdata *pdata = NULL;
 
 	pdata = get_vdsp_pdata(get_dsp_id_by_sysfs(sys));
+	if (pdata == NULL) {
+		rproc_err("invalid pdata, vdsp id (%d)\n", get_dsp_id_by_sysfs(sys));
+		return -EINVAL;
+	}
 
 	return snprintf(buf, VDSP_SYSFS_BUF_SIZE, "%s\n",
 			(pdata->hbrproc->state == (uint32_t)RPROC_OFFLINE) ? "offline" : "running");
@@ -130,6 +134,10 @@ static int32_t hobot_remoteproc_sysfs_log_show(struct sysfs *sys, const char* na
 {
 	struct hobot_rproc_vdsp_pdata *pdata = NULL;
 	pdata = get_vdsp_pdata(get_dsp_id_by_sysfs(sys));
+	if (pdata == NULL) {
+		rproc_err("invalid pdata, vdsp id (%d)\n", get_dsp_id_by_sysfs(sys));
+		return -EINVAL;
+	}
 	return hobot_vdsp_rproc_ops.log(&pdata->hbrproc->dev, NULL, buf);
 }
 
@@ -137,6 +145,10 @@ static int32_t hobot_remoteproc_sysfs_firmware_show(struct sysfs *sys, const cha
 {
 	struct hobot_rproc_vdsp_pdata *pdata = NULL;
 	pdata = get_vdsp_pdata(get_dsp_id_by_sysfs(sys));
+	if (pdata == NULL) {
+		rproc_err("invalid pdata, vdsp id (%d)\n", get_dsp_id_by_sysfs(sys));
+		return -EINVAL;
+	}
 	return snprintf(buf, VDSP_SYSFS_BUF_SIZE, "%s\n", pdata->hbrproc->firmware);
 }
 
@@ -166,7 +178,7 @@ static int32_t hobot_remoteproc_sysfs_version_show(struct sysfs *sys, const char
 	pdata = get_vdsp_pdata(get_dsp_id_by_sysfs(sys));
 	if (NULL != pdata && NULL != pdata->hbrproc) {
 		struct rproc_version *ver = &pdata->hbrproc->version;
-		snprintf(buf, VDSP_SYSFS_BUF_SIZE, "version = %s\ncompile_time = %s\ngit_hash_id = %s\n",
+		(void)snprintf(buf, VDSP_SYSFS_BUF_SIZE, "version = %s\ncompile_time = %s\ngit_hash_id = %s\n",
 			 ver->version, ver->compile_time, ver->git_hash_id);
 	}
 
@@ -184,10 +196,14 @@ static int32_t hobot_remoteproc_sysfs_timesync_store(struct sysfs *sys, const ch
 		uint32_t second = ts[0];
 		uint32_t nanosec = ts[1];
 		uint32_t diff = ts[2];
+		if (pdata == NULL) {
+			rproc_err("invalid pdata, vdsp id (%d)\n", get_dsp_id_by_sysfs(sys));
+			return 0;
+		}
 		rproc_dbg("vdsp timesync second:%d nanosec:%d diff:%d\n", second, nanosec, diff);
 		hobot_vdsp_rproc_ops.timesync(&pdata->hbrproc->dev, second, nanosec, diff);
 	} else {
-		rproc_err("invalid timesync format, len(%d) is invalid and require_len(%d)\n", len, require_len);
+		rproc_err("invalid timesync format, len(%d) is invalid and require_len(%ld)\n", len, (long)require_len);
 	}
 
 	return 0;
@@ -351,7 +367,7 @@ static int hobot_remoteproc_resmgr_start()
 			rproc_drv_ctx[dsp_id].pdev
 				= qnx_drv_register_device(NULL, "hobot,remoteproc-vdsp0", hobot_remoteproc_probe_wrap);
 		} else {
-			rproc_err("vdsp%d not be supported\n");
+			rproc_err("vdsp%d not be supported\n", dsp_id);
 			return 1;
 		}
 		ret = hobot_remoteproc_qnx_sysfs_items_init(&rproc_drv_ctx[dsp_id]);

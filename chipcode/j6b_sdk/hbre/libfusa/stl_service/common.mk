@@ -10,6 +10,7 @@ LIBS+=diaglib of mmc_stl vdsp_stl hwspinlock_stl alog gpio_stl mailbox_stl mdma_
 ifdef J6E
 LIBS+=xpcs_stl
 endif
+LDFLAGS += -N32K
 
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin

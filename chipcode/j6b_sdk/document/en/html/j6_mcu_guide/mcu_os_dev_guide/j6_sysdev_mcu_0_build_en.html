@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="1.2. MCU Image Flashing Guide" href="j6_sysdev_mcu_1_img_download_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -376,6 +376,13 @@
       <a href="../mcu_mcalcdd/index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -389,7 +396,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -424,14 +431,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -541,7 +555,6 @@ Note that the tool must be placed inside a directory with the same name. For exa
 <ol class="arabic">
 <li><p>Building an MCU Image</p>
 <blockquote>
-<div><blockquote>
 <div><p>If you have access to the <strong>Horizon Robotics source code</strong> , you can build and generate the MCU image using scons. The build tools are located in the mcu/Build directory.</p>
 <ul>
 <li><p>Building a Product Image (Product image refers to a complete AUTOSAR-based product image. You need to supplement it with your own BSW/RTE/SWC source code as needed and adjust the build configuration files according to your specific project to resolve any potential build issues.)</p>
@@ -571,25 +584,22 @@ python<span class="w"> </span>build_freertos.py<span class="w"> </span>lite<span
 </div>
 </div></blockquote>
 </li>
-</ul>
-</div></blockquote>
-<ul>
 <li><p>Building the SBL (BootLoader) Image</p>
 <blockquote>
-<div><blockquote>
 <div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Navigate to the Build/Autosar directory. If using GreenHills:</span>
 python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot<span class="w"> </span>j6b
 </pre></div>
 </div>
 </div></blockquote>
-<ul>
+</li>
 <li><p>Building Release Versions of Any Image (Release images contain only minimal key logs and suppress unnecessary debug output while preserving full functionality. You can refer to the build scripts and customize the release build process as needed.)</p>
 <blockquote>
 <div><p>Just add release at the end of your original command. For example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Product image, using GreenHills</span>
-python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>j6b
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Navigate to the Build/Autosar directory</span>
+<span class="c1"># Product image, using GreenHills</span>
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>release<span class="w"> </span>j6b
 <span class="c1"># Lite image, using GreenHills</span>
-python<span class="w"> </span>build_autosar.py<span class="w"> </span>lite<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>j6b
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>lite<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>release<span class="w"> </span>j6b
 <span class="c1"># SBL image, using GreenHills</span>
 python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot<span class="w"> </span>release<span class="w"> </span>j6b
 </pre></div>
@@ -599,19 +609,12 @@ python<span class="w"> </span>build_autosar.py<span class="w"> </span>boot<span 
 </ul>
 </div></blockquote>
 </li>
-</ul>
-</div></blockquote>
-</li>
-</ol>
-<ol class="arabic">
 <li><p>Compilation Success Output</p>
 <blockquote>
 <div><p>If the build is successful, you will see output similar to the following:</p>
 <img alt="../../_images/build_success.png" src="../../_images/build_success.png"/>
 </div></blockquote>
 </li>
-</ol>
-<ol class="arabic" start="3">
 <li><p>Description of Compilation Artifacts</p>
 <blockquote>
 <div><p>The generated files are located in the output directory of the source package, specifically under mcu/output/dbg. This directory contains essential build artifacts such as .rsp, .elf, and .bin files.
@@ -639,20 +642,20 @@ MCU_J6B_EVM_ONEBOX_V1.0.img<span class="w">  </span><span class="c1"># Final out
 <ol class="arabic">
 <li><p>Build System Directory Structure</p>
 <blockquote>
-<div><p>The build tools are located in:</p>
+<div><p>The build tools are located in: mcu/Build/Autosar.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Autosar
-├──<span class="w"> </span>build_autosar.py
-├──<span class="w"> </span>build_config
+├──<span class="w"> </span>build_autosar.py<span class="w">   </span><span class="c1"># Compilation Scripts</span>
+├──<span class="w"> </span>build_config<span class="w">       </span><span class="c1"># Configuration Directory for Compilation Commands</span>
 │<span class="w">   </span>├──<span class="w"> </span>J6B
 │<span class="w">   </span>└──<span class="w"> </span>├──<span class="w"> </span>boot.yaml
 │<span class="w">       </span>├──<span class="w"> </span>lite-evm-onebox.yaml
 │<span class="w">       </span>└──<span class="w"> </span>product-evm-onebox.yaml
-├──<span class="w"> </span>Linker
+├──<span class="w"> </span>Linker<span class="w">             </span><span class="c1"># Link Script Directory</span>
 │<span class="w">   </span>└──<span class="w"> </span>ghs
 │<span class="w">       </span>└──<span class="w"> </span>J6B
 │<span class="w">           </span>├──<span class="w"> </span>link_boot.ld
 │<span class="w">           </span>└──<span class="w"> </span>link.ld
-├──<span class="w"> </span>package_tools
+├──<span class="w"> </span>package_tools<span class="w">      </span><span class="c1"># Packaging Tools Directory</span>
 │<span class="w">   </span>├──<span class="w"> </span>app
 │<span class="w">   </span>│<span class="w">   </span>├──<span class="w"> </span>ia_p256_private.pem
 │<span class="w">   </span>│<span class="w">   </span>└──<span class="w"> </span>pack_flash_img.py
@@ -662,13 +665,13 @@ MCU_J6B_EVM_ONEBOX_V1.0.img<span class="w">  </span><span class="c1"># Final out
 │<span class="w">       </span>├──<span class="w"> </span>ia_p256_private.pem
 │<span class="w">       </span>├──<span class="w"> </span>pack_flash_img_j6b.py
 │<span class="w">       </span>└──<span class="w"> </span>run_hbbin2img.py
-├──<span class="w"> </span>SConstruct
+├──<span class="w"> </span>SConstruct<span class="w">         </span><span class="c1"># SCons Configuration Directory</span>
 ├──<span class="w"> </span>setting_files
 │<span class="w">   </span>├──<span class="w"> </span>ghs
 │<span class="w">       </span>├──<span class="w"> </span>settings_boot.py
 │<span class="w">       </span>├──<span class="w"> </span>settings_lite.py
 │<span class="w">       </span>├──<span class="w"> </span>settings_product.py
-└──<span class="w"> </span>site_scons
+└──<span class="w"> </span>site_scons<span class="w">         </span><span class="c1"># SCons Dependency Files Directory</span>
 <span class="w">        </span>├──<span class="w"> </span>scons_common.py
 <span class="w">        </span>└──<span class="w"> </span>site_tools
 <span class="w">                </span>├──<span class="w"> </span>ghs_arm.py
@@ -761,7 +764,6 @@ AsmPath:<span class="w">                        </span><span class="c1"># Direct
 <blockquote>
 <div><ul class="simple">
 <li><p>Update the OS code path in the corresponding .yaml build configuration file;</p></li>
-<li><p>If the OS is delivered as a separate package or in a different form, you can usually specify the OS code path in build.bat.</p></li>
 </ul>
 </div></blockquote>
 </li>
@@ -848,7 +850,7 @@ AsmPath:<span class="w">                        </span><span class="c1"># Direct
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

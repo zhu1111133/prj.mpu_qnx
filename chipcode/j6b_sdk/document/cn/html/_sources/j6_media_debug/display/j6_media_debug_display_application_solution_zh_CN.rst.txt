@@ -14,19 +14,19 @@
 
 **应用（例如前视）需实现：**
 
--  配置idu_config.json，用于配置IDU和MIPI TX的各项参数;
+-  配置idu_config.json，用于配置IDU和MIPI TX的各项参数
 
--  调用libidu.so的api进行idu和MIPI TX配置:
+-  调用libidu.so的api进行IDU和MIPI TX配置：
 
    -  hb_disp_init_dev_cfg(0, "/path/to/idu_config.json");
 
    -  hb_disp_start_id(0);
 
--  调用libvio接口，获取pym或gdc输出buffer，设置到对应IDU图层
+-  调用libvio接口，获取PYM或GDC输出buffer，设置到对应IDU图层：
 
    -  hb_disp_set_video_bufaddr_id(0, 0, addry, NULL);
 
--  是否使能回写功能
+-  是否使能回写功能：
 
    - 是：调用libidu接口，获取回写buffer
 

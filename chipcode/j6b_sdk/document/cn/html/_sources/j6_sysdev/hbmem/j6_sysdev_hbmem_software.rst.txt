@@ -89,12 +89,6 @@ API
 +----------------------------------------+---------------------------------------------------+---------------------------------------------+
 |                                        | hb_mem_set_buf_gid                                | 通过fd修改该buffer的owner的gid              |
 +----------------------------------------+---------------------------------------------------+---------------------------------------------+
-|                                        | hb_mem_get_heap_size                              | 获取指定heap的size总大小                    |
-+----------------------------------------+---------------------------------------------------+---------------------------------------------+
-|                                        | hb_mem_scatter_alloc_com_buf_with_label           | 申请或者共享内存                            |
-+----------------------------------------+---------------------------------------------------+---------------------------------------------+
-|                                        | hb_mem_get_buffer_process_cons_info_with_share_id | 获取指定buffer的consume cnt进程信息         |
-+----------------------------------------+---------------------------------------------------+---------------------------------------------+
 | 内存池功能接口:hb_mem_pool.c           | hb_mem_pool_create                                | 创建内存池                                  |
 +----------------------------------------+---------------------------------------------------+---------------------------------------------+
 |                                        | hb_mem_pool_destroy                               | 销毁内存池                                  |
@@ -174,6 +168,7 @@ HB_MEM_USAGE_HW_GDC                      表明该内存用于geometric distorti
 HB_MEM_USAGE_HW_GDC_OUT                  表明该内存用于geometric distortion correction相关模块输出
                                          buffer，不影响内存分配，用于debug信息
 HB_MEM_USAGE_HW_STITCH                   表明该内存用于stitch相关模块，不影响内存分配，用于debug信息
+                                         J6B 不支持Stitch功能，此属性仅作兼容保留。
 HB_MEM_USAGE_HW_OPTICAL_FLOW             表明该内存用于optical flow相关模块，不影响内存分配，用于debug信息
 HB_MEM_USAGE_HW_BPU                      表明该内存用于BPU模块，不影响内存分配，用于debug信息
 HB_MEM_USAGE_HW_ISP                      表明该内存用于ISP模块，不影响内存分配，用于debug信息
@@ -183,7 +178,9 @@ HB_MEM_USAGE_HW_JPEG_CODEC               表明该内存用于jpeg codec相关�
 HB_MEM_USAGE_HW_VDSP                     表明该内存用于vdsp相关模块，不影响内存分配，用于debug信息
 HB_MEM_USAGE_HW_IPC                      表明该内存用于ipc相关模块，不影响内存分配，用于debug信息
 HB_MEM_USAGE_HW_PCIE                     表明该内存用于PCIe相关模块，不影响内存分配，用于debug信息
+                                         J6B 不支持 PCIe功能，此属性仅作兼容保留。
 HB_MEM_USAGE_HW_YNR                      表明该内存用于YNR相关模块，不影响内存分配，用于debug信息
+                                         J6B 不支持 YNR 功能，此属性仅作兼容保留。
 HB_MEM_USAGE_HW_MASK                     用于获取硬件相关属性的掩码，该掩码下的属性互斥，从上到下优先级依次降低，\
                                          当指定多个属性或指定为非上述值时，默认指定成“other”
 HB_MEM_USAGE_MAP_INITIALIZED             需要初始化该内存，内存分配后被初始化为0，当未指定MAP_INITIALIZED和
@@ -243,18 +240,18 @@ heap介绍
 -------------------
 
 Hbmem在ION驱动中分配内存时，首先会去预期的heap上查询是否剩余足够内存。如果没有，则需要从其他heap进行分配。具体分配逻辑如下：
-（cma_reserved=>cma or carveout=>cma or cma）。
+（如果期望在cma_reserved heap上分配内存，若不足则在cma heap上分配；如果期望在carveout heap上分配内存，若不足则在cma heap上分配）。
 
 头文件说明
 -------------------
 
 libhbmem的对外头文件为hb_mem_mgr.h，hbmem.h和hb_mem_err.h。
-其中hb_mem_mgr.h为libhbmem主要的对外接口文件，其中定义了libhbmem相关操作的所有接口；hbmem.h中为一些兼容接口，如果新开发应用推荐使用对外头文件hb_mem_mgr.h；
+其中hb_mem_mgr.h为libhbmem主要的对外接口文件，其中定义了libhbmem相关操作的所有接口；hbmem.h中为一些兼容接口，新开发应用推荐使用对外头文件hb_mem_mgr.h；
 hb_mem_err.h中定义了libhbmem返回的错误码。
 
 
 静态库和动态库说明
 ------------------------
 
-libhbmem编译输出一个静态库文件libhbmemS.a，和两个动态库文件libhbmem.so.1, libhbmem.so.
+libhbmem编译输出一个静态库文件libhbmem.a，和两个动态库文件libhbmem.so.1, libhbmem.so.
 

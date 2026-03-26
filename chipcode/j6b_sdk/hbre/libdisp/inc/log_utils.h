@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***
  *                     COPYRIGHT NOTICE
  *            Copyright (C) 2019 -2023, Horizon Robotics Co., Ltd.
@@ -25,7 +26,7 @@ typedef enum {
 } disp_log_level_e;
 
 
-#define __FILENAME__ (strrchr(__FILE__, '/') != NULL ? strrchr(__FILE__, '/') + 1 : __FILE__)
+#define __FILENAME__ (&__builtin_strrchr("/" __FILE__, '/')[1])
 #define disp_pr_fmt(fmt)    "[%s]:[%s][%d]" fmt, __FILENAME__, __func__, __LINE__
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define android_printLog_dbg(fmt, ...)    android_printLog(3, NULL, fmt, ##__VA_ARGS__)

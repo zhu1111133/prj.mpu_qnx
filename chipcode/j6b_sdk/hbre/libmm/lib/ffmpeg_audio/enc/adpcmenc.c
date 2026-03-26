@@ -191,6 +191,12 @@ int32_t ff_audio_adpcm_encode_frm(void *ff_encoder,
 			//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 			convert_data = (uint8_t **)calloc((uint64_t)encoder->codecCtx->channels,
 				sizeof(*convert_data));
+			if (convert_data == NULL) {
+				MMLOG(ERR, "%s [%s]: Failed to allocate convert_data\n",
+								FILE_TAG, __func__);
+				(void)ff_audio_encode_destroy((void *)encoder);
+				return HB_MEDIA_ERR_INSUFFICIENT_RES;
+			}
 			(void)av_samples_alloc(convert_data, NULL,
 				encoder->codecCtx->channels, encoder->codecCtx->frame_size,
 				encoder->codecCtx->sample_fmt, 0);

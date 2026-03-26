@@ -1,10 +1,10 @@
 Integration Guide
 =====================================================================
 
-Instances
+Example Description
 ---------------------------------------------------------------------
 
-Instance 1:
+Example 1:
 
 Read RTC time through the RTC interface.
 
@@ -13,7 +13,7 @@ Read RTC time through the RTC interface.
     Rtc_BinaryTime RtcBinTime;
     Rtc_ReadBinTime(0, &RtcBinTime);
 
-Instance 2:
+Example 2:
 
 Set RTC time through the RTC interface.
 

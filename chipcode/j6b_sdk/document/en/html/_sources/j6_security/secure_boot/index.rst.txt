@@ -6,4 +6,4 @@ Secure Boot
 .. toctree::
    :caption: Contents:
 
-   ./j6_security_secure_boot_introduction_qnx_en.rst
+   ./j6_security_secure_boot_introduction_en.rst

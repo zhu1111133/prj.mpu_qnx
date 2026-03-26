@@ -277,6 +277,7 @@ static int dw_pm( sdio_hc_t *hc, uint32_t op )
 			break;
 
 		default:
+			//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
 			break;
 	}
 
@@ -973,6 +974,7 @@ static int dw_timing( sdio_hc_t *hc, uint32_t timing )
 			break;
 
 		default:
+			//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
 			break;
 	}
 

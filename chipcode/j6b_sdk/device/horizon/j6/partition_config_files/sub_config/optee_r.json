@@ -2,11 +2,11 @@
 	"optee_recovery": {
 		"components":["${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}/tee-pager_v2.img.bin:1m"],
 		"pre_cmd": [
-			"mk_hb_img.py ${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}/tee-pager_v2.bin ${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}/tee-pager_v2.img.bin ${PART_COMMON_HEADER_PRIV_KEY} 0x43400000 1 ${PART_COMMON_HEADER_PUB_KEY} 0 0 3 BL32"
+			"mk_hb_img.py ${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}/tee-pager_v2.bin ${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}/tee-pager_v2.img.bin ${PART_COMMON_HEADER_PRIV_KEY} 0x42A00000 1 ${PART_COMMON_HEADER_PUB_KEY} 0 0 3 BL32"
 		],
 		"fs_type": null,
 		"medium": "emmc",
-		"load_addr": "0x43400000",
+		"load_addr": "0x42A00000",
 		"part_type": "PERMANENT",
 		"magic": "BL32",
 		"size": "1m"
