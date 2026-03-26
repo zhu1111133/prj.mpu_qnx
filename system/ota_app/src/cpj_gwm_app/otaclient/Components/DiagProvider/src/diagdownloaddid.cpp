@@ -502,11 +502,10 @@ case DID_SW_VERSION_gwm: {
             bool needReboot = false;
 
             if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
-                if (actualStatus == 0x02) {
-                    // return 0x62 if progress not complete
+                if (OtaPersistence::getSystemMode(m_paraRef.persistence, 0) == 0) {
                     data[4] = 0x02;
                     data[5] = 0x62;
-                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Return 98% (0x62). by first rebooted read deploy progress...";
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] SystemMode need change, still need reboot...";
                 } else {
                     data[4] = 0x00;
                     data[5] = 0x64;
