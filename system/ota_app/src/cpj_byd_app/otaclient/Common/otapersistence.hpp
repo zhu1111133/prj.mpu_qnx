@@ -410,7 +410,19 @@ public:
         const String FLAG{"FileDownloadFlag"};
         return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
     }
-
+    // - add for resume feature for 38 service - When file transfer finished and 38 06 return NRC24
+    // - File transfer finished, set to true
+    // - File transfer not finished, set to false
+    static void setFileTransferFinishedFlag(const Persistence::Ptr& per, Bool value)
+    {
+        const String FLAG{"FileTransferFinishedFlag"};
+        std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
+    }
+    static Bool getFileTransferFinishedFlag(const Persistence::Ptr& per, Bool defaultValue)
+    {
+        const String FLAG{"FileTransferFinishedFlag"};
+        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+    }
     // - add for resume feature during 36 service - file download flag
     // - Accumulate the size of 36 blocks already received
     static void setFileDownloadedSize(const Persistence::Ptr& per, UInt64 value)
