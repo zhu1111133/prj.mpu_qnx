@@ -74,6 +74,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         "${VRTE_SDK_ROOT}/share/arxml_integration/sec-aap-crypto/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/ServiceInstanceManifest/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/*.arxml"
+        "${VRTE_SDK_ROOT}/share/arxml/base/dia-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces.arxml"
         #"${VRTE_SDK_ROOT}/share/arxml_integration/ucm-vpkgmanager/*.arxml"  # not used with ETAS delivery 20.1.0 
         #"${VRTE_SDK_ROOT}/share/arxml_integration/UCMS/*.arxml"   # not used with ETAS delivery 20.1.0 
         #"${EXECUTION_TARGET_PREFIX}/gen/*.arxml"
@@ -86,6 +87,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm_diag_DEXT.arxml")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm_diag_monitor_port_config.arxml")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm-aap-state-manager-component-ecuresetrequest.arxml")
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces.arxml")
 
 
     set(arxml ${APPS_ARXML} ${PRP_ARXML})
