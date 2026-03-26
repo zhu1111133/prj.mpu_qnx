@@ -97,6 +97,10 @@
                   <SHORT-NAME>PPortPrototype_CustomService_0x85</SHORT-NAME>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-GENERIC-UDS-INTERFACE">/RB/DiagApp/DiagnosticGenericUdsInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_CustomService_0x31</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-GENERIC-UDS-INTERFACE">/RB/DiagApp/DiagnosticGenericUdsInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
               </PORTS>
             </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
           </ELEMENTS>
