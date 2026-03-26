@@ -42,8 +42,8 @@
                               <SD GID="RUNNING">arapipcd</SD>
                               <SD GID="RUNNING">dlt_daemon</SD>
                             </SDG>
-                            <SD GID="uid">0</SD>
-                            <SD GID="gid">0</SD>
+                            <SD GID="uid">2005</SD>
+                            <SD GID="gid">2005</SD>
                           </SDG>
                         </SDGS>
                       </ADMIN-DATA>

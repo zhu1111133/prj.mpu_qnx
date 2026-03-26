@@ -45,8 +45,8 @@
                               <SD GID="RUNNING">dlt_daemon</SD>
                               <SD GID="RUNNING">rb_phmd</SD>
                             </SDG>
-                            <SD GID="uid">0</SD>
-                            <SD GID="gid">0</SD>
+                            <SD GID="uid">2002</SD>
+                            <SD GID="gid">2002</SD>
                           </SDG>
                         </SDGS>
                       </ADMIN-DATA>
