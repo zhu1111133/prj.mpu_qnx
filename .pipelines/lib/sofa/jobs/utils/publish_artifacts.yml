@@ -44,7 +44,7 @@ steps:
     continueOnError: false
 
   - publish: ${{ parameters.path }}
-    artifact: ${{ parameters.artifact_name }}
+    artifact: ${{ parameters.artifact_name }}_Attempt_$(System.JobAttempt)
     displayName: "Publish artifacts on retrigger"
     condition: and(succeeded(), gt(variables['System.JobAttempt'], 1), eq(variables['PathExists'], 'true'))
     # if this is not the first attempt and the job previously published artifacts this publish step will fail. Do not stop the job here in that case.
