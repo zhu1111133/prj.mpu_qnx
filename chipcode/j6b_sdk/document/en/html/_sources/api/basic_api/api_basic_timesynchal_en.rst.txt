@@ -21,8 +21,9 @@ Basic Features:
 
 Note: Due to the presence of multiple PPS signals, to prevent confusion, the PPS signal for the current time synchronization
 software is uniformly sourced from the MCU-side PHC or RTC. Therefore, the function to configure the Acore network card to output PPS
-in Timesynchal is temporarily disabled. Users may refer to the PPS documentation section to configure network card PPS output for functions
+in Timesynchal is temporarily disabled. Users may refer to :doc:`PPS Description <../../j6_sysdev/timesync/j6_pps_en>` to configure network card PPS output for functions
 such as exposure synchronization.
+
 
 TimesyncHal Userspace API Introduction
 ------------------------------------------------------------------------------------------------
@@ -186,7 +187,6 @@ Fine-tunes the current time of the clock.
 
 .. code:: c
       
-   double freq;
    timesyncClock phc0_clock;
    enum timesynClockID phc_id = CLOCK_PHC0_ID;
    timesyncOpenClock(phc_id, &phc0_clock);
@@ -537,11 +537,11 @@ Data Structure
    enum timesynClockType {
     CLOCK_SYS,
     CLOCK_PHC,
-    CLOCK_PCIE,
     CLOCK_EXRTC_32000,
     CLOCK_EXRTC_32768,
     CLOCK_TYPE_RESERVED
    };
+
 
 .. _timesynClockID:
 
@@ -551,12 +551,11 @@ Data Structure
       CLOCK_SYS_ID,
       CLOCK_PHC0_ID,
       CLOCK_PHC1_ID,
-      CLOCK_PCIE0_ID,
-      CLOCK_PCIE1_ID,
       CLOCK_EXRTC_32000_ID,
       CLOCK_EXRTC_32768_ID,
       CLOCK_ID_RESERVED
    };
+
 
 .. _timesyncSnapshotSource:
 
@@ -584,8 +583,8 @@ Data Structure
       bool get_clock_freq;
       bool get_max_clock_freq;
       bool set_clock_snapshot_source;
-      bool hb_get_snapshot_time;
-      bool timesyncClockGeneratePPS;
+      bool get_snapshort_time;
+      bool generate_pps;
    } timesynCapability;
 
    typedef struct _timesyncPPS {
@@ -609,6 +608,7 @@ TimesyncHal Userspace API Error Code
    #define HB_TSYNC_ERR_UNSUPPORT_TYPE  -6     /* invalid clock type or clock type is not support this attribute */
    #define HB_TSYNC_ERR_FETCH_PPS       -7     /* fetch pps failed */
    #define HB_TSYNC_ERR_ENABLE          -8     /* enable failed */
+   #define HB_TSYNC_ERR_PTR_NULL        -9     /* input parameter error */
 
 Complete Sample for API Usage
 ----------------------------------------------------------------------------------------------

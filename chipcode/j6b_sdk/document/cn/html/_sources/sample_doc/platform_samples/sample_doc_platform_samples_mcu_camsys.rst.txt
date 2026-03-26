@@ -6,7 +6,7 @@
 
 环视4V解串器直接接到main域，mcu访问main域i2c、gpio、lpwm，对camera sensor、serdes以及lpwm进行初始化，完成环视的快速出图。
 
-.. image:: media/mcu_camsys/mcu_camsys_image0.png
+.. image:: media/mcu_camsys/mcu_camsys_image0_6b.png
 
 mcu启动后，会在mcu task中调用Camera_Init接口，完成camera sensor、serdes以及lpwm的配置，并使能数据流，数据会通过加串器bypass给IVI。
 
@@ -87,12 +87,12 @@ lpwm的配置在camera_common_lpwm.c文件中，根据需要配置lpwm参数，�
 .. image:: media/mcu_camsys/mcu_camsys_image2.png
 
 
-由于该参考方案需要mcu跨域访问acore i2c & ioext，而默认mcu侧不会配置acore的i2c & ioext，所以需要确认需要访问的i2c bus以及gpio并对i2c以及ioext的Config进行修改，在Camera_PreInit.c中增加适配，并在mcu HorizonAcoreBoot.c中main_domain_init()之后调用Camera_PreInit.h中提供的Camera_PreInit()接口。
+由于该参考方案需要mcu跨域访问acore i2c & extIO，而默认mcu侧不会配置acore的i2c & extIO，所以需要确认需要访问的i2c bus以及gpio并对i2c以及extIO的Config进行修改，在Camera_PreInit.c中增加适配，并在mcu HorizonAcoreBoot.c中main_domain_init()之后调用Camera_PreInit.h中提供的Camera_PreInit()接口。
 
 Camera_PreInit适配参考：
 
 
-确认需要初始化的camera和acore extio使用的i2c bus 以及extio 对应的i2c设备地址，配置对应board id下的camera & extio信息； 
+确认需要初始化的camera和acore extIO使用的i2c bus 以及extIO 对应的i2c设备地址，配置对应board id下的camera & extIO信息； 
 
 
 .. .. code:: c
@@ -115,9 +115,8 @@ Camera_PreInit适配参考：
 .. 		break;
 .. 	}
 
-在生成完Camera_Setting.h后将cam_init_setting[]內容替换工程下的Camera_Setting.h文件中的cam_init_setting[]，并配置好g_LpwmAttr后以及适配完i2c&ioext后，
-
-将Camera_PreInit()、Lpwm_Init(0, 0)和Camera_Init()放在task中只执行一次，就可以编译mcu镜像了。
+在生成完Camera_Setting.h后，将其中cam_init_setting[]内容拷贝替换到工程目录下的Camera_Setting.h文件中的cam_init_setting[]数组内，并配置好g_LpwmAttr后以及适配完i2c&extIO后，
+将Camera_PreInit()、Lpwm_Init(0, 2)和Camera_Init()放在task中main_domain_init()函数后执行，就可以编译mcu镜像了。
 
 
 注：
@@ -138,12 +137,14 @@ soc侧在环视4V快起时，需要在hb_j6dev.json中deserial的配置添加"fl
 
 如果mcu未开流，soc侧会对deserial、sensor进行正常的上电及初始化配置。
 
+如果解串器工作模式为tunnel mode的话，MIPI侧有概率第一帧接收时出现断帧的错误
+
 
 mcu侧运行
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
 mcu启动后，将acore先停在uboot，
-先执行Camera_PreInit，对acore i2c & extio进行初始化；
+先执行Camera_PreInit，对acore i2c & extIO进行初始化；
 
 .. image:: media/mcu_camsys/mcu_camsys_camperinit.png
 
@@ -161,6 +162,10 @@ mcu启动后，将acore先停在uboot，
 
 
 确认是否出流可以通过加串器出流寄存查看：I2c_Read 1 0x27 16 8 0x108
+
+.. image:: media/mcu_camsys/mcu_camsys_image4_6b.png
+
+
 
 
 soc侧运行

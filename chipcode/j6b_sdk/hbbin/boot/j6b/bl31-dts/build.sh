@@ -35,28 +35,23 @@ function build_dtb () {
 	shift $((OPTIND - 1))
 
 	DTS_FILE=$1
-	DTS_RAW_NAME=${DTS_FILE/%.dts}
+	DTS_NAME="${DTS_FILE##*/}"
+	DTS_RAW_NAME="${DTS_NAME%%.*}"
 
 	echo "DTS_CPP_FLAGS = $DTS_CPP_FLAGS"
 	echo "DTS_FILE= $DTS_FILE"
 	echo "DTS_RAW_NAME = $DTS_RAW_NAME"
 
 	if [ "$(command -v clang)" ]; then
-		clang -E -Wp,-MMD,${DTS_RAW_NAME}.dts.dep.tmp ${DTS_CPP_FLAGS} -o ${DTS_RAW_NAME}.dts.tmp ${DTS_FILE}
+		clang -E -Wp,-MMD,${MODULE_OUT_DIR}/${DTS_RAW_NAME}.dts.dep.tmp ${DTS_CPP_FLAGS} -o ${MODULE_OUT_DIR}/${DTS_RAW_NAME}.dts.tmp ${DTS_FILE}
 	elif [ "$(command -v cpp)" ]; then
-		cpp -Wp,-MD,${DTS_RAW_NAME}.dts.dep.tmp ${DTS_CPP_FLAGS} -o ${DTS_RAW_NAME}.dts.tmp ${DTS_FILE}
+		cpp -Wp,-MD,${MODULE_OUT_DIR}/${DTS_RAW_NAME}.dts.dep.tmp ${DTS_CPP_FLAGS} -o ${MODULE_OUT_DIR}/${DTS_RAW_NAME}.dts.tmp ${DTS_FILE}
 	else
 		echo "no cpp and clang, make dtb failed"
 		exit 1
 	fi
 
-	dtc -O dtb -o ${DTS_RAW_NAME}.dtb -b 0 -d ${DTS_RAW_NAME}.dts.dep.tmp ${DTS_RAW_NAME}.dts.tmp
-	if [ x"$OUTPUT_BUILD_DIR" != x"" ]; then
-		mv ${DTS_RAW_NAME}.dtb $MODULE_OUT_DIR
-	fi
-
-	rm ${DTS_RAW_NAME}.dts.dep.tmp
-	rm ${DTS_RAW_NAME}.dts.tmp
+	dtc -O dtb -o ${MODULE_OUT_DIR}/${DTS_RAW_NAME}.dtb -b 0 -d ${MODULE_OUT_DIR}/${DTS_RAW_NAME}.dts.dep.tmp ${MODULE_OUT_DIR}/${DTS_RAW_NAME}.dts.tmp
 
 }
 

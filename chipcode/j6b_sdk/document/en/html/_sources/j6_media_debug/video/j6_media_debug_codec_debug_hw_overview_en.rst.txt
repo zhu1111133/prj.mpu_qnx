@@ -1,7 +1,7 @@
 Module Overview
 ===============
 
-Codec (Coder-Decoder) refers to a codec, which is used to compress or decompress media data such as video, images, and audio. In the J6 SoC, there is one hardware encoding and decoding unit, namely VPU (Video Process Unit), which provide video encoding and decoding capabilities of 4K@60fps.
+Codec (Coder-Decoder) refers to a codec, which is used to compress or decompress media data such as video, images, and audio. The VPU (Video Processing Unit) integrated into the J6 SoC provides video encoding and decoding capabilities of 4K\@60fps.
 
 
 
@@ -50,7 +50,7 @@ VPU Hardware Feature
 |                                | qp value(0-51), should not work with CBR or AVBR mode                |
 |                                |                                                                      |
 |                                | mode2: Users can set multiple zones'(up to 64)                       |
-|                                | important level(0-8), should work with CBR or AVBR mode              |
+|                                | importance level(0-8), should work with CBR or AVBR mode             |
 +--------------------------------+----------------------------------------------------------------------+
 | GOP mode                       | 1 : I-I-I-I,..I (all intra, gop_size=1)                              |
 |                                |                                                                      |

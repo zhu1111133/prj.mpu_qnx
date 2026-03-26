@@ -125,6 +125,19 @@ int32_t hobot_mipi_csi_tx_probe_os(struct platform_device *pdev)
 	// 	return ret;
 	// }
 
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	mipi_csi_dev_cmm_assert_ctrl(csi_priv->port, 1U);
+	csi_priv->gp_lanebyte_clk = devm_clk_get(dev, "mipi_tx_gp_clk");
+	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
+	if (IS_ERR_OR_NULL(csi_priv->gp_lanebyte_clk)) {
+		ret = -ENOMEM;
+		IDU_VNODE_ERR("Failed to get mipi_tx_gp_clk[%d].\n", ret);
+		return ret;
+	}
+	(void)clk_prepare_enable(csi_priv->gp_lanebyte_clk);
+#endif
+
 	csi_priv->ops = mipi_csi_dev_ops;
 	ctrl = &csi_priv->state;
 	ctrl->ctrl_base = csi_priv->regs;
@@ -140,7 +153,7 @@ int32_t hobot_mipi_csi_tx_probe_os(struct platform_device *pdev)
 
 	csi_priv->debugfs = mipi_csi_dev_create_debugfs(&csi_priv->debug, (uint8_t)csi_priv->port);
 	if (NULL == csi_priv->debugfs) {
-		DRM_DEV_ERROR(dev, "csi_priv create debugfs file(%d)", ret);
+		IDU_VNODE_ERR("csi_priv create debugfs file(%d)", ret);
 		ret = -EFAULT;
 		return ret;
 	}
@@ -160,7 +173,7 @@ int32_t hobot_mipi_csi_tx_remove_os(struct platform_device *pdev)
 
 	csi_priv = mipi_csi_get_priv_data(csi_priv->port);
 	if (IS_ERR_OR_NULL(csi_priv)) {
-		DRM_DEV_ERROR(dev, "Failed to get mipi csi dev priv data.\n");
+		IDU_VNODE_ERR("Failed to get mipi csi dev priv data.\n");
 		return -ENOMEM;
 	}
 

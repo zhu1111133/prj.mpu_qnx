@@ -1124,7 +1124,7 @@ long lpwm_chip_ioctl(struct file *pfile, unsigned int cmd, unsigned long args)
 			return -EINVAL;
 		}
 
-		snprintf(pwm_info, sizeof(pwm_info), "lpwm_test_%d", channel_id);
+		(void)snprintf(pwm_info, sizeof(pwm_info), "lpwm_test_%d", channel_id);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 		test_device = pwm_request(channel_id, pwm_info);
 		if (IS_ERR(test_device)) {

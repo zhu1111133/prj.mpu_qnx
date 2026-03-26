@@ -205,9 +205,6 @@ ISX031      Y            Y            N
 
   在上述故障启动case中加上reset恢复机制，启动运行后再接上1路X3C，看该路是否能恢复出流。
 
-注意事项
------------
-
 
 .. |image0| image:: media/image110.png
    

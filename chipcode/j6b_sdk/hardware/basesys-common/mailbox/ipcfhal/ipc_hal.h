@@ -62,7 +62,11 @@
 #define	IPCF_POOL_NUM_MAX		(1U)/**< number of buffer pools */
 #define	IPCF_TIMEOUT_MAX		(10000)/**< max timeout, ms */
 #ifdef __QNX__
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define IPCF_MAX_MSG_SIZE		(32896) // 32k + 128(control_msg)
+#else
 #define IPCF_MAX_MSG_SIZE		(8320) // 8k + 128(control_msg)
+#endif
 #endif
 
 #define	LEN_FIFO_SIZE			(4U << 10)/**< Len FIFO size*/

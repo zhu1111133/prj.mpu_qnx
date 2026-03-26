@@ -3,17 +3,17 @@ J6X STL Overview
 
 The J6X chip, built on the Journey 6 architecture, provides high-performance computing capabilities for building Advanced Driver Assistance Systems (ADAS) applications that require powerful heterogeneous computing performance. It enables competitive system safety solutions within specific ODDs (such as highways, urban expressways, and certain urban roads).
 
-By integrating a rich set of deep learning engines, general-purpose computing processors, image signal processors, dedicated hardware accelerators (for computer vision), graphics processing units, and real-time processors that meet functional safety requirements, the chip incorporates the next-generation BPU Nash (Brain Processing Unit) AI engine.
+By integrating a rich set of deep learning engines, general-purpose computing processors, image signal processors, dedicated hardware accelerators (for computer vision) and real-time processors that meet functional safety requirements, the chip incorporates the next-generation BPU Nash (Brain Processing Unit) AI engine.
 In addition to enhancing the performance of mainstream convolutional neural networks, the new BPU Nash architecture is also optimized for advanced transformer neural networks, achieving higher performance. Moreover, the J6X chip integrates an ASIL-D MCU with abundant dedicated resources, including real-time computing capabilities, on-chip SRAM, peripherals, and I/Os. These features make it suitable for deploying real-time and safety-related applications such as decision-making, control, and safety monitoring.
 
-J6X Safetylib Overview
+J6X SafetyLib Overview
 ---------------------------------------------------------------------------------
 
 .. image:: ./media_en/safetylib_overview_en.png
 
-The J6X Safety Library (hereafter referred to as J6X SafetyLib) implements the software safety mechanisms of the J6X chip, including testing of internal SoC IP modules and drivers for hardware safety mechanisms. It helps users achieve functional safety requirements based on the J6X platform.
+The J6X Safety Test Library (hereafter referred to as J6X SafetyLib) implements the software safety mechanisms of the J6X chip, including testing of internal SoC IP modules and drivers for hardware safety mechanisms. It helps users achieve functional safety requirements based on the J6X platform.
 
-The SafetyLib covers two safety domains: the Main Domain and the MCU Domain. The Main Domain SafetyLib is designed and developed as an ASIL-B SEooC (Safety Element out of Context), while the MCU Domain SafetyLib is designed and developed as an ASIL-D SEooC. By integrating SafetyLib into a J6X-based controller, a single J6X controller can achieve ISO 26262 ASIL-B safety level, with the MCU Domain on the same controller reaching up to ASIL-D.
+The SafetyLib covers two safety domains: the Main Domain and the MCU Domain. The Main Domain SafetyLib is designed and developed as an ASIL-B SEooC (Safety Element out of Context), while the MCU Domain SafetyLib is designed and developed as an ASIL-D SEooC(Safety Element out of Context). By integrating SafetyLib into a J6X-based controller, a single J6X controller can achieve ISO 26262 ASIL-B safety level, with the MCU Domain on the same controller reaching up to ASIL-D.
 
 The goal of J6X SafetyLib is to fulfill the safety requirements described in the J6X Safety Manual. This primarily includes: decomposing the safety requirements from the J6X SoC safety concept into hardware and software requirements, implementing the associated safety mechanisms, and providing user integration APIs and development guide for J6X SafetyLib software.
 
@@ -58,7 +58,7 @@ Functional Safety Development on MCU Domain:
 
 -  Power & temperature monitoring
 
--  MCU Domain FUSA diagnostic software framework
+-  MCU Domain FuSa diagnostic software framework
 
 -  MCU Domain heartbeat monitoring and watchdog mechanisms
 
@@ -70,7 +70,7 @@ Functional Safety Development on HSM Firmware:
 
 -  HSM IP test library (STL) and ASIL-D compliant STL packages
 
--  Make sure boot security through the secure boot process (refer to Secure Boot section for details)
+-  Make sure boot security through the secure boot process (refer to :doc:`Secure Boot <../../j6_security/secure_boot/index>` for details)
 
 -  HSM firmware watchdog mechanism
 
@@ -117,7 +117,7 @@ External PMICs can monitor software and hardware CF errors on the embedded MCU v
 
 -  L3SS Monitoring: Supports recovery from critical faults by rebooting the SoC, and monitors the software execution status on the embedded MCU safety island using an external watchdog.
 
-J6 Safetylib Software Development Environment
+J6X SafetyLib Software Development Environment
 ---------------------------------------------------------------------------------
 -  Acore main development platform/OS: QNX
 -  Development and compilation tool: QCC 8.0.2
@@ -125,6 +125,6 @@ J6 Safetylib Software Development Environment
 
 -  Development standard / specification: Standard C language
 
-.. hint::
+.. Note::
 
     The actual development environment shall be determined according to the environment used by the customer.

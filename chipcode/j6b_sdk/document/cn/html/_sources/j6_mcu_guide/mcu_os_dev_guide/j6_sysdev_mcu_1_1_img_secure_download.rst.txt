@@ -17,13 +17,14 @@ Secure模式MCU镜像烧写指南
 
 	.. code:: bash
 
-		dcache off
-		fastboot 0
+		fastboot udp
 
 5. 在发布镜像包的img_packages目录中执行以下命令：
 
 	.. code:: bash
 
+		export ANDROID_SERIAL=udp:xx.xx.xx.xx:5554
+		# Windows 环境使用 Git Bash 执行相关命令
 		fastboot oem interface:mtd
 		# Secure模式下烧写A分区SBL.img
 		fastboot flash SBL_a SBL.img

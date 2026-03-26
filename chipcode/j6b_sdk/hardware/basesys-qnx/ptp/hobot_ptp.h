@@ -5,6 +5,7 @@
 #include "ptp_private.h"
 #include "clk.h"
 #include <regmap.h>
+#include <sys/mman_peer.h>
 
 #ifndef UL
 #define UL (unsigned long)
@@ -241,7 +242,8 @@ struct hobot_priv {
 	u32 sub_second_inc;
 	u32 systime_flags;
 	struct pps_cfg pps[PPS_MAX];
-    struct hsis_xpcs_resource * hsis_res;
+	struct hsis_xpcs_resource * hsis_res;
+	struct resource *res;
 };
 
 static inline u32 ioreadl(const void __iomem *ioaddr, u32 offset)

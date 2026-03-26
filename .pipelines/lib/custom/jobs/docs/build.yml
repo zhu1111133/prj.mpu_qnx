@@ -38,4 +38,3 @@ steps:
       ls -R .
       ./tools/docs/generate_sphinx_doc.sh --${{ parameters.docs_build }}
     displayName: Build documentation
-

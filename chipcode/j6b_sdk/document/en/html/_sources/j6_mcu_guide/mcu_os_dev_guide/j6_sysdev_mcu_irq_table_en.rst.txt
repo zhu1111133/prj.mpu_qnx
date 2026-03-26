@@ -3,8 +3,8 @@ MCU Interrupt IDs and Module Assignments
 
 .. attention::
 
-    Ther interrupt's name is for informational purposes only, user can change the ISR names when configured OS as needed.
-    For example, INT 37 is for UART0, if this interrupt is used for commuation to extern A module, then this interrupt's ISR name can be set as A_MODULE_UART0_ISR for easy to remmeber.
+    The interrupt names in the table are for reference only. Users can rename them during OS configuration.
+    For example, INT 37 corresponds to the UART0 interrupt. If this interrupt is used for communication with an external module A, the ISR name can be changed to A_MODULE_UART0_ISR for easier identification.
 
 +-------------------------+--------+-------------------------+
 | Module                  | INT ID | Name                    |

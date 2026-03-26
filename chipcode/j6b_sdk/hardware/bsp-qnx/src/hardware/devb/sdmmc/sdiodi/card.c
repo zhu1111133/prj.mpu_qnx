@@ -26,26 +26,27 @@
 
 #include <internal.h>
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static int _sdio_synchronize( struct sdio_device * const device, int const io, int const ncmds )
 {
 	pthread_mutex_lock( &sdio_ctrl.mutex );
-	if( !io ) {
+	if( io == 0 ) {
 		atomic_set( &device->flags, DEV_FLAG_RMV_PENDING );
-		if( device->usage != 0 ) {
+		if( device->usage != 0U ) {
 			pthread_mutex_unlock( &sdio_ctrl.mutex );
 			return( EBUSY );
 		}
 	}
 	else if( ncmds >= 0 ) {
-		if( ( device->flags & DEV_FLAG_RMV_PENDING ) || ( device->dev->flags & DEV_FLAG_MEDIA_CHANGE ) ) {
+		if( ( ( device->flags & DEV_FLAG_RMV_PENDING ) != 0U ) || ( ( device->dev->flags & DEV_FLAG_MEDIA_CHANGE ) != 0U ) ) {
 			pthread_mutex_unlock( &sdio_ctrl.mutex );
 			return( ENXIO );
 		}
-		device->usage += ncmds;
+		device->usage += (uint32_t)ncmds;
 	}
 	else {
-		device->usage += ncmds;		// Note:  add since ncmds is negative
-		if( ( device->usage == 0 ) && ( device->flags & DEV_FLAG_RMV_PENDING ) ) {
+		device->usage += (uint32_t)ncmds;		// Note:  add since ncmds is negative
+		if( ( device->usage == 0U ) && ( ( device->flags & DEV_FLAG_RMV_PENDING ) != 0U ) ) {
 			pthread_cond_signal( &sdio_ctrl.cd_cond );
 		}
 	}
@@ -55,12 +56,13 @@ static int _sdio_synchronize( struct sdio_device * const device, int const io, i
 
 struct sdio_device *sdio_device_lookup( struct sdio_connection * const connection, sdio_device_instance_t * const instance )
 {
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct sdio_device		*device;
 
 	device = NULL;
 	pthread_mutex_lock( &sdio_ctrl.mutex );
 	for( device = TAILQ_FIRST( &sdio_ctrl.dlist ); device != NULL; device = TAILQ_NEXT( device, dlink ) ) {
-		if( !memcmp( &device->instance, instance, sizeof( sdio_device_instance_t ) ) ) {
+		if( memcmp( &device->instance, instance, sizeof( sdio_device_instance_t ) ) == 0 ) {
 			break;
 		}
 	}
@@ -69,51 +71,63 @@ struct sdio_device *sdio_device_lookup( struct sdio_connection * const connectio
 	return( device );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 void *sdio_client_hdl( struct sdio_device * const device )
 {
 	return( device->user );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
 void *sdio_bs_hdl( struct sdio_device * const device )
 {
 	return( device->dev->hc->bs_hdl );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
 sdio_cid_t *sdio_get_cid( struct sdio_device * const device )
 {
 	return( &device->dev->cid );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 void *sdio_get_raw_cid( struct sdio_device * const device )
 {
 	return( &device->dev->raw_cid );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 sdio_csd_t *sdio_get_csd( struct sdio_device * const device )
 {
 	return( &device->dev->csd );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 void *sdio_get_raw_csd( struct sdio_device * const device )
 {
 	return( &device->dev->raw_csd );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 sdio_ecsd_t *sdio_get_ecsd( struct sdio_device * const device )
 {
 	return( &device->dev->ecsd );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 void *sdio_get_raw_ecsd( struct sdio_device * const device )
 {
 	return( &device->dev->raw_ecsd );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 void *sdio_get_raw_scr( struct sdio_device * const device )
 {
 	return( &device->dev->raw_scr );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_verbosity( struct sdio_device * const device, uint32_t const flags, int const verbosity )
 {
 	sdio_hc_t		*hc;
@@ -129,11 +143,15 @@ struct sdio_cmd *sdio_alloc_cmd( void )
 	struct sdio_cmd		*cmd;
 
 	pthread_mutex_lock( &sdio_ctrl.mutex );
-	if( ( cmd = TAILQ_FIRST( &sdio_ctrl.clist ) ) ) {
+	if( ( cmd = TAILQ_FIRST( &sdio_ctrl.clist ) ) != NULL ) {
+		//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5.01
 		TAILQ_REMOVE( &sdio_ctrl.clist, cmd, clink );
 		memset( cmd, 0, sizeof( struct sdio_cmd ) );
 	}
 	else {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		// coverity[cert_err33_c_violation:SUPPRESS]
 		cmd = calloc( 1, sizeof( struct sdio_cmd ) );
 	}
 	pthread_mutex_unlock( &sdio_ctrl.mutex );
@@ -143,17 +161,18 @@ struct sdio_cmd *sdio_alloc_cmd( void )
 void sdio_free_cmd( struct sdio_cmd *cmd )
 {
 	pthread_mutex_lock( &sdio_ctrl.mutex );
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5.01
 	TAILQ_INSERT_TAIL( &sdio_ctrl.clist, cmd, clink );
 	pthread_mutex_unlock( &sdio_ctrl.mutex );
 }
 
 int	sdio_cmd_status( const struct sdio_cmd * const cmd, uint32_t *status, uint32_t * const rsp )
 {
-	if( status ) {
+	if( status != NULL ) {
 		*status = cmd->status;
 	}
 
-	if( rsp ) {
+	if( rsp != NULL ) {
 		memcpy( rsp, cmd->rsp, sizeof( cmd->rsp ) );
 	}
 
@@ -181,18 +200,22 @@ int sdio_setup_cmd_io( struct sdio_cmd *cmd, uint32_t const flgs, uint32_t const
 	cmd->flags		|= flgs;
 	cmd->blks		= blks;
 	cmd->blksz		= blksz;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	cmd->sgl		= sgl;
 	cmd->sgc		= sgc;
 
 	return( EOK );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_send_cmd( struct sdio_device * const device, struct sdio_cmd * const cmd,
 		void (*func)( struct sdio_device *, struct sdio_cmd *, void *),
 		uint32_t const timeout, int const retries )
 {
 	int				status;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -200,15 +223,20 @@ int sdio_send_cmd( struct sdio_device * const device, struct sdio_cmd * const cm
 
 	status =_sdio_send_cmd( device->dev, cmd, func, timeout, retries );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_stop_transmission( struct sdio_device * const device, int const hpi )
 {
 	int				status;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -216,11 +244,14 @@ int sdio_stop_transmission( struct sdio_device * const device, int const hpi )
 
 	status = _sdio_stop_transmission( device->dev, hpi );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_set_partition( struct sdio_device * const device, uint32_t const partition )
 {
 	sdio_dev_t	*dev;
@@ -228,6 +259,8 @@ int sdio_set_partition( struct sdio_device * const device, uint32_t const partit
 
 	dev = device->dev;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -235,15 +268,21 @@ int sdio_set_partition( struct sdio_device * const device, uint32_t const partit
 
 	status = ( dev->dtype == DEV_TYPE_MMC ) ? mmc_set_partition( dev, partition ) : EOK;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
 int sdio_set_block_count( struct sdio_device * const device, uint32_t const blkcnt, uint32_t const flgs )
 {
 	int				status;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -251,15 +290,20 @@ int sdio_set_block_count( struct sdio_device * const device, uint32_t const blkc
 
 	status = _sdio_set_block_count( device->dev, blkcnt, flgs );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_set_block_length( struct sdio_device * const device, uint32_t const blklen )
 {
 	int				status;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -267,15 +311,21 @@ int sdio_set_block_length( struct sdio_device * const device, uint32_t const blk
 
 	status = _sdio_set_block_length( device->dev, blklen );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_sd_switch( struct sdio_device * const device, int const mode, int const grp, uint8_t const val, uint8_t * const switch_status )
 {
 	int				status;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -283,15 +333,20 @@ int sdio_sd_switch( struct sdio_device * const device, int const mode, int const
 
 	status = sd_switch( device->dev, mode, grp, val, switch_status );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_mmc_switch( struct sdio_device * const device, uint32_t const cmdset, uint32_t const mode, uint32_t const index, uint32_t const value, uint32_t const timeout )
 {
 	int				status;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -299,15 +354,20 @@ int sdio_mmc_switch( struct sdio_device * const device, uint32_t const cmdset, u
 
 	status = mmc_switch( device->dev, cmdset, mode, index, value, timeout );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_mmc_rpmb_rw( struct sdio_device * const device, void * const pf, uint32_t const nf, uint32_t const flgs )
 {
 	int				status;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -315,15 +375,20 @@ int sdio_mmc_rpmb_rw( struct sdio_device * const device, void * const pf, uint32
 
 	status = mmc_rpmb_rw( device->dev, pf, nf, flgs );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_mmc_gen_man( struct sdio_device * const device, uint8_t const op, void * const buf, uint32_t const blklen, uint32_t const blkcnt, uint32_t const arg, uint32_t const flgs)
 {
 	int				status;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -331,15 +396,20 @@ int sdio_mmc_gen_man( struct sdio_device * const device, uint8_t const op, void 
 
 	status = mmc_gen_man_cmd( device->dev, op, buf, blklen, blkcnt, arg, flgs );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_send_ext_csd( struct sdio_device * const device, uint8_t * const csd )
 {
 	int				status;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -347,15 +417,20 @@ int sdio_send_ext_csd( struct sdio_device * const device, uint8_t * const csd )
 
 	status = mmc_send_ext_csd( device->dev, csd );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_wait_card_status( struct sdio_device * const device, uint32_t * const rsp, uint32_t const mask, uint32_t const val, uint32_t const msec )
 {
 	int				status;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -363,15 +438,20 @@ int sdio_wait_card_status( struct sdio_device * const device, uint32_t * const r
 
 	status = _sdio_wait_card_status( device->dev, rsp, mask, val, msec );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_send_status( struct sdio_device * const device, uint32_t * const rsp, int const hpi )
 {
 	int				status;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -379,11 +459,14 @@ int sdio_send_status( struct sdio_device * const device, uint32_t * const rsp, i
 
 	status = _sdio_send_status( device->dev, rsp, hpi );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_retune( struct sdio_device * const device )
 {
 	sdio_hc_t	*hc;
@@ -391,15 +474,17 @@ int sdio_retune( struct sdio_device * const device )
 
 	hc	= device->hc;
 
-	if( !( hc->flags & HC_FLAG_TUNE ) ) {
+	if( ( ( hc->flags & HC_FLAG_TUNE ) == 0U ) ) {
 		return( EOK );
 	}
 
-	if( !( hc->device.flags & DEV_FLAG_PRESENT ) || ( hc->flags & HC_FLAG_RST ) ) {
+	if( ( ( hc->device.flags & DEV_FLAG_PRESENT ) == 0U ) || ( ( hc->flags & HC_FLAG_RST ) != 0U ) ) {
 		atomic_clr( &hc->flags, HC_FLAG_TUNE );
 		return( EOK );
 	}
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -407,11 +492,14 @@ int sdio_retune( struct sdio_device * const device )
 
 	status = _sdio_retune( hc );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_hpi( struct sdio_device * const device, uint32_t const timeout )
 {
 	int			status;
@@ -420,9 +508,11 @@ int sdio_hpi( struct sdio_device * const device, uint32_t const timeout )
 	status = sdio_wait_card_status( device, rsp, CDS_READY_FOR_DATA | CDS_CUR_STATE_MSK, CDS_READY_FOR_DATA | CDS_CUR_STATE_TRAN, timeout );
 	if( status == ETIMEDOUT ) {
 		if( ( device->dev->caps & DEV_CAP_HPI_CMD12 ) ) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 			status = sdio_stop_transmission( device, SDIO_TRUE );
 		}
 		else {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 			status = sdio_send_status( device, rsp, SDIO_TRUE );
 		}
 		if( status == EOK ) {
@@ -432,6 +522,8 @@ int sdio_hpi( struct sdio_device * const device, uint32_t const timeout )
 	return( status );
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_hc_info( const struct sdio_device * const device, sdio_hc_info_t *info )
 {
 	const sdio_hc_t		*hc;
@@ -451,6 +543,8 @@ int sdio_hc_info( const struct sdio_device * const device, sdio_hc_info_t *info 
 	return( EOK );
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_dev_info( const struct sdio_device * const device, sdio_dev_info_t *info )
 {
 	const sdio_hc_t			*hc;
@@ -470,7 +564,7 @@ int sdio_dev_info( const struct sdio_device * const device, sdio_dev_info_t *inf
 	info->dtype		= dev->dtype;
 	info->rca		= dev->rca;
 
-	if( csd->write_protect || !( csd->ccc & CCC_BLOCK_WRITE ) || ( dev->flags & DEV_FLAG_WRITE_PROTECT ) ) {
+	if( ( csd->write_protect != 0U ) || ( ( csd->ccc & CCC_BLOCK_WRITE ) == 0U ) || ( ( dev->flags & DEV_FLAG_WRITE_PROTECT ) != 0U ) ) {
 		info->flags |= DEV_FLAG_WP;
 	}
 
@@ -484,6 +578,7 @@ int sdio_dev_info( const struct sdio_device * const device, sdio_dev_info_t *inf
 	info->psn		= cid->psn;
 	info->month		= cid->month;
 	info->year		= cid->year;
+	//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
 	memcpy( info->pnm, cid->pnm, sizeof( cid->pnm ) );
 
 	info->caps					= dev->caps;
@@ -494,7 +589,7 @@ int sdio_dev_info( const struct sdio_device * const device, sdio_dev_info_t *inf
 	info->super_page_size		= SDIO_BLKSZ_4K;
 
 	if( dev->dtype == DEV_TYPE_MMC ) {
-		if( ( csd->spec_vers >= CSD_SPEC_VER_4 ) && ecsd->sectors ) {
+		if( ( csd->spec_vers >= CSD_SPEC_VER_4 ) && ( ecsd->sectors != 0U ) ) {
 			info->sectors			= ecsd->sectors;
 			info->sector_size		= ecsd->blksz;
 			info->super_page_size	= ecsd->acc_size;
@@ -524,6 +619,7 @@ int sdio_dev_info( const struct sdio_device * const device, sdio_dev_info_t *inf
 	return( EOK );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_cache( struct sdio_device * const device, int const op, uint32_t const timeout )
 {
 	sdio_dev_t	*dev;
@@ -531,10 +627,12 @@ int sdio_cache( struct sdio_device * const device, int const op, uint32_t const 
 
 	dev = device->dev;
 
-	if( !( dev->caps & DEV_CAP_CACHE ) ) {
+	if( ( dev->caps & DEV_CAP_CACHE ) == 0ULL ) {
 		return( ENOTSUP );
 	}
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -542,11 +640,14 @@ int sdio_cache( struct sdio_device * const device, int const op, uint32_t const 
 
 	status = _sdio_cache( dev, op, timeout );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_pwroff_notify( struct sdio_device * const device, int const op, int const timeout )
 {
 	sdio_dev_t	*dev;
@@ -554,10 +655,12 @@ int sdio_pwroff_notify( struct sdio_device * const device, int const op, int con
 
 	dev = device->dev;
 
-	if( !( dev->caps & DEV_CAP_PWROFF_NOTIFY ) ) {
+	if( ( dev->caps & DEV_CAP_PWROFF_NOTIFY ) == 0ULL ) {
 		return( EOK );
 	}
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -570,11 +673,14 @@ int sdio_pwroff_notify( struct sdio_device * const device, int const op, int con
 		status = sd_pwroff_notify( dev, op, timeout );
 	}
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_erase( struct sdio_device * const device, uint32_t const partition, uint32_t const flgs, uint64_t const lba, uint32_t const nlba )
 {
 	sdio_dev_t	*dev;
@@ -582,6 +688,8 @@ int sdio_erase( struct sdio_device * const device, uint32_t const partition, uin
 
 	dev = device->dev;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -594,11 +702,14 @@ int sdio_erase( struct sdio_device * const device, uint32_t const partition, uin
 		status = sd_erase( dev, flgs, lba, nlba );
 	}
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_lock_unlock( struct sdio_device * const device, int const action, uint8_t * const pwd, uint32_t const pwd_len )
 {
 	sdio_dev_t	*dev;
@@ -606,6 +717,8 @@ int sdio_lock_unlock( struct sdio_device * const device, int const action, uint8
 
 	dev = device->dev;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -618,15 +731,20 @@ int sdio_lock_unlock( struct sdio_device * const device, int const action, uint8
 		status = sd_lock_unlock( dev, action, pwd, pwd_len );
 	}
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_bus_error( struct sdio_device * const device )
 {
 	int				status;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -634,11 +752,14 @@ int sdio_bus_error( struct sdio_device * const device )
 
 	_sdio_bus_error( device->dev );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_reset( struct sdio_device * const device )
 {
 	sdio_dev_t		*dev;
@@ -646,6 +767,8 @@ int sdio_reset( struct sdio_device * const device )
 
 	dev		= device->dev;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -653,15 +776,21 @@ int sdio_reset( struct sdio_device * const device )
 
 	_sdio_reset( dev );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
 int sdio_idle( struct sdio_device * const device )
 {
 	int		status;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -669,15 +798,20 @@ int sdio_idle( struct sdio_device * const device )
 
 //	status = _sdio_idle( device->dev );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_pwrmgnt( struct sdio_device * const device, uint32_t const action )
 {
 	int		status;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	status = _sdio_synchronize( device, !0, 1 );
 	if( status != EOK ) {
 		return( status );
@@ -685,11 +819,14 @@ int sdio_pwrmgnt( struct sdio_device * const device, uint32_t const action )
 
 	status = _sdio_pwrmgnt( device->dev, action );
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	_sdio_synchronize( device, !0, -1 );
 
 	return( status );
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int sdio_detach( struct sdio_device * const device )
 {
 	if( device->usage ) {
@@ -697,27 +834,30 @@ int sdio_detach( struct sdio_device * const device )
 	}
 
 	pthread_mutex_lock( &sdio_ctrl.mutex );
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5.01
 	TAILQ_REMOVE( &sdio_ctrl.dlist, device, dlink );
 	pthread_mutex_unlock( &sdio_ctrl.mutex );
-
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 	free( device );
 
 	return( EOK );
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_04
 int sdio_attach( const struct sdio_connection * const connection,
 					sdio_device_instance_t *instance,
 					struct sdio_device **hdl,
 					void * const client_hdl )
 {
 	sdio_hc_t				*hc;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct sdio_device		*device;
 
 	device = NULL;
 	pthread_mutex_lock( &sdio_ctrl.mutex );
-	for( hc = TAILQ_FIRST( &sdio_ctrl.hlist ); hc; hc = TAILQ_NEXT( hc, hlink ) ) {
-		if( ( hc->path == instance->path ) && ( hc->device.flags & DEV_FLAG_PRESENT ) ) {
-			if( ( instance->generation == SDIO_CONNECT_WILDCARD ) ||
+	for( hc = TAILQ_FIRST( &sdio_ctrl.hlist ); hc != NULL; hc = TAILQ_NEXT( hc, hlink ) ) {
+		if( ( hc->path == instance->path ) && ( ( hc->device.flags & DEV_FLAG_PRESENT ) != 0U ) ) {
+			if( ( instance->generation == (uint32_t)SDIO_CONNECT_WILDCARD ) ||
 					( instance->generation == hc->generation ) ) {
 				break;
 			}
@@ -725,8 +865,11 @@ int sdio_attach( const struct sdio_connection * const connection,
 	}
 
 	if( hc != NULL ) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 		device = calloc( 1, sizeof( struct sdio_device ) );
 		if( device != NULL ) {
+			//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5.01
 			TAILQ_INSERT_TAIL( &sdio_ctrl.dlist, device, dlink );
 			instance->path			= hc->path;
 			instance->func			= 0;
@@ -746,7 +889,7 @@ int sdio_attach( const struct sdio_connection * const connection,
 
 	pthread_mutex_unlock( &sdio_ctrl.mutex );
 
-	return( device ? EOK : ENODEV );
+	return( ( device != NULL ) ? EOK : ENODEV );
 }
 
 int sdio_enum( struct sdio_connection *connection, int const action )

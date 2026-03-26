@@ -551,14 +551,18 @@ int scmi_proto_perf_init(struct scmi_drv *scmi_drv)
 	pinfo->version = version;
 
 	ret = scmi_perf_attributes_get(proto, pinfo);
-	if (ret)
+	if (ret) {
+		free(pinfo);
 		return ret;
+	}
 
 	osal_pr_info("Performance domain %d\n", pinfo->num_domains);
 
 	pinfo->dom_info = calloc(pinfo->num_domains, sizeof(*pinfo->dom_info));
-	if (!pinfo->dom_info)
+	if (!pinfo->dom_info) {
+		free(pinfo);
 		return -ENOMEM;
+	}
 
 	for (domain = 0; domain < pinfo->num_domains; domain++) {
 		struct perf_dom_info *dom = pinfo->dom_info + domain;

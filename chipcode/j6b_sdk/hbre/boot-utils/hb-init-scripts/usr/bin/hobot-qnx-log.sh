@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/ksh
 
 TARGET_FILE="/dev/tty"
 ROTATESIZE=16

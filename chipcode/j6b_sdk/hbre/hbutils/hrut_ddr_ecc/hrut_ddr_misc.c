@@ -1,8 +1,9 @@
-/*
- *    COPYRIGHT NOTICE
- *    Copyright 2020 Horizon Robotics, Inc.
- *    All rights reserved.
- */
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2019 -2023, Horizon Robotics Co., Ltd.
+ *                   All rights reserved.
+ ***/
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -199,7 +200,8 @@ int main(int argc, char **argv)
 			printf("Error: paramter %s is illegal !\n", argv[2]);
 			return -1;
 		}
-		strncpy(data, argv[2], sizeof(data));
+		strncpy(data, argv[2], sizeof(data) - 1U);
+		data[sizeof(data) - 1U] = '\0';
 
 		ret = hrut_ddr_misc_argc_5_handle(data, argv);
 		if (ret) {

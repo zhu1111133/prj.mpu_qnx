@@ -31,18 +31,11 @@ function mk_mcu
 	#unzip -o ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6_MCU.zip -d ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/
 }
 
-function mk_mcu_cfg
-{
-	${SRC_HBBIN_DIR}/mcubin/mcu_cfg/build.sh
-	mkdir -p ${TARGET_DEPLOY_DIR}/mcu_cfg/
-	cpfiles ${OUTPUT_BUILD_DIR}/hbbin/mcubin/mcu_cfg/PMCfg.bin ${TARGET_DEPLOY_DIR}/mcu_cfg/
-}
 
 function all
 {
 	mk_sbl
 	mk_mcu
-	mk_mcu_cfg
 }
 
 function clean
@@ -52,9 +45,6 @@ function clean
 	fi
 	if [ -d "${TARGET_DEPLOY_DIR}/mcu/" ]; then
 		rm -rf ${TARGET_DEPLOY_DIR}/mcu/
-	fi
-	if [ -d "${TARGET_DEPLOY_DIR}/mcu_cfg/" ]; then
-		rm -rf ${TARGET_DEPLOY_DIR}/mcu_cfg/
 	fi
 }
 

@@ -87,6 +87,9 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm_diag_monitor_port_config.arxml")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm-aap-state-manager-component-ecuresetrequest.arxml")
 
+    # customers/ppj_fvg4/vrte_cfg/j6b_single_machine/executable/diag_app/DEXT/dia-diagnostic-manager-rb_diag-interfaces.arxml
+    # /home/xbe3szh/.conan2/p/prp-c934016897cfa6/p/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces.arxml
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces.arxml")
 
     set(arxml ${APPS_ARXML} ${PRP_ARXML})
 
@@ -166,7 +169,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     set(COM_CFG_FILE_PRP "${ARXML_PATH_FOR_PRP}/flatcfg/com__SWCL_1_flatcfg.bin")
     set(LOG_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/log_someip_domain_gateway__${SWCL2_NAME}_flatcfg.bin")
     set(COMCLIENT_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_someip_domain_gateway__${SWCL2_NAME}_flatcfg.bin")
-    set(SOMEIP_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/someip_proc_exe_aracom_gateway__prp_class1_SWCL_flatcfg.bin") # Enable once project related is configured 
+    set(SOMEIP_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/someip__prp_class1_SWCL_flatcfg.bin") # Enable once project related is configured 
     # set(SOMEIP_SOMEIP_CFG_FILE_PRP "${VRTE_SDK_ROOT}/dummy_bins/rb-com/etc/ecu-cfg/someip_someip_domain_gateway__prp_class1_SWCL_flatcfg.bin") # Dummy bins remove once project related is configured
 
     # SAF

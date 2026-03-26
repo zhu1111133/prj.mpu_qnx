@@ -137,23 +137,29 @@ int32_t isp_stl_diag_report_fault(uint32_t hw_id, uint32_t slot_id, uint32_t isp
 	payload[2] = (uint8_t)(isp_fault / 100u);
 	payload[3] = (uint8_t)(isp_fault % 100u);
 
+#ifdef __linux__
 	LOG(LOG_WARNING, "[hw%d][slot%d]isp_fault = %d, name:%-64s", hw_id, slot_id, isp_fault,
 	    fault_status_to_str(isp_fault));
+#endif
 
 	info.fchm_id = isp_stl_get_fchm_id(hw_id);
 	info.fchm_err_code = ISP_FCHM_ERR_CODE_FAULT;
 	ret = diag_send_event_hardware_payload(isp_stl_get_module_id(hw_id), (uint16_t)EventId_HardwareStatusErr,
 				   (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail, &info, payload);
 	if (ret != 0) {
+#ifdef __linux__
 		LOG(LOG_ERR, "[hw%d][slot%d]diagnose_send_event fail ret = %d, isp_fault = %d", hw_id,
 		    slot_id, ret, isp_fault);
+#endif
 	}
 
 	ret = diag_send_event_hardware(isp_stl_get_module_id(hw_id), (uint16_t)EventId_HardwareStatusErr,
 				   (uint8_t)NCF_LEVEL, (uint8_t)EventStaSuccess, &info);
 	if (ret != 0) {
+#ifdef __linux__
 		LOG(LOG_ERR, "[hw%d][slot%d]diagnose send EventStaSuccess fail ret = %d, isp_fault = %d", hw_id,
 		    slot_id, ret, isp_fault);
+#endif
 	}
 
 	return HB_SUCCESS;

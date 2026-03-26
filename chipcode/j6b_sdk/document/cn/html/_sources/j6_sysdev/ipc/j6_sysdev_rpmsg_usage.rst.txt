@@ -58,7 +58,7 @@ RPMSG定义了一些error code，覆盖了常见的错误类型，可使用接�
 sysfs调试节点(Acore侧)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-statistic 调试节点
+Statistics 调试节点
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 打印统计的通信信息，包括send_frame_count, recv_frame_count等。

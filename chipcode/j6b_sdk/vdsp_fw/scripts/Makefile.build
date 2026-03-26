@@ -1,6 +1,6 @@
 # Makefile build
 
-OUTPUT_DIR := $(if $(OUTPUT_BUILD_DIR)/vdsp_fw,$(OUTPUT_BUILD_DIR)/vdsp_fw,$(TOP_PATH)/output)
+OUTPUT_DIR := $(if $(OUTPUT_BUILD_DIR),$(OUTPUT_BUILD_DIR)/vdsp_fw,$(TOP_PATH)/output)
 TARGET_DIRNAME=$(VDSP_TARGET_NAME)-$(VDSP_TARGET_BUILD_TYPE)/$(PLATFORM_TYPE)
 LIBDIR=$(OUTPUT_DIR)/$(TARGET_DIRNAME)
 OBJDIR=$(LIBDIR)/obj
@@ -102,10 +102,9 @@ lib: $(LIBDIR)/$(SNAME) ln_lib
 bin: $(BINDIR)/$(BNAME) ln_bin
 
 ln_lib:
-	ln -sfv $(TARGET_DIRNAME)/$(SNAME) $(DIST_LIBDIR)/../../
-
+	ln -sfv $(TOP_PATH)/library/$(TARGET_DIRNAME)/$(SNAME) $(OUTPUT_DIR)/
 ln_bin:
-	ln -sfv $(TARGET_DIRNAME)/$(BNAME) $(BINDIR)/../../
+	ln -sfv $(SRC_PATH)/$(TARGET_DIRNAME)/$(BNAME) $(OUTPUT_DIR)/
 
 $(LIBDIR)/$(SNAME): $(OBJECTS)
 	@echo AR $@

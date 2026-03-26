@@ -212,10 +212,11 @@ Confirm the level of each GPIO and adapt it in the PINCTRL DTS (source code path
 		};
 	};
 	
-	At the same time, you need to fill in the relevant information in VCON DTS (source code path: hbbin/qnxdts/hobot-j6b-camsys.dtsi). The GPIO definition configuration is as follows, with the definitions as mentioned above.
+At the same time, you need to fill in the relevant information in VCON DTS (source code path: hbbin/qnxdts/hobot-j6b-camsys.dtsi). The GPIO definition configuration is as follows, with the definitions as mentioned above.
 	
-	.. code:: bash
-			/* bus = <bus_main bus_sec>; */
+.. code:: bash
+
+		/* bus = <bus_main bus_sec>; */
 		/* gpio_poc = <pwren en int enc0 enc1 enc2 enc3 nc>; */
 		/* gpio_des = <pwren pwdn lock errb cfg0 cfg1 error0 error1 error2 error3 pwren2 nc>; */
 		/* gpio_ser = <pwren pwdn lock errb cfg0 cfg1 cfg2 nc>; */
@@ -225,7 +226,7 @@ Confirm the level of each GPIO and adapt it in the PINCTRL DTS (source code path
 		/* rx_phy = <mode(0-notuse,1-dphy,2-cphy) index link>; */
 		/* tx_phy = <mode(0-notuse,1-csi,2-dsi) index link>; */
 	
-	.. code:: bash
+.. code:: bash
 	
 
 	vin_vcon0 {

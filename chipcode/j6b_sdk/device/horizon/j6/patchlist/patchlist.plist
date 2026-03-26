@@ -173,6 +173,7 @@ com.qnx.qnx800.target.usb.dcd/0.0.1.00443T202311201012L//package
 com.qnx.qnx800.target.usb.dcd.ut/0.0.1.00443T202311201012L//package
 com.qnx.qnx800.target.utils.base.b/0.0.1.02077T202503111502L//package
 com.qnx.qnx800.target.utils.base.c/0.0.1.00135T202311191043L//package
+com.qnx.qnx800.target.utils.base.coreutils/1.0.0.02005T202411230033L//root-package
 com.qnx.qnx800.target.utils.base.d/0.0.1.00135T202311191043L//package
 com.qnx.qnx800.target.utils.base.e/0.0.1.00135T202311191043L//package
 com.qnx.qnx800.target.utils.base.f/0.0.1.00135T202311191043L//package

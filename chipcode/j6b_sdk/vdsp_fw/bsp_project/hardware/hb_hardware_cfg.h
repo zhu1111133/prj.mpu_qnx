@@ -44,7 +44,12 @@ extern "C" {
 #endif
 
 #define VDSP_TCM_BASE_ADDR				(VDSP_TCM_BASE_DEV_ADDR)
+
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define ARM_RESERVED_PA_DDR				(0xB2400000)
+#else
 #define ARM_RESERVED_PA_DDR				(0xB0000000)
+#endif
 
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 #define VDSP_TCM_SIZE               			(0x100000)
@@ -55,12 +60,16 @@ extern "C" {
 #define VDSP_DTCM_SIZE               			(0x40000U)
 
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
-#define VDSP_RESERVED_IOVA_DDR				(0xB0000000)
+#define VDSP_RESERVED_IOVA_DDR				(0xB2400000)
 #else
 #define VDSP_RESERVED_IOVA_DDR				(0xF0000000)
 #endif
 
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define ARM_RESERVED_SIZE				(0x1c00000)
+#else
 #define ARM_RESERVED_SIZE				(0x4000000)
+#endif
 
 /* IPC share mem config */
 #define VDSP_IPC_MEM_ADDR_PA				(0xB3FDE000)
@@ -120,7 +129,7 @@ extern "C" {
 #define MBOX_RPMSG_LOCAL_ID				(MBOX_RPMSG_SEND_MBOX)/**< mbox local id for log */
 #define MBOX_RPMSG_REMOTE_ID				(MBOX_RPMSG_RECV_MBOX)/**< mbox remote id for log */
 #define MBOX_RPMSG_IRQ					(2 + HW_MBOX_IRQ_OFFSET)/**< mbox irq for log */
-#define MBOX_RPMSG_TIMEOUT				(1)/**< mbox timeout for log */
+#define MBOX_RPMSG_TIMEOUT				(10)/**< mbox timeout for log */
 #define MBOX_RPMSG_TRANS_FLGAS				(0x0)/**< mbox trans_flags for log */
 
 #define MBOX_BOOT_IPCM					(MBOX_IPC_IPCM)/**< mbox ipcm id for boot */
@@ -130,7 +139,7 @@ extern "C" {
 #define MBOX_BOOT_LOCAL_ID				(MBOX_BOOT_SEND_MBOX)/**< mbox local id for boot */
 #define MBOX_BOOT_REMOTE_ID				(MBOX_BOOT_RECV_MBOX)/**< mbox remote id for boot */
 #define MBOX_BOOT_IRQ					(1 + HW_MBOX_IRQ_OFFSET)/**< mbox irq for boot */
-#define MBOX_BOOT_TIMEOUT				(1)/**< mbox timeout for boot */
+#define MBOX_BOOT_TIMEOUT				(10)/**< mbox timeout for boot */
 #define MBOX_BOOT_TRANS_FLGAS				(0x5)/**< mbox trans_flags for boot */
 
 #define MBOX_LOG_IPCM					(MBOX_IPC_IPCM)/**< mbox ipcm id for log */
@@ -140,7 +149,7 @@ extern "C" {
 #define MBOX_LOG_LOCAL_ID				(MBOX_LOG_SEND_MBOX)/**< mbox local id for log */
 #define MBOX_LOG_REMOTE_ID				(MBOX_LOG_RECV_MBOX)/**< mbox remote id for log */
 #define MBOX_LOG_IRQ					(0 + HW_MBOX_IRQ_OFFSET)/**< mbox irq for log */
-#define MBOX_LOG_TIMEOUT				(1)/**< mbox timeout for log */
+#define MBOX_LOG_TIMEOUT				(10)/**< mbox timeout for log */
 #define MBOX_LOG_TRANS_FLGAS				(0x5)/**< mbox trans_flags for log */
 
 /* dsp log config */

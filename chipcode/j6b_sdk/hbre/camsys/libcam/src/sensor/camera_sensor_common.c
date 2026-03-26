@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -320,7 +321,7 @@ int32_t camera_sensor_param_get(sensor_info_t *sen_if, cam_parameter_t *csp)
 
 	fov = camera_sensor_emode_string_parse(emode_name, EMODE_F_SEN_FOV);
 	if (fov > 0) {
-		snprintf(csp->sns_param.fov, LEN_FOV_STR, "%d", (uint16_t)fov);
+		(void)snprintf(csp->sns_param.fov, LEN_FOV_STR, "%d", (uint16_t)fov);
 	} else {
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		ret |= fov;

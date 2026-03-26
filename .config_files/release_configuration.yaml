@@ -1,0 +1,288 @@
+release_configuration:
+  release_version: FVG4_PI2512.2.4_testing
+  tcd: "*The TCD is in Draft state and not yet available to be previsioned."
+  customer_release_category: N.A
+  change_impact_category: Minor Release
+  build_path: ".\\output\\downloaded_artifacts"
+  latest_release_tag: 4Y_V2.1.2
+  previous_release_tag: 4Y_V2.0.3
+  project_space: G3N
+  repository_name: fvg3_lfs
+  foss: ''
+  jira_fix_version: SW0178
+  jira_project_id: USVIMQBBL
+  mcu_base_url: "https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/prj.mcu_bsw/release_quality_artifacts/FVG4_2512.2.1"
+  mpu_base_url: "https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/prj.mpu_qnx/release_quality_artifacts/FVG4_2512.2.1.0"
+  rqm_project_id: MyProject
+  rqm_test_plans: 71436, 71565
+  project_title: FVG4
+  customer: "Platform, intended to be used for the following customers: Dong-Feng Nissan, MSIL, Isuzu"
+  vehicle: PF release, no vehicle
+  product: System
+  release_date: "99.99.0000" 
+  predecessor_baseline: "FVG4_QGP1_PI2512.2.1"
+  release_baseline: "ProductRelease_FVG4_2512.2.4"
+  HW_sample_baseline: "FVG4_HW B0/B1 Sample (1 Box and 2 Box)"
+  SW_Identification: |
+                      MPU: https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/tree/FVG4_2512.2.4 
+                      MCU: https://github.boschdevcloud.com/mpc4/prj.mcu_bsw/tree/FVG4_2512.2.4
+  safety_level: QM CAT-2 only  Failsafe Concept on Vehicle /SysFn level needed (e.g. ET) 
+  bosch_product_release: CAT.2 PF Release
+  Purpose_and_use_case_of_the_Release:
+    - description: "Platform variant as bases for customer projects"
+      name_of_the_variant: |
+                          • Platform 1 Box Variant: 1 Box_B1    
+                          • Platform 2 Box Variant: 2 Box_B0
+  Helix_version: "Helix QAC - 2024.2_WIN64"
+  risk_ticket_link: "https://rb-tracker.bosch.com/tracker08/browse/MPCGIV-6189"
+
+project_configuration:
+  product_description: The main functions and features of the product including its current status is described in chapter 2.2. testing
+  implemented_functions:
+  - Active Lane Change
+  - Automated Park Assist
+  - Emergency Steering
+  release_scope:
+    hardware: '•	No change in HW, (No changes compared to previous release)'
+    system_application_summary: 'NA for Platform'
+    variants: >
+              The following system variants are covered by this Release: 
+              Vehicle variants are covered in the customer project release note. 
+              For the platform release – please see 2.1. 
+    hw_sw_compatibility: 'The SW is compatible with 1B_B1 and 2B_B0 Samples'
+    history_of_changes: {}
+    oss_filter:
+      jira_label: FOSS
+    purpose_of_release: {}
+  ticket_system:
+    jira_fix_version: "SW0178"
+    jira_project_id: "USVIMQBBL"
+
+confluence_info: 
+  confluence_target_page_ids: #MPC4 space
+    RN_template_2.0.rst: 6534236692
+    1_Title_Page_Risks_&_Limitations_-_MPC4.rst: 6534236693
+    2_Product_Description_&_Release_scope_-_MPC4.rst: 6534236694
+    3_Delivery_information-_MPC4.rst: 6534236695
+    4_Functional_Safety_and_SOTIF_-_MPC4.rst: 6534236696
+    5_Status_report_-_MPC4.rst: 6534236697
+    6_Definition_of_Service_Level_and_Duration_of_Support_-_MPC4.rst: 6534236698
+    7_Future_Changes,_Deprecated_Interfaces_and_Functions_-_MPC4.rst: 6534236699
+    8_Release_and_Approval_-_MPC4.rst: 6534236700
+    Review_findings_of_Release_Note_-_MPC4.rst: 6534236701
+
+  add_toc: true
+  jira_queries:
+  - name: risk_query
+    jqlQuery: project in (ET) AND issuetype = Risk AND (affectedVersion <=
+      ET_2512.2.1  OR affectedVersion is EMPTY) AND status != Closed
+      AND (labels not in (Not_ET_Release_Relevant)
+      OR labels is EMPTY) AND summary !~ template AND NOT
+      ('Exposure (current)' =
+      Low AND 'Risk Response Strategy' != Transfer)
+    position: Summary of Risks
+    columns: Key-ID,Summary,Description,Risk Effect/s,Exposure (current),Exposure
+      after measure(s)
+    columnIds: issuekey,summary,description,customfield_34022,
+      customfield_27068,customfield_27069
+  - name: feature1_AEB
+    jqlQuery: project = 'Entry Trim' AND type = 'Project Feature' AND (labels not
+      in (enabler, Budget) OR labels is EMPTY) and resolution = Resolved and fixVersion
+      in (ET_2512.2.1, ET_2512.2.0, ET_2512.1.1, ET_2512.1.0) AND labels in (Aeb,
+      Aex)
+    position: AEB Feature List
+    columns: Summary,Business Benefits,Status
+    columnIds: summary,customfield_27021,status
+  - name: feature2_ALC
+    jqlQuery: project = 'Entry Trim' AND type = 'Project Feature'   AND (labels not
+      in (enabler, Budget) OR labels is EMPTY) and resolution = Resolved and fixVersion
+      in (ET_2512.2.1, ET_2512.2.0, ET_2512.1.1, ET_2512.1.0) AND labels in (ALC)
+    position: ALC Feature List
+    columns: Summary,Business Benefits,Status
+    columnIds: summary,customfield_27021,status
+  - name: feature3_BDA
+    jqlQuery: project = 'Entry Trim' AND type = 'Project Feature' AND (labels not
+      in (enabler, Budget) OR labels is EMPTY) and resolution = Resolved and fixVersion
+      in (ET_2512.2.1, ET_2512.2.0, ET_2512.1.1, ET_2512.1.0) AND labels in (BDA)
+    position: BDA Feature List
+    columns: Summary,Business Benefits,Status
+    columnIds: summary,customfield_27021,status
+  - name: feature4_BEV
+    jqlQuery: project = 'Entry Trim' AND type = 'Project Feature' AND (labels not
+      in (enabler, Budget) OR labels is EMPTY) and resolution = Resolved and fixVersion
+      in (ET_2512.2.1, ET_2512.2.0, ET_2512.1.1, ET_2512.1.0) AND labels in (BEV)
+    position: BEV Feature List
+    columns: Summary,Business Benefits,Status
+    columnIds: summary,customfield_27021,status
+  - name: feature5_LCA Feature List
+    jqlQuery: project = 'Entry Trim' AND type = 'Project Feature' AND (labels not
+      in (enabler, Budget) OR labels is EMPTY) and resolution = Resolved and fixVersion
+      in (ET_2512.2.1, ET_2512.2.0, ET_2512.1.1, ET_2512.1.0) AND labels in (LCA)
+    position: LCA Feature List
+    columns: Summary,Business Benefits,Status
+    columnIds: summary,customfield_27021,status
+  - name: feature6_EST
+    jqlQuery: project = 'Entry Trim' AND type = 'Project Feature' AND (labels not
+      in (enabler, Budget) OR labels is EMPTY) and resolution = Resolved and fixVersion
+      in (ET_2512.2.1, ET_2512.2.0, ET_2512.1.1, ET_2512.1.0) AND labels in (EST)
+    position: EST Feature List
+    columns: Summary,Business Benefits,Status
+    columnIds: summary,customfield_27021,status
+  - name: feature7_HF
+    jqlQuery: project = 'Entry Trim' AND type = 'Project Feature' AND (labels not
+      in (enabler, Budget) OR labels is EMPTY) and resolution = Resolved and fixVersion
+      in (ET_2512.2.1, ET_2512.2.0, ET_2512.1.1, ET_2512.1.0) AND labels in (HF)
+    position: HF Feature List
+    columns: Summary,Business Benefits,Status
+    columnIds: summary,customfield_27021,status
+  - name: feature8_LCOACC
+    jqlQuery: project = 'Entry Trim' AND type = 'Project Feature' AND (labels not
+      in (enabler, Budget) OR labels is EMPTY) and resolution = Resolved and fixVersion
+      in (ET_2512.2.1, ET_2512.2.0, ET_2512.1.1, ET_2512.1.0) AND labels in (ACC,
+      LCO)
+    position: LCO/ACC Feature List
+    columns: Summary,Business Benefits,Status
+    columnIds: summary,customfield_27021,status
+  - name: feature9_LKS
+    jqlQuery: project = 'Entry Trim' AND type = 'Project Feature' AND (labels not
+      in (enabler, Budget) OR labels is EMPTY) and resolution = Resolved and fixVersion
+      in (ET_2512.2.1, ET_2512.2.0, ET_2512.1.1, ET_2512.1.0) AND labels in (LKS)
+    position: LKS Feature List
+    columns: Summary,Business Benefits,Status
+    columnIds: summary,customfield_27021,status
+  - name: feature10_LSA
+    jqlQuery: project = 'Entry Trim' AND type = 'Project Feature' AND (labels not
+      in (enabler, Budget) OR labels is EMPTY) and resolution = Resolved and fixVersion
+      in (ET_2512.2.1, ET_2512.2.0, ET_2512.1.1, ET_2512.1.0) AND labels in (LSA)
+    position: LSA Feature List
+    columns: Summary,Business Benefits,Status
+    columnIds: summary,customfield_27021,status
+  - name: feature11_LSS
+    jqlQuery: project = 'Entry Trim' AND type = 'Project Feature' AND (labels not
+      in (enabler, Budget) OR labels is EMPTY) and resolution = Resolved and fixVersion
+      in (ET_2512.2.1, ET_2512.2.0, ET_2512.1.1, ET_2512.1.0) AND labels in (LSS)
+    position: LSS Feature List
+    columns: Summary,Business Benefits,Status
+    columnIds: summary,customfield_27021,status
+  - name: feature12_RSF
+    jqlQuery: project = 'Entry Trim' AND type = 'Project Feature' AND (labels not
+      in (enabler, Budget) OR labels is EMPTY) and resolution = Resolved and fixVersion
+      in (ET_2512.2.1, ET_2512.2.0, ET_2512.1.1, ET_2512.1.0) AND labels in (RSF)
+    position: RSF Feature List
+    columns: Summary,Business Benefits,Status
+    columnIds: summary,customfield_27021,status
+  - name: feature13_TLA
+    jqlQuery: project = 'Entry Trim' AND type = 'Project Feature' AND (labels not
+      in (enabler, Budget) OR labels is EMPTY) and resolution = Resolved and fixVersion
+      in (ET_2512.2.1, ET_2512.2.0, ET_2512.1.1, ET_2512.1.0) AND labels in (TLA)
+    position: TLA Feature List
+    columns: Summary,Business Benefits,Status
+    columnIds: summary,customfield_27021,status
+  - name: defects_performance_query
+    jqlQuery: project in ('Entry Trim') AND issuetype in (Problem) AND Severity in
+      (strong, medium) AND resolution = Resolved AND fixVersion <= ET_2512.2.1 ORDER
+      BY cf[26728] ASC, cf[31220] ASC
+    position: The following list shows strong and medium
+    columns: Summary,Severity
+    columnIds: summary,customfield_26728
+  - name: query1
+    jqlQuery: (project in (ET) AND created <= '2025/11/11' AND issuetype in
+      (Problem) AND 'Problem Type' != 'Performance Issue' AND Severity in (Strong)
+      AND Status not in (Open, 'In Analysis', 'More Info') AND (resolution not in
+      (Duplicate, Rejected, 'Limitation Accepted') OR resolution is EMPTY) AND
+      (affectedVersion <= ET_2512.2.1 OR affectedVersion is EMPTY) AND
+      ((resolution=resolved and fixVersion > ET_2512.2.1) OR (resolution is
+      EMPTY and fixVersion is not EMPTY) OR fixVersion is EMPTY) AND (labels not in
+      (Not_ET_Release_Relevant) or labels is EMPTY))
+
+  - name: query2
+    jqlQuery: project in (ET) AND created <= '2025/11/11' AND issuetype in
+      (Problem) AND 'Problem Type' != 'Performance Issue' AND Severity in
+      (medium) AND 'Safety Relevance' = Yes AND Status not in (Open, 'In Analysis',
+      'More Info') AND (resolution not in (Duplicate, Rejected, 'Limitation Accepted')
+      OR resolution is EMPTY) AND (affectedVersion <= ET_2512.2.1 OR affectedVersion is
+      EMPTY) AND ((resolution=resolved and fixVersion > ET_2512.2.1) OR (resolution is
+      EMPTY and fixVersion is not EMPTY) OR fixVersion is EMPTY) AND (labels not in
+      (Not_ET_Release_Relevant) or labels is EMPTY)
+
+  - name: query3
+    jqlQuery: (project in (ET) AND created <= '2025/11/11' AND issuetype in
+      (Problem) AND 'Problem Type' != 'Performance Issue' AND Severity in (medium)
+      AND 'Safety Relevance' = No AND Status not in (Open, 'In Analysis', 'More Info')
+      AND (resolution not in (Duplicate, Rejected, 'Limitation Accepted') OR resolution
+      is EMPTY) AND (affectedVersion <= ET_2512.2.1 OR affectedVersion is EMPTY) AND
+      ((resolution=resolved and fixVersion > ET_2512.2.1) OR (resolution is EMPTY and
+      fixVersion is not EMPTY) OR fixVersion is EMPTY) AND (labels not in
+      (Not_ET_Release_Relevant) or labels is EMPTY))
+  - name: query4
+    jqlQuery: (project in (ET) AND created <= '2025/11/11' AND issuetype in (Problem)
+      AND 'Problem Type' = Defect AND Severity in (Strong, Medium) AND Status not in
+      (Open, 'In Analysis', 'More Info') AND (resolution not in (Duplicate, Rejected,
+      'Limitation Accepted') OR resolution is EMPTY) AND (affectedVersion <= ET_2512.2.1
+      OR affectedVersion is EMPTY) AND ((resolution=resolved and fixVersion > ET_2512.2.1 )
+      OR (resolution is EMPTY and fixVersion is not EMPTY) OR fixVersion is EMPTY) AND
+      (labels not in (Not_ET_Release_Relevant) or labels is EMPTY))  ORDER BY cf[31220]
+      ASC, cf[26728] ASC
+    position: List of strong and medium defects
+    columns: Key-ID,Summary,Severity,Safety Relevance,Stakeholder summary
+    columnIds: issuekey,summary,customfield_26728,customfield_31220,customfield_29720
+  - name: query5
+    jqlQuery: (project in (ET) AND created <= '2025/11/11' AND issuetype in (Problem)
+      AND 'Problem Type' = Other AND Severity in (Strong, Medium) AND Status not in (Open,
+      'In Analysis', 'More Info') AND (resolution not in (Duplicate, Rejected,
+      'Limitation Accepted') OR resolution is EMPTY) AND (affectedVersion <= ET_2512.2.1
+      OR affectedVersion is EMPTY) AND ((resolution=resolved and fixVersion > ET_2512.2.1 )
+      OR (resolution is EMPTY and fixVersion is not EMPTY) OR fixVersion is EMPTY) AND
+      (labels not in (Not_ET_Release_Relevant) or labels is EMPTY))  ORDER BY cf[31220]
+      ASC, cf[26728] ASC
+
+    position: List of other problems potentially affecting
+    columns: Key-ID,Summary,Severity,Safety Relevance,Stakeholder summary
+    columnIds: issuekey,summary,customfield_26728,customfield_31220,customfield_29720
+  - name: query6
+    jqlQuery: project in (ET) AND created <= '2025/11/11' AND created >= -14d AND
+      issuetype in (Problem) AND ('Problem Type' not in ('Performance Issue') OR 'Problem Type'
+      is EMPTY) AND Status in (Open, 'In Analysis', 'More Info') AND (affectedVersion <= ET_2512.2.1
+      OR affectedVersion is EMPTY) AND (labels not in (Not_ET_Release_Relevant) or labels is EMPTY)
+      ORDER BY cf[31220] ASC, cf[26728] DESC
+    position: List of problem tickets in analysis
+    columns: Key-ID,Summary,Severity,Safety Relevance
+    columnIds: issuekey,summary,customfield_26728,customfield_31220
+  - name: query7
+    jqlQuery: project in (ET) AND created <= '2025/11/11' AND created < -14d AND
+      issuetype in (Problem) AND ('Problem Type' not in ('Performance Issue') OR
+      'Problem Type' is EMPTY) AND Status in (Open, 'In Analysis', 'More Info') AND
+      (affectedVersion <= ET_2512.2.1  OR affectedVersion is EMPTY) AND (labels not in
+      (Not_ET_Release_Relevant) or labels is EMPTY) ORDER BY cf[31220] ASC, cf[26728] DESC
+    position: There are no gaps seen since a pre-analysis
+    columns: Key-ID,Summary,Severity,Safety Relevance
+    columnIds: issuekey,summary,customfield_26728,customfield_31220
+  - name: query8
+    jqlQuery: project in (ET) AND created <= '2025/11/11' AND issuetype in (Problem)
+      AND 'Problem Type' != 'Performance Issue' AND Severity in (Minor) AND status not
+      in (Open, 'In Analysis', 'More Info') AND (affectedVersion <= ET_2512.2.1 OR
+      affectedVersion is EMPTY) AND (resolution not in (Duplicate, Rejected, 'Limitation Accepted')
+      OR resolution is EMPTY) AND ((resolution=resolved and fixVersion > ET_2512.2.1) OR (resolution is
+      EMPTY and fixVersion is not EMPTY) OR fixVersion is EMPTY) AND (labels not in
+      (Not_ET_Release_Relevant) or labels is EMPTY)
+  - name: query9
+    jqlQuery: project in (ET) AND created <= '2025/11/11' AND issuetype in (Problem) AND
+      'Problem Type' = 'Performance Issue' AND (affectedVersion <= ET_2512.2.1 OR
+      affectedVersion is EMPTY) AND (resolution not in (Duplicate, Rejected, 'Limitation
+      Accepted') OR resolution is EMPTY) AND ((resolution=resolved and fixVersion > ET_2512.2.1) OR
+      (resolution is EMPTY and fixVersion is not EMPTY) OR fixVersion is EMPTY) AND (labels not
+      in (Not_ET_Release_Relevant) or labels is EMPTY)
+  - name: query10
+    jqlQuery: project in (ET) AND issuetype in (Problem) AND (affectedVersion
+      in (ET_2512.2.1) OR affectedVersion is EMPTY) AND resolution in ('Limitation
+      Accepted')  AND Severity in (Strong, Medium) AND (labels not in
+      (Not_ET_Release_Relevant) or labels is EMPTY)
+  - name: query11
+    jqlQuery: project in (ET) AND created >= '2025/11/11' AND issuetype in (Problem)
+      AND (affectedVersion <= ET_2512.2.1 OR affectedVersion is EMPTY) AND (resolution not in
+      (Duplicate, Rejected, 'Limitation Accepted') OR resolution is EMPTY) AND ((resolution=resolved
+      and fixVersion > ET_2512.2.1) OR (resolution is EMPTY and fixVersion is not EMPTY) OR
+      fixVersion is EMPTY) AND (labels not in (Not_ET_Release_Relevant) or labels is EMPTY)
+
+  
+  

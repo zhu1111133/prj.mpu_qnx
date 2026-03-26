@@ -20,7 +20,7 @@
 
 #include "proto.h"
 
-
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 int main(const int argc, char *argv[]) {
 
 	ttyctrl.max_devs = MAX_DEVICES;
@@ -35,9 +35,10 @@ int main(const int argc, char *argv[]) {
 #endif
 
 	ttc(TTC_INIT_PROC, &ttyctrl, 24);
-
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     if(options(argc, argv) == 0) {
 		fprintf(stderr, "%s: No serial ports found\n", argv[0]);
+	//coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
 		exit(0);
     }
 

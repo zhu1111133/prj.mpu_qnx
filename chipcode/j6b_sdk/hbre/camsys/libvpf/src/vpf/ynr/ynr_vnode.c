@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2020 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
 /** 
  * @file: ynr_vnode.c
  * @
@@ -34,8 +40,8 @@ int32_t ynr_vnode_open(vnode_entity_t *vnode)
 	int32_t ret;
 
 	vpf_log("%s", __func__);
-	snprintf(vnode->name, sizeof(vnode->name), "ynr%d", vnode->hw_id);
-	snprintf(name, sizeof(name), "/dev/ynr%d_src", vnode->hw_id);
+	(void)snprintf(vnode->name, sizeof(vnode->name), "ynr%d", vnode->hw_id);
+	(void)snprintf(name, sizeof(name), "/dev/ynr%d_src", vnode->hw_id);
 	vnode->ichn_fd[0] = vpf_node_open(name);
 	if (vnode->ichn_fd[0] < 0) {
 		vpf_err("Can't open ynr src fd [file path = %s]\n", name);
@@ -45,7 +51,7 @@ int32_t ynr_vnode_open(vnode_entity_t *vnode)
 	}
 	vnode->ichn_active |= 1u << 0u;
 
-	snprintf(name, sizeof(name), "/dev/ynr%d_ref", vnode->hw_id);
+	(void)snprintf(name, sizeof(name), "/dev/ynr%d_ref", vnode->hw_id);
 	vnode->ichn_fd[1] = vpf_node_open(name);
 	if (vnode->ichn_fd[1] < 0) {
 		vpf_err("Can't open ynr ref fd [file path = %s]\n", name);
@@ -54,7 +60,7 @@ int32_t ynr_vnode_open(vnode_entity_t *vnode)
 		goto err;
 	}
 	vnode->ichn_active |= 1u << 1u;
-	snprintf(name, sizeof(name), "/dev/ynr%d_cap", vnode->hw_id);
+	(void)snprintf(name, sizeof(name), "/dev/ynr%d_cap", vnode->hw_id);
 	vnode->ochn_fd[0] = vpf_node_open(name);
 	if (vnode->ochn_fd[0] < 0) {
 		vpf_err("Can't open ynr cap fd [file path = %s]\n", name);

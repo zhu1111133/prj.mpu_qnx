@@ -15,14 +15,169 @@
 #include <linux/sizes.h>
 #include <hb_info.h>
 #include <blk.h>
+#include "include/hobot_ddr.h"
+#include <linux/delay.h>
+#include "include/hobot_reboot_parser.h"
+#include "include/hobot_pym.h"
+#include <mach/hobot_mmap.h>
 
 DECLARE_GLOBAL_DATA_PTR;
 
-#define ADDR_CONF_REGION_RAW   0x4287f000
+#define ADDR_CONF_REGION_RAW   BOOTFLAG_BASE
 #define ADDR_CONF_T            0x90000000
+
+static int32_t hb_scrub_single_region_to_origin(uint64_t start, uint64_t size)
+{
+	int32_t ret;
+	ret = pym_memcpy(start, start, size, 15000);
+	if (ret) {
+		printf("pym_memcpy failed ret=%d\n", ret);
+		return ret;
+	}
+	HB_CHECK_ISR_REGISTER();
+
+	return 0;
+}
+
+static int32_t hb_scrub_single_region_to_zero(uint64_t start, uint64_t size)
+{
+	memset((void __iomem *)(uintptr_t)start, 0, size);
+	HB_CHECK_ISR_REGISTER();
+
+	return 0;
+}
+
+static int32_t hb_scrub_single_region(uint64_t start, uint64_t size, bool to_zero)
+{
+	if (size == 0) {
+		return 0;
+	}
+
+	if (to_zero == false) {
+		return hb_scrub_single_region_to_origin(start, size);
+	}
+	else {
+		return hb_scrub_single_region_to_zero(start, size);
+	}
+}
+
+bool hb_ddr_is_micron(void)
+{
+#define DDR_INFO_VENDOR_MASK 0xFF
+#define DDR_INFO_VENDOR_MICRON 0xFF
+	uint32_t i;
+	struct sci_boot_flags *boot_flags_p =
+			(struct sci_boot_flags *)(ulong)ADDR_CONF_REGION_RAW;
+	struct j6_ddr_info *p_ddr_bank = boot_flags_p->ddr_bank;
+	uint32_t info;
+
+	for (i = 0; i < J6X_CFG_MAX_DDR_BANK; i++) {
+		if (p_ddr_bank[i].size == 0)
+			break;
+
+		if (p_ddr_bank[i].start < 0x80000000)
+			break;
+
+		info = p_ddr_bank[i].info;
+		if (info != 0) {
+			/* bit[0~7] ddr vendor */
+			if ((info & DDR_INFO_VENDOR_MASK)
+				== DDR_INFO_VENDOR_MICRON) {
+				return true;
+			} else {
+				return false;
+			}
+		}
+	}
+
+	return false;
+}
+
+static bool ddr_should_maintain_memory(void)
+{
+	if (ddr_should_maintain_ramdump() == true)
+		return true;
+
+	return false;
+}
+
+static int32_t hb_ddr_scrub_asilb_memory(uint32_t boot_flags_base)
+{
+	struct sci_boot_flags *boot_flags_p =
+			(struct sci_boot_flags *)(ulong)boot_flags_base;
+	struct j6_ddr_info *p_ddr_bank = boot_flags_p->ddr_bank;
+	int32_t i;
+	int32_t ret;
+	uint64_t start_usec;
+	bool to_zero = true;
+
+	/**
+	 * If:
+	 * - dram is not micron
+	 * - inline ecc not enable
+	 * - not need ramdump
+	 * then can skip scrub
+	 */
+	if ((hb_ddr_is_micron() == false)
+	    && (hb_ddr_is_inline_ecc_enable() == false)
+	    && (ddr_should_maintain_memory() == false))
+		return 0;
+
+	if (ddr_should_maintain_memory()) {
+		to_zero = false;
+	}
+
+	start_usec = get_timer_us(0);
+
+	/*
+	 * to_zero == false mean we should read & write back
+	 * so should turn off ecc
+	 */
+	if (to_zero == false)
+		hb_ddr_ecc_interrupt_control(false);
+
+	for (i = 0; i < J6X_CFG_MAX_DDR_BANK; i++) {
+		if (p_ddr_bank[i].size == 0)
+			break;
+
+		if (p_ddr_bank[i].start < 0x80000000)
+			break;
+
+		printf("scrub ddr bank %d: start=0x%llx, size=0x%llx\n",
+		       i, p_ddr_bank[i].start, p_ddr_bank[i].size);
+
+		ret = hb_scrub_single_region(p_ddr_bank[i].start,
+						  p_ddr_bank[i].size,
+						  to_zero);
+		if (ret) {
+			printf("scrub ddr bank %d failed\n", i);
+
+			if (to_zero == false)
+				hb_ddr_ecc_interrupt_control(true);
+			return ret;
+		}
+	}
+
+	if (to_zero == false)
+		hb_ddr_ecc_interrupt_control(true);
+
+	printf("srub ddr spend: %llu us\n", get_timer_us(start_usec));
+
+	return 0;
+}
+
+
+
 void spl_dram_init(void)
 {
 	printf("%s\n", __func__);
+
+	if (spl_boot_device() == BOOT_DEVICE_HB_CAN) {
+		printf("CAN boot, not write all ddr\n");
+	} else {
+		(void)hb_ddr_scrub_asilb_memory(ADDR_CONF_REGION_RAW);
+	}
+
 	/*get conf region info */
 	memcpy((void *)ADDR_CONF_T, (void *)ADDR_CONF_REGION_RAW, SZ_4K);
 	memcpy((void *)SCI_BOOT_FLAGS_BASE, (void *)ADDR_CONF_T, SZ_4K);
@@ -119,11 +274,12 @@ void board_init_f(ulong dummy)
 	printf("%s\n", __func__);
 	hb_spl_enable_syscnt();
 
-	spl_dram_init();
+	build_mem_map();
+
 	hb_reserved_mmu();
 }
 
-static u32 j6b_ddr_fw_base[] = {0x25FF0000, 0x27870000, 0x27850000, 0x27860000, 0x27890000};
+static u32 j6b_ddr_fw_base[] = {0x25FF0000, 0x27870000, 0x27850000, 0x27890000};
 
 static void hb_spl_set_dram_firewall(void)
 {
@@ -132,6 +288,7 @@ static void hb_spl_set_dram_firewall(void)
 	printf("%s\n", __func__);
 	for (i = 0; i < ARRAY_SIZE(j6b_ddr_fw_base); ++i) {
 		memset_io((void __iomem *)(uintptr_t)j6b_ddr_fw_base[i], 0, 0x1800);
+		memset_io((void __iomem *)(uintptr_t)j6b_ddr_fw_base[i] + 0x1E8C, 0, 0x20);
 		writel(0xfffff000, (void __iomem *)(uintptr_t)(j6b_ddr_fw_base[i] + 0x8));
 		writel(0xfff, (void __iomem *)(uintptr_t)(j6b_ddr_fw_base[i] + 0xC));
 	}
@@ -172,6 +329,9 @@ void spl_board_init(void)
 {
 	debug("%s \n", __func__);
 	hb_spl_set_dram_firewall();
+
+	spl_dram_init();
+
 	hb_spl_print_aon_flags();
 	hb_spl_set_sci_boot_flags();
 	(void)hb_blkcache_configure();

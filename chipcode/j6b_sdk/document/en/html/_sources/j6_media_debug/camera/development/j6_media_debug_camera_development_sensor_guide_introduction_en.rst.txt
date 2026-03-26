@@ -28,6 +28,5 @@ PYM             Pyramid                                 Pyramid processing modul
 GDC             Geometric Distortion Correction         Geometric distortion correction module.
 VPF             Video Process Framework(VIN+ISP+PYM..)  Video processing management module.
 VIO             Video In/Out (VIN+VPM)                  Video input/output module.
-STITCH          Stitch hardware Module                  Image stitching processing module.
 CAMSYS          Camera System (Camera+VPF)              Video processing system.
 =============== ======================================= ===========================================================================

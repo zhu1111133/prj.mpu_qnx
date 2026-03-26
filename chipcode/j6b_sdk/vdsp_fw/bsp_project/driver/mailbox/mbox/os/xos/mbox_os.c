@@ -149,7 +149,7 @@ static int32_t mbox_softirq(void *arg, int32_t wake_value)
 
 	return 0;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void hb_mbox_handler(void *arg)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -224,7 +224,7 @@ static void get_chan_data(uint8_t ipcm_id, uint8_t chan_id, struct user_chan_cfg
 	chan->remote_id = ucfg->cdev->remote_id;
 	chan->local_ack_link_mode = ucfg->cdev->local_ack_link_mode;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t open_mbox(struct mbox_os_chan *chan)
 {
 	int32_t ret;
@@ -505,6 +505,7 @@ int32_t os_mbox_close_chan(uint8_t ipcm_id, uint8_t chan_id)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t os_mbox_send(uint8_t ipcm_id, uint8_t chan_id, void *data)
 {
 	int32_t ret;
@@ -635,7 +636,7 @@ int32_t os_mbox_flush(uint8_t ipcm_id, uint8_t chan_id, uint32_t timeout)
 		expire = (uint64_t)timeout * freq / (uint64_t)TIME_FACTOR;
 	}
 
-	ret = -ETIME;
+	ret = 0;
 	count0 = (uint64_t)xos_get_system_cycles() + expire;
 	while ((uint64_t)xos_get_system_cycles() < count0) {
 		/* check ack */
@@ -644,9 +645,15 @@ int32_t os_mbox_flush(uint8_t ipcm_id, uint8_t chan_id, uint32_t timeout)
 			break;
 	}
 
+	if (ret == 0) {
+		ret = flush_mbox(chan);
+	}
+
 	(void)mbox_chan_txdone(chan, ret);
 	if (ret > 0) {
-		return 0;
+		ret = 0;
+	} else {
+		ret = -ETIME;
 	}
 
 	return ret;

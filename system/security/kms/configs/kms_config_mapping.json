@@ -1,0 +1,79 @@
+{
+  "_comment": "Customer to KMS key configuration file mapping",
+  "_description": "Add new customers here without modifying Python code",
+  
+  "customers": {
+    "ppj_fvg4": {
+      "display_name": "Platform FVG4",
+      "base_dir": "platform",
+      "kms_config": {
+        "dir": ["keys", "platform"],
+        "file": "kms_key.cfg"
+      }
+    },
+    "cpj_byd": {
+      "display_name": "Customer BYD",
+      "base_dir": "customer/cpj_byd",
+      "kms_config": {
+        "dir": ["keys", "customer"],
+        "file": "kms_key_cpj_byd.cfg"
+      }
+    },
+    "cpj_chery": {
+      "display_name": "Customer Chery",
+      "base_dir": "customer/cpj_chery",
+      "kms_config": {
+        "dir": ["keys", "customer"],
+        "file": "kms_key_cpj_chery.cfg"
+      }
+    },
+    "cpj_ghac": {
+      "display_name": "Customer GHAC",
+      "base_dir": "customer/cpj_ghac",
+      "kms_config": {
+        "dir": ["keys", "customer"],
+        "file": "kms_key_cpj_ghac.cfg"
+      }
+    },
+    "cpj_gwm": {
+      "display_name": "Customer GWM",
+      "base_dir": "customer/cpj_gwm",
+      "kms_config": {
+        "dir": ["keys", "customer"],
+        "file": "kms_key_cpj_gwm.cfg"
+      }
+    },
+    "cpj_isuzu": {
+      "display_name": "Customer Isuzu",
+      "base_dir": "customer/cpj_isuzu",
+      "kms_config": {
+        "dir": ["keys", "customer"],
+        "file": "kms_key_cpj_isuzu.cfg"
+      }
+    },
+    "cpj_jetour": {
+      "display_name": "Customer Jetour",
+      "base_dir": "customer/cpj_jetour",
+      "kms_config": {
+        "dir": ["keys", "customer"],
+        "file": "kms_key_cpj_jetour.cfg"
+      }
+    },
+    "cpj_msil": {
+      "display_name": "Customer MSIL",
+      "base_dir": "customer/cpj_msil",
+      "kms_config": {
+        "dir": ["keys", "customer"],
+        "file": "kms_key_cpj_msil.cfg"
+      }
+    },
+    "cpj_nissan": {
+      "display_name": "Customer Nissan",
+      "base_dir": "customer/cpj_nissan",
+      "kms_config": {
+        "dir": ["keys", "customer"],
+        "file": "kms_key_cpj_nissan.cfg"
+      }
+    }
+  }
+}

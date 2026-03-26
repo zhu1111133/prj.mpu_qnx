@@ -15,10 +15,9 @@ release
 -------
 
 1. 日志输出少，启动速度更快。
-2. 默认关闭uboot日志输出。启动时长按enter进入uboot后，在uboot下执行"setenv silent; saveenv"，启动过程显示uboot日志。
+2. 默认关闭U-Boot日志输出。启动时长按enter进入U-Boot后，在U-Boot下执行"setenv silent; saveenv"，启动过程显示U-Boot日志。
 3. 编译生成的elf调试信息更少。
-4. 用户态开启栈溢出保护、栈不可执行、重定位只读、强化Fortify Source编译选项。
-5. 支持/app/init.sh自启脚本。
+4. 支持/app/init.sh自启脚本。
 
 .. _Build 环境建立:
 
@@ -47,7 +46,7 @@ Build 环境建立
 
     You select CHIP=J6B Config=j6b_debug_defconfig
     #
-    # configuration written to .config
+    # configuration written to /home/users/xxx/qnx/out/.config
     #
 
 
@@ -126,7 +125,7 @@ Build 命令支持
 
 **2. 编译所有模块并生成disk镜像**
 
-编译所有模块，对编译生成的文件打包并生成各个分区镜像，同时生成flash_disk、emmc_disk以及ufs_disk等整包镜像。
+编译所有模块，对编译生成的文件打包并生成各个分区镜像，同时生成flash_disk以及emmc_disk等整包镜像。
 
 .. code:: shell
 
@@ -197,7 +196,7 @@ Build 命令支持
     bd img <part_name>           # docker编译
     ./build.sh img <part_name>   # 本地环境编译
 
-    # For example, uboot
+    # For example, U-Boot
     bd img uboot_a                 # docker编译
     ./build.sh img uboot_a         # 本地环境编译
 
@@ -209,7 +208,7 @@ Build 命令支持
 
 **3. 打包所有disk镜像**
 
-生成各个分区的img以及flash_disk、emmc_disk以及ufs_disk等整包镜像，需要先编译并打包所有分区镜像。
+生成各个分区的img以及flash_disk、emmc_disk等整包镜像，需要先编译并打包所有分区镜像。
 
 .. code:: shell
 
@@ -253,10 +252,8 @@ build系统支持打包特定文件到app_param与map镜像中。
    2. ./build.sh all 先整编一次
    3. 在./out/debug-qnx-64/target/deploy/目录下面创建 app_param 和map文件夹，并在这两个文件间中放入目标文件
    4. ./build.sh all 整编
-   5. ./build.sh disk ，生成emmc disk 和ufs disk，通过烧片器烧写到设备上
-   6. 启动后执行（build系统会按照文件实际大小生成镜像，这一步是为了扩展文件系统容量）：
-    resize2fs /dev/block/platform/by-name/app_param
-    resize2fs /dev/block/platform/by-name/map
+   5. ./build.sh disk ，生成emmc disk，通过烧片器烧写到设备上
+
 
 制作 OTA 包
 -----------
@@ -575,7 +572,7 @@ Kbuild工具的Kconfig文件在源码根目录 ``./device/horizon/j6/kconfigs`` 
 
 .. _section-fpt:
 
-分区表分为flash分区表以及emmc/ufs分区表
+分区表分为flash分区表以及emmc分区表
 
 **Flash分区表**
 
@@ -595,53 +592,52 @@ Kbuild工具的Kconfig文件在源码根目录 ``./device/horizon/j6/kconfigs`` 
 \           \                 IVT_HSM_RAW        0x4800             128B         IVT_HSM分区镜像的明文，仅nonsecure版本存在该镜像
 \           \                 IVT_HSM_RAW_bak    0x4880             128B         IVT_HSM_bak分区镜像的明文副本，仅nonsecure版本存在该镜像
 2           IVF                                  0x8000             32K          存储跳转信息等
-3           IVF_BAK                              0x10000            32K          存储跳转信息等
+3           IVF_bak                              0x10000            32K          存储跳转信息等
 4           HB_APDP                              0x18000            32K          放置客户调试开关的分区，提供各种调试机制是否需要打开的开关
 5           keystorage                           0x20000            32K          用于存储用户密钥
 6           HSM_FW_a                             0x28000            384K         HSM运行镜像，a分区
 7           HSM_FW_b                             0x88000            384K         HSM运行镜像，b分区
-8           keyimage_a                           0xE8000            32K          放置用户密钥的镜像，SM启动时将密钥导入到HSM中，a分区
-9           keyimage_b                           0xF0000            32K          放置用户密钥的镜像，SM启动时将密钥导入到HSM中，b分区
+8           keyimage_a                           0xE8000            32K          放置用户密钥的镜像，HSM启动时将密钥导入到HSM中，a分区
+9           keyimage_b                           0xF0000            32K          放置用户密钥的镜像，HSM启动时将密钥导入到HSM中，b分区
 10          SBL_a                                0xF8000            768K         运行在MCU上的启动镜像，负责加载AUTOSAR和Acore镜像
 11          SBL_b                                0x1B8000           768K         运行在MCU上的启动镜像，负责加载AUTOSAR和Acore镜像
-12          spl_a                                0x278000           384K         spl分区，存储acore的启动镜像，启动包含ddr功能相关镜像
-13          spl_b                                0x2D8000           384K         spl分区，存储acore的启动镜像，启动包含ddr功能相关镜像
+12          spl_a                                0x278000           384K         SPL分区，存储Acore的启动镜像，启动包含ddr功能相关镜像
+13          spl_b                                0x2D8000           384K         SPL分区，存储Acore的启动镜像，启动包含ddr功能相关镜像
 14          MCU_a                                0x338000           5.5M         MCU镜像，由客户定制开发
 15          MCU_b                                0x8B8000           5.5M         MCU镜像，由客户定制开发
-16          noota                                0xE38000           1825K        该区域MCU可见，acore不可见，该部分区域不被OTA
+16          noota                                0xE38000           1824K        该区域MCU可见，Acore不可见，该部分区域不被OTA
 \           \                 Board_Config       0xE38000           32K          存放board id，码表类型等
 \           \                 Board_Config_bak   0xE40000           32K          存放board id，码表类型等
 \           \                 XSPICP_a           0xE48000           32K          放置XSPI参数
 \           \                 XSPICP_bak         0xE50000           32K          放置XSPI参数
-\           \                 XSPICP_bak         0xE50000           32K          放置XSPI参数
-\           \                 XSPICP_bak         0xE50000           32K          放置XSPI参数
-\           \                 quickboot_DDR      0xE58000           32K          DDR tuning高速参数
-\           \                 hsm_log_a          0xE60000           128K         内部hsm log存放
-\           \                 hsm_log_b          0xE80000           128K         客户hsm log存放
+\           \                 quickboot          0xE58000           32K          DDR tuning高速参数
+\           \                 hsm_log_hr         0xE60000           128K         内部hsm log存放
+\           \                 hsm_log_cus        0xE80000           128K         客户hsm log存放
+\           \                 Reserved           0xEA0000           1408k        给用户的预留区域
 17          recovery                             0x1000000          7200K        recovery分区
-\           \                 keyimage_r         0x1000000          32K          放置用户密钥的镜像，SM启动时将密钥导入到HSM中，a分区
-\           \                 SBL_a              0x1008000          768K         运行在MCU上的启动镜像，负责加载AUTOSAR和Acore镜像
-\           \                 HSM_FW_a           0x10C8000          384K         HSM运行镜像，a分区
-\           \                 spl_a              0x1128000          384K         spl分区，存储acore的启动镜像，启动包含ddr功能相关镜像
-\           \                 MCU_a              0x1188000          5.5M         MCU镜像，由客户定制开发
+\           \                 keyimage_r         0x1000000          32K          放置用户密钥的镜像，HSM启动时将密钥导入到HSM中，a分区
+\           \                 SBL_r              0x1008000          768K         运行在MCU上的启动镜像，负责加载AUTOSAR和Acore镜像
+\           \                 HSM_FW_r           0x10C8000          384K         HSM运行镜像，a分区
+\           \                 spl_r              0x1128000          384K         SPL分区，存储Acore的启动镜像，启动包含ddr功能相关镜像
+\           \                 MCU_r              0x1188000          5.5M         MCU镜像，由客户定制开发
+18          reserved                             0x1708000          9184K        预留区域，该区域MCU可见，Acore不可见，该部分区域不被OTA
 ========== ================== ================== ================== ============ ==================================================================================================================================================================================================================================================================================================================================
 
-
-**EMMC/UFS分区表**
+**EMMC分区表**
 
 ========== ================== ============ ============== =========================================================
 **序号**    **分区名**          **大小**     **文件系统**    **用途**
 ========== ================== ============ ============== =========================================================
-1           gpt                512K|4k      none           通用分区表头(emmc--512k | ufs--4k)
+1           gpt                512K         none           通用分区表头(emmc--512k)
 2           veeprom            1M           none           存储系统配置分区（ota标志，网络配置等）
-3           ubootenv           1M           none           Uboot环境变量配置分区
+3           ubootenv           1M           none           U-Boot环境变量配置分区
 4           acore_cfg_a        2M           none           Acore config
 5           acore_cfg_b        2M           none
 6           bl31_a             2M           none           Arm Trusted Environment Firmware
 7           bl31_b             2M           none
 8           optee_a            8M           none           Open Portable Trusted Execution Environment
 9           optee_b            8M           none
-10          uboot_a            8M           none           uboot
+10          uboot_a            8M           none           U-Boot
 11          uboot_b            8M           none
 12          vbmeta_a           1M           none           用于系统AVB启动校验的签名镜像
 13          vbmeta_b           1M           none
@@ -655,16 +651,16 @@ Kbuild工具的Kconfig文件在源码根目录 ``./device/horizon/j6/kconfigs`` 
 21          app_b              2048M        QNX6FS
 22          ota                1536M        none           存储ota升级缓存包
 23          log                512M         none           存储日志文件
-24          userdata           128M         none           用户数据存放，具体大小根据emmc实际颗粒大小有uboot做gpt extend
+24          userdata           128M         none           用户数据存放，具体大小根据emmc实际颗粒大小有U-Boot做gpt extend
 ========== ================== ============ ============== =========================================================
 
 
 分区修改说明
 ------------
 
-J6X支持变更分区emmc&ufs上的分区，只需添加或删除或修改分区配置对应的分区字段。对于flash分区，如有变更需求，请联系地平线。
+J6X支持变更分区emmc上的分区，只需添加或删除或修改分区配置对应的分区字段。对于flash分区，如有变更需求，请联系地平线。
 
-当修改emmc&ufs上的分区时，有以下注意事项：
+当修改emmc上的分区时，有以下注意事项：
 
 -  启动分区：分区表中system之前的分区（包括system）为启动分区，原则上不应当修改这些分区。如果开发者对于J6X
    启动流程较为熟悉则可以尝试修改，地平线不负责相关技术支持。
@@ -740,7 +736,7 @@ recovery分区镜像的编译如下：
       bd img recovery             # docker编译
       ./build.sh img recovery     # 本地编译
 
-其中编译flash_disk时会自动编译flash中的recovery镜像，emmc和ufs的recovery镜像需要通过上面的命令单独编译。
+其中编译flash_disk时会自动编译flash中的recovery镜像，emmc的recovery镜像需要通过上面的命令单独编译。
 
 flash_disk镜像编译如下，其中会自动编译flash中的recovery镜像：
 
@@ -756,7 +752,7 @@ flash_disk镜像编译如下，其中会自动编译flash中的recovery镜像：
 编译系统调度简介
 -----------------
 
-整体编译调度由"paral_build.py"脚本负责，该脚本会对模块依赖进行识别，形成并行编译任务并且根据当前系统的cpu数进行编译任务的进程创建和执行。
+整体编译调度由"paral_build.py"脚本负责，该脚本会对模块依赖进行识别，形成并行编译任务并且根据当前系统的CPU数进行编译任务的进程创建和执行。
 
 模块的编译入口支持以下两种文件：
 
@@ -940,33 +936,33 @@ build系统里面的密钥
 
 有些密钥既存在于build中，又存在于keyimage/efuse/代码段中。
 
-build系统中需要使用keyimage或efuse的密钥对软件包进行加密或签名操作（即build系统中的密钥和keyimage或efuse中部分密钥是相同的）
+build系统中需要使用keyimage或eFuse的密钥对软件包进行加密或签名操作（即build系统中的密钥和keyimage或eFuse中部分密钥是相同的），密钥如下表，其中key_dir为device/horizon/j6/secure_keys_files。
 
-+-----------------+-------------------------------------------------+-----------------------------------------------------------------------+-------------+----------------------------------+
-| 密钥            | build系统中密钥                                 | keyimage/efuse中密钥                                                  | 存储        | 替换方式                         |
-+-----------------+-------------------------------------------------+-----------------------------------------------------------------------+-------------+----------------------------------+
-| 加密keyimage    | hobot_tools/keys/header_keyimage_aes128_ohp.key | misc_tools/provision_tool/efusemap\_parse_tool/efuse_keyregion.json:  | efuse       | 需要替换成客户自己的密钥         |
-| (lc >=ohp)(ktk) |                                                 | ktk部分密钥                                                           |             |                                  |
-+-----------------+-------------------------------------------------+-----------------------------------------------------------------------+-------------+----------------------------------+
-| 加密keyimage    | hobot_tools/keys/header_keyimage_aes128.key     | NA                                                                    | keyimage分区| 不需要替换生命周期升级到 ohp     |
-| (lc<ohp)（全0） |                                                 |                                                                       |             | 后使用后使用ktk加密的keyimage    |
-+-----------------+-------------------------------------------------+-----------------------------------------------------------------------+-------------+----------------------------------+
-| 加密keyimage    | hobot_tools/keys/header_keyimage_r_aes128.key   | NA                                                                    | keyimage分区| recovery 中的 keyimage           |
-| (recovery)      |                                                 |                                                                       |             | 中的密钥一定是要和主备分区中的   |
-| （全0）         |                                                 |                                                                       |             | key做区分，否则会有密钥泄露的风险|
-+-----------------+-------------------------------------------------+-----------------------------------------------------------------------+-------------+----------------------------------+
-| 加解密sbl       | hobot_tools/keys/header_sbl_aes256.key          | hobot_tools/keyimage_tools/sym/AES_256_for_sbl_in_keyimage.txt        | keyimage分区| 替换目标密钥文件                 |
-+-----------------+-------------------------------------------------+-----------------------------------------------------------------------+-------------+----------------------------------+
-|sbl验签下一级镜像| hobot_tools/keys/ia_p256\_private.pem           | hobot_tools/keyimage_tools/ecc/EC_P256_for_host_secureboot_verity.pem | keyimage分区| 替换目标密钥文件                 |
-+-----------------+-------------------------------------------------+-----------------------------------------------------------------------+-------------+----------------------------------+
-|spl验签下一级镜像| hobot_tools/keys/spl_rsa_common_img_priv.pem    | NA                                                                    | spl代码段   | 替换目标密钥文件                 |
-+-----------------+-------------------------------------------------+-----------------------------------------------------------------------+-------------+----------------------------------+
-| ota针对block签名| hobot_tools/keys/ota_p256\_private.pem          | NA                                                                    | FPT分区中   | 替换目标密钥文件                 |
-|                 |                                                 |                                                                       | （flash_key |                                  |
-|                 |                                                 |                                                                       | 二级分区）  |                                  |
-+-----------------+-------------------------------------------------+-----------------------------------------------------------------------+-------------+----------------------------------+
-| 模块签名        | hobot_tools/keys/module_signature.pem           | NA                                                                    | kernel      | 替换目标密钥文件                 |
-+-----------------+-------------------------------------------------+-----------------------------------------------------------------------+-------------+----------------------------------+
++-----------------+-------------------------------------------------+--------------------------------------------------------------+-------------+----------------------------------+
+| 密钥            | build系统中密钥                                 | keyimage/efuse中密钥                                         | 存储        | 替换方式                         |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+-------------+----------------------------------+
+| 加密keyimage    | key_dir/keyimage/header_keyimage_aes128_ohp.key | key_dir/efuse/efuse_keyregion.json: ktk部分密钥              | eFuse       | 需要替换成客户自己的密钥         |
+| (lc >=ohp)(ktk) |                                                 |                                                              |             |                                  |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+-------------+----------------------------------+
+| 加密keyimage    | key_dir/keyimage/header_keyimage_aes128.key     | NA                                                           | keyimage分区| 不需要替换生命周期升级到 ohp     |
+| (lc<ohp)（全0） |                                                 |                                                              |             | 后使用后使用ktk加密的keyimage    |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+-------------+----------------------------------+
+| 加密keyimage    | key_dir/keyimage/header_keyimage_r_aes128.key   | NA                                                           | keyimage分区| recovery 中的 keyimage           |
+| (recovery)      |                                                 |                                                              |             | 中的密钥一定是要和主备分区中的   |
+| （全0）         |                                                 |                                                              |             | key做区分，否则会有密钥泄露的风险|
++-----------------+-------------------------------------------------+--------------------------------------------------------------+-------------+----------------------------------+
+| 加解密sbl       | key_dir/sbl/header_sbl_aes256.key               | key_dir/keyimage/sym/AES_256_for_sbl_in_keyimage.txt         | keyimage分区| 替换目标密钥文件                 |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+-------------+----------------------------------+
+|sbl验签下一级镜像| key_dir/ia_p256\_private.pem                    | key_dir/keyimage/ecc/EC_P256_for_host_secureboot_verity.pem  | keyimage分区| 替换目标密钥文件                 |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+-------------+----------------------------------+
+|SPL验签下一级镜像| key_dir/spl_rsa_common_img_priv.pem             | NA                                                           | SPL代码段   | 替换目标密钥文件                 |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+-------------+----------------------------------+
+| ota针对block签名| key_dir/ota/ota_p256\_private.pem               | NA                                                           | FPT分区中   | 替换目标密钥文件                 |
+|                 |                                                 |                                                              | （flash_key |                                  |
+|                 |                                                 |                                                              | 二级分区）  |                                  |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+-------------+----------------------------------+
+| 模块签名        | key_dir/module_signature.pem                    | NA                                                           | kernel      | 替换目标密钥文件                 |
++-----------------+-------------------------------------------------+--------------------------------------------------------------+-------------+----------------------------------+
 
 
 OTA 包输出
@@ -977,10 +973,10 @@ OTA 包输出
 ==================================== ============================================================================
 **文件名**                            **说明**
 ==================================== ============================================================================
-all_in_one.zip                        包含 mcu nor flash 非加密OTA镜像+a核的OTA系统镜像，不包含app和middleware
-all_in_one_signed.zip                 包含 mcu nor flash 加密OTA镜像+a核的OTA系统镜像，不包含app和middleware
-all_in_one_full.zip                   包含 mcu nor flash 非加密OTA镜像+a核的OTA系统镜像，且包含app和middleware
-all_in_one_full_signed.zip            包含 mcu nor flash 加密OTA镜像+a核的OTA系统镜像，且包含app和middleware
+all_in_one.zip                        包含 mcu nor flash 非加密OTA镜像+a核的OTA系统镜像，不包含app
+all_in_one_signed.zip                 包含 mcu nor flash 加密OTA镜像+a核的OTA系统镜像，不包含app
+all_in_one_full.zip                   包含 mcu nor flash 非加密OTA镜像+a核的OTA系统镜像，且包含app
+all_in_one_full_signed.zip            包含 mcu nor flash 加密OTA镜像+a核的OTA系统镜像，且包含app
 ==================================== ============================================================================
 
 
@@ -993,7 +989,7 @@ all_in_one_full_signed.zip            包含 mcu nor flash 加密OTA镜像+a核�
 需要放在云端的程序包含以下功能：
 
 - hpack秘钥派生工具。
-- efuse map生成工具。
+- eFuse map生成工具。
 - keyimage.bin生成及加密工具。
 - fpt生成工具。
 
@@ -1001,8 +997,8 @@ all_in_one_full_signed.zip            包含 mcu nor flash 加密OTA镜像+a核�
 
 .. code:: shell
 
-    user.name@HZ-CICD-1:~/work/dev-j6$ export PART_RECOVERY_ENABLE=y
-    user.name@HZ-CICD-1:~/work/dev-j6$ sed -i 's/.*PART_RECOVERY_ENABLE.*/export PART_RECOVERY_ENABLE=y/' .config
+    user.name@HZ-CICD-1:~/work/dev-j6$ make menuconfig  # 使能PART_RECOVERY_ENABLE
+    user.name@HZ-CICD-1:~/work/dev-j6$ source envsetup.sh
     user.name@HZ-CICD-1:~/work/dev-j6$ bdall
     user.name@HZ-CICD-1:~/work/dev-j6$ hb_sec_pack.sh
     /home/user.name/work/dev-j6
@@ -1037,7 +1033,7 @@ all_in_one_full_signed.zip            包含 mcu nor flash 加密OTA镜像+a核�
 
     def sign(self, data_hash):
         # ota package sign api
-        # call remote api to sign ota hash data, return signature
+        # call remote api to sign ota HASH data, return signature
 
 **3. 修改本地**
 
@@ -1062,14 +1058,14 @@ all_in_one_full_signed.zip            包含 mcu nor flash 加密OTA镜像+a核�
 
     }
 
-2、部分flash已经加过头的，比如fpt、HSM_FW、HSM_RCA、misc、keyimage，需要增加判断，避免重复加头。
+2、部分flash已经加过头的，比如fpt、HSM_FW、misc、keyimage，需要增加判断，避免重复加头。
 
 .. _hpack工具使用:
 
 hpack工具使用
 -------------------
 
-镜像打包过程中使用到hpack的地方有 :doc:`IVT和HSCP打包工具使用步骤 <../../j6_security/ivt_xspicp/j6_ivt_xspicp_qnx>` 。
+镜像打包过程中使用到hpack的地方有 :doc:`IVT和HSCP打包工具使用步骤 <../../j6_security/ivt_xspicp/j6_ivt_xspicp>` 。
 
 **1. hpack环境准备**
 
@@ -1127,18 +1123,17 @@ common.json中客户需要关心的是keys属性，下面是个示例：
         }
     },
 
-``keys`` 只支持两个子成员 ``testkey`` 和 ``efusekey``  。这两个成员又各自支持三个子成员 ``type`` 、 ``fips`` 和 ``oscca`` ，说明如下：
+``keys`` 只支持两个子成员 ``testkey`` 和 ``efusekey``  。这两个成员又各自支持两个子成员 ``type`` 和 ``fips``，说明如下：
+
 
 +-----------+------------------------------------------------------------------------------------------------------------------------------------------+
 | **属性**  | **说明**                                                                                                                                 |
 +===========+==========================================================================================================================================+
-| type      | 描述fips和oscca中包含的是key，还是key文件名，“keydata”表示它们包含的是key；“keyfile”表示他们包含的是key二进制文件。值为“keydata”时，hpack|
-|           | 将不会派生同级fips和oscca中的key                                                                                                         |
+| type      | 描述fips中包含的是key，还是key文件名，“keydata”表示它们包含的是key；“keyfile”表示他们包含的是key二进制文件。值为“keydata”时，hpack       |
+|           | 将不会派生同级fips中的key                                                                                                                |
 +-----------+------------------------------------------------------------------------------------------------------------------------------------------+
 | fips      | 使用AES算法派生密钥和加密数据的key，type为"keyfile"时，其中存放的是原始key名和key的二进制文件，比如"hck"和它的文件路径；type为"keydata"时|
 |           | ，其中存放的是派生key的名字和派生key的key值，key的名字由原始key名加派生key序号组成，序号是密钥派生时传入的参数，不是随意值               |
-+-----------+------------------------------------------------------------------------------------------------------------------------------------------+
-| oscca     | 使用SM4-GCM算法派生密钥和加密数据的key，存放的格式参考fips，存放的数据格式与同级fips保持一致                                             |
 +-----------+------------------------------------------------------------------------------------------------------------------------------------------+
 
 fpt_gd25.json文件包含的是镜像打包的信息，以ivt镜像为例，摘取关键信息如下:
@@ -1151,13 +1146,13 @@ fpt_gd25.json文件包含的是镜像打包的信息，以ivt镜像为例，摘�
            "iv": "common",                  // iv类型，无用
            "raw_img": null,                 // raw镜像，一般是代码编译好的二进制文件
            "base_name": "ivt",              // 输出镜像的base名字
-           "out_dir": "${TARGET_DEPLOY_DIR}/fpt" // 镜像输出路径，TARGET_DEPLOY_DIR环境变量需要自行设置，acore代码编译时会设置
+           "out_dir": "${TARGET_DEPLOY_DIR}/fpt" // 镜像输出路径，TARGET_DEPLOY_DIR环境变量需要自行设置，Acore代码编译时会设置
        },
        "keys": {
            "nose": {
                "key": "nose",               // 加密key名，nose表示不加密或签名
                "dir_suffix": "",            // 镜像输出路径的后缀
-               "img_suffix": "_nose.pkg"。  // 输出镜像名的后缀
+               "img_suffix": "_nose.pkg"   // 输出镜像名的后缀
            },
            ...
            "L2": {

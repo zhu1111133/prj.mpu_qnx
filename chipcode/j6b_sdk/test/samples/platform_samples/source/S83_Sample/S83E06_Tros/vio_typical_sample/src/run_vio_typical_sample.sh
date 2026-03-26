@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/ksh
 
 export LD_LIBRARY_PATH=/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample/lib:$LD_LIBRARY_PATH
 SAMPLE_DIR=/app/sample/S83_Sample/S83E06_Tros/vio_typical_sample

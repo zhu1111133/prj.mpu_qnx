@@ -13,6 +13,10 @@
 #include "diag_app_hard_reset.h"
 #include "diag_app_soft_reset.h"
 #include "diag_app_secure_access.h"
+#include "diag_app_reportsupportdtc.h"
+#include "diag_app_cleardtc.h"
+#include "diag_app_communicationcontrol.h"
+#include "diag_app_controldtcsetting.h"
 
 // QNX logging includes
 #include <sys/slog.h>
@@ -61,7 +65,7 @@
 #define SMP_RUN_TIME        (600u)/**< sample run time, unit: s*/
 #define RES_TIMEOUT_VAL      (1800)/**< recv timeout value*/
 
-#pragma clang diagnostic push             //PRQA S 1040
+#pragma clang diagnostic push                    //PRQA S 1040
 #pragma clang diagnostic ignored "-Wconversion"  //PRQA S 1040
 
 // Define the custom ioctl commands
@@ -70,12 +74,16 @@
 #define DWCEQOS_CMD_TESTMODE4       1003
 #define DWCEQOS_CMD_TESTMODE5       1004
 #define DWCEQOS_CMD_EXITTESTMODE    1005
-#define DWCEQOS_CMD_LINKSTATUS 1006  // write command
-#define DWCEQOS_CMD_SQI 1007 // write command
+#define DWCEQOS_CMD_LINKSTATUS      1006  // write command
+#define DWCEQOS_CMD_TESTMODE6_1120  1125
+#define DWCEQOS_CMD_TESTMODE7_1120  1126
+#define DWCEQOS_CMD_SQI             1007 // write command
+#define DWCEQOS_CMD_CABLE_TEST      1011
 
 static bool g_thread_running = false;
-static char g_link_status; //PRQA S 2300,2313 //Dv test
-static char g_SQI_status;  //PRQA S 2300,2313 //Dv test
+static char g_link_status;    //PRQA S 2300,2313 //Dv test
+static char g_cable_diag;     //PRQA S 2300,2313 //Dv test
+static char g_SQI_status;     //PRQA S 2300,2313 //Dv test
 static uint32_t g_test_mode_value;  //PRQA S 2300,2313 //Dv test
 static std::atomic<std::uint8_t> g_send_requested{0};
 
@@ -171,7 +179,7 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 }
 
 // Function to set test mode
-//PRQA S 2000,2314,2427 ++ 
+// PRQA S 2000,2314,2427,4066,4068 ++
 static int set_test_mode(int fd, uint8_t current_request) 
 {
     struct ifdrv ifd;
@@ -186,24 +194,58 @@ static int set_test_mode(int fd, uint8_t current_request)
         case 5:
             ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE2;
             break;
-        case 6:  
+        case 6:  {
             ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE4;
             break;
-        case 7:
+        }
+        case 7: {
             ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE5;
             break;
-        case 8:
-            ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
-        Default:
+        }
+        case 8: {
             ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
             break;
+        }
+        case 9:  {
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE6_1120;
+            break;
+        }
+        case 10: {
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE7_1120;
+            break;
+        }
+        case 11: {
+            ifd.ifd_cmd = DWCEQOS_CMD_CABLE_TEST;
+            break;
+        }
+        default: {
+            ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
+            break;
+        }
     }
     ifd.ifd_len = sizeof(uint32_t);
     ifd.ifd_data = &g_test_mode_value;
 
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
-	//PRQA S 2000,2314,2427 --
+	// PRQA S 2000,2314,2427,4066,4068 --
+}
+
+// Function to enable cable diagnostics
+// PRQA S 2000,2314,2427,4102,3803,5017,5223,2845,3840,2855,3080,3135 ++ 
+static int enable_cable_diagnostics(int fd)
+{
+    struct ifdrv ifd;
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+
+    ifd.ifd_cmd = DWCEQOS_CMD_CABLE_TEST;
+    ifd.ifd_len = sizeof(char);
+    ifd.ifd_data = &g_cable_diag;
+
+    // Use SIOCSDRVSPEC for SET operations
+    return ioctl(fd, SIOCSDRVSPEC, &ifd);
+	//PRQA S 2000,2314,2427,4102,3803,5017,5223,2845,3840,2855,3080,3135 --
 }
 
 // Function to read link status
@@ -238,7 +280,7 @@ static int read_SQI_status(int fd)
 	//PRQA S 2000,2314,2427 --
 }
 
-
+//PRQA S 5228,3804 ++
 static void *ipc_rx_pthread(void *argv)
 {
     int ret;
@@ -339,7 +381,19 @@ static void *ipc_rx_pthread(void *argv)
             }
             else if (mcu_flag == 0x08){
                 g_send_requested = 0x08;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num); //PRQA S 3804,5228
+            }
+            else if (mcu_flag == 0x09){
+                g_send_requested = 0x09;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num); //PRQA S 3804, 5228
+            }
+            else if (mcu_flag == 0x0A){
+                g_send_requested = 0x0A;
                 printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else if (mcu_flag == 0x0B){
+                g_send_requested = 0x0B;
+                printf("Thread[%d] Send request triggered to enable cable diagnostics\n", arg->num); //PRQA S 3804,5228
             }
             else
             {
@@ -372,6 +426,7 @@ static void *ipc_rx_pthread(void *argv)
     (void)hb_ipcfhal_deinit(&ipcf_ch);
     return NULL;
 }
+//PRQA S 5228,3804 --
 
 static void *ipc_tx_pthread(void *argv)
 {
@@ -493,7 +548,17 @@ static void *ipc_tx_pthread(void *argv)
                 snprintf((char*)tx_data, sizeof(tx_data), "SP:%u", g_SQI_status);  //PRQA S 3803,3030,3080   //DV test
                 printf("Thread[%d] SQI_status mode set successfully to: %u\n", arg->num, g_SQI_status);   //PRQA S 5228,3804   //DV test
             }
-        } else if (current_request >= 0x04) {
+        }else if (current_request == 0x0B) {
+            //cable diagnostics
+            int set_ret = enable_cable_diagnostics(fd); //PRQA S 4117,3000,3010,2427   //DV test
+            if (set_ret < 0) {
+                snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);// PRQA S 3803,3030,3080
+                printf("Thread[%d] Failed to enable cable diagnostics: %d\n", arg->num, set_ret);// PRQA S 3804,5228
+            } else {
+                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_cable_diag); //PRQA S 3803,3030,3080   //DV test
+                printf("Thread[%d] cable diag successfully enabled to: %u\n", arg->num, g_cable_diag); //PRQA S 5228,3804   //DV test
+            }
+        }else if (current_request >= 0x04) {
             //test mode
             int set_ret = set_test_mode(fd, current_request); //PRQA S 4117,3000,3010,2427   //DV test
             if (set_ret < 0) {
@@ -577,11 +642,12 @@ namespace Executable
     class App
     {
     public:
-        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx})
+        // PRQA S 2203,2323,3803 EOF
+        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx}),mGenericReadDtcUdsServiceAppl(root_ctx),mGenericClearDtcUdsServiceAppl(root_ctx),mGenericCommunicationControlUdsServiceAppl(root_ctx),mGenericControlDtcSettingUdsServiceAppl(root_ctx)
         {
             printf("[INFO] App constructor called\n");   
         }
-
+        
         void Init() const
         {
             printf("[INFO] Initializing application\n");
@@ -589,6 +655,10 @@ namespace Executable
             mEcuResetHandlerHard.Offer();
             mEcuResetHandlerSoft.Offer();
 			mSecurityAccessAppl.Offer();
+            mGenericReadDtcUdsServiceAppl.Offer();
+            mGenericClearDtcUdsServiceAppl.Offer();
+            mGenericCommunicationControlUdsServiceAppl.Offer();
+            mGenericControlDtcSettingUdsServiceAppl.Offer();
             printf("[INFO] Service offered\n");
         }
 
@@ -601,6 +671,10 @@ namespace Executable
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetSoftResetHandler mEcuResetHandlerSoft;
 		ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
+        diagapp::GenericReadDtcUdsServiceAppl mGenericReadDtcUdsServiceAppl;
+        diagapp::GenericClearDtcUdsServiceAppl mGenericClearDtcUdsServiceAppl;
+        diagapp::GenericCommunicationControlUdsServiceAppl mGenericCommunicationControlUdsServiceAppl;
+        diagapp::GenericControlDtcSettingUdsServiceAppl mGenericControlDtcSettingUdsServiceAppl;
     };
 
     static void signalHandler(std::int32_t signal)

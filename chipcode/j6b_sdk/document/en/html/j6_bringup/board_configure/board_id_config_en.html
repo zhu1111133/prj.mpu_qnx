@@ -61,10 +61,10 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="1.3. Uboot DTS Definition And Adaptation" href="uboot_dts_config_en.html" />
+    <link rel="next" title="1.3. U-Boot DTS Definition And Adaptation" href="uboot_dts_config_en.html" />
     <link rel="prev" title="1.1. Build System Adds A Board Support" href="add_board_support_qnx_en.html" />
   
    
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -240,21 +240,21 @@
     <li class="md-nav__item">
     
     
-      <a href="uboot_dts_config_en.html" class="md-nav__link">1.3. Uboot DTS Definition And Adaptation</a>
+      <a href="uboot_dts_config_en.html" class="md-nav__link">1.3. U-Boot DTS Definition And Adaptation</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="uboot_defconfig_en.html" class="md-nav__link">1.4. Uboot Configuration Definitions</a>
+      <a href="uboot_defconfig_en.html" class="md-nav__link">1.4. U-Boot Config Definition</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="kernel_dts_config_en.html" class="md-nav__link">1.5. Definition And Adaptation Of System DTS</a>
+      <a href="kernel_dts_config_en.html" class="md-nav__link">1.5. Definition And Adaptation Of OS DTS</a>
       
     
     </li>
@@ -314,7 +314,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -349,14 +349,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -384,8 +391,8 @@
             
   <section id="board-id-definition-and-adaptation">
 <h1 id="j6-bringup-board-configure-board-id-config-en--page-root"><span class="section-number">1.2. </span>Board ID Definition And Adaptation<a class="headerlink" href="#j6-bringup-board-configure-board-id-config-en--page-root" title="Link to this heading">¶</a></h1>
-<p>The &lt;board id&gt; in J6B is mainly used to distinguish different hardware form factors. Each distinct type of board must have a unique &lt;board id&gt; associated with it. The &lt;board id&gt; consists of one hexadecimal digits, ranging from &lt;0x0&gt; to &lt;0xf&gt;. The board ID is converted into voltage values sampled through two ADC channels of the J6X SoC.</p>
-<p>Before designing a new board in the J6X series, it is necessary to contact Horizon to apply for a unique &lt;board id&gt;, and design the corresponding board based on this ID.</p>
+<p>The Board ID in J6B is mainly used to distinguish different hardware form factors. Each board type must have a unique Board ID. The Board ID consists of one hexadecimal digits, ranging from &lt;0x0&gt; to &lt;0xff&gt;, the board ID is converted into voltage value sampled through the ADC channel of the J6X SOC.</p>
+<p>Before designing a new board in the J6X series, it is necessary to contact Horizon to apply for a unique Board ID, and design the corresponding board based on this ID.</p>
 </section>
 
 
@@ -412,12 +419,12 @@
             </a>
           
           
-            <a href="uboot_dts_config_en.html" title="1.3. Uboot DTS Definition And Adaptation"
+            <a href="uboot_dts_config_en.html" title="1.3. U-Boot DTS Definition And Adaptation"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.3. </span>Uboot DTS Definition And Adaptation </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.3. </span>U-Boot DTS Definition And Adaptation </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -435,7 +442,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

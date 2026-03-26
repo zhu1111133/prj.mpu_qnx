@@ -1,9 +1,9 @@
 .. generated toc file
 
-网络安全整体介绍
+信息安全整体介绍
 =================
 
 .. toctree::
    :caption: Contents:
 
-   ./j6_security_cybersecurity_overall_zh_CN_qnx.rst
+   ./j6_security_cybersecurity_overall_zh_CN.rst

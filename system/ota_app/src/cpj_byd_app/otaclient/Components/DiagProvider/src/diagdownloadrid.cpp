@@ -21,11 +21,20 @@
 #include "diagprovider.hpp"
 #include "typesdefine.hpp"
 #include "ridmessage.hpp"
+#include "otaclientpath.hpp"
 
 #include <ara/diag/generic_uds_service.h>       /*PRQA S 1012 ++*/
 #include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
 #include <memory>
 #include <ostream>
+#include "serviceconditiontypes.hpp"
+#include <algorithm> // for find_if
+
+// PRQA S 2442, 5003, 4117, 2427 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+// 4117 # current unused variables will be updated later
+// 2427 # False positive: Vector copy constructor used, no direct fundamental type access
 
 namespace
 {
@@ -39,6 +48,17 @@ inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload
     //std::ignore = out.flags(ostFlag);
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
+}
+
+// get error code
+inline ara::core::ErrorCode MakeNrcError(ara::diag::DiagUdsNrcErrc nrc) 
+{
+    const auto& domain = ara::diag::GetDiagUdsNrcDomain();
+    return ara::core::ErrorCode(
+        static_cast<ara::core::ErrorDomain::CodeType>(nrc),
+        domain,
+        0
+    );
 }
 }  // namespace
 
@@ -61,40 +81,90 @@ DiagDownloadRid::DiagDownloadRid(ComponentParameterRef& paraRef, ara::core::Inst
 ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
 DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
-    Log_Debug(m_paraRef.log) << "Start() rid is " << routineId;
+    Log_Debug(m_paraRef.log) << "Start() rid is 0x" << std::hex << routineId;
 
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
-    std::ignore = requestData;
-    // we make a promise of OperationOutput and ErrorCode (default if not written)
+    
+    // we make a promise of OperationOutput and ErrorCode
     ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
+    auto future = promise.get_future();
 
+    // =========================================================================
+    // 1: execute Checker
+    // =========================================================================
+    if (m_providerPtr != nullptr) {
+        // 1.1 search SID 0x31's rule
+        constexpr uint16_t kRoutineControlSid = 0x31;
+        const checker::ServiceCheckStrategy* strategyPtr = nullptr;
+        
+        for (const auto& strat : checker::g_serviceStrategies) {
+            if (strat.serviceId == kRoutineControlSid) {
+                strategyPtr = &strat;
+                break;
+            }
+        }
+
+        if (strategyPtr != nullptr) {
+            // 1.2 prepare input, need check withh diag / VRTE how to get these info
+            uint8_t currentSession = 2; // TODO: m_providerPtr->GetCurrentSession();
+            uint8_t currentSecLevel = 0x02; // TODO: m_providerPtr->GetCurrentSecurityLevel();
+            uint32_t progStateMask = 0xFFFFFFFFu; // TODO: Get real state
+            
+            // suppress bit, need check with VRTE
+            bool isSuppressPosResp = (!requestData.empty()) && ((requestData[0] & 0x80u) != 0);
+            bool isFunctionalRequest = false; // TODO: Check metaInfo?
+
+            checker::CheckContext ctx{};
+            ctx.currentSession = currentSession;
+            ctx.currentSecLevel = currentSecLevel;
+            ctx.hasData = !requestData.empty();
+            ctx.reqDataLen = requestData.size();
+            Log_Debug(m_paraRef.log) << "Req data size " << std::hex << requestData.size();
+            ctx.reqDataPtr = requestData.data();
+            ctx.progStateMask = progStateMask;
+            ctx.isSuppressPosRespMsgBitSet = isSuppressPosResp;
+            ctx.isFunctionalRequest = isFunctionalRequest;
+            ctx.identifiedSubId = routineId; // ExecuteChecks will parse RID
+
+            // 1.3 execute check
+            const checker::UdsNrc nrc = checker::ExecuteChecks(*strategyPtr, ctx);
+
+            if (nrc != checker::kNoError) {
+                Log_Warn(m_paraRef.log) << "Policy Check Failed for RID 0x" << std::hex << routineId 
+                                        << " (Parsed SubID: 0x" << ctx.identifiedSubId 
+                                        << "). NRC: 0x" << static_cast<int>(nrc);
+                
+                promise.SetError(MakeNrcError(nrc));
+                return future; 
+            }
+            
+            Log_Debug(m_paraRef.log) << "Policy Check Passed for RID 0x" << std::hex << routineId;
+        } else {
+            Log_Error(m_paraRef.log) << "Config Error: No strategy found for SID 0x31.";
+            promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kServiceNotSupported));
+            return future;
+        }
+    } else {
+        Log_Error(m_paraRef.log) << "Critical Error: Provider pointer is null.";
+        promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kGeneralReject));
+        return future;
+    }
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
     //    std::vector<uint8_t> data(requestData.begin(), requestData.end());
     switch (routineId) {
     case RID_PROGRAM_DEPENDENCY_CHECK: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Programming Dependency check 0203";
 
-        Log_Info(m_paraRef.log) << "Start() Programming Dependency check";
-        const UInt32 counter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00);
+        auto diagProgramDepedenceCheckAck = m_providerPtr->diagProgramDepedenceCheck(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{diagProgramDepedenceCheckAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
 
-        if (counter == 3000) {
-            Log_Error(m_paraRef.log) << "Max Programming Dependency check";
-            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
-        }
-        else {
-            // ToDo compatibility check, currently by pass
-            RID_FF01_ProgramDepedenceCheckStartAck ridFf01ProgramDepedenceCheckAck{RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
-            Vector<UInt8> data{ridFf01ProgramDepedenceCheckAck.getPayload()};
-
-            operationOutput.responseData.assign(data.begin(), data.end());
-            OtaPersistence::setProgrammingDependencyCheckCounter(m_paraRef.persistence, counter + 1);
-
-            promise.set_value(operationOutput);
-            Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end";
-            Log_Trace(m_paraRef.log) << toString(data);
-        }
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end 0203";
+        Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
     case RID_SECURITY_SIGNATURE_VERIFY: {
@@ -160,11 +230,57 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
+    case RID_FILE_MD5_VALIDATION: {
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() File MD5 validation";
+        const std::string swPackagePath = std::string(ota_paths::SW_PACKAGE_PATH.c_str());
+        
+        RID_FF11_FileMD5ValidationStartAck fileMD5Validation = m_providerPtr->diagFileMd5Validation(reqData, swPackagePath).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{fileMD5Validation.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() File MD5 validation end";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
+    case RID_DIGITAL_SIGNATURE: {
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Digital Signature";
+        
+        RID_0204_DigitalSignatureStartAck digitalSignature{};
+        Vector<UInt8> data{digitalSignature.getPayload()};
+
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Digital Signature Check";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
+    case RID_ENCRYPTION_FACTOR_DISTRIBUTION: {
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Encryption Factor Distribution";
+        
+        RID_FF15_EncryptionFactorDistributionStartAck encryptionFactorDistribution{};
+        Vector<UInt8> data{encryptionFactorDistribution.getPayload()};
+
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Encryption Factor Distribution end";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
     default: {
+        // should not reach here, but give print and NRC
+        Log_Error(m_paraRef.log) << "Unhandled RID 0x" << std::hex << routineId;
+        promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
         break;
     }
     }
-    return promise.get_future();
+
+    return future;
 }
 
 }  // namespace otaclient

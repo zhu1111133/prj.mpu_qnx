@@ -38,14 +38,6 @@ Customer project CPJ_CHERY
 
    cpj_chery/index.rst
 
-Customer project CPJ_GHAC
---------------------------
-
-.. toctree::
-   :maxdepth: 2
-   :caption: CPJ_GHAC
-
-   cpj_ghac/index.rst
 
 Customer project CPJ_NISSAN
 --------------------------

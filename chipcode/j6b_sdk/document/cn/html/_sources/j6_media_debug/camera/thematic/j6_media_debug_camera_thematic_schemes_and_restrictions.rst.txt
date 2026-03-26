@@ -13,7 +13,7 @@ J6有2个MIPI CSI RX设备，最多支持6路模组接入，同时在接入使�
 
 |image0|
 
-其中Camera部分包括有Sensor/SerDes/Poc部分，VPF则有VIN/ISP/PYM/GDC/STITCH，各模块的基本信息如下：
+其中Camera部分包括有Sensor/SerDes部分，VPF则有VIN/ISP/PYM/GDC，各模块的基本信息如下：
 
 ====== ======= ============================================================== ===============================================================
 模块   设备    功能描述                                                       性能指标
@@ -55,7 +55,7 @@ VPF    MIPI RX MIPI CSI-2 CDPHY                                               DP
 
                1路TX，支持bypass/idu输出                                       bypass可任选RX，idu方式最大3840x2160
 
-\      CIM     接入RX0/RX4，CIM0 2路IPI， CIM4 4路IPI                         若接入YUV，可直连PYM0/PYM4，但只能1路并需独占该PYM设备;
+\      CIM     接入RX0/RX4，CIM0 2路IPI， CIM4 4路IPI                         若接入YUV，可直连PYM0/PYM4，但只能接入1路，并需独占该PYM设备
 
                支持online到ISP0或PYM0/4，也支持offline到DDR
 \      ISP     ISP0，支持raw dump，支持pass through/manual模式                 2 x 4K\@30fps

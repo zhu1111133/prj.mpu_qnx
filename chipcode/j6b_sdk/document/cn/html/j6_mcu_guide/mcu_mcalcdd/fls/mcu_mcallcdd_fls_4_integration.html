@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.8. GPT用户手册" href="../gpt/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -407,9 +407,7 @@
         </li>
         <li class="md-nav__item"><a href="#section-fls-multicore" class="md-nav__link">3.7.5.5. 多核支持</a>
         </li>
-        <li class="md-nav__item"><a href="#fls" class="md-nav__link">3.7.5.6. FLS 写保护</a>
-        </li>
-        <li class="md-nav__item"><a href="#id14" class="md-nav__link">3.7.5.7. 其他</a>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">3.7.5.6. 其他</a>
         </li></ul>
             </nav>
         </li>
@@ -561,6 +559,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -610,6 +615,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -703,9 +722,7 @@
         </li>
         <li class="md-nav__item"><a href="#section-fls-multicore" class="md-nav__link">3.7.5.5. 多核支持</a>
         </li>
-        <li class="md-nav__item"><a href="#fls" class="md-nav__link">3.7.5.6. FLS 写保护</a>
-        </li>
-        <li class="md-nav__item"><a href="#id14" class="md-nav__link">3.7.5.7. 其他</a>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">3.7.5.6. 其他</a>
         </li></ul>
             </nav>
         </li>
@@ -725,34 +742,34 @@
 <section id="flsgeneral">
 <h3 id="flsgeneral"><span class="section-number">3.7.5.1.1. </span>示例：FlsGeneral<a class="headerlink" href="#flsgeneral" title="Link to this heading">¶</a></h3>
 <p>通过勾选FlsGeneral中相应功能与否，决定对应的功能是否在Fls驱动中开启，如下图是一种示例:</p>
-<img alt="../../../_images/image226.png" class="align-center" src="../../../_images/image226.png"/>
+<img alt="../../../_images/image228.png" class="align-center" src="../../../_images/image228.png"/>
 </section>
 <section id="flsconfigset">
 <h3 id="flsconfigset"><span class="section-number">3.7.5.1.2. </span>示例：FlsConfigSet<a class="headerlink" href="#flsconfigset" title="Link to this heading">¶</a></h3>
 <p>在FlsConfigSet 中可选择配置对应的配置项，如下图是一种示例:</p>
-<img alt="../../../_images/image319.png" class="align-center" src="../../../_images/image319.png"/>
+<img alt="../../../_images/image318.png" class="align-center" src="../../../_images/image318.png"/>
 </section>
 <section id="flssector">
 <h3 id="flssector"><span class="section-number">3.7.5.1.3. </span>示例：FlsSector<a class="headerlink" href="#flssector" title="Link to this heading">¶</a></h3>
 <p>step1.点击页面右上角的+号添加一个FlsSector配置。</p>
-<img alt="../../../_images/image417.png" class="align-center" src="../../../_images/image417.png"/>
+<img alt="../../../_images/image416.png" class="align-center" src="../../../_images/image416.png"/>
 <p>step2.双击每个FlsSector左侧index，进入到每个FlsSector的配置，根据实际需求做对应的配置，如下图是一种示例:</p>
-<img alt="../../../_images/image518.png" class="align-center" src="../../../_images/image518.png"/>
+<img alt="../../../_images/image516.png" class="align-center" src="../../../_images/image516.png"/>
 </section>
 <section id="controllercfg">
 <h3 id="controllercfg"><span class="section-number">3.7.5.1.4. </span>示例：ControllerCfg<a class="headerlink" href="#controllercfg" title="Link to this heading">¶</a></h3>
 <p>如下标签是Xspi控制器的配置，用户可以根据实际需求做对应的配置。只支持一个列表。</p>
-<img alt="../../../_images/image613.png" class="align-center" src="../../../_images/image613.png"/>
+<img alt="../../../_images/image610.png" class="align-center" src="../../../_images/image610.png"/>
 </section>
 <section id="flsmemcfg">
 <h3 id="flsmemcfg"><span class="section-number">3.7.5.1.5. </span>示例：FlsMemCfg<a class="headerlink" href="#flsmemcfg" title="Link to this heading">¶</a></h3>
 <p>如下标签是Flash的配置，用户可以根据实际需求做对应的配置。</p>
-<img alt="../../../_images/image713.png" class="align-center" src="../../../_images/image713.png"/>
+<img alt="../../../_images/image711.png" class="align-center" src="../../../_images/image711.png"/>
 </section>
 <section id="flsmeminfo">
 <h3 id="flsmeminfo"><span class="section-number">3.7.5.1.6. </span>示例：FlsMemInfo<a class="headerlink" href="#flsmeminfo" title="Link to this heading">¶</a></h3>
 <p>如下标签是Flash硬件相关的信息，用户可以根据实际需求做对应的配置。</p>
-<img alt="../../../_images/image813.png" class="align-center" src="../../../_images/image813.png"/>
+<img alt="../../../_images/image811.png" class="align-center" src="../../../_images/image811.png"/>
 </section>
 <section id="flslldcfg">
 <h3 id="flslldcfg"><span class="section-number">3.7.5.1.7. </span>示例：FlsLldCfg<a class="headerlink" href="#flslldcfg" title="Link to this heading">¶</a></h3>
@@ -764,38 +781,38 @@
 <section id="clk">
 <h4 id="clk"><span class="section-number">3.7.5.1.8.1. </span>更改控制器输出clk频率<a class="headerlink" href="#clk" title="Link to this heading">¶</a></h4>
 <p>目前控制器可设置的频点有四个：200M/150M/125M/40M，每个频点可以单独分频，分频系数只支持2种，0对应不分频，1对应二分频。对应下拉选择即可。</p>
-<img alt="../../../_images/image1011.png" class="align-center" src="../../../_images/image1011.png"/>
+<img alt="../../../_images/image1010.png" class="align-center" src="../../../_images/image1010.png"/>
 </section>
 <section id="id3">
 <h4 id="id3"><span class="section-number">3.7.5.1.8.2. </span>使用中断方式<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h4>
 <p>默认使用poll模式，需要使用中断模式，选中UseIntr节点即可。</p>
-<img alt="../../../_images/image1118.png" class="align-center" src="../../../_images/image1118.png"/>
+<img alt="../../../_images/image1115.png" class="align-center" src="../../../_images/image1115.png"/>
 </section>
 <section id="id4">
 <h4 id="id4"><span class="section-number">3.7.5.1.8.3. </span>时序调整相关配置<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h4>
 <p>RdDelSel: 该配置根据实际board delay来设置，具体参考Xspi手册。
 DqsDropEn: 该配置取决于Flash的数据送出的时机。</p>
-<img alt="../../../_images/image1214.png" class="align-center" src="../../../_images/image1214.png"/>
+<img alt="../../../_images/image1210.png" class="align-center" src="../../../_images/image1210.png"/>
 <p>镁光的MT35，dqs和数据是在clk下降沿送出，数据提前半拍送出，需要dqsDropEn。</p>
-<img alt="../../../_images/image1311.png" class="align-center" src="../../../_images/image1311.png"/>
+<img alt="../../../_images/image1310.png" class="align-center" src="../../../_images/image1310.png"/>
 <p>英飞凌S28，dqs和数据是在clk上升沿送出，数据没有提前半拍，不需要dqsDropEn。</p>
 <p>CsdaDelay/CseotDelay/CssotDelay:
 该参数配置到控制器中可以调整cs信号时序。</p>
-<img alt="../../../_images/image148.png" class="align-center" src="../../../_images/image148.png"/>
+<img alt="../../../_images/image147.png" class="align-center" src="../../../_images/image147.png"/>
 <p>TxDly/RxDly: 用来设置输入txdelay和rxdelay相位，如果phy是normal模式，这里0~255刚好是一个周期可调节。</p>
 <p>如果是bypass模式，则延迟量为txdelay/rxdelay值乘以dll cell时延。</p>
 <p>UserDlyEn:该配置用来选择是否使用用户配置的TxDly/RxDly。如果选中表示使用，不选择，则使用默认的配置。</p>
-<img alt="../../../_images/image157.png" class="align-center" src="../../../_images/image157.png"/>
+<img alt="../../../_images/image156.png" class="align-center" src="../../../_images/image156.png"/>
 </section>
 <section id="phy">
 <h4 id="phy"><span class="section-number">3.7.5.1.8.4. </span>控制器phy模式配置<a class="headerlink" href="#phy" title="Link to this heading">¶</a></h4>
 <p>如果要调整Xspi内部phy的模式可以设置DllMode为bypass模式或者normal模式，如下图：</p>
-<img alt="../../../_images/image167.png" class="align-center" src="../../../_images/image167.png"/>
+<img alt="../../../_images/image166.png" class="align-center" src="../../../_images/image166.png"/>
 </section>
 <section id="id5">
 <h4 id="id5"><span class="section-number">3.7.5.1.8.5. </span>更改控制器处理超时时间<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
 <p>控制器内部一些状态等待等有一个统一的超时时间设置节点TimeoutUs，单位是us，如下图所示：</p>
-<img alt="../../../_images/image176.png" class="align-center" src="../../../_images/image176.png"/>
+<img alt="../../../_images/image175.png" class="align-center" src="../../../_images/image175.png"/>
 </section>
 </section>
 <section id="example-flash">
@@ -803,7 +820,7 @@ DqsDropEn: 该配置取决于Flash的数据送出的时机。</p>
 <section id="id6">
 <h4 id="id6"><span class="section-number">3.7.5.1.9.1. </span>新增一个FlsMemCfg节点<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h4>
 <p>先新建一个FlsMemCfg节点标签，如下图所示：</p>
-<img alt="../../../_images/image188.png" class="align-center" src="../../../_images/image188.png"/>
+<img alt="../../../_images/image187.png" class="align-center" src="../../../_images/image187.png"/>
 <p>Type: Flash类型，如下拉选择NOR_FLASH。</p>
 <p>Cmd ext type: Flash 8线ddr模式下扩展的指令码。根据Flash手册实际情况写入，如指令的重复或者翻转。</p>
 <p>Current proto: 指示Flash工作的模式，一般为8d-8d-8d。</p>
@@ -820,7 +837,7 @@ DqsDropEn: 该配置取决于Flash的数据送出的时机。</p>
 <p>IoModeVal: io模式配置寄存器需要写入的值。</p>
 <p>WriteVregOpcode/ReadVregOpcode：配置寄存器的指令，参考Flash手册。</p>
 <p>以上三个配置寄存器是配置Flash进入高速模式的重要参数。如果Flash进入高速模式还有其他配置的话，可以使用ReservedNRegx或ReservedVRegx域进行配置。</p>
-<img alt="../../../_images/image207.png" class="align-center" src="../../../_images/image207.png"/>
+<img alt="../../../_images/image206.png" class="align-center" src="../../../_images/image206.png"/>
 <p>进入高速模式后，需要配置读写擦等指令码。</p>
 <p>EraseOpCode: 擦指令。</p>
 <p>ReadOpcode: 读指令。</p>
@@ -831,37 +848,37 @@ DqsDropEn: 该配置取决于Flash的数据送出的时机。</p>
 <p>ReadSrDataBytes: 读状态寄存器数据位宽，一般为2。</p>
 <p>ReadIdAddrBytes: 读id地址位宽，有些Flash读id指令也需要发送地址信息，不需要的配0。</p>
 <p>ReadIdDummy: 读id需要的dummy cycle数。</p>
-<img alt="../../../_images/image2113.png" class="align-center" src="../../../_images/image2113.png"/>
+<img alt="../../../_images/image2112.png" class="align-center" src="../../../_images/image2112.png"/>
 <p>Info: 对应的Flash一些ID硬件信息。下面会介绍新增一个FlsMemInfo的节点，这里链接到这个节点即可。</p>
 <p>XspiDsCfg: 该参数暂不使用，可以随便选择一个节点。</p>
 </section>
 <section id="id7">
 <h4 id="id7"><span class="section-number">3.7.5.1.9.2. </span>新增一个FlsMemInfo节点<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h4>
 <p>如linux中适配Flash需要新增Flash Id表一样，这里也有相关的信息需要填写，首先新增一个节点标签，如下图所示：</p>
-<img alt="../../../_images/image227.png" class="align-center" src="../../../_images/image227.png"/>
+<img alt="../../../_images/image229.png" class="align-center" src="../../../_images/image229.png"/>
 <p>FlashName: Flash的标识，如这里配置的是英飞凌的s28hs512信号的Flash。</p>
 <p>Id[x]: 这里按照Flash手册依次填入，实际Id填写前三个字节就可以识别了。</p>
 <p>IdLen: 实际填入的id长度，如3。</p>
-<img alt="../../../_images/image235.png" class="align-center" src="../../../_images/image235.png"/>
+<img alt="../../../_images/image234.png" class="align-center" src="../../../_images/image234.png"/>
 <p>EraseSize: 擦除粒度，如英飞凌都是256k擦。填写实际长度262144。</p>
 <p>SectorSize: Sector大小。</p>
 <p>Nsectors: 总共sector数量。</p>
 <p>PageSize: 一般为256字节。</p>
 <p>Flags: 该标志如果为1，则对应切4地址模式，会使用通用指令来实现，不需要再配置FlsMemCfg-&gt;AddrBytesReg。</p>
-<img alt="../../../_images/image245.png" class="align-center" src="../../../_images/image245.png"/>
+<img alt="../../../_images/image244.png" class="align-center" src="../../../_images/image244.png"/>
 </section>
 <section id="flash">
 <h4 id="flash"><span class="section-number">3.7.5.1.9.3. </span>选择指定Flash颗粒<a class="headerlink" href="#flash" title="Link to this heading">¶</a></h4>
 <p>如下图，如果FlashConfigUsed没有选中，代码会自动读取外部Flash Id与已配置的Flash列表进行逐一匹配，如果匹配成功就使用该Flash的参数。</p>
-<img alt="../../../_images/image253.png" class="align-center" src="../../../_images/image253.png"/>
+<img alt="../../../_images/image252.png" class="align-center" src="../../../_images/image252.png"/>
 <p>如果选中指定的Flash，则代码只会匹配这个Flash信息，如果配成功就使用该参数，否则失败。不会再去匹配其他Flash信息。</p>
-<img alt="../../../_images/image263.png" class="align-center" src="../../../_images/image263.png"/>
+<img alt="../../../_images/image262.png" class="align-center" src="../../../_images/image262.png"/>
 </section>
 </section>
 <section id="example-fls-sector-size4k">
 <h3 id="example-fls-sector-size4k"><span class="section-number">3.7.5.1.10. </span>Example：如何配置Fls Sector Size为4k的操作。<a class="headerlink" href="#example-fls-sector-size4k" title="Link to this heading">¶</a></h3>
 <p>如下图，以FlsSector中FlsSector_0为例,将Fls Sector Size设置为4096(4K)。注意：需要将每个FlsSector的Fls Sector Size值配置成一致。下图里的配置不一致请忽略。</p>
-<img alt="../../../_images/image3110.png" class="align-center" src="../../../_images/image3110.png"/>
+<img alt="../../../_images/image319.png" class="align-center" src="../../../_images/image319.png"/>
 <p>如下图，以FlsMemInfo中FlsMemInfo_0为例，将EraseSize和SectorSize也需要配置成4096。</p>
 <img alt="../../../_images/image322.png" class="align-center" src="../../../_images/image322.png"/>
 <p>如下图，以gd25lx512me为例，将FlsMemCfg中FlsMemCfg_0的EraseOpCode值配置成0x21。</p>
@@ -874,13 +891,33 @@ DqsDropEn: 该配置取决于Flash的数据送出的时机。</p>
 </section>
 <section id="example-nodqs-flash">
 <h3 id="example-nodqs-flash"><span class="section-number">3.7.5.1.12. </span>Example：如何配置 NoDqs Flash。<a class="headerlink" href="#example-nodqs-flash" title="Link to this heading">¶</a></h3>
-<p>如下图，将DqsSel配置为 LPBK_DQS，即不使用外部Flash Dqs，并将DqsDropEn是能去掉，将 UserDlyEn是能去掉 ，不在使用下方配置的RxDly。</p>
+<p>如下图，将DqsSel配置为 LPBK_DQS，即不使用外部Flash Dqs，并将DqsDropEn使能去掉，将 UserDlyEn使能去掉 ，不在使用下方配置的RxDly。</p>
 <img alt="../../../_images/nodqs.png" class="align-center" src="../../../_images/nodqs.png"/>
 </section>
 <section id="example-qspi-flash">
 <h3 id="example-qspi-flash"><span class="section-number">3.7.5.1.13. </span>Example：如何配置 Qspi Flash。<a class="headerlink" href="#example-qspi-flash" title="Link to this heading">¶</a></h3>
-<p>如下图，将Current Proto 配置选择FLASH_PROTO_4_4_4。一般 Qspi Flash只有read支持双边触发传输，如果Flash read 支持双边触发传输，可以使能 Fls Only Read In Double Transfer Rate，并将对应ReadOpCode以及ReadDummy配置为和Dtr Read匹配的cmd &amp; dummy。</p>
+<p>如下图，将Current Proto 配置选择FLASH_PROTO_4_4_4。一般 Qspi Flash只有read支持双边触发传输，如果Flash read 支持双边触发传输（4s-4d-4d），可以使能 Fls Only Read In Double Transfer Rate，并将对应ReadOpCode以及ReadDummy配置为和Dtr Read匹配的cmd &amp; dummy。</p>
 <img alt="../../../_images/qspi.png" class="align-center" src="../../../_images/qspi.png"/>
+<p>由于Qspi Flash读FlashId、Qspi使能等操作存在差异，为了兼容不同Qspi Flash，在McalCdd\Fls\src\flash\Fls_Lld_NorCore.c中添加Fls_FlashTable，通过FlashId匹配对应操作进行兼容，因此对于Qspi Flash除了需要适配EB，还需要增加Fls_FlashTable的适配。
+对于MXIC的Qspi Flash可以参考MX25U25645G，其他Qspi Flash可以参考GD25LF256FBARR。</p>
+<p>例如增加一颗GD25LF128J Flash适配，由于GD25LF128J和GD25LF256FBARR读FlashId以及使能Qspi方式相同，所以在Fls_FlashTable中增加GD25LF128J FlashId并将Fls_Index设置和GD25LF256FBARR相同即可。</p>
+<p>适配前：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">Fls_FlashTable_t</span><span class="w"> </span><span class="n">Fls_FlashTable</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="p">{{</span><span class="mh">0xc8</span><span class="p">,</span><span class="w"> </span><span class="mh">0x63</span><span class="p">,</span><span class="w"> </span><span class="mh">0x19</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">GD25LF256FBARR_FLASH_INDEX</span><span class="p">},</span><span class="w">   </span><span class="c1">// GD25LF256FBARR</span>
+<span class="w">        </span><span class="p">{{</span><span class="mh">0xC2</span><span class="p">,</span><span class="w"> </span><span class="mh">0x25</span><span class="p">,</span><span class="w"> </span><span class="mh">0x39</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">MX25U25645G_FLASH_INDEX</span><span class="p">},</span><span class="w">   </span><span class="c1">// MX25U25645G</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>适配后：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="n">Fls_FlashTable_t</span><span class="w"> </span><span class="n">Fls_FlashTable</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="p">{{</span><span class="mh">0xc8</span><span class="p">,</span><span class="w"> </span><span class="mh">0x63</span><span class="p">,</span><span class="w"> </span><span class="mh">0x19</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">GD25LF256FBARR_FLASH_INDEX</span><span class="p">},</span><span class="w">  </span><span class="c1">// GD25LF256FBARR</span>
+<span class="w">        </span><span class="p">{{</span><span class="mh">0xC2</span><span class="p">,</span><span class="w"> </span><span class="mh">0x25</span><span class="p">,</span><span class="w"> </span><span class="mh">0x39</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">MX25U25645G_FLASH_INDEX</span><span class="p">},</span><span class="w">     </span><span class="c1">// MX25U25645G</span>
+<span class="w">        </span><span class="p">{{</span><span class="mh">0xc8</span><span class="p">,</span><span class="w"> </span><span class="mh">0x63</span><span class="p">,</span><span class="w"> </span><span class="mh">0x18</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">GD25LF256FBARR_FLASH_INDEX</span><span class="p">},</span><span class="w">  </span><span class="c1">// GD25LF128J</span>
+<span class="p">};</span>
+</pre></div>
+</div>
 </section>
 <section id="id9">
 <h3 id="id9"><span class="section-number">3.7.5.1.14. </span>配置注意事项<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
@@ -890,27 +927,27 @@ DqsDropEn: 该配置取决于Flash的数据送出的时机。</p>
 <img alt="../../../_images/image341.png" class="align-center" src="../../../_images/image341.png"/>
 <p>如下图所示，FlsSector中配置的Fls Sector Size需要保持一致。</p>
 <img alt="../../../_images/image363.png" class="align-center" src="../../../_images/image363.png"/>
-<img alt="../../../_images/image352.png" class="align-center" src="../../../_images/image352.png"/>
+<img alt="../../../_images/image353.png" class="align-center" src="../../../_images/image353.png"/>
 <p>另外如上图红框标注的1.和2.也需要保持一致，否则会报错。</p>
 </section>
 <section id="id10">
 <h4 id="id10"><span class="section-number">3.7.5.1.14.2. </span>选择指定的Flash配置需要和实际板子一致<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h4>
 <p>如下图选中指定的Flash配置，则代码只会匹配这个Flash信息，如果成功就使用该参数，否则会初始化失败。</p>
-<img alt="../../../_images/image263.png" class="align-center" src="../../../_images/image263.png"/>
+<img alt="../../../_images/image262.png" class="align-center" src="../../../_images/image262.png"/>
 </section>
 </section>
 </section>
 <section id="id11">
 <h2 id="id11"><span class="section-number">3.7.5.2. </span>初始化<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
 <p>如下序列图来自AUTOSAR_SWS_FlashDriver.pdf。</p>
-<img alt="../../../_images/image275.png" class="align-center" src="../../../_images/image275.png"/>
+<img alt="../../../_images/image274.png" class="align-center" src="../../../_images/image274.png"/>
 </section>
 <section id="id12">
 <h2 id="id12"><span class="section-number">3.7.5.3. </span>时序图<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h2>
 <p>如下序列图来自AUTOSAR_SWS_FlashDriver.pdf。</p>
 <section id="synchronous-functions">
 <h3 id="synchronous-functions"><span class="section-number">3.7.5.3.1. </span>Synchronous functions<a class="headerlink" href="#synchronous-functions" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image286.png" class="align-center" src="../../../_images/image286.png"/>
+<img alt="../../../_images/image285.png" class="align-center" src="../../../_images/image285.png"/>
 </section>
 <section id="asynchronous-functions">
 <h3 id="asynchronous-functions"><span class="section-number">3.7.5.3.2. </span>Asynchronous functions<a class="headerlink" href="#asynchronous-functions" title="Link to this heading">¶</a></h3>
@@ -994,15 +1031,8 @@ every reset.</p></td>
 <span id="id13"></span><h2 id="section-fls-multicore"><span class="section-number">3.7.5.5. </span>多核支持<a class="headerlink" href="#section-fls-multicore" title="Link to this heading">¶</a></h2>
 <p>Fls 相关操作只支持部署在同一个核上。</p>
 </section>
-<section id="fls">
-<h2 id="fls"><span class="section-number">3.7.5.6. </span>FLS 写保护<a class="headerlink" href="#fls" title="Link to this heading">¶</a></h2>
-<p>Fls 提供 Flash 写保护接口 Fls_BpLock/Fls_BpUnLock 以及 Fls_ReadSr接口。</p>
-<p>用户可通过查看所用 Nor Flash 手册确认写保护命令、写保护参数以及 Read Status 寄存器，通过适配 SPINOR_OP_WRSR 配置对应 Cmd 以及入参 BpStatus 配置block protection 区域， 通过Fls_BpUnLock解除block的写保护，通过适配SPINOR_OP_RDSR配置对应cmd，读取 Flash Status。</p>
-<p>如果用户需要再次擦写已经配置为写保护的区域， 需要通过 Fls_ReadSr 读出当前写保护状态并解除保护后再进行擦写操作， 擦写操作结束需要将读出的写保护状态再通过Fls_BpLock配置回原状态。</p>
-<p>例如用户配置的写保护区域包含了ota相关区域，需要在ota Flash模块提供的VirtXspi_Fls_BpLock_callback &amp; VirtXspi_Fls_BpUnLock_callback 中实现对应解保护操作。</p>
-</section>
 <section id="id14">
-<h2 id="id14"><span class="section-number">3.7.5.7. </span>其他<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h2>
+<h2 id="id14"><span class="section-number">3.7.5.6. </span>其他<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h2>
 <p>无。</p>
 </section>
 </section>

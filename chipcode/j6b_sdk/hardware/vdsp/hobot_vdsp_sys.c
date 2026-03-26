@@ -797,6 +797,7 @@ static ssize_t vdsp_ctrl_trace_switch_store(
 			return -EINVAL;
 		}
 		trace_cxt->trace_enable = 0u;
+		trace_cxt->is_ver_match = false;
 		ion_free_shm(dev);
 		dev_info(dev, "disable trace ok\n");
 	} else {

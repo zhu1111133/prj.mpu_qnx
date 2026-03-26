@@ -602,6 +602,7 @@ static struct json_info g_json_info[] = {
 	},
 #endif
 };
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 int32_t ipcf_get_channel_info(const char *name, ipcfhal_chan_t *channel)
 {

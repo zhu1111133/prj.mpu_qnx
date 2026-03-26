@@ -48,7 +48,11 @@
 #define IDU_PALETTE_DEFAULT_Y_OFFSET 16u
 
 /* Global virtual register base address relating to idu index */
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+static volatile uint8_t *g_reg_base[IDU_DEV_NUM] = {NULL};
+#else
 static volatile uint8_t *g_reg_base[IDU_DEV_NUM] = {NULL, NULL};
+#endif
 #ifdef __linux__
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8_9_01
 static DEFINE_RAW_SPINLOCK(idu_reg_lock);

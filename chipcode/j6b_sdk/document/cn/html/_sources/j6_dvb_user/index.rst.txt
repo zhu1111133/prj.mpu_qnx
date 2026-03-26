@@ -1,7 +1,7 @@
 .. generated toc file
 
-J6X开发板系统软件用户手册
-==========================
+J6X开发板用户手册
+==================
 
 .. toctree::
    :numbered:
@@ -12,4 +12,3 @@ J6X开发板系统软件用户手册
    ./boot_checking/index.rst
    ./j6_dvb_user_multi_console.rst
    ./j6_dvb_user_camera_usage.rst
-   ./j6_dvb_bench_tools_qnx.rst

@@ -21,10 +21,12 @@
 #include "udsmessage.hpp"
 #include "message_diag.hpp"
 #include "message_Nissan.hpp"
+// #include "message_fun.hpp"
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
-// #include "bootchainprovider.hpp"
-// #include <unistd.h>
+#include <string>
+#include <cstdio>
+#include <cstdlib>
 
 namespace
 {
@@ -103,6 +105,9 @@ void DiagProvider::start()
     EventService::start();
     Log_Debug(m_paraRef.log) << "start";
     startServer();
+    auto lastFOTAStatus = getLastFOTAStatus();
+    m_DiagProviderFOTAStatus = (lastFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kActivationComplete) ? DiagFOTAStatus::DiagFOTAStatusDef::kIdle : lastFOTAStatus;
+    Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
 }
 void DiagProvider::stop()
 {
@@ -146,12 +151,11 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
         m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifying;
     }
     Log_Info(m_paraRef.log) << "sync update state to --> " << static_cast<UInt32>(m_installStatus) << " " << DiagGetResultInd::str(m_installStatus);
-    Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
 
     registerEventCallback(MsgId::kDiagGetResultInd,
                           std::bind(&DiagProvider::diagInstallationProgressandResultObtainingInd, this, std::placeholders::_1));
     registerEventCallback(MsgId::kGetFOTAStatus,
-                          std::bind(&DiagProvider::diagF0A0ReadCallback, this, std::placeholders::_1));
+                          std::bind(&DiagProvider::diagFOTAStatusChangeCallback, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kDiagUpgradeStart,
     //                       std::bind(&DiagProvider::diagVersionInstallationRes, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kStmEnterUpdateMode,
@@ -170,6 +174,10 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     //                       std::bind(&DiagProvider::diagRid02A2SwitchAbBankRes, this, std::placeholders::_1));
     // registerEventCallback(MsgId::kDiagUpgradeStart,
     //                       std::bind(&DiagProvider::diagRidFF06SelfCheckRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kNissanGetState,
+                          std::bind(&DiagProvider::diagkNissanGetStateCallback, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagVehicleStatusCheck,
+                          std::bind(&DiagProvider::kDiagVehicleStatusCheckCallback, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
 {
@@ -253,7 +261,6 @@ void DiagProvider::startServer()
 UDS_34_RequestingtoDownloadAck DiagProvider::handlerDiagRequestingtoDownload(const Vector<UInt8>& payload)
 {
     Log_Debug(m_paraRef.log) << "handlerDiagRequestingtoDownload";
-    m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kInstallationInProgress;
     STUB;
     UDS_34_RequestingtoDownload udsdownloadreq{};
     UDS_34_RequestingtoDownloadAck uDS_34_RequestingtoTransferFileAck{};
@@ -282,7 +289,6 @@ UDS_34_RequestingtoDownloadAck DiagProvider::handlerDiagRequestingtoDownload(con
 UDS_38_RequestingtoTransferFileAck DiagProvider::handlerDiagRequestingtoTransferFile(const Vector<UInt8>& payload)
 {
     Log_Debug(m_paraRef.log) << "handlerDiagRequestingtoTransferFile";
-    m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kInstallationInProgress;
     STUB;
     UDS_38_RequestingtoTransferFile udstransfile{};
     UDS_38_RequestingtoTransferFileAck uDS_38_RequestingtoTransferFileAck{};
@@ -484,6 +490,69 @@ UDS_37_RequestingtoExitDownloadingModeAck DiagProvider::handlerDiagRequestingtoE
     return uds37RequestingtoExitDownloadingModeAck;
 }
 
+Future<RID_FF01_ProgramDepedenceCheckStartAck> DiagProvider::diagProgramDepedenceCheck(const Vector<UInt8>& payload)
+{
+    RID_FF01_ProgramDepedenceCheckStart ridFf01ProgramDepedenceCheckStart{};
+    std::ignore = ridFf01ProgramDepedenceCheckStart.deserialzeMsg(payload);
+    Log_Debug(m_paraRef.log) << "DiagVehicleStatusCheck";
+
+    Promise<RID_FF01_ProgramDepedenceCheckStartAck> p;
+    Future<RID_FF01_ProgramDepedenceCheckStartAck> f = p.get_future();
+
+    auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
+    const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
+    seqidToGetVehicleStatusSrcReqMap[id] = GetVehicleStatusSrcReqType::RID_FF01;
+    safeMapEmplace(id, std::move(p));
+    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+
+    f.wait();
+    return f;
+}
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+void DiagProvider::diagFF01ProgramDependenceCheckRes(Message& msg)
+{
+    STUB;
+    if (!msg.isError()) {
+        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+        const DiagGetVehicleStatusRes* const diagGetVehicleStatusRes = dynamic_cast<DiagGetVehicleStatusRes*>(&msg);
+        if (diagGetVehicleStatusRes != nullptr) {
+            RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType type{RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
+
+            if (false == diagGetVehicleStatusRes->getVehicleStatus()) 
+            {
+                type = RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::VehicleStatusFail;
+            }
+            else if (3000 <= OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00))
+            {
+                type = RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::ProgramCounterFail; 
+            }
+            else 
+            {    
+                type = RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful;
+            }
+
+            const RID_FF01_ProgramDepedenceCheckStartAck ff01ProgramDepedenceCheckStartAck{type};
+            auto pr = safeMapAt(msg.getSeqId());
+            auto* p = &ara::core::get<ara::core::Promise<RID_FF01_ProgramDepedenceCheckStartAck, ara::core::ErrorCode>>(pr);  
+            if (nullptr != p) {
+                p->set_value(ff01ProgramDepedenceCheckStartAck);
+                safeMapErase(msg.getSeqId());
+            }
+            else {
+                Log_Error(m_paraRef.log) << "This error will block the Response";
+            }
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagGetVehicleStatusRes msg";
+        }
+    }
+    else {
+        Log_Error(m_paraRef.log) << "msg error";
+    }
+}
+
+
 Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallation(const Vector<UInt8>& payload)
 {
     RID_DD03_VersionInstallationStart ridDd03VersionInstallationStart{};
@@ -524,7 +593,6 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     // initialize status and progress of installing
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
-    m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress;
     const RID_DD03_VersionInstallationStartAck ridDd03VersionInstallationStartAck{RID_DD03_VersionInstallationStartAck::IndicatesType::Successful};
     // if (!msg.isError()) {
     //     DiagUpgradeStartRes& diagUpgradeStartRes = static_cast<DiagUpgradeStartRes&>(msg);
@@ -554,7 +622,6 @@ void DiagProvider::STMdiagVersionInstallationRes(const Message &msg)
     // initialize status and progress of installing
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
-    m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress;
     RID_DD03_VersionInstallationStartAck ridDd03VersionInstallationStartAck{RID_DD03_VersionInstallationStartAck::IndicatesType::Successful};
 
     auto pr = safeMapAt(msg.getSeqId());
@@ -617,26 +684,51 @@ void DiagProvider::diagInstallationProgressandResultObtainingInd(Message& msg)
     }
 }
 
-Future<DID_F0A0_FotaStatusReadAck> DiagProvider::f_diagF0A0Read()
+Future<DID_F0A0_FotaStatusReadAck> DiagProvider::diagF0A0Read()
 {
-    Log_Debug(m_paraRef.log) << "f_diagF0A0Read()";
+    Log_Debug(m_paraRef.log) << "diagF0A0Read()";
+
+    if (m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kIdle && 
+        m_DiagSession == 0x42)
+    {
+        m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kInstallationInProgress;
+
+        // for debugging only 
+        m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanFotaSessionReq>());
+
+    }
+
     Promise<DID_F0A0_FotaStatusReadAck> p;
     Future<DID_F0A0_FotaStatusReadAck> f = p.get_future();
     DID_F0A0_FotaStatusReadAck didF0A0FotaStatusReadAck{};
     didF0A0FotaStatusReadAck.data[0] = static_cast<UInt8>(m_DiagProviderFOTAStatus);
     p.set_value(didF0A0FotaStatusReadAck);
+
+    // for debugging only 
+    m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<GetNissanStateReq>());
+
     return f;
 }
 
-void DiagProvider::diagF0A0ReadCallback(Message& msg)
+void DiagProvider::diagFOTAStatusChangeCallback(Message& msg)
 {
-    Log_Debug(m_paraRef.log) << "diagF0A0ReadCallback()";
+    Log_Debug(m_paraRef.log) << "diagFOTAStatusChangeCallback()";
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const DiagFOTAStatus* const diagFOTAStatus = dynamic_cast<DiagFOTAStatus*>(&msg);
         if (diagFOTAStatus != nullptr) {
             m_DiagProviderFOTAStatus = diagFOTAStatus->getFOTAStatus();
-            Log_Trace(m_paraRef.log) << "m_DiagProviderFOTAStatus:" << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
+            Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
+            if (m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress)
+            {
+                auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
+                const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
+                seqidToGetVehicleStatusSrcReqMap[id] = GetVehicleStatusSrcReqType::FOTA_STATUS_CHANGE;
+                m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+
+                // for debugging only 
+                m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<GetNissanStateReq>());
+            }
         }
         else {
             Log_Warn(m_paraRef.log) << "not DiagFOTAStatus msg";
@@ -645,6 +737,32 @@ void DiagProvider::diagF0A0ReadCallback(Message& msg)
     else {
         Log_Error(m_paraRef.log) << "msg error";
     }
+}
+
+// for debugging only 
+void DiagProvider::diagkNissanGetStateCallback(Message& msg)
+{
+    Log_Debug(m_paraRef.log) << "diagkNissanGetStateCallback()";
+    if (!msg.isError()) 
+    {
+        Log_Debug(m_paraRef.log) << "msg NO error";
+        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+        const GetNissanStateRes* const l_GetNissanStateRes = dynamic_cast<GetNissanStateRes*>(&msg);
+        if (l_GetNissanStateRes != nullptr) 
+        {
+            Log_Debug(m_paraRef.log) << "msg cast success";
+            UInt32 l_nissanState = static_cast<UInt32>(l_GetNissanStateRes->getNissanState());
+            Log_Debug(m_paraRef.log) << "l_nissanState:" << l_nissanState;
+        }
+        else 
+        {
+            Log_Debug(m_paraRef.log) << "msg cast failed";
+        }
+    }
+    else {
+        Log_Debug(m_paraRef.log) << "msg error";
+    }
+
 }
 
 Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecuritySignatureVerify(const Vector<UInt8>& payload)
@@ -816,7 +934,10 @@ Future<RID_C001_StartAck> DiagProvider::diag_RID_C001_Start(const Vector<UInt8>&
     seqidToSrcReqMap[id] = SrcReqType::RID_C001;
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-    // f.wait();
+
+    // for debugging only 
+    m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanChangeToCopyingInProgressReq>());
+
     return f;
 }
 
@@ -899,22 +1020,27 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::CancelFOTASequence: 
         {
             m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
-            Log_Info(m_paraRef.log) << "Trigger ....";
-            // msgPtr =  std::make_unique<....>();
-
+            // Log_Info(m_paraRef.log) << "Trigger FuncCancelAsRevertReq (kFuncCancelAsRevert)";
+            // m_event.sendEvent(EventId::EventUcmmRequester, std::make_unique<FuncCancelAsRevertReq>());
             // dummy set_value 
-            // will be replaced when real msgPtr later 
+            // will be replaced by real msgPtr later 
             Promise<RID_02A0_FotaStatus_StartAck> p;
             Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
             p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
                                                      static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)});
+
+            // for debugging only 
+            // m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanCancelRequestReq>());
+            // Log_Debug(m_paraRef.log) << "m_event.sendEvent NissanCancelRequestReq";
+            // 20260315_1152: this sendEvent cause crash - will be checked later
+
             return f;
         }
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToCopyingInProgressFromInstallationInProgress: 
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToCopyingInProgressFromIdle: 
         {
             Log_Info(m_paraRef.log) << "case CopyingInProgress";
-            m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress;
+            // m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress;
             Promise<RID_02A0_FotaStatus_StartAck> p;
             Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
             
@@ -924,12 +1050,16 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
             safeMapEmplace(id, std::move(p));
             m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
             Log_Debug(m_paraRef.log) << "m_event.sendEvent msgPtr DiagUpgradeStartReq";
+
+            // for debugging only 
+            m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanChangeToCopyingInProgressReq>());
+
             return f;
         }
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToActivationComplete: 
         {
             m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kActivationComplete;
-            Log_Info(m_paraRef.log) << "Trigger ....";
+            Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
             // msgPtr =  std::make_unique<....>();
 
             // dummy set_value 
@@ -1014,8 +1144,14 @@ Future<RID_02A2_SwitchAbBank_StartAck> DiagProvider::diagRid02A2SwitchAbBankStar
     p.set_value(l_diagRid02A2SwitchAbBankStartAck);
     // p.set_value(RID_02A2_SwitchAbBank_StartAck{RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful,
     //                                            RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA});
-    Log_Info(m_paraRef.log) << "diagRid02A2SwitchAbBankStart() done";
     // Workaround end 
+
+    m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kSwitchInProgress;
+    Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
+    Log_Info(m_paraRef.log) << "diagRid02A2SwitchAbBankStart() done";
+
+    // Workaround solution to set status for next operatioin cycle: 
+    Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(DiagFOTAStatus::DiagFOTAStatusDef::kComponentVersionCheckInProgress) << " " << DiagFOTAStatus::str(DiagFOTAStatus::DiagFOTAStatusDef::kComponentVersionCheckInProgress);
 
     return f;
 
@@ -1164,16 +1300,101 @@ void DiagProvider::kDiagUpgradeStartCallback(const Message& msg)
     }
 }
 
-// // Workaround solution for DFL_L42P_MPC4_2BOX_BL02V3 
-// // Must be updated to messsage-base later 
-// Bool DiagProvider::trySetBootChain(UInt8 bootChain) const
-// {
-//     std::shared_ptr<BootChainProvider> prov =
-//         std::make_shared<BootChainProvider>(DiagProvider::m_paraRef, std::make_unique<Event>(EventId::EventBootChainProvider));
+void DiagProvider::setDiagSession(UInt8 input)
+{
+    m_DiagSession = input;
+}
 
-//     prov->trySetBootChain(bootChain);
-// }
-// // Workaround end 
+DiagFOTAStatus::DiagFOTAStatusDef DiagProvider::getLastFOTAStatus()
+{
+    // Workaround solution to get status from previous operatioin cycle: 
+    std::string cmd = "awk '/m_DiagProviderFOTAStatus/ {match($0, /m_DiagProviderFOTAStatus[ ]+([0-9]+)/, arr); num=arr[1]} END {print num}' /ota/bsw/log/otaclient.log";
+    FILE* pipe = popen(cmd.c_str(), "r");
+    if (!pipe) 
+    {
+        Log_Debug(m_paraRef.log) << "Can not read log file";
+        return DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
+    }
+    char buffer[4];
+    std::string result;
+    if (fgets(buffer, sizeof(buffer), pipe) != nullptr) 
+    {
+        result = buffer;
+        pclose(pipe);
+        auto statusNum = std::atoi(result.c_str());
+        Log_Debug(m_paraRef.log) << "Found status from log file: " << statusNum;
+        return static_cast<DiagFOTAStatus::DiagFOTAStatusDef>(statusNum);
+    }
+    else
+    {
+        Log_Debug(m_paraRef.log) << "No status found from log file";
+        pclose(pipe);
+        return DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
+    }
+}
+
+void DiagProvider::kDiagVehicleStatusCheckCallback(Message& msg)
+{
+    STUB;
+    Log_Debug(m_paraRef.log) << "kDiagVehicleStatusCheckCallback()";
+    GetVehicleStatusSrcReqType srcReq;
+    auto it = seqidToGetVehicleStatusSrcReqMap.find(msg.getSeqId());
+    if (it != seqidToGetVehicleStatusSrcReqMap.end()) {
+        srcReq = it->second;
+        Log_Debug(m_paraRef.log) << "Found SeqID in seqidToGetVehicleStatusSrcReqMap.";
+    } else {
+        Log_Warn(m_paraRef.log) << "SeqID not found in seqidToGetVehicleStatusSrcReqMap!";
+    }
+    switch (srcReq) {
+        case GetVehicleStatusSrcReqType::RID_FF01: {
+            diagFF01ProgramDependenceCheckRes(msg);
+            break;
+        }
+        case GetVehicleStatusSrcReqType::FOTA_STATUS_CHANGE: {
+            diagFOTAStatusVehicleConditionCheckRes(msg);
+            break;
+        }
+        default: {
+            Log_Warn(m_paraRef.log) << "Unknown in kDiagVehicleStatusCheckCallback";
+            break;
+        }
+    }
+}
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+void DiagProvider::diagFOTAStatusVehicleConditionCheckRes(Message& msg)
+{
+    STUB;
+    if (!msg.isError()) {
+        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+        const DiagGetVehicleStatusRes* const diagGetVehicleStatusRes = dynamic_cast<DiagGetVehicleStatusRes*>(&msg);
+        if (diagGetVehicleStatusRes != nullptr) {
+
+            if (false == diagGetVehicleStatusRes->getVehicleStatus()) 
+            {
+                m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress;
+                Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
+                std::this_thread::sleep_for(std::chrono::milliseconds(100));
+                auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
+                const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
+                seqidToGetVehicleStatusSrcReqMap[id] = GetVehicleStatusSrcReqType::FOTA_STATUS_CHANGE;
+                m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+            }
+            else
+            {
+                m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kReadyForActivation;
+                Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
+            }
+
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagGetVehicleStatusRes msg";
+        }
+    }
+    else {
+        Log_Error(m_paraRef.log) << "msg error";
+    }
+}
 
 }  // namespace otaclient
 }  // namespace bsw

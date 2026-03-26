@@ -173,6 +173,21 @@ void DiagProvider::startServer()
 
     auto swVersionPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SW_Version"), this->shared_from_this());
     m_diagDownloadDidVector.push_back(std::move(swVersionPtr));
+
+    auto bootloaderVersionPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_BootLoaderVersion_Data"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(bootloaderVersionPtr));
+
+    auto sparePartNumPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SparePartNumber_Data"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(sparePartNumPtr));
+
+    auto hwVersionPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_HWVersion_Data"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(hwVersionPtr));
+
+    auto supplierIDPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SupplierID_Data"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(supplierIDPtr));
+
+    auto signaturePubKeyStsPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SignaturePubKeyStatus_Data"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(signaturePubKeyStsPtr));
     for (auto& diagDownloadDid : m_diagDownloadDidVector) {
         std::ignore = diagDownloadDid->Offer();
     }
@@ -542,9 +557,9 @@ Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationP
     static UInt32 installProgress{0};
 
     // 100 would case vflash/tester stop, should report kInstallSucceed and 100 at the same time
-    // if (m_installStatus != DiagGetResultInd::DiagGetResultDef::kInstallSucceed && m_installProgress == 100) {
-    //     m_installProgress = 99;
-    // }
+    if (m_installStatus != DiagGetResultInd::DiagGetResultDef::kInstallSucceed && m_installProgress == 100) {
+        m_installProgress = 99;
+    }
 
     if (installProgress != static_cast<UInt32>(m_installProgress)) {
         Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "

@@ -38,10 +38,10 @@
 #include "hobot_diag.h"
 #include "hobot_diag_id.h"
 
-#define   SDHCI_HOBOT_SRS_BASE                  0x200
+#define   SDHCI_HOBOT_SRS_BASE                  0x200u
 
 /* HRS - Host Register Set (specific to Cadence) */
-#define   SDHCI_HOBOT_HRS04                     0x10
+#define   SDHCI_HOBOT_HRS04                     0x10u
 #define   SDHCI_HOBOT_HRS04_ACK                 (1u << 26)
 #define   SDHCI_HOBOT_HRS04_RD                  (1u << 25)
 #define   SDHCI_HOBOT_HRS04_WR                  (1u << 24)
@@ -49,7 +49,7 @@
 #define   SDHCI_HOBOT_HRS04_WDATA               (0xFFu << 8)
 #define   SDHCI_HOBOT_HRS04_ADDR                (0x3Fu)
 
-#define   SDHCI_HOBOT_HRS06                     0x18
+#define   SDHCI_HOBOT_HRS06                     0x18u
 #define   SDHCI_HOBOT_HRS06_TUNE_UP             (1u << 15)
 #define   SDHCI_HOBOT_HRS06_TUNE                (0x3Fu << 8)
 #define   SDHCI_HOBOT_HRS06_MODE                (0x07u)
@@ -58,6 +58,7 @@
 #define   SDHCI_HOBOT_HRS06_MODE_MMC_DDR        0x3
 #define   SDHCI_HOBOT_HRS06_MODE_MMC_HS200      0x4
 #define   SDHCI_HOBOT_HRS06_MODE_MMC_HS400      0x5
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
 #define   SDHCI_HOBOT_HRS06_MODE_MMC_HS400ES    0x6
 
 /* PHY */
@@ -123,9 +124,11 @@ static int hobot_phy_init(const sdio_hc_t * const hc)
     uintptr_t   base;
     int         ret = EOK;
 
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
     sdhc = hc->cs_hdl;
     base = sdhc->base - SDHCI_HOBOT_SRS_BASE;
 
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     for (int idx = 0; idx < sizeof(phycfg) / sizeof(phycfg[0]); idx++) {
         ret = hobot_phy_write_phy_reg(base, phycfg[idx].reg, phycfg[idx].val);
         if (ret != EOK) return ret;
@@ -136,6 +139,7 @@ static int hobot_phy_init(const sdio_hc_t * const hc)
 
 static void hobot_set_tune_val(const sdio_hc_t * const hc, const uint32_t val)
 {
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
     sdhci_hc_t  const * const sdhc = hc->cs_hdl;
     uintptr_t   base;
     uint32_t    tmp;
@@ -160,10 +164,14 @@ static int hobot_tune(sdio_hc_t *hc, const uint32_t op)
     uint32_t            cur_streak = 0;
     uint32_t            max_streak = 0;
     uint32_t            end_of_streak = 0;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
     sdhci_hc_t          const * const sdhc = hc->cs_hdl;
 
     base = sdhc->base;
     tlen = (hc->bus_width == BUS_WIDTH_8) ? 128U : 64U;
+    //coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
     rbuf = alloca(tlen);
 
     cmd = sdio_alloc_cmd();
@@ -191,11 +199,12 @@ static int hobot_tune(sdio_hc_t *hc, const uint32_t op)
         }
     }
 
-    if (max_streak == 0) {
+    if (max_streak == 0u) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         sdio_slogf(_SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: failed", __FUNCTION__);
         status = EIO;
     } else {
-        hobot_set_tune_val(hc, end_of_streak - max_streak / 2);
+        hobot_set_tune_val(hc, end_of_streak - max_streak / 2u);
     }
 
     sdio_free_cmd(cmd);
@@ -207,7 +216,9 @@ static int hobot_timing(sdio_hc_t * const hc, const uint32_t timing)
 {
     uintptr_t           base;
     uint32_t            mode, tmp;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
     const sdhci_hc_t    *const sdhc = hc->cs_hdl;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
     const hobot_ext_t   *const ext = hc->bs_hdl;
 
     base = sdhc->base - SDHCI_HOBOT_SRS_BASE;
@@ -253,11 +264,14 @@ static int hobot_init(sdio_hc_t *hc)
 
     (void)diag_report_probe_sta((u16)ModuleId_Emmc0, MODULE_STATE_BEGIN);
 
-    if ((hc->flags & HC_FLAG_DEV_MMC) == 0) {
+    if ((hc->flags & HC_FLAG_DEV_MMC) == 0u) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01sss
         sdio_slogf(_SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: only eMMC is supported", __FUNCTION__);
         return ENOTSUP;
     }
 
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+    //coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
     ext = calloc(1, sizeof(hobot_ext_t));
     if (ext == NULL) {
         return ENOMEM;
@@ -269,6 +283,7 @@ static int hobot_init(sdio_hc_t *hc)
 
     status = sdhci_init(hc);
     if (status != EOK) {
+        //coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
         free(ext);
         return status;
     }
@@ -281,7 +296,9 @@ static int hobot_init(sdio_hc_t *hc)
     hobot_phy_init(hc);
 
     ext->timing = hc->entry.timing;
+    //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
     hc->entry.timing = hobot_timing;
+    //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
     hc->entry.tune   = hobot_tune;
 
     (void)diag_report_probe_sta((u16)ModuleId_Emmc0, MODULE_STATE_END);
@@ -289,6 +306,7 @@ static int hobot_init(sdio_hc_t *hc)
     return status;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
 int bs_event(sdio_hc_t * const hc,  sdio_event_t * const ev)
 {
     int    status;

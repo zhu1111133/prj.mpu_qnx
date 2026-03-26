@@ -1,4 +1,4 @@
-J6X FUSA Error Integration Strategy
+J6X FuSa Error Integration Strategy
 ==============================================================
 
 J6X Mapping Module ID Platform-Based Solution
@@ -21,14 +21,14 @@ CF (Critical Fault): Fatal and irrecoverable safety-related errors.
 J6X Error Handling Recommendations
 --------------------------------------------------------------------------------
 
-For error handling recommendations, refer to the next section---Block and Module ID Mapping Table
+For error handling recommendations, refer to the next section: Block and Module ID Mapping Table
 
 
 Block and Module ID Mapping Table
 --------------------------------------------------------------------------------
 
 The table provides the methods for user fault injection, which users can follow for standard delivery.
-Note: During customer mass production, fault injection command lines must be disabled to prevent accidental activation of fault injection while the vehicle is in operation.
+**Note: During customer mass production, fault injection command lines must be disabled to prevent accidental activation of fault injection while the vehicle is in operation.**
 
 :download:`Moduleid_Mapping_list document---Click to download <./Moduleid_Mapping_list_j6b.pdf>`
 
@@ -41,7 +41,7 @@ Each Mapping Module ID has a corresponding callback function. The callbacks are 
 
     The callback functions shown here are for illustration only. The actual content of the functions provided to the customer may vary. Please refer to the actual implementation, as this section will not be updated.
 
-Main_MappedMipiRx0CfCustomHandle Example:
+ModuleMain_MappedMipiRx0CfCustomHandle Example:
 
 .. code:: c
     :linenos:
@@ -98,7 +98,7 @@ ModuleMain_MappedMaskfaultNcfCustomHandle Example:
         return (Std_ReturnType)E_OK;
     }
 
-The payload information of the ModuleMain_MappedMaskfaultNcfCustomHandle function carries the MappedModuleid and MappedEventid. The description of the payload information is as follows:
+The payload information of the ModuleMain_MappedMaskfaultNcfCustomHandle function carries the MappedModuleId and MappedEventId. The description of the payload information is as follows:
 
 +------------------------------------------------+-----------------------------------------------+
 | payload(Len=16)                                |        Parameter Description                  |
@@ -118,7 +118,7 @@ The payload information of the ModuleMain_MappedMaskfaultNcfCustomHandle functio
 J6X Passthrough Diagnostic Message Callback Example
 -----------------------------------------------------------------------------------
 
-The Acore user application can report diagnostic events using the diagnostic interface provided by Acore. Similarly, the MCU application can report diagnostic events using the interface provided by SafetyLib. However, the ModuleId of reported diagnostic events must be within the range 0x1FFF - 0xFFFF; otherwise, an exception will be returned.
+The Acore user application can report diagnostic events using the diagnostic interface provided by Acore. Similarly, the MCU application can report diagnostic events using the interface provided by SafetyLib. However, the ModuleId of reported diagnostic events must be within the range 0x0FFF - 0xFFFF; otherwise, an exception will be returned.
 All reported diagnostic messages are mapped to the ModuleMain_MappedCustomerNcfCustomHandle function, where users can implement diagnostic message handling as needed. The diagnostic message provides up to 16 bytes of payload for user use, as shown in the following function:
 
 .. code:: c

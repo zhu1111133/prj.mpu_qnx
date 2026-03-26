@@ -757,6 +757,7 @@ static int32_t mtd_device_register(struct mtd_info *mtd, struct mtd_partition *p
 
 	/* nr_parts + 1 for flash_cmd partition */
 	for (i = 0; i < nr_parts + 1; i++) {
+		// coverity[cert_err33_c_violation:SUPPRESS]
 		snprintf(mtd_dev_name, 32, "mtd%d", i);
 		pr_dbg("%s: register %s device\n", __FUNCTION__, mtd_dev_name);
 		if ((int32_t)parts[i].size < SZ_2M)
@@ -813,6 +814,7 @@ static ssize_t vspi_secure_show(struct device *dev, struct device_attribute *att
 {
 	if (buf == NULL)
 		return 0;
+	// coverity[cert_err33_c_violation:SUPPRESS]
 	snprintf(buf, SYSFS_BUF_LEN, "%d\n", hb_vspiflash->secure_write_flag);
 
 	return (ssize_t)strlen(buf);

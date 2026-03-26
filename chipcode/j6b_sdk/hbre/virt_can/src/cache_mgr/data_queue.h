@@ -1,4 +1,9 @@
-// Copyright 2023 Horizon Robotics
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/*************************************************************************************
+ *                                COPYRIGHT NOTICE
+ *                 Copyright (C) 2022 -2024 Horizon Robotics, Inc.
+ *                                All rights reserved.
+ ************************************************************************************/
 
 #ifndef SRC_CACHEE_MGR_DATA_QUEUE_H_
 #define SRC_CACHEE_MGR_DATA_QUEUE_H_

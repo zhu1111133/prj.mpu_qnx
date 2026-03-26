@@ -256,6 +256,7 @@ static ssize_t bpu_core_task_running_show(struct device *dev, struct device_attr
 		osal_mutex_unlock(core_m_lock);
 		return 0;
 	}
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 	ret = sprintf(buf, "BPU Core[%d] limit(%d), prio buffer tasks[0x%x]\n",
 			core->index, core->inst.task_buf_limit,
 			bpu_prio_left_task_num(core->prio_sched));
@@ -319,6 +320,7 @@ static ssize_t bpu_core_task_time_show(struct device *dev, struct device_attribu
 	int32_t i, len, start = 0, end = 0;
 	int32_t ret;
 
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 	ret = sprintf(buf, "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n",
 					"index",
 					"id:hwid",
@@ -1374,10 +1376,12 @@ static ssize_t bpu_core_trace_show(struct device *dev, struct device_attribute *
 static ssize_t bpu_core_trace_store(struct device *dev, struct device_attribute *attr,
 				  const char *buf, size_t len)
 {
+#ifdef __linux__
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct bpu_core *core = (struct bpu_core *)dev_get_drvdata(dev);
 	osal_mutex_t *core_m_lock = &core->m_lock;
 	struct bpu_core_mem *trace_mem = &core->trace_mem;
+	struct bpu_core_mem *spu_trace_mem = &core->spu_trace_mem;
 	uint32_t tmp_val;
 	int32_t ret;
 
@@ -1387,7 +1391,6 @@ static ssize_t bpu_core_trace_store(struct device *dev, struct device_attribute 
 	}
 
 	osal_mutex_lock(core_m_lock);
-#ifdef __linux__
 	if (core->hw_enabled > 0u) {
 		osal_mutex_unlock(core_m_lock);
 		return -EINVAL;
@@ -1405,39 +1408,117 @@ static ssize_t bpu_core_trace_store(struct device *dev, struct device_attribute 
 	} else {
 		if ((trace_mem->addr != NULL) && (trace_mem->phy_addr != 0ULL)) {
 			bpu_debug_mem_free(trace_mem);
-		}
-	}
-#else
-	if (tmp_val > 0u) {
-		if (trace_mem->addr == NULL && (trace_mem->phy_addr == 0ULL)) {
-			(void)memset(trace_mem, 0, sizeof(struct bpu_core_mem));
-			ret = bpu_memory_allocate(TRACE_MEM_SIZE, &trace_mem->phy_addr,
-					&trace_mem->addr, &trace_mem->reserved);
-			if (ret < 0) {
-				(void)memset(trace_mem, 0, sizeof(struct bpu_core_mem));
-				osal_mutex_unlock(core_m_lock);
-				bpu_dev_err(core, "BPU trace mem alloc failed, can't use trace function\n");
-				return (ssize_t)len;
-			}
-			memset(trace_mem->addr, 0, TRACE_MEM_SIZE);
-			trace_mem->size = TRACE_MEM_SIZE;
-			trace_mem->use_cnt += 2;
-		}
-	} else {
-		if ((trace_mem->addr != NULL) && (trace_mem->phy_addr != 0ULL)) {
-			trace_mem->use_cnt--;
-			if (trace_mem->use_cnt <= 1) {
-				(void)bpu_memory_free(trace_mem->size, trace_mem->phy_addr,
-						trace_mem->addr, trace_mem->reserved);
-				(void)memset(trace_mem, 0, sizeof(struct bpu_core_mem));
+			if ((spu_trace_mem->addr != NULL) && (spu_trace_mem->phy_addr != 0ULL)) {
+				bpu_debug_mem_free(spu_trace_mem);
 			}
 		}
 	}
-#endif
 	osal_mutex_unlock(core_m_lock);
+#endif
 
 	return (ssize_t)len;
 }
+
+/**
+ * @brief linux sys show callback for bpu core debug information
+ *
+ * @param[in] dev: linux device poinster
+ * @param[in] attr: linux device attribute
+ * @param[out] buf: buf to store show data
+ *
+ * @return linux sys show callback return
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static ssize_t bpu_core_spu_trace_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct bpu_core *core = (struct bpu_core *)dev_get_drvdata(dev);
+	uint64_t value = 0;
+
+	osal_mutex_lock(&core->m_lock);
+
+	value = core->spu_trace_mem.phy_addr;
+
+	osal_mutex_unlock(&core->m_lock);
+
+	return sprintf(buf, "0x%llx\n", value);
+}
+
+/**
+ * @brief linux sys store callback for bpu debug
+ *
+ * @param[in] dev: linux device poinster
+ * @param[in] attr: linux device attribute
+ * @param[in] buf: data buf
+ * @param[in] len: store data len
+ *
+ * @return linux sys store callback return
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static ssize_t bpu_core_spu_trace_store(struct device *dev, struct device_attribute *attr,
+				  const char *buf, size_t len)
+{
+#ifdef __linux__
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct bpu_core *core = (struct bpu_core *)dev_get_drvdata(dev);
+	osal_mutex_t *core_m_lock = &core->m_lock;
+	struct bpu_core_mem *trace_mem = &core->trace_mem;
+	struct bpu_core_mem *spu_trace_mem = &core->spu_trace_mem;
+	uint32_t tmp_val;
+	int32_t ret;
+
+	ret = sscanf(buf, "%du", &tmp_val);
+	if (ret < 0) {
+		return 0;
+	}
+
+	osal_mutex_lock(core_m_lock);
+	if (core->hw_enabled > 0u) {
+		osal_mutex_unlock(core_m_lock);
+		return -EINVAL;
+	}
+
+	if ((trace_mem->addr == NULL) && (trace_mem->phy_addr == 0ULL)) {
+		osal_mutex_unlock(core_m_lock);
+		bpu_dev_err(core, "BPU spu trace enable failed, enable trace first\n");
+		return -EINVAL;
+	}
+
+	if (tmp_val > 0u) {
+		if (spu_trace_mem->addr == NULL && (spu_trace_mem->phy_addr == 0ULL)) {
+			ret = bpu_debug_mem_alloc(spu_trace_mem, TRACE_MEM_SIZE);
+			if (ret < 0) {
+				osal_mutex_unlock(core_m_lock);
+				bpu_dev_err(core, "BPU spu trace mem alloc failed, can't use trace function\n");
+				return (ssize_t)len;
+			}
+		}
+	} else {
+		if ((spu_trace_mem->addr != NULL) && (spu_trace_mem->phy_addr != 0ULL)) {
+			bpu_debug_mem_free(spu_trace_mem);
+		}
+	}
+	osal_mutex_unlock(core_m_lock);
+#endif
+
+	return (ssize_t)len;
+}
+
 #ifdef __linux__
 /**
  * @brief linux sys show callback for bpu spu log information
@@ -1650,6 +1731,7 @@ static ssize_t bpu_core_bufcnt_info_show(struct device *dev, struct device_attri
 				value = (uint16_t)(reg_val >> 16);
 			}
 			if (core->bufcnt_infos[i].id_info_offset == 0u) {
+				//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 				ret = sprintf(buf, "%s\t%s\t%s\n", "index", "user", "value");
 				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS] ## violation reason SYSSW_V_18.4_02
 				ret += sprintf(buf + ret, "%d\t%d\t%d\n", core->bufcnt_infos[i].index,
@@ -1658,6 +1740,7 @@ static ssize_t bpu_core_bufcnt_info_show(struct device *dev, struct device_attri
 				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS] ## violation reason SYSSW_V_18.4_02
 				user_bias_record = (int64_t *)(g_bpu->id_info_mem.addr + core->bufcnt_infos[i].id_info_offset);
+				//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 				ret = sprintf(buf, "%s\t%s\t%s\t%s\n", "index", "user", "value", "user_bias");
 				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS] ## violation reason SYSSW_V_18.4_02
 				ret += sprintf(buf + ret, "%d\t%d\t%d\t%lld\n", core->bufcnt_infos[i].index,
@@ -1693,6 +1776,7 @@ static ssize_t bpu_core_core_lock_info_show(struct device *dev, struct device_at
 	struct bpu_core *core = (struct bpu_core *)dev_get_drvdata(dev);
 	int32_t ret;
 
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 	ret = sprintf(buf, "%s:%s\n", "user", "lock_flags");
 
 	osal_mutex_lock(&core->exclusive_config_lock);
@@ -1895,6 +1979,10 @@ static DEVICE_ATTR(trace, S_IRUGO | S_IWUSR,
 		bpu_core_trace_show, bpu_core_trace_store);
 
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+static DEVICE_ATTR(trace_spu, S_IRUGO | S_IWUSR,
+		bpu_core_spu_trace_show, bpu_core_spu_trace_store);
+
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(test, S_IWUSR,
 		NULL, bpu_core_test_store);
 #ifdef __linux__
@@ -1928,6 +2016,7 @@ static struct attribute *bpu_core_attrs[] = {
 #endif
 	&dev_attr_mem_heap_size.attr,
 	&dev_attr_trace.attr,
+	&dev_attr_trace_spu.attr,
 	&dev_attr_test.attr,
 #ifdef __linux__
 	&dev_attr_log_spu.attr,
@@ -2264,6 +2353,7 @@ void bpu_core_discard_sys(struct bpu_core *core)
 	int32_t ret;
 	struct bpu_core_debug *debug;
 	struct bpu_core_mem *trace_mem;
+	struct bpu_core_mem *spu_trace_mem;
 	struct bpu_core_mem *spu_log_mem;;
 
 	if (core == NULL) {
@@ -2279,6 +2369,11 @@ void bpu_core_discard_sys(struct bpu_core *core)
 	trace_mem = &core->trace_mem;
 	if ((trace_mem->addr != NULL) && (trace_mem->phy_addr != 0ULL)) {
 		bpu_debug_mem_free(trace_mem);
+	}
+
+	spu_trace_mem = &core->spu_trace_mem;
+	if ((spu_trace_mem->addr != NULL) && (spu_trace_mem->phy_addr != 0ULL)) {
+		bpu_debug_mem_free(spu_trace_mem);
 	}
 
 	spu_log_mem = &core->spu_log_mem;
@@ -2745,7 +2840,7 @@ static int bpu_msg_release(struct inode *ind, struct file *filp)
  * @design
  */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
-static uint32_t bpu_msg_read(char __user *buf, size_t count, void *msg_base)
+uint32_t bpu_msg_read(char __user *buf, size_t count, void *msg_base)
 {
 	log_buf_header_t *log_header;
 	void *to_out_base = NULL;
@@ -2801,10 +2896,18 @@ to_out:
 		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS] ## violation reason SYSSW_V_8.6_01
 		to_out_len = min((tmp_tail - tmp_head), (u32)count);
+#ifdef __linux__
+		if (is_vmalloc_addr(buf)) {
+			memcpy((void *)buf, (void *)to_out_base, (size_t)to_out_len);
+		} else {
+#endif
 		ret = (int32_t)osal_copy_to_app(buf, to_out_base, to_out_len);
 		if (ret != 0) {
 			return 0;
 		}
+#ifdef __linux__
+		}
+#endif
 
 		head_offset[use_buf_index] = tmp_head + to_out_len;
 		if ((state[use_buf_index] == (uint32_t)BUF_FULL) &&
@@ -2990,24 +3093,18 @@ static uint32_t bpu_trace_fill_msg(trace_element_t *ele, void *buf, uint32_t sta
  * @callergraph
  * @design
  */
+#ifdef __linux__
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_CCM_01
-static ssize_t bpu_trace_msg_read(struct file *filp, char __user *buf,
+static ssize_t trace_msg_read(struct bpu_core *core, char __user *buf, void *base,
 			 size_t count, loff_t *ppos)
 {
-#ifdef __linux__
-	int32_t ret;
 	uint32_t w_bytes = 0;
+	int32_t ret;
 	uint32_t r_index, w_index;
 	void *trace_data_buf;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
-	struct bpu_core *tmp_core = (struct bpu_core *)filp->private_data;
 
-	if (tmp_core == NULL) {
-		return -ENODEV;
-	}
-
-	if (tmp_core->trace_mem.addr == NULL) {
+	if (base == NULL) {
 		return 0;
 	}
 
@@ -3017,19 +3114,19 @@ static ssize_t bpu_trace_msg_read(struct file *filp, char __user *buf,
 	}
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
-	trace_buf_header_t *header = (trace_buf_header_t*)tmp_core->trace_mem.addr;
+	trace_buf_header_t *header = (trace_buf_header_t*)base;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS] ## violation reason SYSSW_V_18.4_02
 	trace_element_t *elts = (trace_element_t*)((void*)header + sizeof(trace_buf_header_t));
 
-	osal_mutex_lock(&tmp_core->m_lock);
+	osal_mutex_lock(&core->m_lock);
 
 	r_index = header->r_index;
 	w_index = header->w_index;
 
 	/* no trace data */
 	if (r_index == w_index) {
-		osal_mutex_unlock(&tmp_core->m_lock);
+		osal_mutex_unlock(&core->m_lock);
 		osal_kfree(trace_data_buf);
 		return 0;
 	} else if (r_index < w_index) {
@@ -3081,32 +3178,68 @@ static ssize_t bpu_trace_msg_read(struct file *filp, char __user *buf,
 		w_bytes = 0;
 	}
 
-	osal_mutex_unlock(&tmp_core->m_lock);
+	osal_mutex_unlock(&core->m_lock);
 	osal_kfree(trace_data_buf);
 
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
 	return w_bytes;
-#else
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
-	struct bpu_core *tmp_core = (struct bpu_core *)filp->private_data;
-	ssize_t ret;
+}
+#endif
 
-	if (tmp_core == NULL) {
+/**
+ * @brief bpu trace message read function callback
+ *
+ * @param[in] filp: file pointer
+ * @param[in] buf: user buffer
+ * @param[in] count: read count
+ * @param[in] ppos: read position
+ *
+ * @return read count
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+static ssize_t bpu_trace_msg_read(struct file *filp, char __user *buf,
+			 size_t count, loff_t *ppos)
+{
+#ifdef __linux__
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+	struct bpu_core *core = (struct bpu_core *)filp->private_data;
+
+	if (core == NULL) {
 		return -ENODEV;
 	}
 
-	osal_mutex_lock(&tmp_core->m_lock);
-	/*if (tmp_core->hw_enabled == 0) {
-		osal_mutex_unlock(&tmp_core->mutex_lock);
-		return 0;
-	}*/
-	ret = (ssize_t)bpu_msg_read(buf, count, tmp_core->trace_mem.addr);
-
-	osal_mutex_unlock(&tmp_core->m_lock);
-
-	return ret;
+	return trace_msg_read(core, buf, core->trace_mem.addr, count, ppos);
+#else
+	return 0;
 #endif
 }
+
+static ssize_t bpu_spu_trace_msg_read(struct file *filp, char __user *buf,
+			 size_t count, loff_t *ppos)
+{
+#ifdef __linux__
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+	struct bpu_core *core = (struct bpu_core *)filp->private_data;
+
+	if (core == NULL) {
+		return -ENODEV;
+	}
+
+	return trace_msg_read(core, buf, core->spu_trace_mem.addr, count, ppos);
+#else
+	return 0;
+#endif
+}
+
 #ifdef __linux__
 /**
  * @brief bpu trace message poll function callback
@@ -3164,6 +3297,7 @@ int32_t bpu_core_msg_init(struct bpu_core *core)
 	struct proc_dir_entry *spu_log_msg_proc;
 #endif
 	struct proc_dir_entry *trace_msg_proc;
+	struct proc_dir_entry *spu_trace_msg_proc;
 	static const struct proc_ops bpu_log_msg_proc_ops = {
 #ifdef __linux__
 		.proc_flags	= PROC_ENTRY_PERMANENT,
@@ -3198,6 +3332,17 @@ int32_t bpu_core_msg_init(struct bpu_core *core)
 		.proc_release	= bpu_msg_release,
 	};
 
+	static const struct proc_ops bpu_spu_trace_msg_proc_ops = {
+#ifdef __linux__
+		.proc_flags	= PROC_ENTRY_PERMANENT,
+		.proc_poll	= bpu_trace_msg_poll,
+		.proc_lseek	= generic_file_llseek,
+#endif
+		.proc_read	= bpu_spu_trace_msg_read,
+		.proc_open	= bpu_msg_open,
+		.proc_release	= bpu_msg_release,
+	};
+
 	if (core == NULL) {
 		return -EINVAL;
 	}
@@ -3216,8 +3361,8 @@ int32_t bpu_core_msg_init(struct bpu_core *core)
 			&bpu_spu_log_msg_proc_ops, (void *)core);
 
 	core->spu_log_msg_proc = spu_log_msg_proc;
-
 	if (spu_log_msg_proc == NULL) {
+		proc_remove(core->log_msg_proc);
 		return -EINVAL;
 	}
 #endif
@@ -3227,6 +3372,23 @@ int32_t bpu_core_msg_init(struct bpu_core *core)
 			&bpu_trace_msg_proc_ops, (void *)core);
 	core->trace_msg_proc = trace_msg_proc;
 	if (trace_msg_proc == NULL) {
+		proc_remove(core->log_msg_proc);
+#ifdef __linux__
+		proc_remove(core->spu_log_msg_proc);
+#endif
+		return -EINVAL;
+	}
+
+	(void)snprintf(name, 32, "bpu%d_spu_trace", core->index);
+	spu_trace_msg_proc = proc_create_data(name, S_IRUSR, NULL,
+			&bpu_spu_trace_msg_proc_ops, (void *)core);
+	core->spu_trace_msg_proc = spu_trace_msg_proc;
+	if (spu_trace_msg_proc == NULL) {
+		proc_remove(core->log_msg_proc);
+#ifdef __linux__
+		proc_remove(core->spu_log_msg_proc);
+#endif
+		proc_remove(core->trace_msg_proc);
 		return -EINVAL;
 	}
 
@@ -3257,6 +3419,7 @@ void bpu_core_msg_deinit(struct bpu_core *core)
 #ifdef __linux__
 	proc_remove(core->spu_log_msg_proc);
 #endif
+	proc_remove(core->spu_trace_msg_proc);
 }
 EXPORT_SYMBOL(bpu_core_msg_deinit);
 

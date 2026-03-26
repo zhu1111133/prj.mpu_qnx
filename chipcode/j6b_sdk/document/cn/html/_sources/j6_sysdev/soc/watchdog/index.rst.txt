@@ -1,6 +1,6 @@
 .. generated toc file
 
-watchdog
+Watchdog
 =========
 
 .. toctree::

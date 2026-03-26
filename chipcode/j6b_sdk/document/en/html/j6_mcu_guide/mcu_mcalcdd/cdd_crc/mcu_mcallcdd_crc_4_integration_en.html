@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.23. J6 EB Installation Guide" href="../eb_installation/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -514,6 +514,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -527,7 +534,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -562,14 +569,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -640,14 +654,14 @@
 <h3 id="general-page"><span class="section-number">3.22.5.1.1. </span>General Page<a class="headerlink" href="#general-page" title="Link to this heading">¶</a></h3>
 <section id="config-variant">
 <h4 id="config-variant"><span class="section-number">3.22.5.1.1.1. </span>Config Variant<a class="headerlink" href="#config-variant" title="Link to this heading">¶</a></h4>
-<img alt="../../../_images/EB_01.png" class="align-center" src="../../../_images/EB_01.png"/>
+<img alt="../../../_images/EB_011.png" class="align-center" src="../../../_images/EB_011.png"/>
 <ul class="simple">
 <li><p>Config Variant: Indicates when the configuration file is generated; configuration is not supported.</p></li>
 </ul>
 </section>
 <section id="generalconfiguration">
 <h4 id="generalconfiguration"><span class="section-number">3.22.5.1.1.2. </span>GeneralConfiguration<a class="headerlink" href="#generalconfiguration" title="Link to this heading">¶</a></h4>
-<img alt="../../../_images/EB_02.png" class="align-center" src="../../../_images/EB_02.png"/>
+<img alt="../../../_images/EB_021.png" class="align-center" src="../../../_images/EB_021.png"/>
 <ul class="simple">
 <li><p>CRC User Mode Support: Enables user mode (reserved macro).</p></li>
 <li><p>CRC Multicore Enable: Multicore support.</p></li>
@@ -658,14 +672,14 @@
 </section>
 <section id="crcecucpartitionref-page">
 <h3 id="crcecucpartitionref-page"><span class="section-number">3.22.5.1.2. </span>CrcEcucPartitionRef Page<a class="headerlink" href="#crcecucpartitionref-page" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_03.png" class="align-center" src="../../../_images/EB_03.png"/>
+<img alt="../../../_images/EB_031.png" class="align-center" src="../../../_images/EB_031.png"/>
 <ul class="simple">
 <li><p>CrcEcucPartitionRef: Partition-related; not relevant for now.</p></li>
 </ul>
 </section>
 <section id="crcchannel-page">
 <h3 id="crcchannel-page"><span class="section-number">3.22.5.1.3. </span>CrcChannel Page<a class="headerlink" href="#crcchannel-page" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_04.png" class="align-center" src="../../../_images/EB_04.png"/>
+<img alt="../../../_images/EB_041.png" class="align-center" src="../../../_images/EB_041.png"/>
 <ul class="simple">
 <li><p>Name: Name</p></li>
 <li><p>Calculation Type: Calculation type (lookup table, software, or hardware computation).</p></li>
@@ -679,7 +693,7 @@
 </section>
 <section id="publishedinformation-page">
 <h3 id="publishedinformation-page"><span class="section-number">3.22.5.1.4. </span>PublishedInformation Page<a class="headerlink" href="#publishedinformation-page" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_05.png" class="align-center" src="../../../_images/EB_05.png"/>
+<img alt="../../../_images/EB_051.png" class="align-center" src="../../../_images/EB_051.png"/>
 <ul class="simple">
 <li><p>CRC version information description</p></li>
 </ul>
@@ -699,11 +713,11 @@
 <p>The figure below shows the CRC task timing:</p>
 <section id="crc-task-sequence">
 <h3 id="crc-task-sequence"><span class="section-number">3.22.5.3.1. </span>CRC Task Sequence<a class="headerlink" href="#crc-task-sequence" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_06.png" class="align-center" src="../../../_images/EB_06.png"/>
+<img alt="../../../_images/EB_061.png" class="align-center" src="../../../_images/EB_061.png"/>
 </section>
 <section id="calculation-task-timing">
 <h3 id="calculation-task-timing"><span class="section-number">3.22.5.3.2. </span>Calculation Task Timing<a class="headerlink" href="#calculation-task-timing" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_07.png" class="align-center" src="../../../_images/EB_07.png"/>
+<img alt="../../../_images/EB_071.png" class="align-center" src="../../../_images/EB_071.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -828,7 +842,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

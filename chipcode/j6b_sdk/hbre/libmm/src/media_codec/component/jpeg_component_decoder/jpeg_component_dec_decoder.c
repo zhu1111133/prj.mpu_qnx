@@ -593,6 +593,7 @@ static JpgRet decodeJpg(ComponentImpl *com, PortContainerES *in,
 
 	// check the last input stream
 	if ((in->size == 0U) && (in->last == TRUE) && (ctx->stateDoing == FALSE)) {
+		//coverity[cert_exp34_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_exp34_01
 		return processLastInputStream(com, in, out, outBuf);
 	}
 
@@ -630,6 +631,7 @@ static JpgRet decodeJpg(ComponentImpl *com, PortContainerES *in,
 			JLOG(VERBOSE, "Target Cycle Cnt !!! \n");
 			JLOG(VERBOSE, "Picture : %lu, TC : %lu, DMA : %lu \n", decParam.pic_co_val, decParam.tc_co_val, decParam.dma_co_val);
 		}
+		//coverity[cert_exp34_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_exp34_01
 		ret = JPU_DecStartOneFrame(coreIdx, ctx->handle, &decParam);
 		if ((ret != JPG_RET_SUCCESS) && (ret != JPG_RET_EOS)) {
 			ctx->stateDoing = FALSE;
@@ -649,6 +651,7 @@ static JpgRet decodeJpg(ComponentImpl *com, PortContainerES *in,
 			JPU_DecGetOutputInfo(coreIdx, ctx->handle, &decOutputInfo);
 			ctx->stateDoing = FALSE;
 			//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
+			//coverity[cert_exp34_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_exp34_01
 			return processDecodedStream(com, in, out, outBuf, &decOutputInfo);
 		}
 	}

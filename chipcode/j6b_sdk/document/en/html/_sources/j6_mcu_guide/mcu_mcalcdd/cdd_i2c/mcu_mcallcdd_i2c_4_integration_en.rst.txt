@@ -25,7 +25,6 @@ General Page
 
 * Provide I2c VersionInfo API: Specifies whether to provide the I2c version API.
 * I2c Development Error Detection: Error detection support.
-* I2c Enable User Mode Support: Enables user mode (reserved macro).
 * I2c Multicore Support: Support for multicore environments.
 * I2c DMA Support：Support for DMA.
 * I2c Deadlock Inside Recovery Support：Automatic recovery support in case of bus deadlock.
@@ -55,7 +54,7 @@ I2cChannel Page
 
 * I2c Channel ID: Identification ID.
 * I2c Hardware channel: Physical channel corresponding to each specific I2c instance.
-* I2c Master/Slave configuration: Selection between Master or Slave mode.
+* I2c Master/Slave configuration: Mode Selection (Currently Only Master Mode Supported).
 * I2c Address Mode: Selection of I2c address mode, either 7-bit or 10-bit addressing.
 * I2C Speed Mode: Three speed modes are available for selection (the current driver does not support the HIGH SPEED mode).
 * I2c Slave Address: In Slave mode, a Slave address must be configured for communication with other Masters.
@@ -144,7 +143,7 @@ Multicore Support
 
 This feature relies on the EcuC module, please refer to :ref:`Resource and EcuC User Manual <section-resource-ecuc>` to configure the module first.
 
-The I2c module supports multi-core configuration and allows pin mapping to an Ecuc partition through the `I2cEcucPartionRef` configuration. When multi-core is enabled:
+The I2c module supports multi-core configuration and allows pin mapping to an Ecuc partition through the `I2cEcucPartitionRef` configuration. When multi-core is enabled:
 
 - Within the module, the API function I2c_GetCoreID() is used to return the CoreID of the running core.
 - If DET error reporting is enabled, the module will check whether the current resource is available on the core.
@@ -155,12 +154,12 @@ When enabling multi-core, you need to:
 
 To configure the Ecuc Partition, first, a Partition needs to be added in the Ecuc module.
 
-Then, in the I2c module's I2cEcucPartionRef, add the corresponding Partition. The following figure shows an example where Partition 0 and Partition 1 are added, meaning that the initialization function of I2c can be executed on core 0 or core 1.
+Then, in the I2c module's I2cEcucPartitionRef, add the corresponding Partition. The following figure shows an example where Partition 0 and Partition 1 are added, meaning that the initialization function of I2c can be executed on core 0 or core 1.
 
 .. image:: media_en/i2c_multicore_0.png
     :align: center
 
-Finally, add the corresponding Partition in the I2cChannelEcucPartionRef section of the I2c module. The example in the figure adds Partition 0, meaning that the communication interface of this I2c bus can only be accessed on core 0.
+Finally, add the corresponding Partition in the I2cChannelEcucPartitionRef section of the I2c module. The example in the figure adds Partition 0, meaning that the communication interface of this I2c bus can only be accessed on core 0.
 
 .. image:: media_en/i2c_multicore_1.png
     :align: center

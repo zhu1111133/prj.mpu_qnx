@@ -192,6 +192,7 @@ static int ota_system_exe(const char *cmd)
 		printf("system cmd is NULL!\n");
 		return -1;
 	}
+	// coverity[cert_env33_c_violation:SUPPRESS]
 	status = system(cmd);
 	if (status == -1) {
 		printf("execute cmd:%s failed!\n", cmd);
@@ -312,14 +313,14 @@ static int32_t image_sign_check(const char *zip_path,
 err:
 	EVP_MD_CTX_free(md_ctx);
 err0:
-	fclose(signatureFilePtr);
+	(void)fclose(signatureFilePtr);
 	EVP_PKEY_free(pkey);
 err1:
-	fclose(inputFilePtr);
+	(void)fclose(inputFilePtr);
 err2:
 	RSA_free(rsa);
 err3:
-	fclose(publicKeyFilePtr);
+	(void)fclose(publicKeyFilePtr);
 	return ret;
 }
 #else
@@ -412,12 +413,12 @@ static int32_t image_sign_check(const char *zip_path, const char *signature_file
 err:
 	EVP_MD_CTX_free(md_ctx);
 err0:
-	fclose(signatureFilePtr);
+	(void)fclose(signatureFilePtr);
 	EVP_PKEY_free(pkey);
 err1:
-	fclose(inputFilePtr);
+	(void)fclose(inputFilePtr);
 err2:
-	fclose(publicKeyFilePtr);
+	(void)fclose(publicKeyFilePtr);
 err3:
 	return ret;
 }
@@ -441,7 +442,9 @@ static int32_t force_upgrade(void) {
 	}
 
 	while (fgets(line, (int)sizeof(line), fp) != NULL) {
+		// coverity[cert_fio37_c_violation:SUPPRESS]
 		if (line[strlen(line) - 1U] == '\n') {
+			// coverity[cert_fio37_c_violation:SUPPRESS]
 			line[strlen(line) - 1U] = '\0';
 		}
 		if (strcmp(line, "-f") == 0) {
@@ -452,7 +455,7 @@ static int32_t force_upgrade(void) {
 		argc++;
 	}
 
-	fclose(fp);
+	(void)fclose(fp);
 	(void)remove(g_ota_force_upgrade_stash);
 	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 	execve(args[0], args, environ);
@@ -573,7 +576,7 @@ static void OTA_show_Process_Bar(char *part_name, int32_t progress, char *info)
 	i += snprintf(bar + i, sizeof(bar) - (size_t)i, "[%s]", info);
 	(void)i;
 	printf("\033[s\033[1B\r\033[K%s\033[u", bar);
-	fflush(stdout);
+	(void)fflush(stdout);
 }
 
 /**
@@ -724,11 +727,11 @@ static int32_t otarecovery_command_write(int argc, char **argv) {
 	}
 
 	for (i = 1; i < argc; i++) {
-		fwrite(argv[i], strlen(argv[i]), 1, fp);
-		fwrite("\n", 1, 1, fp);
+		(void)fwrite(argv[i], strlen(argv[i]), 1, fp);
+		(void)fwrite("\n", 1, 1, fp);
 	}
 
-	fclose(fp);
+	(void)fclose(fp);
 	return 0;
 }
 
@@ -744,13 +747,13 @@ static int32_t ota_get_config_values(const char *file_path, char *const ota_dir)
     while (NULL != fgets(line, (int)sizeof(line), file)) {
         if (strncmp(line, "OTA_DEPLOY_DIR=", 15) == 0) {
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-            sscanf(line + 15, "%s", ota_dir);
+            (void)sscanf(line + 15, "%s", ota_dir);
 			printf("using ota partition %s\n", ota_dir);
 			break;
         }
     }
 
-    fclose(file);
+    (void)fclose(file);
     return 0;
 }
 
@@ -887,11 +890,11 @@ int main(int argc, char *argv[])
 			if ((NULL != optarg) && (strlen(optarg) < ARRAY_256)) {
 				if (optarg[0] != '/') {
 					getcwd(dir_path, sizeof(dir_path));
-					snprintf(pkg.info[pkg.num].path,
+					(void)snprintf(pkg.info[pkg.num].path,
 						 ARRAY_256, "%s/%s", dir_path,
 						 optarg);
 				} else {
-					snprintf(pkg.info[pkg.num].path,
+					(void)snprintf(pkg.info[pkg.num].path,
 						 ARRAY_256, "%s", optarg);
 				}
 			} else {
@@ -905,12 +908,12 @@ int main(int argc, char *argv[])
 			if ((NULL != optarg) && (strlen(optarg) < ARRAY_256)) {
 				if (optarg[0] != '/') {
 					getcwd(dir_path, sizeof(dir_path));
-					snprintf(
+					(void)snprintf(
 						pkg.info[package_num].signature,
 						ARRAY_256, "%s/%s", dir_path,
 						optarg);
 				} else {
-					snprintf(
+					(void)snprintf(
 						pkg.info[package_num].signature,
 						ARRAY_256, "%s", optarg);
 				}

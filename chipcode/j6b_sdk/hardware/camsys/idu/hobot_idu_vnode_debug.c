@@ -17,7 +17,8 @@
 #include "hobot_idu_vnode_debug.h"
 #include "vio_mem.h"
 #define MAX_DUMP_FRAME 30U
-struct hobot_idu_debug_priv *g_debug_priv[IDU_DEV_NUM] = { NULL, NULL };
+//coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
+struct hobot_idu_debug_priv *g_debug_priv[IDU_DEV_NUM] = { NULL };
 #ifdef __linux__
 static int32_t dump_file_pre_check(struct hobot_idu_dev *idu, struct dc_hw *hw, u64 val)
 {
@@ -80,7 +81,7 @@ static int32_t dump_file_func(struct hobot_idu_dev *idu, struct dc_hw *hw, uint3
 		}
 
 		frame_cnt = (uint32_t)osal_atomic_read(&idu->subnode.vsync.count);
-		snprintf(file_name, sizeof(file_name), "/userdata/idu%d_dump_%dx%d_nv12_i%d_f%d.yuv",
+		(void)snprintf(file_name, sizeof(file_name), "/userdata/idu%d_dump_%dx%d_nv12_i%d_f%d.yuv",
 			idu->port, hw->capture.base.width, hw->capture.base.height, index, frame_cnt);
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		dumpfile = filp_open(file_name, O_WRONLY | O_CREAT, 0644);
@@ -187,7 +188,7 @@ struct dentry *hobot_idu_vnode_create_debugfs(struct hobot_idu_debug_priv *debug
 	struct dentry *debugfs = NULL;
 	char	devname[16] = {0, };
 
-	snprintf(devname, sizeof(devname), "%s%d", "idu_vnode", id);
+	(void)snprintf(devname, sizeof(devname), "%s%d", "idu_vnode", id);
 	debugfs = debugfs_create_dir(devname, NULL);
 	if (debugfs == NULL) {
 		IDU_VNODE_ERR("[P%d]%s create debugfs fail\n", id, devname);

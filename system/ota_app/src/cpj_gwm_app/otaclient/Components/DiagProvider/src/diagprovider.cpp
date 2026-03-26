@@ -26,6 +26,13 @@
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
 
+#include <cstdlib>
+
+// PRQA S 5003, 2442 EOF
+// PRQA S 2442, 5003 EOF
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace
 {
 inline std::string toString(const bosch::bsw::otaclient::UDS_38_RequestingtoTransferFile& requestingtoTransferFile)
@@ -143,12 +150,14 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagInstallationProgressandResultObtainingInd, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart,
                           std::bind(&DiagProvider::diagVersionInstallationRes, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kDiagVerifyCheck,
-                          std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
+    // registerEventCallback(MsgId::kDiagVerifyCheck,
+    //                       std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagVehicleStatusCheck,
                           std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagSecurityVerify,
+                          std::bind(&DiagProvider::diagSecurityVerifyRes, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
 {
@@ -339,7 +348,6 @@ void DiagProvider::incTransferDataTotalResetCounter()
 Bool DiagProvider::judgeDiagTransmittingDataSequence(UInt8 seq)
 {
     Bool ret{false};
-    static Bool bFirstFrameDataFlg{true};
     const UInt16 totalResetCounter = getTransferDataTotalResetCounter();
     //Log_Debug(m_paraRef.log) << "receive seq: " << UInt32(seq) << " current seq: " << UInt32(expectedTransferDataSeqId)
     //    << ", total reset counter: " << UInt32(expectedTransferDataSeqId);
@@ -358,12 +366,12 @@ Bool DiagProvider::judgeDiagTransmittingDataSequence(UInt8 seq)
             const UInt8 retryCounter = getTransferDataRetryCounter();
             const UInt8 lastSeq = (expectedTransferDataSeqId > 0 ? static_cast<UInt8>(expectedTransferDataSeqId - 1) : UDS_36CMD_MAX_SEQUENCE_ID);
             if (seq == lastSeq && retryCounter < UDS_36CMD_MAX_RETRY_COUNTERS) {
-                if (!bFirstFrameDataFlg) {
+                if (!m_firstFrameDataFlag) {
                     incTransferDataRetryCounter();
                     ret = true;
                 }
                 else {  // if first frame seqid = 0, return false
-                    bFirstFrameDataFlg = false;
+                    m_firstFrameDataFlag = false;
                 }
             }
             else {
@@ -385,11 +393,10 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingData(const Vecto
 
     if (udsTransmittingdata.deserialzeMsg(payload)) {
         if (judgeDiagTransmittingDataSequence(udsTransmittingdata.blockSequenceCounter)) {
-            static UInt64 total_size{0};
-            total_size += udsTransmittingdata.data.size();
-            if (total_size > 0x1400000) {
+            m_totalReceivedSize += udsTransmittingdata.data.size();
+            if (m_totalReceivedSize > 0x1400000) {
                 Log_Debug(m_paraRef.log) << "Received 20MB data..";
-                total_size = 0;
+                m_totalReceivedSize = 0;
             }
 
             if (m_diagHandler) {
@@ -416,13 +423,12 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingData(const Vecto
 }
 
 bool DiagProvider::judgecounter(UInt8 counter) {
-    static UInt8 expectedCounter = 1; 
-    if (counter == expectedCounter) {
-        expectedCounter++;
+    if (counter == m_expectedUploadCounter) {
+        m_expectedUploadCounter++;
         return true;
     }
     else if (counter == 1) {
-        expectedCounter = 2;
+        m_expectedUploadCounter = 2;
         return true;
     }
     else {
@@ -432,12 +438,10 @@ bool DiagProvider::judgecounter(UInt8 counter) {
 
 
 
-FileReadContext fileCtxs[3]; // 0:otaclient.log, 1:pkg_manager.log, 2:vpkg_manager.log
-
 void  DiagProvider::resetFileReadContext(UInt8 up_file_kd) {
     if (up_file_kd >= 0 && up_file_kd <= 2) {
-        fileCtxs[up_file_kd].readOffset = 0;
-        fileCtxs[up_file_kd].totalReadSize = 0;
+        m_fileCtxs[up_file_kd].readOffset = 0;
+        m_fileCtxs[up_file_kd].totalReadSize = 0;
     }
 }
 
@@ -504,23 +508,27 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingUploadData(const
             std::string filePath;
             FileReadContext* ctx = nullptr;
             switch (up_file_kd) {
-                case 0:
+                case 0: {
                     filePath = "/ota/bsw/log/otaclient.log1";
-                    ctx = &fileCtxs[0];
+                    ctx = &m_fileCtxs[0];
                     break;
-                case 1:
+                }
+                case 1: {
                     filePath = "/ota/bsw/log/pkg_manager.log1";
-                    ctx = &fileCtxs[1];
+                    ctx = &m_fileCtxs[1];
                     break;
-                case 2:
+                }
+                case 2: {
                     filePath = "/ota/bsw/log/vpkg_manager.log1";
-                    ctx = &fileCtxs[2];
+                    ctx = &m_fileCtxs[2];
                     break;
-                default:
+                }
+                default: {
                     Log_Error(m_paraRef.log) << "Invalid up_file_kd: " << (int)up_file_kd << std::endl;
                     uDS_36_TransmittingDataAck.setError(UDSMessage::UDSErrorDef::UDSNG);
                     uDS_36_TransmittingDataAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
                     return uDS_36_TransmittingDataAck;
+                }
             }
             Vector<UInt8> readData;
             if (!readFileData(filePath, *ctx, READ_LEN, readData)) {
@@ -636,7 +644,7 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
 
     //auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
     // disable reboot, because rebooted called by install progress.
-    auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SW_PACKAGE_PATH);
+    auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
@@ -676,18 +684,16 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
 
 Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationProgressandResultObtaining()
 {
-    static UInt32 installProgress{0};
-
     // 100 would case vflash/tester stop, should report kInstallSucceed and 100 at the same time
     // if (m_installStatus != DiagGetResultInd::DiagGetResultDef::kInstallSucceed && m_installProgress == 100) {
     //     m_installProgress = 99;
     // }
 
-    if (installProgress != static_cast<UInt32>(m_installProgress)) {
+    if (m_lastInstallProgress != static_cast<UInt32>(m_installProgress)) {
         Log_Debug(m_paraRef.log) << "diagInstallationProgressandResultObtaining "
                                  << static_cast<UInt32>(m_installProgress) << "% "
                                  << DiagGetResultInd::str(m_installStatus);
-        installProgress = static_cast<UInt32>(m_installProgress);
+        m_lastInstallProgress = static_cast<UInt32>(m_installProgress);
     }
 
     Promise<DID_F0F2_InstallProgressObtainingReadAck> p;
@@ -718,26 +724,30 @@ Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationP
         case DiagGetResultInd::DiagGetResultDef::kInstallSucceed:
         case DiagGetResultInd::DiagGetResultDef::kUpdateSucceed:
         case DiagGetResultInd::DiagGetResultDef::kPartitionSyncSucceed:
-        case DiagGetResultInd::DiagGetResultDef::kRevertSucceed:
+        case DiagGetResultInd::DiagGetResultDef::kRevertSucceed: {
             mappedStatus = 0x00;  // Installation Success
             break;
+        }
         case DiagGetResultInd::DiagGetResultDef::kInstallFailed:
         case DiagGetResultInd::DiagGetResultDef::kVerifyFailed:
         case DiagGetResultInd::DiagGetResultDef::kPartitionSyncFailed:
         case DiagGetResultInd::DiagGetResultDef::kRevertFailed:
-        case DiagGetResultInd::DiagGetResultDef::kOtherFailures:
+        case DiagGetResultInd::DiagGetResultDef::kOtherFailures: {
             mappedStatus = 0x01;  // Installation Failed
             break;
+        }
         case DiagGetResultInd::DiagGetResultDef::kInstalling:
         case DiagGetResultInd::DiagGetResultDef::kVerifying:
         case DiagGetResultInd::DiagGetResultDef::kPartitionSyncing:
-        case DiagGetResultInd::DiagGetResultDef::kReverting:
+        case DiagGetResultInd::DiagGetResultDef::kReverting: {
             mappedStatus = 0x02;  // Flashing Data
             break;
+        }
         case DiagGetResultInd::DiagGetResultDef::kInvalid:
-        default:
+        default: {
             mappedStatus = 0x03;  // No Flash Req
             break;
+        }
     }
 
     didF0F2InstallProgressObtainingReadAck.installStatus = mappedStatus;
@@ -770,19 +780,21 @@ void DiagProvider::diagInstallationProgressandResultObtainingInd(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecuritySignatureVerify(const Vector<UInt8>& payload)
 {
-    RID_DD02_SecuritySignatureVerifyStart ridDd02SecuritySignatureVerifyStart{};
-    std::ignore = ridDd02SecuritySignatureVerifyStart.deserialzeMsg(payload);
+    // RID_DD02_SecuritySignatureVerifyStart ridDd02SecuritySignatureVerifyStart{};
+    // std::ignore = ridDd02SecuritySignatureVerifyStart.deserialzeMsg(payload);
+    std::ignore = payload; //Adapt PF achievement diagSecurityVerify
     Log_Debug(m_paraRef.log) << "diagSecuritySignatureVerify";
 
     Promise<RID_DD02_SecuritySignatureVerifyStartAck> p;
     Future<RID_DD02_SecuritySignatureVerifyStartAck> f = p.get_future();
 
-    Vector<UInt8> securitySignatureValue{ridDd02SecuritySignatureVerifyStart.securitySignatureValue.begin(), ridDd02SecuritySignatureVerifyStart.securitySignatureValue.end()};
-    auto msgPtr = std::make_unique<DiagVerifyReq>(securitySignatureValue);
+    //Vector<UInt8> securitySignatureValue{ridDd02SecuritySignatureVerifyStart.securitySignatureValue.begin(), ridDd02SecuritySignatureVerifyStart.securitySignatureValue.end()};
+    //auto msgPtr = std::make_unique<DiagVerifyReq>(securitySignatureValue);
+    auto msgPtr = std::make_unique<DiagSecurityVerifyReq>(); //Adapt PF achievement diagSecurityVerify
 
     const SeqId id = m_event.setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));
-    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+    m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
     f.wait();
 
     return f;
@@ -815,6 +827,65 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
         }
         else {
             Log_Warn(m_paraRef.log) << "not DiagVerifyRes msg";
+        }
+    }
+    else {
+        Log_Error(m_paraRef.log) << "msg error";
+    }
+}  // namespace otaclient
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
+{
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
+    Log_Debug(m_paraRef.log) << "diagSecurityVerify";
+
+    Promise<SecurityVerifyStartAck> p;
+    Future<SecurityVerifyStartAck> f = p.get_future();
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
+
+    auto msgPtr = std::make_unique<DiagSecurityVerifyReq>();
+
+    const SeqId id = m_event.setMsgId(*msgPtr.get());
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
+    safeMapEmplace(id, std::move(p));
+    m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
+    f.wait();
+
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
+    return f;
+}
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+void DiagProvider::diagSecurityVerifyRes(Message& msg)
+{
+    STUB;
+    if (!msg.isError()) {
+        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+        const DiagSecurityVerifyRes* const diagSecurityVerifyRes = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
+        if (diagSecurityVerifyRes != nullptr) {
+            SecurityVerifyStartAck::IndicatesType type{SecurityVerifyStartAck::IndicatesType::Successful};
+            DiagSecurityVerifyRes::SecurityVerifyResult result = diagSecurityVerifyRes->getSecurityVerifyResult();
+            type = static_cast<SecurityVerifyStartAck::IndicatesType>(result);
+
+            const SecurityVerifyStartAck securityVerifyStartAck{type};
+            auto pr = safeMapAt(msg.getSeqId());
+            //Promise<SecurityVerifyStartAck>* const p = pr.get<Promise<SecurityVerifyStartAck>>();
+            auto* p = &ara::core::get<ara::core::Promise<SecurityVerifyStartAck, ara::core::ErrorCode>>(pr);  
+            if (nullptr != p) {
+                p->set_value(securityVerifyStartAck);
+                safeMapErase(msg.getSeqId());
+            }
+            else {
+                Log_Error(m_paraRef.log) << "This error will block the Response";
+            }
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagSecVerifyRes msg";
         }
     }
     else {

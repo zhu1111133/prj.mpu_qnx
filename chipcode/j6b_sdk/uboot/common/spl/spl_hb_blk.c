@@ -126,6 +126,7 @@ int hb_blk_load_image(struct spl_image_info *spl_image, struct spl_boot_device *
 	io_info = spl_image->arg;
 	int slot = 0;
 	uint32_t hb_if_type = IF_TYPE_UNKNOWN;
+	uint32_t trycnt = 1;
 
 	/* called from uboot common code, it's booting os */
 	if (NULL == block_dev) {
@@ -171,39 +172,42 @@ int hb_blk_load_image(struct spl_image_info *spl_image, struct spl_boot_device *
 
 		debug("block_dev num %d \n", block_dev->devnum);
 err_load_acore_cfg:
-		hb_check_load_retry();
+		hb_check_load_retry(trycnt);
 		debug("hb_load_image bl31_CONF\n");
 		ret = hb_load_image(IMG_TYPE_BL31_CONF, bootdev, block_dev, slot);
 		if (ret) {
 			printf("load image type bl31 failed ");
-			hb_increase_boot_trycnt();
+			trycnt++;
 			goto err_load_acore_cfg;
 		}
+		trycnt = 1;
 err_load_bl31:
-		hb_check_load_retry();
+		hb_check_load_retry(trycnt);
 		debug("hb_load_image bl31\n");
 		ret = hb_load_image(IMG_TYPE_BL31, bootdev, block_dev, slot);
 		if (ret) {
 			printf("load image type bl31 failed ");
-			hb_increase_boot_trycnt();
+			trycnt++;
 			goto err_load_bl31;
 		}
+		trycnt = 1;
 err_load_optee:
-		hb_check_load_retry();
+		hb_check_load_retry(trycnt);
 		debug("hb_load_image optee\n");
 		ret = hb_load_image(IMG_TYPE_OPTEE, bootdev, block_dev, slot);
 		if (ret) {
 			printf("load image type optee failed ");
-			hb_increase_boot_trycnt();
+			trycnt++;
 			goto err_load_optee;
 		}
+		trycnt = 1;
 err_load_uboot:
-		hb_check_load_retry();
+		hb_check_load_retry(trycnt);
 		debug("hb_load_image uboot\n");
 		ret = hb_load_image(IMG_TYPE_UBOOT, bootdev, block_dev, slot);
 		if (ret) {
 			printf("load image type uboot failed ");
-			hb_increase_boot_trycnt();
+			trycnt++;
 			goto err_load_uboot;
 		}
 		HB_CHECK_ISR_REGISTER();

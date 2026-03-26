@@ -106,4 +106,6 @@
 
 #define HB_KM_PTA_GET_CUSTOM_SEC_PRIKEY      (0x40)
 
+#define HB_KM_PTA_GET_KEYID_BY_USAGE      (0x50)
+
 #endif /* __HB_KM_PTA_H__ */
