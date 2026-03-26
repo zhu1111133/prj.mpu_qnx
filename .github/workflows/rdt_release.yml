@@ -27,7 +27,7 @@ jobs:
   run-rdt:
     name: Execute RDT Release Notes
     runs-on: cx-mpc4-ipz
-    timeout-minutes: 45
+    timeout-minutes: 180
 
     container:
       image: artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2026-03-19.111433-base
