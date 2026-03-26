@@ -16,13 +16,12 @@
 //*******************************************************************************/
 
 #include "inc/json_parser_number.h"
-#include <cstdlib>
+#include <cstdlib> // PRQA S 1060 # strtod/strtoll used in number parsing
 #include <cstring>
 #include <charconv>
 // PRQA S 5223 EOF # C standard library functions (strtod, strtoll) required for number parsing
 // PRQA S 5029, 5017 EOF # strlen/strcmp from <cstring> used for bounded JSON field parsing
 // PRQA S 3840 EOF # Array-to-pointer decay is inherent to C string APIs
-// PRQA S 1060 EOF # <cstdlib> provides strtod/strtoll used in number parsing
 // PRQA S 2427 EOF # Fundamental types (long long, int32_t) required by C standard library APIs
 // PRQA S 4632 EOF # noexcept functions call C library functions without exception specs; safe by contract
 // PRQA S 2839 EOF # JSON parser guarantees null-terminated m_string via push_back logic

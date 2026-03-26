@@ -548,7 +548,7 @@ Int32 VehicleDataRequester::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* d
 
     while (retry_count > 0)
     {
-        if (hb_ipcfhal_send(data, static_cast<uint32_t>(len), channel) == static_cast<uint32_t>(len)) {
+        if (hb_ipcfhal_send(data, static_cast<uint32_t>(len), channel) == static_cast<int32_t>(len)) {
             return 0;
         }
         --retry_count;

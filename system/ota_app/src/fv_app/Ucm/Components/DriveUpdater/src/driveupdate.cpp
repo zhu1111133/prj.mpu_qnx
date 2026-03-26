@@ -28,7 +28,6 @@
 #include "fileUtility.hpp"
 
 #include <algorithm>
-#include <cstring>
 #include <thread>
 #include <fstream>
 
