@@ -31,7 +31,7 @@ namespace security_app {
 // Global variables for key id, key length, and last RPMB response
 uint8_t keyid = 0;
 uint16_t key_len = 0;
-KeyInjectHandle::E_rpmb_keyinject_ret_value g_respRPMB = KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RESP_NOT_OK;
+uint8_t g_respRPMB = 0xFF;
 
 // Map result from key store API to internal return value
 KeyInjectHandle::E_rpmb_keyinject_ret_value KeyInjectHandle::InjectKeyResult(int64_t f_key_result)
@@ -198,7 +198,6 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
     }
     hb_st_key_deinit();
     retVal = InjectKeyResult(hb_res);
-    g_respRPMB = retVal;
     std::cout << " InjectKeyIntoRPMB retVal is " << static_cast<int>(retVal) << std::endl;
     return static_cast<uint8_t>(retVal);
 }
@@ -217,9 +216,9 @@ uint8_t KeyInjectHandle::security_app_subfunc01(uint8_t* f_key_payload)
 void KeyInjectHandle::security_app_injection(uint8_t* f_key_payload)
 {
     // Pass pointer to payload directly, skipping metadata (3 bytes)
-    uint8_t retVal = InjectKeyIntoRPMB(f_key_payload + 3, key_len);
-        if (retVal != 0x00) {
-        std::cout << "InitKeyInjection failed with return value " << retVal << std::endl;
+    g_respRPMB = InjectKeyIntoRPMB(f_key_payload + 3, key_len);
+    if (g_respRPMB != 0x00) {
+        std::cout << "InitKeyInjection failed with return value " << g_respRPMB << std::endl;
     }
     else{
         std::cout <<"Key injection completed"<< std::endl;
@@ -230,7 +229,7 @@ void KeyInjectHandle::security_app_injection(uint8_t* f_key_payload)
 // Return last RPMB response for subfunction 03
 uint8_t KeyInjectHandle::security_app_subfunc03()
 {
-    uint8_t retVal = static_cast<uint8_t>(g_respRPMB);
+    uint8_t retVal = g_respRPMB;
     std::cout << "retVal is " << retVal << std::endl;
     return retVal;
 }

@@ -48,7 +48,7 @@ class KeyInjectHandle {
         E_RESP_AES_ENCRYPT_ERR = 0x17   // AES key encryption with KEK error
     };
 
-    E_rpmb_keyinject_ret_value g_respRPMB; // Last response code
+    uint8_t g_respRPMB; // Last response code
     uint16_t key_len;                      // Length of the key
     uint8_t keyid;                         // Key identifier
 
