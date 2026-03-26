@@ -26,8 +26,8 @@ on:
 jobs:
   run-rdt:
     name: Execute RDT Release Notes
-    runs-on: cx-mpc4
-    timeout-minutes: 30
+    runs-on: cx-mpc4-ipz
+    timeout-minutes: 45
 
     container:
       image: artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2026-03-19.111433-base
@@ -47,7 +47,7 @@ jobs:
         run: |
           STATUS=$(curl -s -o /tmp/conf_response.txt -w "%{http_code}" \
             -H "Authorization: Bearer NDI1NTczNDc0NDU5OuPTL6SkP828bn8Se+dqwO0DTrnC" \
-            "https://inside-docupedia.bosch.com/confluence2/rest/api/content/6960027050")
+            "https://inside-docupedia.bosch.com/confluence/rest/api/content/6960027050")
           echo "HTTP Status: $STATUS"
           echo "Response body:"
           cat /tmp/conf_response.txt
