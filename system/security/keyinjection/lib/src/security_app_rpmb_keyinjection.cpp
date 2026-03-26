@@ -199,14 +199,6 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
     hb_st_key_deinit();
     retVal = InjectKeyResult(hb_res);
     g_respRPMB = retVal;
-    if (retVal == E_rpmb_keyinject_ret_value::E_RESP_OK) {
-        hb_st_key_init(NULL, NULL);
-        int64_t key_id_new = hb_st_key_import(key_file_name.c_str(), nullptr);
-        std::cout << "key_id_new is " << key_id_new << std::endl;
-        hb_st_key_deinit();
-    }
-   
-
     std::cout << " InjectKeyIntoRPMB retVal is " << static_cast<int>(retVal) << std::endl;
     return static_cast<uint8_t>(retVal);
 }
