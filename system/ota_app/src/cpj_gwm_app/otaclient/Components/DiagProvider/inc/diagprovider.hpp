@@ -72,6 +72,7 @@ public:
         Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
         Promise<RID_DD03_VersionInstallationStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
+        Promise<RID_0211_CRCCheckAck>,
         Promise<void>>;  /// using ara::core::Variant
 
     /// Explicit parameterized constructor
@@ -103,12 +104,19 @@ public:
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
 
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
+    Future<RID_0211_CRCCheckAck> diagFileMd5Validation(const Vector<UInt8>& payload, const std::string& filePath);
 
     void requestSystemReboot();
     
     void diagVersionInstallationRes(const Message& msg);
     void diagSecuritySignatureVerifyRes(Message& msg);
-
+     /// @brief Callback function to handle the MD5 validation result.
+     /// This function is called when an MD5 validation result message is received. It parses the message,
+     /// compares the actual file MD5 value with the expected value, and sets the validation status accordingly.
+     /// The validation result is returned via a Promise.
+     /// @param[in] msg The input message object containing the MD5 validation result.
+     /// @param [out] none
+    void diagFileMd5ValidationRes(Message& msg);
     void resetTransferDataCounter();
     void diagInstallationProgressandResultObtainingInd(Message& msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
@@ -146,6 +154,7 @@ private:
 
     DiagGetResultInd::DiagGetResultDef m_installStatus{DiagGetResultInd::DiagGetResultDef::kInstalling};
     UInt8 m_installProgress{0};
+    Vector<UInt8> m_fileMD5ValueDiagReq{};
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};

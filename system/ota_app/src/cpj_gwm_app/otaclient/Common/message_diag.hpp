@@ -722,6 +722,40 @@ private:
     String m_activeBootChain;
 };
 
+class DiagMd5Req : public MessageDiag
+{
+public:
+    explicit DiagMd5Req(const std::string& filePath)
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagMd5Check)}
+        , m_filePath{filePath}
+    {
+    }
+    void getFilePath() && = delete;
+    const std::string& getFilePath() const&
+    {
+        return m_filePath;
+    }
+public:
+    std::string m_filePath{};
+};
+
+class DiagMd5Res : public MessageDiag
+{
+public:
+    explicit DiagMd5Res(const std::vector<uint8_t>& md5Result)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagMd5Check)}
+        , m_md5Result{md5Result}
+    {
+    }
+    void getMd5Result() && = delete;
+    const std::vector<uint8_t>& getMd5Result() const&
+    {
+        return m_md5Result;
+    }
+public:
+    std::vector<uint8_t> m_md5Result{};
+};
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch

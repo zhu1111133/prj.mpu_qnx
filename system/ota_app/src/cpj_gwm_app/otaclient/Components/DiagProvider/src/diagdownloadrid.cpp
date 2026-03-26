@@ -246,8 +246,10 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         {
             Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC check: sign file, skip MD5 set";
         }
+        const std::string swPackagePath = "/ota/bsw/update.zip";
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        RID_0211_CRCCheckAck crccheckack{RID_0211_CRCCheckAck::IndicatesType::Successful};
+        // RID_0211_CRCCheckAck crccheckack{RID_0211_CRCCheckAck::IndicatesType::Successful};
+        RID_0211_CRCCheckAck fileMD5Validation = m_providerPtr->diagFileMd5Validation(reqData, swPackagePath).get();
         Vector<UInt8> data{crccheckack.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
