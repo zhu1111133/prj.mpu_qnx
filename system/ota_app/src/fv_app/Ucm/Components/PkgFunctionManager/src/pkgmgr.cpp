@@ -133,6 +133,7 @@ UInt8 PkgMgr::getExtractPercent() const
 //
 Bool PkgMgr::extractPackage() const
 {
+    Log_Info(m_paraRef.log) << "extracted file" << getPackagePath() << "to " << getPackageWorkPath();
     swupdate::zip::DecompressHandler handler(getPackagePath(), getPackageWorkPath());
     if (handler.decompress()) {
         Log_Info(m_paraRef.log) << "extracted files to " << handler.getInfo();
@@ -166,6 +167,7 @@ Bool PkgMgr::parseAppManifest()
 {
     m_appConfig.reset();
     // cleanup first
+    Log_Info(m_paraRef.log) << "parseAppManifest, check path " << getManifestPath();
     if (manifestExists()) {
         swupdate::utl::deleteFile(getManifestPath());
     }
@@ -244,7 +246,7 @@ Bool PkgMgr::parseParaManifest()
         // it is OK to have no parameter artifact
         return true;
     }
-
+    Log_Info(m_paraRef.log) << "manifest path: " << paraManifestPath;
     if (!swupdate::utl::fileExists(paraManifestPath)) {
         Log_Info(m_paraRef.log) << paraManifestPath << " manifest not exist";
         return false;
