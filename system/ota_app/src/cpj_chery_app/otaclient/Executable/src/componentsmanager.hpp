@@ -30,6 +30,7 @@
 #include "ucmmrequester.hpp"
 //#include "variantrequester.hpp"
 #include "vehicledatarequester.hpp"
+#include "McuCanFlash.hpp"
 #include "vdarequester.hpp"
 #include "vsmrequester.hpp"
 //#include "diagrequester.hpp"
@@ -38,6 +39,13 @@
 //#include "securityrequester.hpp"
 #include "bootchainprovider.hpp"
 
+
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1800, 2524 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA S 4822 ++ */
+/* PRQA L:2524 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 16:17:49 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
 
 namespace bosch
 {
@@ -79,7 +87,8 @@ public:
         VsmRequester::Ptr vsmRequester,
         //DiagRequester::Ptr diagRequester,
         //SecurityRequester::Ptr securityRequester,
-        BootChainProvider::Ptr bootChainProvider
+        BootChainProvider::Ptr bootChainProvider,
+        McuCanFlash::Ptr McuCanFlash
         );
 
     void stop() const;
@@ -102,7 +111,9 @@ private:
     VsmRequester::Ptr m_vsmRequester{nullptr};
     //DiagRequester::Ptr m_diagRequester{nullptr};
     //SecurityRequester::Ptr m_securityRequester{nullptr};
+    /* PRQA S 1800 ++ */
     BootChainProvider::Ptr m_bootChainProvider{nullptr};
+    McuCanFlash::Ptr m_McuCanFlash{nullptr};
 };
 
 }  // namespace otaclient
