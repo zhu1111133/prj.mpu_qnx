@@ -261,12 +261,12 @@ private:
 class DiagRequestFileResumeRes : public MessageDiag
 {
 public:
-    DiagRequestFileResumeRes(UInt64 fileposition, UInt8 dataformat)
+    DiagRequestFileResumeRes(UInt64 fileposition, UInt8 dataformat, const std::vector<uint8_t>& md5Value)
         : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFileResume)}
         , m_filepath{""}
         , m_fileposition{fileposition}
         , m_dataformat{dataformat}
-
+        , m_md5Value{md5Value}
     {
     }
     String filepath() const
@@ -287,11 +287,16 @@ public:
     {
         return m_dataformat;
     }
+    const std::vector<uint8_t>& fileMD5Value() const
+    {
+        return m_md5Value;
+    }
 
 private:
     String m_filepath;
     UInt64 m_fileposition;
     UInt8 m_dataformat;
+    std::vector<uint8_t> m_md5Value{};
 };
 
 class DiagRequestDownloadRes : public MessageDiag

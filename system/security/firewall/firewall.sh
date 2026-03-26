@@ -1,3 +1,4 @@
+#!/bin/ksh
 waitfor etc/pf_bosch.conf 3
 
 if [ -e "etc/pf_bosch.conf" ]; then
