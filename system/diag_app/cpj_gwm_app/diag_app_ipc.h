@@ -9,7 +9,7 @@
  // Other modules should check this before attempting IPC calls.
  extern std::atomic<bool> g_ipc_is_ready;
 
-namespace diagapp {
+// namespace diagapp {
  //Bit length per byte
  constexpr uint8_t BITS_PER_BYTE         = 8;
 
@@ -81,7 +81,7 @@ constexpr uint8_t SID_ACK = 0xA0u;
 // Error response code for pending request
 constexpr uint8_t NRC_78 = 0x78;
 
-} // namespace diagapp
+// } // namespace diagapp
 
 // Initialize IPC channel
 bool initialize_ipc();
