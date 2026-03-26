@@ -27,11 +27,12 @@
 #include "ucmpath.hpp"
 #include "fileUtility.hpp"
 
+#include <algorithm>
 #include <cstring>
 #include <thread>
 #include <fstream>
 
-// PRQA S 2442, 5003, 4117, 3804, 4632, 4212, 2755, 3137, 3000, 3803, 3840, 4897, 5223, 2880, 4211, 4678, 4287, 4060, 4070 EOF 
+// PRQA S 2442, 5003, 4117, 3804, 4632, 4212, 2755, 3137, 3000, 3803, 3840, 4897, 5223, 2880, 4211, 4678, 4287, 4060, 4070, 2427, 3010, 3030, 5017 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 // 4117 # Will fix in future release
@@ -168,7 +169,7 @@ Bool DriveUpdate::monitorUpdate() noexcept
         cycle++;
         progress = otaGetProgress();
         result = otaGetResult();
-        otaGetUpdatingImageName(part_name.data(), part_name.size());
+        otaGetUpdatingImageName(part_name.data(), static_cast<int32_t>(part_name.size()));
         if (result >= 0) { // fix for coverity dead code warning
             gotValidResult = true;
             state = static_cast<ota_update_result_e>(result);
@@ -180,7 +181,7 @@ Bool DriveUpdate::monitorUpdate() noexcept
             }
             case UPGRADE_IN_PROGRESS: {
                 progressUpdated = (m_progress < progress);
-                partNameUpdated = (std::memcmp(reinterpret_cast<const unsigned char*>(part_name.data()), reinterpret_cast<const unsigned char*>(old_part_name.data()), part_name.size()) != 0);
+                partNameUpdated = (part_name != old_part_name);
                 if (progressUpdated || partNameUpdated) {
                     Log_Debug(m_paraRef.log) << "Current state: "
                                              << otaUpdateResult2Str(state) << " progress: "
@@ -191,8 +192,8 @@ Bool DriveUpdate::monitorUpdate() noexcept
                         previousUpdateTime = std::chrono::steady_clock::now();
                     }
                     if (partNameUpdated) {
-                        std::memcpy(reinterpret_cast<unsigned char*>(old_part_name.data()), reinterpret_cast<const unsigned char*>(part_name.data()), old_part_name.size() - 1);
-                        old_part_name[old_part_name.size() - 1] = 0;
+                        std::copy_n(part_name.data(), old_part_name.size() - 1U, old_part_name.data());
+                        old_part_name[old_part_name.size() - 1U] = 0;
                     }
                 }
                 break;

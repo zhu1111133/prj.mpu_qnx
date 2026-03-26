@@ -17,7 +17,7 @@
 /// @version
 /// @remarks
 
-#include "executable.hpp"
+#include "executable.hpp" // PRQA S 1060 # Required for inline variable ODR compliance
 
 namespace Executable
 {

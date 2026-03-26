@@ -29,7 +29,6 @@
 /******************************************************************************/
 #include <sys/time.h>
 #include <unistd.h>
-#include <stdio.h>
 #include <getopt.h>
 #include <pthread.h>
 #include <semaphore.h>
@@ -51,6 +50,8 @@
 /******************************************************************************/
 /*-----------------------------------Macros-----------------------------------*/
 /******************************************************************************/
+namespace
+{
 constexpr int32_t SMP_1KB_LEN = 1024;          /**< sample send and recv data length*/
 constexpr int32_t SMP_4KB_LEN = 1024 * 4;      /**< sample send and recv data length*/
 constexpr int32_t PAYLOAD_LENGTH = 4;
@@ -65,33 +66,31 @@ constexpr int32_t SMP_ROLL_POS = 4;            /**< sample rolling count positio
 constexpr const char* SMP_CFG_FILE = "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json";  // need to be checked
 constexpr int32_t RES_TIMEOUT_VAL = 1000;      /**< recv timeout value*/
 
-// Maximum Response buffer size
 constexpr size_t kVehicleDataMaxRespBufferSize = 4096;
 
-// definition for the global IPC status flag in this translation unit.
 std::atomic<bool> g_vehicleDataIpcIsReady{false};
 
-/*thread arg*/
 struct th_arg_t {
-    int num; // thread number
-    bool is_running; // running status
-    const char *device; // ShareMeM or IPC device name
+    int num;
+    bool is_running;
+    const char *device;
 };
 
 struct service_context_t {
-    uint32_t package_size; /* Max package size*/
-    const char* ipcfhal_config; /* ipcfhal json config file */
+    uint32_t package_size;
+    const char* ipcfhal_config;
 };
-/* PRQA S 2300, S 2313 # RB_DEVIATION_SINGLETON_PATTERN */
+
 struct service_context_t g_vehicleDataCtx = {
     SMP_4KB_LEN,    // package_size
     SMP_CFG_FILE    // ipcfhal_config
 };
 
-ipcfhal_chan_t g_vehicleDataIpcRxChan;
+ipcfhal_chan_t g_vehicleDataIpcRxChan{};
 bool g_vehicleDataFlagInitialized = false;
-ipcfhal_chan_t g_vehicleDataIpcTxChan;
+ipcfhal_chan_t g_vehicleDataIpcTxChan{};
 bool g_vehicleDataFlagInitializedTx = false;
+}  // namespace
 
 
 namespace
@@ -496,11 +495,11 @@ void VehicleDataRequester::cleanup_ipc()
     Log_Debug(m_paraRef.log) << "Cleaning up IPC channels";
     if (g_vehicleDataFlagInitialized)
     {
-        hb_ipcfhal_deinit(&g_vehicleDataIpcRxChan);
+        static_cast<void>(hb_ipcfhal_deinit(&g_vehicleDataIpcRxChan));
     }
     if (g_vehicleDataFlagInitializedTx)
     {
-        hb_ipcfhal_deinit(&g_vehicleDataIpcTxChan);
+        static_cast<void>(hb_ipcfhal_deinit(&g_vehicleDataIpcTxChan));
     }
 }
 
@@ -549,7 +548,7 @@ Int32 VehicleDataRequester::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* d
 
     while (retry_count > 0)
     {
-        if (hb_ipcfhal_send(data, len, channel) == len) {
+        if (hb_ipcfhal_send(data, static_cast<uint32_t>(len), channel) == static_cast<uint32_t>(len)) {
             return 0;
         }
         --retry_count;

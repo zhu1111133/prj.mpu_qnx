@@ -82,7 +82,7 @@ private:
      * @param[in] item : pointer to item
      * @return if the item is a complex item -> result of the store. Else always "true"
      */
-    bool store_complex_value(JsonParserBaseItem& item) noexcept;
+    bool store_complex_value(const JsonParserBaseItem& item) noexcept;
     /**
      * @brief store given item if it is a simple item
      * @param[in] item : pointer to item

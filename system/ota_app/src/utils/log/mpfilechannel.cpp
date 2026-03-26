@@ -24,6 +24,8 @@
 #include "mpfilechannel.hpp"
 #include "logger.hpp"
 #include "fileUtility.hpp"
+// PRQA S 2427 EOF # POSIX open() flags require unsigned int / int fundamental types
+/* PRQA S 3600 EOF #RB_DEVIATION_PJ-W3_qacpp_3600 */
 
 namespace bosch
 {

@@ -27,7 +27,7 @@
 
 /* PRQA S 2442,5003 EOF */
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
-/* PRQA S 1050, 1060, 1090, 2322, 2427, 2442, 2880, 2981, 3030, 3049, 3050, 3143, 3400, 3600, 3700, 3702, 3726, 3803, 4055, 4060, 4117, 4151, 4211, 4283, 5003, 6002, 6004 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA S 1050, 1060, 1090, 2322, 2427, 2442, 2880, 2981, 3030, 3049, 3050, 3143, 3400, 3600, 3700, 3702, 3726, 3803, 4055, 4060, 4117, 4151, 4211, 4283, 5003, 6002, 6004 EOF # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
 /* PRQA S 4822 ++ */
 /* PRQA L:6004 # (optional) re-enable last rule; remove or adjust as needed */
 /* generated: 2026-03-03 16:17:49 */

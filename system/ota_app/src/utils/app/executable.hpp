@@ -28,6 +28,6 @@ namespace Executable
 // PRQA S 2311 EOF #RB_DEVIATION_PJ - W3_qacpp_2311
 // Inline `stopMain` is intentionally visible across translation units and
 // is used as the global termination flag for executables.
-inline std::atomic<bool> stopMain{false};
+inline std::atomic<bool> stopMain{false}; // PRQA S 1176 # C++17 inline variable is intentional
 }  // namespace Executable
 #endif

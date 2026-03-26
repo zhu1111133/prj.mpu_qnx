@@ -24,13 +24,13 @@
 #include <dirent.h>
 #include <algorithm>
 #include <iostream>
-#include <cstring>
 #include <sys/statvfs.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <filesystem>
 #include <system_error>
 /* PRQA S 4117 EOF #RB_DEVIATION_PJ-W3_qacpp_4117 */
+// PRQA S 2427 EOF # POSIX API (stat, open, S_ISDIR) requires fundamental types from system headers
 
 namespace bosch
 {

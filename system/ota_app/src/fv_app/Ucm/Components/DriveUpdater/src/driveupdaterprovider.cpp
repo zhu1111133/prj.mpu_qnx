@@ -49,7 +49,7 @@ using swupdate::per::Persistence;
 
 DriveUpdaterProvider::DriveUpdaterProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     : EventService(std::move(eventPtr), "DuProvider")
-    , std::enable_shared_from_this<DriveUpdaterProvider>()
+    , std::enable_shared_from_this<DriveUpdaterProvider>{}
     , m_paraRef{paraRef}
     , m_driveUpdate{paraRef}
     , m_endPercent{false}

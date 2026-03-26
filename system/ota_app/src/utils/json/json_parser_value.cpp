@@ -31,7 +31,7 @@ namespace json
  * @return if the item is a complex item -> result of the store. Else always "true"
  */
 
-bool JsonParserValueItem::store_complex_value(JsonParserBaseItem& item) noexcept
+bool JsonParserValueItem::store_complex_value(const JsonParserBaseItem& item) noexcept
 {
     if (item.is_object()) {
         if (m_name) {

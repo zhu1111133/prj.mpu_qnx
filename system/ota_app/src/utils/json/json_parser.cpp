@@ -18,6 +18,7 @@
 #include "inc/json_parser.h"
 #include "inc/json_parser_value.h"
 #include "inc/json_parser_whitespace.h"
+// PRQA S 3044, 3128, 3333 EOF # Placement new and pointer-to-integer cast required for memory pool allocator
 
 namespace bosch
 {
@@ -35,8 +36,8 @@ namespace json
  */
 
 JsonParser::JsonParser(const size_t mem_size, void* memory, JsonStorerInterface& storer)
-    : JsonParserInterface()
-    , m_max_caller_deepness(1)  // set default to 1; will be overwritten by calling "parse"
+    : JsonParserInterface{}
+    , m_max_caller_deepness{1}  // set default to 1; will be overwritten by calling "parse"
     , m_current_call_deepness(0)
     , m_factory(mem_size, memory)
     , m_json_storer(storer)

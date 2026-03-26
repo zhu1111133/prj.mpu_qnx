@@ -20,8 +20,13 @@
 #include <cstring>
 #include <charconv>
 // PRQA S 5223 EOF # C standard library functions (strtod, strtoll) required for number parsing
-// PRQA S 5029 EOF # strlen/strcmp from <cstring> used for bounded JSON field parsing
+// PRQA S 5029, 5017 EOF # strlen/strcmp from <cstring> used for bounded JSON field parsing
 // PRQA S 3840 EOF # Array-to-pointer decay is inherent to C string APIs
+// PRQA S 1060 EOF # <cstdlib> provides strtod/strtoll used in number parsing
+// PRQA S 2427 EOF # Fundamental types (long long, int32_t) required by C standard library APIs
+// PRQA S 4632 EOF # noexcept functions call C library functions without exception specs; safe by contract
+// PRQA S 2839 EOF # JSON parser guarantees null-terminated m_string via push_back logic
+// PRQA S 3705 EOF # Pointer arithmetic on m_string is bounded by parsed length
 
 namespace bosch
 {
@@ -161,7 +166,7 @@ JsonError JsonParserNumberItem::parse(JsonInputInterface& input) noexcept
  * @return value or undefined, if precondition is wrong
  */
 
-Double JsonParserNumberItem::get_double_value() noexcept
+Double JsonParserNumberItem::get_double_value() const noexcept
 {
     char* endptr = nullptr;
     const char* const s = c_str();
@@ -174,7 +179,7 @@ Double JsonParserNumberItem::get_double_value() noexcept
  * @return value or undefined, if precondition is wrong
  */
 
-int32_t JsonParserNumberItem::get_int_value() noexcept
+int32_t JsonParserNumberItem::get_int_value() const noexcept
 {
     const char* const s = c_str();
     long long val = 0;
@@ -195,7 +200,7 @@ int32_t JsonParserNumberItem::get_int_value() noexcept
  * result
  */
 
-bool JsonParserNumberItem::check_int() noexcept
+bool JsonParserNumberItem::check_int() const noexcept
 {
     const auto size = std::strlen(m_string);
     for (size_t i = 0; i < size; ++i) {

@@ -494,7 +494,7 @@ void McuCanFlash:: McuResponseDID(Message& msg){
         const DiagGetResultInd* const diagGetResultInd = dynamic_cast<DiagGetResultInd*>(&msg);
         if (diagGetResultInd != nullptr) {
             m_installProgress = diagGetResultInd->installProgress();
-            m_installStatus =McuDiagGetResultDef(diagGetResultInd->installStatus());
+            m_installStatus = static_cast<McuDiagGetResultDef>(diagGetResultInd->installStatus());
             if(diagGetResultInd->isError() == true){
 
                 m_errorIntsallation = diagGetResultInd->getErrCode();
@@ -502,8 +502,8 @@ void McuCanFlash:: McuResponseDID(Message& msg){
             }
 
             Log_Debug(m_paraRef.log) << "Progress:" << static_cast<UInt32>(m_installProgress);
-            Log_Debug(m_paraRef.log) << "Status:" << int(m_installStatus);
-            Log_Debug(m_paraRef.log) << "ErrorCode:" << int(m_errorIntsallation);
+            Log_Debug(m_paraRef.log) << "Status:" << static_cast<Int32>(m_installStatus);
+            Log_Debug(m_paraRef.log) << "ErrorCode:" << static_cast<Int32>(m_errorIntsallation);
 
             }
             else {

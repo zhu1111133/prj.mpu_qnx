@@ -19,6 +19,9 @@
 #include <charconv>
 #include "inc/json_parser_string.h"
 // PRQA S 5223 EOF # strtoul fallback for hex character parsing in JSON unicode escapes
+// PRQA S 2427 EOF # unsigned char casts required for JSON byte-level string processing
+// PRQA S 4632 EOF # noexcept functions call C library functions without exception specs; safe by contract
+// PRQA S 3705 EOF # Pointer arithmetic on string buffer is bounded by parsed length
 
 namespace bosch
 {

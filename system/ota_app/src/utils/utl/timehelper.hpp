@@ -78,8 +78,8 @@ public:
 
 private:
     static TimeHelper* s_instance_ptr;
-    static inline std::unique_ptr<std::thread> s_thread_ptr{};
-    static inline std::unique_ptr<OnceToken> s_token_ptr{};
+    static inline std::unique_ptr<std::thread> s_thread_ptr{}; // PRQA S 1176 # C++17 inline variable is intentional
+    static inline std::unique_ptr<OnceToken> s_token_ptr{}; // PRQA S 1176 # C++17 inline variable is intentional
     /// Explicit parameterized constructor
     explicit TimeHelper();  // noexcept;
 

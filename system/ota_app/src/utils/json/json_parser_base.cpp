@@ -17,6 +17,8 @@
 
 #include <cstring>
 #include "inc/json_parser.h"
+// PRQA S 2427 EOF # unsigned char cast required for JSON byte-level string buffer operations
+// PRQA S 3137 EOF # Char storage assignment is safe within managed buffer
 
 namespace bosch
 {

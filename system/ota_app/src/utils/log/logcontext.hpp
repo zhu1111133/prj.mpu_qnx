@@ -45,7 +45,7 @@ enum class LogLevel : UInt8
     LError
 };
 
-inline const Map<LogLevel, std::array<String, 3>> LOG_CONST_TABLE{
+inline const Map<LogLevel, std::array<String, 3>> LOG_CONST_TABLE{ // PRQA S 1176 # C++17 inline variable is intentional; project requires C++17
     {LogLevel::LTrace, {"\x1B[44;37m", "\x1B[34m", "T"}}, /*PRQA S 3636 ++*/
     {LogLevel::LDebug, {"\x1B[42;37m", "\x1B[32m", "D"}}, /*PRQA S 3636 ++*/
     {LogLevel::LInfo, {"\x1B[46;37m", "\x1B[36m", "I"}},  /*PRQA S 3636 ++*/
@@ -53,7 +53,7 @@ inline const Map<LogLevel, std::array<String, 3>> LOG_CONST_TABLE{
     {LogLevel::LError, {"\x1B[41;37m", "\x1B[31m", "E"}}, /*PRQA S 3636 ++*/
 };
 
-inline const String CLEAR_COLOR{"\x1B[0m"}; /*PRQA S 3636 ++*/
+inline const String CLEAR_COLOR{"\x1B[0m"}; /*PRQA S 3636, 1176 ++ # C++17 inline variable is intentional */
 /**
  * @brief LogContext include the information about log
  */

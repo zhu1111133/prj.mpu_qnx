@@ -17,6 +17,7 @@
 
 #ifndef JSON_MEMORY_H_23849784978432
 #define JSON_MEMORY_H_23849784978432
+// PRQA S 3044 EOF # Pointer-to-integer cast required for memory alignment in pool allocator
 
 namespace bosch
 {

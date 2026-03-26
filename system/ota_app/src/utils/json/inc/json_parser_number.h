@@ -133,13 +133,13 @@ private:
      *        precondition : the input was parsed successfully with "parse"
      * @return value or undefined, if precondition is wrong
      */
-    Double get_double_value() noexcept;
+    Double get_double_value() const noexcept;
     /**
      * @brief interpret the string stored in this object as double.
      *        precondition : "check_int" returned "true" before and the input was parsed successfully with "parse"
      * @return value or undefined, if precondition is wrong
      */
-    int32_t get_int_value() noexcept;
+    int32_t get_int_value() const noexcept;
     /**
      * @brief check if the value can be interpreted as "int32_t" or not
      *        if the string contains a dot or expornent, this is not true
@@ -147,7 +147,7 @@ private:
      * @return string stored in this object can be interpreted as "int32_t", a call to "get_int_value" will give a valid
      * result
      */
-    bool check_int() noexcept;
+    bool check_int() const noexcept;
 };
 
 }  // namespace json

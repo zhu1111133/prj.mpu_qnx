@@ -41,8 +41,8 @@ public:
      * @brief constructor
      */
     JsonInputIStream(std::istream& istream)
-        : JsonInputInterface()
-        , m_istream(istream)
+        : JsonInputInterface{}
+        , m_istream{istream}
     {
         std::noskipws(m_istream);  // no skipping of whitespace !!
     }

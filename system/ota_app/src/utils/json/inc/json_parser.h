@@ -91,7 +91,7 @@ public:
      * @brief return the object of type "JsonStorerInterface" that was given to the creator function
      * @return the storer.
      */
-    JsonStorerInterface& get_json_storer() noexcept final { return m_json_storer; }
+    JsonStorerInterface& get_json_storer() noexcept final { return m_json_storer; } // PRQA S 4024 # Mutable storer access is required for JSON tree construction
     /**
      * @brief add extra char on heap for the current item. This works only for the last item that was created on memory.
      *        This function is used to handle variable length strings.

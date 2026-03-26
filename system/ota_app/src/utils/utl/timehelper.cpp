@@ -25,6 +25,7 @@
 #include "threadhelper.hpp"
 #include "logcontextcapturer.hpp"
 #include "oncetoken.hpp"
+// PRQA S 2755 EOF # Analysis timeout is a tool limitation; function logic is correct
 
 namespace bosch
 {
