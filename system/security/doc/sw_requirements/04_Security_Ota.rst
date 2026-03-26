@@ -345,7 +345,7 @@ OTA R-core Image Signing
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
-	:da_status: Draft
+	:da_status: Submitted
 	:da_test_platform: Review
 	:da_verification_criteria: Confirm that if the lifecycle is greater than or equal to OHP, the *_ohp image is used; otherwise, the image without OHP is used.
 	:da_cfr_index: Low
