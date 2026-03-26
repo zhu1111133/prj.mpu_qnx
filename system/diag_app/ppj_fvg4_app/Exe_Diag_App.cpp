@@ -49,8 +49,17 @@ static void SetOtaUpdateRequestFile()
     (void)system("echo 1 > /ota/ota_update_request.txt");
 }
 
+
+// Register session-change notifiers for all active diagnostic conversations.
+//
+// - Reads the current diagnostic session at registration time and stores it in g_lastSession.
+// - Registers a callback that is invoked whenever the diagnostic session changes.
+// - Detects the first transition into Programming Session and sets a one-shot flag
+//   (g_enteredProgrammingSession) so the rest of the system can react (e.g., enter OTA Mode,
+//   restrict services, enable special flows, etc.).
 static void RegisterSessionChangeNotifiers()
 {
+    // Retrieve all currently active diagnostic conversations (sessions/clients).
     ara::core::Vector<ara::diag::Conversation::ConversationRef> rbdy_session;
     rbdy_session = ara::diag::Conversation::GetAllConversations();
 
@@ -71,7 +80,8 @@ static void RegisterSessionChangeNotifiers()
 
                 const std::uint8_t curr = static_cast<std::uint8_t>(s);
                 g_lastSession.store(curr, std::memory_order_relaxed);
-
+                
+                // Detect change: fetch old value and update prev to curr atomically.
                 const std::uint8_t old = prev.exchange(curr, std::memory_order_acq_rel);
                 if (curr == kProgrammingSession && old != kProgrammingSession)
                 {
