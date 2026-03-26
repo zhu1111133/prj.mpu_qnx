@@ -456,6 +456,34 @@ public:
         return per->GetValue(FLAG, defaultValue);
     }
 
+    // - test for secure boot mode
+    // enum class SecureBootMode : UInt8
+    // {
+    //     NonSecure = 0,
+    //     Secure = 1,
+    //     kInvalid = 0xFF,
+    // };
+
+    static UInt8 getSecureBootMode(const Persistence::Ptr& per, UInt8 defaultValue)
+    {
+        const String FLAG{"SecureBoot"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+
+    // - test for Dummy Security Container
+    // enum class DummySecurityContainer : UInt8
+    // {
+    //     SecurityContainer = 0,
+    //     DummySecurityContainer = 1,
+    //     kInvalid = 0xFF,
+    // };
+
+    static UInt8 getDummySecurityContainer(const Persistence::Ptr& per, UInt8 defaultValue)
+    {
+        const String FLAG{"DummySecurityContainer"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+    
     // install progress read flow: 100 -> 98 -> reboot -> 100
     static Bool getInstallProgressRebootedFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
