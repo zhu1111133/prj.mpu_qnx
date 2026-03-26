@@ -7,10 +7,6 @@
 #include <iostream>
 #include <cstdint>
 
-using diagapp::SID_READ_DID;
-using diagapp::POS_RESP_READ_DID;
-using diagapp::ARRAY_INDEX_0;
-using diagapp::MAX_RESP_BUFFER_SIZE;
 
 namespace diagapp {
 
