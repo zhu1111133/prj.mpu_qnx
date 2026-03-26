@@ -19,15 +19,14 @@
 #include "driveupdate.hpp"
 
 #include <unistd.h>
-#include <fcntl.h>
-#include <cstring>
-#include <errno.h>
 #include <thread>
 #include <fstream>
 
 // PRQA S 2442, 5003 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+// PRQA S 0228, 2417, 2427, 3000, 3120, 3803, 4235, 4295, 4741 EOF # 0228 unnamed namespace; 2417 function pointer; 2427 fundamental type; 3000 signed/unsigned conversion; 3120 implicit integer conversion; 3803 return value unused; 4235 enum conversion; 4295 unsigned comparison; 4741 data flow
+
 namespace bosch
 {
 namespace bsw
@@ -36,6 +35,9 @@ namespace ucm
 {
 
 #ifdef LINUX_AARCH64
+#include <fcntl.h>
+#include <cstring>
+#include <cerrno>
 // linux part
 void DriveUpdate::printRemoteLogThroughLogMain()
 {

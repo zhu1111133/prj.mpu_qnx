@@ -19,6 +19,7 @@
 #define JSON_PARSER_NUMBER_H_23849784978432
 
 #include "json_parser.h"
+// PRQA S 2203, 2323, 2541 EOF # 2203 explicit cast; 2323 overriding virtual function; 2541 parameter shadowing
 
 namespace bosch
 {

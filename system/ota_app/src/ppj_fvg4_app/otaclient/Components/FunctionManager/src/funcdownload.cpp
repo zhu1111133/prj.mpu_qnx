@@ -23,7 +23,6 @@
 #include "message_diag.hpp"
 #include <fcntl.h>
 #include <unistd.h>
-#include <sys/types.h>
 
 /* PRQA S 2442,5003 EOF */
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */

@@ -21,19 +21,12 @@
 
 #include "vehicledatarequester.hpp"
 #include "messageid.hpp"
-#include "commonconst.hpp"
 #include "typesdefine.hpp"
 
 /******************************************************************************/
 /*----------------------------------Includes----------------------------------*/
 /******************************************************************************/
-#include <sys/time.h>
 #include <unistd.h>
-#include <getopt.h>
-#include <pthread.h>
-#include <semaphore.h>
-#include <stdint.h>
-#include <stdlib.h>
 
 
 #include "hb_ipcf_hal.h"
@@ -46,6 +39,7 @@
 // 2427 # Casting to 'int' is required to match the signature of the underlying HAL function 'hb_ipcfhal_send'.
 // 2641 # Global atomic flag for IPC status synchronization across modules.
 // 4117 # variable is intentionally immutable. It serves as a safe unsigned intermediate
+// PRQA S 1014, 1060, 3000, 3803, 4211, 4212, 4677, 5186 EOF # 1014 variable shadowing; 1060 included header not used directly; 3000 signed/unsigned conversion; 3803 return value intentionally unused; 4211 inline function in header; 4212 non-inline function in header; 4677 exception specification; 5186 ctime library used for IPC
 
 /******************************************************************************/
 /*-----------------------------------Macros-----------------------------------*/

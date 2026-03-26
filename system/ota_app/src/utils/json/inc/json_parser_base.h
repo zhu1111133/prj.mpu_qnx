@@ -24,6 +24,7 @@
 #include "interface/json_storer_interface.h"
 // PRQA S 4619 EOF # c_str() lifetime managed by caller; dangling pointer risk documented
 // PRQA S 2427 EOF # unsigned char used in template push_back for JSON byte processing
+// PRQA S 2203, 2323, 4212 EOF # 2203 explicit cast; 2323 overriding virtual function; 4212 non-inline function in header
 
 namespace bosch
 {

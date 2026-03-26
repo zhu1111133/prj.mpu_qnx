@@ -105,6 +105,7 @@ using bosch::bsw::String;
 using bosch::bsw::UInt16;
 using bosch::bsw::UInt32;
 
+// PRQA S 1509 EOF # Separate executable target; multiple 'main' definitions are in independent binaries, not linked together
 // PRQA S 1510 EOF # RB_DEVIATION_PJ-W3_rcma_1510
 // PRQA S 2427 EOF # RB_DEVIATION_PJ-W3_qacpp_2427
 int main(int argc, char* argv[])

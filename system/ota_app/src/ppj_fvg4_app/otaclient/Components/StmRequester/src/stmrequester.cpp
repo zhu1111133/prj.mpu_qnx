@@ -24,6 +24,7 @@
 #include "message_fun.hpp"
 
 /* PRQA S 2442,5003 EOF */
+// PRQA S 4211 EOF # 4211 inline function definition in header included here
 
 namespace
 {

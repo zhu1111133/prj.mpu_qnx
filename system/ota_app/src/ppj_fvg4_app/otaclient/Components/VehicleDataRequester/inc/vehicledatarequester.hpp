@@ -29,6 +29,7 @@
 #include "message_fun.hpp"
 #include "requesterbase.hpp"
 #include "hb_ipcf_hal.h"
+// PRQA S 2427 EOF # 2427 direct use of fundamental type required by HAL interface
 namespace bosch
 {
 namespace bsw

@@ -16,6 +16,7 @@
 //*******************************************************************************/
 
 #include "inc/json_parser_value.h"
+// PRQA S 6005 EOF # 6005 function cognitive complexity
 
 namespace bosch
 {

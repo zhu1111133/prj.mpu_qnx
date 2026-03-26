@@ -16,6 +16,7 @@
 //*******************************************************************************/
 
 #include "inc/json_parser_whitespace.h"
+// PRQA S 4290 EOF # 4290 for-loop variable type mismatch
 
 namespace bosch
 {

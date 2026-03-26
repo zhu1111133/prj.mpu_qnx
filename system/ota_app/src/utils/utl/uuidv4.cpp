@@ -86,8 +86,8 @@ void UUIDv4::setTimeHiAndVersion()
     /// @note Set the four most significant bits (bits 12 through 15) of the
     ///       m_timeHiAndVersion field to the 4-bit version number from
     ///       Section 4.1.3.
-    getUuidType().getMember().getTimeHi()[0UL] &= static_cast<unsigned char>(0x0F);
-    getUuidType().getMember().getTimeHi()[0UL] |= static_cast<unsigned char>(0x40);
+    getUuidType().getMember().getTimeHi()[0UL] &= static_cast<std::uint8_t>(0x0F);
+    getUuidType().getMember().getTimeHi()[0UL] |= static_cast<std::uint8_t>(0x40);
 }
 
 void UUIDv4::setClockSeqHiAndReserved()
@@ -95,8 +95,8 @@ void UUIDv4::setClockSeqHiAndReserved()
     getUuidType().getMember().getClockSeqHi() = static_cast<std::uint8_t>(myRand() % 255U);
     /// @note Set the two most significant bits (bits 6 and 7) of the
     ///       m_clockSeqHiAndReserved to zero and one, respectively.
-    getUuidType().getMember().getClockSeqHi() &= static_cast<unsigned char>(0x3F);
-    getUuidType().getMember().getClockSeqHi() |= static_cast<unsigned char>(0x40);
+    getUuidType().getMember().getClockSeqHi() &= static_cast<std::uint8_t>(0x3F);
+    getUuidType().getMember().getClockSeqHi() |= static_cast<std::uint8_t>(0x40);
 }
 
 void UUIDv4::setClockSeqLow()

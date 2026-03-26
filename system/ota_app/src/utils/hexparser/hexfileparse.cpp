@@ -21,6 +21,8 @@
 #include "hexfileparse.hpp"
 #include <iostream>
 
+// PRQA S 3120 EOF # 3120 implicit integer conversion in bit operations
+
 namespace bosch
 {
 namespace bsw

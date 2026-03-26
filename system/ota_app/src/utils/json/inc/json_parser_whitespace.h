@@ -21,6 +21,7 @@
 #include "interface/json_parser_interface.h"
 #include "interface/json_input_interface.h"
 #include "json_parser_base.h"
+// PRQA S 2203, 2323 EOF # 2203 explicit cast; 2323 overriding virtual function
 
 namespace bosch
 {

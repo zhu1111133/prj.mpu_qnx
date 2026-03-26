@@ -19,6 +19,7 @@
 
 #ifndef MCUCANFLASH_HPP
 #define MCUCANFLASH_HPP
+// PRQA S 2427 EOF # Direct use of fundamental type required by HAL interface
 #include "typesdefine.hpp"
 #include "componentParameterRef.hpp"
 #include "eventservice.hpp"
@@ -54,19 +55,19 @@ using swupdate::per::Persistence;
 #pragma pack(1)
 #pragma pack(pop)
 
-constexpr int SMP_1KB_LEN = 1024; /**< sample send and recv data length */
-constexpr int SMP_4KB_LEN = 1024 * 4; /**< sample send and recv data length */
-constexpr int PAYLOAD_LENGTH = 4;
-constexpr int SMP_TIMEOUT_VAL = 1000; /**< sample recv timeout value */
-constexpr unsigned SMP_SLEEP_1S = 1u; /**< sample sleep 1s */
-constexpr unsigned SMP_SLEEP_10S = 10u; /**< sample sleep 10s */
-constexpr unsigned SMP_100CNT = 100u; /**< sample 100 counts */
-constexpr int SMP_CHAN_NUM = 2; /**< sample channel number */
-constexpr int SMP_THREAD_NUM_IPC = 2; /**< sample thread number */
-constexpr int SMP_THREAD_NUM_MAX = 2; /**< sample thread number */
-constexpr int SMP_ROLL_POS = 4; /**< sample rolling count position */
-constexpr const char* SMP_CFG_FILE = "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json"; // need to be checked
-constexpr int RES_TIMEOUT_VAL = 1000; /**< recv timeout value */
+constexpr Int32 SMP_1KB_LEN = 1024; /**< sample send and recv data length */
+constexpr Int32 SMP_4KB_LEN = 1024 * 4; /**< sample send and recv data length */
+constexpr Int32 PAYLOAD_LENGTH = 4;
+constexpr Int32 SMP_TIMEOUT_VAL = 1000; /**< sample recv timeout value */
+constexpr UInt32 SMP_SLEEP_1S = 1u; /**< sample sleep 1s */
+constexpr UInt32 SMP_SLEEP_10S = 10u; /**< sample sleep 10s */
+constexpr UInt32 SMP_100CNT = 100u; /**< sample 100 counts */
+constexpr Int32 SMP_CHAN_NUM = 2; /**< sample channel number */
+constexpr Int32 SMP_THREAD_NUM_IPC = 2; /**< sample thread number */
+constexpr Int32 SMP_THREAD_NUM_MAX = 2; /**< sample thread number */
+constexpr Int32 SMP_ROLL_POS = 4; /**< sample rolling count position */
+constexpr const char* SMP_CFG_FILE = "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json"; // PRQA S 2427 # const char* required for string literal
+constexpr Int32 RES_TIMEOUT_VAL = 1000; /**< recv timeout value */
 
 enum class McuDiagHanderRequestSequence : UInt8
 {
@@ -186,9 +187,9 @@ static constexpr uint16_t DID_F0F2 = 0xf0f2;
 
 
     struct th_arg_t {
-        int num; // thread number
+        Int32 num; // thread number
         bool is_running; // running status
-        const char *device; // ShareMeM or IPC device name
+        const char *device; // ShareMeM or IPC device name // PRQA S 2427 # const char* required for C string
     };
 
     struct service_context_t {

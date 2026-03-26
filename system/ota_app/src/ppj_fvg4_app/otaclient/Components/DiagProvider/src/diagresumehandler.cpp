@@ -222,8 +222,8 @@ void DiagResumeHandler::diagRequestingtoFileResumeRes(const Message& msg)
     UDS_38_RequestingtoTransferFileAck udsRequestingtoTransferFileAck{};
     
     if (!msg.isError()) {
-        const DiagRequestFileResumeRes* const diagRequestFileResumeRes = dynamic_cast<const DiagRequestFileResumeRes*>(&msg);
-        if (diagRequestFileResumeRes != nullptr) {
+        if (msg.getMsgId() == MsgId::kDiagRequestFileResume) {
+            const auto* const diagRequestFileResumeRes = static_cast<const DiagRequestFileResumeRes*>(&msg); // PRQA S 3076 # Downcast is safe: guarded by getMsgId() check above
             udsRequestingtoTransferFileAck.workmode = WorkMode::ResumeFile;
             std::ignore = swupdate::utl::Serialzers::setValue2Vec(udsRequestingtoTransferFileAck.FilePosition, diagRequestFileResumeRes->fileposition());
             udsRequestingtoTransferFileAck.dataFormat = diagRequestFileResumeRes->dataformat();

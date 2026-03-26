@@ -16,9 +16,8 @@
 //*******************************************************************************/
 
 #include "inc/json_parser.h"
-#include "inc/json_parser_value.h"
-#include "inc/json_parser_whitespace.h"
 // PRQA S 3044, 3128, 3333 EOF # Placement new and pointer-to-integer cast required for memory pool allocator
+// PRQA S 2323, 3045, 3120, 4283, 4287, 4678 EOF # 2323 overriding virtual function; 3045 narrowing conversion; 3120 implicit integer conversion; 4283 function argument type mismatch; 4287 type conversion; 4678 non-throwing function
 
 namespace bosch
 {

@@ -16,7 +16,6 @@
 //*******************************************************************************/
 
 #include "inc/json_parser_array.h"
-#include "inc/json_parser_value.h"
 #include "inc/json_parser_whitespace.h"
 // PRQA S 3137 EOF # JSON_VALUE_CHAR is a char constant used as factory key
 

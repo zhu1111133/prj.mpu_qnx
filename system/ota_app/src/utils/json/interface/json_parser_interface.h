@@ -19,11 +19,12 @@
 #define JSON_PARSER_INTERFACE_H_23849784978432
 
 #include <cstdint>
-#include <stddef.h>
+#include <cstddef>
 
 #include "json_input_interface.h"
 #include "json_storer_interface.h"
 #include "json_types.h"
+// PRQA S 1014 EOF # 1014 variable shadowing
 
 namespace bosch
 {

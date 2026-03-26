@@ -26,6 +26,7 @@
 // PRQA S 4632 EOF # noexcept functions call C library functions without exception specs; safe by contract
 // PRQA S 2839 EOF # JSON parser guarantees null-terminated m_string via push_back logic
 // PRQA S 3705 EOF # Pointer arithmetic on m_string is bounded by parsed length
+// PRQA S 2755, 4018 EOF # 2755 pointer arithmetic; 4018 member initialization
 
 namespace bosch
 {

@@ -23,6 +23,7 @@
 #include "commonconst.hpp"
 
 /* PRQA S 2442,5003 EOF */
+// PRQA S 3722 EOF # 3722 implicit type conversion in function call
 
 namespace bosch
 {

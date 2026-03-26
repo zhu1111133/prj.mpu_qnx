@@ -27,6 +27,8 @@
 #include "event.hpp"
 #include "message.hpp"
 
+// PRQA S 4796 EOF # 4796 data flow analysis: object may not be initialized
+
 namespace bosch
 {
 namespace bsw

@@ -266,27 +266,37 @@ void VdaRequester::approvalRequiredEventReceived()
     // PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724
     const auto result = m_araproxy->ApprovalRequired.GetNewSamples(
         [this](::ara::com::internal::SamplePtr<bool const> samples) {
-            this->m_approvalRequired = static_cast<bool>(*samples);
-            this->m_driverApproved = !this->m_approvalRequired;
-            Log_Info(m_paraRef.log) << "received ApprovalRequired: " << this->m_approvalRequired;
-            if (this->m_approvalRequired) {
-                getApprovalFromDriver();
-            }
-            sendDriverApproval();
+            handleApprovalRequiredSample(static_cast<bool>(*samples));
         },
         1);
     std::ignore = result;
+}
+
+void VdaRequester::handleApprovalRequiredSample(bool value)
+{
+    m_approvalRequired = value;
+    m_driverApproved = !m_approvalRequired;
+    Log_Info(m_paraRef.log) << "received ApprovalRequired: " << m_approvalRequired;
+    if (m_approvalRequired) {
+        getApprovalFromDriver();
+    }
+    sendDriverApproval();
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::campaignStateEventReceived()
 {
     const auto result = m_araproxy->CampaignState.GetNewSamples(
         [this](::ara::com::internal::SamplePtr<CampaignStateType const> samples) {
-            this->m_campaignStatus = static_cast<CampaignStateType>(*samples);
-            Log_Info(m_paraRef.log) << toString(this->m_campaignStatus);
+            handleCampaignStateSample(static_cast<CampaignStateType>(*samples));
         },
         1);
     std::ignore = result;
+}
+
+void VdaRequester::handleCampaignStateSample(CampaignStateType value)
+{
+    m_campaignStatus = value;
+    Log_Info(m_paraRef.log) << toString(m_campaignStatus);
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::safetyConditionsEventReceived()
@@ -294,27 +304,36 @@ void VdaRequester::safetyConditionsEventReceived()
     STUB;
     const auto result = m_araproxy->SafetyConditions.GetNewSamples(
         [this](::ara::com::internal::SamplePtr<SafetyConditionsVectorType const> samples) {
-            this->m_safetyConditions = static_cast<SafetyConditionsVectorType>(*samples);
-            for (auto& it : this->m_safetyConditions) {
-                Log_Debug(m_paraRef.log) << "condition: " << it;
-            }
-            //            SafetyConditionsPrint();
+            handleSafetyConditionsSample(static_cast<SafetyConditionsVectorType>(*samples));
         },
         1);
     std::ignore = result;
+}
+
+void VdaRequester::handleSafetyConditionsSample(const SafetyConditionsVectorType& value)
+{
+    m_safetyConditions = value;
+    for (auto& it : m_safetyConditions) {
+        Log_Debug(m_paraRef.log) << "condition: " << it;
+    }
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::safetyStateEventReceived()
 {
     const auto result = m_araproxy->SafetyState.GetNewSamples(
         [this](::ara::com::internal::SamplePtr<SafetyStatesVectorType const> samples) {
-            this->m_safetyState = static_cast<SafetyStatesVectorType>(*samples);
-            for (auto& it : this->m_safetyState) {
-                Log_Debug(m_paraRef.log) << "safetyState: " << toString(it);
-            }
+            handleSafetyStateSample(static_cast<SafetyStatesVectorType>(*samples));
         },
         1);
     std::ignore = result;
+}
+
+void VdaRequester::handleSafetyStateSample(const SafetyStatesVectorType& value)
+{
+    m_safetyState = value;
+    for (auto& it : m_safetyState) {
+        Log_Debug(m_paraRef.log) << "safetyState: " << toString(it);
+    }
 }
 void VdaRequester::sendDriverApproval() const
 {

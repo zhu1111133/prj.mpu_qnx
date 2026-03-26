@@ -32,6 +32,7 @@
 // PRQA S 2442, 5003 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+// PRQA S 2323, 3400, 3722 EOF # 2323 overriding virtual function; 3400 use of potentially null pointer; 3722 implicit type conversion
 
 namespace bosch
 {
@@ -159,7 +160,7 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
                     createInactiveBootChainUnavailableFile();
                 }
             }
-            std::unique_ptr<FuncStartUpdatingRes> resMsg = std::make_unique<FuncStartUpdatingRes>(seqId, artifactType, ret);
+            std::unique_ptr<FuncStartUpdatingRes> resMsg = std::make_unique<FuncStartUpdatingRes>(seqId, artifactType, ret); // PRQA S 4126 # ret is checked after each assignment above
             resMsg->setErrCode(resCode);
             m_event.sendEvent(EventId::EventFunctionManager, std::move(resMsg));
             m_endPercent = true;

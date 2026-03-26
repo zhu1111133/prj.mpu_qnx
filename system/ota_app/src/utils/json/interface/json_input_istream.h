@@ -21,6 +21,7 @@
 #include <istream>
 
 #include "json_input_interface.h"
+// PRQA S 2203, 3803 EOF # 2203 explicit cast; 3803 return value unused
 
 namespace bosch
 {

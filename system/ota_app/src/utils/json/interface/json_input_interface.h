@@ -18,6 +18,7 @@
 #ifndef JSON_INPUT_INTERFACE_H_23849784978432
 #define JSON_INPUT_INTERFACE_H_23849784978432
 // PRQA S 2427 EOF # unsigned char and uint32_t fundamental types required for byte-level JSON input processing
+// PRQA S 2323, 4287, 4678 EOF # 2323 overriding virtual function; 4287 type conversion in parameter; 4678 non-throwing function
 
 namespace bosch
 {

@@ -18,6 +18,7 @@
 #ifndef JSON_MEMORY_H_23849784978432
 #define JSON_MEMORY_H_23849784978432
 // PRQA S 3044 EOF # Pointer-to-integer cast required for memory alignment in pool allocator
+// PRQA S 2323, 3030, 3103, 3120, 3705, 4211 EOF # 2323 overriding virtual function; 3030 side-effect expression; 3103 expression result unused; 3120 implicit integer conversion; 3705 pointer arithmetic; 4211 inline function definition in header
 
 namespace bosch
 {

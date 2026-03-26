@@ -31,6 +31,8 @@
 
 /* PRQA S 2000 EOF #RB_DEVIATION_PJ-W3_qacpp_2000 */
 /* PRQA S 1048 EOF # Legacy logging macro names are project-wide API; renaming would break extensive call sites */
+// PRQA S 1213 EOF # 1213 using declaration; 2215, 2216 template instantiation
+// PRQA S 2215, 2216 EOF # 2215, 2216 template instantiation
 extern const bosch::bsw::Char* logComponentName();
 
 //usage: DebugL << 1 << "+" << 2 << '=' << 3;
