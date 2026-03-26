@@ -26,6 +26,10 @@
 #include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
 #include <memory>
 #include <ostream>
+#include <cstdint>
+
+extern uint64_t updateFileSize;
+static std::string s_sendMd5Data;
 
 // PRQA S 5003, 2442 EOF
 // PRQA S 2442, 5003 EOF
@@ -129,6 +133,8 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     }
     case RID_VERSION_INSTALLATION_gwm: {
         // Response data of positive respone message
+        OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, "".c_str());
+        Log_Info(m_paraRef.log) << "[DiagDownloadrid] Reset MD5 data";
         // reset flag
         if (OtaPersistence::getInstallFirst97(m_paraRef.persistence, false)) {
             OtaPersistence::setInstallFirst97(m_paraRef.persistence, false);
@@ -164,34 +170,32 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             }
             else if(reqData[2] >= 0x1 && reqData[2] <= 0x3)
             {   //judge MD5
-            //if md5 unsame need delete old files
-
-                // Vector<UInt8> sendMd5Binary;
-                // sendMd5Binary.assign(reqData.begin() + 5, reqData.begin() + 21);
-                // sendMd5Data = bytesToHex(sendMd5Binary);
-                // savedMd5Data = OtaPersistence::getUpdateMD5Data(m_paraRef.persistence, savedMd5Data);
-                // if(sendMd5Data.empty())
-                // {
-                //     Log_Info(m_paraRef.log) << "[DiagDownloadrid] sendMd5Data empty, return 1";
-                // }
-                // else if(savedMd5Data.empty())
-                // {
-                //     OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, sendMd5Data);
-                //     Log_Info(m_paraRef.log) << "[DiagDownloadrid] savedMd5Data empty, update to: " << sendMd5Data;
-                // }
-                // else
-                // {
-                //     Log_Info(m_paraRef.log) << "[DiagDownloadrid] savedMd5Data: " << savedMd5Data;
-                //     if (savedMd5Data != sendMd5Data) {
-                //         OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, sendMd5Data);
-                //         Log_Info(m_paraRef.log) << "[DiagDownloadrid] MD5 mismatch, update to: " << sendMd5Data;
-                //     }
-                //     else
-                //     {
-                //         Log_Info(m_paraRef.log) << "[DiagDownloadrid] MD5 is same return 0";
-                //         ret = RID_0210_Md5CheckAck::IndicatesType::Successful;
-                //     }
-                // }
+                //if md5 unsame need delete old file.
+                Vector<UInt8> sendMd5Binary;
+                sendMd5Binary.assign(reqData.begin() + 5, reqData.begin() + 21);
+                sendMd5Data = bytesToHex(sendMd5Binary);
+                s_sendMd5Data = sendMd5Data.c_str();
+                savedMd5Data = OtaPersistence::getUpdateMD5Data(m_paraRef.persistence, savedMd5Data);
+                if(sendMd5Data.empty())
+                {
+                    Log_Info(m_paraRef.log) << "[DiagDownloadrid] sendMd5Data empty, return 1";
+                }
+                else if(savedMd5Data.empty())
+                {
+                    Log_Info(m_paraRef.log) << "[DiagDownloadrid] savedMd5Data empty, update to: " << sendMd5Data;
+                }
+                else
+                {
+                    Log_Info(m_paraRef.log) << "[DiagDownloadrid] savedMd5Data: " << savedMd5Data;
+                    if (savedMd5Data != sendMd5Data) {
+                        Log_Info(m_paraRef.log) << "[DiagDownloadrid] MD5 mismatch, update to: " << sendMd5Data;
+                    }
+                    else
+                    {
+                        Log_Info(m_paraRef.log) << "[DiagDownloadrid] MD5 is same return 0";
+                        ret = RID_0210_Md5CheckAck::IndicatesType::Successful;
+                    }
+                }
                 ara::diag::GenericRoutine::OperationOutput operationOutput{};
                 RID_0210_Md5CheckAck md5checkack{ret};
                 Vector<UInt8> data{md5checkack.getPayload()};
@@ -232,13 +236,21 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     }
     case RID_CRC_CKECK:
     {
-        //response failed
+        Log_Warn(m_paraRef.log) << "Start() crc check end, updateFileSize: " << updateFileSize;
+        if(updateFileSize > 0x1400000)
+        {
+            OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, s_sendMd5Data.c_str());
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC check: update.zip, set MD5: " << s_sendMd5Data;
+        }
+        else
+        {
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC check: sign file, skip MD5 set";
+        }
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         RID_0211_CRCCheckAck crccheckack{RID_0211_CRCCheckAck::IndicatesType::Successful};
         Vector<UInt8> data{crccheckack.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
-        Log_Warn(m_paraRef.log) << "Start() crc check end";
         Log_Trace(m_paraRef.log) << toString(data); 
         break;
     }
