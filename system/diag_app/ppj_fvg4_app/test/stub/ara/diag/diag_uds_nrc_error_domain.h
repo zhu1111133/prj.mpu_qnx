@@ -16,7 +16,7 @@ namespace diag {
  */
 enum class DiagUdsNrcErrc : int32_t
 {
-   
+   kSubfunctionNotSupported                                = 0x12, ///< According to ISO.
    kConditionsNotCorrect                                   = 0x22, ///< According to ISO.
                                        
 };
