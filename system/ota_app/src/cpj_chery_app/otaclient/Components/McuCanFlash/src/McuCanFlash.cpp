@@ -38,6 +38,7 @@
 #include <semaphore.h>
 #include <signal.h>
 #include <stdint.h>
+#include <cctype>
 /* PRQA S 4823 ++ */
 /* PRQA S 1061 ++ */ // qacpp-7.1.0:1061 suppression at line 41, 43
 
@@ -202,6 +203,9 @@ void McuCanFlash::McuDecodeUDSMsg(){
          break;
      case 0x22 :
          McuProcessDID();
+         break;
+     case 0x2e :
+         McuProcessWriteDID();
          break;
      default :
          sendDefaultResponseLambda(McuUDSpayload[0]);
@@ -431,11 +435,140 @@ void McuCanFlash::McuProcessDID(void){
                 ipc_Mcu_response((uint8_t*)&m_Service22_res, sizeof(m_Service22_res));
                 break;
             }
+            case DID_F184: {
+                UInt8 readYear = 0;
+                UInt8 readMonth = 0;
+                UInt8 readDay = 0;
+                String strData{};
+                constexpr UInt8 UDS_F184CMD_YEARS_DEFAULT_VALUE = 0;
+                constexpr UInt8 UDS_F184CMD_MONTHS_DEFAULT_VALUE = 1;
+                constexpr UInt8 UDS_F184CMD_DAYS_DEFAULT_VALUE = 1;
+                constexpr size_t UDS_F184CMD_FINGERPRINT_TOTAL_LEN = 16;
+
+                readYear = OtaPersistence::getFingerPrintYear(m_paraRef.persistence, readYear);
+                readMonth = OtaPersistence::getFingerPrintMonth(m_paraRef.persistence, readMonth);
+                readDay = OtaPersistence::getFingerPrintDay(m_paraRef.persistence, readDay);
+                strData = OtaPersistence::getFingerprintData(m_paraRef.persistence, strData);
+
+                if (readYear == 0U) {
+                    readYear = UDS_F184CMD_YEARS_DEFAULT_VALUE;
+                }
+                if (readMonth == 0U) {
+                    readMonth = UDS_F184CMD_MONTHS_DEFAULT_VALUE;
+                }
+                if (readDay == 0U) {
+                    readDay = UDS_F184CMD_DAYS_DEFAULT_VALUE;
+                }
+                if (strData.empty()) {
+                    strData = String(UDS_F184CMD_FINGERPRINT_TOTAL_LEN, ' ');
+                }
+
+                Service22_F184_res l_Service22_F184_res{};
+
+                l_Service22_F184_res.year = readYear;
+                l_Service22_F184_res.month = readMonth;
+                l_Service22_F184_res.day = readDay;
+                (void)memset(&l_Service22_F184_res.data[0], static_cast<Int32>(' '), sizeof(l_Service22_F184_res.data));
+
+                const size_t copyLen = (strData.size() < UDS_F184CMD_FINGERPRINT_TOTAL_LEN) ? strData.size() : UDS_F184CMD_FINGERPRINT_TOTAL_LEN;
+                (void)memcpy(&l_Service22_F184_res.data[0], strData.data(), copyLen);
+
+                Log_Debug(m_paraRef.log) << "Read DID_F184 fingerprint, len=" << copyLen;
+                ipc_Mcu_response((uint8_t*)&l_Service22_F184_res, sizeof(l_Service22_F184_res));
+                break;
+            }
             default: {
                 sendDefaultResponseLambda(McuUDSpayload[0], 0x22);
                 break;
             }
         }
+}
+
+Bool McuCanFlash::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String data) const
+{
+    Bool ret{false};
+    constexpr UInt8 UDS_F184CMD_MONTHS_MIN_VALUE = 1;
+    constexpr UInt8 UDS_F184CMD_MONTHS_MAX_VALUE = 12;
+    constexpr UInt8 UDS_F184CMD_DAYS_MIN_VALUE = 1;
+    constexpr UInt8 UDS_F184CMD_DAYS_MAX_VALUE = 31;
+
+    if (month < UDS_F184CMD_MONTHS_MIN_VALUE || month > UDS_F184CMD_MONTHS_MAX_VALUE) {
+        Log_Error(m_paraRef.log) << "Fingerprint month is illegal! : " << static_cast<UInt32>(month);
+        return ret;
+    }
+    if (day < UDS_F184CMD_DAYS_MIN_VALUE || day > UDS_F184CMD_DAYS_MAX_VALUE) {
+        Log_Error(m_paraRef.log) << "Fingerprint day is illegal! : " << static_cast<UInt32>(day);
+        return ret;
+    }
+
+    for (const auto item : data) {
+        if (std::isprint(static_cast<unsigned char>(item)) || std::isspace(static_cast<unsigned char>(item))) {
+            ret = true;
+        }
+        else {
+            ret = false;
+            Log_Error(m_paraRef.log) << "Finger print data is illegal!";
+            break;
+        }
+    }
+    return ret;
+}
+
+void McuCanFlash::McuProcessWriteDID(void)
+{
+    Service2E_req l_Service2E_req{};
+    if (IPCRecivedDataLength < sizeof(Service2E_req)) {
+        Log_Error(m_paraRef.log) << "Write DID request length is invalid!";
+        ServiceDefault_res l_ServiceDefault_res;
+        l_ServiceDefault_res.sid_res = McuUDSpayload[0];
+        l_ServiceDefault_res.results = uint8_t(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
+        ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
+        return;
+    }
+    memcpy(&l_Service2E_req, &McuUDSpayload[0], sizeof(l_Service2E_req));
+
+    auto sendDefaultResponseLambda = [this](uint8_t sid, uint8_t result) {
+        ServiceDefault_res l_ServiceDefault_res;
+        l_ServiceDefault_res.sid_res = sid;
+        l_ServiceDefault_res.results = result;
+        ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
+    };
+
+    switch (l_Service2E_req.did) {
+        case DID_F184: {
+            const UInt32 counter = OtaPersistence::getProgrammingAttemptsCounter(m_paraRef.persistence, 0x00);
+            if (counter == 3000) {
+                Log_Error(m_paraRef.log) << "Max Programming Attempts Counter";
+                sendDefaultResponseLambda(McuUDSpayload[0], uint8_t(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+                break;
+            }
+
+            OtaPersistence::setProgrammingAttemptsCounter(m_paraRef.persistence, counter + 1);
+
+            Vector<UInt8> fpData{};
+            fpData.assign(std::begin(l_Service2E_req.data), std::end(l_Service2E_req.data));
+            const String writeData{fpData.begin(), fpData.end()};
+            if (!JudgeFingerPrintWriteData(l_Service2E_req.month, l_Service2E_req.day, writeData)) {
+                Log_Error(m_paraRef.log) << "Write fingerprint: writing data is illegal!";
+                sendDefaultResponseLambda(McuUDSpayload[0], uint8_t(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
+                break;
+            }
+
+            OtaPersistence::setFingerPrintYear(m_paraRef.persistence, l_Service2E_req.year);
+            OtaPersistence::setFingerPrintMonth(m_paraRef.persistence, l_Service2E_req.month);
+            OtaPersistence::setFingerPrintDay(m_paraRef.persistence, l_Service2E_req.day);
+            OtaPersistence::setFingerprintData(m_paraRef.persistence, writeData);
+
+            Service2E_res l_Service2E_res;
+            l_Service2E_res.did = DID_F184;
+            ipc_Mcu_response((uint8_t*)&l_Service2E_res, sizeof(l_Service2E_res));
+            break;
+        }
+        default: {
+            sendDefaultResponseLambda(McuUDSpayload[0], 0x22);
+            break;
+        }
+    }
 }
 
 void McuCanFlash:: McuResponseDID(Message& msg){

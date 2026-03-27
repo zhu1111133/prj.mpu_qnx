@@ -144,6 +144,32 @@ class Service22_res{
     uint8_t progress;
 };
 
+class Service22_F184_res{
+    public:
+    uint8_t sid_res =0x62;
+    uint16_t did=0xf184;
+    uint8_t year;
+    uint8_t month;
+    uint8_t day;
+    uint8_t data[16];
+};
+
+class Service2E_req{
+    public:
+    uint8_t sid;
+    uint16_t did;
+    uint8_t year;
+    uint8_t month;
+    uint8_t day;
+    uint8_t data[16];
+};
+
+class Service2E_res{
+    public:
+    uint8_t sid_res =0x6e;
+    uint16_t did=0xf184;
+};
+
 class Service31_req{
 /* PRQA S 2324 ++ */ // QAC suppression: see line 170
     public:
@@ -175,6 +201,7 @@ class ServiceDefault_res{
 };
 constexpr uint16_t RID_DD03 = 0xdd03;
 static constexpr uint16_t DID_F0F2 = 0xf0f2;
+static constexpr uint16_t DID_F184 = 0xf184;
 
 
 
@@ -242,6 +269,7 @@ private:
     void processService36(void);
     void processService37(void);
     void McuProcessDID(void);
+    void McuProcessWriteDID(void);
     void McuResponseDID(Message& msg);
     uint32_t Ser34_request_size;
     uint32_t Total_Size_recived;
@@ -255,6 +283,7 @@ private:
     ErrorCode m_errorInstallation;
     uint8_t m_installProgress{0};
     Vector<UInt8> data;
+    Bool JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String data) const;
     uint8_t ConvertToCustomerError(ErrorCode errorCode);
     void reset();
 private:
