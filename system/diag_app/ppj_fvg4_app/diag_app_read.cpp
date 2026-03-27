@@ -25,6 +25,40 @@ MyReadWrite::MyReadWrite(const ara::core::StringView& root_ctx) :
     std::cout << "[INFO] MyReadWrite constructor called" << std::endl;
 }
 
+Read_OTA_Mode::Read_OTA_Mode(const ara::core::StringView& root_ctx) :
+    DataIdentifier_MyPort(
+        ara::core::InstanceSpecifier(
+            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_OTA_Mode_0459_data"),
+        {ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot})
+{
+    std::cout << "[INFO] Read_OTA_Mode constructor called" << std::endl;
+}
+
+ara::core::Future<DataIdentifier_MyPort::Output> Read_OTA_Mode::Read(
+    const ara::diag::MetaInfo& meta_info,
+    ara::diag::CancellationHandler cancellation_handler)
+{
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
+
+   DataIdentifier_MyPort::Output output;
+  
+    ara::core::Promise<DataIdentifier_MyPort::Output> promise;
+
+    if (!g_ipc_is_ready) {
+       
+         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
+
+    output.value = 0x00;
+    promise.set_value(output);
+ 
+    return promise.get_future();
+}
+
 ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
@@ -32,11 +66,11 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     std::ignore = meta_info;
     std::ignore = cancellation_handler;
 
-    
-
    DataIdentifier_MyPort::Output output;
   
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
+
+    
 
     if (!g_ipc_is_ready) {
        
