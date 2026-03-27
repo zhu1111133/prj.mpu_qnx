@@ -337,7 +337,8 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         };
 
         strategy.globalChecks = {
-            MakeDataLengthCheck(2u, 4194304u),
+            //Max check: index + maxblocklength
+            MakeDataLengthCheck(2u, 4194305u),
             MakeSessionCheck({0x02u}),      
             MakeSecurityCheck(0x02u)       
         };

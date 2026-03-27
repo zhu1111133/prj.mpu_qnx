@@ -120,6 +120,12 @@
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_38</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/WriteDataByIdentifierClass_0</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/WDBI_F184</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_FF13</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
@@ -211,7 +217,7 @@
                           </DATA-ELEMENTS>
                         </DIAGNOSTIC-PARAMETER>
                       </DATA-ELEMENTS>
-                      <DID-SIZE>1</DID-SIZE>
+                      <DID-SIZE>10</DID-SIZE>
                     </DIAGNOSTIC-DATA-IDENTIFIER>
                     <DIAGNOSTIC-DATA-IDENTIFIER>
                       <SHORT-NAME>DID_F0F0</SHORT-NAME>
@@ -438,6 +444,11 @@
                       <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F184</DATA-IDENTIFIER-REF>
                       <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
                     </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>WDBI_F184</SHORT-NAME>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F184</DATA-IDENTIFIER-REF>
+                      <WRITE-CLASS-REF DEST="DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/WriteDataByIdentifierClass_0</WRITE-CLASS-REF>
+                    </DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER>
                     <DIAGNOSTIC-ROUTINE-CONTROL>
                       <SHORT-NAME>RoutineControl_Routine_FF12</SHORT-NAME>
                       <ROUTINE-CONTROL-CLASS-REF DEST="DIAGNOSTIC-ROUTINE-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RoutineControlClass</ROUTINE-CONTROL-CLASS-REF>
@@ -480,17 +491,17 @@
                     </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
                     <DIAGNOSTIC-REQUEST-DOWNLOAD>
                       <SHORT-NAME>DataTransfer_34</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended</ACCESS-PERMISSION-REF>
                       <REQUEST-DOWNLOAD-CLASS-REF DEST="DIAGNOSTIC-REQUEST-DOWNLOAD-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RequestDownloadClass_0</REQUEST-DOWNLOAD-CLASS-REF>
                     </DIAGNOSTIC-REQUEST-DOWNLOAD>
                     <DIAGNOSTIC-DATA-TRANSFER>
                       <SHORT-NAME>DataTransfer_36</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended</ACCESS-PERMISSION-REF>
                       <DATA-TRANSFER-CLASS-REF DEST="DIAGNOSTIC-DATA-TRANSFER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/DataTransferClass_0</DATA-TRANSFER-CLASS-REF>
                     </DIAGNOSTIC-DATA-TRANSFER>
                     <DIAGNOSTIC-TRANSFER-EXIT>
                       <SHORT-NAME>DataTransfer_37</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended</ACCESS-PERMISSION-REF>
                       <TRANSFER-EXIT-CLASS-REF DEST="DIAGNOSTIC-TRANSFER-EXIT-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/TransferExitClass_0</TRANSFER-EXIT-CLASS-REF>
                     </DIAGNOSTIC-TRANSFER-EXIT>
                     <DIAGNOSTIC-REQUEST-FILE-TRANSFER>
@@ -5273,6 +5284,9 @@
                     <DIAGNOSTIC-TRANSFER-EXIT-CLASS>
                       <SHORT-NAME>TransferExitClass_0</SHORT-NAME>
                     </DIAGNOSTIC-TRANSFER-EXIT-CLASS>
+                    <DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS>
+                      <SHORT-NAME>WriteDataByIdentifierClass_0</SHORT-NAME>
+                    </DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS>
                   </ELEMENTS>
                 </AR-PACKAGE>
               </AR-PACKAGES>
