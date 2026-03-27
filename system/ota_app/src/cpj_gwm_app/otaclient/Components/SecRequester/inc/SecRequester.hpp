@@ -69,6 +69,7 @@ public:
     ComponentParameterRef& m_paraRef;
 
     void SecureVerification(const Message &msg);
+    void ComputeFileMd5Handler(const Message& msg);
     std::vector<uint8_t> ComputeFileMd5(const std::string& file_path);
 private:
     static constexpr std::size_t kSecureHeaderSizeBytes{4096U};
