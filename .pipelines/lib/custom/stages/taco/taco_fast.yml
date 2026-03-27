@@ -58,48 +58,49 @@ stages:
       ${{ if eq(parameters.VARIANT.name, 'fast_poc') }}:
         condition: always()
       ${{ else }}:
-        dependsOn: build_${{ parameters.VARIANT.name }}
+        # dependsOn: build_${{ parameters.VARIANT.name }}
+        dependsOn: pipeline_preparation
         condition: succeeded()
       variables:
         - template: /.pipelines/vars/global_variables.yml
 
       jobs:
-        - job: taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}
-          timeoutInMinutes: 120
-          pool:
-            name: $[ variables.${{ parameters.VARIANT.taco.pool }} ]
-          workspace:
-            clean: all
-          container: ${{ parameters.VARIANT.taco.docker_image }}
-          steps:
-            - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
-            - template: /.pipelines/lib/custom/jobs/taco/taco_fast_trigger.yml
-              parameters:
-                VARIANT: ${{ parameters.VARIANT }}
+        # - job: taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}
+        #   timeoutInMinutes: 120
+        #   pool:
+        #     name: $[ variables.${{ parameters.VARIANT.taco.pool }} ]
+        #   workspace:
+        #     clean: all
+        #   container: ${{ parameters.VARIANT.taco.docker_image }}
+        #   steps:
+        #     - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+        #     - template: /.pipelines/lib/custom/jobs/taco/taco_fast_trigger.yml
+        #       parameters:
+        #         VARIANT: ${{ parameters.VARIANT }}
 
-        - template: templates/jobs/trigger-fast-cfg.yml@FASTPipelineTemplates
-          parameters:
-            jobName: manual_trigger_ct_${{ fast_variant }}
-            displayName: Trigger FAST (${{ fast_variant }})
-            pool:
-              name: ${{ parameters.VARIANT.taco.fast.fastPoolName }}
-            continueOnError: true
-            dependsOn: taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}
-            fastVariableGroup: fast-variables
-            workflowExecutionPoolName: ${{ parameters.VARIANT.taco.fast.fastPoolName }}
-            checkoutTemplateRepo: true
-            FASTPipelineTemplates: FASTPipelineTemplates
-            useFastLatestVersionForExecution: false
-            ctConfPaths: ${{ parameters.VARIANT.taco.fast.ctConfPaths }}
-            ciParams:
-              COMPONENT: ${{ parameters.VARIANT.taco.fast.ciParams.COMPONENT }}
-              STATUS: ${{ fast_variant }}
-              HW_VERSION: ${{ parameters.VARIANT.taco.fast.ciParams.HW_VERSION }}
-              SW_VERSION: ${{ parameters.VARIANT.taco.fast.ciParams.SW_VERSION }}
-              ARTIFACTORY_PATH: $[ dependencies.taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}.outputs['fast_artifactory_path.artifactory_path'] ]
-              COMMIT_HASH: ${{ parameters.VARIANT.taco.fast.ciParams.COMMIT_HASH }}
-            additionalParams: '{"repository_url":"$(Build.Repository.Uri)", "commit_hash":"$(Build.SourceVersion)" }'
-            tacoInput: $[ dependencies.taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}.outputs['taco_trigger.taco_input'] ]
+        # - template: templates/jobs/trigger-fast-cfg.yml@FASTPipelineTemplates
+        #   parameters:
+        #     jobName: manual_trigger_ct_${{ fast_variant }}
+        #     displayName: Trigger FAST (${{ fast_variant }})
+        #     pool:
+        #       name: ${{ parameters.VARIANT.taco.fast.fastPoolName }}
+        #     continueOnError: true
+        #     dependsOn: taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}
+        #     fastVariableGroup: fast-variables
+        #     workflowExecutionPoolName: ${{ parameters.VARIANT.taco.fast.fastPoolName }}
+        #     checkoutTemplateRepo: true
+        #     FASTPipelineTemplates: FASTPipelineTemplates
+        #     useFastLatestVersionForExecution: false
+        #     ctConfPaths: ${{ parameters.VARIANT.taco.fast.ctConfPaths }}
+        #     ciParams:
+        #       COMPONENT: ${{ parameters.VARIANT.taco.fast.ciParams.COMPONENT }}
+        #       STATUS: ${{ fast_variant }}
+        #       HW_VERSION: ${{ parameters.VARIANT.taco.fast.ciParams.HW_VERSION }}
+        #       SW_VERSION: ${{ parameters.VARIANT.taco.fast.ciParams.SW_VERSION }}
+        #       ARTIFACTORY_PATH: $[ dependencies.taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}.outputs['fast_artifactory_path.artifactory_path'] ]
+        #       COMMIT_HASH: ${{ parameters.VARIANT.taco.fast.ciParams.COMMIT_HASH }}
+        #     additionalParams: '{"repository_url":"$(Build.Repository.Uri)", "commit_hash":"$(Build.SourceVersion)" }'
+        #     tacoInput: $[ dependencies.taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}.outputs['taco_trigger.taco_input'] ]
 
         - job: taco_${{ parameters.VARIANT.name }}_fetch
           timeoutInMinutes: 120
@@ -110,7 +111,7 @@ stages:
             - ${{ each job in parameters.workflowExecutionDynamicJobs }}:
                 - name: fast_targets_${{ parameters.VARIANT.name }}_${{ job }}
                   value: $[ dependencies.manual_trigger_ct_${{ fast_variant }}.outputs['prepareWorkflowsJobs.manual_trigger_ct_${{ fast_variant }}_${{ job }}'] ]
-          condition: in(stageDependencies.build_${{ parameters.VARIANT.name }}.build_${{ parameters.VARIANT.name }}.result, 'Succeeded')
+          # condition: in(stageDependencies.build_${{ parameters.VARIANT.name }}.build_${{ parameters.VARIANT.name }}.result, 'Succeeded')
           pool:
             name: $[ variables.${{ parameters.VARIANT.taco.pool }} ]
           workspace:

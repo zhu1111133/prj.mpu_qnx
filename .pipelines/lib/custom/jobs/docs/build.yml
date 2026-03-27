@@ -33,7 +33,5 @@ steps:
   # Build the documentation
   - bash: |
       set -eo pipefail
-      echo "Build.Repository.LocalPath=$(Build.Repository.LocalPath)"
-      
-      $(Build.SourcesDirectory)/tools/docs/generate_sphinx_doc.sh --${{ parameters.docs_build }}
+      $(Build.Repository.LocalPath)/tools/docs/generate_sphinx_doc.sh --${{ parameters.docs_build }}
     displayName: Build documentation
