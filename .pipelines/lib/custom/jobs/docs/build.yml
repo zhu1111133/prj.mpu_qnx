@@ -35,3 +35,4 @@ steps:
       set -eo pipefail
       $(Build.Repository.LocalPath)/tools/docs/generate_sphinx_doc.sh --${{ parameters.docs_build }}
     displayName: Build documentation
+    workingDirectory: $(Build.Repository.LocalPath)
