@@ -13,7 +13,7 @@ namespace diagapp {
 constexpr auto kPollTimeout = std::chrono::milliseconds(25000);
 constexpr auto kPollInterval = std::chrono::milliseconds(10);
 
-bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
+static bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
                                    std::vector<uint8_t>& response_msg,
                                    ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode>& promise)
 {
@@ -85,7 +85,7 @@ bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
     return true;
 }
 
-bool SetPositiveResponse(std::vector<uint8_t>& response_msg,
+static bool SetPositiveResponse(std::vector<uint8_t>& response_msg,
                          std::size_t payloadLen,
                          ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode>& promise)
 {
@@ -163,7 +163,7 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 
             if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_ROUTINE_CONTROL)
             {
-                (void)SetPositiveResponse(response_msg, 1U, promise);
+                std::ignore = SetPositiveResponse(response_msg, 1U, promise);
             }
             else
             {
@@ -194,7 +194,7 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             request_msg.push_back(SUBFUNC_START_ROUTINE); // Sub-function
             request_msg.push_back(static_cast<uint8_t>(routineId >> BITS_PER_BYTE));
             request_msg.push_back(static_cast<uint8_t>(routineId & G_CONST_MASK_VALUE));
-            request_msg.insert(request_msg.end(), reqData.cbegin(), reqData.cbegin() + reqDataLen);
+            request_msg.insert(request_msg.cend(), reqData.cbegin(), reqData.cbegin() + reqDataLen);
 
             std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
             if (SendRoutineRequestWithPolling(request_msg, response_msg, promise))
@@ -212,7 +212,7 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
                 else
                 {
                     std::cout << "[INFO] response_msg 0 is 71 " << std::endl;
-                    (void)SetPositiveResponse(response_msg, resDataLen, promise);
+                    std::ignore = SetPositiveResponse(response_msg, resDataLen, promise);
                 }
             }
             else
@@ -305,7 +305,7 @@ DiagCustomerRid::Stop(std::uint16_t routineId, ara::core::Span<const std::uint8_
                 else
                 {
                     std::cout << "[INFO] response_msg 0 is 71 " << std::endl;
-                    (void)SetPositiveResponse(response_msg, 1U, promise);
+                    std::ignore = SetPositiveResponse(response_msg, 1U, promise);
                 }
             }
             else
@@ -368,7 +368,7 @@ DiagCustomerRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
                 else
                 {
                     std::cout << "[INFO] response_msg 0 is 71 " << std::endl;
-                    (void)SetPositiveResponse(response_msg, 5U, promise);
+                    std::ignore = SetPositiveResponse(response_msg, 5U, promise);
                 }
             }
             else
