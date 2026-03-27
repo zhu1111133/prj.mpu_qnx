@@ -69,12 +69,13 @@ steps:
       # uv pip install taco==2.XX.X --extra-index-url https://${LOGIN_USER}@bosch.com:${ARTIFACTORY02_BDC_TOKEN}@artifactory-02.boschdevcloud.com/artifactory/api/pypi/docs-as-code-pypi-remote/simple
       ls -lsa
       # Run taco
-      tools/taco_mpu/src/taco_mpu/scripts/taco.sh fast-fetch \
+      $(Build.Repository.LocalPath)/tools/taco_mpu/src/taco_mpu/scripts/taco.sh fast-fetch \
         --test-selection ${{ coalesce(replace(parameters.VARIANT.taco.test_selection, '\', '/'), '""') }} \
         --test-suite ${{ coalesce(replace(parameters.VARIANT.taco.test_suite, '\', '/'), '""') }} \
         --target ${{ parameters.VARIANT.taco.target }} \
         --test-object-version ${{ parameters.VARIANT.name }}
     displayName: Run Taco FAST for ${{ parameters.VARIANT.name }}
+    workingDirectory: $(Build.Repository.LocalPath)
     target: ${{ parameters.VARIANT.taco.docker_image }}
     env:
       TACO_GIT_BRANCH: $(source_branch)
