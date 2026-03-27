@@ -2,6 +2,7 @@
 set -e
 export ROOT_PATH=$(pwd)
 export ROOT_BUILD_PATH=${ROOT_PATH}/build
+export SERIES
 
 source ${ROOT_BUILD_PATH}/core/early_common_init.sh
 
@@ -21,6 +22,7 @@ print_usage () {
     echo -en "Use -M to define compile modules only\n"
     echo -en "Use -l to list all modules\n"
     echo -en "Use -d to define dv_variant build. true/false (default: false)\n"
+    echo -en "Use -b to define series build true/false (default: false)\n"
     echo -en "Use -v to define sw release version. FVG4_2512.4.1_J6B (default: develop)\n"
     echo -en "Use -O to define the HR OTA package type (default: false)\n"
 }
@@ -101,7 +103,7 @@ function buildinfo(){
 
 #opt
 #echo $OPTIND
-while getopts :t:P:v:m:a:d:s:hclM:O: OPT
+while getopts :t:P:v:m:a:d:s:b:hclM:O: OPT
 do
     case $OPT in
         h)
@@ -119,6 +121,9 @@ do
             ;;
         P)
             CUSTOMER=$OPTARG
+            ;;
+        b)
+            SERIES=$OPTARG
             ;;
         v)
             PROJECT_VARIANT=$OPTARG
