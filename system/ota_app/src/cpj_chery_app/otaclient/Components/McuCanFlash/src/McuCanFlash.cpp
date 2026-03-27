@@ -48,6 +48,7 @@
 #include "udsmessage.hpp"
 #include "message_diag.hpp"
 #include "otaclientpath.hpp"
+#include "dup/api_drive.h"
 
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
@@ -424,6 +425,40 @@ void McuCanFlash::McuProcessDID(void){
             ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
         };
         switch (l_Service22_req.did) {
+            case DID_F0F0: {
+                UInt8 active = 0;
+                Int32 ret_i = -1;
+                Bool ret = false;
+                for (UInt32 retryCount = 0; retryCount < 3; retryCount++) {
+                    ret_i = otaGetPartition(&active);
+                    ret = (ret_i == 0);
+                    if (ret) {
+                        break;
+                    }
+                    Log_Error(m_paraRef.log) << "otaGetPartition failed: " << ret_i;
+                    std::this_thread::sleep_for(std::chrono::seconds(1));
+                }
+
+                if (!ret || (active != 0U && active != 1U)) {
+                    Log_Error(m_paraRef.log) << "Read DID_F0F0 failed, active=" << static_cast<UInt32>(active);
+                    sendDefaultResponseLambda(McuUDSpayload[0], 0x22);
+                    break;
+                }
+
+                Service22_F0F0_res l_Service22_F0F0_res{};
+                l_Service22_F0F0_res.activePartition = (active == 0U) ? static_cast<UInt8>('A') : static_cast<UInt8>('B');
+                ipc_Mcu_response((uint8_t*)&l_Service22_F0F0_res, sizeof(l_Service22_F0F0_res));
+                break;
+            }
+            case DID_F0F1: {
+                UInt32 counter = OtaPersistence::getProgrammingAttemptsCounter(m_paraRef.persistence, 0x00);
+                Service22_Counter_res l_Service22_Counter_res{};
+                l_Service22_Counter_res.did = DID_F0F1;
+                l_Service22_Counter_res.counter = counter;
+                Log_Debug(m_paraRef.log) << "Read DID_F0F1 counter=" << counter;
+                ipc_Mcu_response((uint8_t*)&l_Service22_Counter_res, sizeof(l_Service22_Counter_res));
+                break;
+            }
             case DID_F0F2: {
                 Log_Debug(m_paraRef.log) << "McuResponseRID";
                 m_Service22_res.status = (uint8_t)m_installStatus;
@@ -433,6 +468,15 @@ void McuCanFlash::McuProcessDID(void){
                     m_Service22_res.progress = ConvertToCustomerError(m_errorInstallation);
                 }
                 ipc_Mcu_response((uint8_t*)&m_Service22_res, sizeof(m_Service22_res));
+                break;
+            }
+            case DID_F0F3: {
+                UInt32 counter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00);
+                Service22_Counter_res l_Service22_Counter_res{};
+                l_Service22_Counter_res.did = DID_F0F3;
+                l_Service22_Counter_res.counter = counter;
+                Log_Debug(m_paraRef.log) << "Read DID_F0F3 counter=" << counter;
+                ipc_Mcu_response((uint8_t*)&l_Service22_Counter_res, sizeof(l_Service22_Counter_res));
                 break;
             }
             case DID_F184: {

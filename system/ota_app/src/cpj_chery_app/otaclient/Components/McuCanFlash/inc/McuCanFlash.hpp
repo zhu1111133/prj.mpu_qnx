@@ -154,6 +154,20 @@ class Service22_F184_res{
     uint8_t data[16];
 };
 
+class Service22_F0F0_res{
+    public:
+    uint8_t sid_res =0x62;
+    uint16_t did=0xf0f0;
+    uint8_t activePartition;
+};
+
+class Service22_Counter_res{
+    public:
+    uint8_t sid_res =0x62;
+    uint16_t did=0xf0f1;
+    uint32_t counter;
+};
+
 class Service2E_req{
     public:
     uint8_t sid;
@@ -200,8 +214,11 @@ class ServiceDefault_res{
     uint8_t results =0x22;// 0- Sucessful or other than failure
 };
 constexpr uint16_t RID_DD03 = 0xdd03;
-static constexpr uint16_t DID_F0F2 = 0xf0f2;
-static constexpr uint16_t DID_F184 = 0xf184;
+constexpr uint16_t DID_F0F2 = 0xf0f2;
+constexpr uint16_t DID_F0F0 = 0xf0f0;
+constexpr uint16_t DID_F0F1 = 0xf0f1;
+constexpr uint16_t DID_F0F3 = 0xf0f3;
+constexpr uint16_t DID_F184 = 0xf184;
 
 
 
