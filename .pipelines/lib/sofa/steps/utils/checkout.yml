@@ -66,7 +66,7 @@ steps:
       path: "$(Build.Repository.LocalPath)" # TODO: should we change this back to "${{ parameters.path }}"
       cacheHitVar: GIT_CHECKOUT_RESTORED
     continueOnError: true
-    condition: and(eq(${{ parameters.use_cache }}, true), eq('${{ parameters.repo }}', 'self'))
+    condition: and(eq(${{ parameters.use_cache }}, true), eq('${{ parameters.repo }}', 'self'), ne(variables['Build.Reason'], 'PullRequest'))
 
   # TEMPORARY WORKAROUND! We want to replace the azure checkout with the more efficient custom treeless checkout
   # for this first we need to roll out a version without using $(code_repo_name) to have a clean setup as agents internally remember the path
@@ -79,7 +79,7 @@ steps:
     submodules: ${{ parameters.submodules }}
     # fetchFilter: tree:0  # WARNING: treeless checkout will break LFS
     fetchDepth: ${{ parameters.fetchDepth }}
-    condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
+    condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false), ne(variables['Build.Reason'], 'PullRequest'))
 
   - bash: |
       set -exo pipefail
