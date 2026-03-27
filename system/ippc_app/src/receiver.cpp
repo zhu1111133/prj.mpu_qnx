@@ -20,6 +20,8 @@
 //  Compilers: ISO C++11 compliant
 
 #include "receiver.hpp"
+#include "ippc_cfg_mpc.hpp"
+#include "ippcinterfacetypes.hpp"
 
 // #include <ara/core/initialization.h>
 // #include <ara/core/instance_specifier.h>
@@ -46,8 +48,6 @@ extern "C"
     #include <unistd.h>
     #include <sched.h>
     #include "ippc/ippc_receiver.h"
-    #include "ippc_cfg_mpc.hpp"
-    #include "ippcinterfacetypes.hpp"
     #include "ippc_shm/ippc_shm.h"
     #include "ippc/ippc_error_buffer.h"
     #include "ippc/ippc_status.h"
@@ -63,6 +63,15 @@ SIppcRegistry registry{};
 extern SIppcRegistry g_ippc_cfg_registry_mpc;
 
 rbdytestappIppc_RespBuffer_tst* dataPtr = NULL;
+
+void ippc_error_handler(const EIppcError f_errorid,
+                              const void* const f_error_ptr_00,
+                              const void* const f_error_ptr_01)
+{    (void)f_errorid;
+    (void)f_error_ptr_00;
+    (void)f_error_ptr_01;
+    printf("Error ID: %d, Ptr1: %p, Ptr2: %p\n", f_errorid, f_error_ptr_00, f_error_ptr_01);
+}
 
 static mpu_ReceiveStatus_ten IsRegistryAttachDone(void)
 {
