@@ -22,7 +22,7 @@ constexpr uint16_t KEY_PAYLOAD_SIZE = 181;
 
 // Look Up Table for key id, key type and key size
 const std::map<uint8_t, std::tuple<uint32_t, uint16_t, uint16_t>> KeyList = {
-    {0x01, std::make_tuple(TEE_TYPE_AES, 16, 128)}, // OTA Encryption key
+    {0x01, std::make_tuple(TEE_TYPE_AES, 32, 256)}, // OTA Encryption key
     {0x02, std::make_tuple(TEE_TYPE_ECDSA_PUBLIC_KEY, 178, 256)}, // OTA signature verification key
 };
 
@@ -145,7 +145,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
         }
 
         // Step 2: Read the device-KEK-encrypted out of TEE via hb_st_skey_read.
-        const uint8_t readbuf_len = 48u; //minimum length required for AES128 key
+        const uint8_t readbuf_len = 96u; //minimum length required for AES256 key
         char read_buf[readbuf_len];
         int64_t enc_len = hb_st_skey_read(key_ser, read_buf, sizeof(read_buf));
         std::cout<<"encrypted key len is " <<enc_len<<std::endl;
