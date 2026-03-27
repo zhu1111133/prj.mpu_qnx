@@ -7,6 +7,9 @@ package RB.DiagApp namespace DiagApp {
     	read(value of uint8_t)
     }
     
+    /* doip customer rid interface */
+    interface <DiagnosticRoutineGenericInterface> DiagnosticRoutineInterface
+    
     interface<DiagnosticEcuResetInterface>DiagnosticEcuResetInterface
     interface<DiagnosticSecurityLevelInterface> DiagnosticSecurityLevelInterface
     interface<DiagnosticGenericUdsInterface> DiagnosticGenericUdsInterface

@@ -649,7 +649,7 @@ namespace Executable
             printf("[INFO] App constructor called\n");   
         }
         
-        void Init() const
+        void Init()
         {
             printf("[INFO] Initializing application\n");
             mMyReadWrite.Offer();
@@ -661,7 +661,23 @@ namespace Executable
             mGenericCommunicationControlUdsServiceAppl.Offer();
             mGenericControlDtcSettingUdsServiceAppl.Offer();
             printf("[INFO] Service offered\n");
+
+
+                m_diagPlatformRidVector.push_back(
+        std::make_unique<diagapp::DiagPlatformRid>(
+            ara::core::InstanceSpecifier(
+                "Exe_Diag_App/Exe_Diag_App_RootSwComponent/"
+                "diag_app_ApplicationComponent/"
+                "PPortPrototype_CustomService_0x31")));
+
+    for (auto& rid : m_diagPlatformRidVector)
+    {
+        std::ignore = rid->Offer();
+    }
         }
+
+        
+
 
         void Run()
         {
