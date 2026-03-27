@@ -287,8 +287,9 @@ void McuCanFlash::processService36(void){
 	Log_Debug(m_paraRef.log) << "Enter Service 36";   
     auto sendTransferDataEvent = [this](const Service36_req* req_data, uint16_t ipc_len) {
         auto msgPtr = std::make_unique<DiagTransferDataReq>();
-        msgPtr->setBlockCounter(req_data->blockSize);
+        msgPtr->setBlockCounter(req_data->blockSize);        
         data.assign(req_data->data, req_data->data + (ipc_len - 2));
+        msgPtr->setData(data);
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
         m_diagRequestSeq = McuDiagHanderRequestSequence::kStateTransferData;
         Log_Debug(m_paraRef.log) << "transferData ::Correct sequence";
