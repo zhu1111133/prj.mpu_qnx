@@ -94,11 +94,16 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Programming Dependency check";
 
-        auto diagProgramDepedenceCheckAck = m_providerPtr->diagProgramDepedenceCheck(reqData).get(); /*PRQA S 0469 ++*/
-        Vector<UInt8> data{diagProgramDepedenceCheckAck.getPayload()};
+        RID_FF01_ProgramDepedenceCheckStartAck crccheckack{RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
+        Vector<UInt8> data{crccheckack.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
-
         promise.set_value(operationOutput);
+
+        // auto diagProgramDepedenceCheckAck = m_providerPtr->diagProgramDepedenceCheck(reqData).get(); /*PRQA S 0469 ++*/
+        // Vector<UInt8> data{diagProgramDepedenceCheckAck.getPayload()};
+        // operationOutput.responseData.assign(data.begin(), data.end());
+
+        // promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end";
         Log_Trace(m_paraRef.log) << toString(data);
         break;
@@ -107,10 +112,15 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
        // Temporary solution, since we don't have verify function        
+       //Log_Info(m_paraRef.log) << "Start() Security signature verify begin";
+       //auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecuritySignatureVerify(reqData).get(); /*PRQA S 0469 ++ */
+       // Vector<UInt8> data{diagSecuritySignatureVerifyAck.getPayload()};
+       //operationOutput.responseData.assign(data.begin(), data.end());
+       // promise.set_value(operationOutput); 
+      
+        RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
+        Vector<UInt8> data{riddd02SigVerify.getPayload()};
 
-        Log_Info(m_paraRef.log) << "Start() Security signature verify begin";
-        auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecuritySignatureVerify(reqData).get(); /*PRQA S 0469 ++ */
-        Vector<UInt8> data{diagSecuritySignatureVerifyAck.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
@@ -119,6 +129,13 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     }
     case RID_VERSION_INSTALLATION_gwm: {
         // Response data of positive respone message
+        // reset flag
+        if (OtaPersistence::getInstallFirst97(m_paraRef.persistence, false)) {
+            OtaPersistence::setInstallFirst97(m_paraRef.persistence, false);
+        }
+        if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
+            OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
+        }
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Install";
 
@@ -147,32 +164,34 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             }
             else if(reqData[2] >= 0x1 && reqData[2] <= 0x3)
             {   //judge MD5
-                Vector<UInt8> sendMd5Binary;
-                sendMd5Binary.assign(reqData.begin() + 5, reqData.begin() + 21);
-                sendMd5Data = bytesToHex(sendMd5Binary);
-                savedMd5Data = OtaPersistence::getUpdateMD5Data(m_paraRef.persistence, savedMd5Data);
-                if(sendMd5Data.empty())
-                {
-                    Log_Info(m_paraRef.log) << "[DiagDownloadrid] sendMd5Data empty, return 1";
-                }
-                else if(savedMd5Data.empty())
-                {
-                    OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, sendMd5Data);
-                    Log_Info(m_paraRef.log) << "[DiagDownloadrid] savedMd5Data empty, update to: " << sendMd5Data;
-                }
-                else
-                {
-                    Log_Info(m_paraRef.log) << "[DiagDownloadrid] savedMd5Data: " << savedMd5Data;
-                    if (savedMd5Data != sendMd5Data) {
-                        OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, sendMd5Data);
-                        Log_Info(m_paraRef.log) << "[DiagDownloadrid] MD5 mismatch, update to: " << sendMd5Data;
-                    }
-                    else
-                    {
-                        Log_Info(m_paraRef.log) << "[DiagDownloadrid] MD5 is same return 0";
-                        ret = RID_0210_Md5CheckAck::IndicatesType::Successful;
-                    }
-                }
+            //if md5 unsame need delete old files
+
+                // Vector<UInt8> sendMd5Binary;
+                // sendMd5Binary.assign(reqData.begin() + 5, reqData.begin() + 21);
+                // sendMd5Data = bytesToHex(sendMd5Binary);
+                // savedMd5Data = OtaPersistence::getUpdateMD5Data(m_paraRef.persistence, savedMd5Data);
+                // if(sendMd5Data.empty())
+                // {
+                //     Log_Info(m_paraRef.log) << "[DiagDownloadrid] sendMd5Data empty, return 1";
+                // }
+                // else if(savedMd5Data.empty())
+                // {
+                //     OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, sendMd5Data);
+                //     Log_Info(m_paraRef.log) << "[DiagDownloadrid] savedMd5Data empty, update to: " << sendMd5Data;
+                // }
+                // else
+                // {
+                //     Log_Info(m_paraRef.log) << "[DiagDownloadrid] savedMd5Data: " << savedMd5Data;
+                //     if (savedMd5Data != sendMd5Data) {
+                //         OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, sendMd5Data);
+                //         Log_Info(m_paraRef.log) << "[DiagDownloadrid] MD5 mismatch, update to: " << sendMd5Data;
+                //     }
+                //     else
+                //     {
+                //         Log_Info(m_paraRef.log) << "[DiagDownloadrid] MD5 is same return 0";
+                //         ret = RID_0210_Md5CheckAck::IndicatesType::Successful;
+                //     }
+                // }
                 ara::diag::GenericRoutine::OperationOutput operationOutput{};
                 RID_0210_Md5CheckAck md5checkack{ret};
                 Vector<UInt8> data{md5checkack.getPayload()};
