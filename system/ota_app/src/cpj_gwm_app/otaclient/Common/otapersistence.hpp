@@ -496,6 +496,19 @@ public:
         const String FLAG{"InstallProgressRebootedFlagField"};
         std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
     }
+    
+    // first 97
+    static Bool getInstallFirst97(const Persistence::Ptr& per, Bool defaultValue)
+    {
+        const String FLAG{"InstallFirst97FlagField"};
+        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+    }
+
+    static void setInstallFirst97(const Persistence::Ptr& per, Bool value)
+    {
+        const String FLAG{"InstallFirst97FlagField"};
+        std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
+    }
 
     static void setUpdateMD5Data(const Persistence::Ptr& per, const String& value)
     {
