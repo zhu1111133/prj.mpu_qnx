@@ -13,7 +13,7 @@ namespace diagapp {
 constexpr auto kPollTimeout = std::chrono::milliseconds(25000);
 constexpr auto kPollInterval = std::chrono::milliseconds(10);
 
-static bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
+bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
                                    std::vector<uint8_t>& response_msg,
                                    ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode>& promise)
 {
@@ -85,7 +85,7 @@ static bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_ms
     return true;
 }
 
-static bool SetPositiveResponse(std::vector<uint8_t>& response_msg,
+bool SetPositiveResponse(std::vector<uint8_t>& response_msg,
                          std::size_t payloadLen,
                          ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode>& promise)
 {
