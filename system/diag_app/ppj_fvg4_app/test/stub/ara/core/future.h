@@ -10,8 +10,12 @@ namespace core {
 template<typename T, typename E = ErrorCode>
 class Future {
 public:
-    Future() = default;
+    Future() : valid_(true) {}
     
+    bool valid() const { return valid_; }
+    
+private:
+    bool valid_ = true;
 };
 
 } // namespace core
