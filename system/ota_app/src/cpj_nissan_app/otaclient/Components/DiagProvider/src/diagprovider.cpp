@@ -1307,7 +1307,7 @@ void DiagProvider::safeMapErase(SeqId seqId)
 
 UInt8 DiagProvider::getInstallProgress() const
 {
-    if (m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kIdle)
+    if (m_DiagProviderFOTAStatus != DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress)
     {
         return 0;
     }
