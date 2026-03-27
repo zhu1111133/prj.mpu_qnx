@@ -40,7 +40,7 @@
                           <SDG GID="VRTE">
                             <SDG GID="dependencies">
                               <SD GID="RUNNING">arapipcd</SD>
-                              <SD GID="RUNNING">dlt_daemon</SD>
+                              <!-- <SD GID="RUNNING">dlt_daemon</SD> -->
                             </SDG>
                             <SD GID="uid">0</SD>
                             <SD GID="gid">0</SD>
@@ -95,11 +95,11 @@
                         </PROCESS-TO-MACHINE-MAPPING>
                       </PROCESS-TO-MACHINE-MAPPINGS>
                     </PROCESS-TO-MACHINE-MAPPING-SET>
-                    <DLT-APPLICATION-TO-PROCESS-MAPPING>
-                      <SHORT-NAME>DltApplication_SIGW_Mapping</SHORT-NAME>
+                    <!-- <DLT-APPLICATION-TO-PROCESS-MAPPING>
+                      <SHORT-NAME>DltApplication_SIGWTosomeip_domain_gatewayMapping</SHORT-NAME>
                       <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/RB/VRTE/Machines/FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu/DltApplication_SIGW</DLT-APPLICATION-REF>
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
-                    </DLT-APPLICATION-TO-PROCESS-MAPPING>
+                    </DLT-APPLICATION-TO-PROCESS-MAPPING> -->
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -120,10 +120,10 @@
                           <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                           <VALUE>/opt/vrte/rb-com/etc/ecu-cfg</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
-                        <TAG-WITH-OPTIONAL-VALUE>
+                        <!-- <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>DLT_PIPE_DIR</KEY>
                           <VALUE>/data/vrte_dlt</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE> -->
                       </ENVIRONMENT-VARIABLES>
                       <SCHEDULING-POLICY>SCHED_FIFO</SCHEDULING-POLICY>
                       <SCHEDULING-PRIORITY>10</SCHEDULING-PRIORITY>
@@ -134,7 +134,7 @@
                     </STARTUP-CONFIG>
                   </ELEMENTS>
                 </AR-PACKAGE>
-                <AR-PACKAGE>
+                <!-- <AR-PACKAGE>
                   <SHORT-NAME>DltContextToPortPrototypeMappings</SHORT-NAME>
                   <ELEMENTS>
                     <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
@@ -162,10 +162,10 @@
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
                     </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
                   </ELEMENTS>
-                </AR-PACKAGE>
+                </AR-PACKAGE> -->
               </AR-PACKAGES>
             </AR-PACKAGE>
-            <AR-PACKAGE>
+            <!-- <AR-PACKAGE>
               <SHORT-NAME>DltContexts</SHORT-NAME>
               <ELEMENTS>
                 <DLT-CONTEXT>
@@ -184,7 +184,7 @@
                   <CONTEXT-ID>GGCR</CONTEXT-ID>
                 </DLT-CONTEXT>
               </ELEMENTS>
-            </AR-PACKAGE>
+            </AR-PACKAGE> -->
           </AR-PACKAGES>
         </AR-PACKAGE>
       </AR-PACKAGES>
