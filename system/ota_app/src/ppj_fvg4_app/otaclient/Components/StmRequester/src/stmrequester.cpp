@@ -438,8 +438,8 @@ void StmRequester::funcSystemRebootReq(const Message& msg)
     // std::ignore = m_ecu_resetProxy->CustomResetRequest.Set(set_SysMode);
     
     // ECU reset temp solution for SW install post steps
-    Log_Info(m_paraRef.log) << "Sleep 3s and request reset.";
-    std::this_thread::sleep_for(std::chrono::seconds(3));
+    Log_Info(m_paraRef.log) << "Sleep 1s and request reset.";
+    std::this_thread::sleep_for(std::chrono::seconds(1));
     system("reboot");
 }
 
