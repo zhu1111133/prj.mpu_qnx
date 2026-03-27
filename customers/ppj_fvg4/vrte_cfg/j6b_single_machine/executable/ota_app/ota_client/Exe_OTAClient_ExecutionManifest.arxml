@@ -44,8 +44,8 @@
                   <ADMIN-DATA>
                     <SDGS>
                       <SDG GID="VRTE">
-                        <SD GID="uid">0</SD>
-                        <SD GID="gid">0</SD>
+                        <SD GID="uid">2023</SD>
+                        <SD GID="gid">2023</SD>
                       </SDG>
                     </SDGS>
                   </ADMIN-DATA>
