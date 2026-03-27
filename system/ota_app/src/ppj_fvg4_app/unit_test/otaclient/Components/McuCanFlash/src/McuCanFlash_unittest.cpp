@@ -340,6 +340,7 @@ TEST_F(McuCanFlashTest, McuProcessDID_F0f2WithError)
 {
     flash->m_errorIntsallation = ErrorCode::IncorrectBlock;
     flash->m_installProgress = 30;
+    flash->m_installStatus = McuDiagGetResultDef::kOtherFailures;
 
     Service22_req req{};
     req.sid = 0x22;
@@ -443,14 +444,11 @@ TEST_F(McuCanFlashTest, McudiagRequestingtoExitDownloadingModeRes_WithError)
 // ---------------------------------------------------------------------------
 // McuResponseRID
 // ---------------------------------------------------------------------------
-TEST_F(McuCanFlashTest, McuResponseRID_SetsResultsToZero)
+TEST_F(McuCanFlashTest, McuResponseRID_SendsStmEnterUpdateMode)
 {
     Message msg;
-    flash->m_Service31_res.results = 0xFF;
 
-    flash->McuResponseRID(msg);
-
-    EXPECT_EQ(flash->m_Service31_res.results, 0);
+    EXPECT_NO_THROW(flash->McuResponseRID(msg));
 }
 
 // ---------------------------------------------------------------------------

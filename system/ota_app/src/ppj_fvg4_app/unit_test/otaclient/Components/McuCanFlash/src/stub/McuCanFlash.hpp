@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <condition_variable>
 #include <cstdint>
 #include <cstring>
 #include <functional>
@@ -156,6 +157,7 @@ enum class EventId : UInt32 {
     EventFunctionManager = 1,
     EventDiagProvider = 2,
     EventStmRequester = 3,
+    EventSecRequester = 4,
     EventMcuCanFlash = 10
 };
 
@@ -167,6 +169,7 @@ enum class MsgId : UInt16 {
     kDiagUpgradeStart = 0x0060,
     kDiagGetResultInd = 0x0061,
     kStmEnterUpdateMode = 0x0050,
+    kDiagSecurityVerify = 0x0063,
 };
 
 enum class MsgType : UInt8 {
@@ -192,6 +195,7 @@ enum class ErrorCode : UInt16 {
     UpgradeTimeout = 1006,
     ActivationFailed = 2000,
     DeployFailed = 2001,
+    SecuritySignatureValueError = 3000,
 };
 
 struct MessageInfo {
@@ -259,6 +263,8 @@ protected:
 namespace ota_paths {
 const String BASE_DIR = "/tmp/ota_test";
 const String SW_PACKAGE_PATH = BASE_DIR + "/update.zip";
+const String SECURE_CONTAINER_PATH = BASE_DIR + "/update_enc_signed.zip";
+const String SECURE_DECRYPT_CONTAINER_PATH = BASE_DIR + "/update_dec.zip";
 }  // namespace ota_paths
 
 // ============================================================================
@@ -406,6 +412,7 @@ using McuDiagGetResultDef = enum class McuDiagGetResultDef : uint8_t {
     kRevertSucceed = 0x0B,
     kOtherFailures = 0xFE,
     kInvalid = 0xFF,
+    SignatureFail = 0x10,
 };
 
 class Service34_req {
@@ -482,6 +489,40 @@ public:
     uint8_t results = 0x22;
 };
 
+constexpr uint16_t RID_DD03 = 0xdd03;
+static constexpr uint16_t DID_F0F2 = 0xf0f2;
+constexpr int SMP_4KB_LEN = 1024 * 4;
+constexpr unsigned SMP_SLEEP_1S = 1u;
+constexpr int RES_TIMEOUT_VAL = 1000;
+constexpr const char* SMP_CFG_FILE = "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json";
+
+struct service_context_t {
+    uint32_t package_size;
+    const char* ipcfhal_config;
+};
+
+class OtaPersistence {
+public:
+    static UInt8 getSecureBootMode(const Persistence::Ptr&, UInt8 d) { return d; }
+};
+
+class DiagSecurityVerifyReq : public Message {};
+class DiagSecurityVerifyRes : public Message {
+public:
+    enum class SecurityVerifyResult : uint8_t {
+        E_SUCCESS = 0,
+        E_ProcessSecureContainerHeader_FAIL,
+        E_VerifySecureHeaderCrc_FAIL,
+        E_ExtractSecureHeaderEcdsa_FAIL,
+        E_ExtractIvFromSecureHeader_FAIL,
+        E_ExtractContainerHashFromSecureHeader_FAIL,
+        E_SignatureVerifyResult_FAIL,
+        E_AesDecryptResult_FAIL
+    };
+    explicit DiagSecurityVerifyRes(SecurityVerifyResult = SecurityVerifyResult::E_SUCCESS) {}
+    SecurityVerifyResult getSecurityVerifyResult() const { return SecurityVerifyResult::E_SUCCESS; }
+};
+
 // ============================================================================
 // McuCanFlash class (matching real header layout)
 // ============================================================================
@@ -524,6 +565,7 @@ private:
     void processService37(void);
     void McuProcessDID(void);
     void McuResponseDID(Message& msg);
+    void reset();
     uint32_t Ser34_request_size;
     uint32_t Total_Size_recived;
     Service34_res m_Service34_res;
@@ -541,7 +583,19 @@ private:
 private:
     ComponentParameterRef& m_paraRef;
     Bool m_stopQuery{false};
+    bool secRequesterResponseReceived{false};
+    uint8_t secResult{0};
     std::thread m_queryThread{};
+    std::mutex secRequesterMutex;
+    std::condition_variable secRequesterConditionVariable;
+    service_context_t g_ctx{SMP_4KB_LEN, SMP_CFG_FILE};
+    ipcfhal_chan_t ipcf_generic_ch;
+    bool flag_initialized{false};
+    ipcfhal_chan_t ipcf_generic_ch_tx;
+    bool flag_initialized_tx{false};
+    std::atomic<std::uint8_t> g_reply_received{0};
+    static constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
+    std::atomic<bool> g_ipc_is_ready{false};
 };
 
 }  // namespace otaclient
