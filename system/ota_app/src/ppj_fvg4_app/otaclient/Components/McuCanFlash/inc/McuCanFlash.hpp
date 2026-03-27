@@ -19,7 +19,6 @@
 
 #ifndef MCUCANFLASH_HPP
 #define MCUCANFLASH_HPP
-// PRQA S 2427 EOF # Direct use of fundamental type required by HAL interface
 #include "typesdefine.hpp"
 #include "componentParameterRef.hpp"
 #include "eventservice.hpp"
@@ -55,19 +54,19 @@ using swupdate::per::Persistence;
 #pragma pack(1)
 #pragma pack(pop)
 
-constexpr Int32 SMP_1KB_LEN = 1024; /**< sample send and recv data length */
-constexpr Int32 SMP_4KB_LEN = 1024 * 4; /**< sample send and recv data length */
-constexpr Int32 PAYLOAD_LENGTH = 4;
-constexpr Int32 SMP_TIMEOUT_VAL = 1000; /**< sample recv timeout value */
-constexpr UInt32 SMP_SLEEP_1S = 1u; /**< sample sleep 1s */
-constexpr UInt32 SMP_SLEEP_10S = 10u; /**< sample sleep 10s */
-constexpr UInt32 SMP_100CNT = 100u; /**< sample 100 counts */
-constexpr Int32 SMP_CHAN_NUM = 2; /**< sample channel number */
-constexpr Int32 SMP_THREAD_NUM_IPC = 2; /**< sample thread number */
-constexpr Int32 SMP_THREAD_NUM_MAX = 2; /**< sample thread number */
-constexpr Int32 SMP_ROLL_POS = 4; /**< sample rolling count position */
-constexpr const char* SMP_CFG_FILE = "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json"; // PRQA S 2427 # const char* required for string literal
-constexpr Int32 RES_TIMEOUT_VAL = 1000; /**< recv timeout value */
+constexpr int SMP_1KB_LEN = 1024; /**< sample send and recv data length */
+constexpr int SMP_4KB_LEN = 1024 * 4; /**< sample send and recv data length */
+constexpr int PAYLOAD_LENGTH = 4;
+constexpr int SMP_TIMEOUT_VAL = 1000; /**< sample recv timeout value */
+constexpr unsigned SMP_SLEEP_1S = 1u; /**< sample sleep 1s */
+constexpr unsigned SMP_SLEEP_10S = 10u; /**< sample sleep 10s */
+constexpr unsigned SMP_100CNT = 100u; /**< sample 100 counts */
+constexpr int SMP_CHAN_NUM = 2; /**< sample channel number */
+constexpr int SMP_THREAD_NUM_IPC = 2; /**< sample thread number */
+constexpr int SMP_THREAD_NUM_MAX = 2; /**< sample thread number */
+constexpr int SMP_ROLL_POS = 4; /**< sample rolling count position */
+constexpr const char* SMP_CFG_FILE = "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json"; // need to be checked
+constexpr int RES_TIMEOUT_VAL = 1000; /**< recv timeout value */
 
 enum class McuDiagHanderRequestSequence : UInt8
 {
@@ -105,8 +104,8 @@ class Service34_req{
 class Service34_res{
 /* PRQA S 2324 ++ */ // QAC suppression: see line 109
     public:
-	uint8_t sid_resp =0x74;
-    uint8_t nrc = 0;    
+    uint8_t sid_resp =0x74;
+    uint8_t nrc;    
 };
 class Service36_req{
     public:
@@ -119,8 +118,8 @@ class Service36_res{
     public:
     /* PRQA S 2324 ++ */ // QAC suppression: see line 121
     uint8_t sid_resp =0x76;
-    uint8_t blockSize = 0;
-    uint8_t nrc = 0;    
+    uint8_t blockSize;
+    uint8_t nrc;    
 };
 
 class Service37_req{
@@ -132,9 +131,9 @@ class Service37_req{
 
 class Service37_res{
     public:
-	uint8_t sid_resp =0x77;
-    uint8_t nrc = 0;     
-/* PRQA S 1800 ++ */
+    uint8_t sid_resp =0x77;
+    uint8_t nrc;     
+/* PRQA S 1800 ++ */ // QAC suppression: see line 144
 };
 class Service22_req{
     public:
@@ -147,10 +146,10 @@ class Service22_req{
 class Service22_res{
     public:
     uint8_t sid_res =0x62;
-	uint16_t did=0xf0f2; 
-    uint8_t status = 0;
-/* PRQA S 1800 ++ */
-    uint8_t progress = 0;
+    uint16_t did=0xf0f2; 
+    uint8_t status;
+    /* PRQA S 1800 ++ */ // QAC suppression: see line 163
+    uint8_t progress;
 };
 
 class Service31_req{
@@ -171,8 +170,9 @@ class Service31_res{
     public:
     uint8_t sid_res =0x71;
     uint8_t SubID=0x1;
-	uint16_t RID=0xdd03; 
-    uint8_t results = 0;// 0- Sucessful or other than failure
+    uint16_t RID=0xdd03; 
+    uint8_t results;// 0- Sucessful or other than failure
+    /* PRQA S 2324 ++ */ // QAC suppression: see line 178, 179, 180
 };
 
 class ServiceDefault_res{
@@ -187,9 +187,9 @@ static constexpr uint16_t DID_F0F2 = 0xf0f2;
 
 
     struct th_arg_t {
-        Int32 num; // thread number
+        int num; // thread number
         bool is_running; // running status
-        const char *device; // ShareMeM or IPC device name // PRQA S 2427 # const char* required for C string
+        const char *device; // ShareMeM or IPC device name
     };
 
     struct service_context_t {
@@ -260,7 +260,7 @@ private:
     Service22_res m_Service22_res;
     McuDiagHanderRequestSequence m_diagRequestSeq{McuDiagHanderRequestSequence::kStateInit};
     McuDiagGetResultDef m_installStatus{McuDiagGetResultDef::kInstalling};
-    ErrorCode m_errorIntsallation{ErrorCode::Ok};
+    ErrorCode m_errorIntsallation;
     uint8_t m_installProgress{0};
     Vector<UInt8> data;
     uint8_t ConvertToCustomerError(ErrorCode errorCode);

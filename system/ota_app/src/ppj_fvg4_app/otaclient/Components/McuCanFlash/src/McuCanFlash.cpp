@@ -27,28 +27,29 @@
 /******************************************************************************/
 /*----------------------------------Includes----------------------------------*/
 /******************************************************************************/
+/* PRQA S 1060 ++ */
 /* PRQA S 1014 ++ */
+#include <sys/time.h>
 #include <unistd.h>
-#include <cstdio>
-#include <cstring>
+#include <stdio.h>
+#include <string.h>
 #include <getopt.h>
 #include <pthread.h>
 #include <semaphore.h>
 #include <signal.h>
-#include <cstdint>
+#include <stdint.h>
 /* PRQA S 4823 ++ */
 /* PRQA S 1061 ++ */ // qacpp-7.1.0:1061 suppression at line 41, 43
 
-#include <cstdlib>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "udsmessage.hpp"
 #include "message_diag.hpp"
 #include "otaclientpath.hpp"
 
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
-
-// PRQA S 3803 EOF # Return value of memcpy intentionally unused
-// PRQA S 2427, 3000, 3080, 3082, 3230, 3705, 3804, 4018, 4051, 4102, 4207, 4212, 4283, 4290, 5017, 5186 EOF # 2427 fundamental type required by HAL; 3000 signed/unsigned conversion in HAL calls; 3080 old-style cast in legacy code; 3082 function-style cast; 3230 unsigned comparison; 3705 pointer arithmetic; 3804 narrowing conversion; 4018 member initialization; 4051 POD member not in initializer list; 4102 POD not explicitly initialized; 4207 POD member not initialized by constructor; 4212 non-inline function in header; 4283 function argument type; 4290 for-loop variable type; 5017 use of memcpy for binary data; 5186 ctime library used for timestamp
 
 namespace bosch
 {
@@ -206,7 +207,7 @@ void McuCanFlash::McuDecodeUDSMsg(){
           ServiceDefault_res l_ServiceDefault_res;
           l_ServiceDefault_res.sid_res = sid;
           l_ServiceDefault_res.results = result;
-          static_cast<void>(ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res)));
+          ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
     };
 
     switch (McuUDSpayload[0]) {
@@ -256,7 +257,7 @@ void McuCanFlash::reset() {
 void McuCanFlash::processService34(void){
     Service34_req Service34_req_data;
     m_Service34_res.nrc =0;
-    static_cast<void>(memcpy(&Service34_req_data, &McuUDSpayload[0],IPCRecivedDataLength));
+    memcpy(&Service34_req_data, &McuUDSpayload[0],IPCRecivedDataLength);
     Log_Debug(m_paraRef.log) << "Service 34 file size"<<Service34_req_data.FileSize;
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
     const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
@@ -297,7 +298,7 @@ void McuCanFlash::processService36(void){
     if (IPCRecivedDataLength < SID_36_MINIUM_DATA_LENGTH_DOWNLOAD && Total_Size_recived >Ser34_request_size) {
         Log_Debug(m_paraRef.log) << "SID_36_MINIUM_DATA_LENGTH_DOWNLOAD";
         m_Service36_res.nrc= uint8_t(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
-        static_cast<void>(ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res)));
+        ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res));
     }
     else {
         if (m_diagRequestSeq == McuDiagHanderRequestSequence::kStateReqTrasferFile || m_diagRequestSeq == McuDiagHanderRequestSequence::kStateTransferData) {
@@ -308,7 +309,7 @@ void McuCanFlash::processService36(void){
             m_Service36_res.nrc= uint8_t(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
             Log_Debug(m_paraRef.log) << "transferData ::kRequestSequenceError";
             m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;
-            static_cast<void>(ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res)));
+            ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res));
             }
         }
 }
@@ -320,7 +321,7 @@ void McuCanFlash::processService37(void){
             if ((IPCRecivedDataLength-1) != 0 && Ser34_request_size != Total_Size_recived) {
                 Log_Error(m_paraRef.log) << "UDSRequestingtoExitDownloadingMode 37 sid length is not zero!";
                 m_Service37_res.nrc= uint8_t(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
-                static_cast<void>(ipc_Mcu_response((uint8_t*) &m_Service37_res, sizeof(m_Service37_res)));
+                ipc_Mcu_response((uint8_t*) &m_Service37_res, sizeof(m_Service37_res));
              }
             else {
                 auto msgPtr = std::make_unique<DiagTransferExitReq>();
@@ -488,30 +489,26 @@ void McuCanFlash::McuProcessDID(void){
 }
 
 void McuCanFlash:: McuResponseDID(Message& msg){
-    try {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagGetResultInd* const diagGetResultInd = dynamic_cast<DiagGetResultInd*>(&msg);
-        if (diagGetResultInd != nullptr) {
-            m_installProgress = diagGetResultInd->installProgress();
-            m_installStatus = static_cast<McuDiagGetResultDef>(diagGetResultInd->installStatus());
-            if(diagGetResultInd->isError() == true){
+  
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const DiagGetResultInd* const diagGetResultInd = dynamic_cast<DiagGetResultInd*>(&msg);
+    if (diagGetResultInd != nullptr) {
+        m_installProgress = diagGetResultInd->installProgress();
+        m_installStatus =McuDiagGetResultDef(diagGetResultInd->installStatus());
+        if(diagGetResultInd->isError() == true){
 
-                m_errorIntsallation = diagGetResultInd->getErrCode();
+            m_errorIntsallation = diagGetResultInd->getErrCode();
+            
+        }
 
-            }
+        Log_Debug(m_paraRef.log) << "Progress:" << static_cast<UInt32>(m_installProgress);
+        Log_Debug(m_paraRef.log) << "Status:" << int(m_installStatus);
+        Log_Debug(m_paraRef.log) << "ErrorCode:" << int(m_errorIntsallation);
 
-            Log_Debug(m_paraRef.log) << "Progress:" << static_cast<UInt32>(m_installProgress);
-            Log_Debug(m_paraRef.log) << "Status:" << static_cast<Int32>(m_installStatus);
-            Log_Debug(m_paraRef.log) << "ErrorCode:" << static_cast<Int32>(m_errorIntsallation);
-
-            }
-            else {
-                Log_Warn(m_paraRef.log) << "not DiagGetResultInd msg";
-            }
-    }
-    catch (...) {
-        Log_Error(m_paraRef.log) << "McuResponseDID unexpected exception";
-    }
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagGetResultInd msg";
+        }
     }  
 
 
