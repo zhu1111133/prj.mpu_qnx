@@ -42,12 +42,15 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
     uint8_t txid = 0;
 
     request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
-    request_msg.push_back(request_data[0]);
-    std::cout << "[INFO] Control DTC setting request data: " << static_cast<int>(request_data[0]) << std::endl;
+    std::uint8_t subfunction_u8 = request_data[0] & 0x7FU;
+    request_msg.push_back(subfunction_u8); // sub-function
+    std::cout << "[INFO] Control DTC setting request data: " << static_cast<int>(subfunction_u8) << std::endl;
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
 
     int result = ipc_request_response(request_msg, response_msg);
+    std::cout << "[INFO] ipc_request_response:" << result << std::endl;
+    std::cout << "[INFO] response_msg 0: " << static_cast<int>(response_msg[0]) << std::endl;
 
     if (result > 0)
     {

@@ -37,19 +37,15 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
 
     ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
     std::vector<uint8_t> request_msg;
-    request_msg.push_back(sid); 
-    for (size_t i = 0; i < request_data.size(); ++i)
-    {
-        request_msg.push_back(request_data[i]);
-        std::cout << "[INFO] Communication Control request data: " << static_cast<int>(request_data[i]) << std::endl;
-    }
+    request_msg.push_back(sid); // service id
+    std::uint8_t subfunction_u8 = request_data[0] & 0x7FU;
+    request_msg.push_back(subfunction_u8); // sub-function
+    request_msg.push_back(request_data[1]); // full communication type
+    std::cout << "[INFO] Communication Control request data: " << static_cast<int>(sid) << " " << static_cast<int>(subfunction_u8) << " " << static_cast<int>(request_data[1]) << std::endl;
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
     const int result = ipc_request_response(request_msg, response_msg);
-    if (result != 0)
-    {
-        std::cout << "ipc_request_response:" << result << std::endl;
-    }
+    std::cout << "[INFO] ipc_request_response:" << result << std::endl;
 
     if (result > 0)
     {
