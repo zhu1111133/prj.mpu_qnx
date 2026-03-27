@@ -32,27 +32,44 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
 {
-   std::ignore = sid;
-   std::ignore = meta_info;
-   std::ignore = cancellation_handler;
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
 
-   ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
+    ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
+    std::vector<uint8_t> request_msg;
+    request_msg.push_back(sid); 
+    for (size_t i = 0; i < request_data.size(); ++i)
+    {
+        request_msg.push_back(request_data[i]);
+        std::cout << "[INFO] Communication Control request data: " << static_cast<int>(request_data[i]) << std::endl;
+    }
 
-    if (request_data.size() > 0) 
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    const int result = ipc_request_response(request_msg, response_msg);
+    if (result != 0)
     {
-        const std::vector<std::uint8_t> reqData{request_data.begin(), request_data.end()};
-        std::vector<uint8_t> response;
-        response.push_back(reqData[0]);
-        
-        ara::diag::GenericUDSService::OperationOutput output;
-        output.responseData = response;
-        
-        promise.set_value(output);
-        return promise.get_future();
-    } 
-    else 
+        std::cout << "ipc_request_response:" << result << std::endl;
+    }
+
+    if (result > 0)
     {
-        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
+        if(response_msg[ARRAY_INDEX_0] == NRC_31)
+        {
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
+            return promise.get_future();
+        }
+        else
+        {
+            // Positive response 
+            ara::diag::GenericUDSService::OperationOutput output;
+            output.responseData = {response_msg[0]};
+            promise.set_value(output);
+            return promise.get_future();
+        }
+    }
+    else
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         return promise.get_future();
     }
 }

@@ -32,26 +32,53 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
 {
-   std::ignore = sid;
-   std::ignore = meta_info;
-   std::ignore = cancellation_handler;
+    std::ignore = sid;
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
 
-   ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
+    ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
 
-    if (request_data.size() > 0) 
+    std::vector<uint8_t> request_msg;
+    uint8_t txid = 0;
+
+    request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
+    request_msg.push_back(request_data[0]);
+    std::cout << "[INFO] Control DTC setting request data: " << static_cast<int>(request_data[0]) << std::endl;
+
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
+
+    int result = ipc_request_response(request_msg, response_msg);
+
+    if (result > 0)
     {
-        const std::vector<std::uint8_t> reqData{request_data.begin(), request_data.end()};
-        std::vector<uint8_t> response;
-        response.push_back(reqData[0]);
+        txid = response_msg[1];
 
+        while (response_msg[0] == NRC_78)
+        {
+            std::vector<uint8_t> poll_msg;
+            poll_msg.push_back(SID_CONTROL_DTC);
+            poll_msg.push_back(txid);
+            response_msg.resize(MAX_RESP_BUFFER_SIZE);
+            int poll_result = ipc_request_response(poll_msg, response_msg);
+            std::ignore = poll_result;
+            if (response_msg[0] == NRC_78)
+            {
+                // Still pending
+                std::this_thread::sleep_for(std::chrono::milliseconds(10));
+            }
+            else if (response_msg[0] == POS_RESP_CONTROL_DTC)
+            {
+                break;
+            }
+        }
         ara::diag::GenericUDSService::OperationOutput output;
-        output.responseData = response;
+        output.responseData = {request_data[0]};
         promise.set_value(output);
         return promise.get_future();
-    } 
-    else 
+    }
+    else
     {
-        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         return promise.get_future();
     }
 }
