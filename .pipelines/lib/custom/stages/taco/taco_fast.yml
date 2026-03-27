@@ -104,9 +104,9 @@ stages:
 
         - job: taco_${{ parameters.VARIANT.name }}_fetch
           timeoutInMinutes: 120
-          dependsOn: 
-            - SendHealthKPI
-            - manual_trigger_ct_${{ fast_variant }}
+          # dependsOn: 
+          #   - SendHealthKPI
+          #   - manual_trigger_ct_${{ fast_variant }}
           variables:
             - ${{ each job in parameters.workflowExecutionDynamicJobs }}:
                 - name: fast_targets_${{ parameters.VARIANT.name }}_${{ job }}
@@ -130,26 +130,26 @@ stages:
                   - ${{ each job in parameters.workflowExecutionDynamicJobs }}:
                       fast_targets_${{ parameters.VARIANT.name }}_${{ job }}: $(fast_targets_${{ parameters.VARIANT.name }}_${{ job }})
 
-        - job: publish_smoke_reports
-          displayName: "Upload Smoke Test Reports"
-          dependsOn: SendHealthKPI
-          condition: and( succeeded(), eq(${{ parameters.VARIANT.taco.smoketest_upload }}, true) )
-          pool:
-            name: pfint_testbench
-          steps:
-            - checkout: none
-              displayName: "Skip Repository Checkout"
+        # - job: publish_smoke_reports
+        #   displayName: "Upload Smoke Test Reports"
+        #   dependsOn: SendHealthKPI
+        #   condition: and( succeeded(), eq(${{ parameters.VARIANT.taco.smoketest_upload }}, true) )
+        #   pool:
+        #     name: pfint_testbench
+        #   steps:
+        #     - checkout: none
+        #       displayName: "Skip Repository Checkout"
 
-            - task: PublishBuildArtifacts@1
-              displayName: "Upload Smoke Reports to Azure Artifacts"
-              inputs:
-                PathtoPublish: "C:/Smoke_Test_Reports"
-                ArtifactName: "Smoke_Test_Reports"
-                publishLocation: "Container"
+        #     - task: PublishBuildArtifacts@1
+        #       displayName: "Upload Smoke Reports to Azure Artifacts"
+        #       inputs:
+        #         PathtoPublish: "C:/Smoke_Test_Reports"
+        #         ArtifactName: "Smoke_Test_Reports"
+        #         publishLocation: "Container"
 
-            - task: PublishBuildArtifacts@1
-              displayName: "Upload Flash Reports to Azure Artifacts"
-              inputs:
-                PathtoPublish: "C:/Flash_Reports"
-                ArtifactName: "Flash_Reports"
-                publishLocation: "Container"
+        #     - task: PublishBuildArtifacts@1
+        #       displayName: "Upload Flash Reports to Azure Artifacts"
+        #       inputs:
+        #         PathtoPublish: "C:/Flash_Reports"
+        #         ArtifactName: "Flash_Reports"
+        #         publishLocation: "Container"
