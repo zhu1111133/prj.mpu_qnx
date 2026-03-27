@@ -167,7 +167,9 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     registerEventCallback(MsgId::kDiagVehicleStatusCheck,
                           std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagSecurityVerify,
-                          std::bind(&DiagProvider::diagSecurityVerifyRes, this, std::placeholders::_1));
+                          std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagMd5Check,
+                          std::bind(&DiagProvider::diagFileMd5ValidationRes, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
 {
@@ -815,17 +817,18 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
 {
     STUB;
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagVerifyRes* const diagVerifyRes = dynamic_cast<DiagVerifyRes*>(&msg);
-        if (diagVerifyRes != nullptr) {
-            RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType type{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
-            if (!diagVerifyRes->getVerifyResult()) {
+        const DiagSecurityVerifyRes* const diagSecurityVerifyRes = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
+        if (diagSecurityVerifyRes != nullptr) {
+            RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType type{
+                RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
+ 
+            if (diagSecurityVerifyRes->getSecurityVerifyResult() != 
+                DiagSecurityVerifyRes::SecurityVerifyResult::E_SUCCESS) {
                 type = RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::OEMSignatureFails;
             }
-
+ 
             const RID_DD02_SecuritySignatureVerifyStartAck dd02SecuritySignatureVerifyStartAck{type};
             auto pr = safeMapAt(msg.getSeqId());
-            //Promise<RID_DD02_SecuritySignatureVerifyStartAck>* const p = pr.get<Promise<RID_DD02_SecuritySignatureVerifyStartAck>>();
             auto* p = &ara::core::get<ara::core::Promise<RID_DD02_SecuritySignatureVerifyStartAck, ara::core::ErrorCode>>(pr);  
             if (nullptr != p) {
                 p->set_value(dd02SecuritySignatureVerifyStartAck);
@@ -836,7 +839,7 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
             }
         }
         else {
-            Log_Warn(m_paraRef.log) << "not DiagVerifyRes msg";
+            Log_Warn(m_paraRef.log) << "not DiagSecurityVerifyRes msg";
         }
     }
     else {
@@ -891,6 +894,21 @@ void DiagProvider::diagFileMd5ValidationRes(Message& msg)
             auto* p = &ara::core::get<ara::core::Promise<RID_0211_CRCCheckAck, ara::core::ErrorCode>>(pr);
             if (nullptr != p) {
                 p->set_value(fileMD5ValidationAck);
+                safeMapErase(msg.getSeqId());
+            }
+            else {
+                Log_Error(m_paraRef.log) << "This error will block the Response";
+            }
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagMd5Res msg";
+        }
+    }
+    else {
+        Log_Error(m_paraRef.log) << "msg error";
+    }
+}
+
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
 {

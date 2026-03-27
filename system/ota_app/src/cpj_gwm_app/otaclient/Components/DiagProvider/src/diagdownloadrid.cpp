@@ -29,7 +29,7 @@
 #include <cstdint>
 
 extern uint64_t updateFileSize;
-static std::string s_sendMd5Data;
+// static std::string s_sendMd5Data;
 
 // PRQA S 5003, 2442 EOF
 // PRQA S 2442, 5003 EOF
@@ -58,6 +58,42 @@ inline std::string bytesToHex(const bosch::bsw::Vector<bosch::bsw::UInt8>& data)
         out << std::setw(2) << static_cast<unsigned int>(byte);
     }
     return out.str();
+}
+
+bosch::bsw::UInt8 getSecureBootStatus()
+{
+    const char* path = "/sys/class/boardinfo/cmdline";
+    std::ifstream file(path);
+
+    if (!file.is_open()) {
+        return 2;
+    }
+
+    std::string cmdline;
+    std::getline(file, cmdline);
+    file.close();
+
+    const std::string key = "hobotboot.secureboot=";
+    size_t pos = cmdline.find(key);
+    if (pos == std::string::npos) {
+        return 3;
+    }
+
+    size_t val_pos = pos + key.length();
+    if (val_pos >= cmdline.size()) {
+        return 4;
+    }
+
+    char c = cmdline[val_pos];
+    if (c == '0') {
+        return 0;
+    }
+    else
+    {
+        return 1;
+    }
+
+    return 5;
 }
 
 }  // namespace
@@ -116,19 +152,27 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
        // Temporary solution, since we don't have verify function        
-       Log_Info(m_paraRef.log) << "Start() Security signature verify begin";
-       auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecuritySignatureVerify(reqData).get(); /*PRQA S 0469 ++ */
-       Vector<UInt8> data{diagSecuritySignatureVerifyAck.getPayload()};
-       operationOutput.responseData.assign(data.begin(), data.end());
-       promise.set_value(operationOutput); 
-      
-        // RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
-        // Vector<UInt8> data{riddd02SigVerify.getPayload()};
+        Log_Info(m_paraRef.log) << "Start() Security signature verify begin";
+        const UInt8 SecureBootMode = getSecureBootStatus();
+        Log_Info(m_paraRef.log) << "Start() Security signature get SecureBootMode"<< static_cast<int>(SecureBootMode);
+        if(SecureBootMode != 1U)
+        {
+            Log_Info(m_paraRef.log) << "Start() non-secure boot mode";
+            RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
+            Vector<UInt8> data{riddd02SigVerify.getPayload()};
 
-        // operationOutput.responseData.assign(data.begin(), data.end());
-        // promise.set_value(operationOutput);
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+        } else {
+            Log_Info(m_paraRef.log) << "Start() secure boot mode";
+            auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecuritySignatureVerify(reqData).get(); /*PRQA S 0469 ++ */
+            Vector<UInt8> data{diagSecuritySignatureVerifyAck.getPayload()};
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput); 
+        }
+
         Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
-        Log_Trace(m_paraRef.log) << toString(data);
+        // Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
     case RID_VERSION_INSTALLATION_gwm: {
@@ -174,7 +218,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
                 Vector<UInt8> sendMd5Binary;
                 sendMd5Binary.assign(reqData.begin() + 5, reqData.begin() + 21);
                 sendMd5Data = bytesToHex(sendMd5Binary);
-                s_sendMd5Data = sendMd5Data.c_str();
+                // s_sendMd5Data = sendMd5Data.c_str();
                 savedMd5Data = OtaPersistence::getUpdateMD5Data(m_paraRef.persistence, savedMd5Data);
                 if(sendMd5Data.empty())
                 {
@@ -258,8 +302,11 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         {
             if(updateFileSize > 0x1400000)
             {
-                OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, s_sendMd5Data.c_str());
-                Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC check: update.zip, set MD5: " << s_sendMd5Data;
+                Vector<UInt8> sendMd5Binary;
+                sendMd5Binary.assign(reqData.begin(), reqData.begin() + 16);
+                String sendMd5Data = bytesToHex(sendMd5Binary);
+                OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, sendMd5Data.c_str());
+                Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC check: update.zip, set crc MD5: " << sendMd5Data;
             }
             else
             {
