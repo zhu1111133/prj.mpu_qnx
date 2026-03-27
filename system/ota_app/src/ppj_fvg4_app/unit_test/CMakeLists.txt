@@ -213,6 +213,7 @@ add_gtest_rabbit(
     LIBRARIES
         ppj_fvg4_app_secrequester_ut_test
         int::unittest_settings
+        z
 )
 
 add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_SecRequester_Tests)

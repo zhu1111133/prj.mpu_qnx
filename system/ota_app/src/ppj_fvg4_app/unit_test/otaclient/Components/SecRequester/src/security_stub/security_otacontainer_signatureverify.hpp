@@ -51,7 +51,9 @@ std::vector<uint8_t> read_file_data(ComponentParameterRef& m_paraRef,
 EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
                                                const uint8_t* sig, size_t siglen,
                                                const uint8_t* tbs, size_t tbslen,
-                                               const uint8_t* key, size_t keylen);
+                                               const uint8_t* key, size_t keylen,
+                                               const char* key_path,
+                                               const char* key_name);
 
 uint8_t calculateHash(ComponentParameterRef& m_paraRef,
                       const std::string& file_path,

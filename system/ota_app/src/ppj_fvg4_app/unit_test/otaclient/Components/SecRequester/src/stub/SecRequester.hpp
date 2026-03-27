@@ -1,6 +1,7 @@
 #ifndef SECREQUESTER_HPP
 #define SECREQUESTER_HPP
 
+#include <array>
 #include <cstdint>
 #include <chrono>
 #include <functional>
@@ -30,6 +31,8 @@ using Int32 = std::int32_t;
 using String = std::string;
 template <typename T>
 using Vector = std::vector<T>;
+template <typename T, std::size_t N>
+using Array = std::array<T, N>;
 using Thread = std::thread;
 
 namespace swupdate {
@@ -63,6 +66,7 @@ enum class EventId : UInt32 {
 enum class MsgId : UInt16 {
     kError = 0,
     kDiagVerifyCheck = 0x0062,
+    kDiagSecurityVerify = 0x0063,
 };
 
 enum class MsgType : UInt8 {
@@ -96,6 +100,7 @@ public:
     using Ptr = std::shared_ptr<Event>;
     bool setMsgId(const Message&) { return true; }
     void sendEvent(EventId, std::unique_ptr<Message>) {}
+    void sendEvent(SeqId, EventId, std::unique_ptr<Message>) {}
     void sendEvent(SeqId, UInt32, std::unique_ptr<Message>) {}
 };
 
@@ -121,6 +126,11 @@ protected:
 };
 
 }  // namespace app
+
+namespace utl {
+inline bool deleteFile(const std::string&) { return true; }
+}  // namespace utl
+
 }  // namespace swupdate
 
 namespace otaclient {
@@ -158,6 +168,27 @@ namespace bosch {
 namespace bsw {
 namespace otaclient {
 
+class OtaPersistence {
+public:
+    static bool getDummySecurityContainer(swupdate::per::Persistence::Ptr&, UInt8) { return false; }
+};
+
+class DiagSecurityVerifyRes : public swupdate::com::Message {
+public:
+    enum class SecurityVerifyResult : uint8_t {
+        E_SUCCESS = 0,
+        E_ProcessSecureContainerHeader_FAIL,
+        E_VerifySecureHeaderCrc_FAIL,
+        E_ExtractSecureHeaderEcdsa_FAIL,
+        E_ExtractIvFromSecureHeader_FAIL,
+        E_ExtractContainerHashFromSecureHeader_FAIL,
+        E_SignatureVerifyResult_FAIL,
+        E_AesDecryptResult_FAIL
+    };
+    explicit DiagSecurityVerifyRes(SecurityVerifyResult = SecurityVerifyResult::E_SUCCESS) {}
+    SecurityVerifyResult getSecurityVerifyResult() const { return SecurityVerifyResult::E_SUCCESS; }
+};
+
 class SecRequester : public EventService {
 public:
     using Ptr = std::unique_ptr<SecRequester>;
@@ -172,7 +203,36 @@ public:
     ComponentParameterRef& m_paraRef;
 
 private:
+    static constexpr std::size_t kSecureHeaderSizeBytes{4096U};
+    static constexpr std::size_t kSecurePayloadCopyBufferSizeBytes{4096U};
+    static constexpr std::size_t kSecureHeaderCrcSizeBytes{4U};
+    static constexpr std::size_t kSecureHeaderEcdsaSizeBytes{351U};
+    static constexpr std::size_t kSecureHeaderIvSizeBytes{16U};
+    static constexpr std::size_t kSecureHeaderContainerHashSizeBytes{32U};
+    static constexpr std::size_t kSecureHeaderIvOffsetBytes{0xF00U};
+    static constexpr std::size_t kSecureHeaderContainerHashOffsetBytes{0xE00U};
+
+    bool SecureContainerPreprocess(const String& container_file_path,
+                                   const String& header_file_path,
+                                   const String& encrypted_file_path,
+                                   const String& ecdsa_file_path,
+                                   Array<UInt8, kSecureHeaderIvSizeBytes>& iv,
+                                   Array<UInt8, kSecureHeaderContainerHashSizeBytes>& container_hash,
+                                   DiagSecurityVerifyRes::SecurityVerifyResult& verifyResult);
+    bool ProcessSecureContainerHeader(const String& secureContainerPath,
+                                      const String& headerPath,
+                                      const String& encryptedContainerPath);
+    bool ProcessDummySecureContainerPayload(const String& containerFilePath,
+                                            const String& decryptedFilePath);
+    bool VerifySecureHeaderCrc(const String& headerPath);
+    bool ExtractSecureHeaderEcdsa(const String& headerPath, const String& ecdsaPath);
+    bool ExtractIvFromSecureHeader(const String& headerPath,
+                                   Array<UInt8, kSecureHeaderIvSizeBytes>& iv) const;
+    bool ExtractContainerHashFromSecureHeader(const String& headerPath,
+                                              Array<UInt8, kSecureHeaderContainerHashSizeBytes>& containerHash) const;
+    UInt32 CalculateCrc32(const Vector<UInt8>& data, std::size_t length) const;
     void SignatureVerification(const Message& msg);
+    void SecureVerification(const Message& msg);
     inline const Char* logComponentName() const { return "SecRequester"; }
 
 private:

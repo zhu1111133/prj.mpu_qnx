@@ -281,6 +281,7 @@ enum class EventId {
     EventFunctionManager,
     EventDiagSlaveRequester,
     EventBootChainProvider,
+    EventSecRequester,
 };
 
 enum class MsgId {
@@ -298,6 +299,7 @@ enum class MsgId {
     kDiagVerifyCheck,
     kDiagGetActiveBootChain,
     kDiagVehicleStatusCheck,
+    kDiagSecurityVerify,
 };
 
 class Message {
@@ -577,6 +579,22 @@ public:
     String getActiveBootChain() const { return "A"; }
 };
 class StmEnterUpdateModeReq : public Message {};
+class DiagSecurityVerifyReq : public Message {};
+class DiagSecurityVerifyRes : public Message {
+public:
+    enum class SecurityVerifyResult : uint8_t {
+        E_SUCCESS = 0,
+        E_ProcessSecureContainerHeader_FAIL,
+        E_VerifySecureHeaderCrc_FAIL,
+        E_ExtractSecureHeaderEcdsa_FAIL,
+        E_ExtractIvFromSecureHeader_FAIL,
+        E_ExtractContainerHashFromSecureHeader_FAIL,
+        E_SignatureVerifyResult_FAIL,
+        E_AesDecryptResult_FAIL
+    };
+    explicit DiagSecurityVerifyRes(SecurityVerifyResult = SecurityVerifyResult::E_SUCCESS) {}
+    SecurityVerifyResult getSecurityVerifyResult() const { return SecurityVerifyResult::E_SUCCESS; }
+};
 
 class DiagGetResultInd : public Message {
 public:
@@ -625,10 +643,17 @@ struct RID_DD03_VersionInstallationStart {
     Bool deserialzeMsg(const Vector<UInt8>&) { return true; }
 };
 struct RID_DD03_VersionInstallationStartAck {
-    enum class IndicatesType { Successful };
+    enum class IndicatesType { Successful, Failure, SignatureVerifyResult_FAIL };
     RID_DD03_VersionInstallationStartAck() = default;
     explicit RID_DD03_VersionInstallationStartAck(IndicatesType) {}
     Vector<UInt8> getPayload() const { return {}; }
+};
+struct SecurityVerifyStartAck {
+    enum class IndicatesType : UInt8 { Successful = 0, ProcessSecureContainerHeader_FAIL = 0x01 };
+    SecurityVerifyStartAck() = default;
+    explicit SecurityVerifyStartAck(IndicatesType) {}
+    Vector<UInt8> getPayload() const { return {}; }
+    uint8_t getIndicates() const { return 0; }
 };
 
 }  // namespace otaclient
@@ -704,6 +729,7 @@ public:
     static UInt32 getProgrammingDependencyCheckCounter(swupdate::per::Persistence::Ptr&, UInt32 d) { return d; }
     static String getPackageHashA(swupdate::per::Persistence::Ptr&, const String& d) { return d; }
     static String getPackageHashB(swupdate::per::Persistence::Ptr&, const String& d) { return d; }
+    static UInt8 getSecureBootMode(const swupdate::per::Persistence::Ptr&, UInt8 d) { return d; }
 };
 
 inline DiagGetResultInd::DiagGetResultDef upgradeResultType2DiagResult(
@@ -746,6 +772,8 @@ namespace bsw {
 namespace otaclient {
 namespace ota_paths {
 inline const char* SW_PACKAGE_PATH = "/tmp/sw_package";
+inline const char* SECURE_CONTAINER_PATH = "/tmp/sw_package_enc_signed";
+inline const char* SECURE_DECRYPT_CONTAINER_PATH = "/tmp/sw_package_dec";
 }  // namespace ota_paths
 }  // namespace otaclient
 }  // namespace bsw
