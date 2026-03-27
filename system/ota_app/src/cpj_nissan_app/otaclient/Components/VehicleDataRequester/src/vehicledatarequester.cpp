@@ -294,14 +294,9 @@ void VehicleDataRequester::updateVehicleData(VectorVehicleData & vectorVehicleDa
         
     const VehicleStateEnum l_vehicleState_en = static_cast<VehicleStateEnum>(reqVehicleState());
     static Map<VehicleStateEnum, String> sActualVehicleStateMap{
-        {VehicleStateEnum::VehicleElectricallyAsleep, "Sleeping"},
-        {VehicleStateEnum::BatTempoLevel, "autoAccBatTempo"},
-        {VehicleStateEnum::IgnitionOn, "ignitionLevel"},
-        {VehicleStateEnum::InitialStartingInProgress, "startingInProgress"},
-        {VehicleStateEnum::DrivingState, "powertrainRunning"},
-        {VehicleStateEnum::NotUsed1, "NotUsed"},
-        {VehicleStateEnum::NotUsed2, "NotUsed"},
-        {VehicleStateEnum::NotUsed3, "NotUsed"}
+        {VehicleStateEnum::Sleeping, "Sleeping"},
+        {VehicleStateEnum::BatTempoLevel, "AutoAcc"},
+        {VehicleStateEnum::Others, "Others"}
     };
     if (sActualVehicleStateMap.count(l_vehicleState_en) != 0) {
         vectorVehicleData.push_back({ota_const::VEHICLE_STATE, sActualVehicleStateMap.at(l_vehicleState_en)});
