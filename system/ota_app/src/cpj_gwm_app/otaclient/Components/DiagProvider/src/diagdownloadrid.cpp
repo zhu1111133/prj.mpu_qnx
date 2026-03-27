@@ -116,17 +116,17 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
        // Temporary solution, since we don't have verify function        
-       //Log_Info(m_paraRef.log) << "Start() Security signature verify begin";
-       //auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecuritySignatureVerify(reqData).get(); /*PRQA S 0469 ++ */
-       // Vector<UInt8> data{diagSecuritySignatureVerifyAck.getPayload()};
-       //operationOutput.responseData.assign(data.begin(), data.end());
-       // promise.set_value(operationOutput); 
+       Log_Info(m_paraRef.log) << "Start() Security signature verify begin";
+       auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecuritySignatureVerify(reqData).get(); /*PRQA S 0469 ++ */
+       Vector<UInt8> data{diagSecuritySignatureVerifyAck.getPayload()};
+       operationOutput.responseData.assign(data.begin(), data.end());
+       promise.set_value(operationOutput); 
       
-        RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
-        Vector<UInt8> data{riddd02SigVerify.getPayload()};
+        // RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
+        // Vector<UInt8> data{riddd02SigVerify.getPayload()};
 
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
+        // operationOutput.responseData.assign(data.begin(), data.end());
+        // promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
         Log_Trace(m_paraRef.log) << toString(data);
         break;
@@ -236,22 +236,40 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     }
     case RID_CRC_CKECK:
     {
-        Log_Warn(m_paraRef.log) << "Start() crc check end, updateFileSize: " << updateFileSize;
+        std::string swPackagePath = "/ota/bsw/update.zip";
         if(updateFileSize > 0x1400000)
         {
-            OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, s_sendMd5Data.c_str());
-            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC check: update.zip, set MD5: " << s_sendMd5Data;
+            swPackagePath = "/ota/bsw/update.zip";
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: update.zip";
         }
         else
         {
-            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC check: sign file, skip MD5 set";
+            swPackagePath = "/ota/bsw/sign";
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: sign file";
         }
-        const std::string swPackagePath = "/ota/bsw/update.zip";
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         // RID_0211_CRCCheckAck crccheckack{RID_0211_CRCCheckAck::IndicatesType::Successful};
         RID_0211_CRCCheckAck fileMD5Validation = m_providerPtr->diagFileMd5Validation(reqData, swPackagePath).get();
-        Vector<UInt8> data{crccheckack.getPayload()};
+        Vector<UInt8> data{fileMD5Validation.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
+
+        Log_Warn(m_paraRef.log) << "Start() crc check end, updateFileSize: " << updateFileSize;
+        if(data[0] == 0)
+        {
+            if(updateFileSize > 0x1400000)
+            {
+                OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, s_sendMd5Data.c_str());
+                Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC check: update.zip, set MD5: " << s_sendMd5Data;
+            }
+            else
+            {
+                Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC check: sign file, skip MD5 set";
+            }
+        }
+        else
+        {
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC check md5 unsame";
+        }
         promise.set_value(operationOutput);
         Log_Trace(m_paraRef.log) << toString(data); 
         break;

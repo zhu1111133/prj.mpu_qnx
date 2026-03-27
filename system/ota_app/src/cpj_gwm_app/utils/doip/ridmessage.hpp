@@ -318,6 +318,10 @@ public:
         Successful = 0x00,
         Failure = 0x01,
     };
+    explicit RID_0211_CRCCheckAck()
+        : RID_MessageBaseStartAck{RID_CRC_CKECK}
+    {
+    }
     explicit RID_0211_CRCCheckAck(IndicatesType indicates)
         : RID_MessageBaseStartAck{RID_CRC_CKECK}
         , m_indicates{indicates}
@@ -334,7 +338,7 @@ public:
         return UDSMessage::getPayload();
     }
  
-private:
+
     IndicatesType m_indicates{IndicatesType::Successful};
 };
 
