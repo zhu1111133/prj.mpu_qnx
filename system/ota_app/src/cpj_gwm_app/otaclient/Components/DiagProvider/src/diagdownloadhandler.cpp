@@ -91,11 +91,49 @@ Future<UDS_34_RequestingtoDownloadAck> DiagDownloadHandler::transferReq(UDS_34_R
     Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
 
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
-    Log_Info(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
-    msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
-    // ToDo get the file size
-    msgPtr->setFileSize(transferReq.fileSize);
+    if(transferReq.fileSize > 0x1400000)// 20MB
+    {
+        const std::string ucmDirPath = "/ota/bsw/ucm";
+        // const std::string updateZipPath = "/ota/bsw/update.zip";
+        std::string rmDirCmd = "rm -rf " + ucmDirPath;
+        int dirRet = system(rmDirCmd.c_str());
+        if (dirRet == 0) {
+            Log_Debug(m_paraRef.log) << "[OTA] Deleted directory via system cmd: " << ucmDirPath;
+        } else {
+            int exitCode = WEXITSTATUS(dirRet);
+            Log_Warn(m_paraRef.log) << "[OTA] Failed to delete dir (cmd exit code: " << exitCode << "): " << ucmDirPath;
+        }
+        
+        rmDirCmd = "rm -f " + std::string(ota_paths::SW_PACKAGE_PATH.c_str());
+        dirRet = system(rmDirCmd.c_str());
+        if (dirRet == 0) {
+            Log_Debug(m_paraRef.log) << "[OTA] Deleted file via system cmd: " << ota_paths::SW_PACKAGE_PATH;
+        } else {
+            int exitCode = WEXITSTATUS(dirRet);
+            Log_Warn(m_paraRef.log) << "[OTA] Failed to delete file (cmd exit code: " << exitCode << "): " << ota_paths::SW_PACKAGE_PATH;
+        }
 
+        Log_Info(m_paraRef.log) << "Download req by 34, update.zip use the default path:" << ota_paths::SW_PACKAGE_PATH;
+        msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+        // ToDo get the file size
+        msgPtr->setFileSize(transferReq.fileSize);
+    }
+    else
+    {
+        std::string rmSecCmd = "rm -rf " + std::string(ota_paths::SEC_SIGN_PATH.c_str());
+        int SecRet = system(rmSecCmd.c_str());
+        if (SecRet == 0) {
+            Log_Debug(m_paraRef.log) << "[OTA] Deleted directory via system cmd: " << ota_paths::SEC_SIGN_PATH;
+        } else {
+            int exitCode = WEXITSTATUS(SecRet);
+            Log_Warn(m_paraRef.log) << "[OTA] Failed to delete dir (cmd exit code: " << exitCode << "): " << ota_paths::SEC_SIGN_PATH;
+        }
+
+        Log_Info(m_paraRef.log) << "Download req by 34, sign use the default path:" << ota_paths::SEC_SIGN_PATH;
+        msgPtr->setFilepath(ota_paths::SEC_SIGN_PATH);
+        // ToDo get the file size
+        msgPtr->setFileSize(transferReq.fileSize);
+    }
     const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));
     m_providerPtr->getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
