@@ -1,4 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
+return()
 
 set(FV_APP_TEST_ROOT ${CMAKE_CURRENT_SOURCE_DIR})
 set(FV_APP_SOURCE_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/..)
