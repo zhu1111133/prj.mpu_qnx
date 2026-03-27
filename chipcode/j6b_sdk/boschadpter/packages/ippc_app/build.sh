@@ -54,7 +54,7 @@ function post_build() {
 	SRC_DIR=`pwd`
 	cp -r "$SRC_DIR/DEBIAN" "$OUT_DIR"
 
-	export MODULE_NAME=ippc_app
+	export MODULE_NAME=ippc-app
     MODULE_RUNTIME_DIR="${OUT_DIR}/${MODULE_NAME}_runtime"
     MODULE_DEV_DIR="${OUT_DIR}/${MODULE_NAME}_dev"
 

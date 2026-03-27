@@ -1,8 +1,8 @@
-menu "ippc_app"
+menu "ippc-app"
 
 config HB_PKG_IPPC_APP
     depends on HB_COMP_VRTES
-    bool "Build package ippc_app"
+    bool "Build package ippc-app"
     default y
 
 config HB_PKG_IPPC_APP_USE_REMOTE
@@ -31,7 +31,7 @@ config HB_PKG_IPPC_APP_SRC_TAR
 
 config HB_PKG_IPPC_APP_PATH
     depends on HB_PKG_IPPC_APP
-    string "Path to package ippc_app"
+    string "Path to package ippc-app"
     default "boschadpter/packages/ippc_app"
 
 endmenu
