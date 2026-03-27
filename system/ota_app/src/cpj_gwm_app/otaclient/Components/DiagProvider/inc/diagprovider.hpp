@@ -70,6 +70,7 @@ public:
         Promise<DID_F0F2_InstallProgressObtainingReadAck>,
         Promise<RID_FF01_ProgramDepedenceCheckStartAck>,
         Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
+        Promise<SecurityVerifyStartAck>,
         Promise<RID_DD03_VersionInstallationStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
         Promise<RID_0211_CRCCheckAck>,
@@ -125,6 +126,8 @@ public:
     bool readFileData(const std::string& filePath, FileReadContext& ctx, UInt64 readLen, Vector<UInt8>& outData);
     bool judgecounter(UInt8 counter);
     void resetFileReadContext(UInt8 up_file_kd);
+	Future<SecurityVerifyStartAck> diagSecurityVerify();
+    void diagSecurityVerifyRes(Message& msg);
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "DiagProvider"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724

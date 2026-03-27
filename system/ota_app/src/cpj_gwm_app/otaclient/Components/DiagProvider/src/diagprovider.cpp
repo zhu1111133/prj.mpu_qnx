@@ -160,14 +160,14 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagInstallationProgressandResultObtainingInd, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart,
                           std::bind(&DiagProvider::diagVersionInstallationRes, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kDiagVerifyCheck,
-                          std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
+    // registerEventCallback(MsgId::kDiagVerifyCheck,
+    //                       std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagVehicleStatusCheck,
                           std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kDiagMd5Check,
-                          std::bind(&DiagProvider::diagFileMd5ValidationRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagSecurityVerify,
+                          std::bind(&DiagProvider::diagSecurityVerifyRes, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
 {
@@ -790,19 +790,21 @@ void DiagProvider::diagInstallationProgressandResultObtainingInd(Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecuritySignatureVerify(const Vector<UInt8>& payload)
 {
-    RID_DD02_SecuritySignatureVerifyStart ridDd02SecuritySignatureVerifyStart{};
-    std::ignore = ridDd02SecuritySignatureVerifyStart.deserialzeMsg(payload);
+    // RID_DD02_SecuritySignatureVerifyStart ridDd02SecuritySignatureVerifyStart{};
+    // std::ignore = ridDd02SecuritySignatureVerifyStart.deserialzeMsg(payload);
+    std::ignore = payload; //Adapt PF achievement diagSecurityVerify
     Log_Debug(m_paraRef.log) << "diagSecuritySignatureVerify";
 
     Promise<RID_DD02_SecuritySignatureVerifyStartAck> p;
     Future<RID_DD02_SecuritySignatureVerifyStartAck> f = p.get_future();
 
-    Vector<UInt8> securitySignatureValue{ridDd02SecuritySignatureVerifyStart.securitySignatureValue.begin(), ridDd02SecuritySignatureVerifyStart.securitySignatureValue.end()};
-    auto msgPtr = std::make_unique<DiagVerifyReq>(securitySignatureValue);
+    //Vector<UInt8> securitySignatureValue{ridDd02SecuritySignatureVerifyStart.securitySignatureValue.begin(), ridDd02SecuritySignatureVerifyStart.securitySignatureValue.end()};
+    //auto msgPtr = std::make_unique<DiagVerifyReq>(securitySignatureValue);
+    auto msgPtr = std::make_unique<DiagSecurityVerifyReq>(); //Adapt PF achievement diagSecurityVerify
 
     const SeqId id = m_event.setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));
-    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+    m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
     f.wait();
 
     return f;
@@ -889,6 +891,50 @@ void DiagProvider::diagFileMd5ValidationRes(Message& msg)
             auto* p = &ara::core::get<ara::core::Promise<RID_0211_CRCCheckAck, ara::core::ErrorCode>>(pr);
             if (nullptr != p) {
                 p->set_value(fileMD5ValidationAck);
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
+{
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
+    Log_Debug(m_paraRef.log) << "diagSecurityVerify";
+
+    Promise<SecurityVerifyStartAck> p;
+    Future<SecurityVerifyStartAck> f = p.get_future();
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
+
+    auto msgPtr = std::make_unique<DiagSecurityVerifyReq>();
+
+    const SeqId id = m_event.setMsgId(*msgPtr.get());
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
+    safeMapEmplace(id, std::move(p));
+    m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
+    f.wait();
+
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
+    return f;
+}
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+void DiagProvider::diagSecurityVerifyRes(Message& msg)
+{
+    STUB;
+    if (!msg.isError()) {
+        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+        const DiagSecurityVerifyRes* const diagSecurityVerifyRes = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
+        if (diagSecurityVerifyRes != nullptr) {
+            SecurityVerifyStartAck::IndicatesType type{SecurityVerifyStartAck::IndicatesType::Successful};
+            DiagSecurityVerifyRes::SecurityVerifyResult result = diagSecurityVerifyRes->getSecurityVerifyResult();
+            type = static_cast<SecurityVerifyStartAck::IndicatesType>(result);
+
+            const SecurityVerifyStartAck securityVerifyStartAck{type};
+            auto pr = safeMapAt(msg.getSeqId());
+            //Promise<SecurityVerifyStartAck>* const p = pr.get<Promise<SecurityVerifyStartAck>>();
+            auto* p = &ara::core::get<ara::core::Promise<SecurityVerifyStartAck, ara::core::ErrorCode>>(pr);  
+            if (nullptr != p) {
+                p->set_value(securityVerifyStartAck);
                 safeMapErase(msg.getSeqId());
             }
             else {
@@ -896,13 +942,13 @@ void DiagProvider::diagFileMd5ValidationRes(Message& msg)
             }
         }
         else {
-            Log_Warn(m_paraRef.log) << "not DiagMd5Res msg";
+            Log_Warn(m_paraRef.log) << "not DiagSecVerifyRes msg";
         }
     }
     else {
         Log_Error(m_paraRef.log) << "msg error";
     }
-}
+}  // namespace otaclient
 
 Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
 {
