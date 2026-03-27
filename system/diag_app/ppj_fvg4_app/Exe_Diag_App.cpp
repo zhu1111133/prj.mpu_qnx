@@ -675,6 +675,7 @@ namespace Executable
         diagapp::GenericClearDtcUdsServiceAppl mGenericClearDtcUdsServiceAppl;
         diagapp::GenericCommunicationControlUdsServiceAppl mGenericCommunicationControlUdsServiceAppl;
         diagapp::GenericControlDtcSettingUdsServiceAppl mGenericControlDtcSettingUdsServiceAppl;
+        std::vector<diagapp::DiagCustomerRid::Ptr> m_diagCustomerRidVector{};
     };
 
     static void signalHandler(std::int32_t signal)
