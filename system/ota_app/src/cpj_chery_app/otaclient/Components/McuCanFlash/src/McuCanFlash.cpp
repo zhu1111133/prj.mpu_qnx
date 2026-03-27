@@ -103,6 +103,7 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     registerEventCallback(MsgId::kDiagTransferExit,std::bind(&McuCanFlash::McudiagRequestingtoExitDownloadingModeRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart,std::bind(&McuCanFlash::McuResponseRID, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetResultInd,std::bind(&McuCanFlash::McuResponseDID, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagReadDidByMcu,std::bind(&McuCanFlash::McuReadDidReqFromDiagProvider, this, std::placeholders::_1));
 
 }
 
@@ -207,6 +208,9 @@ void McuCanFlash::McuDecodeUDSMsg(){
          break;
      case 0x2e :
          McuProcessWriteDID();
+         break;
+     case 0x62 :
+         McuProcessDIDResponse();
          break;
      default :
          sendDefaultResponseLambda(McuUDSpayload[0]);
@@ -528,6 +532,40 @@ void McuCanFlash::McuProcessDID(void){
         }
 }
 
+void McuCanFlash::McuProcessDIDResponse(void)
+{
+    if (IPCRecivedDataLength < sizeof(Service22_req)) {
+        Log_Error(m_paraRef.log) << "IPC 0x62 response length invalid: " << IPCRecivedDataLength;
+        return;
+    }
+
+    Service22_req didResp{};
+    (void)memcpy(&didResp, &McuUDSpayload[0], sizeof(didResp));
+
+    SeqId pendingSeqId = 0;
+    Bool hasPending = false;
+    {
+        const std::lock_guard<std::mutex> lock(m_mcuDidReqMutex);
+        if (m_mcuDidReqPending && (m_mcuDidReqDid == didResp.did)) {
+            hasPending = true;
+            pendingSeqId = m_mcuDidReqSeqId;
+            m_mcuDidReqPending = false;
+        }
+    }
+
+    if (!hasPending) {
+        Log_Warn(m_paraRef.log) << "No pending DID request for IPC 0x62, did: " << std::hex << didResp.did;
+        return;
+    }
+
+    const UInt16 payloadLen = static_cast<UInt16>(IPCRecivedDataLength - sizeof(Service22_req));
+    Vector<UInt8> payloadData{};
+    payloadData.assign(&McuUDSpayload[sizeof(Service22_req)], &McuUDSpayload[sizeof(Service22_req) + payloadLen]);
+
+    auto msgPtr = std::make_unique<DiagReadDidByMcuRes>(didResp.did, payloadData);
+    m_event.sendEvent(pendingSeqId, EventId::EventDiagProvider, std::move(msgPtr));
+}
+
 Bool McuCanFlash::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String data) const
 {
     Bool ret{false};
@@ -613,6 +651,30 @@ void McuCanFlash::McuProcessWriteDID(void)
             break;
         }
     }
+}
+
+void McuCanFlash::McuReadDidReqFromDiagProvider(Message& msg)
+{
+    const DiagReadDidByMcuReq* const req = dynamic_cast<DiagReadDidByMcuReq*>(&msg);
+    if (req == nullptr) {
+        Log_Warn(m_paraRef.log) << "not DiagReadDidByMcuReq msg";
+        return;
+    }
+
+    {
+        const std::lock_guard<std::mutex> lock(m_mcuDidReqMutex);
+
+        // Mark pending before IPC send to avoid race with fast MCU response.
+        m_mcuDidReqPending = true;
+        m_mcuDidReqDid = req->did();
+        m_mcuDidReqSeqId = msg.getSeqId();
+    }
+
+    Service22_req didReq{};
+    didReq.sid = 0x22;
+    didReq.did = req->did();
+
+    ipc_Mcu_response(reinterpret_cast<UInt8*>(&didReq), sizeof(didReq));
 }
 
 void McuCanFlash:: McuResponseDID(Message& msg){

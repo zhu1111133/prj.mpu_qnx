@@ -286,8 +286,10 @@ private:
     void processService36(void);
     void processService37(void);
     void McuProcessDID(void);
+    void McuProcessDIDResponse(void);
     void McuProcessWriteDID(void);
     void McuResponseDID(Message& msg);
+    void McuReadDidReqFromDiagProvider(Message& msg);
     uint32_t Ser34_request_size;
     uint32_t Total_Size_recived;
     Service34_res m_Service34_res;
@@ -303,6 +305,10 @@ private:
     Bool JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String data) const;
     uint8_t ConvertToCustomerError(ErrorCode errorCode);
     void reset();
+    std::mutex m_mcuDidReqMutex{};
+    Bool m_mcuDidReqPending{false};
+    UInt16 m_mcuDidReqDid{0};
+    SeqId m_mcuDidReqSeqId{0};
 private:
     ComponentParameterRef& m_paraRef;
     Bool m_stopQuery{false};
