@@ -209,11 +209,7 @@ allow bootloader_log_t self:ability {
 };
 
 # === Rules for type bpu_t ============
-allow bpu_t {
-    ramdisk_t
-    initrc_t
-    slogger2_t
-}:channel connect;
+
 allow_attach bpu_t {
     /sys/kernel/debug/smmu-0x28108000
     /dev/bpu
@@ -245,16 +241,10 @@ allow bpu_t self:ability {
     sigev_thread
     smmu/attach
     smmu/target
-};
-allow bpu_t self:ability {
-    nonroot
-    mem_phys:0-281474976710655
-    interrupt:35,38
-    io:0-1
-    priority:0-253
-    high_resolution_timer
     network/jailroot
+    iofunc/exec
 };
+
 allow bpu_t {
     ramdisk_t
     fusa_t
@@ -267,11 +257,7 @@ allow bpu_t {
 }:channel connect;
 
 # === Rules for type camsys_t ============
-allow camsys_t {
-    ramdisk_t
-    initrc_t
-    slogger2_t
-}:channel connect;
+
 allow_attach camsys_t {
     /sys/kernel/debug/dynamic_debug/camsys*
     /dev/name/local/camsys
@@ -386,21 +372,14 @@ allow camsys_t self:ability {
     map_fixed
     public_channel
     channel_connect:scmi_t,global_time_t,hb_mem_mgr_t,reset_t,regmap_t,fusa_t,smmuman_t,initrc_t,i2c_j6_t,pinctrl_t,devb_ufs_t,slogger2_t,hobot_smmu_t,io_sock_t
-    network/jailroot
     sigev_thread
     smmu/attach
     smmu/target
-};
-allow camsys_t self:ability {
-    nonroot
-    rlimit:5,14
-    mem_phys:0-281474976710655
-    interrupt:104-105,108-110,112,114-115,117-119,121-122
-    io:0,1
-    priority:0-253
     high_resolution_timer
     network/jailroot
+    iofunc/exec
 };
+
 allow camsys_t {
     ramdisk_t
     regmap_t
@@ -455,9 +434,6 @@ allow fusa_period_open_sh_t self:ability {
 };
 
 # === Rules for type global_time_t ============
-allow global_time_t {
-    initrc_t
-}:channel connect;
 allow_attach global_time_t {
     /dev/global_time
     /sys/devices/platform/soc/soc:globaltime
@@ -534,9 +510,6 @@ allow hb_a78_stl_t self:ability {
 };
 
 # === Rules for type hb_mem_mgr_t ============
-allow hb_mem_mgr_t {
-    initrc_t
-}:channel connect;
 allow_attach hb_mem_mgr_t {
     /dev/hbmem
     /sys/kernel/debug/ion/heaps
@@ -625,9 +598,6 @@ allow hobot_log_t self:ability {
 };
 
 # === Rules for type hobot_vspi_t ============
-allow hobot_vspi_t {
-    initrc_t
-}:channel connect;
 allow_attach hobot_vspi_t {
     /dev/mtd*
     /sys/class/vspiflash
@@ -655,15 +625,14 @@ allow hobot_vspi_t {
 }:channel connect;
 
 # === Rules for type hrut_remoteproc_timesync_t ============
-allow hrut_remoteproc_timesync_t {
-    initrc_t
-}:channel connect;
+
 allow hrut_remoteproc_timesync_t self:ability {
     nonroot
     prot_exec
     map_fixed
     priority:0-253
     channel_connect:remoteproc_t,devb_ufs_t,slogger2_t,initrc_t,ramdisk_t
+    iofunc/exec
 };
 allow hrut_remoteproc_timesync_t {
     ramdisk_t
@@ -672,9 +641,6 @@ allow hrut_remoteproc_timesync_t {
 }:channel connect;
 
 # === Rules for type i2c_j6_t ============
-allow i2c_j6_t {
-    ramdisk_t
-}:channel connect;
 allow_attach i2c_j6_t {
     /sys/kernel/debug/i2c*
     /dev/i2c*
@@ -839,9 +805,6 @@ allow optee_setup_sh_t self:ability {
 };
 
 # === Rules for type optee_t ============
-allow optee_t {
-    initrc_t
-}:channel connect;
 allow_attach optee_t {
     /dev/tee0
     /dev/teepriv0
@@ -872,9 +835,6 @@ allow optee_t {
 }:channel connect;
 
 # === Rules for type pps_t ============
-allow pps_t {
-    initrc_t
-}:channel connect;
 allow_attach pps_t {
     /dev/pps*
     /sys/devices/virtual/pps/pps*
@@ -897,9 +857,6 @@ allow pps_t {
 }:channel connect;
 
 # === Rules for type ptp_t ============
-allow ptp_t {
-    initrc_t
-}:channel connect;
 allow_attach ptp_t {
     /dev/ptp0
     /dev/ptp1
@@ -923,12 +880,6 @@ allow ptp_t {
 }:channel connect;
 
 # === Rules for type remoteproc_t ============
-allow remoteproc_t {
-    ramdisk_t
-    initrc_t
-    slogger2_t
-    reset_t
-}:channel connect;
 allow_attach remoteproc_t {
     /dev/dcore0_rpmsg_bpu
     /proc/rpmsg_server
@@ -968,7 +919,7 @@ allow remoteproc_t self:ability {
     mem_phys:2879389696-2880008191
     prot_exec
     interrupt:140,290-292,315
-    interrupt:34,76-78
+    interrupt:34,76-78,84
     io:0
     priority:0-253
     map_fixed
@@ -978,15 +929,8 @@ allow remoteproc_t self:ability {
     smmu/target
     mem_special
     high_resolution_timer
-};
-allow remoteproc_t self:ability {
-    nonroot
-    mem_phys:0-281474976710655
-    interrupt:34,76-78,84
-    io:0
-    priority:0-253
-    high_resolution_timer
     network/jailroot
+    iofunc/exec
 };
 allow remoteproc_t {
     ramdisk_t
@@ -1004,9 +948,6 @@ allow remoteproc_t {
 }:channel connect;
 
 # === Rules for type reset_t ============
-allow reset_t {
-    initrc_t
-}:channel connect;
 allow_attach reset_t {
     /dev/hb_reset
 };
@@ -1028,9 +969,6 @@ allow reset_t {
 }:channel connect;
 
 # === Rules for type resource_seed_t ============
-allow resource_seed_t {
-    initrc_t
-}:channel connect;
 
 allow resource_seed_t self:ability {
     nonroot
@@ -1045,9 +983,6 @@ allow resource_seed_t {
 }:channel connect;
 
 # === Rules for type rtc_t ============
-allow rtc_t {
-    initrc_t
-}:channel connect;
 allow_attach rtc_t {
     /dev/rtc0
 };
@@ -1069,9 +1004,6 @@ allow rtc_t {
 }:channel connect;
 
 # === Rules for type scmi_t ============
-allow scmi_t {
-    initrc_t
-}:channel connect;
 allow_attach scmi_t {
     /dev/scmi_smc
     /dev/scmi_mb
@@ -1120,10 +1052,6 @@ allow spi_dwc_hobotj6x_t self:ability {
 derive_type spi_dwc_hobotj6x_t run spi_dwc_hobotj6x_t;
 
 # === Rules for type stl_service_t ============
-allow stl_service_t {
-    initrc_t
-    ramdisk_t
-}:channel connect;
 allow_attach stl_service_t {
     /dev/stl_service
 };
@@ -1137,6 +1065,7 @@ allow stl_service_t self:ability {
     public_channel
     priority:0-253
     channel_connect:remoteproc_t,fusa_t,devb_ufs_t,slogger2_t,ramdisk_t  # Add ramdisk_t
+    iofunc/exec
 };
 allow stl_service_t {
     ramdisk_t
@@ -1197,9 +1126,6 @@ allow videosys_t {
 }:channel connect;
 
 # === Rules for type watchdog_t ============
-allow watchdog_t {
-    initrc_t
-}:channel connect;
 allow_attach watchdog_t {
     /dev/watchdog*
     /sys/devices/platform/soc/*.wdt
@@ -1570,9 +1496,6 @@ allow initrc_t {
 #};
 
 # === Rules for type wdtkick_t ============
-allow wdtkick_t {
-    initrc_t
-}:channel connect;
 allow wdtkick_t self:ability {
     nonroot
     mem_phys:0-281474976710655
@@ -1588,10 +1511,6 @@ allow wdtkick_t {
 }:channel connect;
 
 # === Rules for type gpio_t ============
-allow gpio_t {
-    ramdisk_t
-    initrc_t
-}:channel connect;
 allow_attach gpio_t {
     /dev/name/local/gpio
     /dev/name/local/gpio_hbpowman
@@ -1621,10 +1540,6 @@ allow gpio_t {
 }:channel connect;
 
 # === Rules for type pinctrl_t ============
-allow pinctrl_t {
-    ramdisk_t
-    initrc_t
-}:channel connect;
 allow_attach pinctrl_t {
     /sys/kernel/debug/pinctrl
     /sys/kernel/debug/pinctrl@39ff5000-peri
@@ -1736,9 +1651,6 @@ allow slogger2_t self:ability {
 derive_type slogger2_t run slogger2_t;
 
 # === Rules for type sversion_t ============
-allow sversion_t {
-    initrc_t
-}:channel connect;
 allow_attach sversion_t {
     /proc/version_hsm
     /proc/version_optee
@@ -1920,6 +1832,7 @@ allow aos_amp_default_t self:ability {
     prot_exec
     map_fixed
     signal:41-46
+    iofunc/exec
 };
 
 allow_attach pwr_mgmt_t {
