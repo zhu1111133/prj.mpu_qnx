@@ -323,6 +323,35 @@ public:
 private:
     IndicatesType m_indicates{IndicatesType::Successful};
 };
+class RID_0211_CRCCheckStart : public RID_MessageBaseStart
+{
+public:
+    RID_0211_CRCCheckStart()
+        : RID_MessageBaseStart{RID_CRC_CKECK}
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(m_start);
+        std::ignore = setValue(m_rid);
+        std::ignore = setValue(fileMD5Value);
+        return Serialzers::serialzeMsg();
+    }
+
+protected:
+    bool parseMsg(const Vector<UInt8>& buffer) override
+    {
+        STUB;
+        Bool bRet = Deserialzers::parseMsg(buffer);
+        bRet = bRet && getValue(fileMD5Value, buffer.size()); /* PRQA S 3230 EOF #RB_DEVIATION_PJ-W3_qacpp_3230 */
+        return bRet;
+    }
+
+public:
+    Vector<UInt8> fileMD5Value{};
+};
 
 class RID_0211_CRCCheckAck : public RID_MessageBaseStartAck
 {
@@ -332,6 +361,10 @@ public:
         Successful = 0x00,
         Failure = 0x01,
     };
+    explicit RID_0211_CRCCheckAck()
+        : RID_MessageBaseStartAck{RID_CRC_CKECK}
+    {
+    }
     explicit RID_0211_CRCCheckAck(IndicatesType indicates)
         : RID_MessageBaseStartAck{RID_CRC_CKECK}
         , m_indicates{indicates}
@@ -348,7 +381,7 @@ public:
         return UDSMessage::getPayload();
     }
  
-private:
+
     IndicatesType m_indicates{IndicatesType::Successful};
 };
 
