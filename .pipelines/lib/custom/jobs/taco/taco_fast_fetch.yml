@@ -73,6 +73,7 @@ steps:
         --target ${{ parameters.VARIANT.taco.target }} \
         --test-object-version ${{ parameters.VARIANT.name }}
     displayName: Run Taco FAST for ${{ parameters.VARIANT.name }}
+    workingDirectory: $(Build.Repository.LocalPath)
     target: ${{ parameters.VARIANT.taco.docker_image }}
     env:
       TACO_GIT_BRANCH: $(source_branch)
