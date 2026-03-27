@@ -175,6 +175,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
                 sendMd5Binary.assign(reqData.begin() + 5, reqData.begin() + 21);
                 sendMd5Data = bytesToHex(sendMd5Binary);
                 s_sendMd5Data = sendMd5Data.c_str();
+                OtaPersistence::setPendingSendMD5Data(m_paraRef.persistence, s_sendMd5Data.c_str());
                 savedMd5Data = OtaPersistence::getUpdateMD5Data(m_paraRef.persistence, savedMd5Data);
                 if(sendMd5Data.empty())
                 {
@@ -239,6 +240,11 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Warn(m_paraRef.log) << "Start() crc check end, updateFileSize: " << updateFileSize;
         if(updateFileSize > 0x1400000)
         {
+            if(s_sendMd5Data.empty())
+            {
+                s_sendMd5Data = OtaPersistence::getPendingSendMD5Data(m_paraRef.persistence, "").c_str();
+                Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC check: recovered MD5 from persistence: " << s_sendMd5Data;
+            }
             OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, s_sendMd5Data.c_str());
             Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC check: update.zip, set MD5: " << s_sendMd5Data;
         }
