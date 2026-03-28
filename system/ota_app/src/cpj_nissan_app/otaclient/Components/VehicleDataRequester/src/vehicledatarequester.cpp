@@ -289,22 +289,27 @@ void VehicleDataRequester::queryMcuVehicleData()
 
 void VehicleDataRequester::updateVehicleData(VectorVehicleData & vectorVehicleData)
 {
+    // request vehicle speed
     const UInt32 l_vehicleSpeed_u32 = reqVehicleSpeed();
-        vectorVehicleData.push_back({ota_const::VEHICLE_SPEED, std::to_string(static_cast<Double>(l_vehicleSpeed_u32) * g_vehicleSpeed_factor_f32)});
-        
-    const VehicleStateEnum l_vehicleState_en = static_cast<VehicleStateEnum>(reqVehicleState());
-    static Map<VehicleStateEnum, String> sActualVehicleStateMap{
-        {VehicleStateEnum::VehicleElectricallyAsleep, "Sleeping"},
-        {VehicleStateEnum::BatTempoLevel, "autoAccBatTempo"},
-        {VehicleStateEnum::IgnitionOn, "ignitionLevel"},
-        {VehicleStateEnum::InitialStartingInProgress, "startingInProgress"},
-        {VehicleStateEnum::DrivingState, "powertrainRunning"},
-        {VehicleStateEnum::NotUsed1, "NotUsed"},
-        {VehicleStateEnum::NotUsed2, "NotUsed"},
-        {VehicleStateEnum::NotUsed3, "NotUsed"}
+    vectorVehicleData.push_back({ota_const::VEHICLE_SPEED, std::to_string(static_cast<Double>(l_vehicleSpeed_u32) * g_vehicleSpeed_factor_f32)});
+
+    // request vehilce state
+    VehicleStateEnum l_vehicleState_en = VehicleStateEnum::Others;
+    const uint8_t l_vehicleState_u8 = reqVehicleState();
+
+    // if l_vehicleState_u8 is valid, then casting l_vehicleState_u8 to l_vehicleState_en
+    if (l_vehicleState_u8 <= static_cast<uint8_t>(VehicleStateEnum::Others))
+    {
+        l_vehicleState_en = static_cast<VehicleStateEnum>(l_vehicleState_u8);
+    }
+
+    const Map<VehicleStateEnum, String> actualVehicleStateMap{
+        {VehicleStateEnum::Sleeping, "Sleeping"},
+        {VehicleStateEnum::BatTempoLevel, "AutoAcc"},
+        {VehicleStateEnum::Others, "Others"}
     };
-    if (sActualVehicleStateMap.count(l_vehicleState_en) != 0) {
-        vectorVehicleData.push_back({ota_const::VEHICLE_STATE, sActualVehicleStateMap.at(l_vehicleState_en)});
+    if (actualVehicleStateMap.count(l_vehicleState_en) != 0) {
+        vectorVehicleData.push_back({ota_const::VEHICLE_STATE, actualVehicleStateMap.at(l_vehicleState_en)});
     }
 
     // Fill Vehicle Data into map
