@@ -13,6 +13,8 @@
 #include "diag_app_hard_reset.h"
 #include "diag_app_soft_reset.h"
 #include "diag_app_secure_access.h"
+#include "diag_app_reportsupportdtc.h"
+#include "diag_app_cleardtc.h"
 #include "diag_app_communicationcontrol.h"
 #include "diag_app_controldtcsetting.h"
 
@@ -658,6 +660,8 @@ namespace Executable
                                        SEC_LEVEL29_SUBFUN_2A)
 			, mGenericCommunicationControlUdsServiceAppl(root_ctx)
 			, mGenericControlDtcSettingUdsServiceAppl(root_ctx)
+			, mGenericReadDtcUdsServiceAppl(root_ctx)
+			, mGenericClearDtcUdsServiceAppl(root_ctx)
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -672,6 +676,8 @@ namespace Executable
 			mSecurityAccessApplLvl35.Offer();
             mSecurityAccessApplLvl19.Offer();
             mSecurityAccessApplLvl29.Offer();
+			mGenericReadDtcUdsServiceAppl.Offer();
+            mGenericClearDtcUdsServiceAppl.Offer();
 			mGenericCommunicationControlUdsServiceAppl.Offer();
             mGenericControlDtcSettingUdsServiceAppl.Offer();
             printf("[INFO] Service offered\n");
@@ -689,6 +695,8 @@ namespace Executable
 		ara::diag::swc1::SecurityAccessAppl mSecurityAccessApplLvl35;
         ara::diag::swc1::SecurityAccessAppl mSecurityAccessApplLvl19;
         ara::diag::swc1::SecurityAccessAppl mSecurityAccessApplLvl29;
+		diagapp::GenericReadDtcUdsServiceAppl mGenericReadDtcUdsServiceAppl;
+        diagapp::GenericClearDtcUdsServiceAppl mGenericClearDtcUdsServiceAppl;
         diagapp::GenericCommunicationControlUdsServiceAppl mGenericCommunicationControlUdsServiceAppl;
         diagapp::GenericControlDtcSettingUdsServiceAppl mGenericControlDtcSettingUdsServiceAppl;
     };
