@@ -109,12 +109,12 @@
                 </PROCESS-DESIGN>
               </ELEMENTS>
             </AR-PACKAGE>
-            <AR-PACKAGE>
+            <!-- <AR-PACKAGE>
               <SHORT-NAME>DltContextToPortPrototypeMappings</SHORT-NAME>
             </AR-PACKAGE>
             <AR-PACKAGE>
               <SHORT-NAME>DltLogSinks</SHORT-NAME>
-            </AR-PACKAGE>
+            </AR-PACKAGE> -->
           </AR-PACKAGES>
         </AR-PACKAGE>
       </AR-PACKAGES>
