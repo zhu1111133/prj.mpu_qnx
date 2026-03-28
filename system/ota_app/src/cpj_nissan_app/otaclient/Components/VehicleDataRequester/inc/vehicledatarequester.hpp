@@ -54,14 +54,9 @@ enum class IPCRequesID : UInt8
 
 using VehicleStateEnum = enum class VehicleStateEnumType : UInt8
 {
-    VehicleElectricallyAsleep = 0U,
+    Sleeping = 0U,
     BatTempoLevel,
-    IgnitionOn,
-    InitialStartingInProgress,
-    DrivingState,
-    NotUsed1,
-    NotUsed2,
-    NotUsed3
+    Others
 };
 
 /// Constant expressions to handle Error value
