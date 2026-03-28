@@ -67,4 +67,14 @@ TEST_F(CampaignPhaseCancelTest, ProcUpdateFinishUpdatesDataAndNotifiesProgress)
     EXPECT_EQ(event.sentEvents.back().eventId, EventId::EventUcmProvider);
 }
 
+TEST_F(CampaignPhaseCancelTest, UpdateFinishWithNullCastStaysInDone)
+{
+    CampaignPhaseCancel phase(*paraRef, event, pkgMgr);
+    Message msg(MsgId::kFuncUpdateResult, 10U);
+
+    const auto nextPhase = phase.proc(msg);
+
+    EXPECT_EQ(nextPhase, PhaseId::kIdle);
+}
+
 }  // namespace

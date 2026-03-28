@@ -98,6 +98,268 @@ TEST(CampaignPhaseFinishTest, VehicleCheckDoneTrueTriggersFinishAndFinishResRetu
     EXPECT_EQ(event.sentEvents[1].seqId, 19U);
 }
 
+TEST(CampaignPhaseFinishTest, VehicleCheckDoneFalseTriggersCancelAndReturnsIdle)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    swupdate::com::Event event;
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+
+    CampaignPhaseFinish phase(paraRef, event, pkgMgr, stepMgr, subMgr);
+
+    swupdate::com::Message activateDone(swupdate::com::MsgId::kVpmFinish, 20U);
+    (void)phase.proc(activateDone);
+
+    VehicleCheckDoneInd done(false);
+    const auto p = phase.proc(done);
+
+    EXPECT_EQ(p, PhaseId::kIdle);
+    ASSERT_FALSE(event.sentEvents.empty());
+    EXPECT_EQ(event.sentEvents.back().eventId, swupdate::com::EventId::EventFunctionManager);
+}
+
+TEST(CampaignPhaseFinishTest, VehicleCheckDoneNullCastStaysInState)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    swupdate::com::Event event;
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+
+    CampaignPhaseFinish phase(paraRef, event, pkgMgr, stepMgr, subMgr);
+
+    swupdate::com::Message activateDone(swupdate::com::MsgId::kVpmFinish, 21U);
+    (void)phase.proc(activateDone);
+
+    swupdate::com::Message msg(swupdate::com::MsgId::kVehicleCheckDone, 22U);
+    const auto p = phase.proc(msg);
+    EXPECT_EQ(p, PhaseId::kFinishing);
+}
+
+TEST(CampaignPhaseFinishTest, VpmCancelSendsCancelIndAndReturnsIdle)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    swupdate::com::Event event;
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+
+    CampaignPhaseFinish phase(paraRef, event, pkgMgr, stepMgr, subMgr);
+
+    swupdate::com::Message activateDone(swupdate::com::MsgId::kVpmFinish, 23U);
+    (void)phase.proc(activateDone);
+
+    swupdate::com::Message cancelReq(swupdate::com::MsgId::kVpmCancel, 24U);
+    const auto p = phase.proc(cancelReq);
+
+    EXPECT_EQ(p, PhaseId::kIdle);
+}
+
+TEST(CampaignPhaseFinishTest, RollbackDoneTrueTriggersFinish)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    swupdate::com::Event event;
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+
+    CampaignPhaseFinish phase(paraRef, event, pkgMgr, stepMgr, subMgr);
+
+    RollbackDoneInd done(true);
+    const auto p = phase.proc(done);
+
+    EXPECT_EQ(p, PhaseId::kFinishing);
+    ASSERT_FALSE(event.sentEvents.empty());
+    EXPECT_EQ(event.sentEvents.back().eventId, swupdate::com::EventId::EventUcmRequesterMgr);
+}
+
+TEST(CampaignPhaseFinishTest, RollbackDoneNullCastStaysInState)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    swupdate::com::Event event;
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+
+    CampaignPhaseFinish phase(paraRef, event, pkgMgr, stepMgr, subMgr);
+
+    swupdate::com::Message msg(swupdate::com::MsgId::kRollbackDone, 27U);
+    const auto p = phase.proc(msg);
+    EXPECT_EQ(p, PhaseId::kFinishing);
+}
+
+TEST(CampaignPhaseFinishTest, PmCurrentStatusIdleUpdatesState)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    swupdate::com::Event event;
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+
+    CampaignPhaseFinish phase(paraRef, event, pkgMgr, stepMgr, subMgr);
+
+    UcmCurrentStatusInd ind("UCM_A", ARATypes::PackageManagerStatusType::kIdle);
+    const auto p = phase.proc(ind);
+    EXPECT_EQ(p, PhaseId::kFinishing);
+}
+
+TEST(CampaignPhaseFinishTest, PmCurrentStatusIdleNullCastStaysInState)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    swupdate::com::Event event;
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+
+    CampaignPhaseFinish phase(paraRef, event, pkgMgr, stepMgr, subMgr);
+
+    swupdate::com::Message msg(swupdate::com::MsgId::kPmCurrentStatus, 28U);
+    const auto p = phase.proc(msg);
+    EXPECT_EQ(p, PhaseId::kFinishing);
+}
+
+TEST(CampaignPhaseFinishTest, VsmVehicleCheckNullCastStaysInState)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    swupdate::com::Event event;
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+
+    CampaignPhaseFinish phase(paraRef, event, pkgMgr, stepMgr, subMgr);
+
+    swupdate::com::Message activateDone(swupdate::com::MsgId::kVpmFinish, 29U);
+    (void)phase.proc(activateDone);
+
+    swupdate::com::Message msg(swupdate::com::MsgId::kVsmVehicleCheck, 30U);
+    const auto p = phase.proc(msg);
+    EXPECT_EQ(p, PhaseId::kFinishing);
+}
+
+TEST(CampaignPhaseFinishTest, VsmVehicleCheckWithErrorStaysInState)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    swupdate::com::Event event;
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+
+    CampaignPhaseFinish phase(paraRef, event, pkgMgr, stepMgr, subMgr);
+
+    swupdate::com::Message activateDone(swupdate::com::MsgId::kVpmFinish, 36U);
+    (void)phase.proc(activateDone);
+
+    VsmVehicleCheckReq req(true);
+    req.setSeqId(37U);
+    req.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    const auto p = phase.proc(req);
+    EXPECT_EQ(p, PhaseId::kFinishing);
+}
+
+TEST(CampaignPhaseFinishTest, PmFinishResNullCastStaysInState)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    swupdate::com::Event event;
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+
+    CampaignPhaseFinish phase(paraRef, event, pkgMgr, stepMgr, subMgr);
+
+    swupdate::com::Message activateDone(swupdate::com::MsgId::kVpmFinish, 31U);
+    (void)phase.proc(activateDone);
+
+    VehicleCheckDoneInd done(true);
+    (void)phase.proc(done);
+
+    swupdate::com::Message msg(swupdate::com::MsgId::kPmFinish, 32U);
+    const auto p = phase.proc(msg);
+    EXPECT_EQ(p, PhaseId::kFinishing);
+}
+
+TEST(CampaignPhaseFinishTest, PmFinishResWithErrorSetsErrorCode)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    swupdate::com::Event event;
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+
+    CampaignPhaseFinish phase(paraRef, event, pkgMgr, stepMgr, subMgr);
+
+    swupdate::com::Message activateDone(swupdate::com::MsgId::kVpmFinish, 33U);
+    (void)phase.proc(activateDone);
+
+    VehicleCheckDoneInd done(true);
+    (void)phase.proc(done);
+
+    UcmFinishRes finishRes("UCM_A");
+    finishRes.setSeqId(2U);
+    finishRes.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+    const auto p = phase.proc(finishRes);
+
+    EXPECT_EQ(p, PhaseId::kIdle);
+}
+
+TEST(CampaignPhaseFinishTest, UnknownMessageFallsBackToError)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    swupdate::com::Event event;
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+
+    CampaignPhaseFinish phase(paraRef, event, pkgMgr, stepMgr, subMgr);
+
+    swupdate::com::Message msg(swupdate::com::MsgId::kPmActivate, 34U);
+    const auto p = phase.proc(msg);
+
+    EXPECT_EQ(p, PhaseId::kError);
+}
+
+TEST(CampaignPhaseFinishTest, RollbackDoneFalseStaysInCurrentState)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    swupdate::com::Event event;
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+
+    CampaignPhaseFinish phase(paraRef, event, pkgMgr, stepMgr, subMgr);
+
+    RollbackDoneInd done(false);
+    const auto p = phase.proc(done);
+
+    EXPECT_EQ(p, PhaseId::kFinishing);
+}
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

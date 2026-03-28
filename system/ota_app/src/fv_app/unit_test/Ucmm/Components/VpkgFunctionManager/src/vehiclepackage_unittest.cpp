@@ -87,6 +87,87 @@ TEST(VPkgTest, OpenVehiclePackageSucceedsWhenExtractionAndManifestLoadingSucceed
     EXPECT_EQ(pkg.getResultOfRecovery(), VPkg::Status::SucceededWithCompleteFile);
 }
 
+TEST(VPkgTest, OpenVehiclePackageFailsWhenExtractionFails)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    ARATypes::TransferIdType tid{};
+    VPkg pkg(paraRef, pkgMgr, stepMgr, subMgr, tid, 100U, 100U, 0U);
+
+    bosch::bsw::swupdate::zip::g_decompressResult = false;
+
+    EXPECT_FALSE(pkg.openVehiclePackage());
+    EXPECT_EQ(pkg.getResultOfRecovery(), VPkg::Status::FailedWithCompleteFile);
+}
+
+TEST(VPkgTest, OpenVehiclePackageFailsWhenManifestNotFound)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    ARATypes::TransferIdType tid{};
+    VPkg pkg(paraRef, pkgMgr, stepMgr, subMgr, tid, 100U, 100U, 0U);
+
+    bosch::bsw::swupdate::zip::g_decompressResult = true;
+    bosch::bsw::swupdate::utl::g_fileExistsResult = false;
+
+    EXPECT_FALSE(pkg.openVehiclePackage());
+    EXPECT_EQ(pkg.getResultOfRecovery(), VPkg::Status::FailedWithCompleteFile);
+}
+
+TEST(VPkgTest, OpenVehiclePackageFailsWhenManifestParseFails)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    ARATypes::TransferIdType tid{};
+    VPkg pkg(paraRef, pkgMgr, stepMgr, subMgr, tid, 100U, 100U, 0U);
+
+    std::ignore = std::system((String("mkdir -p ") + bosch::bsw::ota_paths::UCMM_WORK_DIRECTORY).c_str());
+    std::ofstream out(bosch::bsw::ota_paths::MANIFEST_JSON);
+    out << "{}";
+    out.close();
+
+    bosch::bsw::swupdate::zip::g_decompressResult = true;
+    bosch::bsw::swupdate::utl::g_fileExistsResult = true;
+    bosch::bsw::swupdate::json::g_jsonParseResult = bosch::bsw::swupdate::json::JSON_PARSE_ERROR;
+
+    EXPECT_FALSE(pkg.openVehiclePackage());
+    EXPECT_EQ(pkg.getResultOfRecovery(), VPkg::Status::FailedWithCompleteFile);
+    bosch::bsw::swupdate::json::g_jsonParseResult = bosch::bsw::swupdate::json::JSON_NO_ERROR;
+}
+
+TEST(VPkgTest, ReopenWithCompleteFileCallsOpenVehiclePackage)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    ARATypes::TransferIdType tid{};
+    VPkg pkg(paraRef, pkgMgr, stepMgr, subMgr, tid, 100U, 100U, 0U);
+
+    std::ignore = std::system((String("mkdir -p ") + bosch::bsw::ota_paths::UCMM_WORK_DIRECTORY).c_str());
+    std::ofstream out(bosch::bsw::ota_paths::MANIFEST_JSON);
+    out << "{}";
+    out.close();
+
+    bosch::bsw::swupdate::zip::g_decompressResult = true;
+    bosch::bsw::swupdate::utl::g_fileExistsResult = true;
+    bosch::bsw::swupdate::json::g_jsonParseResult = bosch::bsw::swupdate::json::JSON_NO_ERROR;
+
+    pkg.reopenVehiclePackage();
+    EXPECT_EQ(pkg.getResultOfRecovery(), VPkg::Status::SucceededWithCompleteFile);
+}
+
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

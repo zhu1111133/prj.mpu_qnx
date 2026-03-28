@@ -81,4 +81,93 @@ TEST_F(CampaignPhaseSwpTest, TransferExitMovesToUpdating)
     EXPECT_EQ(event.sentEvents.back().message->getMsgId(), MsgId::kPmTransferExit);
 }
 
+TEST_F(CampaignPhaseSwpTest, TransferStartNullCastStaysInSwp)
+{
+    CampaignPhaseSwp phase(*paraRef, event, pkgMgr);
+    Message msg(MsgId::kPmTransferStart, 10U);
+
+    const auto nextPhase = phase.proc(msg);
+    EXPECT_EQ(nextPhase, PhaseId::kSwp);
+}
+
+TEST_F(CampaignPhaseSwpTest, TransferDataNullCastStaysInSwp)
+{
+    CampaignPhaseSwp phase(*paraRef, event, pkgMgr);
+    UcmTransferStartReq startReq;
+    (void)phase.proc(startReq);
+
+    Message msg(MsgId::kPmTransferData, 11U);
+    const auto nextPhase = phase.proc(msg);
+    EXPECT_EQ(nextPhase, PhaseId::kSwp);
+}
+
+TEST_F(CampaignPhaseSwpTest, TransferExitNullCastStaysInSwp)
+{
+    CampaignPhaseSwp phase(*paraRef, event, pkgMgr);
+    UcmTransferStartReq startReq;
+    (void)phase.proc(startReq);
+
+    Message msg(MsgId::kPmTransferExit, 12U);
+    const auto nextPhase = phase.proc(msg);
+    EXPECT_EQ(nextPhase, PhaseId::kSwp);
+}
+
+TEST_F(CampaignPhaseSwpTest, GetUpgradeResultRespondsInWorkingState)
+{
+    CampaignPhaseSwp phase(*paraRef, event, pkgMgr);
+    UcmTransferStartReq startReq;
+    (void)phase.proc(startReq);
+
+    Message req(MsgId::kPmGetUpgradeResult, 13U);
+    const auto nextPhase = phase.proc(req);
+
+    EXPECT_EQ(nextPhase, PhaseId::kSwp);
+    bool hasProviderEvent = false;
+    for (const auto& e : event.sentEvents) {
+        if (e.eventId == EventId::EventUcmProvider &&
+            e.message != nullptr &&
+            e.message->getMsgId() == MsgId::kPmGetUpgradeResult) {
+            hasProviderEvent = true;
+            break;
+        }
+    }
+    EXPECT_TRUE(hasProviderEvent);
+}
+
+TEST_F(CampaignPhaseSwpTest, TransferDataWithValidBlockWritesAndResponds)
+{
+    CampaignPhaseSwp phase(*paraRef, event, pkgMgr);
+    UcmTransferStartReq startReq;
+    (void)phase.proc(startReq);
+
+    bosch::bsw::ucm::UcmTransferDataReq dataReq({0x01, 0x02, 0x03}, 0U);
+    const auto nextPhase = phase.proc(dataReq);
+
+    EXPECT_EQ(nextPhase, PhaseId::kSwp);
+    bool hasDataRes = false;
+    for (const auto& e : event.sentEvents) {
+        if (e.eventId == EventId::EventUcmProvider &&
+            e.message != nullptr &&
+            e.message->getMsgId() == MsgId::kPmTransferData) {
+            hasDataRes = true;
+            break;
+        }
+    }
+    EXPECT_TRUE(hasDataRes);
+}
+
+TEST_F(CampaignPhaseSwpTest, TransferDataDuplicateBlockCounterSucceeds)
+{
+    CampaignPhaseSwp phase(*paraRef, event, pkgMgr);
+    UcmTransferStartReq startReq;
+    (void)phase.proc(startReq);
+
+    bosch::bsw::ucm::UcmTransferDataReq dataReq1({0x01}, 0U);
+    (void)phase.proc(dataReq1);
+
+    bosch::bsw::ucm::UcmTransferDataReq dataReq2({0x01}, 0U);
+    const auto nextPhase = phase.proc(dataReq2);
+    EXPECT_EQ(nextPhase, PhaseId::kSwp);
+}
+
 }  // namespace

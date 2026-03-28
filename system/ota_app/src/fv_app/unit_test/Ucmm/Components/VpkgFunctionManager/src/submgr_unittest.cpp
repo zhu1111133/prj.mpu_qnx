@@ -52,6 +52,25 @@ TEST(SubMgrProductionTest, StoresAndClearsSoftwarePackageAndClusterInfo)
     EXPECT_TRUE(mgr.getSwClusterInfoList().empty());
 }
 
+TEST(SubMgrProductionTest, GetStateReturnsIdleForUnknownName)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    SubMgr mgr(paraRef);
+
+    EXPECT_EQ(mgr.getState("UNKNOWN"), ARATypes::PackageManagerStatusType::kIdle);
+}
+
+TEST(SubMgrProductionTest, SetStateIgnoresUnknownName)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    SubMgr mgr(paraRef);
+
+    mgr.setState("UNKNOWN", ARATypes::PackageManagerStatusType::kBusy);
+    EXPECT_EQ(mgr.getState("UNKNOWN"), ARATypes::PackageManagerStatusType::kIdle);
+}
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

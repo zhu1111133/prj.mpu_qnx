@@ -26,6 +26,34 @@ TEST(ConfigStorerTest, DriverNotificationValuesAreStored)
     EXPECT_TRUE(item.get_approval_required());
 }
 
+TEST(ConfigStorerTest, NotificationStateCoversAllEnumValues)
+{
+    auto config = ConfigStorer::get_instance();
+
+    EXPECT_TRUE(config->AddNotificationStateValue("transfer"));
+    EXPECT_TRUE(config->AddNotificationStateValue("process"));
+    EXPECT_TRUE(config->AddNotificationStateValue("rollBack"));
+    EXPECT_TRUE(config->AddNotificationStateValue("finish"));
+    EXPECT_TRUE(config->AddNotificationStateValue("cancel"));
+    EXPECT_TRUE(config->AddNotificationStateValue("unknown_value"));
+}
+
+TEST(ConfigStorerTest, StoringValueCoversAllEnumValues)
+{
+    auto config = ConfigStorer::get_instance();
+
+    EXPECT_TRUE(config->AddStoringValue("none"));
+    EXPECT_TRUE(config->AddStoringValue("ucmMaster"));
+    EXPECT_TRUE(config->AddStoringValue("ucm"));
+    EXPECT_TRUE(config->AddStoringValue("invalid_storing"));
+}
+
+TEST(ConfigStorerTest, SoftwarePackageSizeDoubleOverload)
+{
+    auto config = ConfigStorer::get_instance();
+    EXPECT_TRUE(config->AddSoftwarePackageSizeValue(3.14));
+}
+
 TEST(ConfigStorerTest, RolloutHierarchyIsAssembledFromPushBackOperations)
 {
     auto config = ConfigStorer::get_instance();

@@ -41,4 +41,40 @@ TEST(FunctionBaseTest, ErrorOnRequestFromProviderSendsResponse)
     EXPECT_EQ(event.sentEvents.back().eventId, EventId::EventUcmProvider);
 }
 
+TEST(FunctionBaseTest, ErrorFromFunctionManagerDoesNotSendResponse)
+{
+    auto logger = std::make_shared<Logger>();
+    ComponentParameterRef paraRef(logger);
+    Event event;
+    FunctionBaseProbe probe(paraRef, event);
+
+    Message req(MessageInfo(MsgType::kPrcReq, MsgId::kPmActivate), ErrorCode::Ok, EventId::EventFunctionManager, 13U);
+
+    EXPECT_EQ(probe.proc(req), FuncId::kError);
+    EXPECT_TRUE(event.sentEvents.empty());
+}
+
+TEST(FunctionBaseTest, ErrorOnNonRequestDoesNotSendResponse)
+{
+    auto logger = std::make_shared<Logger>();
+    ComponentParameterRef paraRef(logger);
+    Event event;
+    FunctionBaseProbe probe(paraRef, event);
+
+    Message req(MessageInfo(MsgType::kPrcRes, MsgId::kPmActivate), ErrorCode::Ok, EventId::EventUcmProvider, 14U);
+
+    EXPECT_EQ(probe.proc(req), FuncId::kError);
+    EXPECT_TRUE(event.sentEvents.empty());
+}
+
+TEST(FunctionBaseTest, GetFuncIdReturnsAssignedId)
+{
+    auto logger = std::make_shared<Logger>();
+    ComponentParameterRef paraRef(logger);
+    Event event;
+    FunctionBaseProbe probe(paraRef, event);
+
+    EXPECT_EQ(probe.getFuncId(), FuncId::kCampaign);
+}
+
 }  // namespace

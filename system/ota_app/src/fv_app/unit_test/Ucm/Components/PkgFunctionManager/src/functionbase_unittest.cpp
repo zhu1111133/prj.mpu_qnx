@@ -41,4 +41,53 @@ TEST(FunctionBaseTest, ErrorOnRequestFromProviderSendsResponse) {
     EXPECT_EQ(probe.proc(req), FuncId::kError);
 }
 
+TEST(FunctionBaseTest, ErrorFromFunctionManagerDoesNotSendResponse) {
+    auto logger = std::make_shared<Logger>();
+    auto persistence = std::make_shared<Persistence>();
+    auto dataMgr = std::make_shared<DataMgr>(logger, persistence);
+    ComponentParameterRef paraRef(logger, persistence, dataMgr);
+    Event event;
+    FunctionBaseProbe probe(paraRef, event);
+
+    Message req(
+        bosch::bsw::swupdate::com::MessageInfo(
+            bosch::bsw::swupdate::com::MsgType::kPrcReq,
+            MsgId::kPmActivate),
+        bosch::bsw::swupdate::com::ErrorCode::Ok,
+        EventId::EventFunctionManager,
+        13U);
+
+    EXPECT_EQ(probe.proc(req), FuncId::kError);
+}
+
+TEST(FunctionBaseTest, ErrorOnNonRequestDoesNotSendResponse) {
+    auto logger = std::make_shared<Logger>();
+    auto persistence = std::make_shared<Persistence>();
+    auto dataMgr = std::make_shared<DataMgr>(logger, persistence);
+    ComponentParameterRef paraRef(logger, persistence, dataMgr);
+    Event event;
+    FunctionBaseProbe probe(paraRef, event);
+
+    Message req(
+        bosch::bsw::swupdate::com::MessageInfo(
+            bosch::bsw::swupdate::com::MsgType::kPrcRes,
+            MsgId::kPmActivate),
+        bosch::bsw::swupdate::com::ErrorCode::Ok,
+        EventId::EventUcmProvider,
+        14U);
+
+    EXPECT_EQ(probe.proc(req), FuncId::kError);
+}
+
+TEST(FunctionBaseTest, GetFuncIdReturnsAssignedId) {
+    auto logger = std::make_shared<Logger>();
+    auto persistence = std::make_shared<Persistence>();
+    auto dataMgr = std::make_shared<DataMgr>(logger, persistence);
+    ComponentParameterRef paraRef(logger, persistence, dataMgr);
+    Event event;
+    FunctionBaseProbe probe(paraRef, event);
+
+    EXPECT_EQ(probe.getFuncId(), FuncId::kCampaign);
+}
+
 }  // namespace

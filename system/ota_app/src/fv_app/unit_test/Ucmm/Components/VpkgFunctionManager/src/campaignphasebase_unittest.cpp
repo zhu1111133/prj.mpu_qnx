@@ -190,6 +190,111 @@ TEST(CampaignPhaseBaseTest, PmGetCampaignHistoryResSendsToUcmmProvider)
     EXPECT_EQ(event.sentEvents.back().message->getMsgId(), swupdate::com::MsgId::kVpmGetCampaignHistory);
 }
 
+TEST(CampaignPhaseBaseTest, VdaGetSwProcessProgressResponds)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    Event event;
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+
+    TestCampaignPhaseBase base(paraRef, event, stepMgr, subMgr);
+    Message req(swupdate::com::MsgId::kVdaGetSwProcessProgress, 61U);
+
+    const auto phaseId = base.vdaGetSwProcessProgress(req);
+
+    EXPECT_EQ(phaseId, PhaseId::kActivating);
+    ASSERT_EQ(event.sentEvents.size(), 1U);
+    EXPECT_EQ(event.sentEvents.back().eventId, swupdate::com::EventId::EventVdaProvider);
+}
+
+TEST(CampaignPhaseBaseTest, PmGetUpgradeResultNullCastStaysInPhase)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    Event event;
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+
+    TestCampaignPhaseBase base(paraRef, event, stepMgr, subMgr);
+    Message msg(swupdate::com::MsgId::kPmGetUpgradeResult, 71U);
+
+    const auto phaseId = base.pmGetUpgradeResult(msg);
+
+    EXPECT_EQ(phaseId, PhaseId::kActivating);
+    EXPECT_TRUE(event.sentEvents.empty());
+}
+
+TEST(CampaignPhaseBaseTest, PmGetCampaignHistoryNullCastStaysInPhase)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    Event event;
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+
+    TestCampaignPhaseBase base(paraRef, event, stepMgr, subMgr);
+    Message msg(swupdate::com::MsgId::kPmGetHistory, 81U);
+
+    const auto phaseId = base.pmGetCampaignHistory(msg);
+
+    EXPECT_EQ(phaseId, PhaseId::kActivating);
+    EXPECT_TRUE(event.sentEvents.empty());
+}
+
+TEST(CampaignPhaseBaseTest, VpmGetCampaignHistoryNullCastStaysInPhase)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    Event event;
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+
+    TestCampaignPhaseBase base(paraRef, event, stepMgr, subMgr);
+    Message msg(swupdate::com::MsgId::kVpmGetCampaignHistory, 91U);
+
+    const auto phaseId = base.vpmGetCampaignHistory(msg);
+
+    EXPECT_EQ(phaseId, PhaseId::kActivating);
+    EXPECT_TRUE(event.sentEvents.empty());
+}
+
+TEST(CampaignPhaseBaseTest, PmGetUpgradeResultWithErrorStaysInPhase)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    Event event;
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+
+    TestCampaignPhaseBase base(paraRef, event, stepMgr, subMgr);
+    Message msg(swupdate::com::MessageInfo(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kPmGetUpgradeResult),
+                swupdate::com::ErrorCode::OperationNotPermitted);
+    msg.setSeqId(72U);
+
+    const auto phaseId = base.pmGetUpgradeResult(msg);
+
+    EXPECT_EQ(phaseId, PhaseId::kActivating);
+}
+
+TEST(CampaignPhaseBaseTest, PmGetCampaignHistoryWithErrorStaysInPhase)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    Event event;
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+
+    TestCampaignPhaseBase base(paraRef, event, stepMgr, subMgr);
+    Message msg(swupdate::com::MessageInfo(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kPmGetHistory),
+                swupdate::com::ErrorCode::OperationNotPermitted);
+    msg.setSeqId(82U);
+
+    const auto phaseId = base.pmGetCampaignHistory(msg);
+
+    EXPECT_EQ(phaseId, PhaseId::kActivating);
+}
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

@@ -75,6 +75,26 @@ TEST(PkgMgrProductionTest, CleanupClearsRegisteredPackagesAndTransferMappings)
     EXPECT_EQ(mgr.getPkgType(vpTid), PkgType::kNotExist);
 }
 
+TEST(PkgMgrProductionTest, SetTransferIdFailsForNonExistentPackage)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    PkgMgr mgr(paraRef);
+
+    EXPECT_FALSE(mgr.setTransferId("NO_SUCH_PKG", makeTid(0xFFU)));
+}
+
+TEST(PkgMgrProductionTest, UnregSwpWithUnknownTidDoesNothing)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    PkgMgr mgr(paraRef);
+
+    ASSERT_TRUE(mgr.regSwp("STAY", "UCM_S", "1.0", 1.0));
+    mgr.unregVp(makeTid(0xEEU));
+    EXPECT_TRUE(mgr.isExistSwp("STAY"));
+}
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

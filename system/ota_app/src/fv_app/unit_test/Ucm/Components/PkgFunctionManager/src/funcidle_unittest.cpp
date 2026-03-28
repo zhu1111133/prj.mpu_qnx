@@ -50,4 +50,30 @@ TEST_F(FuncIdleTest, GetUpgradeResultRepliesUcmProvider) {
     EXPECT_EQ(event.sentEvents.back().eventId, EventId::EventUcmProvider);
 }
 
+TEST_F(FuncIdleTest, ActivateSwitchesToCampaign) {
+    bosch::bsw::swupdate::com::Message req(bosch::bsw::swupdate::com::MsgId::kPmActivate, 10U);
+    EXPECT_EQ(func->proc(req), FuncId::kCampaign);
+}
+
+TEST_F(FuncIdleTest, RevertSwitchesToCampaign) {
+    bosch::bsw::swupdate::com::Message req(bosch::bsw::swupdate::com::MsgId::kPmRevertProcessedSwPackages, 11U);
+    EXPECT_EQ(func->proc(req), FuncId::kCampaign);
+}
+
+TEST_F(FuncIdleTest, RollbackSwitchesToCampaign) {
+    bosch::bsw::swupdate::com::Message req(bosch::bsw::swupdate::com::MsgId::kPmRollback, 12U);
+    EXPECT_EQ(func->proc(req), FuncId::kCampaign);
+}
+
+TEST_F(FuncIdleTest, FinishSwitchesToCampaign) {
+    bosch::bsw::swupdate::com::Message req(bosch::bsw::swupdate::com::MsgId::kPmFinish, 13U);
+    EXPECT_EQ(func->proc(req), FuncId::kCampaign);
+}
+
+TEST_F(FuncIdleTest, UnknownMessageFallsBackToError) {
+    bosch::bsw::swupdate::com::Message req(bosch::bsw::swupdate::com::MsgId::kVpmActivate, 14U);
+    const auto result = func->proc(req);
+    EXPECT_EQ(result, FuncId::kError);
+}
+
 }  // namespace

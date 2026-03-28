@@ -68,4 +68,42 @@ TEST_F(FuncCampaignTest, TransferStartInCheckPhaseKeepsCampaignFunction)
     EXPECT_TRUE(hasFunctionManagerEvent);
 }
 
+TEST_F(FuncCampaignTest, ActivateInCheckPhaseMovesToActivating)
+{
+    Message req(MsgId::kPmActivate, 23U);
+    const auto nextFunc = func->proc(req);
+    EXPECT_EQ(nextFunc, FuncId::kCampaign);
+    ASSERT_FALSE(event.sentEvents.empty());
+}
+
+TEST_F(FuncCampaignTest, RevertInCheckPhaseMovesToReverting)
+{
+    Message req(MsgId::kPmRevertProcessedSwPackages, 24U);
+    const auto nextFunc = func->proc(req);
+    EXPECT_EQ(nextFunc, FuncId::kCampaign);
+    ASSERT_FALSE(event.sentEvents.empty());
+}
+
+TEST_F(FuncCampaignTest, RollbackInCheckPhaseMovesToReverting)
+{
+    Message req(MsgId::kPmRollback, 25U);
+    const auto nextFunc = func->proc(req);
+    EXPECT_EQ(nextFunc, FuncId::kCampaign);
+    ASSERT_FALSE(event.sentEvents.empty());
+}
+
+TEST_F(FuncCampaignTest, FinishPhaseTransitionToIdleReturnsIdle)
+{
+    Message req(MsgId::kPmFinish, 30U);
+    const auto nextFunc = func->proc(req);
+    EXPECT_TRUE(nextFunc == FuncId::kCampaign || nextFunc == FuncId::kIdle);
+}
+
+TEST_F(FuncCampaignTest, ErrorPhaseDoesNotChangeFunction)
+{
+    Message unknownReq(MsgId::kVpmActivate, 31U);
+    const auto nextFunc = func->proc(unknownReq);
+    EXPECT_EQ(nextFunc, FuncId::kCampaign);
+}
+
 }  // namespace

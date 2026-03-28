@@ -106,4 +106,19 @@ TEST_F(CampaignPhaseCheckTest, UnknownMessageFallsBackToError)
     EXPECT_EQ(event.sentEvents.back().eventId, EventId::EventFunctionManager);
 }
 
+TEST_F(CampaignPhaseCheckTest, ErrorOnNonRequestDoesNotSendResponse)
+{
+    CampaignPhaseCheck phase(*paraRef, event, pkgMgr);
+
+    using bosch::bsw::swupdate::com::MessageInfo;
+    using bosch::bsw::swupdate::com::MsgType;
+    Message req(MessageInfo(MsgType::kPrcRes, MsgId::kPmFinish),
+                bosch::bsw::swupdate::com::ErrorCode::Ok,
+                EventId::EventFunctionManager,
+                8U);
+
+    const auto nextPhase = phase.proc(req);
+    EXPECT_EQ(nextPhase, PhaseId::kError);
+}
+
 }  // namespace

@@ -44,4 +44,47 @@ TEST_F(FuncIdleTest, DeleteTransferSwitchesToDeletePackage)
     EXPECT_EQ(func->proc(req), FuncId::kDelPkg);
 }
 
+TEST_F(FuncIdleTest, ActivateSwitchesToCampaign)
+{
+    bosch::bsw::swupdate::com::Message req(bosch::bsw::swupdate::com::MsgId::kVpmActivate, 10U);
+    EXPECT_EQ(func->proc(req), FuncId::kCampaign);
+}
+
+TEST_F(FuncIdleTest, RevertSwitchesToCampaign)
+{
+    bosch::bsw::swupdate::com::Message req(bosch::bsw::swupdate::com::MsgId::kVpmRevert, 11U);
+    EXPECT_EQ(func->proc(req), FuncId::kCampaign);
+}
+
+TEST_F(FuncIdleTest, CancelSwitchesToCampaign)
+{
+    bosch::bsw::swupdate::com::Message req(bosch::bsw::swupdate::com::MsgId::kVpmCancel, 12U);
+    EXPECT_EQ(func->proc(req), FuncId::kCampaign);
+}
+
+TEST_F(FuncIdleTest, GetCampaignHistorySwitchesToHistory)
+{
+    bosch::bsw::swupdate::com::Message req(bosch::bsw::swupdate::com::MsgId::kVpmGetCampaignHistory, 13U);
+    EXPECT_EQ(func->proc(req), FuncId::kHistory);
+}
+
+TEST_F(FuncIdleTest, SwPackageInventorySwitchesToSync)
+{
+    bosch::bsw::swupdate::com::Message req(bosch::bsw::swupdate::com::MsgId::kVpmSwPackageInventory, 14U);
+    EXPECT_EQ(func->proc(req), FuncId::kSync);
+}
+
+TEST_F(FuncIdleTest, GetSwClusterInfoSwitchesToSync)
+{
+    bosch::bsw::swupdate::com::Message req(bosch::bsw::swupdate::com::MsgId::kVpmGetSwClusterInfo, 15U);
+    EXPECT_EQ(func->proc(req), FuncId::kSync);
+}
+
+TEST_F(FuncIdleTest, UnknownMessageFallsBackToError)
+{
+    bosch::bsw::swupdate::com::Message req(bosch::bsw::swupdate::com::MsgId::kPmActivate, 16U);
+    const auto result = func->proc(req);
+    EXPECT_EQ(result, FuncId::kError);
+}
+
 }  // namespace

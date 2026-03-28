@@ -45,6 +45,24 @@ TEST_F(FuncHistoryTest, VpmGetCampaignHistoryForwardsToUcmRequester)
     EXPECT_NE(dynamic_cast<UcmGetHistoryReq*>(event.sentEvents.back().message.get()), nullptr);
 }
 
+TEST_F(FuncHistoryTest, UnknownMessageFallsBackToError)
+{
+    using bosch::bsw::swupdate::com::Message;
+    using bosch::bsw::swupdate::com::MsgId;
+    Message msg(MsgId::kPmFinish, 5U);
+
+    EXPECT_EQ(func->proc(msg), FuncId::kError);
+}
+
+TEST_F(FuncHistoryTest, VpmGetCampaignHistoryWithNullCastReturnsIdle)
+{
+    using bosch::bsw::swupdate::com::Message;
+    using bosch::bsw::swupdate::com::MsgId;
+    Message msg(MsgId::kVpmGetCampaignHistory, 3U);
+
+    EXPECT_EQ(func->proc(msg), FuncId::kIdle);
+}
+
 TEST_F(FuncHistoryTest, PmGetHistoryRespondsBackToUcmmProvider)
 {
     VpmGetCampaignHistoryReq req(1U, 2U);
@@ -60,6 +78,19 @@ TEST_F(FuncHistoryTest, PmGetHistoryRespondsBackToUcmmProvider)
     ASSERT_GE(event.sentEvents.size(), 2U);
     EXPECT_EQ(event.sentEvents.back().eventId, EventId::EventUcmmProvider);
     EXPECT_NE(dynamic_cast<VpmGetCampaignHistoryRes*>(event.sentEvents.back().message.get()), nullptr);
+}
+
+TEST_F(FuncHistoryTest, PmGetHistoryWithNullCastReturnsIdle)
+{
+    using bosch::bsw::swupdate::com::Message;
+    using bosch::bsw::swupdate::com::MsgId;
+
+    VpmGetCampaignHistoryReq req(10U, 20U);
+    req.setSeqId(42U);
+    ASSERT_EQ(func->proc(req), FuncId::kHistory);
+
+    Message msg(MsgId::kPmGetHistory, 5U);
+    EXPECT_EQ(func->proc(msg), FuncId::kIdle);
 }
 
 }  // namespace

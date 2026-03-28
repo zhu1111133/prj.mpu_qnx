@@ -129,6 +129,113 @@ TEST(StepMgrProductionTest, CompletionChecksMutateCurrentStepAndTrackAllDone)
     EXPECT_TRUE(mgr.isAllStepDone());
 }
 
+TEST(StepMgrProductionTest, EmptyRolloutReturnsEmptyLists)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    StepMgr mgr(paraRef);
+
+    Vector<mnf_parser::VehicleRolloutStep> emptySteps{};
+    mgr.setRolloutStep(emptySteps);
+
+    EXPECT_TRUE(mgr.getProcList().empty());
+    EXPECT_TRUE(mgr.getXferList().empty());
+    EXPECT_TRUE(mgr.getUcmStepTransferList("ANY").empty());
+    EXPECT_TRUE(mgr.getUcmStepProcessList("ANY").empty());
+
+    auto& safety = mgr.getSafetyConditions();
+    EXPECT_TRUE(safety.empty());
+
+    EXPECT_TRUE(mgr.isAllStepDone());
+}
+
+TEST(StepMgrProductionTest, CurrentStepCheckReturnsCompletedAndRemovesStep)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    StepMgr mgr(paraRef);
+    mgr.setRolloutStep(makeSingleStepRollout());
+
+    EXPECT_TRUE(mgr.isUcmStepCompletedForStepCheck(StepMgr::StepCheck::kCurrent, "UCM_ONLY", ""));
+}
+
+TEST(StepMgrProductionTest, XferDoneWithNonMatchingNameDoesNotRemove)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    StepMgr mgr(paraRef);
+    mgr.setRolloutStep(makeSingleStepRollout());
+
+    EXPECT_FALSE(mgr.isUcmStepCompletedForStepCheck(StepMgr::StepCheck::kXferDone, "UCM_ONLY", "WRONG_NAME"));
+    EXPECT_FALSE(mgr.getUcmStepTransferList("UCM_ONLY").empty());
+}
+
+TEST(StepMgrProductionTest, ProcDoneWithNonMatchingNameReturnsFalse)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    StepMgr mgr(paraRef);
+    mgr.setRolloutStep(makeSingleStepRollout());
+
+    EXPECT_FALSE(mgr.isUcmStepCompletedForStepCheck(StepMgr::StepCheck::kProcDone, "UCM_ONLY", "WRONG_PROC"));
+    EXPECT_FALSE(mgr.getUcmStepProcessList("UCM_ONLY").empty());
+}
+
+TEST(StepMgrProductionTest, NonMatchingUcmIdReturnsNotCompleted)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    StepMgr mgr(paraRef);
+    mgr.setRolloutStep(makeSingleStepRollout());
+
+    EXPECT_FALSE(mgr.isUcmStepCompletedForStepCheck(StepMgr::StepCheck::kXferDone, "NO_UCM", "SWP_ONLY"));
+}
+
+TEST(StepMgrProductionTest, PartialXferDoneRemovesOnlyMatchingSWP)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    StepMgr mgr(paraRef);
+    mgr.setRolloutStep(makeRollout());
+
+    EXPECT_FALSE(mgr.isUcmStepCompletedForStepCheck(StepMgr::StepCheck::kXferDone, "UCM_A", "SWP_A"));
+    auto remaining = mgr.getUcmStepTransferList("UCM_A");
+    ASSERT_EQ(remaining.size(), 1U);
+    EXPECT_EQ(remaining[0], "SWP_B");
+}
+
+TEST(StepMgrProductionTest, MultiUcmStepCompletionTracksRunningCount)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    StepMgr mgr(paraRef);
+    mgr.setRolloutStep(makeRollout());
+
+    EXPECT_FALSE(mgr.isAllStepDone());
+
+    EXPECT_FALSE(mgr.isUcmStepCompletedForStepCheck(StepMgr::StepCheck::kXferDone, "UCM_A", "SWP_A"));
+    EXPECT_TRUE(mgr.isUcmStepCompletedForStepCheck(StepMgr::StepCheck::kXferDone, "UCM_A", "SWP_B"));
+    EXPECT_TRUE(mgr.isUcmStepCompletedForStepCheck(StepMgr::StepCheck::kProcDone, "UCM_A", "PROC_A"));
+
+    EXPECT_FALSE(mgr.isAllStepDone());
+
+    EXPECT_TRUE(mgr.isUcmStepCompletedForStepCheck(StepMgr::StepCheck::kXferDone, "UCM_B", "SWP_C"));
+    EXPECT_TRUE(mgr.isUcmStepCompletedForStepCheck(StepMgr::StepCheck::kProcDone, "UCM_B", "PROC_B"));
+
+    EXPECT_TRUE(mgr.isAllStepDone());
+}
+
+TEST(StepMgrProductionTest, UnknownStepCheckTypeDoesNotModifyState)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    StepMgr mgr(paraRef);
+    mgr.setRolloutStep(makeSingleStepRollout());
+
+    EXPECT_FALSE(mgr.isUcmStepCompletedForStepCheck(static_cast<StepMgr::StepCheck>(99), "UCM_ONLY", "SWP_ONLY"));
+    EXPECT_FALSE(mgr.getUcmStepTransferList("UCM_ONLY").empty());
+}
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

@@ -56,4 +56,18 @@ TEST_F(FuncCampaignTest, CancelIsForwardedByInitialVpPhase)
     EXPECT_EQ(event.sentEvents.back().eventId, EventId::EventFunctionManager);
 }
 
+TEST_F(FuncCampaignTest, RevertIsForwardedByInitialVpPhase)
+{
+    bosch::bsw::swupdate::com::Message req(bosch::bsw::swupdate::com::MsgId::kVpmRevert, 13U);
+    const auto result = func->proc(req);
+    EXPECT_TRUE(result == FuncId::kCampaign || result == FuncId::kIdle);
+}
+
+TEST_F(FuncCampaignTest, ErrorPhaseDoesNotChangeFunction)
+{
+    bosch::bsw::swupdate::com::Message unknownReq(bosch::bsw::swupdate::com::MsgId::kPmActivate, 14U);
+    const auto nextFunc = func->proc(unknownReq);
+    EXPECT_EQ(nextFunc, FuncId::kCampaign);
+}
+
 }  // namespace

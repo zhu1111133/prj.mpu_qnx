@@ -65,6 +65,50 @@ TEST(TransferMgrTest, TransferAndProcessStatusManagersTrackCompletion)
     EXPECT_EQ(processMgr.getProcessedNum(), 1U);
 }
 
+TEST(TransferMgrTest, EmptyReservationMapReturnsEmptySwName)
+{
+    RsvXferMgr mgr;
+    EXPECT_EQ(mgr.getNextSwName(), "");
+    EXPECT_FALSE(mgr.isStartedTransfer());
+}
+
+TEST(TransferMgrTest, AllRsvdSwNamesReturnsAllReserved)
+{
+    RsvXferMgr mgr;
+    mgr.registerRsv("A");
+    mgr.registerRsv("B");
+
+    auto names = mgr.allRsvdSwNames();
+    EXPECT_EQ(names.size(), 2U);
+}
+
+TEST(TransferMgrTest, UnregisterRsvRemovesEntry)
+{
+    RsvXferMgr mgr;
+    mgr.registerRsv("X");
+    EXPECT_TRUE(mgr.isRsvd("X"));
+    mgr.unregisterRsv("X");
+    EXPECT_FALSE(mgr.isRsvd("X"));
+}
+
+TEST(TransferMgrTest, SetProgressIgnoresNonProcessingTid)
+{
+    ProcessStsMgr mgr;
+    const auto tid = makeTid(99U);
+    mgr.setProgress(tid, 50U);
+    EXPECT_FALSE(mgr.isProcessing(tid));
+}
+
+TEST(TransferMgrTest, GetProcessingListReturnsActiveTids)
+{
+    ProcessStsMgr mgr;
+    const auto tid = makeTid(5U);
+    mgr.processStarted(tid);
+    auto list = mgr.getProcessingList();
+    ASSERT_EQ(list.size(), 1U);
+    EXPECT_EQ(list[0], tid);
+}
+
 TEST(TransferMgrTest, AggregateProgressUsesTransferredAndProcessedWork)
 {
     auto logger = std::make_shared<swupdate::log::Logger>();
@@ -80,6 +124,18 @@ TEST(TransferMgrTest, AggregateProgressUsesTransferredAndProcessedWork)
     mgr.processCompleted(makeTid(8U));
 
     EXPECT_EQ(mgr.getSwProcessProgress(), 75U);
+}
+
+TEST(TransferMgrTest, ProcessProgressReturns100WhenAllCompleted)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    TransferMgr mgr(paraRef, 1U, 100.0);
+    const auto tid = makeTid(10U);
+
+    mgr.processStarted(tid);
+    mgr.processCompleted(tid);
+    EXPECT_EQ(mgr.getSwProcessProgress(), 100U);
 }
 
 }  // namespace ucmm
