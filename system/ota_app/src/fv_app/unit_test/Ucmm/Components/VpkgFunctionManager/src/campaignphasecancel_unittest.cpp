@@ -226,6 +226,126 @@ TEST(CampaignPhaseCancelTest, PmCurrentStatusIdleNullCastStaysInState)
     EXPECT_EQ(phaseId, PhaseId::kCancelling);
 }
 
+TEST(CampaignPhaseCancelTest, RevertResWithErrorSetsErrorCode)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+
+    swupdate::com::Event event;
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+    CampaignPhaseCancel phase(paraRef, event, stepMgr, subMgr);
+
+    CancelAsRevertInd ind;
+    ind.setSeqId(901U);
+    (void)phase.proc(ind);
+
+    UcmRevertProcessedSwPackagesRes res("UCM_A");
+    res.setSeqId(1U);
+    res.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+
+    const auto phaseId = phase.proc(res);
+    EXPECT_EQ(phaseId, PhaseId::kIdle);
+}
+
+TEST(CampaignPhaseCancelTest, RollbackResWithErrorSetsErrorCode)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+
+    swupdate::com::Event event;
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+    CampaignPhaseCancel phase(paraRef, event, stepMgr, subMgr);
+
+    CancelAsRollbackInd ind(true);
+    ind.setSeqId(902U);
+    (void)phase.proc(ind);
+
+    UcmRollbackRes res("UCM_A");
+    res.setSeqId(1U);
+    res.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
+
+    const auto phaseId = phase.proc(res);
+    EXPECT_EQ(phaseId, PhaseId::kIdle);
+}
+
+TEST(CampaignPhaseCancelTest, MultiUcmRevertFirstResponseStillPending)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+
+    swupdate::com::Event event;
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+    subMgr.regSub("UCM_B");
+    CampaignPhaseCancel phase(paraRef, event, stepMgr, subMgr);
+
+    CancelAsRevertInd ind;
+    ind.setSeqId(903U);
+    (void)phase.proc(ind);
+
+    UcmRevertProcessedSwPackagesRes res1("UCM_A");
+    res1.setSeqId(1U);
+    const auto p1 = phase.proc(res1);
+    EXPECT_EQ(p1, PhaseId::kCancelling);
+
+    UcmRevertProcessedSwPackagesRes res2("UCM_B");
+    res2.setSeqId(2U);
+    const auto p2 = phase.proc(res2);
+    EXPECT_EQ(p2, PhaseId::kIdle);
+}
+
+TEST(CampaignPhaseCancelTest, MultiUcmRollbackFirstResponseStillPending)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+
+    swupdate::com::Event event;
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+    subMgr.regSub("UCM_B");
+    CampaignPhaseCancel phase(paraRef, event, stepMgr, subMgr);
+
+    CancelAsRollbackInd ind(true);
+    ind.setSeqId(904U);
+    (void)phase.proc(ind);
+
+    UcmRollbackRes res1("UCM_A");
+    res1.setSeqId(1U);
+    const auto p1 = phase.proc(res1);
+    EXPECT_EQ(p1, PhaseId::kCancelling);
+
+    UcmRollbackRes res2("UCM_B");
+    res2.setSeqId(2U);
+    const auto p2 = phase.proc(res2);
+    EXPECT_EQ(p2, PhaseId::kIdle);
+}
+
+TEST(CampaignPhaseCancelTest, PmCurrentStatusIdleInRollbackState)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+
+    swupdate::com::Event event;
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+    CampaignPhaseCancel phase(paraRef, event, stepMgr, subMgr);
+
+    CancelAsRollbackInd ind(true);
+    ind.setSeqId(907U);
+    (void)phase.proc(ind);
+
+    UcmCurrentStatusInd statusInd("UCM_A", ARATypes::PackageManagerStatusType::kIdle);
+    const auto phaseId = phase.proc(statusInd);
+    EXPECT_EQ(phaseId, PhaseId::kCancelling);
+}
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

@@ -268,9 +268,8 @@ TEST(CampaignPhaseBaseTest, PmGetUpgradeResultWithErrorStaysInPhase)
     SubMgr subMgr(paraRef);
 
     TestCampaignPhaseBase base(paraRef, event, stepMgr, subMgr);
-    Message msg(swupdate::com::MessageInfo(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kPmGetUpgradeResult),
-                swupdate::com::ErrorCode::OperationNotPermitted);
-    msg.setSeqId(72U);
+    Message msg(swupdate::com::MsgId::kPmGetUpgradeResult, 72U);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
 
     const auto phaseId = base.pmGetUpgradeResult(msg);
 
@@ -286,9 +285,8 @@ TEST(CampaignPhaseBaseTest, PmGetCampaignHistoryWithErrorStaysInPhase)
     SubMgr subMgr(paraRef);
 
     TestCampaignPhaseBase base(paraRef, event, stepMgr, subMgr);
-    Message msg(swupdate::com::MessageInfo(swupdate::com::MsgType::kPrcRes, swupdate::com::MsgId::kPmGetHistory),
-                swupdate::com::ErrorCode::OperationNotPermitted);
-    msg.setSeqId(82U);
+    Message msg(swupdate::com::MsgId::kPmGetHistory, 82U);
+    msg.setErrCode(swupdate::com::ErrorCode::OperationNotPermitted);
 
     const auto phaseId = base.pmGetCampaignHistory(msg);
 
