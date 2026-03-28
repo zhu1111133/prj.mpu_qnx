@@ -115,7 +115,7 @@
                       <ARGUMENT>-t</ARGUMENT>
                     </PROCESS-ARGUMENT>
                     <PROCESS-ARGUMENT>
-                      <ARGUMENT>/data</ARGUMENT>
+                      <ARGUMENT>/data/vrte_dlt</ARGUMENT>
                     </PROCESS-ARGUMENT>
                   </PROCESS-ARGUMENTS>
                   <SCHEDULING-POLICY>SCHED_FIFO</SCHEDULING-POLICY>
