@@ -45,11 +45,13 @@ General Description
 	:da_security_relevance: Yes
 	:da_status: Submitted
 	:da_test_platform: Review
-	:da_verification_criteria: Confirm that the key used to verify R-core images signature and OTA container signature are different and stored at different places securely.
+	:da_verification_criteria: Confirm that the public key used to verify R-core images signature and root public key used to
+							   verify OTA container signature are same and stored at different places (FPT and RPMB respectively) securely.
 	:da_cfr_index: Low
 	:da_req_category: REQ
 
-	Key used to verify R-core image signature and OTA container signature are different and stored at different places securely.
+	Public Key used to verify R-core image signature and root public key used to verify OTA container signature are same and stored
+	at different places (FPT and RPMB respectively) securely.
 
 .. req-sw:: Functionality of OTA - OTA General Security - 3.
 	:id: REQ_SW_SYSTEM_SECURITY_OTA_03
@@ -261,7 +263,7 @@ OTA Container Encryption and decryption
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
-	:da_test_platform: Review
+	:da_test_platform: Debugger_Hol
 	:da_verification_criteria: Confirm that the target system compares the hash of the decrypted plain container with the hash value in the OTA header to ensure integrity of the data after decryption.
 	:da_cfr_index: Low
 	:da_req_category: REQ
