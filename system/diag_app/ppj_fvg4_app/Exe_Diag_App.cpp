@@ -49,6 +49,11 @@ static void SetOtaUpdateRequestFile()
     (void)system("echo 1 > /ota/ota_update_request.txt");
 }
 
+static void ResetOtaInProgressFile()
+{
+    (void)system("echo 0 > /ota/ota_install_result.txt");
+}
+
 
 // Register session-change notifiers for all active diagnostic conversations.
 //
@@ -92,13 +97,9 @@ static void RegisterSessionChangeNotifiers()
     }
 }
 
-static void CyclicCheckAndSetFlag()
+static void EnableOTA()
 {
-    // If there is a transition into programming since last cycle, handle once
-    if(g_enteredProgrammingSession.exchange(false, std::memory_order_acq_rel))
-    {
-        SetOtaUpdateRequestFile();
-        // Add for STM state request
+    // Add for STM state request
     // ============================================================
     // Once Session changes to Programming session, will check current state first
     // if S_On, trigger S_On -> S_Ota
@@ -134,7 +135,36 @@ static void CyclicCheckAndSetFlag()
     } else {
         printf("[DIAG_SM] Warning: State Machine not ready, skipping transition logic.\n");
     }
+}
+
+static void CyclicCheckAndSetFlag()
+{
+    // If there is a transition into programming since last cycle, handle once
+    if(g_enteredProgrammingSession.exchange(false, std::memory_order_acq_rel))
+    {
+        EnableOTA();
+        ResetOtaInProgressFile();
     }
+}
+
+
+bool IsOtaUpdateRequested(void)
+{
+    bool flag = false;
+
+    int fd = open("/ota/ota_install_result.txt", O_RDONLY);
+    if (fd >= 0)
+    {
+        char c;
+        if (read(fd, &c, 1) == 1)
+        {
+            /* file contains '1\n' or '0\n' */
+            flag = (c == '1');
+        }
+        close(fd);
+    }
+
+    return flag;
 }
 
 // Define logging macros if not already defined
@@ -1100,6 +1130,12 @@ int main(int argc, char **argv)
     }
 
     RegisterSessionChangeNotifiers();
+    bool otaUpdateRequested = IsOtaUpdateRequested();
+    if(otaUpdateRequested == true)
+    {
+        EnableOTA();
+        (void)system("echo 0 > /ota/ota_install_result.txt");
+    }
     while (Executable::stopMain == false)
     {
         app.Run();

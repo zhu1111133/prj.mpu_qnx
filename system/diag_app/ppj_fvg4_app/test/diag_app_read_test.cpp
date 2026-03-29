@@ -4,6 +4,8 @@
 using namespace diagapp;
 using namespace testing;
 
+extern bool g_reset_flag = 1;
+
 class DiagAppReadTest : public ::testing::Test {
 protected:
     void SetUp() override {
