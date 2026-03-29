@@ -19,10 +19,12 @@ Configuration Classes
 +------------------+------------------------------------------------+
 | Post-build time  | The data used in the code is not added to the  |
 |                  | code after the compilation and linking is      |
-|                  | completed, but the code point to a flash       |
-|                  | address by means of a pointer, and the data is |
-|                  | usually provide during the manufacture process |
-|                  | or at a later stage.                           |
+|                  | completed. Instead, the code accesses the data |
+|                  | via a pointer to a specific flash address. This|
+|                  | data is typically provided during the          |
+|                  | manufacturing process or programmed            |
+|                  | post-manufacturing (e.g., during device        |
+|                  | provisioning or calibration).                  |
 +------------------+------------------------------------------------+
 
 Variant
@@ -768,7 +770,7 @@ EB Tresos Configurations
 |                  | EcucE              |                      |        |
 |  **Type**        | numerationParamDef |                      |        |
 +------------------+--------------------+----------------------+--------+
-| **Range**        | ICU\               | The channnel is used |        |
+| **Range**        | ICU\               | The channel is used  |        |
 |                  | _MODE_EDGE_COUNTER | to count the         |        |
 |                  |                    |                      |        |
 |                  |                    | edges which are      |        |
@@ -798,7 +800,7 @@ EB Tresos Configurations
 |                  |                    |                      |        |
 |                  |                    | This mode can only   |        |
 |                  |                    | be configured if     |        |
-|                  |                    | IcuEdgeVountApi is   |        |
+|                  |                    | IcuEdgeCountApi is   |        |
 |                  |                    | switched on.         |        |
 +------------------+--------------------+----------------------+--------+
 |                  | ICU_MODE\_\        | The channel is used  |        |
@@ -963,7 +965,7 @@ EB Tresos Configurations
 |                       |                       | (parameters) in case  |
 |                       |                       | the measurement mode  |
 |                       |                       | is                    |
-|                       |                       | "Ic                   |
+|                       |                       | "Ic\                  |
 |                       |                       | uSignalEdgeDetection" |
 +-----------------------+-----------------------+-----------------------+
 | IcuSignalMeasurement  | 0..1                  | This container        |
@@ -1069,7 +1071,7 @@ EB Tresos Configurations
 |                   |                  |                       |       |
 |                   | Implementation\  |                       |       |
 |                   | Type:            |                       |       |
-|                   | I                |                       |       |
+|                   | I\               |                       |       |
 |                   | cu_SignalMeasure |                       |       |
 |                   | mentPropertyType |                       |       |
 +-------------------+------------------+-----------------------+-------+
@@ -1084,7 +1086,7 @@ EB Tresos Configurations
 |                   |                  | needed for            |       |
 |                   |                  |                       |       |
 |                   |                  | calculating the duty  |       |
-|                   |                  | cycle (coherent       |       |
+|                   |                  | cycle (related        |       |
 |                   |                  |                       |       |
 |                   |                  | *Active and Period    |       |
 |                   |                  | Time).*               |       |

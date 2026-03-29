@@ -49,10 +49,12 @@ steps:
 
 - bash: |
     set -exo pipefail
-    DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
+    DV_VARIANT=$(echo "${{ coalesce(parameters.VARIANT.build.dv, 'false') }}" | tr '[:upper:]' '[:lower:]')
+    SMT_VARIANT=$(echo "${{ coalesce(parameters.VARIANT.build.smt, 'false') }}" | tr '[:upper:]' '[:lower:]')
+    SERIES=$(echo "${{ coalesce(parameters.VARIANT.build.series, 'false') }}" | tr '[:upper:]' '[:lower:]')
 
     # Use parameter if provided, otherwise use Build.BuildNumber
-    SW_RELEASE_VERSION="${{ parameters.SW_RELEASE_VERSION }}"
+    SW_RELEASE_VERSION="${{ coalesce(parameters.SW_RELEASE_VERSION, '') }}"
     
     if [ -z "$SW_RELEASE_VERSION" ]; then
       SW_RELEASE_VERSION="$(Build.BuildNumber)"
@@ -61,6 +63,16 @@ steps:
 
     if [ "$DV_VARIANT" = "true" ]; then
       $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s $SW_RELEASE_VERSION
+      
+      echo "Removing files containing b0, b1, B0, B1 from img_packages..."
+      find "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages" \
+        -maxdepth 1 -type f \( -iname "*b0*" -o -iname "*b1*" \) \
+        -exec echo "Deleting: {}" \; -delete
+      echo "Removal complete."
+
+    elif [ "$SERIES" = "true" ]; then
+      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -b true -s $SW_RELEASE_VERSION
+
     else
       VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
       VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)
@@ -162,6 +174,36 @@ steps:
       "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out/"
   displayName: Copy out folder structure with source files only
 
+- bash: |
+    set -exo pipefail
+    rsync -av \
+      --include='*/' \
+      --include='*.h' \
+      --include='*.hpp' \
+      --include='*.c' \
+      --include='*.cpp' \
+      --include='*.inl' \
+      --exclude='*' \
+      "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/install/" \
+      "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/install/"
+  displayName: Copy install folder structure with source files only
+
+- bash: |
+    set -exo pipefail
+    rsync -av \
+      --include='*/' \
+      --include='*.h' \
+      --include='*.hpp' \
+      --include='*.c' \
+      --include='*.cpp' \
+      --include='*.inl' \
+      --include='*.S' \
+      --include='*.s' \
+      --exclude='*' \
+      "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/hardware/minsys-qnx/startup/" \
+      "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup/"
+  displayName: Copy startup folder structure with source files only
+
 - task: ArchiveFiles@2
   displayName: Archive out folder with source files
   inputs:
@@ -170,10 +212,36 @@ steps:
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out.zip'
     replaceExistingArchive: true
 
+- task: ArchiveFiles@2
+  displayName: Archive install folder with source files
+  inputs:
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/install'
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/install.zip'
+    replaceExistingArchive: true
+
+- task: ArchiveFiles@2
+  displayName: Archive startup folder with source files
+  inputs:
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup'
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup.zip'
+    replaceExistingArchive: true
+
 - bash: |
     set -exo pipefail
     rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out"
   displayName: Remove temporary out folder
+
+- bash: |
+    set -exo pipefail
+    rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/install"
+  displayName: Remove temporary install folder
+
+- bash: |
+    set -exo pipefail
+    rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup"
+  displayName: Remove temporary startup folder
 
 - task: CopyFiles@2
   displayName: Copy build artifacts

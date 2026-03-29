@@ -109,7 +109,7 @@ static int32_t encoder_init(media_codec_id_t audio_type, char *name,
 		return HB_MEDIA_ERR_INSUFFICIENT_RES;
 	}
 	//set parameter
-	snprintf(p_encoder->ff_codec_name, sizeof(p_encoder->ff_codec_name),
+	(void)snprintf(p_encoder->ff_codec_name, sizeof(p_encoder->ff_codec_name),
 		codec->ff_codec_name);
 	p_encoder->ff_type = codec->ff_type;
 	p_encoder->ff_audio_close_encoder = codec->ff_audio_close_encoder;
@@ -142,7 +142,7 @@ static int32_t register_encoder() {
 			FILE_TAG, __func__, flac.ff_type);
 		ret = HB_MEDIA_ERR_CODEC_NOT_FOUND;
 	} else {
-		snprintf(flac.ff_codec_name, sizeof(flac.ff_codec_name), MC_AUDIO_FLAC_ENC);
+		(void)snprintf(flac.ff_codec_name, sizeof(flac.ff_codec_name), MC_AUDIO_FLAC_ENC);
 		flac.ff_audio_close_encoder = ff_audio_flac_close_encoder;
 		flac.ff_audio_encode_frame = ff_audio_flac_encode_frm;
 		flac.ff_audio_open_encoder = ff_audio_flac_open_encoder;
@@ -154,7 +154,7 @@ static int32_t register_encoder() {
 		MMLOG(ERR, "%s [%s] Not support codec(%d)\n", FILE_TAG, __func__, adpcm.ff_type);
 		ret = HB_MEDIA_ERR_CODEC_NOT_FOUND;
 	} else {
-		snprintf(adpcm.ff_codec_name, sizeof(adpcm.ff_codec_name),
+		(void)snprintf(adpcm.ff_codec_name, sizeof(adpcm.ff_codec_name),
 			MC_AUDIO_ADPCM_ENC);
 		adpcm.ff_audio_close_encoder = ff_audio_adpcm_close_encoder;
 		adpcm.ff_audio_encode_frame = ff_audio_adpcm_encode_frm;
@@ -167,7 +167,7 @@ static int32_t register_encoder() {
 		MMLOG(ERR, "%s [%s] Not support codec(%d)\n", FILE_TAG, __func__, alaw.ff_type);
 		ret = HB_MEDIA_ERR_CODEC_NOT_FOUND;
 	} else {
-		snprintf(alaw.ff_codec_name, sizeof(alaw.ff_codec_name), MC_AUDIO_ALAW_ENC);
+		(void)snprintf(alaw.ff_codec_name, sizeof(alaw.ff_codec_name), MC_AUDIO_ALAW_ENC);
 		alaw.ff_audio_close_encoder = ff_audio_g711_close_encoder;
 		alaw.ff_audio_encode_frame = ff_audio_g711_encode_frm;
 		alaw.ff_audio_open_encoder = ff_audio_alaw_open_encoder;
@@ -179,7 +179,7 @@ static int32_t register_encoder() {
 		MMLOG(ERR, "%s [%s] Not support codec(%d)\n", FILE_TAG, __func__, mulaw.ff_type);
 		ret = HB_MEDIA_ERR_CODEC_NOT_FOUND;
 	} else {
-		snprintf(mulaw.ff_codec_name, sizeof(mulaw.ff_codec_name),
+		(void)snprintf(mulaw.ff_codec_name, sizeof(mulaw.ff_codec_name),
 			MC_AUDIO_MULAW_ENC);
 		mulaw.ff_audio_close_encoder = ff_audio_g711_close_encoder;
 		mulaw.ff_audio_encode_frame = ff_audio_g711_encode_frm;
@@ -192,7 +192,7 @@ static int32_t register_encoder() {
 		MMLOG(ERR, "%s [%s] Not support codec(%d)\n", FILE_TAG, __func__, g726.ff_type);
 		ret = HB_MEDIA_ERR_CODEC_NOT_FOUND;
 	} else {
-		snprintf(g726.ff_codec_name, sizeof(g726.ff_codec_name), MC_AUDIO_G726_ENC);
+		(void)snprintf(g726.ff_codec_name, sizeof(g726.ff_codec_name), MC_AUDIO_G726_ENC);
 		g726.ff_audio_close_encoder = ff_audio_g726_close_encoder;
 		g726.ff_audio_encode_frame = ff_audio_g726_encode_frm;
 		g726.ff_audio_open_encoder = ff_audio_g726_open_encoder;
@@ -268,7 +268,7 @@ int32_t ff_register_audio_encoder(int32_t *handle, mc_audio_encode_param_t *enco
 		return HB_MEDIA_ERR_INSUFFICIENT_RES;
 	}
 	//set parameter
-	snprintf(p_encoder->ff_codec_name, sizeof(p_encoder->ff_codec_name),
+	(void)snprintf(p_encoder->ff_codec_name, sizeof(p_encoder->ff_codec_name),
 		encoder->ff_codec_name);
 	p_encoder->ff_type = encoder->ff_type;
 	p_encoder->ff_audio_close_encoder = encoder->ff_audio_close_encoder;
@@ -298,7 +298,7 @@ static int32_t find_encoder(void *codec , media_codec_id_t codec_id)
 		encoder = g_ff_encode_list.coder_enc[i];
 		if (encoder != NULL) {
 			if (encoder->ff_type == codec_id) {
-				snprintf(enc->ff_codec_name, sizeof(enc->ff_codec_name),
+				(void)snprintf(enc->ff_codec_name, sizeof(enc->ff_codec_name),
 					encoder->ff_codec_name);
 				enc->ff_type = encoder->ff_type;
 				enc->ff_audio_close_encoder = encoder->ff_audio_close_encoder;
@@ -464,7 +464,7 @@ static int32_t decoder_init(media_codec_id_t audio_type, char *name,
 		return HB_MEDIA_ERR_INSUFFICIENT_RES;
 	}
 	//set parameter
-	snprintf(p_decoder->ff_codec_name, sizeof(p_decoder->ff_codec_name),
+	(void)snprintf(p_decoder->ff_codec_name, sizeof(p_decoder->ff_codec_name),
 		codec->ff_codec_name);
 	p_decoder->ff_type = codec->ff_type;
 	p_decoder->ff_audio_close_decoder = codec->ff_audio_close_decoder;
@@ -496,7 +496,7 @@ static int32_t register_decoder() {
 		MMLOG(ERR, "%s [%s] Not support codec(%d)\n", FILE_TAG, __func__, flac.ff_type);
 		ret = HB_MEDIA_ERR_CODEC_NOT_FOUND;
 	} else {
-		snprintf(flac.ff_codec_name, sizeof(flac.ff_codec_name),
+		(void)snprintf(flac.ff_codec_name, sizeof(flac.ff_codec_name),
 			MC_AUDIO_FLAC_DEC);
 		flac.ff_audio_close_decoder = ff_audio_flac_close_decoder;
 		flac.ff_audio_decode_frame = ff_audio_flac_decode_frm;
@@ -509,7 +509,7 @@ static int32_t register_decoder() {
 		MMLOG(ERR, "%s [%s] Not support codec(%d)\n", FILE_TAG, __func__, adpcm.ff_type);
 		ret = HB_MEDIA_ERR_CODEC_NOT_FOUND;
 	} else {
-		snprintf(adpcm.ff_codec_name, sizeof(adpcm.ff_codec_name),
+		(void)snprintf(adpcm.ff_codec_name, sizeof(adpcm.ff_codec_name),
 				MC_AUDIO_ADPCM_DEC);
 		adpcm.ff_audio_close_decoder = ff_audio_adpcm_close_decoder;
 		adpcm.ff_audio_decode_frame = ff_audio_adpcm_decode_frm;
@@ -522,7 +522,7 @@ static int32_t register_decoder() {
 		MMLOG(ERR, "%s [%s] Not support codec(%d)\n", FILE_TAG, __func__, alaw.ff_type);
 		ret = HB_MEDIA_ERR_CODEC_NOT_FOUND;
 	} else {
-		snprintf(alaw.ff_codec_name, sizeof(alaw.ff_codec_name),
+		(void)snprintf(alaw.ff_codec_name, sizeof(alaw.ff_codec_name),
 				MC_AUDIO_ALAW_DEC);
 		alaw.ff_audio_close_decoder = ff_audio_g711_close_decoder;
 		alaw.ff_audio_decode_frame = ff_audio_g711_decode_frm;
@@ -535,7 +535,7 @@ static int32_t register_decoder() {
 		MMLOG(ERR, "%s [%s] Not support codec(%d)\n", FILE_TAG, __func__, mulaw.ff_type);
 		ret = HB_MEDIA_ERR_CODEC_NOT_FOUND;
 	} else {
-		snprintf(mulaw.ff_codec_name, sizeof(mulaw.ff_codec_name),
+		(void)snprintf(mulaw.ff_codec_name, sizeof(mulaw.ff_codec_name),
 			MC_AUDIO_MULAW_DEC);
 		mulaw.ff_audio_close_decoder = ff_audio_g711_close_decoder;
 		mulaw.ff_audio_decode_frame = ff_audio_g711_decode_frm;
@@ -548,7 +548,7 @@ static int32_t register_decoder() {
 		MMLOG(ERR, "%s [%s] Not support codec(%d)\n", FILE_TAG, __func__, g726.ff_type);
 		ret = HB_MEDIA_ERR_CODEC_NOT_FOUND;
 	} else {
-		snprintf(g726.ff_codec_name, sizeof(g726.ff_codec_name),
+		(void)snprintf(g726.ff_codec_name, sizeof(g726.ff_codec_name),
 			MC_AUDIO_G726_DEC);
 		g726.ff_audio_close_decoder = ff_audio_g726_close_decoder;
 		g726.ff_audio_decode_frame = ff_audio_g726_decode_frm;
@@ -625,7 +625,7 @@ int32_t ff_register_audio_decoder(int32_t *handle, mc_audio_decode_param_t *deco
 		return HB_MEDIA_ERR_INSUFFICIENT_RES;
 	}
 	//set parameter
-	snprintf(p_decoder->ff_codec_name, sizeof(p_decoder->ff_codec_name),
+	(void)snprintf(p_decoder->ff_codec_name, sizeof(p_decoder->ff_codec_name),
 		decoder->ff_codec_name);
 	p_decoder->ff_type = decoder->ff_type;
 	p_decoder->ff_audio_close_decoder = decoder->ff_audio_close_decoder;
@@ -656,7 +656,7 @@ static int32_t find_decoder(void *codec, media_codec_id_t codec_id)
 		decoder = g_ff_decode_list.coder_dec[i];
 		if (decoder != NULL) {
 			if (decoder->ff_type == codec_id) {
-				snprintf(dec->ff_codec_name, sizeof(dec->ff_codec_name),
+				(void)snprintf(dec->ff_codec_name, sizeof(dec->ff_codec_name),
 					decoder->ff_codec_name);
 				dec->ff_type = decoder->ff_type;
 				dec->ff_audio_close_decoder = decoder->ff_audio_close_decoder;

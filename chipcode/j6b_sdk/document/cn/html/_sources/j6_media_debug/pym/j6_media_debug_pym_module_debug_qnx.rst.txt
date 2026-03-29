@@ -18,6 +18,6 @@
 .. code:: bash
 
     cat /sys/class/vps/pym0_src/pym_stat
-    cat /sys/class/vps/pym1_src/pym_stat
     cat /sys/class/vps/pym4_src/pym_stat
+
 

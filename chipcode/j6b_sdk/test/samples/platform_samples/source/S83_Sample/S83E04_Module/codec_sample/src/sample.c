@@ -245,9 +245,9 @@ int sample_multi_enc()
 
 		if (vpu_read_crop == 1) {
 			/* example: crop 1920x1300 to 1280x720(config it as you like). */
-			pthread_create(&thread_id[i], NULL, (void* (*)(void*))non_align_input_encode_task, &ctx[i]);
+			(void)pthread_create(&thread_id[i], NULL, (void* (*)(void*))non_align_input_encode_task, &ctx[i]);
 		} else {
-			pthread_create(&thread_id[i], NULL, (void* (*)(void*))default_encode_task, &ctx[i]);
+			(void)pthread_create(&thread_id[i], NULL, (void* (*)(void*))default_encode_task, &ctx[i]);
 		}
 	}
 
@@ -338,7 +338,7 @@ int sample_multi_dec()
 			ctx[i].outputFileName = outputFileName[i];
 		}
 
-		pthread_create(&thread_id[i], NULL, (void* (*)(void*))default_decode_task, &ctx[i]);
+		(void)pthread_create(&thread_id[i], NULL, (void* (*)(void*))default_decode_task, &ctx[i]);
 	}
 
 	for (i = 0; i < g_threadnum; i++) {

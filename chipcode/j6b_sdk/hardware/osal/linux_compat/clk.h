@@ -9,6 +9,7 @@
 struct clk;
 struct device;
 struct clk_bulk_data;
+struct device_node;
 
 int clk_prepare_enable(struct clk *clk);
 int clk_disable_unprepare(struct clk *clk);

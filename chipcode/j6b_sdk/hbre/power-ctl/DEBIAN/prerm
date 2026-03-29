@@ -4,9 +4,9 @@ systemctl daemon-reload
 
 # log
 echo "start power management service ..."
-# hobot-fstab
-systemctl stop hobot_pms.service
-systemctl disable hobot_pms.service
+# hobot-powman-server
+systemctl stop hb_powman_server.service
+systemctl disable hb_powman_server.service
 
 
 exit 0

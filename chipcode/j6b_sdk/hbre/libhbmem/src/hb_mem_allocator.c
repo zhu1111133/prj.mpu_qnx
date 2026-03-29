@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*************************************************************************
  *                     COPYRIGHT NOTICE
  *            Copyright 2021 Horizon Robotics, Inc.
@@ -1696,13 +1697,16 @@ static int32_t mem_try_set_graph_buf_offset(uint64_t virt_addr, hb_mem_graphic_b
 		}
 	} else {
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		if ((virt_addr < (uint64_t)tmp_buf->virt_addr[plane_idx]) ||
 			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			(virt_addr >= ((uint64_t)tmp_buf->virt_addr[plane_idx] + tmp_buf->size[plane_idx]))) {
 			MEMLOG(ERR, "%s <%s:%d> Wrong plane idx %d.\n",
 				MEM_TAG, __FUNCTION__, __LINE__, plane_idx);
 		} else {
 			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			buf->offset[plane_idx] = virt_addr - (uint64_t)tmp_buf->virt_addr[plane_idx];
 		}
 	}

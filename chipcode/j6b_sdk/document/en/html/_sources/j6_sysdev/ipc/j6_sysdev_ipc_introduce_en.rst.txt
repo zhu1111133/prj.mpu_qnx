@@ -1,7 +1,7 @@
-IPC Introduce
+IPC Introduction
 ===================================================
 
-The J6X IPC (Inter-Process Communication) module is designed for communication between multiple cores, supporting communication between both homogeneous and heterogeneous cores. On the software side, it manages shared memory based on buffer-ring, while on the hardware side, it implements inter-core interrupts based on MailBox. The IPCF features multiple channels, large data transfer capabilities, and is suitable for various platforms. RPMSG, based on an open-source protocol framework, supports inter-core communication between Acore and VDSP.
+The J6X IPC (Inter-Process Communication) module is designed for communication between multiple cores, supporting communication between both homogeneous and heterogeneous cores. On the software side, it manages shared memory based on ring buffer, while on the hardware side, it implements inter-core interrupts based on Mailbox. The IPCF features multiple channels, large data transfer capabilities, and is suitable for various platforms. RPMSG, based on an open-source protocol framework, supports inter-core communication between Acore and VDSP.
 
 IPCF Software and Hardware Component Diagram
 ------------------------------------------------------------------------------------------------------------------------

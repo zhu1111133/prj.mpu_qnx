@@ -61,10 +61,10 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="6. Introduction to Static Metrics Tools" href="j6_dvb_bench_tools_qnx_en.html" />
+    <link rel="next" title="J6X System Software Development Manual" href="../j6_sysdev/index.html" />
     <link rel="prev" title="4. Multi-console Support" href="j6_dvb_user_multi_console_en.html" />
   
    
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -160,7 +160,7 @@
       <ul class="md-tabs__list">
             
             <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link">﻿J6X Development Board System Software User Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link">﻿J6X Development Board User Manual</a></li>
       </ul>
     </div>
   </nav>
@@ -192,7 +192,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -254,19 +254,19 @@
         </li>
         <li class="md-nav__item"><a href="#test-connection-instructions" class="md-nav__link">5.3. Test Connection Instructions</a>
         </li>
-        <li class="md-nav__item"><a href="#access-path-validation-method-description" class="md-nav__link">5.4. Access Path Validation Method Description</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#connection-channel-validation-method-description" class="md-nav__link">5.4. Connection Channel Validation Method Description</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#single-8m-ovx8d-access-channel-verification" class="md-nav__link">5.4.1. Single 8M (OVX8D) Access Channel Verification</a>
+        <li class="md-nav__item"><a href="#single-8m-ovx8d-connection-channel-verification" class="md-nav__link">5.4.1. Single 8M (OVX8D) Connection Channel Verification</a>
         </li>
-        <li class="md-nav__item"><a href="#single-2m-imx623-access-channel-verification" class="md-nav__link">5.4.2. Single 2M (IMX623) Access Channel Verification</a>
+        <li class="md-nav__item"><a href="#single-2m-imx623-connection-channel-verification" class="md-nav__link">5.4.2. Single 2M (IMX623) Connection Channel Verification</a>
         </li>
-        <li class="md-nav__item"><a href="#channel-8m-ovx8d-1-channel-2m-imx623-access-path-validation" class="md-nav__link">5.4.3. 1 Channel 8M (OVX8D) + 1 Channel 2M (IMX623) Access Path Validation</a>
+        <li class="md-nav__item"><a href="#x8m-ovx8d-1x2m-imx623-connection-channels-validation" class="md-nav__link">5.4.3. 1x8M (OVX8D) + 1x2M (IMX623) Connection Channels Validation</a>
         </li>
-        <li class="md-nav__item"><a href="#channel-2m-isx031-access-channel-verification" class="md-nav__link">5.4.4. 4-Channel 2M (ISX031) Access Channel Verification</a>
+        <li class="md-nav__item"><a href="#x2m-isx031-connection-channels-verification" class="md-nav__link">5.4.4. 4x2M (ISX031) Connection Channels Verification</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#full-data-path-validation-method-description" class="md-nav__link">5.5. Full Data Path Validation Method Description</a>
+        <li class="md-nav__item"><a href="#full-data-channels-validation-method-description" class="md-nav__link">5.5. Full Data Channels Validation Method Description</a>
         </li></ul>
             </nav>
         </li>
@@ -325,33 +325,33 @@
     <li class="md-nav__item">
     
     
-      <a href="#access-path-validation-method-description" class="md-nav__link">5.4. Access Path Validation Method Description</a>
+      <a href="#connection-channel-validation-method-description" class="md-nav__link">5.4. Connection Channel Validation Method Description</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
-      <a href="#single-8m-ovx8d-access-channel-verification" class="md-nav__link">5.4.1. Single 8M (OVX8D) Access Channel Verification</a>
+      <a href="#single-8m-ovx8d-connection-channel-verification" class="md-nav__link">5.4.1. Single 8M (OVX8D) Connection Channel Verification</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#single-2m-imx623-access-channel-verification" class="md-nav__link">5.4.2. Single 2M (IMX623) Access Channel Verification</a>
+      <a href="#single-2m-imx623-connection-channel-verification" class="md-nav__link">5.4.2. Single 2M (IMX623) Connection Channel Verification</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#channel-8m-ovx8d-1-channel-2m-imx623-access-path-validation" class="md-nav__link">5.4.3. 1 Channel 8M (OVX8D) + 1 Channel 2M (IMX623) Access Path Validation</a>
+      <a href="#x8m-ovx8d-1x2m-imx623-connection-channels-validation" class="md-nav__link">5.4.3. 1x8M (OVX8D) + 1x2M (IMX623) Connection Channels Validation</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#channel-2m-isx031-access-channel-verification" class="md-nav__link">5.4.4. 4-Channel 2M (ISX031) Access Channel Verification</a>
+      <a href="#x2m-isx031-connection-channels-verification" class="md-nav__link">5.4.4. 4x2M (ISX031) Connection Channels Verification</a>
       
     
     </li></ul>
@@ -360,17 +360,10 @@
     <li class="md-nav__item">
     
     
-      <a href="#full-data-path-validation-method-description" class="md-nav__link">5.5. Full Data Path Validation Method Description</a>
+      <a href="#full-data-channels-validation-method-description" class="md-nav__link">5.5. Full Data Channels Validation Method Description</a>
       
     
     </li></ul>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="j6_dvb_bench_tools_qnx_en.html" class="md-nav__link">6. Introduction to Static Metrics Tools</a>
-      
     
     </li></ul>
     
@@ -413,7 +406,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -448,14 +441,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -493,19 +493,19 @@
         </li>
         <li class="md-nav__item"><a href="#test-connection-instructions" class="md-nav__link">5.3. Test Connection Instructions</a>
         </li>
-        <li class="md-nav__item"><a href="#access-path-validation-method-description" class="md-nav__link">5.4. Access Path Validation Method Description</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#connection-channel-validation-method-description" class="md-nav__link">5.4. Connection Channel Validation Method Description</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#single-8m-ovx8d-access-channel-verification" class="md-nav__link">5.4.1. Single 8M (OVX8D) Access Channel Verification</a>
+        <li class="md-nav__item"><a href="#single-8m-ovx8d-connection-channel-verification" class="md-nav__link">5.4.1. Single 8M (OVX8D) Connection Channel Verification</a>
         </li>
-        <li class="md-nav__item"><a href="#single-2m-imx623-access-channel-verification" class="md-nav__link">5.4.2. Single 2M (IMX623) Access Channel Verification</a>
+        <li class="md-nav__item"><a href="#single-2m-imx623-connection-channel-verification" class="md-nav__link">5.4.2. Single 2M (IMX623) Connection Channel Verification</a>
         </li>
-        <li class="md-nav__item"><a href="#channel-8m-ovx8d-1-channel-2m-imx623-access-path-validation" class="md-nav__link">5.4.3. 1 Channel 8M (OVX8D) + 1 Channel 2M (IMX623) Access Path Validation</a>
+        <li class="md-nav__item"><a href="#x8m-ovx8d-1x2m-imx623-connection-channels-validation" class="md-nav__link">5.4.3. 1x8M (OVX8D) + 1x2M (IMX623) Connection Channels Validation</a>
         </li>
-        <li class="md-nav__item"><a href="#channel-2m-isx031-access-channel-verification" class="md-nav__link">5.4.4. 4-Channel 2M (ISX031) Access Channel Verification</a>
+        <li class="md-nav__item"><a href="#x2m-isx031-connection-channels-verification" class="md-nav__link">5.4.4. 4x2M (ISX031) Connection Channels Verification</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#full-data-path-validation-method-description" class="md-nav__link">5.5. Full Data Path Validation Method Description</a>
+        <li class="md-nav__item"><a href="#full-data-channels-validation-method-description" class="md-nav__link">5.5. Full Data Channels Validation Method Description</a>
         </li></ul>
             </nav>
         </li>
@@ -520,7 +520,7 @@
             
   <section id="camera-usage">
 <h1 id="j6-dvb-user-j6-dvb-user-camera-usage-en--page-root"><span class="section-number">5. </span>Camera Usage<a class="headerlink" href="#j6-dvb-user-j6-dvb-user-camera-usage-en--page-root" title="Link to this heading">¶</a></h1>
-<p>This document mainly describes the basic function verification method for the camera path on the J6X development board.</p>
+<p>This document mainly describes the basic function verification method for the camera channels on the J6X development board.</p>
 <section id="j6b-evm-hardware">
 <h2 id="j6b-evm-hardware"><span class="section-number">5.1. </span>J6B Evm Hardware<a class="headerlink" href="#j6b-evm-hardware" title="Link to this heading">¶</a></h2>
 <section id="image-sensor-interface">
@@ -581,23 +581,23 @@
 </section>
 <section id="test-the-camera">
 <h2 id="test-the-camera"><span class="section-number">5.2. </span>Test the Camera<a class="headerlink" href="#test-the-camera" title="Link to this heading">¶</a></h2>
-<p>Here, using a few OV modules as an example, we will introduce the methods for camera connection and testing.</p>
+<p>Here, using a few OV sensors as an example, we will introduce the methods for camera connection and testing.</p>
 <section id="ovx8d">
 <h3 id="ovx8d"><span class="section-number">5.2.1. </span>OVX8D<a class="headerlink" href="#ovx8d" title="Link to this heading">¶</a></h3>
-<p>Here is an example of connecting 1 OVX8D (please insert the corresponding Link port as per the case requirements).</p>
-<p>OVX8D Fov120 Module:</p>
+<p>Here is an example of connecting 1 OVX8D (please insert the corresponding Link port according to the case requirements).</p>
+<p>OVX8D Fov120 Sensor:</p>
 <p><img alt="image23" src="../_images/image24_6b_en.png"/></p>
 </section>
 <section id="imx623">
 <h3 id="imx623"><span class="section-number">5.2.2. </span>IMX623<a class="headerlink" href="#imx623" title="Link to this heading">¶</a></h3>
-<p>Here, we use the example of multiple IMX623 inputs (please insert into the corresponding Link port as per the case requirements).</p>
-<p>IMX623 Fov60 Module:</p>
+<p>Here, we use the example of multiple IMX623 inputs (please insert the corresponding Link port according to the case requirements).</p>
+<p>IMX623 Fov60 Sensor:</p>
 <p><img alt="image24" src="../_images/image25_6b_en.png"/></p>
 </section>
 <section id="isx031">
 <h3 id="isx031"><span class="section-number">5.2.3. </span>ISX031<a class="headerlink" href="#isx031" title="Link to this heading">¶</a></h3>
-<p>Here is an example of 4-channel ISX031 connection (please insert the corresponding Link port as per the case requirements).</p>
-<p>ISX031 Fov200 Module:</p>
+<p>Here is an example of 4-channels ISX031 connection (please insert the corresponding Link port according to the case requirements).</p>
+<p>ISX031 Fov200 Sensor:</p>
 <p><img alt="image25" src="../_images/image26_6b_en.png"/></p>
 </section>
 </section>
@@ -606,9 +606,9 @@
 <p>The tests in this document all use the aforementioned camera module and are connected via the following method:</p>
 <p><img alt="image27" src="../_images/image28_6b_en.png"/></p>
 </section>
-<section id="access-path-validation-method-description">
-<h2 id="access-path-validation-method-description"><span class="section-number">5.4. </span>Access Path Validation Method Description<a class="headerlink" href="#access-path-validation-method-description" title="Link to this heading">¶</a></h2>
-<p>The basic data path can be tested using the camera sample tool, which is deployed on the development board at:</p>
+<section id="connection-channel-validation-method-description">
+<h2 id="connection-channel-validation-method-description"><span class="section-number">5.4. </span>Connection Channel Validation Method Description<a class="headerlink" href="#connection-channel-validation-method-description" title="Link to this heading">¶</a></h2>
+<p>The basic data channel can be tested using the camera sample tool, which is deployed on the development board at:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/camera_sample/
 <span class="c1"># Test execution script：</span>
 /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh
@@ -618,9 +618,9 @@
 <p class="admonition-title">Note</p>
 <p>When using peripheral-related test cases, ensure that the actual hardware environment is consistent with the case configuration. This includes verifying that the RX connection matches the rx_index setting and that the LINK connection corresponds to the deserial_port configuration.</p>
 </div>
-<section id="single-8m-ovx8d-access-channel-verification">
-<h3 id="single-8m-ovx8d-access-channel-verification"><span class="section-number">5.4.1. </span>Single 8M (OVX8D) Access Channel Verification<a class="headerlink" href="#single-8m-ovx8d-access-channel-verification" title="Link to this heading">¶</a></h3>
-<p>This pathway validation is used to verify the single-path OVX8D connection to RX0, with RAW data from the CIM’s ROI DDR. The case used is:</p>
+<section id="single-8m-ovx8d-connection-channel-verification">
+<h3 id="single-8m-ovx8d-connection-channel-verification"><span class="section-number">5.4.1. </span>Single 8M (OVX8D) Connection Channel Verification<a class="headerlink" href="#single-8m-ovx8d-connection-channel-verification" title="Link to this heading">¶</a></h3>
+<p>This pathway validation is used to verify the single-channel OVX8D connection to RX0, with RAW data from the CIM to ROI DDR. The case used is:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_OVX8D_RX0/
 </pre></div>
 </div>
@@ -629,8 +629,8 @@
 </pre></div>
 </div>
 </section>
-<section id="single-2m-imx623-access-channel-verification">
-<h3 id="single-2m-imx623-access-channel-verification"><span class="section-number">5.4.2. </span>Single 2M (IMX623) Access Channel Verification<a class="headerlink" href="#single-2m-imx623-access-channel-verification" title="Link to this heading">¶</a></h3>
+<section id="single-2m-imx623-connection-channel-verification">
+<h3 id="single-2m-imx623-connection-channel-verification"><span class="section-number">5.4.2. </span>Single 2M (IMX623) Connection Channel Verification<a class="headerlink" href="#single-2m-imx623-connection-channel-verification" title="Link to this heading">¶</a></h3>
 <p>Translated text:</p>
 <p>This pathway validation is used to verify the single-channel IMX623 connected to RX0, with RAW data from the CIM ROI DDR. The case used is:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_IMX623_RX0/
@@ -641,8 +641,8 @@
 </pre></div>
 </div>
 </section>
-<section id="channel-8m-ovx8d-1-channel-2m-imx623-access-path-validation">
-<h3 id="channel-8m-ovx8d-1-channel-2m-imx623-access-path-validation"><span class="section-number">5.4.3. </span>1 Channel 8M (OVX8D) + 1 Channel 2M (IMX623) Access Path Validation<a class="headerlink" href="#channel-8m-ovx8d-1-channel-2m-imx623-access-path-validation" title="Link to this heading">¶</a></h3>
+<section id="x8m-ovx8d-1x2m-imx623-connection-channels-validation">
+<h3 id="x8m-ovx8d-1x2m-imx623-connection-channels-validation"><span class="section-number">5.4.3. </span>1x8M (OVX8D) + 1x2M (IMX623) Connection Channels Validation<a class="headerlink" href="#x8m-ovx8d-1x2m-imx623-connection-channels-validation" title="Link to this heading">¶</a></h3>
 <p>This pathway validation is used to verify 1 channel of OVX8D plus 1 channel of IMX623 connected to RX0, with RAW data from CIM ROI DDR. The case used is:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/2V_1xOVX8D_1xIMX623_RX0/
 </pre></div>
@@ -652,9 +652,9 @@
 </pre></div>
 </div>
 </section>
-<section id="channel-2m-isx031-access-channel-verification">
-<h3 id="channel-2m-isx031-access-channel-verification"><span class="section-number">5.4.4. </span>4-Channel 2M (ISX031) Access Channel Verification<a class="headerlink" href="#channel-2m-isx031-access-channel-verification" title="Link to this heading">¶</a></h3>
-<p>This pathway validation is used to verify the 4-channel ISX031 connection to RX4, with YUV data from CIM to DDR. The case used is:</p>
+<section id="x2m-isx031-connection-channels-verification">
+<h3 id="x2m-isx031-connection-channels-verification"><span class="section-number">5.4.4. </span>4x2M (ISX031) Connection Channels Verification<a class="headerlink" href="#x2m-isx031-connection-channels-verification" title="Link to this heading">¶</a></h3>
+<p>This pathway validation is used to verify the 4-channels ISX031 connection to RX4, with YUV data from CIM to DDR. The case used is:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4
 <span class="c1"># with lpwm sync：</span>
 /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_SYNC_RX4
@@ -668,9 +668,9 @@
 </div>
 </section>
 </section>
-<section id="full-data-path-validation-method-description">
-<h2 id="full-data-path-validation-method-description"><span class="section-number">5.5. </span>Full Data Path Validation Method Description<a class="headerlink" href="#full-data-path-validation-method-description" title="Link to this heading">¶</a></h2>
-<p>The basic pathway validation uses the fundamental features of the camera sample tool, which can only validate the output of image RAW data to DDR. For more functionalities, refer to: <a class="reference internal" href="../sample_doc/platform_samples/sample_doc_platform_samples_camera_sample_en.html"><span class="doc">camera sample</span></a>. For the full data pathway, refer to: <a class="reference internal" href="../sample_doc/platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx_en.html"><span class="doc">vio scenario sample</span></a>.</p>
+<section id="full-data-channels-validation-method-description">
+<h2 id="full-data-channels-validation-method-description"><span class="section-number">5.5. </span>Full Data Channels Validation Method Description<a class="headerlink" href="#full-data-channels-validation-method-description" title="Link to this heading">¶</a></h2>
+<p>The basic pathway validation uses the fundamental features of the camera sample tool, which can only able to verify image RAW data output to DDR. For more functionalities, refer to: <a class="reference internal" href="../sample_doc/platform_samples/sample_doc_platform_samples_camera_sample_en.html"><span class="doc">camera sample</span></a>. For the full data pathway, refer to: <a class="reference internal" href="../sample_doc/platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx_en.html"><span class="doc">vio scenario sample</span></a>.</p>
 </section>
 </section>
 
@@ -698,12 +698,12 @@
             </a>
           
           
-            <a href="j6_dvb_bench_tools_qnx_en.html" title="6. Introduction to Static Metrics Tools"
+            <a href="../j6_sysdev/index.html" title="J6X System Software Development Manual"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">6. </span>Introduction to Static Metrics Tools </span>
+                class="md-footer-nav__direction"> "Next" </span> J6X System Software Development Manual </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -721,7 +721,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

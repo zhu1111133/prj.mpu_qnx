@@ -109,7 +109,7 @@ int32_t hobot_j6i2c_create_buslock(hobot_j6i2c_t *dev)
 		return -ENOMEM;
 	}
 	memset(i2clock_cdev, 0, sizeof(struct i2clock_cdev));
-	snprintf(i2clock_cdev->name, sizeof(i2clock_cdev->name), BUSLOCK_NAME, dev->bus_num);
+	(void)snprintf(i2clock_cdev->name, sizeof(i2clock_cdev->name), BUSLOCK_NAME, dev->bus_num);
 	ret = qnx_drv_register_ops_locked(&i2clock_cdev->lock_cdev, i2clock_cdev->name, 0, &i2clock_fops);
 	if (ret < 0) {
 		osal_free(i2clock_cdev);

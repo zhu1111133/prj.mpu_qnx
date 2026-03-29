@@ -46,7 +46,7 @@
   
   
   
-    <title>16.2. log管理</title>
+    <title>16.2. Log管理</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -62,11 +62,11 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="16.3. log接口使用推荐" href="j6_sysdev_log_interface_usage_recommendation_zh_CN_qnx.html" />
-    <link rel="prev" title="16.1. log系统分区规划" href="j6_sysdev_log_system_partition_plan_zh_CN_qnx.html" />
+    <link rel="next" title="16.3. Log接口使用推荐" href="j6_sysdev_log_interface_usage_recommendation_zh_CN_qnx.html" />
+    <link rel="prev" title="16.1. Log系统分区规划" href="j6_sysdev_log_system_partition_plan_zh_CN_qnx.html" />
   
    
 
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 16.2. log管理 </span>
+          <span class="md-header-nav__topic"> 16.2. Log管理 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -316,7 +316,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_log_system_partition_plan_zh_CN_qnx.html" class="md-nav__link">16.1. log系统分区规划</a>
+      <a href="j6_sysdev_log_system_partition_plan_zh_CN_qnx.html" class="md-nav__link">16.1. Log系统分区规划</a>
       
     
     </li>
@@ -324,19 +324,19 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 16.2. log管理 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 16.2. Log管理 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">16.2. log管理</a>
+      <a href="#" class="md-nav__link md-nav__link--active">16.2. Log管理</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-log-j6-sysdev-log-management-zh-cn-qnx--page-root" class="md-nav__link">16.2. log管理</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-log-j6-sysdev-log-management-zh-cn-qnx--page-root" class="md-nav__link">16.2. Log管理</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">16.2.1. log进程</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">16.2.1. Log进程</a>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">16.2.2. log管理方式</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">16.2.2. Log管理方式</a>
         </li></ul>
             </nav>
         </li>
@@ -346,14 +346,14 @@
     <li class="md-nav__item">
     
     
-      <a href="#id1" class="md-nav__link">16.2.1. log进程</a>
+      <a href="#id1" class="md-nav__link">16.2.1. Log进程</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id2" class="md-nav__link">16.2.2. log管理方式</a>
+      <a href="#id2" class="md-nav__link">16.2.2. Log管理方式</a>
       
     
     </li></ul>
@@ -362,21 +362,21 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_log_interface_usage_recommendation_zh_CN_qnx.html" class="md-nav__link">16.3. log接口使用推荐</a>
+      <a href="j6_sysdev_log_interface_usage_recommendation_zh_CN_qnx.html" class="md-nav__link">16.3. Log接口使用推荐</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_log_usage_note_zh_CN_qnx.html" class="md-nav__link">16.4. log使用注意</a>
+      <a href="j6_sysdev_log_usage_note_zh_CN_qnx.html" class="md-nav__link">16.4. Log使用注意</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_log_debug_zh_CN_qnx.html" class="md-nav__link">16.5. log debug</a>
+      <a href="j6_sysdev_log_debug_zh_CN_qnx.html" class="md-nav__link">16.5. Log debug</a>
       
     
     </li></ul>
@@ -392,7 +392,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -489,6 +489,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -503,11 +517,11 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-log-j6-sysdev-log-management-zh-cn-qnx--page-root" class="md-nav__link">16.2. log管理</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-log-j6-sysdev-log-management-zh-cn-qnx--page-root" class="md-nav__link">16.2. Log管理</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">16.2.1. log进程</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">16.2.1. Log进程</a>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">16.2.2. log管理方式</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">16.2.2. Log管理方式</a>
         </li></ul>
             </nav>
         </li>
@@ -521,9 +535,9 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="log">
-<h1 id="j6-sysdev-log-j6-sysdev-log-management-zh-cn-qnx--page-root"><span class="section-number">16.2. </span>log管理<a class="headerlink" href="#j6-sysdev-log-j6-sysdev-log-management-zh-cn-qnx--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-log-j6-sysdev-log-management-zh-cn-qnx--page-root"><span class="section-number">16.2. </span>Log管理<a class="headerlink" href="#j6-sysdev-log-j6-sysdev-log-management-zh-cn-qnx--page-root" title="Link to this heading">¶</a></h1>
 <section id="id1">
-<h2 id="id1"><span class="section-number">16.2.1. </span>log进程<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<h2 id="id1"><span class="section-number">16.2.1. </span>Log进程<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <ol class="arabic">
 <li><p>进程信息</p>
 <ul>
@@ -551,14 +565,14 @@
 </pre></div>
 </div>
 </li>
-<li><p>kernel： slogger2+slog2info</p>
+<li><p>kernel：slogger2+slog2info</p>
 <ul class="simple">
 <li><p>获取内核、驱动、ALOG记录的消息，将消息数据转存成文件</p></li>
 </ul>
 </li>
 <li><p>remoteproc_log：hrut_remoteproc_log、hsm_log、optee_log进程</p>
 <ul class="simple">
-<li><p>通过remoteproc节点获取MCU，DSP，BL31，BPU，HSM，OPTEE的log信息，将其写入文件中</p></li>
+<li><p>通过remoteproc节点获取MCU，DSP，BL31，BPU，HSM，OP-TEE的log信息，将其写入文件中</p></li>
 </ul>
 </li>
 <li><p>日志管理：hobot-log和hobot-log-rename.py</p>
@@ -589,10 +603,10 @@
 </ol>
 </section>
 <section id="id2">
-<h2 id="id2"><span class="section-number">16.2.2. </span>log管理方式<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
-<p>log的文件生成和目录空间管控主要是由hobot-log和hobot-log-rename.py去管理的。</p>
+<h2 id="id2"><span class="section-number">16.2.2. </span>Log管理方式<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>log的文件生成和目录空间主要由hobot-log和hobot-log-rename.py管理。</p>
 <ol class="arabic simple">
-<li><p>log管理</p>
+<li><p>Log管理</p>
 <ul class="simple">
 <li><p>容量管控：</p>
 <ul>
@@ -664,7 +678,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="j6_sysdev_log_system_partition_plan_zh_CN_qnx.html" title="16.1. log系统分区规划"
+            <a href="j6_sysdev_log_system_partition_plan_zh_CN_qnx.html" title="16.1. Log系统分区规划"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -673,17 +687,17 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">16.1. </span>log系统分区规划 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">16.1. </span>Log系统分区规划 </span>
               </div>
             </a>
           
           
-            <a href="j6_sysdev_log_interface_usage_recommendation_zh_CN_qnx.html" title="16.3. log接口使用推荐"
+            <a href="j6_sysdev_log_interface_usage_recommendation_zh_CN_qnx.html" title="16.3. Log接口使用推荐"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">16.3. </span>log接口使用推荐 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">16.3. </span>Log接口使用推荐 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

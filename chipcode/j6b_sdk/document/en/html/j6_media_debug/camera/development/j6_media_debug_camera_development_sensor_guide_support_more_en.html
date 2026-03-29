@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="1.4.7. CheckList" href="j6_media_debug_camera_development_sensor_guide_checklist_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -420,7 +420,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -455,14 +455,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -516,7 +523,7 @@
 <p>Usually, the test pattern of a sensor needs to be configurable, enabled using a specific bit in the extra_mode.</p>
 <p>The implementation mainly involves referring to the sensor manual and configuring the corresponding registers.</p>
 <p>Here is an example of the implementation on AR0820 for reference:</p>
-<p><img alt="image34" src="../../../_images/image361.png"/></p>
+<p><img alt="image34" src="../../../_images/image36.png"/></p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define TEST_PATTERN BIT(1)</span>
 
 <span class="n">uint8_t</span> <span class="n">ar0820_test_pattern</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
@@ -603,7 +610,7 @@ Configuring the synchronization between DES and MIPI is typically done during th
 <ul class="simple">
 <li><p>Configuration of External Sync Sources</p></li>
 </ul>
-<p>External peripherals include GPS, MCU, and other devices. For usage, refer to <a class="reference internal" href="../../../j6_sysdev/timesync/j6_sysdev_ptp_timesync_qnx_en.html"><span class="doc">PTP Time Synchronization</span></a>.</p>
+<p>External peripherals include GPS, MCU, and other devices. For usage, refer to <a class="reference internal" href="../../../j6_sysdev/timesync/j6_sysdev_ptp_timesync_qnx_en.html"><span class="doc">PTP timesync</span></a>.</p>
 <section id="j6-lpwm-output-configuration">
 <h3 id="j6-lpwm-output-configuration"><span class="section-number">1.4.6.3.1. </span>J6 LPWM Output Configuration<a class="headerlink" href="#j6-lpwm-output-configuration" title="Link to this heading">¶</a></h3>
 <p>There are a total of 1 LPWM modules on the J6B, each with up to 4 channels.</p>
@@ -687,7 +694,7 @@ Configuring the synchronization between DES and MIPI is typically done during th
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>Currently, OVX8B/AR0820 uses 9296, and OVX8D/IMX623 uses 96718. You can quickly select the corresponding MFPx using the “trig_pin” field in JSON.</p>
+<p>Currently, OVX8B/AR0820 uses 96712 and OVX8D/IMX623 uses 96718. You can quickly select the corresponding MFPx using the “trig_pin” field in JSON.</p>
 </section>
 <section id="ser-gpio-configuration">
 <h3 id="ser-gpio-configuration"><span class="section-number">1.4.6.3.3. </span>SER GPIO Configuration<a class="headerlink" href="#ser-gpio-configuration" title="Link to this heading">¶</a></h3>
@@ -696,7 +703,7 @@ Configuring the synchronization between DES and MIPI is typically done during th
 <p>Here is an example of configuring MFP7, which is connected to the sensor’s FSYNC, for MAX9295A:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">uint32_t</span> <span class="n">max9295_trigger_setting</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
 
-    <span class="mh">0x02D3</span><span class="p">,</span> <span class="mh">0xf4</span><span class="p">,</span> <span class="o">//</span> <span class="mi">1</span><span class="n">M</span><span class="p">,</span><span class="n">High</span> <span class="n">prio</span><span class="p">,</span><span class="n">Jitter</span><span class="p">,</span><span class="n">ouput</span> <span class="mi">1</span><span class="p">,</span><span class="n">GMSL2</span> <span class="n">rx</span><span class="p">,</span><span class="n">ouput</span> <span class="n">en</span>
+    <span class="mh">0x02D3</span><span class="p">,</span> <span class="mh">0xf4</span><span class="p">,</span> <span class="o">//</span> <span class="mi">1</span><span class="n">M</span><span class="p">,</span><span class="n">High</span> <span class="n">prio</span><span class="p">,</span><span class="n">Jitter</span><span class="p">,</span><span class="n">output</span> <span class="mi">1</span><span class="p">,</span><span class="n">GMSL2</span> <span class="n">rx</span><span class="p">,</span><span class="n">output</span> <span class="n">en</span>
 
     <span class="mh">0x02D4</span><span class="p">,</span> <span class="mh">0x67</span><span class="p">,</span> <span class="o">//</span> <span class="n">pullup</span><span class="p">,</span><span class="n">push</span><span class="o">-</span><span class="n">pull</span><span class="p">,</span><span class="nb">id</span> <span class="o">=</span> <span class="mi">7</span>
 
@@ -843,7 +850,7 @@ Configuring the synchronization between DES and MIPI is typically done during th
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

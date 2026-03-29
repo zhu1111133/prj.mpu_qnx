@@ -239,8 +239,8 @@ protected:
         bRet = bRet && getValue(dataForamtId);
         bRet = bRet && getValue(addressAndLengthForamtId);
         //Based on the addressAndLengthForamtId to parse the address and length
-        UInt8 lenBytes = (addressAndLengthForamtId >> 4) & 0x0F;
-        UInt8 addrBytes = addressAndLengthForamtId & 0x0F;
+        const UInt8 lenBytes = static_cast<UInt8>((addressAndLengthForamtId >> 4U) & 0x0FU);
+        const UInt8 addrBytes = static_cast<UInt8>(addressAndLengthForamtId & 0x0FU);
         bRet = bRet && getValue(memoryAddress,addrBytes);
         bRet = bRet && getValue(memorySize,lenBytes);
         bRet = bRet && convertFileSize(fileSize, memorySize);
@@ -283,8 +283,9 @@ private:
         /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
         UInt8* const dest = reinterpret_cast<UInt8*>(&output);
         /* PRQA S 4297 EOF #RB_DEVIATION_PJ-W3_qacpp_4297 */
-        for (UInt8 i = 0; i < data.size(); i++) {
-            dest[data.size() - 1 - i] = data[i];  // MSB
+        const size_t dataSize = data.size();
+        for (size_t i = 0; i < dataSize; ++i) {
+            dest[dataSize - 1U - i] = data[i];  // MSB
         }
         return true;
     }
@@ -515,10 +516,10 @@ public:
 
     UInt64 getMaxNumberOfBlockLength(void)
     {
-        const UInt64 byte0 = maxNumberOfBlockLength[0];
-        const UInt64 byte1 = maxNumberOfBlockLength[1];
-        const UInt64 byte2 = maxNumberOfBlockLength[2];
-        const UInt64 byte3 = maxNumberOfBlockLength[3];
+        const UInt64 byte0 = gwm_get_maxNumberOfBlockLength[0];
+        const UInt64 byte1 = gwm_get_maxNumberOfBlockLength[1];
+        const UInt64 byte2 = gwm_get_maxNumberOfBlockLength[2];
+        const UInt64 byte3 = gwm_get_maxNumberOfBlockLength[3];
         return static_cast<UInt64>(byte0 << 24) + static_cast<UInt64>(byte1 << 16) + static_cast<UInt64>(byte2 << 8) + byte3 - 2;
     }
 
@@ -556,6 +557,7 @@ private:
 public:
 
     UInt8 lengthFormatIdentifier{0x40};                            // max number of block is 4Byte
+    Vector<UInt8> gwm_get_maxNumberOfBlockLength{0x00, 0x00, 0x50, 0x06};
     Vector<UInt8> maxNumberOfBlockLength{0x00, 0x00, 0x50, 0x02};  // max num current set to 64KB
     ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
 };
@@ -581,10 +583,10 @@ public:
         std::ignore = setValue(m_sid);
         std::ignore = setValue(m_lengthFormatIdentifier);
         Vector<UInt8> blockLengthBytes;
-        // 按m字节截取maxBlockLength的高位字节（MSB在前）
+        // Extract the high-order bytes of maxBlockLength using m bytes (MSB first)
         for (size_t i = 0; i < m_blockLengthBytes; i++) {
-            size_t shift = 8 * (m_blockLengthBytes - 1 - i);
-            UInt8 byteVal = static_cast<UInt8>((m_maxNumberOfBlockLength >> shift) & 0xFF);
+            const size_t shift = 8 * (m_blockLengthBytes - 1 - i);
+            const UInt8 byteVal = static_cast<UInt8>((m_maxNumberOfBlockLength >> shift) & 0xFFU);
             blockLengthBytes.push_back(byteVal);
         }
         std::ignore = setValue(blockLengthBytes);
@@ -597,8 +599,8 @@ public:
         std::ignore = setValue(m_lengthFormatIdentifier);
         Vector<UInt8> blockLengthBytes;
         for (size_t i = 0; i < m_blockLengthBytes; i++) {
-            size_t shift = 8 * (m_blockLengthBytes - 1 - i);
-            UInt8 byteVal = static_cast<UInt8>((m_maxNumberOfBlockLength >> shift) & 0xFF);
+            const size_t shift = 8 * (m_blockLengthBytes - 1 - i);
+            const UInt8 byteVal = static_cast<UInt8>((m_maxNumberOfBlockLength >> shift) & 0xFFU);
             blockLengthBytes.push_back(byteVal);
         }
         std::ignore = setValue(blockLengthBytes);
@@ -630,7 +632,7 @@ public:
         }
         
         m_maxNumberOfBlockLength = 0;
-        for (UInt8 byteVal : blockLengthBytes) {
+        for (const UInt8 byteVal : blockLengthBytes) {
             m_maxNumberOfBlockLength = (m_maxNumberOfBlockLength << 8) | byteVal;
         }
         return true;
@@ -641,9 +643,9 @@ public:
 
 public:
 
-    UInt8 m_lengthFormatIdentifier{0};    // 2：LengthFormatIdentifier
-    UInt64 m_maxNumberOfBlockLength{0};   // 最大块长度数值
-    size_t m_blockLengthBytes{0};         // m：MaxNumberOfBlockLength的字节数
+    UInt8 m_lengthFormatIdentifier{0};    // 2:LengthFormatIdentifier
+    UInt64 m_maxNumberOfBlockLength{0};
+    size_t m_blockLengthBytes{0};         // m:MaxNumberOfBlockLength byte nums.
 };
 
 class UDS_38_RequestingtoTransferFileAck : public UDSMessage

@@ -5,6 +5,7 @@
 #define __OSAL_QNX_MUTEX_H__
 
 #include <pthread.h>
+#include "osal_debug.h"
 
 //coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 typedef pthread_mutex_t osal_mutex_t;
@@ -17,8 +18,12 @@ typedef pthread_mutex_t osal_mutex_t;
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 static inline void osal_mutex_init(osal_mutex_t *lock)
 {
+	int ret;
 	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
-	pthread_mutex_init((pthread_mutex_t *)lock, NULL);
+	ret = pthread_mutex_init((pthread_mutex_t *)lock, NULL);
+	if (ret != EOK) {
+		osal_pr_err("osal_mutex_init failed, ret: %d\n", ret);
+	}
 }
 
 /**
@@ -29,7 +34,11 @@ static inline void osal_mutex_init(osal_mutex_t *lock)
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 static inline void osal_mutex_lock(osal_mutex_t *lock)
 {
-	pthread_mutex_lock((pthread_mutex_t *)lock);
+	int ret;
+	ret = pthread_mutex_lock((pthread_mutex_t *)lock);
+	if (ret != EOK) {
+		osal_pr_err("osal_mutex_lock failed, ret: %d\n", ret);
+	}
 }
 
 /**
@@ -56,7 +65,11 @@ static inline int32_t osal_mutex_trylock(osal_mutex_t *lock)
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 static inline void osal_mutex_unlock(osal_mutex_t *lock)
 {
-	pthread_mutex_unlock((pthread_mutex_t *)lock);
+	int ret;
+	ret = pthread_mutex_unlock((pthread_mutex_t *)lock);
+	if (ret != EOK) {
+		osal_pr_err("osal_mutex_unlock failed, ret: %d\n", ret);
+	}
 }
 
 /**

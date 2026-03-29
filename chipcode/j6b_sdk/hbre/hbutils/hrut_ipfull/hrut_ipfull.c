@@ -1,8 +1,9 @@
-/*
- *    COPYRIGHT NOTICE
- *    Copyright 2021 Horizon Robotics, Inc.
- *    All rights reserved.
- */
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2019 -2023, Horizon Robotics Co., Ltd.
+ *                   All rights reserved.
+ ***/
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -41,7 +42,7 @@ int main(int argc, char **argv)
     FILE* outfile;
 	char *addr;
 	char *p;
-	int i;
+	unsigned int i;
     int ip_offset, mask_offset, gate_offset;
     int ip_size, mask_size, gate_size;
 	unsigned char num;
@@ -217,7 +218,7 @@ int main(int argc, char **argv)
             i = 0;
             p = strtok(addr, ".");
             while (p != NULL) {
-                if (i == 4) {
+                if (i == (unsigned int)4) {
                     veeprom_exit();
                     return -1;
                 }
@@ -242,7 +243,7 @@ int main(int argc, char **argv)
             i = 0;
             p = strtok(addr, ".");
             while (p != NULL) {
-                if (i == 4) {
+                if (i == (unsigned int)4) {
                     veeprom_exit();
                     return -1;
                 }
@@ -266,7 +267,7 @@ int main(int argc, char **argv)
             i = 0;
             p = strtok(addr, ".");
             while (p != NULL) {
-                if (i == 4) {
+                if (i == (unsigned int)4) {
                     veeprom_exit();
                     return -1;
                 }

@@ -719,25 +719,27 @@ static void mcu_rproc_sbl_version_qnx(struct device *dev)
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
-    struct rproc *rproc = container_of(dev, struct rproc, dev);
-    struct rproc_mcu_version *sbl_version = NULL;
+	struct rproc *rproc = container_of(dev, struct rproc, dev);
+	struct rproc_mcu_version *sbl_version = NULL;
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-    sbl_version = mmap_device_memory(NULL, SBL_VERSION_LENGTH, PROT_READ | PROT_NOCACHE, 0, SBL_VERSION_ADDRESS);
+	sbl_version = mmap_device_memory(NULL, SBL_VERSION_LENGTH, PROT_READ | PROT_NOCACHE, 0, SBL_VERSION_ADDRESS);
 
-    strncpy(rproc->sbl_version.version, sbl_version->version, MCU_VERSION_LEN - 1);
-    rproc->sbl_version.version[MCU_VERSION_LEN - 1] = '\0';
-    strncpy(rproc->sbl_version.build_time, sbl_version->build_time, MCU_VERSION_LEN - 1);
-    rproc->sbl_version.build_time[MCU_VERSION_LEN - 1] = '\0';
-    strncpy(rproc->sbl_version.commoit_info, sbl_version->commoit_info, MCU_VERSION_LEN - 1);
-    rproc->sbl_version.commoit_info[MCU_VERSION_LEN - 1] = '\0';
+	if (sbl_version != NULL) {
+		strncpy(rproc->sbl_version.version, sbl_version->version, MCU_VERSION_LEN - 1);
+		rproc->sbl_version.version[MCU_VERSION_LEN - 1] = '\0';
+		strncpy(rproc->sbl_version.build_time, sbl_version->build_time, MCU_VERSION_LEN - 1);
+		rproc->sbl_version.build_time[MCU_VERSION_LEN - 1] = '\0';
+		strncpy(rproc->sbl_version.commoit_info, sbl_version->commoit_info, MCU_VERSION_LEN - 1);
+		rproc->sbl_version.commoit_info[MCU_VERSION_LEN - 1] = '\0';
 
-    printf("sbl version = %s\nsbl build_time = %s\n",
-           rproc->sbl_version.version,
-           rproc->sbl_version.build_time);
+		printf("sbl version = %s\nsbl build_time = %s\n",
+			rproc->sbl_version.version,
+			rproc->sbl_version.build_time);
 
-    munmap_device_memory(sbl_version, SBL_VERSION_LENGTH);
+		munmap_device_memory(sbl_version, SBL_VERSION_LENGTH);
+	}
 }
 
 static void mcu_rproc_mcu_version_qnx(struct device *dev)
@@ -746,25 +748,28 @@ static void mcu_rproc_mcu_version_qnx(struct device *dev)
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
-    struct rproc *rproc = container_of(dev, struct rproc, dev);
-    struct rproc_mcu_version *mcu_version = NULL;
+	struct rproc *rproc = container_of(dev, struct rproc, dev);
+	struct rproc_mcu_version *mcu_version = NULL;
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-    mcu_version = mmap_device_memory(NULL, MCU_VERSION_LENGTH, PROT_READ | PROT_NOCACHE, 0, MCU_VERSION_ADDRESS);
+	mcu_version = mmap_device_memory(NULL, MCU_VERSION_LENGTH, PROT_READ | PROT_NOCACHE, 0, MCU_VERSION_ADDRESS);
 
-    strncpy(rproc->mcu_version.version, mcu_version->version, MCU_VERSION_LEN - 1);
-    rproc->mcu_version.version[MCU_VERSION_LEN - 1] = '\0';
-    strncpy(rproc->mcu_version.build_time, mcu_version->build_time, MCU_VERSION_LEN - 1);
-    rproc->mcu_version.build_time[MCU_VERSION_LEN - 1] = '\0';
-    strncpy(rproc->mcu_version.commoit_info, mcu_version->commoit_info, MCU_VERSION_LEN - 1);
-    rproc->mcu_version.commoit_info[MCU_VERSION_LEN - 1] = '\0';
+	if (mcu_version != NULL) {
+		strncpy(rproc->mcu_version.version, mcu_version->version, MCU_VERSION_LEN - 1);
+		rproc->mcu_version.version[MCU_VERSION_LEN - 1] = '\0';
+		strncpy(rproc->mcu_version.build_time, mcu_version->build_time, MCU_VERSION_LEN - 1);
+		rproc->mcu_version.build_time[MCU_VERSION_LEN - 1] = '\0';
+		strncpy(rproc->mcu_version.commoit_info, mcu_version->commoit_info, MCU_VERSION_LEN - 1);
+		rproc->mcu_version.commoit_info[MCU_VERSION_LEN - 1] = '\0';
 
-    printf("mcu version = %s\nmcu build_time = %s\n",
-           rproc->mcu_version.version,
-           rproc->mcu_version.build_time);
+		printf("mcu version = %s\nmcu build_time = %s\n",
+			rproc->mcu_version.version,
+			rproc->mcu_version.build_time);
 
-    munmap_device_memory(mcu_version, MCU_VERSION_LENGTH);
+		munmap_device_memory(mcu_version, MCU_VERSION_LENGTH);
+	}
+
 }
 
 #endif
@@ -927,6 +932,7 @@ static int hobot_cpuloads_show(struct device *dev, struct device_attribute *attr
 		if (len >= CHAR_BUFFER_SIZE)
 			break;
 	}
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = sprintf(buf, "%s", char_buf);
 
 	return len;
@@ -961,7 +967,9 @@ static int hobot_alive_show(struct device *dev, struct device_attribute *attr,
 		if (len >= CHAR_BUFFER_SIZE)
 			break;
 	}
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = sprintf(buf, "%s", char_buf);
+
 err:
 	return len;
 }
@@ -999,6 +1007,7 @@ static int hobot_mem_show(struct device *dev, struct device_attribute *attr,
 	}
 	data = readl(va);
 	if (mcu_miscs->mem_addr_before != 0U) {
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		ret = sprintf(buf, "0x%x\n", data);
 	}
 exit:
@@ -1107,6 +1116,7 @@ static int hobot_taskcounter_show(struct device *dev, struct device_attribute *a
 		if (len >= CHAR_BUFFER_SIZE)
 			break;
 	}
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = sprintf(buf, "%s", char_buf);
 
 	return len;
@@ -1320,10 +1330,10 @@ void mcu_reset_remoteproc(void *ipc_int_va)
 
 err_exception_vec:
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-	iounmap(exception_vec);
+	iounmap((void *)exception_vec);
 err_reset_register:
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-	iounmap(reset_register);
+	iounmap((void *)reset_register);
 }
 /*coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02*/
 static struct rproc_ipc_ops hobot_mcu_ipc_ops = {
@@ -1836,10 +1846,10 @@ static int hobot_mcu_remoteproc_init_qnx_sysfs_all()
 	SYSFS_DIR_ADD_FILE(log, hobot_mcu_remoteproc_sysfs_log_show, NULL),
 	// "/sys/class/remoteproc/remoteproc0/sbl_version"
 	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
-	SYSFS_DIR_ADD_FILE(sbl_version, hobot_mcu_remoteproc_sysfs_sbl_version_show, NULL),
+	SYSFS_DIR_ADD_FILE(sbl_version, (void *)hobot_mcu_remoteproc_sysfs_sbl_version_show, NULL),
 	// "/sys/class/remoteproc/remoteproc0/mcu_version"
 	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
-	SYSFS_DIR_ADD_FILE(mcu_version, hobot_mcu_remoteproc_sysfs_mcu_version_show, NULL),
+	SYSFS_DIR_ADD_FILE(mcu_version, (void *)hobot_mcu_remoteproc_sysfs_mcu_version_show, NULL),
 	SYSFS_DIR_END();
 
 	hobot_mcu_remoteproc_init_qnx_sysfs(&g_sysfs_remoteproc0, "/sys/class/remoteproc/remoteproc0", SYSFS_DIR_USE(remoteproc0));
@@ -1850,13 +1860,14 @@ static int hobot_mcu_remoteproc_init_qnx_sysfs_all()
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 int hobot_mcu_remoteproc_probe_qnx(void)
 {
-	int ret = 0;
+	int ret = -1;
 	struct platform_device *pdev = NULL;
 
 	pdev = qnx_drv_register_device(NULL, "hobot,remoteproc-mcu", hobot_remoteproc_probe);
-	g_sysfs_remoteproc0.priv = platform_get_drvdata(pdev);
-	ret = hobot_mcu_remoteproc_init_qnx_sysfs_all();
-
+	if (pdev != NULL) {
+		g_sysfs_remoteproc0.priv = platform_get_drvdata(pdev);
+		ret = hobot_mcu_remoteproc_init_qnx_sysfs_all();
+	}
 	return ret;
 }
 #endif

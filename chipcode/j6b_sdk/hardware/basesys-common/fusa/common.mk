@@ -9,7 +9,8 @@ define PINFO
 PINFO DESCRIPTION=J5 VIO driver
 endef
 
-LIBS+=drvr regmap qh slog2 of miscfs hb_powman
+LIBS+=drvr regmap qh slog2 of miscfs hb_powman socket epoll
+LDFLAGS += -N64K
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 WARNING_SET = -Wno-unused-but-set-variable -Wno-unusedd-function -Wno-unused-variable -Wno-pointer-sign -Wno-format

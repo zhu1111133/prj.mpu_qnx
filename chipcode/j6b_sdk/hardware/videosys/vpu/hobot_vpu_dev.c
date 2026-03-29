@@ -820,12 +820,14 @@ static uint32_t ReadVpuFIORegister(hb_vpu_dev_t *dev, uint32_t core, uint32_t ad
 	return data;
 }
 
+#define VPU_POLLING_RESPOND_TIME         1U // < 1ms busy polling, otherwise sleep polling
 static int32_t vpuapi_wait_reset_busy(hb_vpu_dev_t *dev, uint32_t core)
 {
 	int32_t ret;
 	uint32_t val;
 	uint32_t product_code;
 	unsigned long timeout_ts = osal_vpu_timeout_ts_get(VPU_BUSY_CHECK_TIMEOUT);
+	unsigned long polling_ts = osal_vpu_timeout_ts_get(VPU_POLLING_RESPOND_TIME);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	product_code = VPU_READL(VPU_PRODUCT_CODE_REGISTER);
 	while (1) {
@@ -841,13 +843,17 @@ static int32_t vpuapi_wait_reset_busy(hb_vpu_dev_t *dev, uint32_t core)
 		}
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-
 		if (osal_vpu_timeout_ts_arrived(timeout_ts)) {
 			VPU_ERR_DEV(dev->device, "vpuapi_wait_reset_busy after BUSY timeout");
 			ret = (int32_t)VPUAPI_RET_TIMEOUT;
 			break;
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		} else if (osal_vpu_timeout_ts_arrived(polling_ts)) {
+			osal_usleep(10000);
+		} else {
+			osal_udelay(0U);	// delay more to give idle time to OS;
 		}
-		osal_udelay(0U);	// delay more to give idle time to OS;
 	}
 
 	return ret;
@@ -861,6 +867,7 @@ static int32_t vpuapi_wait_vpu_busy(hb_vpu_dev_t *dev, uint32_t core, unsigned l
 	uint32_t pc;
 	uint32_t product_code;
 	unsigned long timeout_ts = osal_vpu_timeout_ts_get(timeout);
+	unsigned long polling_ts = osal_vpu_timeout_ts_get(VPU_POLLING_RESPOND_TIME);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	product_code = VPU_READL(VPU_PRODUCT_CODE_REGISTER);
 	while(1) {
@@ -884,8 +891,13 @@ static int32_t vpuapi_wait_vpu_busy(hb_vpu_dev_t *dev, uint32_t core, unsigned l
 			VPU_ERR_DEV(dev->device, "vpuapi_wait_vpu_busy timeout cmd=0x%x, pc=0x%x\n", cmd, pc);
 			ret = (int32_t)VPUAPI_RET_TIMEOUT;
 			break;
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		} else if (osal_vpu_timeout_ts_arrived(polling_ts)) {
+			osal_usleep(10000);
+		} else {
+			osal_udelay(0U);	// delay more to give idle time to OS;
 		}
-		osal_udelay(0U);	// delay more to give idle time to OS;
 	}
 
 	return ret;
@@ -898,6 +910,7 @@ static int32_t vpuapi_wait_bus_busy(hb_vpu_dev_t *dev, uint32_t core,
 	uint32_t val;
 	uint32_t product_code;
 	unsigned long timeout_ts = osal_vpu_timeout_ts_get(VPU_BUSY_CHECK_TIMEOUT);
+	unsigned long polling_ts = osal_vpu_timeout_ts_get(VPU_POLLING_RESPOND_TIME);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	product_code = VPU_READL(VPU_PRODUCT_CODE_REGISTER);
 	ret = (int32_t)VPUAPI_RET_SUCCESS;
@@ -915,8 +928,13 @@ static int32_t vpuapi_wait_bus_busy(hb_vpu_dev_t *dev, uint32_t core,
 			VPU_ERR_DEV(dev->device, "vpuapi_wait_bus_busy timeout\n");
 			ret = (int32_t)VPUAPI_RET_TIMEOUT;
 			break;
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		} else if (osal_vpu_timeout_ts_arrived(polling_ts)) {
+			osal_usleep(10000);
+		} else {
+			osal_udelay(0U);	// delay more to give idle time to OS;
 		}
-		osal_udelay(0U);	// delay more to give idle time to OS;
 	}
 
 	return ret;
@@ -2610,7 +2628,8 @@ static irqreturn_t vpu_irq_handler(int32_t irq, void *dev_id) /* PRQA S 3206 */
 
 			if ((inst_arr[idx] > 0) &&
 				(!osal_test_bit(idx, (const volatile uint64_t*)&dev->vpu_inst_bitmap) ||
-				 osal_test_bit(idx, (const volatile uint64_t*)&dev->vpu_crash_inst_bitmap))) {	// need vpu_lock?
+				 osal_test_bit(idx, (const volatile uint64_t*)&dev->vpu_crash_inst_bitmap) ||
+				 dev->inst_open_flag[idx] == 0)) {	// need vpu_lock?
 				dev->interrupt_flag[idx] = 0;
 				dev->poll_int_event[idx] -= inst_arr[idx];
 				dev->total_release[idx] += inst_arr[idx];
@@ -3704,6 +3723,7 @@ static int32_t vpu_close_instance(hb_vpu_dev_t *dev, u_long arg)
 	hb_vpu_instance_list_t *vil, *n;
 	uint32_t found = 0;
 	int32_t ret = 0;
+	unsigned long flags_mp;
 
 	// PRQA S 3432,4543,4403,4558,4542,1861,3344 ++
 	VPU_INFO_DEV(dev->device, "[+]VDI_IOCTL_CLOSE_INSTANCE\n");
@@ -3770,6 +3790,10 @@ static int32_t vpu_close_instance(hb_vpu_dev_t *dev, u_long arg)
 	vpu_prio_unregister_instance(dev, (int32_t)inst_info.inst_idx);
 #endif
 	osal_spin_unlock(&dev->vpu_spinlock);
+
+	osal_spin_lock_irqsave(&dev->irq_spinlock, (uint64_t *)&flags_mp);
+	vpu_test_interrupt_flag_and_enableirq(dev, inst_info.inst_idx);
+	osal_spin_unlock_irqrestore(&dev->irq_spinlock, (uint64_t *)&flags_mp);
 
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	if (osal_copy_to_app((void __user *)arg, (void *)&inst_info, sizeof(hb_vpu_drv_inst_t)) != 0UL) {
@@ -3921,7 +3945,11 @@ static int32_t vpu_alloc_instance_id(struct file *filp,
 	//coverity[misra_c_2012_rule_18_1_violation:SUPPRESS], ## violation reason SYSSW_V_18.1_01
 	inst_index = (uint32_t)osal_find_first_zero_bit(&dev->vpu_inst_bitmap,
 					MAX_NUM_VPU_INSTANCE);
-	if (inst_index >= MAX_NUM_VPU_INSTANCE) {
+	if (inst_index >= MAX_NUM_VPU_INSTANCE
+#ifdef __QNX__
+		|| inst_index >= (uint32_t)dev->instance_limit
+#endif
+	) {
 		osal_sema_up(&dev->vpu_free_inst_sem);		// Notes: should never arrive here
 		osal_spin_unlock(&dev->vpu_spinlock);
 		VPU_ERR_DEV(dev->device, "No available id space.\n");
@@ -4862,8 +4890,10 @@ static int32_t vpu_switch_common_memory(hb_vpu_dev_t *dev)
 	} else {
 		// switch to old common memory if it still fails after reloading fw.
 		new_comom_memory = dev->old_common_memory;
-		dev->common_memory = new_comom_memory;
 		dev->old_common_memory = dev->common_memory;
+		dev->common_memory = new_comom_memory;
+		VPU_INFO_DEV(dev->device, "Switch old common memory(phys:0x%llx, iova:%llx, size:%u) for firmware.\n",
+			dev->common_memory.phys_addr, dev->common_memory.iova, dev->common_memory.size);
 	}
 	return 0;
 }
@@ -7764,9 +7794,9 @@ int32_t vpu_init_system_device(const struct platform_device *pdev,
 {
 	int32_t err;
 
-	snprintf(dev->dev_name, sizeof(dev->dev_name), "%s", VPU_DEV_NAME);
+	(void)snprintf(dev->dev_name, sizeof(dev->dev_name), "%s", VPU_DEV_NAME);
 	if (dev->hw_idx > 0) {
-		snprintf(dev->dev_name, sizeof(dev->dev_name), "%s%d", VPU_DEV_NAME, dev->hw_idx);
+		(void)snprintf(dev->dev_name, sizeof(dev->dev_name), "%s%d", VPU_DEV_NAME, dev->hw_idx);
 	}
 	dev->vpu_class = class_create(THIS_MODULE, dev->dev_name); /* PRQA S 1021,3469 */
 	if (IS_ERR((const void *)dev->vpu_class)) {
@@ -7953,11 +7983,11 @@ static int32_t __init vpu_setup_module(const struct platform_device *pdev,
 	(void)hb_vpu_clk_put(dev);
 #endif
 
-	snprintf(clientname, sizeof(clientname), "vpu%d", dev->hw_idx);
+	(void)snprintf(clientname, sizeof(clientname), "vpu%d", dev->hw_idx);
 	dev->vpu_ion_client = ion_client_create(hb_ion_dev, clientname);
 	if (IS_ERR((const void *)dev->vpu_ion_client)) {
 		VPU_ERR_DEV(&pdev->dev, "failed to ion_client_create\n");
-		ret = (int32_t)PTR_ERR((const void *)dev->vpu_ion_client);
+		ret = -ENOMEM;
 		vpu_destroy_resource(dev);
 		vpu_send_diag_error_event((u16)EventIdVPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
 		return ret;
@@ -8121,6 +8151,14 @@ static int32_t vpu_create_debug_file(hb_vpu_dev_t *dev)
 	return ret;
 }
 
+#ifdef __QNX__
+extern int32_t g_vpu_max_instance_count;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define DEFAULT_NUM_VPU_INSTANCE	(MAX_NUM_VPU_INSTANCE/2U)
+#else
+#define DEFAULT_NUM_VPU_INSTANCE	MAX_NUM_VPU_INSTANCE
+#endif
+#endif
 //coverity[HIS_metric_violation:SUPPRESS]
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
@@ -8183,17 +8221,28 @@ int32_t vpu_probe(struct platform_device *pdev)
 #else
 	dev->hw_idx = 0;
 #endif
+
 #ifdef __QNX__
-	snprintf(dev->dev_name, sizeof(dev->dev_name), "%s", VPU_DEV_NAME);
+	dev->instance_limit = g_vpu_max_instance_count;
+	if (g_vpu_max_instance_count <= 0 || g_vpu_max_instance_count > (int32_t)MAX_NUM_VPU_INSTANCE) {
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		dev->instance_limit = (int32_t)DEFAULT_NUM_VPU_INSTANCE;
+		VPU_INFO_DEV(&pdev->dev, "Using Default instance_limit(%d).\n", dev->instance_limit);
+	}
+#endif
+
+#ifdef __QNX__
+	(void)snprintf(dev->dev_name, sizeof(dev->dev_name), "%s", VPU_DEV_NAME);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	if (dev->hw_idx > 0) {
-		snprintf(dev->dev_name, sizeof(dev->dev_name), "%s%d", VPU_DEV_NAME, dev->hw_idx);
+		(void)snprintf(dev->dev_name, sizeof(dev->dev_name), "%s%d", VPU_DEV_NAME, dev->hw_idx);
 	}
 #endif
 #endif
 
 	err = vpu_init_system_res(pdev, dev);
 	if (err != 0) {
+		vpu_destroy_resource(dev);
 		vpu_send_diag_error_event((u16)EventIdVPUDevProbeErr, (u8)ERR_SEQ_3, 0, __LINE__);
 		//coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1.01
 		return err;
@@ -8235,6 +8284,7 @@ int32_t vpu_probe(struct platform_device *pdev)
 	err = vpu_prio_init(dev);
 	if (err != 0) {
 		VPU_ERR_DEV(&pdev->dev, "failed to init prio sched 0x%x\n", err);
+		vpu_destroy_resource(dev);
 		return err;
 	}
 #endif

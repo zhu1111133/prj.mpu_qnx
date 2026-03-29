@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.24.5. MCU Boot Solution Design" href="mcu_mcalcdd_mcu_boot_development_guide_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -518,6 +518,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -531,7 +538,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -566,14 +573,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -614,8 +628,9 @@
             
   <section id="mcu-boot-method-description">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-mcu-boot-mcu-mcalcdd-mcu-boot-downloadflow-en--page-root"><span class="section-number">3.24.4. </span>MCU Boot Method Description<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-mcu-boot-mcu-mcalcdd-mcu-boot-downloadflow-en--page-root" title="Link to this heading">¶</a></h1>
-<p>MCU Boot supports two boot modes: NonSecure and Secure. Both Boot modes support Serial and Flash download methods. The Serial download method can be subdivided into Uart and CAN. This chapter mainly introduces the required images and detailed steps for various boot methods.
-For Boot related modes and download methods, see <a class="reference internal" href="../../../j6_sysdev/boot/j6_sysdev_boot_bootmode_en.html"><span class="doc">J6X Boot Mode</span></a>.</p>
+<p>MCU Boot supports two boot modes: NonSecure and Secure. Both Boot modes support Serial and Flash download methods. The Serial download method can be subdivided into Uart and CAN. This chapter mainly introduces the required images and detailed steps for various boot methods.</p>
+<p>For CAN download information, see <a class="reference internal" href="../../../j6_dvb_user/j6_dvb_user_image_burning/can_en.html"><span class="doc">CAN</span></a></p>
+<p>For Boot related modes and download methods, see <a class="reference internal" href="../../../j6_sysdev/boot/j6_sysdev_boot_bootmode_en.html"><span class="doc">J6X Boot Mode</span></a>.</p>
 <p>For the image burning process, refer to <a class="reference internal" href="../../../j6_dvb_user/j6_dvb_user_image_burning/index.html"><span class="doc">Image Burning Tool Usage</span></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -636,13 +651,13 @@ For Boot related modes and download methods, see <a class="reference internal" h
 <section id="flash-nonsecure-boot">
 <h2 id="flash-nonsecure-boot"><span class="section-number">3.24.4.2. </span>Flash NonSecure Boot<a class="headerlink" href="#flash-nonsecure-boot" title="Link to this heading">¶</a></h2>
 <p>Set the board’s dip switches to Flash NonSecure Boot mode, and after rebooting, it will boot through Flash NonSecure Boot mode.</p>
+</section>
+<section id="serial-uart-secure-boot">
+<span id="id2"></span><h2 id="serial-uart-secure-boot"><span class="section-number">3.24.4.3. </span>Serial Uart Secure Boot<a class="headerlink" href="#serial-uart-secure-boot" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>If the board has already been flashed with ohp, use cmd_load_hsmfw_ohp, hsmfw_se_ohp.pkg, cmd_exit_hsmfw_ohp, and hsmrca_ohp.pkg to replace the cmd_load_hsmfw, hsmfw_se.pkg, cmd_exit_hsmfw, and hsmrca.pkg files.</p>
 </div>
-</section>
-<section id="serial-uart-secure-boot">
-<span id="id2"></span><h2 id="serial-uart-secure-boot"><span class="section-number">3.24.4.3. </span>Serial Uart Secure Boot<a class="headerlink" href="#serial-uart-secure-boot" title="Link to this heading">¶</a></h2>
 <p>Required image:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmd_load_hsmfw,<span class="w"> </span>hsmfw_se.pkg,<span class="w"> </span>cmd_exit_hsmfw,<span class="w"> </span>fpt.img,<span class="w"> </span>keyimage.img,<span class="w"> </span>SBL.img,<span class="w"> </span>hsmrca.pkg,
 spl.img,<span class="w"> </span>MCU.img
@@ -708,7 +723,7 @@ spl.img,<span class="w"> </span>MCU.img
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

@@ -104,7 +104,7 @@ Taking the startup code of GreenHills as an example:
 
 			//.....Other parts omitted
 
-3. MPU region4 corresponds to the MCU SRAM/DRAM area. **Users can divide the SRAM into segments according to their own needs and configure attributes for each segment,** such as sharebility or non-cache. The configuration in the startup code is for reference only.
+3. MPU region4 corresponds to the MCU SRAM/DRAM area. **Users can divide the SRAM into segments according to their own needs and configure attributes for each segment,** such as Sharebility or Cacheability. The configuration in the startup code is for reference only.
 
 .. attention::
 
@@ -122,27 +122,29 @@ Taking the startup code of GreenHills as an example:
 
     Therefore, for regions where the actual chip implementation differs from the background region, it is essential to ensure consistency between the memory type and the actual implementation of the J6X chip through the MPU before accessing them. Otherwise, access exceptions may occur.
 
-    These regions are spaces that the MCU may need to access for normal operation. Missing configurations for these spaces may lead to operational exceptions. Customers should maintain the same address space attribute configurations as provided in the Horizon code for their version. For the SRAM region, customers can divide it differently based on their project requirements.
+    These regions are spaces that the MCU may need to access for normal operation. Missing configurations for these spaces may lead to operational exceptions.
+
+	Customers should maintain the same address space attribute configurations as provided in the Horizon code for their version. For the SRAM/DRAM region, customers can divide it differently based on their project requirements.
 
 +------------+---------------+-------------+---------------+-------------------------------------------------------------------+
 | MPU Region | Start Address | End Address | Memory Type   | Description                                                       |
 +============+===============+=============+===============+===================================================================+
-| 0          | 0x1000_0000   | 0x101F_FFFF | device memory | The address space where the MCU GIC registers are located,        |
+| 0          | 0x10000000    | 0x101FFFFF  | device memory | The address space where the MCU GIC registers are located,        |
 |            |               |             |               | which affects access to the GIC registers.                        |
 +------------+---------------+-------------+---------------+-------------------------------------------------------------------+
-| 1          | 0x1800_0000   | 0x1FFF_FFFF | device memory | The address space where XSPI is located,                          |
+| 1          | 0x18000000    | 0x1FFFFFFF  | device memory | The address space where XSPI is located,                          |
 |            |               |             |               | which affects the MCU's use of flash.                             |
 +------------+---------------+-------------+---------------+-------------------------------------------------------------------+
-| 2          | 0x2000_0000   | 0x209F_FFFF | device memory | The address space where the MCU peripheral registers are located, |
+| 2          | 0x20000000    | 0x209FFFFF  | device memory | The address space where the MCU peripheral registers are located, |
 |            |               |             |               | which affects access to the peripheral registers on the MCU.      |
 +------------+---------------+-------------+---------------+-------------------------------------------------------------------+
-| 3          | 0x2100_0000   | 0x2FFF_FFFF | device memory | The address space where various CPUSYS registers are located,     |
+| 3          | 0x21000000    | 0x2FFFFFFF  | device memory | The address space where various Acore registers are located,      |
 |            |               |             |               | which affects the MCU's access to registers on the Acore side.    |
 +------------+---------------+-------------+---------------+-------------------------------------------------------------------+
 
 5. The startup code then performs operations such as ``enable_prefetch/enable_peri_secure/enabling VFP/configuring SYSCNT registers``. It is recommended that customers retain this code.
 
-6. Next, the stack initialization is performed, with each core having its own stack area. **The startup code only initializes the stack registers for abort/undefined/system modes on the R52+,** and does not initialize or configure the stack registers for irq/fiq modes. Customers need to determine, based on their OS, whether the stack registers for each mode of the R52+ need to be initialized.
+6. Next, the stack initialization is performed, with each core having its own stack area. **The startup code only initializes the stack registers for abort/undefined/system modes on the R52+,** and does not initialize or configure the stack registers for irq/fiq/svc modes. Customers need to determine, based on their OS, whether the stack registers for each mode of the R52+ need to be initialized.
 
 	.. code:: asm
 
@@ -154,6 +156,10 @@ Taking the startup code of GreenHills as an example:
 			sub     r2, r2, #0x100              ; prepare stack starting point for hyp context
 
 			mov     sp, r2                      ; set stack pointer for hyp
+
+.. attention::
+
+	In the provided example in Horizon's SDK, only the SPs for Abort, Undefined, and System modes are initialized. If additional modes are used in user's system, user will need to initialize the corresponding SPs according to actual needs.
 
 7. Next, the current core transitions from hyper mode to EL1 system mode, with the key code located in ``enter_el1_mode``.
 
@@ -179,7 +185,7 @@ Taking the startup code of GreenHills as an example:
 		continue_in_el1_mode:
 			mov     r13, r0
 
-8. Then, for the primary core, it jumps to the ``zero_memory`` function of the Greenhills toolchain, where the corresponding .bss segment is cleared. For the secondary core, it directly jumps to main. **The user can also implement their own zeroing of the regions to reduce the dependency on the toolchain functions.**
+8. Then, for the primary core, it jumps to the ``zero_memory`` function, where the corresponding .bss segment is cleared. For the secondary core, it directly jumps to main. This zero_memory function is located in Target.c. Users can add logic within this function to perform zeroing operations on various other memory regions as required:
 
 .. code:: asm
 
@@ -210,7 +216,7 @@ Taking the startup code of GreenHills as an example:
 Secondary Core Startup
 ------------------------------------
 
-Taking J6B as an example, cluster1 can only be configured in lock-step mode. **By default, the hardware is powered on in lock-step mode.**
+Taking J6B as an example, there are two clusters. The cores within these clusters have been hardware-configured to lock-step mode, meaning only two cores are visible to the software in total. these two clusters does not support split-mode operation.
 
 Secondary Core Startup in Lock-Step Mode
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -250,7 +256,6 @@ Secondary Core Startup in Lock-Step Mode
 		{
 			if ((i & 0x84) == 0x84)
 			{
-				// c1c0 and c1c1 in run mode
 				flag = 1;
 			}
 			i = *(volatile uint32 *)(MCU_CORE_STATUS_REG);
@@ -268,70 +273,87 @@ Secondary Core Startup in Lock-Step Mode
 MCU Image Layout
 ---------------------------------------
 
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| Region Name         | Start Address | Size            | Description                                                                                                   |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| MCU_STACK           | 0x3FEA_C000   | 32K             | MCU stack use, 16K for one core                                                                               |
-|                     |               |                 |                                                                                                               |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| MCU_BSS             | 0x3FEB_4000   | 720K            | The area used for bss data                                                                                    |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| MCU_DATA            | 0x3FF6_8000   | 508K            | Space for MCU data, which has initialized value                                                               |
-|                     |               |                 | extra caution when change, refer to:                                                                          |
-|                     |               |                 | :ref:`Linker script and YAML special address <Linker script and YAML special address>`                        |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| LOG_SHARE_Reserved  | 0x3FFE_6000   | 8K              | Space for storing MCU logs, where the logs will be overwritten in a circular manner.                          |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| CRYPTO_Reserved     | 0x3FFE_8000   | 32K             | Space required for HSM, MCU crypto, and fusa.                                                                 |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| HSM_Reserved        | 0x3FFF_0000   | 20K             | Space required for HSM and Open-TEE images, dedicated to the HSM core.                                        |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| LOG_HSM_Reserved    | 0x3FFF_5000   | 8K              | Space required for HSM logs, which will be overwritten in a circular manner.                                  |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| AON_SRAM_Reserved   | 0x3FFF_7000   | 32K             | for software aon data use                                                                                     |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| CUSTOMER_Reserved   | 0x3FFF_F000   | 4K              | Reserved for customer use                                                                                     |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| FLASH_STARTUP       | 0x4000_0000   | 16K             | Startup code location, the first instruction must be placed at 0x40000000.                                    |
-|                     |               |                 | Otherwise, an exception will occur when jumping from SBL to MCU image execution.                              |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| FIXVARADDR_Reserved | 0x4000_4000   | 24K             | The area used for debug in the version released by Horizon,                                                   |
-|                     |               |                 | such as the function of obtaining the MCU version through the device node on the Linux side.                  |
-|                     |               |                 | If the customer does not integrate such a function,                                                           |
-|                     |               |                 | this area can be used for other purposes.                                                                     |
-|                     |               |                 | Deleting or changing the use of this area will affect the function of ACORE querying the MCU version number.  |
-|                     |               |                 | For details, please refer to:                                                                                 |
-|                     |               |                 | :ref:`Check the MCU firmware version <Check the MCU firmware version>`                                        |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| FLASH               | 0x4000_A000   | 6049K           | Area for code etc.                                                                                            |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| APP_HEAP_Reserved   | 0x405F_2400   | 32K             | Space required for dynamic buffer allocation of upper-layer applications in the Horizon release version.      |
-|                     |               |                 | If the customer does not use the upper-layer applications provided by Horizon, this space can be freely used. |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| LOG_SHARE_Reserved  | 0x405F_A400   | 8K              | Space for compatibility only, no actual use.                                                                  |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| SCMI_IPC_Reserved   | 0x405F_C400   | 12K             | Space required for SCMI IPC communication, used for buffers and critical data.                                |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| PMCFG_Reserved      | 0x405F_F400   | 2K              | The reserved data area for partitionManagement, currently not in use.                                         |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| REGMAP_Reserved     | 0x405F_FC00   | 1K              | The handshake data with Acore. If this area is overwritten,                                                   |
-|                     |               |                 | it will cause Acore's regmap read/write to bypass the MCU proxy and use local MMIO.                           |
-|                     |               |                 | However, since the firewall is enabled, Acore does not have read/write permissions for related registers,     |
-|                     |               |                 | which will lead to an SError on Acore.                                                                        |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| IPC_Reserved        | 0x4060_0000   | 21504K          | Space required for IPC, where the IPC buffer and critical data are stored.                                    |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| XDOMAIN_A_Rserved   | 0x41B0_0000   | 5120K           | Space for cross domain use.                                                                                   |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| XDOMAIN_B_Rserved   | 0x4200_0000   | 5120K           | Space for cross domain use.                                                                                   |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| OTAFLASH_Reserved   | 0x4250_0000   | 5120K           | Space OTA temp use.                                                                                           |
-+---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| Region Name         | Start Address | Size   | Description                                                                                                   |permission          |
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| MCU_STACK           | 0x3FEAC000    | 32K    | MCU stack use, 16K for one core, actual versions may vary                                                     |no access for Acore |
+|                     |               |        |                                                                                                               |                    |
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| MCU_BSS             | 0x3FEB4000    | 720K   | The area used for bss data, actual versions may vary                                                          |no access for Acore |
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| MCU_DATA            | 0x3FF68000    | 504K   | Space for MCU data, which has initialized value                                                               |read-only for Acore |
+|                     |               |        | extra caution when change, refer to:                                                                          |                    |
+|                     |               |        | :ref:`Linker script and YAML special address <Linker script and YAML special address>`                        |                    |
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| LOG_SHARE_Reserved  | 0x3FFE6000    | 8K     | Space for storing MCU logs, where the logs will be overwritten in a circular manner.                          |read/write for Acore|
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| CRYPTO_Reserved     | 0x3FFE8000    | 32K    | Space required for HSM, MCU crypto, and fusa.                                                                 |read-only for Acore |
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| HSM_Reserved        | 0x3FFF0000    | 20K    | Space required for HSM and Open-TEE images, dedicated to the HSM core.                                        |read-only for Acore |
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| LOG_HSM_Reserved    | 0x3FFF5000    | 8K     | Space required for HSM logs, which will be overwritten in a circular manner.                                  |read-only for Acore |
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| AON_SRAM_Reserved   | 0x3FFF7000    | 32K    | for software aon data use                                                                                     |read/write for Acore|
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| CUSTOMER_Reserved   | 0x3FFFF000    | 4K     | Reserved for customer use                                                                                     |read-only for Acore |
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| FLASH_STARTUP       | 0x40000000    | 16K    | Startup code location, the first instruction must be placed at 0x40000000.                                    |read-only for Acore |
+|                     |               |        | Otherwise, an exception will occur when jumping from SBL to MCU image execution.                              |                    |
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| FIXVARADDR_Reserved | 0x40004000    | 24K    | The area used for debug in the version released by Horizon,                                                   |read-only for Acore |
+|                     |               |        | such as the function of obtaining the MCU version through the device node on the Linux side.                  |                    |
+|                     |               |        | If the customer does not integrate such a function,                                                           |                    |
+|                     |               |        | this area can be used for other purposes.                                                                     |                    |
+|                     |               |        | Deleting or changing the use of this area will affect the function of ACORE querying the MCU version number.  |                    |
+|                     |               |        | For details, please refer to:                                                                                 |                    |
+|                     |               |        | :ref:`Check the MCU firmware version <Check the MCU firmware version>`                                        |                    |
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| FLASH               | 0x4000A000    | 6049K  | Area for code etc.                                                                                            |read-only for Acore |
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| APP_HEAP_Reserved   | 0x405F2400    | 32K    | Space required for dynamic buffer allocation of upper-layer applications in the Horizon release version.      |read-only for Acore |
+|                     |               |        | If the customer does not use the upper-layer applications provided by Horizon, this space can be freely used. |                    |
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| LOG_SHARE_Reserved  | 0x405FA400    | 8K     | Space for compatibility only, no actual use.                                                                  |read-only for Acore |
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| SCMI_IPC_Reserved   | 0x405FC400    | 12K    | Space required for SCMI IPC communication, used for buffers and critical data.                                |read/write for Acore|
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| PMCFG_Reserved      | 0x405FF400    | 2K     | The reserved data area for partitionManagement, currently not in use.                                         |read/write for Acore|
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| REGMAP_Reserved     | 0x405FFC00    | 1K     | The handshake data with Acore. If this area is overwritten,                                                   |read/write for Acore|
+|                     |               |        | it will cause Acore's regmap read/write to bypass the MCU proxy and use local MMIO.                           |                    |
+|                     |               |        | However, since the firewall is enabled, Acore does not have read/write permissions for related registers,     |                    |
+|                     |               |        | which will lead to an SError on Acore.                                                                        |                    |
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| IPC_Reserved        | 0x40600000    | 16384K | Space required for IPC, where the IPC buffer and critical data are stored.                                    |read/write for Acore|
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| XDOMAIN_A_Rserved   | 0x41B00000    | 5120K  | Space for cross domain use.                                                                                   |read-only for Acore |
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| XDOMAIN_B_Rserved   | 0x42000000    | 5120K  | Space for cross domain use.                                                                                   |read/write for Acore|
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| OPTEE_Reserved      | 0x42000000    | 30720K | Space for optee use.                                                                                          |read/write for Acore|
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| CFG_REGION_Reserved | 0x43E00000    | 4K     | Space for ddr info .                                                                                          |read/write for Acore|
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| SPL_DDR_Reserved    | 0x43F81000    | 1536K  | Space for SPL use.                                                                                            |read/write for Acore|
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| OTAFLASH_Reserved   | 0x42500000    | 3580K  | Space fot OTA temp use.                                                                                       |read-only for Acore |
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
+| IPC_OTA_Reserved    | 0x44300000    | 5120K  | Space for OTA IPC use.                                                                                        |read/write for Acore|
++---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
 
 
-.. attention:: 0x40000000 is the starting address of the MCU DRAM. The first instruction of the MCU image startup code (in the startup.s file) will be placed at this address. Please ensure that this location is where the MCU's first instruction is located. Otherwise, there will be an issue when jumping from SBL to the MCU image for execution. If you want to modify the location of the MCU image's first instruction, you need to simultaneously modify the SBL code's address for jumping to the MCU execution, compile a new SBL image, and then run the modified MCU startup address image.
 
-.. attention:: extra caution when change, refer to: :ref:`Linker script and YAML special address <Linker script and YAML special address>`.
+.. note::
+
+	The access permissions listed in the table above are for reference only. Users may modify them according to specific project requirements. The configuration can be found in PreOS_Firewall_Config within the Target.c file under the Target directory.
+
+.. attention:: 0x40000000 is the starting address of the MCU code. The first instruction of the MCU image startup code (in the startup.s file) will be placed at this address. Please ensure that this location is where the MCU's first instruction is located. Otherwise, there will be an issue when jumping from SBL to the MCU image for execution. If you want to modify the location of the MCU image's first instruction, you need to simultaneously modify the SBL code's address for jumping to the MCU execution, compile a new SBL image, and then run the modified MCU startup address image.
+
+.. attention:: extra caution when change MCU_DATA, refer to: :ref:`Linker script and YAML special address <Linker script and YAML special address>`.
+
+.. attention::
+
+	MCU access disabled for the sapce after 0x44800000.
 
 Below is the link file explaining the roles of some variables provided in the linker script:
 
@@ -351,14 +373,18 @@ Below is the link file explaining the roles of some variables provided in the li
 		FIXVARADDR_Reserved : org = 0x40004000, len = 24K    # for debug
 		FLASH               : org = 0x4000A000, len = 6049K  # OS/APP etc.
 		APP_HEAP_Reserved   : org = 0x405F2400, len = 32K    # for app malloc
-		LOG_LEGACY_Reserved : org = 0x405FA400, len = 8K     # for compatibility
+		LOG_LEGACY_Reserved : org = 0x405FA400, len = 8K     # for log
 		SCMI_IPC_Reserved   : org = 0x405FC400, len = 12K    # for scmi
 		PMCFG_Reserved      : org = 0x405FF400, len = 2K     # for partionmanagement
 		REGMAP_Reserved     : org = 0x405FFC00, len = 1K     # for regmap
-		IPC_Reserved        : org = 0x40600000, len = 21504K # for ipc/ota ipc
-		XDOMAIN_A_Rserved   : org = 0x41B00000, len = 5120K  # cross domain A
-		XDOMAIN_B_Rserved   : org = 0x42000000, len = 5120K  # cross domain B
-		OTAFLASH_Reserved   : org = 0x42500000, len = 5120K  # for OTA temp use
+		IPC_Reserved        : org = 0x40600000, len = 16384K # for ipc/ota ipc
+		XDOMAIN_A_Rserved   : org = 0x41600000, len = 5120K  # cross domain A
+		XDOMAIN_B_Rserved   : org = 0x41B00000, len = 5120K  # cross domain B
+		OPTEE_Reserved      : org = 0x42000000, len = 30720K # for optee use
+		CFG_REGION_Reserved : org = 0x43E00000, len = 4K     # for spl info region
+		SPL_DDR_Reserved    : org = 0x43E01000, len = 1536K  # for spl use
+		OTAFLASH_Reserved   : org = 0x43F81000, len = 3580K  # for OTA temp use
+		IPC_OTA_Reserved    : org = 0x44300000, len = 5120K  # for OTA ipc use
 	}
 
 	SECTIONS {
@@ -564,7 +590,10 @@ Below is the link file explaining the roles of some variables provided in the li
 		} > OTAFLASH_Reserved
 
 		__MCU_DDR_DATA_START    =   ADDR(APP_HEAP_Reserved);
-		__MCU_DDR_DATA_END      =   ENDADDR(OTAFLASH_Reserved); 
+		__MCU_DDR_DATA_END      =   ENDADDR(XDOMAIN_B_Rserved);
+
+		__MCU_DDR_DATA_START_2  =   ADDR(SPL_DDR_Reserved);
+		__MCU_DDR_DATA_END_2    =   ENDADDR(IPC_OTA_Reserved);
 
 		__ghsbegin_heap         =   ADDR(APP_HEAP_Reserved);
 		__ghsend_heap           =   ENDADDR(APP_HEAP_Reserved);
@@ -838,7 +867,7 @@ The above code sets the attribute of region2 as Non-shareable and aligns the att
 TCM Usage Instructions
 --------------------------------------------
 
-On the J6X, each MCU core has a TCM space. For the J6B model:
+On the J6X, each MCU core has a TCM space. For the J6B model, these are the physical address for the TCMs:
 
 +--------------+-------------------------+------+
 | TCM          | External Access Address | size |
@@ -858,7 +887,7 @@ On an ARM R52+ processor, the TCM accessible by a core is determined by these th
 
 If these three registers are not configured, then the TCM on J6X can only be accessed through physical addresses. If these three registers are configured, then the Core's access to its own TCM will be based on the address specified by the register configuration. It can be different from the physical address of the mentioned TCM space, which means that the Core can access its own TCM through this private address.
 
-For example, for cluster0 core0, if it is configured with a register to map the TCM starting from address 0x08000000, then when core0 accesses address 0, it is accessing its own ATCM. In this case, if cluster1 core0 accesses the external access address 0x09000000, it will also be accessing cluster0 core0's ATCM area.
+For example, for cluster0 core0, if it is configured with IMP_ATCMREGIONR register to map the ATCM starting from address 0x09200000, then when core0 accesses address 0x09200000, it is accessing its own ATCM. In this case, if cluster1 core0 accesses the external access address 0x09000000, it will also be accessing cluster0 core0's ATCM area.
 
 
 .. _TCM typical scenario 1:
@@ -866,58 +895,72 @@ For example, for cluster0 core0, if it is configured with a register to map the 
 TCM typical scenario 1
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The A, B, and C TCM addresses for each core are contiguous, and the private addresses seen by each core are identical, peripheral access required. The registers involved are as follows：
+The A, BTCM addresses for each core are contiguous, and the private addresses seen by each core are identical, peripheral access required. The registers involved are as follows:
 
 .. code:: bash
 
-	# core0 TCM register configuration
-	ldr r0, =0x0900001B
-	mcr p15, 0, r0, c9, c1, 0 ; write IMP_ATCMREGIONR 32KB
-	ldr r0, =0x0900801B
-	mcr p15, 0, r0, c9, c1, 1 ; write IMP_BTCMREGIONR 32KB
+    # core0 TCM registers configuration
+    ldr r0, =0x0900001B
+    mcr p15, 0, r0, c9, c1, 0 ; write IMP_ATCMREGIONR 32KB
+    ldr r0, =0x0900801B
+    mcr p15, 0, r0, c9, c1, 1 ; write IMP_BTCMREGIONR 32KB
+    ;disable ramproten
+    mrc p15, 1, r0, c9, c1, 2 ; IMP_MEMPROTCTLR
+    bic r0, r0, #0x1
+    mcr p15, 1, r0, c9, c1, 2 ;
+    ldr r0, =0x00000003
+    mcr p15, 0, r0, c11, c0, 0; write  IMP_SLAVEPCTLR enable unprivileged access
 
-	# core1 TCM register configuration
-	ldr r0, =0x0900001B
-	mcr p15, 0, r0, c9, c1, 0 ; write IMP_ATCMREGIONR
-	ldr r0, =0x0900801B
-	mcr p15, 0, r0, c9, c1, 1 ; write IMP_BTCMREGIONR
+    # core1 TCM registers configuration
+    ldr r0, =0x0900001B
+    mcr p15, 0, r0, c9, c1, 0 ; write IMP_ATCMREGIONR 32KB
+    ldr r0, =0x0900801B
+    mcr p15, 0, r0, c9, c1, 1 ; write IMP_BTCMREGIONR 32KB
+    ;disable ramproten
+    mrc p15, 1, r0, c9, c1, 2 ; IMP_MEMPROTCTLR
+    bic r0, r0, #0x1
+    mcr p15, 1, r0, c9, c1, 2 ;
+    ldr r0, =0x00000003
+    mcr p15, 0, r0, c11, c0, 0; write  IMP_SLAVEPCTLR enable unprivileged access
 
 .. _TCM typical scenario 2:
 
 TCM typical scenario 2
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The A, B, and C TCM addresses for each core are contiguous, and the private addresses seen by each core are different, peripheral access not required. The registers involved are as follows：
+The A, BTCM addresses for each core are contiguous, and the private addresses seen by each core are different, peripheral access not required. The registers involved are as follows:
 
 .. code:: bash
 
-	# core0 TCM register configuration
-	ldr r0, =0x0900001B
-	mcr p15, 0, r0, c9, c1, 0 ; write IMP_ATCMREGIONR 32KB
-	ldr r0, =0x0900801B
-	mcr p15, 0, r0, c9, c1, 1 ; write IMP_BTCMREGIONR 32KB
-	mrc p15, 1, r0, c9, c1, 2 ; write IMP_MEMPROTCTLR disable RAMPROTEN 
-	bic r0, r0, #0x1
-	mcr p15, 1, r0, c9, c1, 2 ;
+    # core0 TCM registers configuration
+    ldr r0, =0x0900001B
+    mcr p15, 0, r0, c9, c1, 0 ; write IMP_ATCMREGIONR 32KB
+    ldr r0, =0x0900801B
+    mcr p15, 0, r0, c9, c1, 1 ; write IMP_BTCMREGIONR 32KB
+    ;disable ramproten
+    mrc p15, 1, r0, c9, c1, 2 ; IMP_MEMPROTCTLR
+    bic r0, r0, #0x1
+    mcr p15, 1, r0, c9, c1, 2 ;
 
-	# core1 TCM register configuration
-	ldr r0, =0x0A00001B
-	mcr p15, 0, r0, c9, c1, 0 ; write IMP_ATCMREGIONR
-	ldr r0, =0x0A00801B
-	mcr p15, 0, r0, c9, c1, 1 ; write IMP_BTCMREGIONR
-	mrc p15, 1, r0, c9, c1, 2 ; write IMP_MEMPROTCTLR disable RAMPROTEN 
-	bic r0, r0, #0x1
-	mcr p15, 1, r0, c9, c1, 2 ;
+    # core1 TCM registers configuration
+    ldr r0, =0x0A00001B
+    mcr p15, 0, r0, c9, c1, 0 ; write IMP_ATCMREGIONR 32KB
+    ldr r0, =0x0A00801B
+    mcr p15, 0, r0, c9, c1, 1 ; write IMP_BTCMREGIONR 32KB
+    ;disable ramproten
+    mrc p15, 1, r0, c9, c1, 2 ; IMP_MEMPROTCTLR
+    bic r0, r0, #0x1
+    mcr p15, 1, r0, c9, c1, 2 ;
 
 In the example above, users can modify the base addresses of each TCM according to their requirements, as long as they don't conflict with other address spaces within the MCU domain. As you can see, in addition to the various TCM registers, IMP_MEMPROTCTLR and IMP_SLAVEPCTLR also need to be configured as needed.
 
 .. attention::
 
-	If need TCM RAM protection functionality，Accessing TCM has special alignment requirements. Simply put, for B and C TCMs in this scenario, writes must be 4-byte aligned, and for A TCM, they must be 8-byte aligned. For detailed information, please refer to `R52 + TRM Document <https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation>`_ chapter "Initialization".
+	If need TCM RAM protection functionality，Accessing TCM has special alignment requirements. Simply put, for BTCM in this scenario, writes must be 4-byte aligned, and for ATCM, they must be 8-byte aligned. For detailed information, please refer to `R52 + TRM Document <https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation>`_ chapter "Initialization" which related to TCM.
 
 .. attention::
 
-	Remember to add MPU regions corresponding to the configured A/B/CTCM addresses for each core. You'll need to set these addresses in the MPU regions as readable and writable; otherwise, MCU access to TCM will lead to exceptions.
+	Remember to add MPU regions corresponding to the configured A/BTCM addresses for each core. You'll need to set these addresses in the MPU regions as readable and writable; otherwise, MCU access to TCM will lead to exceptions.
 
 .. attention::
 
@@ -933,8 +976,8 @@ Below is an example and explanation, based on the GreenHills toolchain, demonstr
 
 	MEMORY {
 		....
-		ETH		: org = 0x0C82F800, len = 64K	# for eth code/data in img
-		TCM		: org = 0x0A000000, len = 64K   # for tcm
+		ETH		: org = 0x4000A000, len = 32K	# for eth code/data in img
+		TCM		: org = 0x09000000, len = 32K   # for tcm
 		....
 	}
 
@@ -942,12 +985,13 @@ Below is an example and explanation, based on the GreenHills toolchain, demonstr
 
 .. code:: bash
 
-	# eth text/data start from 0x0C82F800 sram space，as shown above ETH memory block
-	.eth_text : AT(0x0C82F800) {
+	# eth text/data start from 0x4000A000 sram space，as shown above ETH memory block
+	# 16K max
+	.eth_text : AT(0x4000A000) {
 		*(.eth_text)
 		*(.eth_const)
 	} > TCM # when toolchain generated code/data, it will use TCM memory block
-	.eth_data : AT(0x0C838E80) {
+	.eth_data : AT(0x4000E000) {
 		*(.eth_data)
 	} > .
 	
@@ -958,7 +1002,7 @@ Below is an example and explanation, based on the GreenHills toolchain, demonstr
 	# such as the position between core boot and StartOS
 	eth_code_and_data = ADDR(ETH);
 	provide(eth_code_and_data_len = sizeof(.eth_text) + sizeof(.eth_data));
-	tcmbase_addr = ADDR(TCM); 
+	tcmbase_addr = ADDR(TCM);
 
 Here's why ETH code and data have addresses in both SRAM and TCM:
 
@@ -980,21 +1024,21 @@ The blue section represents the ARM setup on the R52+, and the green section rep
 
 As seen in the diagram above, some SPI interrupts on the MCU are connected to the Int Router. By configuring the Int Router, interrupts can be triggered and forwarded to cores in different clusters, achieving inter-core interrupt functionality.
 
-Taking J6B as an example, we reserve the following interrupts for inter-core interrupts and the registers used for software-triggered interrupts are shown in the table below:
+Taking J6B as an example, we reserve the following interrupts for inter-core interrupts, the Int Router registers used and interrupts are shown in the table below:
 
 +--------------+--------------------------+
 + INT_ID       | INT_ROUTER_SW_TRIGx addr |
 +==============+==========================+
-+ 232          | 0x202A_4000U/TRIG0       |
++ 232          | 0x202A4000U/TRIG0        |
 +--------------+--------------------------+
-+ 233          | 0x202A_4004U/TRIG1       |
++ 233          | 0x202A4004U/TRIG1        |
 +--------------+--------------------------+
 
-If we write 1 to the TRIG0 register, this will trigger interrupt 232, and write 0 will clean the interrupt.
+If we write 1 to the TRIG0 register, this will trigger INT 232, and write 0 will clean the interrupt.
 
 
 
-Below is a code example for configuring and triggering interrupts (using only three interrupts as an example):
+Below is a code example for configuring and triggering interrupts:
 
 .. code:: c
 
@@ -1036,7 +1080,7 @@ Arm R52+ Timer Usage
 
 Each core of the R52+ has its own generic timer. For scenarios where only one timer is needed, such as the OS scheduling tick, it is recommended to use this timer to improve code portability.
 
-The following reference code will start the generic timer and issue an interrupt every 1ms:
+The following reference code will start the generic timer and issue an interrupt every 1ms(The syscnt clock frequency is referenced in: :ref:`Reference Clock Frequency <Clock Config>`):
 
 .. code:: c
 

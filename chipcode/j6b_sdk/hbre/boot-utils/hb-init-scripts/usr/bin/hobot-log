@@ -86,7 +86,7 @@ UBOOT_LOGMAX=100
 #pstore log information
 PSTORE_FS=$(awk '/^pstore/{print $2}' /proc/mounts 2> /dev/null)
 PSTORE_LOG=${LOG_SOURCE_DIR}/pstore
-PSTORE_LOGMAX=100
+PSTORE_LOGMAX=20
 LAST_LOG_DIR="/proc/last_log"
 #reset log information
 RESET_LOG_DIR=${LOG_SOURCE_DIR}

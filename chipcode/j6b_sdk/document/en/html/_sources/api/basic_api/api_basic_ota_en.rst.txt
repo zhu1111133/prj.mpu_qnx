@@ -1,4 +1,4 @@
-J6X OTA API Introduction    
+J6X OTA API Introduction
 ======================================================================================================
 
 J6X provides a low-level flashing library, libupdate.so, which implements a set of cross-platform APIs for writing OTA packages.
@@ -41,41 +41,43 @@ Dynamic Library Interface Error Code List
 Interface List
 --------------------------------------------------------------------
 
-+---------------------------------------------------------+------------------------------------------------+
-| Interface Prototype                                     | Description                                    |
-+---------------------------------------------------------+------------------------------------------------+
-| int32_t otaInitLib(void);                               | Initialize the dynamic library                 |
-+---------------------------------------------------------+------------------------------------------------+
-| int32_t otaDeinitLib(void);                             | Deinitialize the dynamic library               |
-+---------------------------------------------------------+------------------------------------------------+
-| int32_t otaGetLibVersion(char \*version, int32_t len);  | Gets the dynamic library version               |
-+---------------------------------------------------------+------------------------------------------------+
-| int32_t otaRequestStart(const char \*image_name,        | Starts the upgrade thread                      |
-|                         enum ota_update_owner owner);   |                                                |
-+---------------------------------------------------------+------------------------------------------------+
-| int32_t otaGetResult(void);                             | Gets upgrade status and result                 |
-+---------------------------------------------------------+------------------------------------------------+
-| int32_t otaGetProgress(void);                           | Gets upgrade progress                          |
-+---------------------------------------------------------+------------------------------------------------+
-| int32_t otaGetUpdatingImageName(char \*image_name ,     | Gets the package currently being upgraded      |
-|                                 int32_t len);           |                                                |
-+---------------------------------------------------------+------------------------------------------------+
-| int32_t otaGetSysVersion(char \*version, int32_t len);  | Gets the current system version                |
-+---------------------------------------------------------+------------------------------------------------+
-| int32_t otaGetPartition(uint8_t \*partition);           | Gets the currently booted A/B partition        |
-+---------------------------------------------------------+------------------------------------------------+
-| int32_t otaSetPartition(uint8_t partition);             | Sets the A/B partition for the next boot       |
-+---------------------------------------------------------+------------------------------------------------+
-| int32_t otaGetOwnerFlag(enum ota_update_owner \*owner); | Gets OTA owner (after reboot)                  |
-+---------------------------------------------------------+------------------------------------------------+
-| int32_t otaMarkOTASuccessful();                         | Marks OTA upgrade as successful (after reboot) |
-+---------------------------------------------------------+------------------------------------------------+
-| int32_t otaCheckUpdate();                               | Checks if the upgrade succeeded (after reboot) |
-+---------------------------------------------------------+------------------------------------------------+
-| int32_t otaPartitionSync(void);                         | Synchronizes A/B and backup partitions         |
-+---------------------------------------------------------+------------------------------------------------+
-| void otaClearFlags(void);                               | Ends the upgrade and clears OTA flags          |
-+---------------------------------------------------------+------------------------------------------------+
+.. list-table:: API Function Reference
+   :widths: 40 60
+   :header-rows: 1
+
+   * - Interface Prototype
+     - Description
+   * - ``int32_t otaInitLib(void);``
+     - Initialize the dynamic library.
+   * - ``int32_t otaDeinitLib(void);``
+     - Deinitialize the dynamic library.
+   * - ``int32_t otaGetLibVersion(char *version, int32_t len);``
+     - Get the version of the dynamic library.
+   * - ``int32_t otaRequestStart(const char *image_name, enum ota_update_owner owner);``
+     - Start the firmware update thread.
+   * - ``int32_t otaGetResult(void);``
+     - Get the current update status and result.
+   * - ``int32_t otaGetProgress(void);``
+     - Get the current update progress.
+   * - ``int32_t otaGetUpdatingImageName(char *image_name, int32_t len);``
+     - Get the name of the image being updated.
+   * - ``int32_t otaGetSysVersion(char *version, int32_t len);``
+     - Get the current system version.
+   * - ``int32_t otaGetPartition(uint8_t *partition);``
+     - Get the currently active AB partition.
+   * - ``int32_t otaSetPartition(uint8_t partition);``
+     - Set the AB partition to boot into on next startup.
+   * - ``int32_t otaGetOwnerFlag(enum ota_update_owner *owner);``
+     - Get the OTA update owner. (After reboot, ensure all OTA APIs succeeded before reboot.)
+   * - ``int32_t otaMarkOTASuccessful();``
+     - Mark the OTA update as successful. (After reboot, ensure all OTA APIs succeeded before reboot.)
+   * - ``int32_t otaCheckUpdate();``
+     - Check whether the update was successful. (After reboot, ensure all OTA APIs succeeded before reboot.)
+   * - ``int32_t otaPartitionSync(void);``
+     - Synchronize AB partitions and backup partition.
+   * - ``void otaClearFlags(void);``
+     - End the update process and clear OTA flags.
+
 
 Interface: otaInitLib
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

@@ -6,6 +6,7 @@
  */
 #include <dt-bindings/hobot/hb_reboot_mode.h>
 #include <dt-bindings/hobot/hb_reboot_reason.h>
+#include <dt-bindings/hobot/hb_scmi_control.h>
 
 / {
 	reboot_mode {
@@ -41,5 +42,14 @@
 
 		reboot_magic = <REBOOT_REASON_NORMAL>;
 		panic_magic = <REBOOT_REASON_PANIC>;
+	};
+
+	scmi-control {
+		compatible = "hb,scmi-control";
+		version = <SCMI_CONTROL_VER_MAJOR SCMI_CONTROL_VER_MINOR SCMI_CONTROL_VER_PATCH>;
+		fid = <HB_SIP_SCMI_CONTROL_CONTROL>;
+		g_cmd = <SCMI_CONTROL_GET>;
+		s_cmd = <SCMI_CONTROL_SET>;
+		v_cmd = <SCMI_CONTROL_VERSION>;
 	};
 };

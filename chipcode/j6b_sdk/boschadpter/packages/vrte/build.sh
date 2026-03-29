@@ -81,8 +81,18 @@ function install_package()
 }
 
 function update_software_version()
-{
-    HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}/build_version_info.h"
+{   
+    if [ -z "$APP_1B_MCU_BIN_PATH" ]; then
+        if [ "$DV_TEST" = "y" ]; then
+            HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}_dv/build_version_info.h"
+        elif [ "$SERIES" = "true" ]; then
+            HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}_series/build_version_info.h"
+        else
+            HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}/build_version_info.h"
+        fi
+    else
+        HEADER_FILE="${APP_1B_MCU_BIN_PATH}/vInfo.h"
+    fi
     if [ -f "$HEADER_FILE" ]; then
         MCU_commit=$(grep "RBVINFO_BUILD_GIT_COMMIT_ID" "$HEADER_FILE" \
         | sed -E "s/.*\{(.*)\}.*/\1/" \

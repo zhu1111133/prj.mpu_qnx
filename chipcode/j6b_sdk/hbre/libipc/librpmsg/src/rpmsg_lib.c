@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*************************************************************************
  *                     COPYRIGHT NOTICE
  *            Copyright 2021-2024 Horizon Robotics, Inc.
@@ -604,6 +605,7 @@ static int32_t send_para_check(const struct rpmsg_handle *handle, const char *bu
 
 static void send_dump_error_message(int32_t error_index, int32_t error_no)
 {
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	rpmsg_err("%s, errno[%d]\n", send_api_error_message[error_index].error_message, error_no);
 }
 
@@ -786,6 +788,7 @@ static int32_t recv_para_check(const struct rpmsg_handle *handle, const char *bu
 
 static void recv_dump_error_message(int32_t error_index, int32_t error_no)
 {
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	rpmsg_err("%s, errno[%d]\n", recv_api_error_message[error_index].error_message, error_no);
 }
 __attribute__((no_sanitize("address")))

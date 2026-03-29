@@ -470,7 +470,7 @@ int32_t j6_attach_connect(void *gpio_res, uint32_t gpio, uint32_t gpio_num, uint
 		GPIO_ALOGE("[%s]: ThreadCtl failed\n", __func__);
 		return -EIO;
 	}
-	sprintf(name, "gpio%d_%d_irq", gpio_num, index);
+	(void)sprintf(name, "gpio%d_%d_irq", gpio_num, index);
 	coid = name_open(name, 0);
 	if (coid == -1) {
 		GPIO_ALOGE("Connect_Attach %s failed\n", name);

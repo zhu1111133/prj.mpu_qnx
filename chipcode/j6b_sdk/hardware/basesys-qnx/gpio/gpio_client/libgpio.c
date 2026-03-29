@@ -340,7 +340,7 @@ static int32_t create_gpio_irq_path(uint32_t gpio_num, name_attach_t **attach)
     char name[MAX_NAME_LEN];
 
     for (int attempt = 0; attempt <= MAX_RETRIES; ++attempt) {
-        snprintf(name, sizeof(name), "gpio%d_%d_irq", gpio_num, attempt);
+        (void)snprintf(name, sizeof(name), "gpio%d_%d_irq", gpio_num, attempt);
 		GPIO_ALOGD("name_attach name %s\n", name);
         *attach = name_attach(NULL, name, 0);
         if (*attach != NULL) {
@@ -395,6 +395,8 @@ int32_t gpio_irq_register(uint32_t gpio_num, int mode, void (*handle)(void *), v
 	uint64_t flags;
 	gpio_packet_t gpio_info;
 	name_attach_t *attach = NULL;
+	pthread_attr_t attr;
+	const size_t stack_size = 32 * 1024;
 
 	ret = gpio_set_irq_mode(gpio_num, mode);
 	if (ret) {
@@ -426,7 +428,14 @@ int32_t gpio_irq_register(uint32_t gpio_num, int mode, void (*handle)(void *), v
 	gpio_irq->handle = handle;
 	gpio_irq->arg = __arg;
 
-	ret = pthread_create(&gpio_irq->th, NULL, gpio_irq_thread, gpio_irq);
+	pthread_attr_init(&attr);
+	if (pthread_attr_setstacksize(&attr, stack_size)) {
+		GPIO_ALOGE("pthread_attr_setstacksize failed");
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free(gpio_irq);
+		return -EINVAL;
+	}
+	ret = pthread_create(&gpio_irq->th, &attr, gpio_irq_thread, gpio_irq);
 	if(ret != 0) {
 		GPIO_ALOGE("pthread_create failed\n");
 		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01

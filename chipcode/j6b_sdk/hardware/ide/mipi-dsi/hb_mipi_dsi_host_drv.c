@@ -821,7 +821,7 @@ static int32_t hobot_mipi_dsi_host_clk_init(struct platform_device *pdev,
 		DRM_DEV_ERROR(dev, "Failed to get mipi_tx_gp_clk[%d].\n", ret);
 		return ret;
 	}
-	clk_prepare_enable(priv->gp_lanebyte_clk);
+	(void)clk_prepare_enable(priv->gp_lanebyte_clk);
 #endif
 
 	return 0;

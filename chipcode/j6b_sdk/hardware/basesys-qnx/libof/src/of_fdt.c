@@ -1964,51 +1964,18 @@ void of_core_init(void)
 
 static int of_fdt_addr_get(off_t *fdt_addr, size_t *fdt_size)
 {
-	int fd = -1, len = 0, i = 0, n = 0;
-	struct syspage_entry *ptr = NULL;
+	int i = 0, n = 0;
 	struct asinfo_entry *as = NULL;
 	char *str = NULL;
-	pid_t pid = 0;
-	char path[PROC_NAME_MAX] = {0};
 	bool found = false;
 
-	pid = getpid();
-
-	snprintf(path, sizeof(path), "/proc/%d/as", pid);
-
-	fd = open(path, O_RDONLY);
-	if (fd == -1) {
-		osal_pr_err("%s: open error! %s\n", __func__, strerror(errno));
-		return -EFAULT;
-	}
-
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
-	if (devctl(fd, DCMD_PROC_SYSINFO, NULL, 0, &len) != EOK) {
-		osal_pr_err("%s: devctl get len error! %s\n", __func__, strerror(errno));
-		return -EFAULT;
-	}
-
-	/* coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01 */
-	ptr = osal_malloc((size_t)len);
-	if (ptr == NULL) {
-		osal_pr_err("%s: malloc error! %s\n", __func__, strerror(errno));
-		return -ENOMEM;
-	}
-
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
-	if (devctl(fd, DCMD_PROC_SYSINFO, ptr, (size_t)len, NULL) != EOK) {
-		osal_pr_err("%s(%d): devctl get sysinfo error! %s\n", __func__, __LINE__, strerror(errno));
-		osal_free(ptr);
-		return -EFAULT;
-	}
-
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
-	str = _SYSPAGE_ENTRY(ptr, strings)->data;
+	str = (char*)SYSPAGE_ENTRY(strings);
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
-	as = _SYSPAGE_ENTRY(ptr, asinfo);
-	n = (int)ptr->asinfo.entry_size / (int)sizeof(struct asinfo_entry);
+	as = SYSPAGE_ENTRY(asinfo);
+	n = (int)_syspage_ptr->asinfo.entry_size / (int)sizeof(struct asinfo_entry);
 
 	for (i = 0; i < n; ++i, ++as) {
 		if (strcmp(&str[as->name], TYPED_MEMORY_NAME_FDT) == 0) {
@@ -2018,8 +1985,6 @@ static int of_fdt_addr_get(off_t *fdt_addr, size_t *fdt_size)
 			break;
 		}
 	}
-
-	osal_free(ptr);
 
 	if (!found)
 		return -EINVAL;
@@ -2105,16 +2070,19 @@ static int of_fdt_init(void)
 	initial_boot_params = mmap_device_memory((void*)OF_FDT_VADDR, mem_size, prot, MAP_SHARED, fdt_paddr);
 
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-	if (initial_boot_params == MAP_FAILED) {
-		osal_pr_warn("%s: mmap dtb to fix vaddr error, change to normal mmap\n", __func__);
+	if ((uint64_t)initial_boot_params != OF_FDT_VADDR) {
+		osal_pr_info("%s: cannot mmap dtb to fix vaddr, change to normal mmap\n", __func__);
 
-		prot = PROT_READ;
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
-		initial_boot_params = mmap_device_memory(NULL, mem_size, prot, MAP_SHARED, fdt_paddr);
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 		if (initial_boot_params == MAP_FAILED) {
-			perror("dtb: mmap_device_memory");
-			return -EFAULT;
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+			initial_boot_params = mmap_device_memory(NULL, mem_size, prot, MAP_SHARED, fdt_paddr);
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+			if (initial_boot_params == MAP_FAILED) {
+				perror("dtb: mmap_device_memory");
+				panic("dtb: mmap_device_memory error\n");
+				return -EFAULT;
+			}
 		}
 
 		/* coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01 */
@@ -2123,6 +2091,8 @@ static int of_fdt_init(void)
 			panic("dtb: of_fdt_init malloc error\n");
 			return -ENOMEM;
 		}
+
+		memset(g_of_desc, 0, sizeof(*g_of_desc));
 
 		/* coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01 */
 		dtb_size = fdt_totalsize(initial_boot_params);
@@ -2139,6 +2109,9 @@ static int of_fdt_init(void)
 		unflatten_device_tree();
 
 		of_core_init();
+
+		//coverity[misra_c_2012_rule_4_14_violation:SUPPRESS] ## violation reason SYSSW_V_4.14_01
+		mprotect(initial_boot_params, mem_size, PROT_READ);
 
 		fdt_dbg("DTB shmem vaddr:%p, size:%lx, of_desc:0x%p\n", initial_boot_params, mem_size, g_of_desc);
 

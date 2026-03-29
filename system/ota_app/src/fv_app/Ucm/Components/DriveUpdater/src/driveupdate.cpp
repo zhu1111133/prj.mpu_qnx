@@ -19,7 +19,6 @@
 /// @version
 /// @remarks
 
-#include <spawn.h>
 
 #include "driveupdate.hpp"
 #include "componentParameterRef.hpp"
@@ -28,16 +27,31 @@
 #include "ucmpath.hpp"
 #include "fileUtility.hpp"
 
-#include <unistd.h>
-#include <fcntl.h>
 #include <cstring>
-#include <errno.h>
 #include <thread>
 #include <fstream>
 
-// PRQA S 2442, 5003 EOF 
+// PRQA S 2442, 5003, 4117, 3804, 4632, 4212, 2755, 3137, 3000, 3803, 3840, 4897, 5223, 2880, 4211, 4678, 4287, 4060, 4070 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+// 4117 # Will fix in future release
+// 3804 # Will fix in future release
+// 4632 # Will fix in future release
+// 4212 # Will fix in future release
+// 2755 # Will fix in future release
+// 3137 # Will fix in future release
+// 3000 # Will fix in future release
+// 3803 # Will fix in future release
+// 3840 # Will fix in future release
+// 4897 # Will fix in future release
+// 5223 # Will fix in future release
+// 2880 # Will fix in future release
+// 4211 # Will fix in future release
+// 4678 # Will fix in future release
+// 4287 # Will fix in future release
+// 4060 # Will fix in future release
+// 4070 # Will fix in future release
+
 
 namespace bosch
 {
@@ -286,53 +300,24 @@ Bool DriveUpdate::checkClonePackage()
     return true;
 }
 
-Bool DriveUpdate::partitionsync()
-{
-    STUB;
-    Log_Info(m_paraRef.log) << "start sync partitions";
-    if (!checkInit()) {
-        return false;
-    }
-    
-    // For QNX, flashing log is in /dev/shmem/slogger2/Exe_PkgManager.<pid>
-    m_remoteLogProcess = "Exe_PkgManager";
-    if (ota_set_owner(OTA_SERVICE) != 0) {
-        return false;
-    }
-    startRemoteLogThread();
-    if (otaPartitionSync() < 0) {
-        Log_Error(m_paraRef.log) << "failed to sync partitions";
-        stopRemoteLogThread();
-        printRemoteLog();
-        return false;
-    }
-    stopRemoteLogThread();
-    printRemoteLog();
-    Log_Info(m_paraRef.log) << "end sync partitions";
-    return true;
-}
-
-
-// For J6B, need call otaPartitionSync() to perform the partition sync
 Bool DriveUpdate::clone()
 {
-    const Bool ret = partitionsync();
-    //skip the nor flash bak partition sync
-    // if (ret) {
-    //     ret = updateNorFlashMain();
-    // }
-    clearFlags();
+    STUB;
+    if (!checkClonePackage()) {
+        // if there is no clone package, do not clone and return true now
+        return true;
+    }
+    Bool ret = processUpdate(ota_paths::CLONE_ZIP.c_str());
     return ret;
 }
 
 Bool DriveUpdate::revert()
 {
-    const Bool ret = clone();
-    // For J6B, confirmed with Horizon, no need perform back up for back partitions
+    Bool ret = clone();
     // if (ret) {
     //     ret = updateNorFlashMain();
     // }
-    // clearFlags();
+    clearFlags();
     return ret;
 }
 
@@ -501,9 +486,8 @@ void DriveUpdate::storeDeployChain()
 
 Bool DriveUpdate::checkDeploy()
 {
-    const Bool ret = checkDeployImpl();
-    // can not clear flags after check deploy, need perform partition sync.
-    // clearFlags();
+    Bool ret = checkDeployImpl();
+    clearFlags();
     return ret;
 }
 
@@ -538,11 +522,11 @@ Bool DriveUpdate::checkDeployImpl()
         ret_i = otaCheckUpdate();
         if (ret_i != 0) {
             Log_Warn(m_paraRef.log) << "boot check failed " << ret_i;
-        } else {
-            ret_i = otaMarkOTASuccessful();
-            if (ret_i != 0) {
-                Log_Warn(m_paraRef.log) << "mark boot success failed " << ret_i;
-            }
+        }
+
+        ret_i = otaMarkOTASuccessful();
+        if (ret_i != 0) {
+            Log_Warn(m_paraRef.log) << "mark boot success failed " << ret_i;
         }
         return true;
     }

@@ -46,7 +46,7 @@
   
   
   
-    <title>3.5. MCU MCAL Can Verification</title>
+    <title>3.5. MCU MCAL CAN Verification</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="3.6. Camera Access Verification" href="j6_bringup_camera_verify_en.html" />
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 3.5. MCU MCAL Can Verification </span>
+          <span class="md-header-nav__topic"> 3.5. MCU MCAL CAN Verification </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -260,9 +260,9 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.5. MCU MCAL Can Verification </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.5. MCU MCAL CAN Verification </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">3.5. MCU MCAL Can Verification</a>
+      <a href="#" class="md-nav__link md-nav__link--active">3.5. MCU MCAL CAN Verification</a>
       
         
 <nav class="md-nav md-nav--secondary">
@@ -314,7 +314,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -349,14 +349,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -383,12 +390,12 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="mcu-mcal-can-verification">
-<h1 id="j6-bringup-verify-j6-bringup-mcu-can-verify-en--page-root"><span class="section-number">3.5. </span>MCU MCAL Can Verification<a class="headerlink" href="#j6-bringup-verify-j6-bringup-mcu-can-verify-en--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-bringup-verify-j6-bringup-mcu-can-verify-en--page-root"><span class="section-number">3.5. </span>MCU MCAL CAN Verification<a class="headerlink" href="#j6-bringup-verify-j6-bringup-mcu-can-verify-en--page-root" title="Link to this heading">¶</a></h1>
 <ul class="simple">
-<li><p>Users configure the board-level PHY chip according to their own board’s circuit design to ensure that the PHY works properly.</p></li>
+<li><p>Users configure the board-level PHY chip according to the circuit board design to ensure that the PHY operates correctly.</p></li>
 <li><p>Configure the CAN driver using the EB tool.</p></li>
-<li><p>Connect the CAN cable from the board’s PHY to the host computer software Tsmaster or Canoe, and configure the host computer software baud rate.</p></li>
-<li><p>Call the Autosar standard CAN API interface to send and receive data, and check whether it communicates normally with the host computer software.</p></li>
+<li><p>Connect the CAN cable from the board-level PHY to the host computer (such as TSMaster or CANoe), and configure the host computer accordingly.</p></li>
+<li><p>Use the AUTOSAR standard CAN API interface for data transmission and reception, and verify normal communication with the host computer software.</p></li>
 </ul>
 <p>For detailed instructions on using the CAN driver, please refer to the following <a class="reference internal" href="../../j6_mcu_guide/mcu_mcalcdd/can_pro/index.html"><span class="doc">CAN_Pro User Manual</span></a></p>
 </section>
@@ -440,7 +447,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

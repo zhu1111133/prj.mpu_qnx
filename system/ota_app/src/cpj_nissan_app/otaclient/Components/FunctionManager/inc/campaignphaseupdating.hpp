@@ -66,6 +66,7 @@ private:
     PhaseId changeSts(const StsId stsId);
     PhaseId startUpdating(const Message& msg);
 
+    PhaseId diagVehicleStatusCheck(Message& msg) const;
     PhaseId updateFailed(const Message& msg);
     PhaseId updateFinish(Message& msg);
     PhaseId cancelAsRevert(const Message& msg);
@@ -88,6 +89,7 @@ private:
 
     PhaseMap m_updatingMap{
         {MsgId::kError, std::bind(&CampaignPhaseUpdating::Error, this, std::placeholders::_1)},
+        {MsgId::kDiagVehicleStatusCheck, std::bind(&CampaignPhaseUpdating::diagVehicleStatusCheck, this, std::placeholders::_1)},
         {MsgId::kUcmmCancellingUpdate, std::bind(&CampaignPhaseUpdating::updateFailed, this, std::placeholders::_1)},
         {MsgId::kUcmmUpdateFinish, std::bind(&CampaignPhaseUpdating::updateFinish, this, std::placeholders::_1)},
         {MsgId::kUcmmCancelAsRevert, std::bind(&CampaignPhaseUpdating::cancelAsRevert, this, std::placeholders::_1)},

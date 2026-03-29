@@ -20,9 +20,13 @@ ifeq ($(HR_TARGET_PROJECT),j6e)
 LIBS+=smmu
 CCFLAGS+= -DENABLE_QNX_SMMU
 endif
+
+LIBS+=hb_powman socket epoll
 ifeq ($(HR_TARGET_PROJECT),j6b)
-LIBS+=hb_powman
+LIBS+= pwr_mgmt
+include $(CURDIR)/../../../basesys-qnx/dynamic_debug/mk/dynamic_debug.mk
 endif
+
 #CCFLAGS+= -DENABLE_QNX_SMMU_STATIC_MAPPING
 #CCFLAGS+= -DENABLE_QNX_SMMU_HP
 #include $(PROJECT_ROOT)/pinfo.mk

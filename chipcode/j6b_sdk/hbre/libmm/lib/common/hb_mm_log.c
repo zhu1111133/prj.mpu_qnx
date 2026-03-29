@@ -71,12 +71,12 @@ void logging(int32_t level, const char *format, ...) {
 	if (level > max_log_level)
 		return;
 
-	snprintf(secPrefix, MAX_PRINT_LENGTH, "[%.5lf][%d:%ld]",
-		(double)mm_gettime_us()/1000000.0, getpid(), gettid());
+	(void)snprintf(secPrefix, sizeof(secPrefix), "[%.5lf][%d:%ld]",
+		(double)mm_gettime_us()/1000000.0, getpid(), (int64_t)gettid());
 
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_start(ptr, format);
-	vsnprintf(logBuf, MAX_LARGE_PRINT_LENGTH, format, ptr);
+	(void)vsnprintf(logBuf, sizeof(logBuf), format, ptr);
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_end(ptr);
 

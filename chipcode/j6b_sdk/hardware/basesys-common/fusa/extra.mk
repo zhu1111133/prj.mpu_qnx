@@ -31,7 +31,7 @@ EXTRA_INCVPATH += $(PROJECT_ROOT)/diag/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/libregmap/include/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/helper/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/libof/include/
-EXTRA_INCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/libhb_powman/include
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../install/usr/include/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../include/
 
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../mailbox/mbox/platform/cpusys/

@@ -58,9 +58,8 @@ For more on PPS synchronization sources, refer to :doc:`PPS Descriptions <../../
    Notes on using LPWM trigger sources:
    
    -  Among the various external trigger sources, only one can be selected per LPWM module.
-   
-   -  Different LPWMs can be synchronized by selecting the same external trigger source.
-   
+
+
    -  Different channels of the same LPWM module use the same trigger source but can be configured with different offset, period, and duty parameters.
 
 
@@ -77,7 +76,6 @@ Where:
 
 -  MCU and J6 can also be synchronized.
 
--  Different LPWMs within the same J6 can select the same synchronization source.
 
 -  Different DES devices can connect to different LPWM channels.
 

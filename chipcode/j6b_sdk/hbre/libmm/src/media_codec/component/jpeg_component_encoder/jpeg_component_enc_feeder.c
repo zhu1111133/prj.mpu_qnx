@@ -303,6 +303,7 @@ static Component JpgEncCreateYuvFeeder(ComponentImpl * com,
 		componentParam->jpgEncConfig.start_info.video_enc_startup_params.receive_frame_number;
 	ctx->instIdx = com->instIdx;
 	ctx->component = com;
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 	ctx->yuvFilePath = osal_getenv(ENV_JPU_ENC_INPUT_FILE_PATH);
 	ctx->debugLevel = componentParam->jpgEncOpenParam.debug;
 
@@ -466,7 +467,7 @@ static BOOL JpgEncPrepareYuvFeeder(ComponentImpl *com, BOOL *done)
 	}
 
 	if ((ctx->yuvFilePath != NULL) && strcmp(ctx->yuvFilePath, "") != 0) {
-		snprintf(ctx->yuvFileName, MAX_FILE_PATH, "%s_%d.yuv",
+		(void)snprintf(ctx->yuvFileName, sizeof(ctx->yuvFileName), "%s_%d.yuv",
 			ctx->yuvFilePath, ctx->instIdx);
 		ctx->fp = osal_fopen(ctx->yuvFileName, "wb");
 		if (ctx->fp == NULL) {

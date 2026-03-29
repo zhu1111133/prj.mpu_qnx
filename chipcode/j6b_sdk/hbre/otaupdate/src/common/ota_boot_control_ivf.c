@@ -35,18 +35,20 @@ static int32_t ivf_read(ota_ivf *ivf) {
 		OTA_LOGERR("open ivf partition failed!\n");
 		return -1;
 	};
+	// coverity[cert_env33_c_violation:SUPPRESS]
+	// coverity[cert_err33_c_violation:SUPPRESS]
 	size_t result = fread(ivf, sizeof(ota_ivf), 1, file);
 
 	if (ivf->jump_flag != JUMP_SLOT_A_FLAG && ivf->jump_flag != JUMP_SLOT_B_FLAG) {
 		OTA_LOGERR("Invalid IVF jump flag: %x\n", ivf->jump_flag);
 		OTA_LOGERR("Please reset to reconstruct the IVF\n");
-		fclose(file);
+		(void)fclose(file);
 		return -2;
 	}
 
 	OTA_LOGINFO("ivf.jump_flag 0x%x, ivf.slot_a_validity 0x%x, ivf.slot_b_validity 0x%x, ivf.slot_r_validity 0x%x, ivf.try_limit 0x%x\n",\
 		ivf->jump_flag, ivf->slot_a_validity, ivf->slot_b_validity, ivf->slot_r_validity, ivf->try_limit);
-	fclose(file);
+	(void)fclose(file);
 
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	return (result == 1) ? 0 : -1;

@@ -34,11 +34,11 @@
 #include <_pack64.h>
 
 typedef struct _sdmmc_write_protect {
-#define SDMMC_WP_ACTION_CLR			0x00
-#define SDMMC_WP_ACTION_SET			0x01
-#define SDMMC_WP_ACTION_PROT		0x02
+#define SDMMC_WP_ACTION_CLR			0x00U
+#define SDMMC_WP_ACTION_SET			0x01U
+#define SDMMC_WP_ACTION_PROT		0x02U
  /* 32 write protection bits (representing 32 write protect groups) */
-#define SDMMC_WP_ACTION_PROT_TYPE	0x03
+#define SDMMC_WP_ACTION_PROT_TYPE	0x03U
  /* 64 write protection bits (representing 32 write protect groups) where:
      0x0 WPG not protected
      0x1 WPG temporary WP
@@ -47,7 +47,7 @@ typedef struct _sdmmc_write_protect {
 
 	_Uint32t		action;
 
-#define SDMMC_WP_MODE_PWR_WP_EN		0x01  /* Apply Power-On Period Protection */
+#define SDMMC_WP_MODE_PWR_WP_EN		0x01U  /* Apply Power-On Period Protection */
 	_Uint32t		mode;
 	_Uint64t		lba;
 	_Uint64t		nlba;
@@ -55,13 +55,13 @@ typedef struct _sdmmc_write_protect {
 	_Uint32t		rsvd[4];
 } SDMMC_WRITE_PROTECT;
 
-#define SDMMC_ERASE_ACTION_NORMAL			0x00
-#define SDMMC_ERASE_ACTION_SECURE			0x01
-#define SDMMC_ERASE_ACTION_TRIM				0x02
-#define SDMMC_ERASE_ACTION_SECURE_TRIM		0x03
-#define SDMMC_ERASE_ACTION_SECURE_PURGE		0x04
-#define SDMMC_ERASE_ACTION_DISCARD			0x05
-#define SDMMC_ERASE_ACTION_SANITIZE			0x06
+#define SDMMC_ERASE_ACTION_NORMAL			0x00U
+#define SDMMC_ERASE_ACTION_SECURE			0x01U
+#define SDMMC_ERASE_ACTION_TRIM				0x02U
+#define SDMMC_ERASE_ACTION_SECURE_TRIM		0x03U
+#define SDMMC_ERASE_ACTION_SECURE_PURGE		0x04U
+#define SDMMC_ERASE_ACTION_DISCARD			0x05U
+#define SDMMC_ERASE_ACTION_SANITIZE			0x06U
 typedef struct _sdmmc_erase {
 	_Uint32t		action;
 	_Uint32t		rsvd;
@@ -71,17 +71,17 @@ typedef struct _sdmmc_erase {
 } SDMMC_ERASE;
 
 typedef struct _sdmmc_card_register {
-#define SDMMC_CR_ACTION_READ	0x00
-#define SDMMC_CR_ACTION_WRITE	0x01
+#define SDMMC_CR_ACTION_READ	0x00U
+#define SDMMC_CR_ACTION_WRITE	0x01U
 	_Uint32t		action;
 
-#define SDMMC_REG_TYPE_CID		0x00
-#define SDMMC_REG_TYPE_CSD		0x01
-#define SDMMC_REG_TYPE_EXT_CSD	0x02
-#define SDMMC_REG_TYPE_SCR		0x03
-#define SDMMC_CARD_TYPE_UNKNOWN	0x0
-#define SDMMC_CARD_TYPE_MMC		0x1
-#define SDMMC_CARD_TYPE_SD		0x2
+#define SDMMC_REG_TYPE_CID		0x00U
+#define SDMMC_REG_TYPE_CSD		0x01U
+#define SDMMC_REG_TYPE_EXT_CSD	0x02U
+#define SDMMC_REG_TYPE_SCR		0x03U
+#define SDMMC_CARD_TYPE_UNKNOWN	0x0U
+#define SDMMC_CARD_TYPE_MMC		0x1U
+#define SDMMC_CARD_TYPE_SD		0x2U
 	_Uint32t		type;      /* REG_TYPE_XXX on entry, CARD_TYPE_XXX on return */
 	_Uint32t		address;
 	_Uint32t		length;
@@ -222,12 +222,12 @@ typedef union _sdmmc_device_health {
 } SDMMC_DEVICE_HEALTH;
 
 typedef struct _sdmmc_device_info {
-#define DEV_TYPE_MMC			1
-#define DEV_TYPE_SD				2
+#define DEV_TYPE_MMC			1U
+#define DEV_TYPE_SD				2U
 	_Uint32t			dtype;
 
-#define DEV_FLAG_CARD_LOCKED	0x02
-#define DEV_FLAG_WP				0x01
+#define DEV_FLAG_CARD_LOCKED	0x02U
+#define DEV_FLAG_WP				0x01U
 	_Uint32t			flags;
 
 #define MID_MMC_SANDISK			0x02
@@ -314,9 +314,9 @@ typedef struct _sdmmc_device_info {
 } SDMMC_DEVICE_INFO;
 
 typedef struct _sdmmc_assd_status {
-#define ASSD_STATE_SCP			1		/* Secure Command in Progress */
-#define ASSD_STATE_SCC			2		/* Secure Command Complete */
-#define ASSD_STATE_SCA			3		/* Secure Command Aborted */
+#define ASSD_STATE_SCP			1U		/* Secure Command in Progress */
+#define ASSD_STATE_SCC			2U		/* Secure Command Complete */
+#define ASSD_STATE_SCA			3U		/* Secure Command Aborted */
 	_Uint8t		assd_state;
 
 #define ASSD_ERR_STATE_NE		0		/* No Error */
@@ -364,7 +364,7 @@ typedef struct _sdmmc_assd_control {
 #define SDMMC_AC_OP_SELECT_RESET	0x1
 	_Uint8t		operation;
 
-#define SDMMC_AC_SSI_MAX			0xf
+#define SDMMC_AC_SSI_MAX			0xfU
 	_Uint8t		sec_sys_idx;
 	_Uint16t	rsvd[11];
 } SDMMC_ASSD_CONTROL;
@@ -376,14 +376,14 @@ typedef struct _sdmmc_assd_apdu {
 } SDMMC_ASSD_APDU;
 
 typedef struct _sdmmc_lock_unlock {
-#define SDMMC_LU_ACTION_ERASE		0x08
-#define SDMMC_LU_ACTION_LOCK		0x04
-#define SDMMC_LU_ACTION_CLR			0x02
-#define SDMMC_LU_ACTION_SET			0x01
-#define SDMMC_LU_ACTION_UNLOCK		0x00
+#define SDMMC_LU_ACTION_ERASE		0x08U
+#define SDMMC_LU_ACTION_LOCK		0x04U
+#define SDMMC_LU_ACTION_CLR			0x02U
+#define SDMMC_LU_ACTION_SET			0x01U
+#define SDMMC_LU_ACTION_UNLOCK		0x00U
 	_Uint32t	action;
 	_Uint32t	pwd_len;
-#define SDMMC_LU_PWD_SIZE			16
+#define SDMMC_LU_PWD_SIZE			16U
 	_Uint8t		pwd[SDMMC_LU_PWD_SIZE];
 	_Uint32t	rsvd[8];
 } SDMMC_LOCK_UNLOCK;
@@ -403,9 +403,9 @@ typedef struct _sdmmc_partition_info {
 #define SDMMC_PTYPE_GP3			6
 #define SDMMC_PTYPE_GP4			7
 	_Uint32t		ptype;
-#define SDMMC_PFLAG_WP			0x01
-#define SDMMC_PFLAG_ENH			0x02
-#define SDMMC_PFLAG_VIRTUAL		0x04
+#define SDMMC_PFLAG_WP			0x01U
+#define SDMMC_PFLAG_ENH			0x02U
+#define SDMMC_PFLAG_VIRTUAL		0x04U
 	_Uint32t		pflags;
 	_Uint64t		start_lba;			/* Starting lba */
 	_Uint64t		num_lba;			/* Num lba */
@@ -429,8 +429,8 @@ typedef struct _sdmmc_pwr_mgnt {
 } SDMMC_PWR_MGNT;
 
 typedef struct _sdmmc_drvr_state {
-#define SDMMC_DRVR_PAUSE	0
-#define SDMMC_DRVR_RUN		1
+#define SDMMC_DRVR_PAUSE	0U
+#define SDMMC_DRVR_RUN		1U
 	_Uint32t		state;
 	_Uint32t		flags;
 	_Uint32t		rsvd1[4];
@@ -438,10 +438,10 @@ typedef struct _sdmmc_drvr_state {
 
 typedef struct _sdmmc_gen_cmd {
 	_Uint32t		arg;
-#define	SDMMC_GENCMD_DIR	(1 << 0)	/* data direction mask */
-#define	SDMMC_GENCMD_WRITE	(0 << 0)
-#define	SDMMC_GENCMD_READ	(1 << 0)
-#define	SDMMC_GENCMD_NEXT	(1 << 15)	/* next command available */
+#define	SDMMC_GENCMD_DIR	(1U << 0)	/* data direction mask */
+#define	SDMMC_GENCMD_WRITE	(0U << 0)
+#define	SDMMC_GENCMD_READ	(1U << 0)
+#define	SDMMC_GENCMD_NEXT	(1U << 15)	/* next command available */
 	_Uint16t		flags;
 
 	_Uint16t		blklen;
@@ -449,17 +449,17 @@ typedef struct _sdmmc_gen_cmd {
 } SDMMC_GEN_CMD;
 
 typedef struct _sdmmc_man_cmd {
-#define	SDMMC_MANCMD_TYPE	(1 << 16)	/* command type mask */
-#define	SDMMC_MANCMD_AC		(0 << 16)	/* command only */
-#define	SDMMC_MANCMD_ADTC	(1 << 16)	/* command with data */
-#define	SDMMC_MANCMD_DIR	(1 << 17)	/* data direction mask */
-#define	SDMMC_MANCMD_READ	(0 << 17)	/* read command */
-#define	SDMMC_MANCMD_WRITE	(1 << 17)	/* write command */
-#define	SDMMC_MANCMD_RSP	(1 << 18)	/* response type mask */
-#define	SDMMC_MANCMD_R1		(0 << 18)	/* response type R1 */
-#define	SDMMC_MANCMD_R1b	(1 << 18)	/* response type R1b */
-#define	SDMMC_MANCMD_NEXT	(1 << 31)	/* next command available */
-#define	SDMMC_MANCMD_CMD	(0xFF)		/* command opcode mask */
+#define	SDMMC_MANCMD_TYPE	(1U << 16)	/* command type mask */
+#define	SDMMC_MANCMD_AC		(0U << 16)	/* command only */
+#define	SDMMC_MANCMD_ADTC	(1U << 16)	/* command with data */
+#define	SDMMC_MANCMD_DIR	(1U << 17)	/* data direction mask */
+#define	SDMMC_MANCMD_READ	(0U << 17)	/* read command */
+#define	SDMMC_MANCMD_WRITE	(1U << 17)	/* write command */
+#define	SDMMC_MANCMD_RSP	(1U << 18)	/* response type mask */
+#define	SDMMC_MANCMD_R1		(0U << 18)	/* response type R1 */
+#define	SDMMC_MANCMD_R1b	(1U << 18)	/* response type R1b */
+#define	SDMMC_MANCMD_NEXT	(1U << 31)	/* next command available */
+#define	SDMMC_MANCMD_CMD	(0xFFU)		/* command opcode mask */
 #define	SDMMC_MANCMD_CMD1	(60)		/* CMD1 */
 #define	SDMMC_MANCMD_CMD2	(61)		/* CMD2 */
 #define	SDMMC_MANCMD_CMD3	(62)		/* CMD3 */

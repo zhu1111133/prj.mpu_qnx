@@ -1,7 +1,7 @@
 .. generated toc file
 
-optee log
-==========
+OP-TEE log
+===========
 
 .. toctree::
    :caption: Contents:

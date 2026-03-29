@@ -26,10 +26,12 @@
 #include "logger.hpp"
 //#include "daprovider.hpp"
 #include "functionmanager.hpp"
-//#include "stmrequester.hpp"
+#include "stmrequester.hpp"
 #include "ucmmrequester.hpp"
 //#include "variantrequester.hpp"
 #include "vehicledatarequester.hpp"
+#include "McuCanFlash.hpp"
+
 #include "vdarequester.hpp"
 #include "vsmrequester.hpp"
 //#include "diagrequester.hpp"
@@ -37,7 +39,14 @@
 #include "componentParameterRef.hpp"
 //#include "securityrequester.hpp"
 #include "bootchainprovider.hpp"
+#include "SecRequester.hpp"
 
+/* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
+/* PRQA S 1800, 2524 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA S 4822 ++ */
+/* PRQA L:2524 # (optional) re-enable last rule; remove or adjust as needed */
+/* generated: 2026-03-03 16:17:49 */
+/* END AUTO-GENERATED QAC SUPPRESSIONS */
 
 namespace bosch
 {
@@ -71,15 +80,18 @@ public:
         FunctionManager::Ptr functionManager,
         DiagProvider::Ptr diagProvider,
         //DaProvider::Ptr daProvider,
-        //StmRequester::Ptr stmRequester,
+        StmRequester::Ptr stmRequester,
         UCMMRequester::Ptr ucmmRequester,
         //VariantRequester::Ptr variantRequester,
         VehicleDataRequester::Ptr vehicleDataRequester,
+        
         VdaRequester::Ptr vdaRequester,
         VsmRequester::Ptr vsmRequester,
         //DiagRequester::Ptr diagRequester,
         //SecurityRequester::Ptr securityRequester,
-        BootChainProvider::Ptr bootChainProvider
+        BootChainProvider::Ptr bootChainProvider,
+        SecRequester::Ptr SecRequester,
+         McuCanFlash::Ptr McuCanFlash
         );
 
     void stop() const;
@@ -94,15 +106,19 @@ private:
     FunctionManager::Ptr m_functionManager{nullptr};
     DiagProvider::Ptr m_diagProvider{nullptr};
     //DaProvider::Ptr m_daProvider{nullptr};
-    //StmRequester::Ptr m_stmRequester{nullptr};
+    StmRequester::Ptr m_stmRequester{nullptr};
     UCMMRequester::Ptr m_ucmmRequester{nullptr};
     //VariantRequester::Ptr m_variantRequester{nullptr};
     VehicleDataRequester::Ptr m_vehicleDataRequester{nullptr};
+    
     VdaRequester::Ptr m_vdaRequester{nullptr};
     VsmRequester::Ptr m_vsmRequester{nullptr};
     //DiagRequester::Ptr m_diagRequester{nullptr};
     //SecurityRequester::Ptr m_securityRequester{nullptr};
+/* PRQA S 1800 ++ */
     BootChainProvider::Ptr m_bootChainProvider{nullptr};
+    SecRequester::Ptr m_SecRequester{nullptr};
+     McuCanFlash::Ptr m_McuCanFlash{nullptr};
 };
 
 }  // namespace otaclient

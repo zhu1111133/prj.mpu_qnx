@@ -6,20 +6,22 @@ AXI Firewall
 +------------------+-------------+-------------------------------+-------------------------+----------+
 |  Firewall Name   | Region Qty. |     Region Index/Function     | Protected Address Range | ID Remap |
 +==================+=============+===============================+=========================+==========+
-| MCU_APB0_AXI3_FW | 4           | Main-to-MCU access protection | 0x2000_0000~0x209F_FFFF | Yes      |
-|                  |             |                               | 0x4000_0000~0x7FFF_FFFF |          |
+| MCU_APB0_AXI3_FW | 4           | Main-to-MCU access protection | 0x20000000~0x209FFFFF   | Yes      |
+|                  |             |                               | 0x40000000~0x7FFFFFFF   |          |
 +------------------+-------------+-------------------------------+-------------------------+----------+
-| MCU_APB0_AXI2_FW | 1           | TCM region                    | 0x0900_0000~0xA107FFFF  | Yes      |
+| MCU_APB0_AXI2_FW | 1           | TCM region                    | 0x09000000~0x0A107FFF   | Yes      |
 +------------------+-------------+-------------------------------+-------------------------+----------+
-| MCU_APB0_AXI1_FW | 3           | MCU SRAM first 1MB            | 0x3FE0_0000~0x3FEF_FFFF | Yes      |
+| MCU_APB0_AXI1_FW | 3           | MCU SRAM first 1MB            | 0x3FE00000~0x3FEFFFFF   | Yes      |
 +------------------+-------------+-------------------------------+-------------------------+----------+
-| MCU_APB0_AXI4_FW | 3           | MCU SRAM last 1MB             | 0x3FF0_0000~0x3FFF_FFFF | Yes      |
+| MCU_APB0_AXI4_FW | 3           | MCU SRAM last 1MB             | 0x3FF00000~0x3FFFFFFF   | Yes      |
 +------------------+-------------+-------------------------------+-------------------------+----------+
-| MCU_APB0_AXI0_FW | 2           | XSPI region                   | 0x1800_0000~0x1FFF_FFFF | Yes      |
+| MCU_APB0_AXI0_FW | 2           | XSPI region                   | 0x18000000~0x1FFFFFFF   | Yes      |
 +------------------+-------------+-------------------------------+-------------------------+----------+
-| MCU_APB0_APB0_FW | 4           | Register region               | 0x2000_0000~0x203E_1FFF | Yes      |
+| MCU_APB0_APB0_FW | 4           | Register region               | 0x20000000~0x203E1FFF   | Yes      |
 +------------------+-------------+-------------------------------+-------------------------+----------+
-| MCU_APB1_APB1_FW | 4           | Register region               | 0x2040_0000~0x2069_00FF | Yes      |
+| MCU_APB1_APB1_FW | 4           | Register region               | 0x20400000~0x206900FF   | Yes      |
++------------------+-------------+-------------------------------+-------------------------+----------+
+|MCU_DDR_AXI_FW    |4            |  asil-d ddr                   |0x40000000~0x7FFFFFFF    |  Yes     |
 +------------------+-------------+-------------------------------+-------------------------+----------+
 
 
@@ -33,14 +35,13 @@ The following shows an example of AXI Firewall usage:
     
     if (E_NOT_OK == Firewall_Init(MCU_APB0_AXI1_FW)) {
     	LogSync("SRAM Firewall already initialized\r\n");
-    	LogSync("Firewall_region_full_set_test failed\r\n");
     	return E_NOT_OK;
     }
 
     region0_cfg.RegionStartAddr.Address_High = 0x0;
     region0_cfg.RegionStartAddr.Address_Low = 0x3FE00000;
     region0_cfg.RegionEndAddr.Address_High = 0x0;
-    region0_cfg.RegionEndAddr.Address_Low = 0x3FEF000; //4K align, actual is 0x3FEFFFF
+    region0_cfg.RegionEndAddr.Address_Low = 0x3FEFFFFF;
     
     // all master default map to REMAP_ID31, bit31 for REMAP_ID31 has read access
     region0_cfg.ReadAttr.ID_Attr[0] = 0x7FFFFFFF;

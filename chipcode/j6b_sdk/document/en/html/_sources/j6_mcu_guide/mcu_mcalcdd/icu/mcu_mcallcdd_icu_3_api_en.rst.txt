@@ -286,7 +286,7 @@ Type Definitions
 |                 | circular buffer |                 |                 |
 |                 | handling is     |                 |                 |
 |                 | supported and   |                 |                 |
-|                 | Icu_Ge          |                 |                 |
+|                 | Icu_Ge\         |                 |                 |
 |                 | tTimestampIndex |                 |                 |
 |                 | can return '0'  |                 |                 |
 |                 | as              |                 |                 |
@@ -840,9 +840,9 @@ Function Definitions
 |                |                                | of events).       |
 |                |                                |                   |
 |                |                                | This parameter    |
-|                |                                | can not be        |
-|                |                                | checked in a      |
-|                |                                | reasonable way.   |
+|                |                                | cannot be         |
+|                |                                | reasonably        |
+|                |                                | checked.          |
 +----------------+--------------------------------+-------------------+
 | **Parameters** | None                           |                   |
 |                |                                |                   |
@@ -1355,9 +1355,9 @@ Error Classification for DETs
 | **Type or       | **Relevance**   | **Related error | **Value [hex]** |
 | error**         |                 | code**          |                 |
 +-----------------+-----------------+-----------------+-----------------+
-| API IS called   | Development     | ICU\_\          | 0x0A            |
-| with invalid    |                 | E_PARAM_POINTER |                 |
-| pointer.        |                 |                 |                 |
+| The API is      | Development     | ICU\_\          | 0x0A            |
+| called with an  |                 | E_PARAM_POINTER |                 |
+| invalid pointer |                 |                 |                 |
 +-----------------+-----------------+-----------------+-----------------+
 | API service     | Development     | ICU\_\          | 0x0B            |
 | used with an    |                 | E_PARAM_CHANNEL |                 |

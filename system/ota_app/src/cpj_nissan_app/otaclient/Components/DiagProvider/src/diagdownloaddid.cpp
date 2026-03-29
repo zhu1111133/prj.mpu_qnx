@@ -27,6 +27,7 @@
 #include <fstream>
 
 #include "didmessage.hpp"
+#include <ara/diag/conversation.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -160,8 +161,28 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput>
 DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
     std::ignore = dataIdentifier;
-    std::ignore = metaInfo;
     std::ignore = cancellationHandler;
+
+    auto convRes = ara::diag::Conversation::GetConversation(metaInfo);
+    if (convRes.HasValue()) 
+    {
+        auto& conv = convRes.Value().get();
+        auto sessionRes = conv.GetDiagnosticSession(); 
+        if (sessionRes.HasValue()) 
+        {
+            auto session = sessionRes.Value();
+            m_providerPtr->setDiagSession(static_cast<UInt8>(session));
+        }
+        else 
+        {
+            Log_Debug(m_paraRef.log) << "Can not get session!\n";
+        }
+    }
+    else 
+    {
+        Log_Debug(m_paraRef.log) << "Can not get Conversation!\n";
+    }
+
 
     //    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read, sid: " << std::hex << Int32(dataIdentifier);
     ara::core::Promise<ara::diag::GenericDataIdentifier::OperationOutput, ara::core::ErrorCode> promise;
@@ -327,7 +348,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     case DID_F0A0_FOTA_STATUS: {
         Log_Info(m_paraRef.log) << "Read F0A0";
         if (nullptr != m_providerPtr) {
-            auto l_diagF0A0Read = m_providerPtr->f_diagF0A0Read().get(); /*PRQA S 0469 ++*/
+            auto l_diagF0A0Read = m_providerPtr->diagF0A0Read().get(); /*PRQA S 0469 ++*/
             Vector<UInt8> data{l_diagF0A0Read.getPayload()};
             operationOutput.responseData.assign(data.begin(), data.end());
             promise.set_value(operationOutput);

@@ -8,7 +8,7 @@
 
 依赖
 ---------------------------------------------------------------------
-- DET：DET 模块DIO模块错误的监测与上报。
+- DET：DET模块用于DIO模块错误的监测与上报。
 - OS：操作系统模块用于获取模块所在运行核等信息。
 - RESOURCE：通过RESOURCE模块获取芯片资源信息。
 
@@ -26,7 +26,7 @@
 - McalCdd\\Common\\Register\\inc\\Port_Register.h
 - Config\\McalCdd\\gen\\Port\\inc\\Port_Cfg.h
 - Config\\McalCdd\\gen\\Port\\inc\\Port_PBcfg.h
-- Config\\McalCdd\\gen\\Port\\inc\\Port_PBcfg.c
+- Config\\McalCdd\\gen\\Port\\src\\Port_PBcfg.c
 
 gen目录名称会根据实际调整
 

@@ -62,10 +62,10 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="7. SoC" href="../soc/index.html" />
+    <link rel="next" title="7. SOC" href="../soc/index.html" />
     <link rel="prev" title="6.5. J6X OTA 实现详解" href="j6_sysdev_ota_implementation_detail_zh_CN.html" />
   
    
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -299,6 +299,8 @@
         <li class="md-nav__item"><a href="#ota-update-all-img" class="md-nav__link">6.6.2.1. ota_update_all_img</a>
         </li>
         <li class="md-nav__item"><a href="#ota-boot-check" class="md-nav__link">6.6.2.2. ota_boot_check</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota" class="md-nav__link">6.6.2.3. 断电重启等OTA异常场景</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -328,7 +330,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -405,7 +407,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -502,6 +504,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -525,6 +541,8 @@
         <li class="md-nav__item"><a href="#ota-update-all-img" class="md-nav__link">6.6.2.1. ota_update_all_img</a>
         </li>
         <li class="md-nav__item"><a href="#ota-boot-check" class="md-nav__link">6.6.2.2. ota_boot_check</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota" class="md-nav__link">6.6.2.3. 断电重启等OTA异常场景</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -541,14 +559,13 @@
             
   <section id="j6x-ota">
 <h1 id="j6-sysdev-ota-j6-sysdev-ota-upgrade-part-zh-cn--page-root"><span class="section-number">6.6. </span>J6X OTA升级端介绍<a class="headerlink" href="#j6-sysdev-ota-j6-sysdev-ota-upgrade-part-zh-cn--page-root" title="Link to this heading">¶</a></h1>
-<p>J6X 对外提供 libupdate.so，其中包含升级所需API， API定义请参考 <a class="reference internal" href="../../api/basic_api/api_basic_ota.html"><span class="doc">OTA api</span></a></p>
+<p>J6X 对外提供 libupdate.so，其中包含升级所需API， API定义请参考 <a class="reference internal" href="../../api/basic_api/api_basic_ota.html"><span class="doc">J6X OTA API介绍</span></a></p>
 <section id="ota-tool">
 <h2 id="ota-tool"><span class="section-number">6.6.1. </span>ota_tool 使用<a class="headerlink" href="#ota-tool" title="Link to this heading">¶</a></h2>
 <p>ota_tool 是使用 libupdate.so API 实现的一个工具，用于板端手动发起OTA升级。ota_tool 可作为 OTA Service 开发时的 Sample 参考，代码位于 hbre/otaupdate/src/ota_tool。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ota_tool Usage:
    -v, --version                      get this library's version,
                                           system version,
-                                          antirollback version
    -b, --boot                         check ota update status when boot.
    -s, --setpartition [partition]     set A/B slot partition, 0--A; 1--B.
    -g, --getpartition                 get A/B slot partition, 0--A; 1--B.
@@ -564,7 +581,7 @@
 <p>参数介绍：</p>
 <ul class="simple">
 <li><p>-h 用于获取帮助信息</p></li>
-<li><p>-v 用于获取 libupdate.so 版本、当前系统软件版本、antirollback版本</p></li>
+<li><p>-v 用于获取 libupdate.so 版本、当前系统软件版本</p></li>
 <li><p>-b 用于启动升级结果检查（系统启动后会自动启动，用户无需关心）</p></li>
 <li><p>-s 设置下次启动 A/B slot</p></li>
 <li><p>-g 获取当前 A/B slot</p></li>
@@ -662,7 +679,7 @@
 <li><p>调用 <cite>otaInitLib</cite> 初始化 libupdate.so</p></li>
 <li><p>调用 <cite>otaRequestStart</cite> 并传入升级包和owner(OTA_TOOL)，开始升级</p></li>
 <li><p>等待 <cite>otaGetResult</cite> 的结果为 <cite>OTA_UPGRADE_SUCCESS</cite> 或 <cite>OTA_UPGRADE_FAILED</cite> 。等待过程中，调用 <cite>otaGetProgress</cite> 、 <cite>otaGetResult</cite> 、 <cite>otaGetUpdatingImageName</cite> 获取升级进度、升级结果、正在升级的镜像，并调用 <cite>OTA_show_Process_Bar</cite> 打印到控制台</p></li>
-<li><p>若升级结果 <cite>otaGetResult</cite> 为 <cite>OTA_UPGRADE_SUCCESS</cite> ，则认为升级成功，调用 <cite>otaSetPartition</cite> 设置 ab slot 到对向 slot ，然后重启 SoC</p></li>
+<li><p>若升级结果 <cite>otaGetResult</cite> 为 <cite>OTA_UPGRADE_SUCCESS</cite> ，则认为升级成功，调用 <cite>otaSetPartition</cite> 设置 ab slot 到对向 slot ，然后重启 SOC</p></li>
 </ol>
 <img alt="Framework" class="align-center" src="../../_images/otatool-ota_update_all_img.png"/>
 <p>升级流程结束重启后，应启动 <cite>ota_tool -b</cite> 对升级结果进行检查校验，并进行后续操作。</p>
@@ -729,9 +746,13 @@
 <li><p>若 owner 不为 <cite>OTA_TOOL</cite> ，则正常退出</p></li>
 <li><p>调用 <cite>otaCheckUpdate</cite> 获取升级结果。若升级结果异常，则调用 <cite>otaClearFlags</cite> 清除 OTA 标记，终止OTA流程</p></li>
 <li><p>调用 <cite>otaMarkOTASuccessful</cite> 标记启动成功</p></li>
-<li><p>调用 <cite>otaPartitionSync</cite> 进行 AB 分区、 BAK 分区同步</p></li>
+<li><p>调用 <cite>otaPartitionSync</cite> 进行 AB 分区同步</p></li>
 </ol>
 <img alt="Framework" class="align-center" src="../../_images/otatool-ota_boot_check.png"/>
+</section>
+<section id="ota">
+<h3 id="ota"><span class="section-number">6.6.2.3. </span>断电重启等OTA异常场景<a class="headerlink" href="#ota" title="Link to this heading">¶</a></h3>
+<p>仅保证能正常启动，需要重新开始OTA。</p>
 </section>
 </section>
 </section>
@@ -760,12 +781,12 @@
             </a>
           
           
-            <a href="../soc/index.html" title="7. SoC"
+            <a href="../soc/index.html" title="7. SOC"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">7. </span>SoC </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">7. </span>SOC </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

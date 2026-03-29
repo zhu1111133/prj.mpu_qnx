@@ -509,7 +509,7 @@ s32 hobot_gdc_device_node_init(struct hobot_gdc_dev *gdc)
 #ifdef __QNX__
 	gdc->vps_device[0].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
-	snprintf(name, sizeof(name), "gdc%d_src", gdc->hw_id);
+	(void)snprintf(name, sizeof(name), "gdc%d_src", gdc->hw_id);
 	ret = vio_register_device_node(name, &gdc->vps_device[0]);
 	if (ret < 0)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],  ## violation reason SYSSW_V_15.1_01
@@ -524,7 +524,7 @@ s32 hobot_gdc_device_node_init(struct hobot_gdc_dev *gdc)
 #ifdef __QNX__
 	gdc->vps_device[1].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
-	snprintf(name, sizeof(name), "gdc%d_cap", gdc->hw_id);
+	(void)snprintf(name, sizeof(name), "gdc%d_cap", gdc->hw_id);
 	ret = vio_register_device_node(name, &gdc->vps_device[1]);
 	if (ret < 0)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],  ## violation reason SYSSW_V_15.1_01

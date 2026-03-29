@@ -75,6 +75,7 @@ PhaseId CampaignPhaseVp::proc(Message& msg)
 
 PhaseId CampaignPhaseVp::changeSts(const CampaignPhaseVp::StsId stsId)
 {
+    // coverity[unused_value] : Intentional re-initialization pattern.
     PhaseId phaseid{getPhaseId()};
     Log_Trace(m_paraRef.log) << "CampaignPhaseVp::changeSts " << m_stsId << "=>" << stsId;
     m_stsId = stsId;

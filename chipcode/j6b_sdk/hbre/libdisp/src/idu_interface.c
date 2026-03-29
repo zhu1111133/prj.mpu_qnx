@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***
  *                     COPYRIGHT NOTICE
  *            Copyright (C) 2019 -2023, Horizon Robotics Co., Ltd.
@@ -712,9 +713,17 @@ static int32_t hb_disp_check_layer_no(uint32_t no)
  * @data_updated NULL
  * @design
  */
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int32_t hb_disp_check_upscaling_par(const upscaling_cfg_t *cfg)
+#else
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
  //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 static int32_t hb_disp_check_upscaling_par(const upscaling_cfg_t *cfg)
+#endif
 {
 	if (hb_disp_check_upscaling_range(cfg))
 		return -HB_DISP_INVALID_PAR_RANGE;
@@ -880,7 +889,13 @@ static int32_t hb_disp_check_channel_alpha(uint32_t chn, channel_base_cfg_t *cfg
  * @data_updated NULL
  * @design
  */
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int32_t hb_disp_check_channel_par(uint32_t chn, channel_base_cfg_t *cfg)
+#else
 static int32_t hb_disp_check_channel_par(uint32_t chn, channel_base_cfg_t *cfg)
+#endif
 {
 	int32_t ret = 0;
 

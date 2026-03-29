@@ -92,7 +92,7 @@ hb_s32 MXAppDeleteTaskLocked(MXTaskContext * taskCtx)
 {
 	int32_t id;
 
-	if (taskCtx == NULL) {
+	if (taskCtx == NULL || taskCtx->instIdx < 0) {
 		VLOG(ERR, "%s <%s:%d> Invalid muxer task.\n", FILE_TAG, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}

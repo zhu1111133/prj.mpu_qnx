@@ -31,7 +31,6 @@ customers/cpj_msil/.*
 customers/cpj_nissan/.*
 customers/cpj_byd/.*
 customers/cpj_cherry/.*
-customers/cpj_ghac/.*
 customers/cpj_gwm/.*
 
 ### Unittest is not required on externals

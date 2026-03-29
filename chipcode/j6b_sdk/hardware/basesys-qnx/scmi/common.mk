@@ -10,7 +10,7 @@ endef
 
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
-LIBS+=of qh slog2
+LIBS+=of qh slog2 miscfs
 
 CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -Wno-stringop-truncation
 LDFLAGS += -g

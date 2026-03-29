@@ -1,4 +1,4 @@
-crypted file sample
+Crypted File Sample
 ==================================
 
 Function Overview

@@ -63,7 +63,7 @@ typedef void (*hb_vdsp_event_callback)(
  * @brief register user msg recv callback
  *
  * @param[in] cb: msg recv handler
- * @param[in] user_data: handler private uesr data
+ * @param[in] user_data: handler private user data
  *
  * @retval "0": successful
  * @retval "-1": msg_mode disabled
@@ -83,7 +83,7 @@ int32_t hb_vdsp_msg_callback_register(hb_vdsp_msg_callback cb, void *user_data);
  * @brief register event callback
  *
  * @param[in] cb: event handler
- * @param[in] user_data: handler private uesr data
+ * @param[in] user_data: handler private user data
  *
  * @retval "0": successful
  * @retval "-1": msg_mode disabled

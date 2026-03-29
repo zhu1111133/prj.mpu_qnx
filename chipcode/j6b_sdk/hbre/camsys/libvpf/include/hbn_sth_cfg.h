@@ -1,9 +1,14 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+* COPYRIGHT NOTICE
+* Copyright 2019 Horizon Robotics, Inc.
+* All rights reserved.
+***************************************************************************/
 /**
  * @file: hbn_sth_cfg.h
  * @
  * @NO{S09E04C02}
  * @ASIL{B}
- * @Copyright (c) 2023 by horizon, All Rights Reserved.
  */
 #ifndef __HBN_STH_CFG_H__
 #define __HBN_STH_CFG_H__

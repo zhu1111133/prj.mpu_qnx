@@ -62,7 +62,7 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="2. QNX和Linux性能差异说明和优化建议" href="QNX_performance_vs_linux.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -298,7 +298,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#traceloggertrace" class="md-nav__link">1.2.1. tracelogger抓trace</a>
         </li>
-        <li class="md-nav__item"><a href="#trace-api-trace-event" class="md-nav__link">1.2.2. 通过Trace API 抓取trace event</a>
+        <li class="md-nav__item"><a href="#trace-apitrace-event" class="md-nav__link">1.2.2. 通过Trace API抓取trace event</a>
         </li>
         <li class="md-nav__item"><a href="#idetrace" class="md-nav__link">1.2.3. IDE分析trace的方法</a>
         </li></ul>
@@ -373,7 +373,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#trace-api-trace-event" class="md-nav__link">1.2.2. 通过Trace API 抓取trace event</a>
+      <a href="#trace-apitrace-event" class="md-nav__link">1.2.2. 通过Trace API抓取trace event</a>
       
     
     </li>
@@ -474,6 +474,20 @@
     </li></ul>
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -502,7 +516,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#traceloggertrace" class="md-nav__link">1.2.1. tracelogger抓trace</a>
         </li>
-        <li class="md-nav__item"><a href="#trace-api-trace-event" class="md-nav__link">1.2.2. 通过Trace API 抓取trace event</a>
+        <li class="md-nav__item"><a href="#trace-apitrace-event" class="md-nav__link">1.2.2. 通过Trace API抓取trace event</a>
         </li>
         <li class="md-nav__item"><a href="#idetrace" class="md-nav__link">1.2.3. IDE分析trace的方法</a>
         </li></ul>
@@ -580,7 +594,7 @@ Options:
 <span class="w">    </span>-t<span class="w"> </span>display<span class="w"> </span>thread<span class="w"> </span>names
 </pre></div>
 </div>
-<p><strong>Top 输出信息</strong></p>
+<p><strong>top 输出信息</strong></p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>top
 Computing<span class="w"> </span>times...
 <span class="m">112</span><span class="w"> </span>processes<span class="p">;</span><span class="w"> </span><span class="m">1676</span><span class="w"> </span>threads<span class="p">;</span>
@@ -616,7 +630,6 @@ Threads:<span class="w">            </span><span class="m">1676</span><span clas
 <li><p>Memory行可以看到系统内存基本信息</p></li>
 <li><p>程序信息只能按线程显示，CPU占用率是总核数的占用率</p></li>
 <li><p>实际系统总负载按Idle Avg取平均计算， IDE中观测到CPU Usage就是这个值</p></li>
-<li><p>CPU states的kernel+user占用率和下面的100% - Idle.Avg不一致，已向黑莓反馈，还未得到修复。</p></li>
 </ul>
 </section>
 <section id="hogs">
@@ -636,7 +649,7 @@ Options:
 <span class="w">    </span>-l<span class="w"> </span>length<span class="w">     </span>Limit<span class="w"> </span>the<span class="w"> </span>length<span class="w"> </span>of<span class="w"> </span>process<span class="w"> </span>names<span class="w"> </span>to<span class="w"> </span>this<span class="w"> </span>length<span class="w"> </span><span class="o">(</span>default:<span class="w"> </span><span class="m">14</span><span class="o">)</span>
 </pre></div>
 </div>
-<p><strong>Hogs 输出信息</strong></p>
+<p><strong>hogs 输出信息</strong></p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>root@hobot:/root#<span class="w"> </span>hogs<span class="w"> </span>-%1c<span class="w"> </span>-l<span class="w"> </span><span class="m">32</span>
 <span class="w">     </span>PID<span class="w">                             </span>NAME<span class="w">  </span>MSEC<span class="w"> </span>PIDS<span class="w">  </span>SYS<span class="w">       </span>MEMORY
 <span class="w">  </span><span class="m">299036</span><span class="w">             </span>/system/sbin/smmuman<span class="w">   </span><span class="m">190</span><span class="w">   </span><span class="m">1</span>%<span class="w">   </span><span class="m">6</span>%<span class="w">   </span>1000k<span class="w">   </span><span class="m">0</span>%
@@ -659,18 +672,16 @@ Options:
 <span class="w">       </span><span class="m">5</span><span class="w">                           </span><span class="o">[</span>idle<span class="o">]</span><span class="w">   </span><span class="m">958</span><span class="w">   </span><span class="m">5</span>%<span class="w">  </span><span class="m">31</span>%<span class="w">      </span>0k<span class="w">   </span><span class="m">0</span>%
 </pre></div>
 </div>
-<p><strong>Hogs信息说明</strong></p>
-<blockquote>
-<div><ul class="simple">
-<li><p>Hogs按进程显示CPU占用率，不能看内部线程的</p></li>
+<p><strong>hogs信息说明</strong></p>
+<ul class="simple">
+<li><p>hogs按进程显示CPU占用率，不能看内部线程的CPU占用率</p></li>
 <li><p>PIDS是这个进程在这个测量周期内运行时间和系统其它进程执行时间的比值，这个值接近于总系统负载的百分比</p></li>
 <li><p>多核系统所有进程执行时间会大于单核时间，比如6核系统，最大时间是600%</p></li>
 <li><p>SYS是这个进程在这个测量周期内运行的时间占这个测量周期的比值，相当于单核（100%）的占比，相对于整系统时间要除以总核数</p></li>
-<li><p>Hogs显示的百分比精度只能到整数</p></li>
+<li><p>hogs显示的百分比精度只能到整数</p></li>
 <li><p>通过Idle的SYS列的平均值，可以计算出总系统平均负载</p></li>
 <li><p>hogs还能看到进程占用内存，可以用于内存问题分析和优化</p></li>
 </ul>
-</div></blockquote>
 </section>
 </section>
 <section id="qnx-trace">
@@ -682,8 +693,7 @@ Guide</a></p>
 <section id="traceloggertrace">
 <h3 id="traceloggertrace"><span class="section-number">1.2.1. </span>tracelogger抓trace<a class="headerlink" href="#traceloggertrace" title="Link to this heading">¶</a></h3>
 <p>QNX 支持各种traceevent，还可以用户插入trace
-log。
-可以通过<a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/tracelogger.html">tracelogger</a>命令抓取trace，通过<a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/traceprinter.html">traceprinter</a>打印trace
+log。可以通过<a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/tracelogger.html">tracelogger</a>命令抓取trace，通过<a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/traceprinter.html">traceprinter</a>打印trace
 log。</p>
 <p>用tracelogger抓取log需要设置过滤参数，控制trace数据量。由于只能过滤trace
 class，系统繁忙时抓取的trace log仍然较大。</p>
@@ -752,10 +762,10 @@ TRACE_TRACELOGGER_ARGS::<span class="w"> </span>tracelogger<span class="w"> </sp
 </pre></div>
 </div>
 <p>QNX中没有统计中断次数的命令，可以通过抓trace的方式来进行统计</p>
-<p>tracelogger使用时需要注意根据trace量来设置bufffer大小，否则会丢trace log。</p>
+<p>tracelogger使用时需要注意根据trace量来设置buffer大小，否则会丢trace log。</p>
 </section>
-<section id="trace-api-trace-event">
-<h3 id="trace-api-trace-event"><span class="section-number">1.2.2. </span>通过Trace API 抓取trace event<a class="headerlink" href="#trace-api-trace-event" title="Link to this heading">¶</a></h3>
+<section id="trace-apitrace-event">
+<h3 id="trace-apitrace-event"><span class="section-number">1.2.2. </span>通过Trace API抓取trace event<a class="headerlink" href="#trace-apitrace-event" title="Link to this heading">¶</a></h3>
 <p>除了tracelogger工具以外，还可以使用<a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/traceevent.html">TraceEvent()</a>
 API来抓取具体的event。</p>
 <p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/events_Classes.html">Classes and
@@ -939,8 +949,8 @@ t:0x4c676226b1<span class="w"> </span>CPU:00<span class="w"> </span>SYSTEM<span 
 <section id="idetrace">
 <h3 id="idetrace"><span class="section-number">1.2.3. </span>IDE分析trace的方法<a class="headerlink" href="#idetrace" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>分析系统活动比较有效的方式是用tracelogger抓trace，然后用IDE进行分析。</p></li>
-<li><p>抓trace 命令:</p></li>
+<li><p>分析系统活动比较有效的方式是用tracelogger抓trace，然后用IDE进行分析</p></li>
+<li><p>抓trace 命令</p></li>
 </ul>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>on<span class="w"> </span>-p<span class="w"> </span><span class="m">200</span><span class="w"> </span>tracelogger<span class="w"> </span>-r<span class="w"> </span>-w<span class="w"> </span>-b<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-k<span class="w"> </span><span class="m">8192</span><span class="w"> </span>-s<span class="w"> </span><span class="m">5</span><span class="w">  </span>-f<span class="w"> </span>/tmp/7v.5s.kev
 </pre></div>
@@ -952,9 +962,9 @@ t:0x4c676226b1<span class="w"> </span>CPU:00<span class="w"> </span>SYSTEM<span 
 <ul class="simple">
 <li><dl class="simple">
 <dt>详细分析方法参看官方文档：</dt><dd><ul>
-<li><p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/sat_user_guide.html">System Analysis Toolkit (SAT) User’s Guide</a>  Trace基础介绍</p></li>
-<li><p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/sat_kernel_activity.html">Analyzing kernel activity with the System Profiler</a>  UI介绍概要</p></li>
-<li><p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/sat_system_profiler.html">System Profiler</a>  UI详细介绍</p></li>
+<li><p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/about.html">System Analysis Toolkit (SAT) User’s Guide</a>  Trace基础介绍</p></li>
+<li><p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/sysprofiler_analyzing_kernel.html">Analyzing kernel activity with the System Profiler</a>  UI介绍概要</p></li>
+<li><p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/sysprofiler_tool.html">System Profiler</a>  UI详细介绍</p></li>
 </ul>
 </dd>
 </dl>
@@ -982,7 +992,7 @@ t:0x4c676226b1<span class="w"> </span>CPU:00<span class="w"> </span>SYSTEM<span 
 </dl>
 </li>
 </ul>
-<p>QNX8 Aarch64上只支持function instrumentation的方式。</p>
+<p>QNX8 AArch64上只支持function instrumentation的方式。</p>
 <p>Makefile修改方式如下：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>---<span class="w"> </span>a/ion/common.mk
 <span class="w"> </span>+++<span class="w"> </span>b/ion/common.mk
@@ -1008,11 +1018,13 @@ t:0x4c676226b1<span class="w"> </span>CPU:00<span class="w"> </span>SYSTEM<span 
 </div>
 <section id="profiling">
 <h3 id="profiling"><span class="section-number">1.3.1. </span>离线Profiling<a class="headerlink" href="#profiling" title="Link to this heading">¶</a></h3>
-<p>离线profiling方式比较方便，保存profiling数据后，在IDE中导入</p>
-<p>需要通过QPROF_FILE环境变量指定ptrace文件路径，文件后缀为.ptrace</p>
-<p>export QPROF_FILE=/dev/shmem/hb_mem_mgr.ptrace</p>
-<p>程序运行后，会生成ptrace文件</p>
-<p>ptrace文件开头部分会记录程序依赖库的加载地址，IDE在导入这个ptrace文件时，根据加载地址进行换算，得到实际函数的地址和偏移。</p>
+<ul class="simple">
+<li><p>离线profiling方式比较方便，保存profiling数据后，在IDE中导入</p></li>
+<li><p>需要通过QPROF_FILE环境变量指定ptrace文件路径，文件后缀为.ptrace</p></li>
+<li><p>export QPROF_FILE=/dev/shmem/hb_mem_mgr.ptrace</p></li>
+<li><p>程序运行后，会生成ptrace文件</p></li>
+<li><p>ptrace文件开头部分会记录程序依赖库的加载地址，IDE在导入这个ptrace文件时，根据加载地址进行换算，得到实际函数的地址和偏移</p></li>
+</ul>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>more<span class="w"> </span>hb_mem_mgr.ptrace
 QPT<span class="w"> </span><span class="m">1</span>.3<span class="w"> </span>text
 init<span class="w"> </span>3b9aca00<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">18446744073</span><span class="w"> </span><span class="m">1996142475</span><span class="w"> </span><span class="m">2533461600</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>

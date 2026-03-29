@@ -13,7 +13,7 @@ PVT架构图如下：
 
 
 
-MCU将启动周期的服务监测NOC Sys的1个温度传感器；MCU Sys的2个温度传感器。
+MCU会在周期任务中，直接获取并监测NOC Sys的1个温度传感器、MCU Sys的2个温度传感器。
 
 .. image:: media/high_temperature_sample/J6B_PVT.png
     :align: center

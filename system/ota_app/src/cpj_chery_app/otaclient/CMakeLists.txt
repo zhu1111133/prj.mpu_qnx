@@ -12,7 +12,7 @@ set(PROJECT_VERSION 0.0.1)
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/Common/)
 
-set(COMPONENT_LIST FunctionManager UcmmRequester BootChainProvider VdaRequester VsmRequester DiagProvider VehicleDataRequester StmRequester
+set(COMPONENT_LIST FunctionManager UcmmRequester BootChainProvider VdaRequester VsmRequester DiagProvider VehicleDataRequester
 #DaProvider StmRequester UcmmRequester VariantRequester VehicleDataRequester VdaRequester VsmRequester DiagRequester DiagProvider SecurityRequester BootChainProvider
 )
 

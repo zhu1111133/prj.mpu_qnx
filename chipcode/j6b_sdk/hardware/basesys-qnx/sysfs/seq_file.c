@@ -145,6 +145,7 @@ ssize_t seq_read(struct file *file_flag, char __user *buf, size_t size, loff_t *
 	if (m->count) {
 		copylen = min(size, m->count);
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		//coverity[cert_exp33_c_violation:SUPPRESS]
 		memcpy(buf, m->buf + m->from, copylen);
 		m->count -= copylen;
 		m->from += copylen;

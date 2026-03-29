@@ -6,4 +6,4 @@
 .. toctree::
    :caption: Contents:
 
-   ./j6_security_secure_boot_introduction_zh_CN_qnx.rst
+   ./j6_security_secure_boot_introduction_zh_CN.rst
