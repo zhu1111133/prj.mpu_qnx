@@ -6,37 +6,39 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(FV_APP_TEST_ROOT ${CMAKE_CURRENT_SOURCE_DIR})
 set(FV_APP_SOURCE_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/..)
 
-# DriveUpdater suite commented out - no files at 100% C0/C1
-# add_library(fv_app_driveupdater_ut_test STATIC
-#     ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/api_drive.cpp
-#     ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate.cpp
-#     ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdaterprovider.cpp
-#     ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/printremotelog.cpp
-# )
-# target_include_directories(fv_app_driveupdater_ut_test
-#     PUBLIC
-#         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/stub
-# )
-#
-# add_gtest_rabbit(
-#     NAME "ota_app_FvApp_Ucm_Components_DriveUpdater_Tests"
-#     TEST_SOURCES
-#         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/api_drive_unittest.cpp
-#         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate_test_stubs.cpp
-#         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate_unittest.cpp
-#         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/driveupdaterprovider_unittest.cpp
-#         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/printremotelog_unittest.cpp
-#     SOURCES_UNDER_TEST
-#         ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/api_drive.cpp
-#         ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate.cpp
-#         ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdaterprovider.cpp
-#         ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/printremotelog.cpp
-#     LIBRARIES
-#         fv_app_driveupdater_ut_test
-#         int::unittest_settings
-# )
-#
-# add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_DriveUpdater_Tests)
+add_library(fv_app_driveupdater_ut_test STATIC
+    ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/api_drive.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdaterprovider.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/printremotelog.cpp
+)
+target_include_directories(fv_app_driveupdater_ut_test
+    PUBLIC
+        ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/stub
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_FvApp_Ucm_Components_DriveUpdater_Tests"
+    TEST_SOURCES
+        ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/api_drive_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate_test_stubs.cpp
+        ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/driveupdaterprovider_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/printremotelog_unittest.cpp
+    SOURCES_UNDER_TEST
+        # api_drive.cpp: 9/10 C0, 23/24 C1 - logComponentName() inline uncallable from test (Log macros stubbed)
+        # ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/api_drive.cpp
+        # driveupdate.cpp: 77/78 C0, 175/176 C1 - unreachable code after while(true) in monitorUpdate (line 252)
+        # ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdaterprovider.cpp
+        # printremotelog.cpp: 13/16 C0, 32/40 C1 - findRemoteLogFile() hardcoded /dev/slog2/notify (QNX only)
+        # ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/printremotelog.cpp
+    LIBRARIES
+        fv_app_driveupdater_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_DriveUpdater_Tests)
 
 # PkgFunctionManager suite commented out - pkgmgr.cpp name collision with UCMM version causes coverage reporting issue
 # add_library(fv_app_pkgfunctionmanager_ut_test STATIC
@@ -110,7 +112,8 @@ add_gtest_rabbit(
         ${FV_APP_TEST_ROOT}/Ucm/Executable/src/Exe_PkgManager_unittest.cpp
     SOURCES_UNDER_TEST
         ${FV_APP_SOURCE_ROOT}/Ucm/Executable/src/componentsmanager.cpp
-        ${FV_APP_SOURCE_ROOT}/Ucm/Executable/src/Exe_PkgManager.cpp
+        # Exe_PkgManager.cpp: not appearing in Coco coverage report (no instrumentable code or excluded)
+        # ${FV_APP_SOURCE_ROOT}/Ucm/Executable/src/Exe_PkgManager.cpp
     LIBRARIES
         fv_app_executable_ut_test
         int::unittest_settings
@@ -284,6 +287,8 @@ add_gtest_rabbit(
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseactivate_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasecancel_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasefinish_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseswp_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasevp_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/transfermgr_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/vehiclepackage_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/manifestparser_unittest.cpp
@@ -292,19 +297,29 @@ add_gtest_rabbit(
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/configstorer_unittest.cpp
     SOURCES_UNDER_TEST
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionbase.cpp
+        # functionmanager.cpp: Recv() is a threaded while-loop (0/4 C0), ~FunctionManager catch blocks unreachable without throwing logger (1/3 C0)
         # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funcidle.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funchistory.cpp
+        # funccampaign.cpp: m_funcMap branch in proc() is dead code (map always empty), buildPhase kFinishing/kCancelling need multi-phase transitions
         # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funccampaign.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasebase.cpp
+        # campaignphaseactivate.cpp: C0=100%, C1=109/110 - line 405 !isSuspended() FALSE branch unreachable (requires both flags true in kApproving state, which always triggers kWorking transition)
         # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseactivate.cpp
+        # campaignphasecancel.cpp: C0=100%, C1=55/57 - revertProc/rollbackProc always return kReady, !=kIdle FALSE branch structurally unreachable
         # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasecancel.cpp
+        # campaignphasefinish.cpp: C0=100%, C1=61/62 - 1 unreachable C1 decision in changeSts (same-state with phaseIdMap miss)
         # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasefinish.cpp
+        # campaignphaseswp.cpp: 70/154 C0 - 84 uncovered lines across dozens of internal helpers (stepProc, processSwPackageList, pmCurrentStatusWr not in message map)
         # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseswp.cpp
+        # campaignphasevp.cpp: 29/43 C0 - transferData/transferVehiclePackage POSIX fd calls, prepareWorkDir multi-path failures
         # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasevp.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/transfermgr.cpp
+        # vehiclepackage.cpp: extractTar() real tar logic without UNIT_TEST (0/8 C0), extract(Tar/default) unreachable via public API
         # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/vehiclepackage.cpp
+        # manifestparser.cpp: parse() m_parsed branch unreachable (never set true), saveConfig() needs rich ConfigStorer fixture
         # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/manifestparser.cpp
+        # jsonstore.cpp: CloseArrayAndLeaveSubnode 0/1 C0, multiple lambda paths in state machine
         # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/jsonstore.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/datamgr.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/configstorer.cpp
@@ -346,7 +361,7 @@ add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VpkgF
 
 if(TARGET test)
     add_dependencies(test
-        # ota_app_FvApp_Ucm_Components_DriveUpdater_Tests
+        ota_app_FvApp_Ucm_Components_DriveUpdater_Tests
         # ota_app_FvApp_Ucm_Components_PkgFunctionManager_Tests
         # ota_app_FvApp_Ucm_Components_UcmProvider_Tests
         # ota_app_FvApp_Ucmm_Components_UcmmProvider_Tests

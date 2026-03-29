@@ -215,8 +215,17 @@ inline bool fileExists(const std::string& path)
     return stat(path.c_str(), &pathStat) == 0;
 }
 
+inline bool& createPathForceFailure()
+{
+    static bool value = false;
+    return value;
+}
+
 inline bool createPath(const char* path)
 {
+    if (createPathForceFailure()) {
+        return false;
+    }
     if (path == nullptr || *path == '\0') {
         return true;
     }
