@@ -43,12 +43,6 @@ static constexpr std::uint8_t kProgrammingSession = 0x02U;
 static std::atomic_bool g_enteredProgrammingSession{false};
 static std::atomic_uint8_t g_lastSession{0U};
 
-
-static void SetOtaUpdateRequestFile()
-{
-    (void)system("echo 1 > /ota/ota_update_request.txt");
-}
-
 static void ResetOtaInProgressFile()
 {
     (void)system("echo 0 > /ota/ota_install_result.txt");
@@ -778,7 +772,7 @@ namespace Executable
     {
     public:
         // PRQA S 2203,2323,3803 EOF
-        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx}),mGenericReadDtcUdsServiceAppl(root_ctx),mGenericClearDtcUdsServiceAppl(root_ctx),mGenericCommunicationControlUdsServiceAppl(root_ctx),mGenericControlDtcSettingUdsServiceAppl(root_ctx)
+        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mRead_OTA_Mode(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx}),mGenericReadDtcUdsServiceAppl(root_ctx),mGenericClearDtcUdsServiceAppl(root_ctx),mGenericCommunicationControlUdsServiceAppl(root_ctx),mGenericControlDtcSettingUdsServiceAppl(root_ctx)
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -787,6 +781,7 @@ namespace Executable
         {
             printf("[INFO] Initializing application\n");
             mMyReadWrite.Offer();
+            mRead_OTA_Mode.Offer();
             mEcuResetHandlerHard.Offer();
             mEcuResetHandlerSoft.Offer();
 			mSecurityAccessAppl.Offer();
@@ -814,6 +809,7 @@ namespace Executable
 
     private:
         diagapp::MyReadWrite mMyReadWrite;
+        diagapp::Read_OTA_Mode mRead_OTA_Mode;
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetSoftResetHandler mEcuResetHandlerSoft;
 		ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;

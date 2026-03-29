@@ -1,0 +1,181 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+trigger: none
+
+pr: none
+
+variables:
+  - group: technical-user-credentials
+  - template: ../vars/global_variables.yml
+  - template: ../vars/containers.yml
+  - name: artifactory_path_base
+    value: "mcubin/test/$(Build.BuildNumber)"
+
+parameters:
+  - name: upstream_branch_name
+    type: string
+    default: 'develop'
+  
+  - name: conan_version_file
+    type: string
+    default: 'mcubin/ppj_fvg4/mcu_bin_versions.json'
+
+  - name: conan_channel
+    type: string
+    default: $(conan_dev_channel)
+  
+  - name: conan_version
+    type: string
+    default: 'latest'
+
+  - name: conan_registry
+    type: string
+    default: $(artifactory_dev_conan_registry)
+
+  - name: downstream_release_branch_name
+    type: string
+    default: 'develop'
+  
+  - name: sync_strategy
+    type: string
+    default: 'direct_push' # options: pr_create, direct_push
+
+resources:
+  containers:
+    - container: default_image
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+
+stages:
+  - stage: sync_mcu_bins
+    displayName: 'MCU binaries sync'
+    jobs:
+      - job: sync_mcu
+        displayName: 'Update develop branch with new MCU bins'
+        pool: "${{variables.default_pool}}"
+        container: default_image
+        steps:
+          - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+          - script: |
+              docker --version
+              echo "$(technical-user-token-bdc-artifactory-02)" | docker login artifactory-02.boschdevcloud.com -u "$(technical-user-name-artifactory-02)" --password-stdin
+            displayName: "Docker registry login"
+
+          - bash: |
+              # Install GitHub CLI
+              curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+              echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+              sudo apt update
+              sudo apt install gh -y
+
+              # Verify
+              gh --version
+            displayName: 'Install GitHub CLI'
+
+          - bash: |
+              echo "$(technical-user-token-github)" | gh auth login --hostname github.boschdevcloud.com --git-protocol https --with-token
+              git config --global credential.helper "!gh auth git-credential"
+              git config --global user.email "$(technical-user-name)@bosch.com"
+              git config --global user.name "$(technical-user-name)"
+            displayName: 'GitHub cli Authentication'
+    
+          - bash: |
+              set -eo pipefail
+              $(Build.Repository.LocalPath)/tools/cx-scripts/setup_bdc_credential.sh
+            displayName: Setup BDC Credentials
+            env:
+              LOGIN_USER: $(technical-user-name)
+              GITHUB_TOKEN: $(technical-user-token-github)
+              ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+              SOCO06_TOKEN: $(technical-user-token-soco06)
+
+          - bash: |
+              set -eo pipefail
+              export CONAN_HOME=${HOME}/.conan2
+              mkdir -p ${CONAN_HOME}
+              mkdir -p $(CCACHE_DIR)
+              mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
+              echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
+              echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
+              echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> ${HOME}/.conan2/global.conf
+              CONAN_HOME=${HOME}/.conan2
+              $(Build.Repository.LocalPath)/.devcontainer/setup_conan.sh
+            env:
+              ARTIFACTORY02_CONAN_SERVER_URL: https://artifactory-02.boschdevcloud.com/artifactory/api/conan/
+              CONAN_LOGIN_USERNAME: $(technical-user-name-artifactory-02)
+              CONAN_PASSWORD: $(technical-user-token-bdc-artifactory-02)
+            displayName: Setup Conan environment
+
+          # - bash: |
+              
+          #   displayName: 'Download latest conan versions '
+          #   continueOnError: true
+
+          - bash: |
+              set -eo pipefail
+              echo "Checkout develop branch and copy new conan version config..."
+              set -x 
+              git fetch origin ${{ parameters.downstream_release_branch_name }}
+              
+              # Extract branch name from ref (remove refs/heads/ prefix if present)
+              DOWNSTREAM_BRANCH="${{ parameters.downstream_release_branch_name }}"
+              DOWNSTREAM_BRANCH="${DOWNSTREAM_BRANCH#refs/heads/}"
+              
+              FEATURE_BRANCH="feature/MPCGIV-3738-mcu-sync-$(date +%Y%m%d-%H%M%S)"
+              cp tools/conan/extract_conan_versioninfo.py $(Build.ArtifactStagingDirectory)/extract_conan_versioninfo.py
+              git checkout -b "$FEATURE_BRANCH" "origin/$DOWNSTREAM_BRANCH"
+              mkdir -p mcubin/ppj_fvg4/
+              if [ "${{ parameters.conan_version }}" != "latest" ]; then
+                python3 $(Build.ArtifactStagingDirectory)/extract_conan_versioninfo.py \
+                  --package-name ppj_fvg4_sbl \
+                  --channel ${{ parameters.conan_channel }} \
+                  --remote ${{ parameters.conan_registry }} \
+                  --output-path ${{ parameters.conan_version_file }} \
+                  --input-version ${{ parameters.conan_version }}
+              else
+                python3 $(Build.ArtifactStagingDirectory)/extract_conan_versioninfo.py \
+                  --package-name ppj_fvg4_sbl \
+                  --channel ${{ parameters.conan_channel }} \
+                  --remote ${{ parameters.conan_registry }} \
+                  --output-path ${{ parameters.conan_version_file }}
+              fi
+              cat ${{ parameters.conan_version_file }}
+
+              # Verify conan version file exists and create standardized name
+              if [ ! -f "${{ parameters.conan_version_file }}" ]; then
+                echo "Error: conan_version_file not found at ${{ parameters.conan_version_file }}"
+                exit 1
+              fi
+            
+              # Add, commit and push the changes 
+              git add mcubin/ppj_fvg4/
+              git status
+              git diff --cached
+              git commit -m "MPCGIV-3738 Sync new binaries for nightly build mcu ${{ parameters.conan_registry }} / ${{ parameters.conan_channel }}"
+              
+              git push origin "HEAD:$DOWNSTREAM_BRANCH"
+            displayName: 'Checkout develop branch and prepare PR for mcu changes'

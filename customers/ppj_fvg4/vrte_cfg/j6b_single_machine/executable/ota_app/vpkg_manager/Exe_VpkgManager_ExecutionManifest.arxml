@@ -72,6 +72,10 @@
                       <SHORT-NAME>Proc_Exe_VpkgManager_StartupConfig</SHORT-NAME>
                       <ENVIRONMENT-VARIABLES>
                         <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>PATH</KEY>
+                          <VALUE>/proc/boot:/bin:/usr/bin:/sbin:/usr/sbin:/system/bin:/system/usr/bin:/opt/bin</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
+                        <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>LD_LIBRARY_PATH</KEY>
                           <VALUE>/opt/vrte/lib:/usr/lib:/lib:/proc/boot:/opt/vrte/usr/lib</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
