@@ -37,16 +37,6 @@ class ManualUpdateRunner(ManualRunnerABC):
 
         if (not filter_str or filter_str == "{}") and not filter_values:
             raise taco.errors.FilterError("The filter parameter cannot be empty")
-        with (Path(__file__).parents[1] / "namespace_mapping.yaml").open("r") as file:
-            namespace_dict: dict[str, dict[str, str]] = yaml.safe_load(file)
-        if not self.project:
-            self._logger.warning("Project not set, using default namespace.")
-            self.project = "base"
-        namespace = namespace_dict.get(self.project, {}).get("namespace", "")
-        self.namespace = f"urn:{namespace}:"
-        needs_path = namespace_dict.get(self.project, {}).get("needs_path", "")
-        if needs_path:
-            self.needs_file_pipeline = Path(__file__).parents[5] / needs_path
 
     def _filter_runner(self, dataframe: pd.DataFrame) -> pd.DataFrame:
         """Filter the dataframe based on the filter string and values."""

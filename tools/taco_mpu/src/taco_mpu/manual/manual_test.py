@@ -34,17 +34,7 @@ class ManualTestRunner(ManualRunnerABC):
         self.test_object_version = parameters.get("test_object_version", None)
         self.test_suite = Path(__file__).parents[5] / parameters.get("test_suite", self.test_suite)
         self.test_selection = Path(__file__).parents[5] / parameters.get("test_selection", "")
-        with (Path(__file__).parents[1] / "namespace_mapping.yaml").open("r") as file:
-            namespace_dict: dict[str, dict[str, str]] = yaml.safe_load(file)
-        if not self.project:
-            self._logger.warning("Project not set, using default namespace.")
-            self.project = "base"
-        namespace = namespace_dict.get(self.project, {}).get("namespace", "")
-        self.namespace = f"urn:{namespace}:"
-        needs_path = namespace_dict.get(self.project, {}).get("needs_path", "")
-        if needs_path:
-            self.needs_file_pipeline = Path(__file__).parents[5] / needs_path
-
+        
     def _filter_runner(self, dataframe: pd.DataFrame) -> pd.DataFrame:
         """Filter the dataframe based on the filter string and values."""
         filter_values = {
