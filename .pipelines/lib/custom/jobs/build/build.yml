@@ -117,7 +117,7 @@ steps:
 
     if [ -n "$BUILD_LOG_DIR" ]; then
       echo "Found build log directory: $BUILD_LOG_DIR"
-      INPUT_DIR="$BUILD_LOG_DIR/boschadapter/packages"
+      INPUT_DIR="$BUILD_LOG_DIR/boschadpter/packages"
       if [ -d "$INPUT_DIR" ]; then
         echo "Using input directory: $INPUT_DIR"
         $(LOG_COMBINE_SCRIPT) "$INPUT_DIR" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compiler_warning_boschadpter.log"
