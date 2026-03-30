@@ -9,7 +9,7 @@ The following chapter describes all requirements for `OTA dia routine control se
 .. req-sw:: RoutineControl service for request software install
    :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_01
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_702114
    :da_general_comment: No
    :da_test_platform: BSW_HoL
    :da_safety_relevance: No
@@ -36,7 +36,7 @@ The following chapter describes all requirements for `OTA dia routine control se
 .. req-sw:: RoutineControl service for check software install progress
    :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_02
    :da_safety_integrity: QM
-   :derives:
+   :derives:CB_633054
    :da_general_comment: No
    :da_test_platform: BSW_HoL
    :da_safety_relevance: No
@@ -64,7 +64,7 @@ The following chapter describes all requirements for `OTA dia routine control se
 .. req-sw:: RoutineControl service for check software install status
    :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_03
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_702115
    :da_general_comment: No
    :da_test_platform: BSW_HoL
    :da_safety_relevance: No

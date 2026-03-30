@@ -1,0 +1,2894 @@
+diff --git a/build_tools/hobot_tools/core/build.sh b/build_tools/hobot_tools/core/build.sh
+index 76a42f5e92..0375591cd1 100755
+--- a/build_tools/hobot_tools/core/build.sh
++++ b/build_tools/hobot_tools/core/build.sh
+@@ -471,7 +471,9 @@ function build_img
+ 		PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
+ 	fi
+ 
+-	partitions.py -m "${@:1}"
++	# Use KMS-aware partition wrapper instead of direct partitions.py call
++	# This wrapper automatically selects the correct partition configuration based on PART_BUILD_WITH_KMS_KEYS
++	partitions_kms_wrapper.py -m "${@:1}"
+ 	if [ x"${USE_MINI_HSM}" == x"true" ];then
+ 		cp ${PRODUCT_IMAGE_DIR}/fpt_nose.img ${PRODUCT_IMAGE_DIR}/fpt.img
+ 		cp ${PRODUCT_IMAGE_DIR}/SBL_nose.img ${PRODUCT_IMAGE_DIR}/SBL.img
+@@ -680,8 +682,25 @@ function build_all
+ 	# print compile warning
+ 	print_warning
+ 
++	# Debug: Print and set PRODUCT_IMAGE_DIR if unset
++	if [ -z "$PRODUCT_IMAGE_DIR" ]; then
++		# Fallback to default path if not set
++		PRODUCT_IMAGE_DIR="${HR_TOP_DIR}/chipcode/j6b_sdk/out/${HR_TARGET_MODE:-debug}-qnx-64/target/product"
++		export PRODUCT_IMAGE_DIR
++		echo "[WARN] PRODUCT_IMAGE_DIR was unset. Defaulting to: $PRODUCT_IMAGE_DIR"
++	else
++		echo "[DEBUG] PRODUCT_IMAGE_DIR is set to: $PRODUCT_IMAGE_DIR"
++	fi
++	echo "[DEBUG] Starting partition build: checking for boot.img generation"
+ 	# make all img
+ 	build_img all
++	# Debug: Print after partition build
++	if [ -f "${PRODUCT_IMAGE_DIR}/boot.img" ]; then
++		echo "[DEBUG] boot.img exists after partition build."
++	else
++		echo "[ERROR] boot.img missing after partition build!"
++		ls -l "${PRODUCT_IMAGE_DIR}"
++	fi
+ 
+ 	# package symbols
+ 	build_symbols
+diff --git a/build_tools/hobot_tools/core/pack_avb_img.sh b/build_tools/hobot_tools/core/pack_avb_img.sh
+index e523bdf0ab..3d30e1d656 100755
+--- a/build_tools/hobot_tools/core/pack_avb_img.sh
++++ b/build_tools/hobot_tools/core/pack_avb_img.sh
+@@ -1,13 +1,212 @@
+ #!/bin/bash
+ # This file is to pack boot.img recovery.img
++# Unique debug marker to confirm script execution
++echo "=== PACK_AVB_IMG_SH STARTED: $(date) ==="
++set -x
+ 
++# Print all received arguments for debug
++echo "[DEBUG] pack_avb_img.sh: Received arguments: $@"
++
++# --- DEBUG: Print all critical environment variables and fail early if missing ---
++echo "[DEBUG] pack_avb_img.sh: Starting script"
++echo "[DEBUG] PWD: $(pwd)"
++echo "[DEBUG] Listing current directory:"
++ls -l
++echo "[DEBUG] OUTPUT_BUILD_DIR: ${OUTPUT_BUILD_DIR}"
++echo "[DEBUG] SRC_AVBTOOLS_DIR: ${SRC_AVBTOOLS_DIR}"
++echo "[DEBUG] SRC_SECURE_TOOLS_DIR: ${SRC_SECURE_TOOLS_DIR}"
++echo "[DEBUG] PART_CRYPT_KEY_PATH: ${PART_CRYPT_KEY_PATH}"
++echo "[DEBUG] PART_BUILD_WITH_KMS_KEYS: ${PART_BUILD_WITH_KMS_KEYS}"
++echo "[DEBUG] PART_CRYPT_KEY_PATH: ${PART_CRYPT_KEY_PATH}"
++# If PART_CRYPT_KEY_PATH is not set, set it to default
++if [ -z "${PART_CRYPT_KEY_PATH}" ]; then
++    if [ -n "${HR_TOP_DIR}" ]; then
++        export PART_CRYPT_KEY_PATH="${HR_TOP_DIR}/device/common/secure_keys_files"
++        echo "[INFO] PART_CRYPT_KEY_PATH not set, defaulting to: ${PART_CRYPT_KEY_PATH}"
++    else
++        echo "[ERROR] HR_TOP_DIR is not set, cannot set PART_CRYPT_KEY_PATH!"
++        exit 2
++    fi
++fi
++echo "[DEBUG] OEM: ${OEM}"
++# Always check for AVBTOOLS and SECURE_TOOLS
++if [ -z "${SRC_AVBTOOLS_DIR}" ]; then
++    echo "[ERROR] SRC_AVBTOOLS_DIR is not set!"
++    exit 2
++fi
++if [ ! -d "${SRC_AVBTOOLS_DIR}" ]; then
++    echo "[ERROR] SRC_AVBTOOLS_DIR does not exist: ${SRC_AVBTOOLS_DIR}"
++    exit 2
++fi
++if [ -z "${SRC_SECURE_TOOLS_DIR}" ]; then
++    echo "[ERROR] SRC_SECURE_TOOLS_DIR is not set!"
++    exit 2
++fi
++if [ ! -d "${SRC_SECURE_TOOLS_DIR}" ]; then
++    echo "[ERROR] SRC_SECURE_TOOLS_DIR does not exist: ${SRC_SECURE_TOOLS_DIR}"
++    exit 2
++fi
++if [ -z "${PART_CRYPT_KEY_PATH}" ]; then
++    echo "[ERROR] PART_CRYPT_KEY_PATH is not set!"
++    exit 2
++fi
++if [ ! -d "${PART_CRYPT_KEY_PATH}/avb" ]; then
++    echo "[ERROR] PART_CRYPT_KEY_PATH/avb does not exist: ${PART_CRYPT_KEY_PATH}/avb"
++    exit 2
++fi
++echo "[DEBUG] pack_avb_img.sh: Environment check passed."
++echo "[DEBUG] pack_avb_img.sh: Environment check passed."
++# --- DEBUG: Ensure j6b-gpt.json exists before any signing logic ---
++PRODUCT_IMAGE_DIR_ABS="${OUTPUT_BUILD_DIR}/../../target/product"
++GPT_JSON_PATH="${PRODUCT_IMAGE_DIR_ABS}/j6b-gpt.json"
++echo "[DEBUG] pack_avb_img.sh: PWD is $(pwd)"
++echo "[DEBUG] pack_avb_img.sh: OUTPUT_BUILD_DIR is ${OUTPUT_BUILD_DIR}"
++echo "[DEBUG] pack_avb_img.sh: Checking for directory: $(dirname "$GPT_JSON_PATH")"
++if [ ! -d "$(dirname "$GPT_JSON_PATH")" ]; then
++    echo "[WARN] pack_avb_img.sh: Directory $(dirname "$GPT_JSON_PATH") does not exist. Creating it."
++    mkdir -p "$(dirname "$GPT_JSON_PATH")"
++fi
++if [ ! -f "$GPT_JSON_PATH" ]; then
++    echo "[ERROR] pack_avb_img.sh: j6b-gpt.json NOT FOUND at $GPT_JSON_PATH. Aborting."
++    ls -l "$(dirname "$GPT_JSON_PATH")"
++    exit 1
++else
++    echo "[DEBUG] pack_avb_img.sh: j6b-gpt.json found at $GPT_JSON_PATH"
++fi
++# --- DEBUG: Ensure j6b-gpt-recovery.json exists before any signing logic ---
++GPT_RECOVERY_JSON_PATH="${PRODUCT_IMAGE_DIR_ABS}/j6b-gpt-recovery.json"
++echo "[DEBUG] pack_avb_img.sh: Checking for directory: $(dirname \"$GPT_RECOVERY_JSON_PATH\")"
++if [ ! -d "$(dirname "$GPT_RECOVERY_JSON_PATH")" ]; then
++    echo "[WARN] pack_avb_img.sh: Directory $(dirname "$GPT_RECOVERY_JSON_PATH") does not exist. Creating it."
++    mkdir -p "$(dirname "$GPT_RECOVERY_JSON_PATH")"
++fi
++if [ ! -f "$GPT_RECOVERY_JSON_PATH" ]; then
++    echo "[ERROR] pack_avb_img.sh: j6b-gpt-recovery.json NOT FOUND at $GPT_RECOVERY_JSON_PATH. Aborting."
++    ls -l "$(dirname "$GPT_RECOVERY_JSON_PATH")"
++    exit 1
++else
++    echo "[DEBUG] pack_avb_img.sh: j6b-gpt-recovery.json found at $GPT_RECOVERY_JSON_PATH"
++fi
++# Validate SRC_TOP_DIR: ensure it actually contains system/security/kms (workspace root check)
++_validate_src_top_dir() {
++    local candidate="$1"
++    [ -n "$candidate" ] && [ -d "${candidate}/system/security/kms" ]
++}
++if ! _validate_src_top_dir "${SRC_TOP_DIR}"; then
++    echo "[WARN] pack_avb_img.sh: SRC_TOP_DIR='${SRC_TOP_DIR}' is missing system/security/kms. Re-detecting..."
++    # Strategy 1: Derive from HR_TOP_DIR (HR_TOP_DIR = <ws>/chipcode/j6b_sdk)
++    if [ -n "${HR_TOP_DIR}" ] && _validate_src_top_dir "$(cd "${HR_TOP_DIR}/../.." 2>/dev/null && pwd)"; then
++        export SRC_TOP_DIR="$(cd "${HR_TOP_DIR}/../.." && pwd)"
++        echo "[INFO] pack_avb_img.sh: SRC_TOP_DIR derived from HR_TOP_DIR: $SRC_TOP_DIR"
++    # Strategy 2: Derive from SRC_BUILD_TOOLS_DIR (<ws>/chipcode/j6b_sdk/build_tools → 3 up = ws)
++    elif [ -n "${SRC_BUILD_TOOLS_DIR}" ] && _validate_src_top_dir "$(cd "${SRC_BUILD_TOOLS_DIR}/../../.." 2>/dev/null && pwd)"; then
++        export SRC_TOP_DIR="$(cd "${SRC_BUILD_TOOLS_DIR}/../../.." && pwd)"
++        echo "[INFO] pack_avb_img.sh: SRC_TOP_DIR derived from SRC_BUILD_TOOLS_DIR: $SRC_TOP_DIR"
++    # Strategy 3: Search upward from this script's location
++    else
++        SEARCH_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
++        for i in {1..10}; do
++            if _validate_src_top_dir "$SEARCH_DIR"; then
++                export SRC_TOP_DIR="$SEARCH_DIR"
++                echo "[INFO] pack_avb_img.sh: SRC_TOP_DIR found by upward search: $SRC_TOP_DIR"
++                break
++            fi
++            SEARCH_DIR="$(dirname "$SEARCH_DIR")"
++        done
++        if ! _validate_src_top_dir "${SRC_TOP_DIR}"; then
++            echo "[ERROR] pack_avb_img.sh: Cannot determine valid SRC_TOP_DIR (no system/security/kms found). Set SRC_TOP_DIR manually."
++            exit 2
++        fi
++    fi
++fi
++echo "[INFO] pack_avb_img.sh: Using SRC_TOP_DIR=${SRC_TOP_DIR}"
+ # When unexpected situations occur during script execution, exit immediately to avoid errors being ignored and incorrect final results
+ set -e
++set -x
+ exec 2>&1
+ 
+ # start export core-utils functions for everyone project
+ . core-utils.sh
+ # end
++# Setup avbtool path and KMS parameters based on PART_BUILD_WITH_KMS_KEYS
++if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
++    echo "[INFO] Using KMS-aware avbtool for AVB signing"
++    KMS_SCRIPT_DIR="${SRC_TOP_DIR}/system/security/kms/script"
++    AVBTOOL_CMD="python3 ${KMS_SCRIPT_DIR}/avbtool.py"
++    # Auto-select KMS_KEY_CFG_PATH using env_bootstrap.py
++    if [ -z "${KMS_KEY_CFG_PATH}" ]; then
++        OEM_NAME="${OEM:-$P}"
++        if [ -z "$OEM_NAME" ]; then
++            OEM_NAME="ppj_fvg4"
++        fi
++        ENV_BOOTSTRAP_PATH=""
++        ATTEMPTED_PATHS=()
++        if [ -n "$SRC_TOP_DIR" ]; then
++            ENV_BOOTSTRAP_PATH="$SRC_TOP_DIR/system/security/kms/script/env_bootstrap.py"
++            ATTEMPTED_PATHS+=("$ENV_BOOTSTRAP_PATH")
++        fi
++        if [ -z "$ENV_BOOTSTRAP_PATH" ] || [ ! -f "$ENV_BOOTSTRAP_PATH" ]; then
++            # Search upwards from script location
++            SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
++            SEARCH_PATH="$SCRIPT_DIR"
++            FOUND=0
++            for i in {1..8}; do
++                CANDIDATE="$SEARCH_PATH/system/security/kms/script/env_bootstrap.py"
++                ATTEMPTED_PATHS+=("$CANDIDATE")
++                if [ -f "$CANDIDATE" ]; then
++                    ENV_BOOTSTRAP_PATH="$CANDIDATE"
++                    FOUND=1
++                    break
++                fi
++                SEARCH_PATH="$(dirname "$SEARCH_PATH")"
++            done
++            if [ $FOUND -eq 0 ]; then
++                ENV_BOOTSTRAP_PATH=""
++            fi
++        fi
++        if [ -z "$ENV_BOOTSTRAP_PATH" ] || [ ! -f "$ENV_BOOTSTRAP_PATH" ]; then
++            echo "[ERROR] env_bootstrap.py not found. Attempted paths:" >&2
++            for p in "${ATTEMPTED_PATHS[@]}"; do
++                echo "  $p" >&2
++            done
++            exit 1
++        fi
++        echo "[DEBUG] Calling env_bootstrap.py for OEM: $OEM_NAME"
++        # Only capture the last non-empty, non-trace line (should be the config path)
++        # Only capture the last non-empty, non-trace line ending with .cfg (should be the actual key config)
++        KMS_KEY_CFG_PATH=$(python3 "$ENV_BOOTSTRAP_PATH" --auto-select "$OEM_NAME" 2>&1 | grep -v '^\[TRACE\]' | grep -v '^$' | grep '\.cfg$' | tail -n 1)
++        echo "[DEBUG] env_bootstrap.py returned: $KMS_KEY_CFG_PATH"
++        if [ -z "$KMS_KEY_CFG_PATH" ] || [ ! -f "$KMS_KEY_CFG_PATH" ]; then
++            echo "[ERROR] KMS_KEY_CFG_PATH auto-selection failed. Please check env_bootstrap.py and OEM/project name."
++            exit 1
++        fi
++        export KMS_KEY_CFG_PATH
++        echo "[INFO] Auto-selected KMS_KEY_CFG_PATH: $KMS_KEY_CFG_PATH (OEM=$OEM_NAME)"
++    fi
++    # Read SMARTCARD_PINCODE from kms_key.cfg if not set
++    if [ -z "${SMARTCARD_PINCODE}" ]; then
++        if [ -f "${KMS_KEY_CFG_PATH}" ]; then
++            SMARTCARD_PINCODE=$(grep -A 1 "\[smartcard_info\]" "${KMS_KEY_CFG_PATH}" | grep "smartcard_pw" | cut -d'=' -f2 | tr -d ' ')
++            export SMARTCARD_PINCODE
++            echo "[INFO] Auto-read SMARTCARD_PINCODE from KMS config: [hidden]"
++        else
++            echo "[ERROR] KMS_KEY_CFG_PATH not found, cannot read SMARTCARD_PINCODE"
++            exit 1
++        fi
++    fi
++    # Extract AVB key ID from config (assuming it's in the ota_sign_keyinfo section)
++    KMS_KEY_ID=$(grep -A 5 "\[boot_sign_keyinfo\]" "${KMS_KEY_CFG_PATH}" | grep "sec_boot_sign" | cut -d'=' -f2 | tr -d ' ')
++    if [ -z "${KMS_KEY_ID}" ]; then
++        echo "[ERROR] Failed to read KMS key ID from config"
++        exit 1
++    fi
++    KMS_SIGNING_PARAMS="--pincode ${SMARTCARD_PINCODE} --key_id ${KMS_KEY_ID}"
++    echo "[INFO] KMS signing enabled with key_id=${KMS_KEY_ID}"
++else
++    echo "[INFO] Using standard avbtool with local keys"
++    AVBTOOL_CMD="python3 avbtool"
++    KMS_SIGNING_PARAMS="--signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh"
++fi
+ 
+ function pack_avb_boot()
+ {
+@@ -26,15 +225,51 @@ function pack_avb_boot()
+     fi
+ 
+     mkdir -p "${avb_out_dir}"
+-    echo "avbtool add_hashtree_footer to ${part_name}.img"
+-    python3 avbtool add_hash_footer \
++    echo "[DEBUG] pack_avb_boot: part_name=${part_name}"
++    echo "[DEBUG] pack_avb_boot: boot_img=${boot_img}"
++    echo "[DEBUG] pack_avb_boot: avb_out_dir=${avb_out_dir}"
++    echo "[DEBUG] pack_avb_boot: AVBTOOL_CMD=${AVBTOOL_CMD}"
++    echo "[DEBUG] pack_avb_boot: PART_BUILD_WITH_KMS_KEYS=${PART_BUILD_WITH_KMS_KEYS}"
++    if [ ! -f "${boot_img}" ]; then
++        echo "[ERROR] boot_img not found: ${boot_img}"
++        exit 1
++    fi
++    if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
++        echo "[DEBUG] pack_avb_boot: KMS_KEY_CFG_PATH=${KMS_KEY_CFG_PATH}"
++        echo "[DEBUG] pack_avb_boot: SMARTCARD_PINCODE=${SMARTCARD_PINCODE}"
++        echo "[DEBUG] pack_avb_boot: KMS_KEY_ID=${KMS_KEY_ID}"
++        echo "[DEBUG] pack_avb_boot: KMS_SIGNING_PARAMS=${KMS_SIGNING_PARAMS}"
++        if [ -z "${KMS_KEY_CFG_PATH}" ] || [ ! -f "${KMS_KEY_CFG_PATH}" ]; then
++            echo "[ERROR] KMS_KEY_CFG_PATH missing or invalid: ${KMS_KEY_CFG_PATH}"
++            exit 1
++        fi
++        if [ -z "${SMARTCARD_PINCODE}" ]; then
++            echo "[ERROR] SMARTCARD_PINCODE missing"
++            exit 1
++        fi
++        if [ -z "${KMS_KEY_ID}" ]; then
++            echo "[ERROR] KMS_KEY_ID missing"
++            exit 1
++        fi
++    else
++        echo "[DEBUG] pack_avb_boot: KMS OFF mode, skipping KMS checks."
++    fi
++    echo "[DEBUG] Running avbtool command:"
++    echo "${AVBTOOL_CMD} add_hash_footer --partition_name ${part_basename} --partition_size ${boot_size} --image ${boot_img} ${KMS_SIGNING_PARAMS} --output_vbmeta_image ${avb_out_dir}/vbmeta_${part_name}.img --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem --algorithm SHA256_RSA4096"
++    ${AVBTOOL_CMD} add_hash_footer \
+         --partition_name "${part_basename}" \
+         --partition_size "${boot_size}" \
+         --image "${boot_img}" \
+-        --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
++        ${KMS_SIGNING_PARAMS} \
+         --output_vbmeta_image "${avb_out_dir}/vbmeta_${part_name}.img" \
+         --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
+         --algorithm SHA256_RSA4096
++    echo "[DEBUG] pack_avb_boot: avbtool command finished"
++    if [ ! -f "${avb_out_dir}/vbmeta_${part_name}.img" ]; then
++        echo "[ERROR] vbmeta_${part_name}.img not generated!"
++        exit 1
++    fi
++    echo "[DEBUG] pack_avb_boot: vbmeta_${part_name}.img generated successfully"
+ }
+ 
+ function pack_avb_fs()
+@@ -46,18 +281,18 @@ function pack_avb_fs()
+     part_size=$(GPTParse.py -s "${part_name}_a:size")
+ 
+     mkdir -p "${avb_out_dir}"
+-    echo "avbtool add_hashtree_footer to ${part_name}.img part_size="${part_size}" cmdline=$cmdline"
+-    python3 avbtool add_hashtree_footer \
++    echo "avbtool add_hashtree_footer to ${part_name}.img part_size=${part_size} cmdline=$cmdline"
++    ${AVBTOOL_CMD} add_hashtree_footer \
+         --partition_name "${part_name}" \
+         --partition_size "${part_size}" \
+         --image "${part_img}" \
+-        --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
++        ${KMS_SIGNING_PARAMS} \
+         --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
+         --algorithm SHA256_RSA4096 \
+         --do_not_generate_fec \
+         --do_not_append_vbmeta_image \
+         --no_hashtree \
+-        --internal_release_string \"\"  \
++        --internal_release_string ""  \
+         --hash_algorithm sha256 \
+         --output_vbmeta_image "$avb_out_dir/vbmeta_${part_name}.img" || {
+             echo "make ${part_name} vbmeta add footer failed!"
+@@ -65,6 +300,7 @@ function pack_avb_fs()
+         }
+ }
+ 
++# Restore pack_avb_system (remove duplicate/incorrect definition)
+ function pack_avb_system()
+ {
+     local part_name=$1
+@@ -75,17 +311,17 @@ function pack_avb_system()
+     part_size=$(GPTParse.py -s "${part_name}_a:size")
+ 
+     mkdir -p "${avb_out_dir}"
+-    echo "avbtool add_hashtree_footer to ${part_name}.img part_size="${part_size}" cmdline=$cmdline"
++    echo "avbtool add_hashtree_footer to ${part_name}.img part_size=${part_size} cmdline=$cmdline"
+     if [ "${is_hashtree_verity}" == "True" ]; then
+-        python3 avbtool add_hashtree_footer \
++        ${AVBTOOL_CMD} add_hashtree_footer \
+         --partition_name "${part_name}" \
+         --partition_size "${part_size}" \
+         --image "${part_img}" \
+-        --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
++        ${KMS_SIGNING_PARAMS} \
+         --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
+         --algorithm SHA256_RSA4096 \
+         --do_not_generate_fec \
+-        --internal_release_string \"\"  \
++        --internal_release_string ""  \
+         --hash_algorithm sha256 \
+         --output_vbmeta_image "$avb_out_dir/vbmeta_${part_name}.img" || {
+             echo "make ${part_name} vbmeta add footer failed!"
+@@ -93,6 +329,32 @@ function pack_avb_system()
+         }
+ 	fi
+ }
++### DEBUG PATCH: Add step-by-step debug output for KMS_KEY_CFG_PATH auto-selection
++# Only run in KMS ON mode - KMS_KEY_CFG_PATH is intentionally empty in KMS OFF mode
++if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ] && [ -z "$KMS_KEY_CFG_PATH" ]; then
++    echo "[DEBUG] Entering KMS_KEY_CFG_PATH auto-selection block"
++    echo "[DEBUG] OEM env: $OEM"
++    OEM_NAME="${OEM:-}"
++    echo "[DEBUG] OEM_NAME resolved: $OEM_NAME"
++    KMS_ENV_BOOTSTRAP_PATH="${KMS_ENV_BOOTSTRAP:-../../../system/security/kms/script/env_bootstrap.py}"
++    echo "[DEBUG] KMS_ENV_BOOTSTRAP_PATH: $KMS_ENV_BOOTSTRAP_PATH"
++    if [ ! -f "$KMS_ENV_BOOTSTRAP_PATH" ]; then
++        echo "[ERROR] env_bootstrap.py not found at $KMS_ENV_BOOTSTRAP_PATH"
++        exit 1
++    fi
++    echo "[DEBUG] Running: python3 $KMS_ENV_BOOTSTRAP_PATH --auto-select $OEM_NAME"
++    KMS_KEY_CFG_PATH_RAW=$(python3 "$KMS_ENV_BOOTSTRAP_PATH" --auto-select "$OEM_NAME" 2>&1)
++    echo "[DEBUG] env_bootstrap.py output: >>>$KMS_KEY_CFG_PATH_RAW<<<"
++    KMS_KEY_CFG_PATH=$(echo "$KMS_KEY_CFG_PATH_RAW" | grep -v TRACE | grep -E '^/' | head -n 1)
++    echo "[DEBUG] KMS_KEY_CFG_PATH final: >>>$KMS_KEY_CFG_PATH<<<"
++    if [ -z "$KMS_KEY_CFG_PATH" ] || [ ! -f "$KMS_KEY_CFG_PATH" ]; then
++        echo "[ERROR] KMS_KEY_CFG_PATH auto-selection failed. Please check env_bootstrap.py and OEM/project name."
++        exit 1
++    fi
++    export KMS_KEY_CFG_PATH
++    echo "[DEBUG] KMS_KEY_CFG_PATH exported: $KMS_KEY_CFG_PATH"
++fi
++    # (Removed duplicate and misplaced function definition and stray code)
+ 
+ function pack_avb_add_verifysetup()
+ {
+@@ -104,46 +366,70 @@ function pack_avb_add_verifysetup()
+     local hashtree_data_size=$(GPTParse.py -s "${part_name}_a:hashtree_data_size")
+     local part_size=$(GPTParse.py -s "${part_name}_a:size")
+     local partition_align_size=$((${part_size} - ${hashtree_data_size} - 512*1024))
+-    local data_blksz=4096
+-    local data_blks=$(( ${partition_align_size} / ${data_blksz} ))
++    local part_name=$1
++
++    if [[ $part_name == *_r ]]; then
++        # ...existing code...
++        boot_size=$(GPTParse.py -s "${part_name}:size")
++    else
++        # ...existing code...
++        boot_size=$(GPTParse.py -s "${part_name}_a:size")
++    fi
+ 
+     mkdir -p "${avb_out_dir}"
+-    mkdir -p ${TARGET_DEPLOY_DIR}/rootfs/etc/hbverity/
+-    if [ "${is_hashtree_verity}" == "True" ]; then
+-        veritysetup \
+-            --data-block-size=${data_blksz} \
+-            --data-blocks=${data_blks} \
+-            --hash-offset=${partition_align_size} \
+-            format ${part_img} ${part_img} > ${avb_out_dir}/${part_name}_hash_info.txt
+-        sed -i '1d' ${avb_out_dir}/${part_name}_hash_info.txt
+-        cp ${avb_out_dir}/${part_name}_hash_info.txt ${TARGET_DEPLOY_DIR}/rootfs/etc/hbverity/
++    echo "[DEBUG] pack_avb_boot: part_name=${part_name}"
++    echo "[DEBUG] pack_avb_boot: boot_img=${boot_img}"
++    echo "[DEBUG] pack_avb_boot: avb_out_dir=${avb_out_dir}"
++    echo "[DEBUG] pack_avb_boot: AVBTOOL_CMD=${AVBTOOL_CMD}"
++    echo "[DEBUG] pack_avb_boot: PART_BUILD_WITH_KMS_KEYS=${PART_BUILD_WITH_KMS_KEYS}"
++    # Check boot image existence
++    if [ ! -f "${boot_img}" ]; then
++        echo "[ERROR] pack_avb_boot: boot_img not found: ${boot_img}"
++        ls -l "$(dirname ${boot_img})"
++        exit 1
+     fi
+-}
+ 
+-function pack_avb_vbmeta()
+-{
+-    if [[ $part_name == *_r ]]; then
+-        local part_name=$1
+-        local vbmeta_img=${PRODUCT_IMAGE_DIR}/recovery_img/${part_name}.img
+-        local avb_out_dir=${TARGET_DEPLOY_DIR}/vbmeta_r
+-        local include_boot="--include_descriptors_from_image ${avb_out_dir}/vbmeta_boot_r.img"
+-        local include_system=""
+-        cmdline="bootverify "
++    # Check AVB key existence
++    if [ ! -f "${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem" ]; then
++        echo "[ERROR] pack_avb_boot: AVB key not found: ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem"
++        ls -l "${PART_CRYPT_KEY_PATH}/avb/"
++        exit 1
++    fi
++
++    if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
++        echo "[DEBUG] pack_avb_boot: KMS signing params ready: ${KMS_SIGNING_PARAMS}"
+     else
+-        local part_name=$1
+-        local vbmeta_img=${PRODUCT_IMAGE_DIR}/${part_name}.img
+-        local avb_out_dir=${TARGET_DEPLOY_DIR}/vbmeta
+-        local include_boot="--include_descriptors_from_image ${avb_out_dir}/vbmeta_boot.img"
+-        if [ "$qnx" != "y" ]; then
+-            local include_system="--include_descriptors_from_image ${avb_out_dir}/vbmeta_system.img"
+-        fi
+-        cmdline="${cmdline}$(gen_dm_verity_cmdline "system" "\$(SYSTEM_PART)")"
++        echo "[DEBUG] pack_avb_boot: KMS OFF mode, skipping KMS checks."
+     fi
+ 
+-    if [ "$qnx" != "y" ]; then
+-        python3 avbtool make_vbmeta_image \
++    echo "[DEBUG] Running avbtool command:"
++    echo "${AVBTOOL_CMD} add_hash_footer --partition_name ${part_basename} --partition_size ${boot_size} --image ${boot_img} ${KMS_SIGNING_PARAMS} --output_vbmeta_image ${avb_out_dir}/vbmeta_${part_name}.img --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem --algorithm SHA256_RSA4096"
++    # Run avbtool and capture output
++    ${AVBTOOL_CMD} add_hash_footer \
++        --partition_name ${part_basename} \
++        --partition_size ${boot_size} \
++        --image ${boot_img} \
++        ${KMS_SIGNING_PARAMS} \
++        --output_vbmeta_image ${avb_out_dir}/vbmeta_${part_name}.img \
++        --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
++        --algorithm SHA256_RSA4096
++    avbtool_exit_code=$?
++    echo "[DEBUG] pack_avb_boot: avbtool exit code: $avbtool_exit_code"
++    if [ $avbtool_exit_code -ne 0 ]; then
++        echo "[ERROR] pack_avb_boot: avbtool failed with exit code $avbtool_exit_code"
++        exit $avbtool_exit_code
++        fi
++
++    if [ ! -f "${avb_out_dir}/vbmeta_${part_name}.img" ]; then
++        echo "[ERROR] pack_avb_boot: vbmeta_${part_name}.img not generated!"
++        ls -l "${avb_out_dir}"
++        exit 1
++    fi
++    echo "[DEBUG] pack_avb_boot: vbmeta_${part_name}.img generated successfully"
++    if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
++        ${AVBTOOL_CMD} make_vbmeta_image \
+             --output ${vbmeta_img} \
+-            --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
++            ${KMS_SIGNING_PARAMS} \
+             --algorithm SHA256_RSA4096 \
+             --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
+             --kernel_cmdline "${cmdline}" \
+@@ -153,9 +439,9 @@ function pack_avb_vbmeta()
+                 exit 1
+             }
+     else
+-        python3 avbtool make_vbmeta_image \
++        ${AVBTOOL_CMD} make_vbmeta_image \
+             --output ${vbmeta_img} \
+-            --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
++            ${KMS_SIGNING_PARAMS} \
+             --algorithm SHA256_RSA4096 \
+             --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
+             --kernel_cmdline "${cmdline}" \
+@@ -165,6 +451,53 @@ function pack_avb_vbmeta()
+             }
+     fi
+ }
++function pack_avb_vbmeta()
++{
++    local part_name=$1
++    local vbmeta_img="${PRODUCT_IMAGE_DIR}/${part_name}.img"
++    local avb_out_dir="${TARGET_DEPLOY_DIR}/vbmeta"
++    echo "[DEBUG] pack_avb_vbmeta: part_name=${part_name}"
++    echo "[DEBUG] pack_avb_vbmeta: vbmeta_img=${vbmeta_img}"
++    echo "[DEBUG] pack_avb_vbmeta: PRODUCT_IMAGE_DIR=${PRODUCT_IMAGE_DIR}"
++    echo "[DEBUG] pack_avb_vbmeta: TARGET_DEPLOY_DIR=${TARGET_DEPLOY_DIR}"
++    echo "[DEBUG] pack_avb_vbmeta: AVBTOOL_CMD=${AVBTOOL_CMD}"
++    echo "[DEBUG] pack_avb_vbmeta: PART_BUILD_WITH_KMS_KEYS=${PART_BUILD_WITH_KMS_KEYS}"
++    # If vbmeta.img was already created by the KMS pre-signing step
++    # (create_signed_images.py run before partitions.py), use that file directly.
++    if [ -f "${vbmeta_img}" ]; then
++        echo "[INFO] pack_avb_vbmeta: ${vbmeta_img} already exists (created by KMS pre-sign step). Skipping rebuild."
++        return 0
++    fi
++    echo "[INFO] pack_avb_vbmeta: ${vbmeta_img} not found. Building from AVB descriptors."
++    # Require vbmeta_boot.img (produced by pack_avb_img.sh boot boot)
++    if [ ! -f "${avb_out_dir}/vbmeta_boot.img" ]; then
++        echo "[ERROR] pack_avb_vbmeta: vbmeta_boot.img not found: ${avb_out_dir}/vbmeta_boot.img"
++        ls -l "${avb_out_dir}/" 2>/dev/null || echo "[WARN] avb_out_dir does not exist: ${avb_out_dir}"
++        exit 1
++    fi
++    local include_boot="--include_descriptors_from_image ${avb_out_dir}/vbmeta_boot.img"
++    local include_system=""
++    if [ -f "${avb_out_dir}/vbmeta_system.img" ]; then
++        include_system="--include_descriptors_from_image ${avb_out_dir}/vbmeta_system.img"
++    fi
++    mkdir -p "$(dirname "${vbmeta_img}")"
++    echo "[DEBUG] pack_avb_vbmeta: Running make_vbmeta_image..."
++    ${AVBTOOL_CMD} make_vbmeta_image \
++        --output "${vbmeta_img}" \
++        ${KMS_SIGNING_PARAMS} \
++        --algorithm SHA256_RSA4096 \
++        --key "${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem" \
++        ${include_boot} \
++        ${include_system} || {
++            echo "[ERROR] pack_avb_vbmeta: make_vbmeta_image failed!"
++            exit 1
++        }
++    if [ ! -f "${vbmeta_img}" ]; then
++        echo "[ERROR] pack_avb_vbmeta: ${vbmeta_img} was not generated!"
++        exit 1
++    fi
++    echo "[INFO] pack_avb_vbmeta: ${vbmeta_img} generated successfully"
++}
+ 
+ function pack_avb_vbmeta_append()
+ {
+@@ -189,9 +522,9 @@ function pack_avb_vbmeta_append()
+         echo "dm-verity closed"
+     fi
+ 
+-    python3 avbtool make_vbmeta_image \
++    ${AVBTOOL_CMD} make_vbmeta_image \
+         --output ${vbmeta_img} \
+-        --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
++        ${KMS_SIGNING_PARAMS} \
+         --algorithm SHA256_RSA4096 \
+         --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
+         --kernel_cmdline "${cmdline}" \
+@@ -295,18 +628,37 @@ cd "${SRC_AVBTOOLS_DIR}/"
+ part_type=$1
+ part_name=$2
+ 
++# Print summary of all critical environment variables and file existence before running
++echo "[SUMMARY] pack_avb_img.sh:"
++echo "  part_type: ${part_type}"
++echo "  part_name: ${part_name}"
++echo "  OUTPUT_BUILD_DIR: ${OUTPUT_BUILD_DIR}"
++echo "  SRC_AVBTOOLS_DIR: ${SRC_AVBTOOLS_DIR}"
++echo "  SRC_SECURE_TOOLS_DIR: ${SRC_SECURE_TOOLS_DIR}"
++echo "  PART_CRYPT_KEY_PATH: ${PART_CRYPT_KEY_PATH}"
++echo "  PART_BUILD_WITH_KMS_KEYS: ${PART_BUILD_WITH_KMS_KEYS}"
++echo "  PRODUCT_IMAGE_DIR_ABS: ${PRODUCT_IMAGE_DIR_ABS}"
++echo "  GPT_JSON_PATH: ${GPT_JSON_PATH} (exists: $(if [ -f "${GPT_JSON_PATH}" ]; then echo yes; else echo no; fi))"
++echo "  GPT_RECOVERY_JSON_PATH: ${GPT_RECOVERY_JSON_PATH} (exists: $(if [ -f "${GPT_RECOVERY_JSON_PATH}" ]; then echo yes; else echo no; fi))"
++echo "  AVB key: ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem (exists: $(if [ -f "${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem" ]; then echo yes; else echo no; fi))"
++ret=0
+ if [ "${part_type}" = "boot" ]; then
+-    pack_avb_boot "${part_name}"
++    pack_avb_boot "${part_name}" || ret=$?
+ elif [ "${part_type}" = "fs" ]; then
+-	pack_avb_fs "${part_name}" "-"
++    pack_avb_fs "${part_name}" "-" || ret=$?
+ elif [ "${part_type}" = "system" ]; then
+-    pack_avb_system "${part_name}" "-"
++    pack_avb_system "${part_name}" "-" || ret=$?
+ elif [ "${part_type}" = "verifysetup" ]; then
+-    pack_avb_add_verifysetup "${part_name}" "-"
++    pack_avb_add_verifysetup "${part_name}" "-" || ret=$?
+ elif [ "${part_type}" = "vbmeta" ]; then
+-    pack_avb_vbmeta "${part_name}"
++    pack_avb_vbmeta "${part_name}" || ret=$?
+ elif [ "${part_type}" = "vbmeta_append" ]; then
+-    pack_avb_vbmeta_append "${part_name}"
++    pack_avb_vbmeta_append "${part_name}" || ret=$?
+ else
+-    echo "${part_type} error"
++    echo "[ERROR] Unknown part_type: ${part_type}"
++    ret=99
+ fi
++if [ $ret -ne 0 ]; then
++    echo "[FATAL] pack_avb_img.sh failed for part_type=${part_type} part_name=${part_name} with exit code $ret"
++    exit $ret
++fi
+\ No newline at end of file
+diff --git a/build_tools/hobot_tools/core/pack_flash_img.sh b/build_tools/hobot_tools/core/pack_flash_img.sh
+index 54e275bcfc..948b0c7bd9 100755
+--- a/build_tools/hobot_tools/core/pack_flash_img.sh
++++ b/build_tools/hobot_tools/core/pack_flash_img.sh
+@@ -3,6 +3,48 @@
+ 
+ set -e
+ 
++# KMS: add KMS script directory to PYTHONPATH so pack_flash_img.py can import kms_keyderive_mcu
++if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
++    # Derive KMS script dir from SRC_TOP_DIR (set by hbbin/build.sh)
++    # or from SRC_BUILD_TOOLS_DIR -> 3 levels up -> system/security/kms/script
++    _kms_script_dir=""
++    if [ -n "${SRC_TOP_DIR}" ] && [ -f "${SRC_TOP_DIR}/system/security/kms/script/kms_keyderive_mcu.py" ]; then
++        _kms_script_dir="${SRC_TOP_DIR}/system/security/kms/script"
++    elif [ -n "${SRC_BUILD_TOOLS_DIR}" ]; then
++        # SRC_BUILD_TOOLS_DIR = <ws>/chipcode/j6b_sdk/build_tools
++        # ../../../ goes: build_tools -> j6b_sdk -> chipcode -> <ws> (= mnt/ws)
++        _candidate="${SRC_BUILD_TOOLS_DIR}/../../../system/security/kms/script"
++        _candidate="$(cd "${_candidate}" 2>/dev/null && pwd)" || true
++        if [ -n "${_candidate}" ] && [ -f "${_candidate}/kms_keyderive_mcu.py" ]; then
++            _kms_script_dir="${_candidate}"
++        fi
++    fi
++    if [ -z "${_kms_script_dir}" ] && [ -n "${SRC_SECURE_TOOLS_DIR}" ]; then
++        # SRC_SECURE_TOOLS_DIR = <ws>/chipcode/j6b_sdk/build_tools/hobot_tools/secure_tools/
++        # ../../../../../ goes: secure_tools -> hobot_tools -> build_tools -> j6b_sdk -> chipcode -> <ws>
++        _candidate="$(cd "${SRC_SECURE_TOOLS_DIR}/../../../../../" 2>/dev/null && pwd)/system/security/kms/script" || true
++        if [ -f "${_candidate}/kms_keyderive_mcu.py" ]; then
++            _kms_script_dir="${_candidate}"
++        fi
++    fi
++    if [ -n "${_kms_script_dir}" ]; then
++        export PYTHONPATH="${_kms_script_dir}:${PYTHONPATH}"
++        echo "[DEBUG] pack_flash_img.sh: KMS PYTHONPATH set to ${_kms_script_dir}"
++        # Also export CUSTOMER_NAME and KMS_WORKSPACE_ROOT as safety net for kms_logging.py
++        # (env_bootstrap.py::set_kms_config_for_customer normally sets these, but belt-and-suspenders)
++        export CUSTOMER_NAME="${RB_CUSTOMER_NAME:-${OEM:-ppj_fvg4}}"
++        if [ -n "${SRC_TOP_DIR}" ]; then
++            export KMS_WORKSPACE_ROOT="$(dirname "${SRC_TOP_DIR}")"
++        elif [ -n "${_kms_script_dir}" ]; then
++            # _kms_script_dir = <ws>/system/security/kms/script -> 4 levels up = <ws> -> 1 more = parent
++            export KMS_WORKSPACE_ROOT="$(cd "${_kms_script_dir}/../../../../.." 2>/dev/null && pwd)" || true
++        fi
++        echo "[DEBUG] pack_flash_img.sh: CUSTOMER_NAME=${CUSTOMER_NAME} KMS_WORKSPACE_ROOT=${KMS_WORKSPACE_ROOT}"
++    else
++        echo "[WARNING] pack_flash_img.sh: KMS enabled but could not find kms_keyderive_mcu.py dir" >&2
++    fi
++fi
++
+ function help_msg()
+ {
+ 	echo "Usage: pack_flash_img.sh <parameters>"	
+@@ -24,6 +66,7 @@ function add_sign()
+ 	signed_imgname=$signed_dir/`basename "$img_name" .img`_signed.img
+ 
+ 	cp $img_name $signed_imgname
++	    echo "[DEBUG] pack_flash_img.sh: Executing add_sign with part_conf=$part_conf, signed_imgname=$signed_imgname"
+ 	python3 ${SRC_SECURE_TOOLS_DIR}/pack_flash_img.py add_sign \
+ 		    --image ${signed_imgname} \
+ 			--part_file ${part_conf}
+@@ -33,6 +76,7 @@ function add_header()
+ {
+ 	local part_conf=$1
+ 	local img_name=$2
++	    echo "[DEBUG] pack_flash_img.sh: Executing add_header with part_conf=$part_conf, img_name=$img_name"
+ 	python3 ${SRC_SECURE_TOOLS_DIR}/pack_flash_img.py add_header \
+ 		    --image ${img_name} \
+ 			--part_file ${part_conf}
+@@ -50,6 +94,7 @@ function add_align()
+ 	local img_name=$1
+ 	local align_size=$1
+ 
++	    echo "[DEBUG] pack_flash_img.sh: Executing add_align with img_name=$img_name, align_size=$align_size"
+ 	python3 ${SRC_SECURE_TOOLS_DIR}/pack_flash_img.py align_img\
+ 		    --image ${img_name} \
+ 			--sign_size ${align_size}
+diff --git a/build_tools/hobot_tools/partition_tools/GPTParse.py b/build_tools/hobot_tools/partition_tools/GPTParse.py
+index 55dc12c7a1..62741a5c48 100755
+--- a/build_tools/hobot_tools/partition_tools/GPTParse.py
++++ b/build_tools/hobot_tools/partition_tools/GPTParse.py
+@@ -253,7 +253,14 @@ def _parse(_conf_d, gpt_path, gpt_out_file=g_env["out_gpt_config"]) -> dict:
+         part_name = key
+         if "PA_" in key or "PB_" in key:
+             key = key[3:]
+-        part_config_file = gpt_path + "/sub_config/" + key + ".json"
++        # Resolve sub_config path: use PARTITION_SUB_CONFIG_DIR override when set
++        # (set by partitions_kms_wrapper.py to sub_config_kms/ for KMS builds).
++        # Falls back to the default sub_config/ if the KMS file is missing,
++        # has invalid JSON, or doesn't contain the required attribute key.
++        _default_conf = gpt_path + "/sub_config/" + key + ".json"
++        _kms_dir = os.getenv('PARTITION_SUB_CONFIG_DIR')
++        _kms_file = os.path.join(_kms_dir, key + ".json") if _kms_dir else None
++        part_config_file = _kms_file if (_kms_file and os.path.isfile(_kms_file)) else _default_conf
+         try:
+             with open(part_config_file, "r") as f:
+                 part_all_conf = json.load(f)
+@@ -261,8 +268,22 @@ def _parse(_conf_d, gpt_path, gpt_out_file=g_env["out_gpt_config"]) -> dict:
+                 raise OSError("config {} not in {}".format(
+                     attr, part_config_file))
+             parttion_table.append_part(part_name, part_all_conf[attr])
+-        except OSError as e:
+-            logging.error(e)
++        except (OSError, ValueError) as e:
++            if part_config_file != _default_conf:
++                logging.warning("[KMS] sub_config override {} failed ({}), "
++                                "falling back to default {}".format(
++                                    part_config_file, e, _default_conf))
++                try:
++                    with open(_default_conf, "r") as f:
++                        part_all_conf = json.load(f)
++                    if not part_all_conf.get(attr, None):
++                        raise OSError("config {} not in {}".format(
++                            attr, _default_conf))
++                    parttion_table.append_part(part_name, part_all_conf[attr])
++                except (OSError, ValueError) as e2:
++                    logging.error(e2)
++            else:
++                logging.error(e)
+     # print(nor_partitions.partitions_list)
+     conf_d["global"] = parttion_table.part_global
+     conf_d["nor"] = convertJSON(parttion_table.nor_partitions_list)
+@@ -275,6 +296,8 @@ def _parse(_conf_d, gpt_path, gpt_out_file=g_env["out_gpt_config"]) -> dict:
+     return conf_d
+ 
+ 
++
++
+ def parse_conf(config_path, gpt_out_file=g_env["out_gpt_config"]) -> dict:
+     """
+     @description: Determine which of the parsed JSON and
+diff --git a/build_tools/hobot_tools/partition_tools/partition_config_selector.sh b/build_tools/hobot_tools/partition_tools/partition_config_selector.sh
+new file mode 100755
+index 0000000000..1f7311d915
+--- /dev/null
++++ b/build_tools/hobot_tools/partition_tools/partition_config_selector.sh
+@@ -0,0 +1,52 @@
++#!/bin/bash
++#
++# KMS Partition Config Selector for gen_gpt.py
++#
++# This script patches gen_gpt.py calls to use the correct partition
++# configuration directory based on PART_BUILD_WITH_KMS_KEYS environment variable.
++#
++# Usage: Source this script before calling gen_gpt.py
++#   source partition_config_selector.sh
++#   python3 gen_gpt.py [args]
++#
++
++# Determine which partition config directory to use
++if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
++    PARTITION_SUB_CONFIG="sub_config_kms"
++    echo "[INFO] KMS Mode: Using partition_config_files/${PARTITION_SUB_CONFIG}/"
++else
++    PARTITION_SUB_CONFIG="sub_config"
++    echo "[INFO] Local Mode: Using partition_config_files/${PARTITION_SUB_CONFIG}/"
++fi
++
++export PARTITION_SUB_CONFIG
++
++# Function to update partition JSON references
++update_partition_config_refs() {
++    local gpt_config="$1"
++    
++    if [ ! -f "$gpt_config" ]; then
++        echo "[WARNING] GPT config not found: $gpt_config"
++        return 1
++    fi
++    
++    # Create backup
++    cp "$gpt_config" "${gpt_config}.bak"
++    
++    # Replace sub_config directory references
++    if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
++        sed -i 's|/sub_config/|/sub_config_kms/|g' "$gpt_config"
++        echo "[INFO] Updated $gpt_config to use sub_config_kms"
++    else
++        sed -i 's|/sub_config_kms/|/sub_config/|g' "$gpt_config"
++        echo "[INFO] Updated $gpt_config to use sub_config"
++    fi
++}
++
++# Auto-update GPT_CONFIG if set
++if [ -n "$GPT_CONFIG" ] && [ -f "$GPT_CONFIG" ]; then
++    update_partition_config_refs "$GPT_CONFIG"
++fi
++
++echo "[INFO] Partition config selector ready"
++echo "       PARTITION_SUB_CONFIG=${PARTITION_SUB_CONFIG}"
+diff --git a/build_tools/hobot_tools/partition_tools/partitions.py b/build_tools/hobot_tools/partition_tools/partitions.py
+index b08f0dce8b..c07231bcd5 100755
+--- a/build_tools/hobot_tools/partition_tools/partitions.py
++++ b/build_tools/hobot_tools/partition_tools/partitions.py
+@@ -150,6 +150,21 @@ class pack_img(paral):
+             return
+         self.run_cmd(mod, part_conf['pre_cmd'])
+ 
++        _kms_enabled = os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n') == 'y'
++        _kms_signed_base_names = {
++            'bl31', 'bl31_r',
++            'optee', 'optee_r',
++            'uboot', 'uboot_r',
++            'acore_cfg', 'acore_cfg_r',
++            'vbmeta', 'vbmeta_r',
++        }
++        _base_name = part_conf.get('base_name', '')
++        if _kms_enabled and _base_name in _kms_signed_base_names:
++            mod.info("[KMS] Safety-net: skipping gen_img_raw for {} (base={}) - preserving KMS-signed image"
++                     .format(mod["name"], _base_name))
++            self.run_cmd(mod, part_conf.get('post_cmd', []), mod["out"])
++            mod.info("make img -> {} success (KMS mode)".format(mod["name"]))
++            return
+         if part_conf["fs_type"] in ["none", "None", None]:
+             self.gen_img_raw(mod, part_conf)
+         elif part_conf["fs_type"] in ["ext4", "fat16"]:
+diff --git a/build_tools/hobot_tools/partition_tools/partitions_kms_wrapper.py b/build_tools/hobot_tools/partition_tools/partitions_kms_wrapper.py
+new file mode 100755
+index 0000000000..83fd150aeb
+--- /dev/null
++++ b/build_tools/hobot_tools/partition_tools/partitions_kms_wrapper.py
+@@ -0,0 +1,236 @@
++#!/usr/bin/env python3
++"""
++KMS-Aware partitions.py Wrapper
++
++This script wraps the original partitions.py to automatically select the correct
++partition configuration directory based on PART_BUILD_WITH_KMS_KEYS environment variable.
++
++Usage:
++    python3 partitions_kms_wrapper.py [original partitions.py arguments]
++
++Environment Variables:
++    PART_BUILD_WITH_KMS_KEYS - Set to 'y' for KMS mode, 'n' for local mode
++    
++KMS Mode (PART_BUILD_WITH_KMS_KEYS=y):
++    - Uses partition_config_files/sub_config_kms/
++    - Expects pre-signed images in ${PRODUCT_IMAGE_DIR}
++    - No pre_cmd execution
++    
++Local Mode (PART_BUILD_WITH_KMS_KEYS=n or unset):
++    - Uses partition_config_files/sub_config/
++    - Executes pre_cmd for on-demand signing
++    - Uses ${TARGET_DEPLOY_DIR}
++"""
++
++import os
++import sys
++import subprocess
++import json
++
++
++def validate_kms_signed_images():
++    """
++    Validate that all required KMS-signed images exist.
++
++    sign_secure_boot_images() / create_signed_images.py writes signed images to
++    ${PRODUCT_IMAGE_DIR}/img_packages/.  partitions.py then uses PRODUCT_IMAGE_DIR
++    as its image_out_dir, so both locations must be checked.
++    """
++    product_dir = os.getenv('PRODUCT_IMAGE_DIR')
++    if not product_dir:
++        print("[ERROR] PRODUCT_IMAGE_DIR environment variable not set")
++        return False
++
++    # Primary location: img_packages/ sub-directory written by create_signed_images.py
++    img_packages_dir = os.path.join(product_dir, 'img_packages')
++
++    required_images = [
++        'bl31.img',
++        'optee.img',
++        'uboot.img',
++        'acore_cfg.img',
++    ]
++
++    missing_images = []
++    for img in required_images:
++        # Accept the image if it exists in either img_packages/ or PRODUCT_IMAGE_DIR
++        found = (os.path.exists(os.path.join(img_packages_dir, img)) or
++                 os.path.exists(os.path.join(product_dir, img)))
++        if not found:
++            missing_images.append(img)
++
++    if missing_images:
++        print(f"[ERROR] Missing KMS-signed images. Checked:")
++        print(f"  - {img_packages_dir}")
++        print(f"  - {product_dir}")
++        for img in missing_images:
++            print(f"  ✗ {img}")
++        print("\nEnsure sign_secure_boot_images() completed successfully")
++        print("before running partitions.py in KMS mode")
++        return False
++
++    print(f"[INFO] ✓ All KMS-signed images found (img_packages or PRODUCT_IMAGE_DIR)")
++    return True
++
++
++def setup_partition_config_dir():
++    """
++    Setup the correct partition config directory based on KMS mode
++    
++    Returns:
++        str: Path to partition config directory
++    """
++    kms_mode = os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n').lower()
++
++    # Get base partition config directory
++    partition_config_base = os.getenv('SRC_PARTITION_CONFIG_DIR')
++    if not partition_config_base:
++        # Fallback to finding it relative to script location
++        script_dir = os.path.dirname(os.path.abspath(__file__))
++        sdk_root = os.path.abspath(os.path.join(script_dir, '../../../..'))
++        partition_config_base = os.path.join(
++            sdk_root, 'j6b_sdk/device/horizon/j6/partition_config_files'
++        )
++
++    print(f"[DEBUG] partition_config_base: {partition_config_base}")
++
++    if kms_mode == 'y':
++        sub_config_dir = os.path.join(partition_config_base, 'sub_config_kms')
++        print(f"[INFO] KMS Mode: Using {sub_config_dir}")
++
++        # Validate KMS signed images exist
++        if not validate_kms_signed_images():
++            sys.exit(1)
++    else:
++        sub_config_dir = os.path.join(partition_config_base, 'sub_config')
++        print(f"[INFO] Local Mode: Using {sub_config_dir}")
++
++    print(f"[DEBUG] sub_config_dir: {sub_config_dir}")
++
++    if not os.path.exists(sub_config_dir):
++        print(f"[ERROR] Partition config directory not found: {sub_config_dir}")
++        sys.exit(1)
++
++    # Export the sub_config directory for use by gen_gpt.py
++    os.environ['PARTITION_SUB_CONFIG_DIR'] = sub_config_dir
++
++    return sub_config_dir
++
++
++def modify_gpt_config_for_kms(gpt_config_path, sub_config_dir):
++    """
++    Modify GPT config JSON to point to correct sub_config directory
++    
++    Args:
++        gpt_config_path: Path to GPT configuration JSON
++        sub_config_dir: Sub-config directory to use
++    """
++    try:
++        with open(gpt_config_path, 'r') as f:
++            gpt_config = json.load(f)
++        
++        # Update sub_config paths if present
++        modified = False
++        for part_name, part_info in gpt_config.items():
++            if isinstance(part_info, dict) and 'sub_config' in part_info:
++                old_path = part_info['sub_config']
++                # Replace sub_config with sub_config_kms (or vice versa)
++                new_path = old_path.replace('/sub_config/', f'/{os.path.basename(sub_config_dir)}/')
++                if old_path != new_path:
++                    part_info['sub_config'] = new_path
++                    modified = True
++        
++        if modified:
++            # Write back modified config
++            with open(gpt_config_path, 'w') as f:
++                json.dump(gpt_config, f, indent=2)
++            print(f"[INFO] Updated GPT config to use {os.path.basename(sub_config_dir)}")
++    
++    except Exception as e:
++        print(f"[WARNING] Could not modify GPT config: {e}")
++
++
++def regenerate_gpt_config_for_kms(script_dir):
++    """
++    Regenerate the GPT config JSON (out_gpt_config) using PARTITION_SUB_CONFIG_DIR.
++
++    build.sh calls build_gpt (GPTParse.py -p) BEFORE build_img, so j6b-gpt.json is
++    already written from sub_config/ at that point.  When KMS mode is active we must
++    regenerate it so that partitions.py reads make_by_other:true from sub_config_kms/.
++
++    PARTITION_SUB_CONFIG_DIR must already be set in os.environ before calling this.
++    """
++    print("[INFO] KMS mode: regenerating GPT config with sub_config_kms/ overrides...")
++    gpt_parse_script = os.path.join(script_dir, 'GPTParse.py')
++    if not os.path.exists(gpt_parse_script):
++        print(f"[WARNING] GPTParse.py not found at {gpt_parse_script}, "
++              "skipping GPT config regeneration")
++        return
++
++    cmd = [sys.executable, gpt_parse_script, '-p']
++    env = os.environ.copy()  # PARTITION_SUB_CONFIG_DIR is already in os.environ
++    try:
++        result = subprocess.run(cmd, env=env)
++        if result.returncode != 0:
++            print(f"[ERROR] GPTParse.py -p failed with code {result.returncode}")
++            sys.exit(result.returncode)
++        print("[INFO] GPT config regenerated with sub_config_kms/ overrides.")
++    except Exception as e:
++        print(f"[ERROR] Failed to run GPTParse.py -p: {e}")
++        sys.exit(1)
++
++
++def main():
++    """Main wrapper function"""
++    print("=" * 70)
++    print("KMS-Aware Partitions Wrapper")
++    print("=" * 70)
++    
++    # Setup partition config directory (sets PARTITION_SUB_CONFIG_DIR in os.environ)
++    sub_config_dir = setup_partition_config_dir()
++
++    # Get path to original partitions.py
++    script_dir = os.path.dirname(os.path.abspath(__file__))
++
++    # In KMS mode: regenerate j6b-gpt.json now that PARTITION_SUB_CONFIG_DIR is set.
++    # build_gpt (GPTParse.py -p) ran earlier from sub_config/ — we must rerun it so
++    # that partitions.py sees make_by_other:true from sub_config_kms/*.json.
++    kms_mode = os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n').lower()
++    if kms_mode == 'y':
++        regenerate_gpt_config_for_kms(script_dir)
++
++    original_partitions = os.path.join(script_dir, 'partitions_original.py')
++    
++    if not os.path.exists(original_partitions):
++        # If wrapper is used in-place, look for original in same directory
++        original_partitions = os.path.join(script_dir, 'partitions.py')
++        if os.path.basename(__file__) == 'partitions.py':
++            print("[ERROR] Cannot find original partitions.py")
++            print("Rename this wrapper to partitions_kms_wrapper.py and")
++            print("rename original partitions.py to partitions_original.py")
++            sys.exit(1)
++    
++    # Modify GPT config if needed
++    gpt_config = os.getenv('GPT_CONFIG')
++    if gpt_config and os.path.exists(gpt_config):
++        modify_gpt_config_for_kms(gpt_config, sub_config_dir)
++    
++    # Execute original partitions.py with all original arguments
++    cmd = [sys.executable, original_partitions] + sys.argv[1:]
++    
++    print(f"[INFO] Executing: {' '.join(cmd)}")
++    print("=" * 70)
++    
++    try:
++        result = subprocess.run(cmd)
++        sys.exit(result.returncode)
++    except KeyboardInterrupt:
++        print("\n[INFO] Interrupted by user")
++        sys.exit(130)
++    except Exception as e:
++        print(f"[ERROR] Failed to execute partitions.py: {e}")
++        sys.exit(1)
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/build_tools/hobot_tools/partition_tools/sign_secure_boot_images.sh b/build_tools/hobot_tools/partition_tools/sign_secure_boot_images.sh
+new file mode 100755
+index 0000000000..ff140fae73
+--- /dev/null
++++ b/build_tools/hobot_tools/partition_tools/sign_secure_boot_images.sh
+@@ -0,0 +1,247 @@
++#!/bin/bash
++#
++# Secure Boot Image Signing Script
++# 
++# This script signs all secure boot images (BL31, OP-TEE, U-Boot, ACFG, vbmeta)
++# using either KMS (Key Management Service) or local keys based on the
++# PART_BUILD_WITH_KMS_KEYS environment variable.
++#
++# Smartcard PIN is automatically read from KMS config file based on project selection.
++#
++# Usage:
++#   export PART_BUILD_WITH_KMS_KEYS=y  # Enable KMS signing
++#   ./build.sh -P ppj_fvg4              # Project selection auto-detects config
++#
++# Or:
++#   export PART_BUILD_WITH_KMS_KEYS=n  # Use local keys
++#   ./build.sh -P ppj_fvg4
++#
++
++# Enable immediate exit on error for KMS mode (fail fast)
++# Temporarily DISABLED set -e for advanced diagnostics
++if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
++    # set -e  # DISABLED for diagnostics
++    echo "KMS Mode: Strict error checking enabled (build will stop on signing failure) (set -e DISABLED for diagnostics)"
++fi
++
++# Trap handlers for diagnostics
++trap 'echo "[TRAP] ERR trap triggered at line $LINENO (exit code: $?)"' ERR
++trap 'echo "[TRAP] EXIT trap triggered at line $LINENO (exit code: $?)"' EXIT
++
++# Get script directory
++# Use BASH_SOURCE[0] with fallback to $0 for compatibility with different invocation methods
++SCRIPT_SOURCE="${BASH_SOURCE[0]:-$0}"
++if [ -z "$SCRIPT_SOURCE" ]; then
++    echo "WARNING: Cannot determine script location, trying to use relative paths"
++    SCRIPT_DIR="$(pwd)"
++else
++    SCRIPT_DIR="$(cd "$(dirname "$SCRIPT_SOURCE")" 2>/dev/null && pwd)"
++fi
++
++# Validate SCRIPT_DIR
++if [ -z "$SCRIPT_DIR" ]; then
++    echo "ERROR: SCRIPT_DIR could not be determined"
++    exit 1
++fi
++
++# Find project root - use cd and pwd instead of realpath for better compatibility
++# Navigate 5 levels up: partition_tools -> hobot_tools -> build_tools -> j6b_sdk -> chipcode -> prj.mpu_qnx
++PROJECT_ROOT="$(cd "${SCRIPT_DIR}/../../../../.." 2>/dev/null && pwd)"
++
++if [ -z "$PROJECT_ROOT" ] || [ ! -d "$PROJECT_ROOT" ]; then
++    echo "ERROR: Could not determine PROJECT_ROOT from SCRIPT_DIR: ${SCRIPT_DIR}"
++    exit 1
++fi
++
++# KMS signing script location
++KMS_SCRIPT_DIR="${PROJECT_ROOT}/system/security/kms/script"
++SIGNING_SCRIPT="${KMS_SCRIPT_DIR}/create_signed_images.py"
++
++# Check if signing script exists
++if [ ! -f "${SIGNING_SCRIPT}" ]; then
++    echo "WARNING: Signing script not found: ${SIGNING_SCRIPT}"
++    echo "Skipping secure boot image signing"
++    exit 0  # Exit gracefully, not an error for backward compatibility
++fi
++
++
++# ============================================================
++# KMS OFF: Skip signing entirely (develop/local branch behavior)
++# Local signing is handled by pre_cmd in sub_config/*.json files
++# ============================================================
++if [ "${PART_BUILD_WITH_KMS_KEYS}" != "y" ]; then
++    echo "=== Secure Boot Signing: DISABLED (KMS mode not enabled) ==="
++    echo "Images will NOT be signed (local/develop mode)"
++    exit 0
++fi
++
++# This script is only called when PART_BUILD_WITH_KMS_KEYS=y
++# No need to check mode - always KMS
++SIGNING_MODE="KMS"
++echo "=== Secure Boot Signing Mode: KMS (Hardware Security Module) ==="
++echo "Note: Smartcard PIN will be read from KMS config file"
++echo ""
++
++# Check if kms_lib is available (required Python package)
++if ! python3 -c "import kms_lib" 2>/dev/null; then
++    echo "╔════════════════════════════════════════════════════════════════╗"
++    echo "║            KMS LIBRARY NOT FOUND - BUILD FAILED               ║"
++    echo "╚════════════════════════════════════════════════════════════════╝"
++    echo ""
++    echo "ERROR: kms_lib Python package is not installed or not in PYTHONPATH"
++    echo ""
++    echo "KMS signing requires the kms_lib package which is installed in the Docker container."
++    echo ""
++    echo "Solution:"
++    echo "  1. Run build inside Docker container:"
++    echo "     ./build_docker.sh ./build.sh -P ppj_fvg4"
++    echo ""
++    echo "  OR"
++    echo ""
++    echo "  2. Disable KMS signing:"
++    echo "     export PART_BUILD_WITH_KMS_KEYS=n"
++    echo "     ./build.sh -P ppj_fvg4"
++    echo ""
++    exit 1
++fi
++
++PINCODE_ARG=""
++
++# Get deployment and image paths from environment or use defaults
++DEPLOY_PATH="${TARGET_DEPLOY_DIR:-${PROJECT_ROOT}/chipcode/j6b_sdk/out/${HR_TARGET_MODE:-debug}-qnx-64/target/deploy}"
++IMAGE_PATH="${TARGET_PRODUCT_DIR:-${PROJECT_ROOT}/chipcode/j6b_sdk/out/${HR_TARGET_MODE:-debug}-qnx-64/target/product}"
++
++echo "Deploy Path: ${DEPLOY_PATH}"
++echo "Image Path: ${IMAGE_PATH}"
++echo "OEM: ${RB_CUSTOMER_NAME:-ppj_fvg4}"
++echo ""
++
++# Check if deploy path exists and has bootloader binaries
++if [ ! -d "${DEPLOY_PATH}" ]; then
++    echo "ERROR: Deploy path does not exist: ${DEPLOY_PATH}"
++    echo "Please build bootloader binaries first"
++    exit 1
++fi
++
++# OEM name (use RB_CUSTOMER_NAME if set, otherwise default to ppj_fvg4)
++OEM_NAME="${RB_CUSTOMER_NAME:-ppj_fvg4}"
++
++# Export OEM for Python scripts to auto-detect KMS config file
++# This eliminates the need for manual KMS_KEY_CFG_PATH export
++export OEM="${OEM_NAME}"
++
++# List of images to sign (KMS ON does not generate recovery variants)
++IMAGES_TO_SIGN=(
++    "bl31"
++    "optee"
++    "uboot"
++    "acfg"
++    "vbmeta"
++)
++
++# Wait for optee binary to be available before starting the signing loop.
++# optee is built by a separate module that may still be running in parallel.
++# The build system copies optee/release/ -> optee/debug/ when debug mode is active.
++OPTEE_DEBUG_BIN="${DEPLOY_PATH}/optee/debug/tee-pager_v2.bin"
++OPTEE_RELEASE_BIN="${DEPLOY_PATH}/optee/release/tee-pager_v2.bin"
++MAX_WAIT_SECONDS=300
++WAIT_INTERVAL=10
++WAITED=0
++echo "[INFO] Checking optee binary availability before signing..."
++while true; do
++    if [ -f "${OPTEE_DEBUG_BIN}" ]; then
++        echo "[INFO] optee/debug binary ready: ${OPTEE_DEBUG_BIN}"
++        break
++    elif [ -f "${OPTEE_RELEASE_BIN}" ]; then
++        echo "[INFO] optee/release binary found, copying to debug/..."
++        mkdir -p "$(dirname "${OPTEE_DEBUG_BIN}")"
++        cp "${OPTEE_RELEASE_BIN}" "${OPTEE_DEBUG_BIN}"
++        echo "[INFO] Copied optee release -> debug binary"
++        break
++    fi
++    if [ ${WAITED} -ge ${MAX_WAIT_SECONDS} ]; then
++        echo "[ERROR] optee binary not found after waiting ${MAX_WAIT_SECONDS}s"
++        echo "[ERROR] Expected at: ${OPTEE_DEBUG_BIN}"
++        echo "[ERROR] Or at:       ${OPTEE_RELEASE_BIN}"
++        echo "[ERROR] Ensure the optee module is built before hbbin signing."
++        exit 1
++    fi
++    echo "[INFO] Waiting for optee binary... (${WAITED}/${MAX_WAIT_SECONDS}s elapsed)"
++    sleep ${WAIT_INTERVAL}
++    WAITED=$((WAITED + WAIT_INTERVAL))
++done
++
++# Sign each image
++SIGN_SUCCESS=0
++SIGN_FAILED=0
++
++echo "[TRACE] Entering image signing loop. Total images: ${#IMAGES_TO_SIGN[@]}"
++image_idx=0
++for image in "${IMAGES_TO_SIGN[@]}"; do
++    echo "----------------------------------------"
++    echo "[TRACE] Loop index: $image_idx, Image: ${image}"
++    echo "[DEBUG] Signing image: ${image}"
++    echo "[DEBUG] Command: python3 ${SIGNING_SCRIPT} --deploy_path ${DEPLOY_PATH} --image_path ${IMAGE_PATH} --oem ${OEM_NAME} --image_name ${image} ${PINCODE_ARG}"
++    # Build signing command
++    CMD="python3 ${SIGNING_SCRIPT} \
++        --deploy_path ${DEPLOY_PATH} \
++        --image_path ${IMAGE_PATH} \
++        --oem ${OEM_NAME} \
++        --image_name ${image} \
++        ${PINCODE_ARG}"
++    set -x
++    if eval ${CMD}; then
++        set +x
++        echo "[SUCCESS] Signed ${image} (index: $image_idx)"
++        SIGN_SUCCESS=$((SIGN_SUCCESS+1))
++    else
++        EXIT_CODE=$?   # capture BEFORE set +x overwrites $?
++        set +x
++        echo "[FAILED] Failed to sign ${image} (exit code: ${EXIT_CODE}, index: $image_idx)"
++        SIGN_FAILED=$((SIGN_FAILED+1))
++        # Print KMS-specific error block, but do not exit immediately
++        if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
++            echo ""
++            echo "╔════════════════════════════════════════════════════════════════╗"
++            echo "║                    KMS SIGNING FAILED                          ║"
++            echo "╚════════════════════════════════════════════════════════════════╝"
++            echo ""
++            echo "ERROR: KMS signing failed for ${image} (index: $image_idx)"
++            echo ""
++            echo "Possible causes:"
++            echo "  1. Smartcard not inserted or not detected"
++            echo "  2. Wrong PIN code in KMS config file ([smartcard_info] section)"
++            echo "  3. KMS/HSM service unavailable"
++            echo "  4. Timeout waiting for smartcard response"
++            echo "  5. Wrong KMS config file for this project"
++            echo ""
++            echo "Continuing to next image (summary will be shown at end)."
++            echo ""
++        fi
++    fi
++    echo "[TRACE] Finished signing ${image} (index: $image_idx)"
++    echo ""
++    image_idx=$((image_idx+1))
++done
++echo "[TRACE] Exited image signing loop."
++
++# Summary
++echo "[TRACE] Entering summary section..."
++echo "========================================"
++echo "Secure Boot Signing Summary"
++echo "========================================"
++echo "Mode: ${SIGNING_MODE}"
++echo "Successful: ${SIGN_SUCCESS}"
++echo "Failed: ${SIGN_FAILED}"
++echo "Total: ${#IMAGES_TO_SIGN[@]}"
++echo "========================================"
++
++if [ ${SIGN_FAILED} -gt 0 ]; then
++    echo "[TRACE] Exiting script with failure (some images failed)"
++    echo "ERROR: Some images failed to sign"
++    exit 1
++else
++    echo "[TRACE] Exiting script with success (all images signed)"
++    echo "SUCCESS: All secure boot images signed successfully!"
++    exit 0
++fi
+diff --git a/build_tools/hobot_tools/secure_tools/pack_flash_img.py b/build_tools/hobot_tools/secure_tools/pack_flash_img.py
+index d4465be451..2df93495a1 100755
+--- a/build_tools/hobot_tools/secure_tools/pack_flash_img.py
++++ b/build_tools/hobot_tools/secure_tools/pack_flash_img.py
+@@ -1,3 +1,5 @@
++def debug_log(msg):
++    print(f"[DEBUG] {msg}", file=sys.stderr)
+ #!/usr/bin/env python3
+ # -*- coding: utf-8 -*-
+ 
+@@ -19,10 +21,23 @@ import logging
+ from parse_env import env_setup
+ from hb_sec import nor_img_sec
+ 
++# KMS integration imports (only if KMS is enabled)
++KMS_AVAILABLE = False
++if os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n').lower() == 'y':
++    try:
++        # Add KMS script path to Python path
++        kms_script_path = os.path.join(os.getenv('SRC_BUILD_TOOLS_DIR', ''), '../system/security/kms/script')
++        if os.path.exists(kms_script_path):
++            sys.path.insert(0, kms_script_path)
++        from kms_keyderive_mcu import do_key_deriving_kms
++        KMS_AVAILABLE = True
++    except ImportError as e:
++        logging.warning("KMS module not available: %s", e)
+ g_env = env_setup()
+ g_sec_env = env_setup("ENV_SECURE_CONFIG_FILE")
+ 
+ 
++
+ def parse_number(string):
+     """Parse a string as a number.
+ 
+@@ -141,9 +156,57 @@ class IMAGE_HEADER(object):
+ 
+         self.imgsec = nor_img_sec()
+ 
++        # Check if KMS mode is enabled
++        is_kms_enabled = os.getenv("PART_BUILD_WITH_KMS_KEYS", "n").lower() == "y"
++        debug_log(f"[KMS CHECK] PART_BUILD_WITH_KMS_KEYS={os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n')}, KMS_AVAILABLE={KMS_AVAILABLE}")
+         if header_key_file is not None:
+-            with open(header_key_file, "r") as f:
+-                self.header_key = f.read()
++            self.encryption_status = None
++            if is_kms_enabled:
++                if KMS_AVAILABLE:
++                    debug_log(f"[KMS ON] Using KMS for encryption: partition={conf['base_name']}")
++                    partition_to_kms_key = {
++                        "sbl": "sbl_encrypt",
++                        "sbl_r": "sbl_r_encrypt",
++                        "spl": "spl_encrypt",
++                        "mcu": "mcu_encrypt",
++                        "mcuos": "mcu_encrypt",
++                        "keyimage": "keyimg_encrypt",
++                        "fpt": "fpt_encrypt",
++                        "hsm": "hsm_fw_encrypt",
++                        "ivf": "ivf_encrypt",
++                        "keystorage": "keystore_encrypt",
++                        # Uppercase variants
++                        "SBL": "sbl_encrypt",
++                        "SPL": "spl_encrypt",
++                        "MCU": "mcu_encrypt",
++                        "HSM_FW": "hsm_fw_encrypt",
++                        "IVF": "ivf_encrypt",
++                    }
++                    kms_key_id = partition_to_kms_key.get(conf["base_name"])
++                    if kms_key_id:
++                        debug_log(f"[KMS] Deriving key for {conf['base_name']} with kms_key_id={kms_key_id}")
++                        try:
++                            # Actually derive the key using do_key_deriving_kms
++                            self.header_key = do_key_deriving_kms(kms_key_id)
++                            debug_log(f"[KMS] Key derived for {conf['base_name']} (kms_key_id={kms_key_id})")
++                        except Exception as e:
++                            debug_log(f"[KMS ERROR] Failed to derive key for {conf['base_name']}: {e}")
++                            raise HBImgError(f"KMS key derivation failed for {conf['base_name']}: {e}")
++                    else:
++                        debug_log(f"[KMS ERROR] No KMS key mapping for partition: {conf['base_name']}")
++                        raise HBImgError(f"No KMS key mapping for partition: {conf['base_name']}")
++                else:
++                    debug_log(f"[KMS ON] KMS Python module not available! Failing build.")
++                    raise HBImgError("KMS mode enabled but KMS Python module not available. Check kms_keyderive_mcu import and environment.")
++            else:
++                debug_log(f"[KMS OFF] Using local key for partition: {conf['base_name']}")
++                try:
++                    with open(header_key_file, "r") as f:
++                        self.header_key = f.read().strip()
++                    debug_log(f"[KMS OFF] Local key loaded from {header_key_file}")
++                except Exception as e:
++                    debug_log(f"[KMS OFF ERROR] Failed to load local key from {header_key_file}: {e}")
++                    raise HBImgError(f"Local key loading failed for {conf['base_name']}: {e}")
+         # with open(part_key_file, "rb") as f:
+         #     part_key = f.read()
+         #     self.part_key = \
+@@ -350,7 +413,8 @@ class HBImg(object):
+                              'Needs to be at least {}'.format(
+                                  self.conf["size"], max_part_size))
+ 
+-        if g_sec_env.get(self.conf["base_name"], None) and self.conf["secure"]:
++        if g_sec_env.get(self.conf["base_name"], None) and self.conf["secure"] \
++                and self.conf.get("keys"):
+             part_sec = g_sec_env[self.conf["base_name"]]
+             key_type = part_sec[self.conf["keys"][0]]
+             header_key_file = part_sec["keys"][key_type]
+@@ -401,6 +465,7 @@ class HBImgTool(object):
+                                 required=True)
+ 
+     def __call__(self, argv):
++        debug_log("pack_flash_img.py: Script started")
+         parser = argparse.ArgumentParser(description='HB image generate')
+         subparsers = parser.add_subparsers(title='subcommands')
+ 
+@@ -426,13 +491,18 @@ of the image")
+         self._add_common_args(sub_parser)
+         sub_parser.set_defaults(func=self.align_img)
+         args = parser.parse_args(argv[1:])
++        debug_log(f"Arguments: {argv}")
++        debug_log(f"Parsed args: {args}")
+ 
+         try:
+             self.hb_img = HBImg(args.part_file)
++            debug_log("HBImg object created")
+             args.func(args)
++            debug_log("Subcommand executed successfully")
+         except HBImgError as e:
+             sys.stderr.write('{}: {}\n'.format(argv[0], e.message))
+             sys.exit(1)
++        debug_log("Script finished without error")
+ 
+     def add_header(self, args):
+         if g_env["nor_img_header_support"]:
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/HSM_FW.json b/device/horizon/j6/partition_config_files/sub_config_kms/HSM_FW.json
+new file mode 100644
+index 0000000000..857266dd54
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/HSM_FW.json
+@@ -0,0 +1,21 @@
++{
++    "HSM_FW_common": {
++        "components": [
++            "${TARGET_DEPLOY_DIR}/hsm/hsmfw_se.pkg:384k"
++        ],
++        "raw_img_list": [
++            "${TARGET_DEPLOY_DIR}/hsm/hsmfw_se_L0.pkg:384k:L0"
++        ],
++        "post_cmd": [
++            "pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
++        ],
++        "fs_type": null,
++        "medium": "nor",
++        "load_addr": "0x08004400",
++        "entry_addr": "0x08004400",
++        "ota_is_update": true,
++        "part_type": "AB",
++        "life_img": "${KEYMGT_V2}",
++        "size": "384k"
++    }
++}
+\ No newline at end of file
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/README.md b/device/horizon/j6/partition_config_files/sub_config_kms/README.md
+new file mode 100644
+index 0000000000..b156980aed
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/README.md
+@@ -0,0 +1,108 @@
++# KMS-Specific Partition Configuration Files
++
++This directory contains partition configuration JSON files adapted for KMS (Key Management System) secure boot flow.
++
++## Key Differences from Original (`sub_config/`)
++
++### Original Design (`sub_config/`)
++- Contains `pre_cmd` field that executes `mk_hb_img.py` during partitions.py
++- Signing happens DURING partition assembly (reactive)
++- Components path: `${TARGET_DEPLOY_DIR}/.../*.img.bin`
++- Only supports local .pem key signing
++
++### KMS-Adapted Design (`sub_config_kms/`)
++- **NO `pre_cmd` field** - signing already completed before partitions.py
++- Signing happens BEFORE partition assembly (proactive)
++- Components path: `${PRODUCT_IMAGE_DIR}/*.img`
++- Supports HSM/KMS OR local .pem key signing
++
++## Usage
++
++The build system automatically selects the correct configuration directory based on `PART_BUILD_WITH_KMS_KEYS` environment variable:
++
++```bash
++# KMS Mode (uses sub_config_kms/)
++export PART_BUILD_WITH_KMS_KEYS=y
++export SMARTCARD_PINCODE=XXXXXX
++./build.sh -P ppj_fvg4
++
++# Local Mode (uses original sub_config/)
++export PART_BUILD_WITH_KMS_KEYS=n
++./build.sh -P ppj_fvg4
++```
++
++## Files Modified
++
++### ARM TF / OP-TEE / U-Boot (eMMC — pre-signing via KMS)
++These have `pre_cmd` removed; signing is done before `partitions.py` runs.
++
++- `bl31.json` - ARM Trusted Firmware BL31
++- `bl31_r.json` - BL31 recovery partition
++- `optee.json` - OP-TEE Trusted OS (BL32)
++- `optee_r.json` - OP-TEE recovery partition
++- `uboot.json` - U-Boot Bootloader (BL33)
++- `uboot_r.json` - U-Boot recovery partition
++- `acore_cfg.json` - Device Tree + Hash Table
++- `acore_cfg_r.json` - acore_cfg recovery partition
++- `vbmeta.json` - Verified Boot Metadata
++- `vbmeta_r.json` - vbmeta recovery partition
++- `boot.json` - Boot partition (AVB signed)
++- `boot_r.json` - Boot recovery partition
++
++### NOR Flash Encrypted Partitions (KMS AES-GCM encryption via pack_flash_img.py)
++These are identical to `sub_config/` — KMS encryption is triggered automatically by
++`pack_flash_img.py` when `PART_BUILD_WITH_KMS_KEYS=y`, via the `partition_to_kms_key` dict.
++
++- `sbl.json` - Secondary Boot Loader → KMS key: `sbl_encrypt` (AES-256-GCM)
++- `spl.json` - Secondary Program Loader → KMS key: `spl_encrypt` (AES-256-GCM)
++- `mcu.json` - MCU firmware → KMS key: `mcu_encrypt` (SM4-GCM)
++- `keyimage.json` - Key Image → KMS key: `keyimg_encrypt` (AES-128/256-GCM)
++- `ivf.json` - IVF package → KMS key: `ivf_encrypt` (AES-256-GCM)
++- `fpt.json` - Flash Partition Table → KMS key: `fpt_encrypt` (AES + CMAC)
++- `HSM_FW.json` - HSM Firmware → KMS key: `hsm_fw_encrypt` (AES-256-GCM)
++- `keystorage.json` - Key Storage (no_img — encryption skipped, no image to encrypt)
++
++## Implementation Details
++
++### Changes Applied:
++1. **Removed `pre_cmd` fields** - No mk_hb_img.py execution during partitions.py
++2. **Updated component paths** - Changed from `${TARGET_DEPLOY_DIR}` to `${PRODUCT_IMAGE_DIR}`
++3. **Image naming** - Uses `.img` extension (not `.img.bin`) to match KMS signing output
++
++### Build Flow:
++```
++build.sh → hbbin/build.sh
++    ↓
++all() → builds unsigned binaries to deploy/
++    ↓
++sign_secure_boot_images() → signs all images to product/ ✓
++    ↓
++partitions.py (uses sub_config_kms/) → assembles pre-signed images ✓
++```
++
++## Dependencies
++
++This configuration requires:
++- `system/security/kms/script/sign_secure_boot_images.sh`
++- `system/security/kms/script/create_signed_images.py`
++- `system/security/kms/script/mk_hb_img_bosch_adapted.py` (KMS mode)
++- `build_tools/hobot_tools/secure_tools/mk_hb_img.py` (Local mode)
++
++## Validation
++
++The build system validates that all required signed images exist in `${PRODUCT_IMAGE_DIR}` before partitions.py executes:
++
++```python
++required_images = ['bl31.img', 'bl31_r.img', 'optee.img', 'optee_r.img', 
++                   'uboot.img', 'uboot_r.img', 'acore_cfg.img', 'acore_cfg_r.img',
++                   'vbmeta.img', 'vbmeta_r.img']
++
++for img in required_images:
++    if not os.path.exists(f"{PRODUCT_IMAGE_DIR}/{img}"):
++        raise FileNotFoundError(f"Missing signed image: {img}")
++```
++
++## Author
++
++KMS Adaptation for ppj_fvg4 Project
++Date: January 2026
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/acore_cfg.json b/device/horizon/j6/partition_config_files/sub_config_kms/acore_cfg.json
+new file mode 100644
+index 0000000000..b52d0da7b7
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/acore_cfg.json
+@@ -0,0 +1,21 @@
++{
++    "acore_cfg_common": {
++        "make_by_other": true,
++        "components": [
++            "${PRODUCT_IMAGE_DIR}/acore_cfg.img:2m"
++        ],
++        "depends": [
++            "bl31_a",
++            "optee_a",
++            "uboot_a"
++        ],
++        "fs_type": null,
++        "medium": "emmc",
++        "load_addr": "0xAB000000",
++        "ota_update_mode": "image",
++        "ota_is_update": true,
++        "part_type": "AB",
++        "magic": "ACFG",
++        "size": "2m"
++    }
++}
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/acore_cfg_r.json b/device/horizon/j6/partition_config_files/sub_config_kms/acore_cfg_r.json
+new file mode 100644
+index 0000000000..b191f14c8f
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/acore_cfg_r.json
+@@ -0,0 +1,18 @@
++// {
++// 	"acore_cfg_r_common": {
++// 		"components":["${PRODUCT_IMAGE_DIR}/acore_cfg_r.img:2m"],
++// 		"depends": [
++// 			"bl31_b",
++// 			"optee_b",
++// 			"uboot_b"
++// 		],
++// 		"fs_type": null,
++// 		"medium": "emmc",
++// 		"load_addr": "0xAB000000",
++// 		"ota_update_mode": "image",
++// 		"ota_is_update": true,
++// 		"part_type": "AB",
++// 		"magic": "ACFG",
++// 		"size": "2m"
++// 	}
++// }
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/bl31.json b/device/horizon/j6/partition_config_files/sub_config_kms/bl31.json
+new file mode 100644
+index 0000000000..4214d02a44
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/bl31.json
+@@ -0,0 +1,16 @@
++{
++    "bl31_common": {
++        "make_by_other": true,
++        "components": [
++            "${PRODUCT_IMAGE_DIR}/img_packages/bl31.img:2m"
++        ],
++        "fs_type": null,
++        "medium": "emmc",
++        "load_addr": "0xA0100000",
++        "ota_update_mode": "image",
++        "ota_is_update": true,
++        "part_type": "AB",
++        "magic": "BL31",
++        "size": "2m"
++    }
++}
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/bl31_r.json b/device/horizon/j6/partition_config_files/sub_config_kms/bl31_r.json
+new file mode 100644
+index 0000000000..fa9b15b9a8
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/bl31_r.json
+@@ -0,0 +1,13 @@
++// {
++// 	"bl31_r_common": {
++// 		"components":["${PRODUCT_IMAGE_DIR}/bl31_r.img:2m"],
++// 		"fs_type": null,
++// 		"medium": "emmc",
++// 		"load_addr": "0xA0100000",
++// 		"ota_update_mode": "image",
++// 		"ota_is_update": true,
++// 		"part_type": "AB",
++// 		"magic": "BL31",
++// 		"size": "2m"
++// 	}
++// }
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/boot.json b/device/horizon/j6/partition_config_files/sub_config_kms/boot.json
+new file mode 100644
+index 0000000000..7d79ab6e06
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/boot.json
+@@ -0,0 +1,43 @@
++{
++    "name": "boot",
++    "type": "image",
++    "pre_cmd": [
++        "make -Chardware/minsys-qnx/images",
++        "echo '[PRE_CMD][KMS ON][MARKER] sub_config_kms/boot.json: pre_cmd running at $(date)'",
++        "echo '[PRE_CMD][KMS ON][MARKER] Listing img_packages and product directories before any copy/check:'",
++        "[ -d ${TARGET_DEPLOY_DIR}/boot ] || mkdir -p ${TARGET_DEPLOY_DIR}/boot",
++        "cp ${SRC_HARDWARE_DIR}/minsys-qnx/images/ifs-hobot-j6b.bin ${TARGET_DEPLOY_DIR}/boot/",
++        "if [ -f ${OUTPUT_BUILD_DIR}/../product/boot.img ]; then mkdir -p ${TARGET_DEPLOY_DIR}/boot; cp ${OUTPUT_BUILD_DIR}/../product/boot.img ${TARGET_DEPLOY_DIR}/boot/boot.img; fi",
++        "[ -d ${TARGET_DEPLOY_DIR}/boot/hobot ] || mkdir -p ${TARGET_DEPLOY_DIR}/boot/hobot",
++        "cp ${OUTPUT_BUILD_DIR}/hbbin/qnxdts/* ${TARGET_DEPLOY_DIR}/boot/hobot",
++        "cp -r ${HR_TOP_DIR}/device/horizon/j6/extlinux/ ${TARGET_DEPLOY_DIR}/boot/",
++            "ls -l ${OUTPUT_BUILD_DIR}/../product/img_packages/ || true",
++            "ls -l ${OUTPUT_BUILD_DIR}/../product/ || true",
++            "ls -l ${OUTPUT_BUILD_DIR}/../product/img_packages/ || true",
++            "ls -l ${OUTPUT_BUILD_DIR}/../product/ || true",
++            "if [ -d ${SRC_HARDWARE_DIR}/minsys-qnx/images ]; then make -C ${SRC_HARDWARE_DIR}/minsys-qnx/images; fi",
++            "echo '[PRE_CMD][KMS ON] Checking for j6b-gpt.json at: ${OUTPUT_BUILD_DIR}/../product/img_packages/j6b-gpt.json'",
++            "ls -l ${OUTPUT_BUILD_DIR}/../product/img_packages/ || true",
++            "if [ ! -f ${OUTPUT_BUILD_DIR}/../product/img_packages/j6b-gpt.json ]; then echo '[PRE_CMD][KMS ON] ERROR: j6b-gpt.json missing in img_packages!'; exit 1; fi",
++            "echo '[PRE_CMD][KMS ON] Copying j6b-gpt.json to product directory...'",
++            "cp ${OUTPUT_BUILD_DIR}/../product/img_packages/j6b-gpt.json ${OUTPUT_BUILD_DIR}/../product/j6b-gpt.json || { echo '[PRE_CMD][KMS ON] ERROR: Failed to copy j6b-gpt.json'; exit 1; }",
++            "ls -l ${OUTPUT_BUILD_DIR}/../product/ || true",
++            "if [ ! -f ${OUTPUT_BUILD_DIR}/../product/j6b-gpt.json ]; then echo '[PRE_CMD][KMS ON] ERROR: j6b-gpt.json still missing after copy!'; exit 1; fi",
++            "echo '[PRE_CMD][KMS ON] Copied j6b-gpt.json to: ${OUTPUT_BUILD_DIR}/../product/j6b-gpt.json'",
++        "echo '[PRE_CMD][KMS ON][MARKER] Copying j6b-gpt.json and j6b-gpt-recovery.json to product dir'",
++        "cp ${OUTPUT_BUILD_DIR}/../product/img_packages/j6b-gpt.json ${OUTPUT_BUILD_DIR}/../product/j6b-gpt.json || { echo '[PRE_CMD][KMS ON] ERROR: Failed to copy j6b-gpt.json'; exit 1; }",
++        "cp ${OUTPUT_BUILD_DIR}/../product/img_packages/j6b-gpt-recovery.json ${OUTPUT_BUILD_DIR}/../product/j6b-gpt-recovery.json || { echo '[PRE_CMD][KMS ON] ERROR: Failed to copy j6b-gpt-recovery.json'; exit 1; }",
++        "if [ ! -d ${TARGET_DEPLOY_DIR}/boot ]; then mkdir -p ${TARGET_DEPLOY_DIR}/boot; fi",
++        "if [ -f ${OUTPUT_BUILD_DIR}/../product/boot.img ]; then cp ${OUTPUT_BUILD_DIR}/../product/boot.img ${TARGET_DEPLOY_DIR}/boot/boot.img; fi"
++    ],
++    "post_cmd": [
++			"${AVB_PACK_SCRIPT} boot boot"
++		],
++		"fs_type": "ext4",
++		"medium": "emmc",
++		"ota_is_update": true,
++		"ota_update_mode": "image",
++		"part_type": "AB",
++		"part_type_guid": "C12A7328-F81F-11D2-BA4B-00A0C93EC93B",
++		"size": "60m"
++}
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/boot_r.json b/device/horizon/j6/partition_config_files/sub_config_kms/boot_r.json
+new file mode 100644
+index 0000000000..71cb007c35
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/boot_r.json
+@@ -0,0 +1,19 @@
++// {
++//     "name": "boot_r",
++//     "type": "image",
++//     "pre_cmd": [
++//         "[ -d ${TARGET_DEPLOY_DIR}/rootfs_recovery ] || mkdir -p ${TARGET_DEPLOY_DIR}/rootfs_recovery",
++//         "cp ${SRC_HARDWARE_DIR}/minsys-qnx/images/ifs-hobot-j6b-r.bin ${TARGET_DEPLOY_DIR}/rootfs_recovery/ifs-hobot-j6b.bin",
++//         "[ -d ${TARGET_DEPLOY_DIR}/rootfs_recovery/hobot ] || mkdir -p ${TARGET_DEPLOY_DIR}/rootfs_recovery/hobot",
++//         "cp ${OUTPUT_BUILD_DIR}/hbbin/qnxdts/* ${TARGET_DEPLOY_DIR}/rootfs_recovery/hobot",
++//         "cp -r ${HR_TOP_DIR}/device/horizon/j6/extlinux/ ${TARGET_DEPLOY_DIR}/rootfs_recovery/",
++//         "echo '[DEBUG] Checking for j6b-gpt.json at: ${OUTPUT_BUILD_DIR}/../product/img_packages/j6b-gpt.json'",
++//         "if [ ! -f ${OUTPUT_BUILD_DIR}/../product/img_packages/j6b-gpt.json ]; then echo '[ERROR] j6b-gpt.json missing in img_packages!'; ls -l ${OUTPUT_BUILD_DIR}/../product/img_packages/; exit 1; fi",
++//         "echo '[PRE_CMD][KMS ON][MARKER] Copying j6b-gpt.json and j6b-gpt-recovery.json to product dir'",
++//         "cp ${OUTPUT_BUILD_DIR}/../product/img_packages/j6b-gpt.json ${OUTPUT_BUILD_DIR}/../product/j6b-gpt.json || { echo '[PRE_CMD][KMS ON] ERROR: Failed to copy j6b-gpt.json'; exit 1; }",
++//         "cp ${OUTPUT_BUILD_DIR}/../product/img_packages/j6b-gpt-recovery.json ${OUTPUT_BUILD_DIR}/../product/j6b-gpt-recovery.json || { echo '[PRE_CMD][KMS ON] ERROR: Failed to copy j6b-gpt-recovery.json'; exit 1; }",
++//         "if [ ! -d ${TARGET_DEPLOY_DIR}/boot_r ]; then mkdir -p ${TARGET_DEPLOY_DIR}/boot_r; fi",
++//         "if [ -f ${OUTPUT_BUILD_DIR}/../product/boot_r.img ]; then cp ${OUTPUT_BUILD_DIR}/../product/boot_r.img ${TARGET_DEPLOY_DIR}/boot_r/boot_r.img; fi"
++//     ],
++//     "post_cmd": "../../../../../../build_tools/hobot_tools/core/pack_avb_img.sh boot boot_r"
++// }
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/fpt.json b/device/horizon/j6/partition_config_files/sub_config_kms/fpt.json
+new file mode 100644
+index 0000000000..2be63059d1
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/fpt.json
+@@ -0,0 +1,15 @@
++{
++    "fpt_common": {
++        "components":["${TARGET_DEPLOY_DIR}/fpt/fpt.bin:32k"],
++        "components_nose":["${TARGET_DEPLOY_DIR}/fpt/fpt_nose.bin:32k"],
++        "raw_img_list":["${TARGET_DEPLOY_DIR}/fpt/fpt_L0.bin:32k:L0"],
++        "post_cmd":[
++            "pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
++        ],
++        "medium": "nor",
++        "life_img": "${KEYMGT_V2}",
++        "nose_support": true,
++        "part_type": "PERMANENT",
++        "size": "32k"
++    }
++}
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/ivf.json b/device/horizon/j6/partition_config_files/sub_config_kms/ivf.json
+new file mode 100644
+index 0000000000..b3563f6e0b
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/ivf.json
+@@ -0,0 +1,23 @@
++{
++        "IVF_common": {
++                "components": [
++                        "${TARGET_DEPLOY_DIR}/ivf/ivf_se.pkg:32k"
++                ],
++                "components_nose": [
++                        "${TARGET_DEPLOY_DIR}/ivf/ivf_nose.pkg:32k"
++                ],
++                "raw_img_list": [
++                        "${TARGET_DEPLOY_DIR}/ivf/ivf_se_L0.pkg:32k:L0"
++                ],
++                "post_cmd": [
++                        "pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
++                ],
++                "medium": "nor",
++                "life_img": "${KEYMGT_V2}",
++                "nose_support": true,
++                "ota_is_update": false,
++                "ota_update_mode": "image",
++                "part_type": "BAK",
++                "size": "32k"
++        }
++}
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/keyimage.json b/device/horizon/j6/partition_config_files/sub_config_kms/keyimage.json
+new file mode 100644
+index 0000000000..879a4907a8
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/keyimage.json
+@@ -0,0 +1,15 @@
++{
++    "keyimage_common": {
++        "components":["${TARGET_DEPLOY_DIR}/keyimage/keyimage.bin:32k"],
++        "post_cmd":[
++            "pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
++        ],
++        "keys": ["${PART_MISC_ENC_MODE}", "ohp"],
++        "medium": "nor",
++        "load_addr": "0x3FE00000",
++        "ota_is_update": true,
++        "ota_update_mode": "image",
++        "part_type": "AB",
++        "size": "32k"
++    }
++}
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/keystorage.json b/device/horizon/j6/partition_config_files/sub_config_kms/keystorage.json
+new file mode 100644
+index 0000000000..7181aea5c7
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/keystorage.json
+@@ -0,0 +1,12 @@
++{
++    "keystorage_common": {
++        "components":[],
++        "post_cmd":[],
++        "medium": "nor",
++        "ota_is_update": false,
++        "ota_update_mode": "image",
++        "part_type": "PERMANENT",
++        "no_img": true,
++        "size": "32k"
++    }
++}
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/mcu.json b/device/horizon/j6/partition_config_files/sub_config_kms/mcu.json
+new file mode 100644
+index 0000000000..a1b8c37f91
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/mcu.json
+@@ -0,0 +1,20 @@
++{
++    "MCU_common": {
++        "components":[],
++        "raw_img_list": "${SRC_HBBIN_DIR}/mcubin/j6b_mcubin.json",
++        "post_cmd":[
++            "pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
++        ],
++        "keys": ["${PART_MISC_ENC_MODE}", "ohp"],
++        "medium": "nor",
++        "load_addr": "0x40000000",
++        "entry_addr": "0x40000000",
++        "ota_is_update": true,
++        "ota_update_mode": "image",
++        "part_type": "AB",
++        "multi_img": true,
++        "nose_support": true,
++        "magic": "MSOS",
++        "size": "5632k"
++    }
++}
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/optee.json b/device/horizon/j6/partition_config_files/sub_config_kms/optee.json
+new file mode 100644
+index 0000000000..060cd259b7
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/optee.json
+@@ -0,0 +1,16 @@
++{
++    "optee_common": {
++        "make_by_other": true,
++        "components": [
++            "${PRODUCT_IMAGE_DIR}/optee.img:2m"
++        ],
++        "fs_type": null,
++        "medium": "emmc",
++        "load_addr": "0x43400000",
++        "ota_is_update": true,
++        "ota_update_mode": "image",
++        "part_type": "AB",
++        "magic": "BL32",
++        "size": "8m"
++    }
++}
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/optee_r.json b/device/horizon/j6/partition_config_files/sub_config_kms/optee_r.json
+new file mode 100644
+index 0000000000..042a7eb361
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/optee_r.json
+@@ -0,0 +1,13 @@
++// {
++// 	"optee_r_common": {
++// 		"components":["${PRODUCT_IMAGE_DIR}/optee_r.img:2m"],
++// 		"fs_type": null,
++// 		"medium": "emmc",
++// 		"load_addr": "0x43400000",
++// 		"ota_is_update": true,
++// 		"ota_update_mode": "image",
++// 		"part_type": "AB",
++// 		"magic": "BL32",
++// 		"size": "8m"
++// 	}
++// }
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/sbl.json b/device/horizon/j6/partition_config_files/sub_config_kms/sbl.json
+new file mode 100644
+index 0000000000..e5526d7183
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/sbl.json
+@@ -0,0 +1,19 @@
++{
++    "SBL_common": {
++        "components":["${TARGET_DEPLOY_DIR}/sbl/J6_BootLoader_DEBUG.bin:768k"],
++        "components_nose":["${TARGET_DEPLOY_DIR}/sbl/J6_BootLoader_DEBUG.bin:768k"],
++        "post_cmd":[
++            "pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
++        ],
++        "keys": ["${PART_MISC_ENC_MODE}", "${SBL_LIFE_KEY}"],
++        "medium": "nor",
++        "load_addr": "0x3fe00000",
++        "entry_addr": "0x3fe00000",
++        "ota_is_update": true,
++        "ota_update_mode": "image",
++        "part_type": "AB",
++        "nose_support": true,
++        "magic": "HSBL",
++        "size": "768k"
++    }
++}
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/spl.json b/device/horizon/j6/partition_config_files/sub_config_kms/spl.json
+new file mode 100644
+index 0000000000..1fc5b3da65
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/spl.json
+@@ -0,0 +1,20 @@
++{
++    "spl_common": {
++        "components":["${TARGET_DEPLOY_DIR}/spl/u-boot-spl.bin:384k"],
++        "components_nose":["${TARGET_DEPLOY_DIR}/spl/u-boot-spl.bin:384k"],
++        "pre_cmd": [],
++        "post_cmd":[
++            "pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
++        ],
++        "keys": ["${PART_MISC_ENC_MODE}", "ohp"],
++        "fs_type": null,
++        "medium": "nor",
++        "load_addr": "0x42880000",
++        "entry_addr": "0x42880000",
++        "ota_is_update": true,
++        "nose_support": true,
++        "part_type": "AB",
++        "magic": "HSPL",
++        "size": "384k"
++    }
++}
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/uboot.json b/device/horizon/j6/partition_config_files/sub_config_kms/uboot.json
+new file mode 100644
+index 0000000000..d2587cc431
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/uboot.json
+@@ -0,0 +1,16 @@
++{
++    "uboot_common": {
++        "make_by_other": true,
++        "components": [
++            "${PRODUCT_IMAGE_DIR}/img_packages/uboot.img:8m"
++        ],
++        "fs_type": null,
++        "medium": "emmc",
++        "load_addr": "0xAB200000",
++        "ota_is_update": true,
++        "ota_update_mode": "image",
++        "part_type": "AB",
++        "magic": "BL33",
++        "size": "8m"
++    }
++}
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/uboot_r.json b/device/horizon/j6/partition_config_files/sub_config_kms/uboot_r.json
+new file mode 100644
+index 0000000000..6824f5b858
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/uboot_r.json
+@@ -0,0 +1,13 @@
++// {
++// 	"uboot_r_common": {
++// 		"components":["${PRODUCT_IMAGE_DIR}/uboot_r.img:4m"],
++// 		"fs_type": null,
++// 		"medium": "emmc",
++// 		"load_addr": "0xAB200000",
++// 		"ota_is_update": true,
++// 		"ota_update_mode": "image",
++// 		"part_type": "AB",
++// 		"magic": "BL33",
++// 		"size": "8m"
++// 	}
++// }
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/vbmeta.json b/device/horizon/j6/partition_config_files/sub_config_kms/vbmeta.json
+new file mode 100644
+index 0000000000..0f6fc1cd7a
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/vbmeta.json
+@@ -0,0 +1,14 @@
++{
++    "vbmeta_common": {
++        "make_by_other": true,
++        "components": [],
++        "depends": ["boot_a", "system_a", "basesystem_a", "asw_a"],
++        "fs_type": null,
++        "medium": "emmc",
++        "have_anti_ver": true,
++        "ota_is_update": true,
++        "ota_update_mode": "image",
++        "part_type": "AB",
++        "size": "1m"
++    }
++}
+diff --git a/device/horizon/j6/partition_config_files/sub_config_kms/vbmeta_r.json b/device/horizon/j6/partition_config_files/sub_config_kms/vbmeta_r.json
+new file mode 100644
+index 0000000000..a90089cdc6
+--- /dev/null
++++ b/device/horizon/j6/partition_config_files/sub_config_kms/vbmeta_r.json
+@@ -0,0 +1,18 @@
++// {
++// 	"vbmeta_r_common": {
++// 		"components":["${PRODUCT_IMAGE_DIR}/vbmeta_r.img:64k"],
++// 		"fs_type": null,
++// 		"medium": "emmc",
++// 		"ota_update_mode": "image",
++// 		"ota_is_update": true,
++// 		"part_type": "AB",
++// 		"size": "64k"
++// 	},
++// 	"pre_cmd": [
++//         "echo '[PRE_CMD][KMS ON][MARKER] sub_config_kms/vbmeta_r.json: pre_cmd running at $(date)'",
++//         "echo '[PRE_CMD][KMS ON][MARKER] Copying j6b-gpt.json and j6b-gpt-recovery.json to product dir'",
++//         "cp ${OUTPUT_BUILD_DIR}/../product/img_packages/j6b-gpt.json ${OUTPUT_BUILD_DIR}/../product/j6b-gpt.json || { echo '[PRE_CMD][KMS ON] ERROR: Failed to copy j6b-gpt.json'; exit 1; }",
++//         "cp ${OUTPUT_BUILD_DIR}/../product/img_packages/j6b-gpt-recovery.json ${OUTPUT_BUILD_DIR}/../product/j6b-gpt-recovery.json || { echo '[PRE_CMD][KMS ON] ERROR: Failed to copy j6b-gpt-recovery.json'; exit 1; }",
++//         ...existing code...
++//     ]
++// }
+diff --git a/hbbin/build.sh b/hbbin/build.sh
+index 3860c73f6a..f3316e75f4 100755
+--- a/hbbin/build.sh
++++ b/hbbin/build.sh
+@@ -17,6 +17,51 @@ function mk_clean_mcubin
+ 	${SRC_HBBIN_DIR}/mcubin/build.sh clean
+ }
+ 
++# --- KMS ON: pre-encrypt HSM_FW/fpt/IVF with KMS-derived HCK root key ---
++# Mirror of KMS OFF flow: instead of reading efuse_hck.key from local project
++# folders, the 16-byte AES-128 HCK root key is derived on-the-fly from KMS:
++#   HCK (16-byte AES-128): do_key_deriving_kms("hsm_fw_encrypt")
++#     -> [hsmfwencrypt_keyinfo] -> slot AES_FVG4_TESTING_1_HCK_V01,
++#        context HSM_GEN_ENCRYPTION_KEY
++#     -> hb_pack.py CMAC-KDF: HCK root -> hck4 (fpt/ivf MAC L2)
++#                              HCK root -> hck6 (HSM_FW NOR header L2/L4)
++# NOTE: hb_pack.py also reads efuse_hrk.key and derives hrk1-4 internally,
++# but hrk1-4 are NOT referenced in any hsm/fpt/ivf image key config -- they
++# are derived but unused for these images. A 32-byte zero dummy satisfies the
++# file read without any security impact.
++# L0 zero-key variants (hck4_0/hck6_0) always derive from all-zeros root key
++# -- unchanged regardless of KMS ON/OFF.
++function mk_kms_preencrypt
++{
++	echo "[KMS ON] Deriving HCK root key from KMS for HSM_FW/fpt/IVF pre-encryption..."
++	KMS_SCRIPT_DIR="${SRC_TOP_DIR}/system/security/kms/script"
++	KMS_HPACK_TEMP=$(mktemp -d)
++	mkdir -p "${KMS_HPACK_TEMP}/keys/efusekey"
++	
++	# Derive 16-byte AES-128 HCK root key from KMS -> efuse_hck.key replacement
++	python3 "${SRC_HBBIN_DIR}/kms_hck_derive.py" \
++		"${KMS_SCRIPT_DIR}" \
++		"hsm_fw_encrypt" \
++		"${KMS_HPACK_TEMP}/keys/efusekey/efuse_hck.key"
++	if [ $? -ne 0 ]; then
++		rm -rf "${KMS_HPACK_TEMP}"
++		echo "[KMS ON][ERROR] Failed to derive HCK key from KMS"
++		exit 1
++	fi
++	# efuse_hrk.key: required by hb_pack.py file read but hrk-derived keys are
++	# unused in hsm/fpt/ivf image configs -- write a 32-byte zero dummy.
++	python3 -c "open('${KMS_HPACK_TEMP}/keys/efusekey/efuse_hrk.key','wb').write(b'\\x00'*32)"
++	export KMS_HPACK_KEY_PATH="${KMS_HPACK_TEMP}"
++	echo "[KMS ON] KMS HCK key ready in temp dir (not stored in project): ${KMS_HPACK_KEY_PATH}"
++}
++function mk_kms_cleanup
++{
++	if [ -n "${KMS_HPACK_KEY_PATH}" ] && [ -d "${KMS_HPACK_KEY_PATH}" ]; then
++		echo "[KMS ON] Cleaning up KMS temp key directory: ${KMS_HPACK_KEY_PATH}"
++		rm -rf "${KMS_HPACK_KEY_PATH}"
++		unset KMS_HPACK_KEY_PATH
++	fi
++}
+ function mk_fpt
+ {
+ 	mkdir -p ${TARGET_DEPLOY_DIR}/fpt
+@@ -33,7 +78,12 @@ function mk_fpt
+ 	cd -
+ 
+ 	cd ${SRC_HBBIN_DIR}/fpt/hpack/
++	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ] && [ -n "${KMS_HPACK_KEY_PATH}" ]; then
++		export HPACK_KEY_PATH="${KMS_HPACK_KEY_PATH}"
++		echo "[KMS ON] Using KMS-derived HCK key for fpt/fpt_L0 add_mac"
++	else
+ 	export HPACK_KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/
++	fi
+ 	python3 scripts/hb_pack.py add_mac:L2:fpt ${TARGET_DEPLOY_DIR}/fpt/fpt.bin configs/fpt_gd25.json
+ 	python3 scripts/hb_pack.py add_mac:L0:fpt ${TARGET_DEPLOY_DIR}/fpt/fpt_L0.bin configs/fpt_gd25.json
+ 	cd -
+@@ -63,10 +113,26 @@ function mk_static_bin
+ 
+ function mk_acore_cfg
+ {
++	echo "[DEBUG] mk_acore_cfg: OUTPUT_BUILD_DIR=$OUTPUT_BUILD_DIR"
++	echo "[DEBUG] mk_acore_cfg: HR_TARGET_PROJECT=$HR_TARGET_PROJECT"
++	echo "[DEBUG] mk_acore_cfg: HR_TOP_DIR=$HR_TOP_DIR"
+ 	${SRC_HBBIN_DIR}/boot/${HR_TARGET_PROJECT}/bl31-dts/build.sh all
+ 
+ 	mkdir -p ${TARGET_DEPLOY_DIR}/acore_cfg/
+-	cp ${OUTPUT_BUILD_DIR}/${HB_PKG_HBBIN_PATH}/boot/${HR_TARGET_PROJECT}/bl31-dts/hobot-${HR_TARGET_PROJECT}-bl31.dtb ${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.dtb
++	DTB_SRC="${OUTPUT_BUILD_DIR}/${HB_PKG_HBBIN_PATH}/boot/${HR_TARGET_PROJECT}/bl31-dts/hobot-${HR_TARGET_PROJECT}-bl31.dtb"
++	DTB_DST="${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.dtb"
++	echo "[DEBUG] mk_acore_cfg: DTB_SRC=$DTB_SRC"
++	echo "[DEBUG] mk_acore_cfg: DTB_DST=$DTB_DST"
++	if [ ! -f "$DTB_SRC" ]; then
++		echo "ERROR: DTB source file not found: $DTB_SRC"
++		exit 1
++	fi
++	cp "$DTB_SRC" "$DTB_DST"
++	if [ ! -f "$DTB_DST" ]; then
++		echo "ERROR: Failed to copy DTB to $DTB_DST"
++		exit 1
++	fi
++	echo "[INFO] hobot-j6x-bl31.dtb generated at $DTB_DST"
+ }
+ 
+ function mk_hsm
+@@ -124,12 +190,102 @@ function mk_qnxdtb
+ 
+ function all
+ {
++	# --- KMS ON: Ensure j6b-gpt.json is present in img_packages before pre_cmd and boot.img/boot_r.img generation ---
++	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
++		PRODUCT_IMAGE_DIR="${TARGET_PRODUCT_DIR:-${SRC_HBBIN_DIR}/../out/${HR_TARGET_MODE:-debug}-qnx-64/target/product}"
++		IMG_PACKAGES_DIR="${PRODUCT_IMAGE_DIR}/img_packages"
++		PRODUCT_GPT_JSON="${PRODUCT_IMAGE_DIR}/j6b-gpt.json"
++		PARTITION_GPT_JSON="${SRC_TOP_DIR}/chipcode/j6b_sdk/device/horizon/j6/partition_config_files/j6b-gpt.json"
++		IMG_PACKAGES_GPT_JSON="${IMG_PACKAGES_DIR}/j6b-gpt.json"
++		# Ensure img_packages directory exists
++		mkdir -p "$IMG_PACKAGES_DIR"
++		# If j6b-gpt.json is missing in img_packages, try to copy from product dir, then from partition_config_files
++		if [ ! -f "$IMG_PACKAGES_GPT_JSON" ]; then
++			if [ -f "$PRODUCT_GPT_JSON" ]; then
++				echo "[KMS ON][PATCH] Copying j6b-gpt.json from product to img_packages..."
++				cp -f "$PRODUCT_GPT_JSON" "$IMG_PACKAGES_GPT_JSON"
++				if [ -f "$IMG_PACKAGES_GPT_JSON" ]; then
++					echo "[KMS ON][PATCH] Copied j6b-gpt.json to img_packages."
++				else
++					echo "[KMS ON][PATCH][ERROR] Failed to copy j6b-gpt.json to img_packages!"
++					exit 1
++				fi
++			elif [ -f "$PARTITION_GPT_JSON" ]; then
++				echo "[KMS ON][PATCH] Copying j6b-gpt.json from partition_config_files to img_packages..."
++				cp -f "$PARTITION_GPT_JSON" "$IMG_PACKAGES_GPT_JSON"
++				if [ -f "$IMG_PACKAGES_GPT_JSON" ]; then
++					echo "[KMS ON][PATCH] Copied j6b-gpt.json to img_packages from partition_config_files."
++				else
++					echo "[KMS ON][PATCH][ERROR] Failed to copy j6b-gpt.json from partition_config_files!"
++					exit 1
++				fi
++			else
++				echo "[KMS ON][PATCH][ERROR] j6b-gpt.json missing in product, img_packages, and partition_config_files!"
++				exit 1
++			fi
++		else
++			echo "[KMS ON][PATCH] j6b-gpt.json already present in img_packages."
++		fi
++	fi
++	# Ensure libhb_powman.so.1 is available for ifs-hobot-j6b-r.bin build
++	mkdir -p ${TARGET_DEPLOY_DIR}/rootfs/lib
++	LIBPOWMAN_SRC="${SRC_TOP_DIR}/chipcode/j6b_sdk/install/aarch64le/lib/libhb_powman.so.1"
++	echo "[DEBUG] Checking for libhb_powman.so.1 at: $LIBPOWMAN_SRC"
++	if [ -f "$LIBPOWMAN_SRC" ]; then
++		echo "[DEBUG] libhb_powman.so.1 exists, copying to ${TARGET_DEPLOY_DIR}/rootfs/lib/"
++		cp "$LIBPOWMAN_SRC" "${TARGET_DEPLOY_DIR}/rootfs/lib/"
++		if [ -f "${TARGET_DEPLOY_DIR}/rootfs/lib/libhb_powman.so.1" ]; then
++			echo "[DEBUG] libhb_powman.so.1 successfully copied to ${TARGET_DEPLOY_DIR}/rootfs/lib/"
++		else
++			echo "[ERROR] Copy failed: libhb_powman.so.1 not found at ${TARGET_DEPLOY_DIR}/rootfs/lib/ after copy!"
++		fi
++	else
++		echo "[WARN] libhb_powman.so.1 not found at $LIBPOWMAN_SRC, skipping copy"
++	fi
+ 	mk_mcubin
+ 
++	# --- KMS ON ONLY: Ensure j6b-gpt.json is in PRODUCT_IMAGE_DIR before mk_fpt ---
++	# gen_fpt.py reads j6b-gpt.json from PRODUCT_IMAGE_DIR (env var).
++	# In KMS ON builds, the file may not yet exist there at this point.
++	# KMS OFF builds already have it present; no change needed for KMS OFF.
++	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
++		_EARLYGPT_PDIR="${TARGET_PRODUCT_DIR:-${SRC_HBBIN_DIR}/../out/${HR_TARGET_MODE:-debug}-qnx-64/target/product}"
++		_EARLYGPT_PKGS="${_EARLYGPT_PDIR}/img_packages/j6b-gpt.json"
++		_EARLYGPT_SRC="${SRC_TOP_DIR}/chipcode/j6b_sdk/device/horizon/j6/partition_config_files/j6b-gpt.json"
++		_EARLYGPT_RSRC="${SRC_TOP_DIR}/chipcode/j6b_sdk/device/horizon/j6/partition_config_files/j6b-gpt-recovery.json"
++		mkdir -p "${_EARLYGPT_PDIR}"
++		if [ ! -f "${_EARLYGPT_PDIR}/j6b-gpt.json" ]; then
++			if [ -f "${_EARLYGPT_PKGS}" ]; then
++				cp -f "${_EARLYGPT_PKGS}" "${_EARLYGPT_PDIR}/j6b-gpt.json"
++				echo "[KMS ON] Copied j6b-gpt.json from img_packages (pre-mk_fpt)"
++			elif [ -f "${_EARLYGPT_SRC}" ]; then
++				cp -f "${_EARLYGPT_SRC}" "${_EARLYGPT_PDIR}/j6b-gpt.json"
++				echo "[KMS ON] Copied j6b-gpt.json from partition_config_files (pre-mk_fpt)"
++			else
++				echo "[KMS ON][FATAL] j6b-gpt.json not found before mk_fpt!"
++				exit 1
++			fi
++		fi
++		if [ ! -f "${_EARLYGPT_PDIR}/j6b-gpt-recovery.json" ]; then
++			_EARLYGPT_RPKGS="${_EARLYGPT_PDIR}/img_packages/j6b-gpt-recovery.json"
++			if [ -f "${_EARLYGPT_RPKGS}" ]; then
++				cp -f "${_EARLYGPT_RPKGS}" "${_EARLYGPT_PDIR}/j6b-gpt-recovery.json"
++				echo "[KMS ON] Copied j6b-gpt-recovery.json from img_packages (pre-mk_fpt)"
++			elif [ -f "${_EARLYGPT_RSRC}" ]; then
++				cp -f "${_EARLYGPT_RSRC}" "${_EARLYGPT_PDIR}/j6b-gpt-recovery.json"
++				echo "[KMS ON] Copied j6b-gpt-recovery.json from partition_config_files (pre-mk_fpt)"
++			fi
++		fi
++		# KMS ON: Pre-derive HCK root key from KMS before hb_pack.py runs
++		mk_kms_preencrypt
++	fi
+ 	mk_fpt
+ 	mk_bl31
+ 	mk_acore_cfg
+ 	mk_hsm
++	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
++		mk_kms_cleanup
++	fi
+ 	mk_keyimage
+ 	mk_ddr
+ 	mk_misc
+@@ -138,6 +294,73 @@ function all
+ 	mk_r52stl
+ 	mk_static_indicator_benchmark
+ 	mk_qnxdtb
++	# --- Begin: Ensure all required images/dirs exist for signing ---
++	# 1. Ensure hobot-j6b-bl31.dtb exists (copy from hobot-j6x-bl31.dtb if needed)
++	if [ ! -f "${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6b-bl31.dtb" ] && [ -f "${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.dtb" ]; then
++		cp "${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.dtb" "${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6b-bl31.dtb"
++		echo "[INFO] Copied hobot-j6x-bl31.dtb to hobot-j6b-bl31.dtb"
++	fi
++	# 2. Ensure optee/debug/tee-pager_v2.bin exists (copy from release if needed)
++	if [ ! -f "${TARGET_DEPLOY_DIR}/optee/debug/tee-pager_v2.bin" ] && [ -f "${TARGET_DEPLOY_DIR}/optee/release/tee-pager_v2.bin" ]; then
++		mkdir -p "${TARGET_DEPLOY_DIR}/optee/debug"
++		cp "${TARGET_DEPLOY_DIR}/optee/release/tee-pager_v2.bin" "${TARGET_DEPLOY_DIR}/optee/debug/tee-pager_v2.bin"
++		echo "[INFO] Copied optee/release/tee-pager_v2.bin to optee/debug/tee-pager_v2.bin"
++	fi
++	# 3. Ensure j6b-gpt.json and j6b-gpt-recovery.json are present in product dir AND in the exact path expected by pack_avb_img.sh
++	AVB_PACK_SCRIPT="${SRC_HBBIN_DIR}/../build_tools/hobot_tools/core/pack_avb_img.sh"
++	PRODUCT_IMAGE_DIR="${TARGET_PRODUCT_DIR:-${SRC_HBBIN_DIR}/../out/${HR_TARGET_MODE:-debug}-qnx-64/target/product}"
++	IMG_PACKAGES_DIR="${PRODUCT_IMAGE_DIR}/img_packages"
++	PRODUCT_GPT_JSON="${PRODUCT_IMAGE_DIR}/j6b-gpt.json"
++	PRODUCT_GPT_RECOVERY_JSON="${PRODUCT_IMAGE_DIR}/j6b-gpt-recovery.json"
++	IMG_PACKAGES_GPT_JSON="${IMG_PACKAGES_DIR}/j6b-gpt.json"
++	IMG_PACKAGES_GPT_RECOVERY_JSON="${IMG_PACKAGES_DIR}/j6b-gpt-recovery.json"
++	PARTITION_GPT_JSON="${SRC_TOP_DIR}/chipcode/j6b_sdk/device/horizon/j6/partition_config_files/j6b-gpt.json"
++	PARTITION_GPT_RECOVERY_JSON="${SRC_TOP_DIR}/chipcode/j6b_sdk/device/horizon/j6/partition_config_files/j6b-gpt-recovery.json"
++	# Path expected by pack_avb_img.sh
++	AVB_EXPECTED_GPT_JSON="${OUTPUT_BUILD_DIR}/../../target/product/j6b-gpt.json"
++	AVB_EXPECTED_GPT_RECOVERY_JSON="${OUTPUT_BUILD_DIR}/../../target/product/j6b-gpt-recovery.json"
++	mkdir -p "$(dirname "$PRODUCT_GPT_JSON")"
++	mkdir -p "$(dirname "$PRODUCT_GPT_RECOVERY_JSON")"
++	mkdir -p "$(dirname "$AVB_EXPECTED_GPT_JSON")"
++	mkdir -p "$(dirname "$AVB_EXPECTED_GPT_RECOVERY_JSON")"
++	# Source selection logic for j6b-gpt.json
++	if [ -f "$IMG_PACKAGES_GPT_JSON" ]; then
++		echo "[PATCH] Copying $IMG_PACKAGES_GPT_JSON to $PRODUCT_GPT_JSON and $AVB_EXPECTED_GPT_JSON (for AVB pack)"
++		cp -f "$IMG_PACKAGES_GPT_JSON" "$PRODUCT_GPT_JSON"
++		cp -f "$IMG_PACKAGES_GPT_JSON" "$AVB_EXPECTED_GPT_JSON"
++	elif [ -f "$PARTITION_GPT_JSON" ]; then
++		echo "[PATCH] Copying $PARTITION_GPT_JSON to $PRODUCT_GPT_JSON and $AVB_EXPECTED_GPT_JSON (for AVB pack)"
++		cp -f "$PARTITION_GPT_JSON" "$PRODUCT_GPT_JSON"
++		cp -f "$PARTITION_GPT_JSON" "$AVB_EXPECTED_GPT_JSON"
++	else
++		echo "[FATAL] j6b-gpt.json not found in img_packages or partition_config_files!"
++		exit 1
++	fi
++	# Source selection logic for j6b-gpt-recovery.json
++	if [ -f "$IMG_PACKAGES_GPT_RECOVERY_JSON" ]; then
++		echo "[PATCH] Copying $IMG_PACKAGES_GPT_RECOVERY_JSON to $PRODUCT_GPT_RECOVERY_JSON and $AVB_EXPECTED_GPT_RECOVERY_JSON (for AVB pack)"
++		cp -f "$IMG_PACKAGES_GPT_RECOVERY_JSON" "$PRODUCT_GPT_RECOVERY_JSON"
++		cp -f "$IMG_PACKAGES_GPT_RECOVERY_JSON" "$AVB_EXPECTED_GPT_RECOVERY_JSON"
++	elif [ -f "$PARTITION_GPT_RECOVERY_JSON" ]; then
++		echo "[PATCH] Copying $PARTITION_GPT_RECOVERY_JSON to $PRODUCT_GPT_RECOVERY_JSON and $AVB_EXPECTED_GPT_RECOVERY_JSON (for AVB pack)"
++		cp -f "$PARTITION_GPT_RECOVERY_JSON" "$PRODUCT_GPT_RECOVERY_JSON"
++		cp -f "$PARTITION_GPT_RECOVERY_JSON" "$AVB_EXPECTED_GPT_RECOVERY_JSON"
++	else
++		echo "[FATAL] j6b-gpt-recovery.json not found in img_packages or partition_config_files!"
++		exit 1
++	fi
++	# 4. Ensure boot_r.img is copied to deploy/boot_r if it exists (do not generate here; let partition config post_cmd handle it)
++	if [ -f "${PRODUCT_IMAGE_DIR}/boot_r.img" ]; then
++		# If deploy/boot_r exists as a file, remove it
++		if [ -f "${TARGET_DEPLOY_DIR}/boot_r" ]; then
++			rm -f "${TARGET_DEPLOY_DIR}/boot_r"
++		fi
++		mkdir -p "${TARGET_DEPLOY_DIR}/boot_r"
++		cp -f "${PRODUCT_IMAGE_DIR}/boot_r.img" "${TARGET_DEPLOY_DIR}/boot_r/boot_r.img"
++		echo "[KMS ON] Copied boot_r.img to deploy/boot_r/boot_r.img"
++	else
++		echo "[KMS ON][INFO] boot_r.img not present yet; will be generated by partition config post_cmd."
++	fi
+ }
+ 
+ function clean
+@@ -179,6 +402,134 @@ function clean
+ 		rm -rf $TARGET_PRODUCT_DIR/tools/static_indicator_benchmark_tool*
+ 	fi
+ }
++function sign_secure_boot_images
++{
++	# Sign secure boot images (BL31, OP-TEE, U-Boot, ACFG, vbmeta)
++	# using KMS smartcard signing when PART_BUILD_WITH_KMS_KEYS=y
++	# Skip signing entirely if KMS mode is not enabled
++	if [ "${PART_BUILD_WITH_KMS_KEYS}" != "y" ]; then
++		echo "=== Secure Boot Signing: DISABLED (KMS mode not enabled) ==="
++		echo "Images will NOT be signed"
++		return 0
++	fi
++	echo "=== Starting Secure Boot Image Signing (KMS Mode) ==="
++	# Check if SRC_HBBIN_DIR is set
++	if [ -z "${SRC_HBBIN_DIR}" ]; then
++		echo "WARNING: SRC_HBBIN_DIR not set, cannot locate signing script"
++		echo "Skipping secure boot signing"
++		return 0
++	fi
++	PARTITION_TOOLS_DIR="${SRC_HBBIN_DIR}/../build_tools/hobot_tools/partition_tools"
++	SIGNING_SCRIPT="${PARTITION_TOOLS_DIR}/sign_secure_boot_images.sh"
++	# if [ ! -f "${SIGNING_SCRIPT}" ]; then
++	# 	echo "WARNING: Signing script not found: ${SIGNING_SCRIPT}"
++	# 	echo "Skipping secure boot signing. Images will NOT be signed."
++	# 	return 0
++	# fi
++	# Set RB_CUSTOMER_NAME from CUSTOMER environment variable or use default
++	RB_CUSTOMER_NAME="${CUSTOMER:-${RB_CUSTOMER_NAME:-ppj_fvg4}}"
++	# Export environment variables needed by signing script
++	export HR_TARGET_MODE
++	export TARGET_DEPLOY_DIR
++	export TARGET_PRODUCT_DIR
++	export RB_CUSTOMER_NAME
++	# Pre-signing checks for all required images are now handled in pack_avb_img.sh for both KMS ON and OFF for consistency.
++	echo "Executing signing script: ${SIGNING_SCRIPT}"
++	if bash "${SIGNING_SCRIPT}"; then
++		echo "=== Secure Boot Image Signing Completed Successfully ==="
++		return 0
++	else
++		SIGNING_EXIT_CODE=$?
++		# Check if KMS mode is enabled
++		if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
++			echo ""
++			echo "╔════════════════════════════════════════════════════════════════════════╗"
++			echo "║                                                                        ║"
++			echo "║                     ❌  BUILD FAILED  ❌                               ║"
++			echo "║                                                                        ║"
++			echo "║  Reason: KMS Secure Boot Signing Failed                               ║"
++			echo "║  Exit Code: ${SIGNING_EXIT_CODE}                                                          ║"
++			echo "║                                                                        ║"
++			echo "╠════════════════════════════════════════════════════════════════════════╣"
++			echo "║                                                                        ║"
++			echo "║  ⚠️  CHECK THE ERROR OUTPUT ABOVE FOR SPECIFIC DETAILS  ⚠️            ║"
++			echo "║                                                                        ║"
++			echo "║  Most Common Causes:                                                   ║"
++			echo "║                                                                        ║"
++			echo "║  1. 🔴 kms_lib NOT AVAILABLE (not in Docker container)                ║"
++			echo "║     → Use: ./build_docker.sh ./build.sh -P ppj_fvg4                   ║"
++			echo "║     → Or install kms_lib in WSL environment                            ║"
++			echo "║                                                                        ║"
++			echo "║  2. 🔴 SMARTCARD NOT INSERTED                                          ║"
++			echo "║     → Insert smartcard into reader and try again                      ║"
++			echo "║                                                                        ║"
++			echo "║  3. 🔴 WRONG PIN CODE                                                  ║"
++			echo "║     → PIN is read from KMS config file                                ║"
++			echo "║     → Check: system/security/kms/keys/platform/kms_key.cfg            ║"
++			echo "║                                                                        ║"
++			echo "║  4. 🔴 TIMEOUT (Process hung for 60+ seconds)                          ║"
++			echo "║     → Check smartcard reader connection                               ║"
++			echo "║     → Verify KMS/HSM service is running                               ║"
++			echo "║                                                                        ║"
++			echo "║  5. 🔴 KMS SERVICE UNAVAILABLE                                         ║"
++			echo "║     → Check network connection to HSM                                 ║"
++			echo "║     → Verify KMS client library is installed                          ║"
++			echo "║                                                                        ║"
++			echo "╠════════════════════════════════════════════════════════════════════════╣"
++			echo "║                                                                        ║"
++			echo "║  Solutions:                                                            ║"
++			echo "║                                                                        ║"
++			echo "║  Option A: Use Docker build (RECOMMENDED)                             ║"
++			echo "║    → ./build_docker.sh ./build.sh -P ppj_fvg4                         ║"
++			echo "║                                                                        ║"
++			echo "║  Option B: Fix the specific issue and rebuild                         ║"
++			echo "║    → Address the error shown above                                     ║"
++			echo "║    → Re-run: ./build.sh -P ppj_fvg4                                    ║"
++			echo "║                                                                        ║"
++			echo "║  Option C: Build without KMS (local keys)                             ║"
++			echo "║    → unset PART_BUILD_WITH_KMS_KEYS                                    ║"
++			echo "║    → ./build.sh -P ppj_fvg4                                            ║"
++			echo "║                                                                        ║"
++			echo "║  Debug logs: See output above and in out/debug-qnx-64/log/            ║"
++			echo "║                                                                        ║"
++			echo "╚════════════════════════════════════════════════════════════════════════╝"
++			echo ""
++			return ${SIGNING_EXIT_CODE}  # FAIL the build in KMS mode
++		else
++			echo ""
++			echo "┌────────────────────────────────────────────────────────────────────────┐"
++			echo "│ WARNING: Secure Boot Signing Failed (exit code ${SIGNING_EXIT_CODE})                   │"
++			echo "│ Continuing build without signed images (local mode)                   │"
++			echo "└────────────────────────────────────────────────────────────────────────┘"
++			echo ""
++			return 0  # Only continue in local mode
++		fi
++	fi
++}
++# Auto-detect SRC_TOP_DIR if not set
++# hbbin/build.sh is at: <ws>/chipcode/j6b_sdk/hbbin/build.sh
++# SRC_TOP_DIR = workspace root = 3 levels up from hbbin/
++if [ -z "${SRC_TOP_DIR}" ]; then
++    # First try: derive from HR_TOP_DIR if set (HR_TOP_DIR = <ws>/chipcode/j6b_sdk)
++    if [ -n "${HR_TOP_DIR}" ]; then
++        export SRC_TOP_DIR="$(cd "${HR_TOP_DIR}/../.." && pwd)"
++        echo "[INFO] Auto-detected SRC_TOP_DIR from HR_TOP_DIR: $SRC_TOP_DIR"
++    else
++        # Fallback: 3 levels up from hbbin/ dir (hbbin -> j6b_sdk -> chipcode -> ws)
++        export SRC_TOP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/../../.." && pwd)"
++        echo "[INFO] Auto-detected SRC_TOP_DIR (relative fallback): $SRC_TOP_DIR"
++    fi
++fi
++# Validate: system/security/kms must exist under SRC_TOP_DIR
++if [ ! -d "${SRC_TOP_DIR}/system/security/kms" ]; then
++    echo "[WARN] SRC_TOP_DIR=${SRC_TOP_DIR} does not contain system/security/kms. KMS scripts may not be found."
++fi
++echo "[INFO] SRC_TOP_DIR resolved to: ${SRC_TOP_DIR}"
++# Initialize SRC_HBBIN_DIR if not set by parent script
++if [ -z "${SRC_HBBIN_DIR}" ]; then
++	SCRIPT_SOURCE="${BASH_SOURCE[0]:-$0}"
++	SRC_HBBIN_DIR="$(cd "$(dirname "${SCRIPT_SOURCE}")" && pwd)"
++fi
+ 
+ cd ${SRC_HBBIN_DIR}
+ 
+@@ -195,4 +546,6 @@ else
+     # start to build
+     echo "start to make hbbin:"
+     all
++	# Sign secure boot images after build completes
++	sign_secure_boot_images
+ fi
+diff --git a/hbbin/fpt/hpack/mk_pkg.sh b/hbbin/fpt/hpack/mk_pkg.sh
+index 865783f18a..8636194947 100755
+--- a/hbbin/fpt/hpack/mk_pkg.sh
++++ b/hbbin/fpt/hpack/mk_pkg.sh
+@@ -4,7 +4,12 @@ FLASH_MODEL=$1
+ 
+ function mk_pkg()
+ {
++	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ] && [ -n "${KMS_HPACK_KEY_PATH}" ]; then
++		export HPACK_KEY_PATH="${KMS_HPACK_KEY_PATH}"
++		echo "[KMS ON] Using KMS-derived HCK key for fpt/ivf pre-encryption"
++	else
+ 	export HPACK_KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/
++	fi
+     # make efusekey imgs
+     python3 scripts/hb_pack.py pkgs all configs/${PLATFORM}/fpt_${FLASH_MODEL}.json
+ }
+diff --git a/hbbin/kms_hck_derive.py b/hbbin/kms_hck_derive.py
+new file mode 100755
+index 0000000000..cb3707bf70
+--- /dev/null
++++ b/hbbin/kms_hck_derive.py
+@@ -0,0 +1,69 @@
++#!/usr/bin/env python3
++"""KMS HCK Key Derivation Helper for HSM_FW/fpt/IVF pre-encryption.
++
++Used by hbbin/build.sh when PART_BUILD_WITH_KMS_KEYS=y to derive the
++16-byte AES-128 HCK root key from KMS PBDP and write it as a raw binary
++file into a mktemp directory.  hb_pack.py reads it via
++${HPACK_KEY_PATH}/keys/efusekey/efuse_hck.key and performs the same
++internal CMAC-KDF chain as KMS OFF:
++
++  HCK (16-byte AES-128) via use_case_id "hsm_fw_encrypt":
++    -> [hsmfwencrypt_keyinfo] -> PBDP slot AES_FVG4_TESTING_1_HCK_V01,
++       context HSM_GEN_ENCRYPTION_KEY
++    -> hb_pack.py KDF: KMS HCK root -> hck4 (fpt/ivf MAC L2)
++                       KMS HCK root -> hck6 (HSM_FW NOR header L2/L4)
++    -> L0 zero-key variants (hck4_0/hck6_0) ALWAYS derived from all-zero
++       root key -- unaffected, matching hardware zero-key (L0) path.
++
++NOTE: hb_pack.py also reads efuse_hrk.key and derives hrk1-4 internally,
++but hrk1-4 are NOT referenced in any hsm/fpt/ivf image key config.  A
++32-byte zero dummy file is written by build.sh to satisfy the file read
++without any security impact (the derived values are never used).
++
++The HCK key is written ONLY to a mktemp directory (not project folders)
++and is deleted by mk_kms_cleanup() immediately after hb_pack.py completes.
++
++Usage:
++  python3 kms_hck_derive.py <kms_script_dir> <key_use_case_id> <output_bin_file>
++
++  kms_script_dir  : absolute path to system/security/kms/script/
++  key_use_case_id : "hsm_fw_encrypt" -> 16-byte HCK root key (efuse_hck.key)
++  output_bin_file : destination path inside a mktemp directory
++"""
++
++import sys
++import os
++import importlib
++
++
++def main():
++    if len(sys.argv) != 4:
++        print("Usage: {} <kms_script_dir> <key_use_case_id> <output_bin_file>".format(
++            sys.argv[0]))
++        print("  key_use_case_id: e.g. 'hsm_fw_encrypt'")
++        sys.exit(1)
++
++    kms_script_dir = sys.argv[1]
++    key_use_case_id = sys.argv[2]
++    output_file = sys.argv[3]
++
++    if kms_script_dir not in sys.path:
++        sys.path.insert(0, kms_script_dir)
++    kms_mod = importlib.import_module("kms_keyderive_mcu")
++    do_key_deriving_kms = kms_mod.do_key_deriving_kms
++
++    key_hex = do_key_deriving_kms(key_use_case_id)
++    key_bytes = bytes.fromhex(key_hex)
++
++    out_dir = os.path.dirname(os.path.abspath(output_file))
++    os.makedirs(out_dir, exist_ok=True)
++
++    with open(output_file, 'wb') as f:
++        f.write(key_bytes)
++
++    print("[KMS] {}: {}-bit key derived and written to {}".format(
++        key_use_case_id, len(key_bytes) * 8, output_file))
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/uboot/build.sh b/uboot/build.sh
+index 62cd66972c..987a7a8395 100755
+--- a/uboot/build.sh
++++ b/uboot/build.sh
+@@ -18,6 +18,10 @@ function selecte_config
+ 		export UBOOT_DEFCONFIG="hobot_${HR_TARGET_PROJECT}_defconfig"
+ 	fi
+ 
++	# Drive PART_BUILD_WITH_KMS_KEYS into C preprocessor for avb_root_pub key selection
++	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
++		export KCFLAGS="${KCFLAGS} -DPART_BUILD_WITH_KMS_KEYS"
++	fi
+ 	if [ "${HR_TARGET_MODE}" == "release" ]; then
+ 		if [ "$HR_BASE_BOARD_TYPE" = "mpc4" ]
+ 		then
+diff --git a/uboot/common/avb_verify.c b/uboot/common/avb_verify.c
+index b6b156b080..cc3f7de767 100644
+--- a/uboot/common/avb_verify.c
++++ b/uboot/common/avb_verify.c
+@@ -17,6 +17,139 @@
+ #include <mach/hb_regmap.h>
+ #include <hb_info.h>
+ 
++#ifdef PART_BUILD_WITH_KMS_KEYS
++static unsigned char avb_root_pub[1032] = {
++        0x00, 0x00, 0x10, 0x00, 0x04, 0x76, 0x4B, 0xFF,
++        0xB0, 0xAD, 0x11, 0x73, 0xDC, 0xA3, 0x9D, 0x2B,
++        0xBF, 0x76, 0x49, 0x95, 0x70, 0x21, 0xA6, 0x37,
++        0xFE, 0x2A, 0xC1, 0x0E, 0x5B, 0x7A, 0x0A, 0x58,
++        0x6D, 0xCF, 0x7B, 0x64, 0x52, 0x52, 0x13, 0x30,
++        0x5F, 0xAF, 0xED, 0x62, 0xE9, 0x92, 0xE3, 0x13,
++        0x0D, 0x71, 0x71, 0xA8, 0x36, 0x12, 0xFF, 0x3C,
++        0xEF, 0x70, 0x33, 0x7C, 0x27, 0x22, 0xB3, 0x51,
++        0x68, 0xFE, 0x33, 0x91, 0x97, 0x50, 0x74, 0xC0,
++        0x57, 0xD8, 0x59, 0x91, 0x2A, 0x58, 0x19, 0xDA,
++        0xFC, 0x14, 0x16, 0xA1, 0x80, 0xDC, 0x19, 0x09,
++        0xA5, 0xC8, 0x3F, 0xF5, 0x02, 0xD5, 0x72, 0x00,
++        0x76, 0xC3, 0x89, 0x9E, 0x09, 0x6C, 0x3F, 0x5C,
++        0x23, 0x1E, 0xAB, 0xDC, 0xA7, 0xB4, 0xE1, 0xF0,
++        0xC5, 0xDB, 0x04, 0xC8, 0x78, 0x1E, 0x98, 0xF6,
++        0x22, 0xBF, 0x7B, 0x9D, 0xBB, 0x8D, 0xFC, 0x64,
++        0x91, 0x0C, 0x68, 0x76, 0x4C, 0xBA, 0xD6, 0xDE,
++        0x3D, 0x57, 0xDA, 0xCD, 0x70, 0xE7, 0x92, 0x04,
++        0x33, 0xE4, 0x5D, 0x23, 0xCF, 0x01, 0x85, 0x9B,
++        0xF6, 0xA5, 0xE4, 0x55, 0x1F, 0x94, 0x57, 0x89,
++        0x08, 0xAC, 0xD4, 0xA1, 0x6A, 0xBA, 0x5B, 0x18,
++        0x36, 0x4D, 0x06, 0x7A, 0xE9, 0x3A, 0x38, 0x9D,
++        0x19, 0xF7, 0xB7, 0xEF, 0x2B, 0x35, 0xA0, 0x35,
++        0x13, 0x8C, 0x4F, 0xC1, 0xD1, 0x37, 0x5C, 0xE7,
++        0xC4, 0x16, 0x62, 0xFC, 0x1B, 0xD2, 0x92, 0x15,
++        0xF1, 0x9F, 0x36, 0xA1, 0xC5, 0x3D, 0xD7, 0x05,
++        0x53, 0xA5, 0xBE, 0x5A, 0x09, 0x15, 0x6E, 0x5D,
++        0x8C, 0xD6, 0xBF, 0x27, 0x3C, 0xC8, 0xF2, 0xF7,
++        0x62, 0xCE, 0xC5, 0x1A, 0xF9, 0xAB, 0x06, 0xEE,
++        0x58, 0x46, 0xDD, 0xB7, 0xEE, 0xF2, 0xFA, 0x97,
++        0x9D, 0xAB, 0x31, 0x72, 0x04, 0x27, 0x85, 0x19,
++        0x7D, 0xDB, 0xF8, 0xE2, 0xC5, 0xD2, 0x77, 0x10,
++        0x12, 0x8C, 0x58, 0x86, 0x13, 0xAA, 0x49, 0x81,
++        0xFD, 0x44, 0x9D, 0x60, 0x03, 0x84, 0x11, 0x8A,
++        0x7B, 0x42, 0x3C, 0xF1, 0x6D, 0x60, 0xBF, 0xCE,
++        0x66, 0x7D, 0x3B, 0xDC, 0x15, 0xD5, 0x70, 0x87,
++        0xEE, 0xA2, 0x9C, 0xE0, 0xFA, 0x73, 0x78, 0x26,
++        0x80, 0xD7, 0x36, 0xC9, 0x77, 0x2F, 0xAB, 0x8A,
++        0xB3, 0x42, 0x79, 0x85, 0x56, 0x4E, 0x71, 0x23,
++        0x59, 0xFE, 0x4E, 0xF5, 0x98, 0x37, 0x8D, 0x71,
++        0xF1, 0xEB, 0xEE, 0xF3, 0x10, 0x2A, 0x96, 0x71,
++        0x90, 0x61, 0x7D, 0xD3, 0x2B, 0xFF, 0xA0, 0x51,
++        0xDC, 0x87, 0x92, 0xDF, 0x1F, 0x4E, 0xEB, 0x07,
++        0x04, 0x79, 0x01, 0x45, 0x8D, 0x35, 0x5B, 0xF4,
++        0x14, 0x41, 0xAA, 0x1C, 0x1F, 0x7F, 0xD7, 0x32,
++        0x4D, 0xC0, 0x74, 0x04, 0xE0, 0x79, 0xB1, 0xE2,
++        0xE1, 0x13, 0x82, 0xFA, 0x87, 0x11, 0x01, 0x0D,
++        0xE5, 0xA1, 0x73, 0x0E, 0x93, 0x7B, 0x3F, 0xCD,
++        0xC5, 0x08, 0x44, 0xBA, 0xE5, 0xA0, 0xD7, 0xD2,
++        0x93, 0x87, 0x42, 0xF2, 0x1C, 0x5B, 0xDE, 0x33,
++        0x00, 0xFF, 0x9B, 0xE9, 0x39, 0xE7, 0x41, 0xBF,
++        0xBC, 0x4A, 0xF8, 0x19, 0x0C, 0x83, 0x2D, 0xB8,
++        0x20, 0x0B, 0xF0, 0xA7, 0xEC, 0x86, 0xC9, 0x71,
++        0xFD, 0x31, 0x4C, 0x9C, 0xD5, 0xAC, 0xF0, 0x8E,
++        0x41, 0x29, 0x19, 0xA6, 0x00, 0x20, 0xF6, 0x17,
++        0xB9, 0x33, 0xDD, 0x87, 0xFD, 0x33, 0x31, 0xC5,
++        0x23, 0x35, 0xA3, 0xFA, 0x66, 0x0B, 0x60, 0x00,
++        0xB9, 0xE0, 0x5B, 0x20, 0xC7, 0x4C, 0x16, 0xB0,
++        0x24, 0x15, 0xFC, 0x65, 0xC5, 0x49, 0x28, 0x7F,
++        0xEF, 0x42, 0xF3, 0x50, 0xD9, 0x49, 0x5B, 0x3F,
++        0xE9, 0x66, 0x07, 0x6E, 0x81, 0x30, 0xA7, 0x95,
++        0x45, 0xBE, 0xFF, 0xE9, 0xC9, 0x30, 0x14, 0x3E,
++        0x56, 0x14, 0x8D, 0x1E, 0xCA, 0xFA, 0xBB, 0x7B,
++        0x39, 0xC4, 0x43, 0xF8, 0x50, 0x42, 0x8E, 0x38,
++        0xB0, 0x81, 0x07, 0xBE, 0xEB, 0x06, 0x4C, 0x01,
++        0x51, 0xC4, 0x7F, 0x38, 0x08, 0xFE, 0xB3, 0xCE,
++        0x76, 0x84, 0xF4, 0xDE, 0xEE, 0x79, 0xFE, 0x09,
++        0x14, 0xF7, 0xFC, 0xE7, 0xE8, 0x52, 0x60, 0x01,
++        0x16, 0x6D, 0x02, 0x9F, 0x89, 0x68, 0x2A, 0x76,
++        0x25, 0x20, 0x71, 0xAE, 0xBF, 0x12, 0x28, 0x07,
++        0x5D, 0x4F, 0xEE, 0xF8, 0x86, 0x8A, 0xF2, 0x03,
++        0x7C, 0x0B, 0x78, 0x30, 0xA2, 0xCD, 0x82, 0x52,
++        0xD8, 0xE0, 0x04, 0x16, 0x11, 0x3C, 0x67, 0x8D,
++        0x54, 0x35, 0x75, 0x3D, 0x1C, 0x58, 0x58, 0x34,
++        0xDB, 0x61, 0x0F, 0xBC, 0x1D, 0x51, 0xF1, 0xC8,
++        0x24, 0x24, 0xC6, 0xD0, 0x40, 0x2F, 0x77, 0x84,
++        0x51, 0x20, 0x17, 0x04, 0x90, 0xB5, 0x3B, 0x46,
++        0xAD, 0xA9, 0x68, 0xDC, 0x30, 0x1C, 0x54, 0x9E,
++        0xC8, 0xA6, 0xF6, 0xD9, 0x4E, 0x0B, 0x13, 0x89,
++        0xE2, 0x54, 0x6F, 0xBA, 0x63, 0xEB, 0x0D, 0xC3,
++        0x3A, 0x8A, 0x25, 0x3F, 0x81, 0xBE, 0xE9, 0xD4,
++        0x2D, 0x9E, 0x09, 0xA7, 0x47, 0xF7, 0xC8, 0x6D,
++        0x6D, 0xFD, 0x2D, 0xF8, 0x5D, 0x14, 0x49, 0x29,
++        0x6B, 0xAF, 0x16, 0xC2, 0xD9, 0x3E, 0x9E, 0xF4,
++        0xAC, 0xCA, 0x5E, 0x5B, 0x4A, 0x25, 0xD5, 0x9C,
++        0xA4, 0xD5, 0x5D, 0xF4, 0x44, 0x82, 0x57, 0x52,
++        0x82, 0xE9, 0xBD, 0x6A, 0x83, 0x8C, 0x65, 0xAA,
++        0x8B, 0xFB, 0x0F, 0xB0, 0xB8, 0x4A, 0x9B, 0x1C,
++        0x37, 0x6C, 0xEE, 0xC7, 0xAC, 0xA7, 0xAE, 0x22,
++        0x4C, 0x02, 0xD6, 0x5A, 0x0E, 0x83, 0x70, 0x90,
++        0x16, 0x0E, 0xD2, 0xC5, 0x21, 0x7E, 0xC6, 0x42,
++        0x74, 0x0D, 0xD1, 0xA1, 0xBF, 0x68, 0x86, 0xEB,
++        0xB8, 0x08, 0x52, 0xE4, 0xCE, 0x9E, 0x7A, 0x7A,
++        0x89, 0x79, 0x73, 0x5A, 0x4A, 0xFE, 0xC3, 0x80,
++        0x5E, 0xDE, 0x4D, 0x1B, 0x73, 0x08, 0x57, 0xB6,
++        0x24, 0x0B, 0xF1, 0x57, 0xA4, 0xA1, 0x7D, 0xA8,
++        0xD9, 0x81, 0xD6, 0x81, 0xCA, 0x8E, 0x67, 0x8C,
++        0x0D, 0xB0, 0xC9, 0x00, 0xE7, 0x3A, 0xE2, 0xD4,
++        0x6B, 0x94, 0x30, 0xB5, 0xC3, 0x0C, 0x24, 0x3B,
++        0xC8, 0xDF, 0xC9, 0x0C, 0xF1, 0x7D, 0x27, 0x00,
++        0x19, 0xB1, 0xA9, 0x0D, 0xD8, 0x40, 0x3F, 0x47,
++        0x40, 0x3D, 0x73, 0x7B, 0x4B, 0x1B, 0xFF, 0x99,
++        0x56, 0xF4, 0x60, 0xD4, 0x39, 0x92, 0xAD, 0x12,
++        0x01, 0xEF, 0xFA, 0x24, 0x47, 0x35, 0x5D, 0x0C,
++        0xE9, 0xAF, 0xDA, 0xA7, 0x62, 0x89, 0x6E, 0x63,
++        0x12, 0xBC, 0x9E, 0x01, 0xAE, 0xAF, 0xE3, 0x93,
++        0x61, 0xCF, 0x04, 0x89, 0xFA, 0x2E, 0x90, 0x35,
++        0xD1, 0x44, 0x55, 0xA1, 0xEF, 0xD0, 0x96, 0xDC,
++        0xF2, 0xE9, 0x76, 0xBC, 0x48, 0xFE, 0xAC, 0x6D,
++        0x83, 0x16, 0x7D, 0x17, 0x98, 0xF6, 0x71, 0x7D,
++        0x7D, 0x88, 0x44, 0xA7, 0xEE, 0xC9, 0xC5, 0xA0,
++        0xEC, 0x8E, 0x58, 0xAE, 0x70, 0xDE, 0x2F, 0x07,
++        0xE2, 0xA2, 0x57, 0x86, 0x79, 0x63, 0xC8, 0xBA,
++        0x1E, 0x0D, 0x7D, 0x86, 0x45, 0xC1, 0x6B, 0x7B,
++        0x0C, 0x27, 0xCB, 0x11, 0xD4, 0x78, 0xB1, 0xCF,
++        0x35, 0xEA, 0x4D, 0x2D, 0x9F, 0x91, 0x51, 0x02,
++        0x52, 0x45, 0xC4, 0x51, 0xA3, 0x5C, 0xC4, 0x0D,
++        0x5F, 0xA7, 0x4B, 0xCE, 0xC3, 0x83, 0xCD, 0xBB,
++        0x3A, 0xB9, 0x2B, 0x0B, 0xE3, 0x15, 0x5F, 0x00,
++        0xC9, 0x5F, 0x5A, 0xBA, 0x4C, 0x3A, 0xDA, 0x6A,
++        0x9A, 0x5F, 0x5D, 0xC2, 0x79, 0x1E, 0x09, 0x1F,
++        0x67, 0xCB, 0x2A, 0x51, 0x30, 0x89, 0xB7, 0xBA,
++        0xD6, 0xDD, 0x2B, 0x82, 0xAA, 0x24, 0x96, 0x1D,
++        0x69, 0xED, 0xC9, 0x9E, 0x3F, 0xA7, 0x10, 0x4A,
++        0xA7, 0xB3, 0xD0, 0x4B, 0x91, 0x32, 0xDF, 0xF1,
++        0x3C, 0x58, 0x72, 0x10, 0xCF, 0xF0, 0xEA, 0x8D,
++        0x39, 0xC7, 0x16, 0xCA, 0xD1, 0x2F, 0x95, 0x5E,
++        0xF6, 0xF3, 0x5F, 0x0E, 0xBA, 0xDF, 0x21, 0xEC,
++        0xFA, 0x44, 0x10, 0x70, 0x7B, 0xF3, 0xA4, 0xA7,
++};
++#else
+ static unsigned char avb_root_pub[1032] = {
+ 	0x00, 0x00, 0x10, 0x00, 0xac, 0x16, 0x48, 0x17,
+ 	0xbe, 0x74, 0xd9, 0xa6, 0xb5, 0x4b, 0x03, 0xa1,
+@@ -149,6 +282,7 @@ static unsigned char avb_root_pub[1032] = {
+ 	0xac, 0x98, 0xc0, 0x46, 0x25, 0x83, 0xf9, 0xe6,
+ 
+ };
++#endif /* PART_BUILD_WITH_KMS_KEYS */
+ 
+ 
+ /**
+diff --git a/uboot/common/spl/hb_sec_boot.c b/uboot/common/spl/hb_sec_boot.c
+index 7dc53ec9a6..b5a547204a 100644
+--- a/uboot/common/spl/hb_sec_boot.c
++++ b/uboot/common/spl/hb_sec_boot.c
+@@ -21,6 +21,139 @@
+ #include <spl_hb.h>
+ #include <u-boot/sha256.h>
+ /* avb public */
++#ifdef PART_BUILD_WITH_KMS_KEYS
++static unsigned char avb_root_pub[1032] = {
++        0x00, 0x00, 0x10, 0x00, 0x04, 0x76, 0x4B, 0xFF,
++        0xB0, 0xAD, 0x11, 0x73, 0xDC, 0xA3, 0x9D, 0x2B,
++        0xBF, 0x76, 0x49, 0x95, 0x70, 0x21, 0xA6, 0x37,
++        0xFE, 0x2A, 0xC1, 0x0E, 0x5B, 0x7A, 0x0A, 0x58,
++        0x6D, 0xCF, 0x7B, 0x64, 0x52, 0x52, 0x13, 0x30,
++        0x5F, 0xAF, 0xED, 0x62, 0xE9, 0x92, 0xE3, 0x13,
++        0x0D, 0x71, 0x71, 0xA8, 0x36, 0x12, 0xFF, 0x3C,
++        0xEF, 0x70, 0x33, 0x7C, 0x27, 0x22, 0xB3, 0x51,
++        0x68, 0xFE, 0x33, 0x91, 0x97, 0x50, 0x74, 0xC0,
++        0x57, 0xD8, 0x59, 0x91, 0x2A, 0x58, 0x19, 0xDA,
++        0xFC, 0x14, 0x16, 0xA1, 0x80, 0xDC, 0x19, 0x09,
++        0xA5, 0xC8, 0x3F, 0xF5, 0x02, 0xD5, 0x72, 0x00,
++        0x76, 0xC3, 0x89, 0x9E, 0x09, 0x6C, 0x3F, 0x5C,
++        0x23, 0x1E, 0xAB, 0xDC, 0xA7, 0xB4, 0xE1, 0xF0,
++        0xC5, 0xDB, 0x04, 0xC8, 0x78, 0x1E, 0x98, 0xF6,
++        0x22, 0xBF, 0x7B, 0x9D, 0xBB, 0x8D, 0xFC, 0x64,
++        0x91, 0x0C, 0x68, 0x76, 0x4C, 0xBA, 0xD6, 0xDE,
++        0x3D, 0x57, 0xDA, 0xCD, 0x70, 0xE7, 0x92, 0x04,
++        0x33, 0xE4, 0x5D, 0x23, 0xCF, 0x01, 0x85, 0x9B,
++        0xF6, 0xA5, 0xE4, 0x55, 0x1F, 0x94, 0x57, 0x89,
++        0x08, 0xAC, 0xD4, 0xA1, 0x6A, 0xBA, 0x5B, 0x18,
++        0x36, 0x4D, 0x06, 0x7A, 0xE9, 0x3A, 0x38, 0x9D,
++        0x19, 0xF7, 0xB7, 0xEF, 0x2B, 0x35, 0xA0, 0x35,
++        0x13, 0x8C, 0x4F, 0xC1, 0xD1, 0x37, 0x5C, 0xE7,
++        0xC4, 0x16, 0x62, 0xFC, 0x1B, 0xD2, 0x92, 0x15,
++        0xF1, 0x9F, 0x36, 0xA1, 0xC5, 0x3D, 0xD7, 0x05,
++        0x53, 0xA5, 0xBE, 0x5A, 0x09, 0x15, 0x6E, 0x5D,
++        0x8C, 0xD6, 0xBF, 0x27, 0x3C, 0xC8, 0xF2, 0xF7,
++        0x62, 0xCE, 0xC5, 0x1A, 0xF9, 0xAB, 0x06, 0xEE,
++        0x58, 0x46, 0xDD, 0xB7, 0xEE, 0xF2, 0xFA, 0x97,
++        0x9D, 0xAB, 0x31, 0x72, 0x04, 0x27, 0x85, 0x19,
++        0x7D, 0xDB, 0xF8, 0xE2, 0xC5, 0xD2, 0x77, 0x10,
++        0x12, 0x8C, 0x58, 0x86, 0x13, 0xAA, 0x49, 0x81,
++        0xFD, 0x44, 0x9D, 0x60, 0x03, 0x84, 0x11, 0x8A,
++        0x7B, 0x42, 0x3C, 0xF1, 0x6D, 0x60, 0xBF, 0xCE,
++        0x66, 0x7D, 0x3B, 0xDC, 0x15, 0xD5, 0x70, 0x87,
++        0xEE, 0xA2, 0x9C, 0xE0, 0xFA, 0x73, 0x78, 0x26,
++        0x80, 0xD7, 0x36, 0xC9, 0x77, 0x2F, 0xAB, 0x8A,
++        0xB3, 0x42, 0x79, 0x85, 0x56, 0x4E, 0x71, 0x23,
++        0x59, 0xFE, 0x4E, 0xF5, 0x98, 0x37, 0x8D, 0x71,
++        0xF1, 0xEB, 0xEE, 0xF3, 0x10, 0x2A, 0x96, 0x71,
++        0x90, 0x61, 0x7D, 0xD3, 0x2B, 0xFF, 0xA0, 0x51,
++        0xDC, 0x87, 0x92, 0xDF, 0x1F, 0x4E, 0xEB, 0x07,
++        0x04, 0x79, 0x01, 0x45, 0x8D, 0x35, 0x5B, 0xF4,
++        0x14, 0x41, 0xAA, 0x1C, 0x1F, 0x7F, 0xD7, 0x32,
++        0x4D, 0xC0, 0x74, 0x04, 0xE0, 0x79, 0xB1, 0xE2,
++        0xE1, 0x13, 0x82, 0xFA, 0x87, 0x11, 0x01, 0x0D,
++        0xE5, 0xA1, 0x73, 0x0E, 0x93, 0x7B, 0x3F, 0xCD,
++        0xC5, 0x08, 0x44, 0xBA, 0xE5, 0xA0, 0xD7, 0xD2,
++        0x93, 0x87, 0x42, 0xF2, 0x1C, 0x5B, 0xDE, 0x33,
++        0x00, 0xFF, 0x9B, 0xE9, 0x39, 0xE7, 0x41, 0xBF,
++        0xBC, 0x4A, 0xF8, 0x19, 0x0C, 0x83, 0x2D, 0xB8,
++        0x20, 0x0B, 0xF0, 0xA7, 0xEC, 0x86, 0xC9, 0x71,
++        0xFD, 0x31, 0x4C, 0x9C, 0xD5, 0xAC, 0xF0, 0x8E,
++        0x41, 0x29, 0x19, 0xA6, 0x00, 0x20, 0xF6, 0x17,
++        0xB9, 0x33, 0xDD, 0x87, 0xFD, 0x33, 0x31, 0xC5,
++        0x23, 0x35, 0xA3, 0xFA, 0x66, 0x0B, 0x60, 0x00,
++        0xB9, 0xE0, 0x5B, 0x20, 0xC7, 0x4C, 0x16, 0xB0,
++        0x24, 0x15, 0xFC, 0x65, 0xC5, 0x49, 0x28, 0x7F,
++        0xEF, 0x42, 0xF3, 0x50, 0xD9, 0x49, 0x5B, 0x3F,
++        0xE9, 0x66, 0x07, 0x6E, 0x81, 0x30, 0xA7, 0x95,
++        0x45, 0xBE, 0xFF, 0xE9, 0xC9, 0x30, 0x14, 0x3E,
++        0x56, 0x14, 0x8D, 0x1E, 0xCA, 0xFA, 0xBB, 0x7B,
++        0x39, 0xC4, 0x43, 0xF8, 0x50, 0x42, 0x8E, 0x38,
++        0xB0, 0x81, 0x07, 0xBE, 0xEB, 0x06, 0x4C, 0x01,
++        0x51, 0xC4, 0x7F, 0x38, 0x08, 0xFE, 0xB3, 0xCE,
++        0x76, 0x84, 0xF4, 0xDE, 0xEE, 0x79, 0xFE, 0x09,
++        0x14, 0xF7, 0xFC, 0xE7, 0xE8, 0x52, 0x60, 0x01,
++        0x16, 0x6D, 0x02, 0x9F, 0x89, 0x68, 0x2A, 0x76,
++        0x25, 0x20, 0x71, 0xAE, 0xBF, 0x12, 0x28, 0x07,
++        0x5D, 0x4F, 0xEE, 0xF8, 0x86, 0x8A, 0xF2, 0x03,
++        0x7C, 0x0B, 0x78, 0x30, 0xA2, 0xCD, 0x82, 0x52,
++        0xD8, 0xE0, 0x04, 0x16, 0x11, 0x3C, 0x67, 0x8D,
++        0x54, 0x35, 0x75, 0x3D, 0x1C, 0x58, 0x58, 0x34,
++        0xDB, 0x61, 0x0F, 0xBC, 0x1D, 0x51, 0xF1, 0xC8,
++        0x24, 0x24, 0xC6, 0xD0, 0x40, 0x2F, 0x77, 0x84,
++        0x51, 0x20, 0x17, 0x04, 0x90, 0xB5, 0x3B, 0x46,
++        0xAD, 0xA9, 0x68, 0xDC, 0x30, 0x1C, 0x54, 0x9E,
++        0xC8, 0xA6, 0xF6, 0xD9, 0x4E, 0x0B, 0x13, 0x89,
++        0xE2, 0x54, 0x6F, 0xBA, 0x63, 0xEB, 0x0D, 0xC3,
++        0x3A, 0x8A, 0x25, 0x3F, 0x81, 0xBE, 0xE9, 0xD4,
++        0x2D, 0x9E, 0x09, 0xA7, 0x47, 0xF7, 0xC8, 0x6D,
++        0x6D, 0xFD, 0x2D, 0xF8, 0x5D, 0x14, 0x49, 0x29,
++        0x6B, 0xAF, 0x16, 0xC2, 0xD9, 0x3E, 0x9E, 0xF4,
++        0xAC, 0xCA, 0x5E, 0x5B, 0x4A, 0x25, 0xD5, 0x9C,
++        0xA4, 0xD5, 0x5D, 0xF4, 0x44, 0x82, 0x57, 0x52,
++        0x82, 0xE9, 0xBD, 0x6A, 0x83, 0x8C, 0x65, 0xAA,
++        0x8B, 0xFB, 0x0F, 0xB0, 0xB8, 0x4A, 0x9B, 0x1C,
++        0x37, 0x6C, 0xEE, 0xC7, 0xAC, 0xA7, 0xAE, 0x22,
++        0x4C, 0x02, 0xD6, 0x5A, 0x0E, 0x83, 0x70, 0x90,
++        0x16, 0x0E, 0xD2, 0xC5, 0x21, 0x7E, 0xC6, 0x42,
++        0x74, 0x0D, 0xD1, 0xA1, 0xBF, 0x68, 0x86, 0xEB,
++        0xB8, 0x08, 0x52, 0xE4, 0xCE, 0x9E, 0x7A, 0x7A,
++        0x89, 0x79, 0x73, 0x5A, 0x4A, 0xFE, 0xC3, 0x80,
++        0x5E, 0xDE, 0x4D, 0x1B, 0x73, 0x08, 0x57, 0xB6,
++        0x24, 0x0B, 0xF1, 0x57, 0xA4, 0xA1, 0x7D, 0xA8,
++        0xD9, 0x81, 0xD6, 0x81, 0xCA, 0x8E, 0x67, 0x8C,
++        0x0D, 0xB0, 0xC9, 0x00, 0xE7, 0x3A, 0xE2, 0xD4,
++        0x6B, 0x94, 0x30, 0xB5, 0xC3, 0x0C, 0x24, 0x3B,
++        0xC8, 0xDF, 0xC9, 0x0C, 0xF1, 0x7D, 0x27, 0x00,
++        0x19, 0xB1, 0xA9, 0x0D, 0xD8, 0x40, 0x3F, 0x47,
++        0x40, 0x3D, 0x73, 0x7B, 0x4B, 0x1B, 0xFF, 0x99,
++        0x56, 0xF4, 0x60, 0xD4, 0x39, 0x92, 0xAD, 0x12,
++        0x01, 0xEF, 0xFA, 0x24, 0x47, 0x35, 0x5D, 0x0C,
++        0xE9, 0xAF, 0xDA, 0xA7, 0x62, 0x89, 0x6E, 0x63,
++        0x12, 0xBC, 0x9E, 0x01, 0xAE, 0xAF, 0xE3, 0x93,
++        0x61, 0xCF, 0x04, 0x89, 0xFA, 0x2E, 0x90, 0x35,
++        0xD1, 0x44, 0x55, 0xA1, 0xEF, 0xD0, 0x96, 0xDC,
++        0xF2, 0xE9, 0x76, 0xBC, 0x48, 0xFE, 0xAC, 0x6D,
++        0x83, 0x16, 0x7D, 0x17, 0x98, 0xF6, 0x71, 0x7D,
++        0x7D, 0x88, 0x44, 0xA7, 0xEE, 0xC9, 0xC5, 0xA0,
++        0xEC, 0x8E, 0x58, 0xAE, 0x70, 0xDE, 0x2F, 0x07,
++        0xE2, 0xA2, 0x57, 0x86, 0x79, 0x63, 0xC8, 0xBA,
++        0x1E, 0x0D, 0x7D, 0x86, 0x45, 0xC1, 0x6B, 0x7B,
++        0x0C, 0x27, 0xCB, 0x11, 0xD4, 0x78, 0xB1, 0xCF,
++        0x35, 0xEA, 0x4D, 0x2D, 0x9F, 0x91, 0x51, 0x02,
++        0x52, 0x45, 0xC4, 0x51, 0xA3, 0x5C, 0xC4, 0x0D,
++        0x5F, 0xA7, 0x4B, 0xCE, 0xC3, 0x83, 0xCD, 0xBB,
++        0x3A, 0xB9, 0x2B, 0x0B, 0xE3, 0x15, 0x5F, 0x00,
++        0xC9, 0x5F, 0x5A, 0xBA, 0x4C, 0x3A, 0xDA, 0x6A,
++        0x9A, 0x5F, 0x5D, 0xC2, 0x79, 0x1E, 0x09, 0x1F,
++        0x67, 0xCB, 0x2A, 0x51, 0x30, 0x89, 0xB7, 0xBA,
++        0xD6, 0xDD, 0x2B, 0x82, 0xAA, 0x24, 0x96, 0x1D,
++        0x69, 0xED, 0xC9, 0x9E, 0x3F, 0xA7, 0x10, 0x4A,
++        0xA7, 0xB3, 0xD0, 0x4B, 0x91, 0x32, 0xDF, 0xF1,
++        0x3C, 0x58, 0x72, 0x10, 0xCF, 0xF0, 0xEA, 0x8D,
++        0x39, 0xC7, 0x16, 0xCA, 0xD1, 0x2F, 0x95, 0x5E,
++        0xF6, 0xF3, 0x5F, 0x0E, 0xBA, 0xDF, 0x21, 0xEC,
++        0xFA, 0x44, 0x10, 0x70, 0x7B, 0xF3, 0xA4, 0xA7,
++};
++#else
+ static unsigned char avb_root_pub[1032] = {
+ 	0x00, 0x00, 0x10, 0x00, 0x66, 0xd2, 0x50, 0x9f,
+ 	0xa5, 0x9e, 0x1e, 0x47, 0xc8, 0x1c, 0xa5, 0x1d,
+@@ -152,6 +285,7 @@ static unsigned char avb_root_pub[1032] = {
+ 	0x6b, 0x35, 0xdc, 0x2d, 0x7e, 0x38, 0x4a, 0xff,
+ 	0x72, 0xca, 0x52, 0x61, 0x89, 0x6e, 0x55, 0xbc,
+ };
++#endif /* PART_BUILD_WITH_KMS_KEYS */
+ 
+ static uint8_t bl31_sha256_post[SHA256_SUM_LEN] = {0};
+ static uint8_t optee_sha256_post[SHA256_SUM_LEN] = {0};

@@ -23,7 +23,7 @@
                             <SD GID="role">PHM</SD>
                             <SDG GID="dependencies">
                               <SD GID="RUNNING">arapipcd</SD>
-                              <SD GID="RUNNING">dlt_daemon</SD>
+                              <!-- <SD GID="RUNNING">dlt_daemon</SD> -->
                             </SDG>
                           </SDG>
                         </SDGS>
@@ -77,7 +77,7 @@
                         </PROCESS-TO-MACHINE-MAPPING>
                       </PROCESS-TO-MACHINE-MAPPINGS>
                     </PROCESS-TO-MACHINE-MAPPING-SET>
-                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <!-- <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
                       <SHORT-NAME>rb_phmd_LogChannelMapping_Fcty</SHORT-NAME>
                       <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/PHM/Phm_Factory_LogContext</DLT-CONTEXT-REF>
                       <DLT-LOG-SINK-REFS>
@@ -117,7 +117,7 @@
                       <SHORT-NAME>DltApplication_PHMTorb_phmdMapping</SHORT-NAME>
                       <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/RB/VRTE/Machines/FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu/DltApplication_PHM</DLT-APPLICATION-REF>
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_phmd</PROCESS-REF>
-                    </DLT-APPLICATION-TO-PROCESS-MAPPING>
+                    </DLT-APPLICATION-TO-PROCESS-MAPPING> -->
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -138,10 +138,10 @@
                           <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                           <VALUE>/opt/vrte/saf-aap-platform-health-management/etc/ecu-cfg</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
-                        <TAG-WITH-OPTIONAL-VALUE>
+                        <!-- <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>DLT_PIPE_DIR</KEY>
                           <VALUE>/data/vrte_dlt</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE> -->
                       </ENVIRONMENT-VARIABLES>
                       <SCHEDULING-POLICY>SCHED_FIFO</SCHEDULING-POLICY>
                       <SCHEDULING-PRIORITY>21</SCHEDULING-PRIORITY>

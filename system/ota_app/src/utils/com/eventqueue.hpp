@@ -61,13 +61,13 @@ public:
     /// Virtual destructor
     virtual ~EventQueue() = default;
 
-    void send(T&& _data)
+    void send(T&& data)
     {
         std::unique_lock<std::mutex> lk(m_mutexCond);
         /* PRQA S 5019 EOF #RB_DEVIATION_PJ-W3_certcppcm_5019 */
         m_condEnq.wait(lk, [this]() -> bool { return ((m_queue.size() != m_max) || m_endflag); });  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
         if (!m_endflag) {
-            Enqueue(std::forward<decltype(_data)>(_data)); /*PRQA S 3845 EOF*/
+            Enqueue(std::forward<T>(data)); /*PRQA S 3845 EOF*/
             m_condDeq.notify_one();
         }
     }

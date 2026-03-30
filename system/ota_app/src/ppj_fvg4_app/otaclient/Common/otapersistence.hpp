@@ -35,7 +35,7 @@ namespace bsw
 namespace otaclient
 {
 using bosch::bsw::swupdate::per::Persistence;
-static const String TRANSFERID_DELIM = " ";
+const String TRANSFERID_DELIM = " ";
 
 class OtaPersistence
 {

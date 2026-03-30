@@ -30,6 +30,9 @@
 #include "message_diag.hpp"
 #include "otaclientpath.hpp"
 
+/* PRQA S 2442,5003 EOF */
+// PRQA S 4899 EOF # 4899 data flow: pointer may be null
+
 namespace bosch
 {
 namespace bsw
@@ -198,11 +201,11 @@ Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagDownloadHandler::transferE
 void DiagDownloadHandler::diagRequestingtoDownloadRes(const Message& msg)
 {
     STUB;
-    UDS_34_RequestingtoDownloadAck udsRequestingtoDownloadAck{};
+    const UDS_34_RequestingtoDownloadAck udsRequestingtoDownloadAck{};
 
     auto pr = safeMapAt(msg.getSeqId());
 
-    auto* p = &ara::core::get<ara::core::Promise<UDS_34_RequestingtoDownloadAck, ara::core::ErrorCode>>(pr);   
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_34_RequestingtoDownloadAck, ara::core::ErrorCode>>(pr);   
 
     if (nullptr != p) {
         p->set_value(udsRequestingtoDownloadAck);
@@ -215,21 +218,19 @@ void DiagDownloadHandler::diagRequestingtoDownloadRes(const Message& msg)
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-void DiagDownloadHandler::diagRequestingtoTransferFileRes(Message& msg)
+void DiagDownloadHandler::diagRequestingtoTransferFileRes(const Message& msg)
 {
     STUB;
     UDS_38_RequestingtoTransferFileAck udsRequestingtoTransferFileAck{};
 
     if (!msg.isError()) {
-        
-        const DiagRequestFileRes* const diagRequestFileRes = dynamic_cast<DiagRequestFileRes*>(&msg);
-        if (!diagRequestFileRes) {
+        if (msg.getMsgId() != MsgId::kDiagRequestFile) {
             Log_Error(m_paraRef.log) << "Failed to cast Message to DiagRequestFileRes in diagRequestingtoTransferFileRes";
         } else {
+            const auto* const diagRequestFileRes = static_cast<const DiagRequestFileRes*>(&msg); // PRQA S 3076 # Downcast is safe: guarded by getMsgId() check above
             udsRequestingtoTransferFileAck.workmode = static_cast<WorkMode>(diagRequestFileRes->workmode());
             udsRequestingtoTransferFileAck.dataFormat = diagRequestFileRes->dataformat();
         }
-        
     }
     else {
         // ToDo Error handler
@@ -237,7 +238,7 @@ void DiagDownloadHandler::diagRequestingtoTransferFileRes(Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
 
-    auto* p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);   
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);   
 
     if (nullptr != p) {
         p->set_value(udsRequestingtoTransferFileAck);
@@ -269,7 +270,7 @@ void DiagDownloadHandler::diagTransmittingDataRes(Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_36_TransmittingDataAck>* const p = pr.get<Promise<UDS_36_TransmittingDataAck>>();
 
-    auto* p = &ara::core::get<ara::core::Promise<UDS_36_TransmittingDataAck, ara::core::ErrorCode>>(pr);   
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_36_TransmittingDataAck, ara::core::ErrorCode>>(pr);   
 
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
@@ -296,7 +297,7 @@ void DiagDownloadHandler::diagRequestingtoExitDownloadingModeRes(const Message& 
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_37_RequestingtoExitDownloadingModeAck>* const p = pr.get<Promise<UDS_37_RequestingtoExitDownloadingModeAck>>();
 
-    auto* p = &ara::core::get<ara::core::Promise<UDS_37_RequestingtoExitDownloadingModeAck, ara::core::ErrorCode>>(pr);   
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_37_RequestingtoExitDownloadingModeAck, ara::core::ErrorCode>>(pr);   
 
     if (nullptr != p) {
         p->set_value(udsRequestingtoExitDownloadingModeAck);

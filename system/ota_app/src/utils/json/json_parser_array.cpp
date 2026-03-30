@@ -16,8 +16,8 @@
 //*******************************************************************************/
 
 #include "inc/json_parser_array.h"
-#include "inc/json_parser_value.h"
 #include "inc/json_parser_whitespace.h"
+// PRQA S 3137 EOF # JSON_VALUE_CHAR is a char constant used as factory key
 
 namespace bosch
 {
@@ -60,22 +60,22 @@ JsonError JsonParserArrayItem::parse(JsonInputInterface& input) noexcept
     }
     if (JSON_NO_ERROR == parse_char_no_store<'['>(input)) {
         char c = '\0';
-        JsonError error = m_parser.get_first_char_after_whiterspace(input, c);
-        if (JSON_NO_ERROR != error) {
-            return error;
+        const JsonError wsError = m_parser.get_first_char_after_whiterspace(input, c);
+        if (JSON_NO_ERROR != wsError) {
+            return wsError;
         }
         if (c == ']') {
             return finish_array();
         }
         input.unget();
         do {
-            auto value_item = m_parser.create(JSON_VALUE_CHAR);
+            JsonParserBaseItem* const value_item = m_parser.create(JSON_VALUE_CHAR);
             if (nullptr == value_item) {
                 return JSON_OUT_OF_MEMORY;
             }
-            JsonError error = value_item->parse(input);
-            if (error != JSON_NO_ERROR) {
-                return error;
+            const JsonError parseError = value_item->parse(input);
+            if (parseError != JSON_NO_ERROR) {
+                return parseError;
             }
             if (!value_item->destroy()) {
                 return JSON_MEMORY_ERROR;

@@ -119,9 +119,9 @@ public:
         return m_seqId;
     }
 
-    void setSeqId(const SeqId _seqId)
+    void setSeqId(const SeqId seqId)
     {
-        m_seqId = _seqId;
+        m_seqId = seqId;
     }
 
     virtual MsgType getMsgType() const
@@ -139,9 +139,9 @@ public:
         return m_eventInfo.getSrcId();
     }
 
-    void setSrcId(const SrcEventId _id)
+    void setSrcId(const SrcEventId id)
     {
-        m_eventInfo.setSrcId(_id);
+        m_eventInfo.setSrcId(id);
     }
 
     /* PRQA S 2107 EOF #RB_DEVIATION_PJ-W3_qacpp_2107 */

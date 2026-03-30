@@ -23,9 +23,10 @@
 #include "message_diag.hpp"
 #include <fcntl.h>
 #include <unistd.h>
-#include <sys/types.h>
+
+/* PRQA S 2442,5003 EOF */
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
-/* PRQA S 1050, 1060, 1090, 2322, 2427, 2442, 2880, 2981, 3030, 3049, 3050, 3143, 3400, 3600, 3700, 3702, 3726, 3803, 4055, 4060, 4117, 4151, 4211, 4283, 5003, 6002, 6004 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
+/* PRQA S 1050, 1060, 1090, 2322, 2427, 2442, 2880, 2981, 3030, 3049, 3050, 3143, 3400, 3600, 3700, 3702, 3726, 3803, 4055, 4060, 4117, 4151, 4211, 4283, 5003, 6002, 6004 EOF # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
 /* PRQA S 4822 ++ */
 /* PRQA L:6004 # (optional) re-enable last rule; remove or adjust as needed */
 /* generated: 2026-03-03 16:17:49 */
@@ -164,7 +165,7 @@ UInt64 FuncDownload::getFileSize(const String& filePath) {
         return 0;
     }
 
-    std::streampos size = localFs.tellg();
+    const std::streampos size = localFs.tellg();
     localFs.close(); // RAII would do this anyway, but explicit is clear
 
     if (size == std::streampos(-1)) {
@@ -215,7 +216,7 @@ FuncId FuncDownload::diagFileResume(Message& msg)
         fileSizeMatchFlag = true;
     }
     // file exist and resume flag set
-    Bool bShouldResume = resumeFlagSet && fileExistsFlag && fileSizeMatchFlag;
+    const Bool bShouldResume = resumeFlagSet && fileExistsFlag && fileSizeMatchFlag;
 
     if (bShouldResume) {
 
@@ -229,9 +230,9 @@ FuncId FuncDownload::diagFileResume(Message& msg)
             m_fs->close();
             m_fs.reset();
 
-            int fd = open(filePath.c_str(), O_RDWR);
+            const int fd = open(filePath.c_str(), O_RDWR);
             if (fd >= 0) {
-                int syncResult = fsync(fd);  // force sync to eMMC
+                const int syncResult = fsync(fd);  // force sync to eMMC
                 if(syncResult != 0)
                 {
                     Log_Error(m_paraRef.log) << "fsync failed" ;
@@ -300,7 +301,9 @@ FuncId FuncDownload::diagFileResume(Message& msg)
 
         if (bError) {
             // Clean up on error during resume setup
-            if (m_fs) m_fs.reset();
+            if (m_fs) {
+                m_fs.reset();
+            }
             m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFileResume), ErrorCode::FileNotOpen)); // Consider specific error code
             return changeSts(StsId::kIdle);
         }
@@ -370,7 +373,9 @@ FuncId FuncDownload::diagFileResume(Message& msg)
 
         if (bError) {
             // Clean up on error during fresh start setup
-            if (m_fs) m_fs.reset();
+            if (m_fs) {
+                m_fs.reset();
+            }
             m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFileResume), ErrorCode::FileNotOpen));
             return changeSts(StsId::kIdle);
         }

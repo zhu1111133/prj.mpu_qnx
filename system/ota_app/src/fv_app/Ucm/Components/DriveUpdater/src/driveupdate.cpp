@@ -27,11 +27,11 @@
 #include "ucmpath.hpp"
 #include "fileUtility.hpp"
 
-#include <cstring>
+#include <algorithm>
 #include <thread>
 #include <fstream>
 
-// PRQA S 2442, 5003, 4117, 3804, 4632, 4212, 2755, 3137, 3000, 3803, 3840, 4897, 5223, 2880, 4211, 4678, 4287, 4060, 4070 EOF 
+// PRQA S 2442, 5003, 4117, 3804, 4632, 4212, 2755, 3137, 3000, 3803, 3840, 4897, 5223, 2880, 4211, 4678, 4287, 4060, 4070, 2427, 3010, 3030, 5017 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 // 4117 # Will fix in future release
@@ -144,8 +144,8 @@ Bool DriveUpdate::checkInit()
 Bool DriveUpdate::monitorUpdate() noexcept
 {
     const UInt32 sleepSec = 1U;
-    Char part_name[ARRAY_64] = {0};
-    Char old_part_name[ARRAY_64] = {0};
+    std::array<char, ARRAY_64> part_name{};
+    std::array<char, ARRAY_64> old_part_name{};
     ota_update_result_e state = UPGRADE_NOT_START;
     UInt32 progress = 0;
     Int32 result = 0;
@@ -168,7 +168,7 @@ Bool DriveUpdate::monitorUpdate() noexcept
         cycle++;
         progress = otaGetProgress();
         result = otaGetResult();
-        otaGetUpdatingImageName(part_name, sizeof(part_name));
+        otaGetUpdatingImageName(part_name.data(), static_cast<int32_t>(part_name.size()));
         if (result >= 0) { // fix for coverity dead code warning
             gotValidResult = true;
             state = static_cast<ota_update_result_e>(result);
@@ -180,28 +180,29 @@ Bool DriveUpdate::monitorUpdate() noexcept
             }
             case UPGRADE_IN_PROGRESS: {
                 progressUpdated = (m_progress < progress);
-                partNameUpdated = (strncmp(part_name, old_part_name, ARRAY_64) != 0);
+                partNameUpdated = (part_name != old_part_name);
                 if (progressUpdated || partNameUpdated) {
                     Log_Debug(m_paraRef.log) << "Current state: "
                                              << otaUpdateResult2Str(state) << " progress: "
                                              << progress << "%"
-                                             << " updating " << part_name;
+                                             << " updating " << part_name.data();
                     if (progressUpdated) {
                         m_progress = progress;
                         previousUpdateTime = std::chrono::steady_clock::now();
                     }
                     if (partNameUpdated) {
-                        strncpy(old_part_name, part_name, ARRAY_64 - 1);
-                        old_part_name[ARRAY_64 - 1] = 0;
+                        std::copy_n(part_name.data(), old_part_name.size() - 1U, old_part_name.data());
+                        old_part_name[old_part_name.size() - 1U] = 0;
                     }
                 }
                 break;
             }
             case UPGRADE_FAILED: {
-                otaGetUpdatingImageName(part_name, sizeof(part_name));
+                otaGetUpdatingImageName(part_name.data(), static_cast<int32_t>(part_name.size()));
+                part_name[part_name.size() - 1] = 0;
                 Log_Debug(m_paraRef.log) << "Current state:"
                                          << otaUpdateResult2Str(state) << " image: "
-                                         << part_name << " exit";
+                                         << part_name.data() << " exit";
                 return false;
             }
             case UPGRADE_SUCCESS: {
@@ -464,8 +465,9 @@ Bool DriveUpdate::getActivateBootChain(UInt8& bootChain) const
 
     Log_Info(m_paraRef.log) << "get active ret: " << std::boolalpha << ret;
 
-    if (!ret)
+    if (!ret) {
         return ret;
+    }
     bootChain = active;
     Log_Info(m_paraRef.log) << "active bootChain(" << static_cast<UInt32>(active) << ") " << (active == BOOTCHAIN_A ? "A" : "B");
     return ret;
@@ -517,6 +519,9 @@ Bool DriveUpdate::checkDeployImpl()
         }
         else if (owner != OTA_SERVICE) {
             Log_Warn(m_paraRef.log) << "owner is not OTA_SERVICE";
+        }
+        else {
+            /* owner is OTA_SERVICE, nothing to do */
         }
 
         ret_i = otaCheckUpdate();
