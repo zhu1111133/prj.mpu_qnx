@@ -315,7 +315,7 @@ void DiagUploadHandler::slaveFileTransferUploadRes(Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
     /* PRQA S 5003, S 2442 # RB_DEVIATION_ARA_CORE_INTERNAL_LAMBDA */
-    auto* p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);  
     if (nullptr != p) {
         p->set_value(udsReadFileAck);
         safeMapErase(msg.getSeqId());
@@ -354,7 +354,7 @@ void DiagUploadHandler::slaveFileTransferDataRes(Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_36_TransmittingDataAck>* const p = pr.get<Promise<UDS_36_TransmittingDataAck>>();
     /* PRQA S 5003, S 2442 # RB_DEVIATION_ARA_CORE_INTERNAL_LAMBDA */
-    auto* p = &ara::core::get<ara::core::Promise<UDS_36_TransmittingDataAck, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_36_TransmittingDataAck, ara::core::ErrorCode>>(pr);  
     if (nullptr != p) {
         p->set_value(udsTransmittingDataAck);
         safeMapErase(msg.getSeqId());
@@ -387,7 +387,7 @@ void DiagUploadHandler::slaveFileTransferExitRes(Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_37_RequestingtoExitDownloadingModeAck>* const p = pr.get<Promise<UDS_37_RequestingtoExitDownloadingModeAck>>();
     /* PRQA S 5003, S 2442 # RB_DEVIATION_ARA_CORE_INTERNAL_LAMBDA */
-    auto* p = &ara::core::get<ara::core::Promise<UDS_37_RequestingtoExitDownloadingModeAck, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_37_RequestingtoExitDownloadingModeAck, ara::core::ErrorCode>>(pr);  
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         p->set_value(udsExitModeAck);

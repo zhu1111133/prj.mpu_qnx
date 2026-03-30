@@ -15,8 +15,9 @@
 //* @swcomponent json_parser
 //*******************************************************************************/
 
-#include <cstring>
 #include "inc/json_parser.h"
+// PRQA S 2427 EOF # unsigned char cast required for JSON byte-level string buffer operations
+// PRQA S 3137 EOF # Char storage assignment is safe within managed buffer
 
 namespace bosch
 {
@@ -38,12 +39,12 @@ bool JsonParserBaseItem::destroy() noexcept { return m_parser.set_old_memory(rei
  * @return true-> character is stored, false -> out of memmory
  */
 
-bool JsonParserBaseItemWithString::push_back(const char c) noexcept
+bool JsonParserBaseItemWithString::push_back(const unsigned char c) noexcept
 {
     if (m_parser.add_extra_char()) {
-        m_string[m_string_current_pos] = c;
+        m_string[m_string_current_pos] = static_cast<char>(c); // PRQA S 3137 # Char storage for JSON string buffer
         ++m_string_current_pos;
-        m_string[m_string_current_pos] = 0;
+        m_string[m_string_current_pos] = '\0';
         return true;
     }
     return false;

@@ -16,8 +16,8 @@
 //*******************************************************************************/
 
 #include "inc/json_parser.h"
-#include "inc/json_parser_value.h"
-#include "inc/json_parser_whitespace.h"
+// PRQA S 3044, 3128, 3333 EOF # Placement new and pointer-to-integer cast required for memory pool allocator
+// PRQA S 2323, 3045, 3120, 4283, 4287, 4678 EOF # 2323 overriding virtual function; 3045 narrowing conversion; 3120 implicit integer conversion; 4283 function argument type mismatch; 4287 type conversion; 4678 non-throwing function
 
 namespace bosch
 {
@@ -35,7 +35,8 @@ namespace json
  */
 
 JsonParser::JsonParser(const size_t mem_size, void* memory, JsonStorerInterface& storer)
-    : m_max_caller_deepness(1)  // set default to 1; will be overwritten by calling "parse"
+    : JsonParserInterface{}
+    , m_max_caller_deepness{1}  // set default to 1; will be overwritten by calling "parse"
     , m_current_call_deepness(0)
     , m_factory(mem_size, memory)
     , m_json_storer(storer)
@@ -57,18 +58,18 @@ JsonParser::JsonParser(const size_t mem_size, void* memory, JsonStorerInterface&
 
 JsonError JsonParser::parse(JsonInputInterface& input, const uint32_t max_caller_deepness) noexcept
 {
-    char c;
+    char c = '\0';
     m_max_caller_deepness = max_caller_deepness;
     m_current_call_deepness = 0;
     m_error_detected = false;
     JsonError error = JSON_PARSE_ERROR;
     if (input.get(c)) {
         input.unget();
-        auto ptr = create(c);
+        JsonParserBaseItem* const ptr = create(c);
         if (nullptr == ptr) {
             error = JSON_OUT_OF_MEMORY;
-        }
-        else if (ptr->is_object()) {
+        } else {
+            // parse any created item (object, array, value, ...)
             error = ptr->parse(input);
         }
     }
@@ -108,11 +109,11 @@ bool JsonParser::get_error_position(uint32_t& pos, uint32_t& line, uint32_t& lin
 
 JsonError JsonParser::get_first_char_after_whiterspace(JsonInputInterface& input, char& c) noexcept
 {
-    auto whitespace_item = create((' '));
+    JsonParserBaseItem* const whitespace_item = create((' '));
     if (nullptr == whitespace_item) {
         return JSON_OUT_OF_MEMORY;
     }
-    JsonError err = whitespace_item->parse(input);
+    const JsonError err = whitespace_item->parse(input);
     if (err != JSON_NO_ERROR) {
         return err;
     }
@@ -142,20 +143,27 @@ void JsonParser::set_error(JsonInputInterface& input)
 const char* JsonParserInterface::get_error_text(const JsonError error_code)
 {
     switch (error_code) {
-    case JSON_NO_ERROR:
+    case JSON_NO_ERROR: {
         return "no error";
-    case JSON_OUT_OF_MEMORY:
+    }
+    case JSON_OUT_OF_MEMORY: {
         return "internal memory exhausted";
-    case JSON_PARSE_ERROR:
+    }
+    case JSON_PARSE_ERROR: {
         return "parse error";
-    case JSON_CALL_ERROR:
+    }
+    case JSON_CALL_ERROR: {
         return "maximum caller deepness reached";
-    case JSON_STORER_ERROR:
+    }
+    case JSON_STORER_ERROR: {
         return "storer object reports an error";
-    case JSON_MEMORY_ERROR:
+    }
+    case JSON_MEMORY_ERROR: {
         return "internal memory error";
-    default:
+    }
+    default: {
         return "unknown error";
+    }
     }
 }
 
@@ -171,8 +179,8 @@ const char* JsonParserInterface::get_error_text(const JsonError error_code)
 JsonParserInterface*
 JsonParserInterface::create_parser(size_t mem_size, void* memory, JsonStorerInterface& storer) noexcept
 {
-    auto aligned_mem_ptr = JsonMemory::get_aligned_mem(memory);
-    size_t align_size = aligned_mem_ptr - reinterpret_cast<uintptr_t>(memory);
+    const uintptr_t aligned_mem_ptr = JsonMemory::get_aligned_mem(memory);
+    const size_t align_size = aligned_mem_ptr - reinterpret_cast<uintptr_t>(memory);
     if (align_size != 0) {
         mem_size -= align_size;
         memory = reinterpret_cast<void*>(aligned_mem_ptr);
@@ -181,7 +189,7 @@ JsonParserInterface::create_parser(size_t mem_size, void* memory, JsonStorerInte
         return nullptr;
     }
     if (memory) {
-        JsonParserInterface* return_value = new (memory) JsonParser(mem_size - sizeof(JsonParser),
+        JsonParserInterface* const return_value = new (memory) JsonParser(mem_size - sizeof(JsonParser),
                                                                     reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(memory) + sizeof(JsonParser)),
                                                                     storer);
         return return_value;

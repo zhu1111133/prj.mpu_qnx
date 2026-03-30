@@ -42,6 +42,16 @@ protected:
     class UUIDMember
     {
     public:
+        UUIDMember() noexcept
+            : m_timeLow{}
+            , m_timeMid{}
+            , m_timeHiAndVersion{}
+            , m_clockSeqHiAndReserved{0}
+            , m_clockSeqLow{0}
+            , m_node{}
+        {
+        }
+
         /// \brief Getter for the private member m_timeLow
         ///
         /// \return m_timeLow private member as reference
@@ -100,6 +110,8 @@ protected:
     union UUIDType
     {
     public:
+        UUIDType() noexcept : m_id{} {}
+
         /// \brief Getter for the private member m_id
         ///
         /// \return m_id private member as reference
