@@ -40,8 +40,8 @@
                   <ADMIN-DATA>
                     <SDGS>
                       <SDG GID="VRTE">
-                        <SD GID="uid">0</SD>
-                        <SD GID="gid">0</SD>
+                        <SD GID="uid">2025</SD>
+                        <SD GID="gid">2025</SD>
                       </SDG>
                     </SDGS>
                   </ADMIN-DATA>
@@ -85,7 +85,7 @@
                         </TAG-WITH-OPTIONAL-VALUE>
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>DLT_PIPE_DIR</KEY>
-                          <VALUE>/data/</VALUE>
+                          <VALUE>/data/vrte_dlt</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
                       </ENVIRONMENT-VARIABLES>
                       <PROCESS-ARGUMENTS>
