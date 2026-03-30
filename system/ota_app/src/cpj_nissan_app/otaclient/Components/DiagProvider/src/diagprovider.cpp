@@ -1068,6 +1068,22 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::BackToIdle: 
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::CancelFOTASequence: 
         {
+            if (m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kIdle ||
+                m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kErrorDetected ||
+                m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kUpdateErrorDetected)
+            {
+                Log_Info(m_paraRef.log) << "Cancel accepted in state " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus) << ", returning to kIdle";
+                m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
+                Promise<RID_02A0_FotaStatus_StartAck> p;
+                Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+                p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
+                                                         static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)});
+
+                // for debugging only
+                m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanBackToIdleReq>());
+                return f;
+            }
+
             m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
             Log_Info(m_paraRef.log) << "Trigger FuncCancelAsRevertReq via FunctionManager";
             Promise<RID_02A0_FotaStatus_StartAck> p;
