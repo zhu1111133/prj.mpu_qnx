@@ -365,3 +365,123 @@ TEST(JsonParserTest, ParseExceedsMaxDepthArray)
     JsonInputIStream input(ss);
     EXPECT_NE(parser->parse(input, 2), JSON_NO_ERROR);
 }
+
+TEST(JsonParserTest, ParseJsonWithCarriageReturnWhitespace)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+
+    std::istringstream ss("{\"key\"\r:\r\"value\"}");
+    JsonInputIStream input(ss);
+    EXPECT_EQ(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseJsonWithTabWhitespace)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+
+    std::istringstream ss("{\"key\"\t:\t\"value\"}");
+    JsonInputIStream input(ss);
+    EXPECT_EQ(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseJsonWithMixedWhitespace)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+
+    std::istringstream ss("{ \r\n\t \"key\" \r\n\t : \r\n\t \"value\" \r\n\t }");
+    JsonInputIStream input(ss);
+    EXPECT_EQ(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseNumbersDigits5Through9)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+
+    std::istringstream ss(R"({"a":5,"b":6,"c":7,"d":8,"e":9})");
+    JsonInputIStream input(ss);
+    EXPECT_EQ(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseNumberStartingWith5)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+
+    std::istringstream ss(R"({"val":567})");
+    JsonInputIStream input(ss);
+    EXPECT_EQ(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseNumberStartingWith9)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+
+    std::istringstream ss(R"({"val":987654})");
+    JsonInputIStream input(ss);
+    EXPECT_EQ(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseEmptyInput)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+
+    std::istringstream ss("");
+    JsonInputIStream input(ss);
+    EXPECT_NE(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseWhitespaceOnlyInput)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+
+    std::istringstream ss("   \r\n\t   ");
+    JsonInputIStream input(ss);
+    EXPECT_NE(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseJsonWithTrailingWhitespace)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+
+    std::istringstream ss("{\"key\":\"value\"}   \r\n\t   ");
+    JsonInputIStream input(ss);
+    EXPECT_EQ(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseJsonWithOnlyTrailingWhitespaceNoOtherChars)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+
+    std::istringstream ss("{\"a\":1}                              ");
+    JsonInputIStream input(ss);
+    EXPECT_EQ(parser->parse(input, 10), JSON_NO_ERROR);
+}
