@@ -93,7 +93,7 @@ stages:
                 "definition": {
                   "id": DEFINITION_ID_PLACEHOLDER
                 },
-                "sourceBranch": "refs/heads/develop",
+                "sourceBranch": "refs/heads/main",
                 "templateParameters": {
                   "ctConfPaths": "https://portal-fastdx.cs.boschdevcloud.com/api/shares/configfolders:6938184262e63b863fe76398:remote:latest",
                   "ciParams": "COMPONENT: nightly\nSTATUS: nightly\nHW_VERSION: EV5.0\nSW_VERSION: nightly_develop\nARTIFACTORY_PATH: ARTIFACT_URL\nCOMMIT_HASH: 1234"
