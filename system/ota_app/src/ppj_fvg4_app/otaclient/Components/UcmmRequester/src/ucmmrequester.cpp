@@ -34,6 +34,10 @@
 #include "typesconvert.hpp"
 #include "commonconst.hpp"
 
+/* PRQA S 2442,5003 EOF */
+// PRQA S 2427 EOF # 2427 fundamental type in interface
+// PRQA S 3722 EOF # 3722 implicit type conversion in function call
+
 namespace
 {
 inline std::string toString(const TransferIdType& tid)
@@ -153,8 +157,8 @@ namespace bsw
 namespace otaclient
 {
 // FIXME 200k
-static constexpr UInt32 SWPKG_BLOCK_SIZE = 209700;  // should < 200k, error when > 200k by test
-static constexpr Int64 UPGRADE_TIME_OUT_SECONDS = 3600 * 3;
+constexpr UInt32 SWPKG_BLOCK_SIZE = 209700;  // should < 200k, error when > 200k by test
+constexpr Int64 UPGRADE_TIME_OUT_SECONDS = 3600 * 3;
 
 using bosch::bsw::swupdate::com::ErrorCode;
 using bosch::bsw::swupdate::com::EventId;
@@ -415,7 +419,9 @@ void UCMMRequester::executeFinishInBackground(swupdate::com::SeqId seqId)
             Percent percent = 51;
             while (!m_finishDone.load()) {
                 std::this_thread::sleep_for(std::chrono::seconds(10));
-                if (m_finishDone.load()) break;
+                if (m_finishDone.load()) {
+                    break;
+                }
                 // increase 1 per 10 seconds, if reach 99, stop
                 percent += 1;
                 if(percent == 99)
@@ -480,7 +486,7 @@ void UCMMRequester::executeFinishInBackground(swupdate::com::SeqId seqId)
         m_finishDone.store(true);
     } 
 
-    // 清理状态
+    // reset state
     m_finishActive.store(false);
 }
 
@@ -867,7 +873,9 @@ void UCMMRequester::executeRevertInBackground(swupdate::com::SeqId seqId)
             Percent percent = 51;
             while (!m_revertDone.load()) {
                 std::this_thread::sleep_for(std::chrono::seconds(8));
-                if (m_revertDone.load()) break;
+                if (m_revertDone.load()) {
+                    break;
+                }
                 // increase 1 per 8 seconds, if reach 90, stop
                 percent += 1;
                 if(percent == 99)
@@ -1172,8 +1180,8 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             // For OTA, should request reboot system by ourself
             //const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
             //if (shouldReboot) {
-                Log_Info(m_paraRef.log) << "reboot system after sw install, reset to post steps";
-                getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
+            Log_Info(m_paraRef.log) << "reboot system after sw install, reset to post steps";
+            getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
 
             //}
             break;

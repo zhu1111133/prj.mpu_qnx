@@ -28,6 +28,8 @@
 #include "componentParameterRef.hpp"
 #include "driveupdate.hpp"
 
+// PRQA S 4212 EOF # 4212 non-inline function definition in header
+
 namespace bosch
 {
 namespace bsw

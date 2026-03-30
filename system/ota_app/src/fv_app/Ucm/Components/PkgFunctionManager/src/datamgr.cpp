@@ -81,7 +81,7 @@ UInt8 DataMgr::getStepWeight(Step id)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
     // a map to store the weight of each step in the upgrade process. The sum should be 100
-    static Map<Step, Percent> stepWeightMap =
+    Map<Step, Percent> stepWeightMap =
         {
             {Step::kUnknown, 0},
             {Step::kExtract, 10},

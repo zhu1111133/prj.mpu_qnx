@@ -61,9 +61,9 @@ public:
 /**
 	 * @brief init log
 	 */
-#if 0
-    void init() const;
-#endif
+
+    // void init() const;
+
     void fini();
 
     /**
@@ -88,6 +88,9 @@ public:
 
     void write(const std::shared_ptr<LogContext>& ctx);
     void writeChannels(const std::shared_ptr<LogContext>& ctx);
+
+private:
+    static inline std::shared_ptr<Logger> s_instance{nullptr}; // PRQA S 1176 # C++17 inline variable is intentional
 
 private:
     Map<String, std::shared_ptr<LogChannel>> m_channels{};

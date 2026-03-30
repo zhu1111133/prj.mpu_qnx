@@ -44,7 +44,7 @@ enum class FuncId : UInt16
 inline std::ostringstream& operator<<(std::ostringstream& out, const FuncId& funcId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<FuncId, String> funmap =
+    Map<FuncId, String> funmap =
         {
             {FuncId::kinit, "kinit"},
             {FuncId::kIdle, "kIdle"},

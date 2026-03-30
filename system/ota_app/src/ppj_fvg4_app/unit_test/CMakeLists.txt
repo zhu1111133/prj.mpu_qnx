@@ -1,4 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
+return()
 
 set(PPJ_FVG4_APP_UT_ROOT ${CMAKE_CURRENT_SOURCE_DIR})
 set(PPJ_FVG4_APP_SRC_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/..)

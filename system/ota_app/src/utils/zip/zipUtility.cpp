@@ -55,7 +55,7 @@ private:
 };
 Bool DecompressHandler::decompress()
 {
-	if (m_filePath.empty()) {
+    if (m_filePath.empty()) {
         m_ok = false;
         m_info = "input file path is empty";
         return m_ok;
