@@ -138,8 +138,8 @@ static void KeyinjectIPCCmd(security_app::KeyInjectHandle& handle)
             // subfunction is in the second byte of the frame
             const uint8_t subfunc = g_ipc_rx_frame[1];
             printf("[INFO] subfunc is %u\n\r", subfunc);
-            // two bytes of payload length is in the third and fourth byte of the frame
-            const uint16_t payload_len = (static_cast<uint16_t>(g_ipc_rx_frame[3]) << 8U) | static_cast<uint16_t>(g_ipc_rx_frame[2]);
+            // two bytes of payload length is key length + 3 bytes of metadata (keyid+keylen)
+            const uint16_t payload_len = ((static_cast<uint16_t>(g_ipc_rx_frame[3]) << 8U) | static_cast<uint16_t>(g_ipc_rx_frame[2])) + 3u;
             printf("[INFO] payload len is %u\n\r", payload_len);
             // copy the data to a local payload buffer
             memcpy(payload_ptr, &g_ipc_rx_frame[4], payload_len);

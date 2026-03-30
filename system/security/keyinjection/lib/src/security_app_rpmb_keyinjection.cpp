@@ -17,9 +17,6 @@ extern "C" {
 }
 #endif
 
-// Maximum key payload size (for ECDSA256 public key)
-constexpr uint16_t KEY_PAYLOAD_SIZE = 181;
-
 // Look Up Table for key id, key type and key size
 const std::map<uint8_t, std::tuple<uint32_t, uint16_t, uint16_t>> KeyList = {
     {0x01, std::make_tuple(TEE_TYPE_AES, 32, 256)}, // OTA Encryption key
@@ -109,6 +106,12 @@ uint8_t KeyInjectHandle::InitKeyInjection(uint8_t* f_key_payload) {
 
 // Inject key into RPMB secure storage
 uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size) {
+    std::cout << "keypayload length is " << key_len << std::endl;
+    std::cout << "IPC key data inside inject (for injecting) (" << std::dec << key_len << " bytes):" << std::hex << std::endl;
+    for (int i = 0; i < (int)key_len; i++) {
+        std::cout << static_cast<int>(f_key_payload[i]);
+    }
+    std::cout << std::dec << std::endl;
     std::cout << "Entering InjectKeyIntoRPMB" << std::endl;
     int64_t hb_res = HBST_STORE_ERR_GENERIC;
     // Compose key file name using key id
@@ -196,6 +199,17 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
         free(key_meta_data);
 
     }
+    if(hb_res==0)
+    {
+        std::cout << "Key injection successful for keyid " << static_cast<int>(keyid) << std::endl;
+        int64_t ret = hb_st_key_import(key_file_name.c_str(), NULL);
+        if (ret < 0) {
+            std::cout << "hb_st_key_import (verification) failed: " << ret << std::endl;
+        } else {
+            std::cout << "Key import verification successful for keyid " << ret << std::endl;
+        }
+    }
+
     hb_st_key_deinit();
     retVal = InjectKeyResult(hb_res);
     std::cout << " InjectKeyIntoRPMB retVal is " << static_cast<int>(retVal) << std::endl;
