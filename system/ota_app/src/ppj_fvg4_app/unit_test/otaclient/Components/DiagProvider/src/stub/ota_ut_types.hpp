@@ -306,9 +306,11 @@ class Message {
 public:
     virtual ~Message() = default;
     bool isError() const { return error_; }
+    MsgId getMsgId() const { return msgId_; }
     SeqId getSeqId() const { return seqId_; }
     void setSeqId(SeqId id) { seqId_ = id; }
     bool error_{false};
+    MsgId msgId_{};
     SeqId seqId_{0};
 };
 

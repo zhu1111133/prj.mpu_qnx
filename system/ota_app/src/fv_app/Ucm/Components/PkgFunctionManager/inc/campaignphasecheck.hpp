@@ -100,7 +100,7 @@ private:
 inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseCheck::StsId& stsId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<CampaignPhaseCheck::StsId, String> stsMapStr =
+    Map<CampaignPhaseCheck::StsId, String> stsMapStr =
         {
             {CampaignPhaseCheck::StsId::kIdle, "kIdle"},
             {CampaignPhaseCheck::StsId::kDone, "kDone"},

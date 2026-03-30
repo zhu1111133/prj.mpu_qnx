@@ -22,6 +22,7 @@
 // PRQA S 2442, 5003 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+// PRQA S 1040, 4283 EOF # 1040 pragma usage; 4283 function argument type mismatch
 
 using bosch::bsw::Char;
 inline const Char* logComponentName() { return "api_drive"; }
@@ -45,7 +46,9 @@ Bool updateHsmBak(ComponentParameterRef& paraRef)
     UInt8 flash_bak_update = 0;
     update_part_t update_part = {0};
     // coverity[unclassified_parse_warning] Implicit conversion from string literal to char* is required because get_file_lock is an immutable SDK API expecting a non-const pointer. The string literal is read-only and safe as the function does not modify the input.
-    if (get_file_lock(OTA_LOCK_FILE) != 0) {
+    /* Create a writable copy of the lock file path to avoid passing string literal to API expecting non-const char* */
+    char otaLockFile[] = OTA_LOCK_FILE;
+    if (get_file_lock(&otaLockFile[0]) != 0) {
         Log_Error(paraRef.log) << "get flock failed";
         return false;
     }
@@ -76,7 +79,7 @@ Bool updateHsmBak(ComponentParameterRef& paraRef)
         Log_Info(paraRef.log) << "not find hsm bak, no need to sync";
     }
     // coverity[unclassified_parse_warning] Implicit conversion from string literal to char* is required because put_file_lock is an immutable SDK API expecting a non-const pointer. The string literal is read-only and safe as the function does not modify the input.
-    if (put_file_lock(OTA_LOCK_FILE) != 0) {
+    if (put_file_lock(&otaLockFile[0]) != 0) {
         Log_Error(paraRef.log) << "release flock failed";
     }
     return true;

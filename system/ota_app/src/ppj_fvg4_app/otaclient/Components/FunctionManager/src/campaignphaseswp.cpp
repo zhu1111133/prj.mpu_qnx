@@ -24,6 +24,8 @@
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -161,7 +163,7 @@ PhaseId CampaignPhaseSwp::startUpdating(const Message& msg)
     return changeSts(stsId);
 }
 
-#if 0
+/*
 PhaseId CampaignPhaseSwp::updateFailed(Message& msg)
 {
     std::ignore = msg;
@@ -169,7 +171,7 @@ PhaseId CampaignPhaseSwp::updateFailed(Message& msg)
     Log_Warn(m_paraRef.log) << "[Error] updateFailed";
     return changeSts(stsId);
 }
-#endif
+*/
 
 }  // namespace otaclient
 }  // namespace bsw

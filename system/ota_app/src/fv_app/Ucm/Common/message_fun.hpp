@@ -343,7 +343,7 @@ private:
 inline std::ostringstream& operator<<(std::ostringstream& out, const FuncCancelAsRevertRes::RevertResultType& result)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static const Map<FuncCancelAsRevertRes::RevertResultType, String> revertResultToStrMap{
+    const Map<FuncCancelAsRevertRes::RevertResultType, String> revertResultToStrMap{
         {FuncCancelAsRevertRes::RevertResultType::kSucceed, "Succeed"},
         {FuncCancelAsRevertRes::RevertResultType::kSetNextBootChainError, "SetNextBootChainError"},
         {FuncCancelAsRevertRes::RevertResultType::kCloneError, "CloneError"},

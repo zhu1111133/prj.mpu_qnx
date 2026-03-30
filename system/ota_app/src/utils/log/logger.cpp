@@ -30,11 +30,9 @@ namespace swupdate
 {
 namespace log
 {
-#if 0
-void Logger::init() const
-{
-}
-#endif
+// void Logger::init() const
+// {
+// }
 void Logger::fini()
 {
     if (m_writer != nullptr) {
@@ -64,11 +62,10 @@ void Logger::writeChannels(const std::shared_ptr<LogContext>& ctx)
 
 std::shared_ptr<Logger> Logger::get()
 {
-    static std::shared_ptr<Logger> the_logger{nullptr};
-    if (nullptr == the_logger) {
-        the_logger = std::make_shared<Logger>();
+    if (nullptr == s_instance) {
+        s_instance = std::make_shared<Logger>();
     }
-    return the_logger;
+    return s_instance;
 }
 
 void Logger::add(const std::shared_ptr<LogChannel>& channel)

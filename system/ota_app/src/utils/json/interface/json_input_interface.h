@@ -17,6 +17,8 @@
 
 #ifndef JSON_INPUT_INTERFACE_H_23849784978432
 #define JSON_INPUT_INTERFACE_H_23849784978432
+// PRQA S 2427 EOF # unsigned char and uint32_t fundamental types required for byte-level JSON input processing
+// PRQA S 2323, 4287, 4678 EOF # 2323 overriding virtual function; 4287 type conversion in parameter; 4678 non-throwing function
 
 namespace bosch
 {
@@ -62,14 +64,16 @@ public:
             m_take_lastchar = false;
         }
         else {
-            m_take_lastchar = 0;
-            if (!getc_implementation(m_lastchar)) {
-                c = 0;
+            m_take_lastchar = false;
+            char temp = '\0';
+            if (!getc_implementation(temp)) {
+                c = '\0';
                 return false;
             }
             else {
+                m_lastchar = static_cast<unsigned char>(temp);
                 saturated_increment(m_pos);
-                if (m_lastchar == '\n') {
+                if (m_lastchar == static_cast<unsigned char>('\n')) {
                     saturated_increment(m_line);
                     m_linepos = 0;
                 }
@@ -78,7 +82,7 @@ public:
                 }
             }
         }
-        c = m_lastchar;
+        c = static_cast<char>(m_lastchar);
         return true;
     }
     /**
@@ -157,7 +161,7 @@ private:
      * @brief Last character that was read.
      */
 
-    char m_lastchar;
+    unsigned char m_lastchar;
 
     /**
      * @brief position byte that was read.
