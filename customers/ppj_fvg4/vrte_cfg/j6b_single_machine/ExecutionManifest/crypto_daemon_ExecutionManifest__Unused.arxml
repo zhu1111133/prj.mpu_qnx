@@ -36,9 +36,9 @@
                           <SDG GID="VRTE">
                             <SD GID="uid">0</SD>
                             <SD GID="gid">0</SD>
-                            <SDG GID="dependencies">
+                            <!-- <SDG GID="dependencies">
                               <SD GID="RUNNING">dlt_daemon</SD>
-                            </SDG>
+                            </SDG> -->
                           </SDG>
                         </SDGS>
                       </ADMIN-DATA>
@@ -82,11 +82,11 @@
                         </PROCESS-TO-MACHINE-MAPPING>
                       </PROCESS-TO-MACHINE-MAPPINGS>
                     </PROCESS-TO-MACHINE-MAPPING-SET>
-                    <DLT-APPLICATION-TO-PROCESS-MAPPING>
+                    <!-- <DLT-APPLICATION-TO-PROCESS-MAPPING>
                       <SHORT-NAME>DltApplication_CRYPT_Daemon_Mapping</SHORT-NAME>
                       <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/RB/VRTE/Machines/FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu/DltApplication_CRYP</DLT-APPLICATION-REF>
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/crypto_daemon</PROCESS-REF>
-                    </DLT-APPLICATION-TO-PROCESS-MAPPING>
+                    </DLT-APPLICATION-TO-PROCESS-MAPPING> -->
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -107,10 +107,10 @@
                           <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                           <VALUE>/opt/vrte/crypto_daemon/etc/ecu-cfg</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
-                        <TAG-WITH-OPTIONAL-VALUE>
+                        <!-- <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>DLT_PIPE_DIR</KEY>
                           <VALUE>/data/vrte_dlt</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE> -->
                       </ENVIRONMENT-VARIABLES>
                       <PROCESS-ARGUMENTS>
                         <PROCESS-ARGUMENT>
@@ -135,7 +135,7 @@
                     </STARTUP-CONFIG>
                   </ELEMENTS>
                 </AR-PACKAGE>
-                <AR-PACKAGE>
+                <!-- <AR-PACKAGE>
                   <SHORT-NAME>DltContextToPortPrototypeMappings</SHORT-NAME>
                   <ELEMENTS>
                     <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
@@ -147,7 +147,7 @@
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/crypto_daemon</PROCESS-REF>
                     </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
                   </ELEMENTS>
-                </AR-PACKAGE>
+                </AR-PACKAGE> -->
               </AR-PACKAGES>
             </AR-PACKAGE>
           </AR-PACKAGES>
