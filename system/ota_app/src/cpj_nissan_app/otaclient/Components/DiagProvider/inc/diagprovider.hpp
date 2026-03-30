@@ -133,6 +133,7 @@ public:
 
     Future<RID_02A0_FotaStatus_StartAck> diagRid02A0FotaStatusStart(const Vector<UInt8>& payload);
     void diagRid02A0FotaStatus02Res(const Message& msg);
+    void diagRid02A0FotaStatusCancelRes(const Message& msg);
 
     Future<RID_02A2_SwitchAbBank_StartAck> diagRid02A2SwitchAbBankStart(const Vector<UInt8>& payload);
     void diagRid02A2SwitchAbBankRes(Message& msg);
@@ -143,7 +144,7 @@ public:
     UInt8 getInstallProgress() const;
 
     void kDiagUpgradeStartCallback(const Message& msg);
-    enum class SrcReqType : UInt8 {RID_DD03, RID_C001, RID_02A0_02};
+    enum class SrcReqType : UInt8 {RID_DD03, RID_C001, RID_02A0_02, RID_02A0_CANCEL};
     std::map<SeqId, SrcReqType> seqidToSrcReqMap{};
 
     void setDiagSession(UInt8 input);

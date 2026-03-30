@@ -21,7 +21,7 @@
 #include "udsmessage.hpp"
 #include "message_diag.hpp"
 #include "message_Nissan.hpp"
-// #include "message_fun.hpp"
+#include "message_fun.hpp"
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
 #include "otapersistence.hpp"
@@ -1069,19 +1069,16 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::CancelFOTASequence: 
         {
             m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
-            // Log_Info(m_paraRef.log) << "Trigger FuncCancelAsRevertReq (kFuncCancelAsRevert)";
-            // m_event.sendEvent(EventId::EventUcmmRequester, std::make_unique<FuncCancelAsRevertReq>());
-            // dummy set_value 
-            // will be replaced by real msgPtr later 
+            Log_Info(m_paraRef.log) << "Trigger FuncCancelAsRevertReq via FunctionManager";
             Promise<RID_02A0_FotaStatus_StartAck> p;
             Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
-            p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
-                                                     static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)});
 
-            // for debugging only 
-            // m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanCancelRequestReq>());
-            // Log_Debug(m_paraRef.log) << "m_event.sendEvent NissanCancelRequestReq";
-            // 20260315_1152: this sendEvent cause crash - will be checked later
+            auto msgPtr = std::make_unique<FuncCancelAsRevertReq>();
+            const SeqId id = m_event.setMsgId(*msgPtr.get());
+            seqidToSrcReqMap[id] = SrcReqType::RID_02A0_CANCEL;
+            safeMapEmplace(id, std::move(p));
+            m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+            Log_Info(m_paraRef.log) << "Sent FuncCancelAsRevertReq to FunctionManager";
 
             return f;
         }
@@ -1149,6 +1146,24 @@ void DiagProvider::diagRid02A0FotaStatus02Res(const Message& msg)
     }
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";
+    }
+}
+
+void DiagProvider::diagRid02A0FotaStatusCancelRes(const Message& msg)
+{
+    STUB;
+    const RID_02A0_FotaStatus_StartAck l_ack{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
+                                              static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)};
+    auto pr = safeMapAt(msg.getSeqId());
+    auto* p = &ara::core::get<ara::core::Promise<RID_02A0_FotaStatus_StartAck, ara::core::ErrorCode>>(pr);
+
+    if (nullptr != p) {
+        p->set_value(l_ack);
+        Log_Info(m_paraRef.log) << "diagRid02A0FotaStatusCancelRes: p->set_value (cancel ack)";
+        safeMapErase(msg.getSeqId());
+    }
+    else {
+        Log_Error(m_paraRef.log) << "diagRid02A0FotaStatusCancelRes: This error will block the Response";
     }
 }
 
@@ -1340,6 +1355,10 @@ void DiagProvider::kDiagUpgradeStartCallback(const Message& msg)
         }
         case SrcReqType::RID_02A0_02: {
             diagRid02A0FotaStatus02Res(msg);
+            break;
+        }
+        case SrcReqType::RID_02A0_CANCEL: {
+            diagRid02A0FotaStatusCancelRes(msg);
             break;
         }
         default: {
