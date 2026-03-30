@@ -3,6 +3,7 @@
 
 #include "test_types.hpp"
 #include <ostream>
+#include <set>
 
 namespace bosch
 {
@@ -12,9 +13,32 @@ namespace swupdate
 {
 namespace utl
 {
-inline bool fileExists(const String&)
+namespace stub_state
 {
-    return false;
+inline std::set<String> existingFiles{};
+inline std::set<String> existingDirs{};
+inline UInt64 diskSpace = 1024ULL * 1024ULL * 1024ULL;
+inline std::size_t dirSize = 0U;
+inline std::function<bool(const String&)> fileExistsFunc{};
+inline std::function<UInt64(const String&)> getDiskSpaceFunc{};
+
+inline void reset()
+{
+    existingFiles.clear();
+    existingDirs.clear();
+    diskSpace = 1024ULL * 1024ULL * 1024ULL;
+    dirSize = 0U;
+    fileExistsFunc = nullptr;
+    getDiskSpaceFunc = nullptr;
+}
+}  // namespace stub_state
+
+inline bool fileExists(const String& path)
+{
+    if (stub_state::fileExistsFunc) {
+        return stub_state::fileExistsFunc(path);
+    }
+    return stub_state::existingFiles.count(path) > 0;
 }
 
 inline bool createPath(const String&)
@@ -27,9 +51,9 @@ inline bool createDir(const String&)
     return true;
 }
 
-inline bool dirExists(const String&)
+inline bool dirExists(const String& path)
 {
-    return false;
+    return stub_state::existingDirs.count(path) > 0;
 }
 
 inline void deleteAllFiles(const String&)
@@ -43,12 +67,15 @@ inline bool deleteFile(const String&)
 
 inline std::size_t dirGetSize(const String&)
 {
-    return 0U;
+    return stub_state::dirSize;
 }
 
-inline UInt64 getDiskSpace(const String&)
+inline UInt64 getDiskSpace(const String& path)
 {
-    return static_cast<UInt64>(1024ULL * 1024ULL * 1024ULL);
+    if (stub_state::getDiskSpaceFunc) {
+        return stub_state::getDiskSpaceFunc(path);
+    }
+    return stub_state::diskSpace;
 }
 
 inline void printFile(std::ostream& out, const String&)

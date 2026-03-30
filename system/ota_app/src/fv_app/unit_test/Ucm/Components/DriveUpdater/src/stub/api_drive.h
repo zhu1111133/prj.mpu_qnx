@@ -3,6 +3,17 @@
 
 #include "test_types.hpp"
 
+#undef Log_Info
+#undef Log_Error
+#undef Log_Warn
+#undef Log_Debug
+#undef Log_Trace
+#define Log_Info(logger)  ((void)logComponentName(), bosch::bsw::swupdate::log::WriteLevel(logger))
+#define Log_Error(logger) ((void)logComponentName(), bosch::bsw::swupdate::log::WriteLevel(logger))
+#define Log_Warn(logger)  ((void)logComponentName(), bosch::bsw::swupdate::log::WriteLevel(logger))
+#define Log_Debug(logger) ((void)logComponentName(), bosch::bsw::swupdate::log::WriteLevel(logger))
+#define Log_Trace(logger) ((void)logComponentName(), bosch::bsw::swupdate::log::WriteLevel(logger))
+
 #define OTA_LOCK_FILE const_cast<char*>("/tmp/ota.lock")
 #define HSM_M2B_CMD 0x33
 #define HSM_B2M_CMD 0x44

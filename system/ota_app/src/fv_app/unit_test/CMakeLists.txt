@@ -26,8 +26,7 @@ add_gtest_rabbit(
         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/driveupdaterprovider_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/printremotelog_unittest.cpp
     SOURCES_UNDER_TEST
-        # api_drive.cpp: 9/10 C0, 23/24 C1 - logComponentName() inline uncallable from test (Log macros stubbed)
-        # ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/api_drive.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/api_drive.cpp
         # driveupdate.cpp: 77/78 C0, 175/176 C1 - unreachable code after while(true) in monitorUpdate (line 252)
         # ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate.cpp
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdaterprovider.cpp
@@ -40,7 +39,7 @@ add_gtest_rabbit(
 
 add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_DriveUpdater_Tests)
 
-# PkgFunctionManager suite commented out - pkgmgr.cpp name collision with UCMM version causes coverage reporting issue
+# PkgFunctionManager full suite commented out - pkgmgr.cpp name collision with UCMM version causes coverage reporting issue
 # add_library(fv_app_pkgfunctionmanager_ut_test STATIC
 #     ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/functionbase.cpp
 #     ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/funcidle.cpp
@@ -95,6 +94,29 @@ add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_DriveU
 # )
 #
 # add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_PkgFunctionManager_Tests)
+
+add_library(fv_app_pkgmgr_ut_test STATIC
+    ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/pkgmgr.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/datamgr.cpp
+)
+target_include_directories(fv_app_pkgmgr_ut_test
+    PUBLIC
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/inc
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_FvApp_Ucm_Components_PkgMgr_Tests"
+    TEST_SOURCES
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/pkgmgr_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/pkgmgr.cpp
+    LIBRARIES
+        fv_app_pkgmgr_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_PkgMgr_Tests)
 
 add_library(fv_app_executable_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucm/Executable/src/componentsmanager.cpp
@@ -363,6 +385,7 @@ if(TARGET test)
     add_dependencies(test
         ota_app_FvApp_Ucm_Components_DriveUpdater_Tests
         # ota_app_FvApp_Ucm_Components_PkgFunctionManager_Tests
+        ota_app_FvApp_Ucm_Components_PkgMgr_Tests
         # ota_app_FvApp_Ucm_Components_UcmProvider_Tests
         # ota_app_FvApp_Ucmm_Components_UcmmProvider_Tests
         # ota_app_FvApp_Ucmm_Components_UcmRequester_Tests
