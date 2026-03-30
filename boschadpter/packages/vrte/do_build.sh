@@ -4,7 +4,11 @@
 
 cd $(dirname $0)
 
-set_out_path
+current_path=`pwd`
+relative_path=${current_path#${ROOT_PATH}/}
+export OUT_DIR="${OUTPUT_BUILD_DIR}/${relative_path}"
+echo "${OUT_DIR} out of source build"
+mkdir -p ${OUT_DIR}
 
 export BUILD_OPTIONS="-experimental"
 

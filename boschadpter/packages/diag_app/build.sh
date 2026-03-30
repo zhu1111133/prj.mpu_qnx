@@ -15,7 +15,11 @@ function setup_env() {
         source "$HR_TOP_DIR/out/tmp_environment_variables.sh" 
     fi
 
-    set_out_path
+    current_path=`pwd`
+    relative_path=${current_path#${ROOT_PATH}/}
+    export OUT_DIR="${OUTPUT_BUILD_DIR}/${relative_path}"
+    echo "${OUT_DIR} out of source build"
+    mkdir -p ${OUT_DIR}
 }
 
 function clean() {
@@ -41,7 +45,7 @@ function build_all() {
     
     set -e -o pipefail
     
-    vrteb.sh install -o "$OUT_DIR"  -s "$(pwd)" $BUILD_OPTIONS -a "$VRTEB_ARCH" 
+    vrteb.sh install -o "$OUT_DIR"  -s "$(pwd)" $BUILD_OPTIONS -a "$VRTEB_ARCH"
 
     if [ $? -eq 0 ]; then
        install_package
