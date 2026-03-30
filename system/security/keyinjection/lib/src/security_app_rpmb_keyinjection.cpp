@@ -107,10 +107,6 @@ uint8_t KeyInjectHandle::InitKeyInjection(uint8_t* f_key_payload) {
 // Inject key into RPMB secure storage
 uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size) {
     std::cout << "keypayload length is " << key_len << std::endl;
-    std::cout << "IPC key data inside inject (for injecting) (" << std::dec << key_len << " bytes):" << std::hex << std::endl;
-    for (int i = 0; i < (int)key_len; i++) {
-        std::cout << static_cast<int>(f_key_payload[i]);
-    }
     std::cout << std::dec << std::endl;
     std::cout << "Entering InjectKeyIntoRPMB" << std::endl;
     int64_t hb_res = HBST_STORE_ERR_GENERIC;
@@ -198,16 +194,6 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
         hb_res = hb_st_key_store(key_file_name.c_str(), key_meta_data);
         free(key_meta_data);
 
-    }
-    if(hb_res==0)
-    {
-        std::cout << "Key injection successful for keyid " << static_cast<int>(keyid) << std::endl;
-        int64_t ret = hb_st_key_import(key_file_name.c_str(), NULL);
-        if (ret < 0) {
-            std::cout << "hb_st_key_import (verification) failed: " << ret << std::endl;
-        } else {
-            std::cout << "Key import verification successful for keyid " << ret << std::endl;
-        }
     }
 
     hb_st_key_deinit();
