@@ -241,3 +241,18 @@
    The SW shall send positive response.
    Request 22198D and Expected Response is 62198D+Release ID
    Compare the received Release ID with the current Release ID (the one expected for the flashed software) If they match, the verification is successful
+
+.. req-sw:: UID_GID_Check
+   :id: REQ_SW_SMOKE_TEST_013
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_safety_relevance: No
+   :da_feature_name: FEATURE_UID_GID_Check
+   :da_security_relevance: No
+   :da_status: Draft
+   :da_verification_criteria: No applications should run as zero UID and GID
+   :da_cfr_index: Low
+
+   Run this command in acore (pidin -F "%a %100N %b %h %p %J %i %U %V") and check the ouptut
+   No applications should run as zero UID and GID

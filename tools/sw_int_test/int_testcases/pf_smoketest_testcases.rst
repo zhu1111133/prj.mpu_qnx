@@ -393,3 +393,37 @@
     1. Flash the complete SW [MPU+MCU]. Make sure that camera is error free.
     2. Send Request in physical addressing: 22 19 8D and Expected Positive Response is 62 19 8D + Releae ID (hex)
     3. Compare the received Release ID with the current Release ID (the one expected for the flashed software) If they match, the verification is successful
+
+.. test-case:: TEST_CASE_PF_INT_MPC4_UID_GID_Check_013
+   :id: TEST_CASE_PF_INT_MPC4_UID_GID_Check_013
+   :testcase_name: TEST_CASE_PF_INT_MPC4_UID_GID_Check_013
+   :da_status: In review
+   :tags: Integration
+   :verifies: REQ_SW_SMOKE_TEST_013
+   :da_safety_integrity: QM
+   :da_safety_relevance: NO
+   :da_feature_name: FEATURE_smoketest_commitID
+   :test_level: Software qualification test level
+   :test_category: Communication testing
+   :da_test_platform: BSW_HoL
+   :test_env: CANoe
+   :automation: Automated testing
+   :test_regression: CAT2
+   :test_design_technique: Requirements-based testing
+   :precondition:
+            1.ECU is powered up to 12v.
+            2.Complete Flash of the MCU and MPU.
+            3.System in error free state.
+   :instruction: ECU is connected to the test machine and Canoe version 18 is installed in the test bench.
+   :expected_result: PASS
+   :postcondition: Perform ECU Hardreset. Ensure that camera is in operational state.
+   :test_input: Coresi
+   :owner: Renuka G (MS/ESF1-XC)
+   :external_tool_test_case_id: 12a51176-aff1-40fa-9aa6-ad7e85ff7a99
+   :external_tool_test_unit: mpc4-smoketest(mpc4-smoketest.vtuexe)
+
+    **Test Steps**:
+
+    1. Flash the complete SW [MPU+MCU]. Make sure that camera is error free.
+    2. Run this command in acore (pidin -F "%a %100N %b %h %p %J %i %U %V") and store the output in a txt file 
+    3. No applications should run as zero UID and GID (yet to implement)
