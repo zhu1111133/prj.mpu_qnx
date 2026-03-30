@@ -2,7 +2,22 @@
 /// C O P Y R I G H T
 /// ------------------------------------------------------------------------------
 /// Copyright (c) 2026 by Robert Bosch GmbH. All rights reserved.
+///
+/// The reproduction, distribution and utilization of this file as
+/// well as the communication of its contents to others without express
+/// authorization is prohibited. Offenders will be held liable for the
+/// payment of damages. All rights reserved in the event of the grant
+/// of a patent, utility model or design.
 /// ==============================================================================
+//  I N I T I A L   A U T H O R   I D E N T I T Y
+//-----------------------------------------------------------------------------
+//  Name: Umme Kulsoom
+//  Department: MS/EBS1-SWC
+//=============================================================================
+/// @file persistency_unittest.cpp
+//-----------------------------------------------------------------------------
+/// @brief Contains unit test cases for the content of persistency.cpp
+//-----------------------------------------------------------------------------
 
 #include "gtest/gtest.h"
 #include "gmock/gmock.h"
