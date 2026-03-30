@@ -14,7 +14,7 @@
 #include <thread> 
 
 namespace diagapp { 
-//PRQA S 2017,2323,4632,4331,2008,1800,4117,4102,3008,3010 EOF
+//PRQA S 2017,2323,4632,4331,2008,1800,4117,4102,3008,3010,4687,2427 EOF
 GenericCommunicationControlUdsServiceAppl::GenericCommunicationControlUdsServiceAppl(const ara::core::StringView& root_ctx)
    : ara::diag::GenericUDSService(ara::core::InstanceSpecifier(ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_CustomService_0x28"))
 {
@@ -32,27 +32,50 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
 {
-   std::ignore = sid;
-   std::ignore = meta_info;
-   std::ignore = cancellation_handler;
+   
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
 
-   uint8_t sub_function = request_data[0] & 0x7F;
+    ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
+    std::vector<uint8_t> request_msg;
+       request_msg.push_back(sid); 
+    for (size_t i = 0; i < request_data.size(); ++i) {
+       request_msg.push_back(request_data[i]);
+    }
+   
 
-   ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
-
-    if (request_data.size() > 0) 
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    int result = ipc_request_response(request_msg, response_msg);
+      
+    if (result > 0)
     {
-        std::vector<uint8_t> response = {sub_function};
-        ara::diag::GenericUDSService::OperationOutput output;
-        output.responseData = response;
-        promise.set_value(output);
-        return promise.get_future();
-    } 
-    else 
+        if(response_msg[ARRAY_INDEX_0] == NRC_CONDITIONS_NOT_CORRECT) 
+        {
+         
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+            return promise.get_future();
+
+        }  
+        else if(response_msg[ARRAY_INDEX_0] == NRC_REQUEST_OUT_OF_RANGE) 
+        {
+            
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
+            return promise.get_future();
+    
+        }
+        else
+        {
+            // Positive response 
+            ara::diag::GenericUDSService::OperationOutput output;
+            output.responseData = {response_msg[0]};
+            promise.set_value(output);
+            return promise.get_future();
+        } 
+    }
+    else
     {
-        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
         return promise.get_future();
     }
 }
-
 } // namespace diagapp

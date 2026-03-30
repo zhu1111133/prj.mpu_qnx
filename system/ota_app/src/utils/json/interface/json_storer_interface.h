@@ -20,10 +20,7 @@
 
 #include <cstdint>
 
-namespace
-{
-using Double = double;
-}
+// Define Double in the json namespace (avoid unnamed namespace in header)
 namespace bosch
 {
 namespace bsw
@@ -32,6 +29,8 @@ namespace swupdate
 {
 namespace json
 {
+using Double = double;
+
 /**
  * @brief interface for a storer that must be implemented by each application that
  *        wants to use this parser.

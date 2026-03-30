@@ -32,9 +32,11 @@ namespace swupdate
 {
 namespace fsm
 {
-class FiniteStateMachine final
+class FiniteStateMachine final // PRQA S 2186 # Default constructor is user-declared (=default)
 {
 public:
+    // Explicit default constructor
+    FiniteStateMachine() noexcept = default;
     constexpr static const std::size_t input_size = 10;  /// Input size
     constexpr static const std::size_t state_size = 10;  /// Size of state
     constexpr static const std::size_t output_size = 2;  /// Output size

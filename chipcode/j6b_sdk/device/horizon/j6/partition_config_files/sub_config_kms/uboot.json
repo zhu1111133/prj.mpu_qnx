@@ -1,0 +1,16 @@
+{
+    "uboot_common": {
+        "make_by_other": true,
+        "components": [
+            "${PRODUCT_IMAGE_DIR}/img_packages/uboot.img:8m"
+        ],
+        "fs_type": null,
+        "medium": "emmc",
+        "load_addr": "0xAB200000",
+        "ota_is_update": true,
+        "ota_update_mode": "image",
+        "part_type": "AB",
+        "magic": "BL33",
+        "size": "8m"
+    }
+}

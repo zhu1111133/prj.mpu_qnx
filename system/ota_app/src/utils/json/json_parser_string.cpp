@@ -16,7 +16,12 @@
 //*******************************************************************************/
 
 #include <cstdlib>
+#include <charconv>
 #include "inc/json_parser_string.h"
+// PRQA S 5223 EOF # strtoul fallback for hex character parsing in JSON unicode escapes
+// PRQA S 2427 EOF # unsigned char casts required for JSON byte-level string processing
+// PRQA S 4632 EOF # noexcept functions call C library functions without exception specs; safe by contract
+// PRQA S 3705 EOF # Pointer arithmetic on string buffer is bounded by parsed length
 
 namespace bosch
 {
@@ -34,44 +39,48 @@ namespace json
 
 JsonError JsonParserStringItem::parse_4hex(JsonInputInterface& input) noexcept
 {
-    char string[5];
+    char string[5] = {};
 
-    for (auto i = 0; i < 4; ++i) {
-        char c;
+    for (int i = 0; i < 4; ++i) {
+        char c = '\0';
         if (!input.get(c)) {
             return JSON_PARSE_ERROR;
         }
-        if (c >= '0' && c <= '9') {
-            string[i] = c;
-        }
-        else if (c >= 'a' && c <= 'f') {
-            string[i] = c;
-        }
-        else if (c >= 'A' && c <= 'F') {
+        if ((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')) {
             string[i] = c;
         }
         else {
             return JSON_PARSE_ERROR;
         }
     }
-    string[4] = 0;
-    char* endptr;
-    auto value = strtoul(string, &endptr, 16);
-    if (endptr != string + 4) {
-        return JSON_PARSE_ERROR;
+    string[4] = '\0';
+
+    unsigned long value = 0UL;
+    {
+        const char* const begin = &string[0];
+        const char* const end = &string[0] + 4;
+        const auto res = std::from_chars(begin, end, value, 16);
+        if (res.ec != std::errc() || res.ptr != end) {
+            char* endptr = nullptr;
+            value = std::strtoul(&string[0], &endptr, 16); // PRQA S 3840 # Explicit pointer to array element
+            if (endptr != &string[0] + 4) {
+                return JSON_PARSE_ERROR;
+            }
+        }
     }
-    if (value < 0x80) {
-        if (!push_back(static_cast<char>(value))) {
+
+    if (value < 0x80U) {
+        if (!push_back(static_cast<unsigned char>(value))) {
             return JSON_OUT_OF_MEMORY;
         }
     }
-    else if (value < 0x800) {
-        if (!push_back(static_cast<char>((value >> 6) | 0xc0)) || !push_back(static_cast<char>((value & 0x3f) | 0x80))) {
+    else if (value < 0x800U) {
+        if (!push_back(static_cast<unsigned char>(((value >> 6) & 0xFFFFFFFFU) | 0xC0U)) || !push_back(static_cast<unsigned char>((value & 0x3FU) | 0x80U))) {
             return JSON_OUT_OF_MEMORY;
         }
     }
     else {
-        if (!push_back(static_cast<char>((value >> 12) | 0xe0)) || !push_back(static_cast<char>(((value >> 6) & 0x3f) | 0x80)) || !push_back(static_cast<char>((value & 0x3f) | 0x80))) {
+        if (!push_back(static_cast<unsigned char>(((value >> 12) & 0xFFFFFFFFU) | 0xE0U)) || !push_back(static_cast<unsigned char>(((value >> 6) & 0x3FU) | 0x80U)) || !push_back(static_cast<unsigned char>((value & 0x3FU) | 0x80U))) {
             return JSON_OUT_OF_MEMORY;
         }
     }  // more than 16 bits are not possible with JSON, so no "else" here
@@ -86,51 +95,63 @@ JsonError JsonParserStringItem::parse_4hex(JsonInputInterface& input) noexcept
 
 JsonError JsonParserStringItem::parse_escaped(JsonInputInterface& input) noexcept
 {
-    char c;
+    char c = '\0';
     if (input.get(c)) {
         switch (c) {
-        case '"':
-            if (!push_back('\"')) {
+        case '"': {
+            if (!push_back(static_cast<unsigned char>('"'))) {
                 return JSON_OUT_OF_MEMORY;
             }
             return JSON_NO_ERROR;
-        case '\\':
-            if (!push_back('\\')) {
+        }
+        case '\\': {
+            if (!push_back(static_cast<unsigned char>('\\'))) {
                 return JSON_OUT_OF_MEMORY;
             }
             return JSON_NO_ERROR;
-        case '/':
-            if (!push_back('/')) {
+        }
+        case '/': {
+            if (!push_back(static_cast<unsigned char>('/'))) {
                 return JSON_OUT_OF_MEMORY;
             }
             return JSON_NO_ERROR;
-        case 'b':
-            if (!push_back('\b')) {
+        }
+        case 'b': {
+            if (!push_back(static_cast<unsigned char>('\b'))) {
                 return JSON_OUT_OF_MEMORY;
             }
             return JSON_NO_ERROR;
-        case 'f':
-            if (!push_back('\f')) {
+        }
+        case 'f': {
+            if (!push_back(static_cast<unsigned char>('\f'))) {
                 return JSON_OUT_OF_MEMORY;
             }
             return JSON_NO_ERROR;
-        case 'n':
-            if (!push_back('\n')) {
+        }
+        case 'n': {
+            if (!push_back(static_cast<unsigned char>('\n'))) {
                 return JSON_OUT_OF_MEMORY;
             }
             return JSON_NO_ERROR;
-        case 'r':
-            if (!push_back('\r')) {
+        }
+        case 'r': {
+            if (!push_back(static_cast<unsigned char>('\r'))) {
                 return JSON_OUT_OF_MEMORY;
             }
             return JSON_NO_ERROR;
-        case 't':
-            if (!push_back('\t')) {
+        }
+        case 't': {
+            if (!push_back(static_cast<unsigned char>('\t'))) {
                 return JSON_OUT_OF_MEMORY;
             }
             return JSON_NO_ERROR;
-        case 'u':
+        }
+        case 'u': {
             return parse_4hex(input);
+        }
+        default: {
+            break;
+        }
         }
     }
     return JSON_PARSE_ERROR;
@@ -145,20 +166,20 @@ JsonError JsonParserStringItem::parse_escaped(JsonInputInterface& input) noexcep
 JsonError JsonParserStringItem::parse(JsonInputInterface& input) noexcept
 {
     if (JSON_NO_ERROR == parse_char_no_store<'"'>(input)) {
-        char c;
+        char c = '\0';
         do {
             if (!input.get(c)) {
                 return JSON_PARSE_ERROR;
             }
             if (c != '"') {
                 if (c == '\\') {
-                    JsonError error = parse_escaped(input);
+                    const JsonError error = parse_escaped(input);
                     if (error != JSON_NO_ERROR) {
                         return error;
                     }
                 }
                 else {
-                    if (!push_back(c)) {
+                    if (!push_back(static_cast<unsigned char>(c))) {
                         return JSON_OUT_OF_MEMORY;
                     }
                 }

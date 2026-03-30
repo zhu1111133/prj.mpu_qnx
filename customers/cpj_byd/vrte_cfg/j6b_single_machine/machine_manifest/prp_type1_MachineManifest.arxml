@@ -972,7 +972,7 @@
                                 <SD GID="actionListTimeout">30</SD>
                                 <SD GID="safeMemoryInMB">5</SD>
                                 <SD GID="loadDiagMonitorIf">false</SD>
-                                <SD GID="loadEcuResetIf">true</SD>
+				<SD GID="loadEcuResetIf">false</SD>
                                 <SD GID="loadUpdateAllowedIfAndUpdateRequestIf">false</SD>
                                 <SD GID="loadNetworkStateIf">false</SD>
                                 <SD GID="loadPhmRecoveryIf">true</SD>
@@ -1521,6 +1521,10 @@
                       <SHORT-NAME>PlatformFG</SHORT-NAME>
                       <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/PlatformFG</TYPE-TREF>
                     </MODE-DECLARATION-GROUP-PROTOTYPE>
+                    <MODE-DECLARATION-GROUP-PROTOTYPE S="">
+                      <SHORT-NAME>UpdateFG</SHORT-NAME>
+                      <TYPE-TREF DEST="MODE-DECLARATION-GROUP">/RB/VRTE/Mode_Declaration_Groups/UpdateFG</TYPE-TREF>
+                    </MODE-DECLARATION-GROUP-PROTOTYPE>
                   </FUNCTION-GROUPS>
                 </FUNCTION-GROUP-SET>
                 <DLT-ECU>
@@ -1674,6 +1678,26 @@
                             </TCP-TP>
                           </TP-CONFIGURATION>
                         </AP-APPLICATION-ENDPOINT>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>FlexibleSafety_MD_SSITMM_tcpPort_51573</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <TCP-TP>
+                              <TCP-TP-PORT>
+                                <PORT-NUMBER>51573</PORT-NUMBER>
+                              </TCP-TP-PORT>
+                            </TCP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>FlexibleSafety_MD_SSITMM_udpPort_51573</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <UDP-TP>
+                              <UDP-TP-PORT>
+                                <PORT-NUMBER>51573</PORT-NUMBER>
+                              </UDP-TP-PORT>
+                            </UDP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
                       </AP-APPLICATION-ENDPOINTS>
                       <NETWORK-ENDPOINT-REFS>
                         <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_SD_NetworkEndpoint</NETWORK-ENDPOINT-REF>
@@ -1715,39 +1739,6 @@
               <ELEMENTS>
                 <ETHERNET-CLUSTER>
                   <SHORT-NAME>FlexibleSafety_MD_EthernetCluster</SHORT-NAME>
-                  <ETHERNET-CLUSTER-VARIANTS>
-                    <ETHERNET-CLUSTER-CONDITIONAL>
-                      <PHYSICAL-CHANNELS>
-                        <ETHERNET-PHYSICAL-CHANNEL>
-                          <SHORT-NAME>FlexibleSafety_MD_PhysicalChannel</SHORT-NAME>
-                          <NETWORK-ENDPOINTS>
-                            <NETWORK-ENDPOINT>
-                              <SHORT-NAME>FlexibleSafety_MD_NetworkEndpoint</SHORT-NAME>
-                              <NETWORK-ENDPOINT-ADDRESSES>
-                                <IPV-4-CONFIGURATION>
-                                  <IPV-4-ADDRESS>10.44.0.28</IPV-4-ADDRESS>
-                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
-                                  <NETWORK-MASK>255.255.255.0</NETWORK-MASK>
-                                </IPV-4-CONFIGURATION>
-                              </NETWORK-ENDPOINT-ADDRESSES>
-                              <PRIORITY>1</PRIORITY>
-                            </NETWORK-ENDPOINT>
-                            <NETWORK-ENDPOINT>
-                              <SHORT-NAME>FlexibleSafety_SD_NetworkEndpoint</SHORT-NAME>
-                              <NETWORK-ENDPOINT-ADDRESSES>
-                                <IPV-4-CONFIGURATION>
-                                  <IPV-4-ADDRESS>239.0.0.255</IPV-4-ADDRESS>
-                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
-                                  <NETWORK-MASK>255.255.0.0</NETWORK-MASK>
-                                </IPV-4-CONFIGURATION>
-                              </NETWORK-ENDPOINT-ADDRESSES>
-                              <PRIORITY>1</PRIORITY>
-                            </NETWORK-ENDPOINT>
-                          </NETWORK-ENDPOINTS>
-                        </ETHERNET-PHYSICAL-CHANNEL>
-                      </PHYSICAL-CHANNELS>
-                    </ETHERNET-CLUSTER-CONDITIONAL>
-                  </ETHERNET-CLUSTER-VARIANTS>
                 </ETHERNET-CLUSTER>
               </ELEMENTS>
             </AR-PACKAGE>
