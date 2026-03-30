@@ -62,7 +62,7 @@ static std::atomic<bool> g_endflag{false};
 // IPC polling thread handle
 static std::thread g_ipcPollThread;
 
-#define IPC_RECV_TIMEOUT_MS  (1000) ///< IPC receive timeout in milliseconds
+#define IPC_RECV_TIMEOUT_MS  (5000) ///< IPC receive timeout in milliseconds
 #define IPC_POLL_INTERVAL_MS (10)  ///< Polling interval per cycle in milliseconds
 #define IPC_STARTUP_DELAY_MS (1000)///< Initial delay before starting the poll loop
 
@@ -91,9 +91,6 @@ static void ReadIPCdataPerEachcycle_sec()
 
     while (!g_endflag)
     {
-        // Fixed polling interval between receive attempts
-        std::this_thread::sleep_for(std::chrono::milliseconds(IPC_POLL_INTERVAL_MS));
-
         int32_t recv_ret = ipc_recv_keyinject(&g_ipc_rx_frame[0]);
 
         if (recv_ret > 0)
@@ -373,7 +370,7 @@ int main(int argc, char *argv[])
         std::cout << "[INFO] Application running. Waiting for shutdown signal..." << std::endl;
         while (!Executable::stopMain)
         {
-            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+            std::this_thread::sleep_for(std::chrono::milliseconds(5000));
         }
         std::cout << "[INFO] Shutdown signal received." << std::endl;
 
