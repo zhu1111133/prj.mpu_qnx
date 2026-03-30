@@ -6,7 +6,7 @@ index e421f1983d..f56cbc4326 100755
  [uid=0 gid=0 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh
  [uid=0 gid=0 perms=0744] /etc/init.d/firewall.sh = ../../../install/etc/init.d/firewall.sh
  [uid=0 gid=0 perms=0755] /sbin/regmap=../../../install/aarch64le/sbin/regmap
-+[uid=0 gid=0 perms=0755] /sbin/emmcdvtestapp=../../../out/debug-qnx-64/boschadpter/packages/emmcdvtestapp/_bin_qnx8_aarch64/opt/app/emmcdvtestapp/bin/emmcdvtestapp
++[uid=0 gid=0 perms=0755] /sbin/emmcdvtestapp=../../../out/debug-qnx-64/build/boschadpter/packages/emmcdvtestapp/_bin_qnx8_aarch64/opt/app/emmcdvtestapp/bin/emmcdvtestapp
  
  # for emmc booting and root fs mount
  [uid=0 gid=0 type=dir dperms=0755] /boot
