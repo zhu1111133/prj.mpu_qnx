@@ -47,14 +47,22 @@ enum class MsgType : UInt16
 inline std::ostringstream& operator<<(std::ostringstream& out, const MsgType& msgType)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<MsgType, String> msgTypeStr =
+    const Map<MsgType, String> msgTypeStr =
         {
             {MsgType::kError, "kError"},
             {MsgType::kPrcReq, "kPrcReq"},
             {MsgType::kPrcRes, "kPrcRes"},
             {MsgType::kEvtReq, "kEvtReq"},
             {MsgType::kEvtInd, "kEvtInd"}};
-    out << msgTypeStr[msgType];
+    {
+        const auto it = msgTypeStr.find(msgType);
+        if (it != msgTypeStr.end()) {
+            out << it->second;
+        }
+        else {
+            out << "UnknownMsgType";
+        }
+    }
 
     return out;
 }

@@ -23,6 +23,9 @@
 #define TIMEHELPER_HPP
 
 #include <atomic>
+#include <memory>
+#include <thread>
+#include "oncetoken.hpp"
 #include "typesdefine.hpp"
 
 namespace bosch
@@ -42,9 +45,11 @@ public:
     {
         /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
         /* PRQA S 3516 EOF # RB_DEVIATION_PJ-W3_qacpp_3516 */
-        static TimeHelper sInst{};
+        if (s_instance_ptr == nullptr) {
+            s_instance_ptr = new TimeHelper();
+        }
         initMillisecondThread();
-        return sInst;
+        return *s_instance_ptr;
     }
 
     /// Copy Semantics
@@ -66,12 +71,15 @@ public:
     UInt64 getCurrentMicrosecond(Bool systemTime = true);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    String getTimeStr(const Char* fmt, time_t _time = std::time(nullptr));
+    String getTimeStr(const Char* fmt, time_t epochTime = std::time(nullptr));
     String getYearOffsetString();
 
     static void stopTimeThread();
 
 private:
+    static TimeHelper* s_instance_ptr;
+    static inline std::unique_ptr<std::thread> s_thread_ptr{}; // PRQA S 1176 # C++17 inline variable is intentional
+    static inline std::unique_ptr<OnceToken> s_token_ptr{}; // PRQA S 1176 # C++17 inline variable is intentional
     /// Explicit parameterized constructor
     explicit TimeHelper();  // noexcept;
 

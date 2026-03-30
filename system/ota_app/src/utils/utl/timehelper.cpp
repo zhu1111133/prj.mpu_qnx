@@ -25,6 +25,7 @@
 #include "threadhelper.hpp"
 #include "logcontextcapturer.hpp"
 #include "oncetoken.hpp"
+// PRQA S 2755 EOF # Analysis timeout is a tool limitation; function logic is correct
 
 namespace bosch
 {
@@ -34,6 +35,7 @@ namespace swupdate
 {
 namespace utl
 {
+TimeHelper* TimeHelper::s_instance_ptr = nullptr;
 bool TimeHelper::m_endflag = false;
 
 UInt64 TimeHelper::getCurrentSecond(Bool systemTime)
@@ -60,22 +62,22 @@ UInt64 TimeHelper::getCurrentMicrosecond(Bool systemTime)
 }
 
 /* PRQA S 4212 EOF #RB_DEVIATION_PJ-W3_qacpp_4212 */
-String TimeHelper::getTimeStr(const Char* fmt, time_t _time)
+String TimeHelper::getTimeStr(const Char* fmt, time_t epochTime)
 {
-    if (_time == 0) {
-        _time = ::time(nullptr);
+    if (epochTime == 0) {
+        epochTime = ::time(nullptr);
     }
 
-    struct tm* tmPtr = std::localtime(&_time);
+    const struct tm* const tmPtr = std::localtime(&epochTime);
     if (!tmPtr) {
-        // localtime failed: invalid _time value
+        // localtime failed: invalid epochTime value
         return std::string(fmt); // or return empty string, or throw
     }
     /* coverity[OVERRUN] SYSSW_V_OVERRUN_01: 'fmt' is always a compile-time constant with known length (<50 chars), and buffer size (256) is sufficient per POSIX strftime requirements. */
     char buffer[256] = {};
-    size_t success = std::strftime(buffer, sizeof(buffer), fmt, tmPtr);
+    const size_t success = std::strftime(&buffer[0], sizeof(buffer), fmt, tmPtr); // PRQA S 3840 # Array-to-pointer for strftime buffer
     /* coverity[OVERRUN] SYSSW_V_OVERRUN_01: 'fmt' is always a compile-time constant with known length (<50 chars), and buffer size (256) is sufficient per POSIX strftime requirements. */
-    return (success == 0) ? std::string(fmt) : std::string(buffer);
+    return (success == 0) ? std::string(fmt) : std::string(&buffer[0]);
 }
 
 String TimeHelper::getYearOffsetString()
@@ -105,37 +107,41 @@ void TimeHelper::initMillisecondThread()
     // PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
     /* PRQA S 4117 EOF #RB_DEVIATION_PJ-W3_qacpp_4117 */
-    static std::thread s_thread([]() {
-        utl::ThreadHelper::setThreadName("stamp thread");
-        UInt64 last{TimeHelper::Instance().getCurrentMicrosecondOrigin()};
-        UInt64 now{0};
-        UInt64 microsecond{0};
-        while (!TimeHelper::m_endflag) {
-            // get system time
-            now = TimeHelper::Instance().getCurrentMicrosecondOrigin();
+    if (!TimeHelper::s_thread_ptr) {
+        TimeHelper::s_thread_ptr = std::make_unique<std::thread>([]() {
+            utl::ThreadHelper::setThreadName("stamp thread");
+            UInt64 last{TimeHelper::Instance().getCurrentMicrosecondOrigin()};
+            UInt64 now{0};
+            UInt64 microsecond{0};
+            while (!TimeHelper::m_endflag) {
+                // get system time
+                now = TimeHelper::Instance().getCurrentMicrosecondOrigin();
 
-            // record time, can roll back
-            TimeHelper::Instance().m_currentSecond_system.store(now / 1000000, std::memory_order_release);
-            TimeHelper::Instance().m_currentMillisecond_system.store(now / 1000, std::memory_order_release);
-            TimeHelper::Instance().m_currentMicrosecond_system.store(now, std::memory_order_release);
+                // record time, can roll back
+                TimeHelper::Instance().m_currentSecond_system.store(now / 1000000, std::memory_order_release);
+                TimeHelper::Instance().m_currentMillisecond_system.store(now / 1000, std::memory_order_release);
+                TimeHelper::Instance().m_currentMicrosecond_system.store(now, std::memory_order_release);
 
-            //record time, can't roll back
-            const UInt64 expired = now - last;
-            last = now;
-            if (expired > 0 && expired < 1000 * 1000) {
-                // if system time changed, the time will not update
-                microsecond += expired;
-                TimeHelper::Instance().m_currentSecond.store(microsecond / 1000000, std::memory_order_release);
-                TimeHelper::Instance().m_currentMicrosecond.store(microsecond, std::memory_order_release);
-                TimeHelper::Instance().m_currentMillisecond.store(microsecond / 1000, std::memory_order_release);
+                //record time, can't roll back
+                const UInt64 expired = now - last;
+                last = now;
+                if (expired > 0 && expired < 1000 * 1000) {
+                    // if system time changed, the time will not update
+                    microsecond += expired;
+                    TimeHelper::Instance().m_currentSecond.store(microsecond / 1000000, std::memory_order_release);
+                    TimeHelper::Instance().m_currentMicrosecond.store(microsecond, std::memory_order_release);
+                    TimeHelper::Instance().m_currentMillisecond.store(microsecond / 1000, std::memory_order_release);
+                }
+                //sleep 100ms
+                std::ignore = usleep(100 * 1000);
             }
-            //sleep 100ms
-            std::ignore = usleep(100 * 1000);
-        }
-    });
-    static OnceToken s_token([]() {
-        s_thread.detach();
-    });
+        });
+        TimeHelper::s_token_ptr = std::make_unique<OnceToken>([]() {
+            if (TimeHelper::s_thread_ptr && TimeHelper::s_thread_ptr->joinable()) {
+                TimeHelper::s_thread_ptr->detach();
+            }
+        });
+    }
 }
 
 void TimeHelper::stopTimeThread()

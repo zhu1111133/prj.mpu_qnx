@@ -45,9 +45,9 @@ DataMgr::DataMgr(swupdate::log::Logger::Ptr logger, swupdate::per::Persistence::
 {
     // only check:
     // 1. Speed <= 0.5 (km/h)
-    // 2. Vehicle State = autoAccBatTempo or Sleeping
+    // 2. Vehicle State = AutoAcc or Sleeping
     setVehicleSafeCondition(ota_const::VEHICLE_SPEED, "0.5", "<=");
-    setVehicleSafeCondition(ota_const::VEHICLE_STATE, "autoAccBatTempo|Sleeping", "=");
+    setVehicleSafeCondition(ota_const::VEHICLE_STATE, "AutoAcc|Sleeping", "=");
 }
 
 //

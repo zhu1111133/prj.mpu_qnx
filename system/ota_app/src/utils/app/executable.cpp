@@ -17,10 +17,10 @@
 /// @version
 /// @remarks
 
-#include "executable.hpp"
+#include "executable.hpp" // PRQA S 1060 # Required for inline variable ODR compliance
 
 namespace Executable
 {
 // PRQA S 1525 EOF #RB_DEVIATION_PJ - W3_rcma_1525
-std::atomic<bool> stopMain{false};
+// `stopMain` is declared inline in executable.hpp; avoid redefinition here.
 }  // namespace Executable

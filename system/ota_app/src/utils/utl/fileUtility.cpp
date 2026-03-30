@@ -24,10 +24,13 @@
 #include <dirent.h>
 #include <algorithm>
 #include <iostream>
-#include <cstring>
 #include <sys/statvfs.h>
 #include <unistd.h>
 #include <fcntl.h>
+#include <filesystem>
+#include <system_error>
+/* PRQA S 4117 EOF #RB_DEVIATION_PJ-W3_qacpp_4117 */
+// PRQA S 2427 EOF # POSIX API (stat, open, S_ISDIR) requires fundamental types from system headers
 
 namespace bosch
 {
@@ -47,7 +50,8 @@ std::size_t fileGetSize(const String& fileName)
 
     std::ifstream ifs;
     /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
-    ifs.open(fileName.c_str(), std::ios::in | std::ios::binary);
+    ifs.open(fileName.c_str(), static_cast<std::ios_base::openmode>(std::ios::in) |
+                           static_cast<std::ios_base::openmode>(std::ios::binary));
 
     if (!ifs.good()) {
         ifs.close();
@@ -94,7 +98,7 @@ std::size_t dirGetSize(const String& dir)
             break;
         }
         /* PRQA S 3600 EOF #RB_DEVIATION_PJ-W3_qacpp_3600 */
-        if (S_ISDIR(statbuf.st_mode)) { /* PRQA S 5017 EOF #RB_DEVIATION_PJ-W3_certcppcm_5017 */
+        if (S_ISDIR(static_cast<unsigned int>(statbuf.st_mode))) { /* PRQA S 3008, 5017 EOF #RB_DEVIATION_PJ-W3_certcppcm_5017 # S_IFMT constant is signed in POSIX headers */
             if (dname == "." || dname == "..") {
                 entry = readdir(dp);
                 continue;
@@ -121,7 +125,8 @@ void fileGetBuffer(const String& fileName, Char* buffer, std::size_t size)
 
     std::ifstream ifs;
     /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
-    ifs.open(fileName.c_str(), std::ios::in | std::ios::binary);
+    ifs.open(fileName.c_str(), static_cast<std::ios_base::openmode>(std::ios::in) |
+                           static_cast<std::ios_base::openmode>(std::ios::binary));
 
     if (!ifs.good()) {
         ifs.close();
@@ -145,12 +150,16 @@ void copyFile(const Char* fromFileName, const Char* toFileName)
     if (!fromFileName || !toFileName) {
         return; 
     }
-    const std::ifstream ifs(fromFileName, std::ios::in | std::ios::binary);
+    const std::ifstream ifs(fromFileName,
+                            static_cast<std::ios_base::openmode>(std::ios::in) |
+                                static_cast<std::ios_base::openmode>(std::ios::binary));
     if (!ifs.is_open()) {
         std::cerr << "copyFile: failed to open source file: " << fromFileName << std::endl;
         return;
     }
-    std::ofstream ofs(toFileName, std::ios::out | std::ios::binary);
+    std::ofstream ofs(toFileName,
+                      static_cast<std::ios_base::openmode>(std::ios::out) |
+                          static_cast<std::ios_base::openmode>(std::ios::binary));
     if (!ofs.is_open()) {
         std::cerr << "copyFile: failed to open destination file: " << toFileName << std::endl;
         return;
@@ -185,8 +194,7 @@ Bool dirExists(const String& dir)
         std::ignore = closedir(dp);
         return true;
     }
-    perror("dirExists");
-    std::cerr << "opendir " << dir << " error, errno: " << errno << std::endl;
+    std::cerr << "dirExists: opendir " << dir << " error, errno: " << errno << " (" << std::error_code(errno, std::generic_category()).message() << ")" << std::endl;
     return false;
 }
 
@@ -196,8 +204,7 @@ Bool createDir(const String& dir)
     /* PRQA S 3224 EOF #RB_DEVIATION_PJ-W3_qacpp_3224 */
     errno = 0;
     if (mkdir(dir.c_str(), 0777) != 0) {
-        perror("createDir");
-        std::cerr << "mkdir " << dir << " error, errno: " << errno << std::endl;
+        std::cerr << "createDir: mkdir " << dir << " error, errno: " << errno << " (" << std::error_code(errno, std::generic_category()).message() << ")" << std::endl;
         if (errno == EEXIST) {
             std::cerr << "Directory already exists, continuing... " << dir << std::endl;
             return true;
@@ -276,8 +283,7 @@ bool tryLockFile(Int32 fd, Int32 timeoutMs)
             return true;
         }
         else if (errno != EACCES && errno != EAGAIN) {
-            perror("Error");
-            std::cerr << "tryLockFile errno: " << errno << std::endl;
+            std::cerr << "tryLockFile: fcntl error, errno: " << errno << " (" << std::error_code(errno, std::generic_category()).message() << ")" << std::endl;
             return false;
         }
         else {
@@ -306,7 +312,7 @@ void unLockFile(Int32 fd)
         const Int32 result = fcntl(fd, F_SETLK, &fl);
         if (result != 0) {
             std::cerr << "unlock error " << result << std::endl;
-            perror("unlock Error");
+            std::cerr << "unLockFile: fcntl unlock error, errno: " << errno << " (" << std::error_code(errno, std::generic_category()).message() << ")" << std::endl;
         }
     }
 }
@@ -353,25 +359,26 @@ Vector<File> getAllFilesAndDirs(const String& rootPath)
         do {
             dent = readdir(dp);
             if (dent != nullptr) {
-                if (((strcmp(dent->d_name, ".") != 0UL) && (strcmp(dent->d_name, "..")) != 0UL)) { /*PRQA S 3840 ++*/
+                    const String dentName{dent->d_name};
+                    if ((dentName != ".") && (dentName != "..")) { /*PRQA S 3840 ++*/
                     struct stat sub_st
                     {
                     };
-                    result = stat(String(rootPath + "/" + dent->d_name).c_str(), &sub_st); /*PRQA S 3840 ++*/
+                    result = stat(String(rootPath + "/" + dentName).c_str(), &sub_st); /*PRQA S 3840 ++*/
                     if (result == 0) {
-                        if (S_ISDIR(sub_st.st_mode)) {
-                            File dir(rootPath + "/" + dent->d_name, FileType::kDir);
+                        if (S_ISDIR(static_cast<unsigned int>(sub_st.st_mode))) { // PRQA S 3008 # S_IFMT constant is signed in POSIX headers
+                            File dir(rootPath + "/" + dentName, FileType::kDir);
                             /* PRQA S 3803 EOF #RB_DEVIATION_PJ-W3_qacpp_3803 */
-                            retval.emplace_back(dir);
+                            retval.emplace_back(std::move(dir));
                             /* PRQA S 1521 EOF #RB_DEVIATION_PJ-W3_rcma_1521 */
                             Vector<File> files = getAllFilesAndDirs(dir.getPath());
                             for (auto& file : files) {
-                                retval.emplace_back(file);
+                                retval.emplace_back(std::move(file));
                             }
                         }
-                        else if (S_ISREG(sub_st.st_mode)) {
-                            File file(rootPath + "/" + String(dent->d_name), FileType::kFile); /*PRQA S 3840 ++*/
-                            retval.emplace_back(file);
+                        else if (S_ISREG(static_cast<unsigned int>(sub_st.st_mode))) { // PRQA S 3008 # S_IFREG constant is signed in POSIX headers
+                            File file(rootPath + "/" + String(dentName), FileType::kFile); /*PRQA S 3840 ++*/
+                            retval.emplace_back(std::move(file));
                         }
                         else {
                             std::cerr << "is not dir or reg file" << std::endl;
@@ -416,32 +423,46 @@ void deleteAllFiles(const String& dir)
     /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
     std::sort(files.begin(), files.end(), [](File const& a, File const& b) -> Bool { return a.getNestCount() > b.getNestCount(); });
     for (auto& file : files) {
-        const Int32 ret = remove(file.getPath().c_str());
-        if (ret != 0) {
-            std::cerr << "deleteAllFiles: remove file failed: " << file.getPath().c_str() << std::endl;
+        std::error_code ec;
+        const std::filesystem::path p(file.getPath().c_str());
+        const bool removed = std::filesystem::remove(p, ec);
+        if (!removed) {
+            std::cerr << "deleteAllFiles: remove file failed: " << file.getPath() << " error: " << ec.message() << std::endl;
         }
     }
-    const Int32 ret = remove(dir.c_str());
-    if (ret != 0) {
-        std::cerr << "deleteFile: remove dir failed: " << dir.c_str() << std::endl;
+    {
+        std::error_code ec;
+        const std::filesystem::path p(dir.c_str());
+        const bool removed = std::filesystem::remove(p, ec);
+        if (!removed) {
+            std::cerr << "deleteFile: remove dir failed: " << dir << " error: " << ec.message() << std::endl;
+        }
     }
 }
 
 void deleteFile(const String& fileName)
 {
-    const Int32 ret = remove(fileName.c_str());
-    if (ret != 0) {
-        std::cerr << "deleteFile: remove failed: " << fileName << std::endl;
+    {
+        std::error_code ec;
+        const std::filesystem::path p(fileName.c_str());
+        const bool removed = std::filesystem::remove(p, ec);
+        if (!removed) {
+            std::cerr << "deleteFile: remove failed: " << fileName << " error: " << ec.message() << std::endl;
+        }
     }
 }
 
 void renameFile(const String& oldName, const String& newName)
 {
     /* PRQA S 5009 EOF #RB_DEVIATION_PJ-W3_certcppcm_5009 */
-    const Int32 ret = rename(oldName.c_str(), newName.c_str());
-    if (ret != 0) {
-        std::cerr << "renameFile: rename failed: old: " << oldName.c_str()
-                  << ", new: " << newName.c_str() << std::endl;
+    {
+        std::error_code ec;
+        const std::filesystem::path from(oldName.c_str());
+        const std::filesystem::path to(newName.c_str());
+        std::filesystem::rename(from, to, ec);
+        if (ec) {
+            std::cerr << "renameFile: rename failed: old: " << oldName << ", new: " << newName << " error: " << ec.message() << std::endl;
+        }
     }
 }
 
