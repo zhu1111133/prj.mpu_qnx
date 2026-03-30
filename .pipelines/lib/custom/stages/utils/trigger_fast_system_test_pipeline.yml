@@ -86,7 +86,7 @@ stages:
 
               ORG="bosch-sofa-mpc4"
               PROJECT="mpc4-bsw"
-              DEFINITION_ID=37
+              DEFINITION_ID=235
 
               cat > body.json << 'EOF'
               {
