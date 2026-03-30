@@ -14,7 +14,7 @@
 #define Log_Debug(logger) ((void)logComponentName(), bosch::bsw::swupdate::log::WriteLevel(logger))
 #define Log_Trace(logger) ((void)logComponentName(), bosch::bsw::swupdate::log::WriteLevel(logger))
 
-#define OTA_LOCK_FILE const_cast<char*>("/tmp/ota.lock")
+#define OTA_LOCK_FILE "/tmp/ota.lock"
 #define HSM_M2B_CMD 0x33
 #define HSM_B2M_CMD 0x44
 #define BAK 1

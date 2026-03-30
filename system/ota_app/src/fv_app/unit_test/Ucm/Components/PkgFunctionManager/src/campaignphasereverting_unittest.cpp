@@ -4,6 +4,7 @@
 #include "message_fun.hpp"
 #include "message_ucm.hpp"
 #include "gtest/gtest.h"
+#include "pkgfunctionmanager_test_globals.hpp"
 
 namespace {
 
@@ -31,6 +32,11 @@ protected:
         dataMgr = std::make_shared<DataMgr>(logger, persistence);
         paraRef = std::make_unique<ComponentParameterRef>(logger, persistence, dataMgr);
         pkgMgr = std::make_shared<PkgMgr>(*paraRef);
+    }
+
+    void TearDown() override
+    {
+        bosch::bsw::ucm::test_state::reset();
     }
 
     Event event;
@@ -76,6 +82,190 @@ TEST_F(CampaignPhaseRevertingTest, RollbackTriggersProviderAndStaysReverting)
     EXPECT_EQ(nextPhase, PhaseId::kReverting);
     ASSERT_GE(event.sentEvents.size(), 2U);
     EXPECT_EQ(event.sentEvents.back().eventId, EventId::EventDriveUpdaterProvider);
+}
+
+TEST_F(CampaignPhaseRevertingTest, RevertWithValidRequestSocOnly)
+{
+    using bosch::bsw::ucm::UcmRevertProcessedSwPackagesReq;
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    UcmRevertProcessedSwPackagesReq req;
+    const auto nextPhase = phase.proc(req);
+    EXPECT_EQ(nextPhase, PhaseId::kReverting);
+}
+
+TEST_F(CampaignPhaseRevertingTest, RevertWithValidRequestSocAndParameter)
+{
+    using bosch::bsw::ucm::UcmRevertProcessedSwPackagesReq;
+    bosch::bsw::ucm::test_state::hasParameterArtifact = true;
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    UcmRevertProcessedSwPackagesReq req;
+    const auto nextPhase = phase.proc(req);
+    EXPECT_EQ(nextPhase, PhaseId::kReverting);
+}
+
+TEST_F(CampaignPhaseRevertingTest, RevertNullCast)
+{
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    Message msg(MsgId::kPmRevertProcessedSwPackages, 20U);
+    const auto nextPhase = phase.proc(msg);
+    EXPECT_EQ(nextPhase, PhaseId::kReverting);
+}
+
+TEST_F(CampaignPhaseRevertingTest, RevertParseManifestFails)
+{
+    using bosch::bsw::ucm::UcmRevertProcessedSwPackagesReq;
+    bosch::bsw::ucm::test_state::parseAppManifestResult = false;
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    UcmRevertProcessedSwPackagesReq req;
+    const auto nextPhase = phase.proc(req);
+    EXPECT_EQ(nextPhase, PhaseId::kReverting);
+}
+
+TEST_F(CampaignPhaseRevertingTest, RevertNoArtifacts)
+{
+    using bosch::bsw::ucm::UcmRevertProcessedSwPackagesReq;
+    bosch::bsw::ucm::test_state::hasSocArtifact = false;
+    bosch::bsw::ucm::test_state::hasParameterArtifact = false;
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    UcmRevertProcessedSwPackagesReq req;
+    const auto nextPhase = phase.proc(req);
+    EXPECT_EQ(nextPhase, PhaseId::kReverting);
+}
+
+TEST_F(CampaignPhaseRevertingTest, RollbackNullCast)
+{
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    Message msg(MsgId::kPmRollback, 30U);
+    const auto nextPhase = phase.proc(msg);
+    EXPECT_EQ(nextPhase, PhaseId::kReverting);
+}
+
+TEST_F(CampaignPhaseRevertingTest, RollbackNoSocArtifactWithParameter)
+{
+    bosch::bsw::ucm::test_state::hasSocArtifact = false;
+    bosch::bsw::ucm::test_state::hasParameterArtifact = true;
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    UcmRollbackReq req;
+    const auto nextPhase = phase.proc(req);
+    EXPECT_EQ(nextPhase, PhaseId::kReverting);
+}
+
+TEST_F(CampaignPhaseRevertingTest, RollbackNoArtifacts)
+{
+    bosch::bsw::ucm::test_state::hasSocArtifact = false;
+    bosch::bsw::ucm::test_state::hasParameterArtifact = false;
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    UcmRollbackReq req;
+    const auto nextPhase = phase.proc(req);
+    EXPECT_EQ(nextPhase, PhaseId::kReverting);
+}
+
+TEST_F(CampaignPhaseRevertingTest, UpdateResultNullCast)
+{
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    Message msg(MsgId::kFuncUpdateResult, 40U);
+    const auto nextPhase = phase.proc(msg);
+    EXPECT_EQ(nextPhase, PhaseId::kIdle);
+}
+
+TEST_F(CampaignPhaseRevertingTest, UpdateResultInstallFailed)
+{
+    using bosch::bsw::ucm::FuncUpdateResultInd;
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    FuncUpdateResultInd ind(bosch::bsw::swupdate::com::UpgradeResultType::kInstallFailed, 50U, "fail", bosch::bsw::swupdate::com::ErrorCode::ActivationFailed);
+    const auto nextPhase = phase.proc(ind);
+    EXPECT_EQ(nextPhase, PhaseId::kReverting);
+}
+
+TEST_F(CampaignPhaseRevertingTest, UpdateResultActivateFailed)
+{
+    using bosch::bsw::ucm::FuncUpdateResultInd;
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    FuncUpdateResultInd ind(bosch::bsw::swupdate::com::UpgradeResultType::kActivateFailed, 50U, "fail", bosch::bsw::swupdate::com::ErrorCode::ActivationFailed);
+    const auto nextPhase = phase.proc(ind);
+    EXPECT_EQ(nextPhase, PhaseId::kReverting);
+}
+
+TEST_F(CampaignPhaseRevertingTest, UpdateResultOtherResult)
+{
+    using bosch::bsw::ucm::FuncUpdateResultInd;
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    FuncUpdateResultInd ind(bosch::bsw::swupdate::com::UpgradeResultType::kCloneFailed, 50U, "fail", bosch::bsw::swupdate::com::ErrorCode::CloneFailed);
+    const auto nextPhase = phase.proc(ind);
+    EXPECT_EQ(nextPhase, PhaseId::kIdle);
+}
+
+TEST_F(CampaignPhaseRevertingTest, RevertResNullCast)
+{
+    using bosch::bsw::ucm::UcmRevertProcessedSwPackagesReq;
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    UcmRevertProcessedSwPackagesReq revertReq;
+    (void)phase.proc(revertReq);
+
+    Message msg(MsgId::kFuncCancelAsRevert, 50U);
+    const auto nextPhase = phase.proc(msg);
+    EXPECT_EQ(nextPhase, PhaseId::kReverting);
+}
+
+TEST_F(CampaignPhaseRevertingTest, RevertResSuccess)
+{
+    using bosch::bsw::ucm::FuncCancelAsRevertRes;
+    using bosch::bsw::ucm::UcmRevertProcessedSwPackagesReq;
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    UcmRevertProcessedSwPackagesReq revertReq;
+    (void)phase.proc(revertReq);
+
+    FuncCancelAsRevertRes res(bosch::bsw::ucm::ArtifactType::kMasterSoc, FuncCancelAsRevertRes::RevertResultType::kSucceed);
+    const auto nextPhase = phase.proc(res);
+    EXPECT_TRUE(nextPhase == PhaseId::kReverting || nextPhase == PhaseId::kIdle);
+}
+
+TEST_F(CampaignPhaseRevertingTest, RevertResFailed)
+{
+    using bosch::bsw::ucm::FuncCancelAsRevertRes;
+    using bosch::bsw::ucm::UcmRevertProcessedSwPackagesReq;
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    UcmRevertProcessedSwPackagesReq revertReq;
+    (void)phase.proc(revertReq);
+
+    FuncCancelAsRevertRes res(bosch::bsw::ucm::ArtifactType::kMasterSoc, FuncCancelAsRevertRes::RevertResultType::kFailed, bosch::bsw::swupdate::com::ErrorCode::RevertFailed);
+    const auto nextPhase = phase.proc(res);
+    EXPECT_TRUE(nextPhase == PhaseId::kReverting || nextPhase == PhaseId::kIdle);
+}
+
+TEST_F(CampaignPhaseRevertingTest, RollbackResNullCast)
+{
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    UcmRollbackReq rollReq;
+    (void)phase.proc(rollReq);
+
+    Message msg(MsgId::kFuncCancelAsRollback, 60U);
+    const auto nextPhase = phase.proc(msg);
+    EXPECT_EQ(nextPhase, PhaseId::kReverting);
+}
+
+TEST_F(CampaignPhaseRevertingTest, RollbackResSuccess)
+{
+    using bosch::bsw::ucm::FuncCancelAsRollbackRes;
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    UcmRollbackReq rollReq;
+    (void)phase.proc(rollReq);
+
+    FuncCancelAsRollbackRes res(bosch::bsw::ucm::ArtifactType::kMasterSoc, FuncCancelAsRollbackRes::RollbackResultType::kSucceed);
+    const auto nextPhase = phase.proc(res);
+    EXPECT_TRUE(nextPhase == PhaseId::kReverting || nextPhase == PhaseId::kIdle);
+}
+
+TEST_F(CampaignPhaseRevertingTest, RollbackResFailed)
+{
+    using bosch::bsw::ucm::FuncCancelAsRollbackRes;
+    CampaignPhaseReverting phase(*paraRef, event, pkgMgr);
+    UcmRollbackReq rollReq;
+    (void)phase.proc(rollReq);
+
+    FuncCancelAsRollbackRes res(bosch::bsw::ucm::ArtifactType::kMasterSoc, FuncCancelAsRollbackRes::RollbackResultType::kFailed, bosch::bsw::swupdate::com::ErrorCode::RollbackFailed);
+    const auto nextPhase = phase.proc(res);
+    EXPECT_TRUE(nextPhase == PhaseId::kReverting || nextPhase == PhaseId::kIdle);
 }
 
 }  // namespace

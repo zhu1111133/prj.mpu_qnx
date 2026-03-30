@@ -44,7 +44,8 @@ protected:
     void TearDown() override
     {
         std::remove("/tmp/manifest.json");
-        (void)std::system("rm -rf /tmp/ucm_work 2>/dev/null");
+        // NOLINTNEXTLINE(cert-env33-c)
+        [[maybe_unused]] auto rc = std::system("rm -rf /tmp/ucm_work 2>/dev/null");
         file_stub::reset();
         zip_stub::reset();
         json_stub::reset();
@@ -55,7 +56,8 @@ protected:
         auto pos = path.find_last_of('/');
         if (pos != String::npos) {
             std::string cmd = "mkdir -p " + path.substr(0, pos);
-            (void)std::system(cmd.c_str());
+            // NOLINTNEXTLINE(cert-env33-c)
+            [[maybe_unused]] auto rc = std::system(cmd.c_str());
         }
         std::ofstream f(path);
         f << content;

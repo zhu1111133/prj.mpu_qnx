@@ -22,6 +22,10 @@ inline std::size_t dirSize = 0U;
 inline std::function<bool(const String&)> fileExistsFunc{};
 inline std::function<UInt64(const String&)> getDiskSpaceFunc{};
 
+inline bool createDirResult = true;
+inline int createDirCallCount = 0;
+inline int createDirFailAfterN = -1;
+
 inline void reset()
 {
     existingFiles.clear();
@@ -30,6 +34,9 @@ inline void reset()
     dirSize = 0U;
     fileExistsFunc = nullptr;
     getDiskSpaceFunc = nullptr;
+    createDirResult = true;
+    createDirCallCount = 0;
+    createDirFailAfterN = -1;
 }
 }  // namespace stub_state
 
@@ -48,7 +55,12 @@ inline bool createPath(const String&)
 
 inline bool createDir(const String&)
 {
-    return true;
+    stub_state::createDirCallCount++;
+    if (stub_state::createDirFailAfterN >= 0 &&
+        stub_state::createDirCallCount > stub_state::createDirFailAfterN) {
+        return false;
+    }
+    return stub_state::createDirResult;
 }
 
 inline bool dirExists(const String& path)

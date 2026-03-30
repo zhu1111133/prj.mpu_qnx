@@ -310,8 +310,19 @@ public:
         return ++m_lastSeqId;
     }
 
+    std::queue<std::unique_ptr<Message>> recvQueue{};
+    std::function<void()> onRecvEmpty{};
+
     std::unique_ptr<Message> recv()
     {
+        if (!recvQueue.empty()) {
+            auto msg = std::move(recvQueue.front());
+            recvQueue.pop();
+            return msg;
+        }
+        if (onRecvEmpty) {
+            onRecvEmpty();
+        }
         return nullptr;
     }
 
@@ -475,9 +486,11 @@ public:
     {
     }
 
-    static Bool getAutoDeployTestFlag(const swupdate::per::Persistence::Ptr&, Bool defaultValue)
+    static inline Bool autoDeployTestFlag_{false};
+
+    static Bool getAutoDeployTestFlag(const swupdate::per::Persistence::Ptr&, Bool)
     {
-        return defaultValue;
+        return autoDeployTestFlag_;
     }
 
     static void setEnableClone(const swupdate::per::Persistence::Ptr&, UInt16)

@@ -5,6 +5,7 @@
 #include <string>
 #include <sys/stat.h>
 #include <thread>
+#undef sleep_for
 
 #include "stub/driveupdaterprovider.hpp"
 #include "stub/driveupdate_c_api_stubs.hpp"
@@ -366,7 +367,7 @@ TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertSucceeds)
     bosch::bsw::ucm::FuncCancelAsRevertReq req(1U, 42U);
     provider->fmRevert(req);
 
-    std::this_thread::sleep_for(std::chrono::seconds(4));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
     provider->stopUpgradeThread();
 
     ASSERT_EQ(event->sentEvents.size(), 1U);
@@ -490,7 +491,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeploySucceeds)
     bosch::bsw::ucm::FuncStartUpdatingReq req(1U, 42U, "/tmp/test.zip");
     provider->fmProcessSwPackage(req);
     provider->stopUpgradeThread();
-    std::this_thread::sleep_for(std::chrono::seconds(11));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
 
     ASSERT_FALSE(event->sentEvents.empty());
     auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
@@ -508,7 +509,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailed)
     bosch::bsw::ucm::FuncStartUpdatingReq req(1U, 42U, "/tmp/test.zip");
     provider->fmProcessSwPackage(req);
     provider->stopUpgradeThread();
-    std::this_thread::sleep_for(std::chrono::seconds(11));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
 
     ASSERT_FALSE(event->sentEvents.empty());
     auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
@@ -527,7 +528,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailedForTestFlag)
     bosch::bsw::ucm::FuncStartUpdatingReq req(1U, 42U, "/tmp/test.zip");
     provider->fmProcessSwPackage(req);
     provider->stopUpgradeThread();
-    std::this_thread::sleep_for(std::chrono::seconds(11));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
 
     ASSERT_FALSE(event->sentEvents.empty());
     auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
@@ -547,7 +548,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailed)
     bosch::bsw::ucm::FuncStartUpdatingReq req(1U, 42U, "/tmp/test.zip");
     provider->fmProcessSwPackage(req);
     provider->stopUpgradeThread();
-    std::this_thread::sleep_for(std::chrono::seconds(11));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
 
     ASSERT_FALSE(event->sentEvents.empty());
     auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
@@ -567,7 +568,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailedForTest
     bosch::bsw::ucm::FuncStartUpdatingReq req(1U, 42U, "/tmp/test.zip");
     provider->fmProcessSwPackage(req);
     provider->stopUpgradeThread();
-    std::this_thread::sleep_for(std::chrono::seconds(11));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
 
     ASSERT_FALSE(event->sentEvents.empty());
     auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
@@ -667,7 +668,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageProgressThreadBreaksAt100)
     bosch::bsw::ucm::FuncStartUpdatingReq req(1U, 42U, "/tmp/test.zip");
     provider->fmProcessSwPackage(req);
     provider->stopUpgradeThread();
-    std::this_thread::sleep_for(std::chrono::seconds(2));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
 
     ASSERT_FALSE(event->sentEvents.empty());
     auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
@@ -687,7 +688,7 @@ TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertFails)
     bosch::bsw::ucm::FuncCancelAsRevertReq req(1U, 42U);
     provider->fmRevert(req);
 
-    std::this_thread::sleep_for(std::chrono::seconds(5));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
     provider->stopUpgradeThread();
 
     ASSERT_GE(event->sentEvents.size(), 1U);
