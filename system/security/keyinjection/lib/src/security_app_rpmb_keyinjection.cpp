@@ -21,6 +21,7 @@ extern "C" {
 const std::map<uint8_t, std::tuple<uint32_t, uint16_t, uint16_t>> KeyList = {
     {0x01, std::make_tuple(TEE_TYPE_AES, 32, 256)}, // OTA Encryption key
     {0x02, std::make_tuple(TEE_TYPE_ECDSA_PUBLIC_KEY, 178, 256)}, // OTA signature verification key
+    {0x03, std::make_tuple(TEE_TYPE_RSA_PUBLIC_KEY, 460, 2048)}
 };
 
 namespace security_app {
