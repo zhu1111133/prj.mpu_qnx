@@ -85,6 +85,8 @@ add_executable(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/0x28/diag_app_communicationcontrol.cpp
     # Local implementations for ControlDTCSetting  handlers (located in 0x85)
     ${CMAKE_CURRENT_SOURCE_DIR}/0x85/diag_app_controldtcsetting.cpp
+    # Local implementations for Routinecontrol handlers (located in 0x85)
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x31/diag_app_routinecontrol.cpp
 )
 
 add_dependencies(${PROJECT_NAME} generate_sources)
@@ -107,6 +109,7 @@ target_include_directories(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/0x14
     ${CMAKE_CURRENT_SOURCE_DIR}/0x28
     ${CMAKE_CURRENT_SOURCE_DIR}/0x85
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x31
     ${CMAKE_BINARY_DIR}/gen
     ${dia_diagnostic_manager_INCLUDE_DIRS}
 )
