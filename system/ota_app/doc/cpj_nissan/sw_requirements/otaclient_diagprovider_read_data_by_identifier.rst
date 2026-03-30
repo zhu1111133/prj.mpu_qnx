@@ -248,3 +248,63 @@ The following chapter describes all requirements for `OTA dia read data by ident
          - AFLFID is hardcoded to 0x88 (8 bytes for memoryAddressOrFileInfo, 8 bytes for remainedSize).
          - Total payload size: 1 (RI) + 1 (AFLFID) + 8 (MAFI) + 8 (RS) = 18 bytes.
 
+.. req-sw:: read data by identifier service of DID F0A0 - FOTA Status
+   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_09
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a) Enter 22 F0 A0
+                              b) Expected response is 62 F0 A0 XX (1 byte payload)
+   :da_cfr_index: Low
+
+   The SW shall send a positive response containing the current FOTA status.
+   The statusFlag byte reflects the internal FOTA state maintained by DiagProvider.
+
+   Special behavior: if the current FOTA status is Idle (0x00) and the diagnostic session is
+   the FOTA session (0x42), the SW shall automatically transition the FOTA status to
+   InstallationInProgress (0x01) and notify NissanStateManager before returning the response.
+
+   The request and response message format is as below:
+
+   .. code-block:: text
+
+      e.g.:
+      statusFlag: 0x01 (InstallationInProgress)
+
+      Request code:
+         | RDBI  | DID_HB | DID_LB |
+         |  22   |   F0   |   A0   |
+
+         Byte Description:
+            RDBI   - ReadDataByIdentifier Request SID
+            DID_HB - dataIdentifier high byte
+            DID_LB - dataIdentifier low byte
+
+      Response code:
+         | RDBIPR | DID_HB | DID_LB | SF    |
+         |   62   |   F0   |   A0   | 01    |
+
+         Byte Description:
+            RDBIPR - ReadDataByIdentifier Response SID (62h)
+            DID_HB - dataIdentifier high byte (F0h)
+            DID_LB - dataIdentifier low byte  (A0h)
+            SF     - statusFlag (current FOTA status)
+               0x00 = Idle
+               0x01 = InstallationInProgress
+               0x02 = CopyingInProgress
+               0x03 = VehicleConditionCheckInProgress
+               0x04 = ReadyForActivation
+               0x05 = SwitchInProgress
+               0x06 = RebootInProgress
+               0x07 = ComponentVersionCheckInProgress
+               0x0A = ConfigurationInstallInProgress
+               0x0B = ActivationComplete
+               0x80 = ErrorDetected
+               0x81 = CancelInProgress
+               0x82 = UpdateErrorDetected
+               0x83 = RollBackInProgress
+               0x84 = RollbackComplete
