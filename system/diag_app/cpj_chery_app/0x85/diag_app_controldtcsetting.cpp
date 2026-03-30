@@ -73,6 +73,10 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
             {
                 break;
             }
+            else
+            {
+                /// do nothing
+            }
         }
         ara::diag::GenericUDSService::OperationOutput output;
         output.responseData = {request_data[0]};
