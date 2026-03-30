@@ -63,7 +63,6 @@ EcdsaVerifyResult init_ImportKey(ComponentParameterRef& m_paraRef,
 // Caller must call hb_st_key_deinit() and free() on key_meta_data after use.
 EcdsaVerifyResult import_ecdsa_key(ComponentParameterRef& m_paraRef,
                                        const uint8_t* key, size_t keylen,
-                                       const char* key_path,
                                        int64_t& out_key_id,
                                        hb_key_meta_data*& out_key_meta_data);
 

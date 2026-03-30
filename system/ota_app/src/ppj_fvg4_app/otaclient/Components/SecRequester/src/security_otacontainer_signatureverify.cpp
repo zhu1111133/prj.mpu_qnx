@@ -241,10 +241,8 @@ EcdsaVerifyResult init_ImportKey(ComponentParameterRef& m_paraRef,
 // --- Key management responsibility ---
 // Initialises secure storage, allocates key metadata, stores and imports the ECDSA public key.
 // On success returns E_SUCCESS, populates out_key_id and out_key_meta_data.
-// The caller is responsible for calling hb_st_key_deinit() and free(out_key_meta_data) afterwards.
 EcdsaVerifyResult import_ecdsa_key(ComponentParameterRef& m_paraRef,
                                        const uint8_t* key, size_t keylen,
-                                       const char* key_path,
                                        int64_t& out_key_id,
                                        hb_key_meta_data*& out_key_meta_data) {
     // Initialize secure storage
@@ -486,7 +484,6 @@ SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_pa
     }
  
     constexpr char root_key_path[] = "/storage/secure/RB_SEC_STORAGE_2";
-    constexpr char user_key_path[] = "/storage/secure/temp_ecdsa_user_verify_key";
  
     const std::vector<uint8_t> ecdsa_hex = read_file_data(m_paraRef, ecdsa_file_path);
    
@@ -588,7 +585,6 @@ SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_pa
         const EcdsaVerifyResult user_import_result = import_ecdsa_key(m_paraRef,
             public_key_pem_vector.data(),
             public_key_pem_vector.size(),
-            &user_key_path[0],
             user_key_id,
             user_key_meta_data);
         if (user_import_result != EcdsaVerifyResult::E_SUCCESS) {
