@@ -10,7 +10,7 @@
 /// of a patent, utility model or design.
 /// ==============================================================================
 
-/// @file         src/ppj_fvg4_app/otaclient/Components/DiagProvider/inc/serviceconditiontypes.hpp
+/// @file         src/cpj_jetour_app/otaclient/Components/DiagProvider/inc/serviceconditiontypes.hpp
 /// @brief
 /// @copyright    Robert Bosch GmbH 2026
 /// @author       XBE3SZH
