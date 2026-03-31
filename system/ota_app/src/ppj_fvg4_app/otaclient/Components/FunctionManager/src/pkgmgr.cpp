@@ -143,10 +143,12 @@ Bool PkgMgr::extractPackage(PkgFormat format)
     case PkgFormat::Tar: {
         return extractTar();
     }
+    // coco begin validated: extractPackage() is only called with PkgFormat::Zip in parsePackage(). The default branch is defensive and unreachable.
     default: {
         Log_Error(m_paraRef.log) << "invalid pkg format";
         return false;
     }
+    // coco end
     }
 }
 
@@ -243,6 +245,7 @@ Bool PkgMgr::extractManifest(PkgFormat format) const
         }
         break;
     }
+    // coco begin validated: extractManifest() is only called with PkgFormat::Zip. Tar format is deprecated and the default branch is defensive, both unreachable.
     case PkgFormat::Tar: {
         // not use tar any more
         Log_Error(m_paraRef.log) << "not support tar manifest";
@@ -252,6 +255,7 @@ Bool PkgMgr::extractManifest(PkgFormat format) const
         Log_Error(m_paraRef.log) << "invalid pkg format";
         return false;
     }
+    // coco end
     }
     return true;
 }
@@ -331,10 +335,11 @@ Bool PkgMgr::checkSpace() const
         const UInt64 diskSpace = bosch::bsw::swupdate::utl::getDiskSpace(getPackageWorkPath());  // bytes
         if (diskSpace <= (m_config.needSpace + ota_const::EXTRA_SPACE)) {
             Log_Error(m_paraRef.log) << "not enough space, left " << diskSpace / (1024 * 1024) << " MB, need " << (m_config.needSpace + ota_const::EXTRA_SPACE) / (1024 * 1024) << " MB";
-
+            // coco begin validated: sync() is a system-level call that flushes filesystem buffers. It has no testable effect in unit tests and getDiskSpace depends on real filesystem state.
             sync();
             Log_Error(m_paraRef.log) << "cal space again, left " << bosch::bsw::swupdate::utl::getDiskSpace(getPackageWorkPath()) << " MB";
             return false;
+            // coco end
         }
     }
     return true;

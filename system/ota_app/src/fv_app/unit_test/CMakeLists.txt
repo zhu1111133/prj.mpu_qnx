@@ -31,8 +31,7 @@ add_gtest_rabbit(
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate.cpp
         # driveupdaterprovider.cpp: temporarily excluded - detached threads with sleep_for cause race conditions
         # ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdaterprovider.cpp
-        # printremotelog.cpp: 13/16 C0, 32/40 C1 - findRemoteLogFile() hardcoded /dev/slog2/notify (QNX only)
-        # ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/printremotelog.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/printremotelog.cpp
     LIBRARIES
         fv_app_driveupdater_ut_test
         int::unittest_settings
@@ -54,10 +53,8 @@ add_library(fv_app_pkgfunctionmanager_ut_test STATIC
     # campaignphaseupdating.cpp: 5/37 C0 - dead code; removed to prevent Coco cross-contamination
     # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseupdating.cpp
     ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseactivating.cpp
-    # campaignphasecancel.cpp: 5/8 C0 - changeSts dead else branch; removed to prevent Coco cross-contamination
-    # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecancel.cpp
-    # campaignphasecheck.cpp: 9/10 C0 - changeSts dead else branch; removed to prevent Coco cross-contamination
-    # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecheck.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecancel.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecheck.cpp
     ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasereverting.cpp
     ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseswp.cpp
 )
@@ -83,10 +80,8 @@ add_gtest_rabbit(
         # campaignphaseupdating_unittest.cpp: excluded - source removed from library (5/37 dead code)
         # ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseupdating_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseactivating_unittest.cpp
-        # campaignphasecancel_unittest.cpp: excluded - source removed from library (5/8 dead code)
-        # ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecancel_unittest.cpp
-        # campaignphasecheck_unittest.cpp: excluded - source removed from library (9/10 dead code)
-        # ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecheck_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecancel_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecheck_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasereverting_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseswp_unittest.cpp
     SOURCES_UNDER_TEST
@@ -104,10 +99,8 @@ add_gtest_rabbit(
         # campaignphaseupdating.cpp: 32/37 C0 - multiple unreachable branches in complex state transitions
         # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseupdating.cpp
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseactivating.cpp
-        # campaignphasecancel.cpp: 7/8 C0 - unreachable branch without source modification
-        # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecancel.cpp
-        # campaignphasecheck.cpp: 9/10 C0 - unreachable branch without source modification
-        # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecheck.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecancel.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecheck.cpp
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasereverting.cpp
         # campaignphaseswp.cpp: Ucm 100% but Coco filename match pulls in Ucmm version (70/154), excluded to avoid non-100% in report
         # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseswp.cpp
@@ -311,8 +304,7 @@ add_library(fv_app_vpkgfunctionmanager_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseactivate.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasecancel.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasefinish.cpp
-    # campaignphaseswp.cpp: 70/154 C0 - 84 uncovered blocks in complex workflows; removed to prevent Coco cross-contamination
-    # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseswp.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseswp.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasevp.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/transfermgr.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/vehiclepackage.cpp
@@ -342,8 +334,7 @@ add_gtest_rabbit(
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseactivate_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasecancel_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasefinish_unittest.cpp
-        # campaignphaseswp_unittest.cpp: excluded - source removed from library (70/154 C0)
-        # ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseswp_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseswp_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasevp_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/transfermgr_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/vehiclepackage_unittest.cpp
@@ -364,8 +355,7 @@ add_gtest_rabbit(
         # campaignphasecancel.cpp: Ucmm 100% but Coco filename match pulls in Ucm version (7/8), excluded to avoid non-100% in report
         # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasecancel.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasefinish.cpp
-        # campaignphaseswp.cpp: 70/154 C0 - 84 uncovered lines across dozens of internal helpers (stepProc, processSwPackageList, pmCurrentStatusWr not in message map)
-        # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseswp.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseswp.cpp
         # campaignphasevp.cpp: 29/43 C0 - transferData/transferVehiclePackage POSIX fd calls, prepareWorkDir multi-path failures
         # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasevp.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/transfermgr.cpp

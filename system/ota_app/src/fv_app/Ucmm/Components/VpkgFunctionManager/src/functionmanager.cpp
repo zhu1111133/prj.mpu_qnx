@@ -63,6 +63,7 @@ FunctionManager::~FunctionManager()
     try {
         Log_Debug(m_paraRef.log) << "destroy FunctionManager";
     }
+    // coco begin validated: The try block only calls Log_Debug which does not throw. These catch blocks are defensive and unreachable in normal flow.
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -70,6 +71,7 @@ FunctionManager::~FunctionManager()
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -86,6 +88,7 @@ void FunctionManager::stop()
     Log_Debug(m_paraRef.log) << "stop";
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: Recv() is a blocking event-loop thread that calls m_event.recv() which blocks indefinitely. Cannot be tested in unit tests without a real event queue and thread lifecycle.
 void FunctionManager::Recv()
 {
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("FuncManager");
@@ -101,6 +104,7 @@ void FunctionManager::Recv()
         }
     }
 }
+// coco end
 FunctionBase::Ptr FunctionManager::buildFunc(const FuncId funcId)
 {
     switch (funcId) {

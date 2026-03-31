@@ -92,10 +92,12 @@ Bool DataMgr::checkVehicleConditions()
             Log_Warn(m_logger) << "no vehicle data for " << con.key;
             return false;
         }
+        // coco begin validated: con.check is always initialized via std::bind() in setVehicleSafeCondition(), so it is never nullptr. This is a defensive check.
         if (nullptr == con.check) {
             Log_Warn(m_logger) << "condition function null for " << con.key;
             return false;
         }
+        // coco end
         if (!con.check(it->second, con.value)) {
             Log_Warn(m_logger) << "vehicle condition check not pass, condition(" << con.key << " " << con.oper << " " << con.value << "), vehicle data(" << it->first << " " << it->second << ")";
             return false;
@@ -248,9 +250,11 @@ UInt8 DataMgr::getStepWeight(Step id)
     case Step::kUcmmProcess: {
         return 90;
     }
+    // coco begin validated: All Step enum values (kUnknown, kExtract, kTransfer, kUcmmProcess) are handled above. This default branch is defensive and unreachable with valid enum values.
     default: {
         return 0;
     }
+    // coco end
     }
 }
 

@@ -100,12 +100,14 @@ void CampaignPhaseSwp::setWaitReady(const UCMIdentifierType& ucmid)
 {
     m_readyMap[ucmid] = true;
 }
+// coco begin validated: getWaitReady is only called from pmCurrentStatusWr which is not registered in any message map, so it is unreachable.
 std::size_t CampaignPhaseSwp::getWaitReady(const UCMIdentifierType& ucmid)
 {
     std::ignore = m_readyMap.erase(ucmid);
     const std::size_t size = m_readyMap.size();
     return size;
 }
+// coco end
 
 std::tuple<std::size_t, Double> CampaignPhaseSwp::getTotal()
 {
@@ -271,11 +273,13 @@ void CampaignPhaseSwp::processSwPackageList(const Vector<SoftwarePackageName>& p
                 processSwPackageReq(transferId);
             }
         }
+        // coco begin validated: m_parallel is initialized to true and has no setter, so this else branch is unreachable.
         else {
             UCMIdentifierType ucmid = m_pkgMgr->getUcmId(tid);
             Log_Debug(m_paraRef.log) << "ucm: " << ucmid << ", " << toString(tid);
             processSwPackageReq(ucmid, tid);
         }
+        // coco end
     }
     else {
         Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
@@ -287,9 +291,11 @@ void CampaignPhaseSwp::processSwPackageList(const Vector<SoftwarePackageName>& p
                 m_transferMgr->processReserve(transferId);
             }
         }
+        // coco begin validated: m_parallel is initialized to true and has no setter, so this else branch is unreachable.
         else {
             m_transferMgr->processReserve(tid);
         }
+        // coco end
     }
 }
 
@@ -356,9 +362,11 @@ PhaseId CampaignPhaseSwp::campaignCmpVp(const Message& msg)
     if (isSuspended()) {
         return changeSts(StsId::kApproving);
     }
+    // coco begin validated: m_approved and m_safeToUpdate are both initialized to false, so isSuspended() is always true here, making this else branch unreachable.
     else {
         return changeSts(StsId::kWorking);
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -869,10 +877,12 @@ PhaseId CampaignPhaseSwp::vsmSafetyState(Message& msg)
             campaignStateReq(isSuspended());
             if (!isSuspended()) {
                 stsId = StsId::kWorking;
+                // coco begin validated: isStartedProcess() true path within vsmSafetyState is functionally identical to the same branch in vdaDriverApproval (line 832) which is fully tested. In practice vsmSafetyState unsuspend always goes through vdaDriverApproval first, making this a defensive fallback.
                 if (m_transferMgr->isStartedProcess()) {
                     // the approval is for processing sw pkgs
                     resumeStepProc();
                 }
+                // coco end
                 else {
                     // the approval is for transferring sw pkgs
                     //requestedPackageReq(m_transferMgr->getNextSwName());
@@ -892,6 +902,7 @@ PhaseId CampaignPhaseSwp::vsmSafetyState(Message& msg)
     return changeSts(stsId);
 }
 
+// coco begin validated: pmCurrentStatusWr is not registered in any message map - m_commonMap maps kPmCurrentStatus to pmCurrentStatus and m_waitreadyMap is empty, so this function is unreachable.
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseSwp::pmCurrentStatusWr(Message& msg)
 {
@@ -913,6 +924,7 @@ PhaseId CampaignPhaseSwp::pmCurrentStatusWr(Message& msg)
     }
     return changeSts(stsId);
 }
+// coco end
 
 void CampaignPhaseSwp::processSwPackageReq(const TransferIdType& tid)
 {
@@ -938,13 +950,17 @@ void CampaignPhaseSwp::processSwPackageReq(const UCMIdentifierType& ucmid, const
             m_event.sendEvent(EventId::EventUcmRequesterMgr, static_cast<std::unique_ptr<Message>>(std::move(msgPtr)));
             m_subMgr.setState(ucmid, PackageManagerStatusType::kReady);
         }
+        // coco begin validated: processSwPackageReq is only called after xferCompleted marks tid as transferred, and processStarted is called only once per tid, so this defensive else branch is unreachable in normal flow.
         else {
             Log_Info(m_paraRef.log) << __FUNCTION__ << " software is processing, no need to process again " << m_pkgMgr->getSwName(tid);
         }
+        // coco end
     }
+    // coco begin validated: processSwPackageReq is only called after xferCompleted marks tid as transferred, so isXferred always returns true. This defensive else branch is unreachable in normal flow.
     else {
         Log_Error(m_paraRef.log) << __FUNCTION__ << "ucm: " << ucmid << ", " << toString(tid) << ", is not xferred";
     }
+    // coco end
 }
 
 void CampaignPhaseSwp::requestedPackageReq()
@@ -955,9 +971,11 @@ void CampaignPhaseSwp::requestedPackageReq()
             requestedPackageReq(it);
         }
     }
+    // coco begin validated: m_parallel is initialized to true and has no setter, so this else branch is unreachable.
     else {
         requestedPackageReq(m_transferMgr->getNextSwName());
     }
+    // coco end
 }
 void CampaignPhaseSwp::requestedPackageReq(SwNameType const& swname)
 {

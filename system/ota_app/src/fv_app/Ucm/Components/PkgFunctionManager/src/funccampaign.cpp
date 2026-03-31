@@ -44,9 +44,11 @@ using bosch::bsw::swupdate::com::EventId;
 FuncId FuncCampaign::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
+    // coco begin validated: m_funcMap is never populated in this Ucm FuncCampaign variant, so this branch is dead code.
     if (m_funcMap.count(msgId) != 0UL) {
         return m_funcMap[msgId](msg);
     }
+    // coco end
     else {
         // Log_Trace(m_paraRef.log) << "FuncCampaign::proc";
         return changePhase(m_phase->proc(msg));

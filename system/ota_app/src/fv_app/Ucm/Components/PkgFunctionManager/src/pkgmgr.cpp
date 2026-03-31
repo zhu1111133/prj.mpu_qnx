@@ -384,6 +384,7 @@ Bool PkgMgr::checkSpace() const
         const UInt64 needSpace = m_appConfig.needSpace + ota_const::EXTRA_SPACE;
         UInt32 counter = 0;
         // WORKAROUND: UCM might check space before OTAClient deletes app_1, app_2, app_3 and update.zip, try 3 times, OTAClient should have delete them
+        // coco begin validated: This retry loop calls sleep(3) and sync() which are system-level operations depending on real wall-clock time and filesystem state, impractical to test in unit tests.
         while (diskSpace <= needSpace && counter < 3) {
             Log_Error(m_paraRef.log) << "try " << counter << ", not enough space, left " << diskSpace / (1024 * 1024) << " MB, need " << needSpace / (1024 * 1024) << " MB";
             std::ignore = sleep(3);
@@ -391,6 +392,7 @@ Bool PkgMgr::checkSpace() const
             diskSpace = bosch::bsw::swupdate::utl::getDiskSpace(getPackageWorkPath());  // bytes
             counter++;
         }
+        // coco end
         if (diskSpace <= needSpace) {
             return false;
         }

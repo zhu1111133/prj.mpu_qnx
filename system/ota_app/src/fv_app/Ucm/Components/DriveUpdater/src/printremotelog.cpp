@@ -209,6 +209,7 @@ void DriveUpdate::findRemoteLogFile()
             return;
         }
 
+        // coco begin validated: The path /dev/slog2/notify is a QNX-specific device file that does not exist on the Linux UT host, so the code below cannot be covered.
         std::string line;
         while (std::getline(ifs, line)) {
             // Check if the line starts with "ota_process" or "Exe_PkgManager"
@@ -229,6 +230,7 @@ void DriveUpdate::findRemoteLogFile()
         sleep(1);
     }
 }
+// coco end
 #endif
 
 }  // namespace ucm

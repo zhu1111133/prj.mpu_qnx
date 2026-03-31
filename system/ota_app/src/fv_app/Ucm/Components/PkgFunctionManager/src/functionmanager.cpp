@@ -67,6 +67,7 @@ void FunctionManager::stop()
     Log_Debug(m_paraRef.log) << "stop";
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: Recv() is a blocking event-loop thread that calls m_event.recv() which blocks indefinitely. Cannot be tested in unit tests without a real event queue and thread lifecycle.
 void FunctionManager::Recv()
 {
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("FuncManager");
@@ -82,6 +83,7 @@ void FunctionManager::Recv()
         }
     }
 }
+// coco end
 FunctionBase::Ptr FunctionManager::buildFunc(const FuncId funcId)
 {
     m_pkgMgr.reset();

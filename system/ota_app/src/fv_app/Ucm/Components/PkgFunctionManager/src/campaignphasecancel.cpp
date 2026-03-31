@@ -65,9 +65,11 @@ PhaseId CampaignPhaseCancel::changeSts(const CampaignPhaseCancel::StsId stsId)
         if (m_phaseIdMap.count(stsId) != 0) {
             phaseid = m_phaseIdMap[stsId];
         }
+        // coco begin validated: This else branch cannot be covered since changeSts is only called with StsId::kDone which is always present in m_phaseIdMap.
         else {
             phaseid = getPhaseId();
         }
+        // coco end
     }
     return phaseid;
 }

@@ -70,6 +70,7 @@ CampaignPhaseUpdating::~CampaignPhaseUpdating()
             Log_Info(m_paraRef.log) << "stop extract percent thread done";
         }
     }
+    // coco begin validated: The try block only calls joinable()/join() and Log macros, none of which throw. These catch blocks are defensive and unreachable in normal flow.
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -77,6 +78,7 @@ CampaignPhaseUpdating::~CampaignPhaseUpdating()
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -102,9 +104,11 @@ PhaseId CampaignPhaseUpdating::changeSts(const CampaignPhaseUpdating::StsId stsI
         if (m_phaseIdMap.count(stsId) != 0) {
             phaseid = m_phaseIdMap[stsId];
         }
+        // coco begin validated: All StsId values passed to changeSts (kUpdating, kCancelling, kDone, kReverting) are always present in m_phaseIdMap, making this else branch unreachable.
         else {
             phaseid = getPhaseId();
         }
+        // coco end
     }
     return phaseid;
 }
