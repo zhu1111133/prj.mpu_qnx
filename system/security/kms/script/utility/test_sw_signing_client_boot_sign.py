@@ -43,17 +43,32 @@ from pathlib import Path
 _SCRIPT_DIR   = Path(__file__).resolve().parent          # utility/
 _KMS_SCRIPT   = _SCRIPT_DIR.parent                       # kms/script/
 _KMS_DIR      = _KMS_SCRIPT.parent                       # kms/
+_SECURITY_DIR = _KMS_DIR.parent                          # security/
+_PRJ_DIR      = _KMS_DIR.parents[2]                      # prj.mpu_qnx/
 
-# KMS RSA-4096 public key – same modulus embedded in SPL as avb_root_pub[]
-KMS_PUBKEY_PEM = str(_KMS_DIR / "keys" / "platform" / "avb_root_pub_key.pem")
+# KMS RSA-4096 public key (key_id 100044666 / sec_boot_sign).
+# Modulus prefix: b0ad1173 — same bytes embedded in SPL as avb_root_pub[].
+# Primary location: keyimage/platform/keys/rsa/RSA_4096_pub_for_kms.pem
+# Fallback legacy name: kms/keys/platform/avb_root_pub_key.pem
+def _find_kms_pubkey() -> str:
+    candidates = [
+        _SECURITY_DIR / "keyimage" / "platform" / "keys" / "rsa" / "RSA_4096_pub_for_kms.pem",
+        _KMS_DIR / "keys" / "platform" / "avb_root_pub_key.pem",
+    ]
+    for p in candidates:
+        if p.is_file():
+            return str(p)
+    # Return first candidate path for a meaningful error message
+    return str(candidates[0])
 
-# Common build-output locations searched when --img_dir is not given
+KMS_PUBKEY_PEM = _find_kms_pubkey()
+
+# Common build-output locations searched when --img_dir is not given.
+# All candidates are scoped to prj.mpu_qnx/ (never goes above the project root).
 _IMG_PACKAGES_CANDIDATES = [
-    _KMS_DIR.parents[3] / "SDk0.8.0_buildoutput" / "debug-qnx-64"
-    / "target" / "product" / "img_packages",
-    _KMS_DIR.parents[2] / "chipcode" / "j6b_sdk" / "out"
+    _PRJ_DIR / "chipcode" / "j6b_sdk" / "out"
     / "debug-qnx-64" / "target" / "product" / "img_packages",
-    _KMS_DIR.parents[3] / "out" / "debug-qnx-64"
+    _PRJ_DIR / "out" / "debug-qnx-64"
     / "target" / "product" / "img_packages",
 ]
 
