@@ -36,22 +36,18 @@ echo "ota_mode_sign: $ota_mode_sign"
 
 # Decide the system mode
 if [ "$ota_mode_sign" = "ABFC" ]; then
-    echo "OTA mode detected (ABFC) skipping ASW start"
+    echo "FOTA SOFTWARE MODE, skipping ASW"
     # Acknowledge OTA_MODE
-    if [ -w "$ota_mode_sign_file" ]; then
-    	echo "FDE8" > "$ota_mode_sign_file"
-	else
-    	echo "Warning: cannot write to $ota_mode_sign_file"
-	fi
+    if ! echo "FDE8" > "$ota_mode_sign_file" 2>/dev/null; then
+        echo "Warning: cannot write to $ota_mode_sign_file"
+    fi
 else
-    echo "Normal mode"
+    echo "DEFAULT SOFTWARE MODE"
 
-    # reset to default    
-	if [ -w "$ota_mode_sign_file" ]; then
-    	echo "$default_ota_mode_sign" > "$ota_mode_sign_file"
-	else
-    	echo "Warning: cannot write to $ota_mode_sign_file"
-	fi
+    # reset to default mode   
+    if ! echo "$default_ota_mode_sign" > "$ota_mode_sign_file" 2>/dev/null; then
+        echo "Warning: cannot write to $ota_mode_sign_file"
+    fi
 
     # start ASW
     if [ -x "$asw_start_script" ]; then
