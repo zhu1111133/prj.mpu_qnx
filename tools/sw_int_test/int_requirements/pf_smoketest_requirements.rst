@@ -13,7 +13,6 @@
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_ticket: MPCGIV-4240
    :da_status: Submitted
    :da_verification_criteria: a)Flash the software.
                               b)Open the trace log using CANoe.
@@ -32,8 +31,7 @@
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_ticket: MPCGIV-4240
-   :da_status: Rejected
+   :da_status: Draft
    :da_verification_criteria: a)Flash the software.
                               b)Open the trace log using CANoe.
                               c)Cross-check the trace log against the database to ensure all defined messages are present.
@@ -51,8 +49,7 @@
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_ticket: MPCGIV-4240
-   :da_status: Rejected
+   :da_status: Draft
    :da_verification_criteria: a)Flash the software.
                               b)Open the trace log using CANoe.
                               c)Cross-check the trace log against the database to ensure all defined messages are present.
@@ -70,8 +67,7 @@
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_ticket: MPCGIV-4240
-   :da_status: Rejected
+   :da_status: Draft
    :da_verification_criteria: a)Flash the software.
                               b)Open the trace log using CANoe.
                               c)Cross-check the trace log against the database to ensure all defined messages are present.
@@ -89,7 +85,6 @@
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_ticket: MPCGIV-4240
    :da_status: Submitted
    :da_verification_criteria: b)Send request 10 01 and Expected Positive Response is  50 01 00 32 01 F4
                               c)Send request 10 03 and Expected Positive Response is  50 03 00 32 01 F4
@@ -111,7 +106,6 @@
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_ticket: MPCGIV-4240
    :da_status: Submitted
    :da_verification_criteria: a)Send Request in physical addressing: 10 01 and Expected Positive Response is  50 01 00 32 01 F4
                               b)Send Request in physical addressing: 19 02 09 and Expected Positive Response is  59 02 FF
@@ -133,7 +127,6 @@
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_ticket: MPCGIV-4240
    :da_status: Submitted
    :da_verification_criteria: a)Request 80B528C31EFD and Expected Response is C0B5
                               b)Request 80b57c68 and Expected Response is C0B501
@@ -157,7 +150,6 @@
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_ticket: MPCGIV-4240
    :da_status: Submitted
    :da_verification_criteria: a)Request 80B528C31EFD and Expected Response is C0B5
                               b)Request 80b57c68 and Expected Response is C0B501
@@ -185,7 +177,6 @@
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_ticket: MPCGIV-4240
    :da_status: Submitted
    :da_verification_criteria: a)Request 80B528C31EFD and Expected Response is C0B5
                               b)Request 80b57c68 and Expected Response is C0B501
@@ -211,7 +202,6 @@
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_ticket: MPCGIV-4240
    :da_status: Submitted
    :da_verification_criteria: a)Make sure IO port is enabled in canoe. Go to Hardware > Vector I/O > Device > Add and select VN1630/40 I/O
                               b)Turnoff the power supply
@@ -243,7 +233,6 @@
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_ticket: MPCGIV-4240
    :da_status: Submitted
    :da_verification_criteria: a)Request 80B528C31EFD and Expected Response is C0B5
                               b)Request 80b57c68 and Expected Response is C0B501
@@ -269,7 +258,6 @@
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_ticket: MPCGIV-4240
    :da_status: Submitted
    :da_verification_criteria: a)Request 22198D and Expected Response is 62198D+ReleaseID(Hex)
    :da_cfr_index: Low
