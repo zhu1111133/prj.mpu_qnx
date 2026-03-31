@@ -249,9 +249,11 @@ Bool DriveUpdate::monitorUpdate() noexcept
 
         std::this_thread::sleep_for(std::chrono::seconds(sleepSec));
     }
+    // coco begin validated: This code after while(true) cannot be covered since the loop only exits via return statements and cannot be simulated.
     /* coverity[unreachable] SYSSW_V_UNREACHABLE_01: For debug purpose, just keep the unreachable log here */
     Log_Error(m_paraRef.log) << "monitorUpdate NOT REACHABLE";
     return false;
+    // coco end
 }
 
 void DriveUpdate::startRemoteLogThread()

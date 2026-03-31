@@ -28,8 +28,7 @@ add_gtest_rabbit(
         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/printremotelog_unittest.cpp
     SOURCES_UNDER_TEST
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/api_drive.cpp
-        # driveupdate.cpp: 77/78 C0, 175/176 C1 - unreachable code after while(true) in monitorUpdate (line 252)
-        # ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate.cpp
         # driveupdaterprovider.cpp: temporarily excluded - detached threads with sleep_for cause race conditions
         # ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdaterprovider.cpp
         # printremotelog.cpp: 13/16 C0, 32/40 C1 - findRemoteLogFile() hardcoded /dev/slog2/notify (QNX only)
