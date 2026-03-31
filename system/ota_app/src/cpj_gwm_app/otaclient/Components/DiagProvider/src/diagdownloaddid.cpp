@@ -521,7 +521,12 @@ case DID_SW_VERSION_gwm: {
             const UInt8 actualStatus = data[4];
             bool needReboot = false;
 
-            if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
+            if (OtaPersistence::getInstallCompleted(m_paraRef.persistence, false)) {
+                data[4] = 0x00;
+                data[5] = 0x64;
+                Log_Info(m_paraRef.log) << "[DiagDownloadDid] Install already completed, sent 0x0064 directly.";
+            }
+            else if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
                 const int rebootGapVal = readRebootGapFlag();
                 Log_Info(m_paraRef.log) << "[DiagDownloadDid] Rebooted, reboot_gap flag value: " << rebootGapVal;
                 if (rebootGapVal >= 3) {
@@ -530,7 +535,8 @@ case DID_SW_VERSION_gwm: {
                     writeRebootGapFlag(0);
                     OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
                     OtaPersistence::setInstallFirst97(m_paraRef.persistence, false);
-                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Second reboot done (gap=" << rebootGapVal << "), sent 0x0064, cleared flag.";
+                    OtaPersistence::setInstallCompleted(m_paraRef.persistence, true);
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Second reboot done (gap=" << rebootGapVal << "), sent 0x0064, cleared flag, marked completed.";
                 } else {
                     data[4] = 0x02;
                     data[5] = 0x62;
