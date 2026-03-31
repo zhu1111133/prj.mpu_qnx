@@ -3,7 +3,7 @@
 board_id_file="/sys/class/boardinfo/adc_boardid"
 default_board_id="unknown"
 
-ota_mode_sign_file="/ota/ota_mode_signature"
+ota_mode_sign_file="/ota/ota_mode_signature.txt"
 default_ota_mode_sign="0000"
 
 asw_start_script="/asw/target_dir/start.sh"
