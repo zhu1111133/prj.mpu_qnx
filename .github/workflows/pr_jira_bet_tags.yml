@@ -1,20 +1,15 @@
-name: 🚀 Fetch PR data between 2 tags 
+# Copyright (C) 2026 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+name: 🚀 Fetch PR data between 2 tags
 
 on:
   workflow_dispatch:
     inputs:
-      github_url:
-        description: 'GitHub Base URL (e.g. https://github.example.com)'
-        required: true
-        type: string
-      owner:
-        description: 'Repository Owner'
-        required: true
-        type: string
-      repo:
-        description: 'Repository Name'
-        required: true
-        type: string
       source_commit:
         description: 'Source Commit SHA (older, optional if using tags)'
         required: false
@@ -31,35 +26,21 @@ on:
         description: 'Destination Tag (newer, optional if using commits)'
         required: false
         type: string
-      output_file:
-        description: 'Output file path (e.g. output/prs.json)'
-        required: true
-        type: string
-      log_level:
-        description: 'Log level (default: INFO)'
-        required: false
-        default: 'INFO'
-        type: choice
-        options:
-          - DEBUG
-          - INFO
-          - WARNING
-          - ERROR
-          - CRITICAL
-      jira_url:
-        description: 'JIRA Base URL (optional)'
-        required: false
-        type: string
 
 env:
   PYTHONPATH: ${{ github.workspace }}/tools/fetch-pr-jira-data-between-two-commits
+  GITHUB_URL: https://github.boschdevcloud.com/
+  OUTPUT_FILE: data.json
+  LOG_LEVEL: DEBUG
+  JIRA_URL: https://rb-tracker.bosch.com/tracker08
 
 jobs:
   fetch_prs:
     name: 🚀 Fetch PR & JIRA Data
-    runs-on: onprem-deveco-host
+    runs-on: cx-mpc4
+
     container:
-      image: artifactory-02.boschdevcloud.com/dx-docker-stable-local/sofa-base:2025.08.26.183417-slim
+      image: artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2026-03-31.171554-base
       credentials:
         username: ${{ secrets.TECHNICAL_USER_NT_EMAIL }}
         password: ${{ secrets.TECHNICAL_USER_TOKEN_BDC_ARTIFACTORY_02 }}
@@ -67,69 +48,85 @@ jobs:
     steps:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/fetch-pr-jira-data-between-two-commits
+          sparse-checkout-cone-mode: true
 
-      - name: 📦 Install dependencies
+      - name: ⛔ Validate inputs
+        shell: bash
+        env:
+          INPUT_SOURCE_COMMIT: ${{ github.event.inputs.source_commit }}
+          INPUT_DEST_COMMIT: ${{ github.event.inputs.destination_commit }}
+          INPUT_SOURCE_TAG: ${{ github.event.inputs.source_tag }}
+          INPUT_DEST_TAG: ${{ github.event.inputs.destination_tag }}
         run: |
-          pip install --upgrade pip
-          pip install requests python-docx
+          set -e
 
-      - name: ⛔ Validate commit/tag input pairs
-        run: |
-          # If source_commit is set, destination_commit must be set (and vice versa)
-          if { [ -n "${{ github.event.inputs.source_commit }}" ] && [ -z "${{ github.event.inputs.destination_commit }}" ]; } || \
-             { [ -z "${{ github.event.inputs.source_commit }}" ] && [ -n "${{ github.event.inputs.destination_commit }}" ]; }
-          then
-            echo "Error: Both source_commit and destination_commit must be set together."
+          if [[ -z "$INPUT_SOURCE_COMMIT" && -z "$INPUT_SOURCE_TAG" ]]; then
+            echo "::error::Provide either commit pair or tag pair."
             exit 1
           fi
 
-          # If source_tag is set, destination_tag must be set (and vice versa)
-          if { [ -n "${{ github.event.inputs.source_tag }}" ] && [ -z "${{ github.event.inputs.destination_tag }}" ]; } || \
-             { [ -z "${{ github.event.inputs.source_tag }}" ] && [ -n "${{ github.event.inputs.destination_tag }}" ]; }
-          then
-            echo "Error: Both source_tag and destination_tag must be set together."
+          if [[ -n "$INPUT_SOURCE_COMMIT" && -z "$INPUT_DEST_COMMIT" ]] || \
+            [[ -z "$INPUT_SOURCE_COMMIT" && -n "$INPUT_DEST_COMMIT" ]]; then
+            echo "::error::Both source_commit and destination_commit must be set together."
             exit 1
           fi
 
-      - name: 🚀 Fetch PR data between 2 tags
+          if [[ -n "$INPUT_SOURCE_TAG" && -z "$INPUT_DEST_TAG" ]] || \
+            [[ -z "$INPUT_SOURCE_TAG" && -n "$INPUT_DEST_TAG" ]]; then
+            echo "::error::Both source_tag and destination_tag must be set together."
+            exit 1
+          fi
+
+          echo "✅ Input validation passed."
+
+      - name: 🚀 Fetch PR data
+        shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.TECHNICAL_USER_TOKEN_GITHUB }}
           JIRA_TOKEN: ${{ secrets.TECHNICAL_USER_TOKEN_JIRA }}
           # BACKUP: If Bearer auth doesn't work with your JIRA instance, uncomment the line below
           # to switch to Basic auth (username + token). TECHNICAL_USER_NT_EMAIL is used as the username.
           # JIRA_USER: ${{ secrets.TECHNICAL_USER_NT_EMAIL }}
+
+          INPUT_SOURCE_COMMIT: ${{ github.event.inputs.source_commit }}
+          INPUT_DEST_COMMIT: ${{ github.event.inputs.destination_commit }}
+          INPUT_SOURCE_TAG: ${{ github.event.inputs.source_tag }}
+          INPUT_DEST_TAG: ${{ github.event.inputs.destination_tag }}
         run: |
           set -e
           cd tools/fetch-pr-jira-data-between-two-commits
 
+          OWNER="${GITHUB_REPOSITORY%%/*}"
+          REPO="${GITHUB_REPOSITORY##*/}"
+
           ARGS=(
-            --github-url "${{ github.event.inputs.github_url }}"
-            --owner "${{ github.event.inputs.owner }}"
-            --repo "${{ github.event.inputs.repo }}"
-            --output-file "${{ github.event.inputs.output_file }}"
-            --log-level "${{ github.event.inputs.log_level }}"
+            --github-url "$GITHUB_URL"
+            --owner "$OWNER"
+            --repo "$REPO"
+            --output-file "$OUTPUT_FILE"
+            --log-level "$LOG_LEVEL"
             --github-token "$GITHUB_TOKEN"
+            --jira-url "$JIRA_URL"
+            --jira-token "$JIRA_TOKEN"
           )
 
-          # Add commit/tag args if provided
-          [[ -n "${{ github.event.inputs.source_commit }}" ]] && ARGS+=(--source-commit "${{ github.event.inputs.source_commit }}")
-          [[ -n "${{ github.event.inputs.destination_commit }}" ]] && ARGS+=(--destination-commit "${{ github.event.inputs.destination_commit }}")
-          [[ -n "${{ github.event.inputs.source_tag }}" ]] && ARGS+=(--source-tag "${{ github.event.inputs.source_tag }}")
-          [[ -n "${{ github.event.inputs.destination_tag }}" ]] && ARGS+=(--destination-tag "${{ github.event.inputs.destination_tag }}")
-
-          # Add JIRA args if provided
-          [[ -n "${{ github.event.inputs.jira_url }}" ]] && ARGS+=(--jira-url "${{ github.event.inputs.jira_url }}")
-          [[ -n "$JIRA_TOKEN" ]] && ARGS+=(--jira-token "$JIRA_TOKEN")
+          [[ -n "$INPUT_SOURCE_COMMIT" ]] && ARGS+=(--source-commit "$INPUT_SOURCE_COMMIT")
+          [[ -n "$INPUT_DEST_COMMIT" ]] && ARGS+=(--destination-commit "$INPUT_DEST_COMMIT")
+          [[ -n "$INPUT_SOURCE_TAG" ]] && ARGS+=(--source-tag "$INPUT_SOURCE_TAG")
+          [[ -n "$INPUT_DEST_TAG" ]] && ARGS+=(--destination-tag "$INPUT_DEST_TAG")
           # BACKUP: Uncomment the line below if switching to Basic auth (see env section above)
           # [[ -n "$JIRA_USER" ]] && ARGS+=(--jira-user "$JIRA_USER")
 
           python main.py "${ARGS[@]}"
 
       - name: 📤 Upload output files
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: pr-jira-data-output
           path: |
-            ${{ github.event.inputs.output_file }}
-            ${{ github.event.inputs.output_file }}.csv
-            ${{ github.event.inputs.output_file }}.docx
+            tools/fetch-pr-jira-data-between-two-commits/data.json
+            tools/fetch-pr-jira-data-between-two-commits/data.csv
+            tools/fetch-pr-jira-data-between-two-commits/data.docx
