@@ -186,6 +186,9 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
             OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
         }
+        if (OtaPersistence::getInstallCompleted(m_paraRef.persistence, false)) {
+            OtaPersistence::setInstallCompleted(m_paraRef.persistence, false);
+        }
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Install";
 
