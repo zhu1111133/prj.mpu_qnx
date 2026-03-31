@@ -110,8 +110,6 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
 
     // STEP 1: CENTRALIZED CONDITION CHECK (Before ANY business logic)
     checker::CheckContext ctx{};
-    ctx.currentSession = 0x02u;   // TODO: m_providerPtr->GetCurrentSession();
-    ctx.currentSecLevel = 0x02u;  // TODO: m_providerPtr->GetCurrentSecurityLevel();
     ctx.hasData = !reqData.empty();
     ctx.reqDataLen = reqData.size();
     ctx.reqDataPtr = ctx.hasData ? reqData.data() : nullptr;

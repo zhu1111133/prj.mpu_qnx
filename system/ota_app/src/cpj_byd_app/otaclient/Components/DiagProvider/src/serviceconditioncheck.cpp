@@ -168,38 +168,24 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         };
 
         strategy.subFunctionRules[0x0203u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION, EXTENDED_SESSION}),
-            MakeSecurityCheck(NO_SECURITY_LEVEL)
         };
 
         strategy.subFunctionRules[0xFF12u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.subFunctionRules[0xFF13u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.subFunctionRules[0xFF14u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.subFunctionRules[0xFF11u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.subFunctionRules[0x0204u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.subFunctionRules[0xFF15u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.defaultSubFunctionRule = { unknownRidCheck };
@@ -305,8 +291,6 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
 
         strategy.globalChecks = {
             MakeDataLengthCheck(4u, 4096u),
-            MakeSessionCheck({PROGRAMMING_SESSION}),      
-            MakeSecurityCheck(SECURITY_LEVEL2),
             businessLogicCheck
         };
         strategy.defaultSubFunctionRule = { nosubfunctioncheck };
@@ -323,8 +307,6 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
 
         strategy.globalChecks = {
             MakeDataLengthCheck(REQ_DATA_36_MIN, REQ_DATA_36_MAX),
-            MakeSessionCheck({PROGRAMMING_SESSION}),      
-            MakeSecurityCheck(SECURITY_LEVEL2)       
         };
 
         strategy.defaultSubFunctionRule = { nosubfunctioncheck };
@@ -341,8 +323,6 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
 
         strategy.globalChecks = {
             MakeDataLengthCheck(0u, 0u),
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.defaultSubFunctionRule = { nosubfunctioncheck };
@@ -492,16 +472,12 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         // --- Mode 03: Replace File ---
         strategy.subFunctionRules[0x03u] = {
             writeOpLengthCheck,
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2),
             writeOpLogicCheck            
         };
 
         // --- Mode 06: Resume File ---
         strategy.subFunctionRules[0x06u] = {
             writeOpLengthCheck,
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2),
             writeOpLogicCheck
         };
 
