@@ -50,7 +50,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> Read_OTA_Mode::Read(
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
  // Try to set OTA flag
-    const int ret = system("sh -c 'echo 1 > /ota/ota_update_request.txt'");
+    const int ret = system("sh -c 'echo ABFC > /ota/ota_mode_signature.txt'");
 
     if (ret != 0)
     {

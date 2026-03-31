@@ -43,9 +43,9 @@ static constexpr std::uint8_t kProgrammingSession = 0x02U;
 static std::atomic_bool g_enteredProgrammingSession{false};
 static std::atomic_uint8_t g_lastSession{0U};
 
-static void ResetOtaInProgressFile()
+void RewriteOtaFile(void)
 {
-    (void)system("echo 0 > /ota/ota_install_result.txt");
+    system("echo 5C91 > /ota/ota_mode_signature.txt");
 }
 
 
@@ -131,34 +131,40 @@ static void EnableOTA()
     }
 }
 
+bool IsOtaUpdateRequested(void)
+{
+    bool flag = false;
+    char buf[32];
+
+    FILE *fp = popen("cat /ota/ota_mode_signature.txt", "r");
+    if (fp != NULL)
+    {
+        if (fgets(buf, sizeof(buf), fp) != NULL)
+        {
+            /* remove newline if present */
+            buf[strcspn(buf, "\r\n")] = '\0';
+
+            if (strcmp(buf, "FDE8") == 0)
+                flag = true;
+        }
+        pclose(fp);
+    }
+
+    return flag;
+}
+
 static void CyclicCheckAndSetFlag()
 {
     // If there is a transition into programming since last cycle, handle once
     if(g_enteredProgrammingSession.exchange(false, std::memory_order_acq_rel))
     {
-        EnableOTA();
-        ResetOtaInProgressFile();
-    }
-}
-
-
-bool IsOtaUpdateRequested(void)
-{
-    bool flag = false;
-
-    int fd = open("/ota/ota_install_result.txt", O_RDONLY);
-    if (fd >= 0)
-    {
-        char c;
-        if (read(fd, &c, 1) == 1)
-        {
-            /* file contains '1\n' or '0\n' */
-            flag = (c == '1');
+        bool otaUpdateRequested = IsOtaUpdateRequested();
+        if(otaUpdateRequested == true)
+       {
+            EnableOTA();
+            RewriteOtaFile();
         }
-        close(fd);
     }
-
-    return flag;
 }
 
 // Define logging macros if not already defined
@@ -1130,7 +1136,7 @@ int main(int argc, char **argv)
     if(otaUpdateRequested == true)
     {
         EnableOTA();
-        (void)system("echo 0 > /ota/ota_install_result.txt");
+        RewriteOtaFile();
     }
     while (Executable::stopMain == false)
     {
