@@ -32,6 +32,6 @@ config HB_PKG_DIAG_APP_SRC_TAR
 config HB_PKG_DIAG_APP_PATH
     depends on HB_PKG_DIAG_APP && !HB_PKG_DIAG_APP_USE_REMOTE
     string "Path to package diag app"
-    default "boschadpter/packages/diag_app"
+    default "../../boschadpter/packages/diag_app"
 
 endmenu

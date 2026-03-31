@@ -76,7 +76,7 @@ function build_installsymbols
 
     echo "Start install symbol files."
 
-    bash ${HR_TOP_DIR}/boschadpter/scripts/install_symbol_files.sh vrte
+    bash ${HR_TOP_DIR}/../../boschadpter/scripts/install_symbol_files.sh vrte
 }
 
 function configure_vrte_environment

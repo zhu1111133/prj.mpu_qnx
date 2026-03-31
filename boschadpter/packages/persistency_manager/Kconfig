@@ -28,6 +28,6 @@ config HB_PKG_PERSISTENCY_MANAGER_RUNTIME_DEB
 config HB_PKG_PERSISTENCY_MANAGER_PATH
     depends on HB_PKG_PERSISTENCY_MANAGER && !HB_PKG_PERSISTENCY_MANAGER_USE_REMOTE
     string "Path to package persistency manager"
-    default "boschadpter/packages/persistency_manager"
+    default "../../boschadpter/packages/persistency_manager"
 
 endmenu

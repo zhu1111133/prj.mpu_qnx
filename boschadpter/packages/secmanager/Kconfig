@@ -40,6 +40,6 @@ config HB_PKG_SECMANAGER_SRC_TAR
 config HB_PKG_SECMANAGER_PATH
     depends on HB_PKG_SECMANAGER && !HB_PKG_SECMANAGER_USE_REMOTE
     string "Path to package secmanager"
-    default "boschadpter/packages/secmanager"
+    default "../../boschadpter/packages/secmanager"
 
 endmenu
