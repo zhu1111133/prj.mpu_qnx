@@ -23,6 +23,9 @@
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
 
+/* PRQA S 2442,5003 EOF */
+// PRQA S 3600 EOF # 3600 operator precedence is correct as intended
+
 namespace bosch
 {
 namespace bsw

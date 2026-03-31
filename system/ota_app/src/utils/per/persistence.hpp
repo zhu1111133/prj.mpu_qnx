@@ -52,8 +52,8 @@ public:
     using Ptr = std::shared_ptr<Persistence>;
 
     /// Explicit parameterized constructor
-    explicit Persistence(const String& _name)
-        :dbName{_name}
+    explicit Persistence(const String& name)
+        :dbName{name}
     {
 
     }
@@ -71,7 +71,7 @@ public:
     virtual ~Persistence() = default;
 
     /*PRQA S 0403, 0424 EOF*/
-    virtual String GetValue(const String& _key, const String& _default_value) = 0;
+    virtual String GetValue(const String& key, const String& default_value) = 0;
 //    {
 //        if (count(_key) > 0) {
 //
@@ -80,7 +80,7 @@ public:
 //        }
 //        return _default_value;
 //    }
-    virtual UInt8 GetValue(const String& _key, UInt8 _default_value)  = 0;
+    virtual UInt8 GetValue(const String& key, UInt8 default_value)  = 0;
 //    {
 //        if (count(_key) > 0) {
 //            return *at(_key).get<UInt8>();
@@ -88,28 +88,28 @@ public:
 //        return _default_value;
 //    }
 
-    virtual UInt16 GetValue(const String& _key, UInt16 _default_value)  = 0;
+    virtual UInt16 GetValue(const String& key, UInt16 default_value)  = 0;
 //    {
 //        if (count(_key) > 0) {
 //            return *at(_key).get<UInt16>();
 //        }
 //        return _default_value;
 //    }
-    virtual UInt32 GetValue(const String& _key, UInt32 _default_value)  = 0;
+    virtual UInt32 GetValue(const String& key, UInt32 default_value)  = 0;
 //    {
 //        if (count(_key) > 0) {
 //            return *at(_key).get<UInt32>();
 //        }
 //        return _default_value;
 //    }
-    virtual UInt64 GetValue(const String& _key, UInt64 _default_value)  = 0;
+    virtual UInt64 GetValue(const String& key, UInt64 default_value)  = 0;
 //    {
 //        if (count(_key) > 0) {
 //            return *at(_key).get<UInt64>();
 //        }
 //        return _default_value;
 //    }
-    virtual Bool GetValue(const String& _key, Bool _default_value)  = 0;
+    virtual Bool GetValue(const String& key, Bool default_value)  = 0;
 //    {
 //        if (count(_key) > 0) {
 //            return *at(_key).get<Bool>();
@@ -117,7 +117,7 @@ public:
 //        return _default_value;
 //    }
 
-    virtual Bool StoreValue(const String& _key, UInt8 _value)  = 0;
+    virtual Bool StoreValue(const String& key, UInt8 value)  = 0;
 //    {
 //        if (count(_key) > 0) {
 //            (*this)[_key] = _value;
@@ -130,7 +130,7 @@ public:
 //        return false;
 //    }
 
-    virtual Bool StoreValue(const String& _key, UInt16 _value)  = 0;
+    virtual Bool StoreValue(const String& key, UInt16 value)  = 0;
 //    {
 //        if (count(_key) > 0) {
 //            (*this)[_key] = _value;
@@ -143,7 +143,7 @@ public:
 //        return false;
 //    }
 
-    virtual Bool StoreValue(const String& _key, UInt32 _value)  = 0;
+    virtual Bool StoreValue(const String& key, UInt32 value)  = 0;
 //    {
 //        if (count(_key) > 0) {
 //            (*this)[_key] = _value;
@@ -155,7 +155,7 @@ public:
 //        return false;
 //    }
 
-    virtual Bool StoreValue(const String& _key, UInt64 _value)  = 0;
+    virtual Bool StoreValue(const String& key, UInt64 value)  = 0;
 //    {
 //        if (count(_key) > 0) {
 //            (*this)[_key] = _value;
@@ -167,7 +167,7 @@ public:
 //        return false;
 //    }
 
-    virtual Bool StoreValue(const String& _key, const String& _value)  = 0;
+    virtual Bool StoreValue(const String& key, const String& value)  = 0;
 //    {
 //        if (count(_key) > 0) {
 //            (*this)[_key] = _value;
@@ -179,7 +179,7 @@ public:
 //        return false;
 //    }
 
-    virtual Bool StoreValue(const String& _key, Bool _value)  = 0;
+    virtual Bool StoreValue(const String& key, Bool value)  = 0;
 //    {
 //        if (count(_key) > 0) {
 //            (*this)[_key] = _value;
@@ -192,7 +192,7 @@ public:
 //        return false;
 //    }
 
-    virtual void Remove(const String& _key)  = 0;
+    virtual void Remove(const String& key)  = 0;
 //    {
 //        std::ignore = erase(_key);
 //    }

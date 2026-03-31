@@ -81,7 +81,7 @@ Bool updateHsmBak(ComponentParameterRef& paraRef);
 #define Log_Info(logger) bosch::bsw::swupdate::log::WriteLevel(logger)
 #define Log_Error(logger) bosch::bsw::swupdate::log::WriteLevel(logger)
 
-#define OTA_LOCK_FILE const_cast<char*>("/tmp/ota.lock")
+#define OTA_LOCK_FILE "/tmp/ota.lock"
 #define HSM_M2B_CMD 0x33
 #define BAK 1
 #define OTA_NOR 2

@@ -57,5 +57,300 @@
             "vbmeta.img",
             "../../keyimage/platform/keys/rsa/RSA_4096_pub_for_kms.pem"
         ]
+    },
+    "cpj_byd": {
+        "key_id": "100067684",
+        "local_key_file": "../../../../../../chipcode/j6b_sdk/device/horizon/j6/secure_keys_files/spl_rsa_common_img_priv.pem",
+        "bl31": [
+            "bl31/bl31.bin",
+            "bl31/bl31.img.bin",
+            "0xA0100000",
+            "1",
+            "0",
+            "0",
+            "3",
+            "BL31",
+            "bl31.img"
+        ],
+        "optee": [
+            "optee/debug/tee-pager_v2.bin",
+            "optee/debug/tee-pager_v2.img.bin",
+            "0x43400000",
+            "1",
+            "0",
+            "0",
+            "3",
+            "BL32",
+            "optee.img"
+        ],
+        "uboot": [
+            "uboot/u-boot.bin",
+            "uboot/u-boot.img.bin",
+            "0xAB200000",
+            "1",
+            "0",
+            "0",
+            "3",
+            "BL33",
+            "uboot.img"
+        ],
+        "acfg": [
+            "acore_cfg/hobot-j6x-bl31.dtb",
+            "acore_cfg/hobot-j6x-bl31.img.dtb",
+            "0xAB000000",
+            "1",
+            "0",
+            "0",
+            "4",
+            "ACFG",
+            "img_packages/bl31.img",
+            "img_packages/optee.img",
+            "img_packages/uboot.img",
+            "acore_cfg.img"
+        ],
+        "vbmeta": [
+            "boot",
+            "boot.img",
+            "62914560",
+            "SHA256_RSA4096",
+            "vbmeta.img",
+            "../../keyimage/customer/cpj_byd/keys/rsa/MPU_Secure_Boot_Key_BYD.pem"
+        ]
+    },
+    "cpj_chery": {
+        "key_id": "100049834",
+        "local_key_file": "../../../../../../chipcode/j6b_sdk/device/horizon/j6/secure_keys_files/spl_rsa_common_img_priv.pem",
+        "bl31": [
+            "bl31/bl31.bin",
+            "bl31/bl31.img.bin",
+            "0xA0100000",
+            "1",
+            "0",
+            "0",
+            "3",
+            "BL31",
+            "bl31.img"
+        ],
+        "optee": [
+            "optee/debug/tee-pager_v2.bin",
+            "optee/debug/tee-pager_v2.img.bin",
+            "0x43400000",
+            "1",
+            "0",
+            "0",
+            "3",
+            "BL32",
+            "optee.img"
+        ],
+        "uboot": [
+            "uboot/u-boot.bin",
+            "uboot/u-boot.img.bin",
+            "0xAB200000",
+            "1",
+            "0",
+            "0",
+            "3",
+            "BL33",
+            "uboot.img"
+        ],
+        "acfg": [
+            "acore_cfg/hobot-j6x-bl31.dtb",
+            "acore_cfg/hobot-j6x-bl31.img.dtb",
+            "0xAB000000",
+            "1",
+            "0",
+            "0",
+            "4",
+            "ACFG",
+            "img_packages/bl31.img",
+            "img_packages/optee.img",
+            "img_packages/uboot.img",
+            "acore_cfg.img"
+        ],
+        "vbmeta": [
+            "boot",
+            "boot.img",
+            "62914560",
+            "SHA256_RSA4096",
+            "vbmeta.img",
+            "../../keyimage/customer/cpj_chery/keys/rsa/MPU_Secure_Boot_Key_Chery.pem"
+        ]
+    },
+    "cpj_jetour": {
+        "key_id": "100049834",
+        "local_key_file": "../../../../../../chipcode/j6b_sdk/device/horizon/j6/secure_keys_files/spl_rsa_common_img_priv.pem",
+        "bl31": [
+            "bl31/bl31.bin",
+            "bl31/bl31.img.bin",
+            "0xA0100000",
+            "1",
+            "0",
+            "0",
+            "3",
+            "BL31",
+            "bl31.img"
+        ],
+        "optee": [
+            "optee/debug/tee-pager_v2.bin",
+            "optee/debug/tee-pager_v2.img.bin",
+            "0x43400000",
+            "1",
+            "0",
+            "0",
+            "3",
+            "BL32",
+            "optee.img"
+        ],
+        "uboot": [
+            "uboot/u-boot.bin",
+            "uboot/u-boot.img.bin",
+            "0xAB200000",
+            "1",
+            "0",
+            "0",
+            "3",
+            "BL33",
+            "uboot.img"
+        ],
+        "acfg": [
+            "acore_cfg/hobot-j6x-bl31.dtb",
+            "acore_cfg/hobot-j6x-bl31.img.dtb",
+            "0xAB000000",
+            "1",
+            "0",
+            "0",
+            "4",
+            "ACFG",
+            "img_packages/bl31.img",
+            "img_packages/optee.img",
+            "img_packages/uboot.img",
+            "acore_cfg.img"
+        ],
+        "vbmeta": [
+            "boot",
+            "boot.img",
+            "62914560",
+            "SHA256_RSA4096",
+            "vbmeta.img",
+            "../../keyimage/customer/cpj_jetour/keys/rsa/MPU_Secure_Boot_Key_Chery.pem"
+        ]
+    },
+    "cpj_nissan": {
+        "key_id": "100067784",
+        "local_key_file": "../../../../../../chipcode/j6b_sdk/device/horizon/j6/secure_keys_files/spl_rsa_common_img_priv.pem",
+        "bl31": [
+            "bl31/bl31.bin",
+            "bl31/bl31.img.bin",
+            "0xA0100000",
+            "1",
+            "0",
+            "0",
+            "3",
+            "BL31",
+            "bl31.img"
+        ],
+        "optee": [
+            "optee/debug/tee-pager_v2.bin",
+            "optee/debug/tee-pager_v2.img.bin",
+            "0x43400000",
+            "1",
+            "0",
+            "0",
+            "3",
+            "BL32",
+            "optee.img"
+        ],
+        "uboot": [
+            "uboot/u-boot.bin",
+            "uboot/u-boot.img.bin",
+            "0xAB200000",
+            "1",
+            "0",
+            "0",
+            "3",
+            "BL33",
+            "uboot.img"
+        ],
+        "acfg": [
+            "acore_cfg/hobot-j6x-bl31.dtb",
+            "acore_cfg/hobot-j6x-bl31.img.dtb",
+            "0xAB000000",
+            "1",
+            "0",
+            "0",
+            "4",
+            "ACFG",
+            "img_packages/bl31.img",
+            "img_packages/optee.img",
+            "img_packages/uboot.img",
+            "acore_cfg.img"
+        ],
+        "vbmeta": [
+            "boot",
+            "boot.img",
+            "62914560",
+            "SHA256_RSA4096",
+            "vbmeta.img",
+            "../../keyimage/customer/cpj_nissan/keys/rsa/MPU_Secure_Boot_Key_DFL.pem"
+        ]
+    },
+    "cpj_gwm": {
+        "key_id": "100067757",
+        "local_key_file": "../../../../../../chipcode/j6b_sdk/device/horizon/j6/secure_keys_files/spl_rsa_common_img_priv.pem",
+        "bl31": [
+            "bl31/bl31.bin",
+            "bl31/bl31.img.bin",
+            "0xA0100000",
+            "1",
+            "0",
+            "0",
+            "3",
+            "BL31",
+            "bl31.img"
+        ],
+        "optee": [
+            "optee/debug/tee-pager_v2.bin",
+            "optee/debug/tee-pager_v2.img.bin",
+            "0x43400000",
+            "1",
+            "0",
+            "0",
+            "3",
+            "BL32",
+            "optee.img"
+        ],
+        "uboot": [
+            "uboot/u-boot.bin",
+            "uboot/u-boot.img.bin",
+            "0xAB200000",
+            "1",
+            "0",
+            "0",
+            "3",
+            "BL33",
+            "uboot.img"
+        ],
+        "acfg": [
+            "acore_cfg/hobot-j6x-bl31.dtb",
+            "acore_cfg/hobot-j6x-bl31.img.dtb",
+            "0xAB000000",
+            "1",
+            "0",
+            "0",
+            "4",
+            "ACFG",
+            "img_packages/bl31.img",
+            "img_packages/optee.img",
+            "img_packages/uboot.img",
+            "acore_cfg.img"
+        ],
+        "vbmeta": [
+            "boot",
+            "boot.img",
+            "62914560",
+            "SHA256_RSA4096",
+            "vbmeta.img",
+            "../../keyimage/customer/cpj_gwm/keys/rsa/MPU_Secure_Boot_Key_GWM.pem"
+        ]
     }
 }
