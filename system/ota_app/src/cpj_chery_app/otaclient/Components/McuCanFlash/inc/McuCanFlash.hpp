@@ -209,11 +209,15 @@ class Service31_res{
 
 class ServiceDefault_res{
     public:
-    uint8_t sid_res =0x7f;
-    uint8_t SubID=0x1;
+    uint8_t neg_res =0x7f;
+    uint8_t sid_res =0x1;
     uint8_t results =0x22;// 0- Sucessful or other than failure
 };
+constexpr uint16_t RID_FF01 = 0xff01;
+constexpr uint16_t RID_DD02 = 0xdd02;
 constexpr uint16_t RID_DD03 = 0xdd03;
+constexpr uint16_t RID_DD04 = 0xdd04;
+constexpr uint16_t RID_DD0F = 0xdd0f;
 constexpr uint16_t DID_F0F2 = 0xf0f2;
 constexpr uint16_t DID_F0F0 = 0xf0f0;
 constexpr uint16_t DID_F0F1 = 0xf0f1;

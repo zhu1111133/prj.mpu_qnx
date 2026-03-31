@@ -404,6 +404,18 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
             Log_Debug(m_paraRef.log) << "diagVersionInstallation";
             break;
         }
+        case RID_FF01:
+        case RID_DD02:
+        case RID_DD04:
+        case RID_DD0F: {
+            m_Service31_res.sid_res = 0x71u;
+            m_Service31_res.SubID = l_Service31_req.SubID;
+            m_Service31_res.RID = l_Service31_req.RID;
+            m_Service31_res.results = 0;
+            ipc_Mcu_response((uint8_t *) &m_Service31_res, sizeof(m_Service31_res));
+            Log_Debug(m_paraRef.log) << "diagVersionInstallation";
+            break;
+        }
         default: {      
             sendDefaultResponseLambda(McuUDSpayload[0], 0x22);
             break;
