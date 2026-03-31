@@ -2,8 +2,8 @@
 #Copyright: Horizon Robotic
 #Function: This script is the build highlevel interface.
 
-if [ -f ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh ]; then
-    source ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh
+if [ -f ${HR_TOP_DIR}/../../boschadpter/scripts/extbuild.sh ]; then
+    source ${HR_TOP_DIR}/../../boschadpter/scripts/extbuild.sh
 fi
 
 # Does the capture script fail to execute
