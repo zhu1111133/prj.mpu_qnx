@@ -93,7 +93,7 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
    else
    {
       // Unlocking the server
-      const uint8_t subfunc_to_request = m_getSeedSubfunc;
+      const uint8_t subfunc_to_request = m_compareKeySubfunc;
       std::vector<uint8_t> request_msg;
       std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
 
@@ -106,16 +106,15 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
 
       int result = ipc_request_response(request_msg, response_msg);
 
-      // if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS && response_msg[ARRAY_INDEX_1] == subfunc_to_request)
-      // {
-      //    promise.set_value( KeyCompareResultType::kKeyValid );
-      // } 
-      // else 
-      // {
-      //    promise.set_value( KeyCompareResultType::kKeyInvalid );
-      // }
+      if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS && response_msg[ARRAY_INDEX_1] == subfunc_to_request)
+      {
+         promise.set_value( KeyCompareResultType::kKeyValid );
+      } 
+      else 
+      {
+         promise.set_value( KeyCompareResultType::kKeyInvalid );
+      }
 
-      promise.set_value( KeyCompareResultType::kKeyValid );
       m_getSeedCalled = 0U;
    }
 
