@@ -1,0 +1,105 @@
+<FLASH_INFO>
+
+  <MC-TYPES>
+    <MC-TYPE flashdeviceId="0x01" name="MCU_APPLICATION">
+
+      <SESSION name="fpt_nose_image" isCertificate="False">
+        <BUILD-ARTEFACT>fpt_nose.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x0</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00008000</TARGET-END-ADR>
+		<MD5SUM>32MB_NOR_FPT_NOSE_IMAGE_HASH</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+	  
+	  <SESSION name="IVF_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>IVF.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00008000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00010000</TARGET-END-ADR>
+		<MD5SUM>32MB_NOR_IVF_IMAGE_A_HASH</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+	  
+	  <SESSION name="IVF_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>IVF.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00010000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00018000</TARGET-END-ADR>
+		<MD5SUM>32MB_NOR_IVF_IMAGE_B_HASH</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+
+    <SESSION name="KeyImage_B" isCertificate="False">
+        <BUILD-ARTEFACT>keyimage_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x000f0000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x000f8000</TARGET-END-ADR>
+		<MD5SUM>32MB_NOR_KEY_IMAGE_B_HASH</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>  
+
+      <SESSION name="SBL_nose_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>SBL_nose.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x000f8000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x001b8000</TARGET-END-ADR>
+		<MD5SUM>32MB_NOR_SBL_NODE_IMAGE_A_HASH</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+	  
+	  <SESSION name="SBL_nose_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>SBL_nose_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x001b8000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00278000</TARGET-END-ADR>
+		<MD5SUM>32MB_NOR_SBL_NODE_IMAGE_B_HASH</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+	  
+	  <SESSION name="spl_nose_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>spl_nose.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00278000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x002d8000</TARGET-END-ADR>
+		<MD5SUM>32MB_NOR_SPL_NODE_IMAGE_A_HASH</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+	  
+	  <SESSION name="spl_nose_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>spl_nose_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x002d8000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00338000</TARGET-END-ADR>
+		<MD5SUM>32MB_NOR_SPL_NODE_IMAGE_B_HASH</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+
+      <SESSION name="mcu_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>MCU_J6B_MPC4_1BB_B2_V1.0_nose.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00338000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x008b8000</TARGET-END-ADR>
+		<MD5SUM>32MB_NOR_MCU_IMAGE_A_HASH</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+	  
+	  <SESSION name="mcu_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>MCU_J6B_MPC4_1BB_B2_V1.0_nose_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x008b8000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00e38000</TARGET-END-ADR>
+		<MD5SUM>32MB_NOR_MCU_IMAGE_B_HASH</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+
+    <SESSION name="static_config" isCertificate="False">
+        <BUILD-ARTEFACT>static_config_J6B_MPC4_1BB_B2_V1.0_nose.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00ff0000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00ff8000</TARGET-END-ADR>
+		<MD5SUM>32MB_NOR_STATIC_CONFIG_HASH</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+	  
+	  <SESSION name="plant_mode_entry" isCertificate="False">
+        <BUILD-ARTEFACT>plant_mode_entry.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00ff8000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x01000000</TARGET-END-ADR>
+		<MD5SUM>32MB_NOR_PLANT_MODE_ENTRY_HASH</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+	  
+    </MC-TYPE>
+
+  </MC-TYPES>
+</FLASH_INFO>
