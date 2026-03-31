@@ -45,12 +45,10 @@ The following chapter describes all requirements for `diagprovider`.
       5. Request transfer data
       6. Request transfer exit
       7. Request programming condition check
-      8. Request integrity check
-      9. Request signature verification
-      10. Request software install
-      11. Request read software install status
-      12. Request ECU reset
-      13. Request read current SW version
-      14. Request read current running slot
+      8. Request integrity check,signature verification, Decryption and software install
+      9. Request read software install status
+      10. Request ECU reset
+      11. Request read current SW version
+      12. Request read current running slot
 
    Only positive cases are considered in this release.

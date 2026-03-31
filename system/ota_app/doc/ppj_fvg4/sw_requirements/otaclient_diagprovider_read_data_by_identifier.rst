@@ -80,6 +80,94 @@ The following chapter describes all requirements for `OTA dia read data by ident
                      kInvalid              = 0xFF,
          05    - software reprogramming progress in percent (example: 100% = 0x64)
 
+
+req-sw:: read data by identifier service of DID F0F2 for the case of reverting
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02_1
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_req_category: REQ
+   :da_verification_criteria: a)prepare update.zip with incorrect SW but valid signature and correct encryption                              b)ECU power up and establish DoIP connection
+                              c)Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
+                              d)Send 22 F0 F2
+                              e)Expected response is 62 F0 F2 xx xx
+
+   The SW shall send revert status:
+
+   .. code-block:: text
+
+      Response code : 62 F0 F2
+      Byte Description:
+         01      - Response SID (62h)
+         02 & 03 - DID 2 byte (F0 F2)
+         04      - software reprogramming status
+                     kReverting            = 0x09,
+
+
+req-sw:: read data by identifier service of DID F0F2 for the case of reverting Failed
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02_2
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_req_category: REQ
+   :da_verification_criteria: a)prepare update.zip with incorrect SW but valid signature and correct encryption                              b)ECU power up and establish DoIP connection
+                              c)Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
+                              d)Send 22 F0 F2   
+                              e)While reverting, cut off the power supply of ECU or reset ECU manually.
+                              f)Expected response is 62 F0 F2 xx xx
+
+   The SW shall send revertFailed status:
+
+   .. code-block:: text
+
+      Response code : 62 F0 F2
+      Byte Description:
+         01      - Response SID (62h)
+         02 & 03 - DID 2 byte (F0 F2)
+         04      - software reprogramming status
+                     kRevertFailed         = 0x0A,
+
+req-sw:: read data by identifier service of DID F0F2 for the case of sync Failed
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02_3
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_req_category: REQ
+   :da_verification_criteria: a)prepare update.zip with  SW , valid signature and correct encryption                              b)ECU power up and establish DoIP connection
+                              c)Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
+                              d)Send 22 F0 F2   
+                              e)While Syncing, cut off the power supply of ECU or reset ECU manually.
+                              f)Expected response is 62 F0 F2 xx xx
+
+   The SW shall send SyncFailed status:
+
+   .. code-block:: text
+
+      Response code : 62 F0 F2
+      Byte Description:
+         01      - Response SID (62h)
+         02 & 03 - DID 2 byte (F0 F2)
+         04      - software reprogramming status
+                     kPartitionSyncFailed  = 0x07,
+
 .. req-sw:: read data by identifier service of DID 198D
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_03
    :da_safety_integrity: QM

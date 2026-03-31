@@ -32,7 +32,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Byte Description:
          01 - Response SID (74)
          02 - Data formate id (40)      
-         03 - maxNumberOfBlockLength = [data#1 ... data#4] = 0x00-0xFF ... 0x00-0xFF
+         03 - maxNumberOfBlockLength = 0x00400000
 
 .. req-sw:: Functionality of diagprovider - diagnostic service - Transfer data
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_02
@@ -62,6 +62,64 @@ The following chapter describes all requirements for `OTA dia upload download se
          01 - Response SID (76)
          02 - block index (xx)      
 
+.. req-sw:: Functionality of diagprovider - diagnostic service - Transfer data incorrect block index
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_02_1   
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Send 34 00 44 + 4 bytes start address + 4 bytes Length
+                              d)Send 36 + wrong block index + data(update.zip data stream, length less than 10K since VRTE limitation)
+                              e)Negative response is expected
+
+   The software shall support the $36 service to handle the data transfer service.
+   The response message format is as below:
+   
+   .. code-block:: text
+   
+      Response code : 7F 36 31
+      Byte Description:
+         01 - Response SID (7F)
+         02 - Service ID (36)
+         03 - NRC (incorrect block index) (31)
+
+. req-sw:: Functionality of diagprovider - diagnostic service - Transfer data incorrect sequence
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_02_2   
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)don't Send 34 00 44 + 4 bytes start address + 4 bytes Length
+                              d)Send 36 + block index + data(update.zip data stream, length less than 10K since VRTE limitation)
+                              e)Negative response is expected
+
+   The software shall support the $36 service to handle the data transfer service.
+   The response message format is as below:
+   
+   .. code-block:: text
+   
+      Response code : 7F 36 31
+      Byte Description:
+         01 - Response SID (7F)
+         02 - Service ID (36)
+         03 - NRC(incorrect sequence) (31)
+
 .. req-sw:: Functionality of diagprovider - diagnostic service - Transfer exit
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_03
    :da_safety_integrity: QM
@@ -90,6 +148,36 @@ The following chapter describes all requirements for `OTA dia upload download se
       Response code : 77
       Byte Description:
          01 - Response SID (77)
+
+. req-sw:: Functionality of diagprovider - diagnostic service - Transfer exit incorrect sequence
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_03
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Send 34 00 44 + 4 bytes start address + 4 bytes Length
+                              d)Send 37 without sending 36 or sending 36 with incorrect size of data
+                              e)Negative response is expected
+
+   
+   The software shall support the $37 service to handle the transfer exit service.
+   The response message format is as below:
+   
+   .. code-block:: text
+   
+      Response code : 7F 37 31
+      Byte Description:
+         01 - Response SID (7F)
+         02 - Service ID (37)
+         03 - NRC(incorrect sequence) (31)
 
 .. req-sw:: Functionality of diagprovider - diagnostic service - Request file transfer generic
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_04
