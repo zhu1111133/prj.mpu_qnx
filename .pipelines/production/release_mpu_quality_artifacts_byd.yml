@@ -1,0 +1,131 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+trigger: none
+
+pr: none
+
+variables:
+  - group: technical-user-credentials
+  - template: /.pipelines/vars/global_variables.yml
+  - template: /.pipelines/vars/containers.yml
+
+resources:
+  containers:
+    - container: default_image
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+
+
+  pipelines:
+  - pipeline: release_pipeline
+    source: 'MPC4.prj.mpu_qnx.BYD_RELEASE'
+    trigger:
+      branches:
+      - develop
+
+parameters:
+- name: RELEASE_VERSION
+  displayName: "Release Version (Optional)"
+  type: string
+  default: "none"
+
+- name: VARIANTS
+  displayName: Stage Configuration of Variants
+  type: object
+  default:
+    - name: cpj_BYD
+      build:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
+        docker_image: default_image
+        pool: default_pool
+      qac:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
+        docker_image: default_image
+        pool: default_pool
+        qac_variants: ["cpj_byd_CPP"]
+        quality_diff_check: false
+        jira_ticket_automation: false
+        quality_diff_check_dry_run: false
+        qac_min_severity: 2
+        splunk_upload: false
+        splunk_variant: "cpj_byd"
+        splunk_oem: "BYD"
+        artifactory_upload: true
+      coverity:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
+        docker_image: default_image
+        pool: onprem_pool
+        quality_diff_check: true
+        jira_ticket_automation: true
+        quality_diff_check_dry_run: false
+        coverity_min_impact: "Medium" # for quality diff check tool
+        splunk_upload: false
+        splunk_variant: "cpj_byd"
+        splunk_oem: "BYD"
+        artifactory_upload: true
+      compiler_warnings:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+        docker_image: default_image
+        pool: default_pool
+        quality_diff_check: true
+        jira_ticket_automation: true
+        quality_diff_check_dry_run: false
+        warning_min_severity: 0
+        splunk_upload: false
+        splunk_variant: "cpj_byd"
+        splunk_oem: "BYD"
+        artifactory_upload: true
+      doxygen:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_doxygen.yml
+        docker_image: default_image
+        pool: default_pool
+      unittests:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+        docker_image: default_image
+        pool: default_pool
+        unittest_variants: ["ut_gcc_cpj_byd"]
+        splunk_upload: false
+        splunk_variant: "cpj_byd"
+        splunk_oem: "BYD"
+        artifactory_upload: true
+      coverage:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
+        docker_image: default_image
+        pool: default_pool
+        coverage_variants: ["coco_gcc_cpj_byd"]
+        splunk_coverage_variants: ["coco_gcc_cpj_byd"]
+        splunk_upload: false
+        splunk_variant: "cpj_byd"
+        splunk_oem: "BYD"
+        artifactory_upload: true
+
+stages:
+- template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
+- ${{ each variant in parameters.VARIANTS }}:
+  - template: /.pipelines/lib/sofa/stages/sca/sca_full.yml
+    parameters:
+      VARIANT: ${{ variant }}
+      RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
+  - template: /.pipelines/lib/custom/stages/unittest/unittest.yml
+    parameters:
+      VARIANT: ${{ variant }}
+      RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
+  - template: /.pipelines/lib/custom/stages/coverage/coverage_full.yml
+    parameters:
+      VARIANT: ${{ variant }}
+      RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
