@@ -11,7 +11,10 @@
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_public_can_message_verification
    :da_security_relevance: No
-   :da_status: Draft
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_ticket: MPCGIV-4240
+   :da_status: Submitted
    :da_verification_criteria: a)Flash the software.
                               b)Open the trace log using CANoe.
                               c)Cross-check the trace log against the database to ensure all defined messages are present.
@@ -27,7 +30,10 @@
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_private_can1_message_verification
    :da_security_relevance: No
-   :da_status: Draft
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_ticket: MPCGIV-4240
+   :da_status: Rejected
    :da_verification_criteria: a)Flash the software.
                               b)Open the trace log using CANoe.
                               c)Cross-check the trace log against the database to ensure all defined messages are present.
@@ -43,7 +49,10 @@
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_private_can2_message_verification
    :da_security_relevance: No
-   :da_status: Draft
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_ticket: MPCGIV-4240
+   :da_status: Rejected
    :da_verification_criteria: a)Flash the software.
                               b)Open the trace log using CANoe.
                               c)Cross-check the trace log against the database to ensure all defined messages are present.
@@ -59,7 +68,10 @@
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_private_can3_message_verification
    :da_security_relevance: No
-   :da_status: Draft
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_ticket: MPCGIV-4240
+   :da_status: Rejected
    :da_verification_criteria: a)Flash the software.
                               b)Open the trace log using CANoe.
                               c)Cross-check the trace log against the database to ensure all defined messages are present.
@@ -75,7 +87,10 @@
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_diagnostic_session
    :da_security_relevance: No
-   :da_status: Draft
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_ticket: MPCGIV-4240
+   :da_status: Submitted
    :da_verification_criteria: b)Send request 10 01 and Expected Positive Response is  50 01 00 32 01 F4
                               c)Send request 10 03 and Expected Positive Response is  50 03 00 32 01 F4
                               d)Send request 10 01 and Expected Positive Response is  50 01 00 32 01 F4
@@ -94,7 +109,10 @@
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_EOL_read_clear_dtc
    :da_security_relevance: No
-   :da_status: Draft
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_ticket: MPCGIV-4240
+   :da_status: Submitted
    :da_verification_criteria: a)Send Request in physical addressing: 10 01 and Expected Positive Response is  50 01 00 32 01 F4
                               b)Send Request in physical addressing: 19 02 09 and Expected Positive Response is  59 02 FF
                               c)Send Request in physical addressing: 14 FF FF FF and Expected Positive Response is  54
@@ -113,7 +131,10 @@
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_RBOL_secure_access
    :da_security_relevance: No
-   :da_status: Draft
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_ticket: MPCGIV-4240
+   :da_status: Submitted
    :da_verification_criteria: a)Request 80B528C31EFD and Expected Response is C0B5
                               b)Request 80b57c68 and Expected Response is C0B501
                               c)Send RBEOL Security Unlock: 27 61 and Expected Positive Response is 67 61 + challenge
@@ -134,7 +155,10 @@
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_REOL_read_clear_dtc
    :da_security_relevance: No
-   :da_status: Draft
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_ticket: MPCGIV-4240
+   :da_status: Submitted
    :da_verification_criteria: a)Request 80B528C31EFD and Expected Response is C0B5
                               b)Request 80b57c68 and Expected Response is C0B501
                               c)Send RBEOL Security Unlock: 27 61 and Expected Positive Response is 67 61 + challenge
@@ -159,7 +183,10 @@
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_commitID
    :da_security_relevance: No
-   :da_status: Draft
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_ticket: MPCGIV-4240
+   :da_status: Submitted
    :da_verification_criteria: a)Request 80B528C31EFD and Expected Response is C0B5
                               b)Request 80b57c68 and Expected Response is C0B501
                               c)Send RBEOL Security Unlock: 27 61 and Expected Positive Response is 67 61 + challenge
@@ -182,7 +209,10 @@
    :da_safety_relevance: No
    :da_feature_name: FEATURE_samoketest_startup_time
    :da_security_relevance: No
-   :da_status: Draft
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_ticket: MPCGIV-4240
+   :da_status: Submitted
    :da_verification_criteria: a)Make sure IO port is enabled in canoe. Go to Hardware > Vector I/O > Device > Add and select VN1630/40 I/O
                               b)Turnoff the power supply
                               c)Turn on the power supply and wait till sysvar::IO::VN1600_1::AIN is reaches to =>12 volts
@@ -211,7 +241,10 @@
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_commitID
    :da_security_relevance: No
-   :da_status: Draft
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_ticket: MPCGIV-4240
+   :da_status: Submitted
    :da_verification_criteria: a)Request 80B528C31EFD and Expected Response is C0B5
                               b)Request 80b57c68 and Expected Response is C0B501
                               c)Send RBEOL Security Unlock: 27 61 and Expected Positive Response is 67 61 + challenge
@@ -234,7 +267,10 @@
    :da_safety_relevance: No
    :da_feature_name: FEATURE_Diagnostic_Release_ID_Verification
    :da_security_relevance: No
-   :da_status: Draft
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_ticket: MPCGIV-4240
+   :da_status: Submitted
    :da_verification_criteria: a)Request 22198D and Expected Response is 62198D+ReleaseID(Hex)
    :da_cfr_index: Low
 
