@@ -1,86 +1,39 @@
-#!/bin/ksh
+#!/bin/sh
+echo "ASW: App initialization"
 
-board_id_file="/sys/class/boardinfo/adc_boardid"
-default_board_id="unknown"
-
-ota_mode_sign_file="/ota/ota_mode_signature.txt"
-default_ota_mode_sign="0000"
-
-asw_start_script="/asw/target_dir/start.sh"
-asw_start_log="/asw/target_dir/start.log"
-
-vrte_start_script="/opt/vrte/etc/startup.sh"
-vrte_start_log="/opt/vrte/etc/start.log"
-
-#assign default values
-board_id="$default_board_id"
-ota_mode_sign="$default_ota_mode_sign"
-
-# Get the board_id
-if [ -r "$board_id_file" ]; then
-    tmp=$(tr -d ' \n' < "$board_id_file")
-    if [ -n "$tmp" ]; then
-        board_id="$tmp"
-    fi
-fi
-echo "board_id: $board_id"
-
-# Get the ota_mode_sign
-if [ -r "$ota_mode_sign_file" ]; then
-    tmp=$(tr -d ' \n' < "$ota_mode_sign_file")
-    if [ -n "$tmp" ]; then
-        ota_mode_sign="$tmp"
-    fi
-fi
-echo "ota_mode_sign: $ota_mode_sign"
-
-# Decide the system mode
-if [ "$ota_mode_sign" = "ABFC" ]; then
-    echo "FOTA SOFTWARE MODE, skipping ASW"
-    # Acknowledge OTA_MODE
-    if ! echo "FDE8" > "$ota_mode_sign_file" 2>/dev/null; then
-        echo "Warning: cannot write to $ota_mode_sign_file"
-    fi
+if [ -f /asw/target_dir/start.sh ]; then
+	echo "APP: startup found, executing..."
+	# -3 hidden feature of ESME to start all run groups without external input.
+	# Necessary to run on read-only partitions.
+	nohup /asw/target_dir/start.sh -3 > /asw/target_dir/start.log 2>&1 &
 else
-    echo "DEFAULT SOFTWARE MODE"
-
-    # reset to default mode   
-    if ! echo "$default_ota_mode_sign" > "$ota_mode_sign_file" 2>/dev/null; then
-        echo "Warning: cannot write to $ota_mode_sign_file"
-    fi
-
-    # start ASW
-    if [ -x "$asw_start_script" ]; then
-		echo "ASW: startup found, executing..."
-        nohup "$asw_start_script" -3 > "$asw_start_log" 2>&1 &
-    else
-        echo "ASW startup not found: $asw_start_script"
-    fi
+	echo "APP: start not found"
 fi
 
-# BSW APP initialization
+# Temporary remount to rw : to be fixed
+mount -o remount,rw /opt/ /opt/
+if [ -x /opt/app/secmanager/bin/keyinject_app ]; then
+ 	echo "KEYINJECT_APP: Found and executable, starting..."
+ 	nohup /opt/app/secmanager/bin/keyinject_app > /dev/slog2/stdout 2>&1 &
+else
+ 	echo "KEYINJECT_APP: Not found or not executable, skipping."
+fi
 
 echo "BSW: App initialization"
 
-# Temporary remount to rw : to be fixed
-mount -o remount,rw /opt 2>/dev/null
-# if [ -x /opt/bin/keyinject_app ]; then
-# 	echo "KEYINJECT_APP: Found and executable, starting..."
-# 	nohup /opt/bin/keyinject_app > /dev/slog2/stdout 2>&1 &
-# else
-# 	echo "KEYINJECT_APP: Not found or not executable, skipping."
-# fi
+# Get the boardid
+board_id=$(cat /sys/class/boardinfo/adc_boardid | tr -d ' \n')
+echo "board id: $board_id"
 
-# Start VRTE
 case "$board_id" in
     0x7|0x17)
 		echo "1-Box configuration, Enable vRTE"
-		if [ -x "$vrte_start_script" ]; then
-			echo "VRTE startup found, executing..."
-        	nohup "$vrte_start_script" -3 > "$vrte_start_log" 2>&1 &
-    	else
-        	echo "VRTE start not found: $vrte_start_script"
-    	fi
+		if [ -f /opt/vrte/etc/startup.sh ]; then
+			echo "VRTE: startup found, auto executing ..."
+			nohup /opt/vrte/etc/startup.sh > /opt/vrte/etc/start.log 2>&1 &
+		else
+			echo "VRTE: startup not found"
+		fi
 		;;
 	*)
         echo "2-Box configuration, Do Not Enable vRTE"
