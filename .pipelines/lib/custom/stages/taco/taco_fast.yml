@@ -134,7 +134,7 @@ stages:
         - job: publish_smoke_reports
           displayName: "Upload Smoke Test Reports"
           dependsOn: SendHealthKPI
-          condition: and( succeeded(), eq(${{ parameters.VARIANT.taco.smoketest_upload }}, true) )
+          condition: and( succeeded(), eq(${{ parameters.VARIANT.taco.fast.smoketest_upload }}, true) )
           pool:
             name: pfint_testbench
           steps:
