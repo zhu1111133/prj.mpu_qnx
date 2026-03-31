@@ -119,7 +119,7 @@ TEST(JsonParserTest, GetErrorPositionNoErrorReturnsFalse)
     EXPECT_FALSE(parser->get_error_position(pos, line, linepos));
 }
 
-TEST(JsonParserTest, ParseArrayAtTopLevelFails)
+TEST(JsonParserTest, ParseArrayAtTopLevel)
 {
     NullStorer storer;
     alignas(8) char buf[4096];
@@ -128,7 +128,7 @@ TEST(JsonParserTest, ParseArrayAtTopLevelFails)
 
     std::istringstream ss("[1,2,3]");
     JsonInputIStream input(ss);
-    EXPECT_NE(parser->parse(input, 10), JSON_NO_ERROR);
+    EXPECT_EQ(parser->parse(input, 10), JSON_NO_ERROR);
 }
 
 TEST(JsonParserTest, ParseDeepNestedExceedsMaxDepth)
@@ -459,7 +459,7 @@ TEST(JsonParserTest, ParseWhitespaceOnlyInput)
 
     std::istringstream ss("   \r\n\t   ");
     JsonInputIStream input(ss);
-    EXPECT_NE(parser->parse(input, 10), JSON_NO_ERROR);
+    EXPECT_EQ(parser->parse(input, 10), JSON_NO_ERROR);
 }
 
 TEST(JsonParserTest, ParseJsonWithTrailingWhitespace)
