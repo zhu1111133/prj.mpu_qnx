@@ -93,7 +93,7 @@
 			/* J6B MPC4_1BB_B2 */
 			/* 0xAEA0_0000 ~ 0xC000_0000 */
 			bpu_1BB_B2_disable_region1@AEA00017 {
-					reg = <0x0 0xAEA00000 0x0 0x21E00000>;
+					reg = <0x0 0xAEA00000 0x0 0x1B600000>;
 					security_cfg = <0x0>;
 					/* disable bpu masters */
 					read-disable-ids = <0x0 0x1>;
