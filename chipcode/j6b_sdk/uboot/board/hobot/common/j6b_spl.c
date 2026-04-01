@@ -271,7 +271,8 @@ void board_init_f(ulong dummy)
 	}
 
 	preloader_console_init();
-	printf("%s\n", __func__);
+	gd->flags |= GD_FLG_SILENT;
+	printf("###################%s\n", __func__);
 	hb_spl_enable_syscnt();
 
 	build_mem_map();
