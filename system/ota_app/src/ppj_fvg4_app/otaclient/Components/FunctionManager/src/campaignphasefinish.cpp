@@ -155,6 +155,15 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
         notifyProgress();
         std::ignore = finishResult(true, false, rmsg->getSeqId());
 
+        const Bool blockPartitionSwitch = OtaPersistence::getBlockPartitionSwitchFlag(m_paraRef.persistence, false);
+        if (blockPartitionSwitch) {
+            Log_Info(m_paraRef.log) << "BlockPartitionSwitchFlag set, request boot chain toggle";
+            auto msgPtr = std::make_unique<FuncChangeBootChainReq>();
+            const swupdate::com::SeqId seq = m_event.setMsgId(*msgPtr.get());
+            m_event.sendEvent(seq, EventId::EventBootChainProvider, std::move(msgPtr));
+            OtaPersistence::setBlockPartitionSwitchFlag(m_paraRef.persistence, false);
+        }
+
         // request enter normal mode
         Log_Info(m_paraRef.log) << "CampaignPhaseFinish request system mode change --> normal";
         m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemModeChangeReq>(FuncSystemModeChangeReq::SystemModeType::kNormal));

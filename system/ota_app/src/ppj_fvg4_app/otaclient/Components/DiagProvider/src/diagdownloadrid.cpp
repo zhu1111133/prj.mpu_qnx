@@ -257,7 +257,28 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Warn(m_paraRef.log) << "Start() Software Install end";
         break;
     }
-    
+    case RID_PARTITION_SWITCH: {
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Partition switch";
+        auto diagPartitionSwitchAck = m_providerPtr->diagPartitionSwitch(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{diagPartitionSwitchAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Partition switch end";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
+    case RID_BLOCK_PARTITION_SWITCH: {
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Block partition switch";
+        auto diagBlockPartitionSwitchAck = m_providerPtr->diagBlockPartitionSwitch(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{diagBlockPartitionSwitchAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Block partition switch end";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
     // coco begin validated: all tested RIDs handled by specific cases; default unreachable in UT.
     default: {
         // should not reach here, but give print and NRC
@@ -269,6 +290,42 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     }
 
     return future;
+}
+
+ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
+DiagDownloadRid::RequestResults(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
+{
+    Log_Debug(m_paraRef.log) << "RequestResults() rid is " << routineId;
+
+    std::ignore = requestData;
+    std::ignore = metaInfo;
+    std::ignore = cancellationHandler;
+
+    ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
+
+    switch (routineId) {
+    case RID_PARTITION_SWITCH: {
+        Log_Info(m_paraRef.log) << "RequestResults() Partition switch status";
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        if (m_providerPtr != nullptr) {
+            auto ack = m_providerPtr->getPartitionSwitchResultAck();
+            Vector<UInt8> data{ack.getPayload()};
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+        }
+        else {
+            Log_Error(m_paraRef.log) << "RequestResults() provider null";
+            promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kGeneralReject));
+        }
+        break;
+    }
+    default: {
+        Log_Warn(m_paraRef.log) << "RequestResults() unsupported routineId: " << routineId;
+        promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
+        break;
+    }
+    }
+    return promise.get_future();
 }
 
 }  // namespace otaclient

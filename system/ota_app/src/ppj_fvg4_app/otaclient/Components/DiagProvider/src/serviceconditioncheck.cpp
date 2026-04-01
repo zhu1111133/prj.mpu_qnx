@@ -182,6 +182,16 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
             MakeSecurityCheck(0x02u)
         };
 
+        strategy.subFunctionRules[0xDD04u] = {
+            MakeSessionCheck({0x02u}),
+            MakeSecurityCheck(0x02u)
+        };
+
+        strategy.subFunctionRules[0xDD0Fu] = {
+            MakeSessionCheck({0x02u}),
+            MakeSecurityCheck(0x02u)
+        };
+
         strategy.defaultSubFunctionRule = { unknownRidCheck };
 
         return strategy;
