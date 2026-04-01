@@ -29,10 +29,11 @@ steps:
       SOCO06_TOKEN: $(technical-user-token-soco06)
 
   # Build the documentation
-  - bash: |
-      set -eo pipefail
-      ./tools/docs/generate_sphinx_doc.sh
-    displayName: Build documentation
+  - ${{ if eq(variables['System.PullRequest.PullRequestId'], '') }}:
+    - bash: |
+        set -eo pipefail
+        ./tools/docs/generate_sphinx_doc.sh
+      displayName: Build documentation
 
   - ${{ if eq(parameters.config.needs_upload, true) }}:
       - template: ../taco/setup_env_kafka.yml
