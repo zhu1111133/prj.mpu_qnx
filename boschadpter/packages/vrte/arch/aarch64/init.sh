@@ -51,7 +51,7 @@ else
     # start ASW
     if [ -x "$asw_start_script" ]; then
 		echo "ASW: startup found, executing..."
-        nohup "$asw_start_script" -3 > "$asw_start_log" 2>&1 &
+        nohup "$asw_start_script" -3 >/dev/null 2>&1 &
     else
         echo "ASW startup not found: $asw_start_script"
     fi
