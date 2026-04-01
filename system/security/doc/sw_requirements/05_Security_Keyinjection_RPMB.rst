@@ -13,28 +13,22 @@ The keys can be dynamically injected into RPMB using UDS 0x31 Service RID 0xF1EC
 
 .. list-table:: RPMB Dynamic Key Storage
    :header-rows: 1
-   :widths: 25 30 20 25
+   :widths: 20 20 20
 
    * - Key ID (Value)
      - Key Type
-     - Key Length (bytes)
-     - Key Bit Size
+     - Key Size (in bytes)
 
-   * - OTA Encryption Key (0x01)
+   * - RPMB_AES256 (1)
      - TEE_TYPE_AES
-     - 32 (raw binary)
-     - 256
-
-   * - OTA Signature Verification Key (0x02)
+     - 32 (in raw binary format)
+   * - RPMB_ECDSA256_PUB (2)
      - TEE_TYPE_ECDSA_PUBLIC_KEY
-     - 178 (PEM format)
-     - 256
-
-   * - RSA Public Key (0x03)
+     - 178 (in .pem format)
+   * - RPMB_RSA2048_PUB (3)
      - TEE_TYPE_RSA_PUBLIC_KEY
-     - 460 (PEM format)
-     - 2048
-
+     - 460 (in .pem format)
+  
 The key injection routine is protected by RB Secure Access (SEC_LVL_31) and the service is executed over CAN (via MCU).
 
 The diagnostic request is routed from DIA (MCU) to SEC (MCU), which in turn invokes the SEC component on the MPU side to perform the actual key injection into RPMB via IPC. The result of the key injection is returned from SEC (MPU) to SEC (MCU) via IPC and subsequently forwarded to DIA (MCU). The final result is transmitted as a response to the diagnostic tester tool.
@@ -53,7 +47,7 @@ IPC Instance 3 is used for all key injection communication. Channel 0 is the RX 
 
    * - [0]
      - Message ID
-     - Always 0x01 — indicates a request from MCU to MPU
+     - 0x01 — indicates a request from MCU to MPU
 
    * - [1]
      - Subfunction
@@ -65,7 +59,7 @@ IPC Instance 3 is used for all key injection communication. Channel 0 is the RX 
 
    * - [4 … N]
      - Payload
-     - Key ID (1 byte) + Key Length (2 bytes, big-endian) + Key Data (N bytes)
+     - Key ID (1 byte) + Key Length (2 bytes) + Key Data (N bytes)
 
 **IPC Frame Format (Response, MPU → MCU):**
 
@@ -79,7 +73,7 @@ IPC Instance 3 is used for all key injection communication. Channel 0 is the RX 
 
    * - [0]
      - Message ID
-     - Always 0x02 — indicates a response from MPU to MCU
+     - 0x02 — indicates a response from MPU to MCU
 
    * - [1]
      - Subfunction
@@ -197,8 +191,43 @@ IPC Instance 3 is used for all key injection communication. Channel 0 is the RX 
 1. Requirements
 -------------------------
 
-.. req-sw:: Key Payload Structure
-   :id: REQ_SW_SYSTEM_SECURITY_KEYINJECT_APP_1
+Replay Protected Memory Block
+-------------------------------
+
+.. req-sw:: RPMB Partition Usage for Security Data Storage
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_01
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_safety_relevance: NO
+   :da_security_relevance: YES
+   :da_status: Submitted
+   :da_test_platform: BSW_HoL
+   :da_verification_criteria: 1. Send UDS command 31| 01| F1EC| KeyPayload service to inject the key and 31| 03| F1EC to check the status of injected key.
+                              2. 71 01| F1EC| 32| 00 and 71 03| F1EC| 30| 00 received as response.
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   The system shall use the RPMB (Replay Protected Memory Block) partition of the eMMC for storing the keys injected via UDS 0x31 Routine.
+
+.. req-sw:: Key Injection Access Control via UDS Service
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_02
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_safety_relevance: NO
+   :da_security_relevance: YES
+   :da_status: Submitted
+   :da_test_platform: BSW_HoL
+   :da_verification_criteria: Attempt key injection via UDS service 0x31 RID 0xF1EC without unlocking SEC_LVL_31 (RB Secure Access). 
+                              Verify the request is rejected. Then unlock SEC_LVL_31 and confirm the injection proceeds.
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   Key injection via UDS service 0x31 RID 0xF1EC shall be protected by RB Secure Access (SEC_LVL_31).
+
+.. req-sw:: RPMB Data Encryption
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_03
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -206,14 +235,77 @@ IPC Instance 3 is used for all key injection communication. Channel 0 is the RX 
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: Review
-   :da_verification_criteria: Review the IPC RX frame received by the MPU and verify that byte [4] is the Key ID, bytes [5,6] are Key Length, and bytes [7 onwards] contains the key data of the declared length.
+   :da_verification_criteria: Code review - verify that keys written to RPMB secure storage is encrypted using AES CBC-256 mode before being written to the partition.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-  The key payload in the IPC request frame shall contain Key ID (1 byte) + Key Length (2 bytes, big-endian) + Key Data (N bytes).
+   Keys injected into RPMB partition shall be encrypted using AES CBC-256 mode to ensure confidentiality of the keys.
 
-.. req-sw:: Key Store Initialization
-   :id: REQ_SW_SYSTEM_SECURITY_KEYINJECT_APP_2
+.. req-sw:: RPMB Data Integrity
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_04
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_safety_relevance: NO
+   :da_security_relevance: YES
+   :da_status: Submitted
+   :da_test_platform: Review
+   :da_verification_criteria: Code and concept review. Verify that the key injection process includes HMAC-SHA256 computation and verification to ensure the integrity and authenticity of the data being injected into RPMB.
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   RPMB shall use symmetric key authentication HMAC- SHA256 to ensure the authenticity and integrity of the data.
+
+.. req-sw:: RPMB Secure Storage Path Convention
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_05
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_safety_relevance: NO
+   :da_security_relevance: YES
+   :da_status: Submitted
+   :da_test_platform: Review
+   :da_verification_criteria: Verify that the key can be accessed for cryptographic operations using the path ``/storage/secure/RB_SEC_STORAGE_`` + Key ID value.
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   Each injected key shall be stored in RPMB secure storage under the path ``/storage/secure/RB_SEC_STORAGE_`` concatenated with the Key ID value.
+
+Key Injection Application
+-------------------------------
+
+.. req-sw:: Key Injection Request Routing via IPC
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_06
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_safety_relevance: NO
+   :da_security_relevance: YES
+   :da_status: Submitted
+   :da_test_platform: Review
+   :da_verification_criteria: Review that the key inject application uses IPC Instance 3 during key injection sequence and verify that the MCU sends on Channel 0 and the MPU responds on Channel 1.
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   Key injection commands from MCU shall be transmitted to MPU over IPC Instance 3, Channel 0. 
+   
+.. req-sw:: Key Injection Response Routing via IPC
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_07
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_safety_relevance: NO
+   :da_security_relevance: YES
+   :da_status: Submitted
+   :da_test_platform: Review
+   :da_verification_criteria: Review that the key inject application uses IPC Instance 3 during key injection sequence and verify that the MCU sends on Channel 0 and the MPU responds on Channel 1.
+   :da_cfr_index: Low
+   :da_req_category: REQ
+   
+   The MPU shall send the key injection response back to MCU over IPC Instance 3, Channel 1.
+
+.. req-sw:: IPC Background Polling Thread
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_08
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -221,14 +313,48 @@ IPC Instance 3 is used for all key injection communication. Channel 0 is the RX 
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: Debugger_SoL
-   :da_verification_criteria: 1. Unit test Unit test InitKeyInjection function.
+   :da_verification_criteria: Unit test ReadIPCdataPerEachcycle_sec function.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-  Key Inject app shall use ``InitKeyInjection`` interface to validate the key ID, supported key length and initialize the secure storage trusted application. 
+   The Key Injection application shall launch a dedicated background thread after IPC channel initialisation to handle the incoming IPC key injection request.
+
+Functional Behaviour
+-------------------------------
+
+.. req-sw:: Key Payload Structure
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_09
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_safety_relevance: NO
+   :da_security_relevance: YES
+   :da_status: Submitted
+   :da_test_platform: Review
+   :da_verification_criteria: Review the IPC RX frame received by the MPU and verify that the key payload contains the Key ID, Key Length, and the key data of the declared length.
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   The key payload in the IPC request frame shall contain Key ID (1 byte) + Key Length (2 bytes) + Key Data (N bytes).
+
+.. req-sw:: Subfunction 01 — Key Injection Initialisation
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_10
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_safety_relevance: NO
+   :da_security_relevance: YES
+   :da_status: Submitted
+   :da_test_platform: BSW_HoL, Debugger_SoL
+   :da_verification_criteria: 1. Send UDS command 31| 01| F1EC| KeyPayload service to inject the key 71| 01| F1EC| 32| 00 is received as response.
+                              2. Unit test InitKeyInjection function.
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   The Key Injection Application shall invoke ``InitKeyInjection`` interface with the key payload to validate the Key ID, key length and initialise the secure storage Trusted Application when IPC subfunction 0x01 is received.
 
 .. req-sw:: Key ID Validation
-   :id: REQ_SW_SYSTEM_SECURITY_KEYINJECT_APP_3
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_11
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -241,43 +367,43 @@ IPC Instance 3 is used for all key injection communication. Channel 0 is the RX 
    :da_cfr_index: Low
    :da_req_category: REQ
 
-  Key Inject App shall return E_KEYID_INVALID to MCU if the Key ID in the key payload is not present in the supported key list, 
+   The Key Injection Application shall return E_KEYID_INVALID to MCU if the Key ID in the key payload is not present in the supported key list.
 
 .. req-sw:: Key Length Validation
-   :id: REQ_SW_SYSTEM_SECURITY_KEYINJECT_APP_3
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_12
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: Review
+   :da_test_platform: BSW_HoL, Debugger_SoL
    :da_verification_criteria: 1. Send UDS command 31| 01| F1EC| KeyPayload service to inject the key, with Key length in payload set to 'x' and Key data provided is x bytes where x is not a supported key length. 71| 01| F1EC| 31| 02 is received as response.
                               2. Unit test InitKeyInjection function for condition in (1.) and check the return value, it should be E_KEY_TYPE_INVALID.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-  Key Inject App shall return E_KEY_TYPE_INVALID to MCU if the injected key length does not match the key length supported by the key type.
+   The Key Injection Application shall return E_KEY_TYPE_INVALID to MCU if the injected key length does not match the key length supported by the key type.
 
 .. req-sw:: Key Initialization Validation
-   :id: REQ_SW_SYSTEM_SECURITY_KEYINJECT_APP_3
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_15
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: Review
+   :da_test_platform: BSW_HoL, Debugger_SoL
    :da_verification_criteria: 1. Send UDS command 31| 01| F1EC| KeyPayload service to inject the key 71| 01| F1EC| 32| 00 is received as response.
-                              2. Unit test InitKeyInjection function for condition in (1.) and check the return value, it should be E_RESP_OK.
-                              3. Unit test InitKeyInjection function with initialization not ok and check the return value, it should be E_RESP_GENERAL_ERROR.
+                              2. Unit test ``InitKeyInjection`` with a successful TA initialization and confirm the return value is E_RESP_OK.
+                              3. Unit test ``InitKeyInjection`` with TA initialization forced to fail and confirm the return value is E_RESP_GENERAL_ERROR.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-  Key Inject App shall return E_RESP_OK if the secure storage TA initialization is successful, else it returns E_RESP_GENERAL_ERROR to MCU.
+   The Key Injection Application shall return E_RESP_OK if the secure storage Trusted Application initialization is successful, else it shall return E_RESP_GENERAL_ERROR to the MCU.
 
-.. req-sw:: AES Key - TEE Import and Device-KEK Encryption
-   :id: REQ_SW_SYSTEM_SECURITY_KEYINJECT_APP_7
+.. req-sw:: Subfunction 01 — Key Injection Execution After Successful Init
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_19
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -285,40 +411,58 @@ IPC Instance 3 is used for all key injection communication. Channel 0 is the RX 
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: Debugger_SoL
-   :da_verification_criteria: 1. Unit test Unit test InitKeyInjection function.
+   :da_verification_criteria: Unit test ``InjectKeyIntoRPMB`` function.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-  Key Inject app shall use ``InjectKeyIntoRPMB`` interface to inject the key into RPMB. 
-
-..note:: The key will be stored in RPMB secure storage under the path  ``/storage/secure/RB_SEC_STORAGE_`` + Key ID.
+   The Key Injection Application shall call ``InjectKeyIntoRPMB`` interface to perform the key injection into RPMB only when ``InitKeyInjection`` returns E_RESP_OK.
 
 .. req-sw:: Key Store Error Code Mapping
-   :id: REQ_SW_SYSTEM_SECURITY_KEYINJECT_APP_8
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_17
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: Review
-   :da_verification_criteria: Simulate each hb_st_key_store error return code listed below and confirm that InjectKeyResult maps it to the correct E_rpmb_keyinject_ret_value.
+   :da_test_platform: Debugger_SoL
+   :da_verification_criteria: Unit test InjectKeyResult function
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The result of ``InjectKeyIntoRPMB`` shall be mapped to the internal return code using ``InjectKeyResult`` and stored in a global variable.
+   The result of ``InjectKeyIntoRPMB`` shall be mapped to the internal return code enumeration using ``InjectKeyResult`` and the mapped result shall be stored in the global result variable.
 
-.. req-sw:: Subfunction 03 — Injection Status Query
-   :id: REQ_SW_SYSTEM_SECURITY_KEYINJECT_APP_22
+.. req-sw:: Subfunction 03 — Injection Result Query
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_20
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: Review
-   :da_verification_criteria: After a key injection attempt via security_app_subfunc01 / security_app_injection, call security_app_subfunc03 and confirm the returned value equals the result stored in g_respRPMB from the last injection.
+   :da_test_platform: BSW_HoL, Debugger_SoL
+   :da_verification_criteria: 1. Send UDS command 31| 03| F1EC service to check the routine results 71| 01| F1EC| 30| xx is received as response. (Refer Key Injection Return Codes table for expected value of xx based on the result of key injection)
+                              2. After a key injection sequence triggered by subfunction 0x01, send an IPC subfunction 0x03 request and verify the response byte contains the same result code as was returned by the last ``InjectKeyIntoRPMB`` call.
+                              3. Unit test InjectKeyIntoRPMB to return different error codes and verify that the same code is returned in the global result variable and in the IPC response when subfunction 0x03 is triggered.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   ``security_app_subfunc03`` shall return the current value of ``g_respRPMB`` as a ``uint8_t``, representing the result code of the most recent RPMB key injection operation.
+   The Key Injection application shall return the result of the key injection operation stored in the global result variable as the response result code when IPC subfunction 0x03 is received.
+
+.. req-sw:: Key injection IPC response message format
+  :id: REQ_SW_FV_SEC_RPMB_KEY_INJECTION_05
+  :da_safety_integrity: QM
+  :derives: 
+  :da_general_comment: 
+  :da_safety_relevance: NO
+  :da_security_relevance: YES
+  :da_status: Submitted
+  :da_test_platform: Debugger_HoL
+  :da_verification_criteria: 1. Monitor the data sent via IPC to MCU when F1EC service is triggered.
+  :da_cfr_index: Low
+  :da_req_category: REQ
+
+  The Key Injection application shall construct an RPMB key injection response message containing:
+      | messageID (request identifier)
+      | subfunc (subfunction)
+      | response code (key length)
