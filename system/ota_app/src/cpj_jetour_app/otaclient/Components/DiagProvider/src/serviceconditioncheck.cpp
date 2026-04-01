@@ -10,7 +10,7 @@
 /// of a patent, utility model or design.
 /// ==============================================================================
 
-/// @file         src/ppj_fvg4_app/otaclient/Components/DiagProvider/src/serviceconditioncheck.cpp
+/// @file         src/cpj_jetour_app/otaclient/Components/DiagProvider/src/serviceconditioncheck.cpp
 /// @brief
 /// @copyright    Robert Bosch GmbH 2026
 /// @author       XBE3SZH
@@ -337,7 +337,8 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         };
 
         strategy.globalChecks = {
-            MakeDataLengthCheck(2u, 4194304u),
+            //Max check: index + maxblocklength
+            MakeDataLengthCheck(2u, 4194305u),
             MakeSessionCheck({0x02u}),      
             MakeSecurityCheck(0x02u)       
         };

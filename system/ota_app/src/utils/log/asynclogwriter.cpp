@@ -22,6 +22,9 @@
 #include "threadhelper.hpp"
 #include "logcontext.hpp"
 
+/* PRQA S 2442,5003 EOF */
+// PRQA S 2872 EOF # 2872 data flow analysis: variable value may not be used
+
 namespace bosch
 {
 namespace bsw

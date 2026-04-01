@@ -24,6 +24,8 @@
 #include "mpfilechannel.hpp"
 #include "logger.hpp"
 #include "fileUtility.hpp"
+// PRQA S 2427 EOF # POSIX open() flags require unsigned int / int fundamental types
+/* PRQA S 3600 EOF #RB_DEVIATION_PJ-W3_qacpp_3600 */
 
 namespace bosch
 {
@@ -60,7 +62,10 @@ MPFileChannel::MPFileChannel(const String& lockFilePath, const String& processNa
         return;
     }
     /* PRQA S 3600 EOF #RB_DEVIATION_PJ-W3_qacpp_3600 */
-    m_lockFd = ::open(lockFilePath.c_str(), O_RDWR | O_CREAT, 0644);
+    {
+        const unsigned int flags = static_cast<unsigned int>(O_RDWR) | static_cast<unsigned int>(O_CREAT);
+        m_lockFd = ::open(lockFilePath.c_str(), static_cast<int>(flags), 0644);
+    }
 }
 
 MPFileChannel::~MPFileChannel()

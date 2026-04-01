@@ -84,6 +84,7 @@ private:
     FuncId clearDtcRes(const Message& msg) const;
     FuncId daNotifyResult(Message& msg) const;
     FuncId diagVehicleStatusCheck(Message& msg) const;
+    FuncId cancelAsRevert(Message& msg) const;
 
     void resetResource() const;
     void updateFinish() const;
@@ -108,6 +109,7 @@ private:
         {MsgId::kDiagRequestDownload, std::bind(&FuncIdle::diagRequestDownload, this, std::placeholders::_1)},
         {MsgId::kDaNotifyResult, std::bind(&FuncIdle::daNotifyResult, this, std::placeholders::_1)},
         {MsgId::kDiagVehicleStatusCheck, std::bind(&FuncIdle::diagVehicleStatusCheck, this, std::placeholders::_1)},
+        {MsgId::kFuncCancelAsRevert, std::bind(&FuncIdle::cancelAsRevert, this, std::placeholders::_1)},
     };
 
     PkgMgr::Ptr m_pkgMgr;  /// package manager object

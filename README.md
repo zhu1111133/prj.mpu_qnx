@@ -96,6 +96,10 @@ Security patches were provided in this PR:<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/260
 
 ```sh
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_keyimage_changes.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/secure_serial_scriptAdoptive_changes.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_custvar_changes.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes.patch  --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes.patch --whitespace=nowarn
 ```
@@ -118,9 +122,11 @@ git apply --directory=chipcode/j6b_sdk chipcode/j6b_sdk/boschadpter/packages/emm
 ```
 ## ota patches
 ota patches were provided in this PR:<br>
-https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/pull/139
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/335
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/991
 ```
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/01_patch_ota_version_check_disable.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/02_patch_ota_pkg_generation_script.patch
 
 ```sh
 

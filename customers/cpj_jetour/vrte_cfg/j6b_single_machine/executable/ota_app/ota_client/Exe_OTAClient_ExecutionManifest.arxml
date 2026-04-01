@@ -55,8 +55,8 @@
                     <STATE-DEPENDENT-STARTUP-CONFIG>
                       <FUNCTION-GROUP-STATE-IREFS>
                         <FUNCTION-GROUP-STATE-IREF>
-                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/UpdateFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
-                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/UpdateFG/On</TARGET-MODE-DECLARATION-REF>
+                          <CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/PlatformFG</CONTEXT-MODE-DECLARATION-GROUP-PROTOTYPE-REF>
+                          <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/PlatformFG/On</TARGET-MODE-DECLARATION-REF>
                         </FUNCTION-GROUP-STATE-IREF>
                       </FUNCTION-GROUP-STATE-IREFS>
                       <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/StartupConfigs/Proc_Exe_OTAClient_StartupConfig</STARTUP-CONFIG-REF>
@@ -71,6 +71,10 @@
                 <STARTUP-CONFIG>
                   <SHORT-NAME>Proc_Exe_OTAClient_StartupConfig</SHORT-NAME>
                   <ENVIRONMENT-VARIABLES>
+                    <TAG-WITH-OPTIONAL-VALUE>
+                      <KEY>PATH</KEY>
+                      <VALUE>/proc/boot:/bin:/usr/bin:/sbin:/usr/sbin:/system/bin:/system/usr/bin:/opt/bin</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE>
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>LD_LIBRARY_PATH</KEY>
                       <VALUE>/lib:/usr/lib:/opt/vrte/lib</VALUE>
