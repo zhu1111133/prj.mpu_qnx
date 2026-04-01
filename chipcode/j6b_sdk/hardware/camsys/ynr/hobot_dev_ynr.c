@@ -708,7 +708,7 @@ static int32_t hobot_ynr_device_node_init(struct hobot_ynr_dev *ynr)
 #endif
 	ynr->vps_device[0].iommu_dev = &ynr->pdev->dev;
 
-	snprintf(name, sizeof(name), "ynr%d_src", ynr->hw_id);
+	(void)snprintf(name, sizeof(name), "ynr%d_src", ynr->hw_id);
 	ret = vio_register_device_node(name, &ynr->vps_device[0]);
 	if (ret < 0) {
 		ynr_err("%s ynr%d_src register failed\n", __func__, ynr->hw_id);
@@ -729,7 +729,7 @@ static int32_t hobot_ynr_device_node_init(struct hobot_ynr_dev *ynr)
 
 	ynr->vps_device[1].iommu_dev = &ynr->pdev->dev;
 
-	snprintf(name, sizeof(name), "ynr%d_ref", ynr->hw_id);
+	(void)snprintf(name, sizeof(name), "ynr%d_ref", ynr->hw_id);
 	ret = vio_register_device_node(name, &ynr->vps_device[1]);
 	if (ret < 0) {
 		vio_unregister_device_node(&ynr->vps_device[0]);
@@ -750,7 +750,7 @@ static int32_t hobot_ynr_device_node_init(struct hobot_ynr_dev *ynr)
 #endif
 	ynr->vps_device[2].iommu_dev = &ynr->pdev->dev;
 
-	snprintf(name, sizeof(name), "ynr%d_cap", ynr->hw_id);
+	(void)snprintf(name, sizeof(name), "ynr%d_cap", ynr->hw_id);
 	ret = vio_register_device_node(name, &ynr->vps_device[2]);
 	if (ret < 0) {
 		vio_unregister_device_node(&ynr->vps_device[1]);

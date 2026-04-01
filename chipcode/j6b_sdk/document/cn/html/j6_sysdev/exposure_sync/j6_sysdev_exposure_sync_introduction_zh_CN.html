@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="13.2. LPWM使用" href="j6_sysdev_exposure_sync_usage_zh_CN.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -371,7 +371,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -468,6 +468,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -546,7 +560,7 @@
 <section id="id3">
 <h2 id="id3"><span class="section-number">13.1.2. </span>曝光同步实现<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>J6B提供了1个LPWM，LPWM为信号源，用于camsys系统中触发sensor。LPWM本身也需要外界触发，在收到trigger信号后，
-按照所配置的period，duty_time，offset等参数输出 1~500KHz ，有效电平时间0~4,095us，默认精度为1us的方波给到sensor，实现曝光同步。</p>
+按照所配置的period，duty_time，offset等参数输出 1~500KHz ，有效电平时间0~4,095us，默认精度为1us的方波到sensor，实现曝光同步。</p>
 </section>
 </section>
 

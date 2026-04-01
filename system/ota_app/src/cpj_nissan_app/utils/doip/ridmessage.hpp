@@ -199,6 +199,14 @@ public:
         : RID_MessageBaseStart{RID_PROGRAM_DEPENDENCY_CHECK}
     {
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(m_start);
+        std::ignore = setValue(m_rid);
+        return Serialzers::serialzeMsg();
+    }
 };
 
 class RID_FF01_ProgramDepedenceCheckStartAck : public RID_MessageBaseStartAck
@@ -207,10 +215,8 @@ public:
     enum class IndicatesType : UInt8
     {
         Successful = 0x00,
-        OtherFailureCauses = 0x01,
-        HardwareNotCompatible = 0x02,
-        ConfigurationfilesNotCompatible = 0x03,
-        CalibratedNotCompatible = 0x04,
+        VehicleStatusFail = 0x01,
+        ProgramCounterFail = 0x02,
     };
     explicit RID_FF01_ProgramDepedenceCheckStartAck(IndicatesType indicates)
         : RID_MessageBaseStartAck{RID_PROGRAM_DEPENDENCY_CHECK}

@@ -6,13 +6,14 @@
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
-void mipi_host_fusa_mask_check(struct mipi_csi_stl_priv *stl)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t mipi_host_fusa_mask_check(struct mipi_csi_stl_priv *stl)
 {
 	uint32_t mask = 1U;
 	uint8_t payload[MIPI_CSI_DIAG_PAYLOAD_NUM];
 
 	if (mstl_isen(stl, ESTL_MipiHostMaskCheckErr) == 0) {
-		return;
+		return 0;
 	}
 
 	if (stl->ops_cb != NULL) {
@@ -22,7 +23,7 @@ void mipi_host_fusa_mask_check(struct mipi_csi_stl_priv *stl)
 			MIPI_TOBYTES(mask, payload, MIPI_CSI_DIAG_PAYLOAD_NUM);
 			mipi_csi_stli_failsend(stl, ESTL_MipiHostMaskCheckErr, 0U,
 					payload, (uint32_t)sizeof(payload));
-			return;
+			return DIAG_PERIODIC_CHECK_MASK_INVALID;
 		}
 
 		mask = (uint32_t)stl->ops_cb(stl, MIPI_HOST_OPS_IPIMIS_MASK_GET, 0);
@@ -31,9 +32,8 @@ void mipi_host_fusa_mask_check(struct mipi_csi_stl_priv *stl)
 			MIPI_TOBYTES(mask, payload, MIPI_CSI_DIAG_PAYLOAD_NUM);
 			mipi_csi_stli_failsend(stl, ESTL_MipiHostMaskCheckErr, 0U,
 					payload, (uint32_t)sizeof(payload));
-			return;
+			return DIAG_PERIODIC_CHECK_MASK_INVALID;
 		}
-	} else {
-		return;
 	}
+	return 0;
 }

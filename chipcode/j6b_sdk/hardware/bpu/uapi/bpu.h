@@ -141,6 +141,7 @@ struct bpu_iommu_map {
 	struct bpu_map_addr map_addr;
 	uint64_t size;
 	uint32_t mode;
+	uint32_t share_id;
 };
 
 /**

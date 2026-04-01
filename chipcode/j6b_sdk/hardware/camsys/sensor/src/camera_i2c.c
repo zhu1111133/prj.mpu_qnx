@@ -94,7 +94,7 @@ int32_t camera_i2c_open(struct sensor_device_s *sen, uint32_t bus_num, char *sen
 	mdev->dummy_sensor = 0;
 	mdev->bus_num = (int32_t)bus_num;
 	mdev->addr = (int32_t)sensor_addr;
-	snprintf(dev->board_info.type, sizeof(dev->board_info.type), "%s", sensor_name);
+	(void)snprintf(dev->board_info.type, sizeof(dev->board_info.type), "%s", sensor_name);
 	dev->board_info.addr = (uint16_t)sensor_addr;
 
 	adap = i2c_get_adapter((int32_t)bus);

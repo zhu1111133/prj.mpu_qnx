@@ -1,8 +1,10 @@
 OTA Upgrade Package Introduction
 ================================
 
-Upgrade Package Structure
----------------------------------
+Upgrade Package Structure Example
+-------------------------------------
+
+Subject to the actual content and attributes included.
 
 .. code:: text
 

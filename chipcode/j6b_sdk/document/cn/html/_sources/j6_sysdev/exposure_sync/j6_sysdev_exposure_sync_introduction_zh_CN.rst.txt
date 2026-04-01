@@ -24,5 +24,5 @@ adjust_step                    每次的调整时间adjust_time = 2^adjust_step
 
 
 J6B提供了1个LPWM，LPWM为信号源，用于camsys系统中触发sensor。LPWM本身也需要外界触发，在收到trigger信号后，
-按照所配置的period，duty_time，offset等参数输出 1~500KHz ，有效电平时间0~4,095us，默认精度为1us的方波给到sensor，实现曝光同步。
+按照所配置的period，duty_time，offset等参数输出 1~500KHz ，有效电平时间0~4,095us，默认精度为1us的方波到sensor，实现曝光同步。
 

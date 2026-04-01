@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.24. MCU Boot 用户手册" href="../mcu_boot/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -514,6 +514,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -563,6 +570,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -621,7 +642,12 @@
 <h1 id="j6-mcu-guide-mcu-mcalcdd-eb-installation-mcu-mcallcdd-eb-installation--page-root"><span class="section-number">3.23.1. </span>准备（安装包及权限）<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-eb-installation-mcu-mcallcdd-eb-installation--page-root" title="Link to this heading">¶</a></h1>
 <div class="admonition warning">
 <p class="admonition-title">警告</p>
-<p>跟公司IT申请软件安装权限，<strong>避免安装.exe工具过程中被拦截</strong> ，导致安装失败或者安装后软件不好使。</p>
+<ol class="arabic simple">
+<li><p>咨询IT部门确认软件安装流程；</p></li>
+<li><p>不需要修改软件包的名称，可以自定义它上一级文件夹名称；</p></li>
+<li><p>当已安装的环境崩坏（例如，出现无法识别plugins路径下的内容时），可以双击上述压缩包中的exe文件，会自动卸载并重新安装覆盖；</p></li>
+<li><p>如果曾安装过其他低版本的EB tresos，如28.0等版本，仍需安装所提供的高版本软件包，且J6X相关项目请在地平线指定的29.3版本上使用。</p></li>
+</ol>
 </div>
 <p>电脑本地windows环境下可以直接安装。</p>
 <p><strong>安装包获取：</strong></p>
@@ -629,41 +655,35 @@
 <p><strong>安装包：</strong></p>
 <p>ACG-8_8_11_WIN32X86__2024-05-13.zip</p>
 <p>LicenseAdministrator_1_5_1.zip</p>
-<p>PS：</p>
-<ul class="simple">
-<li><p>不要修改软件包的名称，可以自定义它上一级文件夹名称；</p></li>
-<li><p>当已安装的环境崩坏（例如，出现无法识别plugins路径下的内容时），也可以双击上述压缩包中的 exe，会自动卸载并重新安装覆盖。</p></li>
-<li><p>如果曾安装过其他低版本的 EB tresos，比如 28.0 等版本，仍需要安装所提供的高版本软件包，且 J6x 相关项目请在地平线指定的 29.3 版本上使用。</p></li>
-</ul>
 </section>
 <section id="eb-tresos-studio-29-3">
 <h1 id="eb-tresos-studio-29-3"><span class="section-number">3.23.2. </span>EB tresos Studio 29.3 安装<a class="headerlink" href="#eb-tresos-studio-29-3" title="Link to this heading">¶</a></h1>
 <p>解压ACG-8_8_11_WIN32X86__2024-05-13.zip后，双击执行其中的 setup.exe
 进行安装流程：</p>
-<img alt="../../../_images/image02.png" class="align-center" src="../../../_images/image02.png"/>
+<img alt="../../../_images/image0.png" class="align-center" src="../../../_images/image0.png"/>
 <p>可以选择安装到 C 盘或者 D 盘，其他选项保持默认的勾选状态。</p>
 <p>安装成功后，退出即可：</p>
-<img alt="../../../_images/image114.png" class="align-center" src="../../../_images/image114.png"/>
+<img alt="../../../_images/image19.png" class="align-center" src="../../../_images/image19.png"/>
 <p>会在桌面自动生成如下的快捷方式：</p>
-<img alt="../../../_images/image27.png" class="align-center" src="../../../_images/image27.png"/>
+<img alt="../../../_images/image210.png" class="align-center" src="../../../_images/image210.png"/>
 </section>
 <section id="licenseadministrator-1-5-1">
 <h1 id="licenseadministrator-1-5-1"><span class="section-number">3.23.3. </span>LicenseAdministrator_1_5_1 安装<a class="headerlink" href="#licenseadministrator-1-5-1" title="Link to this heading">¶</a></h1>
 <p><strong>请注意：</strong></p>
-<p>若本地之前安装过其他芯片厂商对应的eb工具版本，请再次安装 _1_5_1 版本。</p>
+<p>若本地之前安装过其他芯片厂商对应的eb工具版本，请再次安装 1_5_1 版本。</p>
 <p><strong>一定要是 V1.5.1 版本，否则license无法生效。</strong></p>
-<p>解压LicenseAdministrator_1_5_1.zip后，双击执行其中的EB_<strong>Client</strong>_License_Administrator_1_5_1_Setup.exe
+<p>解压LicenseAdministrator_1_5_1.zip后，双击执行其中的EB_Client_License_Administrator_1_5_1_Setup.exe
 进行安装流程：</p>
 <p>选择安装路径，推荐安装到同版本的EB路径下，eg：</p>
-<img alt="../../../_images/image37.png" class="align-center" src="../../../_images/image37.png"/>
+<img alt="../../../_images/image34.png" class="align-center" src="../../../_images/image34.png"/>
 <p>一路 “next” 即可：</p>
-<img alt="../../../_images/image43.png" class="align-center" src="../../../_images/image43.png"/>
-<img alt="../../../_images/image53.png" class="align-center" src="../../../_images/image53.png"/>
+<img alt="../../../_images/image42.png" class="align-center" src="../../../_images/image42.png"/>
+<img alt="../../../_images/image52.png" class="align-center" src="../../../_images/image52.png"/>
 <img alt="../../../_images/image62.png" class="align-center" src="../../../_images/image62.png"/>
 <p>是否生成桌面快捷方式，根据自己的习惯进行勾选。</p>
-<img alt="../../../_images/image73.png" class="align-center" src="../../../_images/image73.png"/>
+<img alt="../../../_images/image72.png" class="align-center" src="../../../_images/image72.png"/>
 <p>注意保持默认的license激活方式。</p>
-<img alt="../../../_images/image83.png" class="align-center" src="../../../_images/image83.png"/>
+<img alt="../../../_images/image82.png" class="align-center" src="../../../_images/image82.png"/>
 <p>等待安装完成即可。</p>
 </section>
 <section id="license">
@@ -676,11 +696,11 @@
 C3928_Single-User_Evaluation（每3个月需更新激活码）。</p>
 <p><strong>激活码请联系项目管理者获取。</strong></p>
 <p>（3）将复制的激活码填入软件如下窗口，并在线激活：</p>
-<img alt="../../../_images/image103.png" class="align-center" src="../../../_images/image103.png"/>
+<img alt="../../../_images/image102.png" class="align-center" src="../../../_images/image102.png"/>
 <p>激活成功后，会在左下角看到 “SUCCESSFULLY”
 提示信息，并在上方窗口中显示所有已经被激活的license，（不同版本下不同芯片厂商的EB工具，其激活码都会由该工具统一显示）</p>
 <p>eg：</p>
-<img alt="../../../_images/image115.png" class="align-center" src="../../../_images/image115.png"/>
+<img alt="../../../_images/image112.png" class="align-center" src="../../../_images/image112.png"/>
 <p>成功激活后，“Exit” 退出即可。</p>
 </section>
 <section id="id3">
@@ -689,10 +709,10 @@ C3928_Single-User_Evaluation（每3个月需更新激活码）。</p>
 <p>（1）在“Activation Code”窗口填入激活码，然后点击“Create Activation Request”：</p>
 <img alt="../../../_images/image123.png" class="align-center" src="../../../_images/image123.png"/>
 <p>（2）选择激活请求文件的生成路径，eg：生成到桌面（默认文件名）：</p>
-<img alt="../../../_images/image132.png" class="align-center" src="../../../_images/image132.png"/>
+<img alt="../../../_images/image131.png" class="align-center" src="../../../_images/image131.png"/>
 <p>（3）将上述操作生成的激活请求.xml文件，统一发给Horizon。Horizon会对这些请求文件进行处理，一对一生成“授权文件”。</p>
 <p>（4）当客户端离线电脑拿到反馈回来的“授权文件”后，点击“Process Activation”按钮，并选择收到的“授权文件”：</p>
-<img alt="../../../_images/image142.png" class="align-center" src="../../../_images/image142.png"/>
+<img alt="../../../_images/image141.png" class="align-center" src="../../../_images/image141.png"/>
 <p>（5）确认激活成功：</p>
 <img alt="../../../_images/image151.png" class="align-center" src="../../../_images/image151.png"/>
 <p><strong>说明：</strong></p>
@@ -734,9 +754,9 @@ count资源）：</p>
 插件包，复制到plugin 路径下。例如：</p>
 <img alt="../../../_images/image191.png" class="align-center" src="../../../_images/image191.png"/>
 <p>重启EB工具，导入已有工程，eg：</p>
-<img alt="../../../_images/image202.png" class="align-center" src="../../../_images/image202.png"/>
+<img alt="../../../_images/image201.png" class="align-center" src="../../../_images/image201.png"/>
 <p>导入不报 error：</p>
-<img alt="../../../_images/image212.png" class="align-center" src="../../../_images/image212.png"/>
+<img alt="../../../_images/image213.png" class="align-center" src="../../../_images/image213.png"/>
 <p>编译不报error：</p>
 <img alt="../../../_images/image221.png" class="align-center" src="../../../_images/image221.png"/>
 <p>J6 EB 安装验证完成。</p>

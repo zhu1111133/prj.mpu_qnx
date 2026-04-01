@@ -71,8 +71,10 @@ int32_t hb_cache_invalidate_test(rpmsg_handle *handle_test, int32_t *param)
 	int32_t ret = 0;
 	int32_t i;
 	int32_t sta;
+	uint32_t int_level = 0u;
 
 	DSP_INFO("%s-%d: entry\n", __func__, __LINE__);
+	int_level = xos_set_int_pri_level(3);// mask irq level <=3
 	for(i = 0; i< CACHE_IMAGE_TEST_SIZE; i++) {
 		cache_ddr_cached[i] = CACHE_TEST_VAL_3;
 		cache_idma_dram[i] = CACHE_TEST_VAL_4;
@@ -81,6 +83,7 @@ int32_t hb_cache_invalidate_test(rpmsg_handle *handle_test, int32_t *param)
 
 	ret = cache_idma_task_mode_add_and_sched(cache_ddr_cached, cache_idma_dram, CACHE_IMAGE_TEST_SIZE);
 	if (ret < 0) {
+		xos_restore_int_pri_level(int_level);
 		DSP_ERR("%s-%d:cache_idma_task_mode_add_and_sched failed %d.\n", __func__, __LINE__, ret);
 		return VDSP_ERR_FAULT;
 	}
@@ -88,6 +91,7 @@ int32_t hb_cache_invalidate_test(rpmsg_handle *handle_test, int32_t *param)
 	//before invalidate: cache_ddr_cached is old value
 	for (i = 0; i < CACHE_IMAGE_TEST_SIZE; i++) {
 		if (cache_ddr_cached[i] != CACHE_TEST_VAL_3) {
+			xos_restore_int_pri_level(int_level);
 			DSP_ERR("%s-%d:WRONG TASK MODE, wrong val = 0x%x, expect, 0x%x\n",
 				__func__, __LINE__, cache_ddr_cached[i], CACHE_TEST_VAL_3);
 			return -1;
@@ -99,12 +103,14 @@ int32_t hb_cache_invalidate_test(rpmsg_handle *handle_test, int32_t *param)
 	//after invalidate: cache_ddr_cached is new value
 	for (i = 0; i < CACHE_IMAGE_TEST_SIZE; i++) {
 		if (cache_ddr_cached[i] != CACHE_TEST_VAL_4) {
+			xos_restore_int_pri_level(int_level);
 			DSP_ERR("%s-%d:WRONG TASK MODE, wrong val = 0x%x, expect, 0x%x\n",
 				__func__, __LINE__, cache_ddr_cached[i], CACHE_TEST_VAL_4);
 			return -1;
 		}
 	}
-	DSP_INFO("%s-after: cache_ddr_cached(0x%x, 0x%x) <= cache_idma_dram(0x%x, 0x%x)\n", __func__, cache_ddr_cached[0], cache_ddr_cached[CACHE_IMAGE_TEST_SIZE-1], cache_idma_dram[0], cache_idma_dram[CACHE_IMAGE_TEST_SIZE-1]);	
+	xos_restore_int_pri_level(int_level);
+	DSP_INFO("%s-after: cache_ddr_cached(0x%x, 0x%x) <= cache_idma_dram(0x%x, 0x%x)\n", __func__, cache_ddr_cached[0], cache_ddr_cached[CACHE_IMAGE_TEST_SIZE-1], cache_idma_dram[0], cache_idma_dram[CACHE_IMAGE_TEST_SIZE-1]);
 	DSP_INFO("%s-%d: end\n", __func__, __LINE__);
 
 	return 0;

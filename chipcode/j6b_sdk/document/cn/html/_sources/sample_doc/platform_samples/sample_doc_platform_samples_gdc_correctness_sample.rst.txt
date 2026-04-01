@@ -10,8 +10,8 @@ sample通过GDC硬件模块输出结果与OpenCV校正结果进行一致性比�
 软件架构说明
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-本文的demo sample采用回灌流程，即从系统存储中读取文件，作为GDC的输入图像。
-依赖 ``libgdcbin.so.1`` ``libvio.so.1`` 完成GDC处理。
+本文的sample采用回灌流程，即从系统存储中读取文件，作为GDC的输入图像。\
+依赖 ``libgdcbin.so.1`` ``libvio.so.1`` 完成GDC处理。\
 另一方面依赖 ``libopencv_world.so`` 对同样的gdc回灌输入图片进行处理，把这个输出的结果同gdc的输出结果进行对比，确认gdc处理的正确性。
 
 
@@ -155,7 +155,7 @@ mode 0 GDC_OPENCV_GENERATE_CONFIG
 	
 情景3：
 
-在情景1的基础上通过-f 1 -k 60,60，显式配置full tile使能或跳过像素数量。
+在情景1的基础上通过-f 1 -k 60,60，显式配置full tile使能或跳过像素数量。\
 此情景可以通过修改脚本对应命令或直接使用完整的测试命令：
 
 .. code:: bash
@@ -222,7 +222,7 @@ mode 2与mode 1基本完全一致，在单独使用命令执行时完全兼容�
 
 情景1：
 
-输入图像保持不变，修改layout.json、vpm_config.json中的输出分辨率，例如缩放至960x540，经过GDC硬件模块进行畸变校正，得到尺寸为960x540的图像，
+输入图像保持不变，修改layout.json、vpm_config.json中的输出分辨率，例如缩放至960x540，经过GDC硬件模块进行畸变校正，得到尺寸为960x540的图像，\
 本sample中给出了此mode下对应供参考的配置文件，可直接使用：
 
 .. code:: bash
@@ -231,7 +231,7 @@ mode 2与mode 1基本完全一致，在单独使用命令执行时完全兼容�
 
 情景2：
 
-情景1中的是通过放缩的方式对整张图像的分辨率进行修改，在mode 0 情景4中通过crop_roi，生成对应的custom坐标点文件可以利用GDC硬件模块以及opencv裁切出局部图像，但也需要通过-O 960x540指定输出尺寸，告知opencv需要裁切的尺寸。
+情景1中的是通过放缩的方式对整张图像的分辨率进行修改，在mode 0 情景4中通过crop_roi，生成对应的custom坐标点文件可以利用GDC硬件模块以及opencv裁切出局部图像，但也需要通过-O 960x540指定输出尺寸，告知opencv需要裁切的尺寸。\
 GDC硬件模块更改对应的layout.json中custom坐标点文件路径后，仍然使用如下指令：
 
 .. code:: bash
@@ -256,37 +256,7 @@ gdc_feedback
 
 ``gdc_feedback`` ：应用程序名字。
 
-下面的表格是具体参数的说明：
-
-================ ================================================================================= ================
-	参数名           								用法											 是否必需
-================ ================================================================================= ================
-  -v				指定VPM的配置文件                                                                   是
-  -g				指定GDC的配置文件																    是
-  -y				指定输入的YUV图像文件																是
-  -I                指定YUV图像大小                                                                     是
-  -s				指定是否保存输出YUV图像文件，0：否，1：是                                           否
-================ ================================================================================= ================
-
-例如上面的mode 1 情景，执行命令：
-
-.. code:: shell
-	
-	${TEST_BIN_DIR}/gdc_feedback -v ${CFG_DIR}/vpm_config.json -g ${CFG_DIR}/layout.json -y ${CFG_DIR}/1920x1080.yuv -I 1920x1080 -s 1
-
-
-- ``-v`` 参数 ``${CFG_DIR}/vpm_config.json`` 代表VPM配置文件所在位置，json里面的具体配置可参考 :ref:`VPS配置文件说明 <vio_scenario_config>` 。
-
-- ``-g`` 参数 ``${CFG_DIR}/layout.json`` 代表GDC的配置文件所在位置，json里面的具体配置可参考 :ref:`GDC配置文件说明 <config_file_introduct>` 。
-
-- ``-y`` 参数 ``${CFG_DIR}/1920x1080.yuv`` 指定输入的YUV图像文件。
-
-- ``-I`` 参数指定图像输入大小。
-
-- ``-s`` 参数为1，代表保存输出YUV图像文件在当前目录下。
-
-
-帮助菜单：
+可通过不带参数直接运行查看具体参数说明（除s和h外，其他都是必要参数）：
 
 .. code:: none
 
@@ -297,11 +267,28 @@ gdc_feedback
 	  -y --input_yuv_img_file       input yuv420sp file
 	  -I --input_yuv_img_size       yuv img size, eg., 1920x1080
 	  -s --save_to_yuvfile          0: off, 1: save 1 yuv file
+	  -h                            help
 	Example:
-	   ./gdc_feedback -v vpm.json -g gdc.json -y 1080p.yuv -I 1920x1080 -h 0 -s 1
+	   ./gdc_feedback -v vpm.json -g gdc.json -y 1080p.yuv -I 1920x1080 -h -s 1
 
 	********************show help end********************
 
+例如上面的mode 1 情景，执行命令：
+
+.. code:: shell
+	
+	${TEST_BIN_DIR}/gdc_feedback -v ${CFG_DIR}/vpm_config.json -g ${CFG_DIR}/layout.json -y ${CFG_DIR}/1920x1080.yuv -I 1920x1080 -s 1
+
+
+- ``-v`` 参数 ``${CFG_DIR}/vpm_config.json`` 代表VPM配置文件所在位置，json里面的具体配置可参考 :ref:`VPM配置文件说明 <vio_scenario_config>` 。
+
+- ``-g`` 参数 ``${CFG_DIR}/layout.json`` 代表GDC的配置文件所在位置，json里面的具体配置可参考 :ref:`GDC配置文件说明 <config_file_introduct>` 。
+
+- ``-y`` 参数 ``${CFG_DIR}/1920x1080.yuv`` 指定输入的YUV图像文件。
+
+- ``-I`` 参数指定图像输入大小。
+
+- ``-s`` 参数为1，代表保存输出YUV图像文件在当前目录下。
 
 
 gdc_opencv
@@ -309,43 +296,7 @@ gdc_opencv
 
 ``gdc_opencv`` ：应用程序名字。
 
-下面的表格是具体参数的说明：
-
-================ ================================================================================= ================
-	参数名           								用法											 是否必需
-================ ================================================================================= ================
-  -m				指定opencv工作模式                                                                  是
-  -y				指定输入的YUV图像文件																否
-  -I                指定YUV图像大小                                                                     是
-  -l				指定camera内参文件                                           						否
-  -c				指定gdc custom                                           						    是
-  -O                指定输出图像大小                                                                    否
-  -r                指定roi大小                                                                         否
-  -f                full tile计算是否使能                                                               否
-  -k                跳过的像素                                                                          否
-  -t                ssim计算一致性的阈值，默认0.85                                                      否
-================ ================================================================================= ================
-
-例如mode 0 情景4，执行命令：
-
-.. code:: bash
-
-	${TEST_BIN_DIR}/gdc_opencv -m 0 -l ${CFG_DIR}/calib_near.yml -I 1920x1080 -r 500,500,960,540 -c ${CFG_DIR}/custom_config_0_1.txt -y ${CFG_DIR}/1920x1080.yuv
-	
-
-- ``-m`` 参数 ``0`` 代表opencv工作模式为产生gdc custom坐标点文件。
-
-- ``-l`` 参数 ``${CFG_DIR}/calib_near.yml`` 代表输入图像对应的camera参数文件。
-
-- ``-I`` 参数 ``1920x1080`` 指定输入的YUV图像大小。
-
-- ``-r`` 参数 ``500,500,960,540`` 指定图像输入裁剪区域。
-
-- ``-c`` 参数 ``${CFG_DIR}/custom_config_0_1.txt`` 指定gdc custom坐标点文件。
-
-- ``-y`` 参数 ``${CFG_DIR}/1920x1080.yuv`` 指定输入图像位置。
-
-帮助菜单：
+可通过不带参数直接运行查看具体参数说明（其中，m，I，c为必要参数）：
 
 .. code:: none
 
@@ -372,7 +323,24 @@ gdc_opencv
 
 	********************show help end********************
 
+例如mode 0 情景4，执行命令：
 
+.. code:: bash
+
+	${TEST_BIN_DIR}/gdc_opencv -m 0 -l ${CFG_DIR}/calib_near.yml -I 1920x1080 -r 500,500,960,540 -c ${CFG_DIR}/custom_config_0_1.txt -y ${CFG_DIR}/1920x1080.yuv
+	
+
+- ``-m`` 参数 ``0`` 代表opencv工作模式为产生gdc custom坐标点文件。
+
+- ``-l`` 参数 ``${CFG_DIR}/calib_near.yml`` 代表输入图像对应的camera参数文件。
+
+- ``-I`` 参数 ``1920x1080`` 指定输入的YUV图像大小。
+
+- ``-r`` 参数 ``500,500,960,540`` 指定图像输入裁剪区域。
+
+- ``-c`` 参数 ``${CFG_DIR}/custom_config_0_1.txt`` 指定gdc custom坐标点文件。
+
+- ``-y`` 参数 ``${CFG_DIR}/1920x1080.yuv`` 指定输入图像位置。
 
 
 运行结果说明
@@ -549,7 +517,7 @@ mode 2 GDC_FEEDBACK_COMPARE_WITH_OPENCV_ADV
 
 情景1：
 
-输入图像保持不变，修改layout.json、vpm_config.json中的输出分辨率，例如缩放至960x540，经过GDC硬件模块进行畸变校正，
+输入图像保持不变，修改layout.json、vpm_config.json中的输出分辨率，例如缩放至960x540，经过GDC硬件模块进行畸变校正，\
 得到尺寸为960x540的图像，本sample中给出了此mode下对应供参考的配置文件，可直接使用：
 
 .. code:: bash

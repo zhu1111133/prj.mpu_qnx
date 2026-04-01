@@ -108,6 +108,7 @@ Bool DataMgr::eq(const String& target, const String& con) const
     return target == con;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool DataMgr::lt(const String& target, const String& con) const
 {
     FLoat targetF = 0;
@@ -128,6 +129,7 @@ Bool DataMgr::lt(const String& target, const String& con) const
     return targetF < conF;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool DataMgr::leq(const String& target, const String& con) const
 {
     FLoat targetF = 0;
@@ -144,6 +146,7 @@ Bool DataMgr::leq(const String& target, const String& con) const
     return targetF <= conF;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool DataMgr::gt(const String& target, const String& con) const
 {
     FLoat targetF = 0;

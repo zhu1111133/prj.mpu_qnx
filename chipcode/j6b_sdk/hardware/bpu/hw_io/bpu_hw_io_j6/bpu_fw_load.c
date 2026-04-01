@@ -351,7 +351,6 @@ static int32_t load_fw_to_core(bpu_core_hw_inst_t *core_inst, struct bpu_core *c
 #endif
 		return -ENOMEM;
 	}
-	memset_io(fw_mem_addr, 0, fw_mem->size);
 	bc_rst_assert(core_hp);
 
 #ifdef __linux__

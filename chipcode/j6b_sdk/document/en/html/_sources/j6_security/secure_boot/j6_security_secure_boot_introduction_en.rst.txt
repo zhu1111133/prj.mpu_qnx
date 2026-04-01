@@ -1,0 +1,426 @@
+Overview
+==========
+
+Secure Boot is designed to ensure that all executed code comes from a trusted source, preventing attacks or corruption. It establishes a complete chain of trust that starts from a hardware-protected root of trust, extends to the boot loader, and then to the boot partition and other verified partitions.
+
+To achieve information security for the J6X series chips, Horizon Robotics proposes a complete information-security solution based on the J6X SOC security mechanisms and the J6X operating system’s own security policies.
+
+As a subsystem of the J6X security mechanism, J6X Secure Boot implements the Secure Boot function in the J6X series chips. It involves the boot and verification flows of modules such as HSM, SBL, SPL, and U-Boot, and is the main focus of this document.
+
+The list of abbreviations used in this document is as follows:
+
+============ ==============================
+Abbreviation Full Name
+============ ==============================
+SOC          System on Chip
+BL[x]        Boot Loader Stage [x]
+SPL          Secondary Program Loader
+LBA          Logical Block Address
+AES          Advanced Encryption Standard
+SHA          Secure HASH Algorithm
+TEE          Trusted Execution Environment
+REE          Rich Execution Environment
+RSA          Rivest-Shamir-Adleman
+BPU          Brain Process Unit
+AVB          Android Verified Boot
+HSM          Hardware Security Module
+============ ==============================
+
+.. code:: bash
+
+   # device configuration directory
+   config_Dir={sdk_dir}/device/horizon/j6/
+
+HSM Secure Boot Introduction
+==============================
+
+Secure Boot Conditions
+-------------------------
+
+The J6X BootRom determines whether to start HSM by checking the bootmode bits in the boot strap. HSM is only started under bootmode 1.x.
+
+Secure Boot Implementation
+----------------------------
+
+After the SOC is powered on, BootRom runs first. BootRom decides whether to start HSM; if HSM is required, it jumps to the HSM_FW boot flow.
+After HSM_FW starts, it verifies the subsequent boot images, checking their legitimacy and integrity.
+
+**Protected Partition Images**
+
+================= ===============================================================================
+Partition Name    Image Description
+================= ===============================================================================
+HSM_FW            HSM_FW.img: HSM firmware image, provides encryption/decryption and key management for the SOC
+keyimage          keyimage.img: keyimage image, can store user keys, imported into HSM at boot
+SBL               SBL.img: SBL image, used to start SPL and MCU
+================= ===============================================================================
+
+Boot Flow
+~~~~~~~~~~~
+
+.. image:: media_en/j6b_hsm_secureboot.jpeg
+   :alt:
+
+1. BootRom verifies the HSM_FW image; after passing verification, it starts HSM_FW.
+
+2. HSM_FW verifies the keyimage image; after passing verification, it imports the keys stored in keyimage into HSM SRAM.
+
+3. HSM_FW verifies the SBL image; after passing verification, it starts SBL, which then starts the next-stage image.
+
+
+Verification Algorithm
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+The chip uses the international algorithm AES-GCM.
+
+Verification Flow
+~~~~~~~~~~~~~~~~~
+
+-  First, decrypt the image Header with GCM and verify its integrity; after passing verification, obtain the Code encryption parameters from the Header.
+
+-  According to the Code encryption parameters, decrypt the image Code with GCM and verify its integrity; after passing verification, jump to the Code execution address.
+
+Verification Keys
+~~~~~~~~~~~~~~~~~
+
+According to different life cycles, the keys used by HSM Secure Boot fall into two cases: before Provision (lifecycle less than OHP) and after Provision (lifecycle greater than or equal to OHP). For how to perform Provision, please refer to :doc:`provision_tool Function Overview <../provision/j6_security_provision-tool_en>`.
+
+**Before Provision**
+
+
+============ =========== ============= ================== ===========
+Boot Stage   Key Used    Key Length    Key Source         Replaceable
+============ =========== ============= ================== ===========
+1            HCK6        128           HCK-derived key    No
+2            0           128           Built into image   No
+3            0           128/256       Built into image   No
+4            HCK6        128           HCK-derived key    No
+============ =========== ============= ================== ===========
+
+HCK is burned into eFuse by the customer during ATE in the production line; HCK6 is a key derived from HCK.
+
+**After Provision**
+
+During the Provision stage, the images in flash are re-encrypted, i.e., encrypted with new keys and then written back to flash. The images that need re-encryption include: HSM_FW.img, keyimage.img, SBL.img,
+
+
+============= ============ ============= ==================
+Boot Stage    Key Used     Key Length    Key Source        
+============= ============ ============= ==================
+1 (flash)     HRK2         256           HRK-derived key      
+1 (serial)    HCK6         128           HCK-derived key      
+2 (flash)     HUK2         256           HUK-derived key      
+2 (serial)    KTK          128           eFuse                
+3 (flash)     HUK2         256           HUK-derived key
+3 (serial)    KTK          128           eFuse
+============= ============ ============= ==================
+
+HRK is burned into eFuse by the customer during ATE in the production line; HRK2 and HRK3 are keys derived from HRK.
+
+After Provision, in the second boot stage, when HSM decrypts keyimage, there are two cases:
+
+-  One is booting from flash, using HUK2 to decrypt keyimage; HUK2 is a key derived from HUK, which the user burns into eFuse during the Provision stage.
+
+-  The other is booting from serial load, using KTK to decrypt keyimage; KTK is burned into eFuse by the user during the Provision stage.
+
+Users need to modify the KTK key in the build system to ensure it matches the KTK burned into eFuse. The path to the KTK key in the build system is: ``{config_Dir}/secure_keys_files/keyimage/header_keyimage_aes128_ohp.key``.
+
+
+.. _Introduction to SBL Secure Boot:
+
+Introduction to SBL Secure Boot
+================================
+
+Secure Boot Conditions
+--------------------------
+
+J6X SBL determines whether to apply secure boot by checking the bootmode bits in the boot strap.
+
+-  bootmode 1.x : Secure boot
+
+-  bootmode 3.x : Non-secure boot
+
+.. note::
+
+   Since secure boot relies solely on bootmode, disable the 2.s, 3.s, and 3.f boot modes in eFuse for official product release, as these modes are illegal for the bootloader.
+
+Secure Boot Implementation
+-----------------------------
+
+SBL loads different images depending on the boot mode. A brief description follows:
+
+- SerialBoot: SBL implements hash and signature verification of the next-stage boot image to validate its legitimacy and integrity.
+
+- FlashBoot: SBL implements hash and signature verification of the MCU image, while the MCU implements hash and signature verification of the SPL image to validate their legitimacy and integrity.
+
+**Protected Partition Images**
+
+================= ====================================================
+Partition Name    Image Description
+================= ====================================================
+SPL               spl.img, responsible for loading BL31, U-Boot, etc., and booting Acore
+MCU               MCU image refers to the program running on the MCU, typically built on AUTOSAR
+================= ====================================================
+
+**Verification Flow**
+
+The detailed flow is:
+
+- First perform a CRC check on the image Header; then compute the Header’s HASH; finally verify the signature of the Header’s HASH.
+
+- After the Header passes, repeat the same operations on the image Code.
+
+- Only after both Header and Code verifications succeed is the corresponding image executed.
+
+**Verification Algorithms**
+
+SBL calls the Crypto interface and uses the HSM for hash and signature verification with the following algorithms:
+
+-  HASH verification: SHA-256
+
+-  Signature verification: ECDSA-256
+
+**Signing Keys**
+
+The SBL reference code uses test keys for secure-boot flow verification. The private key is kept in the build system to sign images during build; SBL obtains the corresponding key from the HSM via the Crypto interface for signature verification. The private keys in these two files must match.
+
+Replace the private-key file used for keyimage and regenerate the keyimage.
+
+-  Key generation command
+
+   .. code:: bash
+
+      ### Generate a private key file using OpenSSL
+      openssl ecparam -name prime256v1 -genkey -noout -out ecdsa_private_key.pem
+
+-  Replace the private key files in the following repositories with the newly generated one:
+
+1. Build private-key path ：\ ``{config_Dir}/secure_keys_files/ia_p256_private.pem``\ 。
+
+2. keyimage private-key path ：\ ``{config_Dir}/secure_keys_files/keyimage/ecc/EC_P256_for_host_secureboot_verity.pem``\ 。
+
+3. mcu repository private-key path：\ ``mcu/Build/Autosar/package_tools/app/ia_p256_private.pem``\ 。
+
+SPL Secure Boot Introduction
+======================================
+
+Overall Secure Boot Flow
+----------------------------
+
+Acore images are verified and loaded by SPL and U-Boot. On verification failure the system triggers an exception reboot.
+
+-  If verification fails for the image range from acore_cfg to boot, the whole device reboots.
+
+-  The system image is verified by HASH at runtime; on failure it triggers an error handler and reboots.
+
+.. figure:: ./media_en/j6b_acore_secureboot_overview_qnx.png
+   :alt:
+
+.. _Secure boot condition-1:
+
+Secure Boot Conditions
+-------------------------
+
+SPL determines whether to apply secure boot by checking the bootmode bits in the boot strap.
+
+-  bootmode 1.x : apply secure boot
+
+-  bootmode 3.x : apply non-secure boot
+
+.. note::
+
+   Since secure boot relies solely on bootmode, disable the 2.s, 3.s, and 3.f boot modes in eFuse for official product release, as these modes are illegal for the bootloader.
+
+.. _Secure boot implementation-1:
+
+Secure Boot Implementation
+-----------------------------
+
+SPL implements HASH and signature verification of next-stage boot images to validate their legitimacy and integrity.
+
+**Protected Partition Images**
+
+================= ==============================================
+Partition Name    Image Description
+================= ==============================================
+acore_cfg         acore_cfg.img: Acore configuration image (mainly BL31 dtb)
+BL31              bl31.img: BL31 image
+OP-TEE            optee.img: OP-TEE image
+U-Boot            uboot.img: U-Boot image
+================= ==============================================
+
+**Verification Algorithms**
+
+The algorithms used are:
+
+-  HASH verification: SHA-256
+
+-  Signature verification: RSA-4096
+
+**Signature Keys**
+
+SPL
+reference code uses test keys for secure-boot flow verification. The private key is kept in the build system to sign images during build; the public key is embedded in SPL code and used by the CPU to verify signatures at boot.
+
+**Developers may replace these two keys with their own as needed**
+
+-  Private Key
+
+   .. code:: bash
+
+      ### file: {config_Dir}/kconfigs/partition_Kconfig
+      config PART_COMMON_HEADER_PRIV_KEY
+          string "Partition of uboot header priv Key"
+          default "${PART_CRYPT_KEY_PATH}/spl_rsa_common_img_priv.pem"
+
+      config PART_COMMON_HEADER_PUB_KEY
+          string "Partition of uboot header priv Key"
+          default "${PART_CRYPT_KEY_PATH}/spl_rsa_common_img_pub.der.sign"
+
+-  Public key
+
+   .. code:: c
+
+      //file: {sdk_dir}/uboot/common/spl/hb_sec_boot.c
+      /* AVB public */
+      static unsigned char avb_root_pub[1032] = {
+          0x00, 0x00, 0x10, 0x00, 0x66, 0xd2, 0x50, 0x9f,
+          0xa5, 0x9e, 0x1e, 0x47, 0xc8, 0x1c, 0xa5, 0x1d,
+          0x7e, 0x0c, 0x10, 0x55, 0x3c, 0x6f, 0x7a, 0x06,
+          0x73, 0x75, 0xf6, 0xdf, 0x13, 0xd5, 0xb1, 0x48,
+          0xfc, 0xb9, 0xa7, 0xd1, 0x1d, 0x7e, 0x92, 0x6b,
+          0x53, 0x4c, 0xf4, 0x3e, 0x6b, 0x4b, 0x26, 0x49,                                                           .........
+          .........
+
+.. _Exception handling-1:
+
+Exception Handling
+--------------------
+
+When SPL signature verification or HASH verification of the next-stage image fails, SPL triggers a system exception and reboots.
+
+.. code:: bash
+
+   hb_load_image load partition name optee_b
+   hb_load_image partition start 0000000000009c00 size 16384
+   part_info.blksz = 200
+   hb_blk_load_image_raw_sector:108 read sector: 00009c00, blkcnt: 2 ret: 2
+   src_addr a2000000
+   load_addr a2000000 len ed9a0
+   magic 32334c42
+   hb_blk_load_image_raw_sector:108 read sector: 00009c00, blkcnt: 1902 ret: 1902
+   rsa verify succesd
+   hb_load_image uboot
+   hb_load_image load partition name uboot_b
+   hb_load_image partition start 0000000000011c00 size 16384
+   part_info.blksz = 200
+   hb_blk_load_image_raw_sector:108 read sector: 00011c00, blkcnt: 2 ret: 2
+   error magic 0 != 33334c42  ## Image verification failed
+   image header error
+   load image type uboot failed SPL: failed to boot from all boot devices
+   ### ERROR ### Please RESET the board ###
+   resetting ...
+
+U-Boot Secure Boot Introduction
+=================================
+
+U-Boot uses Android-AVB technology to verify next-stage boot images. On J6X, U-Boot mainly uses AVB to verify the kernel image. U-Boot AVB-related commands check the legality and integrity of the kernel image before booting it. For AVB technical details, please refer to: https://source.android.google.cn/docs/security/features/verifiedboot/avb
+
+.. _Secure boot condition-2:
+
+Secure Boot Conditions
+------------------------
+
+Refer to the SPL secure boot conditions; U-Boot also decides whether to apply secure boot based on bootmode, with the same constraints.
+
+.. _Secure boot implementation-2:
+
+Secure Boot Implementation
+--------------------------
+
+**Protected Partition Images**
+
++----------------+-----------------------------------------------------------------+
+| Partition Name | Image Description                                               |
++================+=================================================================+
+| vbmeta         | vbmeta.img: signed image for system AVB boot verification       |
++----------------+-----------------------------------------------------------------+
+| boot           | boot.img: Kernel image for normal system boot (image+dtb+ramfs) |
++----------------+-----------------------------------------------------------------+
+| system         | system.img: system rootfs image                                 |
++----------------+-----------------------------------------------------------------+
+
+**Verification Algorithm**
+
+The build system uses Android's avbtool to generate the image hash-tree and signature, and produces the corresponding vbmeta verification image. The command used to generate vbmeta is shown below; the algorithm type is ``SHA256_RSA4096``. You can specify the signing key with the ``--key`` parameter; otherwise, the default test key is used.
+
+.. code:: bash
+
+     #### file: {sdk_dir}/build_tools/hobot_tools/core/pack_avb_img.sh
+     python3 avbtool make_vbmeta_image \
+           --output ${vbmeta_img} \
+           --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
+           --algorithm SHA256_RSA4096 \
+           --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
+           --kernel_cmdline "${cmdline}" \
+           ${include_boot} \
+           ${include_system} || {
+               echo "Failed! ******************"
+               exit 1
+
+Test key location: ``${config_Dir}/secure_keys_files/avb/shared.priv.pem``.
+
+**Replacing the Key**
+
+If you need to replace the AVB-related key, use the following method.
+
+.. code:: bash
+
+   ### Generate key and replace the build system test key
+   openssl genrsa -f4 -out {config_Dir}/secure_keys_files/avb/shared.priv.pem 4096
+   ### Generate public key in AVB-recognizable format
+   python3 avbtool extract_public_key --key {config_Dir}/secure_keys_files/avb/shared.priv.pem --output avb_root_pub
+   ### Convert public key to header format
+   xxd -i -c 8 avb_root_pub
+
+The above commands will finally produce an array like:
+
+.. code:: bash
+
+
+       0x00, 0x00, 0x10, 0x00, 0xac, 0x16, 0x48, 0x17,
+       0xbe, 0x74, 0xd9, 0xa6, 0xb5, 0x4b, 0x03, 0xa1,
+       0x60, 0xfc, 0x2b, 0x36, 0x2c, 0x51, 0xad, 0x1c,
+       0xfa, 0xa7, 0xec, 0xa4, 0x63, 0xa2, 0xbc, 0x97,
+        ......
+        ......
+
+Replace the AVB verification public key in U-Boot code with the above array:
+
+.. code:: c
+
+   //file: {sdk_dir}/uboot/common/avb_verify.c
+   /* avb public */
+   static unsigned char avb_root_pub[1032] = {
+       0x00, 0x00, 0x10, 0x00, 0xac, 0x16, 0x48, 0x17,
+       0xbe, 0x74, 0xd9, 0xa6, 0xb5, 0x4b, 0x03, 0xa1,
+       0x60, 0xfc, 0x2b, 0x36, 0x2c, 0x51, 0xad, 0x1c,
+       0xfa, 0xa7, 0xec, 0xa4, 0x63, 0xa2, 0xbc, 0x97,
+       .........
+
+.. _Exception handling-2:
+
+Exception Handling
+--------------------
+
+When U-Boot AVB verification of the next-stage image fails, an exception reboot is triggered.
+
+.. code:: bash
+
+   ## Android Verified Boot 2.0 version 1.1.0
+   avb_vbmeta_image.c:46: ERROR: Magic is incorrect. ## vbmeta verification failed
+   avb_slot_verify.c:745: ERROR: vbmeta_b: Error verifying vbmeta image: invalid vbmeta header
+   Corrupted dm-verity metadata detected
+   avb verify failed with status 1  ## AVB boot failed
+   resetting ...
+

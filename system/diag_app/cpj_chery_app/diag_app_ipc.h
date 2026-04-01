@@ -20,34 +20,54 @@ namespace diagapp {
     constexpr uint16_t MPU_DID = 0x0458;
 
     //Service identifier for Read DID service
-    constexpr uint8_t SID_READ_DID = 0x22;
+    constexpr uint8_t SID_ECU_RESET = 0x11;
+    //subfunction for hard reset
+    constexpr uint8_t SUBFUNC_HARD_RESET = 0x01;
+    //subfunction for soft reset
+    constexpr uint8_t SUBFUNC_SOFT_RESET = 0x03;
+    //POSITIVE RESPONSE for ECU Reset
+    constexpr uint8_t POS_RESP_ECU_RESET = 0x51;
 
     //Service identifier for clear dtcservice
     constexpr uint8_t SID_CLEAR_DTC = 0x14;
-
     //POSITIVE RESPONSE for CLEAR DTC
     constexpr uint8_t POS_RESP_CLEAR_DTC = 0x54;
 
     //Service identifier for Read DID service
-    constexpr uint8_t SID_ECU_RESET = 0x11;
-
-    //subfunction for soft reset
-    constexpr uint8_t SUBFUNC_SOFT_RESET = 0x03;
-
-    //subfunction for hard reset
-    constexpr uint8_t SUBFUNC_HARD_RESET = 0x01;
-
+    constexpr uint8_t SID_READ_DID = 0x22;
     //POSITIVE RESPONSE for Read DID
     constexpr uint8_t POS_RESP_READ_DID = 0x62;
 
-    //POSITIVE RESPONSE for ECU Reset
-    constexpr uint8_t POS_RESP_ECU_RESET = 0x51;
+    //Security access service SID
+    constexpr uint8_t SID_SECURITY_ACCESS = 0x27;
+    constexpr uint8_t SEC_LEVEL1_SUBFUN_01 = 0x01;
+    constexpr uint8_t SEC_LEVEL1_SUBFUN_02 = 0x02;
+    //POSITIVE RESPONSE for SECURITY ACCESS
+    constexpr uint8_t POS_RESP_SECURITY_ACCESS = 0x67;
+
+    //Service identifier for Write DID service
+    constexpr uint8_t SID_WRITE_DID = 0x2E;
+    //POSITIVE RESPONSE for Write DID
+    constexpr uint8_t POS_RESP_WRITE_DID = 0x6E;
+
+    //Service identifier for Routine service
+    constexpr uint8_t SID_ROUTINE_CONTROL = 0x31;
+    //subfunction for start routine
+    constexpr uint8_t SUBFUNC_START_ROUTINE = 0x01;
+    //subfunction for stop routine
+    constexpr uint8_t SUBFUNC_STOP_ROUTINE = 0x02;
+    //subfunction for request routine results
+    constexpr uint8_t SUBFUNC_REQUEST_ROUTINE_RESULTS = 0x03;
+    //POSITIVE RESPONSE for Routine control
+    constexpr uint8_t POS_RESP_ROUTINE_CONTROL = 0x71;
+
+    //Service identifier for Control DTC Setting
+    constexpr uint8_t SID_CONTROL_DTC = 0x85;
+    //POSITIVE RESPONSE for CONTROL DTC SETTING
+    constexpr uint8_t POS_RESP_CONTROL_DTC = 0xC5;
 
     // Acknowledgement SID used when sending ACK messages (used by reset handlers)
     constexpr uint8_t SID_ACK = 0xA0u;
-
-    //POSITIVE RESPONSE for SECURITY ACCESS
-    constexpr uint8_t POS_RESP_SECURITY_ACCESS = 0x67;
 
     //Maximum Response buffer size
     constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
@@ -58,14 +78,12 @@ namespace diagapp {
     constexpr uint8_t ARRAY_INDEX_2 = 0x02U;
     constexpr uint8_t ARRAY_INDEX_3 = 0x03U;
 
-    //Security access service SID
-    constexpr uint8_t SID_SECURITY_ACCESS = 0x27;
 
-    constexpr uint8_t SEC_LEVEL1_SUBFUN_01 = 0x01;
-
-    constexpr uint8_t SEC_LEVEL1_SUBFUN_02 = 0x02;
     // Error response code for pending request
     constexpr uint8_t NRC_78 = 0x78;
+    constexpr uint8_t NRC_31 = 0x31;
+    constexpr uint8_t NRC_72 = 0x72;
+    constexpr uint8_t NRC_10 = 0x10;
 
 } // namespace diagapp
 

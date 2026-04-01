@@ -288,6 +288,8 @@ static inline int misc_register(struct miscdevice *misc)
 	struct device *dev;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	dev = osal_calloc(1, sizeof(struct device));
+	if (dev == NULL)
+		return -ENOMEM;
 	misc->this_device = dev;
 	if (is_lock_init == false) {
 		osal_mutex_init(&misc_mtx);

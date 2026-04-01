@@ -13,7 +13,7 @@
 
     ------------------- flow0 info -------------------                                                                                
     source_input:   mipi:1 test_pattern:0 ddr_in:0                        #cim接入模式，mipi or tp or ddrin                                                                                   
-                    mipi_rx:1 vc_index:0 ipi_channels:1                   #接入的mipirx索引 ipi索引 ipi个数                                                            
+                    mipi_rx:0 vc_index:0 ipi_channels:1                   #接入的mipirx索引 ipi索引 ipi个数                                                            
                     input_size: 640x480 format 0x2c                       #输入尺寸 格式                                                            
     online_output:  isp_flyby:0 pym_flyby:0                               #是否开启online输出                                                            
 

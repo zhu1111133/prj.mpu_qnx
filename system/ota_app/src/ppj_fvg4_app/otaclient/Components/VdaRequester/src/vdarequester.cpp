@@ -27,6 +27,8 @@
 #include "typeconvert.hpp"
 #include "commonconst.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 1050, 2009, 2322, 2328, 2336, 2442, 2528, 2976, 2981, 3143, 3168, 3400, 3700, 3702, 3722, 3726, 3803, 4117, 4126, 4140, 4151, 4208, 4400, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
 /* PRQA S 4822 ++ */
@@ -41,18 +43,23 @@ inline std::string toString(const SafetyStatesType& safetyStatesType)
     std::ostringstream out{};
     out << "received SafetyStates: ";
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static bosch::bsw::Map<SafetyStatesType, bosch::bsw::String> safetyStatesmap =
-        {
-            {SafetyStatesType::Safe, "Safe"},
-            {SafetyStatesType::NotSafe, "NotSafe"},
-            {SafetyStatesType::NotSupported, "NotSupported"},
-        };
-
-    if (safetyStatesmap.count(safetyStatesType) != 0) {
-        out << safetyStatesmap[safetyStatesType];
+    switch (safetyStatesType) {
+    case SafetyStatesType::Safe: {
+        out << "Safe";
+        break;
     }
-    else {
+    case SafetyStatesType::NotSafe: {
+        out << "NotSafe";
+        break;
+    }
+    case SafetyStatesType::NotSupported: {
+        out << "NotSupported";
+        break;
+    }
+    default: {
         out << "need defined in " << __builtin_FILE();
+        break;
+    }
     }
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
@@ -61,27 +68,55 @@ inline std::string toString(const CampaignStateType& campaignStateType)
 {
     std::ostringstream out{};
     out << "received CampaignState: ";
-    static bosch::bsw::Map<CampaignStateType, bosch::bsw::String> campaignStatemap =
-        {
-            {CampaignStateType::kIdle, "kIdle"},
-            {CampaignStateType::kSyncing, "kSyncing"},
-            {CampaignStateType::kVehiclePackageTransferring, "kVehiclePackageTransferring"},
-            {CampaignStateType::kTransferApproving, "kTransferApproving"},
-            {CampaignStateType::kTransferring, "kTransferring"},
-            {CampaignStateType::kProcessApproving, "kProcessApproving"},
-            {CampaignStateType::kProcessing, "kProcessing"},
-            {CampaignStateType::kActivateApproving, "kActivateApproving"},
-            {CampaignStateType::kActivating, "kActivating"},
-            {CampaignStateType::kVehicleChecking, "kVehicleChecking"},
-            {CampaignStateType::kRollingBack, "kRollingBack"},
-
-        };
-
-    if (campaignStatemap.count(campaignStateType) != 0) {
-        out << campaignStatemap[campaignStateType];
+    switch (campaignStateType) {
+    case CampaignStateType::kIdle: {
+        out << "kIdle";
+        break;
     }
-    else {
+    case CampaignStateType::kSyncing: {
+        out << "kSyncing";
+        break;
+    }
+    case CampaignStateType::kVehiclePackageTransferring: {
+        out << "kVehiclePackageTransferring";
+        break;
+    }
+    case CampaignStateType::kTransferApproving: {
+        out << "kTransferApproving";
+        break;
+    }
+    case CampaignStateType::kTransferring: {
+        out << "kTransferring";
+        break;
+    }
+    case CampaignStateType::kProcessApproving: {
+        out << "kProcessApproving";
+        break;
+    }
+    case CampaignStateType::kProcessing: {
+        out << "kProcessing";
+        break;
+    }
+    case CampaignStateType::kActivateApproving: {
+        out << "kActivateApproving";
+        break;
+    }
+    case CampaignStateType::kActivating: {
+        out << "kActivating";
+        break;
+    }
+    case CampaignStateType::kVehicleChecking: {
+        out << "kVehicleChecking";
+        break;
+    }
+    case CampaignStateType::kRollingBack: {
+        out << "kRollingBack";
+        break;
+    }
+    default: {
         out << "need defined in " << __builtin_FILE();
+        break;
+    }
     }
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
@@ -231,27 +266,37 @@ void VdaRequester::approvalRequiredEventReceived()
     // PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724
     const auto result = m_araproxy->ApprovalRequired.GetNewSamples(
         [this](::ara::com::internal::SamplePtr<bool const> samples) {
-            this->m_approvalRequired = static_cast<bool>(*samples);
-            this->m_driverApproved = !this->m_approvalRequired;
-            Log_Info(m_paraRef.log) << "received ApprovalRequired: " << this->m_approvalRequired;
-            if (this->m_approvalRequired) {
-                getApprovalFromDriver();
-            }
-            sendDriverApproval();
+            handleApprovalRequiredSample(static_cast<bool>(*samples));
         },
         1);
     std::ignore = result;
+}
+
+void VdaRequester::handleApprovalRequiredSample(bool value)
+{
+    m_approvalRequired = value;
+    m_driverApproved = !m_approvalRequired;
+    Log_Info(m_paraRef.log) << "received ApprovalRequired: " << m_approvalRequired;
+    if (m_approvalRequired) {
+        getApprovalFromDriver();
+    }
+    sendDriverApproval();
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::campaignStateEventReceived()
 {
     const auto result = m_araproxy->CampaignState.GetNewSamples(
         [this](::ara::com::internal::SamplePtr<CampaignStateType const> samples) {
-            this->m_campaignStatus = static_cast<CampaignStateType>(*samples);
-            Log_Info(m_paraRef.log) << toString(this->m_campaignStatus);
+            handleCampaignStateSample(static_cast<CampaignStateType>(*samples));
         },
         1);
     std::ignore = result;
+}
+
+void VdaRequester::handleCampaignStateSample(CampaignStateType value)
+{
+    m_campaignStatus = value;
+    Log_Info(m_paraRef.log) << toString(m_campaignStatus);
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::safetyConditionsEventReceived()
@@ -259,27 +304,36 @@ void VdaRequester::safetyConditionsEventReceived()
     STUB;
     const auto result = m_araproxy->SafetyConditions.GetNewSamples(
         [this](::ara::com::internal::SamplePtr<SafetyConditionsVectorType const> samples) {
-            this->m_safetyConditions = static_cast<SafetyConditionsVectorType>(*samples);
-            for (auto& it : this->m_safetyConditions) {
-                Log_Debug(m_paraRef.log) << "condition: " << it;
-            }
-            //            SafetyConditionsPrint();
+            handleSafetyConditionsSample(static_cast<SafetyConditionsVectorType>(*samples));
         },
         1);
     std::ignore = result;
+}
+
+void VdaRequester::handleSafetyConditionsSample(const SafetyConditionsVectorType& value)
+{
+    m_safetyConditions = value;
+    for (auto& it : m_safetyConditions) {
+        Log_Debug(m_paraRef.log) << "condition: " << it;
+    }
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::safetyStateEventReceived()
 {
     const auto result = m_araproxy->SafetyState.GetNewSamples(
         [this](::ara::com::internal::SamplePtr<SafetyStatesVectorType const> samples) {
-            this->m_safetyState = static_cast<SafetyStatesVectorType>(*samples);
-            for (auto& it : this->m_safetyState) {
-                Log_Debug(m_paraRef.log) << "safetyState: " << toString(it);
-            }
+            handleSafetyStateSample(static_cast<SafetyStatesVectorType>(*samples));
         },
         1);
     std::ignore = result;
+}
+
+void VdaRequester::handleSafetyStateSample(const SafetyStatesVectorType& value)
+{
+    m_safetyState = value;
+    for (auto& it : m_safetyState) {
+        Log_Debug(m_paraRef.log) << "safetyState: " << toString(it);
+    }
 }
 void VdaRequester::sendDriverApproval() const
 {

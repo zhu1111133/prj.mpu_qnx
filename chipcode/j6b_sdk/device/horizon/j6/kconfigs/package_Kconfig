@@ -101,6 +101,8 @@ menu "prebuilts_third_party"
 
 source "external/Kconfig"
 source "external/liblog/Kconfig"
+source "external/qnx_tools/mem-dumper/Kconfig"
+source "external/qnx_tools/devmem/Kconfig"
 
 endmenu
 
@@ -110,7 +112,6 @@ source "tools/misc_tools/Kconfig"
 source "tools/viotool/libhbplayer/Kconfig"
 source "tools/viotool/tuning_tool/Kconfig"
 source "tools/misc_tools/provision_tool/provision_tool/Kconfig"
-
 
 endmenu
 
@@ -148,6 +149,7 @@ source "hardware/bpu/Kconfig.qnx"
 source "hardware/camsys/Kconfig.qnx"
 source "hardware/videosys/Kconfig.qnx"
 source "hardware/basesys-qnx/rtc/Kconfig"
+source "hardware/basesys-qnx/librtcclock/Kconfig"
 source "hardware/basesys-qnx/pps/Kconfig"
 source "hardware/basesys-qnx/ptp/Kconfig"
 source "hardware/basesys-qnx/libptpclock/Kconfig"
@@ -183,7 +185,8 @@ source "hardware/bsp-qnx/src/hardware/lib/dma/j6e-mdma/Kconfig"
 source "hardware/bsp-qnx/src/hardware/lib/dma/j6e-pdma/Kconfig"
 source "hardware/bsp-qnx/src/hardware/devs/dwceqos/Kconfig"
 source "hardware/bsp-qnx/src/hardware/devb/Kconfig"
-source "hardware/basesys-qnx/libhb_powman/Kconfig"
+source "hardware/basesys-qnx/pwr_mgmt/Kconfig"
+source "hardware/basesys-qnx/dynamic_debug/Kconfig"
 
 endmenu
 

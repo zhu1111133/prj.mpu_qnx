@@ -22,10 +22,12 @@ struct errcode_struct l2_fchm_errcode_info_mp2_sys[] = {
     {   8U,   8U,      (uint16_t)ModuleId_Dsuae4,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cluster_mp2, CLUSTERIFPFAULTR[9:0]*/
     {   9U,   9U,      (uint16_t)ModuleId_Dsuae4,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cluster_mp2, CLUSTERIFPFAULTR[9:0]*/
     {  11U,  11U,      (uint16_t)ModuleId_Dsuae4,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cluster_mp2, CLUSTERIFPFAULTR[9:0]*/
+    {  12U,  12U,      (uint16_t)ModuleId_Dsuae4,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cluster_mp2, CLUSTERIFPFAULTR[9:0]*/
     {  15U,  15U,      (uint16_t)ModuleId_Dsuae4,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, , CLUSTERIFPFAULTP[9:0]*/
     {  18U,  18U,      (uint16_t)ModuleId_Dsuae4,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, , CLUSTERIFPFAULTP[9:0]*/
     {  19U,  19U,      (uint16_t)ModuleId_Dsuae4,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, , CLUSTERIFPFAULTP[9:0]*/
     {  21U,  21U,      (uint16_t)ModuleId_Dsuae4,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, , CLUSTERIFPFAULTP[9:0]*/
+    {  22U,  22U,      (uint16_t)ModuleId_Dsuae4,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, , CLUSTERIFPFAULTP[9:0]*/
     {  23U,  23U,     (uint16_t)ModuleId_A78ae17, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, , COREERRCECP0R_pulse*/
     {  24U,  24U,     (uint16_t)ModuleId_A78ae16, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, , COREERRCECP0P_pulse*/
     {  25U,  25U,      (uint16_t)ModuleId_Dsuae4,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, , CLUSTERDCLSFAULTR[21:2]*/
@@ -81,7 +83,7 @@ struct errcode_struct l2_fchm_errcode_info_mp2_sys[] = {
     { 641U, 641U,  (uint16_t)ModuleId_AcoreDiag0, (uint8_t)NCF, (uint8_t)N, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)N, 4,},  /*SW, N.A., */
 };
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
-uint16_t l2_fchm_mp2_sys_index = 62U;
+uint16_t l2_fchm_mp2_sys_index = 64U;
 
 
 /* Autogen:Define_Fault_Index  */

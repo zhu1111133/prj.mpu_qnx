@@ -25,12 +25,16 @@ namespace diagapp {
 
    //Service identifier for clear dtcservice
  constexpr uint8_t SID_CLEAR_DTC = 0x14;
+ constexpr uint8_t SID_Comm_CControl = 0x28;
 
    //POSITIVE RESPONSE for CLEAR DTC
    constexpr uint8_t POS_RESP_CLEAR_DTC = 0x54;
 
  //Service identifier for Read DID service
  constexpr uint8_t SID_ECU_RESET = 0x11;
+
+  //Service identifier for Control DTC Setting
+  constexpr uint8_t SID_CONTROL_DTC = 0x85;
 
  //subfunction for soft reset
  constexpr uint8_t SUBFUNC_SOFT_RESET = 0x03;
@@ -41,6 +45,10 @@ namespace diagapp {
  //POSITIVE RESPONSE for Read DID
  constexpr uint8_t POS_RESP_READ_DID = 0x62;
 
+ constexpr uint8_t NRC_CONDITIONS_NOT_CORRECT  = 0x22;
+
+ constexpr uint8_t NRC_REQUEST_OUT_OF_RANGE = 0x31;
+
  //POSITIVE RESPONSE for ECU Reset
  constexpr uint8_t POS_RESP_ECU_RESET = 0x51;
 
@@ -49,6 +57,9 @@ constexpr uint8_t SID_ACK = 0xA0u;
 
   //POSITIVE RESPONSE for SECURITY ACCESS
   constexpr uint8_t POS_RESP_SECURITY_ACCESS = 0x67;
+
+  //POSITIVE RESPONSE for CONTROL DTC SETTING
+  constexpr uint8_t POS_RESP_CONTROL_DTC = 0xC5;
 
  //Maximum Response buffer size
  constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;

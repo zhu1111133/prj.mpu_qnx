@@ -4,6 +4,35 @@
 #include "stdio.h"
 #include <log.h>
 
+#include <openssl/evp.h>
+#include <openssl/ec.h>
+#include <openssl/conf.h>
+#include <openssl/err.h>
+#include <openssl/rand.h>
+#include <openssl/ssl.h>
+#include <openssl/bn.h>
+#include <openssl/asn1.h>
+#include <openssl/asn1t.h>
+
+#ifdef CONFIG_OPENSSL_VERSION_1
+#include <openssl/engine.h>
+
+#include <openssl/bn.h>
+#include <openssl/asn1.h>
+#include <openssl/asn1t.h>
+
+#include <hsm_engine.h>
+#endif
+
+#ifdef CONFIG_OPENSSL_VERSION_3
+#include <openssl/pem.h>
+#include <openssl/core_dispatch.h>
+#include <openssl/core_names.h>
+
+#include <openssl/provider.h>
+#include <hsm_provider.h>
+#endif
+
 #ifdef LOG_TAG
 #undef LOG_TAG
 #endif
@@ -385,7 +414,10 @@ __exit:
 int64_t shortKeySignImportTest()
 {
 	int64_t ret;
-	int64_t key_ser, key_ser2;
+	int64_t key_ser;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+	int64_t key_ser2;
+#endif
 
 	char *ser_pubkey_pub_path = (char *)"/app/sample/S83_Sample/S83E04_Module/secure_storage_sample/bin/hbst/service_pubkey_pub.pem";
 	char *ser_pubkey_pubsig_path = (char *)"/app/sample/S83_Sample/S83E04_Module/secure_storage_sample/bin/hbst/service_pubkey_pub_sig";
@@ -449,6 +481,7 @@ int64_t shortKeySignImportTest()
 		goto __exit1;
 	}
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	ser_pubkey_pub_path = (char *)"/app/sample/S83_Sample/S83E04_Module/secure_storage_sample/bin/hbst/custom_kek_cipher";
 	ser_pubkey_pubsig_path = (char *)"/app/sample/S83_Sample/S83E04_Module/secure_storage_sample/bin/hbst/custom_kek_sig";
 
@@ -501,6 +534,7 @@ int64_t shortKeySignImportTest()
 	ret = hb_st_key_invalidate(key_ser2);
 
 __exit2:
+#endif
 	hb_st_key_invalidate(key_ser);
 
 __exit1:
@@ -890,7 +924,9 @@ int64_t KekImportTest()
 {
 	int64_t ret;
 	int64_t key_ser;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	int64_t key_ser2;
+#endif
 	int keydata_len;
 
 	char *rsa_pri_path = (char *)"/app/sample/S83_Sample/S83E04_Module/secure_storage_sample/bin/hbst/rsa2048";
@@ -1001,6 +1037,7 @@ int64_t KekImportTest()
 		goto __exit1;
 	}
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	serprikeylen = read_file_data("/app/sample/S83_Sample/S83E04_Module/secure_storage_sample/bin/hbst/custom_kek_cipher", rsa_prikey_data, 4096);
 	if (serprikeylen == 0) {
 		ret = -1;
@@ -1070,6 +1107,7 @@ int64_t KekImportTest()
 
 __exit2:
 	hb_st_key_invalidate(key_ser2);
+#endif
 
 __exit1:
 	hb_st_key_deinit();
@@ -1421,6 +1459,438 @@ int64_t GenkeyExportStoreImportToOpteeTest()
 	return 0;
 }
 
+#ifdef CONFIG_OPENSSL_VERSION_1
+
+int dynamic_load_hsm_engine(ENGINE **e)
+{
+	int ret = 0;
+	ENGINE *engine = NULL;
+	static const char *engine_hsm_id = "hsm_engine";
+
+	OpenSSL_add_all_algorithms();
+
+	engine = ENGINE_by_id(engine_hsm_id);
+	if (engine == NULL) {
+		ENGINE_load_dynamic();
+		engine = ENGINE_by_id(engine_hsm_id);
+		/* the engine isn't available */
+		if (engine == NULL) {
+			ERR_print_errors_fp(stderr);
+			printf("failed to find hsm engine!\n");
+			return -1;
+		}
+	}
+
+	ret = ENGINE_init(engine);
+	if (ret != 1) {
+		ERR_print_errors_fp(stderr);
+		printf("failed to init hsm engine!\n");
+		ENGINE_free(engine);
+		return -1;
+	}
+
+	*e = engine;
+	return ret;
+}
+
+void dynamic_free_hsm_engine(ENGINE *e)
+{
+	ENGINE_finish(e);
+	ENGINE_free(e);
+}
+
+int rsa_pkey_sign(ENGINE *e, const EVP_MD *md, key_serial_t keyid, const unsigned char *digest, size_t digest_len, unsigned char *signature, size_t *signature_len, int pad_mode)
+{
+	int ret = 0;
+	EVP_PKEY_CTX *pkey_ctx = NULL;
+	EVP_PKEY *pkey = NULL;
+	char key_char[16] = {0};
+
+	sprintf(key_char, "%ld", keyid);
+	if (ENGINE_init(e)) {
+		pkey = ENGINE_load_private_key(e, key_char, NULL, NULL);
+		ENGINE_finish(e);
+	}
+	if (!pkey) {
+		ERR_print_errors_fp(stderr);
+		return -1;
+	}
+
+	pkey_ctx = EVP_PKEY_CTX_new(pkey, e);
+	if (pkey_ctx == NULL) {
+		EVP_PKEY_free(pkey);
+		ERR_print_errors_fp(stderr);
+		return -2;
+	}
+
+	if (EVP_PKEY_sign_init(pkey_ctx) != 1) {
+		ret = -3;
+		goto err;
+	}
+
+	if (EVP_PKEY_CTX_set_rsa_padding(pkey_ctx, pad_mode) != 1) {
+		ret = -4;
+		goto err;
+	}
+
+	if (EVP_PKEY_CTX_set_signature_md(pkey_ctx, md) != 1) {
+		ret = -5;
+		goto err;
+	}
+
+	if (EVP_PKEY_sign(pkey_ctx, signature, signature_len, digest, digest_len) != 1) {
+		ret = -6;
+		goto err;
+	}
+
+	ret = 0;
+
+err:
+	EVP_PKEY_free(pkey);
+	EVP_PKEY_CTX_free(pkey_ctx);
+	return ret;
+}
+
+int rsa_pkey_verify(ENGINE *e, const EVP_MD *md, key_serial_t keyid, const unsigned char *digest, size_t digest_len, unsigned char *signature, size_t signature_len, int pad_mode)
+{
+	int ret = 0;
+	EVP_PKEY_CTX *pkey_ctx = NULL;
+	EVP_PKEY *pkey = NULL;
+	char key_char[16] = {0};
+
+	sprintf(key_char, "%ld", keyid);
+	if (ENGINE_init(e)) {
+		pkey = ENGINE_load_public_key(e, key_char, NULL, NULL);
+		ENGINE_finish(e);
+	}
+	if (!pkey) {
+		ERR_print_errors_fp(stderr);
+		return -1;
+	}
+
+	pkey_ctx = EVP_PKEY_CTX_new(pkey, e);
+	if (pkey_ctx == NULL) {
+		EVP_PKEY_free(pkey);
+		ERR_print_errors_fp(stderr);
+		return -2;
+	}
+
+	if (EVP_PKEY_verify_init(pkey_ctx) != 1) {
+		ret = -3;
+		goto err;
+	}
+
+	if (EVP_PKEY_CTX_set_rsa_padding(pkey_ctx, pad_mode) != 1) {
+		ret = -4;
+		goto err;
+	}
+
+	if (EVP_PKEY_CTX_set_signature_md(pkey_ctx, md) != 1) {
+		ret = -5;
+		goto err;
+	}
+
+	if (EVP_PKEY_verify(pkey_ctx, signature, signature_len, digest, digest_len) != 1) {
+		ret = -6;
+		goto err;
+	}
+
+	ret = 0;
+
+err:
+	ERR_print_errors_fp(stderr);
+	EVP_PKEY_free(pkey);
+	EVP_PKEY_CTX_free(pkey_ctx);
+	return ret;
+}
+
+int rsa_sign_test(ENGINE *e, key_serial_t keyid)
+{
+	int ret;
+	const EVP_MD *md = EVP_sha256();
+	unsigned char digest_msg[64];
+	size_t digest_msg_len;
+	unsigned char signature[600];
+	size_t signature_len;
+	int pad_mode = RSA_PKCS1_PSS_PADDING;
+
+	digest_msg_len = EVP_MD_size(md);
+	RAND_bytes(digest_msg, digest_msg_len);
+	signature_len = sizeof(signature);
+
+	ret = rsa_pkey_sign(e, md, keyid, digest_msg, digest_msg_len, signature, &signature_len, pad_mode);
+	if (ret != 0) {
+		printf("rsa sign failed\n");
+		return ret;
+	}
+
+	ret = rsa_pkey_verify(e, md, keyid, digest_msg, digest_msg_len, signature, signature_len, pad_mode);
+	if (ret != 0) {
+		printf("rsa verify failed\n");
+		return ret;
+	}
+
+	return 0;
+}
+
+ENGINE *hsm_engine;
+
+int64_t KeyimageKeyTest()
+{
+	key_serial_t keyid;
+	int ret;
+
+	keyid = hb_st_get_keyid_by_usage(0x4, 0x10);
+	if (keyid < 0) {
+		return -1;
+	}
+
+	ret = dynamic_load_hsm_engine(&hsm_engine);
+	if (ret != 1) {
+		printf("load hsm engine fail\n");
+		return -1;
+	}
+
+	ret = rsa_sign_test(hsm_engine, keyid);
+	if (ret) {
+		printf("rsa sign test failed\n");
+		return -1;
+	}
+
+	dynamic_free_hsm_engine(hsm_engine);
+
+	return 0;
+}
+
+#endif
+
+#ifdef CONFIG_OPENSSL_VERSION_3
+
+OSSL_LIB_CTX *g_libctx;
+
+static int test_rsa_provider_load(OSSL_LIB_CTX *libctx, const OSSL_PARAM *params,
+                    EVP_PKEY_CTX **pctx_p, EVP_PKEY **pkey_p, const char *algorithm_name)
+{
+    EVP_PKEY_CTX *pctx = NULL;
+    EVP_PKEY 	*pkey = NULL;
+    int ret;
+
+    pctx = EVP_PKEY_CTX_new_from_name(libctx, algorithm_name, "provider=libhsm_provider");
+    if (pctx == NULL) {
+		printf("%s %d\n", __func__, __LINE__);
+		ret = -1;
+		goto err;
+    }
+
+    ret = EVP_PKEY_keygen_init(pctx);
+    if (ret <=0 ) {
+        printf("%s %d\n", __func__, __LINE__);
+        ret = -1;
+        goto err;
+    }
+
+    ret = EVP_PKEY_CTX_set_params(pctx, params);
+    if (ret <=0 ) {
+        printf("%s %d\n", __func__, __LINE__);
+        ret = -1;
+        goto err;
+    }
+
+    ret = EVP_PKEY_generate(pctx, &pkey);
+    if (ret <=0 ) {
+        printf("%s %d\n", __func__, __LINE__);
+        ret = -1;
+        goto err;
+    }
+
+    *pctx_p = pctx;
+    *pkey_p = pkey;
+    ret = 1;
+
+    return ret;
+err:
+    ERR_print_errors_fp(stderr);
+    if (NULL != pkey) {
+	    EVP_PKEY_free(pkey);
+    }
+    if (NULL != pctx) {
+        EVP_PKEY_CTX_free(pctx);
+    }
+
+    return ret;
+}
+
+static void test_rsa_provider_free(EVP_PKEY **pkey, EVP_PKEY_CTX **pctx)
+{
+    if (NULL != *pkey) {
+	    EVP_PKEY_free(*pkey);
+        *pkey = NULL;
+    }
+    if (NULL != *pctx) {
+        EVP_PKEY_CTX_free(*pctx);
+        *pctx = NULL;
+    }
+}
+
+int rsa_pkey_sign(const EVP_MD *md, key_serial_t keyid, const unsigned char *digest, size_t digest_len,
+                  unsigned char *signature, size_t *signature_len, int pad_mode, const char *algorithm_name)
+{
+	int ret = 0;
+	EVP_PKEY_CTX *pkey_ctx = NULL;
+    OSSL_PARAM params[5] = {
+        OSSL_PARAM_END, OSSL_PARAM_END
+    };
+    EVP_PKEY_CTX *pctx = NULL;
+    EVP_PKEY 	*pkey = NULL;
+    int salt_len = RSA_PSS_SALTLEN_DIGEST;
+
+    /* 构造 OSSL_PARAM 参数数组，传递密钥 */
+    params[0] = OSSL_PARAM_construct_octet_string(OSSL_PKEY_PARAM_PRIV_KEY,
+                                            (void *)&keyid, sizeof(keyid));
+    params[1] = OSSL_PARAM_construct_octet_string(OSSL_PKEY_PARAM_RSA_DIGEST,
+                                            (void *)EVP_MD_name(md), strlen(EVP_MD_name(md)));
+    params[2] = OSSL_PARAM_construct_int(OSSL_PKEY_PARAM_PAD_MODE,
+                                            &pad_mode);
+    params[3] = OSSL_PARAM_construct_int(OSSL_PKEY_PARAM_RSA_PSS_SALTLEN,
+                                            &salt_len);
+    ret = test_rsa_provider_load(g_libctx, params, &pctx, &pkey, algorithm_name);
+    if (ret <= 0) {
+        printf("%s %d: provider load failed fail\n", __func__, __LINE__);
+        ret = -1;
+        goto err;
+    }
+
+	pkey_ctx = EVP_PKEY_CTX_new(pkey, NULL);
+	if (pkey_ctx == NULL) {
+		EVP_PKEY_free(pkey);
+		return -2;
+	}
+
+	if (EVP_PKEY_sign_init(pkey_ctx) != 1) {
+		ret = -3;
+		goto err;
+	}
+
+	if (EVP_PKEY_sign(pkey_ctx, signature, signature_len, digest, digest_len) != 1) {
+		ret = -6;
+		goto err;
+	}
+
+	ret = 0;
+
+err:
+    ERR_print_errors_fp(stderr);
+    if (NULL != pkey_ctx) {
+	    EVP_PKEY_CTX_free(pkey_ctx);
+    }
+    test_rsa_provider_free(&pkey, &pctx);
+
+	return ret;
+}
+
+int rsa_pkey_verify(const EVP_MD *md, key_serial_t keyid, const unsigned char *digest, size_t digest_len,
+                    unsigned char *signature, size_t signature_len, int pad_mode, const char *algorithm_name)
+{
+	int ret = 0;
+	EVP_PKEY_CTX *pkey_ctx = NULL;
+    OSSL_PARAM params[5] = {
+        OSSL_PARAM_END, OSSL_PARAM_END
+    };
+    EVP_PKEY_CTX *pctx = NULL;
+    EVP_PKEY 	*pkey = NULL;
+    int salt_len = RSA_PSS_SALTLEN_DIGEST;
+
+    /* 构造 OSSL_PARAM 参数数组，传递密钥 */
+    params[0] = OSSL_PARAM_construct_octet_string(OSSL_PKEY_PARAM_PRIV_KEY,
+                                            (void *)&keyid, sizeof(keyid));
+    params[1] = OSSL_PARAM_construct_octet_string(OSSL_PKEY_PARAM_RSA_DIGEST,
+                                            (void *)EVP_MD_name(md), strlen(EVP_MD_name(md)));
+    params[2] = OSSL_PARAM_construct_int(OSSL_PKEY_PARAM_PAD_MODE,
+                                            &pad_mode);
+    params[3] = OSSL_PARAM_construct_int(OSSL_PKEY_PARAM_RSA_PSS_SALTLEN,
+                                            &salt_len);
+    ret = test_rsa_provider_load(g_libctx, params, &pctx, &pkey, algorithm_name);
+    if (ret <= 0) {
+        printf("%s %d: provider load failed fail\n", __func__, __LINE__);
+        ret = -1;
+        goto err;
+    }
+
+	pkey_ctx = EVP_PKEY_CTX_new(pkey, NULL);
+	if (pkey_ctx == NULL) {
+		EVP_PKEY_free(pkey);
+		return -2;
+	}
+
+	if (EVP_PKEY_verify_init(pkey_ctx) != 1) {
+		ret = -3;
+		goto err;
+	}
+
+	if (EVP_PKEY_verify(pkey_ctx, signature, signature_len, digest, digest_len) != 1) {
+		ret = -6;
+		goto err;
+	}
+
+	ret = 0;
+
+err:
+    ERR_print_errors_fp(stderr);
+    if (NULL != pkey_ctx) {
+	    EVP_PKEY_CTX_free(pkey_ctx);
+    }
+    test_rsa_provider_free(&pkey, &pctx);
+
+	return ret;
+}
+
+int rsa_sign_test(key_serial_t keyid)
+{
+	int ret;
+	const EVP_MD *md = EVP_sha256();
+	unsigned char digest_msg[64];
+	size_t digest_msg_len;
+	unsigned char signature[600];
+	size_t signature_len;
+	int pad_mode = RSA_PKCS1_PSS_PADDING;
+
+	digest_msg_len = EVP_MD_size(md);
+	RAND_bytes(digest_msg, digest_msg_len);
+	signature_len = sizeof(signature);
+
+	ret = rsa_pkey_sign(md, keyid, digest_msg, digest_msg_len, signature, &signature_len, pad_mode, HSM_PROVIDER_RSA);
+	if (ret != 0) {
+		printf("rsa sign failed\n");
+		return ret;
+	}
+
+	ret = rsa_pkey_verify(md, keyid, digest_msg, digest_msg_len, signature, signature_len, pad_mode, HSM_PROVIDER_RSA);
+	if (ret != 0) {
+		printf("rsa verify failed\n");
+		return ret;
+	}
+
+	return 0;
+}
+
+int64_t KeyimageKeyTest()
+{
+	key_serial_t keyid;
+
+	keyid = hb_st_get_keyid_by_usage(0x4, 0x10);
+	if (keyid < 0) {
+		return -1;
+	}
+
+	if (rsa_sign_test(keyid) != 0) {
+		return -1;
+	}
+
+	return 0;
+}
+
+#endif
+
 struct testList list[] = {
 	{InitDinitTest, (char *)"InitDinitTest"},
 	{StoreReadImportInvalidateDeleteTest, (char *)"StoreReadImportInvalidateDeleteTest"},
@@ -1439,6 +1909,7 @@ struct testList list[] = {
 	{fileStoreLoadinRPMBTest, (char *)"fileStoreLoadinRPMBTest"},
 	{fileStoreLoadinREETest, (char *)"fileStoreLoadinREETest"},
 	{GenkeyExportStoreImportToOpteeTest, (char *)"GenkeyExportStoreImportToOpteeTest"},
+	{KeyimageKeyTest, (char *)"KeyimageKeyTest"},
 	{NULL, NULL}
 };
 

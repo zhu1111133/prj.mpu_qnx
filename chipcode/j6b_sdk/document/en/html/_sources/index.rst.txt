@@ -21,3 +21,5 @@ This document applies to the Journey(R) 6 series chips and applies to the J6B pr
     pc_tools/index
     sample_doc/index
     qnx_perf/index
+    qnx_debug/index
+    faq/index

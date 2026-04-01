@@ -159,7 +159,9 @@ tee_client_open_context(struct tee_context *start,
 
 	return ctx;
 #else
-    return NULL;
+    //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	return ERR_PTR(-ENODEV);
 #endif
 }
 

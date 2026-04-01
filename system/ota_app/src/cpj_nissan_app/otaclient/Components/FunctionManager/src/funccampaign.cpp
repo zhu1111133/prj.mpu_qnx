@@ -29,6 +29,8 @@
 #include "campaignphaserevert.hpp"
 #include "campaignphasefinish.hpp"
 #include "message_da.hpp"
+#include "message_fun.hpp"
+#include "message_diag.hpp"
 #include "eventinfo.hpp"
 #include "typeconvert.hpp"
 
@@ -140,6 +142,28 @@ FuncId FuncCampaign::daNotifyResult(Message& msg) const
     }
 
     m_event.sendEvent(msg.getSeqId(), EventId::EventDaProvider, std::make_unique<DaNotifyResultRes>());
+    return getFuncId();
+}
+
+FuncId FuncCampaign::cancelAsRevert(Message& msg)
+{
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    const FuncCancelAsRevertReq* const reqMsg = dynamic_cast<FuncCancelAsRevertReq*>(&msg);
+    if (reqMsg != nullptr) {
+        // Ack DiagProvider immediately so it can respond to the tester
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagUpgradeStartRes>());
+        Log_Info(m_paraRef.log) << "cancelAsRevert: ack DiagProvider, forwarding FuncCancelAsRevertReq to UcmmRequester";
+        // Forward the actual cancel/revert request to UcmmRequester
+        m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncCancelAsRevertReq>());
+    } else {
+        // Response from UcmmRequester (cancel/revert completed)
+        const FuncCancelAsRevertRes* const resMsg = dynamic_cast<FuncCancelAsRevertRes*>(&msg);
+        if (resMsg != nullptr) {
+            Log_Info(m_paraRef.log) << "cancelAsRevert: revert completed, result: " << resMsg->getRevertResult();
+        } else {
+            Log_Error(m_paraRef.log) << "cancelAsRevert: unexpected message type";
+        }
+    }
     return getFuncId();
 }
 

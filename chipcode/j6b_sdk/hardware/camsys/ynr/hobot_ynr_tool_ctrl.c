@@ -111,6 +111,8 @@ u32 ynr_tool_read(u32 flow_id, u32 slave_mode, u32 offset)
 	}
 	offset = (u32)(offset / sizeof(u32));
 	ynr = get_ynr_private_dev(vnode->hw_id);
+	//coverity[cert_exp34_c_violation:SUPPRESS]
+	//coverity[NULL_RETURNS:SUPPRESS]
 	subdev = &ynr->ref_subdev[vnode->ctx_id];
 	cfg = subdev->ynr_cfg;
 
@@ -151,6 +153,8 @@ void ynr_tool_write(u32 flow_id, u32 slave_mode, u32 offset, u32 value)
 	offset = (u32)(offset / sizeof(u32));
 	//不会做参数检查
 	ynr = get_ynr_private_dev(vnode->hw_id);
+	//coverity[cert_exp34_c_violation:SUPPRESS]
+	//coverity[NULL_RETURNS:SUPPRESS]
 	subdev = &ynr->ref_subdev[vnode->ctx_id];
 	cfg = subdev->ynr_cfg;
 	attr = &cfg->attr;
@@ -194,6 +198,8 @@ int32_t ynr_set_ref_frame_deviation_range(u32 flow_id, u32 slave_mode, u32 value
 	}
 
 	ynr = get_ynr_private_dev(vnode->hw_id);
+	//coverity[cert_exp34_c_violation:SUPPRESS]
+	//coverity[NULL_RETURNS:SUPPRESS]
 	ynr->ref_subdev[vnode->ctx_id].ref_deviation_num = value;
 	ynr_info("[S%d] Set the deviation range of the reference frame to %d", flow_id, value);
 
@@ -502,6 +508,8 @@ int32_t ynr_set_device_noise_reduction_parameter(u32 flow_id, u32 slave_mode,
 		return -EINVAL;
 	}
 	ynr = get_ynr_private_dev(vnode->hw_id);
+	//coverity[cert_exp34_c_violation:SUPPRESS]
+	//coverity[NULL_RETURNS:SUPPRESS]
 	subdev = &ynr->ref_subdev[vnode->ctx_id];
 	ynr_cfg = subdev->ynr_cfg;
 	attr = &ynr_cfg->attr;

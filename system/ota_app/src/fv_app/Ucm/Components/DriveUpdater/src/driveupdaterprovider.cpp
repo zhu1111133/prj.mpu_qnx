@@ -32,6 +32,7 @@
 // PRQA S 2442, 5003 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+// PRQA S 2323, 3400, 3722 EOF # 2323 overriding virtual function; 3400 use of potentially null pointer; 3722 implicit type conversion
 
 namespace bosch
 {
@@ -49,6 +50,7 @@ using swupdate::per::Persistence;
 
 DriveUpdaterProvider::DriveUpdaterProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     : EventService(std::move(eventPtr), "DuProvider")
+    , std::enable_shared_from_this<DriveUpdaterProvider>{}
     , m_paraRef{paraRef}
     , m_driveUpdate{paraRef}
     , m_endPercent{false}
@@ -98,7 +100,7 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
         const String zipPath = rmsg->getParaZipPath();  // use the m_paraZipPath to pass soc zip path
         // loop to notify install progress every 10 seconds
         m_endPercent = false;
-        Thread([&]() {
+        Thread([this]() {
             bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("DUProcess");
             UInt8 lastPercent = 0;
             UInt8 currentPercent = 0;
@@ -109,7 +111,9 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
                     notifyProgress();
                     lastPercent = currentPercent;
                 }
-                if (currentPercent >= 100) break;
+                if (currentPercent >= 100) {
+                    break;
+                }
                 std::this_thread::sleep_for(std::chrono::seconds(10));
             }
         }).detach();
@@ -156,7 +160,7 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
                     createInactiveBootChainUnavailableFile();
                 }
             }
-            std::unique_ptr<FuncStartUpdatingRes> resMsg = std::make_unique<FuncStartUpdatingRes>(seqId, artifactType, ret);
+            std::unique_ptr<FuncStartUpdatingRes> resMsg = std::make_unique<FuncStartUpdatingRes>(seqId, artifactType, ret); // PRQA S 4126 # ret is checked after each assignment above
             resMsg->setErrCode(resCode);
             m_event.sendEvent(EventId::EventFunctionManager, std::move(resMsg));
             m_endPercent = true;
@@ -424,8 +428,8 @@ void DriveUpdaterProvider::createInactiveBootChainUnavailableFile() const
     UInt8 active{};
     String inactiveBootChain{"unknown bootchain"};
     String flagFile = ota_paths::INACTIVE_BOOTCHAIN_UNAVAILABLE_FLAG_FILE;
-    if (m_driveUpdate.getActivateBootChain(active)) {
-        inactiveBootChain = (active == 0x00 ? "B" : "A");
+    if (m_driveUpdate.getActivateBootChain(static_cast<UInt8&>(active))) {
+        inactiveBootChain = (active == 0x00 ? "B" : "A"); // PRQA S 3840 # String literal array-to-pointer decay
     }
     Log_Error(m_paraRef.log) << "bootchain " << inactiveBootChain << " is damaged! Create bootchain unavailable file: " << flagFile;
     if (!swupdate::utl::createPath(flagFile.c_str())) {

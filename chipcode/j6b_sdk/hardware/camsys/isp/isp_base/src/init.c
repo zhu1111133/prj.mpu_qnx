@@ -243,7 +243,7 @@ int32_t isp_fw_init_func(uint32_t hw_id)
 			thread_attr.priority = ISP_PROCESS_SCHED_PRIORITY;
 			thread_attr.sched_policy = OSAL_SCHED_FIFO;
 
-			snprintf(thread_attr.name, sizeof(thread_attr.name), "isp_hw%d_process", hw_id);
+			(void)snprintf(thread_attr.name, sizeof(thread_attr.name), "isp_hw%d_process", hw_id);
 			if (ISP_IP_MAX > hw_id ) {
 				thread_fn = isp_fw_process;
 			} else {
@@ -581,7 +581,7 @@ int32_t isp_platform_probe(struct platform_device *pdev)
 #endif
 
 	p_fw_ctx->isp_ko_version.major = 1;
-	p_fw_ctx->isp_ko_version.minor = 1;
+	p_fw_ctx->isp_ko_version.minor = 2;
 	p_fw_ctx->hw_ctx[hw_id].isp_blanking = ISP_HBLANK_DEFAULT;
 	hobot_isp_device_node_init(hw_id);
 

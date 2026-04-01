@@ -255,10 +255,10 @@ int32_t jpu_init_system_device(const struct platform_device *pdev,
 {
 	int32_t err;
 
-	snprintf(dev->dev_name, sizeof(dev->dev_name), "%s", JPU_DEV_NAME);
+	(void)snprintf(dev->dev_name, sizeof(dev->dev_name), "%s", JPU_DEV_NAME);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	if (dev->hw_idx > 0) {
-		snprintf(dev->dev_name, sizeof(dev->dev_name), "%s%d", JPU_DEV_NAME, dev->hw_idx);
+		(void)snprintf(dev->dev_name, sizeof(dev->dev_name), "%s%d", JPU_DEV_NAME, dev->hw_idx);
 	}
 #endif
 	dev->jpu_cdev.io_size = 2048;

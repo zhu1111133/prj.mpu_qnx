@@ -37,4 +37,5 @@ set(CMAKE_BUILD_WITH_INSTALL_RPATH on)
 
 # add the powerctl library
 add_subdirectory(lib)
+add_subdirectory(hb_powman)
 add_subdirectory(test)

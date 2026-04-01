@@ -26,11 +26,13 @@ MEMORY
   sram19_seg :                        	org = 0xB2401340, len = 0x38
   sram20_seg :                        	org = 0xB2401378, len = 0x48
   sram21_seg :                        	org = 0xB24013C0, len = 0x40
-  sram22_seg :                        	org = 0xB2401400, len = 0x1BDCC00
+  sram22_seg :                        	org = 0xB2401400, len = 0x200
+  sram23_seg :                        	org = 0xB2401600, len = 0x1BDCA00
   noncached_0_seg :                   	org = 0xB3FDE000, len = 0x10000
   noncached_1_seg :                   	org = 0xB3FEE000, len = 0x2000
   noncached_2_seg :                   	org = 0xB3FF0000, len = 0x10000
-  ipcfnoncached_0_seg :               	org = 0xB4000000, len = 0x400000
+  ipcfnoncached_0_seg :               	org = 0xB4000000, len = 0x100000
+  ipcfcached_0_seg :                  	org = 0xB4100000, len = 0x300000
 }
 
 PHDRS
@@ -62,11 +64,13 @@ PHDRS
   sram20_phdr PT_LOAD;
   sram21_phdr PT_LOAD;
   sram22_phdr PT_LOAD;
-  sram22_bss_phdr PT_LOAD;
+  sram23_phdr PT_LOAD;
+  sram23_bss_phdr PT_LOAD;
   noncached_0_phdr PT_LOAD;
   noncached_1_phdr PT_LOAD;
   noncached_2_phdr PT_LOAD;
   ipcfnoncached_0_phdr PT_LOAD;
+  ipcfcached_0_phdr PT_LOAD;
 }
 
 
@@ -88,7 +92,9 @@ _memmap_mem_sram_end   = 0xb3fde000;
 _memmap_mem_noncached_v130_start = 0xb3fde000;
 _memmap_mem_noncached_v130_end   = 0xb4000000;
 _memmap_mem_ipcfnoncached_start = 0xb4000000;
-_memmap_mem_ipcfnoncached_end   = 0xb4400000;
+_memmap_mem_ipcfnoncached_end   = 0xb4100000;
+_memmap_mem_ipcfcached_start = 0xb4100000;
+_memmap_mem_ipcfcached_end   = 0xb4400000;
 _memmap_mem_sysram2_start = 0xb4400000;
 _memmap_mem_sysram2_end   = 0xffffffff;
 
@@ -142,7 +148,9 @@ _memmap_seg_sram20_max   = 0xb24013c0;
 _memmap_seg_sram21_start = 0xb24013c0;
 _memmap_seg_sram21_max   = 0xb2401400;
 _memmap_seg_sram22_start = 0xb2401400;
-_memmap_seg_sram22_max   = 0xb3fde000;
+_memmap_seg_sram22_max   = 0xb2401600;
+_memmap_seg_sram23_start = 0xb2401600;
+_memmap_seg_sram23_max   = 0xb3fde000;
 _memmap_seg_noncached_0_start = 0xb3fde000;
 _memmap_seg_noncached_0_max   = 0xb3fee000;
 _memmap_seg_noncached_1_start = 0xb3fee000;
@@ -150,7 +158,9 @@ _memmap_seg_noncached_1_max   = 0xb3ff0000;
 _memmap_seg_noncached_2_start = 0xb3ff0000;
 _memmap_seg_noncached_2_max   = 0xb4000000;
 _memmap_seg_ipcfnoncached_0_start = 0xb4000000;
-_memmap_seg_ipcfnoncached_0_max   = 0xb4400000;
+_memmap_seg_ipcfnoncached_0_max   = 0xb4100000;
+_memmap_seg_ipcfcached_0_start = 0xb4100000;
+_memmap_seg_ipcfcached_0_max   = 0xb4400000;
 
 _rom_store_table = 0;
 PROVIDE(_memmap_reset_vector = 0xb2400000);
@@ -247,14 +257,6 @@ SECTIONS
     KEEP (*(.ResetVector.text))
     . = ALIGN (4);
     _ResetVector_text_end = ABSOLUTE(.);
-  } >sram0_seg :sram0_phdr
-
-  .ResetHandler.text : ALIGN(4)
-  {
-    _ResetHandler_text_start = ABSOLUTE(.);
-    *(.ResetHandler.literal .ResetHandler.text)
-    . = ALIGN (4);
-    _ResetHandler_text_end = ABSOLUTE(.);
     _memmap_seg_sram0_end = ALIGN(0x8);
   } >sram0_seg :sram0_phdr
 
@@ -469,13 +471,23 @@ SECTIONS
   } >sram21_seg :sram21_phdr
 
 
+  .ResetHandler.text : ALIGN(4)
+  {
+    _ResetHandler_text_start = ABSOLUTE(.);
+    *(.ResetHandler.literal .ResetHandler.text)
+    . = ALIGN (4);
+    _ResetHandler_text_end = ABSOLUTE(.);
+    _memmap_seg_sram22_end = ALIGN(0x8);
+  } >sram22_seg :sram22_phdr
+
+
   .resource_table : ALIGN(4)
   {
     _resource_table_start = ABSOLUTE(.);
     *(.resource_table)
     . = ALIGN (4);
     _resource_table_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .sram.rodata : ALIGN(4)
   {
@@ -483,7 +495,7 @@ SECTIONS
     *(.sram.rodata)
     . = ALIGN (4);
     _sram_rodata_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .clib.rodata : ALIGN(4)
   {
@@ -491,7 +503,7 @@ SECTIONS
     *(.clib.rodata)
     . = ALIGN (4);
     _clib_rodata_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .rtos.rodata : ALIGN(4)
   {
@@ -499,7 +511,7 @@ SECTIONS
     *(.rtos.rodata)
     . = ALIGN (4);
     _rtos_rodata_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .rodata : ALIGN(4)
   {
@@ -546,7 +558,7 @@ SECTIONS
     _bss_table_end = ABSOLUTE(.);
     . = ALIGN (4);
     _rodata_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .sram.text : ALIGN(4)
   {
@@ -554,7 +566,7 @@ SECTIONS
     *(.sram.literal .sram.text)
     . = ALIGN (4);
     _sram_text_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .stl.text : ALIGN(4)
   {
@@ -562,7 +574,7 @@ SECTIONS
     *(.stl.literal .stl.text)
     . = ALIGN (4);
     _stl_text_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .stl.poc.text : ALIGN(4)
   {
@@ -570,7 +582,7 @@ SECTIONS
     *(.stl.poc.literal .stl.poc.text)
     . = ALIGN (4);
     _stl_poc_text_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .text : ALIGN(4)
   {
@@ -588,7 +600,7 @@ SECTIONS
     . = ALIGN (4);
     _text_end = ABSOLUTE(.);
     _etext = .;
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .clib.text : ALIGN(4)
   {
@@ -596,7 +608,7 @@ SECTIONS
     *(.clib.literal .clib.text)
     . = ALIGN (4);
     _clib_text_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .rtos.text : ALIGN(4)
   {
@@ -604,7 +616,7 @@ SECTIONS
     *(.rtos.literal .rtos.text)
     . = ALIGN (4);
     _rtos_text_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .clib.data : ALIGN(4)
   {
@@ -612,7 +624,7 @@ SECTIONS
     *(.clib.data)
     . = ALIGN (4);
     _clib_data_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .clib.percpu.data : ALIGN(4)
   {
@@ -620,7 +632,7 @@ SECTIONS
     *(.clib.percpu.data)
     . = ALIGN (4);
     _clib_percpu_data_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .rtos.percpu.data : ALIGN(4)
   {
@@ -628,7 +640,7 @@ SECTIONS
     *(.rtos.percpu.data)
     . = ALIGN (4);
     _rtos_percpu_data_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .rtos.data : ALIGN(4)
   {
@@ -636,7 +648,7 @@ SECTIONS
     *(.rtos.data)
     . = ALIGN (4);
     _rtos_data_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .sram.data : ALIGN(4)
   {
@@ -644,7 +656,7 @@ SECTIONS
     *(.sram.data)
     . = ALIGN (4);
     _sram_data_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .data : ALIGN(4)
   {
@@ -665,7 +677,7 @@ SECTIONS
     KEEP(*(.jcr))
     . = ALIGN (4);
     _data_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   __llvm_prf_data : ALIGN(4)
   {
@@ -673,7 +685,7 @@ SECTIONS
     *(__llvm_prf_data)
     . = ALIGN (4);
     __llvm_prf_data_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   __llvm_prf_cnts : ALIGN(4)
   {
@@ -681,7 +693,7 @@ SECTIONS
     *(__llvm_prf_cnts)
     . = ALIGN (4);
     __llvm_prf_cnts_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   __llvm_prf_names : ALIGN(4)
   {
@@ -689,7 +701,7 @@ SECTIONS
     *(__llvm_prf_names)
     . = ALIGN (4);
     __llvm_prf_names_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   __llvm_prf_vnds : ALIGN(4)
   {
@@ -697,7 +709,7 @@ SECTIONS
     *(__llvm_prf_vnds)
     . = ALIGN (4);
     __llvm_prf_vnds_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   __llvm_covmap : ALIGN(4)
   {
@@ -705,7 +717,7 @@ SECTIONS
     *(__llvm_covmap)
     . = ALIGN (4);
     __llvm_covmap_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   __llvm_covfun : ALIGN(4)
   {
@@ -713,7 +725,7 @@ SECTIONS
     *(__llvm_covfun)
     . = ALIGN (4);
     __llvm_covfun_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .note.gnu.build-id : ALIGN(4)
   {
@@ -721,7 +733,7 @@ SECTIONS
     *(.note.gnu.build-id)
     . = ALIGN (4);
     _note_gnu_build-id_end = ABSOLUTE(.);
-  } >sram22_seg :sram22_phdr
+  } >sram23_seg :sram23_phdr
 
   .bss (NOLOAD) : ALIGN(8)
   {
@@ -752,8 +764,8 @@ SECTIONS
     _end = ALIGN(0x8);
     PROVIDE(end = ALIGN(0x8));
     _stack_sentry = ALIGN(0x8);
-    _memmap_seg_sram22_end = ALIGN(0x8);
-  } >sram22_seg :sram22_bss_phdr
+    _memmap_seg_sram23_end = ALIGN(0x8);
+  } >sram23_seg :sram23_bss_phdr
 
   PROVIDE(__stack = 0xb3fde000);
   _heap_sentry = 0xb3fde000;
@@ -822,17 +834,28 @@ SECTIONS
 
   _memmap_mem_noncached_v130_max = ABSOLUTE(.);
 
-  .ipcfhalmem : ALIGN(4)
+  .ipcfhalctrlmem : ALIGN(4)
   {
-    _ipcfhalmem_start = ABSOLUTE(.);
-    *(.ipcfhalmem)
+    _ipcfhalctrlmem_start = ABSOLUTE(.);
+    *(.ipcfhalctrlmem)
     . = ALIGN (4);
-    _ipcfhalmem_end = ABSOLUTE(.);
+    _ipcfhalctrlmem_end = ABSOLUTE(.);
     _memmap_seg_ipcfnoncached_0_end = ALIGN(0x8);
   } >ipcfnoncached_0_seg :ipcfnoncached_0_phdr
 
-
   _memmap_mem_ipcfnoncached_max = ABSOLUTE(.);
+
+  .ipcfhaldatamem : ALIGN(4)
+  {
+    _ipcfhaldatamem_start = ABSOLUTE(.);
+    *(.ipcfhaldatamem)
+    . = ALIGN (4);
+    _ipcfhaldatamem_end = ABSOLUTE(.);
+    _memmap_seg_ipcfcached_0_end = ALIGN(0x8);
+  } >ipcfcached_0_seg :ipcfcached_0_phdr
+
+
+  _memmap_mem_ipcfcached_max = ABSOLUTE(.);
 
   .debug  0 :  { *(.debug) }
   .line  0 :  { *(.line) }

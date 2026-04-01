@@ -1,4 +1,10 @@
-// Copyright 2023 Horizon Robotics
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/*************************************************************************************
+ *                                COPYRIGHT NOTICE
+ *                 Copyright (C) 2022 -2024 Horizon Robotics, Inc.
+ *                                All rights reserved.
+ ************************************************************************************/
+
 
 #ifndef CANHAL_MSG_TYPE_H_
 #define CANHAL_MSG_TYPE_H_

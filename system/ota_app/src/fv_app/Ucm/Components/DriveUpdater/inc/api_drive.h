@@ -20,7 +20,6 @@
 #ifndef UCM_HORIZON_API_H_
 #define UCM_HORIZON_API_H_
 
-#include <cstdio>
 extern "C" {
 #include "ota_utils.h"
 }
@@ -29,6 +28,8 @@ extern "C" {
 #include "hobot_ota_ll.h"
 
 #include "componentParameterRef.hpp"
+
+// PRQA S 5188 EOF # 5188 include guard naming convention
 
 namespace bosch
 {

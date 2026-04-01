@@ -22,6 +22,8 @@
 #include "eventmanager.hpp"
 #include "logcontextcapturer.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -75,10 +77,10 @@ void EventManager::sendEvent(const DstEventId id, std::unique_ptr<Message>&& msg
         m_eventMap[id]->sendEvent(std::move(msg));
     }
 }
-void EventManager::sendEvent(const SeqId seqId, const DstEventId _dstId, std::unique_ptr<Message>&& msg)
+void EventManager::sendEvent(const SeqId seqId, const DstEventId dstId, std::unique_ptr<Message>&& msg)
 {
     const std::lock_guard<std::mutex> lock(m_mtxReg);
-    if (m_eventMap.count(_dstId) != 0UL) {
+    if (m_eventMap.count(dstId) != 0UL) {
         std::ignore = SetMsgSeqIdImpl(*msg.get(), seqId);
 
         // filter
@@ -87,11 +89,11 @@ void EventManager::sendEvent(const SeqId seqId, const DstEventId _dstId, std::un
         else {
             std::ostringstream out;
             out << "dst:";
-            out << _dstId << " ";
+            out << dstId << " ";
             out << *(msg.get());
             TraceL << out.str();
         }
-        m_eventMap[_dstId]->sendEvent(std::move(msg));
+        m_eventMap[dstId]->sendEvent(std::move(msg));
     }
 }
 SeqId EventManager::SetMsgSeqIdImpl(Message& msg, const SeqId seqId)

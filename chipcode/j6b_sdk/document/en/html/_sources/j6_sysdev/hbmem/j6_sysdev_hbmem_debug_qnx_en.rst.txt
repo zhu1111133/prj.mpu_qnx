@@ -12,12 +12,13 @@ How to View Current ION Memory Allocation
   cat /sys/kernel/debug/ion/heaps/carveout
   cat /sys/kernel/debug/ion/heaps/all_heap_info
 
-How to View and Change the Current FD Limit of the Driver Process
+How to View and Change the Current File Descriptor Limit of the Driver Process
 --------------------------------------------------------------------------------------------------
 .. code:: shell
 
-  #View current FD limit of the ion process.
+  #View current File descriptor(FD) limit of the ion process.
   cat  /sys/kernel/debug/ion/ion_ulimit
+  dmesg | grep ulimit
 
   #Modify current FD limit of the ion process to a target value.
   echo 2000 > /sys/kernel/debug/ion/ion_ulimit

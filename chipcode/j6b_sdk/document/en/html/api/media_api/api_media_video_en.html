@@ -61,7 +61,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="2.2. Encoding and Decoding" href="api_media_codec_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -472,7 +472,7 @@
         </li>
         <li class="md-nav__item"><a href="#multi-channel-video-stream-mode" class="md-nav__link">2.1.5.3. Multi-Channel Video Stream Mode</a>
         </li>
-        <li class="md-nav__item"><a href="#single-channel-video-stream-mode-single-channel-fillback" class="md-nav__link">2.1.5.4. Single-Channel Video Stream Mode + Single Channel Fillback</a>
+        <li class="md-nav__item"><a href="#single-channel-video-stream-mode-single-channel-filled-back" class="md-nav__link">2.1.5.4. Single-Channel Video Stream Mode + Single Channel Filled-back</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -539,7 +539,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -574,14 +574,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -817,7 +824,7 @@
         </li>
         <li class="md-nav__item"><a href="#multi-channel-video-stream-mode" class="md-nav__link">2.1.5.3. Multi-Channel Video Stream Mode</a>
         </li>
-        <li class="md-nav__item"><a href="#single-channel-video-stream-mode-single-channel-fillback" class="md-nav__link">2.1.5.4. Single-Channel Video Stream Mode + Single Channel Fillback</a>
+        <li class="md-nav__item"><a href="#single-channel-video-stream-mode-single-channel-filled-back" class="md-nav__link">2.1.5.4. Single-Channel Video Stream Mode + Single Channel Filled-back</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -852,7 +859,7 @@
 <li><p>Failure: Returns a negative error code. Refer to <a class="reference internal" href="#vio-return"><span class="std std-ref">VIO Return Value Descriptions</span></a>.</p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>Initialize the VIO module, including CIM, ISP, PYM, GDC, and YNR. It initializes all pipelines as specified in the configuration file. For multi-channel scenarios, the configuration file must contain corresponding multi-channel configurations. vio init must be called first, followed by hb_cam_init. This API is not thread-safe. If used in a multi-threaded environment, appropriate lock protection must be implemented by the user.</p>
+<p>Initialize the VIO module, including CIM, ISP, PYM and GDC. It initializes all pipelines as specified in the configuration file. For multi-channel scenarios, the configuration file must contain corresponding multi-channel configurations. The vio init must be called first, followed by hb_cam_init. This API is not thread-safe. If used in a multi-threaded environment, appropriate lock protection must be implemented by the user.</p>
 <p>The configuration file is not backward compatible.</p>
 <p>[Sample Code] Refer to <a class="reference internal" href="#sample-code"><span class="std std-ref">Sample Code</span></a>.</p>
 </section>
@@ -1001,13 +1008,13 @@ info_type, void* data);</p>
 <p>Type Description:</p>
 <p>HB_VIO_PYM_DATA_V3: Retrieve the PYM processing result. This is the most commonly used type on J6X.</p>
 <p>HB_VIO_PYM_DATA_V2: Not supported on J6X.</p>
-<p>HB_VIO_PYM_COMMON_DAT: Not supported on J6X.</p>
-<p>HB_VIO_PYM_FEEDBACK_SRC_DATA: Retrieve the PYM filldback address, used to write the data (nv12) that needs to be filled back for use by hb_vio_run_pym.</p>
+<p>HB_VIO_PYM_COMMON_DATA: Not supported on J6X.</p>
+<p>HB_VIO_PYM_FEEDBACK_SRC_DATA: Retrieve the PYM filled-back address, used to write the data (nv12) that needs to be filled-back for use by hb_vio_run_pym.</p>
 <p>HB_VIO_GDC_DATA: Retrieve the GDC processing result.</p>
-<p>HB_VIO_GDC_FEEDBACK_SRC_DATA: Retrieve the GDC filldback address, used to write the data that needs to be filled back for distortion correction by GDC.</p>
+<p>HB_VIO_GDC_FEEDBACK_SRC_DATA: Retrieve the GDC filled-back address, used to write the data that needs to be filled-back for distortion correction by GDC.</p>
 <p>HB_VIO_ISP_YUV_DATA: Retrieve the ISP output YUV data. The ISP output must be configured as YUV in the configuration file.</p>
 <p>HB_VIO_ISP_RAW_DATA: Retrieve the ISP output RAW data. The ISP output must be configured as RAW in the configuration file.</p>
-<p>HB_VIO_SIF_FEEDBACK_SRC_DATA: Retrieve the ISP RAW fillback address, used to write the raw data that needs to be filled back for use by hb_vio_run_raw.</p>
+<p>HB_VIO_SIF_FEEDBACK_SRC_DATA: Retrieve the ISP RAW filled-back address, used to write the raw data that needs to be filled-back for use by hb_vio_run_raw.</p>
 <p>[Sample Code] For general usage, refer to <a class="reference internal" href="#sample-code"><span class="std std-ref">Sample Code</span></a>.</p>
 <p>The code for retrieving ISP 2A information is shown below:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>TEST_F<span class="o">(</span>VpmScenarioTest,<span class="w"> </span>mp_multi_streams_pym_gdc<span class="o">)</span>
@@ -1057,7 +1064,7 @@ info_type, void* data);</p>
 <span class="w">                </span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.running<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">;</span>
 <span class="w">                </span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.work_count<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
 <span class="w">                </span>TestContext<span class="o">[</span>id<span class="o">]</span>.error<span class="o">[</span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.data_type<span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
-<span class="w">                </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>pthread_create<span class="o">(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid,<span class="w"> </span>NULL,<span class="w"> </span>pym_gdc_data_worker_thread,
+<span class="w">                </span><span class="o">(</span>void<span class="o">)</span>pthread_create<span class="o">(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid,<span class="w"> </span>NULL,<span class="w"> </span>pym_gdc_data_worker_thread,
 <span class="w">                                         </span><span class="o">(</span>void<span class="w"> </span>*<span class="o">)(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]))</span><span class="p">;</span>
 <span class="w">                </span>vio_gtest_dbg<span class="o">(</span><span class="s2">"pipe(%d)Test pym work thread %lu---running.\n"</span>,<span class="w"> </span>id,<span class="w"> </span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid<span class="o">)</span><span class="p">;</span>
 <span class="w">        </span><span class="o">}</span>
@@ -1369,7 +1376,7 @@ void<span class="w"> </span>*pym_gdc_data_worker_thread<span class="o">(</span>v
 <td><p>Outputs YUV420 and RAW16 data simultaneously, with RAW16 data zero-padded at high bits and valid data aligned to the low bits.</p></td>
 </tr>
 <tr class="row-odd"><td><p>17 (AXI_OUTPUT_MODE_YUV422_RAW16_LSB)</p></td>
-<td><p>Outputs YUV422 abd RAW16 data simultaneously, with RAW16 data zero-padded at high bits and valid data aligned to the low bits.</p></td>
+<td><p>Outputs YUV422 and RAW16 data simultaneously, with RAW16 data zero-padded at high bits and valid data aligned to the low bits.</p></td>
 </tr>
 </tbody>
 </table>
@@ -1616,12 +1623,12 @@ loop:
 <span class="w">                </span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.running<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">;</span>
 <span class="w">                </span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.work_count<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
 <span class="w">                </span>TestContext<span class="o">[</span>id<span class="o">]</span>.error<span class="o">[</span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.data_type<span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
-<span class="w">                </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>pthread_create<span class="o">(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid,<span class="w"> </span>NULL,<span class="w"> </span>pym_data_cond_worker_thread,
+<span class="w">                </span><span class="o">(</span>void<span class="o">)</span>pthread_create<span class="o">(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid,<span class="w"> </span>NULL,<span class="w"> </span>pym_data_cond_worker_thread,
 <span class="w">                                         </span><span class="o">(</span>void<span class="w"> </span>*<span class="o">)(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]))</span><span class="p">;</span>
 <span class="w">                </span>vio_gtest_info<span class="o">(</span><span class="s2">"pipe(%d)Test pym work thread %lu---running.\n"</span>,<span class="w"> </span>id,<span class="w"> </span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid<span class="o">)</span><span class="p">;</span>
 
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="o">(</span>TestContext<span class="o">[</span>id<span class="o">]</span>.isp_show<span class="w"> </span>&gt;<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
-<span class="w">                        </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>pthread_create<span class="o">(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid_second,<span class="w"> </span>NULL,
+<span class="w">                        </span><span class="o">(</span>void<span class="o">)</span>pthread_create<span class="o">(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid_second,<span class="w"> </span>NULL,
 <span class="w">                                                 </span>isp_data_condition_worker_thread,<span class="w"> </span><span class="o">(</span>void<span class="w"> </span>*<span class="o">)(</span><span class="p">&amp;</span>TestContext<span class="o">[</span>id<span class="o">]))</span><span class="p">;</span>
 <span class="w">                        </span>vio_gtest_info<span class="o">(</span><span class="s2">"pipe(%d)Test isp work thread %lu---running.\n"</span>,<span class="w"> </span>id,
 <span class="w">                                           </span>TestContext<span class="o">[</span>id<span class="o">]</span>.work_info.thid_second<span class="o">)</span><span class="p">;</span>
@@ -2164,7 +2171,7 @@ int<span class="w"> </span>vapi_isp_file_feedback_worker_func<span class="o">(</
 <span class="w">                </span><span class="k">return</span><span class="w"> </span>-1<span class="p">;</span>
 <span class="w">        </span><span class="o">}</span>
 
-<span class="w">        </span>//time<span class="w"> </span>out<span class="w"> </span>now<span class="w"> </span>is<span class="w"> </span>invaild<span class="w"> </span>param
+<span class="w">        </span>//time<span class="w"> </span>out<span class="w"> </span>now<span class="w"> </span>is<span class="w"> </span>invalid<span class="w"> </span>param
 <span class="w">        </span><span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hb_vio_run_raw<span class="o">(</span>info-&gt;pipe_id,<span class="w"> </span><span class="p">&amp;</span>fb_buf,<span class="w"> </span><span class="m">1000</span><span class="o">)</span><span class="p">;</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">(</span>ret<span class="w"> </span>&lt;<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
 <span class="w">                </span>vio_gtest_err<span class="o">(</span><span class="s2">"Get pipe(%u) raw feedback failed. !\n"</span>,<span class="w"> </span>info-&gt;pipe_id<span class="o">)</span><span class="p">;</span>
@@ -2533,6 +2540,7 @@ int<span class="w"> </span>gdc_cfg_bin_gen<span class="o">(</span>const<span cla
 <span class="w">                </span>vio_gtest_err<span class="o">(</span><span class="s2">"ERROR: Can't process json\n"</span><span class="o">)</span><span class="p">;</span>
 <span class="w">                </span>gdc_parse_json_clean<span class="o">(</span><span class="p">&amp;</span>windows,<span class="w"> </span>wnd_num<span class="o">)</span><span class="p">;</span>
 <span class="w">                </span><span class="k">return</span><span class="w"> </span>-1<span class="p">;</span>
+<span class="w">                </span>free<span class="o">(</span>json<span class="o">)</span><span class="p">;</span>
 <span class="w">        </span><span class="o">}</span>
 
 <span class="w">        </span>free<span class="o">(</span>json<span class="o">)</span><span class="p">;</span>
@@ -2889,11 +2897,11 @@ hb_vio_buffer_t *feedback_src, int32_t timeout);</p>
 <p>[Parameter Description]</p>
 <ul>
 <li><p>[IN] uint32_t pipeline_id: Specifies the software data pipeline ID, within the range 0 to 23.</p></li>
-<li><p>[IN] hb_vio_buffer_t * feedback_src: Pointer to the buffer that needs to be filld back. For data structure, refer to <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a>.</p></li>
+<li><p>[IN] hb_vio_buffer_t * feedback_src: Pointer to the buffer that needs to be filled-back. For data structure, refer to <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a>.</p></li>
 <li><p>[IN] int32_t timeout:</p>
-<p>When timeout = -1, it is non-blocking, allowing multiple frames to be filled back continuously.</p>
-<p>When timeout = 0, the next frame is filled back after one frame is processed. If fillback is not possible, it will wait indefinitely.</p>
-<p>When timeout &gt; 0, the next frame is filled back after one frame is processed, and it will return after waiting for the timeout period. The timeout represents the processing time for a single frame.</p>
+<p>When timeout = -1, it is non-blocking, allowing multiple frames to be filled-back continuously.</p>
+<p>When timeout = 0, the next frame is filled-back after one frame is processed. If filled-back is not possible, it will wait indefinitely.</p>
+<p>When timeout &gt; 0, the next frame is filled-back after one frame is processed, and it will return after waiting for the timeout period. The timeout represents the processing time for a single frame.</p>
 <p>The timeout parameter is not used in the J6X series.</p>
 </li>
 </ul>
@@ -2903,7 +2911,7 @@ hb_vio_buffer_t *feedback_src, int32_t timeout);</p>
 <li><p>Failure: Returns a negative error code. Refer to <a class="reference internal" href="#vio-return"><span class="std std-ref">VIO Return Value Descriptions</span></a>.</p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>After the video system is initialized, obtain ISP raw data fillback address through hb_vio_get_data, fill back the external RAW images into the obtained address, and enable ISP to process the fillback data.</p>
+<p>After the video system is initialized, obtain ISP raw data filled-back address through hb_vio_get_data, filled-back the external RAW images into the obtained address, and enable ISP to process the filled-back data.</p>
 <p>[Sample Code] Refer to <a class="reference internal" href="#isp-sample-code"><span class="std std-ref">Sample Code</span></a>.</p>
 </section>
 <section id="hb-vio-pause-pipeline">
@@ -3281,7 +3289,7 @@ int32_t<span class="w"> </span><span class="nv">cam_index</span><span class="w">
 int32_t<span class="w"> </span><span class="nv">fps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
 int32_t<span class="w"> </span><span class="nb">enable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
 CAM_DATA_TYPE_E<span class="w"> </span><span class="nv">cim_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>HB_VIO_CIM_RAW_DATA<span class="p">;</span>
-void<span class="w"> </span>*pget<span class="p">;</span>
+hb_vio_buffer_t<span class="w"> </span>pget<span class="p">;</span>
 char<span class="w"> </span>*cam_cfg_file<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/etc/cam/hb_j6dev.json"</span><span class="p">;</span>
 char<span class="w"> </span>*vio_cfg_file<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"./vpm_config.json"</span><span class="p">;</span>
 <span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hb_vio_init<span class="o">(</span>vio_cfg_file<span class="o">)</span><span class="p">;</span>
@@ -3321,13 +3329,13 @@ char<span class="w"> </span>*vio_cfg_file<span class="w"> </span><span class="o"
 <span class="w">        </span>hb_vio_deinit<span class="o">()</span><span class="p">;</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span>-1<span class="p">;</span>
 <span class="o">}</span>
-<span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hb_cam_get_data<span class="o">(</span>port,<span class="w"> </span>cim_type,<span class="w"> </span>pget<span class="o">)</span><span class="p">;</span>
+<span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hb_cam_get_data<span class="o">(</span>port,<span class="w"> </span>cim_type,<span class="w"> </span><span class="p">&amp;</span>pget<span class="o">)</span><span class="p">;</span>
 <span class="k">if</span><span class="w"> </span><span class="o">(</span>ret<span class="w"> </span>&lt;<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
 <span class="w">  </span>printf<span class="o">(</span><span class="s2">"cam get data fail\n"</span><span class="o">)</span><span class="p">;</span>
 <span class="w">  </span>hb_cam_deinit<span class="o">(</span>cam_index<span class="o">)</span><span class="p">;</span>
 <span class="w">  </span><span class="k">return</span><span class="w"> </span>-1<span class="p">;</span>
 <span class="o">}</span>
-<span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hb_cam_free_data<span class="o">(</span>port,<span class="w"> </span>cim_type,<span class="w"> </span>pget<span class="o">)</span><span class="p">;</span>
+<span class="nv">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>hb_cam_free_data<span class="o">(</span>port,<span class="w"> </span>cim_type,<span class="w"> </span><span class="p">&amp;</span>pget<span class="o">)</span><span class="p">;</span>
 <span class="k">if</span><span class="w"> </span><span class="o">(</span>ret<span class="w"> </span>&lt;<span class="w"> </span><span class="m">0</span><span class="o">)</span><span class="w"> </span><span class="o">{</span>
 <span class="w">        </span>printf<span class="o">(</span><span class="s2">"cam free data fail\n"</span><span class="o">)</span><span class="p">;</span>
 <span class="w">        </span>hb_cam_deinit<span class="o">(</span>cam_index<span class="o">)</span><span class="p">;</span>
@@ -3597,9 +3605,10 @@ resolution);</p>
 <li><p>Failure: Returns a negative error code. Refer to <a class="reference internal" href="#cam-return"><span class="std std-ref">Camera Return Value Descriptions</span></a>.</p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>Frame rate switching interface, requires corresponding support from the sensor library.</p>
-<p>Note: When dynamically switching to a lower frame rate, if the frame interval exceeds the CIM stream interruption monitoring time (150 ms), the CIM’s reported stream interruption diagnosis is expected and can be ignored.
-[Sample Code] Refer to <a class="reference internal" href="#id4"><span class="std std-ref">hb_cam_i2c_read</span></a>.</p>
+<blockquote>
+<div><p>This feature is not yet developed and only the interface is available.</p>
+</div></blockquote>
+<p>[Sample Code] None.</p>
 </section>
 <section id="hb-cam-dynamic-switch-mode">
 <h4 id="hb-cam-dynamic-switch-mode"><span class="section-number">2.1.1.2.15. </span>hb_cam_dynamic_switch_mode<a class="headerlink" href="#hb-cam-dynamic-switch-mode" title="Link to this heading">¶</a></h4>
@@ -4574,7 +4583,7 @@ EXPECT_EQ<span class="o">(</span>hb_isp_command<span class="o">(</span>pipeline_
 <li><p>Failure: Returns a negative error code. Refer to <a class="reference internal" href="#vio-isp-return"><span class="std std-ref">ISP ERR INFO</span></a>.</p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>Set the ISP context data and uses a single-frame RAW image to fill back the context data for scene restoration.
+<p>Set the ISP context data and uses a single-frame RAW image to filled-back the context data for scene restoration.
 This interface must be called after hb_vio_start_pipeline. Otherwise, an error will be reported.</p>
 <p>[Sample Code]</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>isp_context_t<span class="w"> </span>ptx<span class="p">;</span>
@@ -4901,7 +4910,7 @@ EXPECT_EQ<span class="o">(</span>*ptr_u16_set,<span class="w"> </span>*ptr_u16_g
 <section id="hb-isp-get-command-range">
 <h4 id="hb-isp-get-command-range"><span class="section-number">2.1.1.3.19. </span>hb_isp_get_command_range<a class="headerlink" href="#hb-isp-get-command-range" title="Link to this heading">¶</a></h4>
 <p>[Function Declaration]</p>
-<p>hb_isp_get_command_range(uint32_t pipeline, uint32_t section, uint32_t
+<p>int32_t hb_isp_get_command_range(uint32_t pipeline, uint32_t section, uint32_t
 command, uint32_t *max, uint32_t *min);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
@@ -4950,7 +4959,7 @@ uint32_t command, uint32_t data);</p>
 <li><p>[IN] uint32_t pipeline: The pipeline, with a value range from 0 to 23.</p></li>
 <li><p>[IN] uint32_t section: Fixed value for the command, referring to the section in the related command JSON file, with a value range from 0 to 4294967295.</p></li>
 <li><p>[IN] uint32_t command: Fixed value, referring to the command in the related command JSON file, with a value range from 0 to 4294967295.</p></li>
-<li><p>[IN] uint32_t* data: Address where the parameter is stored.</p></li>
+<li><p>[IN] uint32_t data: Address where the parameter is stored.</p></li>
 </ul>
 <p>[Return Value]</p>
 <ul class="simple">
@@ -4966,7 +4975,7 @@ This interface must be called after hb_vio_start_pipeline. Otherwise, an error w
 <section id="hb-isp-get-command-param">
 <h4 id="hb-isp-get-command-param"><span class="section-number">2.1.1.3.21. </span>hb_isp_get_command_param<a class="headerlink" href="#hb-isp-get-command-param" title="Link to this heading">¶</a></h4>
 <p>[Function Declaration]</p>
-<p>hb_isp_get_command_param(uint32_t pipeline, uint32_t section, uint32_t
+<p>int32_t hb_isp_get_command_param(uint32_t pipeline, uint32_t section, uint32_t
 command, uint32_t *data);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
@@ -5106,7 +5115,7 @@ algo_ver, char* calib_ver);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline_id: Specifies the software data pipeline ID, within the range 0 to 23.</p></li>
-<li><p>[OUT] char* isp_ve: ISP driver version of the system. The allocated size should be ≥ 100 bytes.</p></li>
+<li><p>[OUT] char* isp_ver: ISP driver version of the system. The allocated size should be ≥ 100 bytes.</p></li>
 <li><p>[OUT] char *algo_ver: Algorithm version of the system. The allocated size should be ≥ 100 bytes.</p></li>
 <li><p>[OUT] char *calib_ver: Calibration version of the system. The allocated size should be ≥ 100 bytes.</p></li>
 </ul>
@@ -5292,7 +5301,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <span class="p">}</span><span class="w"> </span><span class="n">image_info_t</span><span class="p">;</span>
 </pre></div>
 </div>
-<p>For details on clock source selection, refer to <a class="reference internal" href="../../j6_sysdev/timesync/j6_sysdev_global_time_en.html#global-time"><span class="std std-ref">Global Time Source Configuration</span></a>.</p>
+<p>For details on clock source selection, refer to <a class="reference internal" href="../../j6_sysdev/timesync/j6_sysdev_global_time_en.html#global-time"><span class="std std-ref">Global Time Source Configurations</span></a>.</p>
 <p>For more information about trig_tv, refer to <a class="reference internal" href="../../j6_sysdev/exposure_sync/j6_sysdev_exposure_sync_usage_en.html#lpwm-trigger-time"><span class="std std-ref">LPWM Trigger Time</span></a>.</p>
 <p><strong>chn_img_info_s</strong></p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">chn_img_info_s</span><span class="w"> </span><span class="p">{</span>
@@ -5312,17 +5321,17 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <span class="w">  </span><span class="n">HB_VIO_IPU_DS3_DATA</span><span class="p">,</span><span class="c1">//IPU DS3 channel data type, compatible with XJ3, not supported by J6X.</span>
 <span class="w">  </span><span class="n">HB_VIO_IPU_DS4_DATA</span><span class="p">,</span><span class="c1">//IPU DS4 channel data type, compatible with XJ3, not supported by J6X.</span>
 <span class="w">  </span><span class="n">HB_VIO_IPU_US_DATA</span><span class="p">,</span><span class="c1">//IPU US channel data type, compatible with XJ3, not supported by J6X.</span>
-<span class="w">  </span><span class="n">HB_VIO_PYM_FEEDBACK_SRC_DATA</span><span class="p">,</span><span class="c1">//Pyramid fillback source data type, compatible with xj2 &amp; xj3 &amp; J6X.</span>
+<span class="w">  </span><span class="n">HB_VIO_PYM_FEEDBACK_SRC_DATA</span><span class="p">,</span><span class="c1">//Pyramid filled-back source data type, compatible with xj2 &amp; xj3 &amp; J6X.</span>
 <span class="w">  </span><span class="n">HB_VIO_PYM_DATA</span><span class="p">,</span><span class="c1">//Pyramid output data (complete data), compatible with XJ3, not supported by J6X.</span>
-<span class="w">  </span><span class="n">HB_VIO_SIF_FEEDBACK_SRC_DATA</span><span class="p">,</span><span class="w"> </span><span class="c1">//J6X ISP RAW fillback source data type.</span>
+<span class="w">  </span><span class="n">HB_VIO_SIF_FEEDBACK_SRC_DATA</span><span class="p">,</span><span class="w"> </span><span class="c1">//J6X ISP RAW filled-back source data type.</span>
 <span class="w">  </span><span class="n">HB_VIO_SIF_RAW_DATA</span><span class="p">,</span><span class="c1">//Internal definition of SIF RAW data, compatible with XJ3, not supported by J6X.</span>
 <span class="w">  </span><span class="n">HB_VIO_SIF_YUV_DATA</span><span class="p">,</span><span class="c1">//Internal definition of SIF YUV data, compatible with XJ3, not supported by J6X.</span>
-<span class="w">  </span><span class="n">HB_VIO_ISP_YUV_DATA</span><span class="p">,</span><span class="c1">//Internal definition of ISP YUV data, obtained after fillback, compatible with XJ3.</span>
+<span class="w">  </span><span class="n">HB_VIO_ISP_YUV_DATA</span><span class="p">,</span><span class="c1">//Internal definition of ISP YUV data, obtained after filled-back, compatible with XJ3.</span>
 <span class="w">  </span><span class="n">HB_VIO_GDC_DATA</span><span class="p">,</span><span class="c1">//GDC output data type.</span>
 <span class="w">  </span><span class="n">HB_VIO_GDC1_DATA</span><span class="p">,</span><span class="c1">//GDC1 output data type, currently unsupported.</span>
 <span class="w">  </span><span class="n">HB_VIO_IARWB_DATA</span><span class="p">,</span><span class="w"> </span><span class="c1">//IAR display data type, compatible with XJ3, not supported by J6X.</span>
-<span class="w">  </span><span class="n">HB_VIO_GDC_FEEDBACK_SRC_DATA</span><span class="p">,</span><span class="c1">//Fillback source buffer for GDC processing, can be filled after obtaining.</span>
-<span class="w">  </span><span class="n">HB_VIO_GDC1_FEEDBACK_SRC_DATA</span><span class="p">,</span><span class="c1">//Fillback source buffer for GDC1 processing, currently not supported.</span>
+<span class="w">  </span><span class="n">HB_VIO_GDC_FEEDBACK_SRC_DATA</span><span class="p">,</span><span class="c1">//filled-back source buffer for GDC processing, can be filled after obtaining.</span>
+<span class="w">  </span><span class="n">HB_VIO_GDC1_FEEDBACK_SRC_DATA</span><span class="p">,</span><span class="c1">//filled-back source buffer for GDC1 processing, currently not supported.</span>
 <span class="w">  </span><span class="n">HB_VIO_PYM_LAYER_DATA</span><span class="p">,</span><span class="c1">//PYM sub-layer data type, compatible with XJ3, J6X temporarily supports MD data information.</span>
 <span class="w">  </span><span class="n">HB_VIO_MD_DATA</span><span class="p">,</span><span class="c1">//Compatible with XJ3, J6X temporarily does not support MD data information.</span>
 <span class="w">  </span><span class="n">HB_VIO_ISP_RAW_DATA</span><span class="p">,</span><span class="c1">//J6X ISP RAW data.</span>
@@ -5359,26 +5368,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <span class="p">}</span><span class="w"> </span><span class="n">hb_vio_buffer_t</span><span class="p">;</span>
 </pre></div>
 </div>
-<p><strong>pym_buffer_common_t</strong></p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//use in j3 j5</span>
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">pym_buffer_common_s</span><span class="w"> </span><span class="p">{</span>
-<span class="w">   </span><span class="n">image_info_t</span><span class="w"> </span><span class="n">pym_img_info</span><span class="p">;</span><span class="c1">//PYM image information.</span>
-<span class="w">   </span><span class="n">address_info_t</span><span class="w"> </span><span class="n">pym</span><span class="p">[</span><span class="n">HB_VIO_PYM_MAX_BASE_LAYER</span><span class="p">];</span><span class="c1">//Only for base layers (either Gaussian or bilinear).</span>
-<span class="p">}</span><span class="w"> </span><span class="n">pym_buffer_common_t</span><span class="p">;</span>
-</pre></div>
-</div>
-<p><strong>pym_buffer_v2_s</strong></p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//use in j5</span>
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">pym_buffer_v2_s</span><span class="w"> </span><span class="p">{</span>
-<span class="w">   </span><span class="n">image_info_t</span><span class="w"> </span><span class="n">pym_img_info</span><span class="p">;</span><span class="c1">//PYM information output.</span>
-<span class="w">   </span><span class="n">address_info_t</span><span class="w"> </span><span class="n">src_out</span><span class="p">;</span><span class="c1">//Address information of PYM original image output.</span>
-<span class="w">   </span><span class="n">address_info_t</span><span class="w"> </span><span class="n">us_roi</span><span class="p">;</span><span class="c1">//Address information of PYM up scale output.</span>
-<span class="w">   </span><span class="n">address_info_t</span><span class="w"> </span><span class="n">ds_roi</span><span class="p">[</span><span class="mi">6</span><span class="p">];</span><span class="c1">//Address information of PYM downscale layer output.</span>
-<span class="w">   </span><span class="n">address_info_t</span><span class="w"> </span><span class="n">gs</span><span class="p">[</span><span class="mi">5</span><span class="p">];</span><span class="c1">//Address information of PYM Gaussian base layer output.</span>
-<span class="w">   </span><span class="n">address_info_t</span><span class="w"> </span><span class="n">bl</span><span class="p">[</span><span class="mi">5</span><span class="p">];</span><span class="c1">//Address information of PYM bilinear base layer output.</span>
-<span class="p">}</span><span class="w"> </span><span class="n">pym_buffer_v2_t</span><span class="p">;</span>
-</pre></div>
-</div>
+<p><strong>pym_buffer_v3_t</strong></p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//use in J6X</span>
 <span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">pym_buffer_v3_s</span><span class="w"> </span><span class="p">{</span>
 <span class="w">   </span><span class="n">image_info_t</span><span class="w"> </span><span class="n">pym_img_info</span><span class="p">;</span><span class="w"> </span><span class="c1">//PYM image information structure.</span>
@@ -5744,7 +5734,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <span class="cp">#define HB_VIO_VIN_INVALID_CONFIG (3514) </span><span class="c1">//Invalid configuration.</span>
 <span class="cp">#define HB_VIO_VIN_NULL_POINT (3515) </span><span class="c1">//Null pointer.</span>
 <span class="cp">#define HB_VIO_VIN_BUF_MGR_FAIL (3516) </span><span class="c1">//Buffer manager is null.</span>
-<span class="cp">#define HB_VIO_VIN_ALLOC_FEEDBACK_BUF_FAIL (3517) </span><span class="c1">//Failed to allocate fillback buffer.</span>
+<span class="cp">#define HB_VIO_VIN_ALLOC_FEEDBACK_BUF_FAIL (3517) </span><span class="c1">//Failed to allocate filled-back buffer.</span>
 <span class="cp">#define HB_VIO_VIN_FREE_BUF_FAIL (3518) </span><span class="c1">//Failed to release buffer.</span>
 <span class="cp">#define HB_VIO_VIN_NULL_POINTER (3519) </span><span class="c1">//Null pointer.</span>
 <span class="cp">#define HB_VIO_VIN_BUF_NULL (3520) </span><span class="c1">//Buffer pointer is null.</span>
@@ -5762,7 +5752,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <span class="cp">#define HB_VIO_ISP_INVALID_DATATYPE (5001) </span><span class="c1">//Invalid data type.</span>
 <span class="cp">#define HB_VIO_ISP_FREE_DATA_INPUT_BUF_NULL (5002) </span><span class="c1">//Input buffer is null pointer when releasing data.</span>
 <span class="cp">#define HB_VIO_ISP_GET_DATA_INPUT_BUF_NULL (5003) </span><span class="c1">//Input buffer is null pointer when retrieving data.</span>
-<span class="cp">#define HB_VIO_ISP_FEEDBACK_BUF_NULL (5004) </span><span class="c1">//Fillback buffer is null pointer.</span>
+<span class="cp">#define HB_VIO_ISP_FEEDBACK_BUF_NULL (5004) </span><span class="c1">//filled-back buffer is null pointer.</span>
 <span class="cp">#define HB_VIO_ISP_GET_BUF_FAIL (5006) </span><span class="c1">//Failed to get buffer.</span>
 <span class="cp">#define HB_VIO_ISP_FREE_BUF_FAIL (5007) </span><span class="c1">//Failed to release buffer.</span>
 <span class="cp">#define HB_VIO_ISP_BAD_HW_ID (5008) </span><span class="c1">//Invalid hardware ID.</span>
@@ -5802,7 +5792,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <span class="cp">#define HB_VIO_ISP_BUF_MANAGER_NULL (5044) </span><span class="c1">//Buffer manager is null pointer.</span>
 <span class="cp">#define HB_VIO_ISP_RPOCESS_FAIL (5045) </span><span class="c1">//Processing failed.</span>
 <span class="cp">#define HB_VIO_ISP_LOOP_BACK (5300) </span><span class="c1">//Loopback.</span>
-<span class="cp">#define HB_VIO_ISP_ALLOC_FEEDBACK_BUF_FAIL (5301) </span><span class="c1">//Failed to allocate fillback buffer.</span>
+<span class="cp">#define HB_VIO_ISP_ALLOC_FEEDBACK_BUF_FAIL (5301) </span><span class="c1">//Failed to allocate filled-back buffer.</span>
 <span class="cp">#define HB_VIO_ISP_BUF_MGR_NULL (5302) </span><span class="c1">//Buffer manager is null.</span>
 <span class="cp">#define HB_VIO_ISP_GET_VNODE_NULL (5303) </span><span class="c1">//Failed to get node (node is null).</span>
 <span class="cp">#define HB_VIO_ISP_GET_VNODE_MGR_NULL (5304) </span><span class="c1">//Node manager is null.</span>
@@ -5904,7 +5894,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <span class="cp">#define HB_VIO_GDC_JSON_ROOT_NULL_POINTER (7054) </span><span class="c1">//JSON root node is null.</span>
 <span class="cp">#define HB_VIO_GDC_CFG_NULL_POINTER (7055) </span><span class="c1">//Configuration is null pointer.</span>
 <span class="cp">#define HB_VIO_GDC_ALLOC_BINARY_FAIL (7056) </span><span class="c1">//Failed to allocate bin.</span>
-<span class="cp">#define HB_VIO_GDC_ALLOC_FEEDBACK_BUF_FAIL (7057) </span><span class="c1">//Failed to allocate fillback buffer.</span>
+<span class="cp">#define HB_VIO_GDC_ALLOC_FEEDBACK_BUF_FAIL (7057) </span><span class="c1">//Failed to allocate filled-back buffer.</span>
 <span class="cp">#define HB_VIO_GDC_INVALID_USEER_MODE (7059) </span><span class="c1">//Invalid user mode.</span>
 <span class="cp">#define HB_VIO_GDC_SRC_BIND_GROUP_FAIL (7060) </span><span class="c1">//Binding failed.</span>
 <span class="cp">#define HB_VIO_GDC_GET_VNODE_NULL (7061) /Failed to get vnode.</span>
@@ -6336,7 +6326,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <span class="w">                </span><span class="p">}</span>
 
 <span class="w">                </span><span class="n">pipe_id</span><span class="p">[</span><span class="n">id</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
-<span class="w">                </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pthread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">thid</span><span class="p">[</span><span class="n">id</span><span class="p">],</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">vio_worker_thread</span><span class="p">,</span>
+<span class="w">                </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">pthread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">thid</span><span class="p">[</span><span class="n">id</span><span class="p">],</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">vio_worker_thread</span><span class="p">,</span>
 <span class="w">                                         </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="o">&amp;</span><span class="n">pipe_id</span><span class="p">[</span><span class="n">id</span><span class="p">]));</span>
 
 <span class="w">                </span><span class="n">vio_print_dbg</span><span class="p">(</span><span class="s">"pipe(%d)Test vio work thread---running.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
@@ -6391,7 +6381,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <section id="vio-api-process">
 <h2 id="vio-api-process"><span class="section-number">2.1.5. </span>VIO API Process<a class="headerlink" href="#vio-api-process" title="Link to this heading">¶</a></h2>
 <p>VPM provides channel control, information, and data retrieval for managing related hardware IPs. The final data and information are transmitted through the upper-layer image module to user’s BPU and MEDIA for further processing.</p>
-<p>he hardware IP input/output under VPM can have different working modes. Some IPs support both OTF (online) and DMA (offline) modes, some only support online mode, while others can operate in either mode. For overall data channel, refer to <a class="reference internal" href="../../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_overview_en.html#vio-scenario-hardware"><span class="std std-ref">Video Channel Hardware Diagram</span></a>. By selecting different module connection methods, various application scenarios can be constructed to support different input data processing.</p>
+<p>he hardware IP input/output under VPM can have different working modes. Some IPs support both OTF (online) and DMA (offline) modes, some only support online mode, while others can operate in either mode. For overall data channel, refer to <a class="reference internal" href="../../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_overview_en.html#vio-scenario-hardware"><span class="std std-ref">Video Channel Hardware Illustration</span></a>. By selecting different module connection methods, various application scenarios can be constructed to support different input data processing.</p>
 <p>J6E/M chips have two sets of ISP-&gt;PYM, with consistent hardware attributes.</p>
 <p>The following table shows the modes supported by each hardware IP:</p>
 <table>
@@ -6437,7 +6427,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <li><p>yuv data-&gt;gdc-&gt;yuv data.</p></li>
 </ol>
 <p>The diagram is shown below:</p>
-<p><a class="reference internal" href="../../_images/image815.png"><img alt="image8" src="../../_images/image815.png" style="width: 7.15903in; height: 9.50764in;"/></a></p>
+<p><img alt="image8" src="../../_images/image814.png"/></p>
 </section>
 <section id="single-channel-video-stream-mode">
 <h3 id="single-channel-video-stream-mode"><span class="section-number">2.1.5.2. </span>Single-Channel Video Stream Mode<a class="headerlink" href="#single-channel-video-stream-mode" title="Link to this heading">¶</a></h3>
@@ -6447,7 +6437,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <li><p>sensor-&gt;cim-&gt;isp-&gt;yuv data.</p></li>
 </ol>
 <p>The diagram is shown below:</p>
-<p><a class="reference internal" href="../../_images/image917.png"><img alt="image9" src="../../_images/image917.png" style="width: 7.15903in; height: 9.50764in;"/></a></p>
+<p><img alt="image9" src="../../_images/image922.png"/></p>
 </section>
 <section id="multi-channel-video-stream-mode">
 <h3 id="multi-channel-video-stream-mode"><span class="section-number">2.1.5.3. </span>Multi-Channel Video Stream Mode<a class="headerlink" href="#multi-channel-video-stream-mode" title="Link to this heading">¶</a></h3>
@@ -6457,11 +6447,11 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <li><p>sensor-&gt;cim-&gt;isp-&gt;yuv data.</p></li>
 </ol>
 <p>The diagram is shown below:</p>
-<p><a class="reference internal" href="../../_images/image1013.png"><img alt="image10" src="../../_images/image1013.png" style="width: 7.15903in; height: 9.50764in;"/></a></p>
+<p><img alt="image10" src="../../_images/image1012.png"/></p>
 <p>More software channels follow the same process as the single-channel mode, distinguished by pipe_id in API calls.</p>
 </section>
-<section id="single-channel-video-stream-mode-single-channel-fillback">
-<h3 id="single-channel-video-stream-mode-single-channel-fillback"><span class="section-number">2.1.5.4. </span>Single-Channel Video Stream Mode + Single Channel Fillback<a class="headerlink" href="#single-channel-video-stream-mode-single-channel-fillback" title="Link to this heading">¶</a></h3>
+<section id="single-channel-video-stream-mode-single-channel-filled-back">
+<h3 id="single-channel-video-stream-mode-single-channel-filled-back"><span class="section-number">2.1.5.4. </span>Single-Channel Video Stream Mode + Single Channel Filled-back<a class="headerlink" href="#single-channel-video-stream-mode-single-channel-filled-back" title="Link to this heading">¶</a></h3>
 <p>Typical channel:</p>
 <ol class="arabic simple">
 <li><p>sensor-&gt;cim-&gt;isp-&gt;yuv data-&gt;pym-&gt;yuv data.</p></li>
@@ -6469,7 +6459,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <li><p>sensor-&gt;cim-&gt;isp-&gt;yuv data-&gt;gdc-&gt;yuv data.</p></li>
 </ol>
 <p>The diagram is shown below:</p>
-<p><a class="reference internal" href="../../_images/image1119.png"><img alt="image11" src="../../_images/image1119.png" style="width: 8.55903in; height: 12.50764in;"/></a></p>
+<p><img alt="image11" src="../../_images/image1117.png"/></p>
 </section>
 </section>
 </section>
@@ -6521,7 +6511,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

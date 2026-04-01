@@ -46,7 +46,7 @@
   
   
   
-    <title>&lt;no title&gt;</title>
+    <title>20. Recovery Function</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -61,11 +61,11 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="20. Recovery Boot Introduction" href="j6_recovery_mode_introduction_en.html" />
-    <link rel="prev" title="19.4. J6X PMIC Adaptation" href="../power/j6_sysdev_pmic_en.html" />
+    <link rel="next" title="20.1. Recovery Boot Introduction" href="j6_recovery_mode_introduction_en.html" />
+    <link rel="prev" title="19.3. J6X PMIC Adaptation" href="../power/j6_sysdev_pmic_en.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> &lt;no title&gt; </span>
+          <span class="md-header-nav__topic"> 20. Recovery Function </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -192,7 +192,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -200,7 +200,170 @@
     
     
       <a href="../index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_overview_en.html" class="md-nav__link">1. Overview</a>
       
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_development_environment_en.html" class="md-nav__link">2. Development Environment Preparation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../build/index.html" class="md-nav__link">3. Building and Image Generation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../download/index.html" class="md-nav__link">4. Flashing Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lbus/index.html" class="md-nav__link">8. Low-speed Bus</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../timesync/index.html" class="md-nav__link">12. Time Sync Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../storage/index.html" class="md-nav__link">15. Storage</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">16. Log System Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc introduce</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 20. Recovery Function </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">20. Recovery Function</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+  <ul class="md-nav__list" data-md-scrollfix="">
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_recovery_mode_introduction_en.html" class="md-nav__link">20.1. Recovery Boot Introduction</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
+    </li></ul>
     
     </li>
     <li class="md-nav__item">
@@ -234,7 +397,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -269,14 +432,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -302,34 +472,36 @@
         <div class="md-content">
           <article class="md-content__inner md-typeset" role="main">
             
-  <p>=</p>
+  <section id="recovery-function">
+<h1 id="j6-sysdev-recovery-mode-index--page-root"><span class="section-number">20. </span>Recovery Function<a class="headerlink" href="#j6-sysdev-recovery-mode-index--page-root" title="Link to this heading">¶</a></h1>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="j6_recovery_mode_introduction_en.html">20. Recovery Boot Introduction</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#recovery-mode-functionality">20.1. Recovery Mode Functionality</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#boot-process">20.1.1. Boot Process</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_recovery_mode_introduction_en.html">20.1. Recovery Boot Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#recovery-mode-functionality">20.1.1. Recovery Mode Functionality</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#boot-process">20.1.1.1. Boot Process</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#recovery-system-default-functionalities">20.2. Recovery System Default Functionalities</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#mcu-recovery-system-functionality">20.2.1. MCU Recovery System Functionality</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#acore-recovery-system-functionality">20.2.2. ACore Recovery System Functionality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#recovery-system-default-functionalities">20.1.2. Recovery System Default Functionalities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#mcu-recovery-system-functionality">20.1.2.1. MCU Recovery System Functionality</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#acore-recovery-system-functionality">20.1.2.2. Acore Recovery System Functionality</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#creating-a-recovery-image">20.3. Creating a Recovery Image</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#creating-the-mcu-recovery-image">20.3.1. Creating the MCU Recovery Image</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#creating-the-acore-recovery-image">20.3.2. Creating the ACore Recovery Image</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#generating-the-recovery-image">20.3.3. Generating the Recovery Image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#creating-a-recovery-image">20.1.3. Creating a Recovery Image</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#creating-the-mcu-recovery-image">20.1.3.1. Creating the MCU Recovery Image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#creating-the-acore-recovery-image">20.1.3.2. Creating the Acore Recovery Image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#generating-the-recovery-image">20.1.3.3. Generating the Recovery Image</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#flashing-the-recovery-image">20.4. Flashing the Recovery Image</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#verifying-the-recovery-image-flashing">20.5. Verifying the Recovery Image Flashing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#exiting-recovery-mode">20.6. Exiting Recovery Mode</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#id5">20.7. 注意事项</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#flashing-the-recovery-image">20.1.4. Flashing the Recovery Image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#verifying-the-recovery-image-flashing">20.1.5. Verifying the Recovery Image Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#exiting-recovery-mode">20.1.6. Exiting Recovery Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_recovery_mode_introduction_en.html#id5">20.1.7. 注意事项</a></li>
 </ul>
 </li>
 </ul>
 </div>
+</section>
 
 
           </article>
@@ -341,7 +513,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="../power/j6_sysdev_pmic_en.html" title="19.4. J6X PMIC Adaptation"
+            <a href="../power/j6_sysdev_pmic_en.html" title="19.3. J6X PMIC Adaptation"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -350,17 +522,17 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">19.4. </span>J6X PMIC Adaptation </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">19.3. </span>J6X PMIC Adaptation </span>
               </div>
             </a>
           
           
-            <a href="j6_recovery_mode_introduction_en.html" title="20. Recovery Boot Introduction"
+            <a href="j6_recovery_mode_introduction_en.html" title="20.1. Recovery Boot Introduction"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">20. </span>Recovery Boot Introduction </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">20.1. </span>Recovery Boot Introduction </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -378,7 +550,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

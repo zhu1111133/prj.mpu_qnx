@@ -8,12 +8,19 @@
 #include "osal.h"
 #include "osal_time.h"
 #include "reset_driver.h"
+#include "hb_pd_reset_notify.h"
 
 #define MAX_ERRNO	4095
 #define IS_ERR(x) ((unsigned long)(void *)(x) >= (unsigned long)-MAX_ERRNO)
 
-#define J6X_IDLE_TIMEOUT (1000)
+#define RST_ASSERT_EVENT 1
+#define RST_DEASSERT_EVENT 0
 
+#define J6X_IDLE_TIMEOUT (1000)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 static int32_t j6x_update_reg(struct regmap *map, uint32_t reg, uint32_t mask,
 			      uint32_t val)
 {
@@ -150,12 +157,16 @@ static int32_t j6x_idle_exit(j6x_reset_dev *rs_dev)
 
 	return err;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t j6x_rsdev_assert(struct j6x_reset_data *data, uint32_t id)
 {
 	j6x_reset_dev *rs_dev;
 	int32_t ret;
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	ret = hb_reset_notify(id, RST_ASSERT_EVENT);
+	if (ret)
+		osal_pr_err("failed to notify reset %d\n", id);
+#endif
 	rs_dev = j6x_rsdev_lookup(data->rs_tree_ptr, id);
 	if (rs_dev == NULL) {
 		osal_pr_err("failed to find reset id %d\n", id);
@@ -175,6 +186,7 @@ int32_t j6x_rsdev_assert(struct j6x_reset_data *data, uint32_t id)
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t j6x_rsdev_deassert(struct j6x_reset_data *data, uint32_t id)
 {
 	j6x_reset_dev *rs_dev;
@@ -193,7 +205,11 @@ int32_t j6x_rsdev_deassert(struct j6x_reset_data *data, uint32_t id)
 		if (ret != 0)
 			osal_pr_err("dev %s exit idle failed\n", rs_dev->name);
 	}
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	ret = hb_reset_notify(id, RST_DEASSERT_EVENT);
+	if (ret)
+		osal_pr_err("failed to notify reset %d\n", id);
+#endif
 	return ret;
 }
 /* coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02 */

@@ -531,7 +531,7 @@ int main(int argc, char *argv[])
 				break;
 			case 'p':
 				if (optarg) {
-					snprintf(g_misc_info.img_path, sizeof(g_misc_info.img_path), "%s", optarg);
+					(void)snprintf(g_misc_info.img_path, sizeof(g_misc_info.img_path), "%s", optarg);
 				} else {
 					show_usage(argv[0]);
 					return 0;

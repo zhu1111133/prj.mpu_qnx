@@ -29,6 +29,8 @@
 #include "pkginfo.hpp"
 #include "upgradehistory.hpp"
 
+// PRQA S 2216, 2218 EOF # 2216, 2218 template instantiation in header
+
 namespace bosch
 {
 namespace bsw

@@ -19,11 +19,12 @@
 #define JSON_PARSER_INTERFACE_H_23849784978432
 
 #include <cstdint>
-#include <stddef.h>
+#include <cstddef>
 
 #include "json_input_interface.h"
 #include "json_storer_interface.h"
 #include "json_types.h"
+// PRQA S 1014 EOF # 1014 variable shadowing
 
 namespace bosch
 {
@@ -53,7 +54,7 @@ public:
      *                    be used by the parser later while parsing.
      */
     static JsonParserInterface*
-    create_parser(const size_t mem_size, void* memory, JsonStorerInterface& storer) noexcept;
+    create_parser(size_t mem_size, void* memory, JsonStorerInterface& storer) noexcept;
     /**
      * @brief make destructor virtual
      */
@@ -90,7 +91,7 @@ public:
      *        The object should be created with "create_parser" that don't use also the heap
      * @param [in] pointer to object.
      */
-    void operator delete(void*) {}
+    void operator delete(void*) noexcept {}
 
     /**
      * @brief Create method for the different items. The first character decides which type

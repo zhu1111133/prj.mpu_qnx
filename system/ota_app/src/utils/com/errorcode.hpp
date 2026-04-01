@@ -129,7 +129,7 @@ enum class ErrorCode : std::uint16_t
 inline std::ostringstream& operator<<(std::ostringstream& out, const ErrorCode& errorCode)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static std::map<ErrorCode, std::string> errorCodeStr =
+    const std::map<ErrorCode, std::string> errorCodeStr =
         {
             {ErrorCode::Ok, "Ok"},
             {ErrorCode::InsufficientMemory, "InsufficientMemory"},
@@ -204,11 +204,14 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const ErrorCode& 
             {ErrorCode::InvalidParameter, "InvalidParameter"},
         };
 
-    if (errorCodeStr.count(errorCode) != 0) {
-        out << errorCodeStr[errorCode];
-    }
-    else {
-        out << "need defined in " << __builtin_FILE();
+    {
+        const auto it = errorCodeStr.find(errorCode);
+        if (it != errorCodeStr.end()) {
+            out << it->second;
+        }
+        else {
+            out << "need defined in " << __builtin_FILE();
+        }
     }
 
     return out;

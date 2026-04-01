@@ -2,8 +2,8 @@
 #Copyright: Horizon Robotic
 #Function: This script is the build highlevel interface.
 
-if [ -f ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh ]; then
-    source ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh
+if [ -f ${HR_TOP_DIR}/../../boschadpter/scripts/extbuild.sh ]; then
+    source ${HR_TOP_DIR}/../../boschadpter/scripts/extbuild.sh
 fi
 
 # Does the capture script fail to execute
@@ -687,8 +687,6 @@ function build_all
 	# print compile warning
 	print_warning
 
-
-
 	# Debug: Print and set PRODUCT_IMAGE_DIR if unset
 	if [ -z "$PRODUCT_IMAGE_DIR" ]; then
 		# Fallback to default path if not set
@@ -699,10 +697,8 @@ function build_all
 		echo "[DEBUG] PRODUCT_IMAGE_DIR is set to: $PRODUCT_IMAGE_DIR"
 	fi
 	echo "[DEBUG] Starting partition build: checking for boot.img generation"
-
 	# make all img
 	build_img all
-
 	# Debug: Print after partition build
 	if [ -f "${PRODUCT_IMAGE_DIR}/boot.img" ]; then
 		echo "[DEBUG] boot.img exists after partition build."
@@ -786,7 +782,7 @@ function build_disk
 
 ####################################entry to build##########################################
 # Check whether the environment variables are exported
-# if [ ! -f "${HR_TOP_DIR}/.config" ]; then
+# if [ ! -f "${HR_TOP_DIR}/out/.config" ]; then
 #     echo "Please to run make menuconfig !!!"
 #     exit 1
 # fi

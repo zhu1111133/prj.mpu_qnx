@@ -105,6 +105,8 @@ typedef enum conf_top_level {
 #define CONF_FIREWALL_TYPE_REGION_SECURITY_CFG                   0x4U
 #define CONF_FIREWALL_TYPE_REGION_MASTER_READ_DISABLE            CONF_TYPE(CONF_TYPE_RAW, 0x5U)
 #define CONF_FIREWALL_TYPE_REGION_MASTER_WRITE_DISABLE           CONF_TYPE(CONF_TYPE_RAW, 0x6U)
+#define CONF_FIREWALL_TYPE_REGION_BOARDID                        0x7U
+#define CONF_FIREWALL_REGION_BOARDID_DEFAULT                     CONF_INVAILD
 
 #define CONF_FIREWALL_TYPE_INS_REMAP_ORI_ID                      0x1U
 #define CONF_FIREWALL_TYPE_INS_REMAP_REMAP_ID                    0x2U
@@ -307,6 +309,7 @@ struct conf_firewall_region {
 	tpd_t security_cfg;
 	conf_fw_master_disable_t master_read_disable;
 	conf_fw_master_disable_t master_write_disable;
+	tpd_t boardid;
 } __attribute__((__packed__)) __attribute__((__aligned__(sizeof(uint64_t))));
 
 typedef struct conf_firewall_region conf_firewall_region_t;

@@ -4,11 +4,11 @@ Hbmem API
 Hbmem接口说明
 ----------------
 
-Hbmem主要用于实现系统内存分配、内存共享、内存队列管理、内存池、共享内存池与共享内存权限控制等功能，便于用户操作系统物理内存。
+Hbmem主要用于实现系统内存分配、内存共享、内存队列管理、内存池、共享内存池与共享内存权限控制等功能，便于用户操作系统的物理内存。
 
 内存分配功能为用户提供接口从内置的Heap上分配连续物理内存；内存共享功能支持用户使用内存handle在不同的线程或进程间共享内存空间，且自动管理内存引用计数，保证使用中的内存不被意外释放；内存队列管理功能提供输入输出队列管理，内存分配端将内存送入输入队列供内存消费端使用，内存消费端将不再使用的内存送入输出队列由分配端释放；内存池功能支持用户通过内存分配功能创建本地内存池，再从该内存池中分配和释放小块的内存。
 
-共享内存权限控制支持用户可以利用buffer的owner进程控制其他使用该buffer进程针对该buffer内存的访问权限。
+共享内存权限控制支持利用buffer的owner进程控制其他使用该buffer进程针对该buffer内存的访问权限。
 
 该模块生成的链接库是libhbmem.so，需要的头文件是：hb_mem_mgr.h、hbmem.h和hb_mem_err.h。
 
@@ -103,7 +103,7 @@ hb_mem_buf_queue_t
     * Define the descriptor of buffer queue.
     */
     typedef struct hb_mem_buf_queue_t {
-        uint64_t unique_id;	/**< Uinque id specified by memory manager. Should no be modified.*/
+        uint64_t unique_id;	/**< Unique id specified by memory manager. Should no be modified.*/
         uint32_t count;		/**< Total items of the buffer queue.*/
         uint32_t item_size;	/**< Size of each item.*/
     } hb_mem_buf_queue_t;
@@ -157,7 +157,7 @@ hb_mem_get_version
 【函数声明】
 
 int32_t hb_mem_get_version(uint32_t \*major, uint32_t \*minor,
-uint32_t \*patch);
+uint32_t \*patch_version);
 
 【参数描述】
 
@@ -165,7 +165,7 @@ uint32_t \*patch);
 
 - [OUT] minor：次版本号
 
-- [OUT] patch：补丁版本号
+- [OUT] patch_version：补丁版本号
 
 ..
 
@@ -173,7 +173,7 @@ uint32_t \*patch);
 
 - 0：成功
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 ..
 
@@ -297,7 +297,7 @@ hb_mem_common_buf_t \* buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况
 
@@ -343,7 +343,7 @@ hb_mem_common_buf_t \* buf);
         // test cached common buffer
         hb_mem_alloc_com_buf(size, flags, &com_buf);
         offset_size = size;
-        hb_mem_get_com_buf(&com_buf, &com_buf_info);
+        hb_mem_get_com_buf(com_buf.fd, &com_buf_info);
         hb_mem_invalidate_buf(com_buf.fd, offset, offset_size);
         hb_mem_free_buf(com_buf.fd);
         hb_mem_module_close();
@@ -371,7 +371,7 @@ int32_t hb_mem_get_com_buf(int32_t fd, hb_mem_common_buf_t \*buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -400,17 +400,17 @@ int64_t flags, int32_t stride, int32_t vstride, hb_mem_graphic_buf_t
 
 【参数描述】
 
-- [IN] w：图像宽度，(0， )
+- [IN] w：图像宽度，>0
 
-- [IN] h：图像高度，(0， )
+- [IN] h：图像高度，>0
 
 - [IN] format：图像格式，见 :ref:`Hbmem graphic buffer format <hbmem_alloc_format>`
 
 - [IN] flags：buffer属性，见 :ref:`Hbmem内存分配属性 <hbmem_alloc_att>`
 
-- [IN] stride：图像水平跨距，0或者[w， )，0表示内部决定
+- [IN] stride：图像水平跨距，0或者>=w，0表示内部决定
 
-- [IN] vstride：图像垂直跨距，0或者[h， )，0表示内部决定
+- [IN] vstride：图像垂直跨距，0或者>=h，0表示内部决定
 
 - [OUT] buf：graphic buffer
 
@@ -422,7 +422,7 @@ int64_t flags, int32_t stride, int32_t vstride, hb_mem_graphic_buf_t
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况
 
@@ -470,7 +470,7 @@ int32_t hb_mem_get_graph_buf(int32_t fd, hb_mem_graphic_buf_t \*buf);
 
 【参数描述】
 
-- [IN] fd：buffer相关文件描述符，取值范围[0, )
+- [IN] fd：buffer相关文件描述符，取值范围>=0
 
 - [OUT] buf：graphic buffer
 
@@ -482,7 +482,7 @@ int32_t hb_mem_get_graph_buf(int32_t fd, hb_mem_graphic_buf_t \*buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -509,7 +509,7 @@ int32_t hb_mem_free_buf(int32_t fd);
 
 【参数描述】
 
-- [IN] fd：buffer相关文件描述符，取值范围[0, )
+- [IN] fd：buffer相关文件描述符，取值范围>=0
 
 ..
 
@@ -519,7 +519,7 @@ int32_t hb_mem_free_buf(int32_t fd);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -547,11 +547,11 @@ size);
 
 【参数描述】
 
-- [IN] fd：buffer相关文件描述符，取值范围是[0, )
+- [IN] fd：buffer相关文件描述符，取值范围是>=0
 
-- [IN] offset：需要invalidate的buffer地址偏移，取值范围是[0, )
+- [IN] offset：需要invalidate的buffer地址偏移，取值范围是>=0
 
-- [IN] size：需要invalidate的buffer大小，取值范围是(0, )
+- [IN] size：需要invalidate的buffer大小，取值范围是>0
 
 ..
 
@@ -561,7 +561,7 @@ size);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -571,7 +571,7 @@ size);
 
 使fd对应的缓冲区无效，当用户分配的buffer属性，见 :ref:`Hbmem内存分配属性 <hbmem_alloc_att>`，
 带有HB_MEM_USAGE_CACHED时，表明该buffer具备cache属性，如果该buffer在CPU和IO之间存在数据交互，用户需要在读取buffer之前执行该操作。
-此外需要注意，由于ARM指令集的影响该接口实际会进行clean + invalid操作。
+此外需要注意，由于ARM指令集特性，该接口实际会进程clean + invalid操作，而非仅invalid。
 
 
 
@@ -589,11 +589,11 @@ int32_t hb_mem_flush_buf(int32_t fd, uint64_t offset, uint64_t size);
 
 【参数描述】
 
-- [IN] fd：buffer相关文件描述符，取值范围[0, )
+- [IN] fd：buffer相关文件描述符，取值范围>=0
 
-- [IN] offset：需要flush的buffer地址偏移，取值范围是[0, )
+- [IN] offset：需要flush的buffer地址偏移，取值范围是>=0
 
-- [IN] size：需要flush的buffer大小，取值范围是(0, )
+- [IN] size：需要flush的buffer大小，取值范围是>0
 
 ..
 
@@ -603,7 +603,7 @@ int32_t hb_mem_flush_buf(int32_t fd, uint64_t offset, uint64_t size);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -611,7 +611,7 @@ int32_t hb_mem_flush_buf(int32_t fd, uint64_t offset, uint64_t size);
 
 【功能描述】
 
-Flush fd 对应的缓冲区，当用户分配的buffer属性，见 :ref:`Hbmem内存分配属性 <hbmem_alloc_att>`，
+Flush 文件描述符（fd）对应的缓冲区，当用户分配的buffer属性，见 :ref:`Hbmem内存分配属性 <hbmem_alloc_att>`，
 带有HB_MEM_USAGE_CACHED时，表明该buffer具备cache属性，如果该buffer在CPU和IO之间存在数据交互，则用户需要在写入buffer之后执行该操作。
 
 
@@ -658,9 +658,9 @@ int32_t \*valid);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是>0
 
-- [IN] size：buffer大小，取值范围是(0, )
+- [IN] size：buffer大小，取值范围是>0
 
 - [OUT] valid：该虚拟地址是否有效，0：无效，1：有效
 
@@ -672,7 +672,7 @@ int32_t \*valid);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 ..
 
@@ -698,9 +698,9 @@ phys_addr);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是>0
 
-- [OUT] phys_addr：对应的物理地址，取值范围是(0, )
+- [OUT] phys_addr：对应的物理地址，取值范围是>0
 
 ..
 
@@ -710,7 +710,7 @@ phys_addr);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -738,11 +738,11 @@ uint64_t \*size, int64_t \*flags);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是>0
 
-- [OUT] start：对应的起始虚拟地址，取值范围是(0, )
+- [OUT] start：对应的起始虚拟地址，取值范围是>0
 
-- [OUT] size：对应的buffer大小，取值范围是(0, )
+- [OUT] size：对应的buffer大小，取值范围是>0
 
 - [OUT] flags：对应的buffer属性，见 :ref:`Hbmem内存分配属性 <hbmem_alloc_att>`
 
@@ -754,7 +754,7 @@ uint64_t \*size, int64_t \*flags);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -782,9 +782,9 @@ size);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是>0
 
-- [IN] size：需要invalidate的buffer大小，取值范围是(0, )
+- [IN] size：需要invalidate的buffer大小，取值范围是>0
 
 ..
 
@@ -794,7 +794,7 @@ size);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -804,7 +804,7 @@ size);
 
 使虚拟地址对应的缓冲区无效，当用户分配的buffer属性，见 :ref:`Hbmem内存分配属性 <hbmem_alloc_att>`，
 带有HB_MEM_USAGE_CACHED时，表明该buffer具备cache属性，如果该buffer在CPU和IO之间存在数据交互，用户需要在读取buffer之前执行该操作。
-此外需要注意，由于ARM指令集的影响该接口实际会进行clean + invalid操作。
+此外需要注意，由于ARM指令集特性，该接口实际会进程clean + invalid操作，而非仅invalid。
 
 
 
@@ -837,9 +837,9 @@ size);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是>0
 
-- [IN] size：需要flush的buffer大小，取值范围是(0, )
+- [IN] size：需要flush的buffer大小，取值范围是>0
 
 ..
 
@@ -849,7 +849,7 @@ size);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -896,7 +896,7 @@ hb_mem_common_buf_t \*buf);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是>0
 
 - [OUT] buf：common buffer
 
@@ -908,7 +908,7 @@ hb_mem_common_buf_t \*buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -938,7 +938,7 @@ hb_mem_graphic_buf_t \*buf);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是>0
 
 - [OUT] buf：graphic buffer
 
@@ -950,7 +950,7 @@ hb_mem_graphic_buf_t \*buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -997,7 +997,7 @@ int32_t hb_mem_free_buf_with_vaddr(uint64_t virt_addr);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围是>0
 
 ..
 
@@ -1007,7 +1007,7 @@ int32_t hb_mem_free_buf_with_vaddr(uint64_t virt_addr);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -1047,7 +1047,7 @@ hb_mem_common_buf_t \* out_buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况
 
@@ -1168,7 +1168,7 @@ hb_mem_graphic_buf_t \* out_buf);
 
 - HB_MEM_ERR_NOT_ALLOW：操作不允许
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 ..
 
@@ -1288,9 +1288,9 @@ share_client_cnt);
 
 【参数描述】
 
-- [IN] fd：buffer相关文件描述符，取值范围[0, )
+- [IN] fd：buffer相关文件描述符，取值范围>=0
 
-- [OUT] share_client_cnt：fd对应buffer的共享客户端的个数，取值范围[0, )
+- [OUT] share_client_cnt：fd对应buffer的共享客户端的个数，取值范围>=0
 
 ..
 
@@ -1300,7 +1300,7 @@ share_client_cnt);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -1368,9 +1368,9 @@ int32_t hb_mem_get_share_info_with_vaddr(uint64_t virt_addr, int32_t
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围>0
 
-- [OUT] share_client_cnt：fd对应buffer的共享客户端的个数，取值范围[0, )
+- [OUT] share_client_cnt：fd对应buffer的共享客户端的个数，取值范围>=0
 
 ..
 
@@ -1380,7 +1380,7 @@ int32_t hb_mem_get_share_info_with_vaddr(uint64_t virt_addr, int32_t
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -1425,9 +1425,9 @@ share_client_cnt, int64_t timeout);
 
 【参数描述】
 
-- [IN] fd：buffer相关文件描述符，取值范围[0, )
+- [IN] fd：buffer相关文件描述符，取值范围>=0
 
-- [IN] share_client_cnt：目标共享客户端的个数，取值范围[0, )
+- [IN] share_client_cnt：目标共享客户端的个数，取值范围>=0
 
 - [IN] timeout：超时时间（ms），<0：阻塞等待；=0：立即返回；>0：超时时间
 
@@ -1439,7 +1439,7 @@ share_client_cnt, int64_t timeout);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -1471,9 +1471,9 @@ int32_t share_client_cnt, int64_t timeout);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围>0
 
-- [IN] share_client_cnt：目标共享客户端的个数，取值范围[0, )
+- [IN] share_client_cnt：目标共享客户端的个数，取值范围>=0
 
 - [IN] timeout：超时时间（ms），<0：阻塞等待；=0：立即返回；>0：超时时间
 
@@ -1485,7 +1485,7 @@ int32_t share_client_cnt, int64_t timeout);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -1516,9 +1516,9 @@ int32_t hb_mem_create_buf_queue(hb_mem_buf_queue_t \*queue);
 
 【参数描述】
 
-- [IN] queue->count：内存队列元素数量，取值范围(0, ]
+- [IN] queue->count：内存队列元素数量，取值范围>0
 
-- [IN] queue->item_size：内存队列元素size，取值范围(0, ]
+- [IN] queue->item_size：内存队列元素size，取值范围>0
 
 - [OUT] queue->unique_id：内存队列标识符
 
@@ -1530,7 +1530,7 @@ int32_t hb_mem_create_buf_queue(hb_mem_buf_queue_t \*queue);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况
 
@@ -1612,7 +1612,7 @@ int32_t hb_mem_destroy_buf_queue(hb_mem_buf_queue_t \*queue);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_QUEUE_NOT_FOUND：无法找到指定的queue，请检查queue的参数是否正常
 
@@ -1656,7 +1656,7 @@ int32_t hb_mem_dequeue_buf(hb_mem_buf_queue_t \* queue, int32_t
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_QUEUE_NOT_FOUND：无法找到指定的queue，请检查queue的参数是否正常
 
@@ -1692,7 +1692,7 @@ const void \* buf);
 
 - [IN] queue：内存队列，参数应该非空
 
-- [IN] slot：内存队列元素索引，取值范围[0, )
+- [IN] slot：内存队列元素索引，取值范围>=0
 
 - [IN] buf：元素信息，大小为创建内存队列时指定的item_size，参数应该非空
 
@@ -1704,7 +1704,7 @@ const void \* buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_QUEUE_NOT_FOUND：无法找到指定的queue，请检查queue的参数是否正常
 
@@ -1752,7 +1752,7 @@ int32_t hb_mem_request_buf(hb_mem_buf_queue_t \* queue, int32_t
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_QUEUE_NOT_FOUND：无法找到指定的queue，请检查queue的参数是否正常
 
@@ -1798,7 +1798,7 @@ slot);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_QUEUE_NOT_FOUND：无法找到指定的queue，请检查queue的参数是否正常
 
@@ -1841,7 +1841,7 @@ int32_t hb_mem_cancel_buf(hb_mem_buf_queue_t \* queue, int32_t slot);
 
 - HB_MEM_ERR_UNKNOWN：未知的错误
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 ..
 
@@ -1867,7 +1867,7 @@ hb_mem_pool_t \* pool);
 
 【参数描述】
 
-- [IN] size：Memory pool的大小，取值范围(0, ]
+- [IN] size：Memory pool的大小，取值范围>0
 
 - [IN] flags：Memory pool的buffer属性，见 :ref:`Hbmem内存分配属性 <hbmem_alloc_att>`
 
@@ -1881,7 +1881,7 @@ hb_mem_pool_t \* pool);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况
 
@@ -1944,7 +1944,7 @@ int32_t hb_mem_pool_destroy(int32_t fd);
 
 【参数描述】
 
-- [IN] fd：Memory pool的文件描述符，取值范围[0, )
+- [IN] fd：Memory pool的文件描述符，取值范围>=0
 
 ..
 
@@ -1954,7 +1954,7 @@ int32_t hb_mem_pool_destroy(int32_t fd);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -1986,9 +1986,9 @@ hb_mem_common_buf_t \* buf);
 
 【参数描述】
 
-- [IN] fd：Memory pool的文件描述符，取值范围[0, )
+- [IN] fd：Memory pool的文件描述符，取值范围>=0
 
-- [IN] size：Buffer的大小，取值范围[0, )
+- [IN] size：Buffer的大小，取值范围>=0
 
 - [OUT] buf：common buffer
 
@@ -2000,7 +2000,7 @@ hb_mem_common_buf_t \* buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况
 
@@ -2031,7 +2031,7 @@ int32_t hb_mem_pool_free_buf(uint64_t virt_addr);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，取值范围(0, ]
+- [IN] virt_addr：虚拟地址，取值范围>0
 
 ..
 
@@ -2041,7 +2041,7 @@ int32_t hb_mem_pool_free_buf(uint64_t virt_addr);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -2072,7 +2072,7 @@ int32_t hb_mem_pool_get_info(int32_t fd, hb_mem_pool_t \* pool);
 
 【参数描述】
 
-- [IN] fd：Memory pool的文件描述符，取值范围[0, )
+- [IN] fd：Memory pool的文件描述符，取值范围>=0
 
 - [OUT] pool：memory pool信息
 
@@ -2084,7 +2084,7 @@ int32_t hb_mem_pool_get_info(int32_t fd, hb_mem_pool_t \* pool);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_POOL_DESTROYED：内存池已被销毁，建议检查代码逻辑
 
@@ -2114,9 +2114,9 @@ hb_mem_share_pool_t \* pool);
 
 【参数描述】
 
-- [IN] num：Memory share pool分配的buffer个数，取值范围(0, ]
+- [IN] num：Memory share pool分配的buffer个数，取值范围>0
 
-- [IN] size：Memory share pool分配的Buffer大小，取值范围(0, ]
+- [IN] size：Memory share pool分配的Buffer大小，取值范围>0
 
 - [IN] flags：Memory share pool的buffer属性，见 :ref:`Hbmem内存分配属性 <hbmem_alloc_att>`
 
@@ -2130,7 +2130,7 @@ hb_mem_share_pool_t \* pool);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况
 
@@ -2186,7 +2186,7 @@ int32_t hb_mem_share_pool_destroy(int32_t fd);
 
 【参数描述】
 
-- [IN] fd：Memory share pool的文件描述符，取值范围[0, )
+- [IN] fd：Memory share pool的文件描述符，取值范围>=0
 
 ..
 
@@ -2196,7 +2196,7 @@ int32_t hb_mem_share_pool_destroy(int32_t fd);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -2228,7 +2228,7 @@ hb_mem_common_buf_t \* buf);
 
 【参数描述】
 
-- [IN] fd：Memory share pool的文件描述符，取值范围[0, )
+- [IN] fd：Memory share pool的文件描述符，取值范围>=0
 
 - [OUT] buf：common buffer
 
@@ -2240,7 +2240,7 @@ hb_mem_common_buf_t \* buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况
 
@@ -2271,7 +2271,7 @@ int32_t hb_mem_share_pool_free_buf(uint64_t virt_addr);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，取值范围(0, ]
+- [IN] virt_addr：虚拟地址，取值范围>0
 
 ..
 
@@ -2281,7 +2281,7 @@ int32_t hb_mem_share_pool_free_buf(uint64_t virt_addr);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -2312,7 +2312,7 @@ int32_t hb_mem_share_pool_get_info(int32_t fd, hb_mem_share_pool_t * pool);
 
 【参数描述】
 
-- [IN] fd：Memory share pool的文件描述符，取值范围[0, )
+- [IN] fd：Memory share pool的文件描述符，取值范围>=0
 
 - [OUT] pool：memory share pool信息
 
@@ -2324,7 +2324,7 @@ int32_t hb_mem_share_pool_get_info(int32_t fd, hb_mem_share_pool_t * pool);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_POOL_DESTROYED：内存池已被销毁，建议检查代码逻辑
 
@@ -2354,7 +2354,7 @@ int32_t hb_mem_get_buf_type_with_vaddr(uint64_t virt_addr, hb_mem_buffer_type_t 
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围>0
 
 - [OUT] type：buffer类型
 
@@ -2366,7 +2366,7 @@ int32_t hb_mem_get_buf_type_with_vaddr(uint64_t virt_addr, hb_mem_buffer_type_t 
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -2407,7 +2407,7 @@ int32_t hb_mem_get_buf_type_and_buf_with_vaddr(uint64_t virt_addr, hb_mem_buffer
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围>0
 
 - [OUT] type：buffer类型
 
@@ -2423,7 +2423,7 @@ int32_t hb_mem_get_buf_type_and_buf_with_vaddr(uint64_t virt_addr, hb_mem_buffer
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -2467,13 +2467,13 @@ int32_t hb_mem_get_buffer_process_info(uint64_t virt_addr, int32_t * pid, int32_
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围>0
 
 - [IN] pid：进程pid数组，存储返回的进程pid
 
-- [IN] num：进程pid数组大小，取值范围(0, )
+- [IN] num：进程pid数组大小，取值范围>0
 
-- [OUT] ret_num：持有virt_addr对应buffer的进程个数，取值范围[0, )
+- [OUT] ret_num：持有virt_addr对应buffer的进程个数，取值范围>=0
 
 ..
 
@@ -2483,7 +2483,7 @@ int32_t hb_mem_get_buffer_process_info(uint64_t virt_addr, int32_t * pid, int32_
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -2526,13 +2526,13 @@ int32_t hb_mem_get_buffer_process_info_with_share_id(int32_t share_id, int32_t *
 
 【参数描述】
 
-- [IN] share_id：取值范围(0, )
+- [IN] share_id：取值范围>0
 
 - [IN] pid：进程pid数组，存储返回的进程pid
 
-- [IN] num：进程pid数组大小，取值范围(0, )
+- [IN] num：进程pid数组大小，取值范围>0
 
-- [OUT] ret_num：持有share_id对应buffer的进程个数，取值范围[0, )
+- [OUT] ret_num：持有share_id对应buffer的进程个数，取值范围>=0
 
 ..
 
@@ -2542,7 +2542,7 @@ int32_t hb_mem_get_buffer_process_info_with_share_id(int32_t share_id, int32_t *
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 ..
 
@@ -2583,9 +2583,9 @@ int32_t hb_mem_get_consume_info(int32_t fd, int32_t * share_consume_cnt);
 
 【参数描述】
 
-- [IN] fd：buffer fd，取值范围(0, )
+- [IN] fd：buffer fd，取值范围>0
 
-- [OUT] share_consume_cnt：buffer consume cnt，取值范围[0, )
+- [OUT] share_consume_cnt：buffer consume cnt，取值范围>=0
 
 ..
 
@@ -2595,7 +2595,7 @@ int32_t hb_mem_get_consume_info(int32_t fd, int32_t * share_consume_cnt);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -2636,9 +2636,9 @@ int32_t hb_mem_get_consume_info_with_vaddr(uint64_t virt_addr, int32_t * share_c
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围>0
 
-- [OUT] share_consume_cnt：buffer consume cnt，取值范围[0, )
+- [OUT] share_consume_cnt：buffer consume cnt，取值范围>=0
 
 ..
 
@@ -2648,7 +2648,7 @@ int32_t hb_mem_get_consume_info_with_vaddr(uint64_t virt_addr, int32_t * share_c
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -2690,11 +2690,11 @@ int32_t hb_mem_wait_consume_status(int32_t fd, int32_t share_consume_cnt, int64_
 
 【参数描述】
 
-- [IN] fd：buffer fd，取值范围(0, )
+- [IN] fd：buffer fd，取值范围>0
 
-- [IN] share_consume_cnt：buffer consume cnt，取值范围[0, )
+- [IN] share_consume_cnt：buffer consume cnt，取值范围>=0
 
-- [IN] timeout：超时时间，取值范围[0, )
+- [IN] timeout：超时时间，取值范围>=0
 
 ..
 
@@ -2704,7 +2704,7 @@ int32_t hb_mem_wait_consume_status(int32_t fd, int32_t share_consume_cnt, int64_
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -2749,11 +2749,11 @@ int32_t hb_mem_wait_consume_status_with_vaddr(uint64_t virt_addr, int32_t share_
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围>0
 
-- [IN] share_consume_cnt：consume cnt，取值范围[0, )
+- [IN] share_consume_cnt：consume cnt，取值范围>=0
 
-- [IN] timeout：超时时间，取值范围[0, )
+- [IN] timeout：超时时间，取值范围>=0
 
 ..
 
@@ -2763,7 +2763,7 @@ int32_t hb_mem_wait_consume_status_with_vaddr(uint64_t virt_addr, int32_t share_
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -2818,7 +2818,7 @@ int32_t hb_mem_inc_com_buf_consume_cnt(hb_mem_common_buf_t * buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 ..
 
@@ -2872,7 +2872,7 @@ int32_t hb_mem_inc_graph_buf_consume_cnt(hb_mem_graphic_buf_t * buf);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 ..
 
@@ -2912,7 +2912,7 @@ int32_t hb_mem_dec_consume_cnt(int32_t fd);
 
 【参数描述】
 
-- [IN] fd：buffer fd，取值范围(0, )
+- [IN] fd：buffer fd，取值范围>0
 
 ..
 
@@ -2922,7 +2922,7 @@ int32_t hb_mem_dec_consume_cnt(int32_t fd);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -2948,7 +2948,7 @@ int32_t hb_mem_dec_consume_cnt_with_vaddr(uint64_t virt_addr);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围>0
 
 ..
 
@@ -2958,7 +2958,7 @@ int32_t hb_mem_dec_consume_cnt_with_vaddr(uint64_t virt_addr);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -3001,11 +3001,11 @@ int32_t hb_mem_import_com_buf_with_paddr(uint64_t phys_addr,
 
 【参数描述】
 
-- [IN] phys_addr：需要import的buffer的地址，可以带偏移量，取值范围(0, )
+- [IN] phys_addr：需要import的buffer的地址，可以带偏移量，取值范围>0
 
-- [IN] size：import的buffer size，需要针对PAGE_SIZE对齐，取值范围(0, )
+- [IN] size：import的buffer size，需要针对PAGE_SIZE对齐，取值范围>0
 
-- [IN] flags：import的buffer flag，取值范围[0, )
+- [IN] flags：import的buffer flag，取值范围>=0
 
 - [OUT] buf：import返回的common buffer
 
@@ -3017,7 +3017,7 @@ int32_t hb_mem_import_com_buf_with_paddr(uint64_t phys_addr,
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况
 
@@ -3040,14 +3040,14 @@ int32_t hb_mem_import_com_buf_with_paddr(uint64_t phys_addr,
     {
         uint32_t size = 1024 * 8, out_size; // 8k
         uint64_t flags;
-        const char * lable = NULL;
+        const char * label = NULL;
         hbmem_addr_t start, vaddr;
         uint64_t paddr = 0;
         hb_mem_common_buf_t com_buf = {0, };
         hb_mem_common_buf_t out_buf = {0, };
 
         flags = BACKEND_TYPE(BACKEND_ION_CMA) | MEM_CACHEABLE;
-        vaddr = hbmem_alloc(size, flags, lable);
+        vaddr = hbmem_alloc(size, flags, label);
         hbmem_info(vaddr, &start, &out_size);
         paddr = hbmem_phyaddr(vaddr);
         hb_mem_get_com_buf_with_vaddr(vaddr, &com_buf);
@@ -3068,11 +3068,11 @@ int32_t hb_mem_dma_copy(uint64_t dst_vaddr, uint64_t src_vaddr, uint64_t size);
 
 【参数描述】
 
-- [IN] dst_vaddr：目的虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )
+- [IN] dst_vaddr：目的虚拟地址，可以是偏移后的虚拟地址，取值范围>0
 
-- [IN] src_vaddr：源虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )
+- [IN] src_vaddr：源虚拟地址，可以是偏移后的虚拟地址，取值范围>0
 
-- [IN] size：dma的内存大小，取值范围(0, )
+- [IN] size：dma的内存大小，取值范围>0
 
 ..
 
@@ -3082,7 +3082,7 @@ int32_t hb_mem_dma_copy(uint64_t dst_vaddr, uint64_t src_vaddr, uint64_t size);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -3149,7 +3149,7 @@ int32_t hb_mem_alloc_graph_buf_group(int32_t * w, int32_t * h, int32_t * format,
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况
 
@@ -3238,7 +3238,7 @@ int32_t hb_mem_import_graph_buf_group(hb_mem_graphic_buf_group_t * in_group, hb_
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况
 
@@ -3387,7 +3387,7 @@ int32_t hb_mem_get_graph_buf_group(int32_t fd, hb_mem_graphic_buf_group_t * buf_
 
 【参数描述】
 
-- [IN] fd：buffer fd，graphic buffer group中任意一个fd，取值范围(0, )
+- [IN] fd：buffer fd，graphic buffer group中任意一个fd，取值范围>0
 
 - [OUT] buf_group：通过fd获取到的graphic buffer group
 
@@ -3399,7 +3399,7 @@ int32_t hb_mem_get_graph_buf_group(int32_t fd, hb_mem_graphic_buf_group_t * buf_
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -3424,7 +3424,7 @@ int32_t hb_mem_get_graph_buf_group_with_vaddr(uint64_t virt_addr, hb_mem_graphic
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，graphic buffer group中任意一个虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )
+- [IN] virt_addr：虚拟地址，graphic buffer group中任意一个虚拟地址，可以是偏移后的虚拟地址，取值范围>0
 
 - [OUT] buf_group：通过虚拟地址获取到的graphic buffer group
 
@@ -3436,7 +3436,7 @@ int32_t hb_mem_get_graph_buf_group_with_vaddr(uint64_t virt_addr, hb_mem_graphic
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -3471,7 +3471,7 @@ int32_t hb_mem_inc_graph_buf_group_consume_cnt(hb_mem_graphic_buf_group_t * buf_
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 ..
 
@@ -3495,7 +3495,7 @@ hb_mem_graphic_buf_t * graph_buf, hb_mem_graphic_buf_group_t * graph_group);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围>0
 
 - [OUT] type：buffer类型
 
@@ -3513,7 +3513,7 @@ hb_mem_graphic_buf_t * graph_buf, hb_mem_graphic_buf_group_t * graph_group);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -3556,7 +3556,7 @@ label);
 
 【功能描述】
 
-分配hobot memory, 分配出地平线系统平台中物理连续的内存空间（兼容性接口，新功能开发时不建议使用）。
+分配hobot memory，分配出地平线系统平台中物理连续的内存空间（兼容性接口，新功能开发时不建议使用）。
 
 
 
@@ -3573,7 +3573,7 @@ label);
         uint32_t major, minor, patch;
         uint32_t size = 1024 * 8, i, out_size, size2; // 8k
         uint64_t flags = BACKEND_ION_CMA;
-        const char * lable = NULL;
+        const char * label = NULL;
         hbmem_addr_t dst_vaddr, src_vaddr, start, vaddr, vaddr2, vaddr_out;
         uint64_t paddr = 0;
         uint8_t *tmp_vaddr;
@@ -3582,7 +3582,7 @@ label);
         hb_mem_common_buf_t com_buf = {0, };
         flags = BACKEND_TYPE(BACKEND_ION_CMA) | MEM_CACHEABLE;
         hbmem_version(&major, &minor, &patch);
-        vaddr = hbmem_alloc(size, flags, lable);
+        vaddr = hbmem_alloc(size, flags, label);
         hbmem_info(vaddr, &start, &out_size);
         paddr = hbmem_phyaddr(vaddr);
         vaddr_out = hbmem_virtaddr(vaddr);
@@ -3598,8 +3598,8 @@ label);
         vaddr2 = hbmem_mmap(paddr, size, flags);
         hbmem_munmap(vaddr2);
         hbmem_free(vaddr);
-        dst_vaddr = hbmem_alloc(size, flags, lable);
-        src_vaddr = hbmem_alloc(size, flags, lable);
+        dst_vaddr = hbmem_alloc(size, flags, label);
+        src_vaddr = hbmem_alloc(size, flags, label);
         tmp_vaddr = (uint8_t *)src_vaddr;
         for (i = 0; i < size; i++) {
             tmp_vaddr[i] = value;
@@ -3860,7 +3860,7 @@ hbmem_version
 【函数声明】
 
 int32_t hbmem_version(uint32_t \*major, uint32_t \*minor, uint32_t
-\*patch);
+\*patch_version);
 
 【参数描述】
 
@@ -3868,7 +3868,7 @@ int32_t hbmem_version(uint32_t \*major, uint32_t \*minor, uint32_t
 
 - [OUT] minor：版本minor值
 
-- [OUT] patch：版本patch值
+- [OUT] patch_version：版本patch值
 
 ..
 
@@ -4085,7 +4085,7 @@ int32_t hb_mem_inc_user_consume_cnt(int32_t hb_fd);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -4189,7 +4189,7 @@ int32_t hb_mem_dec_user_consume_cnt(int32_t hb_fd);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -4214,7 +4214,7 @@ int32_t hb_mem_inc_user_consume_cnt_with_vaddr(uint64_t virt_addr);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围>0
 
 ..
 
@@ -4224,7 +4224,7 @@ int32_t hb_mem_inc_user_consume_cnt_with_vaddr(uint64_t virt_addr);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -4249,7 +4249,7 @@ int32_t hb_mem_dec_user_consume_cnt_with_vaddr(uint64_t virt_addr);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围(0, )
+- [IN] virt_addr：虚拟地址，可以是偏移后的虚拟地址，取值范围>0
 
 ..
 
@@ -4259,7 +4259,7 @@ int32_t hb_mem_dec_user_consume_cnt_with_vaddr(uint64_t virt_addr);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）
 
@@ -4300,7 +4300,7 @@ int32_t hb_mem_set_buf_rw_permission(int32_t fd, int64_t owner_flags, int64_t gr
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -4384,7 +4384,7 @@ int32_t hb_mem_set_buf_gid(int32_t fd, gid_t hb_gid);
 
 - HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
 
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志信息检查输入参数的有效性
 
 - HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息
 
@@ -4444,274 +4444,6 @@ int32_t hb_mem_set_buf_gid(int32_t fd, gid_t hb_gid);
 
         return 0;
     }
-
-
-hb_mem_get_heap_size
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-【函数声明】
-
-int32_t hb_mem_get_heap_size(uint64_t flag, uint64_t \*size);
-
-【参数描述】
-
-- [IN] flag: buffer属性，见 :ref:`Hbmem内存分配属性 <hbmem_alloc_att>`
-
-- [OUT] size: heap的总大小
-
-..
-
-【返回值】
-
-- 0：成功
-
-- HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
-
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
-
-..
-
-【功能描述】
-
-通过heap flag获取指定heap的size总大小。
-
-
-.. _hb_mem_get_heap_size:
-
-【示例代码】
-
-.. code:: c
-
-    int main(int argc, char *argv[])
-    {
-        uint64_t flag = HB_MEM_USAGE_PRIV_HEAP_DMA;
-        uint64_t size;
-
-        ret = hb_mem_module_open();
-        if (ret != 0) {
-            printf("hb_mem_module_open failed\n");
-            return ret;
-        }
-
-        ret = hb_mem_get_heap_size(flag, &size);
-        if (ret != 0) {
-            printf("hb_mem_get_heap_size failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_module_close();
-        if (ret != 0) {
-            printf("hb_mem_module_close failed\n");
-            return ret;
-        }
-    }
-
-
-hb_mem_scatter_alloc_com_buf_with_label
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-【函数声明】
-
-int32_t hb_mem_scatter_alloc_com_buf_with_label(uint64_t* sizes, int64_t* flags, uint32_t num, const char* label, bool shared, hb_mem_common_buf_t * buf);
-
-【参数描述】
-
-- [IN] sizes: buffer大小数组
-
-- [IN] flags: buffer属性数组，见 :ref:`Hbmem内存分配属性 <hbmem_alloc_att>`
-
-- [IN] num: scatter buffer数量，取值范围 [1,1]
-
-- [IN] label: 字符串以标识该内存空间
-
-- [IN] shared: 是否共享
-
-- [OUT] buf: 分配得到的common buffer
-
-..
-
-【返回值】
-
-- 0：成功
-
-- HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
-
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
-
-- HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况
-
-- HB_MEM_ERR_TOO_MANY_FD：文件句柄个数超过上限，无法分配更多文件句柄，建议使用ulimit增加用户可打开的文件句柄上限
-
-..
-
-【功能描述】
-
-申请指定大小内存，或者import对应buffer。在shared为false时，只申请内存；在shared为true时，如果对应label已经存在buffer与之关联则执行内存共享，否则执行内存申请
-
-
-.. _hb_mem_scatter_alloc_com_buf_with_label:
-
-【示例代码】
-
-.. code:: c
-
-    int main(int argc, char *argv[])
-    {
-        uint64_t sizes[2];
-        int64_t flags[2];
-        uint32_t num;
-        const char *test_label = "horizon";
-        hb_mem_common_buf_t buf = {0, };
-        bool shared;
-
-        ret = hb_mem_module_open();
-        if (ret != 0) {
-            printf("hb_mem_module_open failed\n");
-            return ret;
-        }
-
-        shared = false;
-        num = 1;
-        sizes[0] = 64 * 1024;
-        flags[0] = HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN;
-
-        ret = hb_mem_scatter_alloc_com_buf_with_label(sizes, flags, num, test_label, shared, &buf);
-        if (ret != 0) {
-            printf("hb_mem_scatter_alloc_com_buf_with_label failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_free_buf(buf.fd);
-        if (ret != 0) {
-            printf("hb_mem_free_buf failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-
-        ret = hb_mem_module_close();
-        if (ret != 0) {
-            printf("hb_mem_module_close failed\n");
-            return ret;
-        }
-    }
-
-
-hb_mem_get_buffer_process_cons_info_with_share_id
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-【函数声明】
-
-int32_t hb_mem_get_buffer_process_cons_info_with_share_id(int32_t share_id, int32_t * hb_pid, int32_t * cnt, int32_t num, int32_t * ret_num);
-
-【参数描述】
-
-- [IN] share_id: buffer的share id，取值范围(0, )
-
-- [OUT] hb_pid: 持有指定buffer consume cnt的进程ID
-
-- [OUT] cnt: 持有指定buffer consume cnt的值
-
-- [IN] num: 期望获取的进程数量，取值范围[1:16]
-
-- [OUT] ret_num: 实际持有consume cnt的进程数量
-
-..
-
-【返回值】
-
-- 0：成功
-
-- HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
-
-- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
-
-..
-
-【功能描述】
-
-根据输入buffer的share id，获取持有该buffer的consume cnt的进程信息与对应count值
-
-.. _hb_mem_get_buffer_process_cons_info_with_share_id:
-
-【示例代码】
-
-.. code:: c
-
-    int main(int argc, char *argv[])
-    {
-        uint64_t size = 64 * 1024;
-        int64_t flags = HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN;
-        hb_mem_common_buf_t com_buf = {0, };
-        hb_mem_common_buf_t out_buf = {0, };
-        int32_t hb_pid[16] = {0};
-        int32_t cnt[16] = {0};
-        int32_t ret_num = -1;
-
-        ret = hb_mem_module_open();
-        if (ret != 0) {
-            printf("hb_mem_module_open failed\n");
-            return ret;
-        }
-
-        ret = hb_mem_alloc_com_buf(size, flags, &com_buf);
-        if (ret != 0) {
-            printf("hb_mem_alloc_com_buf failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_import_com_buf(&com_buf, &out_buf);
-        if (ret != 0) {
-            printf("hb_mem_import_com_buf failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_inc_com_buf_consume_cnt(&com_buf);
-        if (ret != 0) {
-            printf("hb_mem_inc_com_buf_consume_cnt failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_get_buffer_process_cons_info_with_share_id(com_buf.share_id, hb_pid, cnt, 16, &ret_num);
-        if (ret != 0) {
-            printf("hb_mem_get_buffer_process_cons_info_with_share_id failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_dec_consume_cnt(com_buf.fd);
-        if (ret != 0) {
-            printf("hb_mem_dec_consume_cnt failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_free_buf(out_buf.fd);
-        if (ret != 0) {
-            printf("hb_mem_free_buf import buffer failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_free_buf(com_buf.fd);
-        if (ret != 0) {
-            printf("hb_mem_free_buf alloca buffer failed\n");
-            hb_mem_module_close();
-            return ret;
-        }
-
-        ret = hb_mem_module_close();
-        if (ret != 0) {
-            printf("hb_mem_module_close failed\n");
-            return ret;
-        }
-    }
-
 
 
 Hbmem返回值
@@ -4797,8 +4529,8 @@ Hbmem内存分配属性
 |                                      |                                                                                |
 |                                      | 不影响内存分配，用于debug信息                                                  |
 +--------------------------------------+--------------------------------------------------------------------------------+
-| HB_MEM_USAGE_HW_STITCH               | 表明该内存用于stitch相关模块，不影响内存分配，用于debug信息                    |
-|                                      |                                                                                |
+| HB_MEM_USAGE_HW_STITCH               | 表明该内存用于stitch相关模块，不影响内存分配，用于debug信息。                  |
+|                                      | J6B 不支持stitch功能，此属性仅作兼容保留。                                     |
 |                                      |                                                                                |
 +--------------------------------------+--------------------------------------------------------------------------------+
 | HB_MEM_USAGE_HW_OPTICAL_FLOW         | 表明该内存用于optical flow相关模块，不影响内存分配，用于debug信息              |
@@ -4819,9 +4551,11 @@ Hbmem内存分配属性
 +--------------------------------------+--------------------------------------------------------------------------------+
 | HB_MEM_USAGE_HW_IPC                  | 表明该内存用于ipc相关模块，不影响内存分配，用于debug信息                       |
 +--------------------------------------+--------------------------------------------------------------------------------+
-| HB_MEM_USAGE_HW_PCIE                 | 表明该内存用于PCIe相关模块，不影响内存分配，用于debug信息                      |
+| HB_MEM_USAGE_HW_PCIE                 | 表明该内存用于PCIe相关模块，不影响内存分配，用于debug信息。                    |
+|                                      | J6B 不支持 PCIe功能，此属性仅作兼容保留。                                      |
 +--------------------------------------+--------------------------------------------------------------------------------+
-| HB_MEM_USAGE_HW_YNR                  | 表明该内存用于YNR相关模块，不影响内存分配，用于debug信息                       |
+| HB_MEM_USAGE_HW_YNR                  | 表明该内存用于YNR相关模块，不影响内存分配，用于debug信息。                     |
+|                                      | J6B 不支持 YNR功能，此属性仅作兼容保留。                                       |
 +--------------------------------------+--------------------------------------------------------------------------------+
 | HB_MEM_USAGE_HW_MASK                 | 用于获取硬件相关属性的掩码，该掩码下的属性互斥，从上到下优先                   |
 |                                      |                                                                                |
@@ -4864,7 +4598,7 @@ Hbmem内存分配属性
 +--------------------------------------+--------------------------------------------------------------------------------+
 | HB_MEM_USAGE_PRIV_HEAP_DMA           | 指定从DMA heap分配内存                                                         |
 +--------------------------------------+--------------------------------------------------------------------------------+
-| HB_MEM_USAGE_PRIV_HEAP_RESERVERD     | 指定从Carveoutheap分配内存，第一个是原始定义(兼容客户已使用的枚举)，           |
+| HB_MEM_USAGE_PRIV_HEAP_RESERVERD     | 指定从Carveout heap分配内存，第一个是原始定义(兼容客户已使用的枚举)，          |
 |                                      |                                                                                |
 | /HB_MEM_USAGE_PRIV_HEAP_RESERVED     | 第二个是最新定义，建议使用第二个                                               |
 +--------------------------------------+--------------------------------------------------------------------------------+
@@ -4965,3 +4699,8 @@ Hbmem graphic buffer支持format列表。
 +----------------------------+-------+-------------------------------------------------------------------------------------+
 | MEM_PIX_FMT_TOTAL          | 36    | total format count                                                                  |
 +----------------------------+-------+-------------------------------------------------------------------------------------+
+
+
+注意点
+----------------
+1. BPU需要指定从carveout heap或者cma heap上分配内存，在调用libhbmem的内存申请接口时，flags的入参中需要添加HB_MEM_USAGE_PRIV_HEAP_RESERVERD。

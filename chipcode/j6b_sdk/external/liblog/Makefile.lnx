@@ -1,4 +1,8 @@
 include Makefile.in
+CXXLDFLAGS := ${LDFLAGS}
+ifneq (${ROOTFS_LIBCPP_MAKEFILE_PATH},)
+include ${ROOTFS_LIBCPP_MAKEFILE_PATH}/Makefile.libcpp
+endif
 $(shell mkdir -p ${MODULE_OUT_DIR})
 
 ALOG_VERSION_MAJOR := 1
@@ -46,7 +50,7 @@ $(SHELL_OBJS): $(SHELL_SRCS)
 
 $(SHELL_OBJECT): $(SHELL_OBJS)
 	@echo CXX $@
-	$(Q)$(CXX) -o $@ $(CXXFLAGS) $(LDFLAGS) $(INCS) $^
+	$(Q)$(CXX) -o $@ $(CXXFLAGS) $(INCS) $^ $(CXXLDFLAGS)
 
 logcat:
 	make all -C logcat

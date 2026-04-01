@@ -62,8 +62,8 @@ struct service_context_t {
 };
 
 static struct service_context_t g_ctx {
-    .package_size=SMP_4KB_LEN,
-    .ipcfhal_config=SMP_CFG_FILE,
+    SMP_4KB_LEN,
+    SMP_CFG_FILE
 };
 
 static bool flag_initialized_tx = false;
@@ -71,11 +71,11 @@ static bool flag_initialized = false;
 static ipcfhal_chan_t ipcf_generic_ch;
 static ipcfhal_chan_t ipcf_generic_ch_tx;
 
-static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
+static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, uint32_t len)
 {
     int retry_count = 5;
 
-    while((hb_ipcfhal_send(data, len, channel) != len) && (retry_count-- > 0))
+    while((hb_ipcfhal_send(data, len, channel) != static_cast<int32_t>(len)) && (retry_count-- > 0))
     {
         sleep(SMP_SLEEP_1S);
     }
@@ -97,7 +97,7 @@ namespace Executable
     class App
     {
     public:
-        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mDidF012(root_ctx),mDidF194(root_ctx),mDidF195(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerKeyOffOn(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx})
+        explicit App(const ara::core::StringView& root_ctx) :mMyReadWrite{root_ctx},mDidF012{root_ctx},mDidF194{root_ctx},mDidF195{root_ctx},mEcuResetHandlerHard{root_ctx},mEcuResetHandlerKeyOffOn{root_ctx},mSecurityAccessAppl{ara::core::String{root_ctx}}
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -105,13 +105,13 @@ namespace Executable
         void Init() const
         {
             printf("[INFO] Initializing application\n");
-            mMyReadWrite.Offer();
-            mDidF012.Offer();
-            mDidF194.Offer();
-            mDidF195.Offer();
-            mEcuResetHandlerHard.Offer();
-            mEcuResetHandlerKeyOffOn.Offer();
-			mSecurityAccessAppl.Offer();
+            static_cast<void>(mMyReadWrite.Offer());
+            static_cast<void>(mDidF012.Offer());
+            static_cast<void>(mDidF194.Offer());
+            static_cast<void>(mDidF195.Offer());
+            static_cast<void>(mEcuResetHandlerHard.Offer());
+            static_cast<void>(mEcuResetHandlerKeyOffOn.Offer());
+            static_cast<void>(mSecurityAccessAppl.Offer());
             printf("[INFO] Service offered\n");
         }
 
@@ -224,7 +224,7 @@ bool initialize_ipc()
 int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
     
     // 1. Send the request to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), request_msg.size());
+    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<uint32_t>(request_msg.size()));
     if (send_ret < 0) {
         printf(" send to MCU failed!\n");
         return -1; 
@@ -232,7 +232,7 @@ int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<ui
 
     // 2. Wait for the response from MCU
     int32_t timeout_ms = RES_TIMEOUT_VAL;
-    int recv_ret = hb_ipcfhal_recv(response_msg.data(), response_msg.size(), timeout_ms, &ipcf_generic_ch);
+    int recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<uint32_t>(response_msg.size()), timeout_ms, &ipcf_generic_ch);
   
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
      {
@@ -256,7 +256,7 @@ int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<ui
 int ipc_send_msg(const std::vector<uint8_t>& transmit_msg) 
 {
     // Send the message to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), transmit_msg.size());
+    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), static_cast<uint32_t>(transmit_msg.size()));
     if (send_ret < 0) {
         printf(" send to MCU failed!\n");
         return -1; 
@@ -274,7 +274,7 @@ int ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms)
     // Ensure buffer has the requested capacity
     buf.resize(max_len);
 
-    int recv_ret = hb_ipcfhal_recv(buf.data(), max_len, timeout_ms, &ipcf_generic_ch);
+    int recv_ret = hb_ipcfhal_recv(buf.data(), static_cast<uint32_t>(max_len), timeout_ms, &ipcf_generic_ch);
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0) {
         printf("ipc_receive_msg: recv failed: %d\n", recv_ret);
        

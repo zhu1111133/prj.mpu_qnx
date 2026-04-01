@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***
  *                     COPYRIGHT NOTICE
  *            Copyright (C) 2023 -2023 Horizon Robotics, Inc.
@@ -40,34 +41,6 @@ extern "C" {
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int32_t hb_powerctl_reboot(uint32_t cmd, char *arg);
 
-
-/* For client */
-#define PWR_CLIENT_MAGIC (0xdeeaf051)
-#define PWR_CLIENT_VERSION (0x0)
-
-typedef enum {
-    PWR_ACT_SUSPEND,
-    PWR_ACT_RESUME,
-} pwr_act_t;
-
-struct pwr_client_notify_msg {
-    const uint32_t magic;
-    const uint32_t version;
-    pwr_act_t action;
-};
-
-struct pwr_client_status {
-    int32_t status;
-};
-
-typedef int32_t (*hb_pwr_callback_t) (pwr_act_t act, void *arg);
-
-struct hb_power_cb_handle;
-
-struct hb_power_cb_handle *hb_powerctl_register_notify(
-    hb_pwr_callback_t cb, void *arg);
-
-void hb_powerctl_unregister_notify(struct hb_power_cb_handle *handle);
 
 #ifdef __cplusplus
 }

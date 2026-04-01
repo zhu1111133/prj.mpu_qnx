@@ -207,6 +207,15 @@ static int hb_stl_wwdt_keyreg_check()
 	return (0 == hb_wwdt_keyreg_check()) ? XTSTL_PASS : XTSTL_FAIL;
 }
 
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+static __attribute__((noinline, optnone)) int hb_xtstl_vec_reg_csrparity()
+{
+	int64_t val = 0;
+	xb_int64 v = IVP_LSN_4X64_I(&val, 0);
+	return xtstl_vec_reg_csrparity();
+}
+#endif
+
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_STMT_01
@@ -265,14 +274,22 @@ static void stl_loop()
 	STL_CASE(0, xtstl_dtag_prot(), EventIdXtstl_dtagprotErr);
 	STL_CASE(0, xtstl_dram_prot(dram0_test_buf, XTSTL_DRAM0_BUF_BYTES), EventIdXtstl_dramprot0Err);
 #endif
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	STL_CASE(0, xtstl_loadstore(dram0_test_buf), EventIdXtstl_loadstore0Err);
+#else
 	STL_CASE(1, xtstl_loadstore(dram0_test_buf), EventIdXtstl_loadstore0Err);
+#endif
 	STL_CASE(1, xtstl_sg(dram0_test_buf), EventIdXtstl_sg0Err);
 	STL_CASE(0, xtstl_sg_ecc_enc(dram0_test_buf), EventIdXtstl_sgeccenc0Err);
 #if 0
 	// This testcase will trigger corrected ecc error 16
 	STL_CASE(0, xtstl_dram_prot(dram1_test_buf, XTSTL_DRAM1_BUF_BYTES), EventIdXtstl_dramprot1Err);
 #endif
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	STL_CASE(0, xtstl_loadstore(dram1_test_buf), EventIdXtstl_loadstore1Err);
+#else
 	STL_CASE(1, xtstl_loadstore(dram1_test_buf), EventIdXtstl_loadstore1Err);
+#endif
 	STL_CASE(1, xtstl_sg(dram1_test_buf), EventIdXtstl_sg1Err);
 	STL_CASE(0, xtstl_sg_ecc_enc(dram1_test_buf), EventIdXtstl_sgeccenc1Err);
 	STL_CASE(0, xtstl_externint(sysram_test_buf, externint_ex_ops_en), EventIdXtstl_externintErr);
@@ -301,7 +318,7 @@ static void stl_loop()
 #endif
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	STL_CASE(0, xtstl_ar_reg_csrparity(), EventIdXtstl_ar_reg_csrparityErr);
-	STL_CASE(0, xtstl_vec_reg_csrparity(), EventIdXtstl_vec_reg_csrparityErr);
+	STL_CASE(0, hb_xtstl_vec_reg_csrparity(), EventIdXtstl_vec_reg_csrparityErr);
 #endif
 	STL_CASE(0, xtstl_csrparity(), EventIdXtstl_csrparityErr);
 	STL_CASE(0, xtstl_wwdt(), EventIdXtstl_wwdtErr);

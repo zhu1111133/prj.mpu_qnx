@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -437,6 +438,7 @@ int32_t camera_deserial_config_parse(deserial_handle_st *hdes, deserial_info_t *
 		cam_dbg("deserial %s link_map 0x%x as default 0x%x\n",
 			cfg->name, link_mask, cfg->link_map);
 	}
+	des_if->link_map = cfg->link_map;
 	for (i = 0; i < DES_CSI_NUM_MAX; i++) {
 		des_if->deserial_csi[i] = DES_LINK_MAP_CSI(cfg->link_map, (uint32_t)i);
 	}

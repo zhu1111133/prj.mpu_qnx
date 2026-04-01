@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="1.7. FAQ" href="../j6_media_debug_camera_user_guide_faq_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -330,8 +330,6 @@
             </nav>
         </li>
         <li class="md-nav__item"><a href="#test-methods" class="md-nav__link">1.6.6.4. Test Methods</a>
-        </li>
-        <li class="md-nav__item"><a href="#notes" class="md-nav__link">1.6.6.5. Notes</a>
         </li></ul>
             </nav>
         </li>
@@ -419,7 +417,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -454,14 +452,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -500,8 +505,6 @@
             </nav>
         </li>
         <li class="md-nav__item"><a href="#test-methods" class="md-nav__link">1.6.6.4. Test Methods</a>
-        </li>
-        <li class="md-nav__item"><a href="#notes" class="md-nav__link">1.6.6.5. Notes</a>
         </li></ul>
             </nav>
         </li>
@@ -726,12 +729,12 @@ printf("updated loop %d good_mask 0x%x\n", loop, good_mask);
 <h3 id="changes-to-new-module-supports"><span class="section-number">1.6.6.3.5. </span>Changes to New Module Supports<a class="headerlink" href="#changes-to-new-module-supports" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p>Old Version (using sensor configurations without <cite>std</cite> suffix, only for reference, not recommended)</p>
-<p><a class="reference internal" href="../../../_images/image1116.png"><img alt="image1" src="../../../_images/image1116.png" style="width: 6in; height: 6in;"/></a></p>
+<p><img alt="image1" src="../../../_images/image1111.png"/></p>
 <p>When initializing deserializers in the sensor library, skip the IIC devices that fail during IIC writing and record the corresponding deserializer link, ultimately disabling that link.</p>
 </li>
 <li><p>New Version (modifications in the deserializer driver with sensor configurations using <cite>std</cite> suffix):
-<a class="reference internal" href="../../../_images/image1121.png"><img alt="image2" src="../../../_images/image1121.png" style="width: 6in; height: 6in;"/></a></p>
-<p>For example, in the deserializer MAX96712, the <cite>max96712_link_enable</cite> is added. If the link lock check fails, restore the opertion that the link enables register to its previous value.</p>
+<img alt="image2" src="../../../_images/image1121.png"/></p>
+<p>For example, in the deserializer MAX96712, the <cite>max96712_link_enable</cite> is added. If the link lock check fails, restore the operation that the link enabled register to its previous value.</p>
 </li>
 </ul>
 </section>
@@ -750,9 +753,6 @@ printf("updated loop %d good_mask 0x%x\n", loop, good_mask);
 <blockquote>
 <div><p>Add a reset (recovery) mechanism to the above faulty startup case, then connect the 1 channel of X3C after the system starts running to see if it can resume streaming.</p>
 </div></blockquote>
-</section>
-<section id="notes">
-<h2 id="notes"><span class="section-number">1.6.6.5. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
 </section>
 </section>
 
@@ -803,7 +803,7 @@ printf("updated loop %d good_mask 0x%x\n", loop, good_mask);
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

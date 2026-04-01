@@ -34,8 +34,8 @@ const std::string UPDATE_FILE = std::string(UCM_DIR.c_str()) + "/app_1.zip";
 const std::string UCM_MANIFEST_NAME = "manifest.json";
 const std::string MANIFEST_FILE = UCM_WORK_DIRECTORY + "/" + UCM_MANIFEST_NAME;
 
-const std::string CLONE_ZIP = std::string(BACKUP_UCM_DIR.c_str()) + "/clone.zip";
-
+const std::string CLONE_ZIP = std::string(UCM_DIR.c_str()) + "/pkg/artefact_0/clone.zip";
+// const std::string CLONE_ZIP = std::string(BACKUP_UCM_DIR.c_str()) + "/clone.zip";
 const std::string KEY_UPDATE_MAINIFEST = "update_manifest";
 const std::string KEY_ACTION = "action";
 const std::string VALUE_ACTION_CLONE = "clone";

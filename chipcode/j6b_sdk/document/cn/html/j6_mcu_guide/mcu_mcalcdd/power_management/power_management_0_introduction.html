@@ -62,10 +62,10 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
-    <link rel="next" title="3.25.2. 集成指导" href="power_management_2_integration.html" />
+    <link rel="next" title="3.25.2. 应用程序接口" href="power_management_1_api_v2.html" />
     <link rel="prev" title="3.25. 电源管理用户手册" href="index.html" />
   
    
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -447,7 +447,14 @@
     <li class="md-nav__item">
     
     
-      <a href="power_management_2_integration.html" class="md-nav__link">3.25.2. 集成指导</a>
+      <a href="power_management_1_api_v2.html" class="md-nav__link">3.25.2. 应用程序接口</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="power_management_2_integration.html" class="md-nav__link">3.25.3. 集成指导</a>
       
     
     </li></ul>
@@ -467,6 +474,13 @@
       
     
     </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
     
     </li></ul>
     
@@ -520,6 +534,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -559,9 +587,9 @@
 具体包括：</p>
 <ul class="simple">
 <li><p>电源相关寄存器操作：pmu/clock/reset等芯片power相关的寄存器操作。</p></li>
-<li><p>Main域电源管理：包括控制main domain on/off/reboot/suspend/resume等。</p></li>
+<li><p>Main域电源管理：包括控制main domain on/off。</p></li>
 <li><p>SCMI service：与A核通讯并给main domain提供Power相关的控制。</p></li>
-<li><p>整机重启/关机/休眠唤醒的控制。</p></li>
+<li><p>整机重启/关机的控制。</p></li>
 </ul>
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.25.1.1. </span>范围<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
@@ -644,12 +672,12 @@
             </a>
           
           
-            <a href="power_management_2_integration.html" title="3.25.2. 集成指导"
+            <a href="power_management_1_api_v2.html" title="3.25.2. 应用程序接口"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.25.2. </span>集成指导 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.25.2. </span>应用程序接口 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

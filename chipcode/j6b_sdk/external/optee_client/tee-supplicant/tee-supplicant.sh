@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/zsh
 
 param=""
 
@@ -13,5 +13,5 @@ if cat "/proc/cmdline" | grep -q "dm-verity" && [ $((("0x$(provision_tool --debu
 	type=""
 fi
 
-/usr/sbin/tee-supplicant${type} ${param}
+/usr/sbin/tee-supplicant${type} ${(z)param}
 

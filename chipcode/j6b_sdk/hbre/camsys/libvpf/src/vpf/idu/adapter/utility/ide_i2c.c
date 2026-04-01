@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***
  *                     COPYRIGHT NOTICE
  *            Copyright (C) 2019 -2023, Horizon Robotics Co., Ltd.
@@ -49,9 +50,9 @@ int32_t ide_i2c_init(int32_t bus)
 #endif
 	if(ide_fd[bus] <= 0) {
 #ifdef __QNX__
-		snprintf(str, sizeof(str), "/dev/i2c%d", bus);
+		(void)snprintf(str, sizeof(str), "/dev/i2c%d", bus);
 #else
-		snprintf(str, sizeof(str), "/dev/i2c-%d", bus);
+		(void)snprintf(str, sizeof(str), "/dev/i2c-%d", bus);
 #endif
 		ide_fd[bus]= open(str, O_RDWR);
 		if(ide_fd[bus] < 0) {

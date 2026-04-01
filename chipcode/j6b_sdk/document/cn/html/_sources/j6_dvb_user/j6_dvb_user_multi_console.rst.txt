@@ -17,7 +17,7 @@ SecureCRT
 
 2) 在protocol下拉菜单中选择serial；
 
-3) 选择port口为板子连接到电脑上的com口，可在设备管理器中查看，波特率选择921600；板子连接到电脑后通常识别为4个COM口，acore串口对应第三个，mcu串口对应第四个；
+3) 选择port口为板子连接到电脑上的com口，可在设备管理器中查看，波特率选择921600；板子连接到电脑后通常识别为4个COM口，Acore串口对应第三个，mcu串口对应第四个；
 
 4) 连接登录。
 
@@ -28,7 +28,7 @@ Minicom
 
 .. code:: shell
 
-        minicom -b 921600 –D /dev/tty*
+        minicom -b 921600 -D /dev/tty*
 
 Picocom
 ^^^^^^^^^^

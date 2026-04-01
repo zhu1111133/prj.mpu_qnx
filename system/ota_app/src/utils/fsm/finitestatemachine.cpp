@@ -29,7 +29,7 @@ namespace swupdate
 {
 namespace fsm
 {
-constexpr static const FiniteStateMachine::state_tuple states_table[FiniteStateMachine::input_size][FiniteStateMachine::state_size] =
+constexpr FiniteStateMachine::state_tuple states_table[FiniteStateMachine::input_size][FiniteStateMachine::state_size] =
     {
 
 };

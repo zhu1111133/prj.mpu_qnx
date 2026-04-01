@@ -21,7 +21,6 @@ import logging
 from parse_env import env_setup
 from hb_sec import nor_img_sec
 
-
 # KMS integration imports (only if KMS is enabled)
 KMS_AVAILABLE = False
 if os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n').lower() == 'y':
@@ -34,9 +33,9 @@ if os.getenv('PART_BUILD_WITH_KMS_KEYS', 'n').lower() == 'y':
         KMS_AVAILABLE = True
     except ImportError as e:
         logging.warning("KMS module not available: %s", e)
-
 g_env = env_setup()
 g_sec_env = env_setup("ENV_SECURE_CONFIG_FILE")
+
 
 
 def parse_number(string):
@@ -208,10 +207,10 @@ class IMAGE_HEADER(object):
                 except Exception as e:
                     debug_log(f"[KMS OFF ERROR] Failed to load local key from {header_key_file}: {e}")
                     raise HBImgError(f"Local key loading failed for {conf['base_name']}: {e}")
-    # with open(part_key_file, "rb") as f:
-    #     part_key = f.read()
-    #     self.part_key = \
-    #         serialization.load_pem_private_key(part_key, password=None)
+        # with open(part_key_file, "rb") as f:
+        #     part_key = f.read()
+        #     self.part_key = \
+        #         serialization.load_pem_private_key(part_key, password=None)
 
     def encrypt_img(self, input_file,
                     file_len, algorithm,

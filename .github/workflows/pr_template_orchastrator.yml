@@ -12,7 +12,7 @@ jobs:
     runs-on: cx-mpc4
     env:
       DOCS_PATTERN: '\.(md|rst|adoc|txt)$|(^|/)docs?/|(^|/)(README|CONTRIBUTING|CHANGELOG|CODE_OF_CONDUCT)\.md$'
-      DOCS_HEADING: "## 👀 Review Protocol for Requirement and Implementation PRs"
+      DOCS_HEADING: "## 👀 Review Protocol for Requirement, SW-Architecture, and Design Implementation PRs"
 
     steps:
       - name: 📂 Get list of changed files (API way)

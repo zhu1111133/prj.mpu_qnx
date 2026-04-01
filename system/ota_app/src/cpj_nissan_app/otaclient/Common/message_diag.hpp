@@ -54,6 +54,7 @@ public:
         : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagRequestDownload)}
         , m_fileSize{0}
         , m_filepath{""}
+        , m_startAddress{0}
 
     {
     }
@@ -75,9 +76,19 @@ public:
         m_fileSize = filesize;
     }
 
+    UInt64 startAddress() const
+    {
+        return m_startAddress;
+    }
+    void setStartAddress(UInt64 startAddress)
+    {
+        m_startAddress = startAddress;
+    }
+
 private:
     UInt64 m_fileSize;
     String m_filepath;
+    UInt64 m_startAddress;
 };
 
 class DiagRequestFileReq : public MessageDiag /*PRQA S 0204 EOF*/
@@ -297,9 +308,10 @@ private:
 class DiagRequestDownloadRes : public MessageDiag
 {
 public:
-    DiagRequestDownloadRes()
+    DiagRequestDownloadRes(UInt64 startAddress = 0)
         : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestDownload)}
         , m_filepath{""}
+        , m_startAddress{startAddress}
 
     {
     }
@@ -312,8 +324,14 @@ public:
         m_filepath = filepath;
     }
 
+    UInt64 startAddress() const
+    {
+        return m_startAddress;
+    }
+
 private:
     String m_filepath;
+    UInt64 m_startAddress;
 };
 
 
@@ -397,6 +415,32 @@ public:
     }
 
 private:
+};
+
+class DiagGetVehicleStatusReq : public MessageDiag
+{
+public:
+    DiagGetVehicleStatusReq()
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagVehicleStatusCheck)}
+    {
+    }
+    ~DiagGetVehicleStatusReq() override = default;
+};
+
+class DiagGetVehicleStatusRes : public MessageDiag
+{
+public:
+    explicit DiagGetVehicleStatusRes(Bool vehicleStatus)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagVehicleStatusCheck)}
+        , m_vehicleStatus{vehicleStatus}
+    {
+    }
+    Bool getVehicleStatus() const
+    {
+        return m_vehicleStatus;
+    }
+private:
+    Bool m_vehicleStatus{false};
 };
 
 class STMDiagUpgradeStartRes : public MessageDiag

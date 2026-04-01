@@ -33,7 +33,7 @@ namespace otaclient
 inline DaGetResultInd::DaGetResultDef upgradeResultType2DaResult(swupdate::com::UpgradeResultType upgradeResult, bool enableRollback)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static const Map<swupdate::com::UpgradeResultType, DaGetResultInd::DaGetResultDef> daResultMap{
+    const Map<swupdate::com::UpgradeResultType, DaGetResultInd::DaGetResultDef> daResultMap{
         {swupdate::com::UpgradeResultType::kTransferring, DaGetResultInd::DaGetResultDef::kUpgrading},
         {swupdate::com::UpgradeResultType::kTransferSucceed, DaGetResultInd::DaGetResultDef::kUpgrading},
         {swupdate::com::UpgradeResultType::kTransferFailed, DaGetResultInd::DaGetResultDef::kFailed},
@@ -64,7 +64,7 @@ inline DaGetResultInd::DaGetResultDef upgradeResultType2DaResult(swupdate::com::
         {swupdate::com::UpgradeResultType::kFinalSucceed, DaGetResultInd::DaGetResultDef::kSucceed},
     };
 
-    static const Map<swupdate::com::UpgradeResultType, DaGetResultInd::DaGetResultDef> rollbackDaResultMap{
+    const Map<swupdate::com::UpgradeResultType, DaGetResultInd::DaGetResultDef> rollbackDaResultMap{
         {swupdate::com::UpgradeResultType::kTransferring, DaGetResultInd::DaGetResultDef::kUpgrading},
         {swupdate::com::UpgradeResultType::kTransferSucceed, DaGetResultInd::DaGetResultDef::kUpgrading},
         {swupdate::com::UpgradeResultType::kTransferFailed, DaGetResultInd::DaGetResultDef::kFailed},
@@ -107,8 +107,9 @@ inline DaGetResultInd::DaGetResultDef upgradeResultType2DaResult(swupdate::com::
 
 inline DiagGetResultInd::DiagGetResultDef upgradeResultType2DiagResult(swupdate::com::UpgradeResultType upgradeResult, bool enableRollback, bool startedActivate)
 {
+    std::ignore = startedActivate;
 
-    static Map<swupdate::com::UpgradeResultType, DiagGetResultInd::DiagGetResultDef> diagResultMap{
+    const Map<swupdate::com::UpgradeResultType, DiagGetResultInd::DiagGetResultDef> diagResultMap{
         {swupdate::com::UpgradeResultType::kTransferring, DiagGetResultInd::DiagGetResultDef::kInstalling},
         {swupdate::com::UpgradeResultType::kTransferSucceed, DiagGetResultInd::DiagGetResultDef::kInstalling},
         {swupdate::com::UpgradeResultType::kTransferFailed, DiagGetResultInd::DiagGetResultDef::kInstallFailed},
@@ -155,7 +156,7 @@ inline DiagGetResultInd::DiagGetResultDef upgradeResultType2DiagResult(swupdate:
         // kOtherFailures = 0x0A,   // other failures
         // kInvalid = 0xFF,  // invalid value
 
-    static Map<swupdate::com::UpgradeResultType, DiagGetResultInd::DiagGetResultDef> enableRollbackDiagResultMap{
+    const Map<swupdate::com::UpgradeResultType, DiagGetResultInd::DiagGetResultDef> enableRollbackDiagResultMap{
         {swupdate::com::UpgradeResultType::kTransferring, DiagGetResultInd::DiagGetResultDef::kInstalling},
         {swupdate::com::UpgradeResultType::kTransferSucceed, DiagGetResultInd::DiagGetResultDef::kInstalling},
         {swupdate::com::UpgradeResultType::kTransferFailed, DiagGetResultInd::DiagGetResultDef::kInstallFailed},
@@ -209,7 +210,7 @@ inline DiagGetResultInd::DiagGetResultDef upgradeResultType2DiagResult(swupdate:
 
 inline DaGetResultInd::DaInstallErrorCode errorCode2DaInstallErrorCode(swupdate::com::ErrorCode errorCode)
 {
-    static Map<swupdate::com::ErrorCode, DaGetResultInd::DaInstallErrorCode> daErrorCodeMap{
+    const Map<swupdate::com::ErrorCode, DaGetResultInd::DaInstallErrorCode> daErrorCodeMap{
         {ErrorCode::Ok, DaGetResultInd::DaInstallErrorCode::kSucceed},
         {ErrorCode::InsufficientMemory, DaGetResultInd::DaInstallErrorCode::kSpaceNotEnough},
         {ErrorCode::IncorrectBlock, DaGetResultInd::DaInstallErrorCode::kPackageTransferFailed},

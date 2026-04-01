@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.15. Resource/EcuC/Os用户手册" href="../resource_ecuc/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -473,6 +473,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -525,6 +532,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -563,7 +584,7 @@
 <h2 id="id1"><span class="section-number">3.14.3.1. </span>基础信息<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>在J6X上，MPU有24个region可以配置。</p></li>
-<li><p>在启动代码中和J6相关重要寄存器等配置在 <a class="reference internal" href="../../mcu_os_dev_guide/j6_sysdev_mcu.html"><span class="doc">MCU最小系统开发</span></a> 有说明。</p></li>
+<li><p>J6相关重要寄存器的配置在启动代码中已有说明，详见 <a class="reference internal" href="../../mcu_os_dev_guide/j6_sysdev_mcu.html"><span class="doc">MCU最小系统开发</span></a> 。</p></li>
 <li><p>每个MPU region的范围不能有重叠，有重叠时，当MCU访问到重叠区域会产生abort异常。</p></li>
 <li><p>每个region的范围最小有64bytes。</p></li>
 <li><p>MPU相关寄存器说明可以参考ARM文档，汇编的操作可以参考：<a class="reference internal" href="../../mcu_os_dev_guide/j6_sysdev_mcu.html#mpu"><span class="std std-ref">Cache/MPU使用说明</span></a> 里的说明。</p></li>
@@ -573,9 +594,8 @@
 <h2 id="mpu-api"><span class="section-number">3.14.3.2. </span>MPU API使用说明<a class="headerlink" href="#mpu-api" title="Link to this heading">¶</a></h2>
 <p>如下是一个使用的示例代码：</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// 配置MPU的region 0的起止地址，注意end addr低5bits是0</span>
-<span class="c1">// MPU硬件在判断范围时会自动补充1，</span>
-<span class="c1">// 所以设置的地址是0xcdfffc0，实际会被硬件做地址判断时自动补全到0xcdfffff</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E_NOT_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MPU_SetRegionAddr</span><span class="p">(</span><span class="n">MPU_R52_EL1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mh">0xc800000</span><span class="p">,</span><span class="w"> </span><span class="mh">0xcdfffc0</span><span class="p">)){</span>
+<span class="c1">// 设置的结束地址是0x400fffc0，实际会被硬件做地址判断时自动补全到0x400fffff</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E_NOT_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MPU_SetRegionAddr</span><span class="p">(</span><span class="n">MPU_R52_EL1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mh">0x40000000</span><span class="p">,</span><span class="w"> </span><span class="mh">0x400fffc0</span><span class="p">)){</span>
 <span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"set region0 addr failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="p">;</span>
 <span class="p">}</span>
@@ -592,17 +612,17 @@
 
 <span class="c1">// 将region0这个范围设置成outer shareable</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E_NOT_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MPU_SetRegionShareability</span><span class="p">(</span><span class="n">MPU_R52_EL1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">SH_OUTER_SHAREABLE</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"set region0 outer shable failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"set region0 outer shareable failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="p">;</span>
 <span class="p">}</span>
-<span class="n">LogSync</span><span class="p">(</span><span class="s">"set region outer shareble success</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="n">LogSync</span><span class="p">(</span><span class="s">"set region outer shareable success</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 
 <span class="c1">// 将region0设置成可执行，也就是代码可以对应地址空间上执行</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E_NOT_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MPU_SetRegionExecutable</span><span class="p">(</span><span class="n">MPU_R52_EL1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">EXECUTABLE</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"set region0 excutable failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"set region0 executable failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="p">;</span>
 <span class="p">}</span>
-<span class="n">LogSync</span><span class="p">(</span><span class="s">"set region0 excutable</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
+<span class="n">LogSync</span><span class="p">(</span><span class="s">"set region0 executable</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 
 <span class="c1">// 选择region0的attribute index</span>
 <span class="c1">// 每个attr对应的含义需要参考MAIR0/MAIR1两个寄存器内的值</span>

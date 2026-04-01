@@ -557,7 +557,7 @@ static int32_t bootctrl_get_info(struct bootloader_control *boot_ctrl)
 		OTA_LOGERR("Boot control block not block aligned.\n");
 		return -1;
 	}
-	snprintf(misc_info.path, ARRAY_128, "%s%s", BYNAME_PATH,
+	(void)snprintf(misc_info.path, ARRAY_128, "%s%s", BYNAME_PATH,
 		MISC_PARTITION_NAME);
 
 	misc_info.medium = OTA_NOR;

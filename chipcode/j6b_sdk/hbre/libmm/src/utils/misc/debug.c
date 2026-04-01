@@ -1847,7 +1847,7 @@ void CheckAndPrintDebugInfo2(VpuHandle handle, BOOL bEncoder, RetCode result)
     // 1. dump code buffer to file
     char dumpPath[MAX_FILE_PATH];
     vpu_buffer_t vb;
-    snprintf(dumpPath, MAX_FILE_PATH, "code_buffer_inst_%02d.bin", handle->instIndex);
+    (void)snprintf(dumpPath, sizeof(dumpPath), "code_buffer_inst_%02d.bin", handle->instIndex);
     vdi_get_common_memory(handle->coreIdx, &vb);
     {
         osal_file_t   fp = NULL;

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/zsh
 
 pname=`cat /proc/$PPID/comm`
 echo "$pname call devmem $@" > /dev/kmsg

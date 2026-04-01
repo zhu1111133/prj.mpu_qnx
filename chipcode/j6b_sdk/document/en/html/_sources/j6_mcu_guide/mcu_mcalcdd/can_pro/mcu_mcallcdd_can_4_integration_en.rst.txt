@@ -4,13 +4,26 @@ Integration Guide
 Configurations
 ---------------------------------------------------------------------
 
-Example: CanGeneral
+Example: General
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+CanGeneral：
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Enable or disable corresponding features in the CAN driver by selecting or deselecting functions in `CanGeneral`.
 
 .. image:: media_en/image2.png
     :align: center
+
+
+Timestamp：
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+CAN supports configuring CanTimeStamp. After enabling CanTimeStamp, configure the Can High Resolution Timestamp Source and the callback functions CanRxTimestampNotification and CanTxTimestampNotification.
+
+.. image:: media_en/can_timestamp.png
+    :align: center
+
 
 Example: CanController
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -27,14 +40,14 @@ ControllerGeneral
 - Select the hardware CAN channel for the current configuration.  
 - Set the processing mode to **Polling** or **Interrupt**.  
 - Enable or disable various feature options.  
-- Configure the reference clock for the CAN module. 
+- Configure the reference clock for the CAN module. The CAN module's reference clock frequency is: :ref:`Reference Clock Frequency <Clock Config>`.
 
 Busoff recovery process
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. image:: media_en/can_busoff.png
     :align: center
 
-if you need can busoff recovery process，you need to configure Can Auto BusOff Recovery。
+If you need can busoff recovery process, you need to configure Can Auto BusOff Recovery。
 
 Baud Rate
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -63,7 +76,7 @@ CANFD Configuration Example (500k + 2M, 80% Sampling Point):
 .. image:: media_en/image8.png
     :align: center
 
-Activate FD-related parameters. Adjust frequency dividers and parameters accordingly. If `CanFd` dividers are not configured, the arbitration field divider coefficient will be used by default.  
+Activate FD-related parameters. Adjust frequency dividers and parameters accordingly. If `CANFD` dividers are not configured, the arbitration field divider coefficient will be used by default.  
 
 Baud Rates of 5M and Above
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -97,13 +110,13 @@ The total number of Mailboxes across all blocks cannot exceed **128**.
 
 Activating FIFO and Configuring FIFO Filter Types (Optional)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Enhanced FIFO** must be used if the controller employs FIFO.
+Enhanced FIFO must be used if the controller employs FIFO.
 For example: 
 
 .. image:: media_en/image11.png
     :align: center
 
-Each controller can configure up to 128 filters for standard frames and 64 filters for extended frames. If the Rx of the same controller uses both Mailbox and Enhanced Fifo, then for filters that meet both requirements, Enhanced Fifo takes priority over Mailbox.The selectable filter types are as follows:
+Each controller can configure up to 128 filters for standard frames and 64 filters for extended frames. If the Rx of the same controller uses both Mailbox and Enhanced FIFO, then for filters that meet both requirements, Enhanced FIFO takes priority over Mailbox. The selectable filter types are as follows:
 
 MASK_FILTER_SCHEME: Specifies an ID and configures a MASK to ignore specific bits.
 
@@ -245,7 +258,7 @@ The following code snippet shows the MCU-specific symbol names for the complete 
         {
             /* Configuration Core ID */
             (uint32)0U,
-            /* The HTH first Index after HRH consecutive */
+            /* The HTH first Index after Hrh consecutive */
             (Can_HwHandleType)10U,
             /* Mapping Controller ID to Controller Hw Offset */
             Can_aCtrlOffsetToCtrlIDMap,
@@ -253,7 +266,7 @@ The following code snippet shows the MCU-specific symbol names for the complete 
             Can_aHwObjIDToCtrlIDMap,
             /* Pointer point to Can Hw Object Config */
             Can_aHwObjectConfig,
-            /* Array of Pointer to Controller infomation have aligned by Controller ID */
+            /* Array of Pointer to Controller information have aligned by Controller ID */
             Can_apController
         };
 
@@ -261,10 +274,7 @@ Initialization and Scheduling
 ---------------------------------------------------------------------
 General I/O pin initialization is outside the scope of the CAN driver and should be completed by the Port driver.  
 The CAN driver should be used after the Port driver is initialized.
-CAN driver initialization function: `Can_Init(...)`  
-When using polling mode, the following scheduling functions are needed:  
-- `Can_MainFunction_Write()`  
-- `Can_MainFunction_Read()`
+CAN driver initialization function: `Can_Init(...)`. When using polling mode, the following scheduling functions are needed: `Can_MainFunction_Write()` and `Can_MainFunction_Read()`.
 
 Timing Diagram
 ---------------------------------------------------------------------
@@ -369,7 +379,8 @@ CAN implements **Type II "Autosar4.4 MCAL Multi-core Allocation"** with HW units
 
 Example: EcuC
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-When using CAN in a multicore environment:  
+When using CAN in a multicore environment:
+
 - Define the core IDs used in the **EcucHardware** under the EcuC module, as shown in the figure below: 
 
 .. image:: media_en/image26.png
@@ -380,6 +391,28 @@ When using CAN in a multicore environment:
 .. image:: media_en/image27.png
     :align: center
 
+
+
+Example: Os
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+When using CAN with multiple cores, the OS module needs to be imported. 
+
+Add OsApplication to the OsApplication class under the Os module, as shown in the image below：
+
+.. image:: media_en/os1.png
+    :align: center
+
+And add the applications that need to be deployed in OsApplication, as shown in the image below:
+
+.. image:: media_en/os2.png
+    :align: center
+
+Configure the mapping relationship between EcucPartition and EcucCore in the application, as shown in the figure below:
+
+.. image:: media_en/os3.png
+    :align: center
+
+
 Example: CanGeneral
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -388,10 +421,10 @@ To enable CAN's multicore support function, check the option **CAN Multicore Sup
 .. image:: media_en/image28.png
     :align: center
 
-Example: CanEcucPartionRef
+Example: CanEcucPartitionRef
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-To bind CAN channels to different cores, the partition configuration used needs to be further associated in CanEcucPartionRef.
+To bind CAN channels to different cores, the partition configuration used needs to be further associated in CanEcucPartitionRef.
 If the associated configuration is not used, the tool will report an error. The following figure shows that the CAN channel is only bound to core0 and core1:
 
 .. image:: media_en/image29.png

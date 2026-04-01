@@ -160,7 +160,7 @@ int32_t hb_mem_heap_initialize(hb_mem_heap_t heap_id, void *start_vaddr, size_t 
 
 	return ret;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hb_mem_heap_deinitialize(hb_mem_heap_t heap_id)
 {
 	int32_t ret = 0;
@@ -469,7 +469,7 @@ int32_t hb_mem_heap_free(hb_mem_heap_t heap_id, void *start_vaddr)
 
 	return 0;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hb_mem_heap_get_status(hb_mem_heap_t heap_id, hb_mem_heap_status_t *heap_status)
 {
 	hb_heap_mgr_t *heap_ptr;

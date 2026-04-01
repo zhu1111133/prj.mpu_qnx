@@ -6,4 +6,4 @@ Hsm log介绍
 .. toctree::
    :caption: Contents:
 
-   ./j6_hsm_log_qnx.rst
+   ./j6_hsm_log.rst

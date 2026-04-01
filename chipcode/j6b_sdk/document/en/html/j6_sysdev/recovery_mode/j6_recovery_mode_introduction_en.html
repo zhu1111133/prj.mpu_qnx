@@ -46,7 +46,7 @@
   
   
   
-    <title>20. Recovery Boot Introduction</title>
+    <title>20.1. Recovery Boot Introduction</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -61,11 +61,11 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="21. Kdump introduce" href="../kdump/index.html" />
-    <link rel="prev" title="&lt;no title&gt;" href="index.html" />
+    <link rel="prev" title="20. Recovery Function" href="index.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 20. Recovery Boot Introduction </span>
+          <span class="md-header-nav__topic"> 20.1. Recovery Boot Introduction </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link">&lt;no title&gt;</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">20. </span>Recovery Function</a></li>
       </ul>
     </div>
   </nav>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -247,7 +247,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -338,48 +338,53 @@
     <li class="md-nav__item">
     
     
-    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 20. Recovery Boot Introduction </label>
+      <a href="index.html" class="md-nav__link">20. Recovery Function</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
     
-      <a href="#" class="md-nav__link md-nav__link--active">20. Recovery Boot Introduction</a>
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 20.1. Recovery Boot Introduction </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">20.1. Recovery Boot Introduction</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-recovery-mode-j6-recovery-mode-introduction-en--page-root" class="md-nav__link">20. Recovery Boot Introduction</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-recovery-mode-j6-recovery-mode-introduction-en--page-root" class="md-nav__link">20.1. Recovery Boot Introduction</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#recovery-mode-functionality" class="md-nav__link">20.1. Recovery Mode Functionality</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#recovery-mode-functionality" class="md-nav__link">20.1.1. Recovery Mode Functionality</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#boot-process" class="md-nav__link">20.1.1. Boot Process</a>
+        <li class="md-nav__item"><a href="#boot-process" class="md-nav__link">20.1.1.1. Boot Process</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#recovery-system-default-functionalities" class="md-nav__link">20.2. Recovery System Default Functionalities</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#recovery-system-default-functionalities" class="md-nav__link">20.1.2. Recovery System Default Functionalities</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#mcu-recovery-system-functionality" class="md-nav__link">20.2.1. MCU Recovery System Functionality</a>
+        <li class="md-nav__item"><a href="#mcu-recovery-system-functionality" class="md-nav__link">20.1.2.1. MCU Recovery System Functionality</a>
         </li>
-        <li class="md-nav__item"><a href="#acore-recovery-system-functionality" class="md-nav__link">20.2.2. ACore Recovery System Functionality</a>
+        <li class="md-nav__item"><a href="#acore-recovery-system-functionality" class="md-nav__link">20.1.2.2. Acore Recovery System Functionality</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#creating-a-recovery-image" class="md-nav__link">20.3. Creating a Recovery Image</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#creating-a-recovery-image" class="md-nav__link">20.1.3. Creating a Recovery Image</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#creating-the-mcu-recovery-image" class="md-nav__link">20.3.1. Creating the MCU Recovery Image</a>
+        <li class="md-nav__item"><a href="#creating-the-mcu-recovery-image" class="md-nav__link">20.1.3.1. Creating the MCU Recovery Image</a>
         </li>
-        <li class="md-nav__item"><a href="#creating-the-acore-recovery-image" class="md-nav__link">20.3.2. Creating the ACore Recovery Image</a>
+        <li class="md-nav__item"><a href="#creating-the-acore-recovery-image" class="md-nav__link">20.1.3.2. Creating the Acore Recovery Image</a>
         </li>
-        <li class="md-nav__item"><a href="#generating-the-recovery-image" class="md-nav__link">20.3.3. Generating the Recovery Image</a>
+        <li class="md-nav__item"><a href="#generating-the-recovery-image" class="md-nav__link">20.1.3.3. Generating the Recovery Image</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#flashing-the-recovery-image" class="md-nav__link">20.4. Flashing the Recovery Image</a>
+        <li class="md-nav__item"><a href="#flashing-the-recovery-image" class="md-nav__link">20.1.4. Flashing the Recovery Image</a>
         </li>
-        <li class="md-nav__item"><a href="#verifying-the-recovery-image-flashing" class="md-nav__link">20.5. Verifying the Recovery Image Flashing</a>
+        <li class="md-nav__item"><a href="#verifying-the-recovery-image-flashing" class="md-nav__link">20.1.5. Verifying the Recovery Image Flashing</a>
         </li>
-        <li class="md-nav__item"><a href="#exiting-recovery-mode" class="md-nav__link">20.6. Exiting Recovery Mode</a>
+        <li class="md-nav__item"><a href="#exiting-recovery-mode" class="md-nav__link">20.1.6. Exiting Recovery Mode</a>
         </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">20.7. 注意事项</a>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">20.1.7. 注意事项</a>
         </li></ul>
             </nav>
         </li>
@@ -389,92 +394,52 @@
     <li class="md-nav__item">
     
     
-      <a href="#recovery-mode-functionality" class="md-nav__link">20.1. Recovery Mode Functionality</a>
-      <ul class="md-nav__list"> 
+      <a href="#recovery-mode-functionality" class="md-nav__link">20.1.1. Recovery Mode Functionality</a>
+      
+    
+    </li>
     <li class="md-nav__item">
     
     
-      <a href="#boot-process" class="md-nav__link">20.1.1. Boot Process</a>
+      <a href="#recovery-system-default-functionalities" class="md-nav__link">20.1.2. Recovery System Default Functionalities</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#creating-a-recovery-image" class="md-nav__link">20.1.3. Creating a Recovery Image</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#flashing-the-recovery-image" class="md-nav__link">20.1.4. Flashing the Recovery Image</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#verifying-the-recovery-image-flashing" class="md-nav__link">20.1.5. Verifying the Recovery Image Flashing</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#exiting-recovery-mode" class="md-nav__link">20.1.6. Exiting Recovery Mode</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id5" class="md-nav__link">20.1.7. 注意事项</a>
       
     
     </li></ul>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="#recovery-system-default-functionalities" class="md-nav__link">20.2. Recovery System Default Functionalities</a>
-      <ul class="md-nav__list"> 
-    <li class="md-nav__item">
-    
-    
-      <a href="#mcu-recovery-system-functionality" class="md-nav__link">20.2.1. MCU Recovery System Functionality</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="#acore-recovery-system-functionality" class="md-nav__link">20.2.2. ACore Recovery System Functionality</a>
-      
-    
-    </li></ul>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="#creating-a-recovery-image" class="md-nav__link">20.3. Creating a Recovery Image</a>
-      <ul class="md-nav__list"> 
-    <li class="md-nav__item">
-    
-    
-      <a href="#creating-the-mcu-recovery-image" class="md-nav__link">20.3.1. Creating the MCU Recovery Image</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="#creating-the-acore-recovery-image" class="md-nav__link">20.3.2. Creating the ACore Recovery Image</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="#generating-the-recovery-image" class="md-nav__link">20.3.3. Generating the Recovery Image</a>
-      
-    
-    </li></ul>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="#flashing-the-recovery-image" class="md-nav__link">20.4. Flashing the Recovery Image</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="#verifying-the-recovery-image-flashing" class="md-nav__link">20.5. Verifying the Recovery Image Flashing</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="#exiting-recovery-mode" class="md-nav__link">20.6. Exiting Recovery Mode</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="#id5" class="md-nav__link">20.7. 注意事项</a>
-      
     
     </li></ul>
     
@@ -519,7 +484,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -554,14 +519,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -579,39 +551,39 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-recovery-mode-j6-recovery-mode-introduction-en--page-root" class="md-nav__link">20. Recovery Boot Introduction</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-recovery-mode-j6-recovery-mode-introduction-en--page-root" class="md-nav__link">20.1. Recovery Boot Introduction</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#recovery-mode-functionality" class="md-nav__link">20.1. Recovery Mode Functionality</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#recovery-mode-functionality" class="md-nav__link">20.1.1. Recovery Mode Functionality</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#boot-process" class="md-nav__link">20.1.1. Boot Process</a>
+        <li class="md-nav__item"><a href="#boot-process" class="md-nav__link">20.1.1.1. Boot Process</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#recovery-system-default-functionalities" class="md-nav__link">20.2. Recovery System Default Functionalities</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#recovery-system-default-functionalities" class="md-nav__link">20.1.2. Recovery System Default Functionalities</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#mcu-recovery-system-functionality" class="md-nav__link">20.2.1. MCU Recovery System Functionality</a>
+        <li class="md-nav__item"><a href="#mcu-recovery-system-functionality" class="md-nav__link">20.1.2.1. MCU Recovery System Functionality</a>
         </li>
-        <li class="md-nav__item"><a href="#acore-recovery-system-functionality" class="md-nav__link">20.2.2. ACore Recovery System Functionality</a>
+        <li class="md-nav__item"><a href="#acore-recovery-system-functionality" class="md-nav__link">20.1.2.2. Acore Recovery System Functionality</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#creating-a-recovery-image" class="md-nav__link">20.3. Creating a Recovery Image</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#creating-a-recovery-image" class="md-nav__link">20.1.3. Creating a Recovery Image</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#creating-the-mcu-recovery-image" class="md-nav__link">20.3.1. Creating the MCU Recovery Image</a>
+        <li class="md-nav__item"><a href="#creating-the-mcu-recovery-image" class="md-nav__link">20.1.3.1. Creating the MCU Recovery Image</a>
         </li>
-        <li class="md-nav__item"><a href="#creating-the-acore-recovery-image" class="md-nav__link">20.3.2. Creating the ACore Recovery Image</a>
+        <li class="md-nav__item"><a href="#creating-the-acore-recovery-image" class="md-nav__link">20.1.3.2. Creating the Acore Recovery Image</a>
         </li>
-        <li class="md-nav__item"><a href="#generating-the-recovery-image" class="md-nav__link">20.3.3. Generating the Recovery Image</a>
+        <li class="md-nav__item"><a href="#generating-the-recovery-image" class="md-nav__link">20.1.3.3. Generating the Recovery Image</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#flashing-the-recovery-image" class="md-nav__link">20.4. Flashing the Recovery Image</a>
+        <li class="md-nav__item"><a href="#flashing-the-recovery-image" class="md-nav__link">20.1.4. Flashing the Recovery Image</a>
         </li>
-        <li class="md-nav__item"><a href="#verifying-the-recovery-image-flashing" class="md-nav__link">20.5. Verifying the Recovery Image Flashing</a>
+        <li class="md-nav__item"><a href="#verifying-the-recovery-image-flashing" class="md-nav__link">20.1.5. Verifying the Recovery Image Flashing</a>
         </li>
-        <li class="md-nav__item"><a href="#exiting-recovery-mode" class="md-nav__link">20.6. Exiting Recovery Mode</a>
+        <li class="md-nav__item"><a href="#exiting-recovery-mode" class="md-nav__link">20.1.6. Exiting Recovery Mode</a>
         </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">20.7. 注意事项</a>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">20.1.7. 注意事项</a>
         </li></ul>
             </nav>
         </li>
@@ -625,57 +597,59 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="recovery-boot-introduction">
-<h1 id="j6-sysdev-recovery-mode-j6-recovery-mode-introduction-en--page-root"><span class="section-number">20. </span>Recovery Boot Introduction<a class="headerlink" href="#j6-sysdev-recovery-mode-j6-recovery-mode-introduction-en--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-recovery-mode-j6-recovery-mode-introduction-en--page-root"><span class="section-number">20.1. </span>Recovery Boot Introduction<a class="headerlink" href="#j6-sysdev-recovery-mode-j6-recovery-mode-introduction-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="recovery-mode-functionality">
-<h2 id="recovery-mode-functionality"><span class="section-number">20.1. </span>Recovery Mode Functionality<a class="headerlink" href="#recovery-mode-functionality" title="Link to this heading">¶</a></h2>
+<h2 id="recovery-mode-functionality"><span class="section-number">20.1.1. </span>Recovery Mode Functionality<a class="headerlink" href="#recovery-mode-functionality" title="Link to this heading">¶</a></h2>
+<p>In the J6X recovery mode, after repeated boot failures (eight times), the system will load a backup system that is stored in specific locations on the flash memory or block device on the next boot attempt, and this backup system allows the system to boot into a simplified recovery environment, which consists of two main parts: recovery boot and recovery system.</p>
 <p>Methods for Entering Recovery Mode:</p>
 <ul class="simple">
-<li><p>Active entry into recovery mode using the <code class="docutils literal notranslate"><span class="pre">reboot</span> <span class="pre">recovery</span></code>command in the ACore console (passes specific boot parameters on aon sram to enter recovery mode on the next reboot).</p></li>
-<li><p>Passive entry into recovery mode after six consecutive boot failures (on the seventh attempt).</p></li>
+<li><p>Active entry into recovery mode using the <code class="docutils literal notranslate"><span class="pre">reboot</span> <span class="pre">recovery</span></code>command in the Acore console (passes specific boot parameters on AON SRAM to enter recovery mode on the next reboot).</p></li>
+<li><p>Passive entry into recovery mode after eight consecutive boot failures (on the ninth attempt).</p></li>
 </ul>
 <p>For details on specific modes and slot switching, refer to the MCU Boot Design document <a class="reference internal" href="../../j6_mcu_guide/mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en.html#id1"><span class="std std-ref">Overall Boot Process</span></a>.</p>
 <section id="boot-process">
-<h3 id="boot-process"><span class="section-number">20.1.1. </span>Boot Process<a class="headerlink" href="#boot-process" title="Link to this heading">¶</a></h3>
-<p id="id1">In J6X, the recovery boot flow includes both MCU and main domains:
-MCU Domain: Loads the recovery boot image from a designated flash area (set to write-protect at product release).
-Main Domain: Loads the recovery boot image from the primary boot partition on eMMC or UFS (also write-protectable).</p>
+<h3 id="boot-process"><span class="section-number">20.1.1.1. </span>Boot Process<a class="headerlink" href="#boot-process" title="Link to this heading">¶</a></h3>
+<p id="id1">In J6X, the recovery boot flow includes both MCU and Main domains:</p>
+<ul class="simple">
+<li><p>MCU domain: Loads the recovery boot image from a designated flash area (set to write-protected at product release).</p></li>
+<li><p>Main domain: Loads the recovery boot image from the primary boot partition on eMMC (also write-protectable).</p></li>
+</ul>
 <figure class="align-default">
 <img alt="" src="../../_images/recovery_boot_en.png"/>
 </figure>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">s1</span><span class="p">:</span> <span class="n">The</span> <span class="n">BootROM</span> <span class="n">loads</span> <span class="ow">and</span> <span class="n">start</span> <span class="n">the</span> <span class="n">HSM</span> <span class="n">recovery</span><span class="o">.</span>
-<span class="n">s2</span><span class="p">:</span> <span class="n">The</span> <span class="n">HSM</span> <span class="n">checks</span> <span class="n">the</span> <span class="n">boot</span> <span class="n">mode</span><span class="p">;</span> <span class="k">if</span> <span class="n">it</span> <span class="ow">is</span> <span class="n">recovery</span> <span class="n">mode</span><span class="p">,</span> <span class="n">it</span> <span class="n">decrypts</span> <span class="ow">and</span> <span class="n">verifies</span> <span class="n">the</span> <span class="n">SBL</span> <span class="kn">from</span><span class="w"> </span><span class="nn">the</span> <span class="n">recovery</span> <span class="n">partition</span> <span class="ow">and</span> <span class="n">starts</span> <span class="n">it</span><span class="o">.</span>
-<span class="n">s3</span><span class="p">:</span> <span class="n">The</span> <span class="n">SBL</span> <span class="n">loads</span> <span class="n">the</span> <span class="n">MCU</span> <span class="n">domain</span> <span class="n">image</span> <span class="kn">from</span><span class="w"> </span><span class="nn">the</span> <span class="n">recovery</span> <span class="n">partition</span> <span class="n">into</span> <span class="n">a</span> <span class="n">designated</span> <span class="n">location</span> <span class="ow">in</span> <span class="n">SRAM</span><span class="o">.</span>
-<span class="n">s4</span><span class="p">:</span> <span class="n">The</span> <span class="n">SBL</span> <span class="n">verifies</span> <span class="n">the</span> <span class="n">digital</span> <span class="n">signature</span> <span class="n">of</span> <span class="n">the</span> <span class="n">image</span> <span class="n">loaded</span> <span class="n">into</span> <span class="n">SRAM</span> <span class="ow">and</span> <span class="n">starts</span> <span class="n">the</span> <span class="n">MCU</span> <span class="ow">and</span> <span class="n">other</span> <span class="n">associated</span> <span class="n">images</span><span class="o">.</span>
-<span class="n">s5</span><span class="p">:</span> <span class="n">The</span> <span class="n">MCU</span> <span class="n">loads</span> <span class="n">the</span> <span class="n">SPL</span> <span class="n">image</span> <span class="kn">from</span><span class="w"> </span><span class="nn">the</span> <span class="n">recovery</span> <span class="n">partition</span> <span class="n">into</span> <span class="n">a</span> <span class="n">designated</span> <span class="n">location</span> <span class="ow">in</span> <span class="n">SRAM</span><span class="o">.</span>
-<span class="n">s6</span><span class="p">:</span> <span class="n">The</span> <span class="n">MCU</span> <span class="n">verifies</span> <span class="n">the</span> <span class="n">digital</span> <span class="n">signature</span> <span class="n">of</span> <span class="n">the</span> <span class="n">image</span> <span class="n">loaded</span> <span class="n">into</span> <span class="n">SRAM</span><span class="p">,</span> <span class="n">starts</span> <span class="n">the</span> <span class="n">SPL</span> <span class="ow">and</span> <span class="n">the</span> <span class="n">acore</span> <span class="n">processor</span><span class="o">.</span>
-<span class="n">s7</span><span class="p">:</span> <span class="n">The</span> <span class="n">SPL</span> <span class="n">reads</span> <span class="n">the</span> <span class="n">BL31</span><span class="p">,</span> <span class="n">OPTEE</span><span class="p">,</span> <span class="ow">and</span> <span class="n">U</span><span class="o">-</span><span class="n">Boot</span> <span class="n">images</span> <span class="kn">from</span><span class="w"> </span><span class="nn">the</span> <span class="n">primary</span> <span class="n">boot</span> <span class="n">partition</span> <span class="n">on</span> <span class="n">eMMC</span><span class="o">/</span><span class="n">UFS</span><span class="o">.</span>
-<span class="n">s8</span><span class="p">:</span> <span class="n">The</span> <span class="n">SPL</span> <span class="n">verifies</span> <span class="n">the</span> <span class="n">digital</span> <span class="n">signature</span> <span class="n">of</span> <span class="n">BL31</span><span class="p">,</span> <span class="n">OPTEE</span><span class="p">,</span> <span class="ow">and</span> <span class="n">U</span><span class="o">-</span><span class="n">Boot</span> <span class="n">images</span> <span class="n">loaded</span> <span class="n">into</span> <span class="n">DDR</span> <span class="n">memory</span> <span class="ow">and</span> <span class="n">starts</span> <span class="n">BL31</span><span class="p">,</span> <span class="n">which</span> <span class="ow">in</span> <span class="n">turn</span> <span class="n">initializes</span> <span class="n">OPTEE</span> <span class="ow">and</span> <span class="n">U</span><span class="o">-</span><span class="n">Boot</span><span class="o">.</span>
-<span class="n">s9</span><span class="p">:</span> <span class="n">U</span><span class="o">-</span><span class="n">Boot</span> <span class="n">switches</span> <span class="n">the</span> <span class="n">working</span> <span class="n">partition</span> <span class="n">of</span> <span class="n">eMMC</span><span class="o">/</span><span class="n">UFS</span> <span class="n">to</span> <span class="n">the</span> <span class="n">primary</span> <span class="n">boot</span> <span class="n">partition</span><span class="p">,</span> <span class="n">performs</span> <span class="n">AVB</span> <span class="n">validation</span> <span class="ow">and</span> <span class="n">boots</span> <span class="n">the</span> <span class="n">kernel</span> <span class="n">image</span> <span class="kn">from</span><span class="w"> </span><span class="nn">the</span> <span class="n">boot</span> <span class="n">partition</span><span class="o">.</span>
-<span class="n">s10</span><span class="p">:</span> <span class="n">In</span> <span class="n">the</span> <span class="n">recovery</span> <span class="n">rootfs</span><span class="p">,</span> <span class="n">system</span> <span class="n">restoration</span> <span class="n">can</span> <span class="n">be</span> <span class="n">performed</span><span class="o">.</span>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>s1: The BootROM loads and start the HSM recovery.
+s2: The HSM checks the boot mode; if it is recovery mode, it decrypts and verifies the SBL from the recovery partition and starts it.
+s3: The SBL loads the MCU domain image from the recovery partition into a designated location in SRAM.
+s4: The SBL verifies the digital signature of the image loaded into SRAM and starts the MCU and other associated images.
+s5: The MCU loads the SPL image from the recovery partition into a designated location in SRAM.
+s6: The MCU verifies the digital signature of the image loaded into SRAM, starts the SPL and the Acore processor.
+s7: The SPL reads the BL31, OPTEE, and U-Boot images from the primary boot partition on eMMC.
+s8: The SPL verifies the digital signature of BL31, OPTEE, and U-Boot images loaded into DDR memory and starts BL31, which in turn initializes OPTEE and U-Boot.
+s9: U-Boot switches the working partition of eMMC to the primary boot partition, performs AVB validation and boots the kernel image from the boot partition.
+s10: In the recovery rootfs, system restoration can be performed.
 </pre></div>
 </div>
 </section>
 </section>
 <section id="recovery-system-default-functionalities">
-<h2 id="recovery-system-default-functionalities"><span class="section-number">20.2. </span>Recovery System Default Functionalities<a class="headerlink" href="#recovery-system-default-functionalities" title="Link to this heading">¶</a></h2>
+<h2 id="recovery-system-default-functionalities"><span class="section-number">20.1.2. </span>Recovery System Default Functionalities<a class="headerlink" href="#recovery-system-default-functionalities" title="Link to this heading">¶</a></h2>
 <section id="mcu-recovery-system-functionality">
-<h3 id="mcu-recovery-system-functionality"><span class="section-number">20.2.1. </span>MCU Recovery System Functionality<a class="headerlink" href="#mcu-recovery-system-functionality" title="Link to this heading">¶</a></h3>
+<h3 id="mcu-recovery-system-functionality"><span class="section-number">20.1.2.1. </span>MCU Recovery System Functionality<a class="headerlink" href="#mcu-recovery-system-functionality" title="Link to this heading">¶</a></h3>
 <p>The J6X default MCU image from the main partition is used as the recovery MCU image, so MCU recovery functionality is identical to the main partition’s MCU.</p>
 </section>
 <section id="acore-recovery-system-functionality">
-<h3 id="acore-recovery-system-functionality"><span class="section-number">20.2.2. </span>ACore Recovery System Functionality<a class="headerlink" href="#acore-recovery-system-functionality" title="Link to this heading">¶</a></h3>
+<h3 id="acore-recovery-system-functionality"><span class="section-number">20.1.2.2. </span>Acore Recovery System Functionality<a class="headerlink" href="#acore-recovery-system-functionality" title="Link to this heading">¶</a></h3>
 <p>The default Acore recovery provided by Horizon uses the same images as the main partition, except for the root filesystem (rootfs). The rootfs is a simplified QNX root filesystem that offers the following basic functionalities:</p>
 <ul class="simple">
 <li><p>Standard boot functionality</p></li>
 <li><p>Basic console functions</p></li>
-<li><p>Basic network drivers: Users can configure an available IP address, network mask, and gateway using the ifconfig command in the recovery system to connect to the network.</p></li>
 </ul>
 </section>
 </section>
 <section id="creating-a-recovery-image">
-<h2 id="creating-a-recovery-image"><span class="section-number">20.3. </span>Creating a Recovery Image<a class="headerlink" href="#creating-a-recovery-image" title="Link to this heading">¶</a></h2>
+<h2 id="creating-a-recovery-image"><span class="section-number">20.1.3. </span>Creating a Recovery Image<a class="headerlink" href="#creating-a-recovery-image" title="Link to this heading">¶</a></h2>
 <section id="creating-the-mcu-recovery-image">
-<span id="id2"></span><h3 id="creating-the-mcu-recovery-image"><span class="section-number">20.3.1. </span>Creating the MCU Recovery Image<a class="headerlink" href="#creating-the-mcu-recovery-image" title="Link to this heading">¶</a></h3>
+<span id="id2"></span><h3 id="creating-the-mcu-recovery-image"><span class="section-number">20.1.3.1. </span>Creating the MCU Recovery Image<a class="headerlink" href="#creating-the-mcu-recovery-image" title="Link to this heading">¶</a></h3>
 <p>MCU: Based on the sub-partition definitions in the recovery partition, the flash recovery images are populated with the following respective images:</p>
 <table>
 <thead>
@@ -731,8 +705,8 @@ Partitions with the suffix “_r” are designated as recovery partitions. For d
 <p><strong>Recovery Image Replacement</strong>: The binary image files in the recovery partition can be different from those in the main partition, e.g., MCU_r. For specific details, refer to the recovery partition configuration document: <a class="reference internal" href="../build/j6_sysdev_build_qnx_en.html#recovery-partition-configuration"><span class="std std-ref">Recovery Partition Configuration</span></a>.</p>
 </section>
 <section id="creating-the-acore-recovery-image">
-<h3 id="creating-the-acore-recovery-image"><span class="section-number">20.3.2. </span>Creating the ACore Recovery Image<a class="headerlink" href="#creating-the-acore-recovery-image" title="Link to this heading">¶</a></h3>
-<p>Acore: Based on the recovery partition definition within the ACore system, the following images are used to populate the respective recovery partitions:</p>
+<h3 id="creating-the-acore-recovery-image"><span class="section-number">20.1.3.2. </span>Creating the Acore Recovery Image<a class="headerlink" href="#creating-the-acore-recovery-image" title="Link to this heading">¶</a></h3>
+<p>Acore: Based on the recovery partition definition within the Acore system, the following images are used to populate the respective recovery partitions:</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>No.</p></th>
@@ -747,8 +721,8 @@ Partitions with the suffix “_r” are designated as recovery partitions. For d
 <td><p>GPT Header</p></td>
 <td><p>General partition
 table header
-gpt_main.imggpt_main_ufs.img</p></td>
-<td><p>17K(emmc) 28K(ufs)</p></td>
+gpt_main.img</p></td>
+<td><p>17K(eMMC)</p></td>
 <td><p>RAW</p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
@@ -807,41 +781,41 @@ gpt_main.imggpt_main_ufs.img</p></td>
 <td><p>The kernel image is the same as the regular one. The rootfs is a streamlined version due to size limitations.</p></td>
 </tr>
 <tr class="row-odd"><td><p>rootfs</p></td>
-<td><p>Horizon provides a Yocto-based streamlined rootfs for recovery.
-Users can add desired files to the rootfs.
-Rootfs source code location: ~/j6-repo/prebuilts/recovery_rootfs.</p></td>
+<td><p>Horizon provides a QNX streamlined rootfs for recovery.
+Users can add desired files to the rootfs.</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="generating-the-recovery-image">
-<h3 id="generating-the-recovery-image"><span class="section-number">20.3.3. </span>Generating the Recovery Image<a class="headerlink" href="#generating-the-recovery-image" title="Link to this heading">¶</a></h3>
+<h3 id="generating-the-recovery-image"><span class="section-number">20.1.3.3. </span>Generating the Recovery Image<a class="headerlink" href="#generating-the-recovery-image" title="Link to this heading">¶</a></h3>
 <p>The J6X SDK does not include a recovery image by default. Compile and generate it as follows:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>lunch<span class="w"> </span><span class="c1">##Select appropriate lunch option</span>
+make<span class="w"> </span>menuconfig<span class="w">   </span><span class="c1">## enable PART_RECOVERY_ENABLE</span>
 <span class="nb">source</span><span class="w"> </span>envsetup.sh
-<span class="nb">export</span><span class="w"> </span><span class="nv">PART_RECOVERY_ENABLE</span><span class="o">=</span>y<span class="w"> </span><span class="c1">##Enable recovery mode</span>
 ./build.sh<span class="w"> </span>all<span class="w"> </span><span class="c1">## Compile entire system</span>
 ./build.sh<span class="w"> </span>img<span class="w"> </span>recovery<span class="w"> </span><span class="c1">##Generate recovery image</span>
 </pre></div>
 </div>
 <p>The generated image can be found at:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>~/out/debug-gcc_12.2.0-64/target/product/img_packages/recovery_img$<span class="w">  </span><span class="c1">##The generated recovery image is in this directory</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">$PRODUCT_IMAGE_DIR</span>/recovery_img$<span class="w">  </span><span class="c1">##The generated recovery image is in this directory</span>
 </pre></div>
 </div>
 </section>
 </section>
 <section id="flashing-the-recovery-image">
-<h2 id="flashing-the-recovery-image"><span class="section-number">20.4. </span>Flashing the Recovery Image<a class="headerlink" href="#flashing-the-recovery-image" title="Link to this heading">¶</a></h2>
+<h2 id="flashing-the-recovery-image"><span class="section-number">20.1.4. </span>Flashing the Recovery Image<a class="headerlink" href="#flashing-the-recovery-image" title="Link to this heading">¶</a></h2>
 <ul class="simple" id="id3">
+<li><p>Note: The recovery image needs to be burned before the lifecycle is less than 4 (OHP). After OHP, the system will re-encrypt the original recovery image, at this time, the recovery image cannot be updated through conventional fastboot and dd methods, and it cannot be started after burning it. (Because there is no re-encryption)</p></li>
 <li><p>Method 1: Use fastboot flash_all after generating the recovery image.</p></li>
 </ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/out/debug-gcc_12.2.0-64/target/product/img_packages/<span class="w">  </span><span class="c1">## Navigate to img_package directory</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$PRODUCT_IMAGE_DIR</span>/<span class="w">  </span><span class="c1">## Navigate to img_package directory</span>
 ./flash_all.sh<span class="w">    </span><span class="c1">##This will flash the recovery image if the recovery image is generated</span>
 </pre></div>
 </div>
 </section>
 <section id="verifying-the-recovery-image-flashing">
-<h2 id="verifying-the-recovery-image-flashing"><span class="section-number">20.5. </span>Verifying the Recovery Image Flashing<a class="headerlink" href="#verifying-the-recovery-image-flashing" title="Link to this heading">¶</a></h2>
+<h2 id="verifying-the-recovery-image-flashing"><span class="section-number">20.1.5. </span>Verifying the Recovery Image Flashing<a class="headerlink" href="#verifying-the-recovery-image-flashing" title="Link to this heading">¶</a></h2>
 <ul class="simple" id="id4">
 <li><p>In secure boot mode, corrupt both slots A’s and B’s boot images (e.g., vbmeta) and reboot to enter the recovery mode (after six consecutive boot failures):</p></li>
 </ul>
@@ -850,25 +824,25 @@ Rootfs source code location: ~/j6-repo/prebuilts/recovery_rootfs.</p></td>
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>Or, use the ACore console <code class="docutils literal notranslate"><span class="pre">reboot</span> <span class="pre">recovery</span></code> command to directly reboot into the recovery mode.</p></li>
+<li><p>Or, use the Acore console <code class="docutils literal notranslate"><span class="pre">reboot</span> <span class="pre">recovery</span></code> command to directly reboot into the recovery mode.</p></li>
 </ul>
 </section>
 <section id="exiting-recovery-mode">
-<h2 id="exiting-recovery-mode"><span class="section-number">20.6. </span>Exiting Recovery Mode<a class="headerlink" href="#exiting-recovery-mode" title="Link to this heading">¶</a></h2>
+<h2 id="exiting-recovery-mode"><span class="section-number">20.1.6. </span>Exiting Recovery Mode<a class="headerlink" href="#exiting-recovery-mode" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Active entry into recovery mode using the reboot recovery command: Power off and restart to restore to normal mode.</p></li>
-<li><p>Passive entry into recovery mode due to AB partition failure: In the case of partition failure, the AB system will no longer be able to boot. In this scenario, you can use Fastboot within the U-Boot environment in recovery mode to flash a complete image and restore the system.</p></li>
+<li><p>Passive entry into recovery mode due to AB partition failure: In the case of partition failure, the AB system will no longer be able to boot. In this scenario, you can use Fastboot within the U-Boot environment in recovery mode to flash a complete image, then power off and restart to restore the system.</p></li>
 </ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/out/debug-gcc_12.2.0-64/target/product/img_packages/<span class="w">  </span><span class="c1">## Go to img_package directory</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$PRODUCT_IMAGE_DIR</span><span class="w">  </span><span class="c1">## Go to img_package directory</span>
 ./flash_all.sh<span class="w">    </span><span class="c1">##Flash complete image to restore the system</span>
 </pre></div>
 </div>
 </section>
 <section id="id5">
-<h2 id="id5"><span class="section-number">20.7. </span>注意事项<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<h2 id="id5"><span class="section-number">20.1.7. </span>注意事项<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <p>In the QNX system, to streamline the recovery system, we by default only enable the most basic functions such as UART and eMMC.
-Therefore, during the boot/reboot phase, some error messages may appear. For example, UART depends on FUSA, but FUSA is not integrated in recovery mode.
-As a result, UART startup may print an error message: “uart diag_fusa_func_register fail, ret=-1”. This can be ignored or adapted by the customer based on their specific requirements.</p>
+Therefore, during the boot/reboot phase, some error messages may appear, for example, UART depends on FUSA, but FUSA is not integrated in recovery mode.
+As a result, UART startup may print an error message: “uart diag_fusa_func_register fail, ret=-1”, this can be ignored or adapted by the customer based on their specific requirements.</p>
 </section>
 </section>
 
@@ -882,7 +856,7 @@ As a result, UART startup may print an error message: “uart diag_fusa_func_reg
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="index.html" title="&lt;no title&gt;"
+            <a href="index.html" title="20. Recovery Function"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -891,7 +865,7 @@ As a result, UART startup may print an error message: “uart diag_fusa_func_reg
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> &lt;no title&gt; </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">20. </span>Recovery Function </span>
               </div>
             </a>
           
@@ -919,7 +893,7 @@ As a result, UART startup may print an error message: “uart diag_fusa_func_reg
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

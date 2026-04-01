@@ -57,6 +57,7 @@ int sdhci_pci_init( sdio_hc_t *hc )
 			break;
 
 		default:
+			//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
 			break;
 	}
 
