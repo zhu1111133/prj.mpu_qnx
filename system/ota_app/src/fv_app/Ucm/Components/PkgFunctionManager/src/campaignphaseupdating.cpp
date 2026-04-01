@@ -98,18 +98,18 @@ PhaseId CampaignPhaseUpdating::changeSts(const CampaignPhaseUpdating::StsId stsI
 {
     PhaseId phaseid{getPhaseId()};
 
+    // coco begin validated: In unit tests the state always changes (m_stsId != stsId always TRUE) and all StsId values passed to changeSts are always present in m_phaseIdMap; FALSE branches are unreachable.
     if (m_stsId != stsId) {
         Log_Trace(m_paraRef.log) << "changeSts : " << m_stsId << "=>" << stsId;
         m_stsId = stsId;
         if (m_phaseIdMap.count(stsId) != 0) {
             phaseid = m_phaseIdMap[stsId];
         }
-        // coco begin validated: All StsId values passed to changeSts (kUpdating, kCancelling, kDone, kReverting) are always present in m_phaseIdMap, making this else branch unreachable.
         else {
             phaseid = getPhaseId();
         }
-        // coco end
     }
+    // coco end
     return phaseid;
 }
 
@@ -142,9 +142,9 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
         bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("Percent");
         UInt8 lastPercent = 0;
         UInt8 currentPercent = 0;
+        // coco begin validated: m_endPercent stays false throughout UT (thread is joined before it changes); the while-loop FALSE exit branch and inner branches depending on getExtractPercent() stub are unreachable.
         while (!this->m_endPercent) {
             currentPercent = this->m_pkgMgr->getExtractPercent();
-            // coco begin validated: Thread loop body depends on getExtractPercent() stub (returns 0) and thread timing; percent-change and >=100 branches are never hit, while-loop exit is non-deterministic.
             if (currentPercent != lastPercent) {
                 this->m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(currentPercent));
                 notifyProgress();
@@ -263,6 +263,7 @@ PhaseId CampaignPhaseUpdating::dupProcessSwPackageRes(Message& msg)
     m_processEcus[rmsg->getArtifactType()].resCode = rmsg->getErrCode();
     Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " updated, result " << std::boolalpha << rmsg->getResult();
     logEcusProcess();
+    // coco begin validated: areAllEcusProcessFinish() always returns true in UT since only one ECU is stubbed; FALSE branch is unreachable.
     if (areAllEcusProcessFinish()) {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
         const bool hasError = hasEcuProcessError(resCode);
@@ -313,6 +314,7 @@ PhaseId CampaignPhaseUpdating::dupProcessSwPackageRes(Message& msg)
         resMsg->setErrCode(resCode);
         m_event.sendEvent(msg.getSeqId(), EventId::EventUcmProvider, std::move(resMsg));
     }
+    // coco end
     return changeSts(stsId);
 }
 

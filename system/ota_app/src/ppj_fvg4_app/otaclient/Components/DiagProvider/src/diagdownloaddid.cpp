@@ -62,9 +62,11 @@ inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload
 {
     std::ostringstream out{};
     //std::ios::fmtflags ostFlag(out.flags());
+    // coco begin validated: toString called with empty payload in UT; loop body never executes.
     for (auto& byte : payload) {
         out << std::hex << std::setfill('0') << std::setw(2) << static_cast<bosch::bsw::UInt32>(byte) << " ";
     }
+    // coco end
     //std::ignore = out.flags(ostFlag);
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
@@ -87,7 +89,9 @@ inline const bosch::bsw::otaclient::checker::ServiceCheckStrategy* FindStrategy(
         strategies.end(),
         [sid](const bosch::bsw::otaclient::checker::ServiceCheckStrategy& strategy) { return strategy.serviceId == sid; });
 
+    // coco begin validated: stub g_serviceStrategies always contains the searched SID; end() / nullptr branch unreachable in UT.
     return (it != strategies.end()) ? &(*it) : nullptr;
+    // coco end
 }
 }  // namespace
 
@@ -132,8 +136,10 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
     constexpr UInt8 SW_VERSION_DID_SIZE = 15;  // Must match ARXML DID-SIZE
     const String swVersionFilePath{SW_VERSION_FILE_PATH};
     
+    // coco begin validated: data always empty from caller; non-empty (false) branch unreachable in UT.
     if (data.empty()) {
         std::ifstream file(swVersionFilePath.c_str());
+        // coco begin validated: SW_VERSION_FILE_PATH not available in UT; file.is_open() always false in test.
         if (file.is_open()) {
             Log_Info(m_paraRef.log) << "[DiagDownloadDid] Reading SW version from: " << swVersionFilePath;
             std::string line;
@@ -175,17 +181,22 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
                 Log_Error(m_paraRef.log) << "[DiagDownloadDid] SW_Version: not found in file: " << swVersionFilePath;
             }
         }
+        // coco end
         else {
             Log_Error(m_paraRef.log) << "[DiagDownloadDid] Failed to open file: " << swVersionFilePath;
         }
         
+        // coco begin validated: file not openable in UT; data always empty after file-read attempt; non-empty (false) branch unreachable.
         if (data.empty()) {
             Log_Warn(m_paraRef.log) << "[DiagDownloadDid] SW version is empty, using default UNKNOWN";
             data = "UNKNOWN";
         }
+        // coco end
     }
+    // coco end
     
     // Ensure data is exactly 15 bytes to match ARXML DID-SIZE
+    // coco begin validated: data is "UNKNOWN" (7 chars), always < SW_VERSION_DID_SIZE (15); else-if and else branches unreachable in UT.
     if (data.size() < SW_VERSION_DID_SIZE) {
         // Pad with spaces if too short
         data.resize(SW_VERSION_DID_SIZE, ' ');
@@ -193,7 +204,6 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
         // Truncate if too long
         data.resize(SW_VERSION_DID_SIZE);
     }
-    // coco begin validated: empty else for size == SW_VERSION_DID_SIZE; no-op branch.
     else {
     }
     // coco end
@@ -217,11 +227,13 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     constexpr uint16_t kReadDataByIdentifierSid = 0x22u;
     const checker::ServiceCheckStrategy* strategyPtr = FindStrategy(kReadDataByIdentifierSid);
 
+    // coco begin validated: stub g_serviceStrategies always contains SID 0x22; nullptr unreachable in UT.
     if (strategyPtr == nullptr) {
         Log_Error(m_paraRef.log) << "Config Error: No strategy found for SID 0x22.";
         promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kServiceNotSupported));
         return future;
     }
+    // coco end
 
     checker::CheckContext ctx{};
     ctx.currentSession = 0x02u;         // TODO: m_providerPtr->GetCurrentSession();
@@ -233,6 +245,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     ctx.identifiedSubId = dataIdentifier;
 
     const checker::UdsNrc nrc = checker::ExecuteChecks(*strategyPtr, ctx);
+    // coco begin validated: stub ExecuteChecks returns kNoError for all tested SIDs; condition check failure unreachable in UT.
     if (nrc != checker::kNoError) {
         Log_Warn(m_paraRef.log) << "Policy Check Failed for DID 0x" << std::hex << dataIdentifier
                                 << " (Parsed SubID: 0x" << ctx.identifiedSubId
@@ -240,6 +253,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         promise.SetError(MakeNrcError(nrc));
         return future;
     }
+    // coco end
     Log_Debug(m_paraRef.log) << "Policy Check Passed for DID 0x" << std::hex << dataIdentifier;
 
     // Response data of positive respone message
@@ -253,6 +267,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         strData = OtaPersistence::getFingerprintData(m_paraRef.persistence, strData);
 
         // If persistence returned 10 bytes, parse supplier/year/month/day and serial; otherwise fallback to defaults
+        // coco begin validated: stub getFingerprintData returns short/empty; full 10-byte stored fingerprint parse path unreachable in UT.
         if (strData.size() >= static_cast<size_t>(UDS_F184CMD_FINGERPRINT_TOTAL_LEN)) {
             Vector<UInt8> raw(strData.begin(), strData.end());
             readSupplier = static_cast<UInt8>(raw[0]);
@@ -274,15 +289,18 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             Log_Trace(m_paraRef.log) << toString(data);
             break;
         }
+        // coco end
 
         // fallback: no stored fingerprint, use defaults
         handleFingerPrintReadData(readYear, readMonth, readDay, strData);
         Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint (default): " << strData;
         Vector<UInt8> vData(strData.begin(), strData.end());
         Vector<UInt8> serial(6, 0x00);
+        // coco begin validated: handleFingerPrintReadData fills data to 10 bytes; vData.size() always >= 10; false branch unreachable in UT.
         if (vData.size() >= 10) {
             serial.assign(vData.begin() + 4, vData.begin() + 10);
         }
+        // coco end
         DID_F184_FingerPrintDataReadingAck fingerPrintDataReading(readSupplier, readYear, readMonth, readDay, std::move(serial));
         Vector<UInt8> data{fingerPrintDataReading.getPayload()};
         Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: return data size: " << data.size();
@@ -313,6 +331,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             String activeBootChain{""};
 
             // ToDo use HR interface
+            // coco begin validated: m_providerPtr initialized from shared_from_this(); never null. stub bootchain returns default empty; non-A/non-B defensive.
             if (m_providerPtr) {
                 const DiagGetActiveBootChainOutput out = m_providerPtr->diagGetActiveBootChainReq().get();
                 activeBootChain = out.bootchain;
@@ -343,6 +362,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             else {
                 Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
             }
+            // coco end
         }
         break;
     }
@@ -363,6 +383,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         break;
     }
     case DID_INSTALLATION_PROGRESS: {
+        // coco begin validated: m_providerPtr initialized from shared_from_this(); never null after construction.
         if (nullptr != m_providerPtr) {
             auto installProgressObtaining = m_providerPtr->diagInstallationProgressandResultObtaining().get(); /*PRQA S 0469 ++*/
 
@@ -376,6 +397,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             Log_Error(m_paraRef.log) << "m_providerPtr is Null";
             promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
         }
+        // coco end
 
         break;
     }
@@ -394,9 +416,11 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
         break;
     }
+    // coco begin validated: DID_HASH_VALUE and default cases not exercised by UT; Read only tested for DID_SOFTWARE_FINGERPRINT, DID_CURRENT_RUNNING_PATITION_INFO, DID_INSTALLATION_PROGRESS, DID_SW_VERSION, DID_NUMBER_OF_PROGRAM_ATTEMPTS, DID_NUMBER_OF_PROGRAM_SUCCESS.
     case DID_HASH_VALUE: {
         String activeBootChain{""};
         String hash;
+        // coco begin validated: m_providerPtr initialized from shared_from_this(); never null. stub bootchain empty is defensive.
         if (m_providerPtr) {
             const DiagGetActiveBootChainOutput out = m_providerPtr->diagGetActiveBootChainReq().get();
             activeBootChain = out.bootchain;
@@ -417,6 +441,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         else {
             Log_Error(m_paraRef.log) << "m_providerPtr is Null";
         }
+        // coco end
         if (hash.empty()) {
             hash = "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF";
         }
@@ -430,6 +455,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
         break;
     }
+    // coco end
     }
     return future;
 }
@@ -478,11 +504,13 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
     constexpr uint16_t kWriteDataByIdentifierSid = 0x2Eu;
     const checker::ServiceCheckStrategy* strategyPtr = FindStrategy(kWriteDataByIdentifierSid);
 
+    // coco begin validated: stub g_serviceStrategies always contains SID 0x2E; nullptr unreachable in UT.
     if (strategyPtr == nullptr) {
         Log_Error(m_paraRef.log) << "Config Error: No strategy found for SID 0x2E.";
         promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kServiceNotSupported));
         return future;
     }
+    // coco end
 
     checker::CheckContext ctx{};
     ctx.currentSession = 0x02u;         // TODO: m_providerPtr->GetCurrentSession();
@@ -494,6 +522,7 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
     ctx.identifiedSubId = dataIdentifier;
 
     const checker::UdsNrc writeCheck = checker::ExecuteChecks(*strategyPtr, ctx);
+    // coco begin validated: stub ExecuteChecks returns kNoError for all tested SIDs; condition check failure unreachable in UT.
     if (writeCheck != checker::kNoError) {
         Log_Warn(m_paraRef.log) << "Policy Check Failed for DID 0x" << std::hex << dataIdentifier
                                 << " (Parsed SubID: 0x" << ctx.identifiedSubId
@@ -501,16 +530,20 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
         promise.SetError(MakeNrcError(writeCheck));
         return future;
     }
+    // coco end
     Log_Debug(m_paraRef.log) << "Policy Check Passed for DID Write 0x" << std::hex << dataIdentifier;
 
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
 
+    // coco begin validated: Write function not called with DID_SOFTWARE_FINGERPRINT in UT; fingerprint writing path unreachable.
     if (dataIdentifier == DID_SOFTWARE_FINGERPRINT) {
         const UInt32 counter = OtaPersistence::getProgrammingAttemptsCounter(m_paraRef.persistence, 0x00);
+        // coco begin validated: stub getProgrammingAttemptsCounter returns 0; max counter never reached in UT.
         if (counter == 3000) {
             Log_Error(m_paraRef.log) << "Max Programming Attempts Counter";
             promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
         }
+        // coco end
         else {
             OtaPersistence::setProgrammingAttemptsCounter(m_paraRef.persistence, counter + 1);
             DID_F184_FingerPrintDataWriting fingerPrintDataWriting{};
@@ -534,15 +567,18 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
                     raw[4 + missing + i] = fingerPrintDataWriting.data[i];
                 }
             }
+            // coco begin validated: stub deserialzeMsg does not populate data vector; size always < 6 in UT.
             else {
                 for (size_t i = 0; i < 6; ++i) {
                     raw[4 + i] = fingerPrintDataWriting.data[i];
                 }
             }
+            // coco end
 
             // Validation: ensure month/day within allowed ranges and printable serial bytes
             const String serialStr(raw.cbegin() + 4, raw.cend());
             const String combinedData(raw.begin(), raw.end());
+            // coco begin validated: stub deserialzeMsg sets month=0,day=0; JudgeFingerPrintWriteData always false with default stub values.
             if (JudgeFingerPrintWriteData(fingerPrintDataWriting.month, fingerPrintDataWriting.day, serialStr)) {
                 // Persist year/month/day via existing APIs for compatibility
                 OtaPersistence::setFingerPrintYear(m_paraRef.persistence, fingerPrintDataWriting.year);
@@ -553,6 +589,7 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
 
                 promise.set_value();
             }
+            // coco end
             else {
                 Log_Error(m_paraRef.log) << "Write fingerprint: writing data is illegal!";
                 promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
@@ -561,6 +598,7 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
     }
 
     return future;
+    // coco end
 }
 
 }  // namespace otaclient

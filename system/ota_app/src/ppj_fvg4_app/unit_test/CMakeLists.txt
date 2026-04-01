@@ -120,6 +120,7 @@ add_gtest_rabbit(
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/funcidle_unittest.cpp
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/campaignphasebase_unittest.cpp
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/campaignphases_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/funcdownload_unittest.cpp
     SOURCES_UNDER_TEST
         ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/statemachine.cpp
         ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/functionbase.cpp

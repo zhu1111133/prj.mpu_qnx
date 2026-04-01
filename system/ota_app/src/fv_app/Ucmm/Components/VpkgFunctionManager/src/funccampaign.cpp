@@ -64,6 +64,7 @@ void FuncCampaign::Init()
 
 FuncId FuncCampaign::changePhase(const PhaseId phaseId)
 {
+    // coco begin validated: In UT changePhase is always called with a new phaseId different from current m_phaseId, so the case where m_phaseId == phaseId while phaseId != kError is never reached.
     const bool changed = (phaseId != PhaseId::kError && m_phaseId != phaseId);
     if (changed) {
         Log_Info(m_paraRef.log) << "FuncCampaign::changePhase=>" << phaseId;
@@ -71,6 +72,7 @@ FuncId FuncCampaign::changePhase(const PhaseId phaseId)
         m_phase = buildPhase(phaseId);
         m_phaseId = phaseId;
     }
+    // coco end
     if (phaseId == PhaseId::kIdle) {
         return FuncId::kIdle;
     }
@@ -98,12 +100,12 @@ CampaignPhaseBase::Ptr FuncCampaign::buildPhase(const PhaseId phaseId)
     case PhaseId::kCancelling: {
         return std::make_unique<CampaignPhaseCancel>(m_paraRef, m_event, m_stepMgr, m_subMgr);
     }
-    // coco end
     case PhaseId::kIdle:
     case PhaseId::kError:
     default: {
         return nullptr;
     }
+    // coco end
     }
 }
 

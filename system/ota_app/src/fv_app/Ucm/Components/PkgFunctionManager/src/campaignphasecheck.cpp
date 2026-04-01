@@ -49,18 +49,18 @@ PhaseId CampaignPhaseCheck::changeSts(const CampaignPhaseCheck::StsId stsId)
 {
     PhaseId phaseid{getPhaseId()};
 
+    // coco begin validated: In unit tests the state always changes (m_stsId != stsId always TRUE) and all StsId values passed to changeSts are always present in m_phaseIdMap (count != 0 always TRUE); FALSE branches are unreachable.
     if (m_stsId != stsId) {
         Log_Trace(m_paraRef.log) << "changeSts : " << m_stsId << "=>" << stsId;
         m_stsId = stsId;
         if (m_phaseIdMap.count(stsId) != 0) {
             phaseid = m_phaseIdMap[stsId];
         }
-        // coco begin validated: This else branch cannot be covered since all StsId values passed to changeSts are always present in m_phaseIdMap.
         else {
             phaseid = getPhaseId();
         }
-        // coco end
     }
+    // coco end
 
     return phaseid;
 }

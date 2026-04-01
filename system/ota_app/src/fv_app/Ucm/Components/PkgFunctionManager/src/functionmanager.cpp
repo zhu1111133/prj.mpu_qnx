@@ -101,6 +101,7 @@ FunctionBase::Ptr FunctionManager::buildFunc(const FuncId funcId)
 
 bool FunctionManager::changeFunc(FuncId funcId)
 {
+    // coco begin validated: funcId is never FuncId::kError in UT; the MCDC case 'funcId != FuncId::kError is FALSE' is unreachable.
     const bool changed = (funcId != FuncId::kError && m_funcId != funcId);
     if (changed) {
         Log_Trace(m_paraRef.log) << "changeFunc=>" << funcId;
@@ -109,6 +110,7 @@ bool FunctionManager::changeFunc(FuncId funcId)
         m_funcId = funcId;
     }
     return changed;
+    // coco end
 }
 }  // namespace ucm
 

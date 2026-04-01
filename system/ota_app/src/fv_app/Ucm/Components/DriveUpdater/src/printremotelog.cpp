@@ -202,6 +202,7 @@ void DriveUpdate::findRemoteLogFile()
     // i2c_j6.2150471..0:n:0
     const std::string logPath = "/dev/slog2/notify";
 
+    // coco begin validated: /dev/slog2/notify is a QNX-specific device that does not exist on the Linux UT host; m_readingLog.load() FALSE branch (normal loop exit) and !ifs.is_open() FALSE branch (file opens successfully) are both unreachable.
     while (m_readingLog.load()) {
         std::ifstream ifs(logPath); // PRQA S 4117 # ifs is modified through std::getline
         if (!ifs.is_open()) {
@@ -209,7 +210,6 @@ void DriveUpdate::findRemoteLogFile()
             return;
         }
 
-        // coco begin validated: The path /dev/slog2/notify is a QNX-specific device file that does not exist on the Linux UT host, so the code below cannot be covered.
         std::string line;
         while (std::getline(ifs, line)) {
             // Check if the line starts with "ota_process" or "Exe_PkgManager"

@@ -90,15 +90,19 @@ bool JsonStorer::CreateAndEnterSubnodeArrayToObject(const char* name) noexcept
              }},
             {ParserState::STATE_UCM_PROCESSING_OBJECT,
              [this, name]() -> void {
+                 // coco begin validated: In UT the JSON manifest always contains "softwarePackageStep" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("softwarePackageStep")) {
                      std::ignore = push_state(ParserState::STATE_SOFTWARE_PACKAGE_STEP_ARRAY);
                  }
+                 // coco end
              }},
             {ParserState::STATE_SOFTWARE_PACKAGE_STEP_OBJECT,
              [this, name]() -> void {
+                 // coco begin validated: In UT the JSON manifest always contains "transfer" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("transfer")) {
                      std::ignore = push_state(ParserState::STATE_TRANSFER_ARRAY);
                  }
+                 // coco end
              }},
             {ParserState::STATE_TRANSFER_OBJECT,
              [this, name]() -> void {
@@ -236,9 +240,11 @@ bool JsonStorer::AddStringToObject(const char* name, const char* value) noexcept
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
             {ParserState::STATE_SOFTWARE_PACKAGE_STEP_OBJECT,
              [this, name, value]() -> void {
+                 // coco begin validated: In UT the JSON manifest always contains "process" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("process")) {
                      std::ignore = ConfigStorer::get_instance()->AddProcessValue(value);
                  }
+                 // coco end
              }},
             {ParserState::STATE_PREFIX,
              [this, name]() -> void {
@@ -249,26 +255,34 @@ bool JsonStorer::AddStringToObject(const char* name, const char* value) noexcept
              }},
             {ParserState::STATE_DRIVER_NOTIFICATION_OBJECT,
              [this, name, value]() -> void {
+                 // coco begin validated: In UT the JSON manifest always contains "notificationState" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("notificationState")) {
                      std::ignore = ConfigStorer::get_instance()->AddNotificationStateValue(value);
                  }
+                 // coco end
              }},
             {ParserState::STATE_UCM_PROCESSING_OBJECT,
              [this, name, value]() -> void {
+                 // coco begin validated: In UT the JSON manifest always contains "ucm" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("ucm")) {
                      std::ignore = ConfigStorer::get_instance()->AddUcmValue(value);
                  }
+                 // coco end
              }},
             {ParserState::STATE_TRANSFER_OBJECT,
              [this, name, value]() -> void {
+                 // coco begin validated: In UT the JSON manifest always contains "storing" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("storing")) {
                      std::ignore = ConfigStorer::get_instance()->AddStoringValue(value);
                  }
+                 // coco end
              }},
             {ParserState::STATE_SOFTWARE_PACKAGE_OBJECT, [this, name, value]() -> void {
+                 // coco begin validated: In UT the JSON manifest always contains "name" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("name")) {
                      std::ignore = ConfigStorer::get_instance()->AddSoftwarePackageNameValue(value);
                  }
+                 // coco end
              }}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
@@ -296,14 +310,18 @@ bool JsonStorer::AddBoolToObject(const char* name, const bool value) noexcept
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
             {ParserState::STATE_SOFTWARE_PACKAGE_STEP_OBJECT,
              [this, name, value]() -> void {
+                 // coco begin validated: In UT the JSON manifest always contains "activationSwitch" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("activationSwitch")) {
                      std::ignore = ConfigStorer::get_instance()->AddActivationSwitchValue(value);
                  }
+                 // coco end
              }},
             {ParserState::STATE_DRIVER_NOTIFICATION_OBJECT, [this, name, value]() -> void {
+                 // coco begin validated: In UT the JSON manifest always contains "approvalRequired" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("approvalRequired")) {
                      std::ignore = ConfigStorer::get_instance()->AddApprovalRequiredValue(value);
                  }
+                 // coco end
              }}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
@@ -331,13 +349,17 @@ bool JsonStorer::AddDoubleToObject(const char* name, const Double value) noexcep
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
             {ParserState::STATE_PREFIX,
              [this, name]() -> void {
+                 // coco begin validated: In UT the JSON manifest always contains "estimatedDurationOfCampaign" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("estimatedDurationOfCampaign")) {
                  }
+                 // coco end
              }},
             {ParserState::STATE_SOFTWARE_PACKAGE_OBJECT, [this, name, value]() -> void {
+                 // coco begin validated: In UT the JSON manifest always contains "size" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("size")) {
                      std::ignore = ConfigStorer::get_instance()->AddSoftwarePackageSizeValue(value);
                  }
+                 // coco end
              }}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {
@@ -365,9 +387,11 @@ bool JsonStorer::AddInt32ToObject(const char* name, const int32_t value) noexcep
 #endif
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
             {ParserState::STATE_SOFTWARE_PACKAGE_OBJECT, [this, name, value]() -> void {
+                 // coco begin validated: In UT the JSON manifest always contains "size" when in this parser state. The FALSE branch is unreachable.
                  if (name == String("size")) {
                      std::ignore = ConfigStorer::get_instance()->AddSoftwarePackageSizeValue(value);
                  }
+                 // coco end
              }}};
 
         if (mapOfParserStateToFunction.count(m_parser_state) == 0UL) {

@@ -58,6 +58,38 @@ TEST_F(FuncDownloadTest, Proc_UnknownMsg_InIdle) {
     EXPECT_EQ(result, FuncId::kError);
 }
 
+TEST_F(FuncDownloadTest, Proc_Error_InDataTransfer) {
+    download->m_stsId = FuncDownload::StsId::kDataTransfer;
+    Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kError));
+    msg.setSrcId(EventId::EventDiagProvider);
+    FuncId result = download->proc(msg);
+    EXPECT_EQ(result, FuncId::kError);
+}
+
+TEST_F(FuncDownloadTest, Proc_UnknownMsg_InDataTransfer) {
+    download->m_stsId = FuncDownload::StsId::kDataTransfer;
+    Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kDaNotifyFininsh));
+    msg.setSrcId(EventId::EventDiagProvider);
+    FuncId result = download->proc(msg);
+    EXPECT_EQ(result, FuncId::kError);
+}
+
+TEST_F(FuncDownloadTest, Proc_Error_InTransferExit) {
+    download->m_stsId = FuncDownload::StsId::kTransferExit;
+    Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kError));
+    msg.setSrcId(EventId::EventDiagProvider);
+    FuncId result = download->proc(msg);
+    EXPECT_EQ(result, FuncId::kError);
+}
+
+TEST_F(FuncDownloadTest, Proc_UnknownMsg_InTransferExit) {
+    download->m_stsId = FuncDownload::StsId::kTransferExit;
+    Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kDaNotifyFininsh));
+    msg.setSrcId(EventId::EventDiagProvider);
+    FuncId result = download->proc(msg);
+    EXPECT_EQ(result, FuncId::kError);
+}
+
 TEST_F(FuncDownloadTest, JudgeDiagTransmittingDataSequence_Expected) {
     auto result = download->judgeDiagTransmittingDataSequence(1);
     EXPECT_EQ(result, FuncDownload::BlockSeqCheckedResult::kExpected);
@@ -73,6 +105,12 @@ TEST_F(FuncDownloadTest, JudgeDiagTransmittingDataSequence_NotContinuous) {
     download->m_expectedTransferDataSeq = 5;
     auto result = download->judgeDiagTransmittingDataSequence(10);
     EXPECT_EQ(result, FuncDownload::BlockSeqCheckedResult::kNotContinuous);
+}
+
+TEST_F(FuncDownloadTest, JudgeDiagTransmittingDataSequence_DuplicateWrapAround) {
+    download->m_expectedTransferDataSeq = 0;
+    auto result = download->judgeDiagTransmittingDataSequence(0xFF);
+    EXPECT_EQ(result, FuncDownload::BlockSeqCheckedResult::kDuplicated);
 }
 
 // --- changeSts ---
@@ -111,6 +149,18 @@ TEST_F(FuncDownloadTest, DiagCreateFile_BaseMessage_CastFails_ReturnsIdle) {
     EXPECT_EQ(result, FuncId::kIdle);
 }
 
+TEST_F(FuncDownloadTest, DiagCreateFile_EmptyFilepath_ReturnsIdle) {
+    DiagRequestFileReq req;
+    req.setFilepath("");
+    req.setFileSize(100);
+    req.setWorkMode(1);
+    req.setdataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagCreateFile(msgRef);
+    EXPECT_EQ(result, FuncId::kIdle);
+}
+
 TEST_F(FuncDownloadTest, DiagCreateFile_ValidReq_StubCantCreateDir_ReturnsIdle) {
     using namespace bosch::bsw::swupdate::utl;
     using namespace bosch::bsw::swupdate::com;
@@ -136,11 +186,117 @@ TEST_F(FuncDownloadTest, DiagCreateFile_ValidReq_StubCantCreateDir_ReturnsIdle) 
     g_stub_create_dir_ref() = true;
 }
 
+TEST_F(FuncDownloadTest, DiagCreateFile_DiskSpaceInsufficient_ReturnsIdle) {
+    using namespace bosch::bsw::swupdate::com;
+
+    g_stub_disk_space_ref() = 0;
+    g_stub_file_exists_ref() = false;
+    g_stub_dir_exists_ref() = true;
+
+    DiagRequestFileReq req;
+    req.setFilepath("/tmp/test_create_nospace.bin");
+    req.setFileSize(100);
+    req.setWorkMode(1);
+    req.setdataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagCreateFile(msgRef);
+    EXPECT_EQ(result, FuncId::kIdle);
+
+    g_stub_disk_space_ref() = 1000000000ULL;
+    g_stub_file_exists_ref() = true;
+}
+
+TEST_F(FuncDownloadTest, DiagCreateFile_Success_ReturnsDataTransfer) {
+    using namespace bosch::bsw::swupdate::com;
+
+    const std::string tmpPath = "/tmp/test_create_file_ok.bin";
+    g_stub_file_exists_ref() = true;
+    g_stub_dir_exists_ref() = true;
+    g_stub_disk_space_ref() = 1000000000ULL;
+
+    DiagRequestFileReq req;
+    req.setFilepath(tmpPath);
+    req.setFileSize(100);
+    req.setWorkMode(1);
+    req.setdataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagCreateFile(msgRef);
+    EXPECT_EQ(result, FuncId::kDownload);
+
+    download->m_fs.reset();
+    std::remove(tmpPath.c_str());
+}
+
+TEST_F(FuncDownloadTest, DiagCreateFile_MfsAlreadyOpen_ResetsAndCreates) {
+    using namespace bosch::bsw::swupdate::com;
+
+    const std::string tmpPath = "/tmp/test_create_file_mfs.bin";
+    {
+        std::ofstream ofs(tmpPath, std::ios::binary);
+        ofs.flush();
+    }
+    download->m_fs = std::make_unique<std::fstream>(tmpPath.c_str(), std::fstream::out | std::fstream::binary);
+
+    g_stub_file_exists_ref() = true;
+    g_stub_dir_exists_ref() = true;
+    g_stub_disk_space_ref() = 1000000000ULL;
+
+    DiagRequestFileReq req;
+    req.setFilepath(tmpPath);
+    req.setFileSize(100);
+    req.setWorkMode(1);
+    req.setdataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagCreateFile(msgRef);
+    EXPECT_EQ(result, FuncId::kDownload);
+
+    download->m_fs.reset();
+    std::remove(tmpPath.c_str());
+}
+
+TEST_F(FuncDownloadTest, DiagCreateFile_DirNotExist_CreateDirSuccess) {
+    using namespace bosch::bsw::swupdate::com;
+
+    const std::string tmpPath = "/tmp/test_create_file_mkdir.bin";
+    g_stub_file_exists_ref() = false;
+    g_stub_dir_exists_ref() = false;
+    g_stub_create_dir_ref() = true;
+    g_stub_disk_space_ref() = 1000000000ULL;
+
+    DiagRequestFileReq req;
+    req.setFilepath(tmpPath);
+    req.setFileSize(100);
+    req.setWorkMode(1);
+    req.setdataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagCreateFile(msgRef);
+    EXPECT_EQ(result, FuncId::kDownload);
+
+    download->m_fs.reset();
+    std::remove(tmpPath.c_str());
+    g_stub_file_exists_ref() = true;
+    g_stub_dir_exists_ref() = true;
+}
+
 // --- diagRequestDownloadFile ---
 
 TEST_F(FuncDownloadTest, DiagRequestDownloadFile_BaseMessage_CastFails_ReturnsIdle) {
     Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kDiagRequestDownload));
     FuncId result = download->diagRequestDownloadFile(msg);
+    EXPECT_EQ(result, FuncId::kIdle);
+}
+
+TEST_F(FuncDownloadTest, DiagRequestDownloadFile_EmptyFilepath_ReturnsIdle) {
+    DiagRequestDownloadReq req;
+    req.setFilepath("");
+    req.setFileSize(100);
+
+    Message& msgRef = req;
+    FuncId result = download->diagRequestDownloadFile(msgRef);
     EXPECT_EQ(result, FuncId::kIdle);
 }
 
@@ -167,6 +323,94 @@ TEST_F(FuncDownloadTest, DiagRequestDownloadFile_ValidReq_StubCantCreateDir_Retu
     g_stub_create_dir_ref() = true;
 }
 
+TEST_F(FuncDownloadTest, DiagRequestDownloadFile_DiskSpaceInsufficient_ReturnsIdle) {
+    using namespace bosch::bsw::swupdate::com;
+
+    g_stub_disk_space_ref() = 0;
+    g_stub_file_exists_ref() = false;
+    g_stub_dir_exists_ref() = true;
+
+    DiagRequestDownloadReq req;
+    req.setFilepath("/tmp/test_download_nospace.bin");
+    req.setFileSize(100);
+
+    Message& msgRef = req;
+    FuncId result = download->diagRequestDownloadFile(msgRef);
+    EXPECT_EQ(result, FuncId::kIdle);
+
+    g_stub_disk_space_ref() = 1000000000ULL;
+    g_stub_file_exists_ref() = true;
+}
+
+TEST_F(FuncDownloadTest, DiagRequestDownloadFile_Success_ReturnsDataTransfer) {
+    using namespace bosch::bsw::swupdate::com;
+
+    const std::string tmpPath = "/tmp/test_download_ok.bin";
+    g_stub_file_exists_ref() = true;
+    g_stub_dir_exists_ref() = true;
+    g_stub_disk_space_ref() = 1000000000ULL;
+
+    DiagRequestDownloadReq req;
+    req.setFilepath(tmpPath);
+    req.setFileSize(100);
+
+    Message& msgRef = req;
+    FuncId result = download->diagRequestDownloadFile(msgRef);
+    EXPECT_EQ(result, FuncId::kDownload);
+
+    download->m_fs.reset();
+    std::remove(tmpPath.c_str());
+}
+
+TEST_F(FuncDownloadTest, DiagRequestDownloadFile_MfsAlreadyOpen_ResetsAndCreates) {
+    using namespace bosch::bsw::swupdate::com;
+
+    const std::string tmpPath = "/tmp/test_download_mfs.bin";
+    {
+        std::ofstream ofs(tmpPath, std::ios::binary);
+        ofs.flush();
+    }
+    download->m_fs = std::make_unique<std::fstream>(tmpPath.c_str(), std::fstream::out | std::fstream::binary);
+
+    g_stub_file_exists_ref() = true;
+    g_stub_dir_exists_ref() = true;
+    g_stub_disk_space_ref() = 1000000000ULL;
+
+    DiagRequestDownloadReq req;
+    req.setFilepath(tmpPath);
+    req.setFileSize(100);
+
+    Message& msgRef = req;
+    FuncId result = download->diagRequestDownloadFile(msgRef);
+    EXPECT_EQ(result, FuncId::kDownload);
+
+    download->m_fs.reset();
+    std::remove(tmpPath.c_str());
+}
+
+TEST_F(FuncDownloadTest, DiagRequestDownloadFile_DirNotExist_CreateDirSuccess) {
+    using namespace bosch::bsw::swupdate::com;
+
+    const std::string tmpPath = "/tmp/test_download_mkdir.bin";
+    g_stub_file_exists_ref() = false;
+    g_stub_dir_exists_ref() = false;
+    g_stub_create_dir_ref() = true;
+    g_stub_disk_space_ref() = 1000000000ULL;
+
+    DiagRequestDownloadReq req;
+    req.setFilepath(tmpPath);
+    req.setFileSize(100);
+
+    Message& msgRef = req;
+    FuncId result = download->diagRequestDownloadFile(msgRef);
+    EXPECT_EQ(result, FuncId::kDownload);
+
+    download->m_fs.reset();
+    std::remove(tmpPath.c_str());
+    g_stub_file_exists_ref() = true;
+    g_stub_dir_exists_ref() = true;
+}
+
 // --- diagTransferData ---
 
 TEST_F(FuncDownloadTest, DiagTransferData_BaseMessage_CastFails_ReturnsIdle) {
@@ -185,6 +429,19 @@ TEST_F(FuncDownloadTest, DiagTransferData_WrongSequence_ReturnsIdle) {
     Message& msgRef = req;
     FuncId result = download->diagTransferData(msgRef);
     EXPECT_EQ(result, FuncId::kIdle);
+}
+
+TEST_F(FuncDownloadTest, DiagTransferData_DuplicateSequence_ReturnsDataTransfer) {
+    download->m_expectedTransferDataSeq = 2;
+
+    DiagTransferDataReq req;
+    req.setBlockCounter(1);
+    req.setData({0xAA, 0xBB});
+
+    Message& msgRef = req;
+    FuncId result = download->diagTransferData(msgRef);
+    EXPECT_EQ(result, FuncId::kDownload);
+    EXPECT_EQ(download->m_expectedTransferDataSeq, 2);
 }
 
 TEST_F(FuncDownloadTest, DiagTransferData_CorrectSeq_NullFs_ReturnsIdle) {
@@ -278,4 +535,328 @@ TEST_F(FuncDownloadTest, DiagFileResume_BaseMessage_CastFails_ReturnsIdle) {
     Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kDiagRequestFileResume));
     FuncId result = download->diagFileResume(msg);
     EXPECT_EQ(result, FuncId::kIdle);
+}
+
+TEST_F(FuncDownloadTest, DiagFileResume_EmptyFilepath_ReturnsIdle) {
+    DiagRequestFileResumeReq req;
+    req.setFilepath("");
+    req.setFileSize(100);
+    req.setDataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagFileResume(msgRef);
+    EXPECT_EQ(result, FuncId::kIdle);
+}
+
+TEST_F(FuncDownloadTest, DiagFileResume_ReplaceMode_Success_ReturnsDataTransfer) {
+    using namespace bosch::bsw::swupdate::com;
+
+    const std::string tmpPath = "/tmp/test_funcdownload_resume_replace.tmp";
+    g_stub_file_exists_ref() = false;
+    g_stub_dir_exists_ref() = true;
+    g_stub_disk_space_ref() = 1000000000ULL;
+
+    DiagRequestFileResumeReq req;
+    req.setFilepath(tmpPath);
+    req.setFileSize(100);
+    req.setDataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagFileResume(msgRef);
+    EXPECT_EQ(result, FuncId::kDownload);
+
+    download->m_fs.reset();
+    std::remove(tmpPath.c_str());
+    g_stub_file_exists_ref() = true;
+}
+
+TEST_F(FuncDownloadTest, DiagFileResume_ReplaceMode_FileExists_DeletesAndCreates) {
+    using namespace bosch::bsw::swupdate::com;
+
+    const std::string tmpPath = "/tmp/test_funcdownload_resume_replace2.tmp";
+    g_stub_file_exists_ref() = true;
+    g_stub_dir_exists_ref() = true;
+    g_stub_disk_space_ref() = 1000000000ULL;
+
+    DiagRequestFileResumeReq req;
+    req.setFilepath(tmpPath);
+    req.setFileSize(100);
+    req.setDataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagFileResume(msgRef);
+    EXPECT_EQ(result, FuncId::kDownload);
+
+    download->m_fs.reset();
+    std::remove(tmpPath.c_str());
+}
+
+TEST_F(FuncDownloadTest, DiagFileResume_ReplaceMode_MfsAlreadyOpen_ResetsFirst) {
+    using namespace bosch::bsw::swupdate::com;
+
+    const std::string tmpPath = "/tmp/test_funcdownload_resume_replace3.tmp";
+    {
+        std::ofstream ofs(tmpPath, std::ios::binary);
+        ofs.flush();
+    }
+    download->m_fs = std::make_unique<std::fstream>(tmpPath.c_str(), std::fstream::out | std::fstream::binary);
+
+    g_stub_file_exists_ref() = true;
+    g_stub_dir_exists_ref() = true;
+    g_stub_disk_space_ref() = 1000000000ULL;
+
+    DiagRequestFileResumeReq req;
+    req.setFilepath(tmpPath);
+    req.setFileSize(100);
+    req.setDataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagFileResume(msgRef);
+    EXPECT_EQ(result, FuncId::kDownload);
+
+    download->m_fs.reset();
+    std::remove(tmpPath.c_str());
+}
+
+TEST_F(FuncDownloadTest, DiagFileResume_ReplaceMode_DirNotExist_CreateDirFails_ReturnsIdle) {
+    using namespace bosch::bsw::swupdate::com;
+
+    g_stub_file_exists_ref() = false;
+    g_stub_dir_exists_ref() = false;
+    g_stub_create_dir_ref() = false;
+    g_stub_disk_space_ref() = 1000000000ULL;
+
+    DiagRequestFileResumeReq req;
+    req.setFilepath("/tmp/subdir/test_resume.tmp");
+    req.setFileSize(100);
+    req.setDataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagFileResume(msgRef);
+    EXPECT_EQ(result, FuncId::kIdle);
+
+    g_stub_file_exists_ref() = true;
+    g_stub_dir_exists_ref() = true;
+    g_stub_create_dir_ref() = true;
+}
+
+TEST_F(FuncDownloadTest, DiagFileResume_ReplaceMode_DirNotExist_CreateDirSuccess) {
+    using namespace bosch::bsw::swupdate::com;
+
+    const std::string tmpPath = "/tmp/test_funcdownload_resume_dirCreate.tmp";
+    g_stub_file_exists_ref() = false;
+    g_stub_dir_exists_ref() = false;
+    g_stub_create_dir_ref() = true;
+    g_stub_disk_space_ref() = 1000000000ULL;
+
+    DiagRequestFileResumeReq req;
+    req.setFilepath(tmpPath);
+    req.setFileSize(100);
+    req.setDataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagFileResume(msgRef);
+    EXPECT_EQ(result, FuncId::kDownload);
+
+    download->m_fs.reset();
+    std::remove(tmpPath.c_str());
+    g_stub_file_exists_ref() = true;
+    g_stub_dir_exists_ref() = true;
+}
+
+TEST_F(FuncDownloadTest, DiagFileResume_ReplaceMode_InsufficientDiskSpace_ReturnsIdle) {
+    using namespace bosch::bsw::swupdate::com;
+
+    g_stub_file_exists_ref() = false;
+    g_stub_dir_exists_ref() = true;
+    g_stub_disk_space_ref() = 0;
+
+    DiagRequestFileResumeReq req;
+    req.setFilepath("/tmp/test_resume_nospace.tmp");
+    req.setFileSize(100);
+    req.setDataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagFileResume(msgRef);
+    EXPECT_EQ(result, FuncId::kIdle);
+
+    g_stub_file_exists_ref() = true;
+    g_stub_disk_space_ref() = 1000000000ULL;
+}
+
+TEST_F(FuncDownloadTest, DiagFileResume_ResumeMode_Success_ReturnsDataTransfer) {
+    using namespace bosch::bsw::swupdate::com;
+
+    const std::string tmpPath = "/tmp/test_funcdownload_resume_ok.tmp";
+    {
+        std::ofstream ofs(tmpPath, std::ios::binary);
+        ofs.flush();
+    }
+
+    g_ota_bool_overrides()["fileDownload"] = true;
+    g_stub_file_exists_ref() = true;
+    g_stub_dir_exists_ref() = true;
+    g_stub_disk_space_ref() = 1000000000ULL;
+
+    DiagRequestFileResumeReq req;
+    req.setFilepath(tmpPath);
+    req.setFileSize(0);
+    req.setDataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagFileResume(msgRef);
+    EXPECT_EQ(result, FuncId::kDownload);
+
+    download->m_fs.reset();
+    std::remove(tmpPath.c_str());
+    g_ota_bool_overrides().clear();
+}
+
+TEST_F(FuncDownloadTest, DiagFileResume_ResumeMode_ExistingFileLargerThanExpected_ReturnsIdle) {
+    using namespace bosch::bsw::swupdate::com;
+
+    const std::string tmpPath = "/tmp/test_funcdownload_resume_large.tmp";
+    {
+        std::ofstream ofs(tmpPath, std::ios::binary);
+        ofs << "some existing data in file";
+        ofs.flush();
+    }
+
+    g_ota_bool_overrides()["fileDownload"] = true;
+    g_stub_file_exists_ref() = true;
+    g_stub_dir_exists_ref() = true;
+    g_stub_disk_space_ref() = 1000000000ULL;
+
+    DiagRequestFileResumeReq req;
+    req.setFilepath(tmpPath);
+    req.setFileSize(0);
+    req.setDataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagFileResume(msgRef);
+    EXPECT_EQ(result, FuncId::kIdle);
+
+    download->m_fs.reset();
+    std::remove(tmpPath.c_str());
+    g_ota_bool_overrides().clear();
+}
+
+TEST_F(FuncDownloadTest, DiagFileResume_ResumeMode_InsufficientDiskSpace_ReturnsIdle) {
+    using namespace bosch::bsw::swupdate::com;
+
+    const std::string tmpPath = "/tmp/test_funcdownload_resume_nospace.tmp";
+    {
+        std::ofstream ofs(tmpPath, std::ios::binary);
+        ofs.flush();
+    }
+
+    g_ota_bool_overrides()["fileDownload"] = true;
+    g_stub_file_exists_ref() = true;
+    g_stub_dir_exists_ref() = true;
+    g_stub_disk_space_ref() = 0;
+
+    DiagRequestFileResumeReq req;
+    req.setFilepath(tmpPath);
+    req.setFileSize(0);
+    req.setDataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagFileResume(msgRef);
+    EXPECT_EQ(result, FuncId::kIdle);
+
+    download->m_fs.reset();
+    std::remove(tmpPath.c_str());
+    g_ota_bool_overrides().clear();
+    g_stub_disk_space_ref() = 1000000000ULL;
+}
+
+TEST_F(FuncDownloadTest, DiagFileResume_ResumeMode_DirNotExist_CreateDirFails_ReturnsIdle) {
+    using namespace bosch::bsw::swupdate::com;
+
+    const std::string tmpPath = "/tmp/test_funcdownload_resume_nodir.tmp";
+    {
+        std::ofstream ofs(tmpPath, std::ios::binary);
+        ofs.flush();
+    }
+
+    g_ota_bool_overrides()["fileDownload"] = true;
+    g_stub_file_exists_ref() = true;
+    g_stub_dir_exists_ref() = false;
+    g_stub_create_dir_ref() = false;
+    g_stub_disk_space_ref() = 1000000000ULL;
+
+    DiagRequestFileResumeReq req;
+    req.setFilepath(tmpPath);
+    req.setFileSize(0);
+    req.setDataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagFileResume(msgRef);
+    EXPECT_EQ(result, FuncId::kIdle);
+
+    download->m_fs.reset();
+    std::remove(tmpPath.c_str());
+    g_ota_bool_overrides().clear();
+    g_stub_dir_exists_ref() = true;
+    g_stub_create_dir_ref() = true;
+}
+
+TEST_F(FuncDownloadTest, DiagFileResume_ResumeMode_DirNotExist_CreateDirSuccess) {
+    using namespace bosch::bsw::swupdate::com;
+
+    const std::string tmpPath = "/tmp/test_funcdownload_resume_mkdir.tmp";
+    {
+        std::ofstream ofs(tmpPath, std::ios::binary);
+        ofs.flush();
+    }
+
+    g_ota_bool_overrides()["fileDownload"] = true;
+    g_stub_file_exists_ref() = true;
+    g_stub_dir_exists_ref() = false;
+    g_stub_create_dir_ref() = true;
+    g_stub_disk_space_ref() = 1000000000ULL;
+
+    DiagRequestFileResumeReq req;
+    req.setFilepath(tmpPath);
+    req.setFileSize(0);
+    req.setDataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagFileResume(msgRef);
+    EXPECT_EQ(result, FuncId::kDownload);
+
+    download->m_fs.reset();
+    std::remove(tmpPath.c_str());
+    g_ota_bool_overrides().clear();
+    g_stub_dir_exists_ref() = true;
+}
+
+TEST_F(FuncDownloadTest, DiagFileResume_ResumeMode_MfsAlreadyOpen_FlushesAndResumes) {
+    using namespace bosch::bsw::swupdate::com;
+
+    const std::string tmpPath = "/tmp/test_funcdownload_resume_flush.tmp";
+    {
+        std::ofstream ofs(tmpPath, std::ios::binary);
+        ofs.flush();
+    }
+
+    download->m_fs = std::make_unique<std::fstream>(tmpPath.c_str(), std::fstream::out | std::fstream::binary);
+
+    g_ota_bool_overrides()["fileDownload"] = true;
+    g_stub_file_exists_ref() = true;
+    g_stub_dir_exists_ref() = true;
+    g_stub_disk_space_ref() = 1000000000ULL;
+
+    DiagRequestFileResumeReq req;
+    req.setFilepath(tmpPath);
+    req.setFileSize(0);
+    req.setDataFormat(0);
+
+    Message& msgRef = req;
+    FuncId result = download->diagFileResume(msgRef);
+    EXPECT_EQ(result, FuncId::kDownload);
+
+    download->m_fs.reset();
+    std::remove(tmpPath.c_str());
+    g_ota_bool_overrides().clear();
 }

@@ -17,13 +17,12 @@ add_library(fv_app_driveupdater_ut_test STATIC
 )
 target_include_directories(fv_app_driveupdater_ut_test
     PUBLIC
-        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/inc
-        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stub
-        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
+        ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/stub
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/inc
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Manager_Tests"
+    NAME "ota_app_FvApp_Ucm_Components_DriveUpdater_Tests"
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/api_drive_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate_test_stubs.cpp
@@ -38,7 +37,7 @@ add_gtest_rabbit(
         # ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdaterprovider.cpp
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/printremotelog.cpp
     LIBRARIES
-        fv_app_vpkgfunctionmanager_mgr_ut_test
+        fv_app_driveupdater_ut_test
         int::unittest_settings
 )
 

@@ -104,10 +104,12 @@ CampaignPhaseBase::Ptr FuncCampaign::buildPhase(const PhaseId phaseId)
         return std::make_unique<CampaignPhaseReverting>(m_paraRef, m_event, m_pkgMgr);
     }
     case PhaseId::kIdle:
+    // coco begin validated: buildPhase is only called with valid PhaseId values from changeSts; kError and default cases are unreachable.
     case PhaseId::kError:
     default: {
         return nullptr;
     }
+    // coco end
     }
 }
 

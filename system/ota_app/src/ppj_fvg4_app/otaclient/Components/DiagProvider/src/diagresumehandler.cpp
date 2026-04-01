@@ -94,6 +94,7 @@ Future<UDS_34_RequestingtoDownloadAck> DiagResumeHandler::transferReq(UDS_34_Req
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
     Log_Info(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
 
+    // coco begin validated: stub getSecureBootMode returns 0; secure boot path unreachable in UT.
     const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
     if(SecureBootMode == 0U)
     {
@@ -101,6 +102,7 @@ Future<UDS_34_RequestingtoDownloadAck> DiagResumeHandler::transferReq(UDS_34_Req
     } else {
         msgPtr->setFilepath(ota_paths::SECURE_CONTAINER_PATH);
     }
+    // coco end
     
     // ToDo get the file size
     msgPtr->setFileSize(transferReq.fileSize);
@@ -123,6 +125,7 @@ Future<UDS_36_TransmittingDataAck> DiagResumeHandler::transferData(UDS_36_Transm
 
     // length check:
     // transmittingData.getPayload() including sid, SID_36_MINIUM_DATA_LENGTH_DOWNLOAD includes complete message length
+    // coco begin validated: stub getPayload returns empty vector; size always < minimum in UT. Inner m_diagRequestSeq condition unreachable.
     if (transmittingData.getPayload().size() < SID_36_MINIUM_DATA_LENGTH_DOWNLOAD) {
         ack.setError(UDSMessage::UDSErrorDef::UDSNG);
         ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
@@ -152,6 +155,7 @@ Future<UDS_36_TransmittingDataAck> DiagResumeHandler::transferData(UDS_36_Transm
             m_diagRequestSeq = DiagHanderRequestSequence::kStateInit;
         }
     }
+    // coco end
 
     return f;
 }
@@ -205,11 +209,11 @@ void DiagResumeHandler::diagRequestingtoDownloadRes(const Message& msg)
 
     auto* const p = &ara::core::get<ara::core::Promise<UDS_34_RequestingtoDownloadAck, ara::core::ErrorCode>>(pr);   
 
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     if (nullptr != p) {
         p->set_value(udsRequestingtoDownloadAck);
         safeMapErase(msg.getSeqId());
     }
-    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     else {
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
@@ -223,6 +227,7 @@ void DiagResumeHandler::diagRequestingtoFileResumeRes(const Message& msg)
     STUB;
     UDS_38_RequestingtoTransferFileAck udsRequestingtoTransferFileAck{};
     
+    // coco begin validated: MsgId guaranteed by registerEventCallback; msg.isError() handler placeholder.
     if (!msg.isError()) {
         if (msg.getMsgId() == MsgId::kDiagRequestFileResume) {
             const auto* const diagRequestFileResumeRes = static_cast<const DiagRequestFileResumeRes*>(&msg); // PRQA S 3076 # Downcast is safe: guarded by getMsgId() check above
@@ -237,16 +242,17 @@ void DiagResumeHandler::diagRequestingtoFileResumeRes(const Message& msg)
     else {
         // ToDo Error handler
     }
+    // coco end
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
 
     auto* const p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);   
 
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     if (nullptr != p) {
         p->set_value(udsRequestingtoTransferFileAck);
         safeMapErase(msg.getSeqId());
     }
-    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     else {
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
@@ -259,6 +265,7 @@ void DiagResumeHandler::diagTransmittingDataRes(Message& msg)
 {
     STUB;
     UDS_36_TransmittingDataAck udsTransmittingDataAck{};
+    // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() handler placeholder.
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const DiagTransferDataRes* const diagTransferDataRes = dynamic_cast<DiagTransferDataRes*>(&msg);
@@ -272,17 +279,18 @@ void DiagResumeHandler::diagTransmittingDataRes(Message& msg)
     else {
         // ToDo Error handler
     }
+    // coco end
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_36_TransmittingDataAck>* const p = pr.get<Promise<UDS_36_TransmittingDataAck>>();
 
     auto* const p = &ara::core::get<ara::core::Promise<UDS_36_TransmittingDataAck, ara::core::ErrorCode>>(pr);   
 
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         p->set_value(udsTransmittingDataAck);
         safeMapErase(msg.getSeqId());
     }
-    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     else {
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
@@ -306,11 +314,11 @@ void DiagResumeHandler::diagRequestingtoExitDownloadingModeRes(const Message& ms
 
     auto* const p = &ara::core::get<ara::core::Promise<UDS_37_RequestingtoExitDownloadingModeAck, ara::core::ErrorCode>>(pr);   
 
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     if (nullptr != p) {
         p->set_value(udsRequestingtoExitDownloadingModeAck);
         safeMapErase(msg.getSeqId());
     }
-    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     else {
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";

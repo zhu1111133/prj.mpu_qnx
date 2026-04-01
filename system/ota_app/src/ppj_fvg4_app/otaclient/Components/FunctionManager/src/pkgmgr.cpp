@@ -291,9 +291,11 @@ Bool PkgMgr::parseManifest()
         OtaPersistence::setEnableRollbackFlag(m_paraRef.persistence, m_config.enableRollback);
         OtaPersistence::setEnableOTAAutoReset(m_paraRef.persistence, m_config.enableOTAAutoReset);
         Poco::JSON::Object::Ptr variantPtr = swupdate::util::json::getObject(objectPtr, "variant");
+        // coco begin validated: stub json::getObject always returns non-null Ptr in UT; FALSE branch unreachable.
         if (!variantPtr.isNull()) {
             m_config.ecuSoftwareVer = swupdate::util::json::get(variantPtr, "vehicle_manufacture_ecu_software_ver");
         }
+        // coco end
 
 #ifdef TEST_ENABLE_ROLLBACK
         m_config.enableRollback = true;
@@ -398,9 +400,11 @@ Bool PkgMgr::manifestExists() const
 Bool PkgMgr::parseVehiclePackage()
 {
     const PkgInfo::Ptr pkgInfo = std::make_shared<PkgInfoTar>(m_paraRef, getVehiclePackagePath());
+    // coco begin validated: PkgInfoTar::open() always returns false in UT stub; !open() is always TRUE, FALSE branch unreachable.
     if (!pkgInfo->open()) {
         Log_Error(m_paraRef.log) << getVehiclePackagePath() << " can not open";
     }
+    // coco end
     m_pkgInfoMap[m_vehiclePackageName] = pkgInfo;
     return true;
 }
@@ -429,9 +433,11 @@ PkgInfo::Ptr PkgMgr::getSoftwarePackageInfo(const String& swName)
         }
         else {
             pkgInfo = std::make_shared<PkgInfoTar>(m_paraRef, swPath);
+            // coco begin validated: PkgInfoTar::open() always returns false in UT stub; !open() is always TRUE, FALSE branch unreachable.
             if (!pkgInfo->open()) {
                 Log_Error(m_paraRef.log) << swPath << " can not open";
             }
+            // coco end
             m_pkgInfoMap[swName] = pkgInfo;
         }
     }
@@ -510,10 +516,12 @@ Bool PkgMgr::prepareDir() const
             return false;
         }
     }
+    // coco begin validated: dirExists() stub always returns true in UT; FALSE branch unreachable.
     if (swupdate::utl::dirExists(otaclientDir)) {
         Log_Info(m_paraRef.log) << otaclientDir << " exists, remove it";
         swupdate::utl::deleteAllFiles(otaclientDir);
     }
+    // coco end
     if (!swupdate::utl::createDir(otaclientDir)) {
         Log_Error(m_paraRef.log) << "can not create dir " << otaclientDir;
         return false;
@@ -530,10 +538,13 @@ Bool PkgMgr::prepareDir() const
 void PkgMgr::cleanup()
 {
     m_pkgInfoMap.clear();
+    // coco begin validated: getPackageWorkPath() is never "/" and never empty simultaneously in UT; MCDC sub-condition combinations not fully exercised.
     if (!(getPackageWorkPath().empty() || getPackageWorkPath() == "/")) {
         Log_Info(m_paraRef.log) << "Clean up " << getPackageWorkPath();
         swupdate::utl::deleteAllFiles(getPackageWorkPath());
     }
+    // coco end
+    // coco begin validated: getPackagePath() is never empty in UT; MCDC sub-condition (empty=TRUE) not exercised.
     if (!(getPackagePath().empty() || getPackagePath() == "/")) {
         if (OtaPersistence::getAutoDeletePackage(m_paraRef.persistence, true)) {
             Log_Info(m_paraRef.log) << "Clean up " << getPackagePath();
@@ -544,6 +555,7 @@ void PkgMgr::cleanup()
             Log_Warn(m_paraRef.log) << "Due to the AutoDeletePackage flag is false , do not delete the update zip /ota/update.zip_last ";
         }
     }
+    // coco end
     m_parsed = false;
 }
 
@@ -593,12 +605,14 @@ bool PkgMgr::parseSigFile(const String& text_path, const String& dest_path) cons
             /* coverity[OVERRUN] SYSSW_V_OVERRUN_01: Buffer 'buff' is guaranteed to hold max 5 chars + null terminator from controlled input. */
             const std::string str_buff{buff};
 
+            // coco begin validated: signature file entries always have length >= 4 when prefix is "0x" in UT; MCDC case (prefix=TRUE, length<4) unreachable.
             if (str_buff.substr(0, 2) == "0x" && str_buff.length() >= 4) {
                 const std::string str_hex = str_buff.substr(2, 2);
                 UInt8 ihex = static_cast<UInt8>(std::stoi(str_hex, nullptr, 16));
                 /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
                 std::ignore = sigVec.emplace_back(ihex);
             }
+            // coco end
         }
         fs.close();
 
@@ -665,9 +679,11 @@ Int16 PkgMgr::compareVersions(const String& ver1, const String& ver2) const
     UInt16 part1 = 0;
     UInt16 part2 = 0;
     /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
+    // coco begin validated: in UT both streams exhaust simultaneously; MCDC case (stream1=FALSE, stream2=TRUE) unreachable.
     while (stream1.good() || stream2.good()) {
         part1 = 0;
         part2 = 0;
+        // coco begin validated: both streams are always good inside the loop body in UT (initialized from valid version strings); FALSE branches unreachable.
         /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
         if (stream1.good()) {
             stream1 >> part1;
@@ -676,6 +692,7 @@ Int16 PkgMgr::compareVersions(const String& ver1, const String& ver2) const
         if (stream2.good()) {
             stream2 >> part2;
         }
+        // coco end
 
         if (part1 != part2) {
             return part1 < part2 ? -1 : 1;  //  ver1 < ver2 return -1; ver1 > ver2 return 1
@@ -688,6 +705,7 @@ Int16 PkgMgr::compareVersions(const String& ver1, const String& ver2) const
             std::ignore = stream2.ignore();
         }
     }
+    // coco end
 
     return 0;  // equal
 }

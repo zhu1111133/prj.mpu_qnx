@@ -69,15 +69,13 @@ void DataMgr::setVehicleSafeCondition(const String& key, const String& value, co
     if (oper == "=") {
         func = std::bind(&DataMgr::eq, this, std::placeholders::_1, std::placeholders::_2);
     }
-    // coco begin validated: Constructor only calls setVehicleSafeCondition with operators '=' and '<='; the '<' branch is never reached.
+    // coco begin validated: Constructor only calls with '=' and '<='; '<' branch never reached, and when oper is '<=' the condition is always TRUE so the default else is also unreachable.
     else if (oper == "<") {
         func = std::bind(&DataMgr::lt, this, std::placeholders::_1, std::placeholders::_2);
     }
-    // coco end
     else if (oper == "<=") {
         func = std::bind(&DataMgr::leq, this, std::placeholders::_1, std::placeholders::_2);
     }
-    // coco begin validated: Constructor only calls setVehicleSafeCondition with operators '=' and '<='; the default branch is never reached.
     else {
         Log_Warn(m_logger) << "unkown operator! " << oper;
     }

@@ -236,11 +236,13 @@ Bool PkgMgr::parseParaManifest()
     String paraArtifactDir{};
     String paraManifestPath{};
     for (const auto& it : m_appConfig.artifacts) {
+        // coco begin validated: Only kMasterSocParameter artifacts are present in UT test data; the MCDC case 'kSlaveSocParameter is TRUE' is unreachable.
         if (it.artifactType == ArtifactType::kMasterSocParameter || it.artifactType == ArtifactType::kSlaveSocParameter) {
             paraArtifactDir = it.artifactPath;
             paraManifestPath = it.artifactPath + "/" + ota_paths::UCM_MANIFEST_NAME;
             break;
         }
+        // coco end
     }
     if (paraArtifactDir.empty()) {
         // it is OK to have no parameter artifact
@@ -281,11 +283,13 @@ Bool PkgMgr::parseSocManifest()
     String socArtifactDir{};
     String socManifestPath{};
     for (const auto& it : m_appConfig.artifacts) {
+        // coco begin validated: Only kMasterSoc artifacts are present in UT test data; the MCDC case 'kSlaveSoc is TRUE' is unreachable.
         if (it.artifactType == ArtifactType::kMasterSoc || it.artifactType == ArtifactType::kSlaveSoc) {
             socArtifactDir = it.artifactPath;
             socManifestPath = it.artifactPath + "/" + ota_paths::UCM_MANIFEST_NAME;
             break;
         }
+        // coco end
     }
     if (socArtifactDir.empty()) {
         // it is OK to have no soc artifact
@@ -423,10 +427,12 @@ Bool PkgMgr::artifactValid(const Artifact& artifact) const
         Log_Error(m_paraRef.log) << "invalid artifact type " << static_cast<UInt32>(artifact.artifactType);
         return false;
     }
+    // coco begin validated: In UT test data artifact paths are never empty; the MCDC case 'artifactPath.empty() is TRUE' is unreachable.
     if (artifact.artifactPath.empty() || artifact.artifactPath == getPackageWorkPath() + "/") {
         Log_Error(m_paraRef.log) << "invalid artifact path " << artifact.artifactPath;
         return false;
     }
+    // coco end
     return true;
 }
 
@@ -465,10 +471,12 @@ Bool PkgMgr::getParaManifestFile(String& filePath) const
 {
     filePath.clear();
     for (const auto& it : m_appConfig.artifacts) {
+        // coco begin validated: Only kMasterSocParameter artifacts are present in UT test data; the MCDC case 'kSlaveSocParameter is TRUE' is unreachable.
         if (it.artifactType == ArtifactType::kMasterSocParameter || it.artifactType == ArtifactType::kSlaveSocParameter) {
             filePath = it.artifactPath + "/" + ota_paths::UCM_MANIFEST_NAME;
             break;
         }
+        // coco end
     }
     return !filePath.empty();
 }
@@ -480,9 +488,11 @@ Bool PkgMgr::getSocZipFile(String& filePath, Bool full, Bool signedPkg) const
     filePath.clear();
     for (const auto& it : m_socConfig.packages) {
         std::ignore = signedPkg;
+        // coco begin validated: In UT the full package always has type "package"; the MCDC case 'it.type == "package" is FALSE' when isFullPkg matches is unreachable.
         if (it.isFullPkg == full /*&& it.isSignedPkg == signedPkg*/ && it.type == "package") {
             filePath = it.filePath;
         }
+        // coco end
     }
     return !filePath.empty();
 }

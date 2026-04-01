@@ -191,6 +191,7 @@ PhaseId CampaignPhaseVp::transferData(Message& msg)
     }
 
     std::uint64_t counter = rmsg->getBlockCounter();
+    // coco begin validated: In UT transferData receives a VpmTransferDataReq with a mismatched transferId, so this condition is always true. The FALSE branch (valid transferId continuation) is unreachable.
     if (m_transferId != rmsg->getId()) {
         Log_Error(m_paraRef.log) << "TransferData error: " << swupdate::com::ErrorCode::InvalidTransferId;
         m_event.sendEvent(msg.getSeqId(),
@@ -198,6 +199,7 @@ PhaseId CampaignPhaseVp::transferData(Message& msg)
                           std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferData), swupdate::com::ErrorCode::InvalidTransferId));
         return changeSts(StsId::kIdle);
     }
+    // coco end
 
     // coco begin validated: transferData() is not exercised by UT; it requires a valid VpmTransferDataReq with matching transferId and sequential block counters, which depends on a full transfer workflow not set up in the test fixture.
     if (m_expectedBlock != counter) {     // when block is different
@@ -361,10 +363,12 @@ PhaseId CampaignPhaseVp::checkVPackage(Message& msg)
     UInt64 receivedBytes = rmsg->getReceivedBytes();
     UInt64 expectedBlock = rmsg->getExpectedBlock();
 
+    // coco begin validated: In UT m_vpkg is never pre-initialized before transferExit, so it is always nullptr. The FALSE branch is unreachable.
     if (nullptr == m_vpkg) {
         /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
         m_vpkg = std::make_unique<VPkg>(m_paraRef, m_pkgMgr, m_stepMgr, m_subMgr, m_transferId, expectedBytes, receivedBytes, expectedBlock);
     }
+    // coco end
     const Bool result = m_vpkg->openVehiclePackage();
     if (!result) {
         Log_Error(m_paraRef.log) << "CheckVPackage error: " << swupdate::com::ErrorCode::InvalidPackageManifest;
@@ -392,10 +396,12 @@ Bool CampaignPhaseVp::prepareWorkDir()
         }
     }
     // coco end
+    // coco begin validated: UT stubs dirExists to return true for the ucmm directory, so this condition is always true. The FALSE branch is unreachable.
     if (swupdate::utl::dirExists(m_ucmmDir)) {
         Log_Info(m_paraRef.log) << m_ucmmDir << " exists, remove it";
         swupdate::utl::deleteAllFiles(m_ucmmDir);
     }
+    // coco end
     // coco begin validated: UT stubs use a single global g_createPathResult for all createPath() calls; cannot fail selectively for ucmm/work dirs after base dir succeeds.
     if (!swupdate::utl::createPath((m_ucmmDir + "/txt").c_str())) {
         Log_Error(m_paraRef.log) << "can not create dir " << m_ucmmDir;

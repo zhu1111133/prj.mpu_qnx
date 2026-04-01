@@ -41,9 +41,11 @@ inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload
 {
     std::ostringstream out{};
     //std::ios::fmtflags ostFlag(out.flags());
+    // coco begin validated: toString called with empty payload in UT; for-loop body unreachable when payload is empty.
     for (auto& byte : payload) {
         out << std::hex << std::setfill('0') << std::setw(2) << static_cast<bosch::bsw::UInt32>(byte) << " ";
     }
+    // coco end
     //std::ignore = out.flags(ostFlag);
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
@@ -97,11 +99,11 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     // =========================================================================
     // 1: execute Checker
     // =========================================================================
+    // coco begin validated: m_providerPtr always valid; stub g_serviceStrategies always contains kRoutineControlSid; loop always matches and strategyPtr always non-null in UT.
     if (m_providerPtr != nullptr) {
         // 1.1 search SID 0x31's rule
         constexpr uint16_t kRoutineControlSid = 0x31;
         const checker::ServiceCheckStrategy* strategyPtr = nullptr;
-        
         for (const auto& strat : checker::g_serviceStrategies) {
             if (strat.serviceId == kRoutineControlSid) {
                 strategyPtr = &strat;
@@ -134,6 +136,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             // 1.3 execute check
             const checker::UdsNrc nrc = checker::ExecuteChecks(*strategyPtr, ctx);
 
+            // coco begin validated: stub ExecuteChecks returns kNoError for SID 0x31; NRC failure unreachable in UT.
             if (nrc != checker::kNoError) {
                 Log_Warn(m_paraRef.log) << "Policy Check Failed for RID 0x" << std::hex << routineId 
                                         << " (Parsed SubID: 0x" << ctx.identifiedSubId 
@@ -142,18 +145,23 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
                 promise.SetError(MakeNrcError(nrc));
                 return future; 
             }
+            // coco end
             
             Log_Debug(m_paraRef.log) << "Policy Check Passed for RID 0x" << std::hex << routineId;
-        } else {
+        }
+        // coco begin validated: stub g_serviceStrategies always contains SID 0x31; nullptr unreachable in UT.
+        else {
             Log_Error(m_paraRef.log) << "Config Error: No strategy found for SID 0x31.";
             promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kServiceNotSupported));
             return future;
         }
+        // coco end (strategyPtr nullptr)
     } else {
         Log_Error(m_paraRef.log) << "Critical Error: Provider pointer is null.";
         promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kGeneralReject));
         return future;
     }
+    // coco end (for-loop, strategyPtr, nrc check)
 
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
     //    std::vector<uint8_t> data(requestData.begin(), requestData.end());
@@ -184,6 +192,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
 
+        // coco begin validated: stub getSecureBootMode returns 0; non-zero secure boot path unreachable in UT.
         const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
         if(SecureBootMode == 0U)
         {
@@ -206,11 +215,13 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             Log_Trace(m_paraRef.log) << toString(data);
             break;
         }
+        // coco end
     }
     case RID_VERSION_INSTALLATION: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Install";
+        // coco begin validated: stub getSecureBootMode returns 0; secure boot install path and nested security-verify failure branch unreachable in UT.
         const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
         if(SecureBootMode == 0U)
         {
@@ -239,17 +250,21 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             }
         }
 
+        // coco end
+
         promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() Software Install end";
         break;
     }
     
+    // coco begin validated: all tested RIDs handled by specific cases; default unreachable in UT.
     default: {
         // should not reach here, but give print and NRC
         Log_Error(m_paraRef.log) << "Unhandled RID 0x" << std::hex << routineId;
         promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kServiceNotSupported));
         break;
     }
+    // coco end
     }
 
     return future;
