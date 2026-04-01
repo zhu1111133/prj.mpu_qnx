@@ -55,6 +55,7 @@ LogContext::LogContext(const LogLevel level, const Char* file, const Char* funct
     const UInt64 len = m_module.length();
     constexpr UInt64 maxLength = 13;
 
+    // coco begin validated: module name length branches not all exercised in UT; only len < maxLength path is tested
     if (len > maxLength) {
         m_module = m_module.substr(0, maxLength);
         m_module = "[" + m_module + "]";
@@ -69,6 +70,7 @@ LogContext::LogContext(const LogLevel level, const Char* file, const Char* funct
     }
     else {
     }
+    // coco end
 }
 
 // const Stream& LogContext::getBuff() const

@@ -618,6 +618,12 @@ private:
     const char* m_data;
 };
 
+inline bool& stubFutureSimulateTimeout()
+{
+    static bool flag = false;
+    return flag;
+}
+
 template <typename T, typename E = ErrorCode>
 class Future
 {
@@ -636,7 +642,7 @@ public:
     template <typename Rep, typename Period>
     future_status wait_for(const std::chrono::duration<Rep, Period>&) const
     {
-        return future_status::ready;
+        return stubFutureSimulateTimeout() ? future_status::timeout : future_status::ready;
     }
 
     T get()

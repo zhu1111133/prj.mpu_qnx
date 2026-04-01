@@ -202,36 +202,35 @@ add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_UcmPro
 #
 # add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_UcmmProvider_Tests)
 
-# UcmRequester suite commented out - no files at 100% C0/C1
-# add_library(fv_app_ucmRequester_ut_test STATIC
-#     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmRequester/src/proxymanager.cpp
-#     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmRequester/src/ucmrequester.cpp
-#     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmRequester/src/ucmrequestermanager.cpp
-# )
-# target_include_directories(fv_app_ucmRequester_ut_test
-#     PUBLIC
-#         ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmRequester/src/stub
-#         ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmRequester/src/stub/ara
-#         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
-# )
-#
-# add_gtest_rabbit(
-#     NAME "ota_app_FvApp_Ucmm_Components_UcmRequester_Tests"
-#     TEST_SOURCES
-#         ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmRequester/src/proxymanager_unittest.cpp
-#         ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmRequester/src/ucmrequester_unittest.cpp
-#         ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmRequester/src/ucmrequestermanager_unittest.cpp
-#         ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmRequester/src/ucmrequester_test_globals.cpp
-#     SOURCES_UNDER_TEST
-#         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmRequester/src/proxymanager.cpp
-#         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmRequester/src/ucmrequester.cpp
-#         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmRequester/src/ucmrequestermanager.cpp
-#     LIBRARIES
-#         fv_app_ucmRequester_ut_test
-#         int::unittest_settings
-# )
-#
-# add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_UcmRequester_Tests)
+add_library(fv_app_ucmRequester_ut_test STATIC
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmRequester/src/proxymanager.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmRequester/src/ucmrequester.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmRequester/src/ucmrequestermanager.cpp
+)
+target_include_directories(fv_app_ucmRequester_ut_test
+    PUBLIC
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmRequester/src/stub
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmRequester/src/stub/ara
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_FvApp_Ucmm_Components_UcmRequester_Tests"
+    TEST_SOURCES
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmRequester/src/proxymanager_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmRequester/src/ucmrequester_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmRequester/src/ucmrequestermanager_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmRequester/src/ucmrequester_test_globals.cpp
+    SOURCES_UNDER_TEST
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmRequester/src/proxymanager.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmRequester/src/ucmrequester.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmRequester/src/ucmrequestermanager.cpp
+    LIBRARIES
+        fv_app_ucmRequester_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_UcmRequester_Tests)
 
 # VdaProvider suite commented out - vdaprovider.cpp not at 100% C0/C1
 # add_library(fv_app_vdaprovider_ut_test STATIC
@@ -415,7 +414,7 @@ if(TARGET test)
         ota_app_FvApp_Ucm_Components_PkgMgr_Tests
         ota_app_FvApp_Ucm_Components_UcmProvider_Tests
         # ota_app_FvApp_Ucmm_Components_UcmmProvider_Tests
-        # ota_app_FvApp_Ucmm_Components_UcmRequester_Tests
+        ota_app_FvApp_Ucmm_Components_UcmRequester_Tests
         # ota_app_FvApp_Ucmm_Components_VdaProvider_Tests
         # ota_app_FvApp_Ucmm_Components_VsmProvider_Tests
         ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Tests

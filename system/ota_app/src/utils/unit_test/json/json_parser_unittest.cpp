@@ -1,6 +1,7 @@
 #include "gtest/gtest.h"
 #include <sstream>
 #include "inc/json_parser.h"
+#include "inc/json_parser_string.h"
 #include "interface/json_input_istream.h"
 
 using namespace bosch::bsw::swupdate::json;
@@ -484,4 +485,162 @@ TEST(JsonParserTest, ParseJsonWithOnlyTrailingWhitespaceNoOtherChars)
     std::istringstream ss("{\"a\":1}                              ");
     JsonInputIStream input(ss);
     EXPECT_EQ(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseTrueFailsAtR)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+    std::istringstream ss(R"({"key":t1})");
+    JsonInputIStream input(ss);
+    EXPECT_NE(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseTrueFailsAtU)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+    std::istringstream ss(R"({"key":tr1})");
+    JsonInputIStream input(ss);
+    EXPECT_NE(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseFalseFailsAtA)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+    std::istringstream ss(R"({"key":f1})");
+    JsonInputIStream input(ss);
+    EXPECT_NE(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseFalseFailsAtL)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+    std::istringstream ss(R"({"key":fa1})");
+    JsonInputIStream input(ss);
+    EXPECT_NE(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseFalseFailsAtS)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+    std::istringstream ss(R"({"key":fal1})");
+    JsonInputIStream input(ss);
+    EXPECT_NE(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseNullFailsAtL1)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+    std::istringstream ss(R"({"key":nu1})");
+    JsonInputIStream input(ss);
+    EXPECT_NE(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseNullFailsAtL2)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+    std::istringstream ss(R"({"key":nul1})");
+    JsonInputIStream input(ss);
+    EXPECT_NE(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseFalseInObject)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+    std::istringstream ss(R"({"flag":false})");
+    JsonInputIStream input(ss);
+    EXPECT_EQ(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseNullInObject)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+    std::istringstream ss(R"({"val":null})");
+    JsonInputIStream input(ss);
+    EXPECT_EQ(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseTrueInArray)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+    std::istringstream ss(R"({"arr":[true]})");
+    JsonInputIStream input(ss);
+    EXPECT_EQ(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+TEST(JsonParserTest, ParseNullInArray)
+{
+    NullStorer storer;
+    alignas(8) char buf[4096];
+    auto* parser = JsonParserInterface::create_parser(sizeof(buf), buf, storer);
+    ASSERT_NE(parser, nullptr);
+    std::istringstream ss(R"({"arr":[null]})");
+    JsonInputIStream input(ss);
+    EXPECT_EQ(parser->parse(input, 10), JSON_NO_ERROR);
+}
+
+class MockParserForStringTest : public JsonParserInterface {
+    NullStorer m_storer;
+public:
+    bool m_add_extra_char_result = true;
+
+    JsonError parse(JsonInputInterface&, const uint32_t) noexcept override { return JSON_NO_ERROR; }
+    bool get_error_position(uint32_t&, uint32_t&, uint32_t&) const noexcept override { return false; }
+    JsonParserBaseItem* create(const char) noexcept override { return nullptr; }
+    bool add_extra_char() noexcept override { return m_add_extra_char_result; }
+    bool set_old_memory(void*) noexcept override { return true; }
+    JsonStorerInterface& get_json_storer() noexcept override { return m_storer; }
+    JsonError get_first_char_after_whiterspace(JsonInputInterface&, char&) noexcept override { return JSON_NO_ERROR; }
+    bool increment_caller_deepness() noexcept override { return true; }
+    bool decrement_caller_deepness() noexcept override { return true; }
+};
+
+TEST(JsonParserTest, StringParseWithNonQuoteInputReturnsError)
+{
+    MockParserForStringTest mockParser;
+    alignas(JsonParserStringItem) char buf[sizeof(JsonParserStringItem) + 64];
+    auto* item = new (buf) JsonParserStringItem(mockParser);
+    std::istringstream ss("x");
+    JsonInputIStream input(ss);
+    EXPECT_EQ(JSON_PARSE_ERROR, item->parse(input));
+}
+
+TEST(JsonParserTest, StringParsePushBackFailureReturnsOutOfMemory)
+{
+    MockParserForStringTest mockParser;
+    mockParser.m_add_extra_char_result = false;
+    alignas(JsonParserStringItem) char buf[sizeof(JsonParserStringItem) + 64];
+    auto* item = new (buf) JsonParserStringItem(mockParser);
+    std::istringstream ss(R"("a")");
+    JsonInputIStream input(ss);
+    EXPECT_EQ(JSON_OUT_OF_MEMORY, item->parse(input));
 }

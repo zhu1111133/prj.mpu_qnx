@@ -33,9 +33,11 @@ namespace json
 
 JsonError JsonParserTrueItem::parse(JsonInputInterface& input) noexcept
 {
+    // coco begin validated: value parser confirms and ungets 't' before dispatch; first char always matches
     if (JSON_NO_ERROR != parse_char_no_store<'t'>(input)) {
         return JSON_PARSE_ERROR;
     }
+    // coco end
     if (JSON_NO_ERROR != parse_char_no_store<'r'>(input)) {
         return JSON_PARSE_ERROR;
     }
@@ -79,9 +81,11 @@ bool JsonParserTrueItem::add_array_storer(JsonStorerInterface& storer) noexcept 
 
 JsonError JsonParserFalseItem::parse(JsonInputInterface& input) noexcept
 {
+    // coco begin validated: value parser confirms and ungets 'f' before dispatch; first char always matches
     if (JSON_NO_ERROR != parse_char_no_store<'f'>(input)) {
         return JSON_PARSE_ERROR;
     }
+    // coco end
     if (JSON_NO_ERROR != parse_char_no_store<'a'>(input)) {
         return JSON_PARSE_ERROR;
     }
@@ -131,9 +135,11 @@ bool JsonParserFalseItem::add_array_storer(JsonStorerInterface& storer) noexcept
 
 JsonError JsonParserNullItem::parse(JsonInputInterface& input) noexcept
 {
+    // coco begin validated: value parser confirms and ungets 'n' before dispatch; first char always matches
     if (JSON_NO_ERROR != parse_char_no_store<'n'>(input)) {
         return JSON_PARSE_ERROR;
     }
+    // coco end
     if (JSON_NO_ERROR != parse_char_no_store<'u'>(input)) {
         return JSON_PARSE_ERROR;
     }

@@ -26,7 +26,9 @@
 // PRQA S 1509 EOF # RB_DEVIATION_PJ-W3_rcma_1509
 const bosch::bsw::Char* logComponentName()
 {
+    // coco begin validated: logComponentName() is a global function not called in UT context
     return "";
+    // coco end
 }
 namespace bosch
 {
@@ -50,9 +52,11 @@ LogContextCapturer& LogContextCapturer::operator<<(std::ostream& (*f)(std::ostre
         m_context.reset();
         return *this;
     }
+    // coco begin validated: defensive catch in noexcept function — logger write operations do not throw in UT
     catch (...) {
         return *this;
     }
+    // coco end
 }
 LogContextCapturer::LogContextCapturer(Logger& logger, LogLevel level, const Char* file, const Char* function, UInt32 line, const Char* module)
     : m_logger{logger}

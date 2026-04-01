@@ -82,29 +82,29 @@ target_include_directories(utils_utl_ut_test
 add_gtest_rabbit(
     NAME "ota_app_Utils_Utl_Tests"
     TEST_SOURCES
-        #${UTILS_UT_ROOT}/utl/stringhelper_unittest.cpp
+        ${UTILS_UT_ROOT}/utl/stringhelper_unittest.cpp
         ${UTILS_UT_ROOT}/utl/sourcelocation_unittest.cpp
-        #${UTILS_UT_ROOT}/utl/fileUtility_unittest.cpp
-        #${UTILS_UT_ROOT}/utl/oncetoken_unittest.cpp
-        #${UTILS_UT_ROOT}/utl/threadhelper_unittest.cpp
+        ${UTILS_UT_ROOT}/utl/fileUtility_unittest.cpp
+        ${UTILS_UT_ROOT}/utl/oncetoken_unittest.cpp
+        ${UTILS_UT_ROOT}/utl/threadhelper_unittest.cpp
         ${UTILS_UT_ROOT}/utl/uuid_unittest.cpp
         ${UTILS_UT_ROOT}/utl/uuidv4_unittest.cpp
         ${UTILS_UT_ROOT}/utl/hashHelper_unittest.cpp
-        #${UTILS_UT_ROOT}/utl/timehelper_unittest.cpp
-        #${UTILS_UT_ROOT}/utl/lifecyclecounter_unittest.cpp
-        #${UTILS_UT_ROOT}/utl/serialzers_unittest.cpp
+        ${UTILS_UT_ROOT}/utl/timehelper_unittest.cpp
+        ${UTILS_UT_ROOT}/utl/lifecyclecounter_unittest.cpp
+        ${UTILS_UT_ROOT}/utl/serialzers_unittest.cpp
     SOURCES_UNDER_TEST
-        #${UTILS_SRC_ROOT}/utl/stringhelper.cpp
+        ${UTILS_SRC_ROOT}/utl/stringhelper.cpp
         ${UTILS_SRC_ROOT}/utl/sourcelocation.cpp
-        #${UTILS_SRC_ROOT}/utl/fileUtility.cpp
-        #${UTILS_SRC_ROOT}/utl/oncetoken.cpp
-        #${UTILS_SRC_ROOT}/utl/threadhelper.cpp
+        ${UTILS_SRC_ROOT}/utl/fileUtility.cpp
+        ${UTILS_SRC_ROOT}/utl/oncetoken.cpp
+        ${UTILS_SRC_ROOT}/utl/threadhelper.cpp
         ${UTILS_SRC_ROOT}/utl/uuid.cpp
         ${UTILS_SRC_ROOT}/utl/uuidv4.cpp
         ${UTILS_SRC_ROOT}/utl/hashHelper.cpp
-        #${UTILS_SRC_ROOT}/utl/timehelper.cpp
-        #${UTILS_SRC_ROOT}/utl/lifecyclecounter.cpp
-        #${UTILS_SRC_ROOT}/utl/serialzers.cpp
+        ${UTILS_SRC_ROOT}/utl/timehelper.cpp
+        ${UTILS_SRC_ROOT}/utl/lifecyclecounter.cpp
+        ${UTILS_SRC_ROOT}/utl/serialzers.cpp
     LIBRARIES
         utils_utl_ut_test
         int::unittest_settings
@@ -121,16 +121,16 @@ add_gtest_rabbit(
 #   Require valid ZIP with specific file entries, file system write success
 # These require real ZIP files and Poco::Zip library execution paths that
 # cannot be simulated without providing actual ZIP archives in tests.
-#add_gtest_rabbit(
-#    NAME "ota_app_Utils_Zip_Tests"
-#    TEST_SOURCES
-#        ${UTILS_UT_ROOT}/zip/zipUtility_unittest.cpp
-#    SOURCES_UNDER_TEST
-#        ${UTILS_SRC_ROOT}/zip/zipUtility.cpp
-#    LIBRARIES
-#        utils_utl_ut_test
-#        int::unittest_settings
-#)
+add_gtest_rabbit(
+    NAME "ota_app_Utils_Zip_Tests"
+    TEST_SOURCES
+        ${UTILS_UT_ROOT}/zip/zipUtility_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${UTILS_SRC_ROOT}/zip/zipUtility.cpp
+    LIBRARIES
+        utils_utl_ut_test
+        int::unittest_settings
+)
 
 # --- ota_app_Utils_App_Tests ---
 add_gtest_rabbit(
@@ -150,14 +150,14 @@ add_gtest_rabbit(
 add_gtest_rabbit(
     NAME "ota_app_Utils_Arc_Tests"
     TEST_SOURCES
-        #${UTILS_UT_ROOT}/arc/archive_unittest.cpp
+        ${UTILS_UT_ROOT}/arc/archive_unittest.cpp
         ${UTILS_UT_ROOT}/arc/tarwrapper_unittest.cpp
-        #${UTILS_UT_ROOT}/arc/archivefactoryimpl_unittest.cpp
+        ${UTILS_UT_ROOT}/arc/archivefactoryimpl_unittest.cpp
     SOURCES_UNDER_TEST
-        #${UTILS_SRC_ROOT}/arc/archive.cpp
-        #${UTILS_SRC_ROOT}/arc/tar.cpp
+        ${UTILS_SRC_ROOT}/arc/archive.cpp
+        ${UTILS_SRC_ROOT}/arc/tar.cpp
         ${UTILS_SRC_ROOT}/arc/tarwrapper.cpp
-        #${UTILS_SRC_ROOT}/arc/archivefactoryimpl.cpp
+        ${UTILS_SRC_ROOT}/arc/archivefactoryimpl.cpp
     LIBRARIES
         utils_utl_ut_test
         int::unittest_settings
@@ -183,16 +183,16 @@ add_gtest_rabbit(
 #   so getopt returns '?' instead of ':' for missing arguments.
 # - default (line 93): Unreachable code - getopt only returns defined option chars,
 #   '?', ':' (if optstring starts with ':'), or -1. No other values possible.
-#add_gtest_rabbit(
-#    NAME "ota_app_Utils_Cmdline_Tests"
-#    TEST_SOURCES
-#        ${UTILS_UT_ROOT}/cmdline/cmdline_unittest.cpp
-#    SOURCES_UNDER_TEST
-#        ${UTILS_SRC_ROOT}/cmdline/cmdline.cpp
-#    LIBRARIES
-#        utils_utl_ut_test
-#        int::unittest_settings
-#)
+add_gtest_rabbit(
+    NAME "ota_app_Utils_Cmdline_Tests"
+    TEST_SOURCES
+        ${UTILS_UT_ROOT}/cmdline/cmdline_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${UTILS_SRC_ROOT}/cmdline/cmdline.cpp
+    LIBRARIES
+        utils_utl_ut_test
+        int::unittest_settings
+)
 
 # --- ota_app_Utils_Com_Tests ---
 add_gtest_rabbit(
@@ -232,17 +232,17 @@ target_include_directories(utils_com_event_ut_lib
 #   non-std::exception - impossible in normal execution.
 # These are defensive catch blocks that cannot be triggered without mocking
 # EventManager to throw exceptions, which would require source code changes.
-#add_gtest_rabbit(
-#    NAME "ota_app_Utils_Com_Event_Tests"
-#    TEST_SOURCES
-#        ${UTILS_UT_ROOT}/com/event_unittest.cpp
-#    SOURCES_UNDER_TEST
-#        ${UTILS_SRC_ROOT}/com/event.cpp
-#        ${UTILS_SRC_ROOT}/com/eventmanager.cpp
-#    LIBRARIES
-#        utils_com_event_ut_lib
-#        int::unittest_settings
-#)
+add_gtest_rabbit(
+    NAME "ota_app_Utils_Com_Event_Tests"
+    TEST_SOURCES
+        ${UTILS_UT_ROOT}/com/event_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${UTILS_SRC_ROOT}/com/event.cpp
+        ${UTILS_SRC_ROOT}/com/eventmanager.cpp
+    LIBRARIES
+        utils_com_event_ut_lib
+        int::unittest_settings
+)
 
 # --- ota_app_Utils_Debug_Tests ---
 # Coverage note: Cannot reach 100% (3/5 = 60%) without modifying source code.
@@ -253,16 +253,16 @@ target_include_directories(utils_com_event_ut_lib
 #   non-std::exception - impossible in normal execution.
 # These are defensive catch blocks that cannot be triggered without mocking
 # Logger to throw exceptions, which would require source code changes.
-#add_gtest_rabbit(
-#    NAME "ota_app_Utils_Debug_Tests"
-#    TEST_SOURCES
-#        ${UTILS_UT_ROOT}/debug/monkey_unittest.cpp
-#    SOURCES_UNDER_TEST
-#        ${UTILS_SRC_ROOT}/debug/monkey.cpp
-#    LIBRARIES
-#        utils_utl_ut_test
-#        int::unittest_settings
-#)
+add_gtest_rabbit(
+    NAME "ota_app_Utils_Debug_Tests"
+    TEST_SOURCES
+        ${UTILS_UT_ROOT}/debug/monkey_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${UTILS_SRC_ROOT}/debug/monkey.cpp
+    LIBRARIES
+        utils_utl_ut_test
+        int::unittest_settings
+)
 
 # --- ota_app_Utils_Fsm_Tests ---
 # Coverage note: Cannot reach 100% (3/7 = 43%) without modifying source code.
@@ -272,16 +272,16 @@ target_include_directories(utils_com_event_ut_lib
 # - All branches within switch_state() are dead code that cannot be triggered
 # - Would require either: (1) populating states_table, or (2) disabling the
 #   function with #if 0, both of which require source code modifications.
-#add_gtest_rabbit(
-#    NAME "ota_app_Utils_Fsm_Tests"
-#    TEST_SOURCES
-#        ${UTILS_UT_ROOT}/fsm/finitestatemachine_unittest.cpp
-#    SOURCES_UNDER_TEST
-#        ${UTILS_SRC_ROOT}/fsm/finitestatemachine.cpp
-#    LIBRARIES
-#        utils_utl_ut_test
-#        int::unittest_settings
-#)
+add_gtest_rabbit(
+    NAME "ota_app_Utils_Fsm_Tests"
+    TEST_SOURCES
+        ${UTILS_UT_ROOT}/fsm/finitestatemachine_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${UTILS_SRC_ROOT}/fsm/finitestatemachine.cpp
+    LIBRARIES
+        utils_utl_ut_test
+        int::unittest_settings
+)
 
 # --- ota_app_Utils_Hexparser_Tests ---
 # Coverage note: Cannot reach 100% without modifying source code.
@@ -291,18 +291,18 @@ target_include_directories(utils_com_event_ut_lib
 # hexfileparseintel.cpp (31/34 = 91%):
 # - RecordCheck() function (0/3 branches): Private method never called by any
 #   public API - dead code that cannot be triggered without source modification.
-#add_gtest_rabbit(
-#    NAME "ota_app_Utils_Hexparser_Tests"
-#    TEST_SOURCES
-#        ${UTILS_UT_ROOT}/hexparser/hexfileparse_unittest.cpp
-#        ${UTILS_UT_ROOT}/hexparser/hexfileparseintel_unittest.cpp
-#    SOURCES_UNDER_TEST
-#        ${UTILS_SRC_ROOT}/hexparser/hexfileparse.cpp
-#        ${UTILS_SRC_ROOT}/hexparser/hexfileparseintel.cpp
-#    LIBRARIES
-#        utils_utl_ut_test
-#        int::unittest_settings
-#)
+add_gtest_rabbit(
+    NAME "ota_app_Utils_Hexparser_Tests"
+    TEST_SOURCES
+        ${UTILS_UT_ROOT}/hexparser/hexfileparse_unittest.cpp
+        ${UTILS_UT_ROOT}/hexparser/hexfileparseintel_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${UTILS_SRC_ROOT}/hexparser/hexfileparse.cpp
+        ${UTILS_SRC_ROOT}/hexparser/hexfileparseintel.cpp
+    LIBRARIES
+        utils_utl_ut_test
+        int::unittest_settings
+)
 
 # --- ota_app_Utils_Json_Tests ---
 # Only json_parser_factory.cpp reaches 100% C1/MCDC coverage.
@@ -328,15 +328,15 @@ add_gtest_rabbit(
         ${UTILS_UT_ROOT}/json/json_parse_types_unittest.cpp
     SOURCES_UNDER_TEST
         ${UTILS_SRC_ROOT}/json/json_parser_factory.cpp
-        #${UTILS_SRC_ROOT}/json/json_parser_whitespace.cpp
-        #${UTILS_SRC_ROOT}/json/json_parser.cpp
-        #${UTILS_SRC_ROOT}/json/json_parser_base.cpp
-        #${UTILS_SRC_ROOT}/json/json_parser_string.cpp
-        #${UTILS_SRC_ROOT}/json/json_parser_number.cpp
-        #${UTILS_SRC_ROOT}/json/json_parser_keywords.cpp
-        #${UTILS_SRC_ROOT}/json/json_parser_value.cpp
-        #${UTILS_SRC_ROOT}/json/json_parser_array.cpp
-        #${UTILS_SRC_ROOT}/json/json_parser_object.cpp
+        ${UTILS_SRC_ROOT}/json/json_parser_whitespace.cpp
+        ${UTILS_SRC_ROOT}/json/json_parser.cpp
+        ${UTILS_SRC_ROOT}/json/json_parser_base.cpp
+        ${UTILS_SRC_ROOT}/json/json_parser_string.cpp
+        ${UTILS_SRC_ROOT}/json/json_parser_number.cpp
+        ${UTILS_SRC_ROOT}/json/json_parser_keywords.cpp
+        ${UTILS_SRC_ROOT}/json/json_parser_value.cpp
+        ${UTILS_SRC_ROOT}/json/json_parser_array.cpp
+        ${UTILS_SRC_ROOT}/json/json_parser_object.cpp
     LIBRARIES
         utils_utl_ut_test
         int::unittest_settings
@@ -374,17 +374,17 @@ target_include_directories(utils_net_ut_includes INTERFACE ${CMAKE_CURRENT_SOURC
 # These require m_config to be nullptr or file I/O failures, which cannot be
 # simulated without mocking Poco::JSON or file system operations.
 # persistence.cpp contains no executable code (only commented-out constructor).
-#add_gtest_rabbit(
-#    NAME "ota_app_Utils_Per_Tests"
-#    TEST_SOURCES
-#        ${UTILS_UT_ROOT}/per/jsonpersistence_unittest.cpp
-#    SOURCES_UNDER_TEST
-#        ${UTILS_SRC_ROOT}/per/persistence.cpp
-#        ${UTILS_SRC_ROOT}/per/jsonpersistence.cpp
-#    LIBRARIES
-#        utils_utl_ut_test
-#        int::unittest_settings
-#)
+add_gtest_rabbit(
+    NAME "ota_app_Utils_Per_Tests"
+    TEST_SOURCES
+        ${UTILS_UT_ROOT}/per/jsonpersistence_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${UTILS_SRC_ROOT}/per/persistence.cpp
+        ${UTILS_SRC_ROOT}/per/jsonpersistence.cpp
+    LIBRARIES
+        utils_utl_ut_test
+        int::unittest_settings
+)
 
 # Separate library for log module (real log sources conflict with log_stubs in utils_utl_ut_test)
 add_library(utils_log_ut_lib STATIC
@@ -419,27 +419,27 @@ target_include_directories(utils_log_ut_lib
 add_gtest_rabbit(
     NAME "ota_app_Utils_Log_Tests"
     TEST_SOURCES
-        #${UTILS_UT_ROOT}/log/logger_unittest.cpp
-        #${UTILS_UT_ROOT}/log/logcontext_unittest.cpp
+        ${UTILS_UT_ROOT}/log/logger_unittest.cpp
+        ${UTILS_UT_ROOT}/log/logcontext_unittest.cpp
         ${UTILS_UT_ROOT}/log/consolechannel_unittest.cpp
-        #${UTILS_UT_ROOT}/log/logcontextcapturer_unittest.cpp
-        #${UTILS_UT_ROOT}/log/filechannel_unittest.cpp
+        ${UTILS_UT_ROOT}/log/logcontextcapturer_unittest.cpp
+        ${UTILS_UT_ROOT}/log/filechannel_unittest.cpp
         ${UTILS_UT_ROOT}/log/logchannel_unittest.cpp
-        #${UTILS_UT_ROOT}/log/logwrapper_unittest.cpp
-        #${UTILS_UT_ROOT}/log/mpfilechannel_unittest.cpp
-        #${UTILS_UT_ROOT}/log/asynclogwriter_unittest.cpp
+        ${UTILS_UT_ROOT}/log/logwrapper_unittest.cpp
+        ${UTILS_UT_ROOT}/log/mpfilechannel_unittest.cpp
+        ${UTILS_UT_ROOT}/log/asynclogwriter_unittest.cpp
     SOURCES_UNDER_TEST
-        #${UTILS_SRC_ROOT}/log/logger.cpp
-        #${UTILS_SRC_ROOT}/log/logcontext.cpp
+        ${UTILS_SRC_ROOT}/log/logger.cpp
+        ${UTILS_SRC_ROOT}/log/logcontext.cpp
         ${UTILS_SRC_ROOT}/log/logchannel.cpp
-        #${UTILS_SRC_ROOT}/log/logcontextcapturer.cpp
+        ${UTILS_SRC_ROOT}/log/logcontextcapturer.cpp
         ${UTILS_SRC_ROOT}/log/consolechannel.cpp
-        #${UTILS_SRC_ROOT}/log/filechannel.cpp
-        #${UTILS_SRC_ROOT}/log/logwrapper.cpp
-        #${UTILS_SRC_ROOT}/log/mpfilechannel.cpp
-        #${UTILS_SRC_ROOT}/log/asynclogwriter.cpp
-        #${UTILS_SRC_ROOT}/log/logwriter.cpp
-        #${UTILS_SRC_ROOT}/log/stream.cpp
+        ${UTILS_SRC_ROOT}/log/filechannel.cpp
+        ${UTILS_SRC_ROOT}/log/logwrapper.cpp
+        ${UTILS_SRC_ROOT}/log/mpfilechannel.cpp
+        ${UTILS_SRC_ROOT}/log/asynclogwriter.cpp
+        ${UTILS_SRC_ROOT}/log/logwriter.cpp
+        ${UTILS_SRC_ROOT}/log/stream.cpp
     LIBRARIES
         utils_log_ut_lib
         int::unittest_settings
@@ -447,18 +447,18 @@ add_gtest_rabbit(
 
 add_dependencies(mpc4_mcu_app_all_unit_tests
     ota_app_Utils_Utl_Tests
-    #ota_app_Utils_Zip_Tests
+    ota_app_Utils_Zip_Tests
     ota_app_Utils_App_Tests
     ota_app_Utils_Arc_Tests
     ota_app_Utils_Autosar_Tests
-    #ota_app_Utils_Cmdline_Tests
-    #ota_app_Utils_Debug_Tests
+    ota_app_Utils_Cmdline_Tests
+    ota_app_Utils_Debug_Tests
     ota_app_Utils_Com_Tests
-    #ota_app_Utils_Com_Event_Tests
-    #ota_app_Utils_Fsm_Tests
-    #ota_app_Utils_Hexparser_Tests
+    ota_app_Utils_Com_Event_Tests
+    ota_app_Utils_Fsm_Tests
+    ota_app_Utils_Hexparser_Tests
     ota_app_Utils_Json_Tests
     #ota_app_Utils_Net_Tests
-    #ota_app_Utils_Per_Tests
+    ota_app_Utils_Per_Tests
     ota_app_Utils_Log_Tests
 )
