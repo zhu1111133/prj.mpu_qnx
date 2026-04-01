@@ -70,8 +70,8 @@ class File final
 public:
     /// Default constructor deleted.
     File() = delete;
-    /// Copy constructor.
-    File(const File& obj) = default;
+    /// Copy constructor is deleted to match deleted copy assignment operator.
+    File(const File& obj) = delete;
     /// Move constructor.
     File(File&& obj) /*PRQA S 2634 EOF*/
         : m_Path(std::move(obj.m_Path))

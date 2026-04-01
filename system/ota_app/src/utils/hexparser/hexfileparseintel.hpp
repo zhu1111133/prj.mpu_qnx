@@ -17,8 +17,8 @@
 /// @version
 /// @remarks
 
-#ifndef LIB_HEX_FILE_PARSER_INTEL_H__
-#define LIB_HEX_FILE_PARSER_INTEL_H__
+#ifndef LIB_HEX_FILE_PARSER_INTEL_H
+#define LIB_HEX_FILE_PARSER_INTEL_H
 
 #include <fcntl.h>
 #include <stdint.h>
@@ -113,4 +113,4 @@ private:
 }  // namespace bsw
 }  // namespace bosch
 
-#endif  // LIB_HEX_FILE_PARSER_INTEL_H__
+#endif  // LIB_HEX_FILE_PARSER_INTEL_H

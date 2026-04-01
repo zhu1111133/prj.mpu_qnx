@@ -27,6 +27,8 @@
 #include "event.hpp"
 #include "message.hpp"
 
+// PRQA S 4796 EOF # 4796 data flow analysis: object may not be initialized
+
 namespace bosch
 {
 namespace bsw
@@ -46,7 +48,7 @@ public:
     /// Copy Semantics
     EventManager(const EventManager&) = delete;
     /// Move Semantics
-    EventManager(EventManager&& _that) noexcept = delete;
+    EventManager(EventManager&& that) noexcept = delete;
     /// Copy Semantics
     EventManager& operator=(const EventManager& that) = delete;
     /// Move Semantics
@@ -59,7 +61,7 @@ public:
     static void unRegisterEvent(const EventId id);
     static SeqId setMsgSeqId(Message& msg, const SeqId seqId = 0);
     static void sendEvent(const DstEventId id, std::unique_ptr<Message>&& msg);
-    static void sendEvent(const SeqId seqId, const DstEventId _dstId, std::unique_ptr<Message>&& msg);
+    static void sendEvent(const SeqId seqId, const DstEventId dstId, std::unique_ptr<Message>&& msg);
 
 private:
     static SeqId SetMsgSeqIdImpl(Message& msg, const SeqId seqId);

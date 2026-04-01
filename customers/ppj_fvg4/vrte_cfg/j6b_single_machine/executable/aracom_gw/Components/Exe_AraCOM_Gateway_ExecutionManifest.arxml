@@ -73,10 +73,10 @@
                       <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                       <VALUE>/opt/app/aracom_gateway/etc/ecu-cfg</VALUE>
                     </TAG-WITH-OPTIONAL-VALUE>
-                    <TAG-WITH-OPTIONAL-VALUE>
+                    <!-- <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>DLT_PIPE_DIR</KEY>
-                      <VALUE>/data/</VALUE>
-                    </TAG-WITH-OPTIONAL-VALUE>
+                      <VALUE>/data/vrte_dlt</VALUE>
+                    </TAG-WITH-OPTIONAL-VALUE> -->
                   </ENVIRONMENT-VARIABLES>
                   <SCHEDULING-POLICY>SCHED_RR</SCHEDULING-POLICY>
                   <SCHEDULING-PRIORITY>21</SCHEDULING-PRIORITY>
@@ -111,12 +111,12 @@
                 </PROCESS-DESIGN>
               </ELEMENTS>
             </AR-PACKAGE>
-            <AR-PACKAGE>
+            <!-- <AR-PACKAGE>
               <SHORT-NAME>DltContextToPortPrototypeMappings</SHORT-NAME>
             </AR-PACKAGE>
             <AR-PACKAGE>
               <SHORT-NAME>DltLogSinks</SHORT-NAME>
-            </AR-PACKAGE>
+            </AR-PACKAGE> -->
           </AR-PACKAGES>
         </AR-PACKAGE>
       </AR-PACKAGES>

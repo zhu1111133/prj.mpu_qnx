@@ -19,6 +19,7 @@
 #define JSON_PARSER_STRING_H_23849784978432
 
 #include "json_parser.h"
+// PRQA S 2203, 2323, 2541 EOF # 2203 explicit cast; 2323 overriding virtual function; 2541 parameter shadowing
 
 namespace bosch
 {
@@ -47,25 +48,25 @@ public:
      * @param[in] input : object to read the data from
      * @return "JSON_NO_ERROR" or cause of failure. see "json_types.h"
      */
-    virtual JsonError parse(JsonInputInterface& input) noexcept override;
+    JsonError parse(JsonInputInterface& input) noexcept final;
     /**
      * @brief method for checking if the item is a string
      * @return true
      */
-    virtual bool is_string() const noexcept override { return true; }
+    bool is_string() const noexcept final { return true; }
     /**
      * @brief add item to object with the storer
      * @param[in] storer : storer that handles the storage
      * @param[in] name : name of the item
      * @return return value of the storer
      */
-    virtual bool add_object_storer(JsonStorerInterface& storer, const char* name) noexcept override;
+    bool add_object_storer(JsonStorerInterface& storer, const char* name) noexcept final;
     /**
      * @brief add item to array with the storer
      * @param[in] storer : storer that handles the storage
      * @return return value of the storer
      */
-    virtual bool add_array_storer(JsonStorerInterface& storer) noexcept override;
+    bool add_array_storer(JsonStorerInterface& storer) noexcept final;
 
 private:
     /**
@@ -73,13 +74,13 @@ private:
      * @param[in] input : object to read the data from
      * @return "JSON_NO_ERROR" or cause of failure. see "json_types.h"
      */
-    virtual JsonError parse_escaped(JsonInputInterface& input) noexcept;
+    JsonError parse_escaped(JsonInputInterface& input) noexcept;
     /**
      * @brief parse and store 4 hexadecimal digits from input
      * @param[in] input : object to read the data from
      * @return "JSON_NO_ERROR" or cause of failure. see "json_types.h"
      */
-    virtual JsonError parse_4hex(JsonInputInterface& input) noexcept;
+    JsonError parse_4hex(JsonInputInterface& input) noexcept;
 };
 
 }  // namespace json

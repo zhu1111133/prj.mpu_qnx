@@ -51,7 +51,7 @@ public:
     explicit CmdLine(Int32 argc, char** argv);
 
     CmdLine(CmdLine&&) = default;
-    CmdLine(const CmdLine&) = default;
+    CmdLine(const CmdLine&) = delete;
 
     CmdLine& operator=(CmdLine&&) = default;
     CmdLine& operator=(const CmdLine&) = delete;
@@ -74,10 +74,9 @@ private:
     Fields m_fileds{};
     static Fields getopt(Int32 argc, char** argv);
     void update_loglevel(CmdLine&&) noexcept(std::is_nothrow_move_assignable<CmdLine>::value);
-#if 0
-    void update_instanceId(CmdLine&&) noexcept(std::is_nothrow_move_assignable<CmdLine>::value);
-    void update_name(CmdLine&&) noexcept(std::is_nothrow_move_assignable<CmdLine>::value);
-#endif
+    /* Previously planned helpers (disabled). Keep as comments rather than '#if 0'. */
+    // void update_instanceId(CmdLine&&) noexcept(std::is_nothrow_move_assignable<CmdLine>::value);
+    // void update_name(CmdLine&&) noexcept(std::is_nothrow_move_assignable<CmdLine>::value);
 };
 
 inline UInt32 CmdLine::getLoglevel() const noexcept

@@ -24,6 +24,8 @@
 #include "logger.hpp"
 #include <iostream>
 
+/* PRQA S 2442,5003 EOF */
+
 using bosch::bsw::swupdate::log::Logger;
 
 namespace bosch

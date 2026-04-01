@@ -21,6 +21,7 @@
 
 #include "cmdline.hpp"
 #include <unistd.h>
+#include <iostream>
 
 namespace bosch
 {
@@ -47,11 +48,11 @@ CmdLine::Fields CmdLine::getopt(Int32 argc, char** argv)
     CmdLine::Fields fields{};
 
     constexpr auto usage = []() -> void {
-        std::ignore = printf("\t-h             : help\n");
-        std::ignore = printf("\t-c <file>      : set the location of the configuration <file>\n");
-        std::ignore = printf("\t-n <name>      : set the instance name\n");
-        std::ignore = printf("\t-i <id>        : set the instance id\n");
-        std::ignore = printf("\t-d <num>       : set the UCM instance num\n");
+        std::cout << "\t-h             : help\n";
+        std::cout << "\t-c <file>      : set the location of the configuration <file>\n";
+        std::cout << "\t-n <name>      : set the instance name\n";
+        std::cout << "\t-i <id>        : set the instance id\n";
+        std::cout << "\t-d <num>       : set the UCM instance num\n";
     };
 
     Int32 c = ::getopt(argc, argv, "hc:i:n:d:");
@@ -78,17 +79,17 @@ CmdLine::Fields CmdLine::getopt(Int32 argc, char** argv)
             break;
         }
         case ':': {
-            std::ignore = fprintf(stderr, "[swupdate]: option -%c requires an operand\n", optopt);
+            std::cerr << "[swupdate]: option -" << optopt << " requires an operand\n";
             errflg++;
             break;
         }
         case '?': {
-            std::ignore = fprintf(stderr, "[swupdate]: Unrecognized option: -%c\n", optopt);
+            std::cerr << "[swupdate]: Unrecognized option: -" << optopt << "\n";
             errflg++;
             break;
         }
         default: {
-            std::ignore = fprintf(stderr, "[swupdate]: Unhandled option: -%c\n", optopt);
+            std::cerr << "[swupdate]: Unhandled option: -" << optopt << "\n";
             errflg++;
             break;
         }
@@ -98,12 +99,14 @@ CmdLine::Fields CmdLine::getopt(Int32 argc, char** argv)
 
     if (errflg > 0) {
         //PRQA S 3501 ++
+        // PRQA S 3517 ++ # Throwing runtime_error: acceptable for error propagation
         throw std::runtime_error("bad command line options!");
     }
 
     if (helpflg > 0) {
         usage();
         //PRQA S 3501 ++
+        // PRQA S 3517 ++ # Throwing runtime_error to signal exit condition
         throw std::runtime_error("exit failure!");
     }
 
@@ -115,16 +118,16 @@ void CmdLine::update_loglevel(CmdLine&& newone) noexcept(std::is_nothrow_move_as
     m_fileds.loglevel = std::move(newone.m_fileds.loglevel);
 }
 
-#if 0
-void CmdLine::update_instanceId(CmdLine&& newone) noexcept(std::is_nothrow_move_assignable<CmdLine>::value)
-{
-    m_fileds.instanceId = std::move(newone.m_fileds.instanceId);
-}
-void CmdLine::update_name(CmdLine&& newone) noexcept(std::is_nothrow_move_assignable<CmdLine>::value)
-{
-    m_fileds.name = std::move(newone.m_fileds.name);
-}
-#endif
+
+//void CmdLine::update_instanceId(CmdLine&& newone) noexcept(std::is_nothrow_move_assignable<CmdLine>::value)
+//{
+//    m_fileds.instanceId = std::move(newone.m_fileds.instanceId);
+//}
+//void CmdLine::update_name(CmdLine&& newone) noexcept(std::is_nothrow_move_assignable<CmdLine>::value)
+//{
+//    m_fileds.name = std::move(newone.m_fileds.name);
+//}
+
 
 void CmdLine::update(CmdLine&& newone) noexcept(std::is_nothrow_move_assignable<CmdLine>::value)
 {

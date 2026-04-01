@@ -91,7 +91,7 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const EventId& ev
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
     /* PRQA S 2366 ++ */
-    static Map<EventId, String> eventmap =
+    const Map<EventId, String> eventmap =
         {
             {EventId::EventError, "Error"},
             {EventId::EventTest, "Test"},
@@ -133,11 +133,14 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const EventId& ev
             {EventId::EventMcuCanFlash, "EventMcuCanFlash"},
         };
 
-    if (eventmap.count(eventId) != 0) {
-        out << eventmap[eventId];
-    }
-    else {
-        out << "need defined in " << __builtin_FILE();
+    {
+        const auto it = eventmap.find(eventId);
+        if (it != eventmap.end()) {
+            out << it->second;
+        }
+        else {
+            out << "need defined in " << __builtin_FILE();
+        }
     }
 
     return out;

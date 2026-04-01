@@ -23,6 +23,8 @@
 #include "aralogchannel.hpp"
 #include "logger.hpp"
 
+// PRQA S 4211 EOF # 4211 inline function definition in included header
+
 namespace bosch
 {
 namespace bsw

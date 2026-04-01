@@ -20,7 +20,7 @@
                   <SHORT-NAME>FlexibleSafety</SHORT-NAME>
                   <MACHINE-DESIGN-REF DEST="MACHINE-DESIGN">/RB/VRTE/MachineDesign/FlexibleSafety_MD</MACHINE-DESIGN-REF>
                   <MODULE-INSTANTIATIONS>
-                    <LOG-AND-TRACE-INSTANTIATION>
+                    <!-- <LOG-AND-TRACE-INSTANTIATION>
                       <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation</SHORT-NAME>
                       <DLT-ECU-REF DEST="DLT-ECU">/RB/VRTE/Machines/FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu</DLT-ECU-REF>
                       <LOG-SINK-REFS>
@@ -34,8 +34,8 @@
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_exmd_DLTLogChannel_Console</LOG-SINK-REF>
                         <LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_Crypt_DLTLogChannel_Network</LOG-SINK-REF>
                       </LOG-SINK-REFS>
-                    </LOG-AND-TRACE-INSTANTIATION>
-                    <CRYPTO-MODULE-INSTANTIATION>
+                    </LOG-AND-TRACE-INSTANTIATION> -->
+                    <!-- <CRYPTO-MODULE-INSTANTIATION>
                       <SHORT-NAME>CryptoModuleInstantiation_PrpClass1</SHORT-NAME>
                       <ADMIN-DATA>
                         <SDGS>
@@ -933,7 +933,7 @@
                           </KEY-SLOTS>
                         </CRYPTO-PROVIDER>
                       </CRYPTO-PROVIDERS>
-                    </CRYPTO-MODULE-INSTANTIATION>
+                    </CRYPTO-MODULE-INSTANTIATION> -->
                     <OS-MODULE-INSTANTIATION>
                       <SHORT-NAME>OsModuleInstantiation_0</SHORT-NAME>
                       <RESOURCE-GROUPS>
@@ -1527,7 +1527,7 @@
                     </MODE-DECLARATION-GROUP-PROTOTYPE>
                   </FUNCTION-GROUPS>
                 </FUNCTION-GROUP-SET>
-                <DLT-ECU>
+                <!-- <DLT-ECU>
                   <SHORT-NAME>FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu</SHORT-NAME>
                   <APPLICATIONS>
                     <DLT-APPLICATION>
@@ -1576,7 +1576,7 @@
                       <APPLICATION-ID>PIPC</APPLICATION-ID>
                     </DLT-APPLICATION>
                   </APPLICATIONS>
-                </DLT-ECU>
+                </DLT-ECU> -->
               </ELEMENTS>
             </AR-PACKAGE>
             <AR-PACKAGE>

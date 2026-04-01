@@ -1,0 +1,38 @@
+menu "vrte"
+
+config HB_PKG_VRTE
+    depends on HB_COMP_VRTES
+    bool "Build package cryexam"
+    default y
+
+config HB_PKG_VRTE_USE_REMOTE
+    depends on HB_PKG_VRTE
+    bool "Using remote packages"
+    default n
+
+config HB_PKG_VRTE_VERSION
+    depends on HB_PKG_VRTE
+    string "deb version"
+    default "1.0.0"
+
+config HB_PKG_VRTE_DEV_DEB
+    depends on HB_PKG_VRTE && !HB_PKG_VRTE_USE_REMOTE
+    bool "dev-deb"
+    default y
+
+config HB_PKG_VRTE_RUNTIME_DEB
+    depends on HB_PKG_VRTE && !HB_PKG_VRTE_USE_REMOTE
+    bool "runtime-deb"
+    default y
+
+config HB_PKG_VRTE_SRC_TAR
+    depends on HB_PKG_VRTE && !HB_PKG_VRTE_USE_REMOTE
+    bool "src-tar"
+
+config HB_PKG_VRTE_PATH
+    depends on HB_PKG_VRTE && !HB_PKG_VRTE_USE_REMOTE
+    string "Path to package VRTE"
+    default "../../boschadpter/packages/vrte"
+
+endmenu
+

@@ -1,0 +1,105 @@
+#!/bin/bash
+
+if [ -e $HR_TOP_DIR/out/tmp_environment_variables.sh ]; then
+	echo "source tmp environment variables ..."
+	source $HR_TOP_DIR/out/tmp_environment_variables.sh
+fi
+
+function build_allmodules
+{
+    if [[ "$1" == "--help" ]];then
+        echo "build all image in partition config"
+        return
+    fi
+
+    configure_vrte_environment
+
+    echo "build_allmodules"
+
+    export HR_BUILD_ALL_FROM_TOP="true"
+    # List relationship information
+    echo "============================================"
+    echo "TARGET_ARCH=${ARCH}"
+    echo "TARGET_MODE=${HR_TARGET_MODE}"
+    echo "TARGET_CHIP=${HR_TARGET_PROJECT}"
+    echo "TARGET_BASE_BOARD=${HR_BASE_BOARD_TYPE}"
+    echo "TARGET_SUB_BOARD=${HR_SUB_BOARD_TYPE}"
+    echo "TARGET_TOOLCHAIN_CONFIG=${TOOLCHAIN_NAME}"
+    echo "============================================"
+
+    # Start to call each project
+    paral_build.py build all
+
+    log_file=$(ls -td "${OUTPUT_LOG_DIR}"/* | head -n 2)
+    echo "******************************"
+    echo "* Log path: "
+    echo "* Compile log path: $(ls -td "${OUTPUT_LOG_DIR}"/*/ | head -n 1)"
+    echo "******************************"
+    echo "******************************"
+    echo "  Compile all modules OK !!!"
+    echo "******************************"
+
+}
+
+function build_modulewithvrte
+{
+    if [[ "$1" == "--help" ]];then
+        echo "refer to help in build_module"
+        return
+    fi
+
+    configure_vrte_environment
+
+    build_module $@
+}
+
+function build_allwithvrte
+{
+    if [[ "$1" == "--help" ]];then
+        echo "refer to help in build_all"
+        return
+    fi
+
+    configure_vrte_environment
+
+    build_all
+
+    build_installsymbols
+}
+
+function build_installsymbols
+{
+    if [[ "$1" == "--help" ]];then
+        echo "Calls boschadpter/scripts/install_symbol_files.sh vrte"
+        return
+    fi
+
+    echo "Start install symbol files."
+
+    bash ${HR_TOP_DIR}/../../boschadpter/scripts/install_symbol_files.sh vrte
+}
+
+function configure_vrte_environment
+{
+    export VRTE_SDK_ROOT="$VRTE_SDK_PATH"
+    if [ -d "$VRTE_TOOL_ROOT/vrteb/bin" ]
+    then
+        export PATH=$VRTE_TOOL_ROOT/vrteb/bin:${PATH}
+    else
+        echo -e "${FONT_RED}ERROR: $VRTE_TOOL_ROOT/vrteb/bin not found.${COLOR_DISABLE}"
+        exit 1
+    fi
+
+    export RB_VRTE_6i_SDK_QNX8_AARCH64_TARGET_HS="$VRTE_SDK_ROOT"
+    export RB_VRTE_6i_SDK_QNX8_AARCH64_TARGET_FS1="$VRTE_SDK_ROOT"
+
+    export VRTEB_ARCH="qnx8_$RB_TARGET_ARCHITECTURE"
+    export RB_CFG_PATH=$ROOT_CUSTOMER_PATH/vrte_cfg
+    export RB_INSTALL_PATH=$TARGET_DEPLOY_DIR
+
+    if [ -f $ROOT_CUSTOMER_PATH/bosch.build ]
+    then
+        cp -f $ROOT_CUSTOMER_PATH/bosch.build $HR_TOP_DIR/hardware/minsys-qnx/images/.
+    fi
+
+}
