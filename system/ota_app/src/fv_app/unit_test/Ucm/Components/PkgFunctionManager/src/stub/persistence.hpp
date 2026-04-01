@@ -1,0 +1,6 @@
+#ifndef PKGFUNCTIONMANAGER_PERSISTENCE_STUB_HPP
+#define PKGFUNCTIONMANAGER_PERSISTENCE_STUB_HPP
+
+#include "test_types.hpp"
+
+#endif

@@ -1,0 +1,6 @@
+#ifndef DRIVEUPDATER_EVENTSERVICE_STUB_HPP
+#define DRIVEUPDATER_EVENTSERVICE_STUB_HPP
+
+#include "test_types.hpp"
+
+#endif

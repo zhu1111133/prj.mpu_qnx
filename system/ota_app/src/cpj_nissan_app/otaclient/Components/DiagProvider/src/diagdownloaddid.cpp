@@ -361,15 +361,18 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         break;
     }
     case DID_F0A1_RESUME_FLAG_AND_ADDRESS: {
-
-        Log_Info(m_paraRef.log) << "F0A1 dummy logic";
-
-        DID_F0A1_ResumeFlagAndAddressReadAck l_DID_F0A1_ResumeFlagAndAddressReadAck{};
-        Vector<UInt8> data{l_DID_F0A1_ResumeFlagAndAddressReadAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        
-        Log_Trace(m_paraRef.log) << toString(data);
+        Log_Info(m_paraRef.log) << "Read F0A1";
+        if (nullptr != m_providerPtr) {
+            auto l_diagF0A1Read = m_providerPtr->diagF0A1Read().get();
+            Vector<UInt8> data{l_diagF0A1Read.getPayload()};
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+            Log_Trace(m_paraRef.log) << toString(data);
+        }
+        else {
+            Log_Error(m_paraRef.log) << "m_providerPtr is Null";
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+        }
         break;
     }
     case DID_F0A2_FLASH_MEMORY_BANK_NUMBER: {
