@@ -1,0 +1,26 @@
+diff --git a/chipcode/j6b_sdk/device/horizon/j6/defconfig/j6b_mpc4_32g_debug_defconfig b/chipcode/j6b_sdk/device/horizon/j6/defconfig/j6b_mpc4_32g_debug_defconfig
+index c0cc1b8a93..4f4a261f24 100644
+--- a/chipcode/j6b_sdk/device/horizon/j6/defconfig/j6b_mpc4_32g_debug_defconfig
++++ b/chipcode/j6b_sdk/device/horizon/j6/defconfig/j6b_mpc4_32g_debug_defconfig
+@@ -26,7 +26,7 @@ export J6B=y
+ export HR_TARGET_VENDOR="horizon"
+ export HR_TARGET_PROJECT="j6b"
+ export HR_CHIP_DIR="j6"
+-export TAG_NAME="BSP_V0.9.5_1b_2b_v2.0"
++export TAG_NAME="BSP_V1.0.0_1b_2b_v1.0"
+ 
+ #
+ # src directory configuration
+diff --git a/chipcode/j6b_sdk/device/horizon/j6/defconfig/j6b_mpc4_debug_defconfig b/chipcode/j6b_sdk/device/horizon/j6/defconfig/j6b_mpc4_debug_defconfig
+index 867e1def60..b76b83018d 100644
+--- a/chipcode/j6b_sdk/device/horizon/j6/defconfig/j6b_mpc4_debug_defconfig
++++ b/chipcode/j6b_sdk/device/horizon/j6/defconfig/j6b_mpc4_debug_defconfig
+@@ -26,7 +26,7 @@ export J6B=y
+ export HR_TARGET_VENDOR="horizon"
+ export HR_TARGET_PROJECT="j6b"
+ export HR_CHIP_DIR="j6"
+-export TAG_NAME="BSP_V0.9.5_1b_2b_v2.0"
++export TAG_NAME="BSP_V1.0.0_1b_2b_v1.0"
+ 
+ #
+ # src directory configuration
