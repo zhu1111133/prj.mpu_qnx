@@ -45,6 +45,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <cstring>
+#include <tuple>
 #include "udsmessage.hpp"
 #include "message_diag.hpp"
 #include "otaclientpath.hpp"
@@ -528,10 +530,10 @@ void McuCanFlash::McuProcessDID(void){
                 l_Service22_F184_res.year = readYear;
                 l_Service22_F184_res.month = readMonth;
                 l_Service22_F184_res.day = readDay;
-                (void)memset(&l_Service22_F184_res.data[0], static_cast<Int32>(' '), sizeof(l_Service22_F184_res.data));
+                std::ignore = std::memset(&l_Service22_F184_res.data[0], static_cast<Int32>(' '), sizeof(l_Service22_F184_res.data));
 
                 const size_t copyLen = (strData.size() < UDS_F184CMD_FINGERPRINT_TOTAL_LEN) ? strData.size() : UDS_F184CMD_FINGERPRINT_TOTAL_LEN;
-                (void)memcpy(&l_Service22_F184_res.data[0], strData.data(), copyLen);
+                std::ignore = std::memcpy(&l_Service22_F184_res.data[0], strData.data(), copyLen);
 
                 Log_Debug(m_paraRef.log) << "Read DID_F184 fingerprint, len=" << copyLen;
                 ipc_Mcu_response((uint8_t*)&l_Service22_F184_res, sizeof(l_Service22_F184_res));
@@ -552,7 +554,7 @@ void McuCanFlash::McuProcessDIDResponse(void)
     }
 
     Service22_req didResp{};
-    (void)memcpy(&didResp, &McuUDSpayload[0], sizeof(didResp));
+    std::ignore = std::memcpy(&didResp, &McuUDSpayload[0], sizeof(didResp));
 
     SeqId pendingSeqId = 0;
     Bool hasPending = false;
@@ -596,7 +598,9 @@ Bool McuCanFlash::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String data)
     }
 
     for (const auto item : data) {
-        if (std::isprint(static_cast<unsigned char>(item)) || std::isspace(static_cast<unsigned char>(item))) {
+        const int isPrintable = std::isprint(static_cast<unsigned char>(item));
+        const int isWhitespace = std::isspace(static_cast<unsigned char>(item));
+        if ((isPrintable != 0) || (isWhitespace != 0)) {
             ret = true;
         }
         else {

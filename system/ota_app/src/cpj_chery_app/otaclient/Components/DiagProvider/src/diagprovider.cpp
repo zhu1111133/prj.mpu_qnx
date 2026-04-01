@@ -508,7 +508,7 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     // }
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<RID_DD03_VersionInstallationStartAck>* const p = pr.get<Promise<RID_DD03_VersionInstallationStartAck>>();
-    auto* p = &ara::core::get<ara::core::Promise<RID_DD03_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<RID_DD03_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);  
 
     if (nullptr != p) {
         p->set_value(ridDd03VersionInstallationStartAck);
@@ -636,7 +636,7 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
             const RID_DD02_SecuritySignatureVerifyStartAck dd02SecuritySignatureVerifyStartAck{type};
             auto pr = safeMapAt(msg.getSeqId());
             //Promise<RID_DD02_SecuritySignatureVerifyStartAck>* const p = pr.get<Promise<RID_DD02_SecuritySignatureVerifyStartAck>>();
-            auto* p = &ara::core::get<ara::core::Promise<RID_DD02_SecuritySignatureVerifyStartAck, ara::core::ErrorCode>>(pr);  
+            auto* const p = &ara::core::get<ara::core::Promise<RID_DD02_SecuritySignatureVerifyStartAck, ara::core::ErrorCode>>(pr);  
             if (nullptr != p) {
                 p->set_value(dd02SecuritySignatureVerifyStartAck);
                 safeMapErase(msg.getSeqId());
@@ -722,7 +722,7 @@ void DiagProvider::diagGetActiveBootChainRes(Message& msg)
 
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<DiagGetActiveBootChainOutput>* const p = pr.get<Promise<DiagGetActiveBootChainOutput>>();
-    auto* p = &ara::core::get<ara::core::Promise<DiagGetActiveBootChainOutput, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<DiagGetActiveBootChainOutput, ara::core::ErrorCode>>(pr);  
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         p->set_value(out);
@@ -754,7 +754,7 @@ void DiagProvider::diagReadDidFromMcuRes(Message& msg)
     }
 
     auto pr = safeMapAt(msg.getSeqId());
-    auto* p = &ara::core::get<ara::core::Promise<DiagReadMcuDidOutput, ara::core::ErrorCode>>(pr);
+    auto* const p = &ara::core::get<ara::core::Promise<DiagReadMcuDidOutput, ara::core::ErrorCode>>(pr);
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
