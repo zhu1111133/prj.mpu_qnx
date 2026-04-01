@@ -22,6 +22,7 @@
 #include "receiver.hpp"
 #include "ippc_cfg_mpc.hpp"
 #include "ippcinterfacetypes.hpp"
+#include "valin/interface/vehicle_input_SensorHealth_RFC.hpp"
 
 // #include <ara/core/initialization.h>
 // #include <ara/core/instance_specifier.h>
@@ -198,9 +199,9 @@ static mpu_ReceiveStatus_ten mpu_ReceiveRequest(void)
                         mpu_ReceiverSts_en = mpu_receive_Ok_e;
                         msgbuff_meta = ippc_receiver_get_meta(&ReceiverObject_st, receive_idx);
 
-                        ippcInterface_RadarSensorHealthInfoBuffer_tst *receivedData = (ippcInterface_RadarSensorHealthInfoBuffer_tst *)msgBuff;
-                        //printf("Received data: num1:0x%x,num2:0x%x,num3:0x%x \n",receivedData->num1,receivedData->num2,receivedData->num3);
-                        //printf("Received data: num4:0x%x,num5:0x%x \n",receivedData->num4,receivedData->num5);
+                        //ippcInterface_RadarSensorHealthInfoBuffer_tst *receivedData = (ippcInterface_RadarSensorHealthInfoBuffer_tst *)msgBuff;
+                        RFC_RadarSensorHealthInformation *receivedData = (RFC_RadarSensorHealthInformation *)msgBuff;
+                        printf("Received data: receivedData->absoluteVelCorrectionFactor:%d, receivedData->thermalDegr:%d \r\n",receivedData->absoluteVelCorrectionFactor,receivedData->thermalDegr);
                     }
                     else
                     {
@@ -306,13 +307,13 @@ void ippcReceiver_task(union sigval sv) {
     mpu_ReceiveStatus_ten mpuReceiveSts_e;
     mpuReceiveSts_e = mpu_ReceiveRequest();
     printf("mpuReceiveSts_e:0x%x \n",mpuReceiveSts_e);
-    mpu_SendStatus_ten mpuSendSts_e;
-    ippc_testData_st ippcTstData_st;
-    ippcTstData_st.num1 = 0xEE;
-    ippcTstData_st.num2 = 0xBCDE;
-    ippcTstData_st.num3 = 0x5555DDDD;
-    ippcTstData_st.num4 = 0xBB;
-    ippcTstData_st.num5 = 0xEDCB;
+    //mpu_SendStatus_ten mpuSendSts_e;
+    // ippc_testData_st ippcTstData_st;
+    // ippcTstData_st.num1 = 0xEE;
+    // ippcTstData_st.num2 = 0xBCDE;
+    // ippcTstData_st.num3 = 0x5555DDDD;
+    // ippcTstData_st.num4 = 0xBB;
+    // ippcTstData_st.num5 = 0xEDCB;
     //mpuSendSts_e = mpu_SendRequest(&ippcTstData_st,sizeof(ippcTstData_st));
     //printf("mpuSendSts_e:0x%x \n",mpuSendSts_e);
 }
