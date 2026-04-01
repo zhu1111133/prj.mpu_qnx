@@ -35,7 +35,7 @@
 // Add for STM state request
 #include "sm_manager.hpp"
 
-bool g_reset_flag=0; //PRQA S 2311, 2641 This global flag will be used from read DID
+bool g_reset_flag = false;
 #include <ara/diag/conversation.h>  
 
 namespace
@@ -45,11 +45,16 @@ std::atomic_bool g_enteredProgrammingSession{false};
 std::atomic_uint8_t g_lastSession{0U};
 } // anonymous namespace
 // PRQA S 2000, 2642, 2012 ++
+
+using SystemCallResult = int;
+
 void RewriteOtaFile(void)
 {
-    const int ret = system("echo 5C91 > /ota/ota_mode_signature.txt");
+    const SystemCallResult ret =
+        system("echo 5C91 > /ota/ota_mode_signature.txt");
     static_cast<void>(ret);
 }
+
 // PRQA S 2000, 2642, 2012 --
 
 
@@ -81,7 +86,7 @@ void RegisterSessionChangeNotifiers()
                 [](ara::diag::SessionControlType s)
                 {
                     // Persistent previous-session tracking
-                    static std::atomic<std::uint8_t> prev{0U};
+                    static std::atomic<std::uint8_t> prev{0U}; //PRQA S 2336 #Persistent state required across calls
 
                     const std::uint8_t curr = static_cast<std::uint8_t>(s);
                     g_lastSession.store(curr, std::memory_order_relaxed);
@@ -98,15 +103,18 @@ void RegisterSessionChangeNotifiers()
 } // anonymous namespace
 
 
-static void EnableOTA()
+
+namespace
+{
+static void EnableOTA(void)
 {
     // ============================================================
-    // Once Session changes to Programming session, will check current state first
-    // if S_On, trigger S_On -> S_Ota
-    // if S_Ota, do nothing
+    // Once Session changes to Programming session, check current state
+    // if S_On  -> trigger S_On -> S_Ota
+    // if S_Ota -> do nothing
     // ============================================================
 
-    if (SMManager::Instance().IsReady())
+    if (SMManager::Instance().IsReady() == true)
     {
         // 1. Get current state
         std::string currentState{};
@@ -115,78 +123,94 @@ static void EnableOTA()
         const bool getStateSuccess =
             SMManager::Instance().GetCurrentState(currentState, inTransition);
 
-        if (getStateSuccess)
+        if (getStateSuccess == true)
         {
             const bool isAlreadyOta =
                 (currentState.find("S_Ota") != std::string::npos);
 
-            if (isAlreadyOta)
+            if (isAlreadyOta == true)
             {
-                // QAC 3804 fixed: return value explicitly ignored
-                (void)printf(
+                // qacpp-3804: return value explicitly discarded
+                (void)std::printf(
                     "[DIAG_SM]: Already in OTA mode ('%s'). "
                     "Skipping transition.\n",
                     currentState.c_str());
             }
             else
             {
-                (void)printf(
+                (void)std::printf(
                     "[DIAG_SM]: Current state is '%s'. "
                     "Triggering ON->OTA...\n",
                     currentState.c_str());
 
-                // Acknowledge return value (qacpp-4117 / 4126)
+                // qacpp-4117 / 4126: return value explicitly handled
                 const std::string switchResult =
                     SMManager::Instance().TriggerOnToOta();
 
-                (void)printf(
+                (void)std::printf(
                     "[DIAG_SM]: Transition Result=%s\n",
                     switchResult.c_str());
             }
         }
         else
         {
-            (void)printf(
+            (void)std::printf(
                 "[DIAG_SM]: Failed to read current state. "
                 "Attempting transition anyway...\n");
 
-            // Acknowledge return value (qacpp-4117 / 4126)
             const std::string switchResult =
                 SMManager::Instance().TriggerOnToOta();
 
-            (void)printf(
+            (void)std::printf(
                 "[DIAG_SM]: Transition Result=%s\n",
                 switchResult.c_str());
         }
     }
     else
     {
-        (void)printf(
-            "[DIAG_SM] Warning: State Machine not ready, "
+        (void)std::printf(
+            "[DIAG_SM]: Warning: State Machine not ready, "
             "skipping transition logic.\n");
     }
 }
 
-static bool IsOtaUpdateRequested()
+static bool IsOtaUpdateRequested(void)
 {
     bool flag{false};
-    char buf[32]{};
 
-    FILE* fp = popen("cat /ota/ota_mode_signature.txt", "r");
+    // Avoid magic numbers
+    constexpr std::size_t kBufSize{32U};
+    char buf[kBufSize]{};
+
+    // popen() returns FILE* (check explicitly)
+    FILE* const fp = popen("cat /ota/ota_mode_signature.txt", "r");
     if (fp != nullptr)
     {
-        if (fgets(buf, sizeof(buf), fp) != nullptr)
+        // fgets return value checked
+        if (fgets(buf, static_cast<int>(kBufSize), fp) != nullptr)
         {
-            buf[strcspn(buf, "\r\n")] = '\0';
+            // Remove newline safely
+            const std::size_t len = strcspn(buf, "\r\n");
+            if (len < kBufSize)
+            {
+                buf[len] = '\0';
+            }
+
+            // strcmp return explicitly compared
             if (strcmp(buf, "FDE8") == 0)
             {
                 flag = true;
             }
         }
+
+        // Return value explicitly ignored (qacpp‑3804)
         (void)pclose(fp);
     }
+
     return flag;
 }
+
+} // unnamed namespace
 
 static void CyclicCheckAndSetFlag()
 {
@@ -839,10 +863,11 @@ namespace Executable
             // Check whether a system reset has been requested.
             // If so, clear the reset flag to avoid repeated resets
             // and trigger a system reboot
-            if(g_reset_flag == 1)
+            if (g_reset_flag != 0)
             {
                 g_reset_flag = 0;
-                system("reboot");
+                const int ret = system("reboot");
+                (void)ret;
             }
             // Execute cyclic monitoring logic for session change and update internal flags
             CyclicCheckAndSetFlag();
@@ -1145,11 +1170,13 @@ int main(int argc, char **argv)
     }
 
     // Add for STM state request
-    (void)printf("[SM] Initializing State Machine Proxy...\n");
     SMManager::Instance().Initialize(); // PRQA S 4038
     
     if (!SMManager::Instance().IsReady()) {
-        fprintf(stderr, "[MAIN] WARNING: State Machine Manager failed to connect! Diag will log errors.\n");
+        (void)std::fprintf(
+            stderr,
+            "[MAIN] WARNING: State Machine Manager failed to connect! "
+            "Diag will log errors.\n");
     } else {
         printf("[MAIN] State Machine Manager is READY.\n");
     }

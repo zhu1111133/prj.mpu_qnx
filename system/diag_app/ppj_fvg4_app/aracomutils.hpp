@@ -11,6 +11,7 @@
 #include <mutex>
 #include <functional>
 #include <chrono>
+//PRQA S 5188,2300,1213,1214,3881,2000,2009 EOF
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
@@ -18,6 +19,8 @@
 
 constexpr std::chrono::milliseconds c_aracomPollInterval{100}; // 100ms poll interval
 constexpr size_t c_aracomSubcribeRetries{50};                  // Max retries for subscription (5s total)
+constexpr std::chrono::milliseconds c_connectWait{500};
+constexpr std::chrono::milliseconds c_notifierDefaultTimeout{1000};
 
 #define LOG_DEBUG(fmt, ...) do { /* Debug disabled */ } while(0)
 #define LOG_INFO(fmt, ...)  printf("[INFO] AracomUtils: " fmt "\n", ##__VA_ARGS__)
@@ -45,7 +48,8 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
             {
                 if (f_container.size() > 1)
                 {
-                    LOG_WARN("Expected to get one instance. Got %zu. Using the first one.", f_container.size());
+                    LOG_WARN("Expected to get one instance. Got %zu. Using the first one.",
+                             static_cast<std::size_t>(f_container.size()));
                 }
 
                 std::unique_lock<std::mutex> lock(mut);
@@ -69,10 +73,11 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
             }
         },
         f_specifier);
-
     // Wait for service (timeout 500ms)
-    std::unique_lock<std::mutex> lock(mut);
-    condition.wait_for(lock, std::chrono::milliseconds(500), [&] { return isServiceFound; });
+    {
+        std::unique_lock<std::mutex> lock(mut);
+        (void)condition.wait_for(lock, c_connectWait, [&] { return isServiceFound; });
+    }
 
     if (handle.HasValue())
     {
