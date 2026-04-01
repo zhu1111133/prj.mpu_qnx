@@ -1,5 +1,3 @@
-#!/bin/bash
-
 # j5 tuning menu script.
 # -- by lmg 20210521
 
@@ -88,7 +86,7 @@ p_mount_dir="/tmp/isp_json"
 p_src_dir=
 p_mount_flag=0
 file_mount() {
-	if [ -z "$1" ] || [ ! -e $1 ] || [ "${1:0:1}" != "/" ]; then
+	if [ -z "$1" ] || [ ! -e "$1" ] || [ "`expr \"$1\" : \"/\"`" -eq 0 ]; then
 		echo File not exit!!!!!
 		return 1
 	fi
@@ -97,14 +95,14 @@ file_mount() {
                 return 1
         fi
 
-	dir=`dirname $1`
+	dir=`dirname "$1"`
 	#0 indicates has been mounted
-	mountpoint -q ${dir}
+	mountpoint -q "${dir}"
 	if [ $? -eq 0 ]; then
-		umount ${dir}
+		umount "${dir}"
 	fi
 
-	mountpoint -q ${dir}
+	mountpoint -q "${dir}"
 	if [ $? -eq 0 ]; then
 		echo $dir mountpoint check failed
 		return 0
@@ -120,8 +118,8 @@ file_mount() {
 	return 0
 }
 
-function file_umount() {
-	if [ -z "$1" ] || [ ! -e $1 ] || [ "${1:0:1}" != "/" ]; then
+file_umount() {
+	 if [ -z "$1" ] || [ ! -e "$1" ] || [ "`expr \"$1\" : \"/\"`" -eq 0 ]; then
 		return 1
 	fi
 	dir=`dirname $1`
@@ -132,7 +130,7 @@ function file_umount() {
 	return 0
 }
 
-function cleanup {
+cleanup() {
 	trap '' INT
 	file_umount ${p_src_dir} &
 	wait $!
@@ -153,7 +151,7 @@ json_setval()
 		echo "json_replace error: $1-$2-$3"
 		exit 1
 	fi
-	if [ ! -f $1 ]; then
+	if [ ! -f "$1" ]; then
 		echo "file $1 not exist"
 		exit 1
 	fi
@@ -229,7 +227,7 @@ exec_params_get()
 	exec_params="${exec_params} -c ${CPATH}/${CJSON} -i ${CID}"
 
 
-	if [[ ${WMODE} -eq 2 || ${WMODE} -eq 3 || ${WMODE} -eq 4 ]] ; then
+	if [ "${WMODE}" = "2" ] || [ "${WMODE}" = "3" ] || [ "${WMODE}" = "4" ]; then
 		if [ -z "${FFMT}" ] || [ ${FFMT} -lt 1 ] || [ ${FFMT} -gt 4 ]; then
 			echo "** FFMT not supported: ${FFMT}"
 			exit 1
@@ -277,7 +275,7 @@ exec_params_get()
 		if [ ! -z "${runtime}" ]; then
 			RTIME=${runtime}
 		else
-			RTIME=$((0x7FFFFFFF))
+			RTIME=2147483647  # 0x7FFFFFFF
 		fi
 	fi
 	exec_params="${exec_params} -r ${RTIME}"	
@@ -326,13 +324,13 @@ item_cur()
 item_select_one()
 {
 	#ssels=`echo $1 |awk -F ':' '{print $2}'`
-	ssels=${1#*:}
+	ssels=$(echo "$1" | cut -d':' -f2-)
 	if [ -z "${ssels}" ]; then
 		sdesc=
 		ssels=$1
 	else
 		#sdesc=`echo $1 |awk -F ':' '{print $1}'`
-		sdesc=${1%:*}
+		sdesc=$(echo "$1" | cut -d':' -f1)
 	fi
 	#echo "one $1 + $2 --> sdesc=${sdesc} + ssels=${ssels}"
 
@@ -346,9 +344,9 @@ item_select_one()
 		return ${SEL_IDX}
 	fi
 	# only one, not need select.
-	sidx_max=${slist//[^,]/}
-	sidx_max=$((${#sidx_max} + 1))
-	if [ ${sidx_max} -eq 1 ]; then
+	comma_count=$(echo "$slist" | tr -cd ',' | wc -c)
+	sidx_max=$((comma_count + 1))
+	if [ "${sidx_max}" -eq "1" ]; then
 		SEL_IDX=1
 		SEL_DESC=${sdesc}
 		SEL_KEY=${slist}
@@ -356,14 +354,14 @@ item_select_one()
 	fi
 	# some thing to select.
 	sidx_def=
-	if [ "${slist//,@/}" == "${slist}" ]; then
+	if ! echo "$slist" | grep -q ',@'; then
 		# no @, default as 1.
 		sidx_def=1
 	fi
 	# selected by $2?
 	sidx_seled=
 	if [ ! -z "$2" ]; then
-		if [ $2 -ge 1 ] && [ $2 -le ${sidx_max} ]; then
+		if [ "$2" -ge "1" ] && [ "$2" -le "${sidx_max}" ]; then
 			sidx_seled=$2
 		else
 			echo "## invalid selected index $2"
@@ -380,23 +378,23 @@ item_select_one()
 			fi
 		fi
 		sidx=1
-		for i in ${slist//,/ };do
-			if [ "${i:0:1}" == "@" ]; then
+		for i in $(echo "$slist" | tr ',' ' '); do
+			if [ "$(echo "$i" | cut -c1)" = "@" ]; then
 				if [ -z "${sidx_def}" ]; then
 					sidx_def=${sidx}
 				fi
-				sx=${i:1}
+				sx=$(echo "$i" | cut -c2-)
 			else
 				sx=$i
 			fi
-			if [ "${sx:0-1:1}" == "$" ]; then
-				sxd=${sx::-1}
+			 if [ "$(echo "$sx" | sed 's/.*\(.\)$/\1/')" = "$" ]; then
+				sxd=$(echo "$sx" | sed 's/.$//')
 			else
 				sxd=${sx}
 			fi
 			if [ -z "${sidx_seled}" ]; then
 				# list the menu.
-				if [ "${sidx_def}" == "${sidx}" ]; then
+				if [ "${sidx_def}" = "${sidx}" ]; then
 					echo " @ ${sidx} - ${sxd}"
 				else
 					echo "   ${sidx} - ${sxd}"
@@ -418,20 +416,20 @@ item_select_one()
 		if [ -z "${sidx_in}" ]; then
 			# use default if ENTER.
 			sidx_ret=${sidx_def}
-		elif [ -z "${sidx_in//[0-9]*/}" ]; then
+		elif expr "$sidx_in" : '[0-9]*$' > /dev/null && [ -n "$sidx_in" ]; then
 			# input 0-9 num.
 			if [ ${sidx_in} -le 0 ] || [ ${sidx_in} -ge ${sidx} ]; then
 				echo "## invalid index ${sidx_in}, shoule be 1-$((${sidx} - 1)):"
 			else
 				sidx_ret=${sidx_in}
 			fi
-		elif [ "${sidx_in:0:1}" = "b" ]; then
+		elif [ "$(echo "$sidx_in" | cut -c1)" = "b" ]; then
 			# b for back.
 			SEL_IDX=255
 			SEL_DESC=${sdesc}
 			SEL_KEY=
 			return ${SEL_IDX}
-		elif [ "${sidx_in:0:1}" = "q" ]; then
+		elif [ "$(echo "$sidx_in" | cut -c1)" = "q" ]; then
 			# q for quit.
 			exit 1
 		else
@@ -441,10 +439,10 @@ item_select_one()
 	done
 	# get selected string.
 	sidx=1
-	for i in ${slist//,/ };do
+	for i in $(echo "$slist" | sed 's/,/ /g'); do
 		if [ ${sidx_ret} -eq ${sidx} ]; then
-			if [ "${i:0:1}" == "@" ]; then
-				sstr="${i:1}"
+			if [ "$(echo "$i" | cut -c1)" = "@" ]; then
+				sstr=$(echo "$i" | cut -c2-)
 			else
 				sstr="${i}"
 			fi
@@ -470,8 +468,8 @@ item_select_do()
 {
 	#sdeps=`echo $1 |sed -e 's/;[;]*/;/g' -e 's/^;//' -e 's/;$//'`
 	sdeps=$1
-	dep_max=${sdeps//[^;]/}
-	dep_max=$((${#dep_max} + 1))
+	dep_max=`echo ${sdeps} | tr -cd ';' | wc -c`
+	dep_max=`expr ${dep_max} + 1`
 
 	dep_idx=1
 	idx_p=
@@ -483,17 +481,18 @@ item_select_do()
 		ret=$?
 		if [ $ret -eq 255 ]; then
 			# back.
-			idx_p=${idx_p%,*}
-			key_p=${key_p%,*}
+			idx_p=`echo "${idx_p}" | sed 's/,[^,]*$//'`
+			key_p=`echo "${key_p}" | sed 's/,[^,]*$//'`
 			dep_idx=$((${dep_idx} - 1))
 			if [ ${dep_idx} -lt 1 ]; then
 				return 255
 			fi
 			continue
 		fi
-		if [ "${SEL_KEY:0-1:1}" == "$" ]; then
+		last_char=$(expr "$SEL_KEY" : '.*\(.\)$')
+		if [ "$last_char" = "$" ] && [ -n "$SEL_KEY" ]; then
 			# xx$ as the last dep item.
-			SEL_KEY=${SEL_KEY::-1}
+			SEL_KEY=`expr "$SEL_KEY" : "\(.*\)\$"`
 			dep_max=${dep_idx}
 		fi
 		if [ ! -z "${SEL_DESC}" ]; then
@@ -520,13 +519,9 @@ item_select()
 	ITEMS_KEY=
 
 	sel_items="item:$1"
-	#sel_name=`echo $2 |awk -F ',' '{print $1}'`
-	sel_name=${2%%,*}
-	if [ ! -z "${2//[^,]/}" ]; then
-		sel_oth=${2#*,}
-	else
-		sel_oth=
-	fi
+	sel_name=`echo "$2" | sed 's/,.*//'`
+	sel_oth=`echo "$2" | sed 's/[^,]*,\(.*\)/\1/'`
+	echo "$2" | grep -q ',' || sel_oth=
 	while [ -z "${ITEMS_KEY}" ]; do
 		item_select_one "${sel_items}" "${sel_name}"
 		ret=$?
@@ -559,7 +554,7 @@ item_show_one()
 		return
 	fi
 	# item keys.
-	ssels=`echo $1 |awk -F ':' '{print $2}'`
+	ssels=$(echo "$1" | awk -F ':' '{print $2}')
 	if [ -z "${ssels}" ]; then
 		ssels=$1
 	else
@@ -569,21 +564,21 @@ item_show_one()
 	fi
 	# item key selects.
 	idy=1
-	for y in ${ssels//,/ };do
-		if [ ! -z "$2" ] && [ ! -z "$3" ] && [ "$3" == "${idy}" ]; then
+	for y in $(echo "$ssels" | tr ',' ' '); do
+		if [ ! -z "$2" ] && [ ! -z "$3" ] && [ "$3" = "${idy}" ]; then
 			spre1="----->"
 		else
 			spre1="      "
 		fi
-		if [ "${y:0:1}" == "@" ]; then
+		if [ "$(echo "$y" | cut -c1)" = "@" ]; then
 			spre2="@"
-			sy=${y:1}
+			sy=`expr "$y" : "@\(.*\)"`
 		else
 			spre2=" "
 			sy=${y}
 		fi
-		if [ "${sy:0-1:1}" == "$" ]; then
-			sy=${sy::-1}
+		if [ "$(echo "$y" | cut -c1)" = "$" ]; then
+			sy=`expr "$sy" : "\(.*\)\$"`
 		fi
 		echo "${spre1}${spre2} ${idy} - ${sy}"
 		idy=$((${idy} + 1))
@@ -601,11 +596,11 @@ item_show()
 	idx=1
 	selected=
 	echo "ITEMS:"
-	for i in ${1//,/ };do
+	for i in $(echo "$1" | sed 's/,/ /g'); do
 		dep_idx=1
 		# item name.
 		this_sel=`echo $2 |awk -F ',' '{print $i}' i=${dep_idx}`
-		if [ ! -z "${this_sel}" ] && [ "${this_sel}" == "${idx}" ]; then
+		if [ ! -z "${this_sel}" ] && [ "${this_sel}" = "${idx}" ]; then
 			spre1=">"
 			selected=y
 		else
@@ -619,7 +614,7 @@ item_show()
 		fi
 		dep_idx=$((${dep_idx} + 1))
 		item_cur "${i}"
-		for x in ${ITEMS_CURRENT//;/ };do
+		echo ${ITEMS_CURRENT} | tr ';' '\n' | while read x; do
 			this_sel=`echo $2 |awk -F ',' '{print $i}' i=${dep_idx}`
 			item_show_one "$x" "${selected}" "${this_sel}"
 			# return for depth.
@@ -639,7 +634,7 @@ item_run()
 	kfun=
 	kcnt=0
 	knext=1
-	for k in ${1//,/ };do
+	for k in $(echo "$1" | sed 's/,/ /g'); do
 		if [ -z "${kfun}" ]; then
 			kfun="${k}"
 		else
@@ -682,92 +677,64 @@ exec_fmt=
 
 # args.
 for arg in "$@"; do
-	if [ "${arg}" == "-h" ]; then
-cat <<EOF
+		case "${arg}" in
+				"-h")
+						cat <<'EOF'
 `basename $0` [.sh] [#] [r#] [g#] [G#] [D#] [E] [a] [x#] [n] [-h] [b#] [B#] [z#] [Z#] [m#] [input=#] [output=#] [Y#] [q#] [e#]
-  .sh      -- case menu files, default as ${menu_file}
-  #        -- menu select index list
-  r#       -- runtime seconds
-  g#       -- userspace loglevel
-  G#       -- kernel loglevel
-  D#       -- isp dump(-M 8 -D 1): cnt default ${dump_cnt}
-  a        -- run with yuv+raw16(A for yuv+raw12, a# for oth fmt) for hbplayer
-  E        -- enable hbplayer
-  x#       -- show all support items as depth
-  n        -- not run, only show info
-  -h       -- show this help tips
-  b#       -- get ae info
-  B#       -- set ae info
-  z#       -- get context
-  Z#       -- set context
+  .sh	  -- case menu files, default as ${menu_file}
+  #		-- menu select index list
+  r#	   -- runtime seconds
+  g#	   -- userspace loglevel
+  G#	   -- kernel loglevel
+  D#	   -- isp dump(-M 8 -D 1): cnt default ${dump_cnt}
+  a		-- run with yuv+raw16(A for yuv+raw12, a# for oth fmt) for hbplayer
+  E		-- enable hbplayer
+  x#	   -- show all support items as depth
+  n		-- not run, only show info
+  -h	   -- show this help tips
+  b#	   -- get ae info
+  B#	   -- set ae info
+  z#	   -- get context
+  Z#	   -- set context
   input=#  -- input path
   output=# -- output path
-  m#       -- mode 1 sensor 2 fb 3 multi_fb(jpeg)
-  Y#       -- ynr debug
-  q#       -- codec_quality_factor, default 50
-  e#       -- enable codec, default 0
+  m#	   -- mode 1 sensor 2 fb 3 multi_fb(jpeg)
+  Y#	   -- ynr debug
+  q#	   -- codec_quality_factor, default 50
+  e#	   -- enable codec, default 0
 EOF
-		exit 0
-	elif [ "${arg:0-3}" == ".sh" ]; then
-		menu_file="${menu_file} ${arg}"
-	elif [ "${arg/[0-9]*/}" == "" ]; then
-		if [ -z "${run_sel}" ]; then
-			run_sel="${arg}"
-		else
-			run_sel="${run_sel},${arg}"
-		fi
-	elif [ "${arg/r[0-9]*/}" == "" ]; then
-		runtime="${arg/r/}"
-	elif [ "${arg/g[0-9]*/}" == "" ]; then
-		loglevel="${arg/g/}"
-	elif [ "${arg/G[0-9]*/}" == "" ]; then
-		printk="${arg/G/}"
-	elif [ "${arg/d[0-9]*/}" == "" ]; then
-		DUMP_CNT="${arg/d/}"
-		echo $DUMP_CNT
-	elif [ "${arg/x[0-9]*/}" == "" ]; then
-		show_it="${arg/x/}"
-	elif [ "${arg}" == "x" ]; then
-		show_it=255
-	elif [ "${arg/a[0-9]*/}" == "" ]; then
-		exec_fmt="${arg/a/}"
-	elif [ "${arg/z[0-9]*/}" == "" ]; then
-		GET_CONTEXT="${arg/z/}"
-	elif [ "${arg/Z[0-9]*/}" == "" ]; then
-		SET_CONTEXT="${arg/Z/}"
-	elif [ "${arg/b[0-9]*/}" == "" ]; then
-		GET_AEINFO="${arg/b/}"
-	elif [ "${arg/B[0-9]*/}" == "" ]; then
-		SET_AEINFO="${arg/B/}"
-	elif [ "${arg/l[0-9]*/}" == "" ]; then
-		FLOOP="${arg/l/}"
-	elif [ "${arg/E[0-9]*/}" == "" ]; then
-		HBPLAYER="${arg/E/}"
-	elif [ "${arg/e[0-9]*/}" == "" ]; then
-		CODEC="${arg/e/}"
-	elif [ "${arg/y[0-9]*/}" == "" ]; then
-		YNR="${arg/y/}"
-	elif [ "${arg/Y[0-9]*/}" == "" ]; then
-		YNR_DEBUG="${arg/Y/}"
-	elif [ "${arg/input=*/}" == "" ]; then
-		INPUT_PATH="${arg/input=/}"
-	elif [ "${arg/output=*/}" == "" ]; then
-		OUTPUT_PATH="${arg/output=/}"
-	elif [ "${arg/m[0-9]/}" == "" ]; then
-		WMODE="${arg/m/}"
-	elif [ "${arg/q[0-9]*/}" == "" ]; then
-		QUALITY_FACTOR="${arg/q/}"
-	elif [ "${arg}" == "n" ]; then
-		notrun=y
-	else
-		echo "${arg} not support"
-		exit 1
-	fi
+						exit 0
+						;;
+				*.sh) menu_file="${menu_file} ${arg}" ;;
+				[0-9]*) if [ -z "${run_sel}" ]; then run_sel="${arg}"; else run_sel="${run_sel},${arg}"; fi ;;
+				r[0-9]*) runtime="${arg#r}" ;;
+				g[0-9]*) loglevel="${arg#g}" ;;
+				G[0-9]*) printk="${arg#G}" ;;
+				d[0-9]*) DUMP_CNT="${arg#d}"; echo $DUMP_CNT ;;
+				x[0-9]*) show_it="${arg#x}" ;;
+				x) show_it=255 ;;
+				a[0-9]*) exec_fmt="${arg#a}" ;;
+				z[0-9]*) GET_CONTEXT="${arg#z}" ;;
+				Z[0-9]*) SET_CONTEXT="${arg#Z}" ;;
+				b[0-9]*) GET_AEINFO="${arg#b}" ;;
+				B[0-9]*) SET_AEINFO="${arg#B}" ;;
+				l[0-9]*) FLOOP="${arg#l}" ;;
+				E[0-9]*) HBPLAYER="${arg#E}" ;;
+				e[0-9]*) CODEC="${arg#e}" ;;
+				y[0-9]*) YNR="${arg#y}" ;;
+				Y[0-9]*) YNR_DEBUG="${arg#Y}" ;;
+				input=*) INPUT_PATH="${arg#input=}" ;;
+				output=*) OUTPUT_PATH="${arg#output=}" ;;
+				m[0-9]*) WMODE="${arg#m}" ;;
+				q[0-9]*) QUALITY_FACTOR="${arg#q}" ;;
+				n) notrun=y ;;
+				*) echo "${arg} not support"; exit 1 ;;
+		esac
 done
 # source menu files.
 for f in ${menu_file}; do
 	if [ -e ${f} ]; then
-		source ${f}
+		. ${f}
 	else
 		echo "** ${f} not exist and ignore"
 	fi

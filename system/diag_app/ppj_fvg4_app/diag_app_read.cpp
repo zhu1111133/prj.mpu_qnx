@@ -1,0 +1,74 @@
+#include "diag_app_read.h"
+#include "diag_app_ipc.h"
+#include <ara/core/error_code.h>
+#include "ara/diag/diag_uds_nrc_error_domain.h"
+
+
+#include <iostream>
+#include <cstdint>
+
+using diagapp::SID_READ_DID;
+using diagapp::POS_RESP_READ_DID;
+using diagapp::ARRAY_INDEX_0;
+using diagapp::MAX_RESP_BUFFER_SIZE;
+
+namespace diagapp {
+
+MyReadWrite::MyReadWrite(const ara::core::StringView& root_ctx) :
+    DataIdentifier_MyPort(
+        ara::core::InstanceSpecifier(
+            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/pMyPort"),
+        {ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot, 
+         ara::diag::ReentrancyType::kNot})
+{
+    std::cout << "[INFO] MyReadWrite constructor called" << std::endl;
+}
+
+ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
+    const ara::diag::MetaInfo& meta_info,
+    ara::diag::CancellationHandler cancellation_handler)
+{
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
+
+    
+
+   DataIdentifier_MyPort::Output output;
+  
+    ara::core::Promise<DataIdentifier_MyPort::Output> promise;
+
+    if (!g_ipc_is_ready) {
+       
+         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
+
+    
+     const uint16_t did_to_request = MPU_DID;
+    std::vector<uint8_t> request_msg;
+    request_msg.push_back(SID_READ_DID); // SID
+    request_msg.push_back(static_cast<uint8_t>(did_to_request >> BITS_PER_BYTE));   
+    request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)); 
+
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    int result = ipc_request_response(request_msg, response_msg);
+
+
+   
+
+    
+     if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
+        
+        output.value = response_msg[ARRAY_INDEX_3]; 
+        promise.set_value(output);
+    } else {
+       
+         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    }
+    
+    
+    return promise.get_future();
+}
+
+} // namespace diagapp

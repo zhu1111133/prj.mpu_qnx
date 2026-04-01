@@ -8,23 +8,23 @@ Wdg_Cfg_Defines.h主要包括了所有功能的宏开关，Wdg_Cfg.h、Wdgx_PBcf
 ---------------------------------------------------------------------
 配置类
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+------------------+------------------------------------------------+
-| **Item**         | **Description**                                |
-+------------------+------------------------------------------------+
-| Pre-compile      | All code and data is decided before the        |
-| time             | compiler runs                                  |
-+------------------+------------------------------------------------+
-| Link time        | No data is added when compiling a code, the    |
-|                  | data is added from other modules by the linker |
-|                  | during the linking phase                       |
-+------------------+------------------------------------------------+
-| Post-build       | The data used in the code is not added to the  |
-| time             | code after the compilation and linking is      |
-|                  | completed, but the code point to a flash       |
-|                  | address by means of a pointer, and the data is |
-|                  | usually provide during the manufacture process |
-|                  | or at a later stage                            |
-+------------------+------------------------------------------------+
++------------------+-------------------------------------------------+
+| **Item**         | **Description**                                 |
++------------------+-------------------------------------------------+
+| Pre-compile      | All code and data is decided before the         |
+| time             | compiler runs.                                  |
++------------------+-------------------------------------------------+
+| Link time        | No data is added when compiling a code, the     |
+|                  | data is added from other modules by the linker  |
+|                  | during the linking phase.                       |
++------------------+-------------------------------------------------+
+| Post-build       | The data used in the code is not added to the   |
+| time             | code after the compilation and linking is       |
+|                  | completed, but the code point to a flash        |
+|                  | address by means of a pointer, and the data is  |
+|                  | usually provided during the manufacture process |
+|                  | or at a later stage.                            |
++------------------+-------------------------------------------------+
 
 变体
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -33,7 +33,7 @@ Wdg_Cfg_Defines.h主要包括了所有功能的宏开关，Wdg_Cfg.h、Wdgx_PBcf
 +------------------------+-----------------------------------------------+
 |                        | This variant is only allowed to include       |
 | VARIANT-PRE-COMPILE    | parameters that are configured to be          |
-|                        | pre-compile time                              |
+|                        | pre-compile time.                             |
 +------------------------+-----------------------------------------------+
 | VARIANT-LINK-TIME      | This variant is only allowed to include       |
 |                        | parameters that are configured as Pre-compile |
@@ -124,7 +124,7 @@ EB Tresos配置
 |                             |                  | watchdog driver are collected here.   |
 +-----------------------------+------------------+---------------------------------------+
 |                             | 1                | Container holding all WDG specific    |
-| WdgPublishedInformation     |                  | published information parameters      |
+| WdgPublishedInformation     |                  | published information parameters.     |
 +-----------------------------+------------------+---------------------------------------+
 | WdgSettingsConfig           | 1                | Configuration items for the different |
 |                             |                  | watchdog settings, including those    |
@@ -292,15 +292,15 @@ EB Tresos配置
 +------------------+--------------------------+-----+--------------+
 | **Name**         | WdgInstanceBindToCore    |     |              |
 +------------------+--------------------------+-----+--------------+
-| **Description**  | Switches if this wdg instance                 |
+| **Description**  | Switches if this WDG instance                 |
 |                  | should bind to core and choose                |
 |                  | which core to run in.                         |
 |                  | All instances should be same true or false.   |
 |                  |                                               |
 |                  | TRUE: (Recommended) User must choose          |
-|                  | which core should this wdg instance run in.   |
+|                  | which core should this WDG instance run in.   |
 |                  |                                               |
-|                  | FALSE: This wdg instance will run in          |
+|                  | FALSE: This WDG instance will run in          |
 |                  | a free way without core restriction.          |
 |                  |                                               |
 +------------------+--------------------------+-----+--------------+
@@ -315,7 +315,7 @@ EB Tresos配置
 | **Type**         | EcucEnumrationParamDef   |     |              |
 +------------------+--------------------------+-----+--------------+
 | **Range**        | 0~x                      |     | x determined |
-|                  |                          |     | by mcu rte   |
+|                  |                          |     | by MCU RTE   |
 |                  |                          |     | core nums    |
 +------------------+--------------------------+-----+--------------+
 | **Default        | FALSE                    |     |              |
@@ -451,7 +451,7 @@ EB Tresos配置
 +------------------+----------------------------+-----+---------------------+
 | **Type**         | EcucFloatParamDef          |     |                     |
 +------------------+----------------------------+-----+---------------------+
-| **Range**        | 0 .. 65.535                |     |                     |
+| **Range**        | 0 .. 65.535(s)             |     |                     |
 +------------------+----------------------------+-----+---------------------+
 | **Default        | --                         |     |                     |
 | Value**          |                            |     |                     |
@@ -496,7 +496,7 @@ EB Tresos配置
 +------------------+-----------------------+-----+---------------------+
 | **Type**         | EcucFloatParamDef     |     |                     |
 +------------------+-----------------------+-----+---------------------+
-| **Range**        | 0 .. 65.535           |     |                     |
+| **Range**        | 0 .. 65.535(s)        |     |                     |
 +------------------+-----------------------+-----+---------------------+
 | **Default        | --                    |     |                     |
 | Value**          |                       |     |                     |
@@ -540,7 +540,7 @@ EB Tresos配置
 +------------------+--------------------------+-----+--------------+
 | **Type**         | EcucEnumerationParamDef  |     |              |
 +------------------+--------------------------+-----+--------------+
-| **Range**        | RAM ROM                  |     |              |
+| **Range**        | RAM or ROM               |     |              |
 +------------------+--------------------------+-----+--------------+
 | **Post-Build     | FALSE                    |     |              |
 | Variant          |                          |     |              |
@@ -694,7 +694,7 @@ EB Tresos配置
 | **Name**         | WdgDemReportError        |     |              |
 +------------------+--------------------------+-----+--------------+
 | **Description**  | Switches the Dem Error                        |
-|                  | Reportn on or off.                            |
+|                  | Reporting on or off.                          |
 |                  | All instances should be same.                 |
 |                  |                                               |
 |                  | TRUE:  Dem Error Report                       |
@@ -866,9 +866,9 @@ EB Tresos配置
 | **Name**         | WdgEnableDebugMode       |     |              |
 +------------------+--------------------------+-----+--------------+
 | **Description**  | Decide whether WDG                            |
-|                  | Debug mode is enaled.                         |
+|                  | Debug mode is enabled.                        |
 |                  |                                               |
-|                  | TRUE: WDG Debug mdoe                          |
+|                  | TRUE: WDG Debug mode                          |
 |                  | is enabled.                                   |
 |                  |                                               |
 |                  | FALSE: WDG Debug mode                         |
@@ -928,7 +928,7 @@ EB Tresos配置
 |                  | condition to be                                        |
 |                  | initialized during Init                                |
 |                  | function for specific                                  |
-|                  | WDG instacne. It shall be                              |
+|                  | WDG instance. It shall be                              |
 |                  | not larger than                                        |
 |                  | WdgInstanceMaxTimeout.                                 |
 +------------------+----------------------------+-----+---------------------+
@@ -939,7 +939,7 @@ EB Tresos配置
 +------------------+----------------------------+-----+---------------------+
 | **Type**         | EcucFloatParamDef          |     |                     |
 +------------------+----------------------------+-----+---------------------+
-| **Range**        | 0 .. 65.535                |     |                     |
+| **Range**        | 0 .. 65.535(s)             |     |                     |
 +------------------+----------------------------+-----+---------------------+
 | **Default        | 5.0                        |     |                     |
 | Value**          |                            |     |                     |
@@ -978,7 +978,7 @@ EB Tresos配置
 +------------------+-----------------------+-----+---------------------+
 | **Type**         | EcucFloatParamDef     |     |                     |
 +------------------+-----------------------+-----+---------------------+
-| **Range**        | 0 .. 65.535           |     |                     |
+| **Range**        | 0 .. 65.535(s)        |     |                     |
 +------------------+-----------------------+-----+---------------------+
 | **Default        | 65.535                |     |                     |
 | Value**          |                       |     |                     |
@@ -1216,7 +1216,7 @@ EB Tresos配置
 +------------------+----------------------------+-----+---------------------+
 | **Type**         | EcucFloatParamDef          |     |                     |
 +------------------+----------------------------+-----+---------------------+
-| **Range**        | 0 .. 65.535                |     |                     |
+| **Range**        | 0 .. 65.535(s)             |     |                     |
 +------------------+----------------------------+-----+---------------------+
 | **Default        | 0.2                        |     |                     |
 | Value**          |                            |     |                     |
@@ -1264,7 +1264,7 @@ EB Tresos配置
 +------------------+----------------------------+-----+---------------------+
 | **Type**         | EcucFloatParamDef          |     |                     |
 +------------------+----------------------------+-----+---------------------+
-| **Range**        | 0 .. 65.535                |     |                     |
+| **Range**        | 0 .. 65.535(s)             |     |                     |
 +------------------+----------------------------+-----+---------------------+
 | **Default        | 0.1                        |     |                     |
 | Value**          |                            |     |                     |
@@ -1366,7 +1366,7 @@ EB Tresos配置
 | **Dependency**   | None                     |     |              |
 +------------------+--------------------------+-----+--------------+
 
-容器: CommonPublishedInfomation
+容器: CommonPublishedInformation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Ar Release Major Version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

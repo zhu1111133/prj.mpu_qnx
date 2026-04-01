@@ -68,7 +68,8 @@ i2c_new_client_device(struct i2c_adapter *adap, struct i2c_board_info const *inf
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	client = (struct i2c_client *)osal_calloc(1, sizeof(struct i2c_client));
 	if (client != NULL) {
-		strncpy(client->name, info->type, sizeof(client->name));
+		(void)strncpy(client->name, info->type, I2C_NAME_SIZE - 1);
+		client->name[I2C_NAME_SIZE - 1] = '\0';
 		client->adapter = adap;
 		client->addr = info->addr;
 		osal_atomic_inc(&adap->cnt);
@@ -125,18 +126,18 @@ static inline int i2c_flock_check(struct i2c_adapter *adap, unsigned int timeout
 	return ret;
 }
 
-static inline int i2c_devctlv(uint32_t fd, int dcmd, int sparts, int rparts,
+static inline int i2c_devctlv(int32_t fd, int dcmd, int sparts, int rparts,
 		const iov_t *sv, const iov_t *rv)
 {
 	int32_t ret = EOK;
-	unsigned int timeuse = 0;
+	uint32_t timeuse = 0;
 	do {
 		ret = devctlv(fd, dcmd, sparts, rparts, sv, rv, NULL); /* PRQA S ALL */
 		if (ret != EAGAIN)
 			break;
 		osal_msleep(I2C_LOCK_TRYSTEP_MS);
-		timeuse += (unsigned int)I2C_LOCK_TRYSTEP_MS;
-	} while (timeuse <= I2C_LOCK_TIMEOUT_MS);
+		timeuse += (uint32_t)I2C_LOCK_TRYSTEP_MS;
+	} while (timeuse <= (uint32_t)I2C_LOCK_TIMEOUT_MS);
 	return ret;
 }
 

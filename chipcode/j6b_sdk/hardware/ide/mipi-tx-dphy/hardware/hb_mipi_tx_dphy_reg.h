@@ -79,8 +79,19 @@
 #endif
 
 
-#define CFGCLK_DEFAULT				(0x1c)
-#define TX_REFSCLK_DEFAULT			(26)
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
+#define CFGCLK                      (24)
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define CFGCLK                      (26)
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define CFGCLK                      (25)
+#endif
+#define CFGCLK_DEFAULT              ((CFGCLK - 17) * 4) /*(Fcfg_clk(MHz)-17)*4*/
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define TX_REFSCLK_DEFAULT (26)
+#else
+#define TX_REFSCLK_DEFAULT (25)
+#endif
 #define TX_PLL_INPUT_DIV_MIN		(1u)
 #define TX_PLL_INPUT_DIV_MAX		(8u)
 #define TX_PLL_INPUT_DIV_DEF		(2)

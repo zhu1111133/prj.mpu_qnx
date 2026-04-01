@@ -17,6 +17,8 @@
 
 #ifndef JSON_MEMORY_H_23849784978432
 #define JSON_MEMORY_H_23849784978432
+// PRQA S 3044 EOF # Pointer-to-integer cast required for memory alignment in pool allocator
+// PRQA S 2323, 3030, 3103, 3120, 3705, 4211 EOF # 2323 overriding virtual function; 3030 side-effect expression; 3103 expression result unused; 3120 implicit integer conversion; 3705 pointer arithmetic; 4211 inline function definition in header
 
 namespace bosch
 {
@@ -45,8 +47,7 @@ public:
      */
     static inline uintptr_t get_aligned_mem(void* mem) noexcept
     {
-        uintptr_t memory_ptr_value;
-        memory_ptr_value = reinterpret_cast<uintptr_t>(mem);
+        uintptr_t memory_ptr_value = reinterpret_cast<uintptr_t>(mem);
         memory_ptr_value += (ALIGNMENT - 1);
         memory_ptr_value &= ~(ALIGNMENT - 1);
         return memory_ptr_value;
@@ -62,7 +63,7 @@ public:
         , m_end_of_memory(reinterpret_cast<uint8_t*>(memory) + size)
         , m_current_memory(reinterpret_cast<uint8_t*>(memory))
     {
-        uintptr_t memory_ptr_value = get_aligned_mem(m_current_memory);
+        const uintptr_t memory_ptr_value = get_aligned_mem(m_current_memory);
         if (memory_ptr_value <= reinterpret_cast<uintptr_t>(m_end_of_memory)) {
             m_current_memory = reinterpret_cast<uint8_t*>(memory_ptr_value);
         }
@@ -113,7 +114,7 @@ public:
     void* allocate() noexcept
     {
         T* memory = nullptr;
-        uintptr_t memory_ptr_value = get_aligned_mem(m_current_memory);
+        const uintptr_t memory_ptr_value = get_aligned_mem(m_current_memory);
         if (memory_ptr_value + sizeof(T) <= reinterpret_cast<uintptr_t>(m_end_of_memory)) {
             m_current_memory = reinterpret_cast<uint8_t*>(memory_ptr_value);
             memory = reinterpret_cast<T*>(m_current_memory);

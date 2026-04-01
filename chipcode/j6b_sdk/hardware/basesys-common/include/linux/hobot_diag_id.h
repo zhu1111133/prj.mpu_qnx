@@ -1070,7 +1070,8 @@ typedef enum {
     ModuleId_Bdisolation5,      /*923 Don't change this enum!!!*/
     ModuleId_Bdisolation6,      /*924 Don't change this enum!!!*/
     ModuleId_Bdisolation7,      /*925 Don't change this enum!!!*/
-    ModuleId_Max      = 926,    /*926 Don't change this enum!!!*/
+    ModuleId_Sw_AppInitrc0,     /*926 For Initrc */    
+    ModuleId_Max,               /*927 Don't change this enum!!!*/
     ModuleDiag_KernelMax = 0x0FFF,
     ALL_ModuleIdMax = 0xFFFF,
 }Hobot_ModuleId;

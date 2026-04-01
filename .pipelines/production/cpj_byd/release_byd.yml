@@ -79,6 +79,9 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
+        splunk_upload: false
+        splunk_variant: "cpj_byd"
+        splunk_oem: "Platform"
         artifactory_upload: false
       doxygen:
         enabled: false
@@ -90,16 +93,19 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
-        coverage_variants: ["dummy"]
-        splunk_coverage_variants: ["dummy"]
+        coverage_variants: ["coco_gcc_cpj_byd"]
+        splunk_coverage_variants: ["coco_gcc_cpj_byd"]
         splunk_upload: false
+        splunk_variant: "cpj_byd"
+        splunk_oem: "Platform"
         artifactory_upload: false
       unittests:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
-        unittest_variants: ["dummy"]
+        unittest_variants: ["ut_gcc_cpj_byd"]
+        splunk_upload: false
         artifactory_upload: false
       taco:
         enabled: false
@@ -124,20 +130,20 @@ resources:
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
         
 stages:
-  - stage: build_mpu_qnx_J6B
-    displayName: 'MPU QNX Build'
+  - stage: upload_release_version
+    displayName: 'Store and Publish Release Version'
     jobs:
       - job: archive_tag
         displayName: 'Archive Release Version'
-        pool: mdp-mpc4-ubuntu-small
+        pool: $(small_pool)
         container: default_image
         steps:
           - checkout: none
           - script: |
               echo "${{ parameters.sw_release_version }}" > $(Build.ArtifactStagingDirectory)/version.txt
-            displayName: 'Store release version'
+            displayName: 'Store Release Version'
           - task: PublishBuildArtifacts@1
-            displayName: 'Publish version artifact'
+            displayName: 'Publish Version Artifact'
             inputs:
               PathtoPublish: '$(Build.ArtifactStagingDirectory)/version.txt'
               ArtifactName: 'VersionInfo'
@@ -153,7 +159,7 @@ stages:
       VARIANTS: ${{ parameters.VARIANTS }}
       ARTIFACTORY_SERVER_URL: $(artifactory_server_url)
       ${{ if or(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/')) }}:
-        ARTIFACT_PATH: $(artifactory_release_base_path)
+        ARTIFACT_PATH: $(artifactory_dev_base_path)
       ${{ else }}:
         ARTIFACT_PATH: $(artifactory_temp_base_path)
       SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}

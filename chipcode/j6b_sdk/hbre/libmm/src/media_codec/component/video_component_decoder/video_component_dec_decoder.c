@@ -556,6 +556,7 @@ static VideoDecIntStatus handlingInterruptFlag(ComponentImpl * com)
 				}
 				ctx->startTimeout = 0ULL;
 				status = VIDEO_DEC_INT_STATUS_TIMEOUT;
+				PrintDecVpuStatus(ctx->handle);
 				break;
 			}
 #ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
@@ -863,6 +864,7 @@ static BOOL outputDisplayQ(ComponentImpl * com, PortContainerES * in,
 	if (Queue_Peek(ctx->displayQ) != NULL) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		VideoDecDisplayInfo *tmp = (VideoDecDisplayInfo*)Queue_Dequeue(ctx->displayQ);
+		//coverity[cert_exp34_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_exp34_01
 		decOutputInfo = tmp->pDecOutInfo;
 		out->srcBuf = tmp->srcBuf;
 		DisplayDecodedInformation(ctx->handle,
@@ -1249,6 +1251,7 @@ static BOOL decodeVideo(ComponentImpl * com, PortContainerES * in,
 		if (Queue_Peek(ctx->displayQ) != NULL) {
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 			VideoDecDisplayInfo *tmp = (VideoDecDisplayInfo*)Queue_Dequeue(ctx->displayQ);
+			//coverity[cert_exp34_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_exp34_01
 			decOutputInfo = tmp->pDecOutInfo;
 			out->srcBuf = tmp->srcBuf;
 			DisplayDecodedInformation(ctx->handle,
@@ -2057,7 +2060,7 @@ static BOOL decodeHeader(ComponentImpl * com, PortContainerES * in, BOOL * done)
 		}
 	}
 
-	snprintf(lsnpCompleteSeq.refYuvPath, sizeof(lsnpCompleteSeq.refYuvPath),
+	(void)snprintf(lsnpCompleteSeq.refYuvPath, sizeof(lsnpCompleteSeq.refYuvPath),
 		"%s", ctx->videoDecConfig.refYuvPath);
 	lsnpCompleteSeq.ret = ret;
 	lsnpCompleteSeq.initialInfo = initialInfo;
@@ -2705,7 +2708,7 @@ static BOOL VideoDecGetPollIntFdDecoder(ComponentImpl *com, Int32 *fd) {
 
 	return TRUE;
 }
-
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 static BOOL VideoDecIsExecutableDecoder(struct ComponentImpl *com, PortContainer *in,
 			PortContainer *out, Int32 *stateDoing) {
 	BOOL ret = TRUE;
@@ -2729,9 +2732,11 @@ static BOOL VideoDecIsExecutableDecoder(struct ComponentImpl *com, PortContainer
 	if (ctx->productId != PRODUCT_ID_420) {
 		osal_memset(&qStatus, 0x00, sizeof(QueueStatusInfo));
 		VPU_DecGiveCommand(ctx->handle, DEC_GET_QUEUE_STATUS, &qStatus);
-		if ((COMMAND_QUEUE_DEPTH == qStatus.instanceQueueCount) ||
-			(out == NULL) ||
-			((in == NULL) && (bsMode == BS_MODE_PIC_END))) {
+		if (COMMAND_QUEUE_DEPTH == qStatus.instanceQueueCount) {
+			/* when report emptyInterrupt, cannot block here. need update bs */
+			ret = ((bsMode == BS_MODE_INTERRUPT && ctx->emptyInterrupt == TRUE))? TRUE:FALSE;
+		}
+		if ((out == NULL) || ((in == NULL) && (bsMode == BS_MODE_PIC_END))) {
 			ret = FALSE;
 		}
 	} else {

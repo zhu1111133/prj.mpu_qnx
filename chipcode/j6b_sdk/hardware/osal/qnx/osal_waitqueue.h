@@ -4,14 +4,13 @@
 #ifndef __OSAL_QNX_WAIT_EVENT_H__
 #define __OSAL_QNX_WAIT_EVENT_H__
 #include <sys/iofunc.h>
+#include "../linux_compat/types.h"
 typedef struct waitqueue {
     pthread_mutex_t lock;
     pthread_cond_t cond;
 	iofunc_notify_t notify[3];
 	iofunc_attr_t *attr;
 } osal_waitqueue_t;
-
-#define OSAL_ERESTARTSYS 512
 
 /**
  * @brief initialize wait queue
@@ -41,9 +40,7 @@ static inline int32_t osal_waitqueue_destroy(osal_waitqueue_t *wq)
 	int32_t ret = 0;
 
 	ret = pthread_mutex_destroy(&wq->lock);
-	if (ret != EOK) {
-		osal_pr_err("osal_waitqueue_destroy failed, ret: %d\n", ret);
-	}
+
 	return -ret;
 }
 
@@ -97,7 +94,7 @@ do {                                    \
 	if (condition)		\
 		_tmp_owei_ret = 0;		\
 	else				\
-		_tmp_owei_ret = -OSAL_ERESTARTSYS; /* Align to linux ERESTARTSYS */	\
+		_tmp_owei_ret = -ERESTARTSYS; /* Align to linux ERESTARTSYS */	\
 						\
 	_tmp_owei_ret;				\
 })
@@ -217,7 +214,7 @@ do {                                    \
 			if (condition)														\
 				_tmp_oweit_ret = 1;														\
 			else																\
-				_tmp_oweit_ret = -OSAL_ERESTARTSYS; /* Align to linux ERESTARTSYS */		\
+				_tmp_oweit_ret = -ERESTARTSYS; /* Align to linux ERESTARTSYS */		\
 		} else {																\
 			osal_pr_debug("%s: pthread_cond_timedwait return %ld\n", __func__, _tmp_oweit_ret);	\
 			_tmp_oweit_ret = -_tmp_oweit_ret;							\

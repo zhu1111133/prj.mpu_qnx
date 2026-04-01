@@ -20,8 +20,8 @@ Pvt_PBcfg.h包括了所有功能的宏开关以及定义的符号名字。
 | Post-build time  | The data used in the code is not added to the  |
 |                  | code after the compilation and linking is      |
 |                  | completed, but the code point to a flash       |
-|                  | address by means of a pointer, and the data is |
-|                  | usually provide during the manufacture process |
+|                  | address by means of a pointer, and is usually  |
+|                  | provided during the manufacture process        |
 |                  | or at a later stage.                           |
 +------------------+------------------------------------------------+
 
@@ -570,7 +570,7 @@ EB tresos配置
 +------------------+--------------------------+-----+--------------+
 | **Name**         | Base                     |     |              |
 +------------------+--------------------------+-----+--------------+
-| **Description**  | Base volatge             |     |              |
+| **Description**  | Base voltage             |     |              |
 |                  |                          |     |              |
 +------------------+--------------------------+-----+--------------+
 | **Source**       | Specification            |     |              |
@@ -836,7 +836,7 @@ EB tresos配置
 
 
 
-容器: CommonPublishedInfomation
+容器: CommonPublishedInformation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 参数: Autosar Release Major Version

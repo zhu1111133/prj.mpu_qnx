@@ -33,6 +33,30 @@ if [ -f /opt/ip_dwceqos0 ];then
 else
 	ifconfig dwceqos0 $board_ip_addrss netmask $board_netmask
 fi
+
+if [ -f /opt/vlan0 ];then
+    while IFS=',' read -r IP VLANID PCP MASK || [ -n "$IP" ]
+	do
+    #ignore # line
+    case "$IP" in ""|\#*) continue ;; esac
+
+    #delete CR
+    IP=$(echo "$IP" | tr -d '\r')
+    VLANID=$(echo "$VLANID" | tr -d '\r')
+    PCP=$(echo "$PCP" | tr -d '\r')
+    MASK=$(echo "$MASK" | tr -d '\r')
+
+    echo "IP=$IP VLANID=$VLANID PCP=$PCP MASK=$MASK"
+
+	ifconfig vlan$VLANID create
+	ifconfig vlan$VLANID vlan $VLANID vlandev dwceqos0
+	ifconfig vlan$VLANID $IP netmask $MASK up
+	ifconfig vlan$VLANID vlanpcp $PCP
+	done < /opt/vlan0
+else
+	echo "No vlan0"
+fi
+
 ifconfig dwceqos0 up
 ifconfig dwceqos0 tso
 
@@ -59,6 +83,30 @@ if [ -e "$DEBUG_ETH_NODE" ]; then
 	else
 		ifconfig dwceqos1 $debug_ip_addrss netmask $debug_netmask
 	fi
+
+	if [ -f /opt/vlan1 ];then
+		while IFS=',' read -r IP VLANID PCP MASK || [ -n "$IP" ]
+		do
+			#ignore # line
+			case "$IP" in ""|\#*) continue ;; esac
+
+			#delete CR
+			IP=$(echo "$IP" | tr -d '\r')
+			VLANID=$(echo "$VLANID" | tr -d '\r')
+			PCP=$(echo "$PCP" | tr -d '\r')
+			MASK=$(echo "$MASK" | tr -d '\r')
+
+			echo "IP=$IP VLANID=$VLANID PCP=$PCP MASK=$MASK"
+
+			ifconfig vlan$VLANID create
+			ifconfig vlan$VLANID vlan $VLANID vlandev dwceqos1
+			ifconfig vlan$VLANID $IP netmask $MASK up
+			ifconfig vlan$VLANID vlanpcp $PCP
+		done < /opt/vlan1
+	else
+		echo "No vlan1"
+	fi
+
 	ifconfig dwceqos1 up
 	ifconfig dwceqos1 tso
 fi

@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="1.5. 调试配置说明" href="../j6_media_debug_camera_user_guide_debug_configuration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -439,6 +439,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -487,7 +501,7 @@
 <td><p><strong>要求</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>1.2</p></td>
-<td><p>对于 <strong>json中配置</strong> 传入的定制参数，需做 <strong>检查</strong> ，不支持的配置报错;</p></td>
+<td><p>对于 <strong>json中配置</strong> 传入的定制参数，需进行 <strong>检查</strong> ，不支持的配置报错;</p></td>
 <td><p>避免配置有问题，带错运行;</p></td>
 <td><p>建议</p></td>
 </tr>
@@ -558,22 +572,17 @@
 <td><p>同DES只初始化一次，若要双CSI使用，2次PRE若交叉有低概率互锁卡住</p></td>
 <td><p><strong>强制</strong></p></td>
 </tr>
-<tr class="row-even"><td><p>1.16</p></td>
-<td><p>对于有 <strong>同DES分进程</strong> 使用的场景，sensor库需尽量 <strong>规避互相影响</strong> ;</p></td>
-<td><p>同DES不同Link的的影响: 拔除时可能影响出流,独立启停可能断帧报错</p></td>
-<td><p><strong>要求</strong></p></td>
-</tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><strong>2</strong></p></td>
+<tr class="row-odd"><td><p><strong>2</strong></p></td>
 <td><p><strong>SerDes配置</strong></p></td>
 <td></td>
 <td><p><strong>部分SerDes配置时需注意</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p>2.1</p></td>
+<tr class="row-even"><td><p>2.1</p></td>
 <td><p>DES配置中建议配置 <strong>忽略第一帧</strong>:</p>
 <p>max9296: 0x325.b7=1;</p>
 <p>max96712: 0x435.b3-0&gt;=1;</p>
@@ -581,47 +590,47 @@
 <td><p>部分Sensor可能会出现首帧异常，可通过DES将其过滤;</p></td>
 <td><p>建议</p></td>
 </tr>
-<tr class="row-even"><td><p>2.2</p></td>
+<tr class="row-odd"><td><p>2.2</p></td>
 <td><p>DES的 <strong>不同Link</strong> 上的配置差异可使用现有的 <strong>deserial_port</strong> 以区分;</p></td>
 <td><p>已有公用配置参数，要求正确配置，避免引入不必要的定制配置;</p></td>
 <td><p><strong>要求</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p>2.3</p></td>
+<tr class="row-even"><td><p>2.3</p></td>
 <td><p>DES的 <strong>Link reset</strong> 要有足够的延时，建议为 <strong>100ms</strong>;</p></td>
 <td><p>SerDes之间Link重新建立链接需要一定的时间，避免不稳定出异常;</p></td>
 <td><p><strong>要求</strong></p></td>
 </tr>
-<tr class="row-even"><td><p>2.4</p></td>
-<td><p><strong>MAX96717(F)无需LDO配置</strong> 项(0x10.bit2/0x12.bit4)，不必配置;</p></td>
-<td><p>可能导致0x1d=0x20 VDD overflow的报错;</p></td>
+<tr class="row-odd"><td><p>2.4</p></td>
+<td><p><strong>MAX96717(F)LDO配置</strong> 项(0x10.bit2/0x12.bit4)，要根据硬件设计配置;</p></td>
+<td><p>错误配置可能导致0x1d=0x20 VDD overflow的报错;</p></td>
 <td><p><strong>要求</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p></p></td>
+<tr class="row-even"><td><p></p></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
-<tr class="row-even"><td><p><strong>3</strong></p></td>
+<tr class="row-odd"><td><p><strong>3</strong></p></td>
 <td><p><strong>MIPI配置</strong></p></td>
 <td></td>
 <td><p><strong>MIPI配置时需注意</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p>3.1</p></td>
+<tr class="row-even"><td><p>3.1</p></td>
 <td><p>mipi的 <strong>mipiclk</strong> 配置尽量与实际MIPI速率适配(有DES则为DES的输出);</p></td>
 <td><p>避免引入频率与配置不适配的问题，同时便于查看确认;</p></td>
 <td><p><strong>要求</strong></p></td>
 </tr>
-<tr class="row-even"><td><p>3.2</p></td>
+<tr class="row-odd"><td><p>3.2</p></td>
 <td><p>若确认无多路接入的可能， <strong>vc_num</strong> 设成 <strong>需要的最大值</strong> 即可，不必为4;</p></td>
 <td><p>确认不用的IPI可不使能，避免增加无用的功耗;</p></td>
 <td><p>建议</p></td>
 </tr>
-<tr class="row-odd"><td><p>3.3</p></td>
+<tr class="row-even"><td><p>3.3</p></td>
 <td><p>若无特别需要，建议VC与IPI关系关系为默认: <strong>vc0~3_index=0~3</strong>;</p></td>
 <td><p>此默认对应关系，在使用与理解上更顺畅，降低沟通成本;</p></td>
 <td><p><strong>要求</strong></p></td>
 </tr>
-<tr class="row-even"><td><p></p></td>
+<tr class="row-odd"><td><p></p></td>
 <td></td>
 <td></td>
 <td></td>

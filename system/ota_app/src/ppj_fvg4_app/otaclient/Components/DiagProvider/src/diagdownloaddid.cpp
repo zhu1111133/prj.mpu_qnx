@@ -25,8 +25,16 @@
 #include <memory>
 #include <cctype>
 #include <fstream>
+#include <algorithm>
+#include <array>
+#include <vector>
+#include <sstream>
+#include <iomanip>
 
 #include "didmessage.hpp"
+#include "serviceconditiontypes.hpp"
+
+/* PRQA S 2442,5003 EOF */
 
 #ifdef __cplusplus
 extern "C" {
@@ -34,6 +42,19 @@ extern "C" {
 #ifdef __cplusplus
 }
 #endif
+
+// PRQA S 2442, 5003, 4117, 2427, 5404, 3078, 4297, 3803, 4070, 3840, 4211 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+// 4117 # current unused variables will be updated later
+// 2427 # False positive: Vector copy constructor used, no direct fundamental type access
+// 5404 # Argument explicitly cast to unsigned char as per C++ standard requirement
+// 3078 # Will fix in the future release
+// 4297 # Will fix in the future release
+// 3803 # Will fix in the future release
+// 4070 # Will fix in the future release
+// 3840 # Will fix in the future release
+// 4211 # Will fix in the future release
 
 namespace
 {
@@ -47,6 +68,26 @@ inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload
     //std::ignore = out.flags(ostFlag);
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
+}
+
+inline ara::core::ErrorCode MakeNrcError(ara::diag::DiagUdsNrcErrc nrc)
+{
+    const auto& domain = ara::diag::GetDiagUdsNrcDomain();
+    return ara::core::ErrorCode(
+        static_cast<ara::core::ErrorDomain::CodeType>(nrc),
+        domain,
+        0);
+}
+
+inline const bosch::bsw::otaclient::checker::ServiceCheckStrategy* FindStrategy(uint16_t sid)
+{
+    const auto& strategies = bosch::bsw::otaclient::checker::g_serviceStrategies;
+    const auto it = std::find_if(
+        strategies.begin(),
+        strategies.end(),
+        [sid](const bosch::bsw::otaclient::checker::ServiceCheckStrategy& strategy) { return strategy.serviceId == sid; });
+
+    return (it != strategies.end()) ? &(*it) : nullptr;
 }
 }  // namespace
 
@@ -89,34 +130,35 @@ void DiagDownloadDid::handleFingerPrintReadData(UInt8& year, UInt8& month, UInt8
 void DiagDownloadDid::handleSwVersionRead(String& data)
 {
     constexpr UInt8 SW_VERSION_DID_SIZE = 15;  // Must match ARXML DID-SIZE
+    const String swVersionFilePath{SW_VERSION_FILE_PATH};
     
     if (data.empty()) {
-        std::ifstream file(SW_VERSION_FILE_PATH);
+        std::ifstream file(swVersionFilePath.c_str());
         if (file.is_open()) {
-            Log_Info(m_paraRef.log) << "[DiagDownloadDid] Reading SW version from: " << SW_VERSION_FILE_PATH;
+            Log_Info(m_paraRef.log) << "[DiagDownloadDid] Reading SW version from: " << swVersionFilePath;
             std::string line;
             bool foundVersion = false;
             
             // Search for line containing "SW_Version:"
             while (std::getline(file, line)) {
-                size_t swVersionPos = line.find("SW_Version:");
+                const size_t swVersionPos = line.find("SW_Version:");
                 if (swVersionPos != std::string::npos) {
                     foundVersion = true;
                     Log_Info(m_paraRef.log) << "[DiagDownloadDid] Found SW_Version: " << line;
                     
                     // Extract value after "SW_Version:"
-                    size_t valueStartPos = swVersionPos + 11;  // Length of "SW_Version:"
+                    const size_t valueStartPos = swVersionPos + 11;  // Length of "SW_Version:"
                     if (valueStartPos < line.length()) {
                         std::string versionValue = line.substr(valueStartPos);
                         
                         // Trim leading whitespace
-                        size_t firstNonSpace = versionValue.find_first_not_of(" \t");
+                        const size_t firstNonSpace = versionValue.find_first_not_of(" \t");
                         if (firstNonSpace != std::string::npos) {
                             versionValue = versionValue.substr(firstNonSpace);
                         }
                         
                         // Trim trailing whitespace
-                        size_t lastNonSpace = versionValue.find_last_not_of(" \n\r\t");
+                        const size_t lastNonSpace = versionValue.find_last_not_of(" \n\r\t");
                         if (lastNonSpace != std::string::npos) {
                             versionValue = versionValue.substr(0, lastNonSpace + 1);
                         }
@@ -130,11 +172,11 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
             file.close();
             
             if (!foundVersion) {
-                Log_Error(m_paraRef.log) << "[DiagDownloadDid] SW_Version: not found in file: " << SW_VERSION_FILE_PATH;
+                Log_Error(m_paraRef.log) << "[DiagDownloadDid] SW_Version: not found in file: " << swVersionFilePath;
             }
         }
         else {
-            Log_Error(m_paraRef.log) << "[DiagDownloadDid] Failed to open file: " << SW_VERSION_FILE_PATH;
+            Log_Error(m_paraRef.log) << "[DiagDownloadDid] Failed to open file: " << swVersionFilePath;
         }
         
         if (data.empty()) {
@@ -151,6 +193,8 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
         // Truncate if too long
         data.resize(SW_VERSION_DID_SIZE);
     }
+    else {
+    }
     
     Log_Info(m_paraRef.log) << "[DiagDownloadDid] Final SW version (size=" << data.size() << "): " << data;
 }
@@ -159,7 +203,6 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput>
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
-    std::ignore = dataIdentifier;
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
 
@@ -167,6 +210,36 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     ara::core::Promise<ara::diag::GenericDataIdentifier::OperationOutput, ara::core::ErrorCode> promise;
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::diag::GenericDataIdentifier::OperationOutput operationOutput{};
+    auto future = promise.get_future();
+
+    constexpr uint16_t kReadDataByIdentifierSid = 0x22u;
+    const checker::ServiceCheckStrategy* strategyPtr = FindStrategy(kReadDataByIdentifierSid);
+
+    if (strategyPtr == nullptr) {
+        Log_Error(m_paraRef.log) << "Config Error: No strategy found for SID 0x22.";
+        promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kServiceNotSupported));
+        return future;
+    }
+
+    checker::CheckContext ctx{};
+    ctx.currentSession = 0x02u;         // TODO: m_providerPtr->GetCurrentSession();
+    ctx.currentSecLevel = 0x02u;        // TODO: m_providerPtr->GetCurrentSecurityLevel();
+    ctx.hasData = false;
+    ctx.progStateMask = 0xFFFFFFFFu;    // TODO: Query actual program state
+    ctx.isFunctionalRequest = false;    // TODO: Derive from metaInfo if available
+    ctx.isSuppressPosRespMsgBitSet = false;
+    ctx.identifiedSubId = dataIdentifier;
+
+    const checker::UdsNrc nrc = checker::ExecuteChecks(*strategyPtr, ctx);
+    if (nrc != checker::kNoError) {
+        Log_Warn(m_paraRef.log) << "Policy Check Failed for DID 0x" << std::hex << dataIdentifier
+                                << " (Parsed SubID: 0x" << ctx.identifiedSubId
+                                << "). NRC: 0x" << static_cast<int>(nrc);
+        promise.SetError(MakeNrcError(nrc));
+        return future;
+    }
+    Log_Debug(m_paraRef.log) << "Policy Check Passed for DID 0x" << std::hex << dataIdentifier;
+
     // Response data of positive respone message
     switch (dataIdentifier) {
     case DID_SOFTWARE_FINGERPRINT: {
@@ -184,7 +257,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             readYear = static_cast<UInt8>(raw[1]);
             readMonth = static_cast<UInt8>(raw[2]);
             readDay = static_cast<UInt8>(raw[3]);
-            Vector<UInt8> serial{raw.begin() + 4, raw.begin() + 10};
+            Vector<UInt8> serial{raw.cbegin() + 4, raw.cbegin() + 10};
             Vector<UInt8> payload{};
             payload.push_back(readSupplier);
             payload.push_back(readYear);
@@ -356,7 +429,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         break;
     }
     }
-    return promise.get_future();
+    return future;
 }
 
 Bool DiagDownloadDid::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String data) const
@@ -371,8 +444,10 @@ Bool DiagDownloadDid::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String d
         return ret;
     }
 
-    for (const auto item : data) {
-        if (std::isprint(static_cast<unsigned char>(item)) || std::isspace(static_cast<unsigned char>(item))) { /*PRQA S 3145 EOF*/
+    for (unsigned char item : data) {
+        /* PRQA S 3145, 5404 EOF */
+        if ((std::isprint(item) != 0) || (std::isspace(item) != 0)) {
+            // valid character
             ret = true;
         }
         else {
@@ -388,7 +463,6 @@ ara::core::Future<void>
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
-    std::ignore = dataIdentifier;
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
 
@@ -397,6 +471,35 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     const ara::diag::GenericDataIdentifier::OperationOutput operationOutput{};
     // Response data of positive respone message
+    auto future = promise.get_future();
+
+    constexpr uint16_t kWriteDataByIdentifierSid = 0x2Eu;
+    const checker::ServiceCheckStrategy* strategyPtr = FindStrategy(kWriteDataByIdentifierSid);
+
+    if (strategyPtr == nullptr) {
+        Log_Error(m_paraRef.log) << "Config Error: No strategy found for SID 0x2E.";
+        promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kServiceNotSupported));
+        return future;
+    }
+
+    checker::CheckContext ctx{};
+    ctx.currentSession = 0x02u;         // TODO: m_providerPtr->GetCurrentSession();
+    ctx.currentSecLevel = 0x02u;        // TODO: m_providerPtr->GetCurrentSecurityLevel();
+    ctx.hasData = false;
+    ctx.progStateMask = 0xFFFFFFFFu;    // TODO: Retrieve actual program state
+    ctx.isFunctionalRequest = false;
+    ctx.isSuppressPosRespMsgBitSet = false;
+    ctx.identifiedSubId = dataIdentifier;
+
+    const checker::UdsNrc writeCheck = checker::ExecuteChecks(*strategyPtr, ctx);
+    if (writeCheck != checker::kNoError) {
+        Log_Warn(m_paraRef.log) << "Policy Check Failed for DID 0x" << std::hex << dataIdentifier
+                                << " (Parsed SubID: 0x" << ctx.identifiedSubId
+                                << "). NRC: 0x" << static_cast<int>(writeCheck);
+        promise.SetError(MakeNrcError(writeCheck));
+        return future;
+    }
+    Log_Debug(m_paraRef.log) << "Policy Check Passed for DID Write 0x" << std::hex << dataIdentifier;
 
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
 
@@ -420,7 +523,7 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
             // data vector should contain 6 bytes of serial
             if (fingerPrintDataWriting.data.size() < 6) {
                 // left-pad serial to 6 bytes with 0x00
-                auto missing = 6 - fingerPrintDataWriting.data.size();
+                const auto missing = 6 - fingerPrintDataWriting.data.size();
                 // insert existing data at the end
                 for (size_t i = 0; i < missing; ++i) {
                     raw[4 + i] = 0x00;
@@ -436,7 +539,7 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
             }
 
             // Validation: ensure month/day within allowed ranges and printable serial bytes
-            String serialStr(raw.begin() + 4, raw.end());
+            const String serialStr(raw.cbegin() + 4, raw.cend());
             const String combinedData(raw.begin(), raw.end());
             if (JudgeFingerPrintWriteData(fingerPrintDataWriting.month, fingerPrintDataWriting.day, serialStr)) {
                 // Persist year/month/day via existing APIs for compatibility
@@ -455,7 +558,7 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
         }
     }
 
-    return promise.get_future();
+    return future;
 }
 
 }  // namespace otaclient

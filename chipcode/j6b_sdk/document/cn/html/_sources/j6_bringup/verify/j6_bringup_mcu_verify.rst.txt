@@ -17,29 +17,22 @@ MCU在bringup阶段的验证，主要是为了验证几个方面：
 
 1. 首先参考 :ref:`MCU镜像烧写指南 <MCU镜像烧写指南>` 。
 
-2. 下载后，串口会有SBL运行的打印：
+2. SBL运行后会有如下格式的打印，表明版本和时间：
 
-    .. image:: ../media/mcu_sbl_start.png
+    .. code:: text
 
-    SBL正常运行后，可以看到有类似如下打印：
-
-    .. image:: ../media/mcu_sbl_end.png
+        SBL_V:GhsDebug
+        01/07/2025_12:00:41
 
 .. attention::
 
-    不同版本的SBL打印会有差异，主要关注是否有SBL字样。SBL正常运行后，会运行USB download程序，后续主机和MCU的通信实际上都是SBL在做。
-
-    如果SBL运行有问题，后面的下载步骤就会找不到USB设备。
+    不同版本的SBL打印版本和时间会有差异，主要关注是否有SBL字样。
 
 .. note::
 
     由于SBL也是运行在MCU的核上，如果SBL的打印符合预期，那就说明 **MCU R52+单核运行正常**
 
-3. 等所有的下载都走完，默认就会运行MCU镜像。地平线发版中的镜像，会看到如下的打印：
-
-    .. image:: ../media/mcu_os.png
-
-4. 正常来说，MCU镜像启动后等log打印完，就可以通过命令行进行交互：
+3. 地平线发版中的镜像，正常来说MCU启动后等log打印完，就可以通过命令行进行交互：
 
     .. image:: ../media/mcu_os_shell.png
 

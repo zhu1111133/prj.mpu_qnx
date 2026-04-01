@@ -63,6 +63,7 @@ public:
         Promise<DID_F0F2_InstallProgressObtainingReadAck>,
         Promise<RID_FF01_ProgramDepedenceCheckStartAck>,
         Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
+        Promise<SecurityVerifyStartAck>,
         Promise<RID_DD03_VersionInstallationStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
         Promise<void>>;  /// using ara::core::Variant
@@ -104,6 +105,8 @@ public:
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
     void diagGetVehicleStatusRes(Message& msg);
+    Future<SecurityVerifyStartAck> diagSecurityVerify();
+    void diagSecurityVerifyRes(Message& msg);
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
@@ -120,6 +123,7 @@ private:
     void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
     DoPromiseType&& safeMapAt(SeqId seqId);
     void safeMapErase(SeqId seqId);
+    bool SigVerificationResult{false};
 
 private:
     Map<SeqId, DoPromiseType> m_promiseMap{};  /// promise map of SeqId and DoPromiseType

@@ -1,11 +1,7 @@
-Uboot Configuration Definitions
-******************************************
-Uboot compile using defconfig selection by hobot_${HR_TARGET_PROJECT}_defconfig decision, you can check the lunch compile options corresponding to the defconfig, such as $TOPDIR/device/horizon/j6/defconfig/j6b_debug_defconfig shown below:
+U-Boot Config Definition
+***************************
 
-.. code:: bash
+The defconfig used during U-Boot compilation is determined by ``hobot_${HR_TARGET_PROJECT}_defconfig``.
 
-	# kernel
-	export HR_TARGET_PROJECT="j6b"
-
-Then the defconfig for Uboot will be hobot_j6b_defconfig, which is in the $TOPDIR/uboot/configs/ directory.
-
+.. note::
+	The ``HR_TARGET_PROJECT`` variable is used to select the U-Boot defconfig.

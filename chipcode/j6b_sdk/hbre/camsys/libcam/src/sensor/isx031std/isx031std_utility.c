@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2019 Horizon Robotics, Inc.
@@ -685,7 +686,7 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 	}
 
 	if ( deserial_if->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
-		vc = deserial_if->sensor_vc[sensor_info->deserial_port];
+		vc = DES_LINK_MAP_VC(deserial_if->link_map, sensor_info->deserial_port);
 		val = hb_vin_i2c_read_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr, isx031_vc_setting[2]);
 		if (vc != -1 && val != vc) {
 			memcpy(isx031_vc_data, isx031_vc_setting, sizeof(isx031_vc_data));

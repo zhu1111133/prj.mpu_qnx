@@ -126,14 +126,29 @@ private:
 inline std::ostringstream& operator<<(std::ostringstream& out, const DataMgr::Step& id)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<DataMgr::Step, String> stepMapStr =
-        {
-            {DataMgr::Step::kUnknown, "kUnknown"},
-            {DataMgr::Step::kExtract, "kExtract"},
-            {DataMgr::Step::kTransfer, "kTransfer"},
-            {DataMgr::Step::kUcmmProcess, "kUcmmProcess"},
-        };
-    out << "stepId::" << stepMapStr[id];
+    out << "stepId::";
+    switch (id) {
+    case DataMgr::Step::kUnknown: {
+        out << "kUnknown";
+        break;
+    }
+    case DataMgr::Step::kExtract: {
+        out << "kExtract";
+        break;
+    }
+    case DataMgr::Step::kTransfer: {
+        out << "kTransfer";
+        break;
+    }
+    case DataMgr::Step::kUcmmProcess: {
+        out << "kUcmmProcess";
+        break;
+    }
+    default: {
+        out << "Unknown";
+        break;
+    }
+    }
     return out;
 }
 }  // namespace otaclient

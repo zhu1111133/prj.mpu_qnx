@@ -665,8 +665,23 @@ static void optee_smccc_smc(unsigned long a0, unsigned long a1,
 			    unsigned long a6, unsigned long a7,
 			    struct arm_smccc_res *res)
 {
+	int ret = 0;
+
+	/* coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02 */
+	ret = ThreadCtl(_NTO_TCTL_IO_LEVEL , (void*)_NTO_IO_LEVEL_2);
+	if(ret != EOK) {
+		osal_pr_err("[%s:%d]ThreadCtl errno %d\n", __func__, __LINE__, errno);
+		return;
+	}
 
 	arm_smccc_smc(a0, a1, a2, a3, a4, a5, a6, a7, res);
+
+	/* coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02 */
+	ret = ThreadCtl(_NTO_TCTL_IO_LEVEL , (void*)_NTO_IO_LEVEL_NONE);
+	if(ret != EOK) {
+		osal_pr_err("[%s:%d]ThreadCtl errno %d\n", __func__, __LINE__, errno);
+		return;
+	}
 }
 
 //coverity[HIS_PARAM:SUPPRESS], ## violation reason SYSSW_V_HIS_PARAM_01
@@ -676,7 +691,23 @@ static void optee_smccc_hvc(unsigned long a0, unsigned long a1,
 			    unsigned long a6, unsigned long a7,
 			    struct arm_smccc_res *res)
 {
+	int ret = 0;
+
+	/* coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02 */
+	ret = ThreadCtl(_NTO_TCTL_IO_LEVEL , (void*)_NTO_IO_LEVEL_2);
+	if(ret != EOK) {
+		osal_pr_err("[%s:%d]ThreadCtl errno %d\n", __func__, __LINE__, errno);
+		return;
+	}
+
 	arm_smccc_hvc(a0, a1, a2, a3, a4, a5, a6, a7, res);
+
+	/* coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02 */
+	ret = ThreadCtl(_NTO_TCTL_IO_LEVEL , (void*)_NTO_IO_LEVEL_NONE);
+	if(ret != EOK) {
+		osal_pr_err("[%s:%d]ThreadCtl errno %d\n", __func__, __LINE__, errno);
+		return;
+	}
 }
 
 static bool optee_msg_api_uid_is_optee_api(optee_invoke_fn *invoke_fn)
@@ -918,6 +949,7 @@ static const struct tee_shm_pool_ops pool_ops = {
  */
 static struct tee_shm_pool *optee_shm_pool_alloc_pages(void)
 {
+	int ret = 0;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     struct tee_shm_pool *pool = osal_kzalloc(sizeof(*pool), OSAL_KMALLOC_KERNEL);
 
@@ -928,7 +960,16 @@ static struct tee_shm_pool *optee_shm_pool_alloc_pages(void)
         //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
         return ERR_PTR(-ENOMEM);
 
-    snprintf(pool->name, sizeof(pool->name), "%s", "/memory/optee_shm");
+    ret = snprintf(pool->name, sizeof(pool->name), "%s", "/memory/optee_shm");
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (ret < 0 || ret > sizeof(pool->name)) {
+		osal_pr_err("[%s:%d] shm pool alloc failde.\n", __func__, __LINE__);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free(pool);
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        return ERR_PTR(-ENOMEM);
+	}
 	pool->fd = (uint32_t)posix_typed_mem_open(pool->name, O_RDWR,
 				POSIX_TYPED_MEM_ALLOCATE_CONTIG);
     pool->ops = &pool_ops;
@@ -1491,6 +1532,7 @@ static optee_invoke_fn *get_invoke_func(struct device *dev)
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 struct tee_device *tee_device_alloc(const struct tee_desc *teedesc,
 				    struct device *dev,
 				    struct tee_shm_pool *pool,
@@ -1500,6 +1542,7 @@ struct tee_device *tee_device_alloc(const struct tee_desc *teedesc,
 	void *ret;
 	int max_id;
 	int offs = 0;
+	int tmp = 0;
 
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
@@ -1549,9 +1592,17 @@ struct tee_device *tee_device_alloc(const struct tee_desc *teedesc,
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	snprintf(teedev->name, sizeof(teedev->name), "tee%s%d",
+	tmp = snprintf(teedev->name, sizeof(teedev->name), "tee%s%d",
 		 teedesc->flags & TEE_DESC_PRIVILEGED ? "priv" : "",
 		 teedev->id - offs);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if (tmp < 0 || tmp > sizeof(teedev->name)) {
+		osal_pr_err("[%s:%d] tee alloc failed.\n", __func__, __LINE__);
+        //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+		ret = ERR_PTR(-ENOMEM);
+        //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err;
+	}
 
 	/* teedev->dev.class = tee_class;
 	 * teedev->dev.release = tee_release_device;

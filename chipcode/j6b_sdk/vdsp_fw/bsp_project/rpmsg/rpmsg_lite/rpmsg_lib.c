@@ -14,6 +14,10 @@
 #include "rpmsg_ns.h"
 #include "hb_vdsp_log.h"
 #include "hb_hardware_cfg.h"
+#if defined OPEN_INLINE_ECC
+#include <stdlib.h>
+#include <xtensa/tie/xt_ivp32.h>
+#endif
 
 #define DEFAULT_BUFFER_SIZE (512U)
 #define RPMSG_SERVER_MAX (10)
@@ -22,6 +26,9 @@
 #define MS_PER_INTERVAL (5U)
 #define DATA_OFFSET     (2U)
 #define CRC_VAL_SIZE    (2U)
+#if defined OPEN_INLINE_ECC
+#define ALIGN_8BYTE		(8)
+#endif
 
 struct rpmsg_handle_t {
 	char server_name[RPMSG_NAME_SIZE];
@@ -336,15 +343,25 @@ int32_t hb_rpmsg_start_server(const char *server_name_fmt, uint32_t flags, rl_ep
 
 	// malloc write & read buffer
 	if (crc_check) {
+#if defined OPEN_INLINE_ECC
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		phandle->write_buffer = (char*)aligned_alloc(ALIGN_8BYTE, ((DEFAULT_BUFFER_SIZE - 1) / ALIGN_8BYTE + 1) * ALIGN_8BYTE);
+#else
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		phandle->write_buffer = (char*)env_allocate_memory(DEFAULT_BUFFER_SIZE);
+#endif
 		if (NULL == phandle->write_buffer) {
 			ret = RPMSG_ERR_OUT_OF_RES;
 			put_used_handle(&rpmsg_handle_arr, phandle);
 			return ret;
 		}
+#if defined OPEN_INLINE_ECC
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		phandle->read_buffer = (char*)aligned_alloc(ALIGN_8BYTE, ((DEFAULT_BUFFER_SIZE - 1) / ALIGN_8BYTE + 1) * ALIGN_8BYTE);
+#else
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		phandle->read_buffer = (char*)env_allocate_memory(DEFAULT_BUFFER_SIZE);
+#endif
 		if (NULL == phandle->read_buffer) {
 			env_free_memory(phandle->write_buffer);
 			ret = RPMSG_ERR_OUT_OF_RES;
@@ -882,3 +899,32 @@ int32_t hb_rpmsg_recv_timeout(rpmsg_handle* handle, char* buf, uint32_t len, uin
 
 	return (int32_t)actual_len;
 }
+
+#if defined OPEN_INLINE_ECC
+void memcpy_64bit_ivp(void *dst, const void *src, uint32_t len)
+{
+	if (dst == NULL || src == NULL || len == 0u) {
+		return;
+	}
+
+	if (((uintptr_t)dst % ALIGN_8BYTE == 0) && ((uintptr_t)src % ALIGN_8BYTE == 0)) {
+		uint32_t num_64 = len / ALIGN_8BYTE;
+		uint32_t remainder = len % ALIGN_8BYTE;
+		int64_t *d = (int64_t *)dst;
+		const int64_t *s = (const int64_t *)src;
+		uint8_t *dst8 = (uint8_t *)dst + num_64 * ALIGN_8BYTE;
+		const uint8_t *src8 = (uint8_t *)src + num_64 * ALIGN_8BYTE;
+
+		for (uint32_t i = 0; i < num_64; i++) {
+			xb_int64 v = IVP_LSN_4X64_I(&s[i], 0);
+			IVP_SSN_4X64_I(v, &d[i], 0);
+		}
+
+		if (remainder != 0) {
+			memcpy((void *)dst8, src8, remainder);
+		}
+	} else {
+		memcpy(dst, src, len);
+	}
+}
+#endif

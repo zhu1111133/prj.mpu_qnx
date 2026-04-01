@@ -27,7 +27,6 @@
 #include <hb_shutdown.h>
 #include "psci.h"
 #include "./hb_shutdown_int.h"
-#include "hb_powman.h"
 
  /**
  * @def SHUTDOWN_PRE_SCRIPT
@@ -46,7 +45,7 @@
  * @brief secure pre shutdown script path
  * @NO{S15E06C01}
  */
-#define SECURE_SHUTDOWN_PRE_SCRIPT "/etc/init.d/secure_pre_shutdown.sh"
+/* #define SECURE_SHUTDOWN_PRE_SCRIPT "/etc/init.d/secure_pre_shutdown.sh" */
 
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 #define REBOOT_ACTION_SCRIPT "/userdata/reboot-action.sh"
@@ -69,6 +68,7 @@ static const char *white_list[] = {
 	"sshd",
 	"ksh",
 	"bin/sh",
+	"login",
 	"hbinitrc",
 	"devc-pty",
 	"io-sock",
@@ -98,26 +98,29 @@ static void bubble_sort_reverse(struct pid_info_st *pid_list, int n) {
 
 static int get_proc_name(int pid, char *proc_name)
 {
-	struct proc_info_name {
-		procfs_debuginfo	name;
-		char			buf[PROC_NAME_MAX];
-	} name_info;
 	char path[256];
-	int fd = 0;
+	char buf[PROC_NAME_MAX];
+	size_t len = 0;
+	FILE *f = NULL;
+	//coverity[cert_err33_c_violation:SUPPRESS], ## violation reason SYSSW_V_CERTC_err33_01
+	snprintf(path, sizeof(path), "/proc/%d/cmdline", pid);
 
-	sprintf(path, "/proc/%d/as", pid);
-
-	fd = open(path, O_RDONLY);
-	if (fd < 0) {
+	f = fopen(path, "r");
+	if (f == NULL) {
 		return -EINVAL;
 	}
 
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
-	if (devctl(fd, DCMD_PROC_MAPDEBUG_BASE, &name_info, sizeof(name_info), NULL) != EOK) {
+	len = fread(buf, 1, sizeof(buf) - 1U, f);
+	//coverity[cert_err33_c_violation:SUPPRESS], ## violation reason SYSSW_V_CERTC_err33_01
+	fclose(f);
+
+	if (len == 0U || buf[0] == '\0') {
 		return -EINVAL;
 	}
 
-	snprintf(proc_name, PROC_NAME_MAX, "%s", name_info.name.path);
+	buf[len] = '\0';
+	//coverity[cert_err33_c_violation:SUPPRESS], ## violation reason SYSSW_V_CERTC_err33_01
+	snprintf(proc_name, PROC_NAME_MAX, "%s", buf);
 
 	return 0;
 }
@@ -423,8 +426,8 @@ static int32_t board_shutdown_thread(void *data)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	int type = *(int*)data;
 
-	/* sleep 10s and shutdown */
-	osal_msleep(10000);
+	/* sleep 25s and shutdown */
+	osal_msleep(25000);
 
 	osal_pr_warn("Shutdown by backup thread...\n");
 	board_shutdown(type);
@@ -442,6 +445,7 @@ static void shutdown_thread_init(int type)
 	type_s = type;
 
 	attr.priority = OSAL_THREAD_PRI_HIGHEST;
+	//coverity[cert_err33_c_violation:SUPPRESS], ## violation reason SYSSW_V_CERTC_err33_01
         snprintf(attr.name, sizeof(attr.name), "shut_backup");
 
 	ret = osal_thread_init(&shut_thread, &attr, board_shutdown_thread, (void*)&type_s);
@@ -496,8 +500,8 @@ static void shutdown_run_usr_script(void)
 
 	if (access(REBOOT_ACTION_SCRIPT, F_OK) != 0)
 		return;
-
-	ret = system("timeout 10 "REBOOT_ACTION_SCRIPT);
+	//coverity[cert_env33_c_violation:SUPPRESS]
+	ret = system("timeout 20 "REBOOT_ACTION_SCRIPT);
 	if (ret == -1) {
 		osal_pr_err("%s could not be run\n", REBOOT_ACTION_SCRIPT);
 	}
@@ -514,7 +518,8 @@ static int32_t shutdown_run_pre_script(void)
 	if (access(SHUTDOWN_PRE_SCRIPT, F_OK) != 0) {
 		osal_pr_info("%s: %s not exist, skip\n", __func__, SHUTDOWN_PRE_SCRIPT);
 	} else {
-		rc = system("timeout 2 "SHUTDOWN_PRE_SCRIPT);
+		//coverity[cert_env33_c_violation:SUPPRESS]
+		rc = system("timeout 20 "SHUTDOWN_PRE_SCRIPT);
 		if (rc == -1) {
 			osal_pr_err("%s could not be run\n", SHUTDOWN_PRE_SCRIPT);
 			return -EFAULT;
@@ -524,6 +529,7 @@ static int32_t shutdown_run_pre_script(void)
 	return 0;
 }
 
+#if 0
 static int32_t secure_shutdown_run_pre_script(void)
 {
 	int rc = 0;
@@ -531,7 +537,8 @@ static int32_t secure_shutdown_run_pre_script(void)
 	if (access(SECURE_SHUTDOWN_PRE_SCRIPT, F_OK) != 0) {
 		osal_pr_info("%s: %s not exist, skip\n", __func__, SECURE_SHUTDOWN_PRE_SCRIPT);
 	} else {
-		rc = system("timeout 2 "SECURE_SHUTDOWN_PRE_SCRIPT);
+		//coverity[cert_env33_c_violation:SUPPRESS]
+		rc = system("timeout 20 "SECURE_SHUTDOWN_PRE_SCRIPT);
 		if (rc == -1) {
 			osal_pr_err("%s could not be run\n", SECURE_SHUTDOWN_PRE_SCRIPT);
 			return -EFAULT;
@@ -540,6 +547,7 @@ static int32_t secure_shutdown_run_pre_script(void)
 
 	return 0;
 }
+#endif
 
 /**
  * @NO{S15E06C01U}
@@ -587,7 +595,7 @@ int board_pre_shutdown(int32_t type, uint32_t shut_mode)
 
 	hb_stop_process_all(shut_mode);
 
-	secure_shutdown_run_pre_script();
+	/* secure_shutdown_run_pre_script(); */
 
 	hb_umount_all();
 

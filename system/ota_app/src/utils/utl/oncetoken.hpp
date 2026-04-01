@@ -43,19 +43,20 @@ public:
     typedef std::function<void(void)> task;
 
     explicit OnceToken(const task& onConstructed, task onDestructed = nullptr) /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
-        : _onDestructed{nullptr}
+        : m_onDestructed{nullptr}
     {
         onConstructed();
-        _onDestructed = std::move(onDestructed);
+        m_onDestructed = std::move(onDestructed);
     }
 
     ~OnceToken()
     {
         try {
-            if (_onDestructed) {
-                _onDestructed();
+            if (m_onDestructed) {
+                m_onDestructed();
             }
         }
+        // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
         catch (const std::exception& e) {
             //std::cerr << e.what() << '\n';
         }
@@ -65,7 +66,7 @@ public:
     }
 
 private:
-    task _onDestructed{std::nullptr_t()};
+    task m_onDestructed{std::nullptr_t()};
     /// Explicit parameterized constructor
     OnceToken() noexcept = delete;
 

@@ -1,13 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*
  * Horizon Robotics
  *
  *  Copyright (C) 2024 Horizon Robotics Inc.
  *  All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
  */
 
 #include <sys/types.h>
@@ -197,10 +193,13 @@ static int rotate_logs(struct hsm_log_dev *dev, ssize_t log_size)
 
 	close(dev->fd);
 	for (i = dev->max_rotated_logs; i > 0; i--) {
+        // coverity[cert_err33_c_violation:SUPPRESS]
         sprintf(file1, "%s.%d", dev->log_file, i);
         if (i - 1 == 0) {
+            // coverity[cert_err33_c_violation:SUPPRESS]
             sprintf(file0, "%s", dev->log_file);
         } else {
+            // coverity[cert_err33_c_violation:SUPPRESS]
             sprintf(file0, "%s.%d", dev->log_file, i - 1);
         }
 
@@ -263,11 +262,13 @@ static int hsm_log_restore(struct hsm_log_dev *dev)
 static void signal_handler(int signum)
 {
 	if (signum == SIGTERM || signum == SIGINT) {
+		// coverity[cert_sig30_c_violation:SUPPRESS]
 		hsm_log_dev_deinit(&g_hsm_log);
 #ifdef __linux__
 		raise(SIGKILL);
 #elif __QNX__
 		//coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
+		// coverity[cert_sig30_c_violation:SUPPRESS]
 		exit(0);
 #endif
 	}
@@ -364,6 +365,6 @@ int main(int argc, char *argv[])
 	ret = hsm_log_restore(&g_hsm_log);
 
 	hsm_log_dev_deinit(&g_hsm_log);
-	return ret;;
+	return ret;
 }
 

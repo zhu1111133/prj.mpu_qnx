@@ -31,7 +31,9 @@ extern struct ddr_ctrl_para ctrl_para;
 int8_t ddrc_get_addrmap_config(struct ddr_para_input* input, struct ddr_ctrl_offset_value* pair);
 int8_t ddrc_get_after_train_config(struct ddr_para_input* input, struct ddr_ctrl_offset_value* pair);
 int8_t ddrc_get_common_config(struct ddr_para_input* input, struct ddr_ctrl_offset_value* config);
+#if defined(CONFIG_IORETENTION)
 int8_t ddrc_get_ioretention_save_reg_list(struct ddr_para_input* input, struct ddr_ctrl_offset_value* config);
+#endif
 int8_t ddrc_get_perf_config(struct ddr_para_input* input, struct ddr_ctrl_offset_value* config);
 int8_t ddrc_get_time_config(struct ddr_para_input* input, struct ddr_ctrl_offset_value* config);
 int8_t ddrc_get_time2_config(struct ddr_para_input* input, struct ddr_ctrl_offset_value* config);

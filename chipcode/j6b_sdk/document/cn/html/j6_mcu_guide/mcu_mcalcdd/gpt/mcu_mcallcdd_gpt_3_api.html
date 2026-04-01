@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.8.5. 集成指导" href="mcu_mcallcdd_gpt_4_integration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -545,6 +545,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -594,6 +601,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -750,27 +771,7 @@ configuration</p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Range:</strong></p></td>
-<td><p>Implementation
-specific.
-But not
-all values
-may be
-valid
-within
-this type.
-This type
-shall be
-chosen in
-order to
-have
-the most
-efficient
-implementation
-on a
-specific
-micro
-controller
-platform.</p></td>
+<td><p>uint8(0..255)</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1752,6 +1753,61 @@ via</strong></p></td>
 <section id="id8">
 <h2 id="id8"><span class="section-number">3.8.4.5. </span>中断处理<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
 <p>当中断打开时，GPT驱动程序使用以下isr:</p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>ISR Name</p></td>
+<td><p>Hardware Interrupt Vector</p></td>
+</tr>
+<tr class="row-even"><td><p>Timer0_Flag0Isr</p></td>
+<td><p>57</p></td>
+</tr>
+<tr class="row-odd"><td><p>Timer0_Flag1Isr</p></td>
+<td><p>58</p></td>
+</tr>
+<tr class="row-even"><td><p>Timer0_Flag2Isr</p></td>
+<td><p>59</p></td>
+</tr>
+<tr class="row-odd"><td><p>Timer0_Flag3Isr</p></td>
+<td><p>60</p></td>
+</tr>
+<tr class="row-even"><td><p>Timer1_Flag0Isr</p></td>
+<td><p>61</p></td>
+</tr>
+<tr class="row-odd"><td><p>Timer1_Flag1Isr</p></td>
+<td><p>62</p></td>
+</tr>
+<tr class="row-even"><td><p>Timer1_Flag2Isr</p></td>
+<td><p>63</p></td>
+</tr>
+<tr class="row-odd"><td><p>Timer1_Flag3Isr</p></td>
+<td><p>64</p></td>
+</tr>
+<tr class="row-even"><td><p>Timer2_Flag0Isr</p></td>
+<td><p>65</p></td>
+</tr>
+<tr class="row-odd"><td><p>Timer2_Flag1Isr</p></td>
+<td><p>66</p></td>
+</tr>
+<tr class="row-even"><td><p>Timer2_Flag2Isr</p></td>
+<td><p>67</p></td>
+</tr>
+<tr class="row-odd"><td><p>Timer2_Flag3Isr</p></td>
+<td><p>68</p></td>
+</tr>
+<tr class="row-even"><td><p>Timer3_Flag0Isr</p></td>
+<td><p>69</p></td>
+</tr>
+<tr class="row-odd"><td><p>Timer3_Flag1Isr</p></td>
+<td><p>70</p></td>
+</tr>
+<tr class="row-even"><td><p>Timer3_Flag2Isr</p></td>
+<td><p>71</p></td>
+</tr>
+<tr class="row-odd"><td><p>Timer3_Flag3Isr</p></td>
+<td><p>72</p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="id9">
 <h2 id="id9"><span class="section-number">3.8.4.6. </span>临界区<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>

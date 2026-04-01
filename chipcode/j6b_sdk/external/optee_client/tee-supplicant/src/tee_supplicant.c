@@ -667,8 +667,20 @@ static bool spawn_thread(struct thread_arg *arg)
 {
 	int e = 0;
 	pthread_t tid;
+#ifdef __QNX__
+	 pthread_attr_t attr;
+#endif
 
 	memset(&tid, 0, sizeof(tid));
+#ifdef __QNX__
+	pthread_attr_init(&attr);
+
+	e = pthread_attr_setstacksize(&attr, 32 * 1024);
+	if (e != 0) {
+		EMSG("pthread_attr_setstacksize failed");
+		return false;
+	}
+#endif
 
 	DMSG("Spawning a new thread");
 
@@ -678,7 +690,11 @@ static bool spawn_thread(struct thread_arg *arg)
 	 */
 	num_waiters_inc(arg);
 
+#ifdef __QNX__
+	e = pthread_create(&tid, &attr, thread_main, arg);
+#else
 	e = pthread_create(&tid, NULL, thread_main, arg);
+#endif
 	if (e) {
 		EMSG("pthread_create: %s", strerror(e));
 		num_waiters_dec(arg);

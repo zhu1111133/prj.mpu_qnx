@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2020 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
 /**
  * @file: ynr_cfg.c
  * @
@@ -11,6 +17,7 @@
 #include "vpf_log.h"
 #include "vpf_cfg_parse.h"
 #include <stdio.h>
+
 
 struct max_size_s {
 	uint32_t max_w;
@@ -230,8 +237,8 @@ hbn_vnode_handle_t ynr_vnode_init(void *ynr)
 	attr.nr2d_en = info->nr2d_en;
 	attr.nr_static_switch = (attr.nr3d_en << 1) | (attr.nr2d_en);
 
-	attr.in_stride[0] = info->ch_img_width;
-	attr.in_stride[1] = info->ch_img_width;
+	attr.in_stride[0] = ALIGN_UP(info->ch_img_width, 16u);
+	attr.in_stride[1] = ALIGN_UP(info->ch_img_width, 16u);
 
 	attr.dma_output_en = attr.nr3d_en;
 

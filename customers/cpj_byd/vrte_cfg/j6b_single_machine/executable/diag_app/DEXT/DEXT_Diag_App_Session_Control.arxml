@@ -34,7 +34,7 @@
                   <ELEMENTS>
                     <DIAGNOSTIC-SESSION-CONTROL>
                       <SHORT-NAME>DiagnosticSession_FOTA</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_ALL</ACCESS-PERMISSION-REF>
                       <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/FOTA</DIAGNOSTIC-SESSION-REF>
                       <SESSION-CONTROL-CLASS-REF DEST="DIAGNOSTIC-SESSION-CONTROL-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/SessionControlClass</SESSION-CONTROL-CLASS-REF>
                     </DIAGNOSTIC-SESSION-CONTROL>

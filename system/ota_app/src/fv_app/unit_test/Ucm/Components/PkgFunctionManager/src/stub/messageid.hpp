@@ -1,0 +1,6 @@
+#ifndef PKGFUNCTIONMANAGER_MESSAGEID_STUB_HPP
+#define PKGFUNCTIONMANAGER_MESSAGEID_STUB_HPP
+
+#include "test_types.hpp"
+
+#endif

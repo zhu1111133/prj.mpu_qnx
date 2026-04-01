@@ -16,4 +16,4 @@ for eth_id in $eth_list; do
 done
 echo ${eth_id} ${ip_id}
 
-./${bin} --http-address=${ip_id} --http-port=8000 --fw-acc=stream --fw-channel=chardev --fw-dev=/dev/ac_isp --hw-acc=stream --hw-buf-size=1024 --hw-channel=devmem --hw-dev=/dev/mem --hw-mem-offset=0x37440000 --hw-mem-size=0x400000 --log=3 &
+./${bin} --http-address=${ip_id} --http-port=8000 --fw-acc=stream --fw-channel=chardev --fw-dev=/dev/ac_isp --hw-acc=stream --hw-channel=offline --log=3 &

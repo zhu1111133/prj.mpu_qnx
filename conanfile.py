@@ -14,6 +14,7 @@ from conan import ConanFile
 from conan.tools.files import copy
 from conan.tools.cmake import CMake, CMakeToolchain, CMakeDeps
 import os
+import json
 
 class Mpc4MpuConanfile(ConanFile):
     name = "mpc4_mpu"
@@ -67,13 +68,24 @@ class Mpc4MpuConanfile(ConanFile):
             self.requires("qnx_build_tools_arm/8.0.2.1.0.1.02206t202512102320l-2@compiler-team/qoshrop_exp_c2_release")
 
             # integrate VRTE packages: SDK, target and VRTEB
-            self.requires("prp-class1-sdk-package-conan2/23.0.0@vrte-ci-prj13/stable")
-            self.requires("prp-class1-target-package-conan2/23.0.0@vrte-ci-prj13/stable")
+            self.requires("prp-class1-sdk-package-conan2/23.2.0@vrte-ci-prj13/stable")
+            self.requires("prp-class1-target-package-conan2/23.2.0@vrte-ci-prj13/stable")
             self.requires("vrteb-conan2/r26-01@vrte-ci-prj13/tools")
             self.requires("ippc/0.1.2@ippc/testing")
             self.requires("ippc_cfg_mpc/0.1.2@ippc_cfg_mpc/testing")
             self.requires("ippcinterfacetypes/0.1.2@ippcinterfacetypes/testing")
-    
+
+            # integrate MCU binaries
+            customer = self.conf.get("user.mpc4_mpu:customer", "")
+            if customer != "":
+                # Load mcu_bin_version.json from ./mcubin/{customer} folder
+                mcu_bin_versions_path = (f"{os.path.dirname(os.path.abspath(__file__))}/mcubin/{customer}/mcu_bin_versions.json")
+                with open(mcu_bin_versions_path, "r") as json_file:
+                    version_data = json.load(json_file)
+                    if customer == "ppj_fvg4":
+                        for bin_name in ["ppj_fvg4_app_1b", "ppj_fvg4_app_2b", "ppj_fvg4_sbl", "ppj_fvg4_app_1bb_b2", "ppj_fvg4_app_2bb_b2", "ppj_fvg4_app_2bb_b1_svc", "ppj_fvg4_app_2bb_b2_svc"]:
+                            self.requires(f"{bin_name}/{version_data['versions'][bin_name]}@{version_data['conan_user']}/{version_data['conan_channel']}")
+
     def build_requirements(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
             self.test_requires("gtest_rabbit/6.2.0.1@btc/mpc4")
@@ -82,6 +94,65 @@ class Mpc4MpuConanfile(ConanFile):
 
     def generate(self):
         tc = CMakeToolchain(self)
+        if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
+            ### QNX toolchain integration ###
+            # Get the path to the qnx_toolchain package
+            qnx_dep = self.dependencies["qnx_build_tools_arm"]
+            qnx_package_path = os.path.join(qnx_dep.package_folder, "qos802")
+            
+            # Generate script qnxsdp_setup.sh
+            qnxsdp_env_path = os.path.join(qnx_package_path, "qnxsdp-env.sh")
+            with open("qnxsdp_setup.sh", "w") as f:
+                f.write(f"#!/bin/bash\n")
+                f.write(f"# QNX toolchain setup\n")
+                f.write(f"export QNX_TOOLCHAIN_PATH=\"{qnx_package_path}\"\n")
+                f.write(f"# Source QNX SDP environment\n")
+                f.write(f"source {qnxsdp_env_path}\n")
+                f.write(f"export QNX_LICENSE_QUEUE_TIMEOUT=1800\n")
+
+            ### VRTE integration ###
+            vrte_tool_path = self.dependencies["vrteb-conan2"].package_folder + "/tools"
+            vrte_sdk_path = self.dependencies["prp-class1-sdk-package-conan2"].package_folder
+            vrte_target_path = self.dependencies["prp-class1-target-package-conan2"].package_folder
+            with open("vrte_setup.sh", "w") as f:
+                f.write(f"#!/bin/bash\n")
+                f.write(f"# VRTE environment setup\n")
+                f.write(f"export VRTE_SDK_PATH=\"{vrte_sdk_path}\"\n")
+                f.write(f"export VRTE_TOOL_ROOT=\"{vrte_tool_path}\"\n")
+                f.write(f"export VRTE_TARGET_ROOT=\"{vrte_target_path}\"\n")
+
+
+            ### MCU bin integration ###
+            # integrate MCU binaries
+            customer = self.conf.get("user.mpc4_mpu:customer", "")
+            if customer == "ppj_fvg4":
+                app_1b_mcu_bin_path = self.dependencies["ppj_fvg4_app_1b"].package_folder
+                app_2b_mcu_bin_path = self.dependencies["ppj_fvg4_app_2b"].package_folder
+                sbl_mcu_bin_path = self.dependencies["ppj_fvg4_sbl"].package_folder
+                app_1bb_b2_bin_path = self.dependencies["ppj_fvg4_app_1bb_b2"].package_folder
+                app_2bb_b2_bin_path = self.dependencies["ppj_fvg4_app_2bb_b2"].package_folder
+                app_2bb_b1_svc_bin_path = self.dependencies["ppj_fvg4_app_2bb_b1_svc"].package_folder
+                app_2bb_b2_svc_bin_path = self.dependencies["ppj_fvg4_app_2bb_b2_svc"].package_folder
+
+            with open("mcu_bin_setup.sh", "w") as f:
+                f.write(f"#!/bin/bash\n")
+                if customer == "ppj_fvg4":
+                    f.write(f"# Take MCU binaries from following Conan packages:\n")
+                    f.write(f"export CONSUME_MCU_BINS_FROM_CONAN=\"True\"\n")
+                    f.write(f"export APP_1B_MCU_BIN_PATH=\"{app_1b_mcu_bin_path}\"\n")
+                    f.write(f"export APP_2B_MCU_BIN_PATH=\"{app_2b_mcu_bin_path}\"\n")
+                    f.write(f"export SBL_MCU_BIN_PATH=\"{sbl_mcu_bin_path}\"\n")
+                    f.write(f"export APP_1BB_B2_MCU_BIN_PATH=\"{app_1bb_b2_bin_path}\"\n")
+                    f.write(f"export APP_2BB_B2_MCU_BIN_PATH=\"{app_2bb_b2_bin_path}\"\n")
+                    f.write(f"export APP_2BB_B1_SVC_MCU_BIN_PATH=\"{app_2bb_b1_svc_bin_path}\"\n")
+                    f.write(f"export APP_2BB_B2_SVC_MCU_BIN_PATH=\"{app_2bb_b2_svc_bin_path}\"\n")
+                else:
+                    f.write(f"# Take MCU binaries from repository\n")
+                    f.write(f"export CONSUME_MCU_BINS_FROM_CONAN=\"False\"\n")
+
+        # rabit toolchain quality builds
+        else:
+            tc = CMakeToolchain(self)
 
         if not self.conf.get("user.mpc4_mpu:target_build_enabled", False):
             self.rabbit_cmake_toolchain_base_setup(tc)

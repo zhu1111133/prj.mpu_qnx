@@ -1,4 +1,4 @@
-How Acore Operates Virtual Xspi-NOR Flash
+How Acore Operates Virtual xSPI NOR Flash
 ==============================================================
 
 
@@ -7,7 +7,7 @@ This section describes how to operate the flash under U-Boot and Kernel environm
 U-Boot
 -----------------
 
--  After entering the U-Boot command line, type mtd list to load the virt-xspi driver. Partition information will be printed.
+-  After entering the U-Boot command line, enter the command ``mtd list`` to load the virt-xspi driver. Partition information will be printed.
 
    .. code:: bash
 

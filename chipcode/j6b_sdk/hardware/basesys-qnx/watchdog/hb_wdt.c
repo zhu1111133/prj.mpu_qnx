@@ -709,10 +709,13 @@ static ssize_t mode_show(struct device *dev, struct device_attribute *attr,
 	int32_t ret;
 
 	if (hb_wdt_ptr->hw.mode == HW_RESET) {
+		//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 		ret = sprintf(buf, "HW_RESET\n");
 	} else if (hb_wdt_ptr->hw.mode == SW_RESET_NINT) {
+		//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 		ret = sprintf(buf, "SW_RESET_NINT\n");
 	} else {
+		//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 		ret = sprintf(buf, "SW_RESET_INT\n");
 	}
 	return ret;
@@ -1781,9 +1784,11 @@ int32_t hb_wdt_drv_probe(struct platform_device *pdev)
 		goto exit;
 	}
 
-	snprintf(path, sizeof(path), "/sys/devices/platform/soc/%s", wdt_sysfs_name[hb_wdt_ptr->id]);
+	if (hb_wdt_ptr->id >= 0)
+		//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
+		snprintf(path, sizeof(path), "/sys/devices/platform/soc/%s", wdt_sysfs_name[hb_wdt_ptr->id]);
 	ret = qnx_init_device_sysfs(pdev, path);
-	if (ret) {
+	if (ret < 0) {
 		pr_err("watchdog init_device_sysfs %s faild error: %d\n", path, ret);
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto exit;
@@ -1806,7 +1811,8 @@ int32_t hb_wdt_drv_probe(struct platform_device *pdev)
 	}
 #endif
 
-	g_hb_wdt_ptr_array[hb_wdt_ptr->id] = hb_wdt_ptr;
+	if (hb_wdt_ptr->id >= 0)
+		g_hb_wdt_ptr_array[hb_wdt_ptr->id] = hb_wdt_ptr;
 	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 	goto exit;
 err_unregister_chardev:
@@ -1845,7 +1851,8 @@ int32_t hb_wdt_drv_remove(struct platform_device *pdev)
 		return -ENODEV;
 
 	dev = &pdev->dev;
-	g_hb_wdt_ptr_array[hb_wdt_ptr->id] = NULL;
+	if (hb_wdt_ptr->id >= 0)
+		g_hb_wdt_ptr_array[hb_wdt_ptr->id] = NULL;
 
 	/* Reset wdt to initial state. */
 	hb_wdt_rst(hb_wdt_ptr);

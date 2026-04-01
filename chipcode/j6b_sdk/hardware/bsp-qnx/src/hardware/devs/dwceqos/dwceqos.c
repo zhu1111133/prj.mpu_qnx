@@ -1059,8 +1059,12 @@ dwceqos_rxprocess_one(struct dwceqos_softc *sc, struct dwceqos_hwdesc *desc,
 	 */
 	context_idx = next_rxidx(sc->rx_idx);
 	rdesc_next = &sc->rxdesc_ring[context_idx];
-	if (dwceqos_ptp_rx_timestamp(rdesc_next)) {
-		dwceqos_ptp_rx(sc, rdesc_next, m);
+	for (int try = 0; try < 10; try++) {
+		bus_dmamap_sync(sc->rxdesc_tag, sc->rxdesc_map, BUS_DMASYNC_POSTREAD);
+		if (dwceqos_ptp_rx_timestamp(rdesc_next)) {
+			dwceqos_ptp_rx(sc, rdesc_next, m);
+			break;
+		}
 	}
 
 	m->m_nextpkt = NULL;
@@ -2294,8 +2298,8 @@ dwceqos_set_pinctrl(device_t dev)
 	}
 	OF_getencprop(node, "index", &index, sizeof(int));
 	device_printf(dev, "Eth index %d\n", index);
-	dwceqos_gpio_rest_by_index(index);
-	dwceqos_set_pinctrl_by_index(index);
+	// dwceqos_gpio_rest_by_index(index);
+	// dwceqos_set_pinctrl_by_index(index);
 }
 
 
@@ -2326,7 +2330,7 @@ dwceqos_attach(device_t dev)
 
 	DWCEQOS_SET_DEVICE_TYPE(dev);
 
-	sc->mii_clk = GMAC_MII_CLK_250_300M_DIV124;
+	sc->mii_clk = GMAC_MII_CLK_500_800M_DIV324;
 
 	sc->is_attached = false;
 
@@ -2353,65 +2357,6 @@ dwceqos_attach(device_t dev)
 		goto fail;
 	}
 	sc->vco = DWCEQOS_GET_CLK_FREQ(dev, DWCEQOS_MAC_CLK);
-
-	// if (dwceqos_reset(dev) != 0) {
-	// 	device_printf(dev, "Can't reset the dwceqos MAC\n");
-	// 	dump_mac_regs(dev);
-	// 	error = ENXIO;
-	// 	goto fail;
-	// }
-
-	// /* CRC */
-	// WRITE4(sc, MAC_CFG, ACS | CST);
-
-	// /* Clear interrupts, make sure there is no interrupt */
-	// WRITE4(sc, DMA_CHi_INTR_EN(0), 0);
-	// WRITE4(sc, MAC_INTR_ENABLE, 0);
-
-	// sc->br = buf_ring_alloc(4096, M_DEVBUF, M_NOWAIT, &sc->tx_mtx);
-	// if (sc->br == NULL) {
-	// 	device_printf(dev, "buf_ring_alloc failed");
-	// 	error = ENOMEM;
-	// 	goto fail;
-	// }
-
-	// TASK_INIT(&sc->tx, 0, dwceqos_tq_tx, sc);
-	// sc->tq = taskqueue_create(td_name, M_NOWAIT, taskqueue_thread_enqueue,
-	// 	&sc->tq);
-	// if (sc->tq == NULL) {
-	// 	device_printf(dev, "taskqueue_create failed");
-	// 	error = ENOMEM;
-	// 	goto fail;
-	// }
-	// taskqueue_start_threads(&sc->tq, 1, PI_NET, td_name);
-
-	// TASK_INIT(&sc->rx, 0, dwceqos_rq_rx, sc);
-	// sc->rq = taskqueue_create(td_name_rx, M_NOWAIT, taskqueue_thread_enqueue,
-	// 	&sc->rq);
-	// if (sc->rq == NULL) {
-	// 	device_printf(dev, "taskqueue_create failed");
-	// 	error = ENOMEM;
-	// 	goto fail;
-	// }
-	// taskqueue_start_threads(&sc->rq, 1, PI_NET, td_name_rx);
-
-	// if (setup_dma(sc)) {
-	// 	error = ENXIO;
-	// 	goto fail;
-	// }
-
-	// /* counters setup */
-	// WRITE4(sc, MMC_CONTROL, CNTRST | RSTONRD);
-	// WRITE4(sc, MMC_RX_INTR_MASK, RXGOCTIM | RXBCGPIM | RXMCGPIM);
-
-	// callout_init_mtx(&sc->dwceqos_callout, &sc->mtx, 0);
-
-	// /* Setup interrupt handler. */
-	// error = DWCEQOS_SETUP_INTR(sc->dev);
-	// if (error != 0) {
-	// 	device_printf(dev, "could not setup interrupt handler.\n");
-	// 	goto fail;
-	// }
 
 	/* Set up the ethernet interface. */
 	ifp = if_alloc(IFT_ETHER);

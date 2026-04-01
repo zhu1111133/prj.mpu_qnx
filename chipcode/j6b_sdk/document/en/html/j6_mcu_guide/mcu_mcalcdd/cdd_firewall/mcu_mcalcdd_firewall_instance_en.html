@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.16.3. Application Programming Interface (API)" href="mcu_mcalcdd_firewall_api_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -477,6 +477,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -490,7 +497,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -525,14 +532,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -582,44 +596,50 @@
 <tr class="row-even"><td><p>MCU_APB0_AXI3_FW</p></td>
 <td><p>4</p></td>
 <td><p>Main-to-MCU access protection</p></td>
-<td><p>0x2000_0000~0x209F_FFFF
-0x4000_0000~0x7FFF_FFFF</p></td>
+<td><p>0x20000000~0x209FFFFF
+0x40000000~0x7FFFFFFF</p></td>
 <td><p>Yes</p></td>
 </tr>
 <tr class="row-odd"><td><p>MCU_APB0_AXI2_FW</p></td>
 <td><p>1</p></td>
 <td><p>TCM region</p></td>
-<td><p>0x0900_0000~0xA107FFFF</p></td>
+<td><p>0x09000000~0x0A107FFF</p></td>
 <td><p>Yes</p></td>
 </tr>
 <tr class="row-even"><td><p>MCU_APB0_AXI1_FW</p></td>
 <td><p>3</p></td>
 <td><p>MCU SRAM first 1MB</p></td>
-<td><p>0x3FE0_0000~0x3FEF_FFFF</p></td>
+<td><p>0x3FE00000~0x3FEFFFFF</p></td>
 <td><p>Yes</p></td>
 </tr>
 <tr class="row-odd"><td><p>MCU_APB0_AXI4_FW</p></td>
 <td><p>3</p></td>
 <td><p>MCU SRAM last 1MB</p></td>
-<td><p>0x3FF0_0000~0x3FFF_FFFF</p></td>
+<td><p>0x3FF00000~0x3FFFFFFF</p></td>
 <td><p>Yes</p></td>
 </tr>
 <tr class="row-even"><td><p>MCU_APB0_AXI0_FW</p></td>
 <td><p>2</p></td>
 <td><p>XSPI region</p></td>
-<td><p>0x1800_0000~0x1FFF_FFFF</p></td>
+<td><p>0x18000000~0x1FFFFFFF</p></td>
 <td><p>Yes</p></td>
 </tr>
 <tr class="row-odd"><td><p>MCU_APB0_APB0_FW</p></td>
 <td><p>4</p></td>
 <td><p>Register region</p></td>
-<td><p>0x2000_0000~0x203E_1FFF</p></td>
+<td><p>0x20000000~0x203E1FFF</p></td>
 <td><p>Yes</p></td>
 </tr>
 <tr class="row-even"><td><p>MCU_APB1_APB1_FW</p></td>
 <td><p>4</p></td>
 <td><p>Register region</p></td>
-<td><p>0x2040_0000~0x2069_00FF</p></td>
+<td><p>0x20400000~0x206900FF</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>MCU_DDR_AXI_FW</p></td>
+<td><p>4</p></td>
+<td><p>asil-d ddr</p></td>
+<td><p>0x40000000~0x7FFFFFFF</p></td>
 <td><p>Yes</p></td>
 </tr>
 </tbody>
@@ -631,14 +651,13 @@
 
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">E_NOT_OK</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Firewall_Init</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"SRAM Firewall already initialized</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">LogSync</span><span class="p">(</span><span class="s">"Firewall_region_full_set_test failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">E_NOT_OK</span><span class="p">;</span>
 <span class="p">}</span>
 
 <span class="n">region0_cfg</span><span class="p">.</span><span class="n">RegionStartAddr</span><span class="p">.</span><span class="n">Address_High</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">;</span>
 <span class="n">region0_cfg</span><span class="p">.</span><span class="n">RegionStartAddr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x3FE00000</span><span class="p">;</span>
 <span class="n">region0_cfg</span><span class="p">.</span><span class="n">RegionEndAddr</span><span class="p">.</span><span class="n">Address_High</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">;</span>
-<span class="n">region0_cfg</span><span class="p">.</span><span class="n">RegionEndAddr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x3FEF000</span><span class="p">;</span><span class="w"> </span><span class="c1">//4K align, actual is 0x3FEFFFF</span>
+<span class="n">region0_cfg</span><span class="p">.</span><span class="n">RegionEndAddr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x3FEFFFFF</span><span class="p">;</span>
 
 <span class="c1">// all master default map to REMAP_ID31, bit31 for REMAP_ID31 has read access</span>
 <span class="n">region0_cfg</span><span class="p">.</span><span class="n">ReadAttr</span><span class="p">.</span><span class="n">ID_Attr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x7FFFFFFF</span><span class="p">;</span>
@@ -705,7 +724,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

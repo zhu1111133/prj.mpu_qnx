@@ -22,6 +22,9 @@
 #include "threadhelper.hpp"
 #include "logcontext.hpp"
 
+/* PRQA S 2442,5003 EOF */
+// PRQA S 2872 EOF # 2872 data flow analysis: variable value may not be used
+
 namespace bosch
 {
 namespace bsw
@@ -46,6 +49,7 @@ AsyncLogWriter::~AsyncLogWriter()
         m_thread->join();
         flushAll();
     }
+    // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
     }

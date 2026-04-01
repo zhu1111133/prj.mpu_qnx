@@ -36,7 +36,7 @@
     PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin:/app/bin
     # [+raw]
     LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci
-    [+keeplinked] procnto-smp-instr -v -mr
+    [+keeplinked] procnto-smp-instr -mr
 }
 
 [+script] .script = {
@@ -276,11 +276,7 @@ fi
 [uid=0 gid=0 perms=644] /lib/dll/mods-fdt-diag.so.sym=mods-fdt-diag.so.sym
 [uid=0 gid=0 perms=644] /lib/dll/mods-phy_fdt-diag.so=mods-phy_fdt-diag.so
 [uid=0 gid=0 perms=644] /lib/dll/mods-phy_fdt-diag.so.sym=mods-phy_fdt-diag.so.sym
-#/lib/dll/mods-realtek.so=../../../install/aarch64le/lib/mods-realtek.so
 
-[uid=0 gid=0 perms=755] /sbin/dhcpcd-run-hooks=../../../install/aarch64le/bin/dhcpcd-run-hooks
-[uid=0 gid=0 perms=755] /sbin/dhcpcd-hooks/20-resolv.conf=../../../install/etc/dhcpcd-hooks/20-resolv.conf
-[uid=0 gid=0 perms=755] /sbin/prepare_dhcpcd=../../../install/etc/eth/prepare_dhcpcd.sh
 [uid=0 gid=0 perms=755] /sbin/eth_ip_cfg=../../../install/etc/eth/eth_ip_cfg.sh
 [uid=0 gid=0 perms=755] /sbin/start_sshd=../../../install/etc/eth/ssh-server.sh
 [uid=0 gid=0 perms=755] /sbin/eth_ready=../../../install/etc/eth/eth_ready.sh
@@ -301,7 +297,6 @@ fi
 [uid=0 gid=0 perms=644] /lib/libgpio_client.so.1=../../../install/aarch64le/lib/libgpio_client.so.1
 [uid=0 gid=0 perms=755] /usr/sbin/ptpd2=ptpd2
 
-[uid=0 gid=0 perms=644] /etc/dhcpcd.conf=../../../install/etc/dhcpcd.conf
 [uid=0 gid=0 perms=644] /etc/hosts=../../../install/etc/hosts
 [uid=0 gid=0 perms=644] /etc/netconfig=../../../install/etc/netconfig
 [uid=0 gid=0 perms=644] /etc/protocols=../../../install/etc/protocols
@@ -329,8 +324,8 @@ fi
 ################################################################################################
 [uid=0 gid=0 perms=0755] /usr/sbin/sshd=sshd
 
-[uid=0 gid=0 perms=0755] /usr/libexec/sftp-server=${QNX_TARGET}/${PROCESSOR}/usr/libexec/sftp-server
-[uid=0 gid=0 perms=0755] /usr/libexec/sshd-session=${QNX_TARGET}/${PROCESSOR}/usr/libexec/sshd-session
+[uid=0 gid=0 perms=0755] /usr/libexec/sftp-server=${QNX_TARGET}/aarch64le/usr/libexec/sftp-server
+[uid=0 gid=0 perms=0755] /usr/libexec/sshd-session=${QNX_TARGET}/aarch64le/usr/libexec/sshd-session
 
 [uid=0 gid=0 perms=0755] /usr/bin/scp=scp
 [uid=0 gid=0 perms=0755] /usr/bin/ssh=ssh
@@ -480,7 +475,7 @@ ldqnx-64.so.2=ldqnx-64.so.2
 /usr/lib/libcurl.so.12=libcurl.so.12
 /usr/lib/libcares.so.8=libcares.so.8
 
-[+optional] /lib/libfsnotify.so=libfsnotify.so
+/lib/libfsnotify.so=libfsnotify.so
 libcatalog.so
 libcatalog.so.1
 libxml2.so.2
@@ -510,7 +505,8 @@ libiconv.so.1
 [uid=0 gid=0 perms=755] /usr/sbin/reboot_ipc=reboot_ipc
 [uid=0 gid=0 perms=644] /lib/libhb_shutdown.so=libhb_shutdown.so
 [uid=0 gid=0 perms=644] /lib/libhb_powman.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhb_powman.so.1
-[uid=0 gid=0 perms=755] /sbin/hb_powman=${DEPLOY_ROOTFS_DIR}/sbin/hb_powman
+[uid=0 gid=0 perms=755] /usr/sbin/hb_powman_bridge=hb_powman_bridge
+[uid=0 gid=0 perms=755] /usr/sbin/hb_powman_server=hb_powman_server
 
 [type=link] /usr/sbin/reboot=/usr/sbin/hb_reboot
 [type=link] /usr/sbin/poweroff=/usr/sbin/hb_reboot
@@ -533,7 +529,8 @@ libiconv.so.1
 /bin/pidin=pidin
 /bin/slay=slay
 /bin/slog2info=slog2info
-/bin/ps=ps
+[uid=0 gid=0 perms=755] /bin/rawps=${QNX_TARGET}/aarch64le/bin/ps
+[uid=0 gid=0 perms=755] /bin/ps=../../../install/aarch64le/bin/hbps
 /bin/slogger2=slogger2
 /bin/sync=sync
 /bin/umount=umount
@@ -569,11 +566,9 @@ libiconv.so.1
 /sbin/mkqnx6fs=mkqnx6fs
 /sbin/chkqnx6fs=chkqnx6fs
 /sbin/devb-ram=devb-ram
-/usr/bin/tftp_client=tftp_client
 /usr/bin/iperf3=iperf3
 
 /bin/devmem=devmem
-/bin/loglevel_util=loglevel_util
 /bin/uptime=uptime
 
 

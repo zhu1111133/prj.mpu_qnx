@@ -31,7 +31,8 @@
 #include <sys/slogcodes.h>
 #include <aarch64/inline.h>
 #include <pthread.h>
-
+#include <time.h>
+#include <signal.h>
 #define DMA_ADDR_T_DEFINED
 
 #include "slogf.h"
@@ -514,6 +515,7 @@ static void *dwc_dma_channel_attach(const char* const optstring, const struct si
 				chn_info_ptr = NULL;
 				break;
 			}
+			//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 			sprintf(thread_name, "mdma_ist_%u", chn_info_ptr->chn_number);
 			pthread_setname_np(id,thread_name);
 		}
@@ -579,11 +581,19 @@ static void* dwc_dma_channel_attach_smmu(const char* const optstring, const stru
  */
 static void dwc_dma_channel_release(void* const handle)
 {
+	int ret;
 	// Disable channel
-	dwc_dma_xfer_abort(handle); 
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+	ret = dwc_dma_xfer_abort(handle);
 	// Free channel resources
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-	chan_free_resources(handle);
+	if (ret == 0) {
+		chan_free_resources(handle);
+	} else {
+		dwc_dma_slogf(SLOG2_ERROR, "Fail to free chan resources due to dma abort failed\n");
+	}
 }
 
 /**
@@ -1010,6 +1020,7 @@ static int dwc_dma_setup_xfer(void* const handle, const dma_transfer_t* const ti
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS] ## violation reason SYSSW_V_10.6_01
 	dmac->ch[cidx].blk_ts = tinfo->xfer_bytes / (tinfo->xfer_unit_size / PER_BURST_BYTES) / (data_width / 8) - 1;
+	__sync_synchronize();
 	return (0);
 }
 
@@ -1032,9 +1043,42 @@ static int dwc_dma_xfer_start(void* const handle)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 	dwc_dmac_t* const dmac = dwc_dev->dmac_regs_base + (DWC_DMAC_SIZE * didx);
+	__sync_synchronize();
 	dmac->dmac_cfg |= ENABLE_DMAC_INT;     //enable dmc and global interrupt
 	dmac->dmac_ch_en = (ENABLE_CH_EN | ENABLE_CH_EN_WRITE) << cidx;     //writing
 	return (0);
+}
+
+/**
+ * Sleep us
+ *
+ * @param us time to sleep
+ * @retval  0  Success.
+ * @retval  -1 In case of any other error.
+ */
+static inline int dwc_dma_sleep_us(unsigned us)
+{
+    struct timespec req;
+
+    const unsigned sec_u = us / 1000000U;
+    const unsigned rem_u = us % 1000000U;
+
+    const uint64_t nsec_u64 = (uint64_t)rem_u * 1000ULL;
+
+    req.tv_sec  = (time_t)sec_u;
+    req.tv_nsec = (long)nsec_u64;
+
+    while (nanosleep(&req, &req) == -1) {
+        if (errno == EINTR) {
+            return -1;
+        }
+
+        if (errno != EAGAIN) {
+            return -1;
+        }
+    }
+
+    return 0;
 }
 
 /**
@@ -1048,6 +1092,7 @@ static int dwc_dma_xfer_start(void* const handle)
  */
 static int dwc_dma_xfer_abort(void* const handle)
 {
+	int i = 0 ;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	const chn_info_t* const chn_info_ptr = handle;
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -1059,11 +1104,23 @@ static int dwc_dma_xfer_abort(void* const handle)
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 	dwc_dmac_t* const dmac = dwc_dev->dmac_regs_base + (DWC_DMAC_SIZE * didx);
 	dmac->dmac_ch_en = (DISABLE_CH | ENABLE_CH_EN_WRITE) << cidx;     //writing to disable
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if ((dmac->dmac_ch_en & (ENABLE_CH_EN << cidx)) != 0) {
-		return (-1);
+
+	for (i = 0; i < 100; i++) {
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		if ((dmac->dmac_ch_en & (ENABLE_CH_EN << cidx)) == 0) {
+			return (0);
+		}
+
+		if (dwc_dma_sleep_us(10) != 0) {
+			dwc_dma_slogf(SLOG2_WARNING, "dwc_dma_xfer_abort interrupted by signal\n");
+			errno = EINTR;
+			return (-1);
+ 		}
 	}
-	return (0);
+
+	dwc_dma_slogf(SLOG2_ERROR, "dwc_dma_xfer_abort tiemout\n");
+	errno = ETIMEDOUT;
+	return (-1);
 }
 
 /**

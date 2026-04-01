@@ -6,4 +6,4 @@ IVT和XSPICP打包方法
 .. toctree::
    :caption: Contents:
 
-   ./j6_ivt_xspicp_qnx.rst
+   ./j6_ivt_xspicp.rst

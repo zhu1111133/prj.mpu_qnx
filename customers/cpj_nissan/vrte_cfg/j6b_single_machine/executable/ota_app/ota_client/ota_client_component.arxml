@@ -88,27 +88,6 @@
               <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
             </P-PORT-PROTOTYPE>
             <P-PORT-PROTOTYPE>
-              <SHORT-NAME>PP_DID_F194</SHORT-NAME>
-              <DESC>
-                <L-2 L="FOR-ALL">Port for DID F194</L-2>
-              </DESC>
-              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
-            </P-PORT-PROTOTYPE>
-            <P-PORT-PROTOTYPE>
-              <SHORT-NAME>PP_DID_F195</SHORT-NAME>
-              <DESC>
-                <L-2 L="FOR-ALL">Port for DID F195</L-2>
-              </DESC>
-              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
-            </P-PORT-PROTOTYPE>
-            <P-PORT-PROTOTYPE>
-              <SHORT-NAME>PP_DID_F012</SHORT-NAME>
-              <DESC>
-                <L-2 L="FOR-ALL">Port for DID F012</L-2>
-              </DESC>
-              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
-            </P-PORT-PROTOTYPE>
-            <P-PORT-PROTOTYPE>
               <SHORT-NAME>PP_DID_F0A0</SHORT-NAME>
               <DESC>
                 <L-2 L="FOR-ALL">Port for DID F0A0</L-2>

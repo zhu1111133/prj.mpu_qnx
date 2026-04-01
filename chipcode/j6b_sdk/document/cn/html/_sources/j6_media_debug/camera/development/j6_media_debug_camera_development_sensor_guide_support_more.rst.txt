@@ -219,7 +219,7 @@ DES上GPIO配置
 
 ..
 
-目前OVX8B/AR0820使用96718，OVX8D/IMX623使用96718，可以通过json内trig_pin字段，快速选择对应MFPx。
+目前OVX8B/AR0820使用96712，OVX8D/IMX623使用96718，可以通过json内trig_pin字段，快速选择对应MFPx。
 
 SER上GPIO配置
 ````````````````
@@ -234,7 +234,7 @@ SER侧则需关注与Sensor的FSYNC连接的MFPx: 即上文 :ref:`模组硬件�
 
    uint32_t max9295_trigger_setting[] = {
 
-       0x02D3, 0xf4, // 1M,High prio,Jitter,ouput 1,GMSL2 rx,ouput en
+       0x02D3, 0xf4, // 1M,High prio,Jitter,output 1,GMSL2 rx,output en
 
        0x02D4, 0x67, // pullup,push-pull,id = 7
 

@@ -197,21 +197,21 @@ static struct brate_table_t __maybe_unused val_ddlcal_ddl_coarse_bank[] = {
 #endif
 
 /* Refer to Table A-2 DDL and Deskew Algorithm Settings*/
-static struct brate_table_t __maybe_unused val_hs_rx_3_fjump_deskew_reg[] = {
-	{4500,	4500, 2},
-	{4000,	4499, 2},
-	{3600,	3999, 2},
-	{3230,	3599, 3},
-	{3000,	3229, 2},
-	{2700,	2999, 2},
-	{2455,	2699, 3},
-	{2250,	2454, 3},
-	{2077,	2249, 3},
-	{1929,	2076, 3},
-	{1800,	1928, 3},
-	{1688,	1799, 4},
-	{1588,	1687, 4},
-	{1501,	1587, 4},
+static struct brate_table_t __maybe_unused val_hs_rx_2_window_size_deskew_reg[] = {
+	{4500,	4500, 4},
+	{4000,	4499, 5},
+	{3600,	3999, 5},
+	{3230,	3599, 6},
+	{3000,	3229, 5},
+	{2700,	2999, 5},
+	{2455,	2699, 6},
+	{2250,	2454, 6},
+	{2077,	2249, 7},
+	{1929,	2076, 7},
+	{1800,	1928, 8},
+	{1688,	1799, 8},
+	{1588,	1687, 9},
+	{1501,	1587, 9},
 	{0,	1500, VAL_NA}, /*ignore this lower or equal to 1500*/
 };
 
@@ -521,10 +521,10 @@ static struct brate_cfg_table_t dphy_brate_tbl[] = {
 		ARRAY_INFO(val_oa_lane_n_hsrx_cdphy_sel_fast)},
 	{MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE4_CTRL_2_8_F_OA_LANE4_HSRX_CDPHY_SEL_FAST,
 		ARRAY_INFO(val_oa_lane_n_hsrx_cdphy_sel_fast)},
-	{MIPI_RX_R_CORE_DIG_DLANE_0_RW_HS_RX_3_F_HS_RX_3_FJUMP_DESKEW_REG, ARRAY_INFO(val_hs_rx_3_fjump_deskew_reg)},
-	{MIPI_RX_R_CORE_DIG_DLANE_1_RW_HS_RX_3_F_HS_RX_3_FJUMP_DESKEW_REG, ARRAY_INFO(val_hs_rx_3_fjump_deskew_reg)},
-	{MIPI_RX_R_CORE_DIG_DLANE_2_RW_HS_RX_3_F_HS_RX_3_FJUMP_DESKEW_REG, ARRAY_INFO(val_hs_rx_3_fjump_deskew_reg)},
-	{MIPI_RX_R_CORE_DIG_DLANE_3_RW_HS_RX_3_F_HS_RX_3_FJUMP_DESKEW_REG, ARRAY_INFO(val_hs_rx_3_fjump_deskew_reg)},
+	{MIPI_RX_R_CORE_DIG_DLANE_0_RW_HS_RX_2_F_HS_RX_2_WINDOW_SIZE_DESKEW_REG, ARRAY_INFO(val_hs_rx_2_window_size_deskew_reg)},
+	{MIPI_RX_R_CORE_DIG_DLANE_1_RW_HS_RX_2_F_HS_RX_2_WINDOW_SIZE_DESKEW_REG, ARRAY_INFO(val_hs_rx_2_window_size_deskew_reg)},
+	{MIPI_RX_R_CORE_DIG_DLANE_2_RW_HS_RX_2_F_HS_RX_2_WINDOW_SIZE_DESKEW_REG, ARRAY_INFO(val_hs_rx_2_window_size_deskew_reg)},
+	{MIPI_RX_R_CORE_DIG_DLANE_3_RW_HS_RX_2_F_HS_RX_2_WINDOW_SIZE_DESKEW_REG, ARRAY_INFO(val_hs_rx_2_window_size_deskew_reg)},
 	{MIPI_RX_R_CORE_DIG_DLANE_0_RW_HS_RX_6_F_HS_RX_6_MIN_EYE_OPENING_DESKEW_REG,
 		ARRAY_INFO(val_hs_rx_6_min_eye_opening_deskew_reg)},
 	{MIPI_RX_R_CORE_DIG_DLANE_1_RW_HS_RX_6_F_HS_RX_6_MIN_EYE_OPENING_DESKEW_REG,

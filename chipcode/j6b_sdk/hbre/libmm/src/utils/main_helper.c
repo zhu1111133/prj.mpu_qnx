@@ -3411,6 +3411,10 @@ BOOL SetMapData(int coreIdx, VideoEncConfig *encConfig,
 				     "%s Invalid roi parameters(mapSize=%d, mapVirtAddr=%p). "
 				     "The map address shouldn't be NULL and the size should be %d.\n",
 				     FILE_TAG, mapSize, mapVirtAddr, bufSize);
+#ifdef __QNX__
+                free(modeMapBuf);
+                free(customMapBuf);
+#endif
                 return FALSE;
 			} else {
             for (h = 0; h < MbHeight; h++) {
@@ -3504,6 +3508,11 @@ BOOL SetMapData(int coreIdx, VideoEncConfig *encConfig,
 					"%s Invalid roi parameters(mapSize=%d, mapVirtAddr=%p). "
 					"The map address shouldn't be NULL and the size should be %d.\n",
 					FILE_TAG, mapSize, mapVirtAddr, bufSize);
+#ifdef __QNX__
+                free(lambdaMapBuf);
+                free(modeMapBuf);
+                free(customMapBuf);
+#endif
                 return FALSE;
 			} else {
             for (h = 0; h < ctuMapHeightCnt; h++) {

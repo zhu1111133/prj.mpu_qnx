@@ -8,6 +8,7 @@ include $(MKFILES_ROOT)/qmacros.mk
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 LIBS += of regmap slog2 qh
+LDFLAGS += -N32K
 
 WARNING_SET = -Wno-format
 CCFLAGS = -g -DREGMAP_QNX $(WARNING_SET)

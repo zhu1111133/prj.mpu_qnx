@@ -972,10 +972,10 @@
                                 <SD GID="actionListTimeout">30</SD>
                                 <SD GID="safeMemoryInMB">5</SD>
                                 <SD GID="loadDiagMonitorIf">false</SD>
-								<SD GID="loadEcuResetIf">true</SD>
+                                <SD GID="loadEcuResetIf">false</SD>
                                 <SD GID="loadUpdateAllowedIfAndUpdateRequestIf">false</SD>
                                 <SD GID="loadNetworkStateIf">false</SD>
-								<SD GID="loadPhmRecoveryIf">true</SD>
+                                <SD GID="loadPhmRecoveryIf">true</SD>
                               </SDG>
                               <SDG GID="StateMachineDefinitions">
                                 <SDG-CAPTION>
@@ -1422,8 +1422,8 @@
                               <SDG-CAPTION>
                                 <SHORT-NAME>DIA_0</SHORT-NAME>
                               </SDG-CAPTION>
-                              <SD GID="doIpProtocolVersion">3</SD>
-                              <SD GID="ethernetName">dwceqos0</SD>
+                              <SD GID="doIpProtocolVersion">2</SD>
+                              <SD GID="ethernetName">vlan2</SD>
                               <SD GID="oemSpecificRoutingActivationResponseBytesUsed">true</SD>
                               <SD GID="vin">0</SD>
                               <SD GID="tcpBufferSize">2097172</SD>
@@ -1448,7 +1448,7 @@
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
                                 <SD GID="priority">1</SD>
-                                <SD GID="sourceAddress">3713</SD>
+                                <SD GID="sourceAddress">4096</SD>
                               </SDG>
                               <SDG GID="DoIpServerThread">
                                 <SDG-CAPTION>
@@ -1463,15 +1463,15 @@
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
                                 <SD GID="priority">2</SD>
-                                <SD GID="sourceAddress">3585</SD>
+                                <SD GID="sourceAddress">4097</SD>
                               </SDG>
                             </SDG>
                           </SDG>
                         </SDGS>
                       </ADMIN-DATA>
-                      <EID>2548291338251</EID>
-                      <GID>0</GID>
-                      <LOGICAL-ADDRESS>1024</LOGICAL-ADDRESS>
+                      <EID>2505430597728</EID>
+                      <GID>2505430597680</GID>
+                      <LOGICAL-ADDRESS>4410</LOGICAL-ADDRESS>
                       <MAX-REQUEST-BYTES>2097172</MAX-REQUEST-BYTES>
                       <NETWORK-INTERFACES>
                         <DO-IP-NETWORK-CONFIGURATION>
@@ -1492,9 +1492,9 @@
                           <START-ADDRESS>57344</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
                         <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>1024</END-ADDRESS>
+                          <END-ADDRESS>4410</END-ADDRESS>
                           <REQUEST-TYPE>PHYSICAL</REQUEST-TYPE>
-                          <START-ADDRESS>1024</START-ADDRESS>
+                          <START-ADDRESS>4410</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
                         <DO-IP-REQUEST-CONFIGURATION>
                           <END-ADDRESS>58368</END-ADDRESS>
@@ -1561,7 +1561,7 @@
                         </DLT-CONTEXT-REF-CONDITIONAL>
                       </CONTEXTS>
                     </DLT-APPLICATION>
-					<DLT-APPLICATION>
+                    <DLT-APPLICATION>
                       <SHORT-NAME>DltApplication_CRYP</SHORT-NAME>
                       <APPLICATION-DESCRIPTION>Crypto Daemon</APPLICATION-DESCRIPTION>
                       <APPLICATION-ID>CRYP</APPLICATION-ID>
@@ -1725,7 +1725,7 @@
                               <SHORT-NAME>FlexibleSafety_MD_NetworkEndpoint</SHORT-NAME>
                               <NETWORK-ENDPOINT-ADDRESSES>
                                 <IPV-4-CONFIGURATION>
-                                  <IPV-4-ADDRESS>10.44.0.28</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS>172.16.2.60</IPV-4-ADDRESS>
                                   <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
                                   <NETWORK-MASK>255.255.255.0</NETWORK-MASK>
                                 </IPV-4-CONFIGURATION>

@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="2. 媒体接口" href="../media_api/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -408,6 +408,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -474,9 +488,9 @@
 <span class="cm"> * @ASIL{B}</span>
 <span class="cm"> * @brief Report event</span>
 <span class="cm"> *</span>
-<span class="cm"> * @param[in] module_id:(range: 0x1FFF - 0xFFFF)</span>
+<span class="cm"> * @param[in] module_id:(range: 0x0FFF - 0xFFFF)</span>
 <span class="cm"> * @param[in] event_id: (range: 1 - 0xFFFF)</span>
-<span class="cm"> * @param[in] event_status; EventStaFixed : error recovery, EventStaFail : error happened</span>
+<span class="cm"> * @param[in] event_status: EventStaFixed(error recovery), EventStaFail(error happened)</span>
 <span class="cm"> * @param[out] None</span>
 <span class="cm"> *</span>
 <span class="cm"> * @retval =0: mean succ!</span>
@@ -497,9 +511,9 @@
 <span class="cm"> * @ASIL{B}</span>
 <span class="cm"> * @brief Report event with payload</span>
 <span class="cm"> *</span>
-<span class="cm"> * @param[in] module_id:(range: 0x1FFF - 0xFFFF)</span>
+<span class="cm"> * @param[in] module_id:(range: 0x0FFF - 0xFFFF)</span>
 <span class="cm"> * @param[in] event_id: (range: 1 - 0xFFFF)</span>
-<span class="cm"> * @param[in] event_status; EventStaFixed : error recovery, EventStaFail : error happened</span>
+<span class="cm"> * @param[in] event_status: EventStaFixed(error recovery), EventStaFail(error happened)</span>
 <span class="cm"> * @param[in] payload: payload info</span>
 <span class="cm"> * @param[out] None</span>
 <span class="cm"> *</span>
@@ -526,10 +540,10 @@
 <p>【函数声明】</p>
 <p>int32_t hb_diag_send_event(uint16_t module_id, uint16_t event_id, uint8_t event_status);</p>
 <p>【功能描述】</p>
-<p>接口是为应用层程序提供上报诊断信息的接口；</p>
+<p>接口是为应用层程序提供上报诊断信息使用；</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] module_id：模块id，客户模块id使用范围：0x1FFF - 0xFFFF。</p></li>
+<li><p>[IN] module_id：模块id，客户模块id使用范围：0x0FFF - 0xFFFF。</p></li>
 <li><p>[IN] event_id： 事件id，客户事件id使用范围：1 - 0xFFFF。</p></li>
 <li><p>[IN] event_status：诊断事件故障状态，EventStaFail（故障产生）/EventStaFixed（故障恢复或正常）。</p></li>
 </ul>
@@ -542,7 +556,6 @@
 <span class="mi">-2</span><span class="w"> </span><span class="cm">/* invalid fchm code */</span>
 <span class="mi">-3</span><span class="w"> </span><span class="cm">/* open fd failed */</span>
 <span class="mi">-4</span><span class="w"> </span><span class="cm">/* ioctl failed */</span>
-<span class="mi">-9</span><span class="w"> </span><span class="cm">/* payload is null */</span>
 </pre></div>
 </div>
 <p>【示例代码】</p>
@@ -564,7 +577,7 @@
 <p>该接口是为应用层程序提供上报携带重要payload诊断信息使用；</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] module_id：模块id，客户模块id使用范围：0x1FFF - 0xFFFF。</p></li>
+<li><p>[IN] module_id：模块id，客户模块id使用范围：0x0FFF - 0xFFFF。</p></li>
 <li><p>[IN] event_id： 事件id，客户事件id使用范围：1 - 0xFFFF。</p></li>
 <li><p>[IN] event_status：诊断事件故障状态，EventStaFail（故障产生）/EventStaFixed（故障恢复或正常）。</p></li>
 <li><p>[IN] payload：诊断事件附加重要payload信息，由用户自定义填充。</p></li>

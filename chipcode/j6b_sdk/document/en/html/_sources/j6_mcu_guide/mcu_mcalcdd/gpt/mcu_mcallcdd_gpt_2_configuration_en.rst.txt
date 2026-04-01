@@ -1125,7 +1125,7 @@ Parameter: GptHwChannel
 | **Dependency**   | None                           |     |                |
 +------------------+--------------------------------+-----+----------------+
 
-Container: CommonPublishedInfomation
+Container: CommonPublishedInformation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Ar Release Major Version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

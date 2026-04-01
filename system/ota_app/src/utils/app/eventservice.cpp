@@ -23,6 +23,9 @@
 #include <sstream>
 #include <iomanip>
 
+// PRQA S 2872 EOF # 2872 data flow analysis: variable value may not be used
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw

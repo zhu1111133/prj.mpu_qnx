@@ -1,0 +1,19 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+
+Files: include/*
+       src/vpfhl/gdc/*
+       src/vpfhl/hb_vpfhl_interface.c
+       src/vpfhl/pym/*
+       src/vpfhl/sth/*
+       src/vpfhl/utils/*
+Copyright: 2019-2024, Horizon Robotics, Inc
+           2023, horizon
+License: LicenseRef-HorizonRoboticsProprietary
+
+License: LicenseRef-HorizonRoboticsProprietary
+Horizon Robotics, its affiliates and licensors retain all intellectual
+property and proprietary rights in and to this material, related
+documentation and any modifications thereto. Anyuse, rreproduction
+disclosure or distribution of this materialand reelated documentation
+without an express license agreement from Horizon Robotics or
+its affiliates is strictly prohibited.

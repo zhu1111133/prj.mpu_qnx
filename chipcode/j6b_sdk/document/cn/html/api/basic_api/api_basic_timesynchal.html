@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.10. IPC API" href="api_basic_ipcf/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -457,6 +457,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -533,16 +547,16 @@
 <section id="timesynchal-userspace-api">
 <h2 id="timesynchal-userspace-api"><span class="section-number">1.9.1. </span>TimesyncHal Userspace API说明<a class="headerlink" href="#timesynchal-userspace-api" title="Link to this heading">¶</a></h2>
 <p>应用背景：
-部分场景无法使用标准的gptp完成时间同步，如将MCU侧RTC时间同步到Acore 网卡phc clock等。此时需要基于pps秒脉冲的机制实现各个clock之间的时间同步。该机制依赖底软提供各个clock的若干硬件能力，如捕获pps时间戳、调频、调幅等。TimesyncHal负责提供上述能力。</p>
+部分场景无法使用标准的gPTP完成时间同步，如将MCU侧RTC时间同步到Acore 网卡PHC clock等。此时需要基于PPS秒脉冲的机制实现各个clock之间的时间同步。该机制依赖底软提供各个clock的若干硬件能力，如捕获PPS时间戳、调频、调相等。TimesyncHal负责提供上述能力。</p>
 <p>基本特性：</p>
 <ul class="simple">
-<li><p>覆盖的clock包括：网卡phc clock、RTC clock、os系统时间。</p></li>
-<li><p>覆盖的硬件能力包括： 设置pps源、捕获pps时间戳、获取当前时间、获取snapshot时间、调频、调相。</p></li>
-<li><p>不同clock硬件能力存在差别，如网卡phc具备上述所有硬件能力，rtc只支持读取snapshot时间和当前时间的功能，可通过API查询各个clock的硬件能力。</p></li>
+<li><p>覆盖的clock包括：网卡PHC clock、RTC clock、OS系统时间。</p></li>
+<li><p>覆盖的硬件能力包括： 设置PPS源、捕获PPS时间戳、获取当前时间、获取snapshot时间、调频、调相。</p></li>
+<li><p>不同clock硬件能力存在差别，如网卡PHC具备上述所有硬件能力，RTC只支持读取snapshot时间和当前时间的功能，可通过API查询各个clock的硬件能力。</p></li>
 <li><p>对所有clock硬件资源提供统一接口，从而屏蔽底层硬件差异，让用户专注于编写时间同步业务代码。</p></li>
 <li><p>提供对PPS接口操作的统一接口。</p></li>
 </ul>
-<p>注意，由于pps信号较多，为了防止混乱，当前时间同步软件的pps信号统一来自MCU侧phc或者rtc，因此timesynchal配置Acore网卡输出pps的功能暂不启用。用户可参考pps说明章节，配置网卡pps输出，用于曝光同步等功能。</p>
+<p>注意，由于PPS信号较多，为了防止混乱，当前时间同步软件的PPS信号统一来自MCU侧PHC或者RTC，因此timesynchal配置Acore网卡输出PPS的功能暂不启用。用户可参考 <a class="reference internal" href="../../j6_sysdev/timesync/j6_pps.html"><span class="doc">PPS说明</span></a> ，配置网卡PPS输出，用于曝光同步等功能。</p>
 </section>
 <section id="id1">
 <h2 id="id1"><span class="section-number">1.9.2. </span>TimesyncHal Userspace API介绍<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
@@ -660,8 +674,7 @@
 <p>【功能描述】</p>
 <p>微调clock的当前时间</p>
 <p>【示例代码】</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="n">freq</span><span class="p">;</span>
-<span class="n">timesyncClock</span><span class="w"> </span><span class="n">phc0_clock</span><span class="p">;</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">timesyncClock</span><span class="w"> </span><span class="n">phc0_clock</span><span class="p">;</span>
 <span class="k">enum</span><span class="w"> </span><span class="n">timesynClockID</span><span class="w"> </span><span class="n">phc_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CLOCK_PHC0_ID</span><span class="p">;</span>
 <span class="n">timesyncOpenClock</span><span class="p">(</span><span class="n">phc_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">);</span>
 <span class="n">timesyncAdjClockTime</span><span class="p">(</span><span class="o">&amp;</span><span class="n">phc0_clock</span><span class="p">,</span><span class="w"> </span><span class="n">offset</span><span class="p">);</span>
@@ -750,7 +763,7 @@
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] hb_clock: 由timesyncOpenClock获取的指针对象</p></li>
-<li><p>[IN] pps_source: pps触发源。支持类型参见 <a class="reference internal" href="#timesyncsnapshotsource"><span class="std std-ref">timesyncSnapshotSource</span></a></p></li>
+<li><p>[IN] pps_source: PPS触发源。支持类型参见 <a class="reference internal" href="#timesyncsnapshotsource"><span class="std std-ref">timesyncSnapshotSource</span></a></p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -804,7 +817,7 @@
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] hb_clock: 由timesyncOpenClock获取的指针对象</p></li>
-<li><p>[IN] enable: 是否发出pps</p></li>
+<li><p>[IN] enable: 是否发出PPS</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -812,7 +825,7 @@
 <li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#timesync-error-code"><span class="std std-ref">TimesyncHal Userspace API Error code</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
-<p>主动触发pps脉冲信号。注意：网卡已提供ethtool工具进行精细化的pps配置，此接口暂不启用，防止冲突。</p>
+<p>主动触发PPS脉冲信号。注意：网卡已提供ethtool工具进行精细化的PPS配置，此接口暂不启用，防止冲突。</p>
 <p>【示例代码】</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">timesyncClock</span><span class="w"> </span><span class="n">phc0_clock</span><span class="p">;</span>
 <span class="k">enum</span><span class="w"> </span><span class="n">timesynClockID</span><span class="w"> </span><span class="n">phc_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CLOCK_PHC0_ID</span><span class="p">;</span>
@@ -830,7 +843,7 @@
 <p>int32_t timesyncOpenPPS(const char *path, timesyncPPS *hb_pps);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] path: 指定打开的pps名称</p></li>
+<li><p>[IN] path: 指定打开的PPS名称</p></li>
 <li><p>[OUT] hb_pps: timesyncPPS指针对象</p></li>
 </ul>
 <p>【返回值】</p>
@@ -839,7 +852,7 @@
 <li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#timesync-error-code"><span class="std std-ref">TimesyncHal Userspace API Error code</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
-<p>根据用户传入的pps_path，打开pps并创建对应pps，存入hb_pps指针对象</p>
+<p>根据用户传入的pps_path，打开PPS并创建对应PPS，存入hb_pps指针对象</p>
 <p>【示例代码】</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timesyncOpenPPS</span><span class="p">(</span><span class="n">pps_path</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">hb_pps</span><span class="p">);</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -855,7 +868,7 @@
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] hb_pps: 由timesyncOpenPPS获取的hb_pps指针对象</p></li>
-<li><p>[OUT] infobuf: pps中断触发，返回infobuf指针对象</p></li>
+<li><p>[OUT] infobuf: PPS中断触发，返回infobuf指针对象</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -863,7 +876,7 @@
 <li><p>失败：异常为负值错误码，参考 <a class="reference internal" href="#timesync-error-code"><span class="std std-ref">TimesyncHal Userspace API Error code</span></a></p></li>
 </ul>
 <p>【功能描述】</p>
-<p>睡眠等待pps信号到来，并将pps中断到来时的os系统时间存入infobuf</p>
+<p>睡眠等待PPS信号到来，并将PPS中断到来时的OS系统时间存入infobuf</p>
 <p>【示例代码】</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timesyncFetchPPS</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hb_pps</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">infobuf</span><span class="p">);</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -928,14 +941,23 @@
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">enum</span><span class="w"> </span><span class="n">timesynClockType</span><span class="w"> </span><span class="p">{</span>
 <span class="w"> </span><span class="n">CLOCK_SYS</span><span class="p">,</span>
 <span class="w"> </span><span class="n">CLOCK_PHC</span><span class="p">,</span>
-<span class="w"> </span><span class="n">CLOCK_PCIE</span><span class="p">,</span>
 <span class="w"> </span><span class="n">CLOCK_EXRTC_32000</span><span class="p">,</span>
 <span class="w"> </span><span class="n">CLOCK_EXRTC_32768</span><span class="p">,</span>
 <span class="w"> </span><span class="n">CLOCK_TYPE_RESERVED</span>
 <span class="p">};</span>
 </pre></div>
 </div>
-<div class="highlight-c notranslate" id="timesyncsnapshotsource"><span id="timesynclockid"></span><div class="highlight"><pre><span></span><span class="k">enum</span><span class="w"> </span><span class="n">timesyncSnapshotSource</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight-c notranslate" id="timesynclockid"><div class="highlight"><pre><span></span><span class="k">enum</span><span class="w"> </span><span class="n">timesynClockID</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="n">CLOCK_SYS_ID</span><span class="p">,</span>
+<span class="w">   </span><span class="n">CLOCK_PHC0_ID</span><span class="p">,</span>
+<span class="w">   </span><span class="n">CLOCK_PHC1_ID</span><span class="p">,</span>
+<span class="w">   </span><span class="n">CLOCK_EXRTC_32000_ID</span><span class="p">,</span>
+<span class="w">   </span><span class="n">CLOCK_EXRTC_32768_ID</span><span class="p">,</span>
+<span class="w">   </span><span class="n">CLOCK_ID_RESERVED</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<div class="highlight-c notranslate" id="timesyncsnapshotsource"><div class="highlight"><pre><span></span><span class="k">enum</span><span class="w"> </span><span class="n">timesyncSnapshotSource</span><span class="w"> </span><span class="p">{</span>
 <span class="w">   </span><span class="n">SNAPSHOT_SOURCE_RTC</span><span class="p">,</span>
 <span class="w">   </span><span class="n">SNAPSHOT_SOURCE_GPS_PPS</span><span class="p">,</span>
 <span class="w">   </span><span class="n">SNAPSHOT_SOURCE_LIDAR</span><span class="p">,</span>

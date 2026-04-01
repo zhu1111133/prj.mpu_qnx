@@ -1,4 +1,4 @@
-J6X FUSA错误集成策略
+J6X FuSa错误集成策略
 ===============================
 
 J6X Mapping Module ID平台化解决方案介绍
@@ -13,35 +13,35 @@ J6X 错误等级定义
 
 目前将所有芯片错误分类为两个等级：
 
-NCF (Non-Critical Fault)：安全相关错误，错误发生时需要处理或恢复。如果不及时处理或恢复，NCF错误可能会导致CF错误，对于直接违反安全目标相关的错误，应考虑 FTTI，即错误发生到错误恢复的时间满足FTTI。错误升级策略和FTTI，错误处理策略等均由用户根据实际应用场景定义和设计。
+NCF （Non-Critical Fault）：安全相关错误，错误发生时需要处理或恢复。如果不及时处理或恢复，NCF错误可能会导致CF错误，对于直接违反安全目标相关的错误，应考虑 FTTI(Fault Tolerant Time Interval)，即错误发生到错误恢复的时间满足FTTI。错误升级策略、FTTI和错误处理策略等均由用户根据实际应用场景定义和设计。
 
-CF  (Critical Fault)：致命错误，安全相关的不可恢复错误。
+CF  （Critical Fault）：致命错误，安全相关的不可恢复错误。
 
 
 J6X 错误处理建议
 -------------------------------------
 
-错误处理建议请参考下一章节---Block &Module ID Mapping表格
+错误处理建议请参考下一章节：Block &Module ID Mapping表格
 
 
 Block &Module ID Mapping表格
 -------------------------------------
 
 表格中提供用户故障注入方法，用户基于故障注入方法进行标准交付。
-特别说明：客户量产时，需要将故障注入命令行禁止掉，防止故障注入在车辆运行中误触发。
+**特别说明：客户量产时，需要将故障注入命令行禁止掉，防止故障注入在车辆运行中误触发。**
 
 :download:`Moduleid_Mapping_list文档---点击下载 <./Moduleid_Mapping_list_j6b.pdf>`
 
 J6X Mapping Module ID Callback示例介绍
 ----------------------------------------
 
-每一个Mapping Module ID都会有一个Callback函数，Callback按照处理类型整体上分为CF和NCF两种，CF建议做SOC复位，NCF建议做记录。
+每一个Mapping Module ID都会有一个Callback函数，Callback按照处理类型整体上分为CF和NCF两种，CF建议做SoC复位，NCF建议做记录。
 
 .. hint::
 
     此处仅为Callback函数示例，客户拿到的函数内容可能改变，请以实际情况为准，此处不再更新。
 
-Main_MappedMipiRx0CfCustomHandle示例如下：
+ModuleMain_MappedMipiRx0CfCustomHandle示例如下：
 
 .. code:: c
     :linenos:
@@ -98,7 +98,7 @@ ModuleMain_MappedMaskfaultNcfCustomHandle示例如下：
         return (Std_ReturnType)E_OK;
     }
 
-ModuleMain_MappedMaskfaultNcfCustomHandle函数的payload信息会携带MappedModuleid与MappedEventid信息，payload信息说明如下:
+ModuleMain_MappedMaskfaultNcfCustomHandle函数的payload信息会携带MappedModuleId与MappedEventId信息，payload信息说明如下：
 
 +------------------------------------------------+-----------------------------------------------+
 | payload(Len=16)                                |       参数描述                                |
@@ -118,8 +118,8 @@ ModuleMain_MappedMaskfaultNcfCustomHandle函数的payload信息会携带MappedMo
 J6X透传诊断消息Callback示例介绍
 ----------------------------------------
 
-Acore用户程序可使用Acore提供的诊断接口上报诊断事件，MCU应用程序也可使用SafetyLib提供的接口上报诊断事件，但上报的诊断事件ModuleId范围必须为: 0x1FFF - 0xFFFF，否则将返回异常。
-这些上报的诊断消息会统一映射到ModuleMain_MappedCustomerNcfCustomHandle函数，用户可根据需要实现诊断消息处理。诊断消息提供最大16个字节的payload空间供用户使用，函数如下:
+Acore用户程序可使用Acore提供的诊断接口上报诊断事件，MCU应用程序也可使用SafetyLib提供的接口上报诊断事件，但上报的诊断事件ModuleId范围必须为: 0x0FFF - 0xFFFF，否则将返回异常。
+这些上报的诊断消息会统一映射到ModuleMain_MappedCustomerNcfCustomHandle函数，用户可根据需要实现诊断消息处理。诊断消息提供最大16个字节的payload空间供用户使用，函数如下：
 
 .. code:: c
     :linenos:

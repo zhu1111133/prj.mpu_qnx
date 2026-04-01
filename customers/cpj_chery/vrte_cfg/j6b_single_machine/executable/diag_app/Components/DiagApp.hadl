@@ -4,12 +4,98 @@ package RB.DiagApp namespace DiagApp {
     
     interface<DiagnosticDataIdentifierInterface> DataIdentifier_MyPort 
     {
-    	read(value of uint8_t)
+        read(value of uint8_t)
     }
     
+    /* doip customer did interface */
+    interface <DiagnosticDataIdentifierGenericInterface> DataIdentifierInterface
+
+    /* doip customer rid interface */
+    interface <DiagnosticRoutineGenericInterface> DiagnosticRoutineInterface
+
+    interface<DiagnosticEcuResetInterface>DiagnosticEcuResetInterface
+    interface<DiagnosticSecurityLevelInterface> DiagnosticSecurityLevelInterface
+    interface<DiagnosticGenericUdsInterface> DiagnosticGenericUdsInterface
+
     component DiagApp {
 
         provide pMyPort for DataIdentifier_MyPort
+
+        /*Port for Vehicle Manufacturer Calibration Data Part Number DID F031*/
+        provide PP_VehicleManufacturerCalibPN_F031_Data for DataIdentifierInterface
+        /*Port for Vehicle Manufacturer Calibration Version Number DID F032*/
+        provide PP_VehicleManufacturerCalibVersion_F032_Data for DataIdentifierInterface
+        /*Port for Vehicle Manufacturer ECU Software Version Number DID F189*/
+        provide PP_VehicleManufacturerECUSWVersion_F189_Data for DataIdentifierInterface
+        /*Port for Vehicle Manufacturer Logistic Software Part Number DID F013*/
+        provide PP_VehicleManufacturerLogisticSWPN_F013_Data for DataIdentifierInterface
+        /*Port for VIV DID F190*/
+        provide PP_VIN_F190_Data for DataIdentifierInterface
+        /*Port for Vehicle Configuration DID F011*/
+        provide PP_VehicleConfiguration_F011_Data for DataIdentifierInterface
+        /*Port for Active Diagnostic Session DID F186*/
+        provide PP_ActiveDiagnosticSession_F186_Data for DataIdentifierInterface
+        /*Port for ADCC parameter configuration1 DID 4000*/
+        provide PP_ADCCParamConfig1_4000_Data for DataIdentifierInterface
+        /*Port for ADCC parameter configuration2 DID 4080*/
+        provide PP_ADCCParamConfig2_4080_Data for DataIdentifierInterface
+        /*Port for Battery Voltage DID 4001*/
+        provide PP_BatteryVoltage_4001_Data for DataIdentifierInterface
+        /*Port for Vehicle Speed DID 4002*/
+        provide PP_VehicleSpeed_4002_Data for DataIdentifierInterface
+        /*Port for Odometer DID 4003*/
+        provide PP_Odometer_4003_Data for DataIdentifierInterface
+        /*Port for Global Real Time DID 4004*/
+        provide PP_GlobalRealTime_4004_Data for DataIdentifierInterface
+        /*Port for Production Mode DID 4005*/
+        provide PP_ProductionMode_4005_Data for DataIdentifierInterface   
+        /*Port for ETH Port Link Status DID 4008*/
+        provide PP_ETHPortLinkStatus_4008_Data for DataIdentifierInterface  
+        /*Port for Minimum SQI of the Ethernet Port DID 4009*/
+        provide PP_ETHPortMinSQI_4009_Data for DataIdentifierInterface 
+        /*Port for Current Port SQI DID 400B*/
+        provide PP_CurrentPortSQI_400B_Data for DataIdentifierInterface 
+        /*Port for Master/Slave Status DID 400C*/
+        provide PP_MasterSlaveStatus_400C_Data for DataIdentifierInterface 
+        /*Port for Test Mode Status DID 400D*/
+        provide PP_TestModeStatus_400D_Data for DataIdentifierInterface         
+        /*Port for System Supplier ECU Hardware Version Number DID F193*/
+        provide PP_SystemSupplierECUHWVersion_F193_Data for DataIdentifierInterface          
+        /*Port for System Supplier ECU Software Version Number DID F195*/
+        provide PP_SystemSupplierECUSWVersion_F195_Data for DataIdentifierInterface    
+        /*Port for ECU Serial Number DID F18C*/
+        provide PP_ECUSerialNumber_F18C_Data for DataIdentifierInterface    
+        /*Port for System Name DID F197*/
+        provide PP_SystemName_F197_Data for DataIdentifierInterface    
+        /*Port for Read EOL Parameter DID 4007*/
+        provide PP_ReadEOLParameter_4007_Data for DataIdentifierInterface   
+        /*Port for Read IOCAL Parameter DID 4C0F*/
+        provide PP_ReadIOCALParameter_4C0F_Data for DataIdentifierInterface 
+        /*Port for Read Config Code In Dataset DID 470B*/
+        provide PP_ConfigCodeInDataset_470B_Data for DataIdentifierInterface 
+        
+
+        /*Port for check programming preconditions rid 0203*/
+        provide PPortPrototype_Routine0203 for DiagnosticRoutineInterface
+        /*Port for EOL rid 4081*/
+        provide PPortPrototype_Routine4081 for DiagnosticRoutineInterface
+        /*Port for IOCAL rid 4084*/
+        provide PPortPrototype_Routine4084 for DiagnosticRoutineInterface
+        /*Port for Ethernet Cable Diag rid 4085*/
+        provide PPortPrototype_Routine4085 for DiagnosticRoutineInterface
+        /*Port for Master Slave Mode rid 4086*/
+        provide PPortPrototype_Routine4086 for DiagnosticRoutineInterface
+        /*Port for Ethernet Enable Test Mode rid 4087*/
+        provide PPortPrototype_Routine4087 for DiagnosticRoutineInterface        
+
+
+        provide PPortPrototype_EcuHardReset for DiagnosticEcuResetInterface
+        provide PPortPrototype_SecaLvl1 for DiagnosticSecurityLevelInterface
+        provide PPortPrototype_SecaLvl3 for DiagnosticSecurityLevelInterface
+        provide PPortPrototype_CustomService_0x19 for DiagnosticGenericUdsInterface
+        provide PPortPrototype_CustomService_0x14 for DiagnosticGenericUdsInterface
+        provide PPortPrototype_CustomService_0x28 for DiagnosticGenericUdsInterface
+        provide PPortPrototype_CustomService_0x85 for DiagnosticGenericUdsInterface
     }
 }
 

@@ -958,6 +958,7 @@ static int imx_sdhcx_bus_width(sdio_hc_t *const hc, const uint32_t width)
             break;
         case BUS_WIDTH_1:
         default:
+            //coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
             break;
     }
 
@@ -1715,6 +1716,7 @@ static int imx_sdhcx_hs_args(sdio_hc_t *hc)
                 }
                 break;
             default:
+                //coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
                 break;
         }
     }

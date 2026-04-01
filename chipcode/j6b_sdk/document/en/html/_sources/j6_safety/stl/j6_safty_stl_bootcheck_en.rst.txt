@@ -14,7 +14,7 @@ The hardware BIST operations on J6X are mainly divided into three stages, with e
 
 (3) CPU BIST.
 
-.. figure:: ./media_en/boot_j6b.jpg
+.. figure:: ./media_en/BOOT.png
    :align: center
    :alt:
 
@@ -27,12 +27,10 @@ At each power-on, error registers can be queried, and in case of failure, the er
 MAIN M/LBIST
 ---------------------------------------------------------
 
-This section contains various UBSYS BIST tests. Patterns are injected by software for testing, and if a BIST fails, the SOC will immediately restart.
+This section contains various SUBSYS BIST tests. Patterns are injected by software for testing, and if a BIST fails, the SoC will immediately restart.
 
 CPU BIST
 --------------------------------------------
 
 
-**R52P BIST**
-
-Integration Recommendation: the two MCU clusters on J6B are hardware lock-step which cannot be changed, ASIL-D is achieved by default. So no r52p bist integration needed.
+Integration Recommendation: the two MCU clusters on J6B are hardware lock-step which cannot be changed, ASIL-D is achieved by default. So there is no need to integrate this function.

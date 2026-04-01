@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.4.3. 配置说明" href="mcu_mcallcdd_dio_2_configuration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -497,6 +497,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -549,6 +556,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -595,14 +616,14 @@
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.4.2.1. </span>假设和限制<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>DIO并非每个port都有32个channel可供使用，DIO port、channel与硬件Pad Name的对应关系可在Other一节查看: <a class="reference internal" href="mcu_mcallcdd_dio_4_integration.html#dio"><span class="std std-ref">DIO对应关系</span></a>。</p></li>
+<li><p>DIO并非每个port都有32个channel可供使用，DIO port、channel与硬件Pad Name的对应关系可在集成指导-Other一节查看: <a class="reference internal" href="mcu_mcallcdd_dio_4_integration.html#dio"><span class="std std-ref">DIO对应关系</span></a>。</p></li>
 </ul>
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">3.4.2.2. </span>依赖<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>PORT：PORT模块用于初始化DIO需要使用的引脚。</p></li>
-<li><p>DET：DET模块DIO模块错误的监测与上报。</p></li>
+<li><p>DET：DET模块用于DIO模块错误的监测与上报。</p></li>
 <li><p>OS：操作系统模块用于获取模块所在运行核等信息。</p></li>
 <li><p>RESOURCE：通过RESOURCE模块获取芯片资源信息。</p></li>
 </ul>
@@ -627,7 +648,7 @@
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.4.2.3.2. </span>文件关系图<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image817.png" class="align-center" src="../../../_images/image817.png"/>
+<img alt="../../../_images/image814.png" class="align-center" src="../../../_images/image814.png"/>
 </section>
 </section>
 <section id="id7">
@@ -645,7 +666,7 @@
 <p>该模块工作在PORT驱动程序为此配置的引脚和端口上。因此，DIO驱动程序中没有配置和初始化此端口结构。</p>
 <p>下图说明了DIO驱动程序的功能，以及MCAL软件层中PORT驱动程序和DIO驱动的结构。</p>
 <p>如下结构图来自 AUTOSAR_SWS_DIODriver.pdf。</p>
-<img alt="../../../_images/image09.png" class="align-center" src="../../../_images/image09.png"/>
+<img alt="../../../_images/image013.png" class="align-center" src="../../../_images/image013.png"/>
 </section>
 </section>
 

@@ -43,12 +43,12 @@ https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.custom_bsp/topic/i2
 
 .. code:: bash
 
-   hardware/basesys-qnx/i2c/devctl.c  #QNX i2c-master 驱动接口注册
-   hardware/basesys-qnx/i2c/options.c #QNX i2c-master 驱动参数解析
-   hardware/basesys-qnx/i2c/wait.c    #QNX i2c-master 中断处理
-   hardware/basesys-qnx/i2c/hobot-j6i2c.c        #i2c 初始化以及接口定义
-   hardware/basesys-qnx/i2c/hobot-j6i2c-common.c #i2c 通用接口
-   hardware/basesys-qnx/i2c/hobot-j6i2c-master.c #i2c master control代码
+   hardware/basesys-qnx/i2c/j6/devctl.c  #QNX i2c-master 驱动接口注册
+   hardware/basesys-qnx/i2c/j6/options.c #QNX i2c-master 驱动参数解析
+   hardware/basesys-qnx/i2c/j6/wait.c    #QNX i2c-master 中断处理
+   hardware/basesys-qnx/i2c/j6/hobot-j6i2c.c        #i2c 初始化以及接口定义
+   hardware/basesys-qnx/i2c/j6/hobot-j6i2c-common.c #i2c 通用接口
+   hardware/basesys-qnx/i2c/j6/hobot-j6i2c-master.c #i2c master control代码
 
 
 **基地址说明**
@@ -71,22 +71,23 @@ https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.custom_bsp/topic/i2
 
    /*hbbin/qnxdts/hobot-j6b-soc.dtsi*/
       i2c0: i2c0 {
-         status = "okay";
-         compatible = "snps,designware-i2c";
-         #address-cells = <1>;
-         #size-cells = <0>;
-         reg = <0x0 0x25001000 0x0 0x1000>;
-         interrupts = <0 94 4>;
-         clocks = <&clk_18m>, <&clk_18m>;
-         clock-names = "i2c", "pclk";
-         clock-frequency = <100000>;
-         pinctrl-names = "default", "gpio";
-         pinctrl-0 = <&peri_i2c0>;
-         pinctrl-1 = <&peri_i2c0_gpio>;
-         scl-gpios = <&peri_gpio0 3 GPIO_ACTIVE_HIGH>;
-         sda-gpios = <&peri_gpio0 4 GPIO_ACTIVE_HIGH>;
-         i2c-gpios = <483 484>;
-         //i2c-sda-hold-time-ns = <300>;
+          status = "okay"; 
+          compatible = "snps,designware-i2c";
+          #address-cells = <1>;
+          #size-cells = <0>;
+          reg = <0x0 0x25001000 0x0 0x1000>;
+          interrupts = <GIC_SPI PERISYS_I2C_INTR_0 PERISYS_I2C_INTR_0_TRIG_TYPE>;
+          clocks = <&scmi_smc_clk CLK_IDX_I2C_CLK>;
+          clock-names = "apb_pclk";
+          clock-frequency = <400000>;
+          pinctrl-names = "default", "gpio";
+          pinctrl-0 = <&peri_i2c0>;
+          pinctrl-1 = <&peri_i2c0_gpio>;
+          scl-gpios = <&peri_gpio0 3 GPIO_ACTIVE_HIGH>;
+          sda-gpios = <&peri_gpio0 4 GPIO_ACTIVE_HIGH>;
+          i2c-gpios = <483 484>;
+          module-id = <ModuleId_I2c0>;
+          //i2c-sda-hold-time-ns = <300>;
       };
 
 **I2C使用**

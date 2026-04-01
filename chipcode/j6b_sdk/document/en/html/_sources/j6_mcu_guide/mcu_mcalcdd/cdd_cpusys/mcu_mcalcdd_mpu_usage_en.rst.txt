@@ -24,9 +24,8 @@ The following is an example of how to use the MPU:
 .. code:: c
 
     // Configure the start and end addresses of MPU region 0. Note that the lower 5 bits of the end address must be 0.
-    // The MPU hardware automatically appends 1 when determining the range,  
-    // so if the set address is 0xcdfffc0, the actual address used by the hardware for range checking will be 0xcdfffff.0xcdfffff
-    if (E_NOT_OK == MPU_SetRegionAddr(MPU_R52_EL1, 0, 0xc800000, 0xcdfffc0)){
+    // so the set end address is 0x400fffc0, the actual address used by the hardware for range checking will be 0x400fffff
+    if (E_NOT_OK == MPU_SetRegionAddr(MPU_R52_EL1, 0, 0x40000000, 0x400fffc0)){
         LogSync("set region0 addr failed\r\n");
         return;
     }
@@ -43,17 +42,17 @@ The following is an example of how to use the MPU:
 
     // Set **region 0** to **outer shareable**.
     if (E_NOT_OK == MPU_SetRegionShareability(MPU_R52_EL1, 0, SH_OUTER_SHAREABLE)) {
-        LogSync("set region0 outer shable failed\r\n");
+        LogSync("set region0 outer shareable failed\r\n");
         return;
     }
-    LogSync("set region outer shareble success\r\n");
+    LogSync("set region outer shareable success\r\n");
 
     // Set **region 0** to be executable, allowing code execution within the corresponding address space.
     if (E_NOT_OK == MPU_SetRegionExecutable(MPU_R52_EL1, 0, EXECUTABLE)) {
-        LogSync("set region0 excutable failed\r\n");
+        LogSync("set region0 executable failed\r\n");
         return;
     }
-    LogSync("set region0 excutable\r\n");
+    LogSync("set region0 executable\r\n");
 
     // Select the attribute index for **region 0**. 
     // The meaning of each attribute must be referenced from the values in the MAIR0/MAIR1 registers.

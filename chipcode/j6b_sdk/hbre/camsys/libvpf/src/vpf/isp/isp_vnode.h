@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2019 Horizon Robotics, Inc.
@@ -73,6 +74,8 @@ extern int32_t isp_vnode_open(vnode_entity_t *vnode);
 extern int32_t isp_vnode_close(vnode_entity_t *vnode);
 hbn_vnode_handle_t isp_vnode_init(void *isp);
 hbn_vnode_handle_t isp_vnode_cfg_init(void *root);
+extern int32_t clear_isp_stat_fd(vnode_entity_t *vnode);
+
 #ifdef __cplusplus
 #if __cplusplus
 }

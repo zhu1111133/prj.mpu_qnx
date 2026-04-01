@@ -61,10 +61,10 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="J6X Platform Underlying Software Interface Manual" href="../../../api/index.html" />
+    <link rel="next" title="4. J6X MCU sample" href="../../mcu_sample/index.html" />
     <link rel="prev" title="3.27. MCU Log User Manual" href="index.html" />
   
    
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -468,6 +468,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -481,7 +488,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -516,14 +523,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -653,12 +667,8 @@
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp"># Pseudo-code describes the main logic</span>
 <span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Log_Send_To_Acore</span><span class="p">(</span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">Num</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">        </span><span class="cp"># Initialize data pointer</span>
-<span class="w">        </span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">Ptr</span><span class="p">;</span>
-<span class="w">        </span><span class="cp"># Determine the remaining bytes to write</span>
-<span class="w">        </span><span class="n">uint32</span><span class="w"> </span><span class="n">Remaining</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Num</span><span class="p">;</span>
-<span class="w">        </span><span class="cp"># Initialize writable data size</span>
-<span class="w">        </span><span class="n">uint32</span><span class="w"> </span><span class="n">WriteSize</span><span class="p">;</span>
+<span class="w">        </span><span class="p">...</span>
+
 <span class="w">        </span><span class="cp"># Determine the starting write position</span>
 <span class="w">        </span><span class="n">uint32</span><span class="w"> </span><span class="n">Pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_LOG_WRITE_INDEX_REG</span><span class="p">))</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">MCU_LOG_SIZE</span><span class="p">;</span>
 
@@ -686,6 +696,9 @@
 <span class="w">                </span><span class="cp"># Update write index register data</span>
 <span class="w">                </span><span class="o">*</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_LOG_WRITE_INDEX_REG</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_LOG_WRITE_INDEX_REG</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">WriteSize</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">...</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_OK</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -703,7 +716,7 @@ Name</strong></p></td>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td><p>Std_ReturnType
 Log_Send_To_Acore(
-uint8* Data, uint32 Num
+uint8 *Data, uint32 Num
 )</p></td>
 <td></td>
 </tr>
@@ -783,7 +796,7 @@ via</strong></p></td>
 </section>
 <section id="acore-side-log-reading">
 <h3 id="acore-side-log-reading"><span class="section-number">3.27.1.3.3. </span>Acore Side Log Reading<a class="headerlink" href="#acore-side-log-reading" title="Link to this heading">¶</a></h3>
-<p>The logic on the Acore side is located in the Acore Linux kernel under hardware/basesys-common/remoteproc/hobot_mcu_remoteproc.c and is represented on the board side through the sysfs node /sys/class/remoteproc/remoteproc0/log.</p>
+<p>The Acore side logic is located in the hardware/basesys-common/remoteproc/hobot_mcu_remoteproc.c file of the Acore driver code. On the board side, it is reflected through the sysfs node /sys/class/remoteproc/remoteproc0/log.</p>
 <p>Acore refreshes the MCU-side logs to the sysfs node by calling the hobot_log_show function:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp"># Pseudo-code describes the main logic</span>
 <span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">hobot_log_show</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">device_attribute</span><span class="w"> </span><span class="o">*</span><span class="n">attr</span><span class="p">,</span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">)</span>
@@ -916,12 +929,12 @@ via</strong></p></td>
             </a>
           
           
-            <a href="../../../api/index.html" title="J6X Platform Underlying Software Interface Manual"
+            <a href="../../mcu_sample/index.html" title="4. J6X MCU sample"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> J6X Platform Underlying Software Interface Manual </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">4. </span>J6X MCU sample </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -939,7 +952,7 @@ via</strong></p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

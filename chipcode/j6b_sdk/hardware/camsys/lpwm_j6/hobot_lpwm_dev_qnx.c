@@ -35,7 +35,7 @@ int lpwm_chip_cdev_create(struct hobot_lpwm_ins *lpwm)
 
 	lpwm_cdev->lpwm = lpwm;
 	//lpwm_cdev->dev = lpwm->osctx.chip.dev;
-	snprintf(lpwm_cdev->name, sizeof(lpwm_cdev->name),
+	(void)snprintf(lpwm_cdev->name, sizeof(lpwm_cdev->name),
 		 "%s%d", LPWM_NAME, lpwm->dev_idx);
 
 	ret = qnx_drv_register_ops_unlocked(&lpwm_cdev->chip_cdev, lpwm_cdev->name, 0, &lpwm_cdev_ops);

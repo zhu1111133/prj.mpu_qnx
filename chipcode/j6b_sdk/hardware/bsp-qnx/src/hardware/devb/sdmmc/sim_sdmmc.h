@@ -92,24 +92,24 @@
 
 #define SDMMC_MAX_BUS					10
 
-#define SDMMC_MAX_HBA					8
+#define SDMMC_MAX_HBA					8u
 #define SDMMC_MAX_TARGET				8
 #define SDMMC_MAX_SG					128
 
 #define SDMMC_START_CCB_MAX				25			// max loops in sdmmc_start_ccb fcn
 
 #define SDMMC_TRIM_MAX_LBA				0xffffffff
-#define SDMMC_TIMEOUT_MS_TO_NS( _to )	( (uint64_t)( _to ) * 1000LL * 1000LL )
-#define SDMMC_TIMEOUT_S_TO_NS( _to )	( (uint64_t)( _to ) * 1000LL * 1000LL * 1000LL )
+#define SDMMC_TIMEOUT_MS_TO_NS( _to )	( (uint64_t)( _to ) * 1000UL * 1000UL )
+#define SDMMC_TIMEOUT_S_TO_NS( _to )	( (uint64_t)( _to ) * 1000UL * 1000UL * 1000UL )
 
-#define SDMMC_ADDR_ALIGNED( _addr, _align )		( ( ( _addr ) & ( ( typeof( _addr ) )( _align ) - 1 ) ) == 0 )
+#define SDMMC_ADDR_ALIGNED( _addr, _align )		( ( ( _addr ) & ( ( typeof( _addr ) )( _align ) - 1U ) ) == 0U )
 
 typedef struct _sdmmc_ctrl {
 	TAILQ_HEAD(,_sim_hba)	hlist;			// linked list of hba's
 
-#define SDMMC_CFLAG_SCAN		0x01		// auto detect interfaces
-#define SDMMC_CFLAG_ENUMERATING	0x02
-#define SDMMC_CFLG_ARGS_ERR		0x04		// flag to indicate arg processing error
+#define SDMMC_CFLAG_SCAN		0x01U		// auto detect interfaces
+#define SDMMC_CFLAG_ENUMERATING	0x02U
+#define SDMMC_CFLG_ARGS_ERR		0x04U		// flag to indicate arg processing error
 	uint32_t				cflags;
 	int						verbosity;
 	uint32_t				nhba;			// number of hba's
@@ -121,7 +121,7 @@ typedef struct _sdmmc_ctrl {
 	struct sdio_connection	*connection;
 } SDMMC_CTRL;
 
-#define SDMMC_TARGET_MAX				8
+#define SDMMC_TARGET_MAX				8U
 #define SDMMC_PARTITION_MAX				8
 
 typedef struct _sdmmc_partition {
@@ -148,21 +148,21 @@ typedef struct _sdmmc_target {
 typedef struct _sim_sdmmc_ext {
 	SIM_HBA					*hba;
 
-#define SDMMC_EFLAG_PRESENT				(1 << 0)
-#define SDMMC_EFLAG_TIMER				(1 << 1)
-#define SDMMC_EFLAG_BKOPS				(1 << 2)
-#define SDMMC_EFLAG_DEVNAME				(1 << 3)
-#define SDMMC_EFLAG_PARTITIONS			(1 << 4)	// create hw partitions
-#define SDMMC_EFLAG_ASSD_INIT			(1 << 5)
-#define SDMMC_EFLAG_ASSD_SEND_STOP		(1 << 6)
-#define SDMMC_EFLAG_DEV_BUSY			(1 << 7)
-#define SDMMC_EFLAG_CACHE				(1 << 8)
-#define SDMMC_EFLAG_PWROFF_NOTIFY		(1 << 9)
-#define SDMMC_EFLAG_BKOPS_AUTO			(1 << 10)	// Device BKOPS
-#define SDMMC_EFLAG_VCACHE_DIRTY		(1 << 11)
-#define SDMMC_EFLAG_RELWR				(1 << 12)	// Enable Reliable Writes
-#define SDMMC_EFLAG_POWMAN				(1 << 13)	// Attach to powerman for suspend/resume
-#define SDMMC_EFLAG_BS					(1 << 24)
+#define SDMMC_EFLAG_PRESENT				(1U << 0)
+#define SDMMC_EFLAG_TIMER				(1U << 1)
+#define SDMMC_EFLAG_BKOPS				(1U << 2)
+#define SDMMC_EFLAG_DEVNAME				(1U << 3)
+#define SDMMC_EFLAG_PARTITIONS			(1U << 4)	// create hw partitions
+#define SDMMC_EFLAG_ASSD_INIT			(1U << 5)
+#define SDMMC_EFLAG_ASSD_SEND_STOP		(1U << 6)
+#define SDMMC_EFLAG_DEV_BUSY			(1U << 7)
+#define SDMMC_EFLAG_CACHE				(1U << 8)
+#define SDMMC_EFLAG_PWROFF_NOTIFY		(1U << 9)
+#define SDMMC_EFLAG_BKOPS_AUTO			(1U << 10)	// Device BKOPS
+#define SDMMC_EFLAG_VCACHE_DIRTY		(1U << 11)
+#define SDMMC_EFLAG_RELWR				(1U << 12)	// Enable Reliable Writes
+#define SDMMC_EFLAG_POWMAN				(1U << 13)	// Attach to powerman for suspend/resume
+#define SDMMC_EFLAG_BS					(1U << 24)
 	_Uint32t				eflags;
 	_Uint8t					pwroff_notify;
 	_Uint8t					rsvd[7];
@@ -170,6 +170,7 @@ typedef struct _sim_sdmmc_ext {
 	CCB_SCSIIO				*nexus;
 	int						start_ccb_max;			// max loops in sdmmc_start_ccb fcn
 
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct sdio_device		*device;
 	sdio_device_instance_t	instance;
 	sdio_hc_info_t			hc_inf;
@@ -194,16 +195,16 @@ typedef struct _sim_sdmmc_ext {
 
 	_Uint32t				drvr_state;			// paused/running
 
-#define BKOPS_NC_TICKS							10
-#define BKOPS_IMPACTED_TICKS					5
+#define BKOPS_NC_TICKS							10U
+#define BKOPS_IMPACTED_TICKS					5U
 	_Uint32t				bkops_ticks;
-#define BKOPS_STATUS_OPERATIONS_NONE			0
-#define BKOPS_STATUS_OPERATIONS_NON_CRITICAL	1
-#define BKOPS_STATUS_OPERATIONS_IMPACTED		2
-#define BKOPS_STATUS_OPERATIONS_CRITICAL		3
-#define BKOPS_STATUS_OPERATIONS_INPROG			0x80000000
+#define BKOPS_STATUS_OPERATIONS_NONE			0U
+#define BKOPS_STATUS_OPERATIONS_NON_CRITICAL	1U
+#define BKOPS_STATUS_OPERATIONS_IMPACTED		2U
+#define BKOPS_STATUS_OPERATIONS_CRITICAL		3U
+#define BKOPS_STATUS_OPERATIONS_INPROG			0x80000000U
 	_Uint32t				bkops_status;
-#define SDMMC_TIME_BKOPS			( SDIO_TIME_DEFAULT	* 5 )
+#define SDMMC_TIME_BKOPS			( SDIO_TIME_DEFAULT	* 5U )
 
 	SDMMC_ASSD_PROPERTIES	assd_properties;
 	int						assd_active_sec_sys;
@@ -226,12 +227,14 @@ extern int sdmmc_sim_attach( CAM_ENTRY *centry );
 extern int sdmmc_sim_init( SIM_HBA *hba, int path );
 extern int sdmmc_sim_action( SIM_HBA *hba, CCB *ccbp );
 extern void *sdmmc_driver_thread( void *hdl );
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern void sdmmc_powman_disconnect( SIM_HBA *hba );
 extern int sdmmc_suspend( SIM_HBA *hba );
 extern int sdmmc_resume( SIM_HBA *hba );
 
 extern int sdmmc_bkops( SIM_HBA *hba, int tick );
 extern int sdmmc_bkops_cfg( SIM_HBA *hba, int op );
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int sdmmc_pwroff_notify( SIM_HBA *hba, uint8_t cfg );
 extern int sdmmc_sense( CCB_SCSIIO *ccb, uint8_t sense, uint8_t asc, uint8_t ascq );
 extern int sdmmc_unit_ready( SIM_HBA *hba, CCB_SCSIIO *ccb );
@@ -241,9 +244,13 @@ extern int sdmmc_card_register_devctl( SIM_HBA *hba, CCB_DEVCTL *ccb );
 extern int sdmmc_rw( SIM_HBA *hba, SDMMC_PARTITION *part, uint32_t flgs, uint64_t addr, uint32_t dlen, sdio_sge_t *sgl, uint32_t sgc, void *mhdl, uint32_t timeout );
 extern int sdmmc_read_write( SIM_HBA *hba, CCB_SCSIIO *ccb, int flgs );
 extern int sdmmc_reset( SIM_HBA *hba );
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int sim_bs_partition_config( SIM_HBA *hba );
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int sim_bs_devctl( SIM_HBA *hba, CCB_DEVCTL *ccb );
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int sim_bs_pass_through( SIM_HBA *hba, CCB_SCSIIO *ccb );
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int sim_bs_dev_cfg( SIM_HBA *hba );
 
 // sim_assd.c

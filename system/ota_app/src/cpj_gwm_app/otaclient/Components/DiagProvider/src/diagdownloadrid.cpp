@@ -27,6 +27,11 @@
 #include <memory>
 #include <ostream>
 
+// PRQA S 5003, 2442 EOF
+// PRQA S 2442, 5003 EOF
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace
 {
 inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
@@ -40,6 +45,17 @@ inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
 }
+
+inline std::string bytesToHex(const bosch::bsw::Vector<bosch::bsw::UInt8>& data)
+{
+    std::ostringstream out{};
+    out << std::hex << std::setfill('0');
+    for (const auto byte : data) {
+        out << std::setw(2) << static_cast<unsigned int>(byte);
+    }
+    return out.str();
+}
+
 }  // namespace
 
 namespace bosch
@@ -59,6 +75,7 @@ DiagDownloadRid::DiagDownloadRid(ComponentParameterRef& paraRef, ara::core::Inst
 }
 
 ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
     Log_Debug(m_paraRef.log) << "Start() rid is " << routineId;
@@ -72,32 +89,26 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
     //    std::vector<uint8_t> data(requestData.begin(), requestData.end());
     switch (routineId) {
-    case RID_PROGRAM_DEPENDENCY_CHECK: {
+    case RID_PROGRAM_DEPENDENCY_CHECK_gwm: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-
         Log_Info(m_paraRef.log) << "Start() Programming Dependency check";
-        const UInt32 counter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00);
 
-        if (counter == 3000) {
-            Log_Error(m_paraRef.log) << "Max Programming Dependency check";
-            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
-        }
-        else {
-            // ToDo compatibility check, currently by pass
-            RID_FF01_ProgramDepedenceCheckStartAck ridFf01ProgramDepedenceCheckAck{RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
-            Vector<UInt8> data{ridFf01ProgramDepedenceCheckAck.getPayload()};
+        RID_FF01_ProgramDepedenceCheckStartAck crccheckack{RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
+        Vector<UInt8> data{crccheckack.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
 
-            operationOutput.responseData.assign(data.begin(), data.end());
-            OtaPersistence::setProgrammingDependencyCheckCounter(m_paraRef.persistence, counter + 1);
+        // auto diagProgramDepedenceCheckAck = m_providerPtr->diagProgramDepedenceCheck(reqData).get(); /*PRQA S 0469 ++*/
+        // Vector<UInt8> data{diagProgramDepedenceCheckAck.getPayload()};
+        // operationOutput.responseData.assign(data.begin(), data.end());
 
-            promise.set_value(operationOutput);
-            Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end";
-            Log_Trace(m_paraRef.log) << toString(data);
-        }
+        // promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end";
+        Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
-    case RID_SECURITY_SIGNATURE_VERIFY: {
+    case RID_SECURITY_SIGNATURE_VERIFY_gwm: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
        // Temporary solution, since we don't have verify function        
@@ -116,8 +127,15 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
-    case RID_VERSION_INSTALLATION: {
+    case RID_VERSION_INSTALLATION_gwm: {
         // Response data of positive respone message
+        // reset flag
+        if (OtaPersistence::getInstallFirst97(m_paraRef.persistence, false)) {
+            OtaPersistence::setInstallFirst97(m_paraRef.persistence, false);
+        }
+        if (OtaPersistence::getInstallProgressRebootedFlag(m_paraRef.persistence, false)) {
+            OtaPersistence::setInstallProgressRebootedFlag(m_paraRef.persistence, false);
+        }
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Install";
 
@@ -125,11 +143,128 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
 
-       promise.set_value(operationOutput);
+        promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() Software Install end";
         Log_Trace(m_paraRef.log) << toString(data);
         break;
  
+    }
+    case RID_MD5_CKECK:
+    {
+        String savedMd5Data{""};
+        String sendMd5Data{""};
+        RID_0210_Md5CheckAck::IndicatesType ret = RID_0210_Md5CheckAck::IndicatesType::Failure;
+        //2btye logic addr + 1byte file type +2byte install type +16byte MD5
+        if (reqData.size() >= 21) {
+            if(reqData[2] == 0x0)
+            {
+                //NRC 22
+                Log_Error(m_paraRef.log) << "file type =0x00, return 0x22";
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            }
+            else if(reqData[2] >= 0x1 && reqData[2] <= 0x3)
+            {   //judge MD5
+            //if md5 unsame need delete old files
+
+                // Vector<UInt8> sendMd5Binary;
+                // sendMd5Binary.assign(reqData.begin() + 5, reqData.begin() + 21);
+                // sendMd5Data = bytesToHex(sendMd5Binary);
+                // savedMd5Data = OtaPersistence::getUpdateMD5Data(m_paraRef.persistence, savedMd5Data);
+                // if(sendMd5Data.empty())
+                // {
+                //     Log_Info(m_paraRef.log) << "[DiagDownloadrid] sendMd5Data empty, return 1";
+                // }
+                // else if(savedMd5Data.empty())
+                // {
+                //     OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, sendMd5Data);
+                //     Log_Info(m_paraRef.log) << "[DiagDownloadrid] savedMd5Data empty, update to: " << sendMd5Data;
+                // }
+                // else
+                // {
+                //     Log_Info(m_paraRef.log) << "[DiagDownloadrid] savedMd5Data: " << savedMd5Data;
+                //     if (savedMd5Data != sendMd5Data) {
+                //         OtaPersistence::setUpdateMD5Data(m_paraRef.persistence, sendMd5Data);
+                //         Log_Info(m_paraRef.log) << "[DiagDownloadrid] MD5 mismatch, update to: " << sendMd5Data;
+                //     }
+                //     else
+                //     {
+                //         Log_Info(m_paraRef.log) << "[DiagDownloadrid] MD5 is same return 0";
+                //         ret = RID_0210_Md5CheckAck::IndicatesType::Successful;
+                //     }
+                // }
+                ara::diag::GenericRoutine::OperationOutput operationOutput{};
+                RID_0210_Md5CheckAck md5checkack{ret};
+                Vector<UInt8> data{md5checkack.getPayload()};
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else if(reqData[2] >= 0x4 && reqData[2] <= 0x5)
+            {
+                Log_Info(m_paraRef.log) << "[DiagDownloadrid] File Type 0x4-0x5 return same0";
+                ret = RID_0210_Md5CheckAck::IndicatesType::Successful;
+                ara::diag::GenericRoutine::OperationOutput operationOutput{};
+                RID_0210_Md5CheckAck md5checkack{ret};
+                Vector<UInt8> data{md5checkack.getPayload()};
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+            }
+            else
+            {
+                //NRC 22
+                Log_Error(m_paraRef.log) << "file type not in 0x00~0x05, return 0x22";
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            }
+
+        }
+        else
+        {
+            Log_Error(m_paraRef.log) << "0x210 length err return 0x22";
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+        }
+        // ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        // RID_0210_Md5CheckAck md5checkack{ret};
+        // Vector<UInt8> data{md5checkack.getPayload()};
+        // operationOutput.responseData.assign(data.begin(), data.end());
+        // promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() md5 check end";
+        // Log_Trace(m_paraRef.log) << toString(data);        
+        break;
+    }
+    case RID_CRC_CKECK:
+    {
+        //response failed
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        RID_0211_CRCCheckAck crccheckack{RID_0211_CRCCheckAck::IndicatesType::Successful};
+        Vector<UInt8> data{crccheckack.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() crc check end";
+        Log_Trace(m_paraRef.log) << toString(data); 
+        break;
+    }
+    case RID_OTASts_CKECK:
+    {
+        //response failed
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        RID_0213_CheckOTAStsAck otastscheckack{RID_0213_CheckOTAStsAck::IndicatesType::Successful};
+        Vector<UInt8> data{otastscheckack.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() ota sts 213 check end";
+        Log_Trace(m_paraRef.log) << toString(data); 
+        break;
+    }
+    case RID_OTASts1_CKECK:
+    {
+        //response failed
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        RID_0214_CheckOTAStsAck otastscheckack{RID_0214_CheckOTAStsAck::IndicatesType::Successful};
+        Vector<UInt8> data{otastscheckack.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() ota sts 214 check end";
+        Log_Trace(m_paraRef.log) << toString(data); 
+        break;
     }
     
     default: {

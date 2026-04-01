@@ -146,6 +146,7 @@ static int ddr_version_init(void)
 						&ddr_version_fops);
 	if(NULL == ddr_debug_proc_version) {
 		pr_err("create ddr verison file failed !\n");
+		proc_remove(ddr_debug_proc_dir);
 		//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS] ## violation reason SYSSW_V_2.2_01
 		ret = -EINVAL;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01

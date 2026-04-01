@@ -49,9 +49,14 @@ constexpr UInt8 UDS_F184CMD_DAYS_MAX_VALUE = 31;
 constexpr UInt8 UDS_F184CMD_YEARS_DEFAULT_VALUE = 0;
 constexpr UInt8 UDS_F184CMD_MONTHS_DEFAULT_VALUE = 1;
 constexpr UInt8 UDS_F184CMD_DAYS_DEFAULT_VALUE = 1;
-//constexpr Char UDS_F184CMD_FINGERPRINT_DEFAULT_VALUE[] = "BOSCH";
-constexpr UInt8 UDS_F184CMD_FINGERPRINT_TOTAL_LEN = 16;
-//constexpr UInt8 UDS_F184CMD_FINGERPRINT_DEFAULT_FILL_LEN = static_cast<UInt8>(UDS_F184CMD_FINGERPRINT_TOTAL_LEN - static_cast<UInt8>(sizeof(UDS_F184CMD_FINGERPRINT_DEFAULT_VALUE)) + 1);
+constexpr UInt8 UDS_F184CMD_FINGERPRINT_TOTAL_LEN = 10;
+constexpr UInt8 UDS_F0FFCMD_HOURS_MIN_VALUE = 0;
+constexpr UInt8 UDS_F0FFCMD_HOURS_MAX_VALUE = 23;
+constexpr UInt8 UDS_F0FFCMD_MINUTES_MIN_VALUE = 0;
+constexpr UInt8 UDS_F0FFCMD_MINUTES_MAX_VALUE = 59;
+constexpr UInt8 UDS_F0FFCMD_SECONDS_MIN_VALUE = 0;
+constexpr UInt8 UDS_F0FFCMD_SECONDS_MAX_VALUE = 59;
+constexpr UInt8 UDS_F0FFCMD_FINGERPRINT_TOTAL_LEN = 48;
 
 class DiagDownloadDid : public ara::diag::GenericDataIdentifier
 {
@@ -84,9 +89,20 @@ private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "DiagDid"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
     void handleFingerPrintReadData(UInt8& year, UInt8& month, UInt8& day, String& data);
+    void handleFingerPrintF0FFReadData(UInt8& year, UInt8& month, UInt8& day, UInt8& hour, UInt8& minute, UInt8& second, String& data);
     void handleSwVersionRead(String& data);
     Bool JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String data) const;
-
+    Bool JudgeFingerPrintF0FFWriteData(UInt8 month,
+                                       UInt8 day,
+                                       UInt8 hour,
+                                       UInt8 minute,
+                                       UInt8 second,
+                                       const Vector<UInt8>& testerSupplierId,
+                                       const Vector<UInt8>& testerSerialNumber,
+                                       const Vector<UInt8>& shopOrGarageCoding,
+                                       const Vector<UInt8>& supplierSpecificFingerPrintData,
+                                       const Vector<UInt8>& fotaMasterNodeSerialNumber) const;
+                                       
 private:
     ComponentParameterRef& m_paraRef;
     std::shared_ptr<DiagProvider> m_providerPtr;

@@ -138,6 +138,7 @@ int32_t camera_dev_open(struct sensor_device_s *sen)
 		osal_waitqueue_init(&p_user->stop_wq);
 		osal_waitqueue_init(&p_user->ctrl_wq);
 		osal_waitqueue_init(&p_user->usr_info_wq);
+		osal_waitqueue_init(&p_user->gev_wq);
 		camera_dev_param_reset(sen, SENSOR_PARAM_OPEN_RESET_MASK);
 		memset(&sen->frame, 0, sizeof(struct sensor_frame_s));
 		memset(&sen->fps, 0, sizeof(struct sensor_fps_s));
@@ -1091,6 +1092,7 @@ int32_t camera_tuning_update_param(struct sensor_device_s *sen, unsigned long ar
 
 	osal_mutex_lock(&p_user->ops_mutex);
 	if (tuning_data.bus_type == I2C_BUS) {// i2c
+		//coverity[cert_str32_c_violation:SUPPRESS]
 		ret = camera_i2c_open(sen, tuning_data.bus_num,
 				tuning_data.sensor_name, tuning_data.sensor_addr);
 		if (ret < 0) {
@@ -1370,6 +1372,7 @@ static int32_t sensor_evu_do(struct sensor_device_s *sen, sensor_event_info_t *e
 			g_sen_ev_state_names[p_user->ev_state],
 			p_user->evu_wait);
 	}
+	osal_wake_up(&p_user->gev_wq);
 	osal_mutex_unlock(&p_user->ops_mutex);
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	ret = osal_wait_event_interruptible(p_user->evu_wq,
@@ -1835,6 +1838,7 @@ int32_t camera_event_get(struct sensor_device_s *sen, unsigned long arg)
 
 	}
 	osal_mutex_lock(&p_user->ops_mutex);
+
 
 	ret = sensor_evu_do(sen, &ev_info);
 	if (ret == 0) {

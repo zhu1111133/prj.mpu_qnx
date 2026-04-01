@@ -36,7 +36,7 @@ struct spinlock_info {
 
 /*store the key value(callkey or returnkey) of holding the lock*/
 static struct spinlock_info spinlock_taken[NUM_HWLOCK_TOTAL];
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hb_hwspinlock_lock(uint32_t lock_id, uint32_t timeout, uint32_t flags)
 {
 	uint32_t key_value, call_value;

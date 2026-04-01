@@ -34,7 +34,7 @@ The functional mapping relationship of deserializer's ERRB pin is as follows, it
 crc and other malfunctions, some of them can be specific to a particular link. 
 When any of these malfunctions occur, ERRB pin will be pulled down. After the SOC receives a low-level signal, it reads the monitored fault bits via I2C to determine which specific faults have occurred.
 
-The link lock pin reflects the specific status of linka/b/c/d. Any route occur unlock, lock pin will be pulled low, and the specific register will determine which route is unlocked.
+The link lock pin reflects the specific status of linka/b/c/d. If any route becomes unlocked, the lock pin will be pulled low, and the specific register identifies which route is unlocked.
 
 |image1|
 
@@ -67,7 +67,7 @@ According to the diagnosis type, a unique diag id will be defined to coordinate 
 **Customized Project Diagnosis:**
 
 Diagnosis information mapping. The system defines a unique diag id for each diagnosis while also defining the information structure of diagnosis reports.
-The project needs to implement the conversion from this diag id to diagnosis information(module id, event id).
+The project needs to implement the conversion from this diag id to diagnosis information(module ID, event ID).
 It can be implemented using callback function. The specific project needs to implement this function, which can be customized through table lookup or other methods.
 
 **Public Platform Diagnosis:**
@@ -374,7 +374,7 @@ The following timing diagram indicates the sensor diagnosis initialization proce
 |                    |                      |                                                                                                                                                                                                                                                                                                                                                                                                                                          |                      |
 |                    |                      |                                                                                                                                                                                                                                                                                                                                                                                                                                          | isx031/ar0820/ar0233 |
 +--------------------+----------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
-| Temperature        | SNR\_TEMP            | Real-time check of the normal operating temperature of the sensor.                                                                                                                                                                                                                                                                                                                                                                       | x8b/x3c/             |
+| Temperature        | SNR\_TEMP            | Real-time check for the normal operating temperature of the sensor.                                                                                                                                                                                                                                                                                                                                                                      | x8b/x3c/             |
 |                    |                      |                                                                                                                                                                                                                                                                                                                                                                                                                                          |                      |
 |                    |                      |                                                                                                                                                                                                                                                                                                                                                                                                                                          | isx031               |
 +--------------------+----------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
@@ -418,9 +418,9 @@ Output Node Faults:
 
 - Under voltage (UV)
 
-- Overheating (TS)
+- Thermal Shutdown (TS)
 
-- Input Node Faults:
+Input Node Faults:
 
 - VIN Overvoltage (OVIN)
 
@@ -445,7 +445,7 @@ The development of camera diagnosis primarily relies on the aforementioned diagn
 Sensor Diagnosis Development
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In the sensor library (`sensor lib`), the diagnoses are initialized within the sensor\_init. Then, the diag\_nodes\_init interface is implemented to add registered diagnosis nodes.
+In the sensor library, the diagnoses are initialized within the sensor\_init. Then, the diag\_nodes\_init interface is implemented to add registered diagnosis nodes.
 
 For example, when connecting a deserializer `max9296` and sensor `ar0820` on the develop board, it is necessary to add voltage fault and ERRB checks:
 
@@ -714,7 +714,9 @@ Configuration Description
 
 - Add diag\_mask\_disabled to control the disabling of diagnosis types for the sensor. If not configured, it will be enabled by default.
 
-- Add diag\_policy ->diag\_polling\_ms to control the polling time period of the camera diagnosis thread. If not configured, the default polling interval is 200ms.
+- Add diag\_policy ->diag\_polling\_ms 
+
+   Used to control the polling time period of the camera diagnosis thread. If not configured, the default polling interval is 200ms.
 
 - Configure the sensor\_errb and camerr\_pin fields.
 
@@ -844,8 +846,8 @@ The camera diagnosis DTC mappings are shown in the table below:
                     <tr>
                         <td width="200px" class="highlight" align="center">Block Name</td>
                         <td width="200px" class="highlight" align="center">module_id Description</td>
-                        <td width="100px" class="highlight" align="center">module_id</td>
-                        <td width="200px" class="highlight" align="center">event_id<br />Event ID Definition and Description</td>
+                        <td width="100px" class="highlight" align="center">module_id(default)</td>
+                        <td width="200px" class="highlight" align="center">event_id(default)<br />Event ID Definition and Description</td>
                         <td width="500px" class="highlight" align="center">Diagnosis Item Description</td>
                         <td width="500px" class="highlight" align="center">Integration Fault Handling Guide (assumption of use)<br />Transient faults are managed under the assumption of use integrated into the application. If the application layer's safety mechanisms cover the fault, the MCU side may not need to take action.</td>
                         <td width="500px" class="highlight" align="center">Fault Cause</td>
@@ -858,7 +860,6 @@ The camera diagnosis DTC mappings are shown in the table below:
                     <td>DES_LFLT_INT</td>
                     <td>0xC01B</td>
                     <td rowspan="4">0x000f RX0, SERDES<br />
-                    0x001f RX1, SERDES<br />
                     0x004f RX4, SERDES</td>
                     <td>Hardware LVDS cable check.</td>
                     <td>Not applicable.</td>
@@ -909,11 +910,6 @@ The camera diagnosis DTC mappings are shown in the table below:
                     0x0003 RX0, LINKC<br />
                     0x0004 RX0, LINKD<br />
                     0x000f RX0, LINKS<br />
-                    0x0011 RX1, LINKA<br />
-                    0x0012 RX1, LINKB<br />
-                    0x0013 RX1, LINKC<br />
-                    0x0014 RX1, LINKD<br />
-                    0x001f RX1, LINKS<br />
                     0x0041 RX4, LINKA<br />
                     0x0042 RX4, LINKB<br />
                     0x0043 RX4, LINKC<br />
@@ -1046,7 +1042,7 @@ The camera diagnosis DTC mappings are shown in the table below:
                     <tr class="even">
                     <td>SENSOR_FCNT_ID</td>
                     <td>0xC004</td>
-                    <td>Check of the frame-count/frame-rate state of the camera sensor. The output-frame count is abnormal.<br />
+                    <td>Check for the frame-count/frame-rate state of the camera sensor. The output-frame count is abnormal.<br />
                     <br />
                     If there is a fault, it indicates that the output-frame count per second on the sensor side exceeds or falls below the set frame rate by ±4 frames. This may suggest checking the sensor's FPS or synchronizing relevant settings.<br />
                     <br />
@@ -1066,7 +1062,7 @@ The camera diagnosis DTC mappings are shown in the table below:
                     <tr class="odd">
                     <td>SENSOR_TEMPER_ID</td>
                     <td>0xC005</td>
-                    <td>Check of the operating temperature state of the camera sensor. The operating temperature in the sensor module is abnormal.<br />
+                    <td>Check for the operating temperature state of the camera sensor. The operating temperature in the sensor module is abnormal.<br />
                     <br />
                     If the sensor operates in an abnormal temperature environment (above 120°C or below -40°C), a fault will be reported.</td>
                     <td>For short-term recovery, consider adjusting the operating environment's temperature.<br />
@@ -1078,7 +1074,7 @@ The camera diagnosis DTC mappings are shown in the table below:
                     <tr class="even">
                     <td>SENSOR_ROW_COLUMN_ID</td>
                     <td>0xC006</td>
-                    <td>Check of the accuracy of the camera sensor's image pixel rows and columns, verifying whether each frame correctly increments from row to row and column to column. If not, the Row Column ID fault is triggered.<br />
+                    <td>Check for the accuracy of the camera sensor's image pixel rows and columns, verifying whether each frame correctly increments from row to row and column to column. If not, the Row Column ID fault is triggered.<br />
                     <br />
                     If this fault is reported, the current frame is unusable, and the sensor's operating state is no longer trusted. Sensor reset is recommended.</td>
                     <td>It is suggested to reset the sensor and restart the initialization process.</td>
@@ -1098,7 +1094,7 @@ The camera diagnosis DTC mappings are shown in the table below:
                     <tr class="odd">
                     <td>SENSOR_PLL_CLOCK_ID</td>
                     <td>0xC007</td>
-                    <td>Check of the camera sensor's working clock state, monitoring the system core clock SCLK PCLK for internal clock generation (PLL) anomalies.<br />
+                    <td>Check for the camera sensor's working clock state, monitoring the system core clock SCLK PCLK for internal clock generation (PLL) anomalies.<br />
                     <br />
                     If this fault is reported, it indicates that the sensor's working clock is abnormal, which may affect the image or result in no image data.</td>
                     <td>It is suggested to reset the sensor and restart the initialization process.</td>
@@ -1115,7 +1111,7 @@ The camera diagnosis DTC mappings are shown in the table below:
                     <tr class="even">
                     <td>SENSOR_I2C_CRC_ID</td>
                     <td>0xC008</td>
-                    <td>Check of the accuracy of the camera sensor's I2C data writing, where real-time data writing to the sensor registers' AE, AWB may fail.<br />
+                    <td>Check for the accuracy of the camera sensor's I2C data writing, where real-time data writing to the sensor registers' AE, AWB may fail.<br />
                     <br />
                     If this fault is reported, it indicates that the single-frame 2A adjustment did not meet expectations.</td>
                     <td>Not applicable.</td>
@@ -1135,7 +1131,7 @@ The camera diagnosis DTC mappings are shown in the table below:
                     <tr class="even">
                     <td>SENSOR_RAM_CRC_ID</td>
                     <td>0xC00A</td>
-                    <td>Check of the accuracy of RAM data stored in and retrieved from the camera sensor. A CRC calculation is performed on data stored in SRAM, and the CRC calculation is also performed when the data is read out. Any mismatch triggers a fault.<br />
+                    <td>Check for the accuracy of RAM data stored in and retrieved from the camera sensor. A CRC calculation is performed on data stored in SRAM, and the CRC calculation is also performed when the data is read out. Any mismatch triggers a fault.<br />
                     If this fault is reported, it indicates that single-frame image data processing is abnormal, and the single-frame image quality is no longer trusted.</td>
                     <td>It is suggested to reset the sensor and restart the initialization process.</td>
                     <td>Single-frame image data processing is abnormal.</td>
@@ -1151,7 +1147,7 @@ The camera diagnosis DTC mappings are shown in the table below:
                     <tr class="odd">
                     <td>SENSOR_ROM_CRC_ID</td>
                     <td>0xC00B</td>
-                    <td>Check of the accuracy of ROM data retrieved from the camera sensor. This mechanism calculates the ROM CRC during loading and compare it with the stored CRC in the boot mode. Any mismatch between the calculated CRC and the stored ROM CRC will trigger an error signal.<br />
+                    <td>Check for the accuracy of ROM data retrieved from the camera sensor. This mechanism calculates the ROM CRC during loading and compare it with the stored CRC in the boot mode. Any mismatch between the calculated CRC and the stored ROM CRC will trigger an error signal.<br />
                     <br />
                     <br />
                     If this fault is reported, it indicates an abnormality in data loading, either no data stream or a stream where image data is not trusted. It is suggested to reset the sensor.</td>
@@ -1169,7 +1165,7 @@ The camera diagnosis DTC mappings are shown in the table below:
                     <tr class="even">
                     <td>SENSOR_ONLINE_PIXEL_ID</td>
                     <td>0xC00C</td>
-                    <td>Check of the integrity of camera sensor's pixel, monitoring the bit line voltage for the output level of each row of pixels and using the region of interest (ROI) to determine the total number of faulty pixels within the ROI. If this number exceeds the configured threshold, an error signal is triggered.<br />
+                    <td>Check for the integrity of camera sensor's pixel, monitoring the bit line voltage for the output level of each row of pixels and using the region of interest (ROI) to determine the total number of faulty pixels within the ROI. If this number exceeds the configured threshold, an error signal is triggered.<br />
                     If this fault is reported, the quality of the single frame image is no longer trusted.</td>
                     <td>It is suggested to reset the sensor and restart the initialization process.</td>
                     <td>The total number of faulty pixels in the camera sensor's region of interest (ROI) is higher than the configured threshold value.</td>
@@ -1184,7 +1180,7 @@ The camera diagnosis DTC mappings are shown in the table below:
                     <tr class="odd">
                     <td>SENSOR_TEST_PATTERN_ID</td>
                     <td>0xC00D</td>
-                    <td>Check of the integrity of test pattern transmission link of camera sensor, running once after powering on, Sensor-&gt;Serial-&gt; Deserializer-&gt;mipi-&gt;CIM link channel check.<br />
+                    <td>Check for the integrity of test pattern transmission link of camera sensor, running once after powering on, Sensor-&gt;Serial-&gt; Deserializer-&gt;mipi-&gt;CIM link channel check.<br />
                     <br />
                     If this fault is reported, it indicates an abnormality in the data channel configurations.</td>
                     <td>It is recommended to check the hardware connection or software configuration file to see if the link connection abnormality leads to sensor boot abnormality or parameter error leads to RAW comparison fail.</td>
@@ -1207,11 +1203,11 @@ The camera diagnosis DTC mappings are shown in the table below:
                     <td>0xC020</td>
                     <td rowspan="8">For output faults:<br />
                     event_id = rx &lt;&lt; 4 + id[1/2/3/4]<br />
-                    For example, if RX1 is connected to POC output channel 4 and reports a fault, it would be 0x0014.<br />
+                    For example, if RX4 is connected to POC output channel 4 and reports a fault, it would be 0x0044.<br />
                     <br />
                     For input faults:<br />
                     event_id = rx &lt;&lt; 4, <br />
-                    For example, if RX1 is connected, it would be 0x0010.</td>
+                    For example, if RX4 is connected, it would be 0x0040.</td>
                     <td>Under-voltage on the output.</td>
                     <td rowspan="8">Turn off the POC output, try restarting it, and if the fault persists, turn off the output and check the hardware connections.</td>
                     <td>POC output voltage is low, which could be due to excessive channel load, a short circuit, or being turned off.</td>
@@ -1238,7 +1234,7 @@ The camera diagnosis DTC mappings are shown in the table below:
                     <tr class="even">
                     <td>POC_TS_ERR</td>
                     <td>0xC023</td>
-                    <td>Overheating on the output.</td>
+                    <td>Thermal shutdown on the output.</td>
                     <td>Excessive output load or short circuit, or high ambient temperature/poor heat dissipation.</td>
                     <td>Chip temperature returns to normal.</td>
                     <td>No fault injection method.</td>
@@ -1282,10 +1278,6 @@ The camera diagnosis DTC mappings are shown in the table below:
 Test Method
 ----------------------
 
-- View diagnosis information:
-
-Execute: Test method to be supplemented.
-
 View /tmp/cam\_diag\_info$PID.csv.
 
 |image8|
@@ -1322,7 +1314,7 @@ The port\_0/1 corresponds to the deserializer linkA/B:
                       "deserial_port":1,
                       ...
 
-- Delay from  fault injection to triggering:
+- Delay from  fault injection to triggering.
 
 For DES\_MAX\_RT\_FLAG\_0 faults, there is an uncertain delay (from milliseconds to minutes) between injection and actual triggering. Therefore, the time interval from fault injection to diagnosis reporting will be greater than the polling cycle (diag\_polling\_ms). To avoid the slow effect of hardware fault injection, software simulation of the fault can be used to verify the reporting delay.
 
@@ -1333,27 +1325,19 @@ For example, use echo "sdiag\_id=0x111033" > cam\_diag\_test10765 instead of ech
 The diag\_polling\_ms setting is the polling cycle, not the fault response time. Generally, the fault response is less than diag\_polling\_ms\*2.
 
 .. |image0| image:: media_en/image90.png
-   :width: 4.96875in
-   :height: 2.43750in
+
 .. |image1| image:: media_en/image91.png
-   :width: 5.58333in
-   :height: 2.61458in
+
 .. |image2| image:: media_en/image92.png
-   :width: 5.75000in
-   :height: 3.88542in
+
 .. |image3| image:: media_en/image93.png
-   :width: 5.75000in
-   :height: 4.39583in
+
 .. |image4| image:: media_en/image94.png
-   :width: 5.75000in
-   :height: 3.45833in
+
 .. |image5| image:: media_en/image95.png
-   :width: 5.75000in
-   :height: 3.06250in
+
 .. |image6| image:: media_en/image96.png
-   :width: 5.75000in
-   :height: 4.02083in
+
 .. |image7| image:: media_en/image97.png
-   :width: 5.75000in
-   :height: 4.01042in
+
 .. |image8| image:: media_en/image98.png

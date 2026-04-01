@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -182,6 +183,10 @@ static const maxdes_ops_t deserial_ops = { \
  * get deserial maxim ops struct pointer from deserial_info_t* di
  */
 #define DESERIAL_MAXOPS(di)		(&(DESERIAL_OPS(di)->max))
+
+#ifdef RLC_SERDES_SUPPORT
+#define DESERIAL_RLCOPS(di)		(&(DESERIAL_OPS(di)->rlc))
+#endif
 /**
  * @def DESERIAL_DREGS
  * get deserial dump regs array pointer from deserial_info_t* di

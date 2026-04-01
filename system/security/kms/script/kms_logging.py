@@ -5,15 +5,14 @@ import logging
 _LOG_FORMAT = "[%(levelname)s] %(asctime)s - %(name)s - %(message)s"
 
 
-def assign_log_file_path() -> str:
+def assign_log_file_path():
     customer_name = os.getenv("CUSTOMER_NAME")
     workspace_root = os.getenv("KMS_WORKSPACE_ROOT")
 
-    if not customer_name:
-        raise EnvironmentError("CUSTOMER_NAME not set")
-
-    if not workspace_root:
-        raise EnvironmentError("KMS_WORKSPACE_ROOT not set")
+    if not customer_name or not workspace_root:
+        # Env vars not set yet (e.g. kms_keyderive_mcu called before set_kms_config_for_customer)
+        # Fall back to console-only logging — do not block the build
+        return None
 
     if customer_name == "ppj_fvg4":
         log_dir = os.path.join(
@@ -43,18 +42,14 @@ def setup_logging():
 
     log_file_path = assign_log_file_path()
 
-    # print(f"[INFO] KMS log file path: {log_file_path}")
-
-    # logging.basicConfig(level=logging.INFO, format=_LOG_FORMAT)
-    logging.info("KMS log file path : %s", log_file_path)
-
-    file_handler = logging.FileHandler(log_file_path, mode="a")
-    file_handler.setFormatter(formatter)
+    if log_file_path:
+        logging.info("KMS log file path : %s", log_file_path)
+        file_handler = logging.FileHandler(log_file_path, mode="a")
+        file_handler.setFormatter(formatter)
+        root_logger.addHandler(file_handler)
 
     console_handler = logging.StreamHandler(sys.stdout)
     console_handler.setFormatter(formatter)
-
-    root_logger.addHandler(file_handler)
     root_logger.addHandler(console_handler)
 
     if os.getenv("KMS_DEBUG", "0") == "1":

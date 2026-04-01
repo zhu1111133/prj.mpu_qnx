@@ -24,6 +24,8 @@
 #include "message_ucmm.hpp"
 #include <iostream>
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -56,6 +58,7 @@ PhaseId CampaignPhaseUpdating::proc(Message& msg)
 }
 PhaseId CampaignPhaseUpdating::changeSts(const CampaignPhaseUpdating::StsId stsId)
 {
+    // coverity[unused_value] : Intentional re-initialization pattern.
     PhaseId phaseid{getPhaseId()};
     Log_Trace(m_paraRef.log) << "CampaignPhaseUpdating::changeSts " << m_stsId << "=>" << stsId;
     m_stsId = stsId;

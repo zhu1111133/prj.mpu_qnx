@@ -972,10 +972,10 @@
                                 <SD GID="actionListTimeout">30</SD>
                                 <SD GID="safeMemoryInMB">5</SD>
                                 <SD GID="loadDiagMonitorIf">false</SD>
-								<SD GID="loadEcuResetIf">true</SD>
+                                <SD GID="loadEcuResetIf">false</SD>
                                 <SD GID="loadUpdateAllowedIfAndUpdateRequestIf">false</SD>
                                 <SD GID="loadNetworkStateIf">false</SD>
-								<SD GID="loadPhmRecoveryIf">true</SD>
+                                <SD GID="loadPhmRecoveryIf">true</SD>
                               </SDG>
                               <SDG GID="StateMachineDefinitions">
                                 <SDG-CAPTION>
@@ -1423,32 +1423,33 @@
                                 <SHORT-NAME>DIA_0</SHORT-NAME>
                               </SDG-CAPTION>
                               <SD GID="doIpProtocolVersion">3</SD>
-                              <SD GID="ethernetName">dwceqos0</SD>
+                              <SD GID="ethernetName">vlan69</SD>
                               <SD GID="oemSpecificRoutingActivationResponseBytesUsed">true</SD>
                               <SD GID="vin">0</SD>
-                              <SD GID="tcpBufferSize">2097172</SD>
+                              <SD GID="tcpBufferSize">32768</SD>
                               <SDG GID="GenericTpConnection">
                                 <SDG-CAPTION>
                                   <SHORT-NAME>GenericTpConnection_0</SHORT-NAME>
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
                                 <SD GID="sourceAddress">3712</SD>
+                                <SD GID="priority">0</SD>
                               </SDG>
                               <SDG GID="GenericTpConnection">
                                 <SDG-CAPTION>
                                   <SHORT-NAME>GenericTpConnection_1</SHORT-NAME>
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
-                                <SD GID="priority">0</SD>
-                                <SD GID="sourceAddress">3840</SD>
+                                <SD GID="priority">1</SD>
+                                <SD GID="sourceAddress">3713</SD>
                               </SDG>
                               <SDG GID="GenericTpConnection">
                                 <SDG-CAPTION>
                                   <SHORT-NAME>GenericTpConnection_2</SHORT-NAME>
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
-                                <SD GID="priority">1</SD>
-                                <SD GID="sourceAddress">3713</SD>
+                                <SD GID="priority">2</SD>
+                                <SD GID="sourceAddress">3840</SD>
                               </SDG>
                               <SDG GID="DoIpServerThread">
                                 <SDG-CAPTION>
@@ -1462,8 +1463,16 @@
                                   <SHORT-NAME>GenericTpConnection_3</SHORT-NAME>
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
-                                <SD GID="priority">2</SD>
-                                <SD GID="sourceAddress">3585</SD>
+                                <SD GID="priority">3</SD>
+                                <SD GID="sourceAddress">3841</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_4</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">4</SD>
+                                <SD GID="sourceAddress">6</SD>
                               </SDG>
                             </SDG>
                           </SDG>
@@ -1471,11 +1480,13 @@
                       </ADMIN-DATA>
                       <EID>2548291338251</EID>
                       <GID>0</GID>
+                      <GID-INVALIDITY-PATTERN>0</GID-INVALIDITY-PATTERN>
                       <LOGICAL-ADDRESS>1024</LOGICAL-ADDRESS>
-                      <MAX-REQUEST-BYTES>2097172</MAX-REQUEST-BYTES>
+                      <MAX-REQUEST-BYTES>4195304</MAX-REQUEST-BYTES>
                       <NETWORK-INTERFACES>
                         <DO-IP-NETWORK-CONFIGURATION>
                           <MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>0.1</MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>
+                          <MAX-TESTER-CONNECTIONS>2</MAX-TESTER-CONNECTIONS>
                           <NETWORK-CONFIGURATION-REF DEST="PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION">/RB/VRTE/PlatformModuleEthernetEndpointConfiguration</NETWORK-CONFIGURATION-REF>
                           <TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>0.5</TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>
                           <TCP-GENERAL-INACTIVITY-TIME>300.0</TCP-GENERAL-INACTIVITY-TIME>
@@ -1487,11 +1498,6 @@
                       </NETWORK-INTERFACES>
                       <REQUEST-CONFIGURATIONS>
                         <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>57344</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>57344</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
                           <END-ADDRESS>1024</END-ADDRESS>
                           <REQUEST-TYPE>PHYSICAL</REQUEST-TYPE>
                           <START-ADDRESS>1024</START-ADDRESS>
@@ -1501,12 +1507,8 @@
                           <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
                           <START-ADDRESS>58368</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>61197</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>61197</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
                       </REQUEST-CONFIGURATIONS>
+                      <VIN-INVALIDITY-PATTERN>255</VIN-INVALIDITY-PATTERN>
                     </DO-IP-INSTANTIATION>
                   </MODULE-INSTANTIATIONS>
                 </MACHINE>
@@ -1561,7 +1563,7 @@
                         </DLT-CONTEXT-REF-CONDITIONAL>
                       </CONTEXTS>
                     </DLT-APPLICATION>
-					<DLT-APPLICATION>
+                    <DLT-APPLICATION>
                       <SHORT-NAME>DltApplication_CRYP</SHORT-NAME>
                       <APPLICATION-DESCRIPTION>Crypto Daemon</APPLICATION-DESCRIPTION>
                       <APPLICATION-ID>CRYP</APPLICATION-ID>

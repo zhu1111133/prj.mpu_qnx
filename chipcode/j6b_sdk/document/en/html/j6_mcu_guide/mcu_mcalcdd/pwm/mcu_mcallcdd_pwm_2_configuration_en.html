@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.6.4. API" href="mcu_mcallcdd_pwm_3_api_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -494,6 +494,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -507,7 +514,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -542,14 +549,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -609,19 +623,19 @@ Pwm_PBCfg.h mainly includes macro switches for all functions as well as defined 
 <tbody>
 <tr class="row-even"><td><p>Pre-compile time</p></td>
 <td><p>All code and data are decided before the
-compiler runs</p></td>
+compiler runs.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Link time</p></td>
 <td><p>No data is added when compiling code. The
 data is added from other modules by the linker
-during the linking phase</p></td>
+during the linking phase.</p></td>
 </tr>
 <tr class="row-even"><td><p>Post-build time</p></td>
 <td><p>The data used in the code is not added to the
 code after the compilation and linking are
 completed, but the code points to a flash
 address by means of a pointer, and the data is
-usually provide during the manufacture process
+usually provided during the manufacture process
 or at a later stage.</p></td>
 </tr>
 </tbody>
@@ -639,7 +653,7 @@ or at a later stage.</p></td>
 <tr class="row-even"><td><p>VARIANT-PRE-COMPILE</p></td>
 <td><p>This variant is only allowed to include
 parameters that are configured to be
-pre-compile time</p></td>
+pre-compile time.</p></td>
 </tr>
 <tr class="row-odd"><td><p>VARIANT-LINK-TIME</p></td>
 <td><p>This variant is only allowed to include
@@ -801,7 +815,7 @@ Container</strong></p></td>
 derived from the PwmChannel container short name.</p>
 </td>
 </tr>
-<tr class="row-even"><td><p><strong>Multiplicit</strong></p></td>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>1</p></td>
 <td></td>
 <td></td>
@@ -877,15 +891,11 @@ Pwm_ChannelClassType</p>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
-<td><p>PWM_FIXED_PERIOD</p></td>
-<td><p>PWM_FIXEDcycle can be</p>
-<p>changed. The
-period is
-shifted (only
-if supported by
-hardware).</p>
-</td>
-<td><p>Only the duty</p></td>
+<td><p>PWM_VARIABLE_PERIOD</p></td>
+<td><p>Duty Cycle and
+period can be
+changed.</p></td>
+<td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Scope</strong></p></td>
 <td><p>local</p></td>
@@ -914,7 +924,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Configuration path for PWM parameters.</p></td>
+<td colspan="3"><p>Configure PWM hardware channel parameters.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>0..*</p></td>
@@ -1014,7 +1024,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Specifies the chip core on which the PWM IP runs</p></td>
+<td colspan="3"><p>Specifies the chip core on which the PWM IP runs.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>1</p></td>
@@ -1563,7 +1573,7 @@ Container</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="3"><p>Hardware trigger pulse width
-= (PwmHwChTrigerWidth+1)*T_clk_pwm</p></td>
+= (PwmHwChTrigerWidth+1)*T_clk_pwm.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>1</p></td>
@@ -1613,9 +1623,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td><p>–</p></td>
-<td></td>
-<td></td>
+<td colspan="3"><p>The switch of PWM interrupt notification.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>1</p></td>
@@ -1716,7 +1724,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>The switch of dma complete notification.</p></td>
+<td colspan="3"><p>The switch of DMA complete notification.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>1</p></td>
@@ -1766,7 +1774,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>The callback of dma complete notification</p></td>
+<td colspan="3"><p>The callback of DMA complete notification.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>1</p></td>
@@ -1819,7 +1827,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>No used, set as default false.</p></td>
+<td colspan="3"><p>Not used, set to false by default.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>1</p></td>
@@ -1869,7 +1877,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>No used, set as default true.</p></td>
+<td colspan="3"><p>Not used, set to true by default.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>1</p></td>
@@ -1917,7 +1925,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>No used, set as default false.</p></td>
+<td colspan="3"><p>Not used, set to false by default.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>1</p></td>
@@ -2067,7 +2075,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td><p>No used, no set.</p></td>
+<td><p>Currently not activated.</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2220,7 +2228,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td><p>No used.</p></td>
+<td><p>Currently not activated.</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2325,7 +2333,7 @@ Container</strong></p></td>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="3"><p>Whether to enable Pwm_GetOutputState API.</p></td>
 </tr>
-<tr class="row-even"><td><p><em>Multiplicity*</em></p></td>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>1</p></td>
 <td></td>
 <td></td>
@@ -2523,9 +2531,8 @@ Container</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="3"><p>Major version number of
-AUTOSAR specification on</p>
-<p>which the driver is based on.</p>
-</td>
+AUTOSAR specification on
+which the driver is based on.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>1</p></td>
@@ -2576,10 +2583,9 @@ Container</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="3"><p>Minor version number of
-AUTOSAR specification on</p>
-<p>which the driver is
-based on.</p>
-</td>
+AUTOSAR specification on
+which the driver is
+based on.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>1</p></td>
@@ -2630,10 +2636,9 @@ Container</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="3"><p>Revision version number
-of AUTOSAR specification</p>
-<p>on which the driver is
-based on.</p>
-</td>
+of AUTOSAR specification
+on which the driver is
+based on.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>1</p></td>
@@ -2883,9 +2888,11 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td><p>–</p></td>
-<td></td>
-<td></td>
+<td colspan="3"><p>In driver modules that can be instantiated
+multiple times on a single ECU, the API name is
+extended by the supplier ID and supplier
+specific name. This parameter is used to
+specify a supplier specific name.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>1</p></td>
@@ -2935,9 +2942,9 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td><p>–</p></td>
-<td></td>
-<td></td>
+<td colspan="3"><p>The vendor id specifically implemented for
+this module is determined based on the AUTOSAR
+vendor list.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
 <td><p>1</p></td>
@@ -3022,7 +3029,7 @@ value</strong></p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

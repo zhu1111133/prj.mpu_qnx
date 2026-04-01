@@ -361,7 +361,7 @@ static void isp_frame_done_output(uint32_t hw_id, uint32_t slot_id, uint32_t blo
 		if (metadata != NULL && vframe->vbuf.metadata != NULL) {
 			(void)memcpy(vframe->vbuf.metadata, metadata, METADATA_SIZE);
 		} else {
-			LOG(LOG_WARNING, "[hw%d][slot%d]metadata=%pK, vbuf.metadata=%pK", hw_id, slot_id, metadata, vframe->vbuf.metadata);
+			LOG(LOG_NOTICE, "[hw%d][slot%d]metadata=%pK, vbuf.metadata=%pK", hw_id, slot_id, metadata, vframe->vbuf.metadata);
 		}
 		vio_e_barrier_irqs(framemgr, flags);
 		trans_frame(framemgr, vframe, FS_COMPLETE);

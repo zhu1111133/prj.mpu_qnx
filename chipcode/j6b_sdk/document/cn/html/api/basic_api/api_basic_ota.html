@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.7. Boardinfo API 介绍" href="api_basic_boardinfo.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -430,6 +430,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -529,62 +543,61 @@
 </section>
 <section id="interface-list">
 <h2 id="interface-list"><span class="section-number">1.6.2. </span>Interface List<a class="headerlink" href="#interface-list" title="Link to this heading">¶</a></h2>
-<table>
-<tbody>
-<tr class="row-odd"><td><p>接口原型</p></td>
-<td><p>描述</p></td>
+<table id="id2">
+<caption><span class="caption-text">接口函数说明</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 40.0%"/>
+<col style="width: 60.0%"/>
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>接口原型</p></th>
+<th class="head"><p>描述</p></th>
 </tr>
-<tr class="row-even"><td><p>int32_t otaInitLib(void);</p></td>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaInitLib(void);</span></code></p></td>
 <td><p>动态库初始化</p></td>
 </tr>
-<tr class="row-odd"><td><p>int32_t otaDeinitLib(void);</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaDeinitLib(void);</span></code></p></td>
 <td><p>动态库反初始化</p></td>
 </tr>
-<tr class="row-even"><td><p>int32_t otaGetLibVersion(char *version, int32_t len);</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaGetLibVersion(char</span> <span class="pre">*version,</span> <span class="pre">int32_t</span> <span class="pre">len);</span></code></p></td>
 <td><p>获取动态库版本</p></td>
 </tr>
-<tr class="row-odd"><td><dl class="simple">
-<dt>int32_t otaRequestStart(const char *image_name,</dt><dd><p>enum ota_update_owner owner);</p>
-</dd>
-</dl>
-</td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaRequestStart(const</span> <span class="pre">char</span> <span class="pre">*image_name,</span> <span class="pre">enum</span> <span class="pre">ota_update_owner</span> <span class="pre">owner);</span></code></p></td>
 <td><p>启动升级线程</p></td>
 </tr>
-<tr class="row-even"><td><p>int32_t otaGetResult(void);</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaGetResult(void);</span></code></p></td>
 <td><p>获取升级状态和结果</p></td>
 </tr>
-<tr class="row-odd"><td><p>int32_t otaGetProgress(void);</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaGetProgress(void);</span></code></p></td>
 <td><p>获取升级进度</p></td>
 </tr>
-<tr class="row-even"><td><dl class="simple">
-<dt>int32_t otaGetUpdatingImageName(char *image_name ,</dt><dd><p>int32_t len);</p>
-</dd>
-</dl>
-</td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaGetUpdatingImageName(char</span> <span class="pre">*image_name,</span> <span class="pre">int32_t</span> <span class="pre">len);</span></code></p></td>
 <td><p>获取正在升级的包</p></td>
 </tr>
-<tr class="row-odd"><td><p>int32_t otaGetSysVersion(char *version, int32_t len);</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaGetSysVersion(char</span> <span class="pre">*version,</span> <span class="pre">int32_t</span> <span class="pre">len);</span></code></p></td>
 <td><p>获取当前系统版本</p></td>
 </tr>
-<tr class="row-even"><td><p>int32_t otaGetPartition(uint8_t *partition);</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaGetPartition(uint8_t</span> <span class="pre">*partition);</span></code></p></td>
 <td><p>获取当前启动的 AB 分区</p></td>
 </tr>
-<tr class="row-odd"><td><p>int32_t otaSetPartition(uint8_t partition);</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaSetPartition(uint8_t</span> <span class="pre">partition);</span></code></p></td>
 <td><p>设置下次启动的 AB 分区</p></td>
 </tr>
-<tr class="row-even"><td><p>int32_t otaGetOwnerFlag(enum ota_update_owner *owner);</p></td>
-<td><p>获取 OTA owner（重启后）</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaGetOwnerFlag(enum</span> <span class="pre">ota_update_owner</span> <span class="pre">*owner);</span></code></p></td>
+<td><p>获取 OTA owner（重启后，需要确保重启前 OTA API 全部成功）</p></td>
 </tr>
-<tr class="row-odd"><td><p>int32_t otaMarkOTASuccessful();</p></td>
-<td><p>标记 OTA 升级成功（重启后）</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaMarkOTASuccessful();</span></code></p></td>
+<td><p>标记 OTA 升级成功（重启后，需要确保重启前 OTA API 全部成功）</p></td>
 </tr>
-<tr class="row-even"><td><p>int32_t otaCheckUpdate();</p></td>
-<td><p>检查是否升级成功（重启后）</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaCheckUpdate();</span></code></p></td>
+<td><p>检查是否升级成功（重启后，需要确保重启前 OTA API 全部成功）</p></td>
 </tr>
-<tr class="row-odd"><td><p>int32_t otaPartitionSync(void);</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">int32_t</span> <span class="pre">otaPartitionSync(void);</span></code></p></td>
 <td><p>AB分区、bak分区同步</p></td>
 </tr>
-<tr class="row-even"><td><p>void otaClearFlags(void);</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">void</span> <span class="pre">otaClearFlags(void);</span></code></p></td>
 <td><p>结束升级，清除 ota 标志</p></td>
 </tr>
 </tbody>

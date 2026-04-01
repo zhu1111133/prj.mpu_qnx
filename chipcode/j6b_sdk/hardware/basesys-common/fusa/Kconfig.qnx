@@ -12,7 +12,7 @@ config HB_PKG_FUSA
     select HB_PKG_LIBMISCFS
     select HB_PKG_LIBOF
     select HB_PKG_REGMAP
-    select HB_PKG_LIBHB_POWMAN
+    select HB_PKG_LIBHBPOWERCTL
     bool "Build fusa Driver"
     default y
 

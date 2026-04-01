@@ -1,0 +1,40 @@
+概述
+========
+
+实现HSM log转存到log分区中，方便查看分析。
+
+实现说明
+=============
+
+目前存取的是HSM log服务启动之后的HSM log，之前的HSM log并不保存。HSM log的存取流程如下：
+
+|image1|
+
+kernel启动后，会启动HSM log服务，HSM log服务会初始化log buf并告诉hsm，让hsm写入log，HSM log服务会轮询调用OP-TEE的接口获取log，OP-TEE实际从ddr中获取log，并返回log，HSM log服务将log存入/log分区。
+
+使用说明
+==============
+
+HSM log存放在/log/hsm/目录中，其中/log/hsm/message是当前的log，/log/hsm/archive/目录存放的是板子之前的HSM log。
+
+可以通过下面命令查看HSM log服务的状态：
+
+.. code:: shell
+
+    root@hobot:/# ps -ef |grep hsm
+    0    2195513          1  - 00:00 ?        00:00:00 /bin/sh /system/bin/hobot-log-start hsm
+    0    2236482    2195513  - 00:00 ?        00:01:43 hsm_log -f /log/hsm/message -r 1024 -n 30
+    0 1375977547    1249329  - 23:21 ?        00:00:00 grep hsm
+
+查看当前HSM log可以使用如下命令：
+
+.. code:: shell
+
+    root@hobot:/userdata# cat /log/hsm/message 
+    [HSM:1970:1:1:0:0:26:265689] [Hsm_Log_Init, 438]Hsm_Log_Init, end
+
+
+.. |image1| image:: ./media/image1.jpeg
+   
+   
+

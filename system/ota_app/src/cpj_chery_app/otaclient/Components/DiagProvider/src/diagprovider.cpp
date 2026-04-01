@@ -24,7 +24,10 @@
 #include "message_diag.hpp"
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
-
+// PRQA S 5003, 2442 EOF 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace
 {
 inline std::string toString(const bosch::bsw::otaclient::UDS_38_RequestingtoTransferFile& requestingtoTransferFile)
@@ -123,7 +126,7 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
     m_installStatus = upgradeResultType2DiagResult(static_cast<swupdate::com::UpgradeResultType>(otaState), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
     if (m_installStatus == DiagGetResultInd::DiagGetResultDef::kInstallSucceed) {
-        m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifying;
+        m_installProgress = 100u;
     }
     Log_Info(m_paraRef.log) << "sync update state to --> " << static_cast<UInt32>(m_installStatus) << " " << DiagGetResultInd::str(m_installStatus);
 
@@ -135,6 +138,8 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
+    // registerEventCallback(MsgId::kDiagVehicleStatusCheck,
+    //                       std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
 {
@@ -168,6 +173,21 @@ void DiagProvider::startServer()
 
     auto swVersionPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SW_Version"), this->shared_from_this());
     m_diagDownloadDidVector.push_back(std::move(swVersionPtr));
+
+    auto bootloaderVersionPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_BootLoaderVersion_Data"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(bootloaderVersionPtr));
+
+    auto sparePartNumPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SparePartNumber_Data"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(sparePartNumPtr));
+
+    auto hwVersionPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_HWVersion_Data"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(hwVersionPtr));
+
+    auto supplierIDPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SupplierID_Data"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(supplierIDPtr));
+
+    auto signaturePubKeyStsPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_SignaturePubKeyStatus_Data"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(signaturePubKeyStsPtr));
     for (auto& diagDownloadDid : m_diagDownloadDidVector) {
         std::ignore = diagDownloadDid->Offer();
     }
@@ -180,6 +200,12 @@ void DiagProvider::startServer()
 
     auto versionInstallationPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Version_Insatllation"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(versionInstallationPtr));
+
+    auto preventPartitionSwitchPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Prevent_Partition_Switch"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(preventPartitionSwitchPtr));
+
+    auto versionSwitchoverPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Version_Switchover"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(versionSwitchoverPtr));
     for (auto& diagDownloadRid : m_diagDownloadRidVector) {
         std::ignore = diagDownloadRid->Offer();
     }
@@ -416,6 +442,38 @@ UDS_37_RequestingtoExitDownloadingModeAck DiagProvider::handlerDiagRequestingtoE
     return uds37RequestingtoExitDownloadingModeAck;
 }
 
+Future<RID_FF01_ProgramDepedenceCheckStartAck> DiagProvider::diagProgramDepedenceCheck(const Vector<UInt8>& payload)
+{
+    RID_FF01_ProgramDepedenceCheckStart ridFf01ProgramDepedenceCheckStart{};
+    std::ignore = ridFf01ProgramDepedenceCheckStart.deserialzeMsg(payload);
+    Log_Debug(m_paraRef.log) << "DiagVehicleStatusCheck";
+
+    Promise<RID_FF01_ProgramDepedenceCheckStartAck> p;
+    Future<RID_FF01_ProgramDepedenceCheckStartAck> f = p.get_future();
+
+    const RID_FF01_ProgramDepedenceCheckStartAck ff01ProgramDepedenceCheckStartAck{RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
+
+    p.set_value(ff01ProgramDepedenceCheckStartAck);
+
+    return f;
+}
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// void DiagProvider::diagGetVehicleStatusRes(Message& msg)
+// {
+//     STUB;
+//     const RID_FF01_ProgramDepedenceCheckStartAck ff01ProgramDepedenceCheckStartAck{type};
+//     auto pr = safeMapAt(msg.getSeqId());
+//     auto* p = &ara::core::get<ara::core::Promise<RID_FF01_ProgramDepedenceCheckStartAck, ara::core::ErrorCode>>(pr);  /*PRQA S 4117 ++*/
+//     if (nullptr != p) {
+//         p->set_value(ff01ProgramDepedenceCheckStartAck);
+//         safeMapErase(msg.getSeqId());
+//     }
+//     else {
+//         Log_Error(m_paraRef.log) << "This error will block the Response";
+//     }
+// }
+
 Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallation(const Vector<UInt8>& payload)
 {
     RID_DD03_VersionInstallationStart ridDd03VersionInstallationStart{};
@@ -460,6 +518,38 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+}
+
+Future<RID_DD0F_PreventPartitionSwitchStartAck> DiagProvider::diagPreventPartitionSwitch(const Vector<UInt8>& payload)
+{
+    RID_DD0F_PreventPartitionSwitchStart ridDd0fPreventPartitionSwitchStart{};
+    std::ignore = ridDd0fPreventPartitionSwitchStart.deserialzeMsg(payload);
+    Log_Debug(m_paraRef.log) << "diagPreventPartitionSwitch";
+
+    Promise<RID_DD0F_PreventPartitionSwitchStartAck> p;
+    Future<RID_DD0F_PreventPartitionSwitchStartAck> f = p.get_future();
+
+    const RID_DD0F_PreventPartitionSwitchStartAck ridDd0fPreventPartitionSwitchStartAck{RID_DD0F_PreventPartitionSwitchStartAck::IndicatesType::Successful};
+
+    p.set_value(ridDd0fPreventPartitionSwitchStartAck);
+
+    return f;
+}
+
+Future<RID_DD04_VersionSwitchoverStartAck> DiagProvider::diagVersionSwitchover(const Vector<UInt8>& payload)
+{
+    RID_DD04_VersionSwitchoverStart ridDd04VersionSwitchoverStart{};
+    std::ignore = ridDd04VersionSwitchoverStart.deserialzeMsg(payload);
+    Log_Debug(m_paraRef.log) << "diagVersionSwitchover";
+
+    Promise<RID_DD04_VersionSwitchoverStartAck> p;
+    Future<RID_DD04_VersionSwitchoverStartAck> f = p.get_future();
+
+    const RID_DD04_VersionSwitchoverStartAck ridDd04VersionSwitchoverStartAck{RID_DD04_VersionSwitchoverStartAck::IndicatesType::Successful};
+
+    p.set_value(ridDd04VersionSwitchoverStartAck);
+
+    return f;
 }
 
 Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationProgressandResultObtaining()
