@@ -1,5 +1,6 @@
 
 
+
 /// ==============================================================================
 /// C O P Y R I G H T
 /// ------------------------------------------------------------------------------
@@ -173,9 +174,11 @@ void DiagProvider::startServer()
         std::ignore = m_diagDownloadRequest->Offer();
         Log_Debug(m_paraRef.log) << "start offer";
     }
+    // coco begin validated: std::make_unique never returns nullptr; else branch is unreachable.
     else {
         Log_Error(m_paraRef.log) << "DiagDownloadRequeter init failed";
     }
+    // coco end
 
     auto fingerPrintDataPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Fingerprint_Data"), this->shared_from_this());
     m_diagDownloadDidVector.push_back(std::move(fingerPrintDataPtr));
@@ -239,9 +242,11 @@ UDS_34_RequestingtoDownloadAck DiagProvider::handlerDiagRequestingtoDownload(con
 // PRQA S 5003    ++ // Auto-added QAC suppression
             uDS_34_RequestingtoTransferFileAck = m_diagHandler->transferReq(udsdownloadreq).get(); /*PRQA S 0469 ++*/
         }
+        // coco begin validated: std::make_shared never returns nullptr; else branch is unreachable.
         else {
             Log_Error(m_paraRef.log) << "Handler is null";
         }
+        // coco end
     }
     else {
         // nrc13 will be return
@@ -316,9 +321,11 @@ UDS_38_RequestingtoTransferFileAck DiagProvider::handlerDiagRequestingtoTransfer
         if (m_diagHandler) {
             uDS_38_RequestingtoTransferFileAck = m_diagHandler->transferFile(udstransfile).get(); /*PRQA S 0469 ++*/
         }
+        // coco begin validated: std::make_shared never returns nullptr; else branch is unreachable.
         else {
             Log_Error(m_paraRef.log) << "Handler is null";
         }
+        // coco end
     }
 
     return uDS_38_RequestingtoTransferFileAck;
@@ -551,9 +558,11 @@ void DiagProvider::diagGetVehicleStatusRes(Message& msg)
 // PRQA S 5003    ++ // Auto-added QAC suppression
                 safeMapErase(msg.getSeqId());
             }
+            // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
             else {
                 Log_Error(m_paraRef.log) << "This error will block the Response";
             }
+            // coco end
         }
         else {
             Log_Warn(m_paraRef.log) << "not DiagGetVehicleStatusRes msg";
@@ -617,9 +626,11 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
         m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
         Log_Info(m_paraRef.log) << "$DD03 send StmEnterUpdateModeReq to FM";
     }
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 // PRQA S 4117    ++ // Auto-added QAC suppression
 }
 
@@ -758,9 +769,11 @@ void DiagProvider::diagSecurityVerifyRes(Message& msg)
                 p->set_value(securityVerifyStartAck);
                 safeMapErase(msg.getSeqId());
             }
+            // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
             else {
                 Log_Error(m_paraRef.log) << "This error will block the Response";
             }
+            // coco end
         }
         else {
             Log_Warn(m_paraRef.log) << "not DiagSecVerifyRes msg";
@@ -792,9 +805,11 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
                 p->set_value(dd02SecuritySignatureVerifyStartAck);
                 safeMapErase(msg.getSeqId());
             }
+            // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
             else {
                 Log_Error(m_paraRef.log) << "This error will block the Response";
             }
+            // coco end
         }
         else {
             Log_Warn(m_paraRef.log) << "not DiagVerifyRes msg";
@@ -826,9 +841,11 @@ Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
             outputPtr->set_value(out);
             safeMapErase(id);
         }
+        // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
         else {
             Log_Error(m_paraRef.log) << "This error will block the Response";
         }
+        // coco end
         Log_Warn(m_paraRef.log) << "Timeout";
     }
 
@@ -864,9 +881,11 @@ void DiagProvider::diagGetActiveBootChainRes(Message& msg)
         p->set_value(out);
         safeMapErase(msg.getSeqId());
     }
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 
 void DiagProvider::safeMapEmplace(SeqId seqId, DiagProvider::DoPromiseType&& pr)

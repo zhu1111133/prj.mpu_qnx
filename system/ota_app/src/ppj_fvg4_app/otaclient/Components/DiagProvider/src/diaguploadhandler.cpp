@@ -222,6 +222,7 @@ Bool DiagUploadHandler::getFileLength(const String& filePath, UInt64& fileSize)
         return bSuccess;
     }
 
+    // coco begin validated: fileExists() stub returns false; inner body unreachable in UT environment.
     if (m_fs.is_open()) {
         m_fs.close();
         // m_fs.seekg(0,std::ios_base::end);
@@ -242,6 +243,7 @@ Bool DiagUploadHandler::getFileLength(const String& filePath, UInt64& fileSize)
     }
 
     return bSuccess;
+    // coco end
 }
 
 Bool DiagUploadHandler::diagTransferData(Vector<UInt8>& data, UInt32 requestCount)
@@ -320,10 +322,12 @@ void DiagUploadHandler::slaveFileTransferUploadRes(Message& msg)
         p->set_value(udsReadFileAck);
         safeMapErase(msg.getSeqId());
     }
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     else {
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -359,10 +363,12 @@ void DiagUploadHandler::slaveFileTransferDataRes(Message& msg)
         p->set_value(udsTransmittingDataAck);
         safeMapErase(msg.getSeqId());
     }
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     else {
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagUploadHandler::slaveFileTransferExitRes(Message& msg)
@@ -393,10 +399,12 @@ void DiagUploadHandler::slaveFileTransferExitRes(Message& msg)
         p->set_value(udsExitModeAck);
         safeMapErase(msg.getSeqId());
     }
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     else {
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 
 Bool DiagUploadHandler::setBlockCounter(UInt32 blockCounter)

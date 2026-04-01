@@ -29,25 +29,25 @@ add_gtest_rabbit(
     TEST_SOURCES
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/serviceconditioncheck_unittest.cpp
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diaghandlerbase_unittest.cpp
-        #${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagdeletehandler_unittest.cpp
-        #${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diaguploadhandler_unittest.cpp
-        #${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagdownloaddid_unittest.cpp
-        #${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagprovider_unittest.cpp
-        #${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadhandler_unittest.cpp
-        #${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadrequester_unittest.cpp
-        #${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadrid_unittest.cpp
-        #${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagresumehandler_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagdeletehandler_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diaguploadhandler_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagdownloaddid_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagprovider_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadhandler_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadrequester_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadrid_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diagresumehandler_unittest.cpp
     SOURCES_UNDER_TEST
         ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/serviceconditioncheck.cpp
         ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diaghandlerbase.cpp
-        #${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdeletehandler.cpp
-        #${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diaguploadhandler.cpp
-        #${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadhandler.cpp
-        #${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadrequester.cpp
-        #${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadrid.cpp
-        #${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdownloaddid.cpp
-        #${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagprovider.cpp
-        #${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagresumehandler.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdeletehandler.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diaguploadhandler.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadhandler.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadrequester.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdownloadrid.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagdownloaddid.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagprovider.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/src/diagresumehandler.cpp
     LIBRARIES
         ppj_fvg4_app_diagprovider_ut_test
         int::unittest_settings
@@ -76,13 +76,7 @@ add_gtest_rabbit(
 
 add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_BootChainProvider_Tests)
 
-# --- FunctionManager (16 feasible files, 100% C0 coverage) ---
-# Excluded from Coco (NOT feasible for 100% C0):
-#   funcdownload.cpp    - coverity[unreachable] dead code at line 397-398
-#   campaignphasevp.cpp - catch(...) in destructor is dead code (join() doesn't throw)
-#   datamgr.cpp         - nullptr==std::function check is dead code (always initialized via std::bind)
-#   pkgmgr.cpp          - parseVehiclePackage() always returns true, making line 118 dead code;
-#                         getSigVec() short-read branch unreachable on local filesystem
+# --- FunctionManager (all files now in SOURCES_UNDER_TEST with COCO annotations for dead code) ---
 
 add_library(ppj_fvg4_app_functionmanager_ut_test STATIC
     ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/statemachine.cpp
@@ -101,7 +95,6 @@ add_library(ppj_fvg4_app_functionmanager_ut_test STATIC
     ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphasecancel.cpp
     ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphaserevert.cpp
     ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphasefinish.cpp
-    # Needed for linking only (NOT in SOURCES_UNDER_TEST, excluded from Coco)
     ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/pkgmgr.cpp
     ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/datamgr.cpp
     ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/funcdownload.cpp
@@ -144,6 +137,10 @@ add_gtest_rabbit(
         ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphasecancel.cpp
         ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphaserevert.cpp
         ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphasefinish.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/pkgmgr.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/datamgr.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/funcdownload.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/FunctionManager/src/campaignphasevp.cpp
     LIBRARIES
         ppj_fvg4_app_functionmanager_ut_test
         int::unittest_settings

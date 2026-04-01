@@ -193,8 +193,10 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
         // Truncate if too long
         data.resize(SW_VERSION_DID_SIZE);
     }
+    // coco begin validated: empty else for size == SW_VERSION_DID_SIZE; no-op branch.
     else {
     }
+    // coco end
     
     Log_Info(m_paraRef.log) << "[DiagDownloadDid] Final SW version (size=" << data.size() << "): " << data;
 }

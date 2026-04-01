@@ -143,10 +143,12 @@ void DiagDeleteHandler::slaveFileTransferDeleteRes(Message& msg)
         p->set_value(udsDeleteFileAck);
         safeMapErase(msg.getSeqId());
     }
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     else {
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 
 /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */

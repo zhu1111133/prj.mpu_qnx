@@ -209,10 +209,12 @@ void DiagResumeHandler::diagRequestingtoDownloadRes(const Message& msg)
         p->set_value(udsRequestingtoDownloadAck);
         safeMapErase(msg.getSeqId());
     }
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     else {
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -244,10 +246,12 @@ void DiagResumeHandler::diagRequestingtoFileResumeRes(const Message& msg)
         p->set_value(udsRequestingtoTransferFileAck);
         safeMapErase(msg.getSeqId());
     }
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     else {
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -278,10 +282,12 @@ void DiagResumeHandler::diagTransmittingDataRes(Message& msg)
         p->set_value(udsTransmittingDataAck);
         safeMapErase(msg.getSeqId());
     }
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     else {
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagResumeHandler::diagRequestingtoExitDownloadingModeRes(const Message& msg)
@@ -304,10 +310,12 @@ void DiagResumeHandler::diagRequestingtoExitDownloadingModeRes(const Message& ms
         p->set_value(udsRequestingtoExitDownloadingModeAck);
         safeMapErase(msg.getSeqId());
     }
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     else {
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 }  // namespace otaclient
 }  // namespace bsw
