@@ -87,7 +87,7 @@
 			interrupts = <GIC_SPI 93 IRQ_TYPE_LEVEL_HIGH>;
 			clock-frequency = <200000000>; //200MHz
 			u-boot,dm-pre-reloc;
-			status = "okay";
+			status = "disabled";
 		};
 
 		vmmcsd_fixed: fixedregulator-vmmc0 {
