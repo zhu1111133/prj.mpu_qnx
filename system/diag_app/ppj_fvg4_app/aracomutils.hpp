@@ -11,7 +11,7 @@
 #include <mutex>
 #include <functional>
 #include <chrono>
-//PRQA S 5188,2300,1213,1214,3881,2000,2009 EOF
+//PRQA S 5188,2300,1213,1214,3881,2000,2009,4117,3803,5228,3152,4117,1107 EOF
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>

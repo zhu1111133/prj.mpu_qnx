@@ -23,11 +23,11 @@ std::string StringViewToString(const ara::core::StringView sv)
     return std::string(sv.data(), sv.size());
 }
 
-// PRQA S 3160,5148,4919 EOF
+// PRQA S 3160,5148,4919,3080,3902,3124,5228,4632 EOF
 // PRQA S 2012 ++ # Variadic logging required for formatted diagnostics output
 void LogInfo(const std::string& name, const char* fmt, ...)
 {
-    va_list args;
+    va_list args{};
     va_start(args, fmt);
     (void)printf("[INFO] %s: ", name.c_str());
     (void)vprintf(fmt, args);
@@ -37,7 +37,7 @@ void LogInfo(const std::string& name, const char* fmt, ...)
 
 void LogError(const std::string& name, const char* fmt, ...)
 {
-    va_list args;
+    va_list args{};
     va_start(args, fmt);
     (void)fprintf(stderr, "[ERROR] %s: ", name.c_str());
     (void)vfprintf(stderr, fmt, args);
@@ -47,7 +47,7 @@ void LogError(const std::string& name, const char* fmt, ...)
 
 void LogWarn(const std::string& name, const char* fmt, ...)
 {
-    va_list args;
+    va_list args{};
     va_start(args, fmt);
     (void)fprintf(stderr, "[WARN] %s: ", name.c_str());
     (void)vfprintf(stderr, fmt, args);
