@@ -38,14 +38,13 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
   
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
-    if (!g_ipc_is_ready) {
-       
-         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    if (!g_ipc_is_ready)
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         return promise.get_future();
     }
 
-    
-     const uint16_t did_to_request = MPU_DID;
+    const uint16_t did_to_request = MPU_DID;
     std::vector<uint8_t> request_msg;
     request_msg.push_back(SID_READ_DID); // SID
     request_msg.push_back(static_cast<uint8_t>(did_to_request >> BITS_PER_BYTE));   
@@ -54,19 +53,15 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
     int result = ipc_request_response(request_msg, response_msg);
 
-
-   
-
-    
-     if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
-        
+    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID)
+    {
         output.value = response_msg[ARRAY_INDEX_3]; 
         promise.set_value(output);
-    } else {
-       
+    }
+    else
+    {
          promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
     }
-    
     
     return promise.get_future();
 }

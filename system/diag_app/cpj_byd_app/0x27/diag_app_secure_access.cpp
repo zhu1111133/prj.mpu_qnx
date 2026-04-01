@@ -14,6 +14,7 @@ using diagapp::SID_SECURITY_ACCESS;
 using diagapp::MAX_RESP_BUFFER_SIZE;
 using diagapp::ARRAY_INDEX_0;
 using diagapp::ARRAY_INDEX_1;
+using diagapp::ARRAY_INDEX_2;
 using diagapp::POS_RESP_SECURITY_ACCESS;
 
 namespace ara {
@@ -51,7 +52,7 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
    int result = ipc_request_response(request_msg, response_msg);
 
-   m_OEMSeed = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}; // Dummy seed value for testing
+   m_OEMSeed.assign(&response_msg[ARRAY_INDEX_2], &response_msg[ARRAY_INDEX_2 + SEEDKEY_LENGTH]);
 
    ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed.data(), m_OEMSeed.size() );
    
@@ -92,12 +93,7 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
 
       request_msg.push_back(SID_SECURITY_ACCESS);
       request_msg.push_back(subfunc_to_request);
-      // request_msg.push_back(key[0]);
-      // request_msg.push_back(key[1]);
-      for (size_t i = 0; i < 16u; ++i)
-      {
-         request_msg.push_back(0);
-      }
+      request_msg.insert(request_msg.end(),&key[0],&key[SEEDKEY_LENGTH-1U]);
 
       int result = ipc_request_response(request_msg, response_msg);
 
