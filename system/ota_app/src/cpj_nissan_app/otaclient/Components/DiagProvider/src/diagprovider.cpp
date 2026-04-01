@@ -21,12 +21,14 @@
 #include "udsmessage.hpp"
 #include "message_diag.hpp"
 #include "message_Nissan.hpp"
-// #include "message_fun.hpp"
+#include "message_fun.hpp"
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
+#include "otapersistence.hpp"
 #include <string>
 #include <cstdio>
 #include <cstdlib>
+#include <fstream>
 
 namespace
 {
@@ -710,6 +712,53 @@ Future<DID_F0A0_FotaStatusReadAck> DiagProvider::diagF0A0Read()
     return f;
 }
 
+Future<DID_F0A1_ResumeFlagAndAddressReadAck> DiagProvider::diagF0A1Read()
+{
+    Log_Debug(m_paraRef.log) << "diagF0A1Read()";
+
+    Promise<DID_F0A1_ResumeFlagAndAddressReadAck> p;
+    Future<DID_F0A1_ResumeFlagAndAddressReadAck> f = p.get_future();
+    DID_F0A1_ResumeFlagAndAddressReadAck ack{};
+
+    const Bool resumeFlag = OtaPersistence::getFileDownloadFlag(m_paraRef.persistence, false);
+    ack.resumeIdentifier = resumeFlag ? static_cast<UInt8>(0x01) : static_cast<UInt8>(0x00);
+    ack.addressOrFileAndLengthFormatIdentifier = 0x88;
+
+    if (resumeFlag) {
+        // Get file position: actual downloaded file size on disk (same approach as funcdownload::getFileSize)
+        UInt64 filePosition = 0;
+        std::ifstream fileStream(ota_paths::SW_PACKAGE_PATH.c_str(), std::ios::binary | std::ios::ate);
+        if (fileStream.is_open()) {
+            const std::streampos pos = fileStream.tellg();
+            if (pos != std::streampos(-1)) {
+                filePosition = static_cast<UInt64>(pos);
+            }
+            fileStream.close();
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "F0A1: Cannot open file to get position: " << ota_paths::SW_PACKAGE_PATH;
+        }
+
+        // Get total compressed file size from persistence (set by service 38 at download start)
+        const UInt64 compressedFileSize = OtaPersistence::getFileDownloadedSize(m_paraRef.persistence, static_cast<UInt64>(0));
+
+        ack.memoryAddressOrFileInfo = filePosition;
+        ack.remainedSize = (compressedFileSize > filePosition) ? (compressedFileSize - filePosition) : 0;
+
+        Log_Info(m_paraRef.log) << "F0A1: resumeFlag=1, filePosition=" << filePosition
+                                << ", compressedFileSize=" << compressedFileSize
+                                << ", remainedSize=" << ack.remainedSize;
+    }
+    else {
+        ack.memoryAddressOrFileInfo = 0;
+        ack.remainedSize = 0;
+        Log_Info(m_paraRef.log) << "F0A1: resumeFlag=0, no resume data";
+    }
+
+    p.set_value(ack);
+    return f;
+}
+
 void DiagProvider::diagFOTAStatusChangeCallback(Message& msg)
 {
     Log_Debug(m_paraRef.log) << "diagFOTAStatusChangeCallback()";
@@ -1019,20 +1068,33 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::BackToIdle: 
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::CancelFOTASequence: 
         {
+            if (m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kIdle ||
+                m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kErrorDetected ||
+                m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kUpdateErrorDetected)
+            {
+                Log_Info(m_paraRef.log) << "Cancel accepted in state " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus) << ", returning to kIdle";
+                m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
+                Promise<RID_02A0_FotaStatus_StartAck> p;
+                Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+                p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
+                                                         static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)});
+
+                // for debugging only
+                m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanBackToIdleReq>());
+                return f;
+            }
+
             m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
-            // Log_Info(m_paraRef.log) << "Trigger FuncCancelAsRevertReq (kFuncCancelAsRevert)";
-            // m_event.sendEvent(EventId::EventUcmmRequester, std::make_unique<FuncCancelAsRevertReq>());
-            // dummy set_value 
-            // will be replaced by real msgPtr later 
+            Log_Info(m_paraRef.log) << "Trigger FuncCancelAsRevertReq via FunctionManager";
             Promise<RID_02A0_FotaStatus_StartAck> p;
             Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
-            p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
-                                                     static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)});
 
-            // for debugging only 
-            // m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanCancelRequestReq>());
-            // Log_Debug(m_paraRef.log) << "m_event.sendEvent NissanCancelRequestReq";
-            // 20260315_1152: this sendEvent cause crash - will be checked later
+            auto msgPtr = std::make_unique<FuncCancelAsRevertReq>();
+            const SeqId id = m_event.setMsgId(*msgPtr.get());
+            seqidToSrcReqMap[id] = SrcReqType::RID_02A0_CANCEL;
+            safeMapEmplace(id, std::move(p));
+            m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+            Log_Info(m_paraRef.log) << "Sent FuncCancelAsRevertReq to FunctionManager";
 
             return f;
         }
@@ -1100,6 +1162,24 @@ void DiagProvider::diagRid02A0FotaStatus02Res(const Message& msg)
     }
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";
+    }
+}
+
+void DiagProvider::diagRid02A0FotaStatusCancelRes(const Message& msg)
+{
+    STUB;
+    const RID_02A0_FotaStatus_StartAck l_ack{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
+                                              static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)};
+    auto pr = safeMapAt(msg.getSeqId());
+    auto* p = &ara::core::get<ara::core::Promise<RID_02A0_FotaStatus_StartAck, ara::core::ErrorCode>>(pr);
+
+    if (nullptr != p) {
+        p->set_value(l_ack);
+        Log_Info(m_paraRef.log) << "diagRid02A0FotaStatusCancelRes: p->set_value (cancel ack)";
+        safeMapErase(msg.getSeqId());
+    }
+    else {
+        Log_Error(m_paraRef.log) << "diagRid02A0FotaStatusCancelRes: This error will block the Response";
     }
 }
 
@@ -1258,7 +1338,7 @@ void DiagProvider::safeMapErase(SeqId seqId)
 
 UInt8 DiagProvider::getInstallProgress() const
 {
-    if (m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kIdle)
+    if (m_DiagProviderFOTAStatus != DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress)
     {
         return 0;
     }
@@ -1291,6 +1371,10 @@ void DiagProvider::kDiagUpgradeStartCallback(const Message& msg)
         }
         case SrcReqType::RID_02A0_02: {
             diagRid02A0FotaStatus02Res(msg);
+            break;
+        }
+        case SrcReqType::RID_02A0_CANCEL: {
+            diagRid02A0FotaStatusCancelRes(msg);
             break;
         }
         default: {
