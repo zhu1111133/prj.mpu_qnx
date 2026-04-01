@@ -72,6 +72,7 @@ U_BOOT_ENV_CALLBACK(console, on_console);
 static int on_silent(const char *name, const char *value, enum env_op op,
 	int flags)
 {
+	printf("******* HERE1********");
 	if (!CONFIG_IS_ENABLED(SILENT_CONSOLE_UPDATE_ON_SET))
 		if (flags & H_INTERACTIVE)
 			return 0;
@@ -79,6 +80,7 @@ static int on_silent(const char *name, const char *value, enum env_op op,
 	if (!CONFIG_IS_ENABLED(SILENT_CONSOLE_UPDATE_ON_RELOC))
 		if ((flags & H_INTERACTIVE) == 0)
 			return 0;
+	printf("******* HERE2********");		
 
 	if (value != NULL)
 		gd->flags |= GD_FLG_SILENT;
