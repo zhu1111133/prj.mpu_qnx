@@ -44,6 +44,7 @@ static constexpr UInt16 RID_C002 = 0xC002;
 static constexpr UInt16 RID_02A0_FOTA_STATUS = 0x02A0;
 static constexpr UInt16 RID_02A2_SWITCH_AB_BANK = 0x02A2;
 static constexpr UInt16 RID_FF06_SELF_CHECK = 0xFF06;
+static constexpr UInt16 RID_02A4 = 0x02A4;
 
 // RoutineControl
 
@@ -560,6 +561,52 @@ public:
 private:
     IndicatesType m_indicates{IndicatesType::Successful};
     SelfCheckResultType m_selfCheckResult{SelfCheckResultType::Passed};
+};
+
+class RID_02A4_Start : public RID_MessageBaseStart
+{
+public:
+    RID_02A4_Start()
+        : RID_MessageBaseStart{RID_02A4}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(m_start);
+        std::ignore = setValue(m_rid);
+        return Serialzers::serialzeMsg();
+    }
+};
+
+class RID_02A4_StartAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x20,
+        Failure = 0x21,
+        Inprogress = 0x22,
+    };
+
+    explicit RID_02A4_StartAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_02A4}
+        , m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
 };
 
 }  // namespace otaclient

@@ -254,6 +254,9 @@ void DiagProvider::startServer()
     auto selfCheckPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_RID_FF06"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(selfCheckPtr));
 
+    auto RID_02A4_Ptr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_RID_02A4"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(RID_02A4_Ptr));
+
     for (auto& diagDownloadRid : m_diagDownloadRidVector) {
         std::ignore = diagDownloadRid->Offer();
     }
@@ -1314,6 +1317,21 @@ void DiagProvider::diagRidFF06SelfCheckRes(const Message& msg)
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+}
+
+Future<RID_02A4_StartAck> DiagProvider::diag_RID_02A4_Start(const Vector<UInt8>& payload)
+{
+    RID_02A4_Start l_diagRid02A4Start{};
+    std::ignore = l_diagRid02A4Start.deserialzeMsg(payload);
+    Log_Debug(m_paraRef.log) << "diag_RID_02A4_Start()";
+
+    Promise<RID_02A4_StartAck> p;
+    Future<RID_02A4_StartAck> f = p.get_future();
+
+    // dummy set_value to ignore wait()
+    p.set_value(RID_02A4_StartAck{RID_02A4_StartAck::IndicatesType::Successful});
+
+    return f;
 }
 
 void DiagProvider::safeMapEmplace(SeqId seqId, DiagProvider::DoPromiseType&& pr)

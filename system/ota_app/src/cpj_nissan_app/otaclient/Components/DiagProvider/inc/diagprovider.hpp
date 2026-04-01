@@ -71,6 +71,7 @@ public:
         Promise<RID_02A0_FotaStatus_StartAck>,
         Promise<RID_02A2_SwitchAbBank_StartAck>,
         Promise<RID_FF06_SelfCheck_StartAck>,
+        Promise<RID_02A4_StartAck>,
         Promise<DID_F0A0_FotaStatusReadAck>,
         Promise<void>>;  /// using ara::core::Variant
 
@@ -130,6 +131,8 @@ public:
 
     Future<RID_C002_StartAck> diag_RID_C002_Start(const Vector<UInt8>& payload);
     void diag_RID_C002_Res(const Message& msg);
+
+    Future<RID_02A4_StartAck> diag_RID_02A4_Start(const Vector<UInt8>& payload);
 
     Future<RID_02A0_FotaStatus_StartAck> diagRid02A0FotaStatusStart(const Vector<UInt8>& payload);
     void diagRid02A0FotaStatus02Res(const Message& msg);
