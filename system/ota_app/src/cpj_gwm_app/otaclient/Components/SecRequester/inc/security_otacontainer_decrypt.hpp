@@ -48,15 +48,12 @@ AesDecryptResult initCipher(ComponentParameterRef& m_paraRef,
                             const size_t ivlen,
                             int64_t& key_id,
                             const size_t keylen,
-                            char* key_path,
                             hb_key_meta_data* key_meta_data,
                             struct hb_crypto_st& context,
                             hb_skcipher_config& cipher_config);
 
 AesDecryptResult initHashContext(ComponentParameterRef& m_paraRef,
-                                 int64_t& key_id,
                                  const size_t keylen,
-                                 char* key_path,
                                  hb_key_meta_data* key_meta_data,
                                  struct hb_crypto_st& context,
                                  EVP_MD_CTX*& hash_context);
