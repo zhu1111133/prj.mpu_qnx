@@ -24,7 +24,7 @@ CXXFLAGS += -Wall -g $(DEFINES)
 LIBS += cjson alog hbmem gdcbin slog2
 
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
-INSTALLDIR=stil/lvds_routine/bin
+INSTALLDIR=stil/routine/bin
 
 #JSON_FILE1 = $(PROJECT_ROOT)/src/x.json
 #JSON_FILE2 = $(PROJECT_ROOT)/src/y.json

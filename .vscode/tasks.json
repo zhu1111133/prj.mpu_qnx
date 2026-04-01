@@ -21,8 +21,9 @@
             "type": "shell",
             "command": "scp",
             "args": [
-                "chipcode/j6b_sdk/rb/stil/main_service/src/ipcfhal_config.json",
-                "root@10.43.0.28:/tmp/"
+                "chipcode/j6b_sdk/rb/stil/main_service/dep/ipcfhal_config.json",
+                //"root@10.43.0.28:/tmp/"
+                "root@10.44.0.28:/tmp/"
             ],
             "presentation": {
                 "reveal": "silent",
@@ -39,7 +40,25 @@
                 "-R",
                 "chipcode/j6b_sdk/rb/stil/routine/src/stil_vpm_config.json",
                 "chipcode/j6b_sdk/rb/stil/routine/src/stil_hb_j6dev_1box_0x8d.json",
-                "root@10.43.0.28:/tmp/"
+                //"root@10.43.0.28:/tmp/"
+                "root@10.44.0.28:/tmp/"
+            ],
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared",
+                "focus": false,
+                "clear": true
+            }
+        },
+        {   //stil_rid02
+            "label": "stil_rid02_task",
+            "type": "shell",
+            "command": "scp",
+            "args": [
+                "-r",
+                "chipcode/j6b_sdk/rb/stil/rid02/dep",
+                //"root@10.43.0.28:/tmp/"
+                "root@10.44.0.28:/tmp/"
             ],
             "presentation": {
                 "reveal": "silent",

@@ -79,12 +79,6 @@ void StilResponse::appendParams(buffer newParams) {
 
 StilService::StilService() {}
 
-// Sidxx req/res structs implementation
-#pragma pack(push, 1)
-    struct sidxx_req_t{};
-    struct sidxx_res_t{};
-#pragma pack(pop)
-
 // Sidxx implementation
 void StilService::processing(const StilRequest* req, StilResponse* res) {
 

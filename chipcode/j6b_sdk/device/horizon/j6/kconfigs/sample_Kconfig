@@ -32,6 +32,7 @@ source "test/samples/platform_samples/source/S83_Sample/S83E03_BaseService/chip_
 source "rb/stil/ipcfhal_sample/Kconfig"
 source "rb/stil/main_service/Kconfig"
 source "rb/stil/routine/Kconfig"
+source "rb/stil/rid02/Kconfig"
 
 endmenu
 

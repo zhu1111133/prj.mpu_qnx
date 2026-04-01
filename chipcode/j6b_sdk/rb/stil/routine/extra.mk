@@ -1,5 +1,6 @@
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/src
-EXTRA_INCVPATH += $(PROJECT_ROOT)/src
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/app
+EXTRA_INCVPATH += $(PROJECT_ROOT)/inc
 
 #EXTRA_INCVPATH += $(PROJECT_ROOT)/../../hardware/minsys-qnx/prebuilt/usr/include/
 #EXTRA_INCVPATH += $(PROJECT_ROOT)/../../hbre/camsys/include/

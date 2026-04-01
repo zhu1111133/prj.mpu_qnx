@@ -40,6 +40,19 @@
       "stopAtEntry": true,
       //"preLaunchTask": "stil_routine_task",
       "args": ["-l", "16"], // Example argument to pass to the program
+    },
+    {
+      "type": "qnx-gdb",
+      "request": "launch",
+      "name": "stil_rid02",
+      "gdb": "gdb",
+      "program": "chipcode/j6b_sdk/rb/stil/rid02/aarch64/le/stil_rid02",
+      "remotePath": "stil_rid02",
+      "qnxtarget": "default",
+      "upload": true,
+      "stopAtEntry": true,
+      "preLaunchTask": "stil_rid02_task",
+      "args": ["-l", "128"], // Example argument to pass to the program
     }
   ]
 }
