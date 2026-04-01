@@ -419,7 +419,7 @@
    :postcondition: Perform ECU Hardreset. Ensure that camera is in operational state.
    :test_input: Coresi
    :owner: Renuka G (MS/ESF1-XC)
-   :external_tool_test_case_id: 12a51176-aff1-40fa-9aa6-ad7e85ff7a99
+   :external_tool_test_case_id: 4357e209-5d6e-40f0-8152-19aac4159165
    :external_tool_test_unit: mpc4-smoketest(mpc4-smoketest.vtuexe)
 
     **Test Steps**:
