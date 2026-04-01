@@ -79,6 +79,7 @@ private:
 
     FuncId ucmmReset(const Message& msg);
     FuncId daNotifyResult(Message& msg) const;
+    FuncId cancelAsRevert(Message& msg);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "FuncCampaign"; }
@@ -91,6 +92,7 @@ private:
     Map<MsgId, std::function<FuncId(Message&)>> m_funcMap{
         {MsgId::kUcmmReset, std::bind(&FuncCampaign::ucmmReset, this, std::placeholders::_1)},
         {MsgId::kDaNotifyResult, std::bind(&FuncCampaign::daNotifyResult, this, std::placeholders::_1)},
+        {MsgId::kFuncCancelAsRevert, std::bind(&FuncCampaign::cancelAsRevert, this, std::placeholders::_1)},
     };
 };
 }  // namespace otaclient
