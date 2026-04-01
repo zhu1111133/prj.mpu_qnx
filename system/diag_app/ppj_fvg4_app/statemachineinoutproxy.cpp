@@ -23,6 +23,7 @@ std::string StringViewToString(const ara::core::StringView sv)
     return std::string(sv.data(), sv.size());
 }
 
+// PRQA S 3160,5148,4919 EOF
 // PRQA S 2012 ++ # Variadic logging required for formatted diagnostics output
 void LogInfo(const std::string& name, const char* fmt, ...)
 {

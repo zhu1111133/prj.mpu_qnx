@@ -1,6 +1,8 @@
 #ifndef SRC_DIAG_APP_READ_H_
 #define SRC_DIAG_APP_READ_H_
 
+extern bool g_reset_flag;
+
 #include <diagapp/dataidentifier_myport.h>
 
 namespace diagapp {
