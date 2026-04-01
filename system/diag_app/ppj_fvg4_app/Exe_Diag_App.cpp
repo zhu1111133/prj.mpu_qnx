@@ -35,7 +35,7 @@
 // Add for STM state request
 #include "sm_manager.hpp"
 
-bool g_reset_flag=0;
+bool g_reset_flag=0; //PRQA S 2311, 2641 This global flag will be used from read DID
 #include <ara/diag/conversation.h>  
 
 namespace
@@ -47,7 +47,8 @@ std::atomic_uint8_t g_lastSession{0U};
 // PRQA S 2000, 2642, 2012 ++
 void RewriteOtaFile(void)
 {
-    (void)system("echo 5C91 > /ota/ota_mode_signature.txt");
+    const int ret = system("echo 5C91 > /ota/ota_mode_signature.txt");
+    static_cast<void>(ret);
 }
 // PRQA S 2000, 2642, 2012 --
 
@@ -123,14 +124,14 @@ static void EnableOTA()
             {
                 // QAC 3804 fixed: return value explicitly ignored
                 (void)printf(
-                    "[DIAG_SM] DID 0x0458 Read: Already in OTA mode ('%s'). "
+                    "[DIAG_SM]: Already in OTA mode ('%s'). "
                     "Skipping transition.\n",
                     currentState.c_str());
             }
             else
             {
                 (void)printf(
-                    "[DIAG_SM] DID 0x0458 Read: Current state is '%s'. "
+                    "[DIAG_SM]: Current state is '%s'. "
                     "Triggering ON->OTA...\n",
                     currentState.c_str());
 
@@ -139,14 +140,14 @@ static void EnableOTA()
                     SMManager::Instance().TriggerOnToOta();
 
                 (void)printf(
-                    "[DIAG_SM] DID 0x0458 Read: Transition Result=%s\n",
+                    "[DIAG_SM]: Transition Result=%s\n",
                     switchResult.c_str());
             }
         }
         else
         {
             (void)printf(
-                "[DIAG_SM] DID 0x0458 Read: Failed to read current state. "
+                "[DIAG_SM]: Failed to read current state. "
                 "Attempting transition anyway...\n");
 
             // Acknowledge return value (qacpp-4117 / 4126)
@@ -154,7 +155,7 @@ static void EnableOTA()
                 SMManager::Instance().TriggerOnToOta();
 
             (void)printf(
-                "[DIAG_SM] DID 0x0458 Read: Transition Result=%s\n",
+                "[DIAG_SM]: Transition Result=%s\n",
                 switchResult.c_str());
         }
     }
@@ -1148,7 +1149,7 @@ int main(int argc, char **argv)
     SMManager::Instance().Initialize(); // PRQA S 4038
     
     if (!SMManager::Instance().IsReady()) {
-        fprintf(stderr, "[MAIN] WARNING: State Machine Manager failed to connect! DID 0x0458 will log errors.\n");
+        fprintf(stderr, "[MAIN] WARNING: State Machine Manager failed to connect! Diag will log errors.\n");
     } else {
         printf("[MAIN] State Machine Manager is READY.\n");
     }

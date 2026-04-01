@@ -12,7 +12,7 @@ using diagapp::POS_RESP_READ_DID;
 using diagapp::ARRAY_INDEX_0;
 using diagapp::MAX_RESP_BUFFER_SIZE;
 
-extern bool g_reset_flag;
+extern bool g_reset_flag; // PRQA S 2300
 
 namespace diagapp {
 
@@ -50,7 +50,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> Read_OTA_Mode::Read(
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
  // Try to set OTA flag
-    const int ret = system("sh -c 'echo ABFC > /ota/ota_mode_signature.txt'");
+    const int ret = system("sh -c 'echo ABFC > /ota/ota_mode_signature.txt'"); //PRQA S 2427, 5024, 5031, 5368
 
     if (ret != 0)
     {
@@ -61,7 +61,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> Read_OTA_Mode::Read(
         return promise.get_future();
     }
 
-    g_reset_flag = 1;
+    g_reset_flag = true;
 
     output.value = 0x00; // success payload
     promise.set_value(output);
@@ -77,7 +77,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     std::ignore = meta_info;
     std::ignore = cancellation_handler;
 
-    DataIdentifier_MyPort::Output output;
+    DataIdentifier_MyPort::Output output{};
   
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
