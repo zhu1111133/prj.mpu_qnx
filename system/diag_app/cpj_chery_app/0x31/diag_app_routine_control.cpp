@@ -224,10 +224,53 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         }
         case RID_4085:
         {
+            const std::vector<std::uint8_t> reqData{requestData.begin(), requestData.end()};
             ara::diag::GenericRoutine::OperationOutput operationOutput{};
+            std::vector<std::uint8_t> response_data(6, 0x00U);
 
-            std::vector<std::uint8_t> data(6, 0x00);
-            operationOutput.responseData.assign(data.begin(), data.end());
+            if ((reqData[0] & 0x01U) == 0x01U)
+            {
+                char cable_diag_status = 0;
+                int cable_diag_status_ret = start_Cable_diag(cable_diag_status);
+                if (cable_diag_status_ret < 0)
+                {
+                    std::cout << "start_Cable_diag failed with ret: " << cable_diag_status_ret << std::endl;
+                    promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+                    return promise.get_future();
+                }
+                else
+                {
+                    std::cout << "start_Cable_diag success with ret: " << cable_diag_status_ret << std::endl;
+                    std::cout << "Cable diag status: " << static_cast<int>(cable_diag_status) << std::endl;
+
+                    response_data[0] = static_cast<std::uint8_t>(cable_diag_status);
+                }
+            }
+            else
+            {
+                response_data[0] = 0x03U;
+            }
+
+            // Check bits[5:1] individually and set corresponding response bytes
+            // bit1 -> byte1, bit2 -> byte2, ..., bit5 -> byte5
+            for (std::uint8_t bit_index = 1; bit_index <= 5; ++bit_index)
+            {
+                const std::uint8_t bit_mask = (1U << bit_index);
+                const std::uint8_t bit_value = (reqData[0] & bit_mask);
+                
+                if (bit_value == 0x00U)
+                {
+                    // Bit is 0 -> set byte to 0x03
+                    response_data[bit_index] = 0x03U;
+                }
+                else
+                {
+                    // Bit is 1 -> set byte to 0xFF
+                    response_data[bit_index] = 0xFFU;
+                }
+            }
+
+            operationOutput.responseData.assign(response_data.begin(), response_data.end());
             promise.set_value(operationOutput);
 
             break;
@@ -235,19 +278,72 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         case RID_4086:
         {
             ara::diag::GenericRoutine::OperationOutput operationOutput{};
+            std::vector<std::uint8_t> response_data(1, 0x00U);
 
-            std::vector<std::uint8_t> data(1, 0x00);
-            operationOutput.responseData.assign(data.begin(), data.end());
+            char master_slave_request = ((requestData[0] & 0x01U) != 0) ? 0x01U : 0x00U;
+            std::cout << "request master slave: " << static_cast<int>(master_slave_request) << std::endl;
+
+            int master_slave_request_ret = set_Master_Slave(master_slave_request);
+            if (master_slave_request_ret < 0)
+            {
+                std::cout << "set_Master_Slave failed with ret: " << master_slave_request_ret << std::endl;
+                response_data[0] = 0x01U;
+            }
+            else
+            {
+                std::cout << "set_Master_Slave success with ret: " << master_slave_request_ret << std::endl;
+                response_data[0] = 0x00U;
+            }
+
+            operationOutput.responseData.assign(response_data.begin(), response_data.end());
             promise.set_value(operationOutput);
 
             break;
         }
         case RID_4087:
         {
+            const std::vector<std::uint8_t> reqData{requestData.begin(), requestData.end()};
             ara::diag::GenericRoutine::OperationOutput operationOutput{};
+            std::vector<std::uint8_t> response_data(2, 0x00U);
 
-            std::vector<std::uint8_t> data(2, 0x00);
-            operationOutput.responseData.assign(data.begin(), data.end());
+            /// check if test mode request is set
+            if ((reqData[0] & 0x01U) == 0x01U)
+            {
+                int set_test_mode_ret = set_test_mode(reqData[1]);
+                if (set_test_mode_ret < 0)
+                {
+                    std::cout << "set_test_mode failed with ret: " << set_test_mode_ret << std::endl;
+                    /// 01b: Test mode activation failed
+                    response_data[0] = static_cast<std::uint8_t>((response_data[0] & 0xFCU) | 0x01U);
+                }
+                else
+                {
+                    std::cout << "set_test_mode success with ret: " << set_test_mode_ret << std::endl;
+                    /// 00b: Test mode activated successfully
+                    response_data[0] = static_cast<std::uint8_t>((response_data[0] & 0xFCU) | 0x00U);
+                }
+            }
+            else
+            {
+                /// 11b:No request to activate Test Mode
+                response_data[0] = static_cast<std::uint8_t>((response_data[0] & 0xFCU) | 0x03U);
+            }
+
+            // Map reqData[0] bit1..bit5 to response_data 2-bit fields.
+            // Rule: req bit = 0 -> field value 0b11, req bit = 1 -> field value 0b10(test mode not supported).
+            const auto set_pair_from_req_bit = [&reqData](std::uint8_t& dst, std::uint8_t dst_shift, std::uint8_t req_bit) {
+                const std::uint8_t field_val = ((reqData[0] & static_cast<std::uint8_t>(1U << req_bit)) == 0U) ? 0x03U : 0x02U;
+                const std::uint8_t clear_mask = static_cast<std::uint8_t>(~(0x03U << dst_shift));
+                dst = static_cast<std::uint8_t>((dst & clear_mask) | static_cast<std::uint8_t>(field_val << dst_shift));
+            };
+
+            set_pair_from_req_bit(response_data[0], 2U, 1U); // req bit1 -> resp[0] bit3:2
+            set_pair_from_req_bit(response_data[0], 4U, 2U); // req bit2 -> resp[0] bit5:4
+            set_pair_from_req_bit(response_data[0], 6U, 3U); // req bit3 -> resp[0] bit7:6
+            set_pair_from_req_bit(response_data[1], 0U, 4U); // req bit4 -> resp[1] bit1:0
+            set_pair_from_req_bit(response_data[1], 2U, 5U); // req bit5 -> resp[1] bit3:2
+
+            operationOutput.responseData.assign(response_data.begin(), response_data.end());
             promise.set_value(operationOutput);
 
             break;
