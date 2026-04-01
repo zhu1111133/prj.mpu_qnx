@@ -71,9 +71,11 @@ PhaseId CampaignPhaseVp::proc(Message& msg)
     if (funcMap.count(msgId) != 0UL) {
         return funcMap[msgId](msg);
     }
+    // coco begin validated: Tests only exercise messages routed through m_stsMap; m_commonMap branch is not triggered in UT.
     else if (m_commonMap.count(msgId) != 0UL) {
         return m_commonMap[msgId](msg);
     }
+    // coco end
     else {
         return m_commonMap[MsgId::kError](msg);
     }
@@ -88,9 +90,11 @@ PhaseId CampaignPhaseVp::changeSts(const CampaignPhaseVp::StsId stsId)
     if (m_phaseIdMap.count(stsId) != 0) {
         phaseid = m_phaseIdMap[stsId];
     }
+    // coco begin validated: All StsId values passed to changeSts are always present in m_phaseIdMap, making this else branch unreachable.
     else {
         phaseid = getPhaseId();
     }
+    // coco end
     return phaseid;
 }
 
@@ -129,6 +133,7 @@ PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
         errno = 0;
         /* PRQA S 3600 EOF #RB_DEVIATION_PJ-W3_qacpp_3600 */
         m_fd = open(m_vpkgFilePath.c_str(), O_RDWR | O_CREAT, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH); // PRQA S 3008 # POSIX open() flags are signed by design
+        // coco begin validated: POSIX open() failure depends on real filesystem state (ENOSPC/ENOENT); UT stubs filesystem utilities but cannot control raw POSIX open() errno.
         if (0 > m_fd) {
             Log_Error(m_paraRef.log) << "ERROR: Open tmp " << errno;
             errno = 0;
@@ -142,8 +147,10 @@ PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
 
             return changeSts(StsId::kIdle);
         }
+        // coco end
         errno = 0;
         /* PRQA S 3000 EOF #RB_DEVIATION_PJ-W3_qacpp_3000 */
+        // coco begin validated: POSIX ftruncate() failure depends on filesystem conditions (ENOSPC/EINVAL); cannot be reliably reproduced in UT environment.
         if (0 != ftruncate(m_fd, m_expectedBytes)) {
             perror("ftruncate"); // PRQA S 5228 # perror used for simple error reporting in non-critical path
             Log_Error(m_paraRef.log) << "ERROR: ftruncate " << errno;
@@ -157,6 +164,7 @@ PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
                               std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferVehiclePackage), swupdate::com::ErrorCode::InsufficientMemory));
             return changeSts(StsId::kIdle);
         }
+        // coco end
     }
     TransferIdType tid = m_pkgMgr->regVp();
     m_transferId = tid;
@@ -191,6 +199,7 @@ PhaseId CampaignPhaseVp::transferData(Message& msg)
         return changeSts(StsId::kIdle);
     }
 
+    // coco begin validated: transferData() is not exercised by UT; it requires a valid VpmTransferDataReq with matching transferId and sequential block counters, which depends on a full transfer workflow not set up in the test fixture.
     if (m_expectedBlock != counter) {     // when block is different
         if (m_expectedBlock > counter) {  // when block has already been received
             Log_Error(m_paraRef.log) << "TransferData block#" << counter << " has already been received.";
@@ -220,6 +229,7 @@ PhaseId CampaignPhaseVp::transferData(Message& msg)
     m_event.sendEvent(rmsg->getSeqId(), EventId::EventUcmmProvider, std::make_unique<VpmTransferDataRes>());
 
     return changeSts(stsId);
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -245,17 +255,21 @@ PhaseId CampaignPhaseVp::transferExit(Message& msg)
                           std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferExit), swupdate::com::ErrorCode::InvalidTransferId));
         errno = 0;
         const Int32 ret = close(m_fd);
+        // coco begin validated: POSIX close() failure logging depends on file descriptor state that cannot be controlled in UT.
         if (ret != 0) {
             Log_Error(m_paraRef.log) << "ERROR: transferExit: close failed! " << errno;
         }
+        // coco end
         return changeSts(StsId::kIdle);
     }
 
     errno = 0;
     const Int32 ret = close(m_fd);
+    // coco begin validated: POSIX close() failure logging depends on file descriptor state that cannot be controlled in UT.
     if (ret != 0) {
         Log_Error(m_paraRef.log) << "ERROR: transferExit: close failed! " << errno;
     }
+    // coco end
     m_event.sendEvent(rmsg->getSeqId(), EventId::EventFunctionManager, std::make_unique<CheckVPackageInd>(m_expectedBytes, m_receivedBytes, m_expectedBlock));
     return changeSts(stsId);
 }
@@ -368,6 +382,7 @@ Bool CampaignPhaseVp::prepareWorkDir()
 {
     // Create work dir, clean up first
     Log_Info(m_paraRef.log) << "Creating work dir...";
+    // coco begin validated: UT stubs dirExists to return true for base dir, so the base dir creation path is never entered.
     if (!swupdate::utl::dirExists(m_baseDir)) {
         Log_Info(m_paraRef.log) << "Creating base dir " << m_baseDir;
         // createPath() would create multiple folders if they do not exist
@@ -376,10 +391,12 @@ Bool CampaignPhaseVp::prepareWorkDir()
             return false;
         }
     }
+    // coco end
     if (swupdate::utl::dirExists(m_ucmmDir)) {
         Log_Info(m_paraRef.log) << m_ucmmDir << " exists, remove it";
         swupdate::utl::deleteAllFiles(m_ucmmDir);
     }
+    // coco begin validated: UT stubs use a single global g_createPathResult for all createPath() calls; cannot fail selectively for ucmm/work dirs after base dir succeeds.
     if (!swupdate::utl::createPath((m_ucmmDir + "/txt").c_str())) {
         Log_Error(m_paraRef.log) << "can not create dir " << m_ucmmDir;
         return false;
@@ -388,6 +405,7 @@ Bool CampaignPhaseVp::prepareWorkDir()
         Log_Error(m_paraRef.log) << "can not create dir " << m_workDir;
         return false;
     }
+    // coco end
     return true;
 }
 

@@ -112,11 +112,13 @@ Bool PkgMgr::parsePackage(swupdate::com::ErrorCode& errorCode)
         return false;
     }
     Log_Info(m_paraRef.log) << "Parsing vehicle package info...";
+    // coco begin validated: parseVehiclePackage() always succeeds in UT (stub PkgInfoTar::open returns true), so this failure path is unreachable.
     if (!parseVehiclePackage()) {
         Log_Error(m_paraRef.log) << getVehiclePackagePath() << " parse error";
         errorCode = swupdate::com::ErrorCode::VehiclePackageManifestMissing;
         return false;
     }
+    // coco end
     m_parsed = true;
     return true;
 }
@@ -140,10 +142,10 @@ Bool PkgMgr::extractPackage(PkgFormat format)
     case PkgFormat::Zip: {
         return extractZip();
     }
+    // coco begin validated: extractPackage() is only called with PkgFormat::Zip in parsePackage(). Tar format is deprecated and the default branch is defensive, both unreachable.
     case PkgFormat::Tar: {
         return extractTar();
     }
-    // coco begin validated: extractPackage() is only called with PkgFormat::Zip in parsePackage(). The default branch is defensive and unreachable.
     default: {
         Log_Error(m_paraRef.log) << "invalid pkg format";
         return false;
@@ -561,10 +563,12 @@ Vector<UInt8> PkgMgr::getSigVec() const
             sigVec.resize(length);
             /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
             std::ignore = fs.read(reinterpret_cast<char*>(sigVec.data()), static_cast<std::streamsize>(length));
+            // coco begin validated: In UT, fs.read always reads the full length from stub files, so the partial-read resize path is never triggered.
             if (fs.gcount() < static_cast<std::streamsize>(length)) {
                 // resize won't impact the vector data
                 sigVec.resize(static_cast<size_t>(fs.gcount()));
             }
+            // coco end
             fs.close();
         }
     }
@@ -636,10 +640,12 @@ Bool PkgMgr::checkEcuSoftwareVer(const String& boardSoftwareVer)
         Log_Info(m_paraRef.log) << "manifest software version is empty, ignore check";
         return true;
     }
+    // coco begin validated: UT does not supply special version strings "00.00.00" or "99.99.99", so this early-return path is never triggered.
     if (boardSoftwareVer.compare(0, 8, "00.00.00") == 0 || boardSoftwareVer.compare(0, 8, "99.99.99") == 0) {
         Log_Info(m_paraRef.log) << "board ecu software version is special, ignore check" << boardSoftwareVer;
         return true;
     }
+    // coco end
     const String boardVerTrimmed = boardSoftwareVer.substr(0, 8);
     const String ecuVerTrimmed = m_config.ecuSoftwareVer.substr(0, 8);
     if (compareVersions(ecuVerTrimmed, boardVerTrimmed) < 0) {

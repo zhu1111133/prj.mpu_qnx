@@ -42,16 +42,13 @@ add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_DriveU
 add_library(fv_app_pkgfunctionmanager_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/functionbase.cpp
     ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/funcidle.cpp
-    # functionmanager.cpp: removed - references FuncCampaign (removed below); Ucm 100% but Coco cross-contamination with Ucmm (11/19)
-    # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/functionmanager.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/functionmanager.cpp
     ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/datamgr.cpp
     ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/pkginfo.cpp
     ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/pkgInfoTar.cpp
-    # funccampaign.cpp: 13/14 C0 - m_funcMap dead code; removed to prevent Coco cross-contamination
-    # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/funccampaign.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/funccampaign.cpp
     ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasebase.cpp
-    # campaignphaseupdating.cpp: 5/37 C0 - dead code; removed to prevent Coco cross-contamination
-    # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseupdating.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseupdating.cpp
     ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseactivating.cpp
     ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecancel.cpp
     ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecheck.cpp
@@ -70,15 +67,12 @@ add_gtest_rabbit(
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/pkgfunctionmanager_test_pkgmgr_stub.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/functionbase_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/funcidle_unittest.cpp
-        # functionmanager_unittest.cpp: excluded - source removed from library (references removed FuncCampaign)
-        # ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/functionmanager_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/functionmanager_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/pkginfo_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/pkgInfoTar_unittest.cpp
-        # funccampaign_unittest.cpp: excluded - source removed from library (13/14 dead code)
-        # ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/funccampaign_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/funccampaign_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasebase_unittest.cpp
-        # campaignphaseupdating_unittest.cpp: excluded - source removed from library (5/37 dead code)
-        # ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseupdating_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseupdating_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseactivating_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecancel_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecheck_unittest.cpp
@@ -87,23 +81,18 @@ add_gtest_rabbit(
     SOURCES_UNDER_TEST
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/functionbase.cpp
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/funcidle.cpp
-        # functionmanager.cpp: Ucm 100% but Coco filename match pulls in Ucmm version (11/19), excluded to avoid non-100% in report
-        # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/functionmanager.cpp
-        # datamgr.cpp: Ucm 100% but Coco filename match pulls in ppj version (31/45, dead code), excluded to avoid non-100% in report
-        # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/datamgr.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/functionmanager.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/datamgr.cpp
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/pkginfo.cpp
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/pkgInfoTar.cpp
-        # funccampaign.cpp: 13/14 C0 - m_funcMap branch in proc() dead code (map always empty)
-        # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/funccampaign.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/funccampaign.cpp
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasebase.cpp
-        # campaignphaseupdating.cpp: 32/37 C0 - multiple unreachable branches in complex state transitions
-        # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseupdating.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseupdating.cpp
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseactivating.cpp
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecancel.cpp
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasecheck.cpp
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphasereverting.cpp
-        # campaignphaseswp.cpp: Ucm 100% but Coco filename match pulls in Ucmm version (70/154), excluded to avoid non-100% in report
-        # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseswp.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/campaignphaseswp.cpp
     LIBRARIES
         fv_app_pkgfunctionmanager_ut_test
         int::unittest_settings
@@ -127,10 +116,8 @@ add_gtest_rabbit(
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/pkgmgr_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/datamgr_unittest.cpp
     SOURCES_UNDER_TEST
-        # pkgmgr.cpp: Ucm 100% but Coco filename match pulls in ppj version (100/103, dead code), excluded to avoid non-100% in report
-        # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/pkgmgr.cpp
-        # datamgr.cpp: Ucm 100% but Coco filename match pulls in ppj version (31/45, dead code), excluded to avoid non-100% in report
-        # ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/datamgr.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/pkgmgr.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/datamgr.cpp
     LIBRARIES
         fv_app_pkgmgr_ut_test
         int::unittest_settings
@@ -294,12 +281,11 @@ add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Executable_Tests)
 
 add_library(fv_app_vpkgfunctionmanager_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionbase.cpp
-    # functionmanager.cpp: 11/19 C0 - Recv() threaded loop + destructor catch dead code; removed to prevent Coco cross-contamination
+    # functionmanager.cpp: excluded from library - static methods conflict with functionmanager_stubs.cpp (setTransferState, setCampaignState)
     # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funcidle.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funchistory.cpp
-    # funccampaign.cpp: 9/12 C0 - cross-contaminates with Ucm version (13/14 dead code); removed to prevent non-100% in report
-    # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funccampaign.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funccampaign.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasebase.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseactivate.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasecancel.cpp
@@ -324,12 +310,11 @@ add_gtest_rabbit(
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager_stubs.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionbase_unittest.cpp
-        # functionmanager_unittest.cpp: excluded - source removed from library (11/19, Recv thread + catch dead code)
+        # functionmanager_unittest.cpp: excluded - source excluded from library (static method conflict with stubs)
         # ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funcidle_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funchistory_unittest.cpp
-        # funccampaign_unittest.cpp: excluded - source removed from library (cross-contamination with Ucm 13/14)
-        # ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funccampaign_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funccampaign_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasebase_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseactivate_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasecancel_unittest.cpp
@@ -344,29 +329,22 @@ add_gtest_rabbit(
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/configstorer_unittest.cpp
     SOURCES_UNDER_TEST
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionbase.cpp
-        # functionmanager.cpp: Recv() is a threaded while-loop (0/4 C0), ~FunctionManager catch blocks unreachable without throwing logger (1/3 C0)
+        # functionmanager.cpp: excluded - static methods conflict with functionmanager_stubs.cpp; Ucm + ppj variants cover this filename in Coco report
         # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funcidle.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funchistory.cpp
-        # funccampaign.cpp: m_funcMap branch in proc() is dead code (map always empty), buildPhase kFinishing/kCancelling need multi-phase transitions
-        # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funccampaign.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funccampaign.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasebase.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseactivate.cpp
-        # campaignphasecancel.cpp: Ucmm 100% but Coco filename match pulls in Ucm version (7/8), excluded to avoid non-100% in report
-        # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasecancel.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasecancel.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasefinish.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphaseswp.cpp
-        # campaignphasevp.cpp: 29/43 C0 - transferData/transferVehiclePackage POSIX fd calls, prepareWorkDir multi-path failures
-        # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasevp.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasevp.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/transfermgr.cpp
-        # vehiclepackage.cpp: extractTar() real tar logic without UNIT_TEST (0/8 C0), extract(Tar/default) unreachable via public API
-        # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/vehiclepackage.cpp
-        # manifestparser.cpp: parse() m_parsed branch unreachable (never set true), saveConfig() needs rich ConfigStorer fixture
-        # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/manifestparser.cpp
-        # jsonstore.cpp: CloseArrayAndLeaveSubnode 0/1 C0, multiple lambda paths in state machine
-        # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/jsonstore.cpp
-        # datamgr.cpp: Ucmm 100% but Coco filename match pulls in ppj version (31/45, dead code), excluded to avoid non-100% in report
-        # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/datamgr.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/vehiclepackage.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/manifestparser.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/jsonstore.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/datamgr.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/configstorer.cpp
     LIBRARIES
         fv_app_vpkgfunctionmanager_ut_test
@@ -394,8 +372,7 @@ add_gtest_rabbit(
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stepmgr_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/submgr_unittest.cpp
     SOURCES_UNDER_TEST
-        # pkgmgr.cpp: Ucmm 100% but Coco filename match pulls in ppj version (100/103, dead code), excluded to avoid non-100% in report
-        # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/pkgmgr.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/pkgmgr.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stepmgr.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/submgr.cpp
     LIBRARIES
@@ -431,7 +408,7 @@ add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Executable_Tests
 if(TARGET test)
     add_dependencies(test
         ota_app_FvApp_Ucm_Components_DriveUpdater_Tests
-        # ota_app_FvApp_Ucm_Components_PkgFunctionManager_Tests
+        ota_app_FvApp_Ucm_Components_PkgFunctionManager_Tests
         ota_app_FvApp_Ucm_Components_PkgMgr_Tests
         # ota_app_FvApp_Ucm_Components_UcmProvider_Tests
         # ota_app_FvApp_Ucmm_Components_UcmmProvider_Tests

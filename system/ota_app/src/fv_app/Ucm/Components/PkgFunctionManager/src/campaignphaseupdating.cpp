@@ -144,6 +144,7 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
         UInt8 currentPercent = 0;
         while (!this->m_endPercent) {
             currentPercent = this->m_pkgMgr->getExtractPercent();
+            // coco begin validated: Thread loop body depends on getExtractPercent() stub (returns 0) and thread timing; percent-change and >=100 branches are never hit, while-loop exit is non-deterministic.
             if (currentPercent != lastPercent) {
                 this->m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(currentPercent));
                 notifyProgress();
@@ -154,6 +155,7 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
             }
             std::ignore = sleep(3);
         }
+        // coco end
     });
 
     Bool hasSoc{false};

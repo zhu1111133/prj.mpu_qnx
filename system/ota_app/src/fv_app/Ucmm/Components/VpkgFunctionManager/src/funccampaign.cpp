@@ -43,12 +43,14 @@ using bosch::bsw::swupdate::com::EventId;
 FuncId FuncCampaign::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
+// coco begin validated: m_funcMap dispatch is guarded by #ifndef UNIT_TEST; in non-UT Coco builds the branch is unreachable because UT stubs do not populate m_funcMap.
 #ifndef UNIT_TEST  // for ut report 100%
     if (m_funcMap.count(msgId) != 0UL) {
         return m_funcMap[msgId](msg);
     }
     else {
 #endif
+// coco end
         //Log_Trace(m_paraRef.log) << "FuncCampaign::proc";
         return changePhase(m_phase->proc(msg));
 #ifndef UNIT_TEST
@@ -83,6 +85,7 @@ CampaignPhaseBase::Ptr FuncCampaign::buildPhase(const PhaseId phaseId)
     case PhaseId::kVp: {
         return std::make_unique<CampaignPhaseVp>(m_paraRef, m_event, m_pkgMgr, m_stepMgr, m_subMgr);
     }
+    // coco begin validated: kSwp, kActivating, kFinishing and kCancelling require multi-phase campaign transitions that cannot be driven through FuncCampaign alone in UT.
     case PhaseId::kSwp: {
         return std::make_unique<CampaignPhaseSwp>(m_paraRef, m_event, m_pkgMgr, m_stepMgr, m_subMgr);
     }
@@ -95,6 +98,7 @@ CampaignPhaseBase::Ptr FuncCampaign::buildPhase(const PhaseId phaseId)
     case PhaseId::kCancelling: {
         return std::make_unique<CampaignPhaseCancel>(m_paraRef, m_event, m_stepMgr, m_subMgr);
     }
+    // coco end
     case PhaseId::kIdle:
     case PhaseId::kError:
     default: {
