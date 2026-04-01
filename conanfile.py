@@ -93,7 +93,6 @@ class Mpc4MpuConanfile(ConanFile):
             self.default_build_options = { "ra6_btc/*:coco": self.coco_build }
 
     def generate(self):
-        tc = CMakeToolchain(self)
         if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
             ### QNX toolchain integration ###
             # Get the path to the qnx_toolchain package
@@ -154,7 +153,6 @@ class Mpc4MpuConanfile(ConanFile):
         else:
             tc = CMakeToolchain(self)
 
-        if not self.conf.get("user.mpc4_mpu:target_build_enabled", False):
             self.rabbit_cmake_toolchain_base_setup(tc)
 
             if self.coco_build:
