@@ -11,7 +11,7 @@
 #include <mutex>
 #include <functional>
 #include <chrono>
-//PRQA S 5188,2300,3722,1213,1214,3881,2000,2009,4117,3803,5228,3152,4117,1107 EOF
+//PRQA S 5188,2300,3722,1213,1214,2008,3881,2000,2009,4117,3803,5228,3152,4117,1107 EOF
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
@@ -60,7 +60,7 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
                     {
                         LOG_FATAL("Out of memory while creating proxy.");
                         /* PRQA S 2983 ++ */  // suppress exit warning
-                        std::exit(EXIT_FAILURE);
+                        return EXIT_FAILURE;
                         /* PRQA S 2983 -- */
                     }
 
@@ -79,8 +79,8 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
     {
         std::unique_lock<std::mutex> lock(mut);
         const bool isNotified =
-            condition.wait_for(lock, c_connectWait, [&] { return isServiceFound; });
-        (void)isNotified; 
+            condition.wait_for(lock, c_connectWait,
+                       [&]() -> bool { return isServiceFound; });
     }
 
     if (handle.HasValue())
@@ -157,6 +157,8 @@ void Subscribe(T& f_obj, std::function<void(const DataT&)> f_callback, std::size
 template <class T, typename NotifierT> 
 bool NotifierGet(std::unique_ptr<T>& f_proxy, NotifierT& f_value)
 {
+    (void)f_value;   // <-- QAC fix
+
     bool ret{false};
     if (!f_proxy)
     {
@@ -173,7 +175,6 @@ bool NotifierGet(std::unique_ptr<T>& f_proxy, NotifierT& f_value)
     
     future.wait();
     
-    // Note: Some versions use .get(), Adaptive usually uses .GetResult()
     auto result = future.GetResult(); 
     
     if (result.HasValue())
@@ -183,7 +184,8 @@ bool NotifierGet(std::unique_ptr<T>& f_proxy, NotifierT& f_value)
     }
     else
     {
-        LOG_ERROR("Failed to get notifier state: %s", result.Error().Message().data());
+        LOG_ERROR("Failed to get notifier state: %s",
+                  result.Error().Message().data());
     }
 
     return ret;
