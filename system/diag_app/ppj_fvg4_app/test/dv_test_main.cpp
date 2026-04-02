@@ -72,12 +72,16 @@
 #define DWCEQOS_CMD_TESTMODE4       1003
 #define DWCEQOS_CMD_TESTMODE5       1004
 #define DWCEQOS_CMD_EXITTESTMODE    1005
-#define DWCEQOS_CMD_LINKSTATUS 1006  // write command
-#define DWCEQOS_CMD_SQI 1007 // write command
+#define DWCEQOS_CMD_LINKSTATUS      1006  // write command
+#define DWCEQOS_CMD_TESTMODE6_1120  1125
+#define DWCEQOS_CMD_TESTMODE7_1120  1126
+#define DWCEQOS_CMD_SQI             1007 // write command
+#define DWCEQOS_CMD_CABLE_TEST      1011
 
 static bool g_thread_running = false;
-static char g_link_status; //PRQA S 2300,2313 //Dv test
-static char g_SQI_status;  //PRQA S 2300,2313 //Dv test
+static char g_link_status;    //PRQA S 2300,2313 //Dv test
+static char g_cable_diag;     //PRQA S 2300,2313 //Dv test
+static char g_SQI_status;     //PRQA S 2300,2313 //Dv test
 static uint32_t g_test_mode_value;  //PRQA S 2300,2313 //Dv test
 static std::atomic<std::uint8_t> g_send_requested{0};
 
@@ -188,24 +192,58 @@ static int set_test_mode(int fd, uint8_t current_request)
         case 5:
             ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE2;
             break;
-        case 6:  
+        case 6:  {
             ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE4;
             break;
-        case 7:
+        }
+        case 7: {
             ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE5;
             break;
-        case 8:
-            ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
-        Default:
+        }
+        case 8: {
             ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
             break;
+        }
+        case 9:  {
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE6_1120;
+            break;
+        }
+        case 10: {
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE7_1120;
+            break;
+        }
+        case 11: {
+            ifd.ifd_cmd = DWCEQOS_CMD_CABLE_TEST;
+            break;
+        }
+        default: {
+            ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
+            break;
+        }
     }
     ifd.ifd_len = sizeof(uint32_t);
     ifd.ifd_data = &g_test_mode_value;
 
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
-	//PRQA S 2000,2314,2427 --
+	// PRQA S 2000,2314,2427,4066,4068 --
+}
+
+// Function to enable cable diagnostics
+// PRQA S 2000,2314,2427,4102,3803,5017,5223,2845,3840,2855,3080,3135 ++ 
+static int enable_cable_diagnostics(int fd)
+{
+    struct ifdrv ifd;
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+
+    ifd.ifd_cmd = DWCEQOS_CMD_CABLE_TEST;
+    ifd.ifd_len = sizeof(char);
+    ifd.ifd_data = &g_cable_diag;
+
+    // Use SIOCSDRVSPEC for SET operations
+    return ioctl(fd, SIOCSDRVSPEC, &ifd);
+	//PRQA S 2000,2314,2427,4102,3803,5017,5223,2845,3840,2855,3080,3135 --
 }
 
 // Function to read link status
@@ -341,7 +379,19 @@ static void *ipc_rx_pthread(void *argv)
             }
             else if (mcu_flag == 0x08){
                 g_send_requested = 0x08;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num); //PRQA S 3804,5228
+            }
+            else if (mcu_flag == 0x09){
+                g_send_requested = 0x09;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num); //PRQA S 3804, 5228
+            }
+            else if (mcu_flag == 0x0A){
+                g_send_requested = 0x0A;
                 printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else if (mcu_flag == 0x0B){
+                g_send_requested = 0x0B;
+                printf("Thread[%d] Send request triggered to enable cable diagnostics\n", arg->num); //PRQA S 3804,5228
             }
             else
             {
@@ -495,7 +545,17 @@ static void *ipc_tx_pthread(void *argv)
                 snprintf((char*)tx_data, sizeof(tx_data), "SP:%u", g_SQI_status);  //PRQA S 3803,3030,3080   //DV test
                 printf("Thread[%d] SQI_status mode set successfully to: %u\n", arg->num, g_SQI_status);   //PRQA S 5228,3804   //DV test
             }
-        } else if (current_request >= 0x04) {
+        }else if (current_request == 0x0B) {
+            //cable diagnostics
+            int set_ret = enable_cable_diagnostics(fd); //PRQA S 4117,3000,3010,2427   //DV test
+            if (set_ret < 0) {
+                snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);// PRQA S 3803,3030,3080
+                printf("Thread[%d] Failed to enable cable diagnostics: %d\n", arg->num, set_ret);// PRQA S 3804,5228
+            } else {
+                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_cable_diag); //PRQA S 3803,3030,3080   //DV test
+                printf("Thread[%d] cable diag successfully enabled to: %u\n", arg->num, g_cable_diag); //PRQA S 5228,3804   //DV test
+            }
+        }else if (current_request >= 0x04) {
             //test mode
             int set_ret = set_test_mode(fd, current_request); //PRQA S 4117,3000,3010,2427   //DV test
             if (set_ret < 0) {
