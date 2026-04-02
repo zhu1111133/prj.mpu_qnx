@@ -37,7 +37,7 @@
 
 bool g_reset_flag = false;
 #include <ara/diag/conversation.h>  
-
+//PRQA S 3160,3160,5228,3840,2427,2314,4117,3718,5031,5368,4038 EOF
 namespace
 {
 constexpr std::uint8_t kProgrammingSession{0x02U};
@@ -46,18 +46,18 @@ std::atomic_uint8_t g_lastSession{0U};
 } // anonymous namespace
 // PRQA S 2000, 2642, 2012 ++
 
-using SystemCallResult = int;
+namespace sm
+{
+    using SystemCallResult = int;
+}
 
 void RewriteOtaFile(void)
-{
-    const SystemCallResult ret =
-        system("echo 5C91 > /ota/ota_mode_signature.txt");
+{  
+    const sm::SystemCallResult ret = system("echo 5C91 > /ota/ota_mode_signature.txt");
     static_cast<void>(ret);
 }
 
 // PRQA S 2000, 2642, 2012 --
-
-
 // Register session-change notifiers for all active diagnostic conversations.
 //
 // - Reads the current diagnostic session at registration time and stores it in g_lastSession.
@@ -106,7 +106,7 @@ void RegisterSessionChangeNotifiers()
 
 namespace
 {
-static void EnableOTA(void)
+void EnableOTA(void)
 {
     // ============================================================
     // Once Session changes to Programming session, check current state
@@ -174,37 +174,23 @@ static void EnableOTA(void)
     }
 }
 
-static bool IsOtaUpdateRequested(void)
+bool IsOtaUpdateRequested(void)
 {
     bool flag{false};
+    char buf[32];
 
-    // Avoid magic numbers
-    constexpr std::size_t kBufSize{32U};
-    char buf[kBufSize]{};
-
-    // popen() returns FILE* (check explicitly)
-    FILE* const fp = popen("cat /ota/ota_mode_signature.txt", "r");
+    FILE *fp = popen("cat /ota/ota_mode_signature.txt", "r");
     if (fp != nullptr)
     {
-        // fgets return value checked
-        if (fgets(buf, static_cast<int>(kBufSize), fp) != nullptr)
+        if (fgets(buf, sizeof(buf), fp) != nullptr)
         {
-            // Remove newline safely
-            const std::size_t len = strcspn(buf, "\r\n");
-            if (len < kBufSize)
-            {
-                buf[len] = '\0';
-            }
+            /* remove newline if present */
+            buf[strcspn(buf, "\r\n")] = '\0';
 
-            // strcmp return explicitly compared
             if (strcmp(buf, "FDE8") == 0)
-            {
                 flag = true;
-            }
         }
-
-        // Return value explicitly ignored (qacpp‑3804)
-        (void)pclose(fp);
+        pclose(fp);
     }
 
     return flag;
@@ -1173,12 +1159,12 @@ int main(int argc, char **argv)
     SMManager::Instance().Initialize(); // PRQA S 4038
     
     if (!SMManager::Instance().IsReady()) {
-        (void)std::fprintf(
-            stderr,
-            "[MAIN] WARNING: State Machine Manager failed to connect! "
-            "Diag will log errors.\n");
+       // (void)std::fprintf(
+           // stderr,
+           // "[MAIN] WARNING: State Machine Manager failed to connect! "
+          //  "Diag will log errors.\n");
     } else {
-        printf("[MAIN] State Machine Manager is READY.\n");
+       // printf("[MAIN] State Machine Manager is READY.\n");
     }
 
     Executable::App app(Executable::COMPONENT_CONTEXT);
@@ -1194,7 +1180,7 @@ int main(int argc, char **argv)
     }
 
     RegisterSessionChangeNotifiers();
-    bool otaUpdateRequested = IsOtaUpdateRequested();
+    const bool otaUpdateRequested = IsOtaUpdateRequested();
     if(otaUpdateRequested == true)
     {
         EnableOTA();

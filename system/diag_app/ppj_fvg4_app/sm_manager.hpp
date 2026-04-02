@@ -175,7 +175,7 @@ private:
         bool inTransition = false;
         if (m_proxy.getState(stateStr, inTransition)) {
             //[SM-POLL] T=%lds | State='%s' | InTransition=%s\n", 
-                   elapsed, stateStr.c_str(), inTransition ? "Yes" : "No"
+                  // elapsed, stateStr.c_str(), inTransition ? "Yes" : "No");
         } else {
             //[SM-POLL] T=%lds | Failed to get state.\n", elapsed
         }
