@@ -191,6 +191,15 @@ TEST_F(VehicleDataRequesterTest, ReqVehicleSpeed_WrongRespLength) {
     EXPECT_EQ(speed, g_signal_ErrorValue_u32);
 }
 
+TEST_F(VehicleDataRequesterTest, ReqVehicleSpeed_IpcFails) {
+    auto req = createRequester();
+    g_stub_ipcfhal_send_ret = 0;
+    g_stub_recv_data = {};
+    g_stub_ipcfhal_recv_ret = 0;
+    UInt32 speed = req->reqVehicleSpeed();
+    EXPECT_EQ(speed, g_signal_ErrorValue_u32);
+}
+
 // ── reqPowerMode tests ──────────────────────────────────────────────────
 
 TEST_F(VehicleDataRequesterTest, ReqPowerMode_Success) {
@@ -216,6 +225,15 @@ TEST_F(VehicleDataRequesterTest, ReqPowerMode_WrongRespLength) {
     g_stub_ipcfhal_send_ret = 0;
     g_stub_recv_data = {0x02, 0x04, 0x03, 0x00, 0x00, 0x00};
     g_stub_ipcfhal_recv_ret = 6;
+    UInt8 mode = req->reqPowerMode();
+    EXPECT_EQ(mode, g_signal_ErrorValue_u8);
+}
+
+TEST_F(VehicleDataRequesterTest, ReqPowerMode_IpcFails) {
+    auto req = createRequester();
+    g_stub_ipcfhal_send_ret = 0;
+    g_stub_recv_data = {};
+    g_stub_ipcfhal_recv_ret = 0;
     UInt8 mode = req->reqPowerMode();
     EXPECT_EQ(mode, g_signal_ErrorValue_u8);
 }

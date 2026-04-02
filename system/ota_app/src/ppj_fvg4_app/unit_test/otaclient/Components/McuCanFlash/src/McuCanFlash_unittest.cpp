@@ -191,6 +191,23 @@ TEST_F(McuCanFlashTest, ProcessService36_WrongSequenceReturnsError)
     EXPECT_EQ(flash->m_diagRequestSeq, McuDiagHanderRequestSequence::kStateInit);
 }
 
+TEST_F(McuCanFlashTest, ProcessService36_LengthTooShortButWithinRequestSize)
+{
+    flash->m_diagRequestSeq = McuDiagHanderRequestSequence::kStateReqTrasferFile;
+    flash->Ser34_request_size = 100;
+    flash->Total_Size_recived = 0;
+
+    Service36_req req{};
+    req.sid = 0x36;
+    req.blockSize = 1;
+    std::memcpy(flash->McuUDSpayload, &req, sizeof(req));
+    flash->IPCRecivedDataLength = 2;
+
+    flash->processService36();
+
+    EXPECT_EQ(flash->m_diagRequestSeq, McuDiagHanderRequestSequence::kStateTransferData);
+}
+
 // ---------------------------------------------------------------------------
 // processService37 — state machine transitions
 // ---------------------------------------------------------------------------
@@ -237,6 +254,34 @@ TEST_F(McuCanFlashTest, ProcessService37_WrongSequenceReturnsError)
     EXPECT_EQ(flash->m_diagRequestSeq, McuDiagHanderRequestSequence::kStateInit);
 }
 
+TEST_F(McuCanFlashTest, ProcessService37_CorrectFromReqTransferFile)
+{
+    flash->m_diagRequestSeq = McuDiagHanderRequestSequence::kStateReqTrasferFile;
+    flash->Ser34_request_size = 100;
+    flash->Total_Size_recived = 100;
+
+    flash->McuUDSpayload[0] = 0x37;
+    flash->IPCRecivedDataLength = 1;
+
+    flash->processService37();
+
+    EXPECT_EQ(flash->m_diagRequestSeq, McuDiagHanderRequestSequence::kStateReqExitDownload);
+}
+
+TEST_F(McuCanFlashTest, ProcessService37_WrongLengthButSizeMatch)
+{
+    flash->m_diagRequestSeq = McuDiagHanderRequestSequence::kStateTransferData;
+    flash->Ser34_request_size = 100;
+    flash->Total_Size_recived = 100;
+
+    flash->McuUDSpayload[0] = 0x37;
+    flash->IPCRecivedDataLength = 5;
+
+    flash->processService37();
+
+    EXPECT_EQ(flash->m_diagRequestSeq, McuDiagHanderRequestSequence::kStateReqExitDownload);
+}
+
 // ---------------------------------------------------------------------------
 // McuDecodeUDSMsg — dispatch
 // ---------------------------------------------------------------------------
@@ -265,6 +310,44 @@ TEST_F(McuCanFlashTest, McuDecodeUDSMsg_Dispatches37)
     flash->McuDecodeUDSMsg();
 
     EXPECT_EQ(flash->m_diagRequestSeq, McuDiagHanderRequestSequence::kStateReqExitDownload);
+}
+
+TEST_F(McuCanFlashTest, McuDecodeUDSMsg_Dispatches36)
+{
+    flash->m_diagRequestSeq = McuDiagHanderRequestSequence::kStateReqTrasferFile;
+    flash->Ser34_request_size = 10000;
+    flash->Total_Size_recived = 0;
+
+    Service36_req req{};
+    req.sid = 0x36;
+    req.blockSize = 1;
+    std::memcpy(flash->McuUDSpayload, &req, sizeof(req));
+    flash->IPCRecivedDataLength = 10;
+
+    EXPECT_NO_THROW(flash->McuDecodeUDSMsg());
+}
+
+TEST_F(McuCanFlashTest, McuDecodeUDSMsg_Dispatches31)
+{
+    Service31_req req{};
+    req.sid = 0x31;
+    req.SubID = 0x01;
+    req.RID = 0xdd03;
+    std::memcpy(flash->McuUDSpayload, &req, sizeof(req));
+    flash->IPCRecivedDataLength = sizeof(req);
+
+    EXPECT_NO_THROW(flash->McuDecodeUDSMsg());
+}
+
+TEST_F(McuCanFlashTest, McuDecodeUDSMsg_Dispatches22)
+{
+    Service22_req req{};
+    req.sid = 0x22;
+    req.did = 0xf0f2;
+    std::memcpy(flash->McuUDSpayload, &req, sizeof(req));
+    flash->IPCRecivedDataLength = sizeof(req);
+
+    EXPECT_NO_THROW(flash->McuDecodeUDSMsg());
 }
 
 TEST_F(McuCanFlashTest, McuDecodeUDSMsg_DefaultSidSendsDefaultResponse)

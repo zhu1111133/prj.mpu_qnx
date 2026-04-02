@@ -159,18 +159,18 @@ target_include_directories(ppj_fvg4_app_stmrequester_ut_test
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/StmRequester/src/stub
 )
 
-#add_gtest_rabbit(
-#    NAME "ota_app_PpjFvg4_OtaClient_Components_StmRequester_Tests"
-#    TEST_SOURCES
-#        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/StmRequester/src/stmrequester_unittest.cpp
-#    SOURCES_UNDER_TEST
-#        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/StmRequester/src/stmrequester.cpp
-#    LIBRARIES
-#        ppj_fvg4_app_stmrequester_ut_test
-#        int::unittest_settings
-#)
+add_gtest_rabbit(
+    NAME "ota_app_PpjFvg4_OtaClient_Components_StmRequester_Tests"
+    TEST_SOURCES
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/StmRequester/src/stmrequester_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/StmRequester/src/stmrequester.cpp
+    LIBRARIES
+        ppj_fvg4_app_stmrequester_ut_test
+        int::unittest_settings
+)
 
-#add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_StmRequester_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_StmRequester_Tests)
 
 # --- SecRequester ---
 
@@ -182,19 +182,19 @@ target_include_directories(ppj_fvg4_app_secrequester_ut_test
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/SecRequester/src/stub
 )
 
-#add_gtest_rabbit(
-#    NAME "ota_app_PpjFvg4_OtaClient_Components_SecRequester_Tests"
-#    TEST_SOURCES
-#        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/SecRequester/src/SecRequester_unittest.cpp
-#    SOURCES_UNDER_TEST
-#        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/SecRequester/src/SecRequester.cpp
-#    LIBRARIES
-#        ppj_fvg4_app_secrequester_ut_test
-#        int::unittest_settings
-#        z
-#)
+add_gtest_rabbit(
+    NAME "ota_app_PpjFvg4_OtaClient_Components_SecRequester_Tests"
+    TEST_SOURCES
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/SecRequester/src/SecRequester_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/SecRequester/src/SecRequester.cpp
+    LIBRARIES
+        ppj_fvg4_app_secrequester_ut_test
+        int::unittest_settings
+        z
+)
 
-#add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_SecRequester_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_SecRequester_Tests)
 
 # --- SecRequester Security (decrypt + signatureverify) ---
 
@@ -207,21 +207,21 @@ target_include_directories(ppj_fvg4_app_security_ut_test
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/SecRequester/src/security_stub
 )
 
-#add_gtest_rabbit(
-#    NAME "ota_app_PpjFvg4_OtaClient_Components_SecRequester_Security_Tests"
-#    TEST_SOURCES
-#        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/SecRequester/src/security_decrypt_unittest.cpp
-#        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/SecRequester/src/security_verify_unittest.cpp
-#        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/SecRequester/src/crypto_stubs.cpp
-#    SOURCES_UNDER_TEST
-#        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp
-#        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/SecRequester/src/security_otacontainer_signatureverify.cpp
-#    LIBRARIES
-#        ppj_fvg4_app_security_ut_test
-#        int::unittest_settings
-#)
+add_gtest_rabbit(
+    NAME "ota_app_PpjFvg4_OtaClient_Components_SecRequester_Security_Tests"
+    TEST_SOURCES
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/SecRequester/src/security_decrypt_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/SecRequester/src/security_verify_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/SecRequester/src/crypto_stubs.cpp
+    SOURCES_UNDER_TEST
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/SecRequester/src/security_otacontainer_decrypt.cpp
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/SecRequester/src/security_otacontainer_signatureverify.cpp
+    LIBRARIES
+        ppj_fvg4_app_security_ut_test
+        int::unittest_settings
+)
 
-#add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_SecRequester_Security_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_SecRequester_Security_Tests)
 
 # --- McuCanFlash ---
 
@@ -233,19 +233,19 @@ target_include_directories(ppj_fvg4_app_mcucanflash_ut_test
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/McuCanFlash/src/stub
 )
 
-#add_gtest_rabbit(
-#    NAME "ota_app_PpjFvg4_OtaClient_Components_McuCanFlash_Tests"
-#    TEST_SOURCES
-#        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/McuCanFlash/src/McuCanFlash_unittest.cpp
-#        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/McuCanFlash/src/ipc_stubs.cpp
-#    SOURCES_UNDER_TEST
-#        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/McuCanFlash/src/McuCanFlash.cpp
-#    LIBRARIES
-#        ppj_fvg4_app_mcucanflash_ut_test
-#        int::unittest_settings
-#)
+add_gtest_rabbit(
+    NAME "ota_app_PpjFvg4_OtaClient_Components_McuCanFlash_Tests"
+    TEST_SOURCES
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/McuCanFlash/src/McuCanFlash_unittest.cpp
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/McuCanFlash/src/ipc_stubs.cpp
+    SOURCES_UNDER_TEST
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/McuCanFlash/src/McuCanFlash.cpp
+    LIBRARIES
+        ppj_fvg4_app_mcucanflash_ut_test
+        int::unittest_settings
+)
 
-#add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_McuCanFlash_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_McuCanFlash_Tests)
 
 # --- UcmmRequester ---
 
@@ -257,41 +257,41 @@ target_include_directories(ppj_fvg4_app_ucmmrequester_ut_test
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/UcmmRequester/src/stub
 )
 
-#add_gtest_rabbit(
-#    NAME "ota_app_PpjFvg4_OtaClient_Components_UcmmRequester_Tests"
-#    TEST_SOURCES
-#        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/UcmmRequester/src/ucmmrequester_unittest.cpp
-#    SOURCES_UNDER_TEST
-#        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/UcmmRequester/src/ucmmrequester.cpp
-#    LIBRARIES
-#        ppj_fvg4_app_ucmmrequester_ut_test
-#        int::unittest_settings
-#)
+add_gtest_rabbit(
+    NAME "ota_app_PpjFvg4_OtaClient_Components_UcmmRequester_Tests"
+    TEST_SOURCES
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/UcmmRequester/src/ucmmrequester_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/UcmmRequester/src/ucmmrequester.cpp
+    LIBRARIES
+        ppj_fvg4_app_ucmmrequester_ut_test
+        int::unittest_settings
+)
 
-#add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_UcmmRequester_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_UcmmRequester_Tests)
 
 # --- VdaRequester ---
 
-#add_library(ppj_fvg4_app_vdarequester_ut_test STATIC
-#    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/VdaRequester/src/vdarequester.cpp
-#)
-#target_include_directories(ppj_fvg4_app_vdarequester_ut_test
-#    PUBLIC
-#        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/VdaRequester/src/stub
-#)
+add_library(ppj_fvg4_app_vdarequester_ut_test STATIC
+    ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/VdaRequester/src/vdarequester.cpp
+)
+target_include_directories(ppj_fvg4_app_vdarequester_ut_test
+    PUBLIC
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/VdaRequester/src/stub
+)
 
-#add_gtest_rabbit(
-#    NAME "ota_app_PpjFvg4_OtaClient_Components_VdaRequester_Tests"
-#    TEST_SOURCES
-#        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/VdaRequester/src/vdarequester_unittest.cpp
-#    SOURCES_UNDER_TEST
-#        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/VdaRequester/src/vdarequester.cpp
-#    LIBRARIES
-#        ppj_fvg4_app_vdarequester_ut_test
-#        int::unittest_settings
-#)
+add_gtest_rabbit(
+    NAME "ota_app_PpjFvg4_OtaClient_Components_VdaRequester_Tests"
+    TEST_SOURCES
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/VdaRequester/src/vdarequester_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/VdaRequester/src/vdarequester.cpp
+    LIBRARIES
+        ppj_fvg4_app_vdarequester_ut_test
+        int::unittest_settings
+)
 
-#add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_VdaRequester_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_VdaRequester_Tests)
 
 # --- VehicleDataRequester ---
 
@@ -303,18 +303,18 @@ target_include_directories(ppj_fvg4_app_vehicledatarequester_ut_test
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/VehicleDataRequester/src/stub
 )
 
-#add_gtest_rabbit(
-#    NAME "ota_app_PpjFvg4_OtaClient_Components_VehicleDataRequester_Tests"
-#    TEST_SOURCES
-#        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/VehicleDataRequester/src/vehicledatarequester_unittest.cpp
-#    SOURCES_UNDER_TEST
-#        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/VehicleDataRequester/src/vehicledatarequester.cpp
-#    LIBRARIES
-#        ppj_fvg4_app_vehicledatarequester_ut_test
-#        int::unittest_settings
-#)
+add_gtest_rabbit(
+    NAME "ota_app_PpjFvg4_OtaClient_Components_VehicleDataRequester_Tests"
+    TEST_SOURCES
+        ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/VehicleDataRequester/src/vehicledatarequester_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/VehicleDataRequester/src/vehicledatarequester.cpp
+    LIBRARIES
+        ppj_fvg4_app_vehicledatarequester_ut_test
+        int::unittest_settings
+)
 
-#add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_VehicleDataRequester_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_VehicleDataRequester_Tests)
 
 # --- VsmRequester ---
 

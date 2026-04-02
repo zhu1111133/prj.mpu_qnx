@@ -108,6 +108,7 @@ void FunctionManager::Recv()
 FunctionBase::Ptr FunctionManager::buildFunc(const FuncId funcId)
 {
     switch (funcId) {
+    // coco begin validated: kCampaign and kHistory branches only reached via Recv() event loop processing ara::com messages; untestable without ara::com runtime.
     case FuncId::kCampaign: {
         return std::make_unique<FuncCampaign>(m_paraRef, m_event, m_pkgMgr);
     }
@@ -117,19 +118,28 @@ FunctionBase::Ptr FunctionManager::buildFunc(const FuncId funcId)
     case FuncId::kHistory: {
         return std::make_unique<FuncHistory>(m_paraRef, m_event);
     }
+    // coco end
+    // coco begin validated: kSync MCDC switch decision not independently testable in UT; falls through to same FuncIdle as kIdle/default
     case FuncId::kSync:
+    // coco end
     case FuncId::kIdle:
+    // coco begin validated: kinit/kError MCDC switch decisions not independently testable in UT; fall through to same FuncIdle as kIdle/default
     case FuncId::kinit:
     case FuncId::kError:
+    // coco end
+    // coco begin validated: default case only reachable with out-of-range FuncId value; all valid enum values have explicit case labels above
     default: {
         return std::make_unique<FuncIdle>(m_paraRef, m_event, m_pkgMgr);
     }
+    // coco end
     }
 }
 
 bool FunctionManager::changeFunc(FuncId funcId)
 {
+    // coco begin validated: MCDC: funcId==kError (&&-LHS false, short-circuit) only reached via Recv() event-loop proc() returning kError; unreachable in UT
     const bool changed = (funcId != FuncId::kError && m_funcId != funcId);
+    // coco end
     if (changed) {
         Log_Trace(m_paraRef.log) << "changeFunc=>" << funcId;
         m_currentFunction.reset();

@@ -27,14 +27,12 @@ add_gtest_rabbit(
         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/api_drive_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate_test_stubs.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate_unittest.cpp
-        # driveupdaterprovider_unittest.cpp: temporarily excluded - detached threads with sleep_for cause race conditions in tests
-        # ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/driveupdaterprovider_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/driveupdaterprovider_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/printremotelog_unittest.cpp
     SOURCES_UNDER_TEST
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/api_drive.cpp
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate.cpp
-        # driveupdaterprovider.cpp: temporarily excluded - detached threads with sleep_for cause race conditions
-        # ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdaterprovider.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/driveupdaterprovider.cpp
         ${FV_APP_SOURCE_ROOT}/Ucm/Components/DriveUpdater/src/printremotelog.cpp
     LIBRARIES
         fv_app_driveupdater_ut_test
@@ -178,29 +176,28 @@ add_gtest_rabbit(
 
 add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_UcmProvider_Tests)
 
-# UcmmProvider suite commented out - ucmmprovider.cpp not at 100% C0/C1
-# add_library(fv_app_ucmmprovider_ut_test STATIC
-#     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmmProvider/src/ucmmprovider.cpp
-# )
-# target_include_directories(fv_app_ucmmprovider_ut_test
-#     PUBLIC
-#         ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmmProvider/src/stub
-#         ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmmProvider/src/stub/ara
-#         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
-# )
-#
-# add_gtest_rabbit(
-#     NAME "ota_app_FvApp_Ucmm_Components_UcmmProvider_Tests"
-#     TEST_SOURCES
-#         ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmmProvider/src/ucmmprovider_unittest.cpp
-#     SOURCES_UNDER_TEST
-#         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmmProvider/src/ucmmprovider.cpp
-#     LIBRARIES
-#         fv_app_ucmmprovider_ut_test
-#         int::unittest_settings
-# )
-#
-# add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_UcmmProvider_Tests)
+add_library(fv_app_ucmmprovider_ut_test STATIC
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmmProvider/src/ucmmprovider.cpp
+)
+target_include_directories(fv_app_ucmmprovider_ut_test
+    PUBLIC
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmmProvider/src/stub
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmmProvider/src/stub/ara
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_FvApp_Ucmm_Components_UcmmProvider_Tests"
+    TEST_SOURCES
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmmProvider/src/ucmmprovider_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmmProvider/src/ucmmprovider.cpp
+    LIBRARIES
+        fv_app_ucmmprovider_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_UcmmProvider_Tests)
 
 add_library(fv_app_ucmRequester_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmRequester/src/proxymanager.cpp
@@ -232,53 +229,51 @@ add_gtest_rabbit(
 
 add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_UcmRequester_Tests)
 
-# VdaProvider suite commented out - vdaprovider.cpp not at 100% C0/C1
-# add_library(fv_app_vdaprovider_ut_test STATIC
-#     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VdaProvider/src/vdaprovider.cpp
-# )
-# target_include_directories(fv_app_vdaprovider_ut_test
-#     PUBLIC
-#         ${FV_APP_TEST_ROOT}/Ucmm/Components/VdaProvider/src/stub
-#         ${FV_APP_TEST_ROOT}/Ucmm/Components/VdaProvider/src/stub/ara
-#         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
-# )
-#
-# add_gtest_rabbit(
-#     NAME "ota_app_FvApp_Ucmm_Components_VdaProvider_Tests"
-#     TEST_SOURCES
-#         ${FV_APP_TEST_ROOT}/Ucmm/Components/VdaProvider/src/vdaprovider_unittest.cpp
-#     SOURCES_UNDER_TEST
-#         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VdaProvider/src/vdaprovider.cpp
-#     LIBRARIES
-#         fv_app_vdaprovider_ut_test
-#         int::unittest_settings
-# )
-#
-# add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VdaProvider_Tests)
+add_library(fv_app_vdaprovider_ut_test STATIC
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VdaProvider/src/vdaprovider.cpp
+)
+target_include_directories(fv_app_vdaprovider_ut_test
+    PUBLIC
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VdaProvider/src/stub
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VdaProvider/src/stub/ara
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
+)
 
-# VsmProvider suite commented out - vsmprovider.cpp not at 100% C0/C1
-# add_library(fv_app_vsmprovider_ut_test STATIC
-#     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VsmProvider/src/vsmprovider.cpp
-# )
-# target_include_directories(fv_app_vsmprovider_ut_test
-#     PUBLIC
-#         ${FV_APP_TEST_ROOT}/Ucmm/Components/VsmProvider/src/stub
-#         ${FV_APP_TEST_ROOT}/Ucmm/Components/VsmProvider/src/stub/ara
-#         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
-# )
-#
-# add_gtest_rabbit(
-#     NAME "ota_app_FvApp_Ucmm_Components_VsmProvider_Tests"
-#     TEST_SOURCES
-#         ${FV_APP_TEST_ROOT}/Ucmm/Components/VsmProvider/src/vsmprovider_unittest.cpp
-#     SOURCES_UNDER_TEST
-#         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VsmProvider/src/vsmprovider.cpp
-#     LIBRARIES
-#         fv_app_vsmprovider_ut_test
-#         int::unittest_settings
-# )
-#
-# add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VsmProvider_Tests)
+add_gtest_rabbit(
+    NAME "ota_app_FvApp_Ucmm_Components_VdaProvider_Tests"
+    TEST_SOURCES
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VdaProvider/src/vdaprovider_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VdaProvider/src/vdaprovider.cpp
+    LIBRARIES
+        fv_app_vdaprovider_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VdaProvider_Tests)
+
+add_library(fv_app_vsmprovider_ut_test STATIC
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VsmProvider/src/vsmprovider.cpp
+)
+target_include_directories(fv_app_vsmprovider_ut_test
+    PUBLIC
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VsmProvider/src/stub
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VsmProvider/src/stub/ara
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_FvApp_Ucmm_Components_VsmProvider_Tests"
+    TEST_SOURCES
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VsmProvider/src/vsmprovider_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VsmProvider/src/vsmprovider.cpp
+    LIBRARIES
+        fv_app_vsmprovider_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VsmProvider_Tests)
 
 
 add_library(fv_app_vpkgfunctionmanager_ut_test STATIC
@@ -384,6 +379,29 @@ add_gtest_rabbit(
 
 add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Manager_Tests)
 
+add_library(fv_app_vpkgfunctionmanager_fm_ut_test STATIC
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager.cpp
+)
+target_include_directories(fv_app_vpkgfunctionmanager_fm_ut_test
+    PUBLIC
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stub
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_FuncMgr_Tests"
+    TEST_SOURCES
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager.cpp
+    LIBRARIES
+        fv_app_vpkgfunctionmanager_fm_ut_test
+        fv_app_vpkgfunctionmanager_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_FuncMgr_Tests)
+
 add_library(fv_app_ucmm_executable_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucmm/Executable/src/componentsmanager.cpp
 )
@@ -413,12 +431,13 @@ if(TARGET test)
         ota_app_FvApp_Ucm_Components_PkgFunctionManager_Tests
         ota_app_FvApp_Ucm_Components_PkgMgr_Tests
         ota_app_FvApp_Ucm_Components_UcmProvider_Tests
-        # ota_app_FvApp_Ucmm_Components_UcmmProvider_Tests
+        ota_app_FvApp_Ucmm_Components_UcmmProvider_Tests
         ota_app_FvApp_Ucmm_Components_UcmRequester_Tests
-        # ota_app_FvApp_Ucmm_Components_VdaProvider_Tests
-        # ota_app_FvApp_Ucmm_Components_VsmProvider_Tests
+        ota_app_FvApp_Ucmm_Components_VdaProvider_Tests
+        ota_app_FvApp_Ucmm_Components_VsmProvider_Tests
         ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Tests
         ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Manager_Tests
+        ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_FuncMgr_Tests
         ota_app_FvApp_Ucm_Executable_Tests
         ota_app_FvApp_Ucmm_Executable_Tests
     )
