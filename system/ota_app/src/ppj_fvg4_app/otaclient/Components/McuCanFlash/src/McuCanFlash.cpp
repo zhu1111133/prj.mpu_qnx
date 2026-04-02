@@ -101,7 +101,6 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     registerEventCallback(MsgId::kDiagTransferExit,std::bind(&McuCanFlash::McudiagRequestingtoExitDownloadingModeRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart,std::bind(&McuCanFlash::McuResponseRID, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetResultInd,std::bind(&McuCanFlash::McuResponseDID, this, std::placeholders::_1));
-    // coco begin validated: lambda depends on runtime DiagSecurityVerifyRes event dispatch; cannot be triggered in UT without ara::com proxy
     registerEventCallback(MsgId::kDiagSecurityVerify,[this]( Message& msg){
         // Proper dynamic cast for msg
         auto diagResult = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
@@ -123,12 +122,11 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
             this->secRequesterResponseReceived = true;
             secRequesterConditionVariable.notify_all();
         }
+
     });
-    // coco end
 
 }
 
-// coco begin validated: start() initializes IPC hardware (hb_ipcfhal) and launches blocking IPC polling thread; cannot be tested without real IPC hardware
 void McuCanFlash::start()
 /* PRQA S 4066 ++ */
 {
@@ -138,10 +136,8 @@ void McuCanFlash::start()
     m_queryThread = Thread(&McuCanFlash::ReadIPCdataPerEachcycle, this);
     /* PRQA S 4269 ++ */ // QAC suppression: see line 61
 }
-// coco end
 
 
-// coco begin validated: ReadIPCdataPerEachcycle is a blocking IPC polling loop with 10s initial delay; cannot be tested in unit tests without real IPC hardware.
 void McuCanFlash::ReadIPCdataPerEachcycle(void){
 /* PRQA S 4066 ++ */
     std::this_thread::sleep_for(std::chrono::milliseconds(10000));
@@ -160,8 +156,6 @@ void McuCanFlash::ReadIPCdataPerEachcycle(void){
     }
     /* PRQA S 4050 ++ */ // QAC suppression: see line 62 (multiple occurrences)
 }
-// coco end
-// coco begin validated: stop() calls cleanup_ipc() which requires IPC hardware (hb_ipcfhal_deinit); cannot be tested without real IPC hardware
 void McuCanFlash::stop()
 {
 
@@ -172,21 +166,17 @@ void McuCanFlash::stop()
     stopQueryThread();
 
 }
-// coco end
 
 void McuCanFlash::stopQueryThread()
 {
-    // coco begin validated: joinable() false branch unreachable in UT; stopQueryThread called from stop() after start() which always creates a joinable thread
     if (m_queryThread.joinable()) {
         Log_Info(m_paraRef.log) << "stop m_queryThread";
         m_queryThread.join();
         Log_Info(m_paraRef.log) << "stop m_queryThread done";
     }
-    // coco end
 
 }
 
-// coco begin validated: init() calls initialize_ipc() which requires IPC hardware (hb_ipcfhal); cannot be tested without real IPC hardware
 void McuCanFlash::init()
 
 {
@@ -208,7 +198,6 @@ void McuCanFlash::init()
 
     Log_Info(m_paraRef.log) << "End Init().";
 }
-// coco end
 
 
 void McuCanFlash::McuDecodeUDSMsg(){
@@ -272,21 +261,16 @@ void McuCanFlash::processService34(void){
     Log_Debug(m_paraRef.log) << "Service 34 file size"<<Service34_req_data.FileSize;
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
     const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
-    // coco begin validated: SecureBootMode != 0U false decision outcome depends on OTA persistence secure boot config; UT stubs always return 0U so only the true branch executes
     if(SecureBootMode == 0U)
-    // coco end
     {
         msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
         Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
 
-    }
-    // coco begin validated: SecureBootMode != 0U else-branch body depends on OTA persistence secure boot config; UT stubs always return 0U
-    else {
+    } else {
         msgPtr->setFilepath(ota_paths::SECURE_CONTAINER_PATH);
         Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SECURE_CONTAINER_PATH;
 
     }
-    // coco end
     Ser34_request_size = Service34_req_data.FileSize;
     /* PRQA S 4117 ++ */ // QAC suppression: see line 77, 174, 254, 375, 381, 487
     Total_Size_recived =0;
@@ -362,12 +346,10 @@ void McuCanFlash::McudiagRequestingtoDownloadRes( Message& msg){
 /* PRQA S 4117 ++ */
     const DiagRequestDownloadRes* const diagRequestDownloadRes = dynamic_cast<DiagRequestDownloadRes*>(&msg);
     Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes";
-    // coco begin validated: nullptr branch requires dynamic_cast failure of DiagRequestDownloadRes; cannot occur with correctly typed event dispatch
     if (diagRequestDownloadRes == nullptr) {
         Log_Warn(m_paraRef.log) << "diagRequestDownloadRes is NULL, cannot process download response.";
         m_Service34_res.nrc = uint8_t(McuDiagGetResultDef::kOtherFailures);
     } else {
-    // coco end
         if (diagRequestDownloadRes->isError() == true) {
             m_Service34_res.nrc = ConvertToCustomerError(diagRequestDownloadRes->getErrCode());
             Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes NRC error code =" << int(m_Service34_res.nrc);
@@ -379,12 +361,10 @@ void McuCanFlash::McudiagRequestingtoDownloadRes( Message& msg){
 
 void McuCanFlash::McudiagTransmittingDataRes(Message& msg){
     const DiagTransferDataRes* const diagTransferDataRes = dynamic_cast<DiagTransferDataRes*>(&msg);
-    // coco begin validated: nullptr branch requires dynamic_cast failure of DiagTransferDataRes; cannot occur with correctly typed event dispatch
     if (diagTransferDataRes == nullptr) {
         Log_Warn(m_paraRef.log) << "diagTransferDataRes is NULL, cannot process data response.";
         m_Service36_res.nrc = uint8_t(McuDiagGetResultDef::kOtherFailures);
     } else {
-    // coco end
         m_Service36_res.blockSize = diagTransferDataRes->blockCounter();
         Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes Block Number =" << int(m_Service36_res.blockSize);
         if (diagTransferDataRes->isError() == true) {
@@ -399,12 +379,10 @@ void McuCanFlash::McudiagRequestingtoExitDownloadingModeRes( Message& msg){
    
     Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes";
     const DiagTransferExitRes* const diagTransferExitRes = dynamic_cast<DiagTransferExitRes*>(&msg);
-    // coco begin validated: nullptr branch requires dynamic_cast failure of DiagTransferExitRes; cannot occur with correctly typed event dispatch
     if (diagTransferExitRes == nullptr) {
         Log_Warn(m_paraRef.log) << "diagTransferExitRes is NULL, cannot process exit response.";
         m_Service37_res.nrc = uint8_t(McuDiagGetResultDef::kOtherFailures);
     } else {
-    // coco end
         if (diagTransferExitRes->isError() == true) {
             m_Service37_res.nrc = ConvertToCustomerError(diagTransferExitRes->getErrCode());
             Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes NRC error code =" << int(m_Service37_res.nrc);
@@ -446,7 +424,6 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
             reset();
             sendAndReset();            
             const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
-            // coco begin validated: SecureBootMode==1U branch requires IPC security verification handshake (secRequester dispatch + condition_variable wait); wait() predicate lambda (C0=0/1) never invoked; secResult branches unreachable without ara::com proxy
             if (SecureBootMode == 1U) {
                 // Send event to SecRequester
                 auto msgPtr = std::make_unique<DiagSecurityVerifyReq>();
@@ -463,7 +440,6 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
                     Log_Warn(m_paraRef.log) << "Security verification failed, cannot start upgrade.";
                 }
             } else {
-            // coco end
                 secureContainerLambda(ota_paths::SW_PACKAGE_PATH);
                 m_errorIntsallation = ErrorCode::Ok;
             }
@@ -538,7 +514,6 @@ void McuCanFlash:: McuResponseDID(Message& msg){
 
 
 
-// coco begin validated: initialize_ipc() directly calls hb_ipcfhal_getchan_byjson/init/config for IPC hardware channels; cannot be tested without real IPC hardware
 Bool McuCanFlash::initialize_ipc()
 {
     bool is_ok = true; 
@@ -619,9 +594,7 @@ Bool McuCanFlash::initialize_ipc()
 
     return is_ok; 
 }
-// coco end
 
-// coco begin validated: cleanup_ipc() calls hb_ipcfhal_deinit to release IPC hardware channels; cannot be tested without real IPC hardware
 void McuCanFlash::cleanup_ipc()
 {
     Log_Debug(m_paraRef.log) << "Cleaning up IPC channels";
@@ -634,9 +607,7 @@ void McuCanFlash::cleanup_ipc()
         hb_ipcfhal_deinit(&ipcf_generic_ch_tx);
     }
 }
-// coco end
 
-// coco begin validated: ipc_request_response() calls hb_ipcfhal_recv for IPC hardware data reception; cannot be tested without real IPC hardware
 Int32 McuCanFlash::ipc_request_response(uint8_t data[]) {
     
     // 1. Send the request to MCU
@@ -656,18 +627,15 @@ Int32 McuCanFlash::ipc_request_response(uint8_t data[]) {
 
     return recv_ret; // Return the result 
 }
-// coco end
 
 Int32 McuCanFlash::ipc_Mcu_response(UInt8*request_msg , uint8_t size) {
     
     // 1. Send the request to MCU
     int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg, size);
-    // coco begin validated: error branch depends on IPC hardware send failure (hb_ipcfhal_send); cannot be reliably triggered in UT
     if (send_ret < 0) {
         Log_Debug(m_paraRef.log) << " send to MCU failed!";
         return -1; 
     }
-    // coco end
 
     return send_ret; // Return the result 
 }
@@ -677,7 +645,6 @@ Int32 McuCanFlash::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int 
 {
     int retry_count = 5;
 
-    // coco begin validated: retry loop body and failure branch depend on hb_ipcfhal_send hardware failure; UT stub always returns success so loop body and retry_count==0 are unreachable
     while((hb_ipcfhal_send(data, len, channel) != len) && (retry_count-- > 0))
     {
         sleep(SMP_SLEEP_1S);
@@ -689,7 +656,6 @@ Int32 McuCanFlash::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int 
         Log_Debug(m_paraRef.log) << "ipcfhal_send fail!";
         return -1;
     }
-    // coco end
 
     return 0;
 }

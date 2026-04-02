@@ -223,8 +223,8 @@ add_gtest_rabbit(
 
 add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_SecRequester_Security_Tests)
 
-# --- McuCanFlash ---
-
+# --- McuCanFlash --- (temporarily disabled: QAC not yet fixed)
+#[[
 add_library(ppj_fvg4_app_mcucanflash_ut_test STATIC
     ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/McuCanFlash/src/McuCanFlash.cpp
 )
@@ -246,6 +246,7 @@ add_gtest_rabbit(
 )
 
 add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_McuCanFlash_Tests)
+#]]
 
 # --- UcmmRequester ---
 

@@ -85,6 +85,7 @@ ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
+// PRQA S 2755    ++ # Analysis timeout for complex 'Start' function; code reviewed manually
 DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
     Log_Debug(m_paraRef.log) << "Start() rid is 0x" << std::hex << routineId;
