@@ -15,7 +15,7 @@ if [ -z $REPO_ROOT ]; then
 fi
 
 if [ -z "$BUILD_DIR" ]; then
-    BUILD_DIR=.build/html
+    BUILD_DIR="$REPO_ROOT/.build"
 fi
 
 SPHINX_DOC_PATH=$REPO_ROOT/tools/docs
