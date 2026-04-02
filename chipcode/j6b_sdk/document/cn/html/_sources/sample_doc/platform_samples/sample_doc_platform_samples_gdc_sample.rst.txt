@@ -3,13 +3,13 @@ gdc sample
 
 功能概述
 --------------
-本文的demo sample实现GDC模块将回灌输入的图像进行视角变换、畸变校正和指定角度（0，90，180，270）旋转。
+本文的sample实现GDC模块将回灌输入的图像进行视角变换、畸变校正和指定角度（0，90，180，270）旋转。
 
 
 软件架构说明
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-本文的demo sample采用回灌流程，即从系统存储中读取文件，作为GDC的输入图像。
+本文的sample采用回灌流程，即从系统存储中读取文件，作为GDC的输入图像。\
 依赖 ``libgdcbin.so`` 将GDC坐标点通过计算生成二进制bin文件，调用VIO API实现整个数据通路，完成GDC处理。
 
 软件控制图如下：
@@ -23,7 +23,7 @@ gdc sample
 本sample的代码位于工程目录：``{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_sample``；
 
 
-根目录包含 ``Kconfig`` 和外部接口的 ``Makefile`` ， ``Kconfig`` 用于控制该demo是否加入整体编译；\
+根目录包含 ``Kconfig`` 和外部接口的 ``Makefile`` ， ``Kconfig`` 用于控制该sample是否加入整体编译；\
 cfg目录中包含了VPM配置文件；res目录中包含了资源文件，如YUV图像、GDC配置文件、GDC坐标点txt文件等；\
 src目录下的 ``Makefile`` 用于src目录下的编译， ``gdc_sample.c`` 是main入口的所在文件。
 
@@ -37,8 +37,8 @@ API流程图如下：
 custom坐标点生成
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-在使用custom模式时，需要为GDC提供custom坐标点，GDC初始化阶段会根据json中填充的文件路径读取这些点。
-可使用OpenCV生成这些custom坐标点，关键函数为cv::initUndistortRectifyMap，该函数的介绍可在OpenCV官网或其他公开网站上查询得知，本文不做介绍。
+在使用custom模式时，需要为GDC提供custom坐标点，GDC初始化阶段会根据json中填充的文件路径读取这些点。\
+可使用OpenCV生成这些custom坐标点，关键函数为cv::initUndistortRectifyMap，该函数的介绍可在OpenCV官网或其他公开网站上查询得知，本文不做介绍。\
 关于如何使用OpenCV生成custom坐标点，可参考 :doc:`gdc_correctness_sample <./sample_doc_platform_samples_gdc_correctness_sample>` 中GDC_OPENCV_GENERATE_CONFIG相关的内容。
 
 编译
@@ -74,7 +74,7 @@ custom坐标点生成
     # 编译本sample:
     bdm libvio-gdc-sample
     # 输出文件:
-    {sdk_dir}/out/debug-qnx-64/build/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_sample
+    {sdk_dir}/out/debug-qnx-64/target/deploy/app/sample/S83_Sample/S83E04_Module/gdc_sample
 
 运行
 -----------
@@ -98,7 +98,7 @@ GDC配置文件 ``layout.json`` 和参考输入yuv图像位于板端：``/app/sa
 
 运行方法
 ^^^^^^^^^^^^^^^^^^^^
-本文的demo sample以affine模式（线性变换）和custom模式（用户定制的变换，可定制用于变换的网格）两种变换模式为例。
+本文的sample以affine模式（线性变换）和custom模式（用户定制的变换，可定制用于变换的网格）两种变换模式为例。
 
 affine模式旋转0度，执行命令：
 
@@ -285,9 +285,9 @@ custom模式校正左视畸变图像，执行命令：
     -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv -p 0 -l 1 -s 1 -d 0
 
 
-- ``-v`` 参数 ``/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config.json`` 代表VPM配置文件所在位置，json里面的具体配置可参考vps配置文件说明。
+- ``-v`` 参数 ``/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config.json`` 代表VPM配置文件所在位置，json里面的具体配置可参考 :ref:`VPM配置<vio_scenario_config>` 。
 
-- ``-g`` 参数 ``/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json`` 代表GDC的配置文件所在位置，json里面的具体配置可参考GDC配置文件说明。
+- ``-g`` 参数 ``/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json`` 代表GDC的配置文件所在位置，json里面的具体配置可参考 :ref:`配置文件说明及效果<config_file_introduct>` 。
 
 - ``-p`` 参数为0，代表使能pipe0数据流。
 

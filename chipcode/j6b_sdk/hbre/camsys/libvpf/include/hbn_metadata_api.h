@@ -1,15 +1,15 @@
-/**
- * @file: vio_metadata_api.h
- * @
- * @NO{S09E05C01}
- * @ASIL{B}
- * @Copyright (c) 2023 by horizon, All Rights Reserved.
- */
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2019 Horizon Robotics, Inc.
  *                     All rights reserved.
  ***************************************************************************/
+/**
+ * @file: vio_metadata_api.h
+ * @
+ * @NO{S09E05C01}
+ * @ASIL{B}
+ */
 
 #ifndef HBN_METADATA_API_H
 #define HBN_METADATA_API_H

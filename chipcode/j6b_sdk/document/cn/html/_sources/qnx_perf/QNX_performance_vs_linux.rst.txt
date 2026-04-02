@@ -27,7 +27,7 @@ Size  Linux(us) QNX-generic(us) QNX-Neon(us)
 8M    235       1062               280
 ===== ========= =============== ============
 
-相似地，memchr和strchr也支持aarch64的优化版本，也是通过LIBC_STRINGS使能
+相似地，memchr和strchr也支持AArch64的优化版本，也是通过LIBC_STRINGS使能
 
 malloc/free
 ~~~~~~~~~~~~~~~~~
@@ -36,7 +36,7 @@ QNX的malloc和Linux类似，小块内存用堆缓存，大块内存用mmap。
 
 https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/mallopt.html
 
-可以通过M_MMAP_THRESHOLD来调整，默认是256KB
+可以通过M_MMAP_THRESHOLD来调整，默认是256KB。
 
 大于256KB的malloc分配，会使用mmap进行分配内存。
 
@@ -49,8 +49,8 @@ QNX这样会导致malloc接口速度变慢，但好处是减少了运行时动�
 -  malloc对比数据
 
     +------+---------+---------+---------+---------+---------+---------+
-    | Size | Linux - | Linux - | Linux - | Linux - | QNX     | QN      |
-    |      | 64K     | 64K     | 4K      | 4K      | (us)    | X-mlock |
+    | Size | Linux - | Linux - | Linux - | Linux - | QNX     | QNX   - |
+    |      | 64K     | 64K     | 4K      | 4K      | (us)    | mlock   |
     |      | default | mlock   | default | mlock   |         | (us)    |
     |      | (us)    | (us)    | (us)    | (us)    |         |         |
     +------+---------+---------+---------+---------+---------+---------+
@@ -85,11 +85,11 @@ QNX这样会导致malloc接口速度变慢，但好处是减少了运行时动�
 
 -  QNX malloc后执行mlock基本没花时间，说明malloc时就已经映射了物理页
 
--  Free 对比数据
+-  Free对比数据
 
     +------+---------+---------+---------+---------+---------+---------+
-    | Size | Linux - | Linux - | Linux - | Linux - | QNX     | QN      |
-    |      | 64K     | 64K     | 4K      | 4K      | (us)    | X-mlock |
+    | Size | Linux - | Linux - | Linux - | Linux - | QNX     | QNX   - |
+    |      | 64K     | 64K     | 4K      | 4K      | (us)    | mlock   |
     |      | default | mlock   | default | mlock   |         | (us)    |
     |      | (us)    | (us)    | (us)    | (us)    | default |         |
     +------+---------+---------+---------+---------+---------+---------+
@@ -122,14 +122,14 @@ QNX这样会导致malloc接口速度变慢，但好处是减少了运行时动�
 
 -  free时间和mlock关系不大
 
--  按4K页表对比，QNX的在32MB以上时比linux快
+-  按4K页表对比，QNX的在32MB以上时比Linux快
 
--  无需patch处理。
+-  无需patch处理
 
 memcpy
 ~~~~~~~~~~~~~~~~~
 
--  QNX中mempcy无Aarch64优化，非4字节对齐的地址时性能较差。
+-  QNX中memcpy无AArch64优化，非4字节对齐的地址时性能较差
 
 -  测试程序里有两个buffer，源buffer和目的buffer都设置成非零数据（因为Linux里对0数据有优化）
 
@@ -231,11 +231,9 @@ QNX的memmove比Linux速度慢
 4K页问题
 --------------
 
-J6x Linux系统配置了64KB页，QNX只支持4KB页，在访问大块内存时，会有更多的TLB miss，增加CPU占用率。
+J6X Linux系统配置了64KB页，QNX只支持4KB页，在访问大块内存时，会有更多的TLB miss，增加CPU占用率。
 
-对比J6 linux 7V Pilot应用：64KB (70.77%) vs 4KB(79.49%)。
-
-预计QNX相比linux在实际业务场景会因为4K页问题增加10%左右的CPU占用率。
+预计QNX相比Linux在实际业务场景会因为4K页问题增加10%左右的CPU占用率。
 
 
 IPC开销问题
@@ -245,8 +243,7 @@ IPC开销问题
 ~~~~~~~~~~~~~~~~~~~~~
 
 
-QNX为微内核架构，各种系统调用不像Linux直接陷入内核，而是通过IPC和procmgr、driver等进程交互，开销比Linux大。
-实际测试每次驱动的ioctl调用的IPC额外开销在10us左右。
+QNX为微内核架构，各种系统调用不像Linux直接陷入内核，而是通过IPC和procmgr、driver等进程交互，开销比Linux大。实际测试每次驱动的ioctl调用的IPC额外开销在10us左右。
 
 |image0|
 
@@ -260,6 +257,7 @@ QNX中在传递ioctl等数据时，原来数据结构中的一级、二级指针
 libhbmem动态分配问题
 ~~~~~~~~~~~~~~~~~~~~~
 QNX的hbmem内存分配每块内存有4次IPC，在分配小块内存时开销比Linux大
+
 - hb_mem_alloc_com_buf 分配耗时
 
 +------+--------------+--------------+-------+
@@ -281,12 +279,13 @@ QNX的hbmem内存分配每块内存有4次IPC，在分配小块内存时开销�
 +------+--------------+--------------+-------+
 
 
-- 建议尽量消除运行时动态频繁分配ION buffer的行为。
+- 建议尽量消除运行时动态频繁分配ION buffer的行为
 
 QNX网络协议栈性能问题
 ----------------------
 
 QNX的网络协议栈性能不如Linux
+
 - 编译libzmq，用里面的perf测试程序测试对比如下:
 
 +----------------+---------------+---------------+-------------------------------------------------+
@@ -312,9 +311,7 @@ QNX的网络协议栈性能不如Linux
 高精度时钟问题
 --------------
 
-Linux中clock_nanosleep、timer等都是基于高精度时钟实现的，所以clock_nanosleep可以实现微秒级的精度。
-QNX的clock_nanosleep、usleep、select等接口都不支持高精度时钟，精度取决于系统tick（默认为1ms），所以这些睡眠接口的抖动可能超过2ms。
-QNX中唯一使用高精度时钟的方式是通过posix timer 的TIMER_TOLERANCE机制设置。
+Linux中clock_nanosleep、timer等都是基于高精度时钟实现的，所以clock_nanosleep可以实现微秒级的精度。QNX的clock_nanosleep、usleep、select等接口都不支持高精度时钟，精度取决于系统tick（默认为1ms），所以这些睡眠接口的抖动可能超过2ms。QNX中唯一使用高精度时钟的方式是通过posix timer 的TIMER_TOLERANCE机制设置。
 
 .. code:: diff
 
@@ -351,7 +348,7 @@ QNX性能优化建议
 - 尽量减少运行时logging，slogger2即使是debug log也会有开销，产品上应该把debug接口设置为空
     + hardware/osal/qnx/osal_debug.h  中添加OSAL_DISABLE_DEBUG_LOG定义，或者在全局的MAKEFLAGS环境变量中添加-DOSAL_DISABLE_DEBUG_LOG
 - 绑核操作可以有效减少线程的CPU迁移，降低CPU负载显著
-- 尽量避免运行时hbmem buffer的频繁分配；
+- 尽量避免运行时hbmem buffer的频繁分配
 - 尽量避免频繁创建和销毁线程，比如处理io请求的thread_pool，建议把hi_water设置高一些
 - 避免频繁操作的memcpy、strlen等接口使用非4字节对齐的地址
 
@@ -361,3 +358,9 @@ QNX性能优化建议
 .. |image0| image:: media/qnx.ipc.png
    :width: 5.75in
    :height: 2.75in
+
+
+补充说明
+---------
+
+本文档中性能测试基于Arm Cortex-A78AE 2.0GHz系统，不同SoC的数据会不同，只用作QNX和Linux对比分析，不作为具体某个SoC性能数据使用。

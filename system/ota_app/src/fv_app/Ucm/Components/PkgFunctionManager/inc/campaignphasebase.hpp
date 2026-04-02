@@ -53,7 +53,7 @@ enum class PhaseId : std::uint16_t
 inline std::ostringstream& operator<<(std::ostringstream& out, const PhaseId& phaseId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<PhaseId, String> phaseMapStr =
+    Map<PhaseId, String> phaseMapStr =
         {
             {PhaseId::kIdle, "kIdle"},
             {PhaseId::kCheck, "kCheck"},

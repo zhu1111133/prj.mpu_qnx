@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*************************************************************************
  *                     COPYRIGHT NOTICE
  *            Copyright (C) 2020-2023, Horizon Robotics Co., Ltd.
@@ -111,6 +112,7 @@ static int32_t vdsp_mgr_release_ctx(vdsp_mgr_ctx_t * ctx)
 		VDSP_ALOGE("vdsp%d Failed to close the device\n", ctx->dsp_id);
 	}
 
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	g_vdsp_mgr_ctx[ctx->dsp_id] = NULL;
 
 	(void)pthread_mutex_unlock(&g_vdsp_mgr_mutex[ctx->dsp_id]);
@@ -206,10 +208,13 @@ static vdsp_mgr_ctx_t * vdsp_mgr_get_ctx(int32_t dsp_id)
 		return NULL;
 	}
 
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	(void)pthread_mutex_lock(&g_vdsp_mgr_mutex[dsp_id]);
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	if (g_vdsp_mgr_ctx[dsp_id] != NULL) {
 		vdsp_mgr_inc_ref(g_vdsp_mgr_ctx[dsp_id]);
 	}
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	ctx = g_vdsp_mgr_ctx[dsp_id];
 	(void)pthread_mutex_unlock(&g_vdsp_mgr_mutex[dsp_id]);
 
@@ -1437,7 +1442,9 @@ int32_t hb_vdsp_init(int32_t dsp_id)
 		return HB_VDSP_PARAM_INVALID;
 	}
 
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	(void)pthread_mutex_lock(&g_vdsp_mgr_mutex[dsp_id]);
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	if (g_vdsp_mgr_ctx[dsp_id] != NULL) {
 		g_vdsp_mgr_ctx[dsp_id]->open_cnt++;
 		(void)pthread_mutex_unlock(&g_vdsp_mgr_mutex[dsp_id]);
@@ -1456,7 +1463,7 @@ int32_t hb_vdsp_init(int32_t dsp_id)
 	}
 	(void)memset(ctx, 0x00, sizeof(*ctx));
 
-	snprintf(devname, VDSP_PATH_BUF_SIZE, "%s%d", VDSP_DEVICE_NAME, dsp_id);
+	(void)snprintf(devname, sizeof(devname), "%s%d", VDSP_DEVICE_NAME, dsp_id);
 	ctx->vdsp_fd = open(devname, O_RDWR);
 	if (ctx->vdsp_fd < 0) {
 		int32_t errno_ = errno;
@@ -1471,6 +1478,7 @@ int32_t hb_vdsp_init(int32_t dsp_id)
 	ctx->open_cnt = 1;
 	ctx->vdsp_rbtree_root = VDSP_RB_ROOT;
 	vdsp_mgr_inc_ref(ctx);
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	g_vdsp_mgr_ctx[dsp_id] = ctx;
 	(void)pthread_mutex_unlock(&g_vdsp_mgr_mutex[dsp_id]);
 
@@ -1597,6 +1605,7 @@ int32_t hb_vdsp_deinit(int32_t dsp_id)
 		return HB_VDSP_PARAM_INVALID;
 	}
 
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	(void)pthread_mutex_lock(&g_vdsp_mgr_mutex[dsp_id]);
 	ctx = g_vdsp_mgr_ctx[dsp_id];
 	if ((ctx == NULL) || (ctx->open_cnt <= 0)) {

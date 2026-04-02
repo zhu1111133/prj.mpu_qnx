@@ -146,7 +146,7 @@ HB_WDT_SETTIMEOUT
 
 .. code::
 
-   int flags = 50;//50表示要设置的timeout值，单位为ms
+   int flags = 50;// Input: timeout value in milliseconds (e.g., 50)
    ret = ioctl(fd, HB_WDT_SETTIMEOUT, &flags);
 
 【功能描述】

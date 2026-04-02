@@ -47,6 +47,9 @@ parameters:
   #         COMMIT_HASH: 1234
   - name: VARIANT
     type: object
+  - name: workflowExecutionDynamicJobs
+    type: object
+    default: ['workflowsDemandPoolOnly','workflowsDemandAgentName','workflowsDemandTbVariant','workflowsDemandAzureVm']
 
 stages:
   - ${{ each fast_variant in parameters.VARIANT.taco.fast.fast_variants }}:
@@ -105,13 +108,19 @@ stages:
 
         - job: taco_${{ parameters.VARIANT.name }}_fetch
           timeoutInMinutes: 120
-          dependsOn: [SendHealthKPI, "taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}"]
+          dependsOn: 
+            - SendHealthKPI
+            - manual_trigger_ct_${{ fast_variant }}
+          variables:
+            - ${{ each job in parameters.workflowExecutionDynamicJobs }}:
+                - name: fast_targets_${{ parameters.VARIANT.name }}_${{ job }}
+                  value: $[ dependencies.manual_trigger_ct_${{ fast_variant }}.outputs['prepareWorkflowsJobs.manual_trigger_ct_${{ fast_variant }}_${{ job }}'] ]
+          condition: and(in(stageDependencies.build_${{ parameters.VARIANT.name }}.build_${{ parameters.VARIANT.name }}.result, 'Succeeded'),ne(variables['Build.Reason'], 'PullRequest'))
           pool:
             name: $[ variables.${{ parameters.VARIANT.taco.pool }} ]
           workspace:
             clean: all
           container: ${{ parameters.VARIANT.taco.docker_image }}
-          condition: and(always(), ne(variables['Build.Reason'], 'PullRequest'))
           steps:
             - checkout: self
               clean: true
@@ -121,11 +130,15 @@ stages:
               parameters:
                 VARIANT: ${{ parameters.VARIANT }}
                 FAST_VARIANT: ${{ fast_variant }}
+                workflowExecutionDynamicJobs: ${{ parameters.workflowExecutionDynamicJobs }}
+                fast_targets:
+                  - ${{ each job in parameters.workflowExecutionDynamicJobs }}:
+                      fast_targets_${{ parameters.VARIANT.name }}_${{ job }}: $(fast_targets_${{ parameters.VARIANT.name }}_${{ job }})
 
         - job: publish_smoke_reports
           displayName: "Upload Smoke Test Reports"
-          dependsOn: taco_${{ parameters.VARIANT.name }}_fetch
-          condition: and(succeeded(), eq(${{ parameters.VARIANT.taco.smoketest_upload }}, true))
+          dependsOn: SendHealthKPI
+          condition: and( succeeded(), eq(${{ parameters.VARIANT.taco.fast.smoketest_upload }}, true) )
           pool:
             name: pfint_testbench
           steps:

@@ -7,7 +7,7 @@
 #
 # Docker configurations
 #
-export DOCKER_IMG="artifactory-02.boschdevcloud.com/mpc4-docker-release-local/prj-mpu_qnx_j6b_sdk0.8.0:latest"
+export DOCKER_IMG="docker.hobot.cc/systemsoft/devenv/debian-12:latest"
 
 #
 # horizon
@@ -464,4 +464,8 @@ export HB_PKG_GPU_API_TEST=n
 export HB_PKG_GPU_TEST=n
 export HB_PKG_LIBMM_TEST=y
 export HB_PKG_LIBCAM_TEST=y
-export HB_PKG_BENCHMARK_TEST=n
+
+#
+# dynamic_debug
+#
+export HB_DYNAMIC_DEBUG=y

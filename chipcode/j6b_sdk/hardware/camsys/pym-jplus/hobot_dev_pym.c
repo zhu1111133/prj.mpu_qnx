@@ -504,7 +504,7 @@ s32 j6_pym_device_node_init(struct j6_pym_dev *pym)
 #elif defined(__QNX__)
 	pym->vps_device[0].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
-	snprintf(name, sizeof(name), "pym%d_src", pym->hw_id);
+	(void)snprintf(name, sizeof(name), "pym%d_src", pym->hw_id);
 	ret = vio_register_device_node(name, &pym->vps_device[0]);
 	if (ret < 0)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
@@ -514,7 +514,7 @@ s32 j6_pym_device_node_init(struct j6_pym_dev *pym)
 #elif defined(__QNX__)
 	pym->vps_device[1].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
-	snprintf(name, sizeof(name), "pym%d_cap", pym->hw_id);
+	(void)snprintf(name, sizeof(name), "pym%d_cap", pym->hw_id);
 	ret = vio_register_device_node(name, &pym->vps_device[1]);
 	if (ret < 0)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02

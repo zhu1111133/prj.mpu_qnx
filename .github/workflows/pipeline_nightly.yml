@@ -7,4 +7,6 @@ on:
 jobs:
   docs:
     uses: ./.github/workflows/docs.yml
+    with:
+      publish_to_kafka: true    
     secrets: inherit

@@ -43,6 +43,7 @@
 #include <devctl.h>
 #include <hw/sysinfo.h>
 #include <drvr/hwinfo.h>
+#include <sys/mman_peer.h>
 #include "osal.h"
 #include "qnx_cdev.h"
 #endif
@@ -174,8 +175,16 @@ typedef struct j6_rtc_dev {
     void __iomem *rtc_base;
 	uint32_t period;
 	struct regmap *map;
+	struct resource *res;
     osal_mutex_t lock;
 } j6_rtc_dev_t;
+
+typedef struct rtc_shm {
+    bool is_mmap;
+    pid_t pid;
+    void *vaddr;
+    uint32_t period;
+} rtc_shm_t;
 
 #ifdef __QNX__
 #define RTC_IOC_MAGIC 'p'
@@ -216,6 +225,8 @@ typedef struct j6_rtc_dev {
 #define RTC_RD_SNAPSHOT_TIME     _IOR('p', 0x16, struct rtc_binary_time) /* Read RTC snapshot time */
 
 #define RTC_RD_TIMESPEC_TIME       _IOR('p', 0x17, struct timespec) /* Read RTC timespec time */
+
+#define RTC_MMAP_MUNMAP_SHM       _IOWR('p', 0x18, struct rtc_shm) /* Read RTC SHM VADDR */
 
 static inline bool is_leap_year(unsigned int year)
 {

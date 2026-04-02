@@ -4,20 +4,36 @@ import configparser
 import logging
 from enum import Enum
 from getpass import getpass
-from env_bootstrap import ensure_customer_base_dir_interactive
+from env_bootstrap import set_kms_config_for_customer
 from kms_logging import setup_logging
+
 
 import ecupki_proxy as proxy
 import kms_lib.kms.pbdp_proxy as proxy1
 import kms_lib.logging.logging_util as log
 from kms_lib.kms.kms_exceptions import KmsError, KmsLoginError
+from lib_pbdp_client import PbdpClient
 
-ensure_customer_base_dir_interactive()
-setup_logging()
 logger = logging.getLogger(__name__)
 
+
+# Auto-detect customer from RB_CUSTOMER_NAME environment variable
+# This is set by key_image.sh based on customer.conf
+customer_name = os.getenv("RB_CUSTOMER_NAME", "ppj_fvg4")
+try:
+    set_kms_config_for_customer(customer_name)
+except Exception as e:
+    logger.warning("Could not auto-set KMS config for '%s': %s", customer_name, e)
+    logger.info("Falling back to KMS_KEY_CFG_PATH environment variable")
+
+# setup_logging() called AFTER set_kms_config_for_customer() so that
+# CUSTOMER_NAME and KMS_WORKSPACE_ROOT are already set in the environment
+setup_logging()
+
+
+
 current_file_path = os.path.abspath(__file__)
-for _ in range(6):
+for _ in range(5):  # 5 levels up: script->kms->security->system->ws_root
     current_file_path = os.path.dirname(current_file_path)
 prj_root_dir=current_file_path
 logger.info("kms keyderive prj_root_dir=%s", prj_root_dir)
@@ -27,8 +43,14 @@ class Key_use_case_id(str, Enum):
 
     KEY_IMAG_HEADER_ENCRYPT_KEY = "keyimg_encrypt"
     SBL_HEADER_ENCRYPT_KEY = "sbl_encrypt"
-    KEYSTORE_ENCRYPT_KEY = "keystore_encrypt"
     SBL_R_HEADER_ENCRYPT_KEY = "sbl_r_encrypt"
+    SPL_HEADER_ENCRYPT_KEY = "spl_encrypt"
+    MCU_HEADER_ENCRYPT_KEY = "mcu_encrypt"
+    FPT_ENCRYPT_KEY = "fpt_encrypt"
+    HSM_FW_ENCRYPT_KEY = "hsm_fw_encrypt"
+    IVF_ENCRYPT_KEY = "ivf_encrypt"
+    KEYSTORE_ENCRYPT_KEY = "keystore_encrypt"
+    OTA_ENCRYPT_KEY = "ota_container_encrypt"
 
 
 def get_key_values(section):
@@ -61,170 +83,198 @@ def _derived_key_length_from_env(default_len: int) -> int:
         return 32
     return default_len
 
-def do_key_deriving_kms(key_use_case_id:Key_use_case_id) -> str:
+def do_key_deriving_kms(key_use_case_id:Key_use_case_id, key_variant:str=None) -> str:
+    # key_variant: the key mode string from part_conf["keys"][0]
+    #   "ohp"  -> OHP image -> 16-byte key from KMS
+    #   "fips" -> FIPS image -> 32-byte key from KMS
+    #   None   -> fall back to PART_MISC_ENC_MODE env var
+
+
+
+    def get_pbdp_key(slot_name, context, pin, key_len):
+        logger.info("PBDP derive: slot_name=%s, context=%s, key_len=%d", slot_name, context, key_len)
+        pbdp = PbdpClient()
+        pbdp.set_token_password(pin)
+        key = pbdp.get_password(slot_name.encode(), context.encode(), key_len)
+        pbdp.cleanup()
+        return key.hex()
+
     key_hex = None
-    smart_card_pin = ""
-    #print("start key driving")
-
-    if key_use_case_id == "keyimg_encrypt":
+    if key_use_case_id == "ota_container_encrypt":
         try:
-            keyimgencypt_keyinfo = get_key_values("keyimgencypt_keyinfo")
-
-            keyimgencypt_kms_service = keyimgencypt_keyinfo["kms_service"]
-            keyimgencypt_key_id = keyimgencypt_keyinfo["key_id"]
-            keyimgencypt_label = keyimgencypt_keyinfo["label"]
-            keyimgencypt_context = keyimgencypt_keyinfo["context"]
-            print("keyimgencypt_key_id:", keyimgencypt_key_id)
-
+            keyinfo = get_key_values("ota_container_encrypt_keyinfo")
+            kms_service = keyinfo["kms_service"]
+            slot_name = keyinfo["slot_name"]
+            context = keyinfo["context"]
+            logger.info("ota_container_slot_name: %s", slot_name)
             smcard_cfg = get_key_values("smartcard_info")
             smart_card_pin = smcard_cfg["smartcard_pw"]
-            #print("smc_pin:", smart_card_pin)
-
         except (KeyError, FileNotFoundError) as e:
-            print(e)
+            logger.error("%s", e)
             sys.exit("key Cfg file error")
-
-        encoded_label=keyimgencypt_label.encode()
-        encoded_context=keyimgencypt_context.encode()
-
-        if keyimgencypt_kms_service == "PBDP":
-            kms_pbdp = proxy1.PbdpProxy()
-            #if not kms_pbdp.is_pin_set():
-            kms_pbdp.set_pin(smart_card_pin)
-            key = kms_pbdp.get_password_from_keyid(key_id=int(keyimgencypt_key_id), label=encoded_label, context=encoded_context, password_len=16)
-            key_hex = key.hex()
-            #print("keyimg encrpt key:",key_hex)
-        elif keyimgencypt_kms_service == "ECUPKI":
-            kms_ecupki = proxy.EcupkiProxy()
-            #if not kms_ecupki.is_pin_set():
-            kms_ecupki.set_pin(smart_card_pin)
-            key = kms_ecupki.derive_key_from_keyid(key_id=int(keyimgencypt_key_id), label=encoded_label, context=encoded_context, derivedkey_len=16)
-            key_hex = key.hex()
-            #print("keyimg encrpt key:",key_hex)
+        derivedkey_len = 32
+        if kms_service == "PBDP":
+            return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
         else:
-            print("kms service out of range")
-            sys.exit("kms service out of range")
+            logger.error("Unsupported kms_service '%s' for ota_container_encrypt. Only PBDP is supported.", kms_service)
+            sys.exit("kms service not supported for encryption")
 
     elif key_use_case_id == "sbl_encrypt":
         try:
-            sblencry_keyinfo = get_key_values("sblencypt_keyinfo")
-
-            sblencry_kms_service = sblencry_keyinfo["kms_service"]
-            sblencry_key_id = sblencry_keyinfo["key_id"]
-            sblencry_label = sblencry_keyinfo["label"]
-            sblencry_context = sblencry_keyinfo["context"]
-            print("sblencry_key_id:", sblencry_key_id)
-
+            keyinfo = get_key_values("sblencrypt_keyinfo")
+            kms_service = keyinfo["kms_service"]
+            slot_name = keyinfo["slot_name"]
+            context = keyinfo["context"]
+            logger.info("sblencry_slot_name: %s", slot_name)
             smcard_cfg = get_key_values("smartcard_info")
             smart_card_pin = smcard_cfg["smartcard_pw"]
-            #print("smc_pin:", smart_card_pin)
         except (KeyError, FileNotFoundError) as e:
-            print(e)
+            logger.error("%s", e)
             sys.exit("key Cfg file error")
-        sbl_encrypt_type=os.getenv('PART_MISC_ENC_MODE')
-        if sbl_encrypt_type == "fips":
-            derivedkey_len=32
+        sbl_encrypt_type = key_variant if key_variant else os.getenv('PART_MISC_ENC_MODE')
+        derivedkey_len = 16 if sbl_encrypt_type == "ohp" else (32 if sbl_encrypt_type == "fips" else 16)
+        if kms_service == "PBDP":
+            return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
         else:
-            derivedkey_len=16 #sm4 key length is 16bytes
+            logger.error("Unsupported kms_service '%s' for sbl_encrypt. Only PBDP is supported.", kms_service)
+            sys.exit("kms service not supported for encryption")
 
-        encoded_label=sblencry_label.encode()
-        encoded_context=sblencry_context.encode()
-        if sblencry_kms_service == "PBDP":
-            kms_pbdp = proxy1.PbdpProxy()
-            #if not kms_pbdp.is_pin_set():
-            kms_pbdp.set_pin(smart_card_pin)
-            key = kms_pbdp.get_password_from_keyid(key_id=int(sblencry_key_id), label=encoded_label, context=encoded_context, password_len=derivedkey_len)
-            key_hex = key.hex()
-            #print("sbl encrpt key:",key_hex)
-        elif sblencry_kms_service == "ECUPKI":
-            kms_ecupki = proxy.EcupkiProxy()
-            #if not kms_ecupki.is_pin_set():
-            kms_ecupki.set_pin(smart_card_pin)
-            key = kms_ecupki.derive_key_from_keyid(key_id=int(sblencry_key_id), label=encoded_label, context=encoded_context, derivedkey_len=derivedkey_len)
-            key_hex = key.hex()
-            #print("sbl encrpt key:",key_hex)
-        else:
-            print("kms service out of range")
-            sys.exit("kms service out of range")
-    elif key_use_case_id == "sbl_r_encrypt":
+    elif key_use_case_id == "spl_encrypt":
         try:
-            sblencry_keyinfo = get_key_values("sbl_r_encypt_keyinfo")
-
-            sblencry_kms_service = sblencry_keyinfo["kms_service"]
-            sblencry_key_id = sblencry_keyinfo["key_id"]
-            sblencry_label = sblencry_keyinfo["label"]
-            sblencry_context = sblencry_keyinfo["context"]
-            print("sbl_r_encry_key_id:", sblencry_key_id)
-
+            keyinfo = get_key_values("splencrypt_keyinfo")
+            kms_service = keyinfo["kms_service"]
+            slot_name = keyinfo["slot_name"]
+            context = keyinfo["context"]
+            logger.info("splencry_slot_name: %s", slot_name)
             smcard_cfg = get_key_values("smartcard_info")
             smart_card_pin = smcard_cfg["smartcard_pw"]
-            #print("smc_pin:", smart_card_pin)
         except (KeyError, FileNotFoundError) as e:
-            print(e)
+            logger.error("%s", e)
             sys.exit("key Cfg file error")
-        sbl_encrypt_type=os.getenv('PART_MISC_ENC_MODE')
-        if sbl_encrypt_type == "fips":
-            derivedkey_len=32
+        spl_encrypt_type = key_variant if key_variant else os.getenv('PART_MISC_ENC_MODE')
+        derivedkey_len = 16 if spl_encrypt_type == "ohp" else (32 if spl_encrypt_type == "fips" else 16)
+        if kms_service == "PBDP":
+            return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
         else:
-            derivedkey_len=16 #sm4 key length is 16bytes
+            logger.error("Unsupported kms_service '%s' for spl_encrypt. Only PBDP is supported.", kms_service)
+            sys.exit("kms service not supported for encryption")
 
-        encoded_label=sblencry_label.encode()
-        encoded_context=sblencry_context.encode()
-        if sblencry_kms_service == "PBDP":
-            kms_pbdp = proxy1.PbdpProxy()
-            #if not kms_pbdp.is_pin_set():
-            kms_pbdp.set_pin(smart_card_pin)
-            key = kms_pbdp.get_password_from_keyid(key_id=int(sblencry_key_id), label=encoded_label, context=encoded_context, password_len=derivedkey_len)
-            key_hex = key.hex()
-            #print("sbl_r encrpt key:",key_hex)
-        elif sblencry_kms_service == "ECUPKI":
-            kms_ecupki = proxy.EcupkiProxy()
-            #if not kms_ecupki.is_pin_set():
-            kms_ecupki.set_pin(smart_card_pin)
-            key = kms_ecupki.derive_key_from_keyid(key_id=int(sblencry_key_id), label=encoded_label, context=encoded_context, derivedkey_len=derivedkey_len)
-            key_hex = key.hex()
-            #print("sbl_r encrpt key:",key_hex)
+    elif key_use_case_id == "mcu_encrypt":
+        try:
+            keyinfo = get_key_values("mcuencrypt_keyinfo")
+            kms_service = keyinfo["kms_service"]
+            slot_name = keyinfo["slot_name"]
+            context = keyinfo["context"]
+            logger.info("mcuencry_slot_name: %s", slot_name)
+            smcard_cfg = get_key_values("smartcard_info")
+            smart_card_pin = smcard_cfg["smartcard_pw"]
+        except (KeyError, FileNotFoundError) as e:
+            logger.error("%s", e)
+            sys.exit("key Cfg file error")
+        mcu_encrypt_type = key_variant if key_variant else os.getenv('PART_MISC_ENC_MODE')
+        derivedkey_len = 16 if mcu_encrypt_type == "ohp" else (32 if mcu_encrypt_type == "fips" else 16)
+        if kms_service == "PBDP":
+            return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
         else:
-            print("kms service out of range")
-            sys.exit("kms service out of range")
+            logger.error("Unsupported kms_service '%s' for mcu_encrypt. Only PBDP is supported.", kms_service)
+            sys.exit("kms service not supported for encryption")
+
+    elif key_use_case_id == "fpt_encrypt":
+        try:
+            keyinfo = get_key_values("fptencrypt_keyinfo")
+            kms_service = keyinfo["kms_service"]
+            slot_name = keyinfo["slot_name"]
+            context = keyinfo["context"]
+            logger.info("fptencry_slot_name: %s", slot_name)
+            smcard_cfg = get_key_values("smartcard_info")
+            smart_card_pin = smcard_cfg["smartcard_pw"]
+        except (KeyError, FileNotFoundError) as e:
+            logger.error("%s", e)
+            sys.exit("key Cfg file error")
+        derivedkey_len = 16
+        if kms_service == "PBDP":
+            return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
+        else:
+            logger.error("Unsupported kms_service '%s' for fpt_encrypt. Only PBDP is supported.", kms_service)
+            sys.exit("kms service not supported for encryption")
+
+    elif key_use_case_id == "hsm_fw_encrypt":
+        try:
+            keyinfo = get_key_values("hsmfwencrypt_keyinfo")
+            kms_service = keyinfo["kms_service"]
+            slot_name = keyinfo["slot_name"]
+            context = keyinfo["context"]
+            logger.info("hsmfwencry_slot_name: %s", slot_name)
+            smcard_cfg = get_key_values("smartcard_info")
+            smart_card_pin = smcard_cfg["smartcard_pw"]
+        except (KeyError, FileNotFoundError) as e:
+            logger.error("%s", e)
+            sys.exit("key Cfg file error")
+        derivedkey_len = 16  # HCK slot uses AES-128 (16 bytes), not AES-256
+        if kms_service == "PBDP":
+            return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
+        else:
+            logger.error("Unsupported kms_service '%s' for hsm_fw_encrypt. Only PBDP is supported.", kms_service)
+            sys.exit("kms service not supported for encryption")
+
+    elif key_use_case_id == "ivf_encrypt":
+        try:
+            keyinfo = get_key_values("ivfencrypt_keyinfo")
+            kms_service = keyinfo["kms_service"]
+            slot_name = keyinfo["slot_name"]
+            context = keyinfo["context"]
+            logger.info("ivfencry_slot_name: %s", slot_name)
+            smcard_cfg = get_key_values("smartcard_info")
+            smart_card_pin = smcard_cfg["smartcard_pw"]
+        except (KeyError, FileNotFoundError) as e:
+            logger.error("%s", e)
+            sys.exit("key Cfg file error")
+        derivedkey_len = 16
+        if kms_service == "PBDP":
+            return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
+        else:
+            logger.error("Unsupported kms_service '%s' for ivf_encrypt. Only PBDP is supported.", kms_service)
+            sys.exit("kms service not supported for encryption")
+
+    elif key_use_case_id == "keyimg_encrypt":
+        try:
+            keyinfo = get_key_values("keyimgencrypt_keyinfo")
+            kms_service = keyinfo["kms_service"]
+            slot_name = keyinfo["slot_name"]
+            context = keyinfo["context"]
+            logger.info("keyimgencry_slot_name: %s", slot_name)
+            smcard_cfg = get_key_values("smartcard_info")
+            smart_card_pin = smcard_cfg["smartcard_pw"]
+        except (KeyError, FileNotFoundError) as e:
+            logger.error("%s", e)
+            sys.exit("key Cfg file error")
+        keyimg_encrypt_type = key_variant if key_variant else os.getenv('PART_MISC_ENC_MODE')
+        derivedkey_len = 16 if keyimg_encrypt_type == "ohp" else (32 if keyimg_encrypt_type == "fips" else 16)
+        if kms_service == "PBDP":
+            return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
+        else:
+            logger.error("Unsupported kms_service '%s' for keyimg_encrypt. Only PBDP is supported.", kms_service)
+            sys.exit("kms service not supported for encryption")
 
     elif key_use_case_id == "keystore_encrypt":
         try:
-            keystore_keyinfo = get_key_values("keystore_keyinfo")
-            keystore_kms_service = keystore_keyinfo["kms_service"]
-            keystore_key_id = keystore_keyinfo["key_id"]
-            keystore_label = keystore_keyinfo["label"]
-            keystore_context = keystore_keyinfo["context"]
-            print("keystore_key_id:", keystore_key_id)
-
+            keyinfo = get_key_values("keystore_keyinfo")
+            kms_service = keyinfo["kms_service"]
+            slot_name = keyinfo.get("slot_name", keyinfo.get("label", ""))
+            context = keyinfo["context"]
+            logger.info("keystoreencry_slot_name: %s", slot_name)
             smcard_cfg = get_key_values("smartcard_info")
             smart_card_pin = smcard_cfg["smartcard_pw"]
-            #print("smc_pin:", smart_card_pin)
         except (KeyError, FileNotFoundError) as e:
-            print(e)
+            logger.error("%s", e)
             sys.exit("key Cfg file error")
-
-        encoded_label=keystore_label.encode()
-        encoded_context=keystore_context.encode()
-        if keystore_kms_service == "PBDP":
-            kms_pbdp = proxy1.PbdpProxy()
-            #if not kms_pbdp.is_pin_set():
-            kms_pbdp.set_pin(smart_card_pin)
-            key = kms_pbdp.get_password_from_keyid(key_id=int(keystore_key_id), label=encoded_label, context=encoded_context, password_len=32)
-            key_hex = key.hex()
-            #print("keystore encrypt key:",key_hex)
-        elif keystore_kms_service == "ECUPKI":
-            kms_ecupki = proxy.EcupkiProxy()
-            #if not kms_ecupki.is_pin_set():
-            kms_ecupki.set_pin(smart_card_pin)
-            key = kms_ecupki.derive_key_from_keyid(key_id=int(keystore_key_id), label=encoded_label, context=encoded_context, derivedkey_len=32)
-            key_hex = key.hex()
-            #print("keystroe encrypt key:",key_hex)
+        derivedkey_len = 16  # keystorage uses AES-128 (16 bytes) from KMS HCK slot
+        if kms_service == "PBDP":
+            return get_pbdp_key(slot_name, context, smart_card_pin, derivedkey_len)
         else:
-            print("kms service out of range")
-            sys.exit("kms service out of range")
-    else:
-        print("key driving use case id out of range")
-        sys.exit("key driving use case id out of range")
+            logger.error("Unsupported kms_service '%s' for keystore_encrypt. Only PBDP is supported.", kms_service)
+            sys.exit("kms service not supported for encryption")
 
-    return key_hex
+    else:
+        logger.error("Unknown key_use_case_id '%s'. Cannot derive key.", key_use_case_id)
+        sys.exit("key derivation use case id out of range")

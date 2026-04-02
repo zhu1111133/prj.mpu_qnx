@@ -7,7 +7,7 @@
 
 依赖
 ---------------------------------------------------------------------
-- BDISO：用于跨域访问。
+- BDISO：旨在保护功能安全等级为 ASIL D 的 MCU Domain 免受功能安全等级为 ASIL B 的 Main Domain 总线挂死问题的影响，用于跨域访问。
 - DET：DET 模块用于启用开发错误检测。使用的 API 函数是 Det_ReportError()。开发错误检测的激活/停用可使用PVT_DEV_ERROR_DETECT进行配置。
 - RESOURCE：RESOURCE模块用于选择微控制器衍生产品。
 - RTE：RTE 模块用于管理 PVT 驱动器内部的专用区域。

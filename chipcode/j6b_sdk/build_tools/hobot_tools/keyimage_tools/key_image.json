@@ -8,7 +8,7 @@
     },
     "key_image_header": {
         "Magic": "0x51525354",
-        "KeyCount": "0xd",
+        "KeyCount": "0xf",
         "KeyMaterialHeaderOffset": "0xE0",
         "KeyMaterialHeaderLen": "0x20",
         "Reserve": "0x0"
@@ -165,7 +165,7 @@
         "KeyElmLen1": "0x0",
         "KeyElmLen2": "0x0",
         "KeyUsage": "0x8",
-        "KeyFlags": "0x282",
+        "KeyFlags": "0x2C2",
         "KeyOwner": "0x4",
         "Reserve": "0x0",
         "KeyFileName": "sym/AES_256_for_loadta_in_keyimage.txt",
@@ -181,7 +181,7 @@
         "KeyElmLen1": "0x0",
         "KeyElmLen2": "0x0",
         "KeyUsage": "0xb",
-        "KeyFlags": "0x83",
+        "KeyFlags": "0xC3",
         "KeyOwner": "0x1",
         "Reserve": "0x0",
         "KeyFileName": "sym/AES_256_for_efusemap_in_keyimage.txt",
@@ -234,5 +234,37 @@
         "Reserve": "0x0",
         "KeyFileName": "ecc/EC_P256_Pubkey_Test.pem",
         "KeyTypeName": "ECDSA_PUB"
+    },
+    "key_material_header_element_14": {
+        "KeyNo": "0xe",
+        "KeyVersion": "0x0",
+        "KeyType": "0x6",
+        "CurveType": "0x0",
+        "KeyBitLen": "0x1000",
+        "KeyElmLen0": "0x200",
+        "KeyElmLen1": "0x20",
+        "KeyElmLen2": "0x700",
+        "KeyUsage": "0x10",
+        "KeyFlags": "0x8C",
+        "KeyOwner": "0x4",
+        "Reserve": "0x0",
+        "KeyFileName": "rsa/RSA_4096_test_priv.pem",
+        "KeyTypeName": "RSA"
+    },
+    "key_material_header_element_15": {
+        "KeyNo": "0xf",
+        "KeyVersion": "0x0",
+        "KeyType": "0x23",
+        "CurveType": "0x0",
+        "KeyBitLen": "0x100",
+        "KeyElmLen0": "0x0",
+        "KeyElmLen1": "0x0",
+        "KeyElmLen2": "0x0",
+        "KeyUsage": "0x11",
+        "KeyFlags": "0x83",
+        "KeyOwner": "0x1",
+        "Reserve": "0x0",
+        "KeyFileName": "sym/AES_256_for_test.txt",
+        "KeyTypeName": "AES"
     }
 }

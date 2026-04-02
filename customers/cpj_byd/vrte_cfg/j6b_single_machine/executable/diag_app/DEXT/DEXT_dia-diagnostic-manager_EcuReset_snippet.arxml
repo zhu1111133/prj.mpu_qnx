@@ -19,6 +19,12 @@
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ECU-RESET">/Diagnostic_Description/DCM/UDS/ServiceInstances/Hard</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SECURITY-LEVEL-PORT-MAPPING">/Diagnostic_Description/DiagnosticServiceTables/DiagnosticSecurityLevelPortMapping_1</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SECURITY-ACCESS">/Diagnostic_Description/DCM/UDS/ServiceInstances/SECA_LEV_2_SecurityAccess_Service</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
           </ELEMENTS>
         </DIAGNOSTIC-CONTRIBUTION-SET>
       </ELEMENTS>
@@ -46,6 +52,7 @@
                     <DIAGNOSTIC-ECU-RESET>
                       <SHORT-NAME>Hard</SHORT-NAME>
                       <CATEGORY>HARD_RESET</CATEGORY>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_ALL</ACCESS-PERMISSION-REF>
                       <ECU-RESET-CLASS-REF DEST="DIAGNOSTIC-ECU-RESET-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/EcuResetClass</ECU-RESET-CLASS-REF>
                       <RESPOND-TO-RESET>RESPOND-BEFORE-RESET</RESPOND-TO-RESET>
                     </DIAGNOSTIC-ECU-RESET>
@@ -58,9 +65,35 @@
                     <DIAGNOSTIC-ECU-RESET>
                       <SHORT-NAME>Soft</SHORT-NAME>
                       <CATEGORY>SOFT_RESET</CATEGORY>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_ALL</ACCESS-PERMISSION-REF>
                       <ECU-RESET-CLASS-REF DEST="DIAGNOSTIC-ECU-RESET-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/EcuResetClass</ECU-RESET-CLASS-REF>
                       <RESPOND-TO-RESET>RESPOND-BEFORE-RESET</RESPOND-TO-RESET>
                     </DIAGNOSTIC-ECU-RESET>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Mappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                      <SHORT-NAME>DiagnosticServiceGenericMapping_softreset</SHORT-NAME>
+                      <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ECU-RESET">/Diagnostic_Description/DCM/UDS/ServiceInstances/Soft</DIAGNOSTIC-SERVICE-INSTANCE-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_EcuSoftReset</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+                    </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                    <DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                      <SHORT-NAME>DiagnosticServiceGenericMapping_hardreset</SHORT-NAME>
+                      <DIAGNOSTIC-SERVICE-INSTANCE-REF DEST="DIAGNOSTIC-ECU-RESET">/Diagnostic_Description/DCM/UDS/ServiceInstances/Hard</DIAGNOSTIC-SERVICE-INSTANCE-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_EcuHardReset</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+                    </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
                   </ELEMENTS>
                 </AR-PACKAGE>
               </AR-PACKAGES>

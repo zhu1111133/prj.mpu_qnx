@@ -26,7 +26,10 @@
 #include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
 #include <memory>
 #include <ostream>
-
+// PRQA S 5003, 2442 EOF 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace
 {
 inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
@@ -59,6 +62,7 @@ DiagDownloadRid::DiagDownloadRid(ComponentParameterRef& paraRef, ara::core::Inst
 }
 
 ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
     Log_Debug(m_paraRef.log) << "Start() rid is " << routineId;
@@ -75,26 +79,15 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     case RID_PROGRAM_DEPENDENCY_CHECK: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-
         Log_Info(m_paraRef.log) << "Start() Programming Dependency check";
-        const UInt32 counter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00);
 
-        if (counter == 3000) {
-            Log_Error(m_paraRef.log) << "Max Programming Dependency check";
-            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
-        }
-        else {
-            // ToDo compatibility check, currently by pass
-            RID_FF01_ProgramDepedenceCheckStartAck ridFf01ProgramDepedenceCheckAck{RID_FF01_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
-            Vector<UInt8> data{ridFf01ProgramDepedenceCheckAck.getPayload()};
+        auto diagProgramDepedenceCheckAck = m_providerPtr->diagProgramDepedenceCheck(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{diagProgramDepedenceCheckAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
 
-            operationOutput.responseData.assign(data.begin(), data.end());
-            OtaPersistence::setProgrammingDependencyCheckCounter(m_paraRef.persistence, counter + 1);
-
-            promise.set_value(operationOutput);
-            Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end";
-            Log_Trace(m_paraRef.log) << toString(data);
-        }
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end";
+        Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
     case RID_SECURITY_SIGNATURE_VERIFY: {
@@ -125,14 +118,74 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
 
-       promise.set_value(operationOutput);
+        promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() Software Install end";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+ 
+    }
+    case RID_PREVENT_PARTITION_SWITCH: {
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Prevent partition switch";
+
+        auto diagPreventPartitionSwitchAck = m_providerPtr->diagPreventPartitionSwitch(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{diagPreventPartitionSwitchAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Prevent partition switch end";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+ 
+    }
+    case RID_VERSION_SWITCHOVER: {
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Version switchover";
+
+        auto diagVersionSwitchoverAck = m_providerPtr->diagVersionSwitchover(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{diagVersionSwitchoverAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Version switchover end";
         Log_Trace(m_paraRef.log) << toString(data);
         break;
  
     }
     
     default: {
+        break;
+    }
+    }
+    return promise.get_future();
+}
+
+ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
+DiagDownloadRid::RequestResults(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
+{
+    Log_Debug(m_paraRef.log) << "RequestResults() rid is " << routineId;
+
+    std::ignore = requestData;
+    std::ignore = metaInfo;
+    std::ignore = cancellationHandler;
+
+    ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
+
+    switch (routineId) {
+    case RID_VERSION_SWITCHOVER: {
+        Log_Info(m_paraRef.log) << "RequestResults() Version switchover end";
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        // Dummy response: Successful = 0x00
+        operationOutput.responseData.push_back(0x00);
+        promise.set_value(operationOutput);
+        Log_Info(m_paraRef.log) << "RequestResults() Version switchover end";
+        break;
+    }
+    default: {
+        Log_Warn(m_paraRef.log) << "RequestResults() unsupported routineId: " << routineId;
+        promise.SetError(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported);
         break;
     }
     }

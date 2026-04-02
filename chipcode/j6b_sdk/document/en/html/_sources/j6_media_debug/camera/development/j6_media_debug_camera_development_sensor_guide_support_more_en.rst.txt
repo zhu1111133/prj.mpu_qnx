@@ -118,7 +118,7 @@ Refer to :ref:`Exposure Synchronization <exposure_sync>` for details. Based on t
 
 - Configuration of External Sync Sources
 
-External peripherals include GPS, MCU, and other devices. For usage, refer to :doc:`PTP Time Synchronization <../../../j6_sysdev/timesync/j6_sysdev_ptp_timesync_qnx_en>`.
+External peripherals include GPS, MCU, and other devices. For usage, refer to :doc:`PTP timesync <../../../j6_sysdev/timesync/j6_sysdev_ptp_timesync_qnx_en>`.
 
 J6 LPWM Output Configuration
 ````````````````````````````````````````````````````
@@ -216,7 +216,7 @@ To configure MFP7, you can refer to the MAX96718 manual for more details  (0x2C5
 
 ..
 
-Currently, OVX8B/AR0820 uses 9296, and OVX8D/IMX623 uses 96718. You can quickly select the corresponding MFPx using the "trig_pin" field in JSON.
+Currently, OVX8B/AR0820 uses 96712 and OVX8D/IMX623 uses 96718. You can quickly select the corresponding MFPx using the "trig_pin" field in JSON.
 
 SER GPIO Configuration
 ```````````````````````````````````````````````````````
@@ -231,7 +231,7 @@ Here is an example of configuring MFP7, which is connected to the sensor's FSYNC
 
    uint32_t max9295_trigger_setting[] = {
    
-       0x02D3, 0xf4, // 1M,High prio,Jitter,ouput 1,GMSL2 rx,ouput en
+       0x02D3, 0xf4, // 1M,High prio,Jitter,output 1,GMSL2 rx,output en
    
        0x02D4, 0x67, // pullup,push-pull,id = 7
    
@@ -336,8 +336,6 @@ Here is an example of configuring the AR0820 for shutter sync and the correspond
 .. |image34| image:: media_en/image36.png
 
 .. |image35| image:: media_en/image37.png
-   :width: 5.90625in
-   :height: 2.75in
+
 .. |image36| image:: media_en/image38.png
-   :width: 5.90625in
-   :height: 2.66667in
+

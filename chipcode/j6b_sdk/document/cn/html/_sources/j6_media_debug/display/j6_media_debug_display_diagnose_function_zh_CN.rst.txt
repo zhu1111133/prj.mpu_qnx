@@ -32,15 +32,15 @@ IDU模块增加显示数据流状态诊断功能：
       return (Std_ReturnType)E_OK;
    }
 
--  可以通过EventState和payload区分开流、前端断流和输出断流等事件：
+-  可以通过EventState和Payload区分开流、前端断流和输出断流等事件：
 
-   - IDU编号由payload[0]指定
+   - IDU编号由Payload[0]指定
 
-   - 当收到EventState为1，payload[1]和payload[2]都为0，表示开流事件
+   - 当收到EventState为1，Payload[1]和Payload[2]都为0，表示开流事件
 
-   - 当收到EventState为2，payload[1]被置为1时，表示IDU前端数据断流
+   - 当收到EventState为2，Payload[1]被置为1时，表示IDU前端数据断流
 
-   - 当收到EventState为2，payload[2]被置为1时，表示IDU输出断流
+   - 当收到EventState为2，Payload[2]被置为1时，表示IDU输出断流
 
 -  IDU数据流诊断可配置使能和检测帧数，默认十帧，可以通过配置文件进行配置：
 
@@ -55,27 +55,20 @@ IDU模块增加显示数据流状态诊断功能：
 IDU诊断相关log
 -----------------
 
+
 发送开流事件时MCU日志如下，Payload[1]和Payload[2]都为0，表示数据正常，MCU回调中EventState参数为1
 
 .. code:: shell
 
    [011805.485157 0][M][time_6: 011799 s, 521 ms] Recv kernel ncf event: 733-19-Fixed (65535, 65535, 65535), Payload(0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0)
-   [011805.486757 0]Customr handle(125, 2, 1)
-
-   [012063.170129 0][M][time_6: 012057 s, 205 ms] Recv kernel ncf event: 734-19-Fixed (65535, 65535, 65535), Payload(1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0)
-   [012063.171729 0]Customr handle(125, 2, 1)
+   [011805.486757 0]Customer handle(125, 2, 1)
 
 发送断流事件时MCU日志如下，Payload[1]为1表示IDU前端数据断流，Payload[2]为1表示IDU输出断流，MCU回调中EventState参数为2
 
 .. code:: shell
 
    [011809.101149 0][M][time_3: 011803 s, 136 ms] Recv kernel ncf event: 733-19-Occur (65535, 65535, 65535), Payload(0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0)
-   [011809.102749 0]Customr handle(125, 2, 2)
+   [011809.102749 0]Customer handle(125, 2, 2)
    [011809.161476 0][M][time_3: 011803 s, 196 ms] Recv kernel ncf event: 733-19-Occur (65535, 65535, 65535), Payload(0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0)
-   [011809.163076 0]Customr handle(125, 2, 2)
-
-   [012066.796203 0][M][time_3: 012060 s, 828 ms] Recv kernel ncf event: 734-19-Occur (65535, 65535, 65535), Payload(1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0)
-   [012066.797803 0]Customr handle(125, 2, 2)
-   [012066.856528 0][M][time_3: 012060 s, 892 ms] Recv kernel ncf event: 734-19-Occur (65535, 65535, 65535), Payload(1 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0)
-   [012066.858128 0]Customr handle(125, 2, 2)
+   [011809.163076 0]Customer handle(125, 2, 2)
 

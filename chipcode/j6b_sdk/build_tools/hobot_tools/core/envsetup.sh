@@ -15,15 +15,15 @@ fi
 is_in_docker=$(ps -o comm= 1 | grep -Eq "systemd|init" || echo "in_docker")
 
 # .config depends on previous declaration of SRC directories and partition names
-if [ ! -f ${HR_TOP_DIR}/.config ];then
+if [ ! -f ${HR_TOP_DIR}/out/.config ];then
     echo "Please run make menuconfig, and config project!"
     return
 fi
 
-unset_env=`cat ${HR_TOP_DIR}/.config | grep "is not set" | cut -d ' ' -f 3`
+unset_env=`cat ${HR_TOP_DIR}/out/.config | grep "is not set" | cut -d ' ' -f 3`
 unset $unset_env HB_PKG_LANTINHV KEYMGT_V2
 
-source ${HR_TOP_DIR}/.config
+source ${HR_TOP_DIR}/out/.config
 
 # set qnx config
 if [  "$qnx" = "y" ]; then
@@ -44,14 +44,14 @@ if [  "$qnx" = "y" ]; then
         fi
 
         # set into .config
-        if ! grep -q "^export $var=" .config; then
-            echo "export $var=$val" >> .config
+        if ! grep -q "^export $var=" out/.config; then
+            echo "export $var=$val" >> out/.config
         else
-            sed -i "s|^export $var=.*|export $var=$val|" .config
+            sed -i "s|^export $var=.*|export $var=$val|" out/.config
         fi
     done
     # If in docker, build will not source again, let's source for config again
-    source ${HR_TOP_DIR}/.config
+    source ${HR_TOP_DIR}/out/.config
 fi
 
 function printconfig()

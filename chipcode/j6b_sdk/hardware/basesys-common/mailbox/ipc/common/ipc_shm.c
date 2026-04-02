@@ -172,6 +172,7 @@ void ipc_shm_mutex_init(void)
 static inline struct ipc_shm_channel *get_channel_priv(int32_t instance,
 		int32_t chan_id)
 {
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	return &g_ipc_shm_priv_data[instance].channels[chan_id];
 }
 
@@ -402,6 +403,7 @@ static int32_t ipc_channel_rx(int32_t instance, int32_t chan_id, int32_t budget)
  */
 static int32_t ipc_shm_rx(int32_t instance, int32_t budget)
 {
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	int32_t num_chans = g_ipc_shm_priv_data[instance].num_chans;
 	int32_t chan_budget, chan_work;
 	int32_t more_work = 1;
@@ -488,8 +490,8 @@ static int32_t ipc_buf_pool_match(struct ipc_shm_pool *pool, int32_t pool_id)
 	return 0;
 }
 
-/*resume instance element, used in linux kernel acore & mcu resume only*/
-#if defined (IPC_LINUX_KERNEL)
+/*resume instance element, used in acore & mcu resume only*/
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 static void ipc_buf_chan_match( struct ipc_ring *push_ring,
 			struct ipc_ring *pop_ring, uint16_t elem_num);
 int32_t ipc_shm_resume_element(int32_t instance)
@@ -899,13 +901,16 @@ static int32_t init_instance_shm(int32_t instance,
 	}
 
 #ifdef IPC_SHM_INS_MUTEX
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	ins_shm_mutex = &g_ipc_shm_priv_data[instance].ins_shm_mutex;
 	osal_mutex_lock(ins_shm_mutex);
 #if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	ins_shm_spinlock = &g_ipc_shm_priv_data[instance].ins_shm_spinlock;
 	osal_spin_lock(ins_shm_spinlock);
 #endif
 #endif
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	if (g_ipc_shm_priv_data[instance].ins_used_cnt > 0) {
 		ipc_err("ipc shm instance:%d have initialized!\n", instance);
 #ifdef IPC_SHM_INS_MUTEX
@@ -972,11 +977,14 @@ static int32_t init_instance_shm(int32_t instance,
 	}
 	if (err < 0) {
 		ipc_os_free(instance);
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		g_ipc_shm_priv_data[instance].global = NULL;
 		for(;i >= 0; i--) {
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			memset(&g_ipc_shm_priv_data[instance].channels[i], 0x0,
 				sizeof(g_ipc_shm_priv_data[instance].channels[i]));
 			/*Restore the lock to its initial state.*/
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			ipc_shm_channel_lock_init(&g_ipc_shm_priv_data[instance].channels[i]);
 		}
 #ifdef IPC_SHM_INS_MUTEX
@@ -986,12 +994,17 @@ static int32_t init_instance_shm(int32_t instance,
 	}
 
 	/* save api params */
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	g_ipc_shm_priv_data[instance].data_size = cfg->custom_cfg.data_size;
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	g_ipc_shm_priv_data[instance].ctrl_size = cfg->custom_cfg.ctrl_size;
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	g_ipc_shm_priv_data[instance].num_chans = cfg->custom_cfg.num_chans;
 	/* global data stored at beginning of local shared memory */
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	g_ipc_shm_priv_data[instance].global = (struct ipc_shm_global *)ctrl_local_shm;
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	g_ipc_shm_priv_data[instance].global->state = IPC_SHM_STATE_READY;
 #ifdef IPC_UBOOT_DCACHE
 	flush_dcache_range((unsigned long)(&g_ipc_shm_priv_data[instance].global->state),
@@ -1001,6 +1014,7 @@ static int32_t init_instance_shm(int32_t instance,
 	osal_dma_cache_clean((const void *)&g_ipc_shm_priv_data[instance].global->state,
 			sizeof(g_ipc_shm_priv_data[instance].global->state));
 #endif
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	g_ipc_shm_priv_data[instance].ins_used_cnt++;
 
 #ifdef IPC_SHM_INS_MUTEX
@@ -1102,34 +1116,43 @@ int32_t ipc_shm_init_instance(int32_t instance,
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t ipc_shm_free_instance(int32_t instance)
 {
-#if defined (IPC_LINUX_KERNEL)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	uint32_t ins_irq;
 #endif
 
 #ifdef IPC_SHM_INS_MUTEX
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	osal_mutex_lock(&g_ipc_shm_priv_data[instance].ins_shm_mutex);
 #if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	osal_spin_lock(&g_ipc_shm_priv_data[instance].ins_shm_spinlock);
 #endif
 #endif
 	/* check if instance must be free */
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	if (g_ipc_shm_priv_data[instance].ins_used_cnt <= 0) {
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		ipc_err("instance%d shm have been freed, the ins_used_cnt is %d\n",
 			instance, g_ipc_shm_priv_data[instance].ins_used_cnt);
 #ifdef IPC_SHM_INS_MUTEX
 #if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		osal_spin_unlock(&g_ipc_shm_priv_data[instance].ins_shm_spinlock);
 #endif
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		osal_mutex_unlock(&g_ipc_shm_priv_data[instance].ins_shm_mutex);
 #endif
 		return -EINVAL;
 	} else {
 #ifdef IPC_SHM_INS_MUTEX
 #if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		osal_spin_unlock(&g_ipc_shm_priv_data[instance].ins_shm_spinlock);
 #endif
 #endif
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		if (g_ipc_shm_priv_data[instance].global->state == IPC_SHM_STATE_READY) {
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			g_ipc_shm_priv_data[instance].global->state = IPC_SHM_STATE_CLEAR;
 #ifdef IPC_UBOOT_DCACHE
 			flush_dcache_range((unsigned long)(&g_ipc_shm_priv_data[instance].global->state),
@@ -1139,25 +1162,30 @@ int32_t ipc_shm_free_instance(int32_t instance)
 			osal_dma_cache_clean((const void *)&g_ipc_shm_priv_data[instance].global->state,
 				sizeof(g_ipc_shm_priv_data[instance].global->state));
 #endif
-#if defined (IPC_LINUX_KERNEL)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 			ins_irq = ipc_os_get_ins_irq(instance);
 			disable_irq(ins_irq);
 #endif
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			g_ipc_shm_priv_data[instance].ins_used_cnt--;
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			if (g_ipc_shm_priv_data[instance].ins_used_cnt == 0) {
+				//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 				g_ipc_shm_priv_data[instance].global = NULL;
 				ipc_os_free(instance);
 			} else {
+				//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 				ipc_info("instance%d shm still used, the ins_used_cnt is %d\n",
 					instance, g_ipc_shm_priv_data[instance].ins_used_cnt);
 			}
-#if defined (IPC_LINUX_KERNEL)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 			enable_irq(ins_irq);
 #endif
 		}
 	}
 
 #ifdef IPC_SHM_INS_MUTEX
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	osal_mutex_unlock(&g_ipc_shm_priv_data[instance].ins_shm_mutex);
 #endif
 	ipc_dbg("ipc shm instance %d released\n", instance);
@@ -1449,7 +1477,7 @@ int32_t ipc_shm_tx(int32_t instance, int32_t chan_id, void *buf, size_t size)
 	}
 
 	if ((buf == NULL) || (size == 0u)) {
-		ipc_err("instance %d buf is null or  size[%lld] is 0\n", instance, (uint64_t)size);
+		ipc_err("instance %d buf is null or  size[%llu] is 0\n", instance, (long long unsigned int)size);
 		ret = -EINVAL;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err1;
@@ -1524,7 +1552,9 @@ int32_t ipc_shm_is_remote_ready(int32_t instance)
 	struct ipc_shm_priv *priv_data = &g_ipc_shm_priv_data[instance];
 
 	lock_ins_shm(priv_data);
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	if (g_ipc_shm_priv_data[instance].ins_used_cnt <= 0) {
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		ipc_err("instance%d shm have been freed, the ins_used_cnt is %d\n",
 			instance, g_ipc_shm_priv_data[instance].ins_used_cnt);
 		unlock_ins_shm(priv_data);

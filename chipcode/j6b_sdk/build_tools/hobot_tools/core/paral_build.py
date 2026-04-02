@@ -40,7 +40,7 @@ class env_build(env_setup):
         if not os.path.isfile(self.kconfig):
             print("Kconfig is not exists !")
             sys.exit(1)
-        self._config = self.src_topdir + "/.config"
+        self._config = self.src_topdir + "/out/.config"
         if not os.path.isfile(self._config):
             print(".config is not exists !")
             sys.exit(1)
@@ -102,7 +102,10 @@ class module:
             return None
         self.name = name  # module name
         self.path = path  # module path
-        self.log_dir = "{}/{}".format(g_env.log_dir, self.path)  # log dirname
+        PROJECT_ROOT = os.environ.get("ROOT_PATH")
+        absolute_component_path = os.path.abspath(self.path)
+        clean_relative_path = os.path.relpath(absolute_component_path, PROJECT_ROOT)
+        self.log_dir = "{}/{}".format(g_env.log_dir, clean_relative_path)  # log dirname
         self.depends = conf["depends"]  # module build depends lib
         self.conf = conf
         self.int = len(self.depends)

@@ -16,7 +16,7 @@ The overall Boot process is shown in the figure below:
 
 .. note::
 
-	BootROM selects the A/B/R Slot using Aon_reg and IVF, and verifies the IVF image data in HSM_FW to determine if the IVF image data needs to be updated.
+	BootROM selects the A/B/R Slot using Aon_reg and IVF, and verifies the IVF image data during the MCU phase to determine whether the IVF image data needs to be updated.
 
 
 Using Flash to Store Board ID
@@ -48,7 +48,7 @@ Module Initialization
 
 Related modules and initialization functions:
 
-- Syscnt: Initialize system counters.
+- SysCnt: Initialize system counters.
 - UART: Initialize the UART module.
 - MCUSysClk: MCU peripheral clock configuration.
 - ADC: Obtain Board ID via the ADC interface.
@@ -65,7 +65,7 @@ Obtaining BootInfo
 
 The process to obtain BootInfo in MCU Boot is shown below:
 
-.. image:: media_en/BootInfo_en.png
+.. image:: media_en/BootInfo_j6b_en.png
     :align: center
 
 BootStrap configures boot parameters based on hardware DIP switches.
@@ -83,7 +83,7 @@ In serial download mode, the SPL image must be downloaded to the Main domain, wh
 Loading Images
 -------------------------------------------------------------------------------------
 
-BootDownloadSrc comes in two types: Flash and Serial:
+BootDownloadSrc comes in two types: Flash and Serial.
 
 - The `BootDownloadSrc` can be Flash or Serial.
 
@@ -98,11 +98,11 @@ Non-Secure Flash mode requires CRC verification of both the image's header and c
 
 In Secure mode:
 
-- First, calculate the hash value of the image header; then, use a signature verification algorithm to verify the signature on this hash value.
+- First, the image header is decrypted and verified.
 
-- After the image header verification passes, perform the same operation on the image code: calculate the hash value of the image code and verify the signature using the hash value.
+- After the image header is successfully verified, the same process is performed on the image code: the image code is decrypted and verified.
 
-- After both the image header and code verifications pass, the system will jump to the corresponding image's execution function.
+- After both the header and code of the image have passed verification, the program jumps to the execution function of the corresponding image.
 
 Key Rotation
 -------------------------------------------------------------------------------------
@@ -120,14 +120,14 @@ In Serial download mode, the SBL phase downloads and verifies the SPL and MCU im
 
 .. note::
 
-	In Secure mode, if booting from Flash, make sure that the Crypto module, along with its dependent IPC and interrupts, are functional. Otherwise, the MCU image will fail to verify the signature when verifying the SPL image.
+	In Secure mode, during Flash boot, the MCU image must ensure that the Crypto functions, the IPC used by the crypto functions, and related interrupts are working correctly. Otherwise, the MCU image will fail the verification process when checking the SPL image.
 
 Main Boot
 -------------------------------------------------------------------------------------
 
 After completing DDR initialization, the SPL image writes a flag to the AON SRAM. The MCU image has a task that continuously monitors this flag. Once the flag is detected as set, DDR-dependent modules (such as PwrId and SCMI) will then initialize.
 When the SPL image finishes running and Main Boot enters the BL31 stage, it checks whether the `ScmiProcess` in the MCU image is already running and sets a maximum wait time of 10 seconds.
-Once `Scmi` initialization is complete and `ScmiProcess` is running, `BL31` continues execution.
+Once `SCMI` initialization is complete and `ScmiProcess` is running, `BL31` continues execution.
 
 Abnormal Reboot Description
 -------------------------------------------------------------------------------------
@@ -140,9 +140,9 @@ Image Download Failure:
 
 Image Verification Failure:
 1. Image file is damaged.
-2. An error in the SRAM where the image is stored, such as an error in the VDSP SRAM storing the SPL image or improper initialization, causes the SPL image verification to fail.
-3. Key mismatch causes image signature verification failure.
-4. If the interrupt used by the Crypto module is disabled, calls to Crypto interfaces for Hash calculation or signature verification may fail.
+2. The SRAM storing the image is faulty, for example, the VDSP SRAM storing the SPL image is defective or not properly initialized, leading to SPL image verification failure.
+3. Key replacement caused image verification failure.
+4. The interrupt used by Crypto was disabled, causing calls to the Crypto interface to return a verification failure.
 
 MCU Boot Recovery Partition Entry Mechanism
 -------------------------------------------------------------------------------------
@@ -198,8 +198,8 @@ Handler Function Interfaces
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Handler_General_Init: Perform the initialization of board-level peripheral functions required by SBL, such as I2C, PORT, etc.
-- Handler_Pmic_Init: If you need to initialize the PMIC, implement this callback function. Note: In a software reset scenario, the PMIC WDG may still be running. If you need to perform dog-feeding operations later, you do not need to reinitialize the PMIC here.
-- Handler_p_Feed: The specific dog-feeding logic is implemented in this function.
+- Handler_Pmic_Init: If you need to initialize the PMIC, implement this callback function. Note: In a software reset scenario, the PMIC WDG may still be running. If you need to perform watchdog feeding operations later, you do not need to reinitialize the PMIC here.
+- Handler_p_Feed: The specific watchdog feeding logic is implemented in this function.
 - Handler_p_CloseDog: The specific dog-disabling logic is implemented in this function.
 - Handler_p_PmicGpio: Configure the PMIC-related GPIOs in this function.
 - Handler_Pmic_Deinit: Implement the PMIC Deinit logic in this function.
@@ -215,3 +215,20 @@ How to Use This Framework
 - In the `Board_GetType` function of the `Board_main.c` file, the address of a global variable of type `BoardData_Type` is returned based on the read board ID. Here, we assume the global variable name is `Customer_Data`.
 - Calling Handler_General_Init: This function must be called after SBL reads the Board ID. Example code for calling this function is available in `main.c` within the `SBL` source code directory.
 - After the SBL has finished using these peripherals, it must call `Handler_General_Deinit` to unregister the corresponding peripheral resources. Otherwise, unreleased peripheral resources may affect the normal operation of the subsequent AUTOSAR software.
+
+
+Automatically disable the watchdog timer in time-consuming DDR scenarios
+------------------------------------------------------------------------------------------------------------------------
+
+In scenarios where the PMIC watchdog is enabled, the DDR initialization during the SBL (Secondary Bootloader) phase can take a long time in some cases, potentially triggering a PMIC watchdog timeout and leading to an abnormal system restart.
+
+To prevent the PMIC watchdog from being triggered unintentionally, the `Handler_p_CloseDog` function can be implemented and registered based on the :ref:`SBL Board-Level Customization Architecture <SBL Board-Level Customization Architecture>`.
+
+Additionally, when compiling SBL, the compilation macro `SBL_PMIC_WDT_ENABLE` must be defined to enable support for PMIC watchdog operations.
+
+The DDR driver will **automatically disable the watchdog timer** during the following critical time-consuming phases:
+1. DDR initialization during the normal boot process;
+2. DDR eye diagram testing.
+
+After initialization is complete and the system enters a stable operating phase, the watchdog timer will be re-enabled by the subsequent software stages.
+

@@ -84,17 +84,17 @@ PFCtx PFMonitorSetup(Uint32 coreIdx,
 		return NULL;
 	}
 	if (strLogDir) {
-		snprintf(path, sizeof(path), "./report/pf/%s/", strLogDir);
+		(void)snprintf(path, sizeof(path), "./report/pf/%s/", strLogDir);
 		MkDir(path);
-		snprintf(path, sizeof(path),
+		(void)snprintf(path, sizeof(path),
 			"./report/pf/%s/report_performance_%s_%ld_%u.txt",
-			strLogDir, isEnc ? "enc" : "dec", gettid(), instanceIndex);
+			strLogDir, isEnc ? "enc" : "dec", (Int64)gettid(), instanceIndex);
 	} else {
-		snprintf(path, sizeof(path), "./report/pf/");
+		(void)snprintf(path, sizeof(path), "./report/pf/");
 		MkDir(path);
-		snprintf(path, sizeof(path),
+		(void)snprintf(path, sizeof(path),
 			"./report/pf/report_performance_%s_%ld_%u.txt",
-			isEnc ? "enc" : "dec", gettid(), instanceIndex);
+			isEnc ? "enc" : "dec", (Int64)gettid(), instanceIndex);
 	}
 
 	if ((fp = osal_fopen(path, "w")) == NULL) {

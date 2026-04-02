@@ -60,7 +60,7 @@ The code location for this sample is as follows:
 ====================== ========================================================================================= ===========================================================================================
 Sample Name             display_sample
 Code Location           {sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/display_sample
-Code Structure            display_sample                                                                          Kconfig is for the build system configuration and can be included in the overall build;
+Code Structure            display_sample                                                                         Kconfig is for the build system configuration and can be included in the overall build;
 
                           ├── Kconfig                                                                            common.mk contains build rules, including deployment;
 

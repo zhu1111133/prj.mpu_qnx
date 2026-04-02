@@ -80,6 +80,7 @@ struct bpu_prio {
 	osal_timer_t delay_trig_timer;
 	osal_mutex_t m_lock;
 	osal_spinlock_t spin_lock;
+	osal_spinlock_t seq_spin_lock;
 	osal_complete_t no_task_comp;
 	uint16_t inited;
 	uint16_t plug_in;

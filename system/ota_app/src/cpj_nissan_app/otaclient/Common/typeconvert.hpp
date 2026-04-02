@@ -198,6 +198,47 @@ inline DiagGetResultInd::DiagGetResultDef upgradeResultType2DiagResult(swupdate:
     return DiagGetResultInd::DiagGetResultDef::kInvalid;
 }
 
+inline DiagFOTAStatus::DiagFOTAStatusDef upgradeResultType2DiagFOTAStatus(swupdate::com::UpgradeResultType upgradeResult, bool enableRollback, bool startedActivate)
+{
+    static Map<swupdate::com::UpgradeResultType, DiagFOTAStatus::DiagFOTAStatusDef> diagResultMap{
+        {swupdate::com::UpgradeResultType::kTransferring, DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress},
+        {swupdate::com::UpgradeResultType::kTransferSucceed, DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress},
+        {swupdate::com::UpgradeResultType::kTransferFailed, DiagFOTAStatus::DiagFOTAStatusDef::kErrorDetected},
+        {swupdate::com::UpgradeResultType::kPreInstalling, DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress},
+        {swupdate::com::UpgradeResultType::kPreInstallSucceed, DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress},
+        {swupdate::com::UpgradeResultType::kPreInstallFailed, DiagFOTAStatus::DiagFOTAStatusDef::kErrorDetected},
+        {swupdate::com::UpgradeResultType::kInstalling, DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress},
+        {swupdate::com::UpgradeResultType::kInstallSucceed, DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress},
+        {swupdate::com::UpgradeResultType::kInstallFailed, DiagFOTAStatus::DiagFOTAStatusDef::kErrorDetected},
+        // following states are under system restarts
+        {swupdate::com::UpgradeResultType::kVerifying, DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress},
+        {swupdate::com::UpgradeResultType::kVerifySucceed, DiagFOTAStatus::DiagFOTAStatusDef::kIdle},
+        {swupdate::com::UpgradeResultType::kVerifyFailed, DiagFOTAStatus::DiagFOTAStatusDef::kUpdateErrorDetected},
+        {swupdate::com::UpgradeResultType::kActivating, DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress},
+        {swupdate::com::UpgradeResultType::kActivateSucceed, DiagFOTAStatus::DiagFOTAStatusDef::kIdle},
+        {swupdate::com::UpgradeResultType::kActivateFailed, DiagFOTAStatus::DiagFOTAStatusDef::kUpdateErrorDetected},
+        {swupdate::com::UpgradeResultType::kCloning, DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress},
+        {swupdate::com::UpgradeResultType::kCloneSucceed, DiagFOTAStatus::DiagFOTAStatusDef::kIdle},
+        {swupdate::com::UpgradeResultType::kCloneFailed, DiagFOTAStatus::DiagFOTAStatusDef::kUpdateErrorDetected},
+        {swupdate::com::UpgradeResultType::kReverting, DiagFOTAStatus::DiagFOTAStatusDef::kCancelInProgress},
+        {swupdate::com::UpgradeResultType::kRevertSucceed, DiagFOTAStatus::DiagFOTAStatusDef::kIdle},
+        {swupdate::com::UpgradeResultType::kRevertFailed, DiagFOTAStatus::DiagFOTAStatusDef::kUpdateErrorDetected},
+        {swupdate::com::UpgradeResultType::kRollbacking, DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress},
+        {swupdate::com::UpgradeResultType::kRollbackSucceed, DiagFOTAStatus::DiagFOTAStatusDef::kIdle},
+        {swupdate::com::UpgradeResultType::kRollbackFailed, DiagFOTAStatus::DiagFOTAStatusDef::kUpdateErrorDetected},
+        {swupdate::com::UpgradeResultType::kOtherFailures, DiagFOTAStatus::DiagFOTAStatusDef::kUpdateErrorDetected},
+        {swupdate::com::UpgradeResultType::kInvalid, DiagFOTAStatus::DiagFOTAStatusDef::kUpdateErrorDetected},
+        {swupdate::com::UpgradeResultType::kIdle, DiagFOTAStatus::DiagFOTAStatusDef::kIdle},
+        {swupdate::com::UpgradeResultType::kFinalSucceed, DiagFOTAStatus::DiagFOTAStatusDef::kIdle},
+    };
+
+    const auto& it = diagResultMap.find(upgradeResult);
+    if (it != diagResultMap.end()) {
+        return it->second;
+    }
+    return DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
+}
+
 inline DaGetResultInd::DaInstallErrorCode errorCode2DaInstallErrorCode(swupdate::com::ErrorCode errorCode)
 {
     static Map<swupdate::com::ErrorCode, DaGetResultInd::DaInstallErrorCode> daErrorCodeMap{

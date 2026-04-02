@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="1.6.6. Camera专题: 带故障启动使用说明" href="j6_media_debug_camera_thematic_partial_good.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -467,6 +467,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -713,9 +727,9 @@ void cam_recov_link_notify(uint32_t port_mask, int32_t link_status);
 <p>** 若需要使用本自恢复功能，需要在camera配置中显性的配置使能 ** ，配置说明如下：</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>{
         "global":{
-                "recov_enable":1,     -- 自恢复功能使能: 初始化时创建恢复线程
-                "recov_timeout":3000, -- 拔插恢复超时时间ms，若超时不恢复，不配默认3000
-                "recov_retry":3,      -- 恢复重试次数，恢复失败将重试，不配默认3次
+                "recov_enable":1,     // 自恢复功能使能: 初始化时创建恢复线程
+                "recov_timeout":3000, // 拔插恢复超时时间ms，若超时不恢复，不配默认3000
+                "recov_retry":3,      // 恢复重试次数，恢复失败将重试，不配默认3次
                 ...
         }
 }
@@ -750,14 +764,14 @@ void cam_recov_link_notify(uint32_t port_mask, int32_t link_status);
                                 <span class="n">vio_gtest_dbg</span><span class="p">(</span><span class="s2">" s.link_status = </span><span class="si">%u</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">link_status</span><span class="p">);</span>
                                 <span class="n">vio_gtest_dbg</span><span class="p">(</span><span class="s2">" s.recoving = </span><span class="si">%u</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">recoving</span><span class="p">);</span>
                                 <span class="k">if</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">recoving</span> <span class="o">!=</span> <span class="mi">0</span><span class="n">U</span><span class="p">)</span> <span class="p">{</span>
-                                        <span class="n">vio_gtest_warn</span><span class="p">(</span><span class="s2">"pipe(</span><span class="si">%u</span><span class="s2">)Test(</span><span class="si">%s</span><span class="s2">)pym_data_worker faild, recoving...</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+                                        <span class="n">vio_gtest_warn</span><span class="p">(</span><span class="s2">"pipe(</span><span class="si">%u</span><span class="s2">)Test(</span><span class="si">%s</span><span class="s2">)pym_data_worker failed, recovering...</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
                                                         <span class="n">info</span><span class="o">-&gt;</span><span class="n">pipe_id</span><span class="p">,</span> <span class="n">buf_name</span><span class="p">[</span><span class="n">info</span><span class="o">-&gt;</span><span class="n">data_type</span><span class="p">]);</span>
                                         <span class="n">usleep</span><span class="p">(</span><span class="n">TEST_SLEEP_TIME</span><span class="p">);</span>
                                         <span class="k">continue</span><span class="p">;</span>
                                 <span class="p">}</span>
                         <span class="p">}</span>
                         <span class="n">context</span><span class="o">-&gt;</span><span class="n">error</span><span class="p">[</span><span class="n">info</span><span class="o">-&gt;</span><span class="n">data_type</span><span class="p">]</span><span class="o">++</span><span class="p">;</span>
-                        <span class="n">vio_gtest_err</span><span class="p">(</span><span class="s2">"pipe(</span><span class="si">%u</span><span class="s2">)Test(</span><span class="si">%s</span><span class="s2">)pym_data_worker faild, total </span><span class="si">%u</span><span class="s2"> </span><span class="se">\\</span><span class="s2">n"</span><span class="p">,</span>
+                        <span class="n">vio_gtest_err</span><span class="p">(</span><span class="s2">"pipe(</span><span class="si">%u</span><span class="s2">)Test(</span><span class="si">%s</span><span class="s2">)pym_data_worker failed, total </span><span class="si">%u</span><span class="s2"> </span><span class="se">\\</span><span class="s2">n"</span><span class="p">,</span>
                                         <span class="n">info</span><span class="o">-&gt;</span><span class="n">pipe_id</span><span class="p">,</span> <span class="n">buf_name</span><span class="p">[</span><span class="n">info</span><span class="o">-&gt;</span><span class="n">data_type</span><span class="p">],</span> <span class="n">context</span><span class="o">-&gt;</span><span class="n">error</span><span class="p">[</span><span class="n">info</span><span class="o">-&gt;</span><span class="n">data_type</span><span class="p">]);</span>
                 <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">recoving</span> <span class="o">!=</span> <span class="mi">0</span><span class="n">U</span><span class="p">)</span> <span class="p">{</span>
                         <span class="n">vio_gtest_info</span><span class="p">(</span><span class="s2">"pipe(</span><span class="si">%u</span><span class="s2">)Test(</span><span class="si">%s</span><span class="s2">)pym_data_worker recov done</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
@@ -810,8 +824,8 @@ echo 'poc down'; i2cset -y -f $bus 0x28 0x01 0x00; sleep 1; echo 'poc up'; i2cse
 <li><p>“recov_timeout”: 3000,</p></li>
 <li><p>“recov_retry”: 3,</p></li>
 </ul>
-<p>可通过logcat查看该功能状态及运行情况:</p>
-<p>logcat |grep recov</p>
+<p>可通过slog2info查看该功能状态及运行情况:</p>
+<p>slog2info |grep recov</p>
 </div>
 </section>
 <section id="id16">

@@ -46,7 +46,7 @@ public:
     static LifeCycleCounter& Instance()
     {
         /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-        static LifeCycleCounter sInst{};
+        static LifeCycleCounter sInst{}; // PRQA S 2336 # Singleton pattern requires static local
         return sInst;
     }
 

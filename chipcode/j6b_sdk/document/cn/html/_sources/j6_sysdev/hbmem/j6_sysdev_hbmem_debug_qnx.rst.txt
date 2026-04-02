@@ -1,4 +1,4 @@
-debug信息
+Debug信息
 ================
 
 Hbmem支持通过sys节点查询相关debug信息。
@@ -12,12 +12,13 @@ Hbmem支持通过sys节点查询相关debug信息。
   cat /sys/kernel/debug/ion/heaps/carveout
   cat /sys/kernel/debug/ion/heaps/all_heap_info
 
-如何查看与改变当前驱动进程fd的上限
+如何查看与改变当前驱动进程文件描述符的上限
 -------------------------------------------------
 .. code:: shell
 
-  #查看当前ion进程的fd上限值
+  #查看当前ion进程的文件描述符（fd）上限值
   cat  /sys/kernel/debug/ion/ion_ulimit
+  dmesg | grep ulimit
 
   #修改当前ion进程的fd上限值为目标值
   echo 2000 > /sys/kernel/debug/ion/ion_ulimit

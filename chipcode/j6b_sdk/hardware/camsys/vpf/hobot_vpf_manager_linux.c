@@ -37,6 +37,10 @@ module_param(vio_mp_en, int, 0644);/*PRQA S 0605,0636,4501*/
 
 static int g_debug_en = 1;
 module_param(g_debug_en, int, 0644);/*PRQA S 0605,0636,4501*/
+
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int g_metadate_en = 0;
+module_param(g_metadate_en, int, 0644);/*PRQA S 0605,0636,4501*/
 /**
  * Purpose: point to hobot_vpf_dev struct, for extern interface
  * Range: hobot_vpf_manager.c
@@ -869,7 +873,7 @@ static s32 hobot_vpf_device_node_init(struct hobot_vpf_dev *vpf_dev)
 	struct device *dev;
 	struct vpf_device *vdevice;
 
-	snprintf(name, sizeof(name), "flow");
+	(void)snprintf(name, sizeof(name), "flow");
 	ret = alloc_chrdev_region(&vpf_dev->osdev.devno, 0, MAXIMUM_DEVICE, name);
 	if (ret < 0) {
 		vio_err("%s: alloc chrdev flow failed, ret(%d)\n", __func__, ret);

@@ -66,6 +66,7 @@ enum remote_debug_type {
 	DEBUG_REG_WRITE,
 	DEBUG_STR_WRITE,
 	DEBUG_SPU_LOG = 0x80000000U,
+	DEBUG_SPU_TRACE,
 	DEUBG_TYPE_NUM
 };
 
@@ -89,6 +90,12 @@ typedef struct {
 
 typedef struct {
 	uint32_t type;
+	uint32_t size;
+	uint64_t base;
+} spu_trace_data_t;
+
+typedef struct {
+	uint32_t type;
 	uint32_t len;
 	uint64_t reserverd;
 	char buf[0];
@@ -100,6 +107,7 @@ typedef union {
 	reg_write_data_t reg_write;
 	spu_log_data_t spu_log;
 	str_write_data_t str_write;
+	spu_trace_data_t spu_trace;
 } bpu_core_fw_debug_t;
 
 struct bpu_core_fw_debug_node {
@@ -112,5 +120,7 @@ struct bpu_core_debug {
 	int32_t fw_aon_debug;
 	osal_list_head_t fw_debug_list;
 };
+
+uint32_t bpu_msg_read(char __user *buf, size_t count, void *msg_base);
 
 #endif /* __BPU_DEBUG_H__ */

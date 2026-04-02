@@ -8,7 +8,7 @@
 仿真分析
 -----------
 
-用户可直接在Xplorer中进行与硬件无关的软件仿真，与硬件运行的区别主要是需要选择不同LSP，具体可参考Xtensa® Instruction Set Simulator (ISS) User's Guide：<VDSP安装路径>/xtensa/XtDevTools/downloads/<version>/docs/inst_set_sim_ug.pdf。
+用户可直接在Xplorer中进行与硬件无关的软件仿真，与硬件运行的区别主要是需要选择不同LSP（Linker Support Packages），具体可参考Xtensa® Instruction Set Simulator (ISS) User's Guide：<VDSP安装路径>/xtensa/XtDevTools/downloads/<version>/docs/inst_set_sim_ug.pdf。
 
 .. _header_vdsp_lsp_select:
 

@@ -54,6 +54,7 @@ public:
         : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagRequestDownload)}
         , m_fileSize{0}
         , m_filepath{""}
+        , m_startAddress{0}
 
     {
     }
@@ -75,9 +76,19 @@ public:
         m_fileSize = filesize;
     }
 
+    UInt64 startAddress() const
+    {
+        return m_startAddress;
+    }
+    void setStartAddress(UInt64 startAddress)
+    {
+        m_startAddress = startAddress;
+    }
+
 private:
     UInt64 m_fileSize;
     String m_filepath;
+    UInt64 m_startAddress;
 };
 
 class DiagRequestFileReq : public MessageDiag /*PRQA S 0204 EOF*/
@@ -297,9 +308,10 @@ private:
 class DiagRequestDownloadRes : public MessageDiag
 {
 public:
-    DiagRequestDownloadRes()
+    DiagRequestDownloadRes(UInt64 startAddress = 0)
         : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestDownload)}
         , m_filepath{""}
+        , m_startAddress{startAddress}
 
     {
     }
@@ -312,8 +324,14 @@ public:
         m_filepath = filepath;
     }
 
+    UInt64 startAddress() const
+    {
+        return m_startAddress;
+    }
+
 private:
     String m_filepath;
+    UInt64 m_startAddress;
 };
 
 
@@ -399,6 +417,43 @@ public:
 private:
 };
 
+class DiagGetVehicleStatusReq : public MessageDiag
+{
+public:
+    DiagGetVehicleStatusReq()
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagVehicleStatusCheck)}
+    {
+    }
+    ~DiagGetVehicleStatusReq() override = default;
+};
+
+class DiagGetVehicleStatusRes : public MessageDiag
+{
+public:
+    explicit DiagGetVehicleStatusRes(Bool vehicleStatus)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagVehicleStatusCheck)}
+        , m_vehicleStatus{vehicleStatus}
+    {
+    }
+    Bool getVehicleStatus() const
+    {
+        return m_vehicleStatus;
+    }
+private:
+    Bool m_vehicleStatus{false};
+};
+
+class STMDiagUpgradeStartRes : public MessageDiag
+{
+public:
+    STMDiagUpgradeStartRes()
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kStmEnterUpdateMode)}
+    {
+    }
+
+private:
+};
+
 class DiagGetResultInd : public MessageDiag
 {
 public:
@@ -463,6 +518,77 @@ public:
 private:
     DiagGetResultDef m_installStatus{DiagGetResultDef::kInvalid};
     UInt8 m_installProgress{0xFF};
+};
+
+class DiagFOTAStatus  : public MessageDiag
+{
+public:
+    using DiagFOTAStatusDef = enum class DiagFOTAStatusDef : UInt8  /// install status
+    {
+        kIdle = 0x00,
+        kInstallationInProgress = 0x01,
+        kCopyingInProgress = 0x02,
+        kVehicleConditionCheckInProgress = 0x03,
+        kReadyForActivation = 0x04,
+        kSwitchInProgress = 0x05,
+        kRebootInProgress = 0x06,
+        kComponentVersionCheckInProgress = 0x07,
+        kConfigurationInstallInProgress = 0x0A,
+        kActivationComplete = 0x0B,
+        kErrorDetected = 0x80,
+        kCancelInProgress = 0x81,
+        kUpdateErrorDetected = 0x82,
+        kRollBackInProgress = 0x83,
+        kRollbackComplete = 0x84
+    };
+    DiagFOTAStatus(DiagFOTAStatusDef FOTAStatus)
+        : MessageDiag{MessageInfo(MsgType::kEvtInd, MsgId::kGetFOTAStatus)}
+        , m_FOTAStatus{FOTAStatus}
+    {
+    }
+    static String str(DiagFOTAStatusDef result)
+    {
+        std::stringstream out;
+        /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
+        static Map<DiagFOTAStatusDef, String> resultStrMap{
+            {DiagFOTAStatusDef::kIdle                           , "kIdle"                           },
+            {DiagFOTAStatusDef::kInstallationInProgress         , "kInstallationInProgress"         },
+            {DiagFOTAStatusDef::kCopyingInProgress              , "kCopyingInProgress"              },
+            {DiagFOTAStatusDef::kVehicleConditionCheckInProgress, "kVehicleConditionCheckInProgress"},
+            {DiagFOTAStatusDef::kReadyForActivation             , "kReadyForActivation"             },
+            {DiagFOTAStatusDef::kSwitchInProgress               , "kSwitchInProgress"               },
+            {DiagFOTAStatusDef::kRebootInProgress               , "kRebootInProgress"               },
+            {DiagFOTAStatusDef::kComponentVersionCheckInProgress, "kComponentVersionCheckInProgress"},
+            {DiagFOTAStatusDef::kConfigurationInstallInProgress , "kConfigurationInstallInProgress" },
+            {DiagFOTAStatusDef::kActivationComplete             , "kActivationComplete"             },
+            {DiagFOTAStatusDef::kErrorDetected                  , "kErrorDetected"                  },
+            {DiagFOTAStatusDef::kCancelInProgress               , "kCancelInProgress"               },
+            {DiagFOTAStatusDef::kUpdateErrorDetected            , "kUpdateErrorDetected"            },
+            {DiagFOTAStatusDef::kRollBackInProgress             , "kRollBackInProgress"             },
+            {DiagFOTAStatusDef::kRollbackComplete               , "kRollbackComplete"               },
+        };
+
+        if (resultStrMap.count(result) != 0) {
+            out << resultStrMap[result];
+        }
+        else {
+            out << "need defined in " << __builtin_FILE();
+        }
+        /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
+        return out.str();
+    }
+
+    DiagFOTAStatusDef getFOTAStatus() const
+    {
+        return m_FOTAStatus;
+    }
+    void setFOTAStatus(DiagFOTAStatusDef FOTAStatus)
+    {
+        DiagFOTAStatus::m_FOTAStatus = FOTAStatus;
+    }
+
+private:
+    DiagFOTAStatusDef m_FOTAStatus{DiagFOTAStatusDef::kIdle};
 };
 
 class DiagVerifyReq : public MessageDiag
@@ -680,6 +806,60 @@ public:
 
 private:
     String m_activeBootChain;
+};
+
+class DiagSetActiveBootChainReq : public MessageDiag
+{
+public:
+    explicit DiagSetActiveBootChainReq(const UInt8& input)
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagSetActiveBootChain)}
+        , m_input(input)
+    {
+    }
+
+    // for fixing qacpp-6.2.0:4619
+    void getInputBootChain() && = delete;
+
+    // return Horizon input value (0 or 1)
+    const UInt8& getInputBootChain() const&
+    {
+        // convert from Nissan input to Horizon input
+        return (m_input == 0x02 ? 0x01 : 0x00);
+    }
+
+private:
+    UInt8 m_input;
+};
+
+class DiagSetActiveBootChainRes : public MessageDiag
+{
+public:
+    explicit DiagSetActiveBootChainRes(const Bool& result, const UInt8& activeBank)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagSetActiveBootChain)}
+        , m_result(result)
+        , m_activeBank(activeBank)
+    {
+    }
+
+    // for fixing qacpp-6.2.0:4619
+    void getResult() && = delete;
+    const Bool& getResult() const&
+    {
+        return m_result;
+    }
+
+    // for fixing qacpp-6.2.0:4619
+    void getActiveBank() && = delete;
+
+    // return Horizon input value (0 or 1)
+    const UInt8& getActiveBank() const&
+    {
+        return m_activeBank;
+    }
+
+private:
+    Bool m_result;
+    UInt8 m_activeBank;
 };
 
 }  // namespace otaclient

@@ -27,6 +27,7 @@
 #include <fstream>
 
 #include "didmessage.hpp"
+#include <ara/diag/conversation.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -160,8 +161,28 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput>
 DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
     std::ignore = dataIdentifier;
-    std::ignore = metaInfo;
     std::ignore = cancellationHandler;
+
+    auto convRes = ara::diag::Conversation::GetConversation(metaInfo);
+    if (convRes.HasValue()) 
+    {
+        auto& conv = convRes.Value().get();
+        auto sessionRes = conv.GetDiagnosticSession(); 
+        if (sessionRes.HasValue()) 
+        {
+            auto session = sessionRes.Value();
+            m_providerPtr->setDiagSession(static_cast<UInt8>(session));
+        }
+        else 
+        {
+            Log_Debug(m_paraRef.log) << "Can not get session!\n";
+        }
+    }
+    else 
+    {
+        Log_Debug(m_paraRef.log) << "Can not get Conversation!\n";
+    }
+
 
     //    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read, sid: " << std::hex << Int32(dataIdentifier);
     ara::core::Promise<ara::diag::GenericDataIdentifier::OperationOutput, ara::core::ErrorCode> promise;
@@ -324,69 +345,70 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
 
         break;
     }
-    case DID_F194: {
-        Log_Info(m_paraRef.log) << "F194 dummy logic";
-
-        DID_F194_ReadAck m_DID_F194_ReadAck{0};
-        Vector<UInt8> data{m_DID_F194_ReadAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        
-        Log_Trace(m_paraRef.log) << toString(data);
-        break;
-    }
-    case DID_F195: {
-        Log_Info(m_paraRef.log) << "F195 dummy logic";
-
-        DID_F195_ReadAck m_DID_F195_ReadAck{0};
-        Vector<UInt8> data{m_DID_F195_ReadAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        
-        Log_Trace(m_paraRef.log) << toString(data);
-        break;
-    }
-    case DID_F012_VEHICLE_MANUFACTURER_SPARE_PART_NUMBER_N: {
-        Log_Info(m_paraRef.log) << "F012 dummy logic";
-
-        DID_F012_VehicleManufacturerSparePartNumberNissanReadAck l_DID_F012_VehicleManufacturerSparePartNumberNissanReadAck{};
-        Vector<UInt8> data{l_DID_F012_VehicleManufacturerSparePartNumberNissanReadAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        
-        Log_Trace(m_paraRef.log) << toString(data);
-        break;
-    }
     case DID_F0A0_FOTA_STATUS: {
-        Log_Info(m_paraRef.log) << "F0A0 dummy logic";
-
-        DID_F0A0_FotaStatusReadAck l_DID_F0A0_FotaStatusReadAck{};
-        Vector<UInt8> data{l_DID_F0A0_FotaStatusReadAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        
-        Log_Trace(m_paraRef.log) << toString(data);
+        Log_Info(m_paraRef.log) << "Read F0A0";
+        if (nullptr != m_providerPtr) {
+            auto l_diagF0A0Read = m_providerPtr->diagF0A0Read().get(); /*PRQA S 0469 ++*/
+            Vector<UInt8> data{l_diagF0A0Read.getPayload()};
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+            Log_Trace(m_paraRef.log) << toString(data);
+        }
+        else {
+            Log_Error(m_paraRef.log) << "m_providerPtr is Null";
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+        }
         break;
     }
     case DID_F0A1_RESUME_FLAG_AND_ADDRESS: {
-        Log_Info(m_paraRef.log) << "F0A1 dummy logic";
-
-        DID_F0A1_ResumeFlagAndAddressReadAck l_DID_F0A1_ResumeFlagAndAddressReadAck{};
-        Vector<UInt8> data{l_DID_F0A1_ResumeFlagAndAddressReadAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        
-        Log_Trace(m_paraRef.log) << toString(data);
+        Log_Info(m_paraRef.log) << "Read F0A1";
+        if (nullptr != m_providerPtr) {
+            auto l_diagF0A1Read = m_providerPtr->diagF0A1Read().get();
+            Vector<UInt8> data{l_diagF0A1Read.getPayload()};
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+            Log_Trace(m_paraRef.log) << toString(data);
+        }
+        else {
+            Log_Error(m_paraRef.log) << "m_providerPtr is Null";
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+        }
         break;
     }
     case DID_F0A2_FLASH_MEMORY_BANK_NUMBER: {
-        Log_Info(m_paraRef.log) << "F0A2 dummy logic";
+        Log_Info(m_paraRef.log) << "Read F0A2";
 
         DID_F0A2_FlashMemoryBankNumberReadAck l_DID_F0A2_FlashMemoryBankNumberReadAck{};
-        Vector<UInt8> data{l_DID_F0A2_FlashMemoryBankNumberReadAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        
+        // Vector<UInt8> data{l_DID_F0A2_FlashMemoryBankNumberReadAck.getPayload()};
+        Vector<UInt8> data{};
+        if (m_providerPtr) {
+            const DiagGetActiveBootChainOutput out = m_providerPtr->diagGetActiveBootChainReq().get();
+            if (!out.bootchain.empty()) {
+                if (out.bootchain == "A") {
+                    Log_Debug(m_paraRef.log) << "out.bootchain A";
+                    data.push_back(DID_F0A2_BANK_A); /*PRQA S 3715 EOF*/
+                    operationOutput.responseData.assign(data.begin(), data.end());
+                    promise.set_value(operationOutput);
+                }
+                else if (out.bootchain == "B") {
+                    Log_Debug(m_paraRef.log) << "out.bootchain B";
+                    data.push_back(DID_F0A2_BANK_B);
+                    operationOutput.responseData.assign(data.begin(), data.end());
+                    promise.set_value(operationOutput);
+                }
+                else {
+                    Log_Error(m_paraRef.log) << "can't get active bootchain";
+                    promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+                }
+            }
+            else {
+                Log_Error(m_paraRef.log) << "get current active bootchain error";
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            }
+        }
+        else {
+            Log_Error(m_paraRef.log) << "DiagDownloadDid::Read m_providerPtr is null!";
+        }
         Log_Trace(m_paraRef.log) << toString(data);
         break;
     }

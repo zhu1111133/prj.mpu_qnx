@@ -16,7 +16,7 @@ Abbreviation
 ---------------------------
 
 +-------+---------------------------+
-| Abbr. | Full Name                 | 
+| Abbr. | Full Name                 |
 +-------+---------------------------+
 | SBL   | Second BootLoader         |
 +-------+---------------------------+
@@ -29,6 +29,6 @@ External Dependencies and Description
 ------------------------------------------------------
 
 - Fls: When using the Flash boot method, the Flash module needs to be initialized, and both Flash read and write operations must be normal.
-- In Uart startup mode, the PC serial port download tool supports the xmodem protocol.
+- In UART startup mode, the PC serial port download tool supports the XModem protocol.
 - SBL and MCU images share the same set of boot drivers.
 - SBL runs in the EL2 stage.

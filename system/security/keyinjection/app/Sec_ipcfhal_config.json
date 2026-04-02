@@ -1,0 +1,25 @@
+{
+    "log_level": 7,
+    "config_num": 6,
+    "config_num_max":256,
+    "config_0": {
+        "name": "cpu2mcu_ins3ch0",
+        "instance": 3,
+        "channel": 0,
+        "pkg_size_max": 4096,
+        "fifo_size": 64000,
+        "fifo_type": 0,
+        "ipcf_dev_path":"/dev/ipcdrv",
+        "ipcf_dev_name":"ipcdrv"
+    },
+    "config_1": {
+        "name": "cpu2mcu_ins3ch1",
+        "instance": 3,
+        "channel": 1,
+        "pkg_size_max": 4096,
+        "fifo_size": 64000,
+        "fifo_type": 0,
+        "ipcf_dev_path":"/dev/ipcdrv",
+        "ipcf_dev_name":"ipcdrv"
+    },
+}

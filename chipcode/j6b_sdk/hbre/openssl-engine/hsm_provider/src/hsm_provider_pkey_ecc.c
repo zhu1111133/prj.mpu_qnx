@@ -51,13 +51,13 @@ static int get_nid_from_gpname(const char *gpname, int *nid)
 {
     int ret;
 
-    if (strcmp(gpname, HSM_PROVIDER_ECC_ECDSA_P256) == 0) {
+    if (memcmp(gpname, HSM_PROVIDER_ECC_ECDSA_P256, strlen(HSM_PROVIDER_ECC_ECDSA_P256)) == 0) {
         *nid = NID_X9_62_prime256v1;
         ret = 1;
-    } else if (strcmp(gpname, HSM_PROVIDER_ECC_ECDSA_P384) == 0) {
+    } else if (memcmp(gpname, HSM_PROVIDER_ECC_ECDSA_P384, strlen(HSM_PROVIDER_ECC_ECDSA_P384)) == 0) {
         *nid = NID_secp384r1;
         ret = 1;
-    } else if (strcmp(gpname, HSM_PROVIDER_ECC_ECDSA_P521) == 0) {
+    } else if (memcmp(gpname, HSM_PROVIDER_ECC_ECDSA_P521, strlen(HSM_PROVIDER_ECC_ECDSA_P521)) == 0) {
         *nid = NID_secp521r1;
         ret = 1;
     } else {

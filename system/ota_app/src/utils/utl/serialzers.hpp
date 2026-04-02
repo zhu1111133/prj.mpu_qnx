@@ -27,6 +27,9 @@
 #include <sstream>
 #include <iomanip>
 
+/* PRQA S 2442,5003 EOF */
+// PRQA S 4235 EOF # 4235 enum implicit conversion
+
 namespace bosch
 {
 namespace bsw

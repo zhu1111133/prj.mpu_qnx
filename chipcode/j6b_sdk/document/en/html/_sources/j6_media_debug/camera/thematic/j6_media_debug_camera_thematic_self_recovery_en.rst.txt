@@ -20,7 +20,7 @@ Given these limitations and requirements, the self-recovery function is currentl
 
 .. tip::
 
-	While the self-recovery function discussed in this document can cover some scenarios involving hot-plug recovery, it is important to note that hot-plugging is inherently unsafe. Considering hardware reliability, it is \ **strongly advised not to perform hot-plugging while the system is powered**\ to avoid hardware damage.
+	While the self-recovery function discussed in this document can cover some scenarios involving hot-plug recovery, it is important to note that hot-plugging is inherently unsafe. Considering hardware reliability, it is \ **strongly advised not to perform hot-plugging while the system is powered** \ to avoid hardware damage.
 
 
 Hardware Requirements
@@ -53,7 +53,7 @@ To implement this function, the following hardware connections are required:
 
 .. tip::
 
-	If there is no lock pin connection between the DES and the J6, lock status monitoring can also be implemented by polling the status register via I2C, but the DES diagnosis need to be configured accordingly to achieve this.
+	If there is no lock pin connection between the DES and the J6, lock status monitoring can also be implemented by polling the status register via I2C, but the DES diagnosises need to be configured accordingly to achieve this.
 
 
 .. _Software Solution-2:
@@ -219,9 +219,9 @@ The self-recovery function is disabled by default, meaning that no recovery will
 
 	{
 		"global":{
-			"recov_enable":1,     -- Enable the self-recovery function: Recovery threads are created during initialization.
-			"recov_timeout":3000, -- Timeout for device disconnection/reconnection recovery in ms. If not recovered within this time, recovery is not attempted. Default is 3000 ms if not configured.
-			"recov_retry":3,      -- Number of retry attempts for recovery. If recovery fails, retries are attempted. Default is 3 retries if not configured.
+			"recov_enable":1,     // Enable the self-recovery function: Recovery threads are created during initialization.
+			"recov_timeout":3000, // Timeout for device disconnection/reconnection recovery in ms. If not recovered within this time, recovery is not attempted. Default is 3000 ms if not configured.
+			"recov_retry":3,      // Number of retry attempts for recovery. If recovery fails, retries are attempted. Default is 3 retries if not configured.
 			...
 		}
 	}
@@ -259,14 +259,14 @@ Refer to the test case for an example:
 	                                vio_gtest_dbg(" s.link_status = %u\n", s.link_status);
 	                                vio_gtest_dbg(" s.recoving = %u\n", s.recoving);
 	                                if (s.recoving != 0U) {
-	                                        vio_gtest_warn("pipe(%u)Test(%s)pym_data_worker faild, recoving...\n",
+	                                        vio_gtest_warn("pipe(%u)Test(%s)pym_data_worker failed, recovering...\n",
 	                                                        info->pipe_id, buf_name[info->data_type]);
 	                                        usleep(TEST_SLEEP_TIME);
 	                                        continue;
 	                                }
 	                        }
 	                        context->error[info->data_type]++;
-	                        vio_gtest_err("pipe(%u)Test(%s)pym_data_worker faild, total %u \\n",
+	                        vio_gtest_err("pipe(%u)Test(%s)pym_data_worker failed, total %u \\n",
 	                                        info->pipe_id, buf_name[info->data_type], context->error[info->data_type]);
 	                } else if (s.recoving != 0U) {
 	                        vio_gtest_info("pipe(%u)Test(%s)pym_data_worker recov done\n",
@@ -326,10 +326,9 @@ The POC operation can be referred to as follows:
 
 	-  "recov_retry": 3,
 
-	You can check the status and operation of this function through logcat:
+	You can check the status and operation of this function through slog2info:
 
-	logcat \|grep recov
-
+	slog2info \|grep recov
 
 .. _Notes-1:
 
@@ -368,11 +367,8 @@ Notes
 
 
 .. |image84| image:: media_en/image84.jpeg
-   :width: 5.75in
-   :height: 2.29167in
+
 .. |image85| image:: media_en/image85.jpeg
-   :width: 5.75in
-   :height: 4.04167in
+
 .. |image86| image:: media_en/image86.jpeg
-   :width: 5.75in
-   :height: 7.86458in
+

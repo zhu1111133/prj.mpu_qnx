@@ -20,6 +20,8 @@
 #include "hexfileparseintel.hpp"
 #include <cstring>
 
+// PRQA S 2841, 2869 EOF # 2841, 2869 data flow analysis
+
 namespace bosch
 {
 namespace bsw

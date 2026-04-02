@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -88,14 +89,58 @@ void gpio_irq_callback(void *data)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	struct  gpio_diag_info *gpio = (struct gpio_diag_info *)data;
+	(void)pthread_mutex_lock(gpio->irq_lock);
 	*gpio->irq_state = 1;
-	osal_wake_up(gpio->waitqueue);
+	(void)pthread_cond_signal(gpio->irq_cond);
+	(void)pthread_mutex_unlock(gpio->irq_lock);
+}
+static int32_t gpio_irq_wait_interrupt_timeout(struct cam_diag_mon *mon_egpio, int32_t timeout_ms)
+{
+
+	struct timespec tm_abs;
+	int32_t ret;
+	(void)pthread_mutex_lock(&mon_egpio->gpio_lock);
+	if (mon_egpio->gpio_irq) {
+		mon_egpio->gpio_irq = 0;
+		(void)pthread_mutex_unlock(&mon_egpio->gpio_lock);
+		return 0;
+	}
+	clock_gettime(CLOCK_MONOTONIC, &(tm_abs));
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	(tm_abs).tv_sec += (int64_t)((timeout_ms) / 1000);
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	(tm_abs).tv_nsec += (int64_t)((timeout_ms) % 1000) * 1000000;
+	if ((tm_abs).tv_nsec > 1000000000) {
+		(tm_abs).tv_nsec -= 1000000000;
+		(tm_abs).tv_sec++;
+	}
+	ret = pthread_cond_timedwait(&mon_egpio->gpio_cond, &mon_egpio->gpio_lock, &tm_abs);
+	if (ret == ETIMEDOUT) {
+		if (mon_egpio->gpio_irq == 1u) {
+			mon_egpio->gpio_irq = 0u;
+			ret = 1;
+		} else {
+			ret = 0;
+		}
+	} else if (ret == EOK){
+		if (mon_egpio->gpio_irq == 1u) {
+			mon_egpio->gpio_irq = 0u;
+			ret = 1;
+		} else {
+			ret = -ERESTART;
+		}
+	} else {
+		ret = -ret;
+	}
+	(void)pthread_mutex_unlock(&mon_egpio->gpio_lock);
+	return ret;
 }
 
 static int32_t mon_open_gpio_file_handle(diag_node_info_t *dnode, struct cam_diag_mon *mon_egpio)
 {
 	dnode->diag_info.t.gpio.gpio_fd = -1;
-	dnode->diag_info.t.gpio.waitqueue = &mon_egpio->diag_wq;
+	dnode->diag_info.t.gpio.irq_lock = &mon_egpio->gpio_lock;
+	dnode->diag_info.t.gpio.irq_cond = &mon_egpio->gpio_cond;
 	dnode->diag_info.t.gpio.irq_state = &mon_egpio->gpio_irq;
 	return mon_open_gpio_file((int32_t)dnode->diag_info.t.gpio.gpio_index,
 			(int32_t)dnode->diag_info.t.gpio.gpio_type);
@@ -107,9 +152,13 @@ static int32_t egpio_init(struct cam_diag_mon *mon_egpio, struct epoll_event ev)
 	struct list_node *node, *node_next;
 	diag_node_info_t *dnode;
 	int32_t ret;
+	pthread_condattr_t attr;
 	struct diag_mon_list *dlist_nodes = &mon_egpio->dlist_nodes;
 
-	osal_waitqueue_init(&mon_egpio->diag_wq);
+	(void)pthread_mutex_init(&mon_egpio->gpio_lock, NULL);
+	(void)pthread_condattr_init(&attr);
+	(void)pthread_condattr_setclock(&attr, CLOCK_MONOTONIC);
+	(void)pthread_cond_init(&mon_egpio->gpio_cond, &attr);
 	mon_egpio->gpio_irq = 0;
 	pthread_mutex_lock(&dlist_nodes->list_lock);
 	list_for_each_safe(node, node_next, &dlist_nodes->dlist) {
@@ -154,6 +203,7 @@ static int32_t egpio_deinit(struct cam_diag_mon *mon_egpio)
 	struct list_node *node, *node_next;
 	diag_node_info_t *dnode;
 	struct diag_mon_list *dlist_nodes = &mon_egpio->dlist_nodes;
+
 	list_for_each_safe(node, node_next, &dlist_nodes->dlist) {
 		dnode = (diag_node_info_t *)node;
 		gpio_fd = dnode->diag_info.t.gpio.gpio_fd;
@@ -174,11 +224,14 @@ static int32_t egpio_deinit(struct cam_diag_mon *mon_egpio)
 			break;
 		}
 	}
-#ifdef __linux__
+#if defined __linux__
 	if (mon_egpio->diag_fd > 0) {
 		close(mon_egpio->diag_fd);
 		mon_egpio->diag_fd = -1;
 	}
+#elif defined __QNX__
+	(void)pthread_mutex_destroy(&mon_egpio->gpio_lock);
+	(void)pthread_cond_destroy(&mon_egpio->gpio_cond);
 #endif
 	vin_info("done\n");
 	return RET_OK;
@@ -339,16 +392,12 @@ static void *gpioe_epoll_thread(void *egpio_head)
 		}
 #if defined __linux__
 		node_num = (int32_t)mon_egpio->dlist_nodes.count;
-		cam_diag_get_snr_status(&init, &start);
 		nfds = epoll_wait(mon_egpio->diag_fd, ev_arry,
 					node_num, GPIO_EPOLL_TIMEOUT);
 #elif defined __QNX__
-		cam_diag_get_snr_status(&init, &start);
-		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-		//coverity[misra_c_2012_rule_5_3_violation:SUPPRESS], ## violation reason SYSSW_V_5.3_01
-		nfds = (int32_t)osal_wait_event_interruptible_timeout(mon_egpio->diag_wq,
-				mon_egpio->gpio_irq, GPIO_EPOLL_TIMEOUT);
+		nfds = (int32_t)gpio_irq_wait_interrupt_timeout(mon_egpio, GPIO_EPOLL_TIMEOUT);
 #endif
+		cam_diag_get_snr_status(&init, &start);
 		clock_gettime(CLOCK_MONOTONIC_RAW, &begin);
 		pthread_mutex_lock(&dlist_nodes->list_lock);
 		list_for_each_safe(node, node_next, &dlist_nodes->dlist) {
@@ -364,20 +413,14 @@ static void *gpioe_epoll_thread(void *egpio_head)
 			}
 		}
 		pthread_mutex_unlock(&dlist_nodes->list_lock);
+		if (nfds < 0) {
 #if defined __linux__
-		if (nfds < 0) {
 			vin_err("epoll_wait faild\n");
-			continue;
-		}
 #elif defined __QNX__
-		if (nfds == 1) {
-			mon_egpio->gpio_irq = 0;
-		}
-		if (nfds < 0) {
-			vin_err("egpio wait interrupt faild\n");
+			vin_warn("gpio wait irq ret %d\n", nfds);
+#endif
 			continue;
 		}
-#endif
 
 		gpio_value_record(dlist_nodes, dnode_arry, &gpio_value_new);
 		gpio_change_mask = gpio_value_old ^ gpio_value_new;

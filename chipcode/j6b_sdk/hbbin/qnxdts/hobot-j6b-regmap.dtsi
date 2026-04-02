@@ -110,15 +110,15 @@
 			/* Only for sw test */
 			regmap_test_reg: regmap_test_reg@42500000 {
 				compatible = "syscon";
-				reg = <0x0 0x42500000 0x0 0x1000>;
+				reg = <0x0 0x44000000 0x0 0x1000>;
 			};
 			regmap_test_reg1: regmap_test_reg@42501000 {
 				compatible = "syscon";
-				reg = <0x0 0x42501000 0x0 0x1000>;
+				reg = <0x0 0x44001000 0x0 0x1000>;
 			};
 			regmap_test_reg2: regmap_test_reg@42502000 {
 				compatible = "guest driver";
-				reg = <0x0 0x42502000 0x0 0x1000>;
+				reg = <0x0 0x44002000 0x0 0x1000>;
 			};
 
 			/* remote proc reg on aonsram */

@@ -7,7 +7,7 @@
         <AR-PACKAGE>
           <SHORT-NAME>VRTE</SHORT-NAME>
           <AR-PACKAGES>
-            <AR-PACKAGE>
+            <!-- <AR-PACKAGE>
               <SHORT-NAME>DltContexts</SHORT-NAME>
               <ELEMENTS>
                 <DLT-CONTEXT>
@@ -16,7 +16,7 @@
                   <CONTEXT-ID>sip</CONTEXT-ID>
                 </DLT-CONTEXT>
               </ELEMENTS>
-            </AR-PACKAGE>
+            </AR-PACKAGE> -->
           </AR-PACKAGES>
         </AR-PACKAGE>
       </AR-PACKAGES>

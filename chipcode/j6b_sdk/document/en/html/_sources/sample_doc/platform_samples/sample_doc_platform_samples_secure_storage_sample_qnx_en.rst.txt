@@ -24,23 +24,27 @@ Code Location:
 
 .. code:: shell
 
-	$HR_TOP_DIR/test/samples/platform_samples/source/S83_Sample/S83E04_Module/secure_storage_sample
+	${sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/secure_storage_sample
 
 Directory Structure:
 
 .. code:: shell
 
 	.
-	├── Kconfig.qnx                 #Sample compilation framework
-	├── Makefile                    #Sample compilation framework
+	├── Kconfig                     #Compilation framework configuration
+	├── Kconfig.qnx                 #Compilation framework configuration
+	├── Makefile                    #Compilation framework configuration
+	├── Makefile.in                 #Compilation framework configuration
+	├── Makefile.lnx                #Compilation framework configuration
 	├── persistence_sample_src
-	│   ├── Kconfig.qnx             #Sample compilation framework
-	│   ├── extra.mk                #Sample compilation framework
-	│   ├── common.mk               #Sample compilation framework
-	│   ├── hb_st_client_sample.use	#Sample compilation framework
-	│   ├── aarch64                 #Sample compilation framework
+	│   ├── Kconfig.qnx             #Compilation framework configuration
+	│   ├── extra.mk                #Compilation framework configuration
+	│   ├── common.mk               #Compilation framework configuration
+	│   ├── hb_st_client_sample.use	#Compilation framework configuration
+	│   ├── aarch64                 #Compilation framework configuration
 	│   ├── key_store_sample.c      #Main function
-	│   └── Makefile                #Sample compilation framework
+	│   ├── Makefile.lnx            #Compilation framework configuration
+	│   └── Makefile                #Compilation framework configuration
 	└── secure_storage_api_sample
 	    ├── hbst                    #Key file in use
 	    │   ├── aes128
@@ -118,12 +122,13 @@ Directory Structure:
 	    │   ├── x25519pub
 	    │   └── x25519sign
 	    ├── hb_st_api_sample.c        #Main function
-	    │   ├── Kconfig.qnx           #Sample compilation framework
-	    │   ├── extra.mk              #Sample compilation framework
-	    │   ├── common.mk             #Sample compilation framework
-	    │   ├── hb_st_api_sample.use  #Sample compilation framework
-	    │   ├── aarch64               #Sample compilation framework
-	    └── Makefile                  #Sample compilation framework
+	    ├── Kconfig.qnx           #Compilation framework configuration
+	    ├── extra.mk              #Compilation framework configuration
+	    ├── common.mk             #Compilation framework configuration
+	    ├── hb_st_api_sample.use  #Compilation framework configuration
+	    ├── aarch64               #Compilation framework configuration
+	    ├── Makefile.lnx          #Compilation framework configuration
+	    └── Makefile              #Compilation framework configuration
 
 
 Compilation
@@ -205,6 +210,7 @@ hb_st_api_sample:
 	-----Pass 11 fileStoreLoadinRPMBTest
 	-----Pass 12 fileStoreLoadinREETest
 	-----Pass 13 GenkeyExportStoreImportToOpteeTest
+	-----Pass 14 KeyimageKeyTest
 
 
 

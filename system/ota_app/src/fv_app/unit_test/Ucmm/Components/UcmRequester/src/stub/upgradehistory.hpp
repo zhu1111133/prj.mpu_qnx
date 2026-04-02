@@ -1,0 +1,6 @@
+#ifndef UCMM_UCMREQUESTER_UPGRADE_HISTORY_STUB_HPP
+#define UCMM_UCMREQUESTER_UPGRADE_HISTORY_STUB_HPP
+
+#include "typesdefine.hpp"
+
+#endif

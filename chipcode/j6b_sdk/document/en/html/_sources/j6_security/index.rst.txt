@@ -7,6 +7,7 @@ J6X Information Security Guidance Manual
    :numbered:
    :caption: Contents:
 
+   ./security_intergration_en.rst
    ./cybersecurity/index.rst
    ./tee/index.rst
    ./secure_storage/index.rst
@@ -22,3 +23,4 @@ J6X Information Security Guidance Manual
    ./optee_log/index.rst
    ./ivt_xspicp/index.rst
    ./secure_debug/index.rst
+   ./secure_app/index.rst

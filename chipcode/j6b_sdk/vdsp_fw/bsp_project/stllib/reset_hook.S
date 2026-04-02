@@ -8,11 +8,45 @@
 // STL Version RJ-2025.5-STL.1
 
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#include <xtensa/hal.h>
 	.global		__reset_hook
 	.section	.ResetHandler.text
 	.literal_position
 
 __reset_hook:
+#if XCHAL_HAVE_XEA2
+    movi    a12, PS_UM | PS_INTLEVEL(0xF)
+    xsr.ps  a12
+#endif
+    rsync
+
+#if XCHAL_USE_MEMCTL
+    // Enable caches
+    movi    a13, 0x00FFFF00
+    xsr.memctl a13
+#endif
+
+// Save a0 (return address) before calling other functions.
+// There is no stack so save in a register. We know that the
+// functions being called do not use a12-a15.
+// NOTE: -mlongcalls will convert to callx0 if required.
+// NOTE: Not checking the return values for the following
+// calls. A real system will need to check them.
+
+    mov     a14, a0
+    call0   xtos_init_localmem
+    call0   xtos_init_cachemem
+    mov     a0, a14
+
+#if XCHAL_USE_MEMCTL
+    // Restore original value
+    xsr.memctl a13
+#endif
+
+#if XCHAL_HAVE_XEA2
+    // Restore original PS
+    xsr.ps  a12
+#endif
 	wsr.excvaddr	a0
 	rsr.excvaddr	a2
 	beq		a0, a2, 1f

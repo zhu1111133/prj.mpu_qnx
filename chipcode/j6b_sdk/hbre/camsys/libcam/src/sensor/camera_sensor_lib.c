@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -461,7 +462,7 @@ int32_t camera_sensor_get_link_desp(camera_handle_st *hcam, char *desp, int32_t 
 		return -HBN_STATUS_CAM_INVALID_PARAMETER;
 	emode_name = camera_sensor_config_emode_name(hcam);
 	if (emode_name != NULL) {
-		snprintf(desp, (size_t)size, "%s%c%s%c%d", hcam->cam_config.name, PDESP_F_SEN_EXTRA_MODE, emode_name, PDESP_F_SEN_CONFIG_INDEX, hcam->cam_config.config_index);
+		(void)snprintf(desp, (size_t)size, "%s%c%s%c%d", hcam->cam_config.name, PDESP_F_SEN_EXTRA_MODE, emode_name, PDESP_F_SEN_CONFIG_INDEX, hcam->cam_config.config_index);
 	} else {
 		size = size - 1;
 		strncpy(desp, hcam->cam_config.name, (size_t)size);
@@ -813,6 +814,7 @@ int32_t camera_sensor_ops_bind(camera_handle_st *hcam, sensor_info_t *sen_if, ca
 		sen_if->deserial_index = VIN_ATTR_TO_DESERIAL_INDEX(vin);
 		sen_if->deserial_port = hcam->deserial_link;
 		sen_if->deserial_info = des_if;
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		des_if->sensor_info[hcam->deserial_link] = sen_if;
 	} else {
 		sen_if->deserial_index = -1;
@@ -2317,12 +2319,17 @@ int32_t camera_sensor_reset(sensor_info_t *sen_if, int32_t do_stop)
 		if (ret < 0)
 			cam_dbg("camera%d %s reset: stop %d\n",
 				sindex, sname, ret);
+		else
+			sen_if->start_state = CAM_STOP;
 	}
+
 	if (m->deinit != NULL) {
 		ret = m->deinit(sen_if);
 		if (ret < 0)
 			cam_dbg("camera%d %s reset: deinit %d\n",
 				sindex, sname, ret);
+		else
+			sen_if->init_state = CAM_DEINIT;
 	}
 	(void)camera_run_reset_ipi_by_index(sindex, 0U);
 	if (m->init != NULL) {
@@ -2332,6 +2339,7 @@ int32_t camera_sensor_reset(sensor_info_t *sen_if, int32_t do_stop)
 				sindex, sname, ret);
 			return ret;
 		}
+		sen_if->init_state = CAM_INIT;
 	}
 	(void)camera_run_reset_ipi_by_index(sindex, 1U);
 	if (m->start != NULL)
@@ -2345,6 +2353,7 @@ int32_t camera_sensor_reset(sensor_info_t *sen_if, int32_t do_stop)
 			ret = -HBN_STATUS_CAM_SENSOR_OP_ERROR;
 		return ret;
 	}
+	sen_if->start_state = CAM_START;
 
 	camera_debug_call_camo(sen_if->port);
 	return ret;

@@ -21,6 +21,7 @@
 #define PIPELINE_MAGIC_MASK 0xffffu
 #define ERR_INFO_SIZE 1024u
 
+extern int g_metadate_en;
 /**
  * Purpose: ko version
  * Value: NA
@@ -1817,7 +1818,7 @@ static s32 vpf_request_buffers(struct vio_video_ctx *vctx,
 		group_attr.is_contig = alloc_attr->is_contig;
 		group_attr.buffers_num = alloc_attr->buffers_num;
 		group_attr.is_alloc = 1;
-		group_attr.metadata_en = 1;
+		group_attr.metadata_en = (u32) g_metadate_en;
 	}
 
 	if (group_attr.buffers_num == 0u)
@@ -2714,6 +2715,7 @@ static s32 vpf_video_s_ctrl(struct vio_video_ctx *vctx, unsigned long arg)
 err:
 #if defined __QNX__
 	if (ext_ctrl.shm_buf.size > 0) {
+		//coverity[cert_exp34_c_violation:SUPPRESS]
 		munmap(ext_ctrl.arg, (size_t)ext_ctrl.shm_buf.size);
 	}
 #endif
@@ -2775,6 +2777,7 @@ static s32 vpf_video_g_ctrl(struct vio_video_ctx *vctx, unsigned long arg)
 err:
 #if defined __QNX__
 	if (ext_ctrl.shm_buf.size > 0) {
+		//coverity[cert_exp34_c_violation:SUPPRESS]
 		munmap(ext_ctrl.arg, (size_t)ext_ctrl.shm_buf.size);
 	}
 #endif
@@ -2824,12 +2827,14 @@ static s32 vpf_video_dbg_ctrl(struct vio_video_ctx *vctx, unsigned long arg)
 	}
 #endif
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
+	//coverity[cert_exp34_c_violation:SUPPRESS]
 	ret = vio_debug_ctrl(vctx, ext_ctrl.id, (unsigned long)ext_ctrl.arg);
 	vio_info("[%s][C%d] %s: done\n", vctx->name, vctx->ctx_id, __func__);
 
 err:
 #if defined __QNX__
 	if (ext_ctrl.shm_buf.size > 0) {
+		//coverity[cert_exp34_c_violation:SUPPRESS]
 		munmap(ext_ctrl.arg, (size_t)ext_ctrl.shm_buf.size);
 	}
 #endif

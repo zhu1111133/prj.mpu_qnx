@@ -175,6 +175,13 @@ config ASILD_REGION_SIZE
 		On the SIGIB platform, the range of ASILD memory in use needs to be cleared to 0.
 		This option defines the size of the ASILD memory range being used.
 
+config SKIP_INLINE_ECC_SIZE
+	hex "define size of inline ecc to skip"
+	default 0x0
+	depends on SIGIB
+	help
+		On the SIGIB platform, part of region should not be initialized with inline ecc.
+
 menu "Phy"
 	source "drivers/ddr/phy/Kconfig"
 endmenu

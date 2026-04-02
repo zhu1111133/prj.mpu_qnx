@@ -125,7 +125,7 @@ The EEMB (0x12) data channel connection is as follows: The EMB data frame is eve
 |image21|
 
 .. note::
-   For EEMB connection, it can only be implemented by integrating with CIM through RX and cannot be used by default through RX0/RX1.
+   For the EEMB method, access can be achieved via the RX interface to CIM's EMB channel and can be used through each RX interface.
 
 
 IEMB Connection
@@ -259,11 +259,7 @@ The data is output from the sensor (through SerDes) to MIPI and finally to DDR v
 Parsing:
 The EMB source data is retrieved from CIM's buffer management, and the sensor's custom parsing function is then called to obtain structured data.
 
-|image25|
-
 Since both reception and analysis are implemented within the VIO library and the user ultimately cares about the parsed structured data, the above two steps can be combined into one operation. By adding the EMB_STRUCT type to `hb_cam_get_data`, you can directly implement the retrieval of structured data.
-
-|image26|
 
 API Description
 ~~~~~~~~~~~~~~~~~~~~
@@ -316,7 +312,7 @@ Directly obtain EMB result INFO: HB_CAM_EMB_INFO
    ret = hb_cam_get_data(pipe, HB_CAM_EMB_INFO, &embed_info);
    if (ret < 0)
    {
-       prinf("hb_cam_get_data pipe%d EMB INFO failed %d\n", pipe, ret);
+       printf("hb_cam_get_data pipe%d EMB INFO failed %d\n", pipe, ret);
        return ret;
    }
    /* use emb info */
@@ -349,7 +345,7 @@ First obtain data, and then parse result INFO: HB_CAM_EMB_DATA
    ret = hb_cam_get_data(pipe, HB_CAM_EMB_DATA, &embed_data);
    if (ret < 0)
    {
-       prinf("hb_cam_get_data pipe%d EMB data failed %d\n", pipe, ret);
+       printf("hb_cam_get_data pipe%d EMB data failed %d\n", pipe, ret);
        return ret;
    }
    /* if need emb cust info: isx021 */
@@ -360,7 +356,7 @@ First obtain data, and then parse result INFO: HB_CAM_EMB_DATA
    ret = hb_cam_parse_embed_data(pipe, embed_data.img_addr.addr[0], &embed_info);
    if (ret < 0)
    {
-       prinf("hb_cam_parse_embed_data pipe%d EMB INFO failed %d\n", pipe, ret);
+       printf("hb_cam_parse_embed_data pipe%d EMB INFO failed %d\n", pipe, ret);
        hb_cam_free_data(pipe, HB_CAM_EMB_DATA, &embed_data);
        return ret;
    }
@@ -471,7 +467,7 @@ For this type of EEMB (Extra Embedded data) connection method, there is an indep
        0x04, 0x90, 0x03, 0x23, 0x2c, // PortB: 1.2G
        // y map to vc0 of PortA.
        0x04, 0x90, 0x04, 0x4B, 0x07, // Enable 3 Mappings
-       0x04, 0x90, 0x04, 0x6D, 0x15, // Destionation Controller = Controller 1. Controller 1 sends data to MIPI Port A
+       0x04, 0x90, 0x04, 0x6D, 0x15, // Destination Controller = Controller 1. Controller 1 sends data to MIPI Port A
        // For the following MSB 2 bits = VC, LSB 6 bits =DT
        0x04, 0x90, 0x04, 0x4D, 0x2c, // SRC 0b00101100, DT = 0x2C VC=0
        0x04, 0x90, 0x04, 0x4E, 0x2c, // DEST 0b00101100, DT = 0x2C VC=0
@@ -481,7 +477,7 @@ For this type of EEMB (Extra Embedded data) connection method, there is an indep
        0x04, 0x90, 0x04, 0x52, 0x01, // DEST DT = Frame End
        // z map to vc0 of PortA.
        0x04, 0x90, 0x04, 0x8B, 0x01, // Enable 1 Mappings
-       0x04, 0x90, 0x04, 0xAD, 0x01, // Destionation Controller = Controller 1. Controller 2 sends data to MIPI Port A
+       0x04, 0x90, 0x04, 0xAD, 0x01, // Destination Controller = Controller 1. Controller 2 sends data to MIPI Port A
        // For the following MSB 2 bits = VC, LSB 6 bits = DT
        0x04, 0x90, 0x04, 0x8D, 0x52, // SRC 0b01010010, DT = 0x12 VC=1
        0x04, 0x90, 0x04, 0x8E, 0x12, // DEST 0b00010010, DT = 0x12 VC=0
@@ -636,9 +632,9 @@ Receiving and parsing the EMB DATA information output by the sensor involves the
 
 -  Confirm the type of EMB to be received: IEMB or EEMB?
 
--  IEMB: EMB of embedded in the image data type.
+	-  IEMB: EMB of embedded in the image data type.
 
--  EEMB: EMB of native data type (0x12).
+	-  EEMB: EMB of native data type (0x12).
 
 -  Bring-up configuration, enable EMB connection:
 
@@ -658,62 +654,37 @@ Receiving and parsing the EMB DATA information output by the sensor involves the
 
 
 .. |image10| image:: media_en/image11.png
-   :width: 5.90625in
-   :height: 1.22917in
+
 .. |image11| image:: media_en/image12.png
-   :width: 5.90625in
-   :height: 4.95833in
+
 .. |image13| image:: media_en/image13.png
-   :width: 5.90625in
-   :height: 4.30208in
+
 .. |image14| image:: media_en/image14.png
-   :width: 5.90625in
-   :height: 3.97917in
+
 .. |image15| image:: media_en/image15.png
-   :width: 5.90625in
-   :height: 3.26042in
+
 .. |image16| image:: media_en/image16.png
-   :width: 5.90625in
-   :height: 4.97917in
+
 .. |image17| image:: media_en/image17.png
-   :width: 2.54167in
-   :height: 5.97917in
+
 .. |image18| image:: media_en/image18.png
-   :width: 2.54167in
-   :height: 6.23958in
+
 .. |image19| image:: media_en/image19.jpeg
-   :width: 5.90625in
-   :height: 1.48958in
+
 .. |image20| image:: media_en/image20.jpeg
-   :width: 5.90625in
-   :height: 1.47917in
+
 .. |image21| image:: media_en/image21.png
-   :width: 5.90625in
-   :height: 4in
+
 .. |image22| image:: media_en/image22.jpeg
-   :width: 5.90625in
-   :height: 1.25in
+
 .. |image23| image:: media_en/image23.png
-   :width: 5.90625in
-   :height: 4in
+
 .. |image24| image:: media_en/image24.png
-   :width: 5.90625in
-   :height: 2.53125in
-.. |image25| image:: media_en/image25.jpeg
-   :width: 5.90625in
-   :height: 2.10417in
-.. |image26| image:: media_en/image26.jpeg
-   :width: 5.90625in
-   :height: 2.15625in
+
 .. |image27| image:: media_en/image27.png
-   :width: 5.90625in
-   :height: 3.14583in
+
 .. |image28| image:: media_en/image28.png
-   :width: 5.90625in
-   :height: 5.42708in
+
 .. |image29| image:: media_en/image29.png
-   :width: 5.90625in
-   :height: 1.04167in
+
 .. |image30| image:: media_en/image30.png
-   :width: 5.90625in
-   :height: 2.1875in

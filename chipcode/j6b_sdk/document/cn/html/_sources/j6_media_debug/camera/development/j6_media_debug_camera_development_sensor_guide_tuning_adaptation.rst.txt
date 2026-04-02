@@ -21,7 +21,7 @@ tuning适配
   
   - 填充并下发tuning参数，主要结构为: sensor_turning_data_t
   
-  - 定义详见: /hbre/camsys/libcam/src/inc/legacy/inc/cam_common.h
+  - 定义详见: hbre/camsys/libcam/src/inc/legacy/inc/cam_common.h
 
 - 主要需填充的点有:
 
@@ -194,22 +194,22 @@ tools/viotool/tuning_tool/scripts/tuning_menu.sh
     - OVX8D_RGGB()
     + OVX8D_RGGB_Pwl12_OF_Fov121()
    [[ ovx8d rggb OF pwl raw12 Fov121 ]]
-   /app/utils/tuning_tool/bin/tuning_bin -m 1 -v /app/utils/tuning_tool/cfg//j6b/tuning_ovx8dofFov121_cim_isp_4k/vpm_config.json -p 0 -c /app/utils/tuning_tool/cfg//j6b/tuning_ovx8dofFov121_cim_isp_4k/hb_j6dev.jso1
+   /app/utils/tuning_tool/bin/tuning_bin -m 1 -v /app/utils/tuning_tool/cfg//j6b/tuning_ovx8dofFov121_cim_isp_4k/vpm_config.json -p 0 -c /app/utils/tuning_tool/cfg//j6b/tuning_ovx8dofFov121_cim_isp_4k/hb_j6dev.json -i 0 -r 2147483647 -E 1
    start_hbplayer_thread start success. pid 2
-   create_socket_listen---179, listern 3314607b00
+   create_socket_listen---179, listern 4d6ee51b00
    create a listener, port is 10086
-   create_socket_event---204, t_base 12d7fb9690 event base is 3314607340, listener 3314607b00
-   [552061.566976]start_callback_service[538] hbplayer L: start_dump_server_thread start success. 
+   create_socket_event---204, t_base 38e01b4690 event base is 4d6ee51340, listener 4d6ee51b00
+   [81315.414016]start_callback_service[538] hbplayer L: start_dump_server_thread start success. 
 
-   [552061.566976][Tuning]:[parse_opts][1473]==== work_mode: 1
-   [552061.566976][Tuning]:[parse_opts][1477]==== vpm_file: /app/utils/tuning_tool/cfg//j6b/tuning_ovx8dofFov121_cim_isp_4k/vpm_config.json
-   [552061.566976][Tuning]:[parse_opts][1537]==== pipe_id: 0
-   [552061.566976][Tuning]:[parse_opts][1481]==== vin_file: /app/utils/tuning_tool/cfg//j6b/tuning_ovx8dofFov121_cim_isp_4k/hb_j6dev.json
-   [552061.566976][Tuning]:[parse_opts][1545]==== camera_index: 0
-   [552061.566976][Tuning]:[parse_opts][1485]==== run_time: 2147483647
-   [552061.566976][Tuning]:[parse_opts][1493]==== en_hbplayer: 1
-   [552061.829120][Tuning]:[isp_sensor_tool][1086]hb_cam_init success
-   [552061.829120][Tuning]:[isp_scanf_thread][322]press scanf [1-5] to dump
+   [81315.414016][Tuning]:[parse_opts][1473]==== work_mode: 1
+   [81315.414016][Tuning]:[parse_opts][1477]==== vpm_file: /app/utils/tuning_tool/cfg//j6b/tuning_ovx8dofFov121_cim_isp_4k/vpm_config.json
+   [81315.414016][Tuning]:[parse_opts][1537]==== pipe_id: 0
+   [81315.414016][Tuning]:[parse_opts][1481]==== vin_file: /app/utils/tuning_tool/cfg//j6b/tuning_ovx8dofFov121_cim_isp_4k/hb_j6dev.json
+   [81315.414016][Tuning]:[parse_opts][1545]==== camera_index: 0
+   [81315.414016][Tuning]:[parse_opts][1485]==== run_time: 2147483647
+   [81315.414016][Tuning]:[parse_opts][1493]==== en_hbplayer: 1
+   [81315.651584][Tuning]:[isp_sensor_tool][1086]hb_cam_init success
+   [81315.659776][Tuning]:[isp_scanf_thread][322]press scanf [1-5] to dump
 
 
 .. note::
@@ -266,7 +266,7 @@ isp调试工具
 
    # 进tuning工具目录:
 
-   /app/utils/tuning_tool/control_tool
+   cd /app/utils/tuning_tool/control_tool
 
    # 启动ISP0的tuning工具:
 
@@ -274,7 +274,7 @@ isp调试工具
 
    # 正常有如下: 会自动根据实际IP打印
 
-   eth1 xx.xx.xx.xx
+   dwceqos1 xx.xx.xx.xx
 
    Control Tool 3.5.7 of 2020-02-12 12:08:38 +0000 (built: Jun 26 2021 19:46:17)
 

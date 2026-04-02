@@ -1,5 +1,4 @@
-
-#!/bin/bash
+#!/bin/ksh
 
 BIN_DIR=/app/sample/S83_Sample/S83E04_Module/display_sample/bin/
 

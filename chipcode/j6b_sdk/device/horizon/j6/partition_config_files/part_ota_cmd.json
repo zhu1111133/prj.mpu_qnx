@@ -46,14 +46,10 @@
 			"full_pkg",
 			"full_pkg_signed"
 		],
-		"sys": [
-			"sys_pkg",
-			"sys_pkg_signed"
-		],
-		"full": [
-			"full_pkg",
-			"full_pkg_signed"
-		],
+		"sys": ["sys_pkg"],
+		"sys_signed": ["sys_pkg_signed"],
+		"full": ["full_pkg"],
+		"full_signed": ["full_pkg_signed"],
 		"asw_bsw": ["asw_bsw_pkg"],
 		"asw_bsw_inc": ["asw_bsw_pkg_inc"],
 		"sys_inc": ["sys_pkg_inc"],
@@ -74,7 +70,7 @@
 		"sys_pkg": {
 			"prepare_dir": "all_in_one",
 			"out": "all_in_one",
-			"black_list": ["middleware", "asw", "bsw", "app_param", "HSM_FW", "HSM_RCA", "keyimage"]
+			"black_list": ["middleware", "asw", "bsw", "dataset", "app_param", "HSM_FW", "HSM_RCA", "keyimage"]
 		},
 		"sys_pkg_signed": {
 			"is_secure": true,
@@ -82,13 +78,13 @@
 			"medium_dir": {"nor": "ota_signed_img", "emmc": ""},
 			"out": "all_in_one_signed",
 			"post_cmd": [ "ota_sign.py -f {out_img}" ],
-			"black_list": ["middleware", "asw", "bsw", "app_param"]
+			"black_list": ["middleware", "asw", "bsw", "dataset", "app_param"]
 		},
 		"asw_bsw_pkg": {
 			"prepare_dir": "asw_bsw",
 			"black_medium": ["nor"],
 			"out": "asw_bsw",
-			"black_list": ["acore_cfg", "bl31", "optee", "uboot", "vbmeta", "boot", "system", "basesystem"]
+			"black_list": ["acore_cfg", "bl31", "optee", "uboot", "vbmeta", "boot", "system", "dataset", "basesystem"]
 		},
 		"mcu_pkg": {
 			"prepare_dir": "mcu_all_in_one",
@@ -128,7 +124,7 @@
 			"prepare_dir": "all_in_one_signed_inc",
 			"out": "all_in_one_signed_inc",
 			"post_cmd": [ "ota_sign.py -f {out_img}" ],
-			"black_list": ["middleware", "asw", "bsw", "app_param"]
+			"black_list": ["middleware", "asw", "bsw", "dataset", "app_param"]
 		},
 		"asw_bsw_pkg_inc": {
 			"inc": true,
@@ -137,7 +133,7 @@
 			"old_dir": "asw_bsw_old",
 			"prepare_dir": "asw_bsw_inc",
 			"out": "asw_bsw_inc",
-			"black_list": ["acore_cfg", "bl31", "optee", "uboot", "vbmeta", "boot", "system", "basesystem"]
+			"black_list": ["acore_cfg", "bl31", "optee", "uboot", "vbmeta", "boot", "system", "dataset", "basesystem"]
 		},
 		"full_pkg": {
 			"prepare_dir": "all_in_one_full",
@@ -161,7 +157,7 @@
 			"post_cmd": [ "ota_sign.py -f {out_img}" ],
 			"gpt_baclk_list": ["spl"],
 			"black_medium": ["nor"],
-			"black_list": ["uboot", "boot", "vbmeta", "system", "basesystem", "system_verity", "middleware", "app_param"]
+			"black_list": ["system_verity", "middleware", "app_param"]
 		},
 		"full_pkg_signed": {
 			"is_secure": true,

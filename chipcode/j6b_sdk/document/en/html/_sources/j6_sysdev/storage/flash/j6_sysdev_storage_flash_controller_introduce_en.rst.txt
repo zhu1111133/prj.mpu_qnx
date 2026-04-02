@@ -1,7 +1,7 @@
 J6X Virtual xSPI NOR Flash Workflow Diagram
 ==================================================================================
 
-The xSPI controller resides in the MCU domain, and the xSPI-NOR flash driver is implemented in the MCU domain as well. For the Acore to access NOR flash media, inter-core communication is used for indirect access.
+The xSPI controller resides in the MCU domain, and the xSPI NOR flash driver is implemented in the MCU domain as well. For the Acore to access NOR flash media, inter-core communication is used for indirect access.
 
 .. image:: ./media_en/image001_zh_CN.png
    :align: center

@@ -72,7 +72,7 @@ flash layout
    :align: center
    :alt: 
 
-- log分区前256字节为分区头，固定占用256字节。
+- Log分区前256字节为分区头，固定占用256字节。
 - 每条log有16字节长度的头信息，log的实际内容长度不大于240字节。每条log固定占用256字节。即使log实际内容小于240字节，该条log也会占用256字节。每次写入flash的内容为log实际内容加log头信息。
 
 
@@ -105,11 +105,6 @@ MCU侧编译命令
 J6B Evm
 
 
-硬件环境搭建
-~~~~~~~~~~~~~~~~~~~
-
-NA
-
 运行指南
 ~~~~~~~~~~~~~~~~~~~
 
@@ -125,10 +120,6 @@ MCU侧擦除flash中log的命令
 
 	hl_eraseflash
 
-运行参数说明
-~~~~~~~~~~~~~~~~~~~
-
-NA
 
 运行结果说明
 ~~~~~~~~~~~~~~~~~~~
@@ -136,7 +127,7 @@ NA
 
 MCU侧读取flash中的log
 
-.. code:: bash
+.. code:: console
 
         horizon:/$ hl_getflashlog
         [0340.080290 0][HSM:1970:1:1:0:5:36:858318] [Hsm_ImportSymKeyRaw, 403]fail SlotId=7
@@ -157,7 +148,7 @@ MCU侧读取flash中的log
 
 MCU侧擦除flash中的log
 
-.. code:: bash
+.. code:: console
 
         horizon:/$ hl_eraseflash
 
@@ -173,31 +164,31 @@ MCU侧擦除flash中的log
 注意事项
 ~~~~~~~~~~~~~~~~~~~
 
--  flash中是否有log取决于HSM是否产生的log。因此在MCU侧使用命令读取flash中的log时，可能会无任何有效log。
--  当前Sample实际运行周期为100ms。如果在此周期内HSM产生的log超过MCU SRAM的大小，可能会存在丢log的情况。此时需要尝试调小Sample的运行周期。
--  此Sample需要在secure boot的环境下运行。Nosecure boot下此sample无法正常使用。
+-  Flash中是否有log取决于HSM是否产生的log。因此在MCU侧使用命令读取flash中的log时，可能会无任何有效log。
+-  当前sample实际运行周期为100ms。如果在此周期内HSM产生的log超过MCU SRAM的大小，可能会存在丢log的情况。此时需要尝试调小sample的运行周期。
+-  此sample需要在secure boot的环境下运行。Nosecure boot下此sample无法正常使用。
 -  Secure boot的场景下，当MCU串口出现以下log时，说明MCU SRAM中的HSM log出现异常。此时MCU会报错，丢弃当前MCU SRAM中所有log，且flash中的log可能出现不完整的情况。Nosecure boot场景下忽略以下log。
 
-    .. code:: bash
+    .. code:: console
 
         [0540.714905 0]HSM logs out of order, discard
 
 -  如果启动过程中出现以下log，说明hsmlog flash分区没有分区头，此sample重新写入分区头成功。
 
-    .. code:: bash
+    .. code:: console
 
         Rewrite the HSM log partition header.
 
 -  如果使用hl_getflashlog出现以下log，说明HSM未报过错，属于正常现象。
 
-    .. code:: bash
+    .. code:: console
 
         horizon:/$ hl_getflashlog
         [0136.959198 0]There is no hsm log
 
 - 如果出现以下log，说明hsm log flash分区已满。此时新的hsm错误log将无法存入flash，需要用户主动擦除flash。
 
-    .. code:: bash
+    .. code:: console
 
         [00.525854 0]hsm log flash is full.
         [00.636148 0]hsm log flash is full.
@@ -211,7 +202,7 @@ MCU侧擦除flash中的log
 
 -  使用hl_eraseflash出现以下log，说明擦除完flash后未把log分区头写入FLASH，符合预期。将log分区头写入FLASH即可。参考 :ref:`擦写log分区 <section-hlerase>` 章节
 
-    .. code:: bash
+    .. code:: console
 
         horizon:/$ [0126.105713 0]Start to earse hsm log partition
         [0126.434688 0]Erase hsm log partition Done
@@ -235,7 +226,7 @@ MCU侧擦除flash中的log
 更多
 ----------
 
-此Sample中MCU侧将功能放到了当前系统中Core0_OsTask_BswBg_10ms中。如果不使用此Sample功能，可以删除对应的函数。
+此Sample中MCU侧将功能放到了当前系统中Core0_OsTask_BswBg_10ms中。如果不使用此sample功能，可以删除对应的函数。
 
 .. code:: c
 

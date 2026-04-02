@@ -244,8 +244,10 @@ int scmi_proto_reset_init(struct scmi_drv *scmi_drv)
 		return -ENOMEM;
 
 	ret = scmi_reset_attributes_get(proto, rinfo);
-	if (ret)
+	if (ret) {
+		free(rinfo);
 		return ret;
+	}
 
 	osal_pr_info("scmi reset proto, support %d resets\n", rinfo->num_domains);
 

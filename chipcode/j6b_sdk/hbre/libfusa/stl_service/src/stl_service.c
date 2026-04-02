@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*
  * Horizon Robotics
  *
@@ -5,10 +6,7 @@
  *  All rights reserved.
  *  Author: zhe01.zhang<zhe01.zhang@horizon.cc>
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
+ * SPDX-License-Identifier: LicenseRef-HorizonRobotics-Proprietary
  */
 #ifdef __linux__
 #include <stdio.h>
@@ -380,12 +378,18 @@ static void *inject_err_thread(void *args)
 {
     struct user_stl_func stl_info;
     int32_t ret;
+    int32_t stl_status;
 
     while (1) {
         ret = hb_receive_inject_err(&stl_info);
         if (ret == 0) {
             pr_debug("inject_err_thread, module_id:%d, magic1_id:%d, magic2_id:%d, err_source_id:%d\n",
                 stl_info.module_id, stl_info.fchm_info.fchm_id, stl_info.fchm_info.fchm_err_code, stl_info.source_id);
+            stl_status = stl_get_stl_status(stl_info.module_id);
+            if (STL_ON_SELFCHECK == stl_status) {
+                pr_err("user_stl_inject failed, module_id %d is still under selfcheck\n", stl_info.module_id);
+                continue;
+            }
             ret = user_stl_inject(&stl_info);
             if (0 != ret) {
                 pr_err("user_stl_inject failed, module_id:%d\n", stl_info.module_id);
@@ -580,6 +584,8 @@ int32_t stl_service_exec(void)
     if (0 != ret) {
         return -1;
     }
+    (void)pthread_setname_np(kernel_diag_id, "kernel_diag_thread");
+
     ret = pthread_create(&inject_diag_id,
                  NULL,
                  inject_err_thread,
@@ -589,6 +595,7 @@ int32_t stl_service_exec(void)
         pthread_join(kernel_diag_id, &p);
         return -1;
     }
+    (void)pthread_setname_np(inject_diag_id, "inject_err_thread");
 
     ret = pthread_create(&testlib_exe_id,
              NULL,
@@ -601,6 +608,8 @@ int32_t stl_service_exec(void)
         pthread_join(kernel_diag_id, &p);
         return -1;
     }
+    (void)pthread_setname_np(testlib_exe_id, "testlib_exe_thread");
+
     (void)user_stl_init(STL_INIT_STAGE);
     pr_info("stl_service_exec successfully\n");
     return 0;

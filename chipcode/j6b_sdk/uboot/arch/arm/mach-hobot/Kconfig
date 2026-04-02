@@ -30,6 +30,12 @@ config HOBOT_J6
 config HOBOT_DW8250
 	bool
 
+config HOBOT_LOCKSTEP
+	bool "Support enable lockstep mode"
+	default n
+	help
+	  Support to enable lockstep mode for arm cpus.
+
 source "arch/arm/mach-hobot/j6/Kconfig"
 
 endif

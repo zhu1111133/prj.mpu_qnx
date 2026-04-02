@@ -1,12 +1,12 @@
 Powerctl介绍
 -----------------------------
 
-Powerctl提供hb_powerctl_reboot接口，用于实现设备的安全重启或下电功能，安全下电前，实现对重要信息落盘，及根文件系统read only的保护。
+Powerctl提供 ``hb_powerctl_reboot`` 接口，用于实现设备的安全重启或下电功能，安全下电前，实现对重要信息落盘，及根文件系统read only的保护。
 
-该模块生成的链接库是libpowerctl.so。
-需要的头文件是：hb_powerctl.h。
+该模块生成的链接库是 ``libpowerctl.so``。
+需要的头文件是： ``hb_powerctl.h``。
 
-头文件包含了对hb_powerctl_reboot的声明，对cmd的定义如下：
+头文件包含了对 ``hb_powerctl_reboot`` 的声明，对 cmd 的定义如下：
 
 .. code:: c
 

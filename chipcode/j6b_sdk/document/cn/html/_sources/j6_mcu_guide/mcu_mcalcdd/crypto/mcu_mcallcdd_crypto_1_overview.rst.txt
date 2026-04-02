@@ -5,11 +5,12 @@
 ---------------------------------------------------------------------
 - 该软件目前是根据基本场景设计的，可扩展，但不能完全覆盖所有产品需求。
 - 符合AUTOSAR4.4.0规范。
-- 用户传入crypto接口的地址需要保证是MCU SRAM（0x3FE00000~0x3FFFFFFF）和MCU DRAM（0x40000000~0x7FFFFFFF）中非cache属性、非栈空间的地址，否则可能发生错误。
-- aes/sm4/gcm/ccm: 输入输出地址按4字节对齐，gcm/ccm的aad输入地址按4字节对齐。
-- hash/hmac/cmac/gmac: 输入地址按4字节对齐。
+- 用户传入Crypto接口的地址需要保证是MCU SRAM（0x3FE00000~0x3FFFFFFF）或MCU DRAM（0x40000000~0x7FFFFFFF）中非cache属性、非栈空间的地址，否则可能发生错误。
+- AES/SM4/GCM/CCM: 输入输出地址按4字节对齐，GCM/CCM的AAD输入地址按4字节对齐。
+- HASH/HMAC/CMAC/GMAC: 输入地址按4字节对齐。
+- RSA-OAEP加解密: 标签(Label)的存储地址按4字节对齐。
 - Crypto模块内结构体需要按默认pack方式进行编译。
-- 不允许多个task同时使用同一个JobId的Job进行Crypto运算。
+- 不允许多个Task同时使用同一个Job ID的Job进行Crypto运算。
 - 生成RSA密钥耗时可能会达到秒级，请合理安排任务调度。
 - 由于篇幅原因，其他限制见 :doc:`集成指导 <./mcu_mcallcdd_crypto_4_integration>` 的 :ref:`算法输入输出限制 <section-constraints>` 章节。
 - 驱动实现Crypto_CertificateVerify, Crypto_CertificateParse, Crypto_RandomSeed的接口只会返回E_NOT_OK，不支持实际功能。

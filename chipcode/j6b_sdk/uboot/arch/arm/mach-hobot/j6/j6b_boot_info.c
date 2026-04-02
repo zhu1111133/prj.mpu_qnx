@@ -180,7 +180,7 @@ void hb_spl_set_sci_boot_flags(void)
 	boot_flags_p->boarduid[3] = U32_VAL(CHIP_ID_BOARDUID3);
 	boot_flags_p->secboot_label = U32_VAL(SECURE_DEBUG_SECURE_LABLE);
 	boot_flags_p->bootinfo = U32_VAL(BOOTROM_BOOTINFO_REG);
-	boot_flags_p->bootcount = 1;
+	boot_flags_p->bootcount = hb_get_boot_trycnt();
 	boot_flags_p->secure_lifecycle = U32_VAL(SECURE_LIFECYCLE);
 	hb_fetch_boardinfo(boot_flags_p);
 
@@ -402,7 +402,11 @@ int hb_check_secure_flags(void)
 #define CURSLOT_IDX_UART      4
 int hb_get_boot_mode(void)
 {
+#ifndef CONFIG_SPL_BUILD
 	uint32_t strap_pin = boot_flags.strap_pin;
+#else
+	uint32_t strap_pin = U32_VAL(BOOTSTRAP_REG);
+#endif
 	uint32_t ret = BOOT_MODE_FLASH;
 	u32 bootsrc = PIN_STRAP_BOOTSRC(strap_pin);
 	u32 curslot_idx = U32_VAL(SPL_INFO_CURSLOT_IDX);
@@ -455,15 +459,21 @@ int hb_get_boot_trycnt(void)
 	return trycnt;
 }
 
-void hb_check_load_retry(void)
+void hb_check_load_retry(uint32_t trycnt)
 {
-	uint32_t trylimit, trycnt;
+	uint32_t trylimit;
+	uint32_t bootinfo_reg2 = U32_VAL(BOOTROM_COUNT_REG);
 
 	trylimit = hb_get_boot_trylimit();
-	trycnt = hb_get_boot_trycnt();
 	printf("hb_get_boot_trylimit=[%d], trycnt=[%d]\n", trylimit, trycnt);
-	if (trycnt > trylimit)
+	if (trycnt > trylimit) {
+		/* reset old cnt */
+		bootinfo_reg2 = bootinfo_reg2 & ~(BIT(11) | BIT(12) | BIT(13));
+		/* Set trycnt = trylimit */
+		bootinfo_reg2 = bootinfo_reg2 | (trylimit << 11);
+		WRITE_U32_VAL(bootinfo_reg2, BOOTROM_COUNT_REG);
 		panic("error load image after retry %d\n", trycnt);
+	}
 }
 
 void hb_increase_boot_trycnt(void)

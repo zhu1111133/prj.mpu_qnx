@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.10. Mcu User Manual" href="../mcu/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -346,23 +346,41 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-icu-mcu-mcallcdd-icu-4-integration-en--page-root" class="md-nav__link">3.9.5. Integration Guide</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sequence" class="md-nav__link">3.9.5.1. Sequence</a>
-        </li>
-        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.9.5.2. Memmap</a>
-        </li>
-        <li class="md-nav__item"><a href="#irq" class="md-nav__link">3.9.5.3. IRQ</a>
-        </li>
-        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.9.5.4. Multicore Support</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#eb-configuration" class="md-nav__link">3.9.5.1. EB Configuration</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#limitations" class="md-nav__link">3.9.5.4.1. Limitations</a>
+        <li class="md-nav__item"><a href="#icugeneral" class="md-nav__link">3.9.5.1.1. IcuGeneral</a>
         </li>
-        <li class="md-nav__item"><a href="#icu-interrupt-core-binding-instructions" class="md-nav__link">3.9.5.4.2. ICU Interrupt Core Binding Instructions</a>
+        <li class="md-nav__item"><a href="#icuconfigset" class="md-nav__link">3.9.5.1.2. IcuConfigSet</a>
         </li>
-        <li class="md-nav__item"><a href="#icu-multicore-eb-configuration-method" class="md-nav__link">3.9.5.4.3. ICU Multicore EB Configuration Method</a>
+        <li class="md-nav__item"><a href="#icuoptionalapis" class="md-nav__link">3.9.5.1.3. IcuOptionalApis</a>
+        </li>
+        <li class="md-nav__item"><a href="#icuautosarext" class="md-nav__link">3.9.5.1.4. IcuAutosarExt</a>
+        </li>
+        <li class="md-nav__item"><a href="#icupwm" class="md-nav__link">3.9.5.1.5. IcuPwm</a>
+        </li>
+        <li class="md-nav__item"><a href="#icugpio" class="md-nav__link">3.9.5.1.6. IcuGpio</a>
+        </li>
+        <li class="md-nav__item"><a href="#icuchannel" class="md-nav__link">3.9.5.1.7. IcuChannel</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.9.5.5. Other</a>
+        <li class="md-nav__item"><a href="#sequence" class="md-nav__link">3.9.5.2. Sequence</a>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.9.5.3. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#irq" class="md-nav__link">3.9.5.4. IRQ</a>
+        </li>
+        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.9.5.5. Multicore Support</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#limitations" class="md-nav__link">3.9.5.5.1. Limitations</a>
+        </li>
+        <li class="md-nav__item"><a href="#icu-interrupt-core-binding-instructions" class="md-nav__link">3.9.5.5.2. ICU Interrupt Core Binding Instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#icu-multicore-eb-configuration-method" class="md-nav__link">3.9.5.5.3. ICU Multicore EB Configuration Method</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.9.5.6. Other</a>
         </li></ul>
             </nav>
         </li>
@@ -500,6 +518,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -513,7 +538,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -548,14 +573,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -575,23 +607,41 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-icu-mcu-mcallcdd-icu-4-integration-en--page-root" class="md-nav__link">3.9.5. Integration Guide</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sequence" class="md-nav__link">3.9.5.1. Sequence</a>
-        </li>
-        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.9.5.2. Memmap</a>
-        </li>
-        <li class="md-nav__item"><a href="#irq" class="md-nav__link">3.9.5.3. IRQ</a>
-        </li>
-        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.9.5.4. Multicore Support</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#eb-configuration" class="md-nav__link">3.9.5.1. EB Configuration</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#limitations" class="md-nav__link">3.9.5.4.1. Limitations</a>
+        <li class="md-nav__item"><a href="#icugeneral" class="md-nav__link">3.9.5.1.1. IcuGeneral</a>
         </li>
-        <li class="md-nav__item"><a href="#icu-interrupt-core-binding-instructions" class="md-nav__link">3.9.5.4.2. ICU Interrupt Core Binding Instructions</a>
+        <li class="md-nav__item"><a href="#icuconfigset" class="md-nav__link">3.9.5.1.2. IcuConfigSet</a>
         </li>
-        <li class="md-nav__item"><a href="#icu-multicore-eb-configuration-method" class="md-nav__link">3.9.5.4.3. ICU Multicore EB Configuration Method</a>
+        <li class="md-nav__item"><a href="#icuoptionalapis" class="md-nav__link">3.9.5.1.3. IcuOptionalApis</a>
+        </li>
+        <li class="md-nav__item"><a href="#icuautosarext" class="md-nav__link">3.9.5.1.4. IcuAutosarExt</a>
+        </li>
+        <li class="md-nav__item"><a href="#icupwm" class="md-nav__link">3.9.5.1.5. IcuPwm</a>
+        </li>
+        <li class="md-nav__item"><a href="#icugpio" class="md-nav__link">3.9.5.1.6. IcuGpio</a>
+        </li>
+        <li class="md-nav__item"><a href="#icuchannel" class="md-nav__link">3.9.5.1.7. IcuChannel</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.9.5.5. Other</a>
+        <li class="md-nav__item"><a href="#sequence" class="md-nav__link">3.9.5.2. Sequence</a>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.9.5.3. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#irq" class="md-nav__link">3.9.5.4. IRQ</a>
+        </li>
+        <li class="md-nav__item"><a href="#multicore-support" class="md-nav__link">3.9.5.5. Multicore Support</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#limitations" class="md-nav__link">3.9.5.5.1. Limitations</a>
+        </li>
+        <li class="md-nav__item"><a href="#icu-interrupt-core-binding-instructions" class="md-nav__link">3.9.5.5.2. ICU Interrupt Core Binding Instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#icu-multicore-eb-configuration-method" class="md-nav__link">3.9.5.5.3. ICU Multicore EB Configuration Method</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.9.5.6. Other</a>
         </li></ul>
             </nav>
         </li>
@@ -627,7 +677,7 @@
 </div></blockquote>
 </li>
 <li><p>Measuring PWM duty cycle requires reading the level status in an interrupt to determine the edge type. Therefore, the ICU interrupt must respond promptly; otherwise, the edge type may be incorrectly determined, resulting in an inverted duty cycle measurement.</p></li>
-<li><p>PWM measurement period, duty cycle, and timestamp units are all tick counts.</p></li>
+<li><p>PWM measurement period, duty cycle, and timestamp units are all tick counts. The Pwm module’s reference clock frequency is: <a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration_en.html#clock-config"><span class="std std-ref">Reference Clock Frequency</span></a>.</p></li>
 </ul>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Tick</span><span class="w"> </span><span class="n">frequency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">clock</span><span class="w"> </span><span class="n">source</span><span class="w"> </span><span class="n">frequency</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">division</span><span class="w"> </span><span class="n">factor</span>
 <span class="nl">j6b</span><span class="p">:</span><span class="w"> </span><span class="n">clock</span><span class="w"> </span><span class="n">source</span><span class="w"> </span><span class="n">frequency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="n">M</span>
@@ -635,8 +685,72 @@
 </div>
 <p>The division factor is configured in EB. The division factor = the configured division factor + 1:</p>
 <img alt="../../../_images/clock_div.png" class="align-center" src="../../../_images/clock_div.png"/>
+<section id="eb-configuration">
+<h2 id="eb-configuration"><span class="section-number">3.9.5.1. </span>EB Configuration<a class="headerlink" href="#eb-configuration" title="Link to this heading">¶</a></h2>
+<section id="icugeneral">
+<h3 id="icugeneral"><span class="section-number">3.9.5.1.1. </span>IcuGeneral<a class="headerlink" href="#icugeneral" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/icu_eb_cfg_0.png" class="align-center" src="../../../_images/icu_eb_cfg_0.png"/>
+<p>IcuDevErrorDetect: Whether to enable the Det Error Detect function.</p>
+<p>IcuDebounceEnable: In GPIO mode, controls whether to enable the Debounce function.</p>
+</section>
+<section id="icuconfigset">
+<h3 id="icuconfigset"><span class="section-number">3.9.5.1.2. </span>IcuConfigSet<a class="headerlink" href="#icuconfigset" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/icu_eb_cfg_1.png" class="align-center" src="../../../_images/icu_eb_cfg_1.png"/>
+<p>IcuMaxChannel: The maximum number of channels configured, equal to the number of channels configured in the IcuChannel module.</p>
+</section>
+<section id="icuoptionalapis">
+<h3 id="icuoptionalapis"><span class="section-number">3.9.5.1.3. </span>IcuOptionalApis<a class="headerlink" href="#icuoptionalapis" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/icu_eb_cfg_2.png" class="align-center" src="../../../_images/icu_eb_cfg_2.png"/>
+<p>AUTOSAR_ECUC standard configuration, controls whether related APIs are enabled.</p>
+</section>
+<section id="icuautosarext">
+<h3 id="icuautosarext"><span class="section-number">3.9.5.1.4. </span>IcuAutosarExt<a class="headerlink" href="#icuautosarext" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/icu_eb_cfg_3.png" class="align-center" src="../../../_images/icu_eb_cfg_3.png"/>
+<p>IcuGetInputLevelApi: Whether to enable the API related to getting the input pin level.</p>
+</section>
+<section id="icupwm">
+<h3 id="icupwm"><span class="section-number">3.9.5.1.5. </span>IcuPwm<a class="headerlink" href="#icupwm" title="Link to this heading">¶</a></h3>
+<p>Used to configure the input capture function in PWM mode.</p>
+<img alt="../../../_images/icu_eb_cfg_j6b_4.png" class="align-center" src="../../../_images/icu_eb_cfg_j6b_4.png"/>
+<p>Mcu Core Type: Select the chip type.</p>
+<p>Pwm Module Id: Select the PWM module ID. PWM channels in the same module share one interrupt.</p>
+<p>Icu operation core Id: The core where the PWM module is located.</p>
+<img alt="../../../_images/icu_eb_cfg_5.png" class="align-center" src="../../../_images/icu_eb_cfg_5.png"/>
+<p>Pwm Channel: Select the channel number.</p>
+<p>Update Timestamp In Interrupt: When capturing edge timestamps, select whether to read the timestamp via interrupt.</p>
+<p>Channel Time Stamp buffer Type: When capturing edge timestamps and reading timestamps via interrupt, select the buffer type. ICU_LINEAR_BUFFER: Stops collecting after the buffer is full. ICU_CIRCULAR_BUFFER: Circular mode, after the buffer is full, writing restarts from the beginning.</p>
+<p>Channel DMA Enable: When capturing edge timestamps, select whether to read the timestamp via DMA.</p>
+<p>Channel Edge Mode: When capturing edge timestamps or the number of edges, select the edge type.</p>
+<p>Channel Interrupt: Controls whether to enable the channel interrupt. Channel Measure Type: When using the measurement function, select the parameter to be measured: period, duty cycle, or high/low level duration.</p>
+<p>Channel Interrupt Notification Enable: Controls whether the interrupt mode callback function is enabled.</p>
+<p>Interrupt Notification Callback function: Interrupt mode callback function.</p>
+<p>Channel DMA Complete Notification Enable: Controls whether the DMA mode callback function is enabled.</p>
+<p>DMA complete Callback function: DMA mode callback function.</p>
+<p>Channel Glitch Filter Threshold: Controls the hardware filter threshold, in PWM ticks.</p>
+<p>Glitch Filter Enable: Controls whether the hardware filter is enabled.</p>
+<p>Channel Clock Division Ratio: PWM channel clock division ratio. Division ratio = configured division ratio + 1.  Clock source frequency reference: <a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration_en.html#clock-config"><span class="std std-ref">Reference Clock Frequency</span></a>.</p>
+</section>
+<section id="icugpio">
+<h3 id="icugpio"><span class="section-number">3.9.5.1.6. </span>IcuGpio<a class="headerlink" href="#icugpio" title="Link to this heading">¶</a></h3>
+<p>Used to configure the input capture function in GPIO mode.</p>
+<img alt="../../../_images/icu_eb_cfg_j6b_6.png" class="align-center" src="../../../_images/icu_eb_cfg_j6b_6.png"/>
+<p>MCU Core Type: Select the chip type.</p>
+<p>GPIO Module ID: Select the GPIO module ID. GPIO channels within the same module share one interrupt.</p>
+<p>GPIO operation core ID: The core where the GPIO module is located.</p>
+<img alt="../../../_images/icu_eb_cfg_7.png" class="align-center" src="../../../_images/icu_eb_cfg_7.png"/>
+<p>GPIO Edge Select: The type of edge to be captured.</p>
+<p>GPIO Channel ID: Select the GPIO channel under the current GPIO module.</p>
+<p>GPIO Notification Interrupt Enable: Controls whether to enable the channel callback function.</p>
+<p>GPIO Notification Callback function: Configure the channel callback function name.</p>
+</section>
+<section id="icuchannel">
+<h3 id="icuchannel"><span class="section-number">3.9.5.1.7. </span>IcuChannel<a class="headerlink" href="#icuchannel" title="Link to this heading">¶</a></h3>
+<p>Configure the IcuChannel, selecting the corresponding PWM channel or GPIO channel.</p>
+<img alt="../../../_images/icu_eb_cfg_8.png" class="align-center" src="../../../_images/icu_eb_cfg_8.png"/>
+</section>
+</section>
 <section id="sequence">
-<h2 id="sequence"><span class="section-number">3.9.5.1. </span>Sequence<a class="headerlink" href="#sequence" title="Link to this heading">¶</a></h2>
+<h2 id="sequence"><span class="section-number">3.9.5.2. </span>Sequence<a class="headerlink" href="#sequence" title="Link to this heading">¶</a></h2>
 <p>Some sequenc diagrams using the ICU module are shown below:</p>
 <p>The following sequence diagrams are from AUTOSAR_SWS_IcuDriver.pdf.</p>
 <p><strong>Icu_Init</strong></p>
@@ -663,7 +777,7 @@
 <p><img alt="gettimeelapsed1" src="../../../_images/gettimeelapsed1.png"/></p>
 </section>
 <section id="memmap">
-<h2 id="memmap"><span class="section-number">3.9.5.2. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
+<h2 id="memmap"><span class="section-number">3.9.5.3. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Section name</strong></p></td>
@@ -732,7 +846,7 @@ every reset.</p></td>
 </table>
 </section>
 <section id="irq">
-<h2 id="irq"><span class="section-number">3.9.5.3. </span>IRQ<a class="headerlink" href="#irq" title="Link to this heading">¶</a></h2>
+<h2 id="irq"><span class="section-number">3.9.5.4. </span>IRQ<a class="headerlink" href="#irq" title="Link to this heading">¶</a></h2>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>ISR Function</strong></p></td>
@@ -757,11 +871,17 @@ every reset.</p></td>
 </tr>
 </tbody>
 </table>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>In PWM mode, there are two types of interrupt handling functions: Icu_PwmxIsr and Icu_PwmxChIsr, where x represents the PWM IP number. Icu_PwmxIsr handles interrupts for all channels of the IP, while Icu_PwmxChIsr handles interrupts for a specific channel.</p>
+<p>If all PWM channels of the same IP do not have output and only the input function is used, then Icu_PwmxIsr is applicable.</p>
+<p>If some PWM channels on the same IP are used for PWM output and others for ICU input, then Icu_PwmxChIsr is applicable to avoid conflicts with the PWM output channels.  Note that the function parameter for Icu_PwmxChIsr is the hardware channel number.</p>
+</div>
 </section>
 <section id="multicore-support">
-<span id="icu-multicore-cfg"></span><h2 id="multicore-support"><span class="section-number">3.9.5.4. </span>Multicore Support<a class="headerlink" href="#multicore-support" title="Link to this heading">¶</a></h2>
+<span id="icu-multicore-cfg"></span><h2 id="multicore-support"><span class="section-number">3.9.5.5. </span>Multicore Support<a class="headerlink" href="#multicore-support" title="Link to this heading">¶</a></h2>
 <section id="limitations">
-<h3 id="limitations"><span class="section-number">3.9.5.4.1. </span>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h3>
+<h3 id="limitations"><span class="section-number">3.9.5.5.1. </span>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>For J6B, there are three GPIO banks: GPIO0, GPIO1, and GPIO_AON. I/O pins within the same GPIO bank can only be assigned to a single core and cannot be shared across cores.</p></li>
 <li><p>PWM channels corresponding to the same PWM IP can only be bound to a single core and cannot be shared across cores.</p></li>
@@ -771,12 +891,12 @@ every reset.</p></td>
 </ul>
 </section>
 <section id="icu-interrupt-core-binding-instructions">
-<h3 id="icu-interrupt-core-binding-instructions"><span class="section-number">3.9.5.4.2. </span>ICU Interrupt Core Binding Instructions<a class="headerlink" href="#icu-interrupt-core-binding-instructions" title="Link to this heading">¶</a></h3>
+<h3 id="icu-interrupt-core-binding-instructions"><span class="section-number">3.9.5.5.2. </span>ICU Interrupt Core Binding Instructions<a class="headerlink" href="#icu-interrupt-core-binding-instructions" title="Link to this heading">¶</a></h3>
 <p>The following figure illustrates an ICU interrupt core binding method based on the OS configuration tool, which customers can use as a reference:</p>
 <img alt="../../../_images/Icu_muticore1.png" class="align-center" src="../../../_images/Icu_muticore1.png"/>
 </section>
 <section id="icu-multicore-eb-configuration-method">
-<h3 id="icu-multicore-eb-configuration-method"><span class="section-number">3.9.5.4.3. </span>ICU Multicore EB Configuration Method<a class="headerlink" href="#icu-multicore-eb-configuration-method" title="Link to this heading">¶</a></h3>
+<h3 id="icu-multicore-eb-configuration-method"><span class="section-number">3.9.5.5.3. </span>ICU Multicore EB Configuration Method<a class="headerlink" href="#icu-multicore-eb-configuration-method" title="Link to this heading">¶</a></h3>
 <p>ICU supports configuring different GPIO groups or PWM IPs to specific cores using the EB tool. The configuration method is shown in the figure below:</p>
 <img alt="../../../_images/Icu_muticore2.png" class="align-center" src="../../../_images/Icu_muticore2.png"/>
 <ul class="simple">
@@ -786,7 +906,7 @@ every reset.</p></td>
 </section>
 </section>
 <section id="other">
-<h2 id="other"><span class="section-number">3.9.5.5. </span>Other<a class="headerlink" href="#other" title="Link to this heading">¶</a></h2>
+<h2 id="other"><span class="section-number">3.9.5.6. </span>Other<a class="headerlink" href="#other" title="Link to this heading">¶</a></h2>
 <p>None.</p>
 </section>
 </section>
@@ -838,7 +958,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

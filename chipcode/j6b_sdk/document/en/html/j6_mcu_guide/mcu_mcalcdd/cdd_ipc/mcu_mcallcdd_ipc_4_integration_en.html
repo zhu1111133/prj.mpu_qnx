@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.19. UART User Manual" href="../cdd_uart/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -542,6 +542,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -555,7 +562,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -590,14 +597,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -728,19 +742,19 @@
 <tr class="row-even"><td><p>Ipc_PrivShmCfgInstance3</p></td>
 <td><p>No</p></td>
 <td><p>QGA</p></td>
-<td><p>ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11()</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch12Isr): Ipc_Driver_CpuIpc0Ch12()</p></td>
 <td><p>acore qga</p></td>
 </tr>
 <tr class="row-odd"><td><p>Ipc_PrivShmCfgInstance4</p></td>
 <td><p>No</p></td>
 <td><p>Safetylib</p></td>
-<td><p>ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11()</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch13Isr): Ipc_Driver_CpuIpc0Ch13()</p></td>
 <td><p>acore stl</p></td>
 </tr>
 <tr class="row-even"><td><p>Ipc_PrivShmCfgInstance5</p></td>
 <td><p>No</p></td>
 <td><p>Safetylib</p></td>
-<td><p>ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11()</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch14Isr): Ipc_Driver_CpuIpc0Ch14()</p></td>
 <td><p>acore stl</p></td>
 </tr>
 <tr class="row-odd"><td><p>Housekeeping</p></td>
@@ -753,7 +767,7 @@
 </table>
 <section id="eb-configuration">
 <h2 id="eb-configuration"><span class="section-number">3.18.5.1. </span>EB Configuration<a class="headerlink" href="#eb-configuration" title="Link to this heading">¶</a></h2>
-<p>Each channel’s bufnum cannot exceed 8, and buffer size cannot exceed 8K.</p>
+<p>Each channel’s bufnum cannot exceed 8, and buffer size cannot exceed 32K.</p>
 <section id="example-ipcgeneral">
 <h3 id="example-ipcgeneral"><span class="section-number">3.18.5.1.1. </span>Example: IpcGeneral<a class="headerlink" href="#example-ipcgeneral" title="Link to this heading">¶</a></h3>
 <p>Enable or disable corresponding functions in the IPC driver by selecting options in IpcGeneral.</p>
@@ -770,12 +784,12 @@
 <p>Set various parameters in IpcInstance to determine the functionality of the current instance.</p>
 <img alt="../../../_images/IpcInstance_General_J6b.png" class="align-center" src="../../../_images/IpcInstance_General_J6b.png"/>
 <img alt="../../../_images/IpcInstance_Detail_J6b.png" class="align-center" src="../../../_images/IpcInstance_Detail_J6b.png"/>
-<p>Configure “ChannelNum”, “Use Receive Irq”, “Async Send” etc. in IpcInstance based on requirements.</p>
+<p>Configure “Use Receive Irq”, “Async Send” etc. in IpcInstance based on requirements.</p>
 <ul class="simple">
 <li><p>HardwareId : Hardware channel number used by the instance</p></li>
 <li><p>Instance usage : Label for user to note instance purpose</p></li>
-<li><p>Use Receive Irq : Indicates whether to enable IPC statistics</p></li>
-<li><p>Async Send : Indicates whether to provide version query interface</p></li>
+<li><p>Use Receive Irq: Indicates whether to use interrupts.</p></li>
+<li><p>Async Send: Indicates whether to send asynchronously.</p></li>
 <li><p>ReceiveCoreid : In multi-core scenarios, indicates the core ID of this instance</p></li>
 <li><p>TotalBufNum : Number of buffers consumed, automatically calculated based on user buf num configuration</p></li>
 <li><p>TotalBufMemSize : Size of data area consumed, automatically calculated based on user buf configuration</p></li>
@@ -931,10 +945,10 @@ The IPC module has no functions that require scheduling.</p>
 <h2 id="ipc-buffer-management"><span class="section-number">3.18.5.6. </span>IPC Buffer Management<a class="headerlink" href="#ipc-buffer-management" title="Link to this heading">¶</a></h2>
 <section id="data-structures">
 <h3 id="data-structures"><span class="section-number">3.18.5.6.1. </span>Data Structures<a class="headerlink" href="#data-structures" title="Link to this heading">¶</a></h3>
-<p>Buffers are managed through BufferHandler and BufferRing:</p>
+<p>Buffers are managed through BufHandler and BufRing:</p>
 <blockquote>
 <div><p>BufHandler represents a single buffer</p>
-<p>BufferRing manages groups of buffers</p>
+<p>BufRing manages groups of buffers</p>
 </div></blockquote>
 <img alt="../../../_images/Ipc_Append0.png" class="align-center" src="../../../_images/Ipc_Append0.png"/>
 <p>BufHandler structure:</p>
@@ -1200,7 +1214,7 @@ Example: Locate Instance3 configuration</p>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

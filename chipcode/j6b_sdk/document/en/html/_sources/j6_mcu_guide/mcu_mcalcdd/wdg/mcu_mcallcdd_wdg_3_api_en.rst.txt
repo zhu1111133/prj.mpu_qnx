@@ -389,6 +389,7 @@ Interrupt Handling
 Exclusive Area
 ---------------------------------------------------------------------
 The functions SchM_Enter_Wdg_ExclusiveZone_XX and SchM_Exit_Wdg_ExclusiveZone_XX are used to define the operations for entering and exiting exclusive zones. The WDG driver requires users to handle the exclusive zone based on the actual application deployment, with the functions already called in the driver.
+
 **SchM_Enter_Wdg_ExclusiveZone_00**
 
 **SchM_Exit_Wdg_ExclusiveZone_00**

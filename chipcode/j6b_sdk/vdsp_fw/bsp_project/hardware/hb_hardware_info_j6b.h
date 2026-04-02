@@ -30,7 +30,7 @@ extern "C" {
 #define CPU_MBOX1_REG_LENGTH (4096U)
 
 /* cpu RTC 64KB */
-#define CPU_RTC_REG_BASE (0x20147000)//TODO
+#define CPU_RTC_REG_BASE (0x25A00000) //shadow
 #define CPU_RTC_REG_LENGTH (0x10000U)
 #define CPU_RTC_REG_TIME_VAL0 (0x28U)
 #define CPU_RTC_REG_TIME_VAL1 (0x2CU)

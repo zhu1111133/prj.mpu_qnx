@@ -310,29 +310,35 @@ static s32 vnode_path_show(char *buf, size_t offset, struct vio_node *vnode)
     s32 len;
 
 	if (osal_test_bit((u32)VIO_NODE_DMA_INPUT, &vnode->state)) {
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PATH_SIZE - offset, "(dma)");
 		offset += (size_t)len;
 	}
 
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&buf[offset], PATH_SIZE - offset, "%s_C%d", vnode->name, vnode->ctx_id);
 	offset += (size_t)len;
 
 	if (vnode->leader == 1u) {
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PATH_SIZE - offset, "*");
 		offset += (size_t)len;
 	}
 
 	if (osal_test_bit((u32)VIO_NODE_DMA_OUTPUT, &vnode->state)) {
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PATH_SIZE - offset, "(dma)");
 		offset += (size_t)len;
 	}
 
 	if (osal_test_bit((u32)VIO_NODE_M2M_OUTPUT, &vnode->state)) {
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PATH_SIZE - offset, "-m2m-");
 		offset += (size_t)len;
 	}
 
 	if (osal_test_bit((u32)VIO_NODE_OTF_OUTPUT, &vnode->state)) {
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		len = snprintf(&buf[offset], PATH_SIZE - offset, "-otf-");
 		offset += (size_t)len;
 	}
@@ -419,6 +425,7 @@ void vio_chain_path_show(struct vio_chain *vchain)
 	if (vchain->path_info_size != 0u)
 		return;
 
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&vchain->vpath[offset], PATH_SIZE - offset, "[S%d] ", vchain->id);
 	offset += (size_t)len;
 
@@ -437,6 +444,7 @@ void vio_chain_path_show(struct vio_chain *vchain)
 			offset += (size_t)len;
 		}
 	}
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(&vchain->vpath[offset], PATH_SIZE - offset, "\n");
 	offset += (size_t)len;
 	vchain->path_info_size = offset;
@@ -537,7 +545,9 @@ u32 vio_check_drop_info(u32 flow_id, u32 frame_id)
 		if (frame_id == drop_mgr->drop_frameid[index]) {
 			drop_flag = 1u;
 			drop_mgr->last_drop_frameid = frame_id;
+#ifdef __linux__
 			vio_warn("[S%d] %s: frame id %d, drop_flag %d\n", flow_id, __func__, frame_id, drop_flag);
+#endif
 			break;
 		}
 		index = (index + DROP_INFO_NUM - 1u) % DROP_INFO_NUM;
@@ -598,14 +608,15 @@ void vio_set_drop_info(u32 flow_id, u32 frame_id)
 	prev_index = (cur_index - 1u) % DROP_INFO_NUM;
 	if(drop_mgr->drop_frameid[cur_index] == frame_id ||
 		drop_mgr->drop_frameid[prev_index] == frame_id) {
-		vio_dbg("%s: drop frame %d already exists\n", __func__, frame_id);
 		osal_raw_spin_unlock_irqrestore(&drop_mgr->raw_slock, &flags);
+		vio_dbg("%s: drop frame %d already exists\n", __func__, frame_id);
 		return;
 	}
-
+#ifdef __linux__
 	if (drop_mgr->last_drop_frameid < drop_mgr->drop_frameid[next_index])
 		vio_dbg("%s: drop pool is overflow, drop frame id %d\n", __func__,
             drop_mgr->drop_frameid[next_index]);
+#endif
 
 	if (drop_mgr->drop_frameid[cur_index] < frame_id) {
 		drop_mgr->drop_frameid[next_index] = frame_id;

@@ -136,7 +136,11 @@ int32_t rpmsg_queue_recv(struct rpmsg_lite_instance *rpmsg_lite_dev,
 
 		if (maxlen >= msg.len)
 		{
+#if defined OPEN_INLINE_ECC
+			memcpy_64bit_ivp(data, msg.data, msg.len);
+#else
 			env_memcpy(data, msg.data, msg.len);
+#endif
 		}
 		else
 		{

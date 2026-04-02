@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -479,12 +480,14 @@ int32_t camera_handle_mgr_get_id(void)
 
 	camera_mutex_lock(mgr->mutex);
 	if (mgr->count < CAM_HANDLE_NUM_MAX) {
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		while ((mgr->heads[mgr->index] != NULL) && (i > 0)) {
 			i --;
 			mgr->index ++;
 			if (mgr->index >= CAM_HANDLE_NUM_MAX)
 				mgr->index = 0;
 		}
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		if (mgr->heads[mgr->index] == NULL) {
 			id = mgr->index;
 			mgr->index ++;
@@ -529,10 +532,12 @@ int32_t camera_handle_mgr_set_id(int32_t id, camera_handle_head_t *head)
 	camera_mutex_lock(mgr->mutex);
 	if (mgr->heads[id] != NULL) {
 		if (mgr->heads[id] != head) {
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			cam_err("set id %d %s duplication fd 0x%llx error\n",
 				id, g_camera_handle_type_names[mgr->heads[id]->type], mgr->heads[id]->fd);
 			ret = -HBN_STATUS_CAM_NODE_EXIST;
 		} else {
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			cam_warn("set id %d %s duplication\n",
 				 id, g_camera_handle_type_names[head->type]);
 		}
@@ -541,6 +546,7 @@ int32_t camera_handle_mgr_set_id(int32_t id, camera_handle_head_t *head)
 		mgr->count ++;
 	}
 	if (ret == RET_OK) {
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		cam_dbg("set id %d %s fd 0x%llx count %d\n",
 			id, g_camera_handle_type_names[head->type], head->fd, mgr->count);
 	}
@@ -574,6 +580,7 @@ camera_handle_head_t* camera_handle_mgr_by_id(int32_t id)
 		return NULL;
 
 	camera_mutex_lock(mgr->mutex);
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	head = mgr->heads[id];
 	camera_mutex_unlock(mgr->mutex);
 
@@ -603,7 +610,9 @@ int32_t camera_handle_mgr_put_id(int32_t id)
 	camera_handle_mgr_t *mgr = camera_g_mgr();
 
 	camera_mutex_lock(mgr->mutex);
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 	if (mgr->heads[id] != NULL) {
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		mgr->heads[id] = NULL;
 		mgr->count--;
 		cam_dbg("put id %d count %d\n", id, mgr->count);
@@ -3418,6 +3427,7 @@ int32_t camera_detach_from_deserial(camera_handle_st *hcam)
 		if (hdes != NULL) {
 			dname = hdes->des_config.name;
 			camera_handle_lock(hdes);
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			hdes->cam_handle[l_link] = NULL;
 			camera_handle_unlock(hdes);
 			cam_dbg("camera %s detach deserial %s link %d\n",

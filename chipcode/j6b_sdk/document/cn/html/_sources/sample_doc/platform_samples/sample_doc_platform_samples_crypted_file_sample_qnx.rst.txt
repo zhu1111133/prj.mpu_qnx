@@ -55,7 +55,7 @@ crypted file sample
 
 .. code:: bash
 
-        # 进入SDK所有目录{sdk_dir}，并source构建环境（参见上）。
+        # 进入SDK所在目录{sdk_dir}，并source构建环境（参见上）。
         # 编译本sample:
         bdm crypted_file_sample
         # 输出文件:

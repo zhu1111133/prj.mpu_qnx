@@ -1,4 +1,4 @@
-# Copyright (C) 2025 Robert Bosch GmbH.
+# Copyright (C) 2025-2026 Robert Bosch GmbH.
 # The reproduction, distribution and utilization of this file as well
 # as the communication of its contents to others without express
 # authorization is prohibited. Offenders will be held liable for the
@@ -72,7 +72,7 @@ steps:
   - bash: |
       echo '==============Determine Kafka file=============='
       echo "Using pool: ${{ parameters.pool_name }}"
-      if [ "${{ parameters.pool_name }}" == *"mdp-mpc4"* ]; then
+      if [[ "${{ parameters.pool_name }}" == *"mdp-mpc4"* ]]; then
         echo "Cloud Kafka file: $(kafka_cloud)"
         echo "##vso[task.setvariable variable=codey_kafka_file]$(kafka_cloud)"
       elif [[ "${{ parameters.pool_name }}" == *"vmss-ubuntu-mpc4fw"* ]]; then

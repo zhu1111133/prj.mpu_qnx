@@ -1,6 +1,6 @@
 .. generated toc file
 
-SoC
+SOC
 ====
 
 .. toctree::

@@ -25,6 +25,11 @@
 #include "serialzers.hpp"
 #include "ara/core/utility.h" /*PRQA S 1012 ++*/
 #include "ara/diag/diag_uds_nrc_error_domain.h"
+
+// PRQA S 5003, 2442 EOF 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and ErrorL macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 namespace bosch
 {
 namespace bsw
@@ -34,40 +39,44 @@ namespace otaclient
 using swupdate::utl::Deserialzers;
 using swupdate::utl::Serialzers;
 
-static constexpr UInt32 MAX_NUMBER_OF_BLOCK_LENGTH = 1024 * 1024 * 2;  // 2MB
+constexpr UInt32 MAX_NUMBER_OF_BLOCK_LENGTH = 1024 * 1024 * 2;  // 2MB
 
-static constexpr UInt8 SID_REQ_DOWNLOAD_34 = 0x34;
-static constexpr UInt8 SID_REQ_DOWNLOAD_34_ACK = 0x74;
+constexpr UInt8 SID_REQ_DOWNLOAD_34 = 0x34;
+constexpr UInt8 SID_REQ_DOWNLOAD_34_ACK = 0x74;
 
-static constexpr UInt8 SID_REQ_TRANSFER_FILE_38 = 0x38;
-static constexpr UInt8 SID_REQ_TRANSFER_FILE_38_ACK = 0x78;
+constexpr UInt8 SID_REQ_UPLOAD_35 = 0x35;
+constexpr UInt8 SID_REQ_UPLOAD_35_ACK = 0x75;
 
-static constexpr UInt8 SID_TRANS_DATA_36 = 0x36;
-static constexpr UInt8 SID_TRANS_DATA_36_ACK = 0x76;
+constexpr UInt8 SID_REQ_TRANSFER_FILE_38 = 0x38;
+constexpr UInt8 SID_REQ_TRANSFER_FILE_38_ACK = 0x78;
 
-static constexpr UInt8 SID_REQ_EXIT_DOWNLOAD_37 = 0x37;
-static constexpr UInt8 SID_REQ_EXIT_DOWNLOAD_37_ACK = 0x77;
+constexpr UInt8 SID_TRANS_DATA_36 = 0x36;
+constexpr UInt8 SID_TRANS_DATA_36_ACK = 0x76;
+
+constexpr UInt8 SID_REQ_EXIT_DOWNLOAD_37 = 0x37;
+constexpr UInt8 SID_REQ_EXIT_DOWNLOAD_37_ACK = 0x77;
 
 // minimum length check: 5bytes (SI + MOOP + FPL_B1 + FPL_B2 + FP_B1)
-static constexpr UInt8 SID_38_MINIUM_DATA_LENGTH = 5;
+constexpr UInt8 SID_38_MINIUM_DATA_LENGTH = 5;
 
 // minimum length check: 5bytes
 //--------------------------------------------------------
 //| 34 | 00 | 44 | xx xx xx xx | xx xx xx  xx | 
 //--------------------------------------------------------
 //| 34 |TBD |TBD |  start addr |     len      |
-static constexpr UInt8 SID_34_MINIUM_DATA_LENGTH = 11;
+constexpr UInt8 SID_34_MINIUM_DATA_LENGTH = 11;
 
 // minimum length check: 3bytes RequestDownload(SI + BSC + minimum TRPR_)
-static constexpr UInt8 SID_36_MINIUM_DATA_LENGTH_DOWNLOAD = 3;
+constexpr UInt8 SID_36_MINIUM_DATA_LENGTH_DOWNLOAD = 3;
 
 // minimum length check: 2bytes RequestUpload(SI + BSC)
-static constexpr UInt8 SID_36_MINIUM_DATA_LENGTH_UPLOAD = 2;
+constexpr UInt8 SID_36_MINIUM_DATA_LENGTH_UPLOAD = 2;
 
 class UDS_37_RequestingtoExitDownloadingModeAck;
 class UDS_38_RequestingtoTransferFileAck;
 class UDS_36_TransmittingDataAck;
 class UDS_34_RequestingtoDownloadAck;
+class UDS_35_RequestingtouploadAck;
 
 using UDSAck = Variant<UDS_37_RequestingtoExitDownloadingModeAck,
                        UDS_38_RequestingtoTransferFileAck,
@@ -139,6 +148,90 @@ public:
     }
 
 protected:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    bool parseMsg(const Vector<UInt8>& buffer) override
+    {
+        STUB;
+        if (!Deserialzers::parseMsg(buffer)) {
+            return false;
+        }
+        if (!getValue(dataForamtId)) {
+            return false;
+        }
+        if (!getValue(addressAndLengthForamtId)) {
+            return false;
+        }
+        const UInt8 addrBytes = static_cast<UInt8>(static_cast<UInt8>(addressAndLengthForamtId >> 4U) & 0x0FU);
+        const UInt8 lenBytes = static_cast<UInt8>(addressAndLengthForamtId & 0x0FU);
+        if (!getValue(memoryAddress, addrBytes)) {
+            return false;
+        }
+        if (!getValue(memorySize, lenBytes)) {
+            return false;
+        }
+        return convertFileSize(fileSize, memorySize);
+    }
+
+public:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(dataForamtId);
+        std::ignore = setValue(addressAndLengthForamtId);
+        std::ignore = setValue(memoryAddress);
+        std::ignore = setValue(memorySize);
+        return Serialzers::serialzeMsg();
+    }
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(dataForamtId);
+        std::ignore = setValue(addressAndLengthForamtId);
+        std::ignore = setValue(memoryAddress);
+        std::ignore = setValue(memorySize);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    UInt8 dataForamtId{};
+    UInt8 addressAndLengthForamtId{};
+    Vector<UInt8> memoryAddress{};
+    Vector<UInt8> memorySize{};
+
+public:
+    UInt64 fileSize{0};
+
+private:
+    /* coverity[uncaught_exception] : No exception can be thrown; input size is validated (<=8), and only read access is performed. */
+    static bool convertFileSize(UInt64& output, const Vector<UInt8>& data) // PRQA S 4678，4287  # output parameter is pure out-param
+    {
+        if (data.empty() || data.size() > 8) {
+            ErrorL << "$34 Req data size too long";
+            return false;
+        }
+
+        output = 0;
+        for (size_t i = 0; i < data.size(); ++i) {
+            // data[0] - MSB
+            output |= static_cast<UInt64>(data[i]) << (8 * (data.size() - 1 - i));
+        }
+        return true;
+    }
+};
+
+class UDS_35_Requestingtoupload : public UDSMessage
+{
+public:
+    UDS_35_Requestingtoupload()
+        : UDSMessage{SID_REQ_UPLOAD_35}
+
+    {
+    }
+
+protected:
     bool parseMsg(const Vector<UInt8>& buffer) override
     {
         STUB;
@@ -146,8 +239,8 @@ protected:
         bRet = bRet && getValue(dataForamtId);
         bRet = bRet && getValue(addressAndLengthForamtId);
         //Based on the addressAndLengthForamtId to parse the address and length
-        UInt8 addrBytes = (addressAndLengthForamtId >> 4) & 0x0F;
-        UInt8 lenBytes = addressAndLengthForamtId & 0x0F;
+        const UInt8 lenBytes = static_cast<UInt8>((addressAndLengthForamtId >> 4U) & 0x0FU);
+        const UInt8 addrBytes = static_cast<UInt8>(addressAndLengthForamtId & 0x0FU);
         bRet = bRet && getValue(memoryAddress,addrBytes);
         bRet = bRet && getValue(memorySize,lenBytes);
         bRet = bRet && convertFileSize(fileSize, memorySize);
@@ -190,8 +283,9 @@ private:
         /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
         UInt8* const dest = reinterpret_cast<UInt8*>(&output);
         /* PRQA S 4297 EOF #RB_DEVIATION_PJ-W3_qacpp_4297 */
-        for (UInt8 i = 0; i < data.size(); i++) {
-            dest[data.size() - 1 - i] = data[i];  // MSB
+        const size_t dataSize = data.size();
+        for (size_t i = 0; i < dataSize; ++i) {
+            dest[dataSize - 1U - i] = data[i];  // MSB
         }
         return true;
     }
@@ -207,6 +301,7 @@ public:
     }
 
 protected:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool parseMsg(const Vector<UInt8>& buffer) override
     {
         STUB;
@@ -265,7 +360,7 @@ protected:
             break;
         }
         default: {
-            ErrorL << "267 mode error";
+            ErrorL << "$38 Req mode error";
             break;
         }
         }
@@ -274,6 +369,7 @@ protected:
     }
 
 public:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_sid);
@@ -287,6 +383,7 @@ public:
         return Serialzers::serialzeMsg();
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(m_sid);
@@ -315,13 +412,18 @@ public:
     UInt64 uncompfileSize{0};
 
 private:
-    bool convertFileSize(UInt64& output, Vector<UInt8> data) /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
+    /* coverity[uncaught_exception] : No exception can be thrown; input size is validated (<=8), and only read access is performed. */
+    static bool convertFileSize(UInt64& output, const Vector<UInt8>& data) // PRQA S 4678，4287  # output parameter is pure out-param
     {
-        /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
-        UInt8* const dest = reinterpret_cast<UInt8*>(&output);
-        /* PRQA S 4297 EOF #RB_DEVIATION_PJ-W3_qacpp_4297 */
-        for (UInt8 i = 0; i < data.size(); i++) {
-            dest[data.size() - 1 - i] = data[i];  // MSB
+        if (data.empty() || data.size() > 8) {
+            ErrorL << "$38 Req file size too long";
+            return false;
+        }
+
+        output = 0;
+        for (size_t i = 0; i < data.size(); ++i) {
+            // data[0] - MSB
+            output |= static_cast<UInt64>(data[i]) << (8 * (data.size() - 1 - i));
         }
         return true;
     }
@@ -336,6 +438,7 @@ public:
     }
 
 protected:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     bool parseMsg(const Vector<UInt8>& buffer) override
     {
         Bool bRet = Deserialzers::parseMsg(buffer);
@@ -345,6 +448,7 @@ protected:
     }
 
 public:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_sid);
@@ -353,6 +457,7 @@ public:
         return Serialzers::serialzeMsg();
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(m_sid);
@@ -375,6 +480,7 @@ public:
     }
 
 public:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(m_sid);
@@ -393,6 +499,7 @@ public:
     }
 
 public:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         STUB;
@@ -409,10 +516,10 @@ public:
 
     UInt64 getMaxNumberOfBlockLength(void)
     {
-        const UInt64 byte0 = maxNumberOfBlockLength[0];
-        const UInt64 byte1 = maxNumberOfBlockLength[1];
-        const UInt64 byte2 = maxNumberOfBlockLength[2];
-        const UInt64 byte3 = maxNumberOfBlockLength[3];
+        const UInt64 byte0 = gwm_get_maxNumberOfBlockLength[0];
+        const UInt64 byte1 = gwm_get_maxNumberOfBlockLength[1];
+        const UInt64 byte2 = gwm_get_maxNumberOfBlockLength[2];
+        const UInt64 byte3 = gwm_get_maxNumberOfBlockLength[3];
         return static_cast<UInt64>(byte0 << 24) + static_cast<UInt64>(byte1 << 16) + static_cast<UInt64>(byte2 << 8) + byte3 - 2;
     }
 
@@ -440,6 +547,7 @@ private:
         maxNumberOfBlockLength = std::move(data);
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     void setPayload()
     {
         std::ignore = setValue(lengthFormatIdentifier);
@@ -449,11 +557,96 @@ private:
 public:
 
     UInt8 lengthFormatIdentifier{0x40};                            // max number of block is 4Byte
-    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x01, 0x00, 0x02};  // max num current set to 64KB
+    Vector<UInt8> gwm_get_maxNumberOfBlockLength{0x00, 0x00, 0x50, 0x06};
+    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x00, 0x50, 0x02};  // max num current set to 64KB
     ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
 };
 
+class UDS_35_RequestingtouploadAck : public UDSMessage
+{
+public:
+    UDS_35_RequestingtouploadAck() = delete;
 
+    explicit UDS_35_RequestingtouploadAck(UInt8 lengthFormatId, UInt64 maxBlockLength)
+        : UDSMessage{0x75}  
+        , m_lengthFormatIdentifier(lengthFormatId)
+        , m_maxNumberOfBlockLength(maxBlockLength)
+    {
+        if (lengthFormatId > 0xF0 || lengthFormatId == 0) {
+            // throw std::invalid_argument("LengthFormatIdentifier must be 0x01~0xF0");
+        }
+        m_blockLengthBytes = static_cast<size_t>(lengthFormatId); // m = LengthFormatIdentifier
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(m_lengthFormatIdentifier);
+        Vector<UInt8> blockLengthBytes;
+        // Extract the high-order bytes of maxBlockLength using m bytes (MSB first)
+        for (size_t i = 0; i < m_blockLengthBytes; i++) {
+            const size_t shift = 8 * (m_blockLengthBytes - 1 - i);
+            const UInt8 byteVal = static_cast<UInt8>((m_maxNumberOfBlockLength >> shift) & 0xFFU);
+            blockLengthBytes.push_back(byteVal);
+        }
+        std::ignore = setValue(blockLengthBytes);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(m_lengthFormatIdentifier);
+        Vector<UInt8> blockLengthBytes;
+        for (size_t i = 0; i < m_blockLengthBytes; i++) {
+            const size_t shift = 8 * (m_blockLengthBytes - 1 - i);
+            const UInt8 byteVal = static_cast<UInt8>((m_maxNumberOfBlockLength >> shift) & 0xFFU);
+            blockLengthBytes.push_back(byteVal);
+        }
+        std::ignore = setValue(blockLengthBytes);
+        return UDSMessage::getPayload();
+    }
+
+    bool parseMsg(const Vector<UInt8>& buffer) override
+    {
+        if (!Deserialzers::parseMsg(buffer)) {
+            setError(UDSError::UDSNG);
+            return false;
+        }
+        
+        if (!getValue(m_sid) || m_sid != 0x75) {
+            setError(UDSError::UDSNG);
+            return false;
+        }
+        
+        if (!getValue(m_lengthFormatIdentifier)) {
+            setError(UDSError::UDSNG);
+            return false;
+        }
+        m_blockLengthBytes = static_cast<size_t>(m_lengthFormatIdentifier);
+        
+        Vector<UInt8> blockLengthBytes;
+        if (!getValue(blockLengthBytes, m_blockLengthBytes)) {
+            setError(UDSError::UDSNG);
+            return false;
+        }
+        
+        m_maxNumberOfBlockLength = 0;
+        for (const UInt8 byteVal : blockLengthBytes) {
+            m_maxNumberOfBlockLength = (m_maxNumberOfBlockLength << 8) | byteVal;
+        }
+        return true;
+    }
+
+    UInt8 getLengthFormatIdentifier() const { return m_lengthFormatIdentifier; }
+    UInt64 getMaxNumberOfBlockLength() const { return m_maxNumberOfBlockLength; }
+
+public:
+
+    UInt8 m_lengthFormatIdentifier{0};    // 2:LengthFormatIdentifier
+    UInt64 m_maxNumberOfBlockLength{0};
+    size_t m_blockLengthBytes{0};         // m:MaxNumberOfBlockLength byte nums.
+};
 
 class UDS_38_RequestingtoTransferFileAck : public UDSMessage
 {
@@ -464,6 +657,7 @@ public:
     }
 
 public:
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         STUB;
@@ -523,6 +717,7 @@ private:
         maxNumberOfBlockLength = std::move(data);
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     void setPayload()
     {
         const UInt8 wm = static_cast<UInt8>(workmode);
@@ -575,7 +770,7 @@ private:
             break;
         }
         default: {
-            ErrorL << "571 mode error";
+            ErrorL << "$38 Req Ack mode error";
             break;
         }
         }
@@ -601,6 +796,7 @@ public:
         , blockSequenceCounter{0}
     {
     }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> serialzeMsg() override
     {
         std::ignore = setValue(blockSequenceCounter);
@@ -608,6 +804,7 @@ public:
         return Serialzers::serialzeMsg();
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
     Vector<UInt8> getPayload() override
     {
         std::ignore = setValue(blockSequenceCounter);

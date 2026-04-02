@@ -2,6 +2,11 @@ OUT_DIR = ${MODULE_OUT_DIR}/timesync_hal
 
 .PHONY: build install clean
 
+CXXLDFLAGS := ${LDFLAGS}
+ifneq (${ROOTFS_LIBCPP_MAKEFILE_PATH},)
+include ${ROOTFS_LIBCPP_MAKEFILE_PATH}/Makefile.libcpp
+endif
+
 USER_API_VERSION_MAJOR := 1
 USER_API_VERSION_MINOR := 0
 USER_API_VERSION_PATCH := 0
@@ -23,8 +28,8 @@ OBJS = $(addprefix ${OUT_DIR}/, $(patsubst %.c, %.o, ${SRCS}))
 OBJECT += ${OUT_DIR}/$(RELNAME)
 H_FILE += ../include/hobot_clock_hal.h
 
-CFLAGS += -Wall $(DEFINEVER) $(DEFINEUIO) -DJ6 -D_GNU_SOURCE
-LDFLAGS := -L${OUT_DIR} -L${SRC_PATH}/third_party/json/lib ${LDFLAGS} -fPIC
+CXXFLAGS += -Wall $(DEFINEVER) $(DEFINEUIO) -DJ6 -D_GNU_SOURCE -fPIC
+CXXLDFLAGS += -L${OUT_DIR} -L${SRC_PATH}/third_party/json/lib
 LIBS += -lm -lalog -lhbpcie
 INCS := -I${SRC_PATH}/include -I${DEPLOY_ROOTFS_DEV_DIR}/usr/include $(INCS)
 DFLAGS += -DJ6=1
@@ -32,14 +37,14 @@ build: ${OBJECT}
 
 $(OBJECT): $(OBJS)
 	$(Q)mkdir -p $(abspath $(dir $@))
-	$(Q)echo CC $@
-	$(Q)$(CC) $(CFLAGS_DYNAMIC) $(INCS) $^ $(LDFLAGS) $(LIBS) -Wl,-soname,$(SONAME) -o $@
+	$(Q)echo CXX $@
+	$(Q)$(CXX) ${CXXFLAGS} $(CFLAGS_DYNAMIC) $(INCS) $^ $(LIBS) -Wl,-soname,$(SONAME) -o $@ $(CXXLDFLAGS)
 	ln -rsf $@ ${OUT_DIR}/$(LINKNAME)
 
 ${OUT_DIR}/%.o: %.c
 	$(Q)mkdir -p $(abspath $(dir $@))
-	$(Q)echo CC $@
-	$(Q)${CC} $(INCS) $(LDFLAGS) $(CFLAGS) -c $< -o $@
+	$(Q)echo CXX $@
+	$(Q)${CXX} ${CXXFLAGS} $(INCS) -c $< -o $@
 
 clean:
 

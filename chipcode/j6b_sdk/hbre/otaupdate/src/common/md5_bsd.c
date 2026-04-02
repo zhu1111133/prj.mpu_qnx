@@ -137,6 +137,7 @@ void MD5Update (MD5_CTX *mdContext, unsigned char *inBuf, unsigned int inLen)
 
   while (inLen--) {
     /* add new character to buffer, increment mdi */
+    // coverity[cert_str31_c_violation:SUPPRESS]
     mdContext->in[mdi++] = *inBuf++;
 
     /* transform if necessary */

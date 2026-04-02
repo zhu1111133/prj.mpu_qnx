@@ -44,6 +44,7 @@ int dwc_dma_slog2_init(void)
 		buffer_config.buffer_config[0].buffer_name = (char *)buffer_name;
 		buffer_config.buffer_config[0].num_pages = 8;
 		if (slog2_register (&buffer_config, &buffer_handle, 0) == -1) {
+			//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 			fprintf (stderr, "In %s, unable to register slog2 buffer!\n", __func__);
 			return (-1);
 		}

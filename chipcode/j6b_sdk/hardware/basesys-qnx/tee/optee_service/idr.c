@@ -178,16 +178,19 @@ static int sub_alloc(struct idr_r *idp, int *starting_id, struct idr_layer **pa)
 		 */
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
         //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
-		if (!p->ary[m]) {
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+		if (!p->ary[(uint32_t)m]) {
             //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
             //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
 			if (!(new = alloc_layer(idp)))
 				return -1;
-			p->ary[m] = new;
+			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+			p->ary[(uint32_t)m] = new;
 			p->count++;
 		}
 		pa[l--] = p;
-		p = p->ary[m];
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+		p = p->ary[(uint32_t)m];
 	}
 	pa[l] = p;
 	return id;
@@ -271,7 +274,8 @@ static int idr_get_new_above_int(struct idr_r *idp, void *ptr, int starting_id)
 		 */
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-		pa[0]->ary[id & IDR_MASK] = (struct idr_layer *)ptr;
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+		pa[0]->ary[(uint32_t)(id & IDR_MASK)] = (struct idr_layer *)ptr;
 		pa[0]->count++;
 		idr_mark_full(pa, id);
 	}
@@ -362,14 +366,16 @@ static void sub_remove(struct idr_r *idp, int shift, int id)
 		n = (id >> shift) & IDR_MASK;
 		osal_clear_bit((uint32_t)n, &p->bitmap);
 		*++paa = &p->ary[n];
-		p = p->ary[n];
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+		p = p->ary[(uint32_t)n];
 		shift -= IDR_BITS;
 	}
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	n = id & IDR_MASK;
 	if (p != NULL && osal_test_bit((uint32_t)n, &p->bitmap)){
 		osal_clear_bit((uint32_t)n, &p->bitmap);
-		p->ary[n] = NULL;
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+		p->ary[(uint32_t)n] = NULL;
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
         //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
 		while(*paa && ! --((**paa)->count)){
@@ -742,7 +748,8 @@ int ida_get_new_above(struct ida_r *ida, int starting_id, int *p_id)
 	/* if bitmap isn't there, create a new one */
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-	bitmap = (void *)pa[0]->ary[idr_id & IDR_MASK];
+    //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+	bitmap = (void *)pa[0]->ary[(uint32_t)(idr_id & IDR_MASK)];
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_02
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
 	if (!bitmap) {
@@ -757,7 +764,8 @@ int ida_get_new_above(struct ida_r *ida, int starting_id, int *p_id)
 		memset(bitmap, 0, sizeof(struct ida_bitmap));
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-		pa[0]->ary[idr_id & IDR_MASK] = (void *)bitmap;
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+		pa[0]->ary[(uint32_t)(idr_id & IDR_MASK)] = (void *)bitmap;
 		pa[0]->count++;
 	}
 	/* lookup for empty slot */
@@ -844,7 +852,8 @@ void ida_remove(struct ida_r *ida, int id)
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		n = (idr_id >> shift) & IDR_MASK;
 		osal_clear_bit((uint32_t)n, &p->bitmap);
-		p = p->ary[n];
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+		p = p->ary[(uint32_t)n];
 		shift -= IDR_BITS;
 	}
 	if (p == NULL)
@@ -854,7 +863,8 @@ void ida_remove(struct ida_r *ida, int id)
 	n = idr_id & IDR_MASK;
 	osal_clear_bit((uint32_t)n, &p->bitmap);
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-	bitmap = (void *)p->ary[n];
+    //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+	bitmap = (void *)p->ary[(uint32_t)n];
 	if (!osal_test_bit((uint32_t)offset, bitmap->bitmap))
         //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;

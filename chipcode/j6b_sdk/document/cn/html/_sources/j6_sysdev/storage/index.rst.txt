@@ -8,4 +8,5 @@
 
    ./ddr/index.rst
    ./emmc/index.rst
+   ./norflash/index.rst
    ./flash/index.rst

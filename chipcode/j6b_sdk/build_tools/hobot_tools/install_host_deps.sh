@@ -12,7 +12,12 @@ py3VerCmd="${py_cmd} --version 2>&1"
 origPy3Ver="$(${py3VerCmd})"
 
 rel_path="$(dirname $(realpath --relative-to=$(pwd) $0))"
-req_txt="${rel_path}/requirements.txt"
+# for lantin hypervisor
+if [ x"$HB_PKG_LANTINHV" == x"y" ];then
+	req_txt="${rel_path}/requirements_lantin.txt"
+else
+	req_txt="${rel_path}/requirements.txt"
+fi
 
 function py_ver_satisfied()
 {
@@ -35,10 +40,10 @@ function py3_venv_setup()
 {
 	cur_venv_path="$1"
 	cur_venv_activate="$2"
-	echo -e "Initializing python3.8 virtual environment"
+	echo -e "Initializing python3 virtual environment"
 	if [ "$(py_ver_satisfied)" -ne 1 ];then
 		echo "Default python version less than Python3.8, forcing python3.8"
-		py_cmd="python3.8"
+		py_cmd="python3"
 	fi
 	if [ "$(py_ver_satisfied "$("${py_venv_path}"/bin/python --version 2>&1)")" -ne 1 ];then
 		${ECHO_E} "Old python3 venv version less than Python 3.8, recreating!"
@@ -72,17 +77,17 @@ py_venv_activate="${py_venv_path}/bin/activate"
 
 apt update
 if [ "$(py_ver_satisfied)" -ne 1 ];then
-	${ECHO_E} "\nMinimum Python version requirment of python3.8 not satisfied: ${origPy3Ver}"
-	${ECHO_E} "Installation of python3.8 ${RED}WILL Change${NC} the default version of Python3"
-	${ECHO_E} "Please take caution before coninuing, after installation of python3.8,"
+	${ECHO_E} "\nMinimum Python version requirment of python3 not satisfied: ${origPy3Ver}"
+	${ECHO_E} "Installation of python3 ${RED}WILL Change${NC} the default version of Python3"
+	${ECHO_E} "Please take caution before coninuing, after installation of python3,"
 	${ECHO_E} "\"update-alternatives\" will be called for setting default python3"
 	origPy3Cmd="$(which python3)"
 	if [[ -x "${origPy3Cmd}" ]];then
 		${ECHO_E} "Changing original python3 ${RED}${origPy3Cmd}${NC} priority to 99"
 		sudo update-alternatives --install /usr/bin/python3 python3 "${origPy3Cmd}" 99
 	fi
-	${ECHO_E} "Installing python3.8 and python3.8-venv"
-	sudo apt install python3.8 python3.8-venv
+	${ECHO_E} "Installing python3 and python3-venv"
+	sudo apt install -y python3 python3-venv
 	${ECHO_E} "Changing python3 alternatives to auto mode!"
 	sudo update-alternatives --auto python3
 	${ECHO_E} "Current default python3 version: ${RED}$(${py3VerCmd})${NC}\n"
@@ -98,7 +103,7 @@ ${ECHO_E} "\nPython environment set up ${GREEN}Successful${NC}\n"
 
 general_deps="tree bc hashdeep"
 docker_deps="docker.io"
-build_deps="build-essential make cmake bison flex ccache zlib1g-dev libssl-dev liblz4-tool"
+build_deps="build-essential make cmake bison flex ccache zlib1g-dev libssl-dev liblz4-tool lz4"
 toolchain_deps=""
 sparseimg_deps="android-sdk-libsparse-utils"
 extfs_deps="e2fsprogs"
@@ -114,6 +119,14 @@ rsync nfs-kernel-server btrfs-progs p7zip-full kmod imagemagick curl patchutils 
 swig acl python3-dev python3-distutils locales pixz dialog systemd-container udev lib32stdc++6 libc6-i386 libbison-dev \
 libfl-dev cryptsetup gpg gnupg1 gpgv1 gpgv2 cpio aria2 pigz dirmngr distcc dos2unix"
 
+burn_img_deps="fastboot dfu-util"
+# for lantin hypervisor
+if [ x"$HB_PKG_LANTINHV" == x"y" ];then
+	lantin_deps="dialog ninja-build libxml2-utils libarchive-dev haskell-stack"
+else
+	lantin_deps=""
+fi
+
 ubuntu_release="$(lsb_release -rs)"
 ubuntu_ver_nums=(${ubuntu_release//./ })
 if [ "${ubuntu_ver_nums[0]}" -lt 22 ];then
@@ -123,7 +136,7 @@ if [ "${ubuntu_ver_nums[0]}" -lt 22 ];then
 fi
 
 all_deps="${general_deps} ${docker_deps} ${build_deps} ${extfs_deps} \
-${toolchain_deps} ${sparseimg_deps} ${fatfs_deps} ${mtd_deps} ${selinux_deps} ${ubuntu_rootfs_deps}"
+${toolchain_deps} ${sparseimg_deps} ${fatfs_deps} ${mtd_deps} ${selinux_deps} ${ubuntu_rootfs_deps} ${burn_img_deps} ${lantin_deps}"
 
 ${ECHO_E} "Start Handling apt dependencies:"
 apt install -y ${all_deps}

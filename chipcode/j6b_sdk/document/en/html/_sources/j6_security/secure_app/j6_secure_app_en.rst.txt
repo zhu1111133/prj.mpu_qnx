@@ -1,0 +1,22 @@
+Instructions
+=============
+
+For Secure App user programs, customers need to manage them themselves. Before rebooting, ensure the Secure App has exited; otherwise, unpredictable errors may occur during the reboot process. Errors will only occur during the reboot process.
+
+The reboot process calls /app/deinit.sh. You can exit related processes in deinit.sh, as shown in the following example:
+
+.. code:: shell
+
+    #/app/deinit.sh
+    
+    echo "test_acore_crypto_j6b start"
+    for line in $(pidin ar | grep test_acore_crypto_j6b | awk '{print $1}')
+    do
+            kill -9 $line 2>/dev/null
+    done
+
+    for line in $(pidin ar | grep  openssl_provider_sample | awk '{print $1}')
+    do
+            kill -9 $line 2>/dev/null
+    done
+    echo "test_acore_crypto_j6b end"

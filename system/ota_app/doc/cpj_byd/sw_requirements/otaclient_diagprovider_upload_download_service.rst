@@ -1,0 +1,195 @@
+.. _byd_otaclient_diagprovider_upload_download_service :
+
+OTA DIA Upload download - 34/36/37/38
+==================================
+
+The following chapter describes all requirements for `OTA dia upload download service`.
+
+.. req-sw:: Functionality of diagprovider - diagnostic service - Request file transfer generic
+   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_01
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: Review
+   :da_req_category: REQ
+   :da_verification_criteria: Review
+
+   The software shall support the $38 service to handle the file transfer.
+
+   The requestFileTransfer service is used by the client to initiate a file data transfer from either the client to the server or from the server to the client (download or upload). Additionally, this service has capabilities to retrieve information about the file system.
+   This service is intended as an alternative solution to the RequestDownload and RequestUpload service supporting data upload and download functionality if a server implements a file system for data storage. When configuring a download or upload process to or from a file system, the RequestFileTransfer service shall be used replacing the RequestDownload or RequestUpload. The actual data transfer and termination of the data transfer are implemented by using the TransferData and RequestTransferExit as used with the RequestDownload or RequestUpload service. This service also includes functionality for deleting files or directories on the server's file system. For this use case the TransferData and RequestTransferExit service are not applicable.
+   After the server has received the RequestFileTransfer request message the server shall take all necessary actions to receive or transmit data before it sends a positive response message.
+   
+
+.. req-sw:: Functionality of diagprovider - diagnostic service - Request file transfer mode replace file
+   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_02
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Send 38 03 with fixed format (details in below)
+                              d)Positive response is expected
+
+   The software shall support the $38 service 03 mode to handle the Replace file request.
+
+   The request and response message format is as below:
+   
+   .. code-block:: text
+      
+      e.g: 
+      file path: /ota/bsw/update.zip
+      compressed, no encryption
+      compressed file size: 310099033 bytes, 0x127BBC59
+      uncompressed file size: 310013432 bytes, 0x127A6DF8
+
+      Request code: 
+         | RFT | MOOP |  FPL  |                           FP                             | DFI | FSL |    FSUC     |
+         | 38  |  03  | 00 13 | 2f 6f 74 61 2f 62 73 77 2f 75 70 64 61 74 65 2e 7a 69 70 | 10  | 04  | 12 7A 6D F8 |
+         
+         Byte Description:
+            RFT  - RequestFileTransfer Request SID
+            MOOP - modeOfOperation
+            FPL  - filePathAndNameLength
+            FP   - filePathAndName
+            DFI  - dataFormatIdentifier
+            FSL  - fileSizeParameterLength
+            FSUC - fileSizeUnCompressed
+            FSC  - fileSizeCompressed
+
+      Response code : 
+         | RRFT | MOOP | LFID |    MNROB     |  DFI  |
+         |  78  |  03  |  04  |  00 40 00 02 |  10   |
+
+         Byte Description:
+            RRFT  - RequestFileTransfer Response SID
+            MOOP  - modeOfOperation
+            LFID  - lengthFormatIdentifier
+            MNROB - maxNumberOfBlockLength
+            DFI   - dataFormatIdentifier
+
+
+.. req-sw:: Functionality of diagprovider - diagnostic service - Request file transfer mode resume file
+   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_03
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Send 38 06 with fixed format (details in below)
+                              d)Positive response is expected
+
+   The software shall support the $38 service 06 mode to handle the Resume file request.
+
+   The request and response message format is as below:
+   
+   .. code-block:: text
+      
+      e.g: 
+      file path: /ota/bsw/update.zip
+      compressed, no encryption
+      compressed file size: 310099033 bytes, 0x127BBC59
+      uncompressed file size: 310013432 bytes, 0x127A6DF8
+      filePosition: 24162305
+      
+      Request code: 
+         | RFT | MOOP |  FPL  |                           FP                             | DFI | FSL |    FSUC     |
+         | 38  |  06  | 00 13 | 2f 6f 74 61 2f 62 73 77 2f 75 70 64 61 74 65 2e 7a 69 70 | 10  | 04  | 12 7A 6D F8 |
+         
+         Byte Description:
+            RFT  - RequestFileTransfer Request SID
+            MOOP - modeOfOperation
+            FPL  - filePathAndNameLength
+            FP   - filePathAndName
+            DFI  - dataFormatIdentifier
+            FSL  - fileSizeParameterLength
+            FSUC - fileSizeUnCompressed
+            FSC  - fileSizeCompressed
+
+      Response code : 
+         | RRFT | MOOP | LFID |    MNROB     |  DFI  |              FPOS             |-------FMD5-----------|
+         | 78   |  06  |  04  |  00 40 00 02 |  10   |  00 00 00 00 00 01 70 B0 01   | XX1 XX2 XX3...XX16   |
+
+         Byte Description:
+            RRFT  - RequestFileTransfer Response SID
+            MOOP  - modeOfOperation
+            LFID  - lengthFormatIdentifier
+            MNROB - maxNumberOfBlockLength
+            FPOS  - filePosition
+            FMD5  - file MD5 value
+
+.. req-sw:: Functionality of diagprovider - diagnostic service - Transfer data
+   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_04
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Send 38 06 with fixed format
+                              d)Send 36 + block index + data(update.zip data stream, 4M, customer requirement)
+                              e)Positive response is expected
+
+   The software shall support the $36 service to handle the data transfer service.
+   The response message format is as below:
+   
+   .. code-block:: text
+   
+      Response code : 76 xx
+      Byte Description:
+         01 - Response SID (76)
+         02 - block index (xx)      
+
+.. req-sw:: Functionality of diagprovider - diagnostic service - Transfer exit
+   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_05
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Send 38 06 with fixed format
+                              d)Send 36 + data(update.zip data stream, length less than 10K since VRTE limitation)
+                              e)Send 37
+                              f)Positive response is expected
+
+   
+   The software shall support the $37 service to handle the transfer exit service.
+   The response message format is as below:
+   
+   .. code-block:: text
+   
+      Response code : 77
+      Byte Description:
+         01 - Response SID (77)

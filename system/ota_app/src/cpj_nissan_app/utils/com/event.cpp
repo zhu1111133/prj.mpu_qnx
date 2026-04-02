@@ -1,0 +1,84 @@
+
+
+/// ==============================================================================
+/// C O P Y R I G H T
+/// ------------------------------------------------------------------------------
+/// Copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+///
+/// The reproduction, distribution and utilization of this file as
+/// well as the communication of its contents to others without express
+/// authorization is prohibited. Offenders will be held liable for the
+/// payment of damages. All rights reserved in the event of the grant
+/// of a patent, utility model or design.
+/// ==============================================================================
+
+/// @file         src/lib/com/event.cpp
+/// @brief
+/// @copyright    Robert Bosch GmbH 2022
+/// @author       XQU7SGH
+/// @version
+/// @remarks
+
+#include "event.hpp"
+#include "eventmanager.hpp"
+#include "logcontextcapturer.hpp"
+
+namespace bosch
+{
+namespace bsw
+{
+namespace swupdate
+{
+namespace com
+{
+Event::Event(const EventId srcId, const std::size_t size)
+    : EventQueue<std::unique_ptr<Message>>{size}
+    , m_eventInfo{EventInfo(srcId)}
+{
+    EventManager::registerEvent(srcId, *this);
+}
+
+Event::~Event()
+{
+    try {
+        EventManager::unRegisterEvent(m_eventInfo.getSrcId());
+    }
+    catch (const std::exception& e) {
+        //std::cerr << e.what() << '\n';
+    }
+    catch (...) {
+        //std::cerr << "Unknown exception caught in destructor.'\n'";
+    }
+}
+
+SeqId Event::setMsgId(Message& msg, const SeqId seqId) const
+{
+    msg.setSrcId(m_eventInfo.getSrcId());
+    return EventManager::setMsgSeqId(msg, seqId);
+}
+
+void Event::sendEvent(const DstEventId id, std::unique_ptr<Message>&& msg)
+{
+    msg->setSrcId(m_eventInfo.getSrcId());
+    EventManager::sendEvent(id, std::move(msg));
+}
+
+void Event::sendEvent(const SeqId seqid, const DstEventId dstId, std::unique_ptr<Message>&& msg) const
+{
+    msg->setSrcId(m_eventInfo.getSrcId());
+    EventManager::sendEvent(seqid, dstId, std::move(msg));
+}
+
+void Event::sendEvent(std::unique_ptr<Message>&& msg)
+{
+    EventQueue<std::unique_ptr<Message>>::send(std::move(msg));
+}
+
+SrcEventId Event::getSrcId() const
+{
+    return m_eventInfo.getSrcId();
+}
+}  // namespace com
+}  // namespace swupdate
+}  // namespace bsw
+}  // namespace bosch

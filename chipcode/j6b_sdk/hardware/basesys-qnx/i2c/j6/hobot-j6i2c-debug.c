@@ -141,15 +141,19 @@ static ssize_t hobot_j6i2c_show_regs(struct file *file_, char __user *user_buf, 
 		return 0;
 	}
 
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len, "i2c%d registers:\n", dev->bus_num);
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len, "=================================\n");
 
 	for (size_t i = 0; i < num_registers; i++)
 	{
+		//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 		len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len,
 		registers[i].name, hobot_j6i2c_debug_read(dev, registers[i].address));
 	}
 
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 	len += (size_t)snprintf(&buf[len], I2C_REGS_BUFSIZE - len, "=================================\n");
 	pr_info("final len: %d\n", (unsigned int)len);
 
@@ -188,6 +192,7 @@ static ssize_t hobot_j6i2c_get_reldump_en(struct file *file_,
 		return 0;
 	}
 
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 	len = (size_t)snprintf(&buf[len], I2C_DUMP_BUFSIZE - len, "reldump_en: %d\n", dev->reldump_en);
 	pr_info("reldump use len :%d\n", (unsigned int )len);
 
@@ -244,12 +249,13 @@ static ssize_t hobot_j6i2c_get_fifodump_en(struct file *file_,
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
     buf = (char *)osal_calloc(I2C_DUMP_BUFSIZE, 1);
-	memset(buf, 0, I2C_DUMP_BUFSIZE);
     if (buf == NULL) {
         dev_err(dev, "kzalloc failed\n");
         return 0;
     }
+	memset(buf, 0, I2C_DUMP_BUFSIZE);
 
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
     len = (size_t)snprintf(&buf[len], I2C_DUMP_BUFSIZE - len, "fifodump_en: %d\n", dev->fifodump_en);
 	pr_info("fifodump use len :%d\n", (unsigned int )len);
 
@@ -280,9 +286,9 @@ static ssize_t hobot_j6i2c_set_fifodump_en(struct file *file_,
 
 	if (tmp_fifodump_flag == 0) {
 		dev->fifodump_en = 0;
-		mtx_lock(&dev->kfifo_mutex);
+		(void)mtx_lock(&dev->kfifo_mutex);
 		osal_fifo_free(&dev->msgs_kfifo);
-		mtx_unlock(&dev->kfifo_mutex);
+		(void)mtx_unlock(&dev->kfifo_mutex);
 	} else {
 		if (dev->fifodump_en == 0) {
 			ret = osal_fifo_alloc(&dev->msgs_kfifo, (uint32_t)I2C_DEBUG_KFIFO_SIZE, OSAL_KMALLOC_KERNEL);
@@ -399,7 +405,7 @@ void hobot_j6i2c_msgs_fifo_in(hobot_j6i2c_t *dev)
 	msgs_head.cmd_err = dev->cmd_err;
 	msgs_head.abort_source = dev->abort_source;
 
-	mtx_lock(&dev->kfifo_mutex);
+	(void)mtx_lock(&dev->kfifo_mutex);
 	if (osal_fifo_initialized(&dev->msgs_kfifo) == false) {
 		dev_dbg(dev, "kfifo no init!\n");
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
@@ -410,13 +416,13 @@ void hobot_j6i2c_msgs_fifo_in(hobot_j6i2c_t *dev)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fifo_err;
 
-	mtx_unlock(&dev->kfifo_mutex);
+	(void)mtx_unlock(&dev->kfifo_mutex);
 	return;
 
 fifo_err:
 	osal_fifo_reset(&dev->msgs_kfifo);
 fifo_no_init:
-	mtx_unlock(&dev->kfifo_mutex);
+	(void)mtx_unlock(&dev->kfifo_mutex);
 out:
 	return;
 }
@@ -498,28 +504,28 @@ static ssize_t hobot_j6i2c_msgs_fifo_dump(struct file *file_,
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
     tmp_fifo_buf = (char *)osal_calloc(I2C_DEBUG_KFIFO_SIZE, 1);
-	memset(tmp_fifo_buf, 0, I2C_DEBUG_KFIFO_SIZE);
     if (tmp_fifo_buf == NULL) {
         dev_err(dev, "failed to allocate memory\n");
 		ret = -ENOMEM;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto tmp_fifo_buf_nomem;
     }
+	memset(tmp_fifo_buf, 0, I2C_DEBUG_KFIFO_SIZE);
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	tmp_format_buf = (char *)osal_calloc(I2C_DEBUG_FORMAT_BUF_SIZE, 1);
-	memset(tmp_format_buf, 0, I2C_DEBUG_FORMAT_BUF_SIZE);
     if (tmp_format_buf == NULL) {
         dev_err(dev, "failed to allocate memory\n");
         ret = -ENOMEM;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto tmp_format_buf_nomem;
     }
+	memset(tmp_format_buf, 0, I2C_DEBUG_FORMAT_BUF_SIZE);
 
 	/* get msgs from fifo */
-	mtx_lock(&dev->kfifo_mutex);
+	(void)mtx_lock(&dev->kfifo_mutex);
 	ssize_t ret1 = (ssize_t)osal_fifo_out_peek(&dev->msgs_kfifo, tmp_fifo_buf, (uint32_t)tmp_fifo_len);
-	mtx_unlock(&dev->kfifo_mutex);
+	(void)mtx_unlock(&dev->kfifo_mutex);
 	if (ret1 == 0) {
 		dev_err(dev, "debug fifo out failed\n");
 		ret = -EPERM;
@@ -606,6 +612,7 @@ static ssize_t hobot_j6i2c_get_whitelist(struct file *file_,
     }
 
 	if (dev->whitelist_low == 0ul && dev->whitelist_high == 0ul) {
+		//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 		len = (size_t)snprintf(&buf[len], I2C_ADDR_BUFSIZE - len, "whitelist is disable!");
 	} else {
 		len += (size_t)snprintf(&buf[len], I2C_ADDR_BUFSIZE - len, "whitelist: ");
@@ -779,25 +786,29 @@ static ssize_t hobot_j6i2c_get_buslock(struct file *file_,
 	memset(buf, 0, I2C_TMPBUF_SIZE);
 
 	if(lock_cdev->client_pid == 0 && lock_cdev->client_tid == 0) {
+		//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 		len = (size_t)snprintf(&buf[len], I2C_TMPBUF_SIZE, "NO thread lock i2c bus%d\n",
 				dev->bus_num);
 	} else {
-		sprintf(proc_file_path, "/proc/%d/exefile", lock_cdev->client_pid);
+		(void)sprintf(proc_file_path, "/proc/%d/exefile", lock_cdev->client_pid);
 		fp = fopen(proc_file_path, "r");
 		if (fp == NULL) {
+			//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 			len = (size_t)snprintf(&buf[len], I2C_TMPBUF_SIZE, "i2cbuslock by process pid %d tid %d\n",
 					lock_cdev->client_pid, lock_cdev->client_tid);
 		} else {
 			if (fgets(line, (int32_t)sizeof(line), fp) != NULL) {
 				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 				pname = strrchr(line, (int32_t)'/') + 1;
+				//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 				len = (size_t)snprintf(&buf[len], I2C_TMPBUF_SIZE, "i2cbuslock by %s, pid %d tid %d\n",
 						pname, lock_cdev->client_pid, lock_cdev->client_tid);
 			} else {
+				//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 				len = (size_t)snprintf(&buf[len], I2C_TMPBUF_SIZE, "i2cbuslock by process pid %d tid %d\n",
 						lock_cdev->client_pid, lock_cdev->client_tid);
 			}
-			fclose(fp);
+			(void)fclose(fp);
 		}
 	}
 	ret = simple_read_from_buffer((void *)user_buf, count, ppos, (const void *)buf, len);
@@ -834,6 +845,7 @@ static ssize_t hobot_j6i2c_set_buslock(struct file *file_,
 		lock_cdev->client_tid = 0;
 		pr_info("unlock i2c bus%d\n",dev->bus_num);
 	} else {
+		//coverity[cert_str32_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str32_01
 		pr_info("not support option :%s\n", lock_opt);
 	}
 	osal_free(lock_opt);
@@ -900,7 +912,7 @@ int32_t hobot_j6i2c_debugfs_init(hobot_j6i2c_t *dev)
 	}
 
     dev->fifodump_en = 0;
-	mtx_init(&dev->kfifo_mutex, mtx_plain);
+	(void)mtx_init(&dev->kfifo_mutex, mtx_plain);
 
 
 	if(hobot_j6i2c_debugfs_init_check(&file_,dev,"fifodump_en",&hobot_j6i2c_fifodump_en_ops,&ret)){
@@ -930,6 +942,7 @@ int32_t hobot_j6i2c_debugfs_init(hobot_j6i2c_t *dev)
 	return 0;
 
 err:
+	//coverity[cert_str32_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str32_01
 	debugfs_remove_recursive(dev->debugfs);
 
 	return ret;

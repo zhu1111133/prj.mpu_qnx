@@ -108,9 +108,10 @@ static void load_fchm_get_res_deinit(struct device *dev, uint16_t* ffchm_id)
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void fchm_dynamics_init(uint16_t fchm_id)
 {
+#ifdef __linux__
     uint64_t flags;
-
     osal_raw_spin_lock_irqsave(&l2fchm_hw_config[fchm_id].pm_sta_spinlock, &flags);
+#endif
     l2_fchm_vid_init(fchm_id, (int8_t)ACORE_ANS);
     l2_fchm_dynamics_hw_init(fchm_id);
     l1_fchm_dynamics_enable(fchm_id);
@@ -119,7 +120,9 @@ void fchm_dynamics_init(uint16_t fchm_id)
         l2_fchm_vid_init(fchm_id, (int8_t)RCORE_ANS);
     l2fchm_hw_config[fchm_id].pm_status = 1U;
     l2fchm_hw_config[fchm_id].load_status = 1U;
+#ifdef __linux__
     osal_raw_spin_unlock_irqrestore(&l2fchm_hw_config[fchm_id].pm_sta_spinlock, &flags);
+#endif
     osal_pr_info("[%s, %d]l2 fchm(%d) load resource successfully\n", __func__, __LINE__, fchm_id);
 }
 
@@ -127,14 +130,17 @@ void fchm_dynamics_init(uint16_t fchm_id)
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 void fchm_dynamics_deinit(uint16_t fchm_id)
 {
+#ifdef __linux__
     uint64_t flags;
-
     osal_raw_spin_lock_irqsave(&l2fchm_hw_config[fchm_id].pm_sta_spinlock, &flags);
+#endif
     l1_fchm_dynamics_disable((uint16_t)fchm_id);
     l2_fchm_disable_errcode(fchm_id);
     l2_fchm_dynamics_hw_deinit((uint16_t)fchm_id);
     l2fchm_hw_config[fchm_id].pm_status = 0U;
+#ifdef __linux__
     osal_raw_spin_unlock_irqrestore(&l2fchm_hw_config[fchm_id].pm_sta_spinlock, &flags);
+#endif
     osal_pr_info("[%s, %d]l2 fchm(%d) unload resource successfully\n", __func__, __LINE__, fchm_id);
 }
 
@@ -279,39 +285,47 @@ static int32_t load_fchm_remove(struct platform_device *pdev)
 static int32_t load_fchm_resume(struct device *dev)
 {
     uint32_t fchm_id;
-    uint64_t flags;
 
     (void)of_property_read_u32(dev->of_node, "fchm-id", &fchm_id);
     l2fchm_hw_config[fchm_id].status = (uint8_t)enable;
+#ifdef __linux__
+    uint64_t flags;
     osal_raw_spin_lock_irqsave(&l2fchm_hw_config[fchm_id].pm_sta_spinlock, &flags);
     if (l2fchm_hw_config[fchm_id].pm_status == 0U) {
         osal_raw_spin_unlock_irqrestore(&l2fchm_hw_config[fchm_id].pm_sta_spinlock, &flags);
         return 0;
     }
+#endif
     l2_fchm_enable_errcode((uint16_t)fchm_id);
     l2_fchm_set_answer_core((uint16_t)fchm_id);
     l2_fchm_dynamics_hw_init((uint16_t)fchm_id);
     l1_fchm_dynamics_enable((uint16_t)fchm_id);
+#ifdef __linux__
     osal_raw_spin_unlock_irqrestore(&l2fchm_hw_config[fchm_id].pm_sta_spinlock, &flags);
+#endif
     return 0;
 }
 
 static int32_t load_fchm_suspend(struct device *dev)
 {
     uint32_t fchm_id;
-    uint64_t flags;
 
     (void)of_property_read_u32(dev->of_node, "fchm-id", &fchm_id);
     l2fchm_hw_config[fchm_id].status = (uint8_t)disable;
+#ifdef __linux__
+    uint64_t flags;
     osal_raw_spin_lock_irqsave(&l2fchm_hw_config[fchm_id].pm_sta_spinlock, &flags);
     if (l2fchm_hw_config[fchm_id].pm_status == 0U) {
         osal_raw_spin_unlock_irqrestore(&l2fchm_hw_config[fchm_id].pm_sta_spinlock, &flags);
         return 0;
     }
+#endif
     l2_fchm_disable_errcode((uint16_t)fchm_id);
     l1_fchm_dynamics_disable((uint16_t)fchm_id);
     l2_fchm_dynamics_hw_deinit((uint16_t)fchm_id);
+#ifdef __linux__
     osal_raw_spin_unlock_irqrestore(&l2fchm_hw_config[fchm_id].pm_sta_spinlock, &flags);
+#endif
     return 0;
 }
 

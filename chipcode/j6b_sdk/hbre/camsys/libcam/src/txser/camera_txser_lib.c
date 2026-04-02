@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -474,10 +475,16 @@ int32_t camera_txser_csi_attr_parse(txser_handle_st *htxs, txser_info_t *txs_if,
 	tindex = (int32_t)VIN_ATTR_TO_TXSER_INDEX(&htxs->vin_attr, cfg->bus_select);
 	tname = cfg->name;
 
-	ret = camera_vpf_mipi_config_parse_tx(mipi_to, bypass_to, cfg->mipi_cfg, mipi_from_rx, VIN_ATTR_TO_RX_INDEX(&htxs->vin_attr));
-	if (ret < 0) {
-		cam_err("txser%d %s csi attr parse error %d\n", tindex, tname, ret);
-		return ret;
+	/*	Tx Bypass tindex range [0, CAM_CONFIG_TX_MAX - 1]
+	*	Des Bypass tindex range [CAM_CONFIG_TX_MAX, CAM_CONFIG_DESERIAL_MAX * 2 + CAM_CONFIG_TX_MAX -1]
+	*	Only Tx Bypass need to parse mipi config
+	*/
+	if (tindex < CAM_CONFIG_TX_MAX && tindex >= 0) {
+		ret = camera_vpf_mipi_config_parse_tx(mipi_to, bypass_to, cfg->mipi_cfg, mipi_from_rx, VIN_ATTR_TO_RX_INDEX(&htxs->vin_attr));
+		if (ret < 0) {
+			cam_err("txser%d %s csi attr parse error %d\n", tindex, tname, ret);
+			return ret;
+		}
 	}
 
 	if (mipi_to->rx_enable != 0)

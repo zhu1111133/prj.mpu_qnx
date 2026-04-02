@@ -296,6 +296,7 @@ static ssize_t hobot_ynr_hblank_show(struct device *dev, struct device_attribute
 	struct hobot_ynr_dev *ynr = NULL;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason  SYSSW_V_11.5_02
 	ynr = (struct hobot_ynr_dev *)dev_get_drvdata(dev);
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	count = (size_t)sprintf(buf, "YNR_HBNK_MIN:%u\n", ynr->base_cfg.hbnk_min);
 	return (ssize_t)count;
 }
@@ -362,6 +363,7 @@ static ssize_t hobot_ynr_vblank_show(struct device *dev, struct device_attribute
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason  SYSSW_V_11.5_02
 	ynr = (struct hobot_ynr_dev *)dev_get_drvdata(dev);
 
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	count = sprintf(buf, "YNR_VBNK_MIN:%u\n", ynr->base_cfg.vbnk_min);
 	return count;
 }
@@ -728,7 +730,7 @@ static int32_t hobot_ynr_device_node_init(struct hobot_ynr_dev *ynr)
 #endif
 	ynr->vps_device[0].iommu_dev = &ynr->pdev->dev;
 
-	snprintf(name, sizeof(name), "ynr%d_src", ynr->hw_id);
+	(void)snprintf(name, sizeof(name), "ynr%d_src", ynr->hw_id);
 	ret = vio_register_device_node(name, &ynr->vps_device[0]);
 	if (ret < 0) {
 		ynr_err("%s ynr%d_src register failed\n", __func__, ynr->hw_id);
@@ -751,7 +753,7 @@ static int32_t hobot_ynr_device_node_init(struct hobot_ynr_dev *ynr)
 
 	ynr->vps_device[1].iommu_dev = &ynr->pdev->dev;
 
-	snprintf(name, sizeof(name), "ynr%d_ref", ynr->hw_id);
+	(void)snprintf(name, sizeof(name), "ynr%d_ref", ynr->hw_id);
 	ret = vio_register_device_node(name, &ynr->vps_device[1]);
 	if (ret < 0) {
 		vio_unregister_device_node(&ynr->vps_device[0]);
@@ -774,7 +776,7 @@ static int32_t hobot_ynr_device_node_init(struct hobot_ynr_dev *ynr)
 #endif
 	ynr->vps_device[2].iommu_dev = &ynr->pdev->dev;
 
-	snprintf(name, sizeof(name), "ynr%d_cap", ynr->hw_id);
+	(void)snprintf(name, sizeof(name), "ynr%d_cap", ynr->hw_id);
 	ret = vio_register_device_node(name, &ynr->vps_device[2]);
 	if (ret < 0) {
 		vio_unregister_device_node(&ynr->vps_device[1]);
@@ -956,7 +958,7 @@ void *ynr_thread(void *arg)
 {
 	u32 index;
 	struct platform_device *pdev = NULL;
-	static char ynr_of_node[YNR_MAX_NUM][32] = {"ynr1"};
+	static char ynr_of_node[YNR_MAX_NUM + 1][32] = {"ynr1"};
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason  SYSSW_V_11.5_02
 	struct camsys_thread_entity* ynr_entity = (struct camsys_thread_entity *)arg;

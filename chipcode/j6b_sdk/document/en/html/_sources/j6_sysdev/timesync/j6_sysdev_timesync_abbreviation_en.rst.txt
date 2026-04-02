@@ -6,11 +6,11 @@ Abbreviations and Terminology
 +===========+====================================================+
 | GPS       | Global Positioning System                          |
 +-----------+----------------------------------------------------+
-| RTC       | Real\_Time Clock                                   |
+| RTC       | Real\-Time Clock                                   |
 +-----------+----------------------------------------------------+
-| PHC       | PTP hardware clock                                 |
+| PHC       | PTP Hardware Clock                                 |
 +-----------+----------------------------------------------------+
-| PTP       | precision time protocol                            |
+| PTP       | Precision Time Protocol                            |
 +-----------+----------------------------------------------------+
 | gPTP      | generalized Precision Time Protocol                |
 +-----------+----------------------------------------------------+
@@ -20,7 +20,7 @@ Abbreviations and Terminology
 +-----------+----------------------------------------------------+
 | CAN       | Controller Area Network                            |
 +-----------+----------------------------------------------------+
-| PPS       | Pulse Per Second                                   |
+| PPS       | Pulses Per Second                                  |
 +-----------+----------------------------------------------------+
 | NMEA      | National Marine Electronics Association            |
 +-----------+----------------------------------------------------+

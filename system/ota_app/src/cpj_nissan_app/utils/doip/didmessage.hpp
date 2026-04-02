@@ -286,82 +286,6 @@ public:
     Vector<UInt8> data{};
 };
 
-// F194
-class DID_F194_ReadAck : public DID_MessageBaseReadAck
-{
-public:
-    DID_F194_ReadAck() = delete;
-    explicit DID_F194_ReadAck(UInt32 counter)
-        : DID_MessageBaseReadAck{DID_F194}
-    {
-    }
-
-    Vector<UInt8> serialzeMsg() override
-    {
-        std::ignore = setValue(data);
-        return Serialzers::serialzeMsg();
-    }
-
-    Vector<UInt8> getPayload() override
-    {
-        std::ignore = setValue(data);
-        return UDSMessage::getPayload();
-    }
-
-public:
-    UInt8 data[DID_F194_SIZE] = {0};
-};
-
-// F195
-class DID_F195_ReadAck : public DID_MessageBaseReadAck
-{
-public:
-    DID_F195_ReadAck() = delete;
-    explicit DID_F195_ReadAck(UInt32 counter)
-        : DID_MessageBaseReadAck{DID_F195}
-    {
-    }
-
-    Vector<UInt8> serialzeMsg() override
-    {
-        std::ignore = setValue(data);
-        return Serialzers::serialzeMsg();
-    }
-
-    Vector<UInt8> getPayload() override
-    {
-        std::ignore = setValue(data);
-        return UDSMessage::getPayload();
-    }
-
-public:
-    UInt8 data[DID_F195_SIZE] = {0};
-};
-
-// Vehicle Manufacturer Spare Part Number Nissan - F012
-class DID_F012_VehicleManufacturerSparePartNumberNissanReadAck : public DID_MessageBaseReadAck
-{
-public:
-    DID_F012_VehicleManufacturerSparePartNumberNissanReadAck()
-        : DID_MessageBaseReadAck{DID_F012_VEHICLE_MANUFACTURER_SPARE_PART_NUMBER_N}
-    {
-    }
-
-    Vector<UInt8> serialzeMsg() override
-    {
-        std::ignore = setValue(data);
-        return Serialzers::serialzeMsg();
-    }
-
-    Vector<UInt8> getPayload() override
-    {
-        std::ignore = setValue(data);
-        return UDSMessage::getPayload();
-    }
-
-public:
-    UInt8 data[DID_F012_SIZE] = {0};
-};
 
 // FOTA Status - F0A0
 class DID_F0A0_FotaStatusReadAck : public DID_MessageBaseReadAck
@@ -399,18 +323,27 @@ public:
 
     Vector<UInt8> serialzeMsg() override
     {
-        std::ignore = setValue(data);
+        std::ignore = setValue(resumeIdentifier);
+        std::ignore = setValue(addressOrFileAndLengthFormatIdentifier);
+        std::ignore = setValue(memoryAddressOrFileInfo);
+        std::ignore = setValue(remainedSize);
         return Serialzers::serialzeMsg();
     }
 
     Vector<UInt8> getPayload() override
     {
-        std::ignore = setValue(data);
+        std::ignore = setValue(resumeIdentifier);
+        std::ignore = setValue(addressOrFileAndLengthFormatIdentifier);
+        std::ignore = setValue(memoryAddressOrFileInfo);
+        std::ignore = setValue(remainedSize);
         return UDSMessage::getPayload();
     }
 
 public:
-    UInt8 data[DID_F0A1_SIZE] = {0};
+    UInt8 resumeIdentifier{0};
+    UInt8 addressOrFileAndLengthFormatIdentifier{0x88};
+    UInt64 memoryAddressOrFileInfo{0};
+    UInt64 remainedSize{0};
 };
 
 // Flash Memory Bank Number - F0A2

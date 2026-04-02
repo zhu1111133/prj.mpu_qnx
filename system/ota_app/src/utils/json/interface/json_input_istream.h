@@ -21,6 +21,7 @@
 #include <istream>
 
 #include "json_input_interface.h"
+// PRQA S 2203, 3803 EOF # 2203 explicit cast; 3803 return value unused
 
 namespace bosch
 {
@@ -41,7 +42,8 @@ public:
      * @brief constructor
      */
     JsonInputIStream(std::istream& istream)
-        : m_istream(istream)
+        : JsonInputInterface{}
+        , m_istream{istream}
     {
         std::noskipws(m_istream);  // no skipping of whitespace !!
     }
@@ -50,7 +52,7 @@ public:
      * @param [in] c : Reference to character.
      * @return "true" if the character "c" is valid, false if the stream ends or an error occurred
      */
-    virtual bool getc_implementation(char& c) noexcept override
+    bool getc_implementation(char& c) noexcept final
     {
         try {
             if (m_istream.get(c)) {

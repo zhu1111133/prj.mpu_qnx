@@ -21,7 +21,7 @@ static int write_output_streams(MediaCodecTestContext *ctx, media_codec_buffer_t
 
 static int read_input_frames(MediaCodecTestContext *ctx, media_codec_buffer_t *inputBuffer)
 {
-	Int32 doRead = TRUE, doRewind = FALSE, ret = 0;
+	Int32 ret = 0;
 	Uint32 bufIdx = 0, srcIdx = 0;
 	void *bufPtr = NULL;
 	size_t bufSize = 0;
@@ -73,24 +73,10 @@ static int read_input_frames(MediaCodecTestContext *ctx, media_codec_buffer_t *i
 		bufSize = inputBuffer->vframe_buf.size;
 	}
 
-	if (doRead == FALSE) {
-		return ret;
+	ret = fread(bufPtr, 1, bufSize, ctx->inFile);
+	if ((ret <= 0) && (feof(ctx->inFile) == 0)) {
+		printf("Failed to read input file (size=%lu)\n", bufSize);
 	}
-
-	do {
-		ret = fread(bufPtr, 1, bufSize, ctx->inFile);
-		if ((ret <= 0) && (doRewind == FALSE) &&
-			(feof(ctx->inFile) == 0)) {
-			printf("Failed to read input file (size=%lu)\n", bufSize);
-		}
-
-		if (ret <= 0 && doRewind == TRUE) {
-			if(fseek(ctx->inFile, 0, SEEK_SET)) {
-				printf("Failed to rewind input file\n");
-				break;
-			}
-		}
-	} while (ret == 0 && doRewind == TRUE);
 
 	if (ctx->qpmap_enable) {
 		inputBuffer->vframe_buf.qp_map_valid = 1;
@@ -104,7 +90,7 @@ static int read_input_frames(MediaCodecTestContext *ctx, media_codec_buffer_t *i
 
 static int read_non_align_input_frames(MediaCodecTestContext *ctx, media_codec_buffer_t *inputBuffer)
 {
-	Int32 ret = 0, doRewind = FALSE;
+	Int32 ret = 0;
 	Uint32 bufIdx = 0, srcIdx = 0;
 	void *bufPtr = NULL;
 	size_t bufSize = 0, yOffset = 0, uvOffset = 0;
@@ -115,7 +101,6 @@ static int read_non_align_input_frames(MediaCodecTestContext *ctx, media_codec_b
 		return -1;
 	}
 
-	do {
 		if (ctx->context->video_enc_params.external_frame_buf) {
 			// release input buffer and take it as the new input buffer
 			for (bufIdx = 0; bufIdx < ctx->context->video_enc_params.frame_buf_count;
@@ -166,14 +151,6 @@ static int read_non_align_input_frames(MediaCodecTestContext *ctx, media_codec_b
 			printf("%s: Not support internal buffer.\n", __FUNCTION__);
 			return -1;
 		}
-
-		if (ret <= 0 && doRewind == TRUE) {
-			if(fseek(ctx->inFile, 0, SEEK_SET)) {
-				printf("Failed to rewind input file\n");
-				break;
-			}
-		}
-	} while (ret == 0 && doRewind == TRUE);
 
 	if (ctx->qpmap_enable) {
 		inputBuffer->vframe_buf.qp_map_valid = 1;
@@ -399,7 +376,13 @@ void do_poll_encoding(void *arg)
 		hb_mm_mc_release(context);
 		return;
 	}
-	pthread_create(&thread_id, NULL, (void* (*)(void*))do_poll_encoding_select, ctx);
+	ret = pthread_create(&thread_id, NULL, (void* (*)(void*))do_poll_encoding_select, ctx);
+	if (ret != 0) {
+		printf("%s: create ouptut process thread failed(%d).\n", __FUNCTION__, ret);
+		hb_mm_mc_stop(context);
+		hb_mm_mc_release(context);
+		return;
+	}
 
 	do {
 		// process input buffers
