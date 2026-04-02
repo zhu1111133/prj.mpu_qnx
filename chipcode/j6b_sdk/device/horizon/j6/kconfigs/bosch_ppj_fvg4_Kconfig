@@ -16,10 +16,8 @@ source "../../boschadpter/packages/ota/Kconfig"
 
 source "../../boschadpter/packages/secmanager/Kconfig"
 
-source "boschadpter/packages/ippc_app/Kconfig"
+source "../../boschadpter/packages/ippc_app/Kconfig"
 
-menu "dbg"
-=======
 source "../../boschadpter/packages/emmcdvtestapp/Kconfig"
 
 config HB_COMP_DBG
