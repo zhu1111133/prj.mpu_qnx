@@ -1,3 +1,6 @@
+#ifndef STATEMACHINEINOUTPROXY_HPP_INCLUDED
+#define STATEMACHINEINOUTPROXY_HPP_INCLUDED
+
 #include <string>
 #include <memory>
 #include <cstdint>
@@ -32,8 +35,10 @@ public:
     StateMachineInOutProxy& operator=(const StateMachineInOutProxy&) = delete;
 
     // Core API
-    bool setState(uint32_t f_targetState, std::chrono::milliseconds timeout = std::chrono::seconds(5));
+    bool setState(uint32_t f_targetState, std::chrono::milliseconds timeout = std::chrono::seconds(5)) const;
     bool getState(std::string& out_state, bool& out_inTransition);
     
     bool isConnected() const { return m_isConnected; }
 };
+
+#endif // STATEMACHINEINOUTPROXY_HPP_INCLUDED

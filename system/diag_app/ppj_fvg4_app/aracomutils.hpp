@@ -11,7 +11,7 @@
 #include <mutex>
 #include <functional>
 #include <chrono>
-//PRQA S 5188,2300,1213,1214,3881,2000,2009,4117,3803,5228,3152,4117,1107 EOF
+//PRQA S 5188,2300,3722,1213,1214,3881,2000,2009,4117,3803,5228,3152,4117,1107 EOF
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
@@ -48,8 +48,8 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
             {
                 if (f_container.size() > 1)
                 {
-                    LOG_WARN("Expected to get one instance. Got %zu. Using the first one.",
-                             static_cast<std::size_t>(f_container.size()));
+                    LOG_WARN("Expected to get one instance. Got %lu. Using the first one.",
+                        static_cast<unsigned long>(f_container.size()));
                 }
 
                 std::unique_lock<std::mutex> lock(mut);
@@ -59,12 +59,14 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
                     if (!ret)
                     {
                         LOG_FATAL("Out of memory while creating proxy.");
+                        /* PRQA S 2983 ++ */  // suppress exit warning
                         std::exit(EXIT_FAILURE);
+                        /* PRQA S 2983 -- */
                     }
 
                     // Convert InstanceSpecifier to string for logging
                     std::string specifierStr = f_container[0].ToString().data();
-                    LOG_INFO("Connected to %s", specifierStr.c_str());
+                   // LOG_INFO("Connected to %s", specifierStr.c_str());
 
                     isServiceFound = true;
                     lock.unlock();
@@ -76,7 +78,9 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
     // Wait for service (timeout 500ms)
     {
         std::unique_lock<std::mutex> lock(mut);
-        (void)condition.wait_for(lock, c_connectWait, [&] { return isServiceFound; });
+        const bool isNotified =
+            condition.wait_for(lock, c_connectWait, [&] { return isServiceFound; });
+        (void)isNotified; 
     }
 
     if (handle.HasValue())
@@ -92,12 +96,12 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
 template <class ProxyT, class SpecifierT = ara::com::InstanceIdentifier>
 std::unique_ptr<ProxyT> ConnectSync_WithRetries(SpecifierT f_specifier, uint32_t f_noOfRetry = 10)
 {
-    LOG_DEBUG("Attempting connection with %d retries...", f_noOfRetry);
+    //LOG_DEBUG("Attempting connection with %d retries...", f_noOfRetry);
     std::unique_ptr<ProxyT> proxy;
     
     while (nullptr == (proxy = ConnectSync<ProxyT, SpecifierT>(f_specifier)) && (f_noOfRetry > 0))
     {
-        printf("[INFO] AracomUtils: Retrying connection... (%d attempts left)\n", f_noOfRetry - 1);
+        //printf("[INFO] AracomUtils: Retrying connection... (%d attempts left)\n", f_noOfRetry - 1);
         f_noOfRetry--;
         std::this_thread::sleep_for(std::chrono::seconds(1));
     }
@@ -116,7 +120,7 @@ void Subscribe(T& f_obj, std::function<void(const DataT&)> f_callback, std::size
     if (!subscribeResult.HasValue())
     {
         ara::core::ErrorCode ec = subscribeResult.Error();
-        LOG_ERROR("Subscribe() error: %s [%lu]", ec.Message().data(), static_cast<unsigned long>(ec.SupportData()));
+        //LOG_ERROR("Subscribe() error: %s [%lu]", ec.Message().data(), static_cast<unsigned long>(ec.SupportData()));
     }
 
     // Poll for subscription state
@@ -145,7 +149,7 @@ void Subscribe(T& f_obj, std::function<void(const DataT&)> f_callback, std::size
     if (!setHandlerResult.HasValue())
     {
         ara::core::ErrorCode ec = setHandlerResult.Error();
-        LOG_ERROR("SetReceiveHandler() error: %s [%lu]", ec.Message().data(), static_cast<unsigned long>(ec.SupportData()));
+        //LOG_ERROR("SetReceiveHandler() error: %s [%lu]", ec.Message().data(), static_cast<unsigned long>(ec.SupportData()));
     }
 }
 

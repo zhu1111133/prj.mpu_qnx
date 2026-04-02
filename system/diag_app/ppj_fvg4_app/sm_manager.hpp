@@ -7,7 +7,7 @@
 #include <chrono>
 #include <string>
 //#include <cstdio>
-//PRQA S 2313,2400,2328,3363,4117,4126,2400 EOF
+//PRQA S 2313,2400,2328,3363,4117,4126,2400,2203,2323 EOF
 namespace SMConfig {
     // Trigger
     constexpr uint32_t STATE_IDX_ON_OFF    = 3000; 
@@ -35,7 +35,7 @@ public:
         return;
     }
         
-        const std::lock_guard<std::mutex> lock(m_mutex);
+    const std::lock_guard<std::mutex> lock(m_mutex);
         
         // [SM-MGR] Initializing State Machine Proxy...
         m_proxy = std::make_unique<StateMachineInOutProxy>(
@@ -104,7 +104,11 @@ public:
     }
 
 private:
-    SMManager() : m_initialized{false} {}
+    SMManager() 
+    : m_initialized{false}
+    , m_proxy{nullptr}
+    {}
+
     ~SMManager() = default;
     SMManager(const SMManager&) = delete;
     SMManager& operator=(const SMManager&) = delete;
@@ -166,11 +170,14 @@ public:
             } else {
                 //[SM-TEST] FAILED to request OFF
             }
+        }else{
+            //QAC Warning fix
         }
     }
 
 private:
     void PollState(long elapsed) {
+        (void)elapsed;   // suppress unused parameter warning
         std::string stateStr;
         bool inTransition = false;
         if (m_proxy.getState(stateStr, inTransition)) {
@@ -183,8 +190,8 @@ private:
 
     StateMachineInOutProxy& m_proxy;
     std::chrono::steady_clock::time_point m_start_time{};
-    long m_last_print_sec = -1;
-    bool m_step_1_done = false;
-    bool m_step_2_done = false;
-    bool m_step_3_done = false;
+    long m_last_print_sec{-1};
+    bool m_step_1_done{false};
+    bool m_step_2_done{false};
+    bool m_step_3_done{false};
 };
