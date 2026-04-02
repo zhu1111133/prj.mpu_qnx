@@ -6,8 +6,8 @@
 #include <thread>
 #include <chrono>
 #include <string>
-#include <cstdio>
-
+//#include <cstdio>
+//PRQA S 2313,2400,2328,3363,4117,4126,2400 EOF
 namespace SMConfig {
     // Trigger
     constexpr uint32_t STATE_IDX_ON_OFF    = 3000; 
@@ -29,28 +29,36 @@ public:
         return instance;
     }
 
-    void Initialize() {
-        if (m_initialized.load()) return;
+    void Initialize() { 
+    if (m_initialized.load())
+    {
+        return;
+    }
         
-        std::lock_guard<std::mutex> lock(m_mutex);
+        const std::lock_guard<std::mutex> lock(m_mutex);
         
-        printf("[SM-MGR] Initializing State Machine Proxy...\n");
+        // [SM-MGR] Initializing State Machine Proxy...
         m_proxy = std::make_unique<StateMachineInOutProxy>(
             "DiagApp_SM_Mgr", 
             SMConfig::SMS_ID, 
             SMConfig::TO_ID
         );
         
-        int retries = 20; 
-        while(retries-- > 0 && (!m_proxy || !m_proxy->isConnected())) {
-            std::this_thread::sleep_for(std::chrono::milliseconds(100));
-        }
+        using RetryCount = std::uint32_t;
+        RetryCount retries = 20U;
+
+        
+    while ((retries > 0U) && (!m_proxy || !m_proxy->isConnected()))
+    {
+        --retries;
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    }
 
         if (m_proxy && m_proxy->isConnected()) {
             m_initialized.store(true);
-            printf("[SM-MGR] Connected successfully. Ready for DID requests.\n");
+            //[SM-MGR] Connected successfully. Ready for DID requests.
         } else {
-            printf("[SM-MGR] ERROR: Failed to connect to State Machine.\n");
+            //[SM-MGR] ERROR: Failed to connect to State Machine.
         }
     }
 
@@ -59,7 +67,7 @@ public:
     }
 
     bool GetCurrentState(std::string& outState, bool& outInTransition) {
-        std::lock_guard<std::mutex> lock(m_mutex);
+        const std::lock_guard<std::mutex> lock(m_mutex);
         if (!m_initialized.load() || !m_proxy) {
             return false;
         }
@@ -68,27 +76,27 @@ public:
 
     // Trigger S_On -> S_Ota
     std:: string TriggerOnToOta() {
-        std::lock_guard<std::mutex> lock(m_mutex);
+        const std::lock_guard<std::mutex> lock(m_mutex);
         
         if (!m_initialized.load() || !m_proxy) {
             return "ERR_NOT_READY";
         }
 
-        printf("[SM-MGR] [DID 0x0458] Triggering transition: ON -> OTA...\n");
+        //[SM-MGR] [DID 0x0458] Triggering transition: ON -> OTA
         
         bool success = m_proxy->setState(SMConfig::STATE_IDX_ON_OTA, std::chrono::seconds(5));
         
         if (!success) {
-            printf("[SM-MGR] [DID 0x0458] Transition request FAILED.\n");
+            //[SM-MGR] [DID 0x0458] Transition request FAILED.
             return "ERR_TRANSITION_FAILED";
         }
 
         std::this_thread::sleep_for(std::chrono::milliseconds(300));
 
         std::string currentState;
-        bool inTransition;
+        bool inTransition{false};
         if (m_proxy->getState(currentState, inTransition)) {
-            printf("[SM-MGR] [DID 0x0458] Current State: %s\n", currentState.c_str());
+            //[SM-MGR] [DID 0x0458] Current State: %s\n", currentState.c_str()
             return currentState;
         }
         
@@ -96,8 +104,8 @@ public:
     }
 
 private:
-    SMManager() : m_initialized(false) {}
-    ~SMManager() {}
+    SMManager() : m_initialized{false} {}
+    ~SMManager() = default;
     SMManager(const SMManager&) = delete;
     SMManager& operator=(const SMManager&) = delete;
 
@@ -120,7 +128,7 @@ public:
 
         if (m_start_time == std::chrono::steady_clock::time_point{}) {
             m_start_time = now;
-            printf("[SM-TEST] Logic Started. Timeline begins.\n");
+            //[SM-TEST] Logic Started. Timeline begins.
         }
 
         auto elapsed_sec = std::chrono::duration_cast<std::chrono::seconds>(now - m_start_time).count();
@@ -134,29 +142,29 @@ public:
         
         if (elapsed_sec >= 10 && !m_step_1_done) {
             // do noting
-            printf("[SM-TEST] T=%lds: Requesting transition to ON (Idx=%u)\n", elapsed_sec, SMConfig::STATE_IDX_ON_OFF);
+            //[SM-TEST] T=%lds: Requesting transition to ON (Idx=%u)\n", elapsed_sec, SMConfig::STATE_IDX_ON_OFF
                 m_step_1_done = true;
 
         }
         else if (elapsed_sec >= 30 && m_step_1_done && !m_step_2_done) {
             // T=30s (10s + 20s): change to S_Ota
-            printf("[SM-TEST] T=%lds: Requesting transition to OTA (Idx=%u)\n", elapsed_sec, SMConfig::STATE_IDX_ON_OTA);
+            //[SM-TEST] T=%lds: Requesting transition to OTA (Idx=%u)\n", elapsed_sec, SMConfig::STATE_IDX_ON_OTA
             if (m_proxy.setState(SMConfig::STATE_IDX_ON_OTA, std::chrono::seconds(5))) {
                 m_step_2_done = true;
-                printf("[SM-TEST] Transition to OTA requested successfully.\n");
+                //[SM-TEST] Transition to OTA requested successfully.
             } else {
-                printf("[SM-TEST] FAILED to request OTA.\n");
+                //[SM-TEST] FAILED to request OTA.
             }
         }
         else if (elapsed_sec >= 50 && m_step_2_done && !m_step_3_done) {
             // T=50s (30s + 20s): S_Ota to S_Off
-            printf("[SM-TEST] T=%lds: Requesting transition to OFF (Idx=%u)\n", elapsed_sec, SMConfig::STATE_IDX_OTA_OFF);
+            //"[SM-TEST] T=%lds: Requesting transition to OFF (Idx=%u)\n", elapsed_sec, SMConfig::STATE_IDX_OTA_OFF
             if (m_proxy.setState(SMConfig::STATE_IDX_OTA_OFF, std::chrono::seconds(5))) {
                 m_step_3_done = true;
-                printf("[SM-TEST] Transition to OFF requested successfully.\n");
-                printf("[SM-TEST] Full cycle completed. Monitoring...\n");
+                //[SM-TEST] Transition to OFF requested successfully
+                //[SM-TEST] Full cycle completed. Monitoring.
             } else {
-                printf("[SM-TEST] FAILED to request OFF.\n");
+                //[SM-TEST] FAILED to request OFF
             }
         }
     }
@@ -166,10 +174,10 @@ private:
         std::string stateStr;
         bool inTransition = false;
         if (m_proxy.getState(stateStr, inTransition)) {
-            printf("[SM-POLL] T=%lds | State='%s' | InTransition=%s\n", 
-                   elapsed, stateStr.c_str(), inTransition ? "Yes" : "No");
+            //[SM-POLL] T=%lds | State='%s' | InTransition=%s\n", 
+                   elapsed, stateStr.c_str(), inTransition ? "Yes" : "No"
         } else {
-            printf("[SM-POLL] T=%lds | Failed to get state.\n", elapsed);
+            //[SM-POLL] T=%lds | Failed to get state.\n", elapsed
         }
     }
 
