@@ -312,6 +312,32 @@ private:
     StateType m_nissanState{StateType::kIdle};
 };
 
+class NissanForceSetStateReq : public MessageNissan
+{
+public:
+    explicit NissanForceSetStateReq(StateType targetState)
+        : MessageNissan{MessageInfo(MsgType::kPrcReq, MsgId::kNissanForceSetState)}
+        , m_targetState{targetState}
+    {
+    }
+    StateType getTargetState() const { return m_targetState; }
+private:
+    StateType m_targetState{StateType::kIdle};
+};
+
+class NissanForceSetStateRes : public MessageNissan
+{
+public:
+    explicit NissanForceSetStateRes(Bool result)
+        : MessageNissan{MessageInfo(MsgType::kPrcRes, MsgId::kNissanForceSetState)}
+        , m_result{result}
+    {
+    }
+    Bool getResult() const { return m_result; }
+private:
+    Bool m_result{true};
+};
+
 class VehicleConditionCheckOutput
 {
 public:

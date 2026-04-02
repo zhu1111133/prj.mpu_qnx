@@ -113,13 +113,21 @@ public:
     void resetTransferDataCounter();
     void diagInstallationProgressandResultObtainingInd(Message& msg);
     void diagFOTAStatusChangeCallback(Message& msg);
-    void diagkNissanGetStateCallback(Message& msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
 
     void diagFF01ProgramDependenceCheckRes(Message& msg);
     void kDiagVehicleStatusCheckCallback(Message& msg);
     void diagFOTAStatusVehicleConditionCheckRes(Message& msg);
+    void nissanFotaSessionRes(Message& msg);
+    void nissanBackToIdleRes(Message& msg);
+    void nissanChangeToCopyingRes(Message& msg);
+    void nissanActivationCompleteRes(Message& msg);
+    void nissanSwitchRes(Message& msg);
+
+    enum class NissanReqType : UInt8 {FotaSession, BackToIdle, ChangeToCopyingInProgress, ActivationComplete, Switch};
+    std::map<SeqId, NissanReqType> seqidToNissanReqMap{};
+
     enum class GetVehicleStatusSrcReqType : UInt8 {RID_FF01, FOTA_STATUS_CHANGE};
     std::map<SeqId, GetVehicleStatusSrcReqType> seqidToGetVehicleStatusSrcReqMap{};
 
@@ -151,7 +159,6 @@ public:
     std::map<SeqId, SrcReqType> seqidToSrcReqMap{};
 
     void setDiagSession(UInt8 input);
-    DiagFOTAStatus::DiagFOTAStatusDef getLastFOTAStatus();
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
@@ -165,6 +172,12 @@ private:
     UInt16 getTransferDataTotalResetCounter() const;
     void incTransferDataTotalResetCounter();
     Bool judgeDiagTransmittingDataSequence(UInt8 seq);
+    Bool sendNissanReqAndWait(std::unique_ptr<Message>&& msgPtr, NissanReqType reqType, UInt32 timeoutMs = 1000U);
+    void handleNissanTransitionRes(SeqId seqId,
+                                   NissanReqType expectedReqType,
+                                   Bool success,
+                                   DiagFOTAStatus::DiagFOTAStatusDef targetStatus,
+                                   const Char* reqName);
     void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
     DoPromiseType&& safeMapAt(SeqId seqId);
     void safeMapErase(SeqId seqId);

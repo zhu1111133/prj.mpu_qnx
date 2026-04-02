@@ -154,6 +154,7 @@ enum class MsgId : UInt16
 
     // Nissan other message id
     kGetFOTAStatus = 0x009b,
+    kNissanForceSetState = 0x009c,
 
     /// VehiclePackageManagement 0x1---
     ///  Method                  0x10--
