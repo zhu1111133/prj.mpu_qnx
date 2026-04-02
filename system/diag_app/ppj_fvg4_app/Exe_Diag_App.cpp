@@ -192,7 +192,8 @@ bool IsOtaUpdateRequested(void)
             buf[strcspn(buf, "\r\n")] = '\0';
             //PRQA S 5029, 5223, 2839, 2956 --
 
-            if (strcmp(buf, "FDE8") == 0)
+            constexpr std::size_t CMD_LEN = 4U;
+            if (std::strncmp(buf, "FDE8", CMD_LEN) == 0)
             {
                 flag = true;
             }

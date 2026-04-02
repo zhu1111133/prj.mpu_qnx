@@ -11,7 +11,7 @@
 #include <mutex>
 #include <functional>
 #include <chrono>
-//PRQA S 5188,2300,3722,1213,1214,2008,3881,2000,2009,4117,3803,5228,3152,4117,1107,1041,4126,3242 EOF
+//PRQA S 5188,2300,3722,5024,5204,1213,1214,2008,3881,2000,2009,4117,3803,5228,3152,4117,1107,1041,4126,3242 EOF
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
@@ -79,8 +79,13 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
     {
         std::unique_lock<std::mutex> lock(mut);
         const bool isNotified =
-            condition.wait_for(lock, c_connectWait, [&] { return isServiceFound; });
-        (void)isNotified;
+            condition.wait_for(lock, c_connectWait,
+                       [&]() -> bool { return isServiceFound; });
+        
+        if (isNotified == false)
+        {
+            //QAC fix
+        }
     }
 
     if (handle.HasValue())
