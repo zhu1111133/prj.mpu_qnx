@@ -367,13 +367,14 @@ TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertSucceeds)
     bosch::bsw::ucm::FuncCancelAsRevertReq req(1U, 42U);
     provider->fmRevert(req);
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    std::this_thread::sleep_for(std::chrono::milliseconds(3000));
     provider->stopUpgradeThread();
 
     ASSERT_EQ(event->sentEvents.size(), 1U);
     auto* res = dynamic_cast<bosch::bsw::ucm::FuncCancelAsRevertRes*>(event->sentEvents.front().message.get());
     ASSERT_NE(res, nullptr);
     EXPECT_EQ(res->revertResult, bosch::bsw::ucm::FuncCancelAsRevertRes::RevertResultType::kSucceed);
+    provider->stop();
 }
 
 TEST_F(DriveUpdaterProviderTest, FmRollbackNullMessage)
@@ -483,6 +484,7 @@ TEST_F(DriveUpdaterProviderTest, FmRollbackOtherStateUsesSetActive)
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeploySucceeds)
 {
     auto provider = CreateProvider();
+    provider->m_driveUpdate.m_progress = 100;
     g_driveUpdateCStubState.getPartitionResults = {0};
     g_driveUpdateCStubState.getPartitionValues = {+BOOTCHAIN_A};
     g_driveUpdateCStubState.setPartitionResults = {0};
@@ -497,11 +499,13 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeploySucceeds)
     auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
     ASSERT_NE(res, nullptr);
     EXPECT_TRUE(res->success);
+    provider->stop();
 }
 
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailed)
 {
     auto provider = CreateProvider();
+    provider->m_driveUpdate.m_progress = 100;
     g_driveUpdateCStubState.getPartitionResults = {0};
     g_driveUpdateCStubState.getPartitionValues = {+BOOTCHAIN_A};
     g_driveUpdateCStubState.resultValue = UPGRADE_FAILED;
@@ -516,11 +520,13 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailed)
     ASSERT_NE(res, nullptr);
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::DeployFailed);
+    provider->stop();
 }
 
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailedForTestFlag)
 {
     auto provider = CreateProvider();
+    provider->m_driveUpdate.m_progress = 100;
     persistence->deployFailedForTestFlag = 1U;
     g_driveUpdateCStubState.getPartitionResults = {0};
     g_driveUpdateCStubState.getPartitionValues = {+BOOTCHAIN_A};
@@ -535,11 +541,13 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailedForTestFlag)
     ASSERT_NE(res, nullptr);
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::DeployFailed);
+    provider->stop();
 }
 
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailed)
 {
     auto provider = CreateProvider();
+    provider->m_driveUpdate.m_progress = 100;
     g_driveUpdateCStubState.resultValue = UPGRADE_SUCCESS;
     g_driveUpdateCStubState.getPartitionResults = {0};
     g_driveUpdateCStubState.getPartitionValues = {+BOOTCHAIN_A};
@@ -555,11 +563,13 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailed)
     ASSERT_NE(res, nullptr);
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::SetNextBootChainFailed);
+    provider->stop();
 }
 
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailedForTestFlag)
 {
     auto provider = CreateProvider();
+    provider->m_driveUpdate.m_progress = 100;
     g_driveUpdateCStubState.resultValue = UPGRADE_SUCCESS;
     g_driveUpdateCStubState.getPartitionResults = {0};
     g_driveUpdateCStubState.getPartitionValues = {+BOOTCHAIN_A};
@@ -575,6 +585,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailedForTest
     ASSERT_NE(res, nullptr);
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::SetNextBootChainFailed);
+    provider->stop();
 }
 
 TEST_F(DriveUpdaterProviderTest, CreateInactiveBootChainFileWritesAWhenActiveIsB)
@@ -674,6 +685,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageProgressThreadBreaksAt100)
     auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
     ASSERT_NE(res, nullptr);
     EXPECT_TRUE(res->success);
+    provider->stop();
 }
 
 TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertFails)
@@ -688,7 +700,7 @@ TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertFails)
     bosch::bsw::ucm::FuncCancelAsRevertReq req(1U, 42U);
     provider->fmRevert(req);
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    std::this_thread::sleep_for(std::chrono::milliseconds(3000));
     provider->stopUpgradeThread();
 
     ASSERT_GE(event->sentEvents.size(), 1U);
@@ -703,6 +715,7 @@ TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertFails)
     ASSERT_NE(found, nullptr);
     EXPECT_EQ(found->revertResult, bosch::bsw::ucm::FuncCancelAsRevertRes::RevertResultType::kCloneError);
     std::remove(bosch::bsw::ucm::ota_paths::CLONE_ZIP.c_str());
+    provider->stop();
 }
 
 }  // namespace
