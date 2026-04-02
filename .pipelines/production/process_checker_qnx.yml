@@ -69,7 +69,7 @@ stages:
     jobs:
       - job: check_requirement_link
         displayName: 'Check Requirement link'
-        pool: onsite_ci_agents_linux
+        pool: $(on_prem_pool)
         container: default_image
         steps:
           - script: |

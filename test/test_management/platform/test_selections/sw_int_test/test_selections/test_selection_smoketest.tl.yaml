@@ -10,7 +10,3 @@ test_selection_id: TEST_SELECTION_Smoke_Test
 test_suites:
   - id: TEST_SUITE_FAST_Smoke_Test
 
-taco_parameters:
-  hw_sample: "MPC3_CP3_B2_V3H2.1"
-  sw_iteration: "FVE0090_v19.0_evomono_eb2_release"
-  rbs_commit_id: "4c26540aca4"
