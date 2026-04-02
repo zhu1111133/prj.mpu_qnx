@@ -197,7 +197,7 @@ Replay Protected Memory Block
 .. req-sw:: RPMB Partition Usage for Security Data Storage
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_01
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
@@ -213,7 +213,7 @@ Replay Protected Memory Block
 .. req-sw:: Key Injection Access Control via UDS Service
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_02
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
@@ -229,7 +229,7 @@ Replay Protected Memory Block
 .. req-sw:: RPMB Data Encryption
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_03
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
@@ -244,7 +244,7 @@ Replay Protected Memory Block
 .. req-sw:: RPMB Data Integrity
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_04
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
@@ -254,12 +254,12 @@ Replay Protected Memory Block
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   RPMB shall use symmetric key authentication HMAC- SHA256 to ensure the authenticity and integrity of the data.
+   RPMB shall use symmetric key authentication HMAC-SHA256 to ensure the authenticity and integrity of the data.
 
 .. req-sw:: RPMB Secure Storage Path Convention
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_05
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_507473
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
@@ -277,13 +277,14 @@ Key Injection Application
 .. req-sw:: Key Injection Request Routing via IPC
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_06
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: Review
-   :da_verification_criteria: Review that the key inject application uses IPC Instance 3 during key injection sequence and verify that the MCU sends on Channel 0 and the MPU responds on Channel 1.
+   :da_test_platform: Debugger_HoL
+   :da_verification_criteria: 1. Send UDS command 31| 01| F1EC| KeyPayload service to inject the key and 31| 03| F1EC to check the status of injected key.
+                              2. Observe the trace prints (IPC instance and channel)
    :da_cfr_index: Low
    :da_req_category: REQ
 
@@ -292,13 +293,14 @@ Key Injection Application
 .. req-sw:: Key Injection Response Routing via IPC
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_07
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: Review
-   :da_verification_criteria: Review that the key inject application uses IPC Instance 3 during key injection sequence and verify that the MCU sends on Channel 0 and the MPU responds on Channel 1.
+   :da_test_platform: Debugger_HoL
+   :da_verification_criteria: 1. Send UDS command 31| 01| F1EC| KeyPayload service to inject the key and 31| 03| F1EC to check the status of injected key.
+                              2. Observe the trace prints (IPC instance and channel)
    :da_cfr_index: Low
    :da_req_category: REQ
    
@@ -307,17 +309,18 @@ Key Injection Application
 .. req-sw:: IPC Background Polling Thread
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_08
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: Debugger_SoL
-   :da_verification_criteria: Unit test ReadIPCdataPerEachcycle_sec function.
+   :da_test_platform: BSW_HoL, Debugger_SoL
+   :da_verification_criteria: 1. Disable the key inject application via SSH and trigger UDS service 0x31 RID 0xF1EC. Since the application is unavailable, key injection request is rejected (NRC 0x10 - General Reject is received)
+                              2. Unit test ReadIPCdataPerEachcycle_sec function.
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   The Key Injection application shall launch a dedicated background thread after IPC channel initialisation to handle the incoming IPC key injection request.
+   The Key Injection application shall launch a dedicated background thread after IPC channel initialization to handle the incoming IPC key injection request.
 
 Functional Behaviour
 -------------------------------
@@ -325,7 +328,7 @@ Functional Behaviour
 .. req-sw:: Key Payload Structure
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_09
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
@@ -340,7 +343,7 @@ Functional Behaviour
 .. req-sw:: Subfunction 01 — Key Injection Initialisation
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_10
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
@@ -356,14 +359,14 @@ Functional Behaviour
 .. req-sw:: Key ID Validation
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_11
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: BSW_HoL, Debugger_SoL
    :da_verification_criteria: 1. Send UDS command 31| 01| F1EC| KeyPayload service to inject the key, with keyid in keypayload not matching any key ID in Key List. 71| 01| F1EC| 31| 01 is received as response.
-                              1. Unit test InitKeyInjection function for condition in (1.) and check the return value, it should be E_KEYID_INVALID.
+                              2. Unit test InitKeyInjection function for condition in (1.) and check the return value, it should be E_KEYID_INVALID.
    :da_cfr_index: Low
    :da_req_category: REQ
 
@@ -372,7 +375,7 @@ Functional Behaviour
 .. req-sw:: Key Length Validation
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_12
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
@@ -388,7 +391,7 @@ Functional Behaviour
 .. req-sw:: Key Initialization Validation
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_15
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
@@ -405,13 +408,14 @@ Functional Behaviour
 .. req-sw:: Subfunction 01 — Key Injection Execution After Successful Init
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_19
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: Debugger_SoL
-   :da_verification_criteria: Unit test ``InjectKeyIntoRPMB`` function.
+   :da_test_platform: Debugger_SoL, Debugger_HoL
+   :da_verification_criteria: 1. Unit test ``InjectKeyIntoRPMB`` function.
+                              2. Modify the return value of InitKeyInjection function and verify that the keys are not injected into RPMB.
    :da_cfr_index: Low
    :da_req_category: REQ
 
@@ -420,7 +424,7 @@ Functional Behaviour
 .. req-sw:: Key Store Error Code Mapping
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_17
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
@@ -435,7 +439,7 @@ Functional Behaviour
 .. req-sw:: Subfunction 03 — Injection Result Query
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_20
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment:
    :da_safety_relevance: NO
    :da_security_relevance: YES
@@ -452,7 +456,7 @@ Functional Behaviour
 .. req-sw:: Key injection IPC response message format
   :id: REQ_SW_FV_SEC_RPMB_KEY_INJECTION_05
   :da_safety_integrity: QM
-  :derives: 
+  :derives: CB_507472, CB_507471, CB_276406, CB_507473
   :da_general_comment: 
   :da_safety_relevance: NO
   :da_security_relevance: YES
