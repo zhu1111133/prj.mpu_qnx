@@ -49,7 +49,6 @@
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 /* PRQA S 1509 EOF # Independent process in multi-process architecture design */
-/* PRQA S 1723 EOF # Logging macro creates static context for efficiency */
 namespace Executable
 {
 extern "C" {
@@ -106,6 +105,7 @@ using bosch::bsw::String;
 using bosch::bsw::UInt16;
 using bosch::bsw::UInt32;
 
+// PRQA S 1509 EOF # Separate executable target; multiple 'main' definitions are in independent binaries, not linked together
 // PRQA S 1510 EOF # RB_DEVIATION_PJ-W3_rcma_1510
 // PRQA S 2427 EOF # RB_DEVIATION_PJ-W3_qacpp_2427
 int main(int argc, char* argv[])
@@ -173,6 +173,7 @@ int main(int argc, char* argv[])
             const LogLevel level = static_cast<LogLevel>(OtaPersistence::getLogLevel(araPersistence, static_cast<UInt16>(LogLevel::LDebug)));
             logger->setLevel(level);
 
+            // PRQA S 1723 EOF # RB_DEVIATION_PJ-W3_qacpp_1723
             // use error log for printing out these info in mpfileChannel
             Log_Error(logger) << "***********************************************************************";
             Log_Error(logger) << bosch::bsw::ucmm::project_buildid();

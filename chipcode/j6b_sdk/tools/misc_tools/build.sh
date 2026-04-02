@@ -15,6 +15,7 @@ function mk_fpt
 		mkdir ${PRODUCT_IMAGE_DIR}/provision_tool
 	fi
 	cp ${SRC_PATH}/provision_tool/provision_tool/*.bat ${PRODUCT_IMAGE_DIR}/provision_tool/
+	cp ${SRC_PATH}/provision_tool/provision_tool/provision.sh ${HR_TOP_DIR}/install/aarch64le/bin/
 	cp ${SRC_PATH}/provision_tool/provision_tool/dh-robotics-winusb.zip ${PRODUCT_IMAGE_DIR}/provision_tool/
 	cp -rf ${SRC_PATH}/provision_tool/efusemap_parse_tool ${PRODUCT_IMAGE_DIR}/provision_tool/
 	cp ${PART_CRYPT_KEY_PATH}/efuse/* ${PRODUCT_IMAGE_DIR}/provision_tool/

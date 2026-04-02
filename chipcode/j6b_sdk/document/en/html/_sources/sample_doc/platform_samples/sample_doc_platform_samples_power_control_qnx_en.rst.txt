@@ -1,4 +1,4 @@
-power management sample
+Power Management Sample
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Function Overview
@@ -42,13 +42,15 @@ Please refer to the related code in ``Service/Cmd_Utility/power_sample_cmd/src/P
         uint32 mainstatus = 0;
         uint32 try_time = 0;
 
+
         if (onoff == 0) {
             // Power down main domain
-            Pmu_PerformMainDomainOff();
+            hb_PM_RequestSt(MAINSTATE_OFF_ST);
         } else {
             // Power up main domain
-            Pmu_PerformMainDomainOn();
+            hb_PM_RequestSt(MAINSTATE_ON_ST);
         }
+
 
         // Power off the main domain
         // Perform status queries for a period of time
@@ -127,16 +129,19 @@ Please refer to the related code in ``Service/Cmd_Utility/power_sample_cmd/src/P
 MCU Power Control Interface and Commands for Acore
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+
 .. code:: c
 
     // Required header file
-    #include "Pmu.h"
+    #include "Power_Manager_Cust.h"
 
     // Power off Acore
-    Std_ReturnType Pmu_PerformMainDomainOff(void);
+    hb_PM_RequestSt(MAINSTATE_OFF_ST);
 
     // Power on Acore
-    Std_ReturnType Pmu_PerformMainDomainOn(void);
+    hb_PM_RequestSt(MAINSTATE_ON_ST);
+
+
 
 In the Horizon release, the following commands can be used:
 
@@ -221,9 +226,12 @@ After calling the corresponding interface, both MCU and Acore are powered off, a
 Full power-down interface description
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+
 .. code:: c
 
     // Header files to be included
-    #include "SystemPower.h"
+    #include "Power_Manager_Cust.h"
 
-    Std_ReturnType SysPower_Shutdown(void);
+    hb_PM_RequestSt(SYSSTATE_SHUTDOWN_ST);
+
+

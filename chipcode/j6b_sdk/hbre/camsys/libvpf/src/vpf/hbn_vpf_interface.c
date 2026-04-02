@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2020 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
 /**
  * @file: hbn_vpf_interface.c
  * @
@@ -377,7 +383,7 @@ hobot_status hbn_vnode_open(hb_vnode_type vnode_type, uint32_t hw_id, int32_t ct
 	vnode->ctx_id = ctx_id;
 	vnode->vnode_type = vnode_type;
 	clock_gettime(CLOCK_MONOTONIC_RAW, &vnode->init_timestamps);
-	pthread_mutex_init(&vnode->lock, NULL);
+	(void)pthread_mutex_init(&vnode->lock, NULL);
 	vnode->ref_cnt = 0;
 	magic_fd = vnode_alloc_magic_fd(vnode);
 	if (magic_fd < 0) {
@@ -3548,9 +3554,9 @@ hobot_status hbn_vflow_create(hbn_vflow_handle_t *vflow_fd)
 	}
 	memset(vflow, 0, sizeof(vflow_entity_t));
 	clock_gettime(CLOCK_MONOTONIC_RAW, &vflow->init_timestamps);
-	pthread_mutex_init(&vflow->lock, NULL);
+	(void)pthread_mutex_init(&vflow->lock, NULL);
 
-	snprintf(name, sizeof(name), "/dev/flow");
+	(void)snprintf(name, sizeof(name), "/dev/flow");
 	vflow->fd = vpf_node_open(name);
 	if (vflow->fd < 0) {
 		ret = -HBN_STATUS_FLOW_UNEXIST;
@@ -3789,7 +3795,7 @@ hobot_status hbn_vflow_get_id(hbn_vflow_handle_t vflow_fd)
 hobot_status hbn_vflow_add_vnode(hbn_vflow_handle_t vflow_fd, hbn_vnode_handle_t vnode_fd)
 {
 	int32_t ret = 0;
-	int32_t module_id, config_id;
+	uint32_t module_id, config_id;
 	vflow_entity_t *vflow;
 	vnode_entity_t *vnode;
 
@@ -3808,8 +3814,8 @@ hobot_status hbn_vflow_add_vnode(hbn_vflow_handle_t vflow_fd, hbn_vnode_handle_t
 		return ret;
 	}
 
-	config_id = vnode->config_id;
-	if (config_id >= (int32_t)HBN_MAX_VNODE_CONFIG) {
+	config_id = (uint32_t)vnode->config_id;
+	if (config_id >= HBN_MAX_VNODE_CONFIG) {
 		ret = -HBN_STATUS_WRONG_CONFIG_ID;
 		vpf_err("%s ctx %d wrong config id %d %s %s\n", vnode->name, vnode->ctx_id, vnode->config_id,
 			vpf_err_type(ret), vpf_err_info(ret));
@@ -3832,7 +3838,7 @@ hobot_status hbn_vflow_add_vnode(hbn_vflow_handle_t vflow_fd, hbn_vnode_handle_t
 	}
 	vnode_atomic_add_refcnt(vnode);
 	vnode->vflow = vflow;
-	module_id = vnode_type_cov_module_id(vnode->vnode_type);
+	module_id = (uint32_t)vnode_type_cov_module_id(vnode->vnode_type);
 	vflow->vnode[module_id][config_id] = vnode;
 
 	vpf_log("[S%d] vflow[%d][%d] %s done\n", vflow->flow_id, module_id, config_id, vnode->name);
@@ -3865,7 +3871,7 @@ hobot_status hbn_vflow_add_vnode(hbn_vflow_handle_t vflow_fd, hbn_vnode_handle_t
 hobot_status hbn_vflow_del_vnode(hbn_vflow_handle_t vflow_fd, hbn_vnode_handle_t vnode_fd)
 {
 	int32_t ret = 0;
-	int32_t module_id, config_id;
+	uint32_t module_id, config_id;
 	vflow_entity_t *vflow;
 	vnode_entity_t *vnode;
 
@@ -3884,8 +3890,8 @@ hobot_status hbn_vflow_del_vnode(hbn_vflow_handle_t vflow_fd, hbn_vnode_handle_t
 		return ret;
 	}
 
-	config_id = vnode->config_id;
-	if (config_id >= (int32_t)HBN_MAX_VNODE_CONFIG) {
+	config_id = (uint32_t)vnode->config_id;
+	if (config_id >= HBN_MAX_VNODE_CONFIG) {
 		ret = -HBN_STATUS_WRONG_CONFIG_ID;
 		vpf_err("%s ctx %d wrong config id %d %s %s\n", vnode->name, vnode->ctx_id, vnode->config_id,
 			vpf_err_type(ret), vpf_err_info(ret));
@@ -3908,7 +3914,7 @@ hobot_status hbn_vflow_del_vnode(hbn_vflow_handle_t vflow_fd, hbn_vnode_handle_t
 	}
 	vnode_atomic_dec_refcnt(vnode);
 	vnode->vflow = NULL;
-	module_id = vnode_type_cov_module_id(vnode->vnode_type);
+	module_id = (uint32_t)vnode_type_cov_module_id(vnode->vnode_type);
 	vflow->vnode[module_id][config_id] = NULL;
 
 	vpf_log("[S%d] vflow[%d][%d] %s done\n", vflow->flow_id, module_id, config_id, vnode->name);

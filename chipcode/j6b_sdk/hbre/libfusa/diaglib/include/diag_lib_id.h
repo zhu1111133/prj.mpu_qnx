@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*
  * Horizon Robotics
  *
@@ -5,10 +6,7 @@
  *  All rights reserved.
  *  Author: zhe01.zhang<zhe01.zhang@horizon.cc>
  *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
+ * SPDX-License-Identifier: LicenseRef-HorizonRobotics-Proprietary
  */
 #ifndef __DIAG_LIB_ID_H_
 #define __DIAG_LIB_ID_H_
@@ -1070,7 +1068,8 @@ typedef enum {
     ModuleId_Bdisolation5,      /*923 Don't change this enum!!!*/
     ModuleId_Bdisolation6,      /*924 Don't change this enum!!!*/
     ModuleId_Bdisolation7,      /*925 Don't change this enum!!!*/
-    ModuleId_Max      = 926,    /*926 Don't change this enum!!!*/
+    ModuleId_Sw_AppInitrc0,       /*926 For Initrc */
+    ModuleId_Max,               /*927 Don't change this enum!!!*/
     ModuleDiag_KernelMax = 0x0FFF,
     ALL_ModuleIdMax = 0xFFFF,
 }Hobot_ModuleId;

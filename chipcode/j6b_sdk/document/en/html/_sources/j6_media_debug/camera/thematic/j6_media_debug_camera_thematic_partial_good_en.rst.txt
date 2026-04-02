@@ -193,7 +193,7 @@ Changes to New Module Supports
 - New Version (modifications in the deserializer driver with sensor configurations using `std` suffix):
   |image2|
 
-  For example, in the deserializer MAX96712, the `max96712_link_enable` is added. If the link lock check fails, restore the opertion that the link enables register to its previous value.
+  For example, in the deserializer MAX96712, the `max96712_link_enable` is added. If the link lock check fails, restore the operation that the link enabled register to its previous value.
 
 Test Methods
 ----------------------
@@ -205,16 +205,9 @@ Test Methods
 
   Add a reset (recovery) mechanism to the above faulty startup case, then connect the 1 channel of X3C after the system starts running to see if it can resume streaming.
 
-Notes
-----------------------
-
 
 .. |image0| image:: media_en/image110.png
-   :width: 7in
-   :height: 5in
+
 .. |image1| image:: media_en/image111.png
-   :width: 6in
-   :height: 6in
+
 .. |image2| image:: media_en/image112.png
-   :width: 6in
-   :height: 6in

@@ -58,7 +58,18 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagResumeHandler::transferFile(UDS_3
     STUB;
     Promise<UDS_38_RequestingtoTransferFileAck> p;
     Future<UDS_38_RequestingtoTransferFileAck> f = p.get_future();
-
+    
+    const Bool fileTransferFinishedFlag = OtaPersistence::getFileTransferFinishedFlag(m_paraRef.persistence, false);
+    Log_Info(m_paraRef.log) << "funcdownload get file download flag; " << fileTransferFinishedFlag;
+    if(fileTransferFinishedFlag)
+    {
+        Log_Info(m_paraRef.log) << "File transfer already finished, send NRC 0x24 to client";
+        UDS_38_RequestingtoTransferFileAck ack{};
+        ack.setError(UDSMessage::UDSErrorDef::UDSNG);
+        ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
+        p.set_value(ack);
+        return f;
+    }
     auto msgPtr = std::make_unique<DiagRequestFileResumeReq>();
     //Log_Info(m_paraRef.log) << "ignore the path that send by 38, use the default path:" << ota_paths::SW_PACKAGE_PATH;
     //msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
@@ -211,13 +222,16 @@ void DiagResumeHandler::diagRequestingtoFileResumeRes(const Message& msg)
             udsRequestingtoTransferFileAck.workmode = WorkMode::ResumeFile;
             std::ignore = swupdate::utl::Serialzers::setValue2Vec(udsRequestingtoTransferFileAck.FilePosition, diagRequestFileResumeRes->fileposition());
             udsRequestingtoTransferFileAck.dataFormat = diagRequestFileResumeRes->dataformat();
+            udsRequestingtoTransferFileAck.fileMD5Value = Vector<UInt8>(diagRequestFileResumeRes->fileMD5Value().begin(), diagRequestFileResumeRes->fileMD5Value().end());
         }
         else {
             Log_Warn(m_paraRef.log) << "not diagRequestingtoFileResumeRes msg";
         }
     }
     else {
-        // ToDo Error handler
+        udsRequestingtoTransferFileAck.setError(UDSMessage::UDSErrorDef::UDSNG);
+        udsRequestingtoTransferFileAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kUploadDownloadNotAccepted);
+        Log_Error(m_paraRef.log) << "File download 38 service was terminated due to some error!";
     }
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();

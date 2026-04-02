@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="6.1. J6X OTA简介" href="j6_sysdev_ota_introduction_zh_CN.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -298,7 +298,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -375,7 +375,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -472,6 +472,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -540,7 +554,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="j6_sysdev_ota_package_zh_CN.html">6.4. OTA 升级包介绍</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_package_zh_CN.html#id1">6.4.1. 升级包结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_package_zh_CN.html#id1">6.4.1. 升级包结构示例</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_package_zh_CN.html#id2">6.4.2. 升级包类型</a></li>
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_package_zh_CN.html#id3">6.4.3. OTA 配置文件</a></li>
 </ul>
@@ -557,7 +571,6 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_zh_CN.html#veeprom">6.5.2.4. veeprom区域</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_zh_CN.html#id5">6.5.2.4.1. OTA区域</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_zh_CN.html#anti-version">6.5.2.4.2. anti version区域</a></li>
 </ul>
 </li>
 </ul>
@@ -570,12 +583,11 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_zh_CN.html#id11">6.5.6. J6X OTA 安全保护措施</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_zh_CN.html#id12">6.5.6.1. 镜像防回滚保护</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_zh_CN.html#id13">6.5.6.2. OTA版本校验</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_zh_CN.html#id14">6.5.6.3. 分区校验</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_zh_CN.html#id12">6.5.6.1. OTA版本校验</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_zh_CN.html#id13">6.5.6.2. 分区校验</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_zh_CN.html#id15">6.5.7. 典型升级流程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_implementation_detail_zh_CN.html#id14">6.5.7. 典型升级流程</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="j6_sysdev_ota_upgrade_part_zh_CN.html">6.6. J6X OTA升级端介绍</a><ul>
@@ -583,6 +595,7 @@
 <li class="toctree-l2"><a class="reference internal" href="j6_sysdev_ota_upgrade_part_zh_CN.html#id1">6.6.2. ota_tool 实现</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_upgrade_part_zh_CN.html#ota-update-all-img">6.6.2.1. ota_update_all_img</a></li>
 <li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_upgrade_part_zh_CN.html#ota-boot-check">6.6.2.2. ota_boot_check</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_sysdev_ota_upgrade_part_zh_CN.html#ota">6.6.2.3. 断电重启等OTA异常场景</a></li>
 </ul>
 </li>
 </ul>

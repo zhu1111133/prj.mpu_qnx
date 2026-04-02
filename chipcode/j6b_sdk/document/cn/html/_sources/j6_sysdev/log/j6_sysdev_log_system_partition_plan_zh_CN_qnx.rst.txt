@@ -1,9 +1,9 @@
-log系统分区规划
+Log系统分区规划
 ==================
 
 .. _log_partition:
 
-log分区
+Log分区
 ----------
 
 
@@ -13,26 +13,26 @@ log分区
 +=============+==============+=======================+==========+=============+==========+===========================+
 | 基础系统log | kernel和ALOG | /log/kernel           | 2M       | 50          | 否       | 内核、驱动、ALOG的log信息 |
 +-------------+--------------+-----------------------+----------+-------------+----------+---------------------------+
-|             | coredump     | /log/coredump         | 未限制   | 未限制      | 否       | 应用crash的log信息        |
+|             | coredump     | /ota/coredump         | 未限制   | 未限制      | 否       | 应用crash的log信息        |
 +-------------+--------------+-----------------------+----------+-------------+----------+---------------------------+
 |             | remoteproc   | /log/dsp0             | 1M       | 30          | 否       | DSP0固件输出的log信息     |
 +-------------+--------------+-----------------------+----------+-------------+----------+---------------------------+
 |             |              | /log/bl31             | 1M       | 30          | 否       | BL31固件输出的log信息     |
 +-------------+--------------+-----------------------+----------+-------------+----------+---------------------------+
-|             |              | /log/mcu              | 2M       | 30          | 否       | mcu固件输出的log信息      |
+|             |              | /log/mcu              | 2M       | 30          | 否       | MCU固件输出的log信息      |
 +-------------+--------------+-----------------------+----------+-------------+----------+---------------------------+
-|             |              | /log/bpu0             | 1M       | 30          | 否       | bpu固件输出的log信息      |
+|             |              | /log/bpu0             | 1M       | 30          | 否       | BPU固件输出的log信息      |
 +-------------+--------------+-----------------------+----------+-------------+----------+---------------------------+
-|             |              | /log/hsm              | 1M       | 30          | 否       | hsm固件输出的log信息      |
+|             |              | /log/hsm              | 1M       | 30          | 否       | HSM固件输出的log信息      |
 +-------------+--------------+-----------------------+----------+-------------+----------+---------------------------+
-|             |              | /log/uboot            | 16KB     | 30          | 否       | uboot输出的log信息        |
+|             |              | /log/uboot            | 16KB     | 30          | 否       | U-Boot输出的log信息       |
 +-------------+--------------+-----------------------+----------+-------------+----------+---------------------------+
 |             | reset        | /log/reset_reason.txt | 1M       | 1           | 否       | 记录每次系统启动原因      |
 +-------------+--------------+-----------------------+----------+-------------+----------+---------------------------+
 |             |              | /log/reset_count.txt  | 4KB      | 1           | 否       | 记录当前系统重启次数      |
 +-------------+--------------+-----------------------+----------+-------------+----------+---------------------------+
 
-log内容
+Log内容
 ----------
 
 1. Kernel log
@@ -51,13 +51,13 @@ log内容
 
       -  hwreset：拉reset pin重启
 
-      -  ddrtrainfail：ddr traing失败重启
+      -  ddrtrainfail：DDR training失败重启
 
-      -  pmicwdt：pmic watchdog重启
+      -  pmicwdt：PMIC watchdog重启
 
-      -  mreboot：mcu正常重启
+      -  mreboot：MCU正常重启
 
-      -  mpanic：mcu panic重启
+      -  mpanic：MCU panic重启
 
       -  mwdt：系统各种原因导致的hang住引起的watchdog复位
 
@@ -67,37 +67,39 @@ log内容
 
       -  deepsleep：深睡眠重启
 
-      -  scpreboot：scp正常重启
+      -  scpreboot：SCP正常重启
 
-      -  splreboot：spl正常重启
+      -  scppanic: SCP panic重启
 
-      -  splpanic：spl panic重启
+      -  splreboot：SPL正常重启
 
-      -  freboot：bl31正常重启
+      -  splpanic：SPL panic重启
 
-      -  fpanic：bl31 panic重启
+      -  freboot：BL31正常重启
 
-      -  oreboot：optee正常重启
+      -  fpanic：BL31 panic重启
 
-      -  opanic：optee panic重启
+      -  oreboot：OP-TEE正常重启
 
-      -  ureboot：uboot正常重启
+      -  opanic：OP-TEE panic重启
 
-      -  upanic：uboot panic重启
+      -  ureboot：U-Boot正常重启
+
+      -  upanic：U-Boot panic重启
 
       -  kreboot：kernel正常重启
 
       -  kpanic：kernel panic重启
 
-      -  lmbistfail：硬件bist失败重启
+      -  lmbistfail：硬件BIST失败重启
 
-      -  sblpanic：sbl panic重启
+      -  sblpanic：SBL panic重启
 
       -  fchmhard：FCHM硬件错误重启
 
       -  mbdiso：bdiso错误重启
 
-      -  offsleep：main off + mcu sleep重启
+      -  offsleep：main off + MCU sleep重启
 
       -  mainreboot：main reboot重启
 
@@ -105,17 +107,19 @@ log内容
 
    -  reset_count.txt：当前系统重启次数，0到9999循环计数
 
-3. remoteproc log
+3. Remoteproc log
 
    -  dsp0：DSP0固件输出的log信息
 
    -  bl31：BL31固件输出的log信息
 
-   -  mcu：mcu固件输出的log信息
+   -  mcu：MCU固件输出的log信息
 
-   -  bpu0：bpu固件输出的log信息
+   -  bpu0：BPU固件输出的log信息
 
-   -  hsm：hsm固件输出的log信息
+   -  hsm：HSM固件输出的log信息
+
+   -  uboot：U-Boot输出的log信息
 
 4. ALOG系统
 
@@ -125,4 +129,4 @@ log内容
 
 5. 应用crash log
 
-   -  coredump：储存进程运行时在突然崩溃的那一刻的一个内存快照，会把进程此刻内存、寄存器状态、运行堆栈等信息转储保存在该目录文件中，量产建议关闭
+   -  coredump：存储进程崩溃时的内存快照，包括内存、寄存器状态和运行堆栈等信息，量产阶段建议关闭此功能

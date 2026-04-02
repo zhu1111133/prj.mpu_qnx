@@ -19,14 +19,15 @@ __xt_mpu_init_table[] __attribute__((section(".ResetHandler.text"))) = {
   XTHAL_MPU_ENTRY(0x23100000, 1, XTHAL_AR_RWrw, XTHAL_MEM_WRITEBACK), // sysram1
   XTHAL_MPU_ENTRY(0xb2400000, 1, XTHAL_AR_RWXrwx, XTHAL_MEM_WRITEBACK), // sram
   XTHAL_MPU_ENTRY(0xb3fde000, 1, XTHAL_AR_RWXrwx, XTHAL_MEM_NON_CACHEABLE), // noncached_v130
-  XTHAL_MPU_ENTRY(0xb4000000, 1, XTHAL_AR_RWrw, XTHAL_MEM_NON_CACHEABLE), // ipcfnoncached
+  XTHAL_MPU_ENTRY(0xb4000000, 1, XTHAL_AR_RWXrwx, XTHAL_MEM_NON_CACHEABLE), // ipcfnoncached
+  XTHAL_MPU_ENTRY(0xb4100000, 1, XTHAL_AR_RWrw, XTHAL_MEM_WRITEBACK), // ipcfcached
   XTHAL_MPU_ENTRY(0xb4400000, 1, XTHAL_AR_RWrw, XTHAL_MEM_WRITEBACK), // sysram2
 };
 
 #if defined (__cplusplus)
 extern "C"
 #endif
-const uint32_t __xt_mpu_init_table_size __attribute__((section(".ResetHandler.text"))) = 8;
+const uint32_t __xt_mpu_init_table_size __attribute__((section(".ResetHandler.text"))) = 9;
 
 #if defined (__cplusplus)
 extern "C"
@@ -34,5 +35,5 @@ extern "C"
 const uint32_t __xt_mpu_init_cacheadrdis __attribute__((section(".ResetHandler.text"))) = 0x00000000;
 
 #if defined (__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L)
-static_assert(sizeof(__xt_mpu_init_table)/sizeof(__xt_mpu_init_table[0]) == 8, "Incorrect MPU table size");
+static_assert(sizeof(__xt_mpu_init_table)/sizeof(__xt_mpu_init_table[0]) == 9, "Incorrect MPU table size");
 #endif

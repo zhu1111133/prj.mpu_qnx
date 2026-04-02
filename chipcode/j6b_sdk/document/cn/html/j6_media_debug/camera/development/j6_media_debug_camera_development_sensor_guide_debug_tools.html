@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="1.4.4. 模组点亮" href="j6_media_debug_camera_development_sensor_guide_bringup.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -476,6 +476,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -553,7 +567,7 @@
 <td><p>camera_sample</p></td>
 <td><p>主要功能:</p>
 <p>Camera接入调试，仅调用Camera lib及部分ISP功能。</p>
-<p>直接CIM出图，可使用hobotplayer查看RAW出图。</p>
+<p>直接CIM出图，可使用hbplayer查看RAW出图。</p>
 </td>
 </tr>
 <tr class="row-odd"><td><p>调用脚本</p></td>
@@ -599,7 +613,7 @@
 
 <span class="c1"># 直接执行:</span>
 
-<span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">sample</span><span class="o">/</span><span class="n">S83_Sample</span><span class="o">/</span><span class="n">S83E04_Module</span><span class="o">/</span><span class="n">camera_sample</span><span class="o">/</span><span class="n">scripts</span><span class="o">/</span><span class="n">camera_sample</span><span class="o">.</span><span class="n">sh</span> <span class="n">evm_plus</span> <span class="mi">9</span>
+<span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">sample</span><span class="o">/</span><span class="n">S83_Sample</span><span class="o">/</span><span class="n">S83E04_Module</span><span class="o">/</span><span class="n">camera_sample</span><span class="o">/</span><span class="n">scripts</span><span class="o">/</span><span class="n">camera_sample</span><span class="o">.</span><span class="n">sh</span> <span class="n">evm_plus</span> <span class="mi">9</span> <span class="n">tb25</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -704,16 +718,16 @@ Camera与VPS的初始化配置，可用ISP的全功能，并通过dump service�
 </section>
 <section id="hbplayer-exe">
 <span id="hbplayer"></span><h3 id="hbplayer-exe"><span class="section-number">1.4.3.3.2. </span>hbplayer.exe<a class="headerlink" href="#hbplayer-exe" title="Link to this heading">¶</a></h3>
-<p>hobotplayer获取: 请联系AE提供。</p>
+<p>hbplayer获取: 请联系AE提供。</p>
 <p>安装：直接解压上述压缩包即可。</p>
-<p>运行：hobotplayer.exe</p>
+<p>运行：hbplayer.exe</p>
 <ul class="simple">
 <li><p>yuv查看</p></li>
 </ul>
 <p>camera_sample运行case默认为raw查看，tuning脚本的默认运行配置，为yuv查看方式。</p>
-<p>直接使用hobotplayer配置IP后连接:</p>
-<p><img alt="image25" src="../../../_images/image273.png"/></p>
-<p>正常连接后，运行打印如下(下同不再赘述)，hobotplayer主窗口将有正常显示。</p>
+<p>直接使用hbplayer配置IP后连接:</p>
+<p><img alt="image25" src="../../../_images/image271.png"/></p>
+<p>正常连接后，运行打印如下(下同不再赘述)，hbplayer主窗口将有正常显示。</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mi">21</span><span class="p">:</span><span class="mi">09</span><span class="p">:</span><span class="mi">24</span><span class="p">]</span><span class="n">dump_server_thread_start</span><span class="p">[</span><span class="mi">286</span><span class="p">]</span> <span class="n">viomonitor</span> <span class="n">L</span><span class="p">:</span> <span class="n">wait</span> <span class="n">new</span> <span class="n">socket</span> <span class="n">connect</span><span class="o">.</span>
 
 <span class="p">[</span><span class="mi">21</span><span class="p">:</span><span class="mi">09</span><span class="p">:</span><span class="mi">24</span><span class="p">]</span><span class="n">server_thread_client_process</span><span class="p">[</span><span class="mi">220</span><span class="p">]</span> <span class="n">viomonitor</span> <span class="n">L</span><span class="p">:</span> <span class="n">read</span> <span class="n">success</span><span class="p">,</span> <span class="nb">len</span> <span class="o">=</span> <span class="mi">24</span>
@@ -722,14 +736,14 @@ Camera与VPS的初始化配置，可用ISP的全功能，并通过dump service�
 <ul class="simple">
 <li><p>raw查看</p></li>
 </ul>
-<p>仅tuning脚本方式支持raw查看，运行方法见下文，运行后使用hobotplayer连接：</p>
-<p><img alt="image26" src="../../../_images/image284.png"/></p>
+<p>仅tuning脚本方式支持raw查看，运行方法见下文，运行后使用hbplayer连接：</p>
+<p><img alt="image26" src="../../../_images/image281.png"/></p>
 <p>正常连接后，可在主窗口看到yuv数据，在弹出的小窗口可看到raw数据。</p>
 <ul class="simple">
 <li><p>查看dump RAW</p></li>
 </ul>
 <p>除上述动态查看流的方式外，上文中camera_sample场景中，dump的RAW图数据，也可通过该工具查看。</p>
-<p><img alt="image27" src="../../../_images/image293.png"/></p>
+<p><img alt="image27" src="../../../_images/image292.png"/></p>
 </section>
 </section>
 <section id="tuning">

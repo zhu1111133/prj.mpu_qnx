@@ -48,7 +48,7 @@ static short run = 1;
 void mkdirs(char *dirs)
 {
 	int i, len;
-	char str[64];
+	char str[65];
 
 	strncpy(str, dirs, 64);
 	len = strlen(str);
@@ -137,7 +137,7 @@ static int32_t addr_copy_to_dump(address_info_t *dst_addr, address_info_t *src_a
 static int32_t buf_copy_to_dump(hb_vio_buffer_t *dst_buf, hb_vio_buffer_t *src_buf)
 {
 	int32_t ret = 0;
-	int32_t plane_size[HBN_VIO_BUFFER_MAX_PLANES];
+	int32_t plane_size[HBN_VIO_BUFFER_MAX_PLANES] = { 0 };
 
 	if (NULL == dst_buf || NULL == src_buf) {
 		vio_test_dbg("err: Null buf set\n");
@@ -246,7 +246,7 @@ void dp_worker_data_dump(dp_info_t *di)
 	static int32_t round[HB_VIO_PIPELINE_MAX][HB_VIO_DATA_TYPE_MAX];
 	struct timeval time_start = { 0 };
 	struct timeval time_end = { 0 };
-	int32_t plane_size[HBN_VIO_BUFFER_MAX_PLANES];
+	int32_t plane_size[HBN_VIO_BUFFER_MAX_PLANES] = { 0 };
 	hb_vio_buffer_t *dump_buf = &(di->buf);
 	pym_buffer_v3_t *pym_buf = &(di->pym_buf);
 

@@ -40,39 +40,75 @@ namespace json
 JsonParserBaseItem* JsonParserItemFactory::create(const char first_char, JsonParserInterface& parser) noexcept
 {
     switch (first_char) {
-    case ' ':
-    case '\r':
-    case '\n':
-    case '\t':
+    case ' ': {
         return allocateItem<JsonParserWhitespaceItem>(parser);
-    case '-':
-    case '0':
-    case '1':
-    case '2':
-    case '3':
-    case '4':
-    case '5':
-    case '6':
-    case '7':
-    case '8':
-    case '9':
+    }
+    case '\r': {
+        return allocateItem<JsonParserWhitespaceItem>(parser);
+    }
+    case '\n': {
+        return allocateItem<JsonParserWhitespaceItem>(parser);
+    }
+    case '\t': {
+        return allocateItem<JsonParserWhitespaceItem>(parser);
+    }
+    case '-': {
         return allocateItem<JsonParserNumberItem>(parser);
-    case '"':
+    }
+    case '0': {
+        return allocateItem<JsonParserNumberItem>(parser);
+    }
+    case '1': {
+        return allocateItem<JsonParserNumberItem>(parser);
+    }
+    case '2': {
+        return allocateItem<JsonParserNumberItem>(parser);
+    }
+    case '3': {
+        return allocateItem<JsonParserNumberItem>(parser);
+    }
+    case '4': {
+        return allocateItem<JsonParserNumberItem>(parser);
+    }
+    case '5': {
+        return allocateItem<JsonParserNumberItem>(parser);
+    }
+    case '6': {
+        return allocateItem<JsonParserNumberItem>(parser);
+    }
+    case '7': {
+        return allocateItem<JsonParserNumberItem>(parser);
+    }
+    case '8': {
+        return allocateItem<JsonParserNumberItem>(parser);
+    }
+    case '9': {
+        return allocateItem<JsonParserNumberItem>(parser);
+    }
+    case '"': {
         return allocateItem<JsonParserStringItem>(parser);
-    case 't':
+    }
+    case 't': {
         return allocateItem<JsonParserTrueItem>(parser);
-    case 'f':
+    }
+    case 'f': {
         return allocateItem<JsonParserFalseItem>(parser);
-    case 'n':
+    }
+    case 'n': {
         return allocateItem<JsonParserNullItem>(parser);
-    case '[':
+    }
+    case '[': {
         return allocateItem<JsonParserArrayItem>(parser);
-    case '{':
+    }
+    case '{': {
         return allocateItem<JsonParserObjectItem>(parser);
-    case JSON_VALUE_CHAR:  // special case : create value item
+    }
+    case JSON_VALUE_CHAR: {  // special case : create value item
         return allocateItem<JsonParserValueItem>(parser);
-    default:
+    }
+    default: {
         return allocateItem<JsonParserInvalidItem>(parser);
+    }
     }
 }
 

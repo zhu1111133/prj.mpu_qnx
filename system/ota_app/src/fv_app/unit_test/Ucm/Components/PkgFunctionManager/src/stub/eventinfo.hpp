@@ -1,0 +1,6 @@
+#ifndef PKGFUNCTIONMANAGER_EVENTINFO_STUB_HPP
+#define PKGFUNCTIONMANAGER_EVENTINFO_STUB_HPP
+
+#include "test_types.hpp"
+
+#endif

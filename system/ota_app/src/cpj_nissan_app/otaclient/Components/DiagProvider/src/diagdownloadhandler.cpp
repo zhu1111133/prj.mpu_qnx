@@ -93,6 +93,7 @@ Future<UDS_34_RequestingtoDownloadAck> DiagDownloadHandler::transferReq(UDS_34_R
     msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
     // ToDo get the file size
     msgPtr->setFileSize(transferReq.fileSize);
+    msgPtr->setStartAddress(transferReq.startAddress);
 
     const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));
@@ -186,6 +187,16 @@ void DiagDownloadHandler::diagRequestingtoDownloadRes(const Message& msg)
 {
     STUB;
     UDS_34_RequestingtoDownloadAck udsRequestingtoDownloadAck{};
+
+    if (!msg.isError()) {
+        const DiagRequestDownloadRes* const diagRequestDownloadRes = dynamic_cast<const DiagRequestDownloadRes*>(&msg);
+        if (diagRequestDownloadRes != nullptr) {
+            udsRequestingtoDownloadAck.startAddress = diagRequestDownloadRes->startAddress();
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagRequestDownloadRes msg";
+        }
+    }
 
     auto pr = safeMapAt(msg.getSeqId());
 

@@ -6,7 +6,7 @@ Module List
 
 In the J6 Camera architecture, module support is provided through sensor libraries. Each sensor has its own lib<sensor>.so, which is selected through the  sensor_name field in the camera configuration. A sensor (corresponding to a so) can have multiple Camera module forms, that is, multiple modules made from the same sensor, supported by the same sensor library.
 
-The source code for all J6 sensor libraries is located in the directory : hbre/camsys/libcam/src/sensor directory.
+The source code for all J6 sensor libraries is located in the directory : hbre/camsys/libcam/src/sensor.
 
 Each lib<sensor>.so library generally corresponds to one source code folder:
 
@@ -26,10 +26,10 @@ Here is the list of modules currently supported on the J6 platform. Here, only t
 Based on the implementation requirements of the unified Sensor library mentioned above, new sensorstd libraries have been added to support the original modules. The following is the current support list:
 
 
-================= ======================= ================================ ====================================== ===================================================== ===========================================================================================================================================
-Sensor Library    Description             Feature Support: config_index    Module List: extra_mode                Module (Appearance) Effect Library                    Remark
-================= ======================= ================================ ====================================== ===================================================== ===========================================================================================================================================
-ovx8dstd          Support diagnostics     b0: B_AE_DISABLE                 2: SENSING_M24F120D12_S0R0T8E5         |image66|  -
+================= ======================= ================================ ====================================== =================== =================================== ===========================================================================================================================================
+Sensor Library    Description             Feature Support: config_index    Module List: extra_mode                Module (Appearance) Effect Library                      Remark
+================= ======================= ================================ ====================================== =================== =================================== ===========================================================================================================================================
+ovx8dstd          Support diagnostics     b0: B_AE_DISABLE                 2: LCE_M24F121D12_S1R0T8E6             |image66|           -
 
                                           b1: B_AWB_DISABLE
 
@@ -46,12 +46,12 @@ ovx8dstd          Support diagnostics     b0: B_AE_DISABLE                 2: SE
                                           b13: B_FLIP
 
                                           b14: B_PWL_24BIT
-isx031std         Support diagnostics     b2: B_TEST_PATTERN               10：LONGHORN_M24F201D4P2A2_S2R0T8E6    |image85|  YUV模组无tuning so
+isx031std         Support diagnostics     b2: B_TEST_PATTERN               10：LONGHORN_M24F201D4P2A2_S2R0T8E6    |image85|           YUV module does not have tuning .so
 
                                           b9: B_TRIG_SHUTTER_SYNC
 
                                           b10: B_TRIG_EXTERNAL
-imx623std         Support diagnostics     b0: B_AE_DISABLE                 5: LCE_GM24F100D12_S1T8E6R0X23         |image88|  lib_CL_S62GB_L103_080_L_S.so
+imx623std         Support diagnostics     b0: B_AE_DISABLE                 5: LCE_GM24F100D12_S1T8E6R0X23         |image88|           lib_CL_S62GB_L103_080_L_S.so
 
                                           b1: B_AWB_DISABLE
 
@@ -62,8 +62,8 @@ imx623std         Support diagnostics     b0: B_AE_DISABLE                 5: LC
                                           b10: B_TRIG_EXTERNAL
 
                                           b14: B_PWL_24BIT
-\                                                                          6: LCE_GM24F60D12_S1T8E6R0X23          |image89|  lib_CL_S62GB_L060_047_L_S.so
-================= ======================= ================================ ====================================== ===================================================== ===========================================================================================================================================
+\                                                                          6: LCE_GM24F60D12_S1T8E6R0X23          |image89|           lib_CL_S62GB_L060_047_L_S.so
+================= ======================= ================================ ====================================== =================== =================================== ===========================================================================================================================================
 
 
 The std-type driver libraries mentioned above support flexible combinations of the corresponding modules. However, it needs to be configured and used according to the actual hardware connection relationship. When multiple modules are connected to the same deserialization device, the deserial_index and deserial_port need to be correctly configured accordingly.
@@ -96,16 +96,11 @@ When multiple high-resolution modules are connected to the same deserializer, ba
    Above is the basic sensor driver library support. mainly for the std driver library after the standardized definition of the extra_mode and config_index configurations. 
 
 
-.. |image66| image:: media_en/image67.png
-   :width: 0.57292in
-   :height: 0.42708in
+.. |image66| image:: media_en/image91.png
+
 .. |image85| image:: media_en/image86.png
-   :width: 0.57292in
-   :height: 0.42708in
+
 .. |image88| image:: media_en/image89.png
-   :width: 0.57292in
-   :height: 0.42708in
-.. |image89| image:: media_en/image91.png
-   :width: 0.57292in
-   :height: 0.42708in
+
+.. |image89| image:: media_en/image90.png
 

@@ -1,0 +1,17 @@
+menu "dynamic_debug"
+
+config HB_DYNAMIC_DEBUG
+    bool "Enable Global Dynamic Debug"
+    default y
+
+config HB_PKG_DYNAMIC_DEBUG
+    depends on HB_COMP_HARDWARE
+    select HB_PKG_LIBMISCFS
+    bool "Build package dynamic_debug"
+
+config HB_PKG_DYNAMIC_DEBUG_PATH
+    string "Path to dynamic_debug driver"
+    default "hardware/basesys-qnx/dynamic_debug"
+    default y
+
+endmenu

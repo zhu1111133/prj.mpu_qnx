@@ -237,10 +237,10 @@ protected:
         {
             bRet = bRet && getValue(dataForamt);
             bRet = bRet && getValue(fileSizeParameterLen);
-            bRet = bRet && getValue(uncompressedFileSize, fileSizeParameterLen);
+            // bRet = bRet && getValue(uncompressedFileSize, fileSizeParameterLen);// BYD customer requirement, only one file size
             bRet = bRet && getValue(compressedFileSize, fileSizeParameterLen);
             bRet = bRet && convertFileSize(fileSize, compressedFileSize);
-            bRet = bRet && convertFileSize(uncompfileSize, uncompressedFileSize);
+            // bRet = bRet && convertFileSize(uncompfileSize, uncompressedFileSize);
             bRet = bRet && (m_currentIndex == buffer.size());
             break;
         }
@@ -258,14 +258,14 @@ protected:
         {
             bRet = bRet && getValue(dataForamt);
             bRet = bRet && getValue(fileSizeParameterLen);
-            bRet = bRet && getValue(uncompressedFileSize, fileSizeParameterLen);
-            bRet = bRet && getValue(compressedFileSize, fileSizeParameterLen);
+            // bRet = bRet && getValue(uncompressedFileSize, fileSizeParameterLen);
+            bRet = bRet && getValue(compressedFileSize, fileSizeParameterLen);// BYD customer requirement, only one file size
             bRet = bRet && convertFileSize(fileSize, compressedFileSize);
-            bRet = bRet && convertFileSize(uncompfileSize, uncompressedFileSize);
+            //bRet = bRet && convertFileSize(uncompfileSize, uncompressedFileSize);
             break;
         }
         default: {
-            ErrorL << "267 mode error";
+            ErrorL << "$38 Req mode error";
             break;
         }
         }
@@ -449,7 +449,7 @@ private:
 public:
 
     UInt8 lengthFormatIdentifier{0x40};                            // max number of block is 4Byte
-    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x01, 0x00, 0x02};  // max num current set to 64KB
+    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x40, 0x00, 0x02};  // max num current set to 4MB
     ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
 };
 
@@ -516,6 +516,12 @@ public:
         dataFormat = dataformat;
     }
 
+    // to set the MD5 value for file resume
+    void setFileMD5Value(const Vector<UInt8>& md5Value)
+    {
+        fileMD5Value = md5Value;
+    }
+
 private:
     /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
     void setMaxNumberOfBlockLength(Vector<UInt8> data)
@@ -572,10 +578,11 @@ private:
             std::ignore = setValue(maxNumberOfBlockLength);
             std::ignore = setValue(dataFormat);
             std::ignore = setValue(FilePosition);
+            std::ignore = setValue(fileMD5Value);
             break;
         }
         default: {
-            ErrorL << "571 mode error";
+            ErrorL << "$38 Req Ack mode error";
             break;
         }
         }
@@ -584,12 +591,13 @@ private:
 public:
     WorkMode workmode{};
     UInt8 lengthFormatIdentifier{0x04};                            // max number of block is 4Byte
-    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x01, 0x00, 0x02};  // max num current set to 64KB
+    Vector<UInt8> maxNumberOfBlockLength{0x00, 0x40, 0x00, 0x02};  // max num current set to 4MB
     UInt8 dataFormat{0x10};
     UInt8 fileSizeParameterLen{};
     Vector<UInt8> uncompressedFileSize{};
     Vector<UInt8> compressedFileSize{};
     Vector<UInt8> FilePosition{};                              // resume default value form beginning
+    Vector<UInt8> fileMD5Value{};
     ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
 };
 

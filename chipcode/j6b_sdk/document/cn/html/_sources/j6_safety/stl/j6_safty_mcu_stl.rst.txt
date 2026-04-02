@@ -53,10 +53,10 @@ Main域的CF处理流程
 
 （5）根据ModuleId，调用StlLib提供的CF中断处理函数
 
-（6）映射IP STL发送的Event信息，调用相应的CustomeHandle处理函数
+（6）映射IP STL发送的Event信息，调用相应的CustomHandle处理函数
 
 .. attention::
-    对于Main域的CF，推荐采用SOC复位策略。如采用Main域复位策略，除底层软件需要适配外，上层软件也需要相应的适配，存在一定的风险。
+    对于Main域的CF，推荐采用SoC复位策略。如采用Main域复位策略，除底层软件需要适配外，上层软件也需要相应的适配，存在一定的风险。
 
 .. figure:: ./media/Main_Domain_Cf_Process_Flow.png
    :align: center
@@ -64,7 +64,7 @@ Main域的CF处理流程
 
 .. hint::
 
-    客户可以根据自己的处理策略，修改相应的CustomeHandle处理函数，具体可参考 :doc:`J6X FUSA错误集成策略 <./j6_safty_stl_handler_strategy>` 相关章节内容。
+    客户可以根据自己的处理策略，修改相应的CustomHandle处理函数，具体可参考 :doc:`J6X FuSa错误集成策略 <./j6_safty_stl_handler_strategy>` 相关章节内容。
 
 MCU域的CF处理流程
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -72,7 +72,7 @@ MCU域的CF处理流程
 MCU域的CF处理流程和Main域 CF处理流程基本一致，详细请参考上一节介绍的Main域 CF处理流程。
 
 .. attention::
-    J6X MCU作为整个SOC的安全岛，因此MCU域的CF，推荐直接采用SOC复位策略。
+    J6X MCU作为整个SoC的安全岛，因此MCU域的CF，推荐直接采用SoC复位策略。
 
 .. figure:: ./media/MCU_Domain_Cf_Process_Flow.png
    :align: center
@@ -80,7 +80,7 @@ MCU域的CF处理流程和Main域 CF处理流程基本一致，详细请参考�
 
 .. hint::
 
-    客户可以根据自己的处理策略，修改相应的CustomeHandle处理函数，具体可参考 :doc:`J6X FUSA错误集成策略 <./j6_safty_stl_handler_strategy>` 相关章节内容。
+    客户可以根据自己的处理策略，修改相应的CustomHandle处理函数，具体可参考 :doc:`J6X FuSa错误集成策略 <./j6_safty_stl_handler_strategy>` 相关章节内容。
 
 MCU域的NCF处理流程
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -95,7 +95,7 @@ MCU域的NCF处理流程
 
 （5）Diag Task周期性从FIFO中获取FchmId和ErrCode，然后再调用相应IP的STL进行处理
 
-（6）映射IP STL发送的Event信息，调用相应的CustomeHandle处理函数
+（6）映射IP STL发送的Event信息，调用相应的CustomHandle处理函数
 
 .. figure:: ./media/MCU_Domain_Ncf_Process_Flow.png
    :align: center
@@ -103,12 +103,12 @@ MCU域的NCF处理流程
 
 .. hint::
 
-    客户可以根据自己的处理策略，修改相应的CustomeHandle处理函数，具体可参考 :doc:`FUSA错误集成策略 <./j6_safty_stl_handler_strategy>` 相关章节内容。
+    客户可以根据自己的处理策略，修改相应的CustomHandle处理函数，具体可参考 :doc:`FuSa错误集成策略 <./j6_safty_stl_handler_strategy>` 相关章节内容。
 
 软件周期性安全检测机制
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-软件周期性安全检测机制目的是保障整个J6X上电周期内的功能安全。J6X SOC上电后，StlFramework提供周期检测函数，调用所有已上电的Module的周期检测函数。
+软件周期性安全检测机制目的是保障整个J6X上电周期内的功能安全。J6X SoC上电后，StlFramework提供周期检测函数，调用所有已上电的Module的周期检测函数。
 OS集成时周期性调用StlFramework检测函数，当IP STL检测函数返回异常，即IP 周期自检失败，StlFramework会及时将该错误上报至上层。
 
 .. figure:: ./media/MCU_PeriodCheck.png
@@ -119,10 +119,10 @@ OS集成时周期性调用StlFramework检测函数，当IP STL检测函数返回
 MCU SafetyLib故障注入测试示例
 ---------------------------------------------------------------------
 
-J6X SOC对输出到FCHM的大多数FuSa错误提供模拟错误注入方法。
+J6X SoC对输出到FCHM的大多数FuSa错误提供模拟错误注入方法。
 
 .. attention::
-    少量的FuSa错误，如NOC等无错误注入方法。
+    少量的FuSa错误，无错误注入方法。
 
 MCU SafetyLib提供故障注入函数，对支持模拟错误注入的FuSa错误进行模拟故障注入。
 
@@ -169,19 +169,19 @@ MCU SafetyLib提供故障注入函数，对支持模拟错误注入的FuSa错误
 
 .. code:: text
 
-        horizon:/$ stl_faultinject 1 1 0 // Inject Main Domain CF example
+        horizon:/$ stl_faultinject 1 1 0 //注入Main Domain CF示例
         [010570.529467 0]Inject fault, FchmId:1, ErrCode:1, ErrSrc:0
-        [010570.578461 0][M][time_1: 010570 s, 530 ms] Fchm Info occur (1, 1, 709, 96)
-        [010570.579329 0][M][time_2: 010570 s, 530 ms] 96-1-CF Occur (1, 1, 709), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [010570.578461 0][M][time_1: 010570 s, 530 ms] Fchm Info occur (1, 1, 100, 96)
+        [010570.579329 0][M][time_2: 010570 s, 530 ms] 96-1-CF Occur (1, 1, 100), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
         [010570.580761 0]Customer handle(40, 1, 2)
 
-        horizon:/$ stl_faultinject 12 1 0 // Inject MCU Domain CF example
+        horizon:/$ stl_faultinject 12 1 0 //注入MCU Domain CF示例
         [010587.271448 0]Inject fault, FchmId:12, ErrCode:1, ErrSrc:0
         [010587.321478 0][M][time_1: 010587 s, 272 ms] Fchm Info occur (12, 1, 710, 108)
         [010587.322368 0][M][time_2: 010587 s, 272 ms] 108-1-CF Occur (12, 1, 710), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
         [010587.323823 0]Customer handle(57, 1, 2)
 
-        horizon:/$ stl_faultinject 12 2 0 // Inject MCU Domain NCF example
+        horizon:/$ stl_faultinject 12 2 0 //注入MCU Domain NCF示例
         [010593.557360 0]Inject fault, FchmId:12, ErrCode:2, ErrSrc:0
         [010593.587651 0][M][time_1: 010593 s, 558 ms] Fchm SxInfo occur (12, 2, 27)
         [010593.588497 0][M][time_2: 010593 s, 567 ms] 108-1-NCF Occur (12, 2, 27), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
@@ -189,22 +189,26 @@ MCU SafetyLib提供故障注入函数，对支持模拟错误注入的FuSa错误
         [010593.637724 0][M][time_3: 010593 s, 567 ms] 108-1-NCF Fixed (12, 2, 27), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
         [010593.639180 0]Customer handle(0, 65535, 1)
 
-        In the fault-handling log:
-                (1, 1, 709, 96) correspond to FchmId, ErrCode, FaultSeq, and ModuleId respectively.
-                FaultSeq indicates the cumulative number of CFs triggered since system startup.
-                96-1-CF/108-1-NCF: 96 and 108 represent ModuleId, and 1 represents EventId.
+        故障处理日志中：
+                CF错误码time_1日志中，字段(1, 1, 100, 96)依次表示FchmId、ErrCode、FaultSeq、ModuleId。
+
+                NCF错误码time_1日志中，字段(12, 2, 27)依次表示FchmId、ErrCode、FaultSeq。
+
+                FaultSeq表示当前系统自启动以来，累计触发CF或NCF的次数。
+
+                96-1-CF/108-1-NCF日志中，96和108表示ModuleId, 1表示EventId。
 
 
-CMD参数说明:
+CMD参数说明：
 
 +-----------------+------------------------------------------------------------------------------+
 | 参数            | 参数描述                                                                     |
 +=================+==============================================================================+
 | stl_faultinject | J6X 为MCU域提供的FuSa硬件错误注入工具示例                                    |
 +-----------------+------------------------------------------------------------------------------+
-| 第一个参数      | FchmId，错误连接的FCHM编号                                                   |
+| 第一个参数      | FchmId，l1_fchm错误码                                                        |
 +-----------------+------------------------------------------------------------------------------+
-| 第二个参数      | ErrCode，错误在FCHM内部的编号                                                |
+| 第二个参数      | ErrCode，l2_fchm错误码                                                       |
 +-----------------+------------------------------------------------------------------------------+
 | 第三个参数      | ErrSource，仅对有错误源合并或多种注入方式的错误有效，默认填写为0即可         |
 +-----------------+------------------------------------------------------------------------------+
@@ -212,7 +216,7 @@ CMD参数说明:
 .. attention::
     本节提供的错误码仅仅是一个示例，客户使用的代码中，示例的错误码配置可能改变，从而导致示例Log信息改变，此处不再更新。
 
-MCU SafetyLib Sample示例
+MCU SafetyLib Sample
 ---------------------------------------------------------------------
  :doc:`MCU SafetyLib Sample <./../../sample_doc/platform_samples/sample_doc_platform_samples_safetylib_sample_qnx>`
 
@@ -240,11 +244,11 @@ MCU SafetyLib提供的接口文件路径为：
     extern void Safety_MonitorInit(void);
 
 
-    /*Interrupt: Interrupt handling function for serious faults inside SOC
+    /*Interrupt: Interrupt handling function for serious faults inside SoC
      *CF is a relatively urgent and serious problem and is handled directly in the interrupt.
     */
     extern void Safety_CfIsrFun(void);
-    /*Interrupt: Interrupt handling function for non-serious faults inside SOC.
+    /*Interrupt: Interrupt handling function for non-serious faults inside SoC.
      * Obtain Fault information from the hardware and place this information into fifo. This information is processed in the task.
      */
     extern void Safety_NcfIsrFun(void);
@@ -356,7 +360,7 @@ MCU SafetyLib集成介绍
 
 .. attention::
 
-    Safety_MonitorInit与main域状态强相关，为便于集成，MainDomainInit函数中已经替您调用执行，此处仅做示意，请勿重复调用。
+    Safety_MonitorInit与Main域状态强相关，为便于集成，MainDomainInit函数中已经替您调用执行，此处仅做示意，请勿重复调用。
 
 
 中断相关集成
@@ -448,7 +452,7 @@ SafetyLib通过IPC和Main域、HSM进行通信，除了做必要的初始化之�
 电源管理相关集成
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-参考FCHM初始化章节可知，Main域 FCHM的初始化受电源管理模块控制，因此SafetyLib提供了电源管理模块相关回调函数，供电源管理模块进行调用。
+Main域 FCHM的初始化受电源管理模块控制，因此SafetyLib提供了电源管理模块相关回调函数，供电源管理模块进行调用。
 
 .. hint::
 

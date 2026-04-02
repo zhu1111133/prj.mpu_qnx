@@ -1,7 +1,7 @@
 引言
 ================
 
-简言
+简介
 --------------
 
 QNX支持使用Security Policies进行MAC控制。本文将介绍Security Policies配置方法，值得注意的是本文提供的是基础配置示例，用户需要根据自身需求灵活配置。
@@ -24,9 +24,9 @@ J6X Security Policies 开关
 
 1.打开Security Policies服务
 
-Security Policies需要使用的软件有secpol、secpolgenerate、secpollaunch、secpolmonitor、secpolpush以及相应的动态库。这些软件已经完成了集成。
+Security Policies需要使用的软件有secpol、secpolgenerate、secpollaunch、secpolmonitor、secpolpush以及相应的动态库，这些软件已集成。
 
-QNX上Security Policies功能对于initrc存在依赖，需要开启相应功能。
+QNX上Security Policies功能依赖initrc，需要开启相应功能。
 
 .. image:: media/image1.png
    :class: img-zoomable
@@ -46,7 +46,7 @@ QNX上Security Policies功能对于initrc存在依赖，需要开启相应功能
 关闭Security Policies
 -----------------------
 
-在J6X源码的hardware/minsys-qnx/images/hobot_j6b.build当中的启动逻辑中增加对于secpolgenerate的注释，将hbinitrc的-m参数修改为0。
+在J6X源码的hardware/minsys-qnx/images/hobot_j6b.build当中的启动逻辑中将hbinitrc的-m参数修改为0。
 
 并且将hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc当中的service secpolpush /bin/secpolpush删除，即可关闭Security Policies。
 
@@ -60,7 +60,7 @@ QNX上Security Policies功能对于initrc存在依赖，需要开启相应功能
 默认Security Policies策略
 =============================
 
-在hbre/hbutils/security_policies目录下，提供了由一系列覆盖所有客户不需要客户二次开发的开机进程的policy策略文件以及一个不限制权限的default策略文件构成的Security Policies策略。在系统编译时，该策略会被编译，保存到/proc/boot/secpol.bin下，作为默认策略进行工作。
+在hbre/hbutils/security_policies目录下，提供覆盖所有开机进程的policy策略文件（无需客户二次开发）以及一个不限制权限的default策略文件构成的Security Policies策略。在系统编译时，该策略会被编译，保存到/proc/boot/secpol.bin下，作为默认策略进行工作。
 
 策略的加载过程如下：
 
@@ -73,7 +73,7 @@ QNX上Security Policies功能对于initrc存在依赖，需要开启相应功能
 Security Policies模式
 =============================
 
-Security Policies除了权限控制外，还提供了一些调试的功能。可以使用secpolgenerate开启。目前默认开启了secpolgenerate进行调试，调试完成后可以关闭secpolgenerate的开机启动。
+Security Policies除了权限控制外，还提供了一些调试的功能。可以使用 ``secpolgenerate`` 开启。 ``secpolgenerate`` 可以在 ``hardware/minsys-qnx/images`` 中启动脚本的 ``hbinitrc`` 前启动，也可以在shell中启动。
 
 执行secpolgenerate后，会在/dev/secpolgenerate/errors下打印当前策略下从现在起执行过程中出现的权限错误，并且会阻止错误执行。
 
@@ -119,10 +119,4 @@ Security Policies策略更新
 
 更新了策略之后，要使开机进程增加对应安全类型的限制，需要在hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc的相应的服务当中增加type参数，内容为安全类型名称，用以在启动进程时配置进程的安全类型。
 
-.. attention::
-   根据QOS量产环境安全规范，需禁用secpolgenerate服务。请修改J6X源码中以下路径的启动配置：
-
-   文件路径： hardware/minsys-qnx/images/hobot_j6b.build
-
-   修改操作： 注释掉secpolgenerate相关启动逻辑代码
 

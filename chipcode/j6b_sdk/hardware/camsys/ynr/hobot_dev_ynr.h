@@ -47,6 +47,12 @@
 #define YNR_SET_PARAME _IOW(YNR_IOC_MAGIC, 2u, struct hobot_ynr_channel_config_data)
 
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define YNR_FRAME_CRC_ENABLE_CNT 8
+#else
+#define YNR_FRAME_CRC_ENABLE_CNT 1
+#endif
+
 
 #ifndef __FILENAME__
 #define __FILENAME__ (__builtin_strrchr(__FILE__, '/')[1])

@@ -210,12 +210,12 @@ Int32 jdi_init(Int32 core_idx)
 
 #ifdef CONFIG_HOBOT_CODEC_PAC
 	pac_bus_id = osal_getenv(ENV_CODEC_PAC_BUS_ID);
-	snprintf(dev_name, MAX_FILE_PATH, "/dev/%s%s", JPU_DEV_NAME, pac_bus_id);
+	(void)snprintf(dev_name, sizeof(dev_name), "/dev/%s%s", JPU_DEV_NAME, pac_bus_id);
 #else
-	snprintf(dev_name, MAX_FILE_PATH, "/dev/%s", JPU_DEV_NAME);
+	(void)snprintf(dev_name, sizeof(dev_name), "/dev/%s", JPU_DEV_NAME);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	if (core_idx > 0) {
-		snprintf(dev_name, MAX_FILE_PATH, "/dev/%s%d", JPU_DEV_NAME, core_idx);
+		(void)snprintf(dev_name, sizeof(dev_name), "/dev/%s%d", JPU_DEV_NAME, core_idx);
 	}
 #endif
 #endif
@@ -1403,12 +1403,12 @@ Int32 jdi_openPollFd(Int32 core_idx, Int32 inst_idx, Int32 reason, Int32 *pollFd
 	}
 #ifdef CONFIG_HOBOT_CODEC_PAC
 	pac_bus_id = osal_getenv(ENV_CODEC_PAC_BUS_ID);
-	snprintf(dev_name, MAX_FILE_PATH, "/dev/%s%s", JPU_DEV_NAME, pac_bus_id);
+	(void)snprintf(dev_name, sizeof(dev_name), "/dev/%s%s", JPU_DEV_NAME, pac_bus_id);
 #else
-	snprintf(dev_name, MAX_FILE_PATH, "/dev/%s", JPU_DEV_NAME);
+	(void)snprintf(dev_name, sizeof(dev_name), "/dev/%s", JPU_DEV_NAME);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	if (core_idx > 0) {
-		snprintf(dev_name, MAX_FILE_PATH, "/dev/%s%d", JPU_DEV_NAME, core_idx);
+		(void)snprintf(dev_name, sizeof(dev_name), "/dev/%s%d", JPU_DEV_NAME, core_idx);
 	}
 #endif
 #endif

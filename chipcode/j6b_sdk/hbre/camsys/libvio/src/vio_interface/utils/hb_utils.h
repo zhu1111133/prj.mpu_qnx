@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2019 Horizon Robotics, Inc.
@@ -188,7 +189,7 @@ typedef int BOOL;
 typedef enum vpm_log_level { NONE = 0, VPM_ERR, VPM_WARN, VPM_INFO, VPM_DEBUG, MAX_VPM_LOG_LEVEL } vpm_log_level_e;
 
 // #define __FILENAME__ (strrchr(__FILE__, '/') ? strrchr(__FILE__, '/') + 1 : __FILE__)
-#define __FILENAME__ (&strrchr("/" __FILE__, (int)'/')[1])
+#define __FILENAME__ (&__builtin_strrchr("/" __FILE__, '/')[1])
 #define vpm_pr_fmt(fmt) "[%s]:[%s][%d]" fmt, __FILENAME__, __func__, __LINE__
 
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01

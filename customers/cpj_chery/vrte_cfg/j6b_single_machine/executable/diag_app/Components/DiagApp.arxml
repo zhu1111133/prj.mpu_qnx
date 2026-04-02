@@ -47,25 +47,18 @@
                 </SYMBOL-PROPS>
               </NAMESPACES>
             </DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE>
-            <DIAGNOSTIC-ROUTINE-INTERFACE>
+            <DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE>
               <SHORT-NAME>DiagnosticRoutineInterface</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">doip customer rid interface</L-2>
+              </DESC>
               <NAMESPACES>
                 <SYMBOL-PROPS>
                   <SHORT-NAME>DiagApp_1</SHORT-NAME>
                   <SYMBOL>DiagApp</SYMBOL>
                 </SYMBOL-PROPS>
               </NAMESPACES>
-              <START>
-                <SHORT-NAME>start</SHORT-NAME>
-                <ARGUMENTS>
-                  <ARGUMENT-DATA-PROTOTYPE>
-                    <SHORT-NAME>value</SHORT-NAME>
-                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
-                    <DIRECTION>OUT</DIRECTION>
-                  </ARGUMENT-DATA-PROTOTYPE>
-                </ARGUMENTS>
-              </START>
-            </DIAGNOSTIC-ROUTINE-INTERFACE>
+            </DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE>
             <DIAGNOSTIC-ECU-RESET-INTERFACE>
               <SHORT-NAME>DiagnosticEcuResetInterface</SHORT-NAME>
               <NAMESPACES>
@@ -84,6 +77,15 @@
                 </SYMBOL-PROPS>
               </NAMESPACES>
             </DIAGNOSTIC-SECURITY-LEVEL-INTERFACE>
+            <DIAGNOSTIC-GENERIC-UDS-INTERFACE>
+              <SHORT-NAME>DiagnosticGenericUdsInterface</SHORT-NAME>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
+                  <SYMBOL>DiagApp</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+            </DIAGNOSTIC-GENERIC-UDS-INTERFACE>
             <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
               <SHORT-NAME>DiagApp</SHORT-NAME>
               <PORTS>
@@ -239,11 +241,81 @@
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_ECUSerialNumber_F18C_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for ECU Serial Number DID F18C</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_SystemName_F197_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for System Name DID F197</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_ReadEOLParameter_4007_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Read EOL Parameter DID 4007</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_ReadIOCALParameter_4C0F_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Read IOCAL Parameter DID 4C0F</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_ConfigCodeInDataset_470B_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Read Config Code In Dataset DID 470B</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_Routine0203</SHORT-NAME>
                   <DESC>
                     <L-2 L="FOR-ALL">Port for check programming preconditions rid 0203</L-2>
                   </DESC>
-                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-INTERFACE">/RB/DiagApp/DiagnosticRoutineInterface</PROVIDED-INTERFACE-TREF>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/RB/DiagApp/DiagnosticRoutineInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_Routine4081</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for EOL rid 4081</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/RB/DiagApp/DiagnosticRoutineInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_Routine4084</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for IOCAL rid 4084</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/RB/DiagApp/DiagnosticRoutineInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_Routine4085</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Ethernet Cable Diag rid 4085</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/RB/DiagApp/DiagnosticRoutineInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_Routine4086</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Master Slave Mode rid 4086</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/RB/DiagApp/DiagnosticRoutineInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_Routine4087</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Ethernet Enable Test Mode rid 4087</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/RB/DiagApp/DiagnosticRoutineInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_EcuHardReset</SHORT-NAME>
@@ -256,6 +328,22 @@
                 <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_SecaLvl3</SHORT-NAME>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-SECURITY-LEVEL-INTERFACE">/RB/DiagApp/DiagnosticSecurityLevelInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_CustomService_0x19</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-GENERIC-UDS-INTERFACE">/RB/DiagApp/DiagnosticGenericUdsInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_CustomService_0x14</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-GENERIC-UDS-INTERFACE">/RB/DiagApp/DiagnosticGenericUdsInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_CustomService_0x28</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-GENERIC-UDS-INTERFACE">/RB/DiagApp/DiagnosticGenericUdsInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_CustomService_0x85</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-GENERIC-UDS-INTERFACE">/RB/DiagApp/DiagnosticGenericUdsInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
               </PORTS>
             </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>

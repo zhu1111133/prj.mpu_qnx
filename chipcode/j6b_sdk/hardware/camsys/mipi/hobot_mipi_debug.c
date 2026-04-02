@@ -540,6 +540,8 @@ static int32_t mipi_csi_debug_call_store(struct mipi_csidbg_dev_s *dbg, const ch
  * @callergraph
  * @design
  */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+ //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 static int32_t mipi_csi_rx_debug_setup(uint32_t mask, const mipi_sub_ops_t *ops)
 {
 	int32_t ret;
@@ -556,8 +558,8 @@ static int32_t mipi_csi_rx_debug_setup(uint32_t mask, const mipi_sub_ops_t *ops)
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		rxs = (struct mipi_csidbg_dev_s *)osal_kmalloc(sizeof(struct mipi_csidbg_dev_s) * size, OSAL_KMALLOC_KERNEL);
-		if (IS_ERR(rxs)) {
-			rxs = NULL;
+		if (rxs == NULL) {
+			mipi_err(NULL, "[%s] alloc mipi_csidbg_dev error\n", __func__);
 			return -ENOMEM;
 		}
 
@@ -692,7 +694,7 @@ static int32_t mipi_csi_rx_debug_ioctl(mipi_dbg_hook_e type, int32_t index, uint
 		return -ENODEV;
 
 	mipi_csi_debug_call(type, &g_cdbg.rxs[index].ioctl[iocnr],
-			g_cdbg_rxcalls[MIPI_CSI_DBG_IOC_BASE + iocnr]);
+			g_cdbg_rxcalls[(uint32_t)MIPI_CSI_DBG_IOC_BASE + (uint32_t)iocnr]);
 	return 0;
 }
 
@@ -818,6 +820,7 @@ static int32_t mipi_csi_phy_debug_setup(const mipi_phy_ops_t *ops)
 			osal_kfree(phy);
 			return ret;
 		}
+		//coverity[cert_exp34_c_violation:SUPPRESS]
 		(void)memset((void *)phy, 0, sizeof(struct mipi_csidbg_dev_s));
 		g_cdbg.phy = phy;
 	} else {
@@ -859,6 +862,8 @@ static const struct mipi_phy_dbg_ops_s mipi_csi_phy_debug_ops = {
  * @callergraph
  * @design
  */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+ //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 static int32_t mipi_csi_tx_debug_setup(uint32_t mask, const mipi_sub_ops_t *ops)
 {
 	uint32_t i, size = 0, num = 0;
@@ -874,8 +879,8 @@ static int32_t mipi_csi_tx_debug_setup(uint32_t mask, const mipi_sub_ops_t *ops)
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		txs = (struct mipi_csidbg_dev_s *)osal_kmalloc(sizeof(struct mipi_csidbg_dev_s) * size, OSAL_KMALLOC_KERNEL);
-		if (IS_ERR(txs)) {
-			txs = NULL;
+		if (txs == NULL) {
+			mipi_err(NULL, "[%s] alloc mipi_csidbg_dev error\n", __func__);
 			return -ENOMEM;
 		}
 
@@ -1003,7 +1008,7 @@ static int32_t mipi_csi_tx_debug_ioctl(mipi_dbg_hook_e type, int32_t index, uint
 		return -ENODEV;
 
 	mipi_csi_debug_call(type, &g_cdbg.txs[index].ioctl[iocnr],
-			g_cdbg_txcalls[MIPI_CSI_DBG_IOC_BASE + iocnr]);
+			g_cdbg_txcalls[(uint32_t)MIPI_CSI_DBG_IOC_BASE + (uint32_t)iocnr]);
 	return 0;
 }
 

@@ -35,11 +35,11 @@
 	#define IPCF_HAL_E_BUFFER_OVERFLOW	9/**< Source address or destination address Buffer overflow*/
 	#define IPCF_HAL_E_ALLOC_FAIL		10/**< Source alloc fail*/
 	#define IPCF_HAL_E_TIMEOUT		11/**< Expired the time out*/
-	#define IPCF_HAL_E_REINIT		12/**< Re initilize*/
+	#define IPCF_HAL_E_REINIT		12/**< Re initialize*/
 	#define IPCF_HAL_E_BUSY			13/**< Busy*/
 	#define IPCF_HAL_E_CHANNEL_INVALID	14/**< Channel is invalid*/
 
-API返回值为上述宏定义取负值。
+API返回值为上述宏定义的负值。
 
 核间通信IPCFHAL(Acore侧) API
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -199,7 +199,7 @@ IPCFHAL初始化
 			ret = hb_ipcfhal_send(tx_data, pth_arg->data_len, &pth_arg->ch);
 			if (ret != (int32_t)pth_arg->data_len) {/*return data_len*/
 				printf("Ins[%u]Ch[%u]TxCnt[%u] send failed\n",
-					pth_arg->ch.instance, pth_arg->ch.id, tx_cnt[0])
+					pth_arg->ch.instance, pth_arg->ch.id, tx_cnt[0]);
 			} else {
 				if (tx_cnt[0] % SMP_100CNT == 0) {
 					printf("\tIns[%u]Ch[%u]\tTxCnt[%u]\t-------\n",
@@ -286,7 +286,7 @@ IPCFHAL初始化
 		if (ret < 0) {
 			return ret;
 		} else {
-			printf("ipcfhal verion: %u.%u.%u\n", major, minor, patch);
+			printf("ipcfhal version: %u.%u.%u\n", major, minor, patch);
 		}
 		/*step1: get channel info by json file*/
 		ret = hb_ipcfhal_getchan_byjson(
@@ -462,7 +462,7 @@ hb_ipcfhal_recv
 
 【参数描述】
 
-- [IN] length：buffer最大长度
+- [IN] length：接收buffer最大长度
 
 - [IN] timeout：0 非阻塞, >0 阻塞超时ms, -1 阻塞
 
@@ -484,7 +484,9 @@ hb_ipcfhal_recv
 
 IPCFHAL接收消息
 
+【说明】
 
+同一个通道不支持多线程接收。
 
 【示例代码】
 
@@ -750,7 +752,7 @@ IPCF HorizonHal初始化
 			ret = HorizonHal_IPCF_Send(tx_data, pth_arg->data_len, &pth_arg->ch);
 			if (ret != (int32_t)pth_arg->data_len) {/*return data_len*/
 				printf("Ins[%u]Ch[%u]TxCnt[%u] send failed\n",
-					pth_arg->ch.instance, pth_arg->ch.id, tx_cnt[0])
+					pth_arg->ch.instance, pth_arg->ch.id, tx_cnt[0]);
 			} else {
 				if (tx_cnt[0] % SMP_100CNT == 0) {
 					printf("\tIns[%u]Ch[%u]\tTxCnt[%u]\t-------\n",
@@ -1003,7 +1005,7 @@ HorizonHal_IPCF_Recv
 
 【参数描述】
 
-- [IN] length：buffer最大长度
+- [IN] length：接收buffer最大长度
 
 - [IN] timeout：0 非阻塞, >0 阻塞超时ms, -1 阻塞
 
@@ -1025,6 +1027,10 @@ HorizonHal_IPCF_Recv
 
 IPCF HorizonHal接收消息
 
+
+【说明】
+
+同一个通道不支持多线程接收。
 
 
 【示例代码】

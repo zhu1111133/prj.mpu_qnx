@@ -219,9 +219,9 @@ Camera专题: 自恢复功能使用说明
 
 	{
 		"global":{
-			"recov_enable":1,     -- 自恢复功能使能: 初始化时创建恢复线程
-			"recov_timeout":3000, -- 拔插恢复超时时间ms，若超时不恢复，不配默认3000
-			"recov_retry":3,      -- 恢复重试次数，恢复失败将重试，不配默认3次
+			"recov_enable":1,     // 自恢复功能使能: 初始化时创建恢复线程
+			"recov_timeout":3000, // 拔插恢复超时时间ms，若超时不恢复，不配默认3000
+			"recov_retry":3,      // 恢复重试次数，恢复失败将重试，不配默认3次
 			...
 		}
 	}
@@ -259,14 +259,14 @@ Camera专题: 自恢复功能使用说明
 	                                vio_gtest_dbg(" s.link_status = %u\n", s.link_status);
 	                                vio_gtest_dbg(" s.recoving = %u\n", s.recoving);
 	                                if (s.recoving != 0U) {
-	                                        vio_gtest_warn("pipe(%u)Test(%s)pym_data_worker faild, recoving...\n",
+	                                        vio_gtest_warn("pipe(%u)Test(%s)pym_data_worker failed, recovering...\n",
 	                                                        info->pipe_id, buf_name[info->data_type]);
 	                                        usleep(TEST_SLEEP_TIME);
 	                                        continue;
 	                                }
 	                        }
 	                        context->error[info->data_type]++;
-	                        vio_gtest_err("pipe(%u)Test(%s)pym_data_worker faild, total %u \\n",
+	                        vio_gtest_err("pipe(%u)Test(%s)pym_data_worker failed, total %u \\n",
 	                                        info->pipe_id, buf_name[info->data_type], context->error[info->data_type]);
 	                } else if (s.recoving != 0U) {
 	                        vio_gtest_info("pipe(%u)Test(%s)pym_data_worker recov done\n",
@@ -326,9 +326,9 @@ Camera专题: 自恢复功能使用说明
 
 	-  "recov_retry": 3,
 
-	可通过logcat查看该功能状态及运行情况:
+	可通过slog2info查看该功能状态及运行情况:
 
-	logcat \|grep recov
+	slog2info \|grep recov
 
 
 .. _注意事项-1:

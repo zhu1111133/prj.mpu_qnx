@@ -18,6 +18,10 @@ function selecte_config
 		export UBOOT_DEFCONFIG="hobot_${HR_TARGET_PROJECT}_defconfig"
 	fi
 
+	# Drive PART_BUILD_WITH_KMS_KEYS into C preprocessor for avb_root_pub key selection
+	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
+		export KCFLAGS="${KCFLAGS} -DPART_BUILD_WITH_KMS_KEYS"
+	fi
 	if [ "${HR_TARGET_MODE}" == "release" ]; then
 		if [ "$HR_BASE_BOARD_TYPE" = "mpc4" ]
 		then

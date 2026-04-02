@@ -129,7 +129,7 @@ static int32_t hobot_mipi_dev_mdev_get(int32_t port, struct mipi_mdev_s **pmdev)
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (((uint32_t)port >= ARRAY_SIZE(g_ddev)) || (pmdev == NULL))
 		return -EINVAL;
-	*pmdev = &g_ddev[port].mdev;
+	*pmdev = &g_ddev[(uint32_t)port].mdev;
 
 	return 0;
 }

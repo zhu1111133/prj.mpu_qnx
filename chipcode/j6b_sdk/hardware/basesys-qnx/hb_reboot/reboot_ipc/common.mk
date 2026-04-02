@@ -6,7 +6,7 @@ include $(QCONFIG)
 
 include $(MKFILES_ROOT)/qmacros.mk
 
-LIBS+=of fusa-driver cjson alog hb_shutdown slog2 qh
+LIBS+=of fusa-driver cjson alog hb_shutdown slog2 qh hb_powman socket epoll
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 CCFLAGS+= -g -DIPC_QNX

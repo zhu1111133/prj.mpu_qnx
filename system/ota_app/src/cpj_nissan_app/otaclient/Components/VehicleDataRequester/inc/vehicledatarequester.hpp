@@ -48,9 +48,23 @@ enum class IPCRequesID : UInt8
 {
     NotRequest = 0x00,
     VehicleSpeed = 0x01,
-    PowerMode = 0x02, 
+    VehicleState = 0x02, 
     McuSoftwareVersion = 0x03,
 };
+
+using VehicleStateEnum = enum class VehicleStateEnumType : UInt8
+{
+    Sleeping = 0U,
+    BatTempoLevel,
+    Others
+};
+
+/// Constant expressions to handle Error value
+/// Constant expression to hold the factor required to compute the Vehicle Speed from physical value to raw value
+const FLoat g_vehicleSpeed_factor_f32 = 0.01;
+/// Constant expressions to handle Error value
+const UInt32 g_signal_ErrorValue_u32 = 0xFFFFFFFE;
+const UInt8 g_signal_ErrorValue_u8 = 0xFE;
 
 /* PRQA S 1040 EOF #RB_DEVIATION_PJ-W3_qacpp_1040 */
 #pragma pack(push)
@@ -84,8 +98,9 @@ private:
     void init();
 
     void queryMcuVehicleData();
-    void reqVehicleSpeed();
-    void reqPowerMode();
+    void updateVehicleData (VectorVehicleData & vectorVehicleData);
+    UInt32 reqVehicleSpeed();
+    UInt8 reqVehicleState();
     void reqMcuSoftwareVersion();
     void processVehicleData(const Vector<UInt8>& data);
 
@@ -93,14 +108,16 @@ private:
     Bool initialize_ipc();
     // De-initializes the global IPC channels(Rx and Tx) before the application exits.
     void cleanup_ipc();
-    int32_t ipc_request_response(const Vector<UInt8>& request_msg, Vector<UInt8>& response_msg);
-    void write_int32(uint8_t * s, int num);
-    int32_t ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len);
+    Int32 ipc_request_response(const Vector<UInt8>& request_msg, Vector<UInt8>& response_msg);
+    void write_int32(UInt8 * s, int num);
+    Int32 ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int len);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "VehicleReq"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
     void funcGetVehicleStatusReq(Message& msg);
     void stopQueryReq(const Message& msg);
+    void startQueryReq(const Message& msg);
+    void startQueryThread();
     void stopQueryThread();
 
 private:

@@ -128,12 +128,12 @@ Type Definitions
 |            |                                |        | either a      |
 |            |                                |        | rising edge   |
 |            |                                |        | or falling    |
-|            |                                |        | edge occur on |
-|            |                                |        | the PWM       |
+|            |                                |        | edge occurs   |
+|            |                                |        | on the PWM    |
 |            |                                |        | output        |
 |            |                                |        | signal.       |
 +------------+--------------------------------+--------+---------------+
-| **Desc     | Definition of the type of edge |        |               |
+| **Desc\    | Definition of the type of edge |        |               |
 | ription:** | notification of a PWM channel. |        |               |
 +------------+--------------------------------+--------+---------------+
 |**Available | Pwm_Types.h                    |        |               |
@@ -171,7 +171,7 @@ Type Definitions
 +-----------------+-----------------+-----------------+-----------------+
 |                 | Defines the     |                 |                 |
 |**Description:** | class of a PWM  |                 |                 |
-|                 | channel         |                 |                 |
+|                 | channel.        |                 |                 |
 +-----------------+-----------------+-----------------+-----------------+
 | **Available     | Pwm_Types.h     |                 |                 |
 | via:**          |                 |                 |                 |
@@ -207,15 +207,13 @@ Pwm_Init
 | **Service             | Pwm_Init                                           |
 | Name**                |                                                    |
 +-----------------------+----------------------+-----------------------------+
-| **Syntax**            | void                                               |
-|                       | Pwm_Init (                                         |
-|                       | const Pwm_ConfigType* ConfigPtr )                  |
+| **Syntax**            | void Pwm_Init(const Pwm_ConfigType \*ConfigPtr)    |
 +-----------------------+----------------------+-----------------------------+
 | **Service Id[hex]**   | 0x00                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Source**            | AUTOSAR specification|                             |
 +-----------------------+----------------------+-----------------------------+
-| **Async**             | Asynchronous         |                             |
+| **Sync/Async**        | Asynchronous         |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Reentrancy**        | Non Reentrant        |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -228,7 +226,7 @@ Pwm_Init
 +-----------------------+----------------------+-----------------------------+
 | **Return value**      | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
-| **Description**       | Service for PWM initialization                     |
+| **Description**       | Service for PWM initialization.                    |
 |                       |                                                    |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | Pwm.h                |                             |
@@ -240,15 +238,13 @@ Pwm_DeInit
 | **Service             | Pwm_DeInit                                         |
 | Name**                |                                                    |
 +-----------------------+----------------------+-----------------------------+
-| **Syntax**            | void                                               |
-|                       | Pwm_DeInit (                                       |
-|                       | void )                                             |
+| **Syntax**            | void Pwm_DeInit(void)                              |
 +-----------------------+----------------------+-----------------------------+
 | **Service Id[hex]**   | 0x01                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Source**            | AUTOSAR specification|                             |
 +-----------------------+----------------------+-----------------------------+
-| **Async**             | Asynchronous         |                             |
+| **Sync/Async**        | Asynchronous         |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Reentrancy**        | Non Reentrant        |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -274,15 +270,15 @@ Pwm_SetDutyCycle
 | Name**                |                                                    |
 +-----------------------+----------------------+-----------------------------+
 | **Syntax**            | void                                               |
-|                       | Pwm_SetDutyCycle (                                 |
+|                       | Pwm_SetDutyCycle(\                                 |
 |                       | Pwm_ChannelType ChannelNumber,                     |
-|                       | uint16 DutyCycle )                                 |
+|                       | uint16 DutyCycle)                                  |
 +-----------------------+----------------------+-----------------------------+
 | **Service Id[hex]**   | 0x02                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Source**            | AUTOSAR specification|                             |
 +-----------------------+----------------------+-----------------------------+
-| **Async**             | Asynchronous         |                             |
+| **Sync/Async**        | Asynchronous         |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Reentrancy**        | Reentrant for different channel numbers            |
 +-----------------------+----------------------+-----------------------------+
@@ -309,16 +305,16 @@ Pwm_SetPeriodAndDuty
 | Name**                |                                                    |
 +-----------------------+----------------------+-----------------------------+
 | **Syntax**            | void                                               |
-|                       | Pwm_SetPeriodAndDuty (                             |
+|                       | Pwm_SetPeriodAndDuty(\                             |
 |                       | Pwm_ChannelType ChannelNumber,                     |
 |                       | Pwm_PeriodType Period,                             |
-|                       | uint16 DutyCycle )                                 |
+|                       | uint16 DutyCycle)                                  |
 +-----------------------+----------------------+-----------------------------+
 | **Service Id[hex]**   | 0x03                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Source**            | AUTOSAR specification|                             |
 +-----------------------+----------------------+-----------------------------+
-| **Async**             | Asynchronous         |                             |
+| **Sync/Async**        | Asynchronous         |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Reentrancy**        | Reentrant for different channel numbers            |
 +-----------------------+----------------------+-----------------------------+
@@ -334,8 +330,8 @@ Pwm_SetPeriodAndDuty
 +-----------------------+----------------------+-----------------------------+
 | **Return value**      | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
-| **Description**       | Service sets the duty cycle of the PWM channel.    |
-|                       |                                                    |
+| **Description**       | Service sets the period and the duty cycle of a    |
+|                       | PWM channel.                                       |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | Pwm.h                |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -347,14 +343,14 @@ Pwm_SetOutputToIdle
 | Name**                |                                                    |
 +-----------------------+----------------------+-----------------------------+
 | **Syntax**            | void                                               |
-|                       | Pwm_SetOutputToIdle (                              |
-|                       | Pwm_ChannelType ChannelNumber )                    |
+|                       | Pwm_SetOutputToIdle(\                              |
+|                       | Pwm_ChannelType ChannelNumber)                     |
 +-----------------------+----------------------+-----------------------------+
 | **Service Id[hex]**   | 0x04                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Source**            | AUTOSAR specification|                             |
 +-----------------------+----------------------+-----------------------------+
-| **Async**             | Asynchronous         |                             |
+| **Sync/Async**        | Asynchronous         |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Reentrancy**        | Reentrant for different channel numbers            |
 +-----------------------+----------------------+-----------------------------+
@@ -379,14 +375,14 @@ Pwm_GetOutputState
 | Name**                |                                                    |
 +-----------------------+----------------------+-----------------------------+
 | **Syntax**            | Pwm_OutputStateType                                |
-|                       | Pwm_GetOutputState (                               |
-|                       | Pwm_ChannelType ChannelNumber )                    |
+|                       | Pwm_GetOutputState(\                               |
+|                       | Pwm_ChannelType ChannelNumber)                     |
 +-----------------------+----------------------+-----------------------------+
 | **Service Id[hex]**   | 0x05                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Source**            | AUTOSAR specification|                             |
 +-----------------------+----------------------+-----------------------------+
-| **Async**             | Asynchronous         |                             |
+| **Sync/Async**        | Asynchronous         |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Reentrancy**        | Reentrant for different channel numbers            |
 +-----------------------+----------------------+-----------------------------+
@@ -415,14 +411,14 @@ Pwm_DisableNotification
 | Name**                |                                                    |
 +-----------------------+----------------------+-----------------------------+
 | **Syntax**            | void                                               |
-|                       | Pwm_DisableNotification (                          |
-|                       | Pwm_ChannelType ChannelNumber )                    |
+|                       | Pwm_DisableNotification(\                          |
+|                       | Pwm_ChannelType ChannelNumber)                     |
 +-----------------------+----------------------+-----------------------------+
 | **Service Id[hex]**   | 0x06                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Source**            | AUTOSAR specification|                             |
 +-----------------------+----------------------+-----------------------------+
-| **Async**             | Asynchronous         |                             |
+| **Sync/Async**        | Asynchronous         |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Reentrancy**        | Reentrant for different channel numbers            |
 +-----------------------+----------------------+-----------------------------+
@@ -446,19 +442,22 @@ Pwm_EnableNotification
 | **Service             | Pwm_EnableNotification                             |
 | Name**                |                                                    |
 +-----------------------+----------------------+-----------------------------+
-| **Syntax**            | void                                               |
-|                       | Pwm_DisableNotification (                          |
-|                       | Pwm_ChannelType ChannelNumber )                    |
+| **Syntax**            | void Pwm_EnableNotification(Pwm_ChannelType        |
+|                       | ChannelNumber, Pwm_EdgeNotificationType            |
+|                       | Notification)                                      |
 +-----------------------+----------------------+-----------------------------+
 | **Service Id[hex]**   | 0x07                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Source**            | AUTOSAR specification|                             |
 +-----------------------+----------------------+-----------------------------+
-| **Async**             | Asynchronous         |                             |
+| **Sync/Async**        | Asynchronous         |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Reentrancy**        | Reentrant for different channel numbers            |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(in)**    | ChannelNumber        | Numeric identifier of PWM   |
++-----------------------+----------------------+-----------------------------+
+|                       | Notification         | Notification type to be     |
+|                       |                      | enabled                     |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(inout)** | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -479,14 +478,14 @@ Pwm_GetVersionInfo
 | Name**                |                                                    |
 +-----------------------+----------------------+-----------------------------+
 | **Syntax**            | void                                               |
-|                       | Pwm_GetVersionInfo (                               |
-|                       | Std_VersionInfoType* versioninfo )                 |
+|                       | Pwm_GetVersionInfo(\                               |
+|                       | Std_VersionInfoType \*versioninfo)                 |
 +-----------------------+----------------------+-----------------------------+
 | **Service Id[hex]**   | 0x08                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Source**            | AUTOSAR specification|                             |
 +-----------------------+----------------------+-----------------------------+
-| **Async**             | Asynchronous         |                             |
+| **Sync/Async**        | Asynchronous         |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Reentrancy**        | Reentrant                                          |
 +-----------------------+----------------------+-----------------------------+
@@ -511,7 +510,7 @@ Callback Notifications
 ---------------------------------------------------------------------
 This chapter lists all functions provided by the PWM module to lower layer modules.
  
-The PWM Handler/Driver module belongs to the lowest layer of AUTOSAR software achitecture, so this module specification does not define any callback functions. 
+The PWM module belongs to the lowest layer of AUTOSAR software architecture, so this module specification does not define any callback functions. 
 
 
 Error Classification
@@ -520,45 +519,43 @@ Error Classification
 Error Classification for DETs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +-----------------+-----------------+-----------------+-----------------+
-| **Type or       | **Relevance**   | **Related error | **Value**       |
+| **Type of       | **Relevance**   | **Related error | **Value**       |
 | error**         |                 | code**          |                 |
 |                 |                 |                 | **[hex]**       |
 +-----------------+-----------------+-----------------+-----------------+
 | API Pwm_Init    | Development     | PWM\_E\_INIT\_\ | 0x01            |
 | service called  |                 | FAILED          |                 |
 | with wrong      |                 |                 |                 |
-| parameter       |                 |                 |                 |
+| parameter.      |                 |                 |                 |
 +-----------------+-----------------+-----------------+-----------------+
 | API service     | Development     | PWM\_E\_UNINIT  | 0x02            |
 | used without    |                 |                 |                 |
 | module          |                 |                 |                 |
-| initialization  |                 |                 |                 |
+| initialization. |                 |                 |                 |
 +-----------------+-----------------+-----------------+-----------------+
 | API service     | Development     | PWM\_E\_PARAM_\ | 0x03            |
 | used with an    |                 | CHANNEL         |                 |
 | invalid channel |                 |                 |                 |
-| Identifier      |                 |                 |                 |
+| Identifier.     |                 |                 |                 |
 +-----------------+-----------------+-----------------+-----------------+
 | Usage of        | Development     | PWM\_E\_        | 0x04            |
-| unauthorized    |                 | PERI            |                 |
+| unauthorized    |                 | PERI\           |                 |
 | PWM service on  |                 | OD_UNCHANGEABLE |                 |
 | PWM channel     |                 |                 |                 |
 | configured a    |                 |                 |                 |
-| fixed period    |                 |                 |                 |
+| fixed period.   |                 |                 |                 |
 +-----------------+-----------------+-----------------+-----------------+
 | API Pwm_Init    | Development     | PWM\_E\_\       | 0x05            |
 | service called  |                 | ALREADY\_\      |                 |
 | while the PWM   |                 | INITIALIZED     |                 |
 | driver has      |                 |                 |                 |
 | already been    |                 |                 |                 |
-|                 |                 |                 |                 |
-| initialised     |                 |                 |                 |
+| initialised.    |                 |                 |                 |
 +-----------------+-----------------+-----------------+-----------------+
 | API             | Development     | PWM\_E\_PARAM\  | 0x06            |
-| Pwm             |                 | \_POINTER       |                 |
+| Pwm\            |                 | \_POINTER       |                 |
 | _GetVersionInfo |                 |                 |                 |
 | is              |                 |                 |                 |
-|                 |                 |                 |                 |
 | called with a   |                 |                 |                 |
 | NULL parameter. |                 |                 |                 |
 +-----------------+-----------------+-----------------+-----------------+
@@ -569,17 +566,17 @@ Error Classification for DETs
 | module.         |                 |                 |                 |
 +-----------------+-----------------+-----------------+-----------------+
 | API             | Development     | PWM\_E\_PERI\   | 0x10            |
-| Pw              |                 | PHERAL\_NOT\_\  |                 |
+| Pw\             |                 | PHERAL\_NOT\_\  |                 |
 | m_SetPowerState |                 | PREPARED        |                 |
 | has been called |                 |                 |                 |
 | without having  |                 |                 |                 |
 | called the API  |                 |                 |                 |
-| Pwm_Pr          |                 |                 |                 |
+| Pwm_Pr\         |                 |                 |                 |
 | eparePowerState |                 |                 |                 |
 | before.         |                 |                 |                 |
 +-----------------+-----------------+-----------------+-----------------+
 
 Error Classification for DEMs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-NA
+The DEM error is not present in this module.
 

@@ -27,6 +27,7 @@ extern const struct attribute_group *phy_attr_groups[];
 extern const struct file_operations hobot_mipi_phy_regs_fops;
 extern uint32_t g_mp_major;
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 int32_t hobot_mipi_phy_probe_cdev(struct mipi_dpdev_s *dpdev)
 {
@@ -49,14 +50,19 @@ int32_t hobot_mipi_phy_probe_cdev(struct mipi_dpdev_s *dpdev)
 	ret = qnx_drv_register_ops_unlocked(p_cdev, MIPI_PHY_DNAME, osdev->devno, &hobot_mipi_phy_regs_fops);
 	if (ret != 0) {
 		mipi_err(NULL, "[%s] qnx cdev add error %d\n", __func__, ret);
-		qnx_drv_unregister(p_cdev);
 		dpdev->dops->class_phy(0);
 		return ret;
 	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	osdev->dev = osal_malloc(sizeof (struct device));
+	if (osdev->dev == NULL) {
+		mipi_err(NULL, "[%s] malloc osdev->dev error\n", __func__);
+		qnx_drv_unregister(p_cdev);
+		dpdev->dops->class_phy(0);
+		return -ENOMEM;
+	}
 	memset(osdev->dev, 0, sizeof (struct device));
-	snprintf(osdev->dev->kobj.sfs.path, sizeof(osdev->dev->kobj.sfs.path), "%s%s",
+	(void)snprintf(osdev->dev->kobj.sfs.path, sizeof(osdev->dev->kobj.sfs.path), "%s%s",
 					MIPIPHY_SYSFS_PATH, MIPI_PHY_DNAME);
 	ret = sysfs_create_groups(&osdev->dev->kobj, phy_attr_groups);
 	if (ret < 0) {

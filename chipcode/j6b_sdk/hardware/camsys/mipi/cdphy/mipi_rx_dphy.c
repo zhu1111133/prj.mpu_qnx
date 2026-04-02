@@ -38,6 +38,8 @@
 #define RX_CB_VREF_DFT                                  (0x3U)
 #define RX_CB_VREF_LP_MASK                              (0x3U)
 #define RX_CB_VREF_V4_MASK                              (0x7U)
+#define RX_DPHY4RXTESTER_VALUE                          (0xF3U)
+
 
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 extern uint32_t rxdphy_vrefcd_lprx;
@@ -240,6 +242,10 @@ int32_t mipi_rx_dphy_initialize(uint8_t port, void *regbase, uint16_t mipiclk, u
 		mipi_rx_dphy_write_reg(id, regbase, MIPI_RX_R_DPHY4RXTESTER_DIG_RDWR_RX_RX_STARTUP_OVR_1,
 				       RX_CMPMODE_OVR);
 	}
+
+	/* deskew_numedges to fix jira:J6B-1545 */
+	mipi_rx_dphy_write_reg(id, regbase, MIPI_RX_R_DPHY4RXTESTER_DIG_RDWR_RX_SYS_9, RX_DPHY4RXTESTER_VALUE);
+
 	camsys_mutex_unlock();
 
 	return 0;

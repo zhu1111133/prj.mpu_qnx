@@ -15,9 +15,8 @@
 //* @swcomponent json_parser
 //*******************************************************************************/
 
-#include <cstring>
 #include "inc/json_parser_object.h"
-#include "inc/json_parser_value.h"
+// PRQA S 3137 EOF # JSON_VALUE_CHAR is a char constant used as factory key
 #include "inc/json_parser_whitespace.h"
 
 namespace bosch
@@ -59,43 +58,43 @@ JsonError JsonParserObjectItem::parse(JsonInputInterface& input) noexcept
     if (!m_parser.increment_caller_deepness()) {
         return JSON_CALL_ERROR;
     }
-    JsonError error;
+    JsonError error = JSON_PARSE_ERROR;
     error = parse_char_no_store<'{'>(input);
     if (JSON_NO_ERROR == error) {
         char c = '\0';
         do {
-            JsonError error = m_parser.get_first_char_after_whiterspace(input, c);
-            if (JSON_NO_ERROR != error) {
-                return error;
+            const JsonError err = m_parser.get_first_char_after_whiterspace(input, c);
+            if (JSON_NO_ERROR != err) {
+                return err;
             }
             if (c != '}') {
                 input.unget();
-                auto string_item = m_parser.create(c);
+                JsonParserBaseItem* const string_item = m_parser.create(c);
                 if (nullptr == string_item) {
                     return JSON_OUT_OF_MEMORY;
                 }
                 if (!string_item->is_string()) {
                     return JSON_PARSE_ERROR;
                 }
-                error = string_item->parse(input);
-                if (error != JSON_NO_ERROR) {
-                    return error;
+                const JsonError e1 = string_item->parse(input);
+                if (e1 != JSON_NO_ERROR) {
+                    return e1;
                 }
-                JsonError error = m_parser.get_first_char_after_whiterspace(input, c);
-                if (JSON_NO_ERROR != error) {
-                    return error;
+                const JsonError err2 = m_parser.get_first_char_after_whiterspace(input, c);
+                if (JSON_NO_ERROR != err2) {
+                    return err2;
                 }
                 if (c != ':') {
                     return JSON_PARSE_ERROR;
                 }
-                auto value_item = m_parser.create(JSON_VALUE_CHAR);
+                JsonParserBaseItem* const value_item = m_parser.create(JSON_VALUE_CHAR);
                 if (nullptr == value_item) {
                     return JSON_OUT_OF_MEMORY;
                 }
                 value_item->set_name(string_item->c_str());
-                error = value_item->parse(input);
-                if (error != JSON_NO_ERROR) {
-                    return error;
+                const JsonError e2 = value_item->parse(input);
+                if (e2 != JSON_NO_ERROR) {
+                    return e2;
                 }
                 if (!value_item->destroy()) {
                     return JSON_MEMORY_ERROR;

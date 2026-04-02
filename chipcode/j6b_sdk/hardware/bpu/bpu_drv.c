@@ -835,14 +835,12 @@ static int32_t task_into_fifo(struct bpu_core *core, struct bpu_task *task,
 	tmp_user->running_task_num++;
 	core->running_task_num++;
 	core->run_task_buf[task->info.id] = *task;
-#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	if (core->run_task_buf[task->info.id].done_comp_inited != 0u) {
 		osal_complete_reinit(&core->run_task_buf[task->info.id].done_comp);
 	} else {
 		osal_complete_init(&core->run_task_buf[task->info.id].done_comp);
 		core->run_task_buf[task->info.id].done_comp_inited = 1u;
 	}
-#endif
 	osal_list_add_tail((osal_list_head_t *)(&core->run_task_buf[task->info.id]), &core->run_task_list[prio]);
 
 	return 0;
@@ -3895,7 +3893,7 @@ static int32_t bpu_creat_shm_object(struct bpu_core_mem *id_info_mem)
 	int32_t fd;
 	int32_t ret;
 
-	snprintf(shm_name, sizeof(shm_name), "bpu_ion_shm_%d", id_info_mem->share_id);
+	(void)snprintf(shm_name, sizeof(shm_name), "bpu_ion_shm_%d", id_info_mem->share_id);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	shm_unlink(shm_name);
@@ -3925,7 +3923,7 @@ static int32_t bpu_destory_shm_object(struct bpu_core_mem *id_info_mem)
 	char shm_name[32];
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
 	close(id_info_mem->fd);
-	snprintf(shm_name, sizeof(shm_name), "bpu_ion_shm_%d", id_info_mem->share_id);
+	(void)snprintf(shm_name, sizeof(shm_name), "bpu_ion_shm_%d", id_info_mem->share_id);
 	shm_unlink(shm_name);
 	return 0;
 }

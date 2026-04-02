@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="1.8. Powerctl介绍" href="api_basic_powerctl.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -407,6 +407,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -443,8 +457,8 @@
   <section id="boardinfo-api">
 <h1 id="api-basic-api-api-basic-boardinfo--page-root"><span class="section-number">1.7. </span>Boardinfo API 介绍<a class="headerlink" href="#api-basic-api-api-basic-boardinfo--page-root" title="Link to this heading">¶</a></h1>
 <p>J6X 提供 Boardinfo API 方便应用层访问板级信息。</p>
-<p>头文件：boardinfo.h</p>
-<p>链接库：libboardinfo.so</p>
+<p>头文件：<code class="docutils literal notranslate"><span class="pre">boardinfo.h</span></code></p>
+<p>链接库：<code class="docutils literal notranslate"><span class="pre">libboardinfo.so</span></code></p>
 <section id="j6x">
 <h2 id="j6x"><span class="section-number">1.7.1. </span>地平线硬件信息统一命名与返回值跟踪表（J6X）<a class="headerlink" href="#j6x" title="Link to this heading">¶</a></h2>
 <table>
@@ -564,7 +578,7 @@
 <td><p>HB_BINFO_SUCCESS：          成功</p>
 <p>HB_BINFO_INVALID_PARAM：   非法参数，如空指针</p>
 <p>HB_BINFO_SHORT_BUF：       缓存空间过小</p>
-<p>HB_BINFO_PLAT_NOT_SUPPORT: 本平台不支持的板级信息</p>
+<p>HB_BINFO_PLAT_NOT_SUPPORT： 本平台不支持的板级信息</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>描述</p></td>

@@ -12,6 +12,8 @@ config HB_PKG_MAILBOX
     select HB_PKG_LIBMISCFS
     select HB_PKG_LIBOF
     select HB_PKG_LIBFUSA
+    select HB_PKG_LIBHBPOWERCTL
+    select HB_PKG_DYNAMIC_DEBUG
     bool "Build Mailbox Driver"
     default y
 

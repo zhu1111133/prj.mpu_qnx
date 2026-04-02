@@ -61,11 +61,11 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="15.2.4. File System Support" href="j6_sysdev_storage_emmc_filesystem_support_en.html" />
-    <link rel="prev" title="15.2.2. J6X SoC Implementation" href="j6_sysdev_storage_emmc_implementation_j6_soc_en.html" />
+    <link rel="prev" title="15.2.2. J6X SOC Implementation" href="j6_sysdev_storage_emmc_implementation_j6_soc_en.html" />
   
    
 
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -328,7 +328,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_emmc_implementation_j6_soc_en.html" class="md-nav__link">15.2.2. J6X SoC Implementation</a>
+      <a href="j6_sysdev_storage_emmc_implementation_j6_soc_en.html" class="md-nav__link">15.2.2. J6X SOC Implementation</a>
       
     
     </li>
@@ -381,7 +381,14 @@
     <li class="md-nav__item">
     
     
-      <a href="../flash/index.html" class="md-nav__link">15.3. User Guide for Virtual xSPI NOR Flash</a>
+      <a href="../norflash/index.html" class="md-nav__link">15.3. Flash</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../flash/index.html" class="md-nav__link">15.4. User Guide for Virtual xSPI NOR Flash</a>
       
     
     </li></ul>
@@ -418,7 +425,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -462,7 +469,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -497,14 +504,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -547,6 +561,48 @@
 </pre></div>
 </div>
 <p>For usage instructions regarding the devb-sdmmc-hobotj6x program, please refer to ~/hardware/bsp-qnx/src/hardware/devb/sdmmc/devb-sdmmc.use in the QNX source code.</p>
+<ul>
+<li><p>Modification of Drive Strength​</p>
+<p>Before QNX uses the eMMC, U‑Boot has already initialized the eMMC and configured the drive strength. When a change to the drive strength is required, you can directly modify the relevant drive‑strength settings in the U‑Boot eMMC pinmux driver.</p>
+<p>Code location: uboot/drivers/mmc/hobot_mmc_pinmux.h</p>
+<p>Drive‑strength definitions:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DS_0  0</span>
+<span class="c1">#define DS_1  1</span>
+<span class="c1">#define DS_2  2</span>
+<span class="c1">#define DS_3  3</span>
+<span class="c1">#define DS_4  4</span>
+<span class="c1">#define DS_5  5</span>
+<span class="c1">#define DS_6  6</span>
+<span class="c1">#define DS_7  7</span>
+<span class="c1">#define DS_8  8</span>
+<span class="c1">#define DS_9  9</span>
+<span class="c1">#define DS_10 10</span>
+<span class="c1">#define DS_11 11</span>
+<span class="c1">#define DS_12 12</span>
+<span class="c1">#define DS_13 13</span>
+<span class="c1">#define DS_14 14</span>
+<span class="c1">#define DS_15 15</span>
+</pre></div>
+</div>
+<p>Example configuration:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#if defined(CONFIG_HOBOT_J6B)</span>
+<span class="n">static</span> <span class="n">const</span> <span class="n">struct</span> <span class="n">pinreg</span> <span class="n">sdemmc_pins</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_8</span><span class="p">,</span> <span class="n">SD_CLK_FUNC</span><span class="p">,</span> <span class="n">SD_CLK_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_8</span><span class="p">,</span> <span class="n">SD_CMD_FUNC</span><span class="p">,</span> <span class="n">SD_CMD_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_8</span><span class="p">,</span> <span class="n">SD_DATA0_FUNC</span><span class="p">,</span> <span class="n">SD_DATA0_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_8</span><span class="p">,</span> <span class="n">SD_DATA1_FUNC</span><span class="p">,</span> <span class="n">SD_DATA1_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_8</span><span class="p">,</span> <span class="n">SD_DATA2_FUNC</span><span class="p">,</span> <span class="n">SD_DATA2_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_8</span><span class="p">,</span> <span class="n">SD_DATA3_FUNC</span><span class="p">,</span> <span class="n">SD_DATA3_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_8</span><span class="p">,</span> <span class="n">SD_DATA4_FUNC</span><span class="p">,</span> <span class="n">SD_DATA4_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_8</span><span class="p">,</span> <span class="n">SD_DATA5_FUNC</span><span class="p">,</span> <span class="n">SD_DATA5_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_8</span><span class="p">,</span> <span class="n">SD_DATA6_FUNC</span><span class="p">,</span> <span class="n">SD_DATA6_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_8</span><span class="p">,</span> <span class="n">SD_DATA7_FUNC</span><span class="p">,</span> <span class="n">SD_DATA7_CTRL</span><span class="p">),</span>
+       <span class="n">PINREG</span><span class="p">(</span><span class="n">FUNC_0</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">ON</span><span class="p">,</span> <span class="n">DS_8</span><span class="p">,</span> <span class="n">SD_DATA_STRB_FUNC</span><span class="p">,</span> <span class="n">SD_DATA_STRB_CTRL</span><span class="p">),</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</li>
+</ul>
 </section>
 
 
@@ -559,7 +615,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="j6_sysdev_storage_emmc_implementation_j6_soc_en.html" title="15.2.2. J6X SoC Implementation"
+            <a href="j6_sysdev_storage_emmc_implementation_j6_soc_en.html" title="15.2.2. J6X SOC Implementation"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -568,7 +624,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">15.2.2. </span>J6X SoC Implementation </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">15.2.2. </span>J6X SOC Implementation </span>
               </div>
             </a>
           
@@ -596,7 +652,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

@@ -390,6 +390,7 @@ WDG 模块不提供任何回调通知函数。
 临界区
 ---------------------------------------------------------------------
 使用SchM_Enter_Wdg_ExclusiveZone_XX和SchM_Exit_Wdg_ExclusiveZone_XX来定义进入和退出临界区的操作，WDG驱动程序需要用户结合实际应用部署情况来处理临界区，其函数已在驱动中调用。
+
 **SchM_Enter_Wdg_ExclusiveZone_00**
 
 **SchM_Exit_Wdg_ExclusiveZone_00**

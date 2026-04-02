@@ -7,4 +7,4 @@ obj-y += snps_ddrp_ctl_time2.o
 obj-y += snps_ddrp_ctl_all.o
 obj-y += snps_ddrp_ctl_addrmap.o
 obj-y += snps_ddrp_ctl_after_train.o
-obj-y += snps_ddrp_ctl_ioretention_save_reg.o
+obj-${CONFIG_IORETENTION} += snps_ddrp_ctl_ioretention_save_reg.o

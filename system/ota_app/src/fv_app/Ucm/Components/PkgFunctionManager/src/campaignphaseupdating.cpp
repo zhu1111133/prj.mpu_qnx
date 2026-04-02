@@ -25,7 +25,6 @@
 #include "message_fun.hpp"
 #include "otapersistence.hpp"
 #include "jsonHelper.hpp"
-#include "commonconst.hpp"
 #include "common_types.hpp"
 #include "message_stm.hpp"
 #include "fileUtility.hpp"
@@ -35,6 +34,7 @@
 // PRQA S 2442, 5003 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+// PRQA S 1060 EOF # 1060 included header not used directly
 
 namespace bosch
 {
@@ -70,6 +70,7 @@ CampaignPhaseUpdating::~CampaignPhaseUpdating()
             Log_Info(m_paraRef.log) << "stop extract percent thread done";
         }
     }
+    // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
     }

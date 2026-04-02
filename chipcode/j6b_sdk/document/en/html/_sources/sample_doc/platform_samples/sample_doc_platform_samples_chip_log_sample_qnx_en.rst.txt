@@ -3,7 +3,7 @@ Chip Log Sample
 
 Function Overview
 --------------------------------------------------------
-This sample demonstrates the functionality of obtaining key information from the chip. The following section mainly describes the implementation and usage of this sample.
+This sample demonstrates the functionality of obtaining key information from the chip, the following section mainly describes the implementation and usage of this sample.
 
 Mode Description
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -28,7 +28,7 @@ If the CPU junction temperature exceeds 115°C:
 .. note::
 
     1. Road test mode is the default mode.
-    2. Since obtaining the CPU load on QNX requires 1 to 2 seconds, it may cause the time interval to be inaccurate, with a fluctuation of 1 to 2 seconds. This is a normal phenomenon.
+    2. Since obtaining the CPU load on QNX requires 1 to 2 seconds, it may cause the time interval to be inaccurate, with a fluctuation of 1 to 2 seconds, this is a normal phenomenon.
 
 Software Architecture Description
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -94,7 +94,7 @@ Below is the API call flow diagram for the sample:
 
 .. image:: media_en/chip_log/chip_log_sample_api.drawio_qnx.png
 
-After running this sample, the chip ID and board ID will be retrieved first. Then, information such as CPU load, BPU load, and CPU junction temperature will be collected periodically until the sample process is killed.
+After running this sample, the chip id and board id will be retrieved first, then, information such as CPU load, BPU load, and CPU junction temperature will be collected periodically until the sample process is killed.
 
 Compilation
 ------------------------------------
@@ -102,12 +102,12 @@ Compilation
 Compilation Environment
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-The compilation environment for this sample uses the build tools from the SDK. Please refer to: :doc:`Build Environment Setup <../../j6_sysdev/build/j6_sysdev_build_qnx_en>`.
+The compilation environment for this sample uses the build tools from the SDK, please refer to: :doc:`Build Environment Setup <../../j6_sysdev/build/j6_sysdev_build_qnx_en>`.
 
 Compilation Instructions
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-The compilation of this sample depends on the nodes and tools provided by HB_PKG_UTILITY and HB_PKG_BOARDINFO:
+The compilation of this sample depends on the nodes and tools provided by ``HB_PKG_UTILITY`` and ``HB_PKG_BOARDINFO``:
 
 .. code:: text
 
@@ -148,44 +148,9 @@ The executable file for this sample is located at the following path on the boar
 Running Guide
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-.. Running Parameters Description
-.. """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-.. The following table provides a description of the specific parameters for chip_log_sample:
-
-.. ==================== ====================================================================================== =================================================================================================================== ========
-..   Parameter          Usage                                                                                  Range/Description                                                                                                   Required
-.. ==================== ====================================================================================== =================================================================================================================== ========
-..   --cpu a b          a: CPU load collection interval; b: CPU load saving interval                           a: [0, ∞), default 1000ms; b: [0, ∞), default 10000ms                                                               No
-..   --bpu a b          a: BPU load collection interval; b: BPU load saving interval                           a: [0, ∞), default 1000ms; b: [0, ∞), default 10000ms                                                               No
-..   --temp a b         a: Temperature collection interval; b: Temperature saving interval                     a: [0, ∞), default 1000ms; b: [0, ∞), default 10000ms                                                               No
-..   --sleep a          Interval time for collecting all key chip information                                  [0, ∞), default 1000ms                                                                                              No
-..   --temp_thres a     Set the temperature threshold for mass production mode                                 [0, ∞), default 115°C                                                                                               No
-..   --volume           Set to mass production mode                                                            Default is road test mode                                                                                           No
-..   --sched a b        a: The scheduling priority name of this sample process; b: Priority value              Options for a and b in order: SCHED_NORMAL-0, SCHED_FIFO-0, and SCHED_RR-2, with SCHED_NORMAL 0 as the default      No
-..   --path a           Specify the absolute path to save the log file                                         Default output to serial console                                                                                    No
-..   --file a b         a: Maximum number of log files that can be saved; b: Maximum size of each log file     a: [1, ∞), default 100; b: [1, ∞), default 2048KB                                                                   No
-.. ==================== ====================================================================================== =================================================================================================================== ======== 
-
-.. Help Menu
-.. """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-.. .. code-block:: text
-
-..     Usage: ./chip_log_sample [options]
-..      --cpu  a b   cpu load    a:period query time(ms) b:period save time(ms)  default 1000 10000
-..      --bpu  a b   bpu load    a:period query time(ms) b:period save time(ms)  default 1000 10000
-..      --temp a b   junc temp   a:period query time(ms) b:period save time(ms)  default 1000 10000
-..      --sleep a      a:sleep time(ms) default 1000
-..      --temp_thres a a:temp save threshold default 115
-..      --volume       volume production version default test version
-..      --sched a b    a:priority b:0-SCHED_NORMAL 1-SCHED_FIFO 2-SCHED_RR default SCHED_NORMAL 0
-..      --path  a      a:absolute path store directory default console
-..      --file  a b    a:file max num b:file length(KB) default 100 2048KB
-
 Running Method
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-Directly run /app/sample/S83_Sample/S83E03_BaseService/chip_log_sample/testsuite/chip_log_sample, for example, in road test mode:
+Directly run the following cmd, road test mode by default:
 
 .. code:: shell
 

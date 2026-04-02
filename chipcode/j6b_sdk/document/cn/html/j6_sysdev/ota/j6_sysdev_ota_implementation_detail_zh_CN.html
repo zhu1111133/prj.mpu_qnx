@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="6.6. J6X OTA升级端介绍" href="j6_sysdev_ota_upgrade_part_zh_CN.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -304,8 +304,6 @@
         <li class="md-nav__item"><a href="#veeprom" class="md-nav__link">6.5.2.4. veeprom区域</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id5" class="md-nav__link">6.5.2.4.1. OTA区域</a>
-        </li>
-        <li class="md-nav__item"><a href="#anti-version" class="md-nav__link">6.5.2.4.2. anti version区域</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -325,15 +323,13 @@
         </li>
         <li class="md-nav__item"><a href="#id11" class="md-nav__link">6.5.6. J6X OTA 安全保护措施</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id12" class="md-nav__link">6.5.6.1. 镜像防回滚保护</a>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">6.5.6.1. OTA版本校验</a>
         </li>
-        <li class="md-nav__item"><a href="#id13" class="md-nav__link">6.5.6.2. OTA版本校验</a>
-        </li>
-        <li class="md-nav__item"><a href="#id14" class="md-nav__link">6.5.6.3. 分区校验</a>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">6.5.6.2. 分区校验</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id15" class="md-nav__link">6.5.7. 典型升级流程</a>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">6.5.7. 典型升级流程</a>
         </li></ul>
             </nav>
         </li>
@@ -385,7 +381,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#id15" class="md-nav__link">6.5.7. 典型升级流程</a>
+      <a href="#id14" class="md-nav__link">6.5.7. 典型升级流程</a>
       
     
     </li></ul>
@@ -403,7 +399,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -480,7 +476,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -577,6 +573,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -612,8 +622,6 @@
         <li class="md-nav__item"><a href="#veeprom" class="md-nav__link">6.5.2.4. veeprom区域</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id5" class="md-nav__link">6.5.2.4.1. OTA区域</a>
-        </li>
-        <li class="md-nav__item"><a href="#anti-version" class="md-nav__link">6.5.2.4.2. anti version区域</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -633,15 +641,13 @@
         </li>
         <li class="md-nav__item"><a href="#id11" class="md-nav__link">6.5.6. J6X OTA 安全保护措施</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id12" class="md-nav__link">6.5.6.1. 镜像防回滚保护</a>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">6.5.6.1. OTA版本校验</a>
         </li>
-        <li class="md-nav__item"><a href="#id13" class="md-nav__link">6.5.6.2. OTA版本校验</a>
-        </li>
-        <li class="md-nav__item"><a href="#id14" class="md-nav__link">6.5.6.3. 分区校验</a>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">6.5.6.2. 分区校验</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id15" class="md-nav__link">6.5.7. 典型升级流程</a>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">6.5.7. 典型升级流程</a>
         </li></ul>
             </nav>
         </li>
@@ -717,10 +723,10 @@
 <span class="w">   </span><span class="kt">uint8_t</span><span class="w">           </span><span class="n">ivf_flag</span><span class="p">;</span><span class="w"> </span><span class="cm">/* 0xD8U */</span>
 <span class="w">   </span><span class="kt">uint8_t</span><span class="w">           </span><span class="n">rsvd</span><span class="p">;</span>
 <span class="w">   </span><span class="kt">uint16_t</span><span class="w">  </span><span class="n">ivf_version</span><span class="p">;</span>
-<span class="w">   </span><span class="kt">uint32_t</span><span class="w">  </span><span class="n">jump_flag</span><span class="p">;</span><span class="w">      </span><span class="cm">/* 0xCD319AA6: slot_a primary slot, 0x32CE6559:slot_a primary slot, others: corrupted */</span>
-<span class="w">   </span><span class="kt">uint32_t</span><span class="w">  </span><span class="n">slot_a_validity</span><span class="p">;</span><span class="w"> </span><span class="cm">/* 0xCD319AA6: slot_a valid, 0x32CE6559:slot_a invalidt, others: corrupted */</span>
-<span class="w">   </span><span class="kt">uint32_t</span><span class="w">  </span><span class="n">slot_b_validity</span><span class="p">;</span><span class="w"> </span><span class="cm">/* 0xCD319AA6: slot_b valid, 0x32CE6559:slot_b invalidt, others: corrupted */</span>
-<span class="w">   </span><span class="kt">uint32_t</span><span class="w">  </span><span class="n">slot_r_validity</span><span class="p">;</span><span class="w"> </span><span class="cm">/* 0xCD319AA6: slot_r valid, 0x32CE6559:slot_r invalidt, others: corrupted */</span>
+<span class="w">   </span><span class="kt">uint32_t</span><span class="w">  </span><span class="n">jump_flag</span><span class="p">;</span><span class="w">      </span><span class="cm">/* 0xCD319AA6: slot_a primary slot, 0x32CE6559:slot_b primary slot, others: corrupted */</span>
+<span class="w">   </span><span class="kt">uint32_t</span><span class="w">  </span><span class="n">slot_a_validity</span><span class="p">;</span><span class="w"> </span><span class="cm">/* 0xCD319AA6: slot_a valid, 0x32CE6559:slot_a invalid, others: corrupted */</span>
+<span class="w">   </span><span class="kt">uint32_t</span><span class="w">  </span><span class="n">slot_b_validity</span><span class="p">;</span><span class="w"> </span><span class="cm">/* 0xCD319AA6: slot_b valid, 0x32CE6559:slot_b invalid, others: corrupted */</span>
+<span class="w">   </span><span class="kt">uint32_t</span><span class="w">  </span><span class="n">slot_r_validity</span><span class="p">;</span><span class="w"> </span><span class="cm">/* 0xCD319AA6: slot_r valid, 0x32CE6559:slot_r invalid, others: corrupted */</span>
 <span class="w">   </span><span class="kt">uint8_t</span><span class="w">           </span><span class="n">try_limit</span><span class="p">;</span><span class="w">      </span><span class="cm">/* slot try max cnt from 0 to 6 */</span>
 <span class="w">   </span><span class="kt">uint8_t</span><span class="w">           </span><span class="n">rsvd2</span><span class="p">[</span><span class="mi">23</span><span class="p">];</span>
 <span class="w">   </span><span class="kt">uint32_t</span><span class="w">  </span><span class="n">crc32</span><span class="p">;</span>
@@ -753,12 +759,6 @@
 <span class="cp">     VEEPROM_OTA_STAT_SIZE) </span><span class="cm">/**&lt; offset 0f recovery information in the veeprom partition */</span>
 <span class="cp">#define VEEPROM_RECOVERY_STAT_SIZE \</span>
 <span class="cp">    (128) </span><span class="cm">/**&lt; size 0f recovery information in the veeprom partition */</span>
-
-<span class="cp">#define VEEPROM_ANTI_VER_OFFSET         \</span>
-<span class="cp">    (VEEPROM_RECOVERY_STAT_OFFSET + \</span>
-<span class="cp">     VEEPROM_RECOVERY_STAT_SIZE) </span><span class="cm">/**&lt; offset 0f antirollback information in the veeprom partition*/</span>
-<span class="cp">#define VEEPROM_ANTI_VER_SIZE \</span>
-<span class="cp">    16 </span><span class="cm">/**&lt; size 0f antirollback information in the veeprom partition*/</span>
 </pre></div>
 </div>
 <section id="id5">
@@ -786,27 +786,6 @@
 <span class="w">    </span><span class="kt">uint8_t</span><span class="w">            </span><span class="n">reserved</span><span class="p">[</span><span class="n">ARRAY_32</span><span class="p">];</span>
 <span class="w">    </span><span class="kt">uint32_t</span><span class="w">           </span><span class="n">crc32_le</span><span class="p">;</span><span class="w">            </span><span class="cm">/**&lt; crc verify value */</span>
 <span class="p">}</span><span class="w"> </span><span class="n">ota_status_t</span><span class="p">;</span>
-</pre></div>
-</div>
-</section>
-<section id="anti-version">
-<h4 id="anti-version"><span class="section-number">6.5.2.4.2. </span>anti version区域<a class="headerlink" href="#anti-version" title="Link to this heading">¶</a></h4>
-<p>起始位置：3200 bytes</p>
-<p>大小：16 bytes</p>
-<p>作用：antirollback version</p>
-<p>存储数据如下：</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
-<span class="cm"> * @struct antirollback_ver_t</span>
-<span class="cm"> * @brief avtirollback version information</span>
-<span class="cm"> * @NO{S21E03C02}</span>
-<span class="cm"> */</span>
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">antirollback_ver_s</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">hsm_up_flag</span><span class="p">;</span><span class="w"> </span><span class="cm">/**&lt; version update flag */</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">host_up_flag</span><span class="p">;</span><span class="w"> </span><span class="cm">/**&lt; version update flag */</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">hsm_ver</span><span class="p">;</span><span class="w"> </span><span class="cm">/**&lt; security firmware version */</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">host_ver</span><span class="p">;</span><span class="w"> </span><span class="cm">/**&lt; host partition version*/</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">crc32_le</span><span class="p">;</span><span class="w"> </span><span class="cm">/**&lt; crc verify value */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">antirollback_ver_t</span><span class="p">;</span>
 </pre></div>
 </div>
 </section>
@@ -851,26 +830,16 @@
 <section id="id11">
 <h2 id="id11"><span class="section-number">6.5.6. </span>J6X OTA 安全保护措施<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
 <section id="id12">
-<h3 id="id12"><span class="section-number">6.5.6.1. </span>镜像防回滚保护<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
-<p>OTA 升级支持进行镜像防回滚保护，目的是防止OTA 升级到低于当前设备antirollback 的版本。</p>
-<ul class="simple">
-<li><p>OTA 升级包中的antirollback 版本号：通过解析镜像头部的antirollback 版本号获取。</p></li>
-<li><p>升级设备的antirollback 版本号：存储于eFuse中。</p></li>
-</ul>
-<p>若需要修改镜像的antirollback版本，则需在源码顶层目录执行 <cite>make menuconfig</cite> 并修改 <cite>HOST_ANTIROLLBACK_VER</cite>。</p>
-<p>当前默认关闭镜像antirollback校验，若需要使能或跳过某镜像的antirollback版本校验，则需要修改 <cite>device/horizon/j6/partition_config_files/sub_config</cite> 下的分区配置，加入 <cite>“have_anti_ver”: true</cite> 或 <cite>“have_anti_ver”: false</cite> 这一选项。</p>
-</section>
-<section id="id13">
-<h3 id="id13"><span class="section-number">6.5.6.2. </span>OTA版本校验<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<h3 id="id12"><span class="section-number">6.5.6.1. </span>OTA版本校验<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
 <p>除了镜像的防回滚之外，J6X OTA也支持升级前对升级包的version版本校验，验证升级包的版本是否低于系统的版本，如果低于系统版本，则停止升级。</p>
 <ul class="simple">
 <li><p>OTA 升级包中的版本：OTA配置文件data.json中包含版本信息字段sys_version。</p></li>
 <li><p>升级设备的version版本号：目标板子上含有/etc/version文件，通过解析这个文件得到当前系统的version版本。</p></li>
 </ul>
-<p>注：如果用户拥有root权限，可通过修改 <cite>echo 20200101-000000 &gt; /userdata/version</cite> 来临时解锁降级的能力。，该文件为启动过程中从/etc/version复制而来。</p>
+<p>注：如果用户拥有root权限，可通过修改 <cite>echo a b 20200101-000000 &gt; /userdata/version</cite> 来临时解锁降级的能力。该文件为启动过程中从/etc/version复制而来。</p>
 </section>
-<section id="id14">
-<h3 id="id14"><span class="section-number">6.5.6.3. </span>分区校验<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<section id="id13">
+<h3 id="id13"><span class="section-number">6.5.6.2. </span>分区校验<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
 <p>J6X OTA支持对镜像中的fpt/GPT分区文件校验，通过与当前系统的fpt/GPT分区进行对比，验证fpt/GPT分区表是否有调整，如果fpt/GPT分区有调整，则停止升级。</p>
 <ul class="simple">
 <li><p>OTA升级包含有通过编译系统生成的分区文件gpt.conf，具体内容格式如下：</p></li>
@@ -890,8 +859,8 @@
 </ul>
 </section>
 </section>
-<section id="id15">
-<h2 id="id15"><span class="section-number">6.5.7. </span>典型升级流程<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
+<section id="id14">
+<h2 id="id14"><span class="section-number">6.5.7. </span>典型升级流程<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>OTA Service 从云端下载并校验升级包，并调用otaInitLib初始化动态库。</p></li>
 <li><p>调用otaRequestStart发起升级。该API会解压升级包中的ota_process程序，并fork一个进程，执行ota_process程序进行实际烧写。同时，该API还会创建文件锁（防止同时存在多次升级）、创建pipe文件（用于和ota_process通信）。另外，该API还会创建一个线程，用于定期读取pipe，获取实时升级进度、升级结果、升级分区等信息。</p></li>
@@ -900,7 +869,7 @@
 <li><p>调用otaSetPartition将下次启动分区设置为对向分区，并执行重启流程。</p></li>
 <li><p>重启后，OTA Service 调用otaGetOwnerFlag获取升级owner，如果owner为OTA Service，则 OTA Service 为该次升级的校验负责，进入校验流程。</p></li>
 <li><p>调用otaCheckUpdate，获取升级结果。该API主要会检查镜像是否完整写入、是否从期望AB slot、Backup slot启动。</p></li>
-<li><p>调用otaMarkOTASuccessful，标记当前分区启动成功。该API操作AB状态机，将本slot标记为boot_successful，保证后续从该slot启动。若在此步骤前发生任何重启，则下次将从旧版本镜像所在slot启动，升级失败。同时，本步骤中会更新antirollback版本。</p></li>
+<li><p>调用otaMarkOTASuccessful，标记当前分区启动成功。该API操作AB状态机，将本slot标记为boot_successful，保证后续从该slot启动。若在此步骤前发生任何重启，则下次将从旧版本镜像所在slot启动，升级失败。</p></li>
 <li><p>调用otaPartitionSync，进行分区同步。</p></li>
 <li><p>调用otaClearFlags清除升级标记，结束升级。</p></li>
 </ol>

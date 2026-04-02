@@ -4,10 +4,14 @@
 配置
 ---------------------------------------------------------------------
 
+.. _Clock Config:
+
+Mcu模块配置可参考Config路径下的配置文件工程。通常无需额外调整，各模块时钟频率的默认配置如下：
 
 
 
-J6B Default Frequency Configuration (不可更改)
+
+J6B 默认频率配置 (不可更改)
 
 +------------+---------------+
 |   Module   |   Freq (MHz)  |
@@ -32,16 +36,10 @@ J6B Default Frequency Configuration (不可更改)
 +------------+---------------+
 | ADC        |       40      |
 +------------+---------------+
-| SYSCNT     |       40      |
+| SYSCNT     |     1000      |
 +------------+---------------+
 
 
-示例：使能Mcu Reset的步骤
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-勾选Mcu Perform Reset API选框
-
-.. image:: media/image7.png
-    :align: center
 
 初始化和调度
 ---------------------------------------------------------------------
@@ -59,7 +57,7 @@ Mcu initialization services
 .. image:: media/image8.png
     :align: center
 
-Mcu Perform Reset Api
+Mcu Perform Reset API
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. image:: media/image9.png

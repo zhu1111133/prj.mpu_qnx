@@ -22,7 +22,6 @@
 #ifndef DRIVEUPDATE_HPP
 #define DRIVEUPDATE_HPP
 
-#include <cstdio>
 #include <thread>
 #include <chrono>
 #include <string>
@@ -39,6 +38,8 @@
 #include <sys/slog2.h>
 #include <slog2_parse.h>
 #endif
+
+// PRQA S 2300, 2427, 4211, 5188 EOF # 2300 destructor declaration; 2427 fundamental type in interface; 4211 inline function in header; 5188 include guard naming
 
 constexpr uint8_t BOOTCHAIN_A = 0;
 constexpr uint8_t BOOTCHAIN_B = 1;

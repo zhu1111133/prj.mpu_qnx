@@ -1,4 +1,4 @@
-Video Channel
+Video Channel Overview
 ==============================
 
 Abbreviation
@@ -17,8 +17,6 @@ Abbreviation
 +--------------+-------------------------------------+------------------------------------------------------------+
 | CIM          | Camera Interface Manager            | Image data channel management                              |
 +--------------+-------------------------------------+------------------------------------------------------------+
-| STITCH       | Stitch                              | Image Stitching Processing Module                          |
-+--------------+-------------------------------------+------------------------------------------------------------+
 | ISP          | Image Signal Processor              | Image Signal Processor                                     |
 +--------------+-------------------------------------+------------------------------------------------------------+
 | PYM          | Pyramid                             | Pyramid processing unit                                    |
@@ -33,10 +31,8 @@ Abbreviation
 +--------------+-------------------------------------+------------------------------------------------------------+
 | LPWM         | Logic Pulse Width Modulation        | Logic pulse width modulation                               |
 +--------------+-------------------------------------+------------------------------------------------------------+
-| YNR          | YUV Noise Reduce                    | YUV image noise reduction                                  |
-+--------------+-------------------------------------+------------------------------------------------------------+
 
-Video Channel Hardware
+Video Channel Hardware Illustration
 --------------------------------------
 
 .. _vio_scenario_hardware:
@@ -69,13 +65,13 @@ Figure 1 Video Channel
 +---------------+------------+------------+
 
 
-Video Channel Software
+Video Channel Software Summary
 ----------------------------------------
 
-The video channel mainly consists of the VIN and the VPM (including ISP data functionality). The VIN hardware part consists of the external sensor, serializer/deserializer, as well as MIPI, LPWM modules. The VPM hardware in the data channel mainly includes CIM, ISP (data functionality), and PYM. Other modules (STITCH, GDC, etc.) are generally used as independent modules and are not within the scope of the video channel.
+The video channel mainly consists of the VIN and the VPM (including ISP data functionality). The VIN hardware part consists of the external sensor, serializer/deserializer, as well as MIPI, LPWM modules. The VPM hardware in the data channel mainly includes CIM, ISP (data functionality), and PYM. Other modules (GDC, etc.) are generally used as independent modules and are not within the scope of the video channel.
 
 
-.. image:: media_en/j6b_vps_hardware.png
+.. image:: media_en/j6b_vps_software.png
 
 
 Figure 2 Video Channel Software
@@ -85,7 +81,7 @@ Figure 2 Video Channel Software
 +-----------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------+
 | libcam.so                               | Peripheral sensor, serdes initialization and control MIPI, LPWM module initialization and control (VIN part).                     |
 +-----------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------+
-| libvpf.so                               | Initializes and controls CIM, ISP, PYM, GDC, STITCH, etc (VPM part).                                                              |
+| libvpf.so                               | Initializes and controls CIM, ISP, PYM, GDC, etc (VPM part).                                                                      |
 +-----------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------+
 | libvio.so                               | Provides users with an external API interface to call the libcam library and libvpf library to enable the video channel function. |
 +-----------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------+

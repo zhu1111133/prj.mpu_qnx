@@ -21,8 +21,8 @@ Configuration Classification
 | Post-build time  | The data used in the code is not added to the  |
 |                  | code after the compilation and linking is      |
 |                  | completed, but the code point to a flash       |
-|                  | address by means of a pointer, and the data is |
-|                  | usually provide during the manufacture process |
+|                  | address by means of a pointer, and is usually  |
+|                  | provided during the manufacture process        |
 |                  | or at a later stage.                           |
 +------------------+------------------------------------------------+
 

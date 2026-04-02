@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="8. Low-speed Bus" href="../../lbus/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -161,8 +161,8 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">7. </span>SoC</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">7.2. </span>watchdog</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">7. </span>SOC</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">7.2. </span>Watchdog</a></li>
       </ul>
     </div>
   </nav>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -248,7 +248,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">7. SoC</a>
+      <a href="../index.html" class="md-nav__link">7. SOC</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -260,7 +260,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">7.2. watchdog</a>
+      <a href="index.html" class="md-nav__link">7.2. Watchdog</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -397,7 +397,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../recovery_mode/j6_recovery_mode_introduction_en.html" class="md-nav__link">20. Recovery Boot Introduction</a>
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
       
     
     </li>
@@ -441,7 +441,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -476,14 +476,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -511,7 +518,7 @@
             
   <section id="watchdog-monitoring-solution">
 <h1 id="j6-sysdev-soc-watchdog-j6-sysdev-soc-watchdog-monitor-qnx-en--page-root"><span class="section-number">7.2.5. </span>Watchdog monitoring solution<a class="headerlink" href="#j6-sysdev-soc-watchdog-j6-sysdev-soc-watchdog-monitor-qnx-en--page-root" title="Link to this heading">¶</a></h1>
-<p>Watchdog0 is enabled by default to monitor the corresponding QNX process scheduling. The wdtkick process is scheduled every 5000ms to perform a watchdog feed. If the scheduling does not execute within 20648ms, a watchdog alarm will be triggered, followed by a reset controlled by the MCU.</p>
+<p>Watchdog0 is enabled by default to monitor the QNX process scheduling. The wdtkick process is scheduled every 5000ms to perform a watchdog feed. If the scheduling does not execute within 20648ms, a watchdog alarm will be triggered, followed by a reset controlled by the MCU.</p>
 </section>
 
 
@@ -561,7 +568,7 @@
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

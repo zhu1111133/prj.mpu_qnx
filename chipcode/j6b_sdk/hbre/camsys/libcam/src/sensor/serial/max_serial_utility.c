@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2022 Horizon Robotics.
@@ -962,13 +963,14 @@ static int32_t dual_serial_i2c_addr_map(sensor_info_t *sensor_info, maxdes_ops_t
 			hb_vin_i2c_unlock(bus);
 			return ret;
 		}
-	}
-	ret = maxops->link_enable(deserial_if, MAX9296_LINKALL);
-	if (ret < 0) {
-		vin_err("deserial%d %s link %d enable fail\n",
-			deserial_if->index, deserial_if->deserial_name, sensor_info->deserial_port);
-		hb_vin_i2c_unlock(bus);
-		return ret;
+
+		ret = maxops->link_enable(deserial_if, MAX9296_LINKALL);
+		if (ret < 0) {
+			vin_err("deserial%d %s link %d enable fail\n",
+					deserial_if->index, deserial_if->deserial_name, sensor_info->deserial_port);
+			hb_vin_i2c_unlock(bus);
+			return ret;
+		}
 	}
 	ret = vin_deserial_state_confirm(deserial_if, sensor_info->deserial_port);
 	if (ret < 0)

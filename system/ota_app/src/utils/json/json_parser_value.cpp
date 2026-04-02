@@ -16,6 +16,7 @@
 //*******************************************************************************/
 
 #include "inc/json_parser_value.h"
+// PRQA S 6005 EOF # 6005 function cognitive complexity
 
 namespace bosch
 {
@@ -31,27 +32,24 @@ namespace json
  * @return if the item is a complex item -> result of the store. Else always "true"
  */
 
-bool JsonParserValueItem::store_complex_value(JsonParserBaseItem* item) noexcept
+bool JsonParserValueItem::store_complex_value(const JsonParserBaseItem& item) noexcept
 {
-    if (item->is_object()) {
+    if (item.is_object()) {
         if (m_name) {
             return m_parser.get_json_storer().CreateAndEnterSubnodeObjectToObject(m_name);
-        }
-        else {
+        } else {
             return m_parser.get_json_storer().CreateAndEnterSubnodeObjectToArray();
         }
-    }
-    else if (item->is_array()) {
+    } else if (item.is_array()) {
         if (m_name) {
             return m_parser.get_json_storer().CreateAndEnterSubnodeArrayToObject(m_name);
-        }
-        else {
+        } else {
             return m_parser.get_json_storer().CreateAndEnterSubnodeArrayToArray();
         }
     }
     else {
-        return true;
     }
+    return true;
 }
 
 /**
@@ -60,19 +58,16 @@ bool JsonParserValueItem::store_complex_value(JsonParserBaseItem* item) noexcept
  * @return if the item is a simple item -> result of the store. Else always "true"
  */
 
-bool JsonParserValueItem::store_simple_value(JsonParserBaseItem* item) noexcept
+bool JsonParserValueItem::store_simple_value(JsonParserBaseItem& item) noexcept
 {
-    if (item->is_simple_type()) {
+    if (item.is_simple_type()) {
         if (m_name) {
-            return item->add_object_storer(m_parser.get_json_storer(), m_name);
-        }
-        else {
-            return item->add_array_storer(m_parser.get_json_storer());
+            return item.add_object_storer(m_parser.get_json_storer(), m_name);
+        } else {
+            return item.add_array_storer(m_parser.get_json_storer());
         }
     }
-    else {
-        return true;
-    }
+    return true;
 }
 
 /**
@@ -83,7 +78,8 @@ bool JsonParserValueItem::store_simple_value(JsonParserBaseItem* item) noexcept
 
 JsonError JsonParserValueItem::parse(JsonInputInterface& input) noexcept
 {
-    char c;
+    char c = '\0';
+    // coverity[unused_value] : Intentional re-initialization pattern.
     JsonError result = JSON_PARSE_ERROR;
     if (input.get(c)) {
         input.unget();
@@ -92,7 +88,7 @@ JsonError JsonParserValueItem::parse(JsonInputInterface& input) noexcept
             return JSON_OUT_OF_MEMORY;
         }
         if (item->is_whitespace()) {
-            JsonError wsErr = item->parse(input);  
+            const JsonError wsErr = item->parse(input);
             if (wsErr != JSON_NO_ERROR) {
                 return wsErr;
             }
@@ -111,12 +107,12 @@ JsonError JsonParserValueItem::parse(JsonInputInterface& input) noexcept
         if (item->is_whitespace()) {
             return JSON_PARSE_ERROR;
         }
-        if (!store_complex_value(item)) {
+        if (!store_complex_value(*item)) {
             return JSON_STORER_ERROR;
         }
         result = item->parse(input);  // store result for later return
         if (result == JSON_NO_ERROR) {
-            if (!store_simple_value(item)) {
+            if (!store_simple_value(*item)) {
                 return JSON_STORER_ERROR;
             }
         }
@@ -131,8 +127,8 @@ JsonError JsonParserValueItem::parse(JsonInputInterface& input) noexcept
         if (item == nullptr) {
             return JSON_OUT_OF_MEMORY;
         }
-        if (item->is_whitespace()) {
-            JsonError wsErr = item->parse(input);  
+        if (item->is_whitespace()) { // PRQA S 1800 # Indentation corrected
+            const JsonError wsErr = item->parse(input);
             if (wsErr != JSON_NO_ERROR) {
                 return wsErr;
             }

@@ -1,3 +1,5 @@
+.. _Configuration Description:
+
 Configuration Description
 =====================================================================
 This section describes all configuration parameters related to the Eth module, including the configuration options required by the AUTOSAR Eth module standard document and the J6X chip features.
@@ -157,7 +159,7 @@ Parameter: EthDevErrorDetect
 | **Dependency**   | None                     |     |              |
 +------------------+--------------------------+-----+--------------+
 
-Parameter: EthGetCounterValuesApi
+Parameter: EthGetDropCountApi
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 +------------------+-----------------------+-----+--------------+
 |     **Name**     |  EthGetDropCountApi   |     |              |
@@ -4219,7 +4221,7 @@ Reference: ETH_E_LATECOLLISION
 | **Dependency**   | None                     |     |              |
 +------------------+--------------------------+-----+--------------+
 
-Container: CommonPublishedInfomation
+Container: CommonPublishedInformation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Ar Release Major Version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

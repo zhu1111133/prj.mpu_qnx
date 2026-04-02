@@ -29,7 +29,7 @@
 #define	SDIO_FAILURE				1
 #define	SDIO_FALSE					0
 #define	SDIO_TRUE					1
-#define SDIO_TIME_DEFAULT			1000
+#define SDIO_TIME_DEFAULT			1000U
 #define SDIO_BKOPS_MAX_TIMEOUT		(4 * 60 * 1000)
 
 #define SDIO_DATA_PTR_V( _p )		( (void *)(uintptr_t)(_p) )
@@ -76,7 +76,7 @@ struct _sdio_csd {
 #define	CSD_SPEC_VER_1			1   // 1.4 -
 #define	CSD_SPEC_VER_2			2   // 2.0 - 2.2
 #define	CSD_SPEC_VER_3			3   // 3.1 - 3.2 - 3.31
-#define	CSD_SPEC_VER_4			4   // 4.0 - 4.1
+#define	CSD_SPEC_VER_4			4U   // 4.0 - 4.1
 	_Uint8t		spec_vers;
 
 	_Uint8t		taac;
@@ -85,15 +85,15 @@ struct _sdio_csd {
 	_Uint8t		rsvd;
 
 //                                   Class
-#define CCC_BASIC		( 1 << 0 )	// 0 Basic: CMD 0-10,12-15,19
-#define CCC_BLOCK_READ	( 1 << 2 )	// 2 Block Read: CMD 16-18
-#define CCC_BLOCK_WRITE	( 1 << 4 )	// 4 Block Write: CMD 16,24-27
-#define CCC_ERASE		( 1 << 5 )	// 5 Erase:  CMD 32-39
-#define CCC_WRITE_PROT	( 1 << 6 )	// 6 Write Protection: CMD 28-31
-#define CCC_LOCK_DEVICE	( 1 << 7 )	// 7 Lock Devcie: CMD 16,40,42
-#define CCC_APP_SPEC	( 1 << 8 )	// 8 Application specific: CMD 55-57, ACMD 6,13,22,23,41,42,51
-#define CCC_IO_MODE		( 1 << 9 )	// 9 (9) I/O mode: CMD 5,39,40,52,53
-#define CCC_SWITCH		( 1 << 10 )	// 10 High speed switch: CMD 6,34-37,50
+#define CCC_BASIC		( 1U << 0 )	// 0 Basic: CMD 0-10,12-15,19
+#define CCC_BLOCK_READ	( 1U << 2 )	// 2 Block Read: CMD 16-18
+#define CCC_BLOCK_WRITE	( 1U << 4 )	// 4 Block Write: CMD 16,24-27
+#define CCC_ERASE		( 1U << 5 )	// 5 Erase:  CMD 32-39
+#define CCC_WRITE_PROT	( 1U << 6 )	// 6 Write Protection: CMD 28-31
+#define CCC_LOCK_DEVICE	( 1U << 7 )	// 7 Lock Devcie: CMD 16,40,42
+#define CCC_APP_SPEC	( 1U << 8 )	// 8 Application specific: CMD 55-57, ACMD 6,13,22,23,41,42,51
+#define CCC_IO_MODE		( 1U << 9 )	// 9 (9) I/O mode: CMD 5,39,40,52,53
+#define CCC_SWITCH		( 1U << 10 )	// 10 High speed switch: CMD 6,34-37,50
 	_Uint16t	ccc;
 
 	_Uint8t		read_bl_len;
@@ -105,7 +105,7 @@ struct _sdio_csd {
 	_Uint8t		rsvd2[3];
 
 #define CSD_VER_10_CSIZE_MAX		0xfff			// 12 bits
-#define CSD_VER_20_CSIZE_MAX		0x3fffff		// 22 bits
+#define CSD_VER_20_CSIZE_MAX		0x3fffffU		// 22 bits
 #define CSD_VER_30_CSIZE_MAX		0xfffffff		// 28 bits
 	_Uint32t	c_size;
 
@@ -164,18 +164,18 @@ struct _sdio_sge {
 };
 
 // command flags
-#define	SCF_CTYPE_BC		(1 << 0)
-#define	SCF_CTYPE_BCR		(1 << 1)
-#define	SCF_CTYPE_AC		(1 << 2)
-#define	SCF_CTYPE_ADTC		(1 << 3)
+#define	SCF_CTYPE_BC		(1U << 0)
+#define	SCF_CTYPE_BCR		(1U << 1)
+#define	SCF_CTYPE_AC		(1U << 2)
+#define	SCF_CTYPE_ADTC		(1U << 3)
 
-#define	SCF_RSP_PRESENT		(1 << 4)
-#define	SCF_RSP_136			(1 << 5)	// 136 bit response
-#define	SCF_RSP_CRC			(1 << 6)	// expect valid crc
-#define	SCF_RSP_BUSY		(1 << 7)	// card may send busy
-#define	SCF_RSP_OPCODE		(1 << 8)	// response contains opcode
+#define	SCF_RSP_PRESENT		(1U << 4)
+#define	SCF_RSP_136			(1U << 5)	// 136 bit response
+#define	SCF_RSP_CRC			(1U << 6)	// expect valid crc
+#define	SCF_RSP_BUSY		(1U << 7)	// card may send busy
+#define	SCF_RSP_OPCODE		(1U << 8)	// response contains opcode
 
-#define	SCF_RSP_NONE		(0)
+#define	SCF_RSP_NONE		(0U)
 #define	SCF_RSP_R1			(SCF_RSP_PRESENT | SCF_RSP_CRC | SCF_RSP_OPCODE)
 #define	SCF_RSP_R1B			(SCF_RSP_PRESENT | SCF_RSP_CRC | SCF_RSP_OPCODE | SCF_RSP_BUSY)
 #define	SCF_RSP_R2			(SCF_RSP_PRESENT | SCF_RSP_136 | SCF_RSP_CRC)
@@ -183,40 +183,40 @@ struct _sdio_sge {
 #define	SCF_RSP_R6			(SCF_RSP_PRESENT | SCF_RSP_CRC | SCF_RSP_OPCODE)
 #define	SCF_RSP_R7			(SCF_RSP_PRESENT | SCF_RSP_CRC | SCF_RSP_OPCODE)
 
-#define	SCF_DIR_IN			(1 << 9)	// data read
-#define	SCF_DIR_OUT			(1 << 10)	// data write
+#define	SCF_DIR_IN			(1U << 9)	// data read
+#define	SCF_DIR_OUT			(1U << 10)	// data write
 #define	SCF_DATA_MSK		(SCF_DIR_IN | SCF_DIR_OUT)
-#define	SCF_APP_CMD			(1 << 11)	// app command (cmd 55)
-#define	SCF_SBC				(1 << 12)	// auto issue set block count (cmd 23)
-#define	SCF_WAIT_DRDY		(1 << 13)	// wait ready for data
-#define	SCF_SBC_RLW			(1 << 14)	// set block count (cmd 23) with reliable write bit
-#define	SCF_SUA				(1 << 15)	// set upper address
+#define	SCF_APP_CMD			(1U << 11)	// app command (cmd 55)
+#define	SCF_SBC				(1U << 12)	// auto issue set block count (cmd 23)
+#define	SCF_WAIT_DRDY		(1U << 13)	// wait ready for data
+#define	SCF_SBC_RLW			(1U << 14)	// set block count (cmd 23) with reliable write bit
+#define	SCF_SUA				(1U << 15)	// set upper address
 
 // driver internal
-#define	SCF_DATA_PHYS		(1 << 24)	// data physical address
-#define	SCF_MULTIBLK		(1 << 25)
+#define	SCF_DATA_PHYS		(1U << 24)	// data physical address
+#define	SCF_MULTIBLK		(1U << 25)
 
 // command status
-#define CS_CMD_INPROG		0x00
-#define CS_CMD_CMP			0x01
-#define CS_CMD_ABORTED		0x02
-#define CS_CMD_CMP_ERR		0x03
-#define CS_CMD_IDX_ERR		0x04
-#define CS_CMD_TO_ERR		0x05
-#define CS_CMD_CRC_ERR		0x06
-#define CS_CMD_END_ERR		0x07
-#define CS_DATA_TO_ERR		0x08
-#define CS_DATA_CRC_ERR		0x09
-#define CS_DATA_END_ERR		0x0a
-#define CS_CARD_REMOVED		0x0b
+#define CS_CMD_INPROG		0x00U
+#define CS_CMD_CMP			0x01U
+#define CS_CMD_ABORTED		0x02U
+#define CS_CMD_CMP_ERR		0x03U
+#define CS_CMD_IDX_ERR		0x04U
+#define CS_CMD_TO_ERR		0x05U
+#define CS_CMD_CRC_ERR		0x06U
+#define CS_CMD_END_ERR		0x07U
+#define CS_DATA_TO_ERR		0x08U
+#define CS_DATA_CRC_ERR		0x09U
+#define CS_DATA_END_ERR		0x0aU
+#define CS_CARD_REMOVED		0x0bU
 
 #define SDIO_CONNECT_WILDCARD	(-1)
 struct _sdio_device_ident {
 	_Uint16t		vid;						// Vendor ID
 	_Uint16t		did;						// Device ID
-#define DEV_TYPE_MMC		1
-#define DEV_TYPE_SD			2
-#define DEV_TYPE_SDIO		3
+#define DEV_TYPE_MMC		1U
+#define DEV_TYPE_SD			2U
+#define DEV_TYPE_SDIO		3U
 	_Uint16t		dtype;						// Device Type
 	_Uint16t		ccd;						// Class code
 };
@@ -229,12 +229,12 @@ struct _sdio_device_instance {
 };
 
 struct _sdio_dev_info {
-#define DEV_TYPE_MMC		1
-#define DEV_TYPE_SD			2
+#define DEV_TYPE_MMC		1U
+#define DEV_TYPE_SD			2U
 	_Uint32t			dtype;
 #ifndef DEV_FLAG_WP
-#define DEV_FLAG_WP				0x1
-#define DEV_FLAG_CARD_LOCKED	0x2
+#define DEV_FLAG_WP				0x1U
+#define DEV_FLAG_CARD_LOCKED	0x2U
 #endif
 	_Uint32t			flags;
 
@@ -348,23 +348,23 @@ struct _sdio_hc_info {
 
 #define	HC_CAP_XPC_3_3V				(1ULL << 17)	// > 150mA at 3.3V is supported
 #define	HC_CAP_XPC_3_0V				(1ULL << 18)	// > 150mA at 3.0V is supported
-#define	HC_CAP_XPC_1_8V				(1 << 19)	// > 150mA at 1.8V is supported
-#define HC_CAP_XPC( _caps )			( ( ( _caps ) >> 17 ) & 0x07 )
+#define	HC_CAP_XPC_1_8V				(1ULL << 19)	// > 150mA at 1.8V is supported
+#define HC_CAP_XPC( _caps )			( ( ( _caps ) >> 17 ) & 0x07U )
 
 #define	HC_CAP_200MA				(1ULL << 20)	// 200mA at 1.8V
 #define	HC_CAP_400MA				(1ULL << 21)	// 400mA at 1.8V
 #define	HC_CAP_600MA				(1ULL << 22)	// 600mA at 1.8V
 #define	HC_CAP_800MA				(1ULL << 23)	// 800mA at 1.8V
-#define HC_CAP_CURRENT( _caps )		( ( ( ( _caps ) >> 20 ) ) & 0x0f )
+#define HC_CAP_CURRENT( _caps )		( ( ( ( _caps ) >> 20 ) ) & 0x0fU )
 
 #define	HC_CAP_DRV_TYPE_B			(1ULL << 24)
 #define	HC_CAP_DRV_TYPE_A			(1ULL << 25)
 #define	HC_CAP_DRV_TYPE_C			(1ULL << 26)
 #define	HC_CAP_DRV_TYPE_D			(1ULL << 27)
-#define	HC_CAP_DRV_TYPES( _caps )	( ( ( ( _caps ) >> 24 ) ) & 0x0f )
+#define	HC_CAP_DRV_TYPES( _caps )	( ( ( ( _caps ) >> 24 ) ) & 0x0fU )
 
 
-#define HC_CAP_SV( _caps )			( ( ( ( _caps ) >> 28 ) ) & 0x0f )
+#define HC_CAP_SV( _caps )			( ( ( ( _caps ) >> 28 ) ) & 0x0fU )
 #define HC_CAP_SV_1_2V				(1ULL << 28)	// 1.2V signal voltage supported
 #define HC_CAP_SV_1_8V				(1ULL << 29)	// 1.8V signal voltage supported
 #define HC_CAP_SV_3_0V				(1ULL << 30)	// 3.0V signal voltage supported
@@ -411,10 +411,10 @@ extern void				*sdio_alloc( size_t size );
 extern int				sdio_free( void *ptr, size_t size );
 extern int				sdio_verbosity( struct sdio_device *device, uint32_t flags, int verbosity );
 extern int				sdio_idle( struct sdio_device *device );
-#define PM_IDLE		0
-#define PM_ACTIVE	1
-#define PM_SLEEP	2
-#define PM_SUSPEND	3
+#define PM_IDLE		0U
+#define PM_ACTIVE	1U
+#define PM_SLEEP	2U
+#define PM_SUSPEND	3U
 extern int				sdio_pwrmgnt( struct sdio_device *device, uint32_t action );
 extern int				sdio_reset( struct sdio_device *device );
 extern int				sdio_bus_error( struct sdio_device *device );
@@ -462,7 +462,6 @@ extern int				sdio_retune( struct sdio_device *device );
 #define SDIO_CACHE_ENABLE	1
 #define SDIO_CACHE_FLUSH	2
 extern int				sdio_cache( struct sdio_device *device, int op, uint32_t timeout );
-extern int				sdio_set_partition( struct sdio_device *device, _Uint32t partition );
 extern struct sdio_device *sdio_device_lookup( struct sdio_connection *connection, sdio_device_instance_t *instance );
 extern int				sdio_timer_settime( int tid, uint32_t sec, uint32_t nsec, int repeat );
 extern int				sdio_connect( sdio_connect_parm_t *parm, struct sdio_connection **connection );

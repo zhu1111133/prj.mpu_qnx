@@ -44,7 +44,7 @@
 #define DCACHE_SET_SHIFT              (6U)
 #define DCACHE_SET_MASK               (0x7FUL << DCACHE_SET_SHIFT)
 
-#define CACHE_LINE_SIZE               64
+#define CACHE_LINE_SIZE               64U
 
 /* @brief Cache management instructions */
 #define DCIVAC(a)               __asm volatile ("mcr p15, 0, %0, c7, c6, 1" : : "r" (a))
@@ -59,6 +59,11 @@
 
 #define ALIGNMENT_UP(x, a)        ((x + a - 1)&~((a)-1))
 #define ALIGNMENT_DOWN(x, a)        ((x)&~((a)-1))
+
+#define ALIGN_MASK_U32(a)        ((uint32_t)(~((uint32_t)(a) - 1u)))
+
+#define ALIGNMENT_UP_U32(x, a)   ((uint32_t)(((uint32_t)(x) + (uint32_t)(a) - 1u) & ALIGN_MASK_U32(a)))
+#define ALIGNMENT_DOWN_U32(x, a) ((uint32_t)((uint32_t)(x) & ALIGN_MASK_U32(a)))
 
 /*********************************************************************
  ***************************** Structures  ***************************
@@ -112,19 +117,21 @@ static inline void dcache_invalidate_by_address(uintptr_t address, bool clean)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void dcache_invalidate_range(uint32_t addr, uint32_t size)
 {
-	int32_t op_size = ALIGNMENT_UP(size, CACHE_LINE_SIZE);
-	uint32_t op_addr = ALIGNMENT_DOWN(addr, CACHE_LINE_SIZE);
+	uint32_t op_size = ALIGNMENT_UP_U32(size, CACHE_LINE_SIZE);
+	uint32_t op_addr = ALIGNMENT_DOWN_U32(addr, CACHE_LINE_SIZE);
 
-	if(!size)
+	if (size == 0U)
 		return;
 
 	do {
 		dcache_invalidate_by_address((uintptr_t)op_addr, false);
 		op_addr += CACHE_LINE_SIZE;
 		op_size -= CACHE_LINE_SIZE;
-	} while ( op_size > 0 );
+	} while ( op_size > 0U );
 	dsb();
 	isb();
 }

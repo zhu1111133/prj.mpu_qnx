@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="15.2. eMMC" href="../emmc/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -249,7 +249,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../soc/index.html" class="md-nav__link">7. SoC</a>
+      <a href="../../soc/index.html" class="md-nav__link">7. SOC</a>
       
     
     </li>
@@ -343,21 +343,21 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_ddr_feature_j6b.html#id6" class="md-nav__link">15.1.5. DDR系统地址与交织</a>
+      <a href="j6_sysdev_storage_ddr_feature_j6b.html#id9" class="md-nav__link">15.1.5. DDR系统地址与交织</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_ddr_feature_j6b.html#id7" class="md-nav__link">15.1.6. DDR组合方案</a>
+      <a href="j6_sysdev_storage_ddr_feature_j6b.html#id10" class="md-nav__link">15.1.6. DDR组合方案</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_ddr_feature_j6b.html#id8" class="md-nav__link">15.1.7. DDR功能安全</a>
+      <a href="j6_sysdev_storage_ddr_feature_j6b.html#id11" class="md-nav__link">15.1.7. DDR功能安全</a>
       
     
     </li>
@@ -371,7 +371,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_storage_ddr_feature_j6b.html#id22" class="md-nav__link">15.1.9. DDR 展频</a>
+      <a href="j6_sysdev_storage_ddr_feature_j6b.html#id25" class="md-nav__link">15.1.9. DDR 展频</a>
       
     
     </li>
@@ -431,7 +431,14 @@
     <li class="md-nav__item">
     
     
-      <a href="../flash/index.html" class="md-nav__link">15.3. 虚拟xSPI NOR Flash使用指南</a>
+      <a href="../norflash/index.html" class="md-nav__link">15.3. flash</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../flash/index.html" class="md-nav__link">15.4. 虚拟xSPI NOR Flash使用指南</a>
       
     
     </li></ul>
@@ -454,7 +461,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../board_id/index.html" class="md-nav__link">18. Board Id</a>
+      <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li>
@@ -551,6 +558,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -620,13 +641,13 @@ Show and calculate memory throughput through AXI bus in each period.
 Mandatory arguments to long options are mandatory for short options too.
    -t, --type     The type of monitoring range.    Supported
                   values for type are(case-insensitive)
-                  when multiple type specified, Enclose in quotation marks
-                  e.g. -t "mcu cpu"
+                  when multiple types are specified, Enclose in quotation marks 
+                  e.g. -t "cpu bpu"
                   If the types exceeds 1, a RoundRobin method is used.
-                       For accuracy, set as less types as possible
-                  e.g. In the first period the mcu data is read, second period the cpu data is read.
-                  The elapsed time get averaged, and each type result in one round put into one table
-                     vdo  vdsp  peri  noc  bpu  cpu  hsm
+                       For accuracy, set as few types as possible
+                  e.g. In the first period the mcu data is read, second period the cpu data is read. 
+                  The elapsed time gets averaged, and each type result in one round put into one table 
+                     vdsp  peri  noc  bpu  cpu  hsm  
                   cpu        only monitor the throughput of CPU master range
                   bpu        only monitor the throughput of BPU master range
                   J6B Note: vision(contains cam and video) and mcu are measured by default by fixed port
@@ -634,10 +655,11 @@ Mandatory arguments to long options are mandatory for short options too.
    -p, --period   The sample period for monitored range. (unit: us, default: 1000, range:[1000, 2000000])
    -d, --device   The char device of DDR Perf Monitor.
                   J6B: [0~1]
-                    all (default). DDR sys is in interleaving mode by default,                    the DDR bandwidth is evenly distributed across each DDR performance device.
+                    all (default). DDR sys is in interleaving mode by default,
+                    the DDR bandwidth is evenly distributed across each DDR performance device.
    -n, --number   The sampling period times for monitored range before copying to userspace. (0~400] default: 100
                   !!!When in roundrobin mode, this is forcely set to 1
-   -N, --over_all Over_all read times. i.e. Approximately how much tables you get in commands line
+   -N, --over_all Overall read times. i.e. Approximately how much tables you get in commands line
    -f, --filename the csv output filename
    -r, --raw      Output raw data, hexadecimal format, without conversion. Decimal by default
    -c, --csv      Output csv format data
@@ -659,7 +681,7 @@ hrut_ddr -d "0" -p 1000
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hrut_ddr -t "cpu"
 </pre></div>
 </div>
-<p><img alt="avatar" src="../../../_images/cam_mcu_cpu.png"/></p>
+<p><img alt="avatar" src="../../../_images/vision_mcu_cpu.jpg"/></p>
 </section>
 <section id="csv">
 <h3 id="csv"><span class="section-number">15.1.11.4.2. </span>csv格式分析<a class="headerlink" href="#csv" title="Link to this heading">¶</a></h3>
@@ -673,10 +695,10 @@ hrut_ddr -d "0" -p 1000
 <section id="id6">
 <h3 id="id6"><span class="section-number">15.1.11.4.3. </span>csv格式重要列含义解析<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>raddr_tx_num：-t指定的DDR读带宽，单位MB/S。</p></li>
-<li><p>rdata_tx_num：DDR总的读带宽，单位MB/S。</p></li>
-<li><p>waddr_tx_num：-t指定的DDR写带宽，单位MB/S。</p></li>
-<li><p>wdata_tx_num：DDR总的写带宽，单位MB/S。</p></li>
+<li><p>raddr_tx_num：-t指定的DDR读带宽，单位MB/s。</p></li>
+<li><p>rdata_tx_num：DDR总的读带宽，单位MB/s。</p></li>
+<li><p>waddr_tx_num：-t指定的DDR写带宽，单位MB/s。</p></li>
+<li><p>wdata_tx_num：DDR总的写带宽，单位MB/s。</p></li>
 </ul>
 </section>
 </section>

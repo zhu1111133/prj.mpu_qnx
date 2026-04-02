@@ -8,10 +8,10 @@ ISP硬件主要包括如下feature:
   - Multi-camera support: 每个ISP硬件IP支持16路，软件最大可接入12路sensor，另外4路跑safety slots。因此每个ISP硬件IP最大支持12路sensor接入。
 
 
-  - Maximum resolution of 5696 * 3328。
+  - 最大分辨率为5696 * 3328。
 
 
-  - Flexible Color Filter Array (CFA) pattern support:
+  - 支持灵活的颜色滤波阵列（CFA）格式:
 	RGGB
 
 	RCCB
@@ -20,17 +20,20 @@ ISP硬件主要包括如下feature:
 
 	RYYCy
 
-  - Sensor data format:
-	Linear data: Raw 8, 10, 12, 14, 16, 20, 22, 24-bit。
+  - 模组数据格式:
+	线性数据: Raw 8, 10, 12, 14, 16, 20, 22, 24-bit。
 
-	Companded data: Raw 8, 10, 12, 14,16-bit. Decompanding: Log-1, PWL。
+	压缩数据: Raw 8, 10, 12, 14,16-bit. Decompanding: Log-1, PWL。
 
-  -  Safety features:
-	Built-in self-test (BIST)。
+  -  功能安全特性:
+	内置自检（BIST）。
 
-	Continuous checking with dedicated safety circuits。
+	专用功能安全电路持续巡检。
 
-	Fault interrupt controller。
+	异常中断控制器。
+
+
+  - J6B 集成了1个ISP IP。
 
 
 ISP pipeline简介

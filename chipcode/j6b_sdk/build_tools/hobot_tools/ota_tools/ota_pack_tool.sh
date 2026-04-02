@@ -75,18 +75,22 @@ function mk_ota_pack()
 
     case "$pack_type" in
         "sys")
-            echo "create all_in_one and all_in_one_signed"
+            echo "create all_in_one"
             ${SCRIPT_DIR}/mk_otapackage.py sys_pkg \
                 --image_dir ${source_dir}
-            
+            ;;
+        "sys_signed")
+            echo "create all_in_one_signed"
             ${SCRIPT_DIR}/mk_otapackage.py sys_pkg_signed \
                 --image_dir ${source_dir}
             ;;
         "full")
-            echo "create all_in_one_full and all_in_one_full_signed"
+            echo "create all_in_one_full"
             ${SCRIPT_DIR}/mk_otapackage.py full_pkg \
                 --image_dir ${source_dir}
-
+            ;;
+        "full_signed")
+            echo "create all_in_one_full_signed"
             ${SCRIPT_DIR}/mk_otapackage.py full_pkg_signed \
                 --image_dir ${source_dir}
             ;;
@@ -110,6 +114,11 @@ function mk_ota_pack()
             ${SCRIPT_DIR}/mk_otapackage.py asw_bsw_pkg \
                 --image_dir ${source_dir}
             ;;
+        "dataset")
+            echo "create dataset "
+            ${SCRIPT_DIR}/mk_otapackage.py dataset_pkg \
+                --image_dir ${source_dir}
+            ;;
         "middleware")
             echo "create middleware "
             ${SCRIPT_DIR}/mk_otapackage.py middleware_pkg \
@@ -117,8 +126,8 @@ function mk_ota_pack()
             ;;
         "clone")
             echo "create clone.zip "
-            mk_otapackage.py clone_pkg_signed \
-                --image_dir "${PRODUCT_IMAGE_DIR}/"
+            ${SCRIPT_DIR}/mk_otapackage.py clone_pkg_signed \
+                --image_dir ${source_dir}
             ;;
         "mcu")
             echo "create mcu_all_in_one"
@@ -219,6 +228,12 @@ function mk_inc_pack()
         "asw_bsw")
             echo "create asw_bsw_inc"
             ${SCRIPT_DIR}/mk_otapackage.py asw_bsw_pkg_inc \
+                --old_pkg "$old_pkg" \
+                --ota_pkg "$new_pkg"
+            ;;
+        "dataset")
+            echo "create dataset_inc"
+            ${SCRIPT_DIR}/mk_otapackage.py dataset_pkg_inc \
                 --old_pkg "$old_pkg" \
                 --ota_pkg "$new_pkg"
             ;;

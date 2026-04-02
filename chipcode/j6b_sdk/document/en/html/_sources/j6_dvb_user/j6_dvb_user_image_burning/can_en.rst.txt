@@ -1,7 +1,7 @@
 CAN
 -------
 
-When the board cannot start normally, you can download it to uboot via CAN, and then use fastboot to burn the required image.
+When the board cannot start normally, you can download it to U-Boot via CAN, and then use fastboot to burn the required image.
 
 Preparing for burning:
 
@@ -29,16 +29,75 @@ Preparing for burning:
 
 6) Download and extract the distribution package.
 
-7) Find the xmodem_tools directory and execute the following command to boot into uboot:
+7) Find the xmodem_tools directory and execute the following command to boot into U-Boot:
 
    NonSecure (The command parameters in the JSON file should be modified according to your hardware configuration)
    
    .. code:: shell
    
       python3 candownload_sbl_boot.py j6b_sbl_xmodem_config.json
+
+
+   The `candownload_sbl_boot.py` command can also specify the MCU image, for example:
+
+
+   .. code:: shell
+   
+      python3 candownload_sbl_boot.py j6b_sbl_xmodem_config.json J6B_MCU_EVM_PLUS_V1.0.bin
    
    Secure (The command parameters in the JSON file should be modified according to your hardware configuration)
    
    .. code:: shell
    
       python3 candownload_secure_boot.py j6b_secure_xmodem_config.json
+
+
+   The `candownload_secure_boot.py` command can also specify the MCU image, for example:
+
+   .. code:: shell
+   
+      python3 candownload_secure_boot.py j6b_secure_xmodem_config.json MCU_J6B_EVM_PLUS_V1.0.img
+
+8) After entering U-Boot, use the ``hobot fastboot over canfd`` tool for subsequent image flashing. This tool includes a PC-side eth-canfd gateway and a U-Boot side CANFD based virtual network driver. They work together to transmit fastboot UDP packets over the CANFD link, appearing transparent to the upper layers.
+   The eth-canfd gateway software is located at: ``{sdk_dir}/tools/misc_tools/fastboot_tools/canfd_fastboot_gateway.py`` .
+
+   Note: Since the CAN controller is located on the MCU side, the MCU image must enable firewall permissions to grant Acore access to the CAN controller. Additionally, ensure that no other MCU tasks are using the CAN interface during the download process.
+   The specific steps are as follows:
+
+   First, start the eth-canfd gateway software on the host PC:
+
+   .. code:: shell
+
+      python3 canfd_fastboot_gateway.py #The Python version used in this article is Python 3.13.2.
+
+   Next, switch from the physical Ethernet interface to the CANFD based virtual Ethernet interface in U-Boot:
+
+   .. code:: shell
+
+      setenv ipaddr 10.106.44.144 #Note: The CANFD gateway will forward packets to this fixed IP. Therefore, when running Fastboot based on CANFD, please strictly follow the following network configuration.
+      setenv gatewayip 10.106.44.1
+      setenv netmask 255.255.255.0
+      setenv ethact canfd-eth
+
+   Then, start the standard fastboot update tool in U-Boot:
+
+   .. code:: shell
+
+      fastboot udp
+
+   Finally, use the standard fastboot update tool on the host PC. Note: Since fastboot traffic must pass through the local eth-canfd gateway, the fastboot IP address on the PC must be set to ``127.0.0.1``. An example usage is as follows:
+
+   .. code:: shell
+
+      export ANDROID_SERIAL="udp:127.0.0.1:5554" 
+      fastboot -s udp:127.0.0.1:5554 flash -S 32M [part] [file]
+
+   Where ``part`` is the partition name, and ``file`` is the file to be flashed.
+
+   Users can also install Git Bash on their PC (the software version used in this article is 5.2.37) and then run the flash_all.sh script under Git Bash to perform a full flash. An example is as follows:
+
+   .. code:: shell
+
+      cd $HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages
+      export ANDROID_SERIAL="udp:127.0.0.1:5554" 
+      flash_all.sh

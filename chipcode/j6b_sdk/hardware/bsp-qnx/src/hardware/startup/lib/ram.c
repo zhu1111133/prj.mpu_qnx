@@ -433,7 +433,16 @@ add_sysram() {
 		curr->watcher(0, 0);
 	}
 
+	uint32_t reserved_size = 8 * 0x1000U;
+
 	for(ram = ram_list; ram->size != 0; ++ram) {
+		/* reserved 32K + 32K */
+		if (ram->size >= (2 * reserved_size + 0x1000U)) {
+			ram->addr += reserved_size;
+			ram->size -= (2 * reserved_size);
+		} else {
+			continue;
+		}
 		as_add_containing(ram->addr, ram->addr+ram->size-1,
 				AS_ATTR_RAM, "sysram", "ram");
 	}

@@ -22,18 +22,18 @@
 #define RBVINFO_BUILD_USER           { 'A', 'z', 'D', 'e', 'v', 'O' }
 #define RBVINFO_BUILD_TIME            __TIME__
 #define RBVINFO_BUILD_DATE            __DATE__
-#define RBVINFO_BUILD_ID             { '3', '3', '2', 'c', 'f', '6', 'f', 'c', '3', 'a', '0', '2', 'd', '1', '1', '8', '3', '0', '1', 'a', '3', 'f', '4', '5', '7', 'a', '5', '1', '0', '0', 'b', 'd' }
-#define RBVINFO_GIT_REPO             { 'h', 't', 't', 'p', 's', ':', '/', '/', 'g', 'i', 't', 'h', 'u', 'b', '.', 'b', 'o', 's', 'c', 'h', 'd', 'e', 'v', 'c', 'l', 'o', 'u', 'd', '.', 'c', 'o', 'm', '/', 'm', 'p', 'c', '4', '/', 'p', 'r', 'j', '.', 'm', 'c', 'u', '_', 'b', 's', 'w' }
-#define RBVINFO_BUILD_GIT_COMMIT_ID  { '4', '6', 'c', '3', 'f', 'e', '7', 'd', '5', '5', '0', 'e' }
+#define RBVINFO_BUILD_ID             { '5', '1', 'f', '1', 'e', '6', '9', '8', '8', '6', '7', 'f', '3', '6', '0', 'e', '7', '5', 'e', '8', '8', 'e', '8', '5', '6', '3', 'f', 'c', '1', '8', '3', 'f' }
+#define RBVINFO_GIT_REPO             { 'h', 't', 't', 'p', 's', ':', '/', '/', 'g', 'i', 't', 'h', 'u', 'b', '.', 'c', 'o', 'm', '/', 'b', 'o', 's', 'c', 'h', '-', 'r', 'b', 'a', 'd', 'a', 's', '/', 'm', 'p', 'c', '4', '-', 'm', 'c', 'u', '-', 'b', 's', 'w' }
+#define RBVINFO_BUILD_GIT_COMMIT_ID  { '7', 'e', '6', 'c', '2', 'e', '9', 'e', '6', '7', '9', 'e' }
 #define RBVINFO_STATUS_SW            0x00
 #define RBVINFO_STATUS_TOOLS         0x00
 #define RBVINFO_BUILD_TYPE           0x55
 #define RBVINFO_RESERVED             0xFF
 #define RBVINFO_TAG_CU8              { 'n', 'o', 'n', 'e' }
 #define RBVINFO_VARIANT_CU8          { 'u', 'n', 'k', 'n', 'o', 'w', 'n' }
-#define RBVINFO_HOST_CU8             { '2', 'a', '5', 'e', '4', 'f', '7', 'b', '0', '9' }
+#define RBVINFO_HOST_CU8             { '0', 'e', 'e', 'd', 'a', '9', '6', '1', 'c', 'd' }
 #define RBVINFO_SEPARATOR_CU8        0x2E
-#define RBVINFO_CUSTSWID_CU8         { 'F', 'V', 'G', '4', '_', 'T', 'R', 'I', 'M', '_', '1', '.', '2', '.', '0' }
+#define RBVINFO_CUSTSWID_CU8         { 'F', 'V', 'G', '4', '_', 'T', 'R', 'I', 'M', '_', '1', '.', '3', '.', '0' }
 #define RBVINFO_ANTENNA_CU8          { 'u' }
 
 #endif

@@ -367,7 +367,7 @@ Pvt_ReportPowerOnEventCallback
 |  **Return       |  None                           |                |
 |  value**        |                                 |                |
 +-----------------+---------------------------------+----------------+
-| **Description** |  Pvt power on call back         |                |
+| **Description** |  Pvt power on callback          |                |
 +-----------------+---------------------------------+----------------+
 |  **Available    |  Pvt.c                          |                |
 |  via**          |                                 |                |
@@ -406,7 +406,7 @@ Pvt_ReportPowerOffEventCallback
 |  **Return       |  None                            |                |
 |  value**        |                                  |                |
 +-----------------+----------------------------------+----------------+
-| **Description** | Pvt power off call back          |                |
+| **Description** | Pvt power off callback           |                |
 +-----------------+----------------------------------+----------------+
 |  **Available    |  Pvt.c                           |                |
 |  via**          |                                  |                |

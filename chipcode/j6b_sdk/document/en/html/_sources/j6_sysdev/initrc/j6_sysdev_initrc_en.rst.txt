@@ -1,10 +1,10 @@
 Function introduce
 ==============================
 
-initrc provides Linux similar to Systemd, Qnx similar to Slm and HAM functions. It supports various functions such as process alive, permission configuration and so on. Specifically, it includes the following features:
+initrc provides Linux similar to Systemd, QNX similar to Slm and HAM functions. It supports various functions such as process keep-alive, permission configuration and so on. Specifically, it includes the following features:
 
 1. process services in accordance with the order of dependency start , while supporting the waitfor mechanism .
-2. process service startup can be configured process-related parameters: affinity/sched/priority/uid/gid/typeid. 3. periodic monitoring of each registered process.
+2. process service startup can be configured process-related parameters: affinity/sched/priority/uid/gid/typeid.
 3. Periodic monitoring of each registered process , including PID detection and heartbeat detection .
 4. abnormal exit after reporting diagnostics, restart and execution of specific scripts.
 5. support device node way, manually start or suspend a process.
@@ -14,10 +14,15 @@ command
 ===============
 
 -f Specifies the path to init_qnx.rc for parsing.
+
 The -m command turns on the typeid configuration of secpol or not, 0 does not turn it on 1 does. Note that if you need to turn secpol off completely, secpolgenerate comment in hobot-j6x.build and turn off secpolpush in init_qnx.rc.
+
 -s Specify the type of memory monitoring.
+
 -s 0 monitors the system free mem and alerts below the threshold, which is currently set to 500MB and is turned on by default.
+
 -s 1 on the basis of mode 0 on free mem, every 1s for logging, log located in /log/mem/sys/mem.log.
+
 -s 2 Log used mem and sys free mem every 1s for all HAM monitoring processes (excluding oneshot and processes whose status is not running), the log is located at /log/mem/proc/<pid>_<name>.log.
 
 .. code:: text
@@ -34,8 +39,8 @@ The startup configuration script is currently stored in the init_qnx.rc file. Th
     service demo /bin/demo
         depend service B  # Adding Dependencies
         waitfor /dev/demo # waitfor /dev/demo creation
-        oneshot           # The oneeshot attribute is a non-resident background process that initrc does not monitor.
-        id 0 0            # uid and gid setup(Default SDK supports 0/0root, and 1000/1000qnxuser). initrc doesn't have permission to setuid/gid by default, please add it to policy by yourself according to secpol error report.
+        oneshot           # The oneshot attribute is a non-resident background process that initrc does not monitor.
+        id 0 0            # uid and gid setup(Default SDK supports 0/0root, and 1000/1000qnxuser). initrc doesn't have permission to set uid/gid by default, please add it to policy by yourself according to secpol error report.
         affinity 0        # The process is bound to the core, with the argument coreid.
         heartbeat         # If filled, as process level granularity
         sched 1 100       # The first value is the scheduling policy (0 for RR, 1 for FIFO, 2 for OTHER) and the second value is the priority (0 to 255)
@@ -62,7 +67,7 @@ Instructions for use: On the basis of your own original script, write $! to /tmp
 
 .. code:: text
 
-    #!/bin/bash
+    #!/bin/ksh
 
     echo "Enter demo.sh"
     demo &
@@ -70,7 +75,7 @@ Instructions for use: On the basis of your own original script, write $! to /tmp
     pid=$!
     echo "$pid" > /tmp/initrc/$$.pid
 
-The init_qnx.rc script itself needs to add the oneeshot attribute in accordance with the above principle that processes must run in the background. initrc will adjust the background processes to be non-oneshot.
+The init_qnx.rc script itself needs to add the oneshot attribute in accordance with the above principle that processes must run in the background. initrc will adjust the background processes to be non-oneshot.
 
 .. code:: text
 
@@ -78,7 +83,7 @@ The init_qnx.rc script itself needs to add the oneeshot attribute in accordance 
         class main
         oneshot
 
-Process de-rooting management
+Process non-root management
 =================================
 
 Currently after specifying uid/gid by adding id in init_qnc.rc. initrc will start the process with a specific uid/gid. In the default SDK, 1000 is set to qnxuser; 1001 is set to qnxdriver.

@@ -62,9 +62,10 @@
     <script src="../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../_static/js/custom.js?v=41abb715"></script>
     <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="J6X平台基础调试指导手册" href="../qnx_debug/index.html" />
     <link rel="prev" title="1. QNX性能分析方法" href="QNX_performance_analysis.html" />
   
    
@@ -140,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -192,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -321,6 +322,8 @@
         <li class="md-nav__item"><a href="#id4" class="md-nav__link">2.5. 高精度时钟问题</a>
         </li>
         <li class="md-nav__item"><a href="#id5" class="md-nav__link">2.6. QNX性能优化建议</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">2.7. 补充说明</a>
         </li></ul>
             </nav>
         </li>
@@ -417,9 +420,30 @@
       <a href="#id5" class="md-nav__link">2.6. QNX性能优化建议</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id6" class="md-nav__link">2.7. 补充说明</a>
+      
+    
     </li></ul>
     
     </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
+      
     
     </li>
   </ul>
@@ -467,6 +491,8 @@
         <li class="md-nav__item"><a href="#id4" class="md-nav__link">2.5. 高精度时钟问题</a>
         </li>
         <li class="md-nav__item"><a href="#id5" class="md-nav__link">2.6. QNX性能优化建议</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">2.7. 补充说明</a>
         </li></ul>
             </nav>
         </li>
@@ -538,13 +564,13 @@
 </tr>
 </tbody>
 </table>
-<p>相似地，memchr和strchr也支持aarch64的优化版本，也是通过LIBC_STRINGS使能</p>
+<p>相似地，memchr和strchr也支持AArch64的优化版本，也是通过LIBC_STRINGS使能</p>
 </section>
 <section id="malloc-free">
 <h3 id="malloc-free"><span class="section-number">2.1.2. </span>malloc/free<a class="headerlink" href="#malloc-free" title="Link to this heading">¶</a></h3>
 <p>QNX的malloc和Linux类似，小块内存用堆缓存，大块内存用mmap。</p>
 <p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/mallopt.html">https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/mallopt.html</a></p>
-<p>可以通过M_MMAP_THRESHOLD来调整，默认是256KB</p>
+<p>可以通过M_MMAP_THRESHOLD来调整，默认是256KB。</p>
 <p>大于256KB的malloc分配，会使用mmap进行分配内存。</p>
 <p>区别是，Linux中mmap分配内存后，在访问之前，只分配虚拟地址空间，不分配物理页。物理页的映射是访问到内存时动态映射的。</p>
 <p>而QNX中会在mmap后直接分配物理页并进行映射，耗时相当于Linux中的malloc+mlock两个操作的时间。</p>
@@ -573,8 +599,8 @@ mlock
 (us)</p></td>
 <td><p>QNX
 (us)</p></td>
-<td><p>QN
-X-mlock
+<td><p>QNX   -
+mlock
 (us)</p></td>
 </tr>
 <tr class="row-even"><td><p>128B</p></td>
@@ -687,7 +713,7 @@ X-mlock
 </li>
 <li><p>QNX malloc测试结果和Linux的malloc+mlock结果接近</p></li>
 <li><p>QNX malloc后执行mlock基本没花时间，说明malloc时就已经映射了物理页</p></li>
-<li><p>Free 对比数据</p>
+<li><p>Free对比数据</p>
 <blockquote>
 <div><table>
 <tbody>
@@ -712,8 +738,8 @@ mlock
 (us)</p>
 <p>default</p>
 </td>
-<td><p>QN
-X-mlock
+<td><p>QNX   -
+mlock
 (us)</p></td>
 </tr>
 <tr class="row-even"><td><p>128B</p></td>
@@ -825,14 +851,14 @@ X-mlock
 </div></blockquote>
 </li>
 <li><p>free时间和mlock关系不大</p></li>
-<li><p>按4K页表对比，QNX的在32MB以上时比linux快</p></li>
-<li><p>无需patch处理。</p></li>
+<li><p>按4K页表对比，QNX的在32MB以上时比Linux快</p></li>
+<li><p>无需patch处理</p></li>
 </ul>
 </section>
 <section id="memcpy">
 <h3 id="memcpy"><span class="section-number">2.1.3. </span>memcpy<a class="headerlink" href="#memcpy" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>QNX中mempcy无Aarch64优化，非4字节对齐的地址时性能较差。</p></li>
+<li><p>QNX中memcpy无AArch64优化，非4字节对齐的地址时性能较差</p></li>
 <li><p>测试程序里有两个buffer，源buffer和目的buffer都设置成非零数据（因为Linux里对0数据有优化）</p></li>
 <li><p>对比数据</p></li>
 </ul>
@@ -971,16 +997,14 @@ Size:<span class="w"> </span>4MB<span class="w">      </span><span class="p">|</
 </section>
 <section id="k">
 <h2 id="k"><span class="section-number">2.2. </span>4K页问题<a class="headerlink" href="#k" title="Link to this heading">¶</a></h2>
-<p>J6x Linux系统配置了64KB页，QNX只支持4KB页，在访问大块内存时，会有更多的TLB miss，增加CPU占用率。</p>
-<p>对比J6 linux 7V Pilot应用：64KB (70.77%) vs 4KB(79.49%)。</p>
-<p>预计QNX相比linux在实际业务场景会因为4K页问题增加10%左右的CPU占用率。</p>
+<p>J6X Linux系统配置了64KB页，QNX只支持4KB页，在访问大块内存时，会有更多的TLB miss，增加CPU占用率。</p>
+<p>预计QNX相比Linux在实际业务场景会因为4K页问题增加10%左右的CPU占用率。</p>
 </section>
 <section id="ipc">
 <h2 id="ipc"><span class="section-number">2.3. </span>IPC开销问题<a class="headerlink" href="#ipc" title="Link to this heading">¶</a></h2>
 <section id="id2">
 <h3 id="id2"><span class="section-number">2.3.1. </span>微内核架构的IPC开销<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
-<p>QNX为微内核架构，各种系统调用不像Linux直接陷入内核，而是通过IPC和procmgr、driver等进程交互，开销比Linux大。
-实际测试每次驱动的ioctl调用的IPC额外开销在10us左右。</p>
+<p>QNX为微内核架构，各种系统调用不像Linux直接陷入内核，而是通过IPC和procmgr、driver等进程交互，开销比Linux大。实际测试每次驱动的ioctl调用的IPC额外开销在10us左右。</p>
 <p><a class="reference internal" href="../_images/qnx.ipc.png"><img alt="image0" src="../_images/qnx.ipc.png" style="width: 5.75in; height: 2.75in;"/></a></p>
 </section>
 <section id="id3">
@@ -990,8 +1014,10 @@ QNX中在传递ioctl等数据时，原来数据结构中的一级、二级指针
 </section>
 <section id="libhbmem">
 <h3 id="libhbmem"><span class="section-number">2.3.3. </span>libhbmem动态分配问题<a class="headerlink" href="#libhbmem" title="Link to this heading">¶</a></h3>
-<p>QNX的hbmem内存分配每块内存有4次IPC，在分配小块内存时开销比Linux大
-- hb_mem_alloc_com_buf 分配耗时</p>
+<p>QNX的hbmem内存分配每块内存有4次IPC，在分配小块内存时开销比Linux大</p>
+<ul class="simple">
+<li><p>hb_mem_alloc_com_buf 分配耗时</p></li>
+</ul>
 <table>
 <tbody>
 <tr class="row-odd"><td><p>size</p></td>
@@ -1037,14 +1063,16 @@ QNX中在传递ioctl等数据时，原来数据结构中的一级、二级指针
 </tbody>
 </table>
 <ul class="simple">
-<li><p>建议尽量消除运行时动态频繁分配ION buffer的行为。</p></li>
+<li><p>建议尽量消除运行时动态频繁分配ION buffer的行为</p></li>
 </ul>
 </section>
 </section>
 <section id="qnx">
 <h2 id="qnx"><span class="section-number">2.4. </span>QNX网络协议栈性能问题<a class="headerlink" href="#qnx" title="Link to this heading">¶</a></h2>
-<p>QNX的网络协议栈性能不如Linux
-- 编译libzmq，用里面的perf测试程序测试对比如下:</p>
+<p>QNX的网络协议栈性能不如Linux</p>
+<ul class="simple">
+<li><p>编译libzmq，用里面的perf测试程序测试对比如下:</p></li>
+</ul>
 <table>
 <tbody>
 <tr class="row-odd"><td></td>
@@ -1091,9 +1119,7 @@ remote_thr ipc:///tmp/zmq_lat.ipc 1024 10000</p></td>
 </section>
 <section id="id4">
 <h2 id="id4"><span class="section-number">2.5. </span>高精度时钟问题<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
-<p>Linux中clock_nanosleep、timer等都是基于高精度时钟实现的，所以clock_nanosleep可以实现微秒级的精度。
-QNX的clock_nanosleep、usleep、select等接口都不支持高精度时钟，精度取决于系统tick（默认为1ms），所以这些睡眠接口的抖动可能超过2ms。
-QNX中唯一使用高精度时钟的方式是通过posix timer 的TIMER_TOLERANCE机制设置。</p>
+<p>Linux中clock_nanosleep、timer等都是基于高精度时钟实现的，所以clock_nanosleep可以实现微秒级的精度。QNX的clock_nanosleep、usleep、select等接口都不支持高精度时钟，精度取决于系统tick（默认为1ms），所以这些睡眠接口的抖动可能超过2ms。QNX中唯一使用高精度时钟的方式是通过posix timer 的TIMER_TOLERANCE机制设置。</p>
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gh">diff --git a/qnx/osal_time.h b/qnx/osal_time.h</span>
 <span class="gh">index dcfd86e..d64049e 100644</span>
 <span class="gd">--- a/qnx/osal_time.h</span>
@@ -1132,10 +1158,14 @@ static inline void osal_timer_start(osal_timer_t *timer, uint64_t interval_us)
 </dl>
 </li>
 <li><p>绑核操作可以有效减少线程的CPU迁移，降低CPU负载显著</p></li>
-<li><p>尽量避免运行时hbmem buffer的频繁分配；</p></li>
+<li><p>尽量避免运行时hbmem buffer的频繁分配</p></li>
 <li><p>尽量避免频繁创建和销毁线程，比如处理io请求的thread_pool，建议把hi_water设置高一些</p></li>
 <li><p>避免频繁操作的memcpy、strlen等接口使用非4字节对齐的地址</p></li>
 </ul>
+</section>
+<section id="id6">
+<h2 id="id6"><span class="section-number">2.7. </span>补充说明<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<p>本文档中性能测试基于Arm Cortex-A78AE 2.0GHz系统，不同SoC的数据会不同，只用作QNX和Linux对比分析，不作为具体某个SoC性能数据使用。</p>
 </section>
 </section>
 
@@ -1162,6 +1192,17 @@ static inline void osal_timer_start(osal_timer_t *timer, uint64_t interval_us)
               </div>
             </a>
           
+          
+            <a href="../qnx_debug/index.html" title="J6X平台基础调试指导手册"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> J6X平台基础调试指导手册 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
           
         </a>
         

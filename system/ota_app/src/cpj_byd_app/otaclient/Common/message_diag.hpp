@@ -261,12 +261,12 @@ private:
 class DiagRequestFileResumeRes : public MessageDiag
 {
 public:
-    DiagRequestFileResumeRes(UInt64 fileposition, UInt8 dataformat)
+    DiagRequestFileResumeRes(UInt64 fileposition, UInt8 dataformat, const std::vector<uint8_t>& md5Value)
         : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFileResume)}
         , m_filepath{""}
         , m_fileposition{fileposition}
         , m_dataformat{dataformat}
-
+        , m_md5Value{md5Value}
     {
     }
     String filepath() const
@@ -287,11 +287,16 @@ public:
     {
         return m_dataformat;
     }
+    const std::vector<uint8_t>& fileMD5Value() const
+    {
+        return m_md5Value;
+    }
 
 private:
     String m_filepath;
     UInt64 m_fileposition;
     UInt8 m_dataformat;
+    std::vector<uint8_t> m_md5Value{};
 };
 
 class DiagRequestDownloadRes : public MessageDiag
@@ -399,6 +404,31 @@ public:
 private:
 };
 
+class DiagGetVehicleStatusReq : public MessageDiag
+{
+public:
+    DiagGetVehicleStatusReq()
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagVehicleStatusCheck)}
+    {
+    }
+    ~DiagGetVehicleStatusReq() override = default;
+};
+
+class DiagGetVehicleStatusRes : public MessageDiag
+{
+public:
+    explicit DiagGetVehicleStatusRes(UInt8 vehicleStatus)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagVehicleStatusCheck)}
+        , m_vehicleStatus{vehicleStatus}
+    {
+    }
+    UInt8 getVehicleStatus() const
+    {
+        return m_vehicleStatus;
+    }
+private:
+    UInt8 m_vehicleStatus{0x00};
+};
 class DiagGetResultInd : public MessageDiag
 {
 public:
@@ -500,6 +530,40 @@ public:
 
 public:
     Bool m_verifyResult{false};
+};
+
+class DiagMd5Req : public MessageDiag
+{
+public:
+    explicit DiagMd5Req(const std::string& filePath)
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagMd5Check)}
+        , m_filePath{filePath}
+    {
+    }
+    void getFilePath() && = delete;
+    const std::string& getFilePath() const&
+    {
+        return m_filePath;
+    }
+public:
+    std::string m_filePath{};
+};
+
+class DiagMd5Res : public MessageDiag
+{
+public:
+    explicit DiagMd5Res(const std::vector<uint8_t>& md5Result)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagMd5Check)}
+        , m_md5Result{md5Result}
+    {
+    }
+    void getMd5Result() && = delete;
+    const std::vector<uint8_t>& getMd5Result() const&
+    {
+        return m_md5Result;
+    }
+public:
+    std::vector<uint8_t> m_md5Result{};
 };
 
 class DiagFileTransferUploadReq : public MessageDiag

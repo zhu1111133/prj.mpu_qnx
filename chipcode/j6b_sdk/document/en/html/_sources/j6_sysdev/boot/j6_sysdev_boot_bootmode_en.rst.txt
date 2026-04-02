@@ -8,12 +8,12 @@ Boot Sequence
 
 The above figure shows the J6X boot sequence.
 
-As shown in the figure above, during cold boot, J6X goes through BootROM and then sequentially boots each image.
+As shown in the figure above, during cold boot, J6X goes through BL1(BootROM) and then sequentially boots each image.
 
 Supported Boot Modes
 -------------------------
 
-J6X supports two boot modes: Flash boot and Uart boot. The boot mode can be selected via Strap Pins.
+J6X supports two boot modes: Flash boot and UART boot. The boot mode can be selected via Strap Pin.
 
 
 .. _boot_mode_table:
@@ -22,28 +22,35 @@ Boot Mode Configuration Table
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-Please refer to the configuration information in the table below and adjust Bootstrap[1:0] to control the boot mode.
+Please refer to the configuration information in the table below and adjust SW switches to control the boot mode.
 
-.. table::
+.. csv-table:: J6B Evm Base bootmode
+    :header: "SW", "Pin", "Status", "Define"
+    :widths: 10, 10, 20, 50
 
-    +--------------------+------------+
-    | **Bootstrap[1:0]** |**Function**|
-    +--------------------+------------+
-    | 00                 | Flash      |
-    +--------------------+------------+
-    | 01                 |  Uart      |
-    +--------------------+------------+
+    1, 1, "OFF", "Flash boot"
+    1, 1, "ON", "UART boot"
+    1, 2, "OFF", "secure boot"
+    1, 2, "ON", "non secure boot"
+
+.. image:: ./media_en/j6b_evm_base_bootmode.png
+
+.. csv-table:: J6B Evm Plus bootmode
+    :header: "SW", "Pin", "Status", "Define"
+    :widths: 10, 10, 20, 50
+
+    1, 1, "OFF", "Flash boot"
+    1, 1, "ON", "UART boot"
+    2, 2, "OFF", "secure boot"
+    2, 2, "ON", "non secure boot"
+
+.. image:: ./media_en/j6b_evm_plus_bootmode.png
 
 
-Since there is no DIP switch for Bootstrap, you can change the boot mode by connecting or disconnecting the strap jumper wires below. Disconnecting results in 00 (Flash); connecting results in 01 (Uart):
-
-.. image:: ./media_en/j6b_qnx_bootmode_line.jpg
-
-
-Nor Flash Boot
+NOR Flash Boot
 -----------------
 
-Nor Flash boot is the primary boot mode. After writing the image into Nor Flash and properly configuring the corresponding Strap Pins, the system can boot upon power-up.
+NOR Flash boot is the primary boot mode. After writing the image into NOR Flash and properly configuring the corresponding Strap Pin, the system can boot upon power-up.
 
 .. .. code:: bash
 
@@ -64,13 +71,13 @@ Nor Flash boot is the primary boot mode. After writing the image into Nor Flash 
 
 ..     mcore boot
 
-Uart Boot
+UART Boot
 -----------
 
-Uart Boot Information
+UART Boot Information
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-The following serial output indicates that the device is booting via Uart, as shown below:
+The following serial output indicates that the device is booting via UART, as shown below:
 
 .. code:: bash
 
@@ -80,10 +87,10 @@ The following serial output indicates that the device is booting via Uart, as sh
 Entering Method
 ~~~~~~~~~~~~~~~~
 
-Entering Uart download mode by switching Strap Pins
+Entering UART download mode by switching Strap Pin
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-By toggling the Strap Pin state, J6X will directly enter Uart boot mode.
+By toggling the Strap Pin state, J6X will directly enter UART boot mode.
 
 .. .. attention::
 
@@ -103,9 +110,9 @@ Environment Setup
 PC Environment Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This section assumes the user has basic knowledge such as how to install Python dependencies and configure Uart permissions. If the reader lacks these skills, please learn the relevant knowledge before proceeding with this document.
+This section assumes the user has basic knowledge such as how to install Python dependencies and configure UART permissions. If the reader lacks these skills, please learn the relevant knowledge before proceeding with this document.
 
-After entering Uart boot mode, use the following tools to download the image onto the board for execution.
+After entering UART boot mode, using the following tools to download the image onto the board for execution.
 
 **Reference Tool Source Code**
 
@@ -115,36 +122,10 @@ Reference tool code is available in the release package at the following locatio
 
     xmodem_tools/
 
-Using Uart Boot
+Using UART Boot
 ^^^^^^^^^^^^^^^^^^
 
 Refer to the :doc:`Image Burning Tool Usage <../../j6_dvb_user/j6_dvb_user_image_burning/index>` for boot command references.
-
-.. .. table::
-
-..     +----------------------------+------------------+--------------------------------------------------------+
-..     | Option Name                | Example Value    | Parameter Description                                  |
-..     +============================+==================+========================================================+
-..     | -d                         | /dev/ttyUSB2     | Serial device path                                     |
-..     +----------------------------+------------------+--------------------------------------------------------+
-..     | -b                         | 921600           | Serial baud rate; selectable as 115200 or 921600 based on Strap Pin |
-..     +----------------------------+------------------+--------------------------------------------------------+
-..     | -i                         | 192.168.1.10     | Network IP, adjust according to network topology       |
-..     +----------------------------+------------------+--------------------------------------------------------+
-..     | -p                         | ~/temp/packages/ | Path to the image package or compiled packages folder  |
-..     +----------------------------+------------------+--------------------------------------------------------+
-..     | --autoreset/--no-autoreset | --no-autoreset   | Whether to automatically control J6X reset via FT4232's GPIO |
-..     +----------------------------+------------------+--------------------------------------------------------+
-..     | \                          | \                | The DVB hardware design supports resetting J6X via FT4232's GPIO; |
-..     +----------------------------+------------------+--------------------------------------------------------+
-..     | \                          | \                | if not using a DVB board, specify --no-autoreset to disable this feature |
-..     +----------------------------+------------------+--------------------------------------------------------+
-..     | Subsequent Command         | Flash            | Load image via Uart and directly invoke fastboot command to complete flashing |
-..     +----------------------------+------------------+--------------------------------------------------------+.. Reference log is as follows:
-
-.. .. code:: bash
-
-..     xxx
 
 
 .. @TODO: Add can boot

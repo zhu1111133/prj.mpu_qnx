@@ -27,6 +27,7 @@
 #else
 #include <osal.h>
 #include <cJSON.h>
+#include <spawn.h>
 #endif
 
 #include "hb_ipc_interface.h"
@@ -66,6 +67,8 @@ static char qga_sockpath[14] = QGA_DEFAULT_SOCKPATH;
 module_param_string(qga_sockpath, qga_sockpath, (uint32_t)sizeof(qga_sockpath), 0444);
 #endif
 
+static bool qga_switch = false;
+
 struct qga_msgfwd_msgfifo {
 	size_t len;
 	char msg[QGA_MSG_MAX_SIZE];
@@ -74,6 +77,7 @@ struct qga_msgfwd_msgfifo {
 
 struct qga_msgfwd_info {
 	int8_t is_connected;
+	uint32_t switch_ctl;
 	uint32_t instance;
 	struct ipc_instance_cfg *ipc_cfg;
 #ifdef __KERNEL__
@@ -563,8 +567,9 @@ static int32_t qga_msg_parse(struct qga_msgfwd_msgfifo *msgfifo, struct qga_info
 static int32_t qga_info_exec(struct qga_info *qgainfo)
 {
 	int ret = 0;
-	char *reboot_cmd = "reboot";
-	char *poweroff_cmd = "shutdown";
+	int32_t err;
+	char *reboot_cmd = "/usr/sbin/reboot";
+	char *poweroff_cmd = "/usr/sbin/shutdown";
 	char *suspend_cmd = "powman_send_edge -e suspend";
 
 	if (qgainfo == NULL) {
@@ -576,16 +581,18 @@ static int32_t qga_info_exec(struct qga_info *qgainfo)
 		if (qgainfo->mode == (uint32_t)GUEST_SHUT_MODE_REBOOT) {
 			osal_pr_info("main system reboot\n");
 			printf("reboot_ipc: main system reboot\n");
-			ret = system(reboot_cmd);
+			ret = posix_spawn(NULL, reboot_cmd, NULL, NULL, NULL, NULL);
 			if (ret != 0) {
-				osal_pr_err("reboot command failed with return code: %d\n", ret);
+				err = errno;
+				osal_pr_err("%s failed with return code: %d, errno: %d %s\n", reboot_cmd, ret, err, strerror(err));
 			}
 		} else if (qgainfo->mode == (uint32_t)GUEST_SHUT_MODE_PWROFF) {
 			osal_pr_info("main system poweroff\n");
 			printf("reboot_ipc: main system poweroff\n");
-			ret = system(poweroff_cmd);
+			ret = posix_spawn(NULL, poweroff_cmd, NULL, NULL, NULL, NULL);
 			if (ret != 0) {
-				osal_pr_err("poweroff command failed with return code: %d\n", ret);
+				err = errno;
+				osal_pr_err("%s failed with return code: %d, errno: %d %s\n", poweroff_cmd, ret, err, strerror(err));
 			}
 		} else {
 			osal_pr_err("reboot mode error:%d\n", qgainfo->mode);
@@ -594,6 +601,7 @@ static int32_t qga_info_exec(struct qga_info *qgainfo)
 	} else if (qgainfo->execute == (uint32_t)EXEC_TYPE_GUEST_SUSPEND) {
 		osal_pr_info("main system suspend\n");
 		printf("reboot_ipc: main system suspend\n");
+		//coverity[cert_env33_c_violation:SUPPRESS]
 		ret = system(suspend_cmd);
 		if (ret != 0) {
 			osal_pr_err("suspend command failed with return code: %d\n", ret);
@@ -617,7 +625,8 @@ static int32_t qga_msg_handler(void *data)
 
 	while (!osal_thread_should_stop(&qm_info->thread)) {
 		osal_spin_lock_irqsave(&qm_info->lock, &flags);
-		if (osal_fifo_is_empty(&qm_info->msg_fifo)) {
+		if (osal_fifo_is_empty(&qm_info->msg_fifo)||
+			(qm_info->switch_ctl != 0U && qga_switch == false)) {
 			osal_spin_unlock_irqrestore(&qm_info->lock, &flags);
 			osal_msleep(1000);
 			continue;
@@ -668,6 +677,7 @@ static int32_t qga_msg_handle_init(struct qga_msgfwd_info *qm_info)
 	int32_t ret = 0;
 	osal_thread_attr_t attr = {0};
 
+		//coverity[cert_err33_c_violation:SUPPRESS]
         snprintf(attr.name, sizeof(attr.name), "qga_msg");
 
 	ret = osal_thread_init(&qm_info->thread, &attr, qga_msg_handler, (void*)qm_info);
@@ -685,7 +695,60 @@ static int32_t qga_msg_handle_init(struct qga_msgfwd_info *qm_info)
 	return ret;
 }
 #endif
+static int qga_switch_show(struct seq_file *m, void *v)
+{
+	seq_printf(m, "qga_switch:%d\n", qga_switch);
 
+	return 0;
+}
+
+static int qga_switch_open(struct inode *qga_switch_inode, struct file *qga_switch_file)
+{
+	return single_open(qga_switch_file, qga_switch_show, NULL);
+}
+
+static ssize_t qga_switch_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_ops)
+{
+	qga_switch = true;
+
+	return (ssize_t)count;
+}
+
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],  ## violation reason SYSSW_V_8.9_02
+static const struct proc_ops qga_switch_fops = {
+    .proc_open = qga_switch_open,
+    .proc_read = seq_read,
+    .proc_write = qga_switch_write,
+    .proc_lseek = seq_lseek,
+    .proc_release = single_release,
+};
+
+static int32_t qga_switch_init(struct qga_msgfwd_info *qm_info)
+{
+	int32_t ret;
+	static struct proc_dir_entry *proc_qga_dir = NULL;
+	struct proc_dir_entry *proc_qga_switch = NULL;
+
+	ret = of_property_read_u32(qm_info->dev->of_node, "switch_ctl", &qm_info->switch_ctl);
+	if (ret != 0 || qm_info->switch_ctl == 0U) {
+		return 0;
+	}
+
+	proc_qga_dir = proc_mkdir("qga", NULL);
+	if(NULL == proc_qga_dir) {
+		dev_err(qm_info->dev, "create qga proc dir failed !\n");
+		return -EINVAL;
+	}
+	proc_qga_switch = proc_create("qga_switch", (umode_t)00666, \
+                                            proc_qga_dir, \
+                                            &qga_switch_fops);
+	if(NULL == proc_qga_switch) {
+		dev_err(qm_info->dev, "create qga_switch proc file failed !\n");
+		return -EINVAL;
+	}
+
+	return 0;
+}
 /**
  * @NO{S15E05C01}
  * @ASIL{B}
@@ -733,7 +796,11 @@ static int32_t qga_msgfwd_probe(struct platform_device *pdev)
 		dev_info(qm_info->dev,"ipc channel init failed\n");
 		return ret;
 	}
-
+	ret = qga_switch_init(qm_info);
+	if (ret < 0) {
+		dev_info(qm_info->dev,"qga switch init failed\n");
+		return ret;
+	}
 #ifdef __KERNEL__
 	ret = qga_msgfwd_socket_init(qm_info);
 	if (ret < 0) {

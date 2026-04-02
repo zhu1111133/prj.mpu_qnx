@@ -119,6 +119,7 @@ static int32_t bpu_core_message_init_info_send(const bpu_core_hw_inst_t *core);
 #ifdef __linux__
 static int32_t bpu_core_enable_spu_log(const bpu_core_hw_inst_t *core);
 #endif
+static int32_t bpu_core_enable_spu_trace(const bpu_core_hw_inst_t *core);
 static int32_t bpu_core_message_get(bpu_core_hw_inst_t *core, void *data, uint32_t len);
 static int32_t bpu_core_message_ctrl_send(const bpu_core_hw_inst_t *core,
 		uint32_t cmd, uint64_t args);
@@ -855,7 +856,7 @@ static int32_t bpu_core_monitor_enable(bpu_core_hw_inst_t *core)
 	int32_t ret;
 #if J6_BPU_IPC_ON
 	//pools must be sorted in ascending order by buffer size
-	static struct ipc_pool_info ipcf_cfg_buf_pool[] = {
+	struct ipc_pool_info ipcf_cfg_buf_pool[] = {
 		{
 			.num_bufs = 5,
 			.buf_size = 1024,
@@ -871,7 +872,7 @@ static int32_t bpu_core_monitor_enable(bpu_core_hw_inst_t *core)
 			.buf_size = 4096,
 		},
 	};
-	static struct ipc_channel_info ipcf_cfg_channel_info[] = {
+	struct ipc_channel_info ipcf_cfg_channel_info[] = {
 		{
 			.num_pools	 	= 1,					/**< number of pools*/
 			.pools 			= ipcf_cfg_buf_pool,	/**< pointer to pools*/
@@ -881,7 +882,7 @@ static int32_t bpu_core_monitor_enable(bpu_core_hw_inst_t *core)
 	};
 
 	//ipcf_cfg_instances[0] is default setting
-	static struct ipc_instance_cfg ipcf_cfg_instances[4] = {
+	struct ipc_instance_cfg ipcf_cfg_instances[4] = {
 		//BPU CORE default setting
 		{
 			.timeout = 5000,
@@ -919,10 +920,14 @@ static int32_t bpu_core_monitor_enable(bpu_core_hw_inst_t *core)
 		tmp_monitor->id_info_size = (uint32_t)core->id_info_mem->size;
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
 		tmp_monitor->bpu_fw_info = (bpu_id_info_t *)tmp_monitor->id_info_mem_base;
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		tmp_monitor->bpu_fw_info->data.bpu.ratio[core->index] = 0;
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		tmp_monitor->bpu_fw_info->data.bpu.vm_ratio[core->index][0]= 0;
 		for (i = 0; i < HW_PRIO_NUM; i++) {
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			tmp_monitor->bpu_fw_info->data.bpu.buffered_time[core->index][i] = 0ULL;
+			//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 			tmp_monitor->bpu_fw_info->data.bpu.fw_buffered_time[core->index][i] = 0ULL;
 		}
 		if (tmp_monitor->id_info_map_base == 0u) {
@@ -1072,9 +1077,9 @@ static int32_t bpu_core_monitor_enable(bpu_core_hw_inst_t *core)
 		osal_complete_init(&tmp_monitor->cancel_comp);
 		osal_complete_init(&tmp_monitor->debug_comp);
 		osal_complete_init(&tmp_monitor->task_debug_comp);
-		
+
 		memset(&attr, 0, sizeof(attr));
-		snprintf(attr.name, sizeof(attr.name) - 1u, "bpu_hw_io_%um", core->index);
+		(void)snprintf(attr.name, sizeof(attr.name) - 1u, "bpu_hw_io_%um", core->index);
 		ret = osal_thread_init(&tmp_monitor->m_task, &attr, bpu_hw_io_monitor_thread, core);
 		if (ret < 0) {
 			bpu_dev_err(host_core, "bpu core create %s thread failed\n", attr.name);
@@ -1129,12 +1134,9 @@ static int32_t bpu_core_monitor_enable(bpu_core_hw_inst_t *core)
  */
 static void bpu_core_monitor_thread_disable(bpu_core_hw_inst_t *core)
 {
-	struct bpu_core *host_core;
 	bpu_hw_monitor_t *tmp_monitor;
 
 	if (core->reserved[0] != 0u) {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
-		host_core = (struct bpu_core *)core->host;
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
 		tmp_monitor = (bpu_hw_monitor_t *)core->reserved[0];
 
@@ -1179,6 +1181,9 @@ static void bpu_core_monitor_resource_release(bpu_core_hw_inst_t *core)
 
 		if (core->trace_mem->addr != NULL) {
 			(void)bpu_core_mem_free(host_core, core->trace_mem);
+		}
+		if (core->spu_trace_mem->addr != NULL) {
+			(void)bpu_core_mem_free(host_core, core->spu_trace_mem);
 		}
 #ifdef __linux__
 		if (core->spu_log_mem->addr != NULL) {
@@ -1368,6 +1373,13 @@ static int32_t bpu_core_hw_enable(bpu_core_hw_inst_t *core)
 		goto err_monitor_dis;
 	}
 #endif
+
+	ret = bpu_core_enable_spu_trace(core);
+	if (ret < 0) {
+		bpu_dev_err(host_core, "bpu core enable spu trace failed\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS] ## violation reason SYSSW_V_15.1_01
+		goto err_monitor_dis;
+	}
 
 	osal_mdelay(1);//TODO
 
@@ -1608,6 +1620,7 @@ static int32_t bpu_core_hw_write_task(const bpu_core_hw_inst_t *core,
 
 	/* Check if resource could be used by the vm, if not, delay trigger and recheck */
 	{
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 		tmp_vm_ratio = tmp_monitor->bpu_fw_info->data.bpu.vm_ratio[core->index][0];
 		if ((tmp_vm_ratio > core->vm_thres) && (tmp_vm_ratio <= 100u)) {
 			bpu_core_delay_trig(host_core, caculate_delay_time());
@@ -2108,6 +2121,38 @@ static int32_t bpu_core_enable_spu_log(const bpu_core_hw_inst_t *core)
 	return 0;
 }
 #endif
+
+static int32_t bpu_core_enable_spu_trace(const bpu_core_hw_inst_t *core)
+{
+	int32_t ret = 0;
+	struct bpu_core *host_core;
+	bpu_core_fw_debug_t fw_debug;
+	struct bpu_core_mem *spu_trace_mem;
+
+	if (core == NULL) {
+		return 0;
+	}
+
+	spu_trace_mem = core->spu_trace_mem;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+	host_core = (struct bpu_core *)core->host;
+	if (spu_trace_mem->addr != NULL) {
+		ret = bpu_core_mem_alloc(host_core, spu_trace_mem->size, spu_trace_mem);
+		if (ret < 0) {
+			bpu_dev_err(host_core, "bpu core hw io map spu log mem failed\n");
+			return ret;
+		}
+
+		fw_debug.spu_trace.type = (uint32_t)DEBUG_SPU_TRACE;
+		fw_debug.spu_trace.size = (uint32_t)spu_trace_mem->size;
+		fw_debug.spu_trace.base = spu_trace_mem->os_iova_addr;
+
+		return bpu_core_hw_debug(core, &fw_debug, NULL, 0);
+	}
+
+	return 0;
+}
+
 /**
  * @brief get bpu messages
  *
@@ -2331,6 +2376,7 @@ static int32_t bpu_core_hw_cmd(bpu_core_hw_inst_t *core, uint32_t cmd, uint64_t 
 			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
 			tmp_buf_time = (struct bpu_buf_time_info *)args;
 			if ((tmp_monitor != NULL) && (tmp_monitor->bpu_fw_info != NULL)) {
+				//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 				tmp_monitor->bpu_fw_info->data.bpu.buffered_time[core->index][tmp_buf_time->prio] = tmp_buf_time->time;
 			}
 		}
@@ -2341,6 +2387,7 @@ static int32_t bpu_core_hw_cmd(bpu_core_hw_inst_t *core, uint32_t cmd, uint64_t 
 			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
 			tmp_buf_time = (struct bpu_buf_time_info *)args;
 			if ((tmp_monitor != NULL) && (tmp_monitor->bpu_fw_info != NULL)) {
+				//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_03
 				tmp_buf_time->time = tmp_monitor->bpu_fw_info->data.bpu.fw_buffered_time[core->index][tmp_buf_time->prio];
 			}
 		}
@@ -2383,6 +2430,16 @@ static int32_t bpu_core_hw_cmd(bpu_core_hw_inst_t *core, uint32_t cmd, uint64_t 
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	case BPU_EXCEPTION:
 		ret = bpu_core_message_ctrl_send(core, (uint32_t)BPU_EXCEPTION_EVENT, args);
+		break;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
+	case FW_HEARTBEAT_TIME:
+		uint64_t *tmp_timestamp;
+		if (args != 0u) {
+			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
+			tmp_timestamp = (uint64_t *)args;
+			*tmp_timestamp = bpu_core_fw_heartbeat_timestamp((struct bpu_core *)host_core);
+			ret = 1;
+		}
 		break;
 	default:
 		bpu_dev_err(host_core, "Invalid bpu state cmd[%d]\n", cmd);

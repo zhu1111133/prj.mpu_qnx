@@ -78,10 +78,10 @@ AB结构体数据
       uint8_t		ivf_flag; /* 0xD8U */
       uint8_t		rsvd;
       uint16_t	ivf_version;
-      uint32_t	jump_flag; 	/* 0xCD319AA6: slot_a primary slot, 0x32CE6559:slot_a primary slot, others: corrupted */
-      uint32_t	slot_a_validity; /* 0xCD319AA6: slot_a valid, 0x32CE6559:slot_a invalidt, others: corrupted */
-      uint32_t	slot_b_validity; /* 0xCD319AA6: slot_b valid, 0x32CE6559:slot_b invalidt, others: corrupted */
-      uint32_t	slot_r_validity; /* 0xCD319AA6: slot_r valid, 0x32CE6559:slot_r invalidt, others: corrupted */
+      uint32_t	jump_flag; 	/* 0xCD319AA6: slot_a primary slot, 0x32CE6559:slot_b primary slot, others: corrupted */
+      uint32_t	slot_a_validity; /* 0xCD319AA6: slot_a valid, 0x32CE6559:slot_a invalid, others: corrupted */
+      uint32_t	slot_b_validity; /* 0xCD319AA6: slot_b valid, 0x32CE6559:slot_b invalid, others: corrupted */
+      uint32_t	slot_r_validity; /* 0xCD319AA6: slot_r valid, 0x32CE6559:slot_r invalid, others: corrupted */
       uint8_t		try_limit;	/* slot try max cnt from 0 to 6 */
       uint8_t		rsvd2[23];
       uint32_t	crc32;
@@ -121,11 +121,6 @@ OTA升级的状态机存储在此区域，以下是OTA中对此区域的应用�
    #define VEEPROM_RECOVERY_STAT_SIZE \
        (128) /**< size 0f recovery information in the veeprom partition */
 
-   #define VEEPROM_ANTI_VER_OFFSET         \
-       (VEEPROM_RECOVERY_STAT_OFFSET + \
-        VEEPROM_RECOVERY_STAT_SIZE) /**< offset 0f antirollback information in the veeprom partition*/
-   #define VEEPROM_ANTI_VER_SIZE \
-       16 /**< size 0f antirollback information in the veeprom partition*/
 
 OTA区域
 ^^^^^^^
@@ -160,31 +155,6 @@ OTA区域
        uint32_t           crc32_le;            /**< crc verify value */
    } ota_status_t;
 
-anti version区域
-^^^^^^^^^^^^^^^^
-
-起始位置：3200 bytes
-
-大小：16 bytes
-
-作用：antirollback version
-
-存储数据如下：
-
-.. code:: c
-
-   /**
-    * @struct antirollback_ver_t
-    * @brief avtirollback version information
-    * @NO{S21E03C02}
-    */
-   typedef struct antirollback_ver_s {
-       uint8_t  hsm_up_flag; /**< version update flag */
-       uint8_t  host_up_flag; /**< version update flag */
-       uint32_t hsm_ver; /**< security firmware version */
-       uint32_t host_ver; /**< host partition version*/
-       uint32_t crc32_le; /**< crc verify value */
-   } antirollback_ver_t;
 
 启动状态切换
 ------------
@@ -232,18 +202,6 @@ J6X OTA以分区为单位来进行升级，每个要升级的分区都有自己�
 J6X OTA 安全保护措施
 ----------------------
 
-镜像防回滚保护
-~~~~~~~~~~~~~~~~~
-
-OTA 升级支持进行镜像防回滚保护，目的是防止OTA 升级到低于当前设备antirollback 的版本。
-
--  OTA 升级包中的antirollback 版本号：通过解析镜像头部的antirollback 版本号获取。
--  升级设备的antirollback 版本号：存储于eFuse中。
-
-若需要修改镜像的antirollback版本，则需在源码顶层目录执行 `make menuconfig` 并修改 `HOST_ANTIROLLBACK_VER`。
-
-当前默认关闭镜像antirollback校验，若需要使能或跳过某镜像的antirollback版本校验，则需要修改 `device/horizon/j6/partition_config_files/sub_config` 下的分区配置，加入 `"have_anti_ver": true` 或 `"have_anti_ver": false` 这一选项。
-
 OTA版本校验
 ~~~~~~~~~~~~~~
 
@@ -252,7 +210,7 @@ OTA版本校验
 -  OTA 升级包中的版本：OTA配置文件data.json中包含版本信息字段sys_version。
 -  升级设备的version版本号：目标板子上含有/etc/version文件，通过解析这个文件得到当前系统的version版本。
 
-注：如果用户拥有root权限，可通过修改 `echo 20200101-000000 > /userdata/version` 来临时解锁降级的能力。，该文件为启动过程中从/etc/version复制而来。
+注：如果用户拥有root权限，可通过修改 `echo a b 20200101-000000 > /userdata/version` 来临时解锁降级的能力。该文件为启动过程中从/etc/version复制而来。
 
 
 分区校验
@@ -294,7 +252,7 @@ J6X OTA支持对镜像中的fpt/GPT分区文件校验，通过与当前系统的
 
 7. 调用otaCheckUpdate，获取升级结果。该API主要会检查镜像是否完整写入、是否从期望AB slot、Backup slot启动。
 
-8. 调用otaMarkOTASuccessful，标记当前分区启动成功。该API操作AB状态机，将本slot标记为boot_successful，保证后续从该slot启动。若在此步骤前发生任何重启，则下次将从旧版本镜像所在slot启动，升级失败。同时，本步骤中会更新antirollback版本。
+8. 调用otaMarkOTASuccessful，标记当前分区启动成功。该API操作AB状态机，将本slot标记为boot_successful，保证后续从该slot启动。若在此步骤前发生任何重启，则下次将从旧版本镜像所在slot启动，升级失败。
 
 9. 调用otaPartitionSync，进行分区同步。
 

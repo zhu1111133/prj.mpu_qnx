@@ -1,3 +1,13 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/*
+ * Horizon Robotics
+ *
+ *  Copyright (C) 2020 Horizon Robotics Inc.
+ *  All rights reserved.
+ *  Author: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ *
+
+ */
 /**
  * @file mmc-stl.c
  *
@@ -273,9 +283,10 @@ static void mmc_uio_stl_transaction_err_mask(struct mmc_uio_info *uio_info, unsi
 static int32_t mmc_uio_stl_transcation_monitor_init(struct mmc_uio_info *uio_info)
 {
 	uint32_t timeout = 0xfff;
+	uint32_t mask = TIMEOUT_AXI_MASTER_AW_REQUEST | TIMEOUT_CMD_INHIBIT_DAT;
 
 	/* mask master AW channel due to the noc timeout monitor */
-	(void)mmc_uio_stl_transaction_err_mask(uio_info, TRANSACTION_ALL_ERR & (~TIMEOUT_AXI_MASTER_AW_REQUEST), 0);
+	(void)mmc_uio_stl_transaction_err_mask(uio_info, TRANSACTION_ALL_ERR & (~mask), 0);
 	/* config the monitor timer timeout vaule, just set it to max, and enable it */
 	mmc_uio_write_reg(uio_info, ASF_TRANS_MONITOR_CTRL, timeout | MONITOR_ENABLE);
 

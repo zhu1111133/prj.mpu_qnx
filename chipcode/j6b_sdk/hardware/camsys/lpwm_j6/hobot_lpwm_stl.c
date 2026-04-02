@@ -393,6 +393,7 @@ static ssize_t lpwm_fusa_show(struct device *dev, struct device_attribute *attr,
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	struct lpwm_fusa *fusa = (struct lpwm_fusa *)dev_get_drvdata(dev);
 
+	//coverity[cert_err33_c_violation:SUPPRESS]
 	len = snprintf(buf, LPWM_STL_SNPRINTF_MAX, "core_err_cnt: %d, apb_err_cnt: %d\n",
 		       fusa->core_err_cnt, fusa->apb_err_cnt);
 

@@ -24,8 +24,11 @@
 static char optee_version_str[128];
 static struct proc_dir_entry *g_optee_version = NULL;
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void optee_get_os_revision(void)
 {
+	int ret = 0;
+
 	union {
 		struct arm_smccc_res smccc;
 		struct optee_smc_call_get_os_revision_result result;
@@ -35,13 +38,42 @@ static void optee_get_os_revision(void)
 		}
 	};
 
+#ifdef __QNX__
+	/* coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02 */
+	ret = ThreadCtl(_NTO_TCTL_IO_LEVEL , (void*)_NTO_IO_LEVEL_2);
+	if(ret != EOK) {
+		osal_pr_err("[%s:%d]ThreadCtl errno %d\n", __func__, __LINE__, errno);
+		return;
+	}
+#endif
+
 	arm_smccc_smc(OPTEE_SMC_CALL_GET_OS_REVISION, 0, 0, 0, 0, 0, 0, 0, &res.smccc);
 
-	if (res.result.build_id)
-		snprintf(optee_version_str, sizeof(optee_version_str), "optee revision %lu.%lu (%08lx)", res.result.major,
+#ifdef __QNX__
+	/* coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02 */
+	ret = ThreadCtl(_NTO_TCTL_IO_LEVEL , (void*)_NTO_IO_LEVEL_NONE);
+	if(ret != EOK) {
+		osal_pr_err("[%s:%d]ThreadCtl errno %d\n", __func__, __LINE__, errno);
+		return;
+	}
+#endif
+
+	if (res.result.build_id) {
+		ret = snprintf(optee_version_str, sizeof(optee_version_str), "optee revision %lu.%lu (%08lx)", res.result.major,
 			res.result.minor, res.result.build_id);
-	else
-		snprintf(optee_version_str, sizeof(optee_version_str), "optee revision %lu.%lu", res.result.major, res.result.minor);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		if (ret < 0 || ret > sizeof(optee_version_str)) {
+			osal_pr_err("Not get os version, errno %d\n", ret);
+			return;
+		}
+	} else {
+		ret = snprintf(optee_version_str, sizeof(optee_version_str), "optee revision %lu.%lu", res.result.major, res.result.minor);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		if (ret < 0 || ret > sizeof(optee_version_str)) {
+			osal_pr_err("Not get os version, errno %d\n", ret);
+			return;
+		}
+	}
 }
 
 static int optee_version_show(struct seq_file *m, void *v) {
@@ -61,7 +93,7 @@ static const struct proc_ops optee_version_fops = {
     .proc_release = single_release,
 };
 
-#ifdef __QNX__
+#if 0
 static int QNX_priv_enable()
 {
 	int ret;
@@ -83,7 +115,7 @@ static int QNX_priv_enable()
 
 int optee_version_init(void)
 {
-#ifdef __QNX__
+#if 0
 	if (QNX_priv_enable()) {
         osal_pr_err("QNX_priv_enable failed!\n");
         return -EINVAL;

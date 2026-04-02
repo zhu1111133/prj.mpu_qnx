@@ -4,7 +4,7 @@ Build 系统的定义和适配
 Rootfs与Slm的适配
 ========================
 
-启动项是以initrc的形式加载，新创建的启动管理项可以加到hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc，以i2c为例，内容如下
+启动项是以initrc的形式加载，新创建的启动管理项可以加到 ``hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc`` ，以I2C为例，内容如下
 
 
 .. code:: bash
@@ -22,7 +22,7 @@ Rootfs与Slm的适配
 分区表的修改
 ===============
 
-分区表配置文件，由make lunch编译选项GPT_CONFIG决定，如下
+分区表配置文件，由 ``make lunch`` 编译选项 ``GPT_CONFIG`` 决定，如下
 
 .. code:: bash
 

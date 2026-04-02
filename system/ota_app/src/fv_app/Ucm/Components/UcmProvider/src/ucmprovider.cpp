@@ -78,6 +78,7 @@ UCMProvider::~UCMProvider()
     try {
         logCnt();
     }
+    // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
     }
@@ -353,7 +354,7 @@ void UCMProvider::transferStartRes(Message& msg)
 #if defined(VRTE_VER2306)
             out.transfer_id[3] = static_cast<UInt8>(std::stoi(m_id));
 #elif defined(VRTE_VER2408)
-            out.transfer_id[3] = static_cast<UInt8>(m_id.getInstanceId() & 0xFF);
+            out.transfer_id[3] = static_cast<UInt8>(static_cast<UInt32>(m_id.getInstanceId()) & 0xFFu);
 #endif
             p->set_value(out);
         }

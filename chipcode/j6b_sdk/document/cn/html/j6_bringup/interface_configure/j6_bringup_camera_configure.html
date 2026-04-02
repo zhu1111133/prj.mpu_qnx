@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="2.4. MIPI TX 显示适配" href="j6_bringup_mipitx_config.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -225,7 +225,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_bringup_storage_system_config.html" class="md-nav__link">2.1. 存储系统的配置</a>
+      <a href="j6_bringup_storage_system_config.html" class="md-nav__link">2.1. 存储系统配置</a>
       
     
     </li>
@@ -374,6 +374,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -413,7 +427,7 @@
 <h1 id="j6-bringup-interface-configure-j6-bringup-camera-configure--page-root"><span class="section-number">2.3. </span>Camera接入适配<a class="headerlink" href="#j6-bringup-interface-configure-j6-bringup-camera-configure--page-root" title="Link to this heading">¶</a></h1>
 <section id="mipi">
 <h2 id="mipi"><span class="section-number">2.3.1. </span>MIPI设备使能<a class="headerlink" href="#mipi" title="Link to this heading">¶</a></h2>
-<p>在J6X qnx 工程目录hardware/camsys/main/camsys.h 里面配置mipi设备相关config</p>
+<p>在J6X qnx 工程目录hardware/camsys/main/camsys.h 里面配置MIPI设备相关config</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/*MIPI driver CONFIG*/</span>
 <span class="cp">#define CONFIG_HOBOT_MIPI_CSI</span>
 <span class="cp">#define CONFIG_HOBOT_MIPI_CSI_DRV</span>
@@ -874,7 +888,7 @@ vin_vcon4<span class="w"> </span><span class="o">{</span>
 </div>
 <div class="admonition note">
 <p class="admonition-title">备注</p>
-<p>不同的硬件设计，会有不同的板级适配，如J6B Plus Evm为: hbbin/qnxdts/hobot-j6b-evm-plus-camsys.dtsi，其他新增硬件可参考该配置自定义生成并引用。。</p>
+<p>不同的硬件设计，会有不同的板级适配，如J6B Plus Evm为: hbbin/qnxdts/hobot-j6b-evm-plus-camsys.dtsi，其他新增硬件可参考该配置自定义生成并引用。</p>
 </div>
 </section>
 <section id="id2">

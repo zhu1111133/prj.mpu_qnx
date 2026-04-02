@@ -216,7 +216,9 @@ void DiagDownloadHandler::diagRequestingtoTransferFileRes(Message& msg)
         
     }
     else {
-        // ToDo Error handler
+        udsRequestingtoTransferFileAck.setError(UDSMessage::UDSErrorDef::UDSNG);
+        udsRequestingtoTransferFileAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kUploadDownloadNotAccepted);
+        Log_Error(m_paraRef.log) << "File download 38 service was terminated due to some error!";
     }
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();

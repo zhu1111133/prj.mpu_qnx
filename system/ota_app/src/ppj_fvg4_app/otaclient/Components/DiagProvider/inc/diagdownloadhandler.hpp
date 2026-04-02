@@ -68,7 +68,7 @@ public:
     Future<bosch::bsw::otaclient::UDS_37_RequestingtoExitDownloadingModeAck> transferExit(UInt64 size) override;
 
     /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
-    void diagRequestingtoTransferFileRes(Message& msg);
+    void diagRequestingtoTransferFileRes(const Message& msg);
     void diagRequestingtoDownloadRes(const Message& msg);
     void diagTransmittingDataRes(Message& msg);
     void diagRequestingtoExitDownloadingModeRes(const Message& msg);

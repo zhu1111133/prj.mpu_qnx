@@ -22,6 +22,9 @@
 
 #define REMOTEPROC_NAME_LEN			(32U)
 
+#define MSG_MODE_ENABLE				(1U)
+#define MSG_MODE_DISABLE			(0U)
+
 /**< bootargs is stored at the beginning of the log shm and must be <
  * log_size(which defined in dts)
  */

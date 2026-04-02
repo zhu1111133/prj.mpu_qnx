@@ -54,7 +54,7 @@ help:
 	@echo  '  help     - Print help information'
 	@echo  'envs:'
 	@echo  '  VDSP_ID               - vdsp id, default:0'
-	@echo  '  VDSP_BTYPE            - build type: debug,release,releaseO3, default:release'
+	@echo  '  VDSP_BTYPE            - build type: debug,release,releaseO3, default:debug'
 	@echo  '  VDSP_TC               - build with testcase, default:yes'
 	@echo  '  VDSP_TC_PATH          - testcase path, default:$(TOP_PATH)/test'
 	@echo  '  VDSP_SW_VERSION       - sw version *.*.*'

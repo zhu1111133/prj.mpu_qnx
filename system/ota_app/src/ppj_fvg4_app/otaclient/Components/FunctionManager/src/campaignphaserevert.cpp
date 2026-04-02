@@ -23,6 +23,8 @@
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -60,6 +62,7 @@ PhaseId CampaignPhaseRevert::proc(Message& msg)
 }
 PhaseId CampaignPhaseRevert::changeSts(const CampaignPhaseRevert::StsId stsId)
 {
+    // coverity[unused_value] : Intentional re-initialization pattern.
     PhaseId phaseid{getPhaseId()};
     Log_Debug(m_paraRef.log) << "CampaignPhaseRevert::changeSts " << m_stsId << "=>" << stsId;
     m_stsId = stsId;
@@ -167,6 +170,7 @@ PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
         Log_Error(m_paraRef.log) << "not FuncCancelAsRevertRes message";
         return getPhaseId();
     }
+    // coverity[unused_value] : Intentional re-initialization pattern.
     StsId stsId{StsId::kDone};
     Bool result = rmsg->getRevertResult();
     Log_Info(m_paraRef.log) << "revert result: " << result;

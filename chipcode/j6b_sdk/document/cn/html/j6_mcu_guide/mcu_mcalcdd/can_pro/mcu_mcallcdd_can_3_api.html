@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.2.5. 集成指导" href="mcu_mcallcdd_can_4_integration.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -551,6 +551,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -600,6 +607,20 @@
     
     
       <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -718,7 +739,7 @@ File</strong></p></th>
 <td><p>Can_ControllerStateType</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p>Can_GenralTypes.h</p></td>
+<td><p>Can_GeneralTypes.h</p></td>
 <td><p>Can_ErrorStateType</p></td>
 </tr>
 <tr class="row-even"><td></td>
@@ -738,15 +759,15 @@ File</strong></p></th>
 <td><p>Can_PduType</p></td>
 </tr>
 <tr class="row-even"><td><p>ComStack_Types</p></td>
-<td><p>ComStackTypes.h</p></td>
+<td><p>ComStack_Types.h</p></td>
 <td><p>IcomConfigIdType</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p>ComStackTypes.h</p></td>
+<td><p>ComStack_Types.h</p></td>
 <td><p>PduIdType</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p>ComStackTypes.h</p></td>
+<td><p>ComStack_Types.h</p></td>
 <td><p>PduInfoType</p></td>
 </tr>
 <tr class="row-odd"><td><p>Std_Types</p></td>
@@ -825,7 +846,7 @@ via:</strong></p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p>uint8*</p></td>
+<td><p>uint8 *</p></td>
 <td><p>sdu</p></td>
 <td><p>–</p></td>
 </tr>
@@ -1000,7 +1021,7 @@ L-PDU</p></td>
 Object Range</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p>uint8*</p></td>
+<td><p>uint8 *</p></td>
 <td><p>Co
 ntrol
 lerId</p></td>
@@ -1017,7 +1038,7 @@ data
 structure
 which
 clearly
-provides an
+provides a
 Hardware
 Object
 Handle
@@ -1196,7 +1217,7 @@ Name</strong></p></th>
 <td colspan="2"><p>void
 Can_Init(
 const
-Can_ConfigType*
+Can_ConfigType *
 Config
 )</p></td>
 </tr>
@@ -1265,7 +1286,7 @@ Name</strong></p></th>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>void
 Can_GetVersionInfo(
-Std_VersionInfoType*
+Std_VersionInfoType *
 versioninfo
 )</p></td>
 </tr>
@@ -1632,7 +1653,7 @@ Name</strong></p></th>
 <td colspan="2"><p>Std_ReturnTypeCan_GetControllerErrorState(
 uint8
 ControllerId,
-Can_ErrorStateType*
+Can_ErrorStateType *
 ErrorStatePtr
 )</p></td>
 </tr>
@@ -1715,7 +1736,7 @@ Name</strong></p></th>
 Can_GetControllerMode(
 uint8
 Controller,
-Can_ControllerStateType*
+Can_ControllerStateType *
 ControllerModePtr
 )</p></td>
 </tr>
@@ -1799,7 +1820,7 @@ Name</strong></p></th>
 Can_GetControllerRxErrorCounter(
 uint8
 ControllerId,
-uint8*
+uint8 *
 RxErrorCounterPtr
 )</p></td>
 </tr>
@@ -1915,7 +1936,7 @@ Name</strong></p></th>
 Can_GetControllerTxErrorCounter(
 uint8
 ControllerId,
-uint8*
+uint8 *
 TxErrorCounterPtr
 )</p></td>
 </tr>
@@ -2031,7 +2052,7 @@ Name</strong></p></th>
 Can_HwHandleType
 Hth,
 const
-Can_PduType*
+Can_PduType *
 PduInfo
 )</p></td>
 </tr>
@@ -2100,8 +2121,7 @@ CAN
 message
 to CanDrv
 for
-tran
-smission.</p></td>
+transmission.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available
 via</strong></p></td>
@@ -2114,7 +2134,7 @@ via</strong></p></td>
 </section>
 <section id="id6">
 <h2 id="id6"><span class="section-number">3.2.4.3. </span>回调通知<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
-<p>本章列出了 CAN 模块向更低层提供的所有功能。
+<p>本章列出了 CAN 模块向更底层提供的所有功能。
 CAN 模块提供如下回调通知函数。</p>
 <table>
 <thead>
@@ -2131,7 +2151,7 @@ Name</strong></p></th>
 uint8 Hrh,
 Can_IdType CanId,
 uint8 CanDataLegth,
-const uint8*
+const uint8 *
 CanSduPtr
 )</p></td>
 </tr>
@@ -2210,7 +2230,7 @@ Name</strong></p></th>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>void
 Can_MainFunction_Write(
-Void
+void
 )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service
@@ -2248,7 +2268,7 @@ Name</strong></p></th>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>void
 Can_MainFunction_Read(
-Void
+void
 )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service
@@ -2263,7 +2283,7 @@ Id[hex]</strong></p></td>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>Returns the value of
 the specified CAN
-channel.This function
+channel. This function
 performs the polling
 of RX indications when
 CAN_RX_PROCESSING is
@@ -2288,7 +2308,7 @@ Name</strong></p></th>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>void
 Can_MainFunction_BusOff(
-Void
+void
 )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service
@@ -2326,7 +2346,7 @@ Name</strong></p></th>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>void
 Can_MainFunction_Mode(
-Void
+void
 )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service

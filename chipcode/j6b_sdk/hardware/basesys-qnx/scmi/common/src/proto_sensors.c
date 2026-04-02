@@ -1358,8 +1358,8 @@ size_t scmi_proto_sensors_dump(struct scmi_protocol *proto, char *buf, char *nam
 		}
 
 		len += snprintf(buf + len, SCMI_DUMP_SIZE_SENSOR,
-				"sensor: %s, sensor_id:%d, value: %lu\n",
-				sensors->name, sensor_id, value);
+				"sensor: %s, sensor_id:%d, value: %d\n",
+				sensors->name, sensor_id, (s32)value);
 	}
 
 	return len;

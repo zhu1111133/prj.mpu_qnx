@@ -30,18 +30,21 @@
 #include <sys/time.h>
 #include <unistd.h>
 #include <stdio.h>
-#include <string.h>
 #include <getopt.h>
 #include <pthread.h>
 #include <semaphore.h>
-#include <signal.h>
 #include <stdint.h>
-#include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
+
 
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
+
+// PRQA S 2311, 2427, 2641, 4117 EOF 
+// 2311 # Global atomic flag for IPC status synchronization across modules.
+// 2427 # Casting to 'int' is required to match the signature of the underlying HAL function 'hb_ipcfhal_send'.
+// 2641 # Global atomic flag for IPC status synchronization across modules.
+// 4117 # variable is intentionally immutable. It serves as a safe unsigned intermediate
 
 /******************************************************************************/
 /*-----------------------------------Macros-----------------------------------*/
@@ -60,8 +63,6 @@
 #define SMP_CFG_FILE         "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json"  // need to be checked 
 #define RES_TIMEOUT_VAL      (1000)/**< recv timeout value*/
 
-static bool g_thread_running = false;
-static std::atomic<std::uint8_t> g_reply_received{0};
 //Maximum Response buffer size
 constexpr size_t MAX_RESP_BUFFER_SIZE = 4096;
 
@@ -80,14 +81,12 @@ struct service_context_t {
     uint32_t package_size; /* Max package size*/
     const char* ipcfhal_config; /* ipcfhal json config file */
 };
-
-static struct service_context_t g_ctx {
-    .package_size=SMP_4KB_LEN,
-    .ipcfhal_config=SMP_CFG_FILE,
+/* PRQA S 2300, S 2313 # RB_DEVIATION_SINGLETON_PATTERN */
+struct service_context_t g_ctx = {
+    SMP_4KB_LEN,    // package_size
+    SMP_CFG_FILE    // ipcfhal_config
 };
 
-static th_arg_t g_thread_arg[SMP_THREAD_NUM_MAX];
-static pthread_t g_thread_tid[SMP_THREAD_NUM_IPC];
 static ipcfhal_chan_t ipcf_generic_ch;
 static bool flag_initialized = false;
 static ipcfhal_chan_t ipcf_generic_ch_tx;
@@ -96,6 +95,8 @@ static bool flag_initialized_tx = false;
 
 namespace
 {
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coverity[unclassified_parse_warning] : Reserved for future diagnostic logging enhancements.
 inline std::string toString(const bosch::bsw::Vector<uint8_t>& data)
 {
     std::ostringstream out;
@@ -125,12 +126,14 @@ VehicleDataRequester::VehicleDataRequester(ComponentParameterRef& paraRef, Event
     registerEventCallback(MsgId::kFuncStartQueryVehicleStatus, std::bind(&VehicleDataRequester::startQueryReq, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncStopQueryVehicleStatus, std::bind(&VehicleDataRequester::stopQueryReq, this, std::placeholders::_1));
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VehicleDataRequester::start()
 {
     EventService::start();
     Log_Debug(m_paraRef.log) << "start";
     init();
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VehicleDataRequester::stop()
 {
     EventService::stop();
@@ -168,6 +171,7 @@ void VehicleDataRequester::init()
 
 void VehicleDataRequester::processVehicleData(const Vector<UInt8>& data)
 {
+    std::ignore = data;
 //    if (data.size() < sizeof(st_McuVehicle_type)) {
 //        Log_Error(m_paraRef.log) << "invalid data size " << data.size();
 //        return;
@@ -241,6 +245,7 @@ void VehicleDataRequester::processVehicleData(const Vector<UInt8>& data)
 //
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VehicleDataRequester::stopQueryReq(const Message& msg)
 {
     std::ignore = msg;
@@ -248,6 +253,7 @@ void VehicleDataRequester::stopQueryReq(const Message& msg)
     stopQueryThread();
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VehicleDataRequester::startQueryReq(const Message& msg)
 {
     std::ignore = msg;
@@ -256,6 +262,7 @@ void VehicleDataRequester::startQueryReq(const Message& msg)
     m_stopQuery = false;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VehicleDataRequester::queryMcuVehicleData()
 {
     Log_Info(m_paraRef.log) << "start queryMcuVehicleData thead";
@@ -346,6 +353,7 @@ UInt8 VehicleDataRequester::reqPowerMode()
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VehicleDataRequester::reqMcuSoftwareVersion()
 {
     //Log_Debug(m_paraRef.log) << "[req] Software Version from MCU";
@@ -370,6 +378,7 @@ void VehicleDataRequester::reqMcuSoftwareVersion()
 
 void VehicleDataRequester::funcGetVehicleStatusReq(Message& msg)
 {
+    std::ignore = msg;
     //VectorVehicleData vectorVehicleData{};
     ///* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     //const FuncGetVehicleStatusReq* const reqMsg = dynamic_cast<FuncGetVehicleStatusReq*>(&msg);
@@ -482,7 +491,7 @@ void VehicleDataRequester::cleanup_ipc()
 Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& request_msg, std::vector<UInt8>& response_msg) {
     
     // 1. Send the request to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), request_msg.size());
+    Int32 send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<int>(request_msg.size()));
     if (send_ret < 0) {
         Log_Debug(m_paraRef.log) << " send to MCU failed!";
         return -1; 
@@ -490,7 +499,7 @@ Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& reque
 
     // 2. Wait for the response from MCU
     Int32 timeout_ms = RES_TIMEOUT_VAL;
-    Int32 recv_ret = hb_ipcfhal_recv(response_msg.data(), response_msg.size(), timeout_ms, &ipcf_generic_ch);
+    Int32 recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<uint32_t>(response_msg.size()), timeout_ms, &ipcf_generic_ch);
   
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
     {
@@ -511,10 +520,11 @@ Int32 VehicleDataRequester::ipc_request_response(const std::vector<UInt8>& reque
 
 void VehicleDataRequester::write_int32(UInt8 * s, int num)
 {
-    s[0] = (num >> 0) & 0xFF;
-    s[1] = (num >> 8) & 0xFF;
-    s[2] = (num >> 16) & 0xFF;
-    s[3] = (num >> 24) & 0xFF;
+    bosch::bsw::UInt32 u_num = static_cast<bosch::bsw::UInt32>(num);
+    s[0] = static_cast<bosch::bsw::UInt8>((u_num >> 0) & 0xFFu);
+    s[1] = static_cast<bosch::bsw::UInt8>((u_num >> 8) & 0xFFu);
+    s[2] = static_cast<bosch::bsw::UInt8>((u_num >> 16) & 0xFFu);
+    s[3] = static_cast<bosch::bsw::UInt8>((u_num >> 24) & 0xFFu);  
 }
 
 Int32 VehicleDataRequester::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int len)

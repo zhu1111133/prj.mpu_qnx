@@ -26,7 +26,7 @@ export J6B=y
 export HR_TARGET_VENDOR="horizon"
 export HR_TARGET_PROJECT="j6b"
 export HR_CHIP_DIR="j6"
-export TAG_NAME="BSP_V0.8.0_1b_2b_v3.1"
+export TAG_NAME="BSP_V1.0.0_1b_2b_v1.0"
 
 #
 # src directory configuration
@@ -465,4 +465,8 @@ export HB_PKG_GPU_API_TEST=n
 export HB_PKG_GPU_TEST=n
 export HB_PKG_LIBMM_TEST=y
 export HB_PKG_LIBCAM_TEST=y
-export HB_PKG_BENCHMARK_TEST=n
+
+#
+# dynamic_debug
+#
+export HB_DYNAMIC_DEBUG=y

@@ -196,11 +196,18 @@ struct stl_uio_lock {
     uint16_t lock_flag;
 };
 
+
+enum stl_period_wakeup_flag {
+    STL_PERIOD_WAKEUP = 1,
+    STL_PERIOD_NOT_WAKEUP
+};
+
 struct diaglib_period_permit {
     uint32_t all_period_permit;
     uint32_t period_time;
     uint16_t module_id;
     uint16_t module_permit;
+    enum stl_period_wakeup_flag flag;
 };
 int32_t diag_add_inject_result(uint16_t module_id, uint16_t event_id, uint8_t event_status, uint8_t event_level, uint16_t fchm_id, uint16_t fchm_err_code);
 int8_t diag_get_inject_result(uint16_t module_id, uint16_t event_id, uint8_t event_status, uint8_t event_level, uint16_t fchm_id, uint16_t fchm_err_code);

@@ -14,7 +14,7 @@ Imported Types
 | Can_GeneralTypes | Can_GeneralTypes.h |                         |
 +------------------+--------------------+-------------------------+
 |                  |                    | Can_ErrorStateType      |
-|                  | Can_GenralTypes.h  |                         |
+|                  | Can_GeneralTypes.h |                         |
 +------------------+--------------------+-------------------------+
 |                  |                    | Can_HwHandleType        |
 |                  | Can_GeneralTypes.h |                         |
@@ -82,7 +82,7 @@ Can_PduType
 +------------------+--------------------+-------------+-----+
 |                  | Can_IdType         | id          | --  |
 +------------------+--------------------+-------------+-----+
-|                  | uint8\*            | sdu         | --  |
+|                  | uint8 \*           | sdu         | --  |
 +------------------+--------------------+-------------+-----+
 |                  | This type                              |
 | **Description:** | unites                                 |
@@ -200,7 +200,7 @@ Can_HwType
 |                  |                    | Hoh   | ID of the corresponding Hardware |
 |                  | Can_HwHandleType   |       | Object Range                     |
 +------------------+--------------------+-------+----------------------------------+
-|                  | uint8\*            | Co    | ControllerId provided by CanIf   |
+|                  | uint8 \*           | Co    | ControllerId provided by CanIf   |
 |                  |                    | ntrol | clearly                          |
 |                  |                    | lerId |                                  |
 |                  |                    |       | identify the corresponding       |
@@ -212,7 +212,7 @@ Can_HwType
 |                  | structure                                                     |
 |                  | which                                                         |
 |                  | clearly                                                       |
-|                  | provides an                                                   |
+|                  | provides a                                                    |
 |                  | Hardware                                                      |
 |                  | Object                                                        |
 |                  | Handle                                                        |
@@ -328,7 +328,7 @@ Can_Init
 | **Syntax**      | void                                                |
 |                 | Can_Init(                                           |
 |                 | const                                               |
-|                 | Can_ConfigType\*                                    |
+|                 | Can_ConfigType \*                                   |
 |                 | Config                                              |
 |                 | )                                                   |
 +-----------------+------------------+----------------------------------+
@@ -372,7 +372,7 @@ Can_GetVersionInfo
 +=================+=======================+=======================================+
 | **Syntax**      | void                                                          |
 |                 | Can_GetVersionInfo(                                           |
-|                 | Std_VersionInfoType\*                                         |
+|                 | Std_VersionInfoType \*                                        |
 |                 | versioninfo                                                   |
 |                 | )                                                             |
 +-----------------+-----------------------+---------------------------------------+
@@ -613,7 +613,7 @@ Can_GetControllerErrorState
 |                 | Std_ReturnTypeCan_GetControllerErrorState(                                         |
 |                 | uint8                                                                              |
 |                 | ControllerId,                                                                      |
-|                 | Can_ErrorStateType\*                                                               |
+|                 | Can_ErrorStateType \*                                                              |
 |                 | ErrorStatePtr                                                                      |
 |                 | )                                                                                  |
 +-----------------+--------------------------------------------+---------------------------------------+
@@ -668,7 +668,7 @@ Can_GetControllerMode
 |                 | Can_GetControllerMode(                                            |
 |                 | uint8                                                             |
 |                 | Controller,                                                       |
-|                 | Can_ControllerStateType\*                                         |
+|                 | Can_ControllerStateType \*                                        |
 |                 | ControllerModePtr                                                 |
 |                 | )                                                                 |
 +-----------------+---------------------------+---------------------------------------+
@@ -725,7 +725,7 @@ Can_GetControllerRxErrorCounter
 |                 | Can_GetControllerRxErrorCounter(                                       |
 |                 | uint8                                                                  |
 |                 | ControllerId,                                                          |
-|                 | uint8\*                                                                |
+|                 | uint8 \*                                                               |
 |                 | RxErrorCounterPtr                                                      |
 |                 | )                                                                      |
 +-----------------+----------------------------------+-------------------------------------+
@@ -815,7 +815,7 @@ Can_GetControllerTxErrorCounter
 |                 | Can_GetControllerTxErrorCounter(                                       |
 |                 | uint8                                                                  |
 |                 | ControllerId,                                                          |
-|                 | uint8\*                                                                |
+|                 | uint8 \*                                                               |
 |                 | TxErrorCounterPtr                                                      |
 |                 | )                                                                      |
 +-----------------+----------------------------------+-------------------------------------+
@@ -906,7 +906,7 @@ Can_Write
 |                 | Can_HwHandleType                                                   |
 |                 | Hth,                                                               |
 |                 | const                                                              |
-|                 | Can_PduType\*                                                      |
+|                 | Can_PduType \*                                                     |
 |                 | PduInfo                                                            |
 |                 | )                                                                  |
 +-----------------+--------------------------+-----------------------------------------+
@@ -957,8 +957,8 @@ Can_Write
 |                 | message                                                            |
 |                 | to CanDrv                                                          |
 |                 | for                                                                |
-|                 | tran                                                               |
-|                 | smission.                                                          |
+|                 | transmission.                                                      |
+|                 |                                                                    |
 +-----------------+--------------------------+-----------------------------------------+
 | **Available     | Can.h                    |                                         |
 | via**           |                          |                                         |
@@ -978,7 +978,7 @@ The CAN module offers the following callback notification functions:
 |                 | uint8 Hrh,                |
 |                 | Can_IdType CanId,         |
 |                 | uint8 CanDataLegth,       |
-|                 | const uint8\*             |
+|                 | const uint8 \*            |
 |                 | CanSduPtr                 |
 |                 | )                         |
 +-----------------+---------------------+-----+
@@ -1029,7 +1029,7 @@ The CAN module scheduling functions are as follows:
 +=================+=========================+=====+
 | **Syntax**      | void                          |
 |                 | Can_MainFunction_Write(       |
-|                 | Void                          |
+|                 | void                          |
 |                 | )                             |
 +-----------------+-------------------------+-----+
 | **Service       | 0x01                    |     |
@@ -1053,7 +1053,7 @@ The CAN module scheduling functions are as follows:
 +=================+========================+=====+
 | **Syntax**      | void                         |
 |                 | Can_MainFunction_Read(       |
-|                 | Void                         |
+|                 | void                         |
 |                 | )                            |
 +-----------------+------------------------+-----+
 | **Service       | 0x08                   |     |
@@ -1063,7 +1063,7 @@ The CAN module scheduling functions are as follows:
 +-----------------+------------------------+-----+
 |                 | Returns the value of         |
 | **Description** | the specified CAN            |
-|                 | channel.This function        |
+|                 | channel. This function       |
 |                 | performs the polling         |
 |                 | of RX indications when       |
 |                 | CAN_RX_PROCESSING is         |
@@ -1079,7 +1079,7 @@ The CAN module scheduling functions are as follows:
 +=================+==========================+=====+
 | **Syntax**      | void                           |
 |                 | Can_MainFunction_BusOff(       |
-|                 | Void                           |
+|                 | void                           |
 |                 | )                              |
 +-----------------+--------------------------+-----+
 | **Service       | 0x09                     |     |
@@ -1103,7 +1103,7 @@ The CAN module scheduling functions are as follows:
 +=================+========================+=====+
 | **Syntax**      | void                         |
 |                 | Can_MainFunction_Mode(       |
-|                 | Void                         |
+|                 | void                         |
 |                 | )                            |
 +-----------------+------------------------+-----+
 | **Service       | 0x0c                   |     |
@@ -1190,22 +1190,22 @@ This section lists all interrupt handling functions of the CAN driver:
 |               |                               |                                  |
 +---------------+-------------------------------+----------------------------------+
 
-Excusive Zones
+Exclusive Zones
 ---------------------------------------------------------------------
-The CAN driver requires users to handle excusive zones based on the actual deployment scenario.
+The CAN driver requires users to handle exclusive zones based on the actual deployment scenario.
 Functions for handling these sections are already called within the driver, but the handling mechanism needs to be defined by the user.
 
 **SchM_Enter_Can_ExclusiveZone_00**
 
 **SchM_Exit_Can_ExclusiveZone_00**
 
-In the function `Can_DisableControllerInterrupts`, excusive zones protect the variable `Can_DisableInterruptLevel`.
+In the function `Can_DisableControllerInterrupts`, exclusive zones protect the variable `Can_DisableInterruptLevel`.
 
 **SchM_Enter_Can_ExclusiveZone_01**
 
 **SchM_Exit_Can_ExclusiveZone_01**
 
-In the function `Can_EnableControllerInterrupts`, excusive zones protect the variable `Can_DisableInterruptLevel`.
+In the function `Can_EnableControllerInterrupts`, exclusive zones protect the variable `Can_DisableInterruptLevel`.
 
 Error Classifications
 ---------------------------------------------------------------------
