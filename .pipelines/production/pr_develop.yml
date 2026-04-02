@@ -135,11 +135,9 @@ parameters:
         enabled: true
         docker_image: default_image
         pool: default_pool
-        variant: mpc4_base
+        target: ppj_fvg4
         test_selection: test/test_management/platform/test_selections/sw_int_test/test_selections/nightly/testselection_nightly.tl.yaml
         test_suite: test/test_management/platform/test_suites/sw_int_test/test_suites/smoke-tests
-        needs_upload: true
-        smoketest_upload: true
         gtest:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
@@ -147,6 +145,7 @@ parameters:
           target: mpc4_mcu_app_all_unit_tests
         fast:
           enabled: true
+          smoketest_upload: true
           pr: true
           ctConfPaths: https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:699befb4ead4b6ba8f3e6095:remote:latest
           ciParams:
