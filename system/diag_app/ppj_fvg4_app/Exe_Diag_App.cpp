@@ -27,23 +27,8 @@
 #include "ipcf_hal_errno.h"
 
 // Socket and network includes for Ethernet register access
-#include <sys/ioctl.h>
 #include <net/if.h>
 #include <unistd.h>
-#include <sys/socket.h>
-
-// Define logging macros if not already defined
-//#ifndef pr_debug_with_tag
-//#define pr_debug_with_tag(tag, fmt, ...) printf("[DEBUG] " tag ": " fmt, ##__VA_ARGS__)
-//#endif
-
-//#ifndef pr_info_with_tag
-//#define pr_info_with_tag(tag, fmt, ...) printf("[INFO] " tag ": " fmt, ##__VA_ARGS__)
-//#endif
-
-//#ifndef pr_err_with_tag
-//#define pr_err_with_tag(tag, fmt, ...) fprintf(stderr, "[ERROR] " tag ": " fmt, ##__VA_ARGS__)
-//#endif
 
 #define MODULE_NAME         "Exe_Diag_App"
 
@@ -137,7 +122,7 @@ namespace Executable
             mMyReadWrite.Offer();
             mEcuResetHandlerHard.Offer();
             mEcuResetHandlerSoft.Offer();
-			      mSecurityAccessAppl.Offer();
+            mSecurityAccessAppl.Offer();
             mGenericReadDtcUdsServiceAppl.Offer();
             mGenericClearDtcUdsServiceAppl.Offer();
             mGenericCommunicationControlUdsServiceAppl.Offer();
@@ -153,7 +138,7 @@ namespace Executable
         diagapp::MyReadWrite mMyReadWrite;
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetSoftResetHandler mEcuResetHandlerSoft;
-		    ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
+        ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
         diagapp::GenericReadDtcUdsServiceAppl mGenericReadDtcUdsServiceAppl;
         diagapp::GenericClearDtcUdsServiceAppl mGenericClearDtcUdsServiceAppl;
         diagapp::GenericCommunicationControlUdsServiceAppl mGenericCommunicationControlUdsServiceAppl;
