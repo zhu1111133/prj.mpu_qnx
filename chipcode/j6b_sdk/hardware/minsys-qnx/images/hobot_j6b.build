@@ -55,7 +55,7 @@
 
     secpolgenerate -u -t 50
 
-	hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
+	hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 -v &
 
 	reopen /dev/ser1
 
@@ -78,7 +78,9 @@
 
 	/bin/pinctrl.sh &
 
-	/etc/init.d/hobot-appinit.sh &
+	# /etc/init.d/hobot-appinit.sh &
+
+	qconn port=8133
 }
 
 # Redirect console messages

@@ -351,48 +351,6 @@ service hobot-log-renm /system/usr/bin/python3 /system/bin/hobot-log-rename.py /
     type hobot_log_start_t
     class later
 
-service hobot-log-qnx /system/bin/hobot-log-start qnx_all
-    depend service hobot-log
-    type hobot_log_start_t
-    class later
-
-service hobot-log-bl31 /system/bin/hobot-log-start bl31
-    depend service hobot-log
-    depend service bl31_log
-    type hobot_log_start_t
-    class later
-
-service hobot-log-dsp0 /system/bin/hobot-log-start dsp0
-    depend service hobot-log
-    depend service remoteproc
-    type hobot_log_start_t
-    class later
-
-service hobot-log-mcu /system/bin/hobot-log-start mcu
-    depend service hobot-log
-    depend service remoteproc
-    type hobot_log_start_t
-    class later
-
-service hobot-log-bpu0 /system/bin/hobot-log-start bpu0
-    depend service hobot-log
-    depend service bpu
-    type hobot_log_start_t
-    class later
-
-service hobot-log-optee /system/bin/hobot-log-start optee
-    depend service hobot-log
-    type hobot_log_start_t
-    class later
-
-service hobot-log-hsm /system/bin/hobot-init-hb_hsm_log_server.sh
-    depend service hobot-log
-    depend service optee
-    depend service tee_supp_sh
-    oneshot
-    type hobot_init_hb_hsm_log_server_sh_t
-    class later
-
 service stl_service /system/sbin/stl_service
     waitfor /dev/stl_service
     depend service fusa

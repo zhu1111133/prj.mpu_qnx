@@ -7,6 +7,6 @@ if [ -f /userdata/init.sh ]; then
 fi
 
 # BSP trigger BSW script
-if [ -f /opt/init.sh ]; then
-	/opt/init.sh
+if [ -f /asw/target_dir/start.sh ]; then
+	/asw/target_dir/start.sh > /asw/target_dir/start.log 2>&1
 fi
