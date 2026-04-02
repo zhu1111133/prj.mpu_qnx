@@ -77,7 +77,7 @@ String TimeHelper::getTimeStr(const Char* fmt, time_t epochTime)
     // coco end
 
     const struct tm* const tmPtr = std::localtime(&epochTime);
-    // coco begin validated: localtime does not fail in UT — epochTime is always valid
+    // coco begin validated: localtime does not fail in UT -- epochTime is always valid
     if (!tmPtr) {
         // localtime failed: invalid epochTime value
         return std::string(fmt); // or return empty string, or throw
@@ -103,7 +103,7 @@ String TimeHelper::getYearOffsetString()
     // coco end
 
     const std::tm* const localTime = std::localtime(&currentTime);
-    // coco begin validated: localtime does not fail in UT — currentTime is always valid
+    // coco begin validated: localtime does not fail in UT -- currentTime is always valid
     if (localTime == nullptr) {
         // localtime failed (e.g., invalid time, system error)
         return "0";

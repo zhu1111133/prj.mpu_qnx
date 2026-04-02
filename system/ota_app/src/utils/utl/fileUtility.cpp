@@ -563,7 +563,7 @@ String getCurrentPath()
 {
     String path{""};
     Char cwd[PATH_MAX] = {};                   /*PRQA S 2410 ++*/
-    // coco begin validated: getcwd does not fail in UT — working directory is always accessible
+    // coco begin validated: getcwd does not fail in UT -- working directory is always accessible
     if (nullptr != getcwd(cwd, sizeof(cwd))) { /*PRQA S 3840 ++*/
         path = cwd;
     }

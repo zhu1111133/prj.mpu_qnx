@@ -45,7 +45,7 @@ LifeCycleCounter::LifeCycleCounter()
 
 UInt32 LifeCycleCounter::readLifeCycleCounter()
 {
-    // coco begin validated: checkInit() always succeeds — constructor initializes m_config
+    // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
     if (checkInit()) {
         try {
             return m_config->getUInt(counter_key.c_str(), 0);

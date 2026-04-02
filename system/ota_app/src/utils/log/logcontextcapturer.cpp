@@ -52,7 +52,7 @@ LogContextCapturer& LogContextCapturer::operator<<(std::ostream& (*f)(std::ostre
         m_context.reset();
         return *this;
     }
-    // coco begin validated: defensive catch in noexcept function — logger write operations do not throw in UT
+    // coco begin validated: defensive catch in noexcept function -- logger write operations do not throw in UT
     catch (...) {
         return *this;
     }

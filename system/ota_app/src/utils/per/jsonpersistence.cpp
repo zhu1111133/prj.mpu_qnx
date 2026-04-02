@@ -117,7 +117,7 @@ void JsonPersistence::loadFile()
 String JsonPersistence::GetValue(const String& key, const String& default_value)
 {
     try {
-        // coco begin validated: checkInit() always succeeds — constructor initializes m_config
+        // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             return m_config->getRawString(key.c_str(), default_value.c_str());
         }
@@ -136,7 +136,7 @@ String JsonPersistence::GetValue(const String& key, const String& default_value)
 UInt8 JsonPersistence::GetValue(const String& key, UInt8 default_value)
 {
     try {
-        // coco begin validated: checkInit() always succeeds — constructor initializes m_config
+        // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             return static_cast<UInt8>(m_config->getUInt(key.c_str(), default_value));
         }
@@ -155,7 +155,7 @@ UInt8 JsonPersistence::GetValue(const String& key, UInt8 default_value)
 UInt16 JsonPersistence::GetValue(const String& key, UInt16 default_value)
 {
     try {
-        // coco begin validated: checkInit() always succeeds — constructor initializes m_config
+        // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             return static_cast<UInt16>(m_config->getUInt(key.c_str(), default_value));
         }
@@ -174,7 +174,7 @@ UInt16 JsonPersistence::GetValue(const String& key, UInt16 default_value)
 UInt32 JsonPersistence::GetValue(const String& key, UInt32 default_value)
 {
     try {
-        // coco begin validated: checkInit() always succeeds — constructor initializes m_config
+        // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             return m_config->getUInt(key.c_str(), default_value);
         }
@@ -193,7 +193,7 @@ UInt32 JsonPersistence::GetValue(const String& key, UInt32 default_value)
 UInt64 JsonPersistence::GetValue(const String& key, UInt64 default_value)
 {
     try {
-        // coco begin validated: checkInit() always succeeds — constructor initializes m_config
+        // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             return m_config->getUInt64(key.c_str(), default_value);
         }
@@ -212,7 +212,7 @@ UInt64 JsonPersistence::GetValue(const String& key, UInt64 default_value)
 Bool JsonPersistence::GetValue(const String& key, Bool default_value)
 {
     try {
-        // coco begin validated: checkInit() always succeeds — constructor initializes m_config
+        // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             return m_config->getBool(key.c_str(), default_value);
         }
@@ -253,7 +253,7 @@ Bool JsonPersistence::saveConfigToFile() const
 Bool JsonPersistence::StoreValue(const String& key, const String& value)
 {
     try {
-        // coco begin validated: checkInit() always succeeds — constructor initializes m_config
+        // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             m_config->setString(key.c_str(), value.c_str());
             return saveConfigToFile();
@@ -273,7 +273,7 @@ Bool JsonPersistence::StoreValue(const String& key, const String& value)
 Bool JsonPersistence::StoreValue(const String& key, UInt8 value)
 {
     try {
-        // coco begin validated: checkInit() always succeeds — constructor initializes m_config
+        // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             m_config->setUInt(key.c_str(), value);
             return saveConfigToFile();
@@ -293,7 +293,7 @@ Bool JsonPersistence::StoreValue(const String& key, UInt8 value)
 Bool JsonPersistence::StoreValue(const String& key, UInt16 value)
 {
     try {
-        // coco begin validated: checkInit() always succeeds — constructor initializes m_config
+        // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             m_config->setUInt(key.c_str(), value);
             return saveConfigToFile();
@@ -313,7 +313,7 @@ Bool JsonPersistence::StoreValue(const String& key, UInt16 value)
 Bool JsonPersistence::StoreValue(const String& key, UInt32 value)
 {
     try {
-        // coco begin validated: checkInit() always succeeds — constructor initializes m_config
+        // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             m_config->setUInt(key.c_str(), value);
             return saveConfigToFile();
@@ -333,7 +333,7 @@ Bool JsonPersistence::StoreValue(const String& key, UInt32 value)
 Bool JsonPersistence::StoreValue(const String& key, UInt64 value)
 {
     try {
-        // coco begin validated: checkInit() always succeeds — constructor initializes m_config
+        // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             m_config->setUInt64(key.c_str(), value);
             return saveConfigToFile();
@@ -353,7 +353,7 @@ Bool JsonPersistence::StoreValue(const String& key, UInt64 value)
 Bool JsonPersistence::StoreValue(const String& key, Bool value)
 {
     try {
-        // coco begin validated: checkInit() always succeeds — constructor initializes m_config
+        // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             m_config->setBool(key.c_str(), value);
             return saveConfigToFile();
@@ -373,7 +373,7 @@ Bool JsonPersistence::StoreValue(const String& key, Bool value)
 void JsonPersistence::Remove(const String& key)
 {
     try {
-        // coco begin validated: checkInit() always succeeds — constructor initializes m_config
+        // coco begin validated: checkInit() always succeeds -- constructor initializes m_config
         if (checkInit()) {
             m_config->remove(key.c_str());
         }
