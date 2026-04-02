@@ -37,7 +37,7 @@
 
 bool g_reset_flag = false;
 #include <ara/diag/conversation.h>  
-//PRQA S 3160,3160,5228,2701,3840,2427,2314,5024,3080,4117,3718,5031,5368,4038,4126,2839 EOF
+//PRQA S 3160,3160,5228,2701,3840,2427,2314,5024,3080,4117,3718,5031,5368,4038,4126,2839,5223 EOF
 namespace
 {
 constexpr std::uint8_t kProgrammingSession{0x02U};

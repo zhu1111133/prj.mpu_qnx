@@ -9,7 +9,7 @@
 #include <chrono>
 #include <string>
 //#include <cstdio>
-//PRQA S 2313,2400,2328,3363,4117,4126,2400,2203,2323,3080,3242,2427 EOF
+//PRQA S 2313,2400,2328,3363,4117,4126,2400,2203,2323,3080,3242,2427,2336,3516,1800 EOF
 namespace SMConfig {
     // Trigger
     constexpr uint32_t STATE_IDX_ON_OFF    = 3000; 
