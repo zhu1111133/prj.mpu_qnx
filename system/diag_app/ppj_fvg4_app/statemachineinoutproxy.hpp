@@ -12,7 +12,7 @@
 
 // Utility functions
 #include "aracomutils.hpp"
-
+//PRQA S 2400,1041 EOF
 class StateMachineInOutProxy
 {
     using smsProxy_t = ara::sm::proxy::StateMachineServiceProxy;
