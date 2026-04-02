@@ -250,7 +250,9 @@
    :da_safety_relevance: No
    :da_feature_name: FEATURE_UID_GID_Check
    :da_security_relevance: No
-   :da_status: Draft
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_status: Submitted
    :da_verification_criteria: No applications should run as zero UID and GID
    :da_cfr_index: Low
 
