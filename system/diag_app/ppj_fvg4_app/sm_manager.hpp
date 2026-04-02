@@ -108,7 +108,7 @@ public:
 private:
     SMManager() 
     : m_proxy{nullptr}
-    , m_mutex{};
+    , m_mutex{}
     , m_initialized{false}
     {}
 
