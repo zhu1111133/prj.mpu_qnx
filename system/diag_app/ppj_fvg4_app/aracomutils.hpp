@@ -60,7 +60,7 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
                     {
                         LOG_FATAL("Out of memory while creating proxy.");
                         /* PRQA S 2983 ++ */  // suppress exit warning
-                        return EXIT_FAILURE;
+                        std::exit(EXIT_FAILURE);
                         /* PRQA S 2983 -- */
                     }
 
@@ -79,14 +79,8 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
     {
         std::unique_lock<std::mutex> lock(mut);
         const bool isNotified =
-            condition.wait_for(lock, c_connectWait,
-                       [&]() -> bool { return isServiceFound; });
-        
-        if (isNotified == false)
-        {
-            //QAC fix
-        }
-
+            condition.wait_for(lock, c_connectWait, [&] { return isServiceFound; });
+        (void)isNotified;
     }
 
     if (handle.HasValue())
