@@ -57,7 +57,7 @@ function mount_part
 
 	if [ -e /dev/$dev_name ]; then
 		if [ "$2" != "qtd" ]; then
-        if [ "$mount_part_name" = "calib" ] || { [ "$CUSTOMER" = "cpj_byd" ] && [ "$mount_part_name" = "asw" ]; }; then
+        if [ "$mount_part_name" = "calib" ]; then
             mount -t qnx6 -o ro,noatime /dev/$dev_name /$mount_part_name
         else
             mount -t qnx6 -o noatime /dev/$dev_name /$mount_part_name

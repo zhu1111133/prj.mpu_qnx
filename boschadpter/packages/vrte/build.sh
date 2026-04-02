@@ -61,6 +61,12 @@ function install_package()
         cp -f arch/$TARGET_ARCHITECTURE/init.sh ${RB_INSTALL_PATH}/opt/init.sh
     fi
 
+    if [ -f "../../../chipcode/j6b_sdk/prebuilt/etc/init.d/mountall_$RB_CUSTOMER_NAME.sh" ]; then
+        cp -f ../../../chipcode/j6b_sdk/prebuilt/etc/init.d/mountall_$RB_CUSTOMER_NAME.sh ${RB_INSTALL_PATH}/etc/init.d/mountall.sh
+    else
+        cp -f ../../../chipcode/j6b_sdk/prebuilt/etc/init.d/mountall.sh ${RB_INSTALL_PATH}/etc/init.d/mountall.sh
+    fi
+
     # if ip_config override files available?
     if [ -d "ip_config_override/$RB_CUSTOMER_NAME" ]; then
         cp ip_config_override/$RB_CUSTOMER_NAME/* ${RB_INSTALL_PATH}/opt/
