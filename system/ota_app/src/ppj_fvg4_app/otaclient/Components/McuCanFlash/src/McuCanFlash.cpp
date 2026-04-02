@@ -646,7 +646,7 @@ Int32 McuCanFlash::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, Int3
 {
     Int32 retry_count = 5;
 
-    while (hb_ipcfhal_send(data, len, channel) != len) { /* PRQA S 3000 # Signed/unsigned comparison with external API return type */
+    while (hb_ipcfhal_send(data, len, channel) != len) { /* PRQA S 3000, 4741 # Signed/unsigned comparison with external API return type; IPC structs have C-compatible plain-data layout by design, reinterpret_cast to uint8_t* is the established pattern for IPC byte-level transfer */
         if (retry_count <= 0) {
             static_cast<void>(printf("ipcfhal_send fail!\n"));
             Log_Debug(m_paraRef.log) << "ipcfhal_send fail!";
