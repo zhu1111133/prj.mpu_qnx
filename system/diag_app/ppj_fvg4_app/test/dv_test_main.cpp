@@ -8,13 +8,6 @@
 #include <atomic>
 #include <cstdint>
 #include <iostream>
-#include "diag_app_read.h"
-#include "diag_app_ipc.h"
-#include "diag_app_hard_reset.h"
-#include "diag_app_soft_reset.h"
-#include "diag_app_secure_access.h"
-#include "diag_app_reportsupportdtc.h"
-#include "diag_app_cleardtc.h"
 
 // QNX logging includes
 #include <sys/slog.h>
@@ -111,9 +104,7 @@ static struct service_dvcontext_t g_dvctx {
 
 static th_arg_t g_thread_arg[SMP_THREAD_NUM_MAX];
 static pthread_t g_thread_tid[SMP_THREAD_NUM_IPC];
-static ipcfhal_chan_t ipcf_generic_ch;
 static bool flag_initialized = false;
-static ipcfhal_chan_t ipcf_generic_ch_tx;
 static bool flag_initialized_tx = false;
 
 
