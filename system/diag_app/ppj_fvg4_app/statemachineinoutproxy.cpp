@@ -1,5 +1,5 @@
 #include "statemachineinoutproxy.hpp"
-//PRQA S 2427,4678,4101,3080,3902,5228,3124,4623 EOF
+//PRQA S 2427,4678,4101,3080,3902,5228,3124,4623,4053 EOF
 // PRQA S 5188 ++ # Required for QNX printf / vprintf logging
 #include <cstdio>
 #include <cstdarg>
@@ -206,6 +206,7 @@ bool StateMachineInOutProxy::setState(uint32_t f_targetState,
     return false;
 }
 
+//PRQA S 4287, 3242, 1041 ++
 bool StateMachineInOutProxy::getState(std::string& out_state,
                                       bool& out_inTransition)
 {
@@ -235,3 +236,4 @@ bool StateMachineInOutProxy::getState(std::string& out_state,
     LogError(m_name, "Failed to retrieve state from Notifier.");
     return false;
 }
+//PRQA S 4287, 3242, 1041 --

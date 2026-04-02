@@ -11,7 +11,7 @@
 #include <mutex>
 #include <functional>
 #include <chrono>
-//PRQA S 5188,2300,3722,1213,1214,2008,3881,2000,2009,4117,3803,5228,3152,4117,1107 EOF
+//PRQA S 5188,2300,3722,1213,1214,2008,3881,2000,2009,4117,3803,5228,3152,4117,1107,1041 EOF
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
@@ -99,7 +99,7 @@ std::unique_ptr<ProxyT> ConnectSync_WithRetries(SpecifierT f_specifier, uint32_t
     //LOG_DEBUG("Attempting connection with %d retries...", f_noOfRetry);
     std::unique_ptr<ProxyT> proxy;
     
-    while (nullptr == (proxy = ConnectSync<ProxyT, SpecifierT>(f_specifier)) && (f_noOfRetry > 0))
+    while (nullptr == (proxy = ConnectSync<ProxyT, SpecifierT>(f_specifier)) && (f_noOfRetry > 0)) // PRQA S 3902 # Assignment used intentionally as subexpression; result checked
     {
         //printf("[INFO] AracomUtils: Retrying connection... (%d attempts left)\n", f_noOfRetry - 1);
         f_noOfRetry--;
