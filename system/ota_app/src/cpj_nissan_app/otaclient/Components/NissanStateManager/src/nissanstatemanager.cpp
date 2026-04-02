@@ -20,6 +20,7 @@ using swupdate::per::Persistence;
 NissanStateMachine::NissanStateMachine(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     : EventService{std::move(eventPtr), "NissanStateMgr"}
     , m_paraRef{paraRef}
+    , m_pkgMgr{std::make_shared<PkgMgr>(m_paraRef)}
 {
     Log_Debug(m_paraRef.log) << "create NissanStateMachine";
 
@@ -61,7 +62,7 @@ void NissanStateMachine::start()
     }
 
     if(m_currentState == NissanState::kRebootInProgress){
-        if((m_isStartupMgrUpdate == true) || (m_isResetFromDiagTool = false)){
+        if((m_isStartupMgrUpdate == true) || (m_isResetFromDiagTool == false)){
             handleEvent(NissanEvent::kStartupNewBank);
         }
     }
@@ -115,10 +116,10 @@ void NissanStateMachine::initStateTables()
         {{{NissanState::kSwitchInProgress}, NissanEvent::kPowerOnResetAndStartupMgrUpdate}, NissanState::kComponentVersionCheckInProgress},
         {{{NissanState::kSwitchInProgress,
            NissanState::kComponentVersionCheckInProgress}, NissanEvent::kActivationCompleted}, NissanState::kActivationComplete},
-        {{{NissanState::kRebootInProgress}, NissanEvent::kStartupNewBank}, NissanState::kComponentVersionCheckInProgress}, // 没有configuration install，直接检查版本
+          {{{NissanState::kRebootInProgress}, NissanEvent::kStartupNewBank}, NissanState::kComponentVersionCheckInProgress}, // No configuration install step; check component versions directly.
 
         /* back to idle */
-        {make_pair(allState, NissanEvent::kDiagnosticReprogrammingRequest), NissanState::kIdle}, // 这个应是除了idle的所有状态
+          {make_pair(allState, NissanEvent::kDiagnosticReprogrammingRequest), NissanState::kIdle}, // This should include all states except kIdle.
         {make_pair(stateBeforeSwitch, NissanEvent::kCancelRequest), NissanState::kIdle},
         {{{NissanState::kErrorDetected}, NissanEvent::kCancelRequest}, NissanState::kIdle},
         {{{NissanState::kActivationComplete,
@@ -127,7 +128,7 @@ void NissanStateMachine::initStateTables()
         
         /* Switch to ErrorDetected */
         {make_pair(stateBeforeSwitch, NissanEvent::kDetectFailed), NissanState::kErrorDetected},
-        // {{{NissanState::kInstallationInProgress}, NissanEvent::}, NissanState::kErrorDetected}, // 没想好
+        // {{{NissanState::kInstallationInProgress}, NissanEvent::}, NissanState::kErrorDetected}, // TBD.
         
         /* Switch to UpdateErrorDetected */
         {make_pair(stateBehindSwitch, NissanEvent::kCancelRequest), NissanState::kUpdateErrorDetected},
@@ -145,8 +146,8 @@ void NissanStateMachine::initStateTables()
            NissanState::kActivationComplete}, NissanEvent::kRollbackRequest}, NissanState::kRollBackInProgress},
         
         /* Switch to RollbackComplete */
-        {{{NissanState::kRollBackInProgress}, NissanEvent::kPowerOnReset}, NissanState::kRollbackComplete}, // 回复reboot request response是在重启之前的动作，要回复51 01，再重启后切
-        // {{{NissanState::kRebootInProgress}, NissanEvent::}, NissanState::kRollbackComplete}, // 没想好
+        {{{NissanState::kRollBackInProgress}, NissanEvent::kPowerOnReset}, NissanState::kRollbackComplete}, // Send reboot response before restart (51 01), then switch state after reboot.
+        // {{{NissanState::kRebootInProgress}, NissanEvent::}, NissanState::kRollbackComplete}, // TBD.
     };
 
     m_guardTable = {
@@ -155,12 +156,12 @@ void NissanStateMachine::initStateTables()
         {{{NissanState::kSwitchInProgress}, NissanEvent::kPowerOnResetAndStartupMgrUpdate}, std::bind(&NissanStateMachine::checkVehicleCondition, this)},
         {{{NissanState::kSwitchInProgress,
            NissanState::kComponentVersionCheckInProgress}, NissanEvent::kActivationCompleted}, std::bind(&NissanStateMachine::checkVehicleCondition, this)},
-        {{{NissanState::kSwitchInProgress}, NissanEvent::kRebootRequest}, std::bind(&NissanStateMachine::checkVehicleCondition, this)}, // 差一个标志位的检查条件
+          {{{NissanState::kSwitchInProgress}, NissanEvent::kRebootRequest}, std::bind(&NissanStateMachine::checkVehicleCondition, this)}, // One flag-based guard condition is still missing.
 
         {make_pair(stateBeforeSwitch, NissanEvent::kCancelRequest), std::bind(&NissanStateMachine::checkCancelCounter, this)},
         {{{NissanState::kErrorDetected}, NissanEvent::kCancelRequest}, std::bind(&NissanStateMachine::checkCancelCounter, this)},
 
-        // updateerrordetected
+        // UpdateErrorDetected
         {make_pair(stateBehindSwitch, NissanEvent::kCancelRequest), std::bind(&NissanStateMachine::checkCancelCounter, this)},
         {make_pair(stateComplete, NissanEvent::kCancelRequest), std::bind(&NissanStateMachine::checkCancelCounter, this)},
         
@@ -192,7 +193,7 @@ void NissanStateMachine::initStateTables()
 
 bool NissanStateMachine::handleEvent(NissanEvent event)
 {
-    std::lock_guard<std::mutex> lock(m_queueMutex);
+    std::unique_lock<std::mutex> lock(m_queueMutex);
     
     // If an event is being processed, add the new event to the queue and return immediately
     if (m_isProcessing) {
@@ -202,8 +203,8 @@ bool NissanStateMachine::handleEvent(NissanEvent event)
     }
     
     m_isProcessing = true; // Mark the start of event processing
-    
-    m_queueMutex.unlock();
+
+    lock.unlock();
     
     // Handle the current event
     bool result = processEventInternal(event);
@@ -215,18 +216,20 @@ bool NissanStateMachine::handleEvent(NissanEvent event)
 }
 
 void NissanStateMachine::processQueuedEvents() {
-    std::lock_guard<std::mutex> lock(m_queueMutex);
-    
-    while (!m_eventQueue.empty()) {
-        NissanEvent nextEvent = m_eventQueue.front();
-        m_eventQueue.pop();
-        
-        m_queueMutex.unlock();
+    while (true) {
+        NissanEvent nextEvent = NissanEvent::kUnkown;
+        {
+            std::lock_guard<std::mutex> lock(m_queueMutex);
+            if (m_eventQueue.empty()) {
+                m_isProcessing = false;
+                break;
+            }
+            nextEvent = m_eventQueue.front();
+            m_eventQueue.pop();
+        }
+
         processEventInternal(nextEvent);
-        m_queueMutex.lock();
     }
-    
-    m_isProcessing = false;
 }
 
 bool NissanStateMachine::processEventInternal(NissanEvent event)
@@ -262,12 +265,15 @@ bool NissanStateMachine::processEventInternal(NissanEvent event)
                 
                 // Perform the corresponding action
                 auto actionIt = m_actionTable.find(newState);
-                // if (actionIt != m_actionTable.end()) {
-                    Log_Info(m_paraRef.log) << "Current state:" << stateToString(m_currentState) << ", Target state:" << stateToString(newState) << ", Trigger event:" << eventToString(event);
-                    m_currentState = newState;
-                    OtaPersistence::setNissanStateFlag(m_paraRef.persistence, stateToString(m_currentState));
-                    actionIt->second(); // TODO: 注意这里，有没有某种情况，若函数内部出现错误，导致状态转移失败，这里不应该无返回值。
-                // }
+                if (actionIt == m_actionTable.end()) {
+                    Log_Error(m_paraRef.log) << "Action not found for state: " << stateToString(newState);
+                    return false;
+                }
+
+                Log_Info(m_paraRef.log) << "Current state:" << stateToString(m_currentState) << ", Target state:" << stateToString(newState) << ", Trigger event:" << eventToString(event);
+                m_currentState = newState;
+                OtaPersistence::setNissanStateFlag(m_paraRef.persistence, stateToString(m_currentState));
+                actionIt->second(); // TODO: Consider whether action handlers need a return value so transition failures can be propagated.
                 
                 break; // Exit the loop once the first matching rule is found
             }
@@ -275,9 +281,8 @@ bool NissanStateMachine::processEventInternal(NissanEvent event)
     }
     
     if (!transitionFound) {
-        Log_Error(m_paraRef.log) << "Ignored this check: !transitionFound";
-    //     Log_Error(m_paraRef.log) << "Invalid state transition:" << stateToString(m_currentState) << " -> " << eventToString(event);
-    //     return false;
+        Log_Error(m_paraRef.log) << "Invalid state transition:" << stateToString(m_currentState) << " -> " << eventToString(event);
+        return false;
     }
     
     // update state
@@ -300,7 +305,7 @@ void NissanStateMachine::FotaSessionRequest(Message& msg)
     NissanEvent newEvent = NissanEvent::kFotaSessionRequest;
     if (true == handleEvent(newEvent)) {
         Log_Info(m_paraRef.log) << "Fota Session Request transition state success.";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<NissanFotaSessionRes>(true));// TODO:这块应该在处理函数中返回，避免推入queue中成功，但执行失败的错误
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<NissanFotaSessionRes>(true)); // TODO: The final result should come from the handler to avoid queue-accept success but execution failure.
     } else {
         Log_Error(m_paraRef.log) << "Fota Session Request transition state failed.";
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<NissanFotaSessionRes>(false));
@@ -504,7 +509,9 @@ void NissanStateMachine::GetNissanState(Message& msg)
 void NissanStateMachine::idleHandler()
 {
     Log_Info(m_paraRef.log) << "state change to kIdle.";
-    m_pkgMgr->cleanup();
+    if (m_pkgMgr != nullptr) {
+        m_pkgMgr->cleanup();
+    }
     
     std::unique_ptr<FuncClearDTCReq> msgPtr = std::make_unique<FuncClearDTCReq>();
     m_event.sendEvent(EventId::EventDiagRequester, std::move(msgPtr));
@@ -569,7 +576,7 @@ void NissanStateMachine::switchInProgressHandler()
         handleEvent(NissanEvent::kDetectFailed);
     }
 
-    // TODO: 持续监测安装结果
+    // TODO: Continuously monitor installation result.
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
     startInstallationMonitor();
@@ -585,7 +592,10 @@ bool NissanStateMachine::UpgradeStart()
     const SeqId id = m_event.setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-    f.wait_for(std::chrono::seconds(5)); // TODO:
+    if (f.wait_for(std::chrono::seconds(5)) == result_type::timeout) {
+        Log_Error(m_paraRef.log) << "UpgradeStart timeout";
+        return false;
+    }
 
     InstallStartOutput outData = f.get();
     if (outData.m_indicates == InstallStartOutput::IndicatesType::Successful) {
@@ -597,7 +607,7 @@ bool NissanStateMachine::UpgradeStart()
 
 void NissanStateMachine::UpgradeStartRes(Message& msg)
 {
-    // 代表此时刚刚开始安装，考虑是否加m_installStatus
+    // Installation has just started; consider updating m_installStatus here.
 
     InstallStartOutput out{InstallStartOutput::IndicatesType::Successful};
 
@@ -634,7 +644,7 @@ void NissanStateMachine::installationMonitorThread()
         int currentProgress = m_installProgress.load();
         DiagGetResultInd::DiagGetResultDef currentStatus = m_installStatus.load();
         
-        // 检查状态变化
+        // Check status changes.
         if (currentStatus != lastStatus)
         {
             Log_Info(m_paraRef.log) << "Installation status changed: " 
@@ -642,10 +652,10 @@ void NissanStateMachine::installationMonitorThread()
                                    << static_cast<int>(currentStatus)
                                    << ", Progress: " << currentProgress << "%";
             
-            // 通知主线程状态变化
+            // Notify main flow about the status change.
             notifyStatusChange(currentStatus, currentProgress);
             
-            // 如果安装完成（成功或失败），退出监控循环
+            // Exit monitor loop when installation is finished (success or failure).
             if (currentStatus != DiagGetResultInd::DiagGetResultDef::kInstalling) {
                 break;
             }
@@ -699,7 +709,9 @@ void NissanStateMachine::errorDetectedHandler()
 {
     Log_Info(m_paraRef.log) << "state change to kErrorDetected.";
 
-    m_pkgMgr->cleanup();
+    if (m_pkgMgr != nullptr) {
+        m_pkgMgr->cleanup();
+    }
     
     std::unique_ptr<FuncClearDTCReq> msgPtr = std::make_unique<FuncClearDTCReq>();
     m_event.sendEvent(EventId::EventDiagRequester, std::move(msgPtr));
@@ -717,7 +729,7 @@ void NissanStateMachine::rollBackInProgressHandler()
 {
     Log_Info(m_paraRef.log) << "state change to kRollBackInProgress.";
 
-    // 请求rollback
+    // Trigger rollback request.
 }
 
 void NissanStateMachine::rollbackCompletHandler()
@@ -735,8 +747,12 @@ bool NissanStateMachine::checkVehicleCondition()
     const SeqId id = m_event.setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventVehicleDataRequester, std::move(msgPtr));
-    f.wait_for(std::chrono::seconds(5));
-    // TODO: 等固定时长是因为对端还未开发，程序不至于彻底阻塞在这里，后续需测试并评估对端响应的耗时（soc需跨核通信，获取速度及挡位信息），再决定此处是等待一定时长还是一直等。
+    if (f.wait_for(std::chrono::seconds(5)) == result_type::timeout) {
+        Log_Error(m_paraRef.log) << "GetVehicleStatus timeout";
+        return false;
+    }
+    // TODO: A fixed timeout is used because the peer side is not ready yet. Re-evaluate after integration tests,
+    // especially cross-core latency for speed/gear signals, and decide between bounded wait and indefinite wait.
 
     VehicleConditionCheckOutput outData = f.get();
     if (outData.m_result == true) {
@@ -768,7 +784,7 @@ void NissanStateMachine::GetVehicleStatusRes(Message& msg)
                 Log_Error(m_paraRef.log) << "Vehicle Condition Check Failed";
                 out.m_result = false;
             } else {
-                Log_Info(m_paraRef.log) << "Vehicle Condition Check by pass for OTA";
+                Log_Info(m_paraRef.log) << "Vehicle Condition Check bypass for OTA";
                 out.m_result = true;
             }
         }
@@ -903,6 +919,6 @@ void NissanStateMachine::safeMapErase(SeqId seqId)
 }
 
 
-}  // namespace ucm
+}  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch
