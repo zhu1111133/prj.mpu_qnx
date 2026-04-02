@@ -70,7 +70,10 @@ variables:
     ${{ if eq(variables['Build.Reason'], 'PullRequest') }}:
       value: $[ replace(variables['System.PullRequest.SourceBranch'], 'refs/heads/', '') ]
     ${{ else }}:
-      value: $[ replace(variables['Build.SourceBranch'], 'refs/heads/', '') ]
+      ${{ if startsWith(variables['Build.SourceBranch'], 'refs/tags/') }}:
+        value: $[ replace(variables['Build.SourceBranch'], 'refs/tags/', '') ]
+      ${{ else }}:
+        value: $[ replace(variables['Build.SourceBranch'], 'refs/heads/', '') ]
 
 # Variables for determining CCACHE environment
   - name: containerCacheDirectory
