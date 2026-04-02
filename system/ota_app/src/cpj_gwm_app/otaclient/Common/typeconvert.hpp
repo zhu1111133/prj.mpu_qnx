@@ -107,6 +107,7 @@ inline DaGetResultInd::DaGetResultDef upgradeResultType2DaResult(swupdate::com::
 
 inline DiagGetResultInd::DiagGetResultDef upgradeResultType2DiagResult(swupdate::com::UpgradeResultType upgradeResult, bool enableRollback, bool startedActivate)
 {
+    std::ignore = startedActivate;
 
     static Map<swupdate::com::UpgradeResultType, DiagGetResultInd::DiagGetResultDef> diagResultMap{
         {swupdate::com::UpgradeResultType::kTransferring, DiagGetResultInd::DiagGetResultDef::kInstalling},

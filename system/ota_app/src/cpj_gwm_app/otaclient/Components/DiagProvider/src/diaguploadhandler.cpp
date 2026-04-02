@@ -28,6 +28,10 @@
 #include "diagprovider.hpp"
 #include "message_diag.hpp"
 
+// PRQA S 2442, 5003 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+
 namespace bosch
 {
 namespace bsw
@@ -78,7 +82,8 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_3
 
         /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
         ack.workmode = static_cast<WorkMode>(transferFile.workmode);
-        ack.fileSizeParameterLen = sizeof(UInt32);
+        ack.dataFormat = transferFile.dataForamt;
+        ack.fileSizeParameterLen = sizeof(UInt64);
         m_diagSlaveRequester = false;
         UInt64 fileSize = 0;
         if (getFileLength(filePath, fileSize)) {
@@ -111,6 +116,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_3
         // return f;
     }
     else {
+        Log_Error(m_paraRef.log) << "File Not in white list";
         ack.setError(UDSMessage::UDSErrorDef::UDSNG);
         p.set_value(ack);
     }
@@ -121,9 +127,12 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_3
 Future<UDS_34_RequestingtoDownloadAck> DiagUploadHandler::transferReq(UDS_34_RequestingtoDownload& transferReq)
 {
     STUB;
+    std::ignore = transferReq;
     Promise<UDS_34_RequestingtoDownloadAck> p;
-    Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
-    return f;
+    
+    p.set_value(UDS_34_RequestingtoDownloadAck{});
+
+    return p.get_future();
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_36_TransmittingDataAck> DiagUploadHandler::transferData(UDS_36_TransmittingData& transmittingData) /*PRQA S 2755 EOF*/
@@ -305,7 +314,8 @@ void DiagUploadHandler::slaveFileTransferUploadRes(Message& msg)
     }
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
-    auto* p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);  
+    /* PRQA S 5003, S 2442 # RB_DEVIATION_ARA_CORE_INTERNAL_LAMBDA */
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);  
     if (nullptr != p) {
         p->set_value(udsReadFileAck);
         safeMapErase(msg.getSeqId());
@@ -343,7 +353,8 @@ void DiagUploadHandler::slaveFileTransferDataRes(Message& msg)
     }
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_36_TransmittingDataAck>* const p = pr.get<Promise<UDS_36_TransmittingDataAck>>();
-    auto* p = &ara::core::get<ara::core::Promise<UDS_36_TransmittingDataAck, ara::core::ErrorCode>>(pr);  
+    /* PRQA S 5003, S 2442 # RB_DEVIATION_ARA_CORE_INTERNAL_LAMBDA */
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_36_TransmittingDataAck, ara::core::ErrorCode>>(pr);  
     if (nullptr != p) {
         p->set_value(udsTransmittingDataAck);
         safeMapErase(msg.getSeqId());
@@ -375,7 +386,8 @@ void DiagUploadHandler::slaveFileTransferExitRes(Message& msg)
     }
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_37_RequestingtoExitDownloadingModeAck>* const p = pr.get<Promise<UDS_37_RequestingtoExitDownloadingModeAck>>();
-    auto* p = &ara::core::get<ara::core::Promise<UDS_37_RequestingtoExitDownloadingModeAck, ara::core::ErrorCode>>(pr);  
+    /* PRQA S 5003, S 2442 # RB_DEVIATION_ARA_CORE_INTERNAL_LAMBDA */
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_37_RequestingtoExitDownloadingModeAck, ara::core::ErrorCode>>(pr);  
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         p->set_value(udsExitModeAck);
