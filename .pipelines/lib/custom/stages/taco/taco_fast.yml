@@ -72,9 +72,11 @@ stages:
             clean: all
           container: ${{ parameters.VARIANT.taco.docker_image }}
 
-          steps:
-            - ${{ if ne(coalesce(parameters.VARIANT.taco.fast.pr, 'false'), 'true') }}:
+          steps:           
+            - checkout: none
+            - ${{ if not(coalesce(parameters.VARIANT.taco.fast.pr, false)) }}:
               - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+
             - template: /.pipelines/lib/custom/jobs/taco/taco_fast_trigger.yml
               parameters:
                 VARIANT: ${{ parameters.VARIANT }}
