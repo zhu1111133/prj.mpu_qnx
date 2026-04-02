@@ -9,6 +9,12 @@
           <CATEGORY>DIAGNOSTICS_ECU_EXTRACT</CATEGORY>
           <ELEMENTS>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/WriteDataByIdentifierClass</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F012</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
@@ -35,15 +41,7 @@
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticDataPortMapping_F195</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
-            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
-              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Default_Fota</DIAGNOSTIC-COMMON-ELEMENT-REF>
-            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
           </ELEMENTS>
-          <SERVICE-TABLES>
-            <DIAGNOSTIC-SERVICE-TABLE-REF-CONDITIONAL>
-              <DIAGNOSTIC-SERVICE-TABLE-REF DEST="DIAGNOSTIC-SERVICE-TABLE">/Diagnostic_Description/DCM/UDS/ServiceTable</DIAGNOSTIC-SERVICE-TABLE-REF>
-            </DIAGNOSTIC-SERVICE-TABLE-REF-CONDITIONAL>
-          </SERVICE-TABLES>
         </DIAGNOSTIC-CONTRIBUTION-SET>
       </ELEMENTS>
       <AR-PACKAGES>
@@ -126,29 +124,6 @@
                 </AR-PACKAGE>
                 <AR-PACKAGE>
                   <SHORT-NAME>ServiceInstances</SHORT-NAME>
-                  <ELEMENTS>
-                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
-                      <SHORT-NAME>RDBI_F012</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
-                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F012</DATA-IDENTIFIER-REF>
-                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
-                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
-                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
-                      <SHORT-NAME>RDBI_F194</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
-                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F194</DATA-IDENTIFIER-REF>
-                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
-                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
-                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
-                      <SHORT-NAME>RDBI_F195</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
-                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F195</DATA-IDENTIFIER-REF>
-                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
-                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
-                  </ELEMENTS>
-                </AR-PACKAGE>
-                <AR-PACKAGE>
-                  <SHORT-NAME>Routines</SHORT-NAME>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
                   <SHORT-NAME>Mappings</SHORT-NAME>
@@ -187,6 +162,15 @@
                 </AR-PACKAGE>
                 <AR-PACKAGE>
                   <SHORT-NAME>ServiceClasses</SHORT-NAME>
+                  <ELEMENTS>
+                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS>
+                      <SHORT-NAME>ReadDataByIdentifierClass</SHORT-NAME>
+                      <MAX-DID-TO-READ>10</MAX-DID-TO-READ>
+                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS>
+                    <DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS>
+                      <SHORT-NAME>WriteDataByIdentifierClass</SHORT-NAME>
+                    </DIAGNOSTIC-WRITE-DATA-BY-IDENTIFIER-CLASS>
+                  </ELEMENTS>
                 </AR-PACKAGE>
               </AR-PACKAGES>
             </AR-PACKAGE>
