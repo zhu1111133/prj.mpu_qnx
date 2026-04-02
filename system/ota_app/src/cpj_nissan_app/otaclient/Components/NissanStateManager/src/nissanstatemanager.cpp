@@ -36,7 +36,6 @@ NissanStateMachine::NissanStateMachine(ComponentParameterRef& paraRef, Event::Pt
     registerEventCallback(MsgId::kNissanRollbackRequest, std::bind(&NissanStateMachine::RollbackRequest, this, std::placeholders::_1));
 
     registerEventCallback(MsgId::kNissanGetState, std::bind(&NissanStateMachine::GetNissanState, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kNissanForceSetState, std::bind(&NissanStateMachine::ForceSetState, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncGetVehicleStatus, std::bind(&NissanStateMachine::GetVehicleStatusRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart, std::bind(&NissanStateMachine::UpgradeStartRes, this, std::placeholders::_1));
 }
@@ -505,21 +504,6 @@ void NissanStateMachine::GetNissanState(Message& msg)
 
     NissanState currentState = m_currentState;
     m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<GetNissanStateRes>(currentState));
-}
-
-void NissanStateMachine::ForceSetState(Message& msg)
-{
-    const NissanForceSetStateReq* const msgReq = dynamic_cast<NissanForceSetStateReq*>(&msg);
-    if (nullptr == msgReq) {
-        Log_Error(m_paraRef.log) << "not NissanForceSetStateReq message";
-        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<NissanForceSetStateRes>(false));
-        return;
-    }
-    const NissanState targetState = msgReq->getTargetState();
-    Log_Info(m_paraRef.log) << "ForceSetState: " << stateToString(m_currentState) << " -> " << stateToString(targetState) << " (forced by PF)";
-    m_currentState = targetState;
-    OtaPersistence::setNissanStateFlag(m_paraRef.persistence, stateToString(m_currentState));
-    m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<NissanForceSetStateRes>(true));
 }
 
 void NissanStateMachine::idleHandler()
