@@ -25,6 +25,7 @@ allow default self:ability {
     priority:0-253
     map_fixed
     public_channel
+    iofunc/exec
     channel_connect:slogger2_t,scmi_t,random_t,ramdisk_t
 };
 
