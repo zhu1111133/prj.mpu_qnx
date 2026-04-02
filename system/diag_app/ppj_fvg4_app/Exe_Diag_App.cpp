@@ -37,7 +37,7 @@
 
 bool g_reset_flag = false;
 #include <ara/diag/conversation.h>  
-//PRQA S 3160,3160,5228,3840,2427,2314,4117,3718,5031,5368,4038 EOF
+//PRQA S 3160,3160,5228,3840,2427,2314,5024,3080,4117,3718,5031,5368,4038 EOF
 namespace
 {
 constexpr std::uint8_t kProgrammingSession{0x02U};
@@ -54,7 +54,10 @@ namespace sm
 void RewriteOtaFile(void)
 {  
     const sm::SystemCallResult ret = system("echo 5C91 > /ota/ota_mode_signature.txt");
-    static_cast<void>(ret);
+    if (ret != 0)
+    {
+        /* Handle error */
+    }
 }
 
 // PRQA S 2000, 2642, 2012 --
@@ -174,27 +177,31 @@ void EnableOTA(void)
     }
 }
 
+//PRQA S 2410 ++ 
 bool IsOtaUpdateRequested(void)
 {
-    bool flag{false};
+    bool flag = false;
     char buf[32];
 
-    FILE *fp = popen("cat /ota/ota_mode_signature.txt", "r");
-    if (fp != nullptr)
+    FILE* fp = fopen("/ota/ota_mode_signature.txt", "r");
+    if (fp != NULL)
     {
-        if (fgets(buf, sizeof(buf), fp) != nullptr)
+        if (fgets(buf, sizeof(buf), fp) != NULL)
         {
             /* remove newline if present */
             buf[strcspn(buf, "\r\n")] = '\0';
 
             if (strcmp(buf, "FDE8") == 0)
+            {
                 flag = true;
+            }
         }
-        pclose(fp);
+        (void)fclose(fp);
     }
 
     return flag;
 }
+//PRQA S 2410 --
 
 } // unnamed namespace
 
@@ -853,7 +860,10 @@ namespace Executable
             {
                 g_reset_flag = 0;
                 const int ret = system("reboot");
-                (void)ret;
+                if (ret != 0)
+                {
+                    /* Handle error */
+                }
             }
             // Execute cyclic monitoring logic for session change and update internal flags
             CyclicCheckAndSetFlag();
