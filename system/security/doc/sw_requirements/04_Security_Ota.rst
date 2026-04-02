@@ -45,12 +45,12 @@ General Description
 	:da_security_relevance: Yes
 	:da_status: Submitted
 	:da_test_platform: Review
-	:da_verification_criteria: Confirm that the public key used to verify R-core images signature and root public key used to
-							   verify OTA container signature are same and stored at different places (FPT and RPMB respectively) securely.
+	:da_verification_criteria: Confirm that the usecase public key used to verify R-core images signature and root public key used to
+							   verify certificate in header of OTA container are different and stored at different places (FPT and RPMB respectively) securely.
 	:da_cfr_index: Low
 	:da_req_category: REQ
 
-	Public Key used to verify R-core image signature and root public key used to verify OTA container signature are same and stored
+	Usecase public Key used to verify R-core image signature and root public key used to verify certificate in header of OTA container are different and stored
 	at different places (FPT and RPMB respectively) securely.
 
 .. req-sw:: Functionality of OTA - OTA General Security - 3.
@@ -435,7 +435,7 @@ OTA R-core Image Signing
 	:da_cfr_index: Low
 	:da_req_category: REQ
 
-	Public key used for signature verification of R-core images (HSM, key image, sbl, mcu and spl) shall be securely stored in the FPT.
+	Usecase public key used for signature verification of R-core images (HSM, key image, sbl, mcu and spl) shall be securely stored in the FPT.
 
 
 .. req-sw:: Functionality of OTA - Handling of Invalid Key.
@@ -447,7 +447,7 @@ OTA R-core Image Signing
 	:da_security_relevance: Yes
 	:da_status: Submitted
 	:da_test_platform: BSW_HoL
-	:da_verification_criteria: Attempt to verify a R core image with an invalid key and confirm that the target system rejects the update during signature verification.
+	:da_verification_criteria: Attempt to verify a R core image with an invalid usecase public key and confirm that the target system rejects the update during signature verification.
 	:da_cfr_index: Low
 	:da_req_category: REQ
 
