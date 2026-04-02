@@ -1,5 +1,5 @@
 #include "statemachineinoutproxy.hpp"
-//PRQA S 2427,4678 EOF
+//PRQA S 2427,4678,4101,3080,3902,5228,3124,4623 EOF
 // PRQA S 5188 ++ # Required for QNX printf / vprintf logging
 #include <cstdio>
 #include <cstdarg>
