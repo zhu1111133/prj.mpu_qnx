@@ -887,39 +887,6 @@ Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecuritySigna
     return f;
 }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
-{
-    STUB;
-    if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagVerifyRes* const diagVerifyRes = dynamic_cast<DiagVerifyRes*>(&msg);
-        if (diagVerifyRes != nullptr) {
-            RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType type{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
-            if (!diagVerifyRes->getVerifyResult()) {
-                type = RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::OEMSignatureFails;
-            }
-
-            const RID_DD02_SecuritySignatureVerifyStartAck dd02SecuritySignatureVerifyStartAck{type};
-            auto pr = safeMapAt(msg.getSeqId());
-            //Promise<RID_DD02_SecuritySignatureVerifyStartAck>* const p = pr.get<Promise<RID_DD02_SecuritySignatureVerifyStartAck>>();
-            auto* p = &ara::core::get<ara::core::Promise<RID_DD02_SecuritySignatureVerifyStartAck, ara::core::ErrorCode>>(pr);  
-            if (nullptr != p) {
-                p->set_value(dd02SecuritySignatureVerifyStartAck);
-                safeMapErase(msg.getSeqId());
-            }
-            else {
-                Log_Error(m_paraRef.log) << "This error will block the Response";
-            }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not DiagVerifyRes msg";
-        }
-    }
-    else {
-        Log_Error(m_paraRef.log) << "msg error";
-    }
-}  // namespace otaclient
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
