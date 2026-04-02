@@ -153,20 +153,6 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
     //    std::vector<uint8_t> data(requestData.begin(), requestData.end());
     switch (routineId) {
-    case RID_PROGRAM_DEPENDENCY_CHECK: {
-        // Response data of positive respone message
-        ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        Log_Info(m_paraRef.log) << "Start() Programming Dependency check 0203";
-
-        auto diagProgramDepedenceCheckAck = m_providerPtr->diagProgramDepedenceCheck(reqData).get(); /*PRQA S 0469 ++*/
-        Vector<UInt8> data{diagProgramDepedenceCheckAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-
-        promise.set_value(operationOutput);
-        Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end 0203";
-        Log_Trace(m_paraRef.log) << toString(data);
-        break;
-    }
     case RID_SECURITY_SIGNATURE_VERIFY: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};

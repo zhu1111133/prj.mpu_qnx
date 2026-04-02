@@ -61,7 +61,6 @@ public:
 
     using DoPromiseType = Variant<
         Promise<DID_F0F2_InstallProgressObtainingReadAck>,
-        Promise<RID_0203_ProgramDepedenceCheckStartAck>,
         Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
         Promise<RID_FF12_VersionInstallationStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
@@ -91,7 +90,6 @@ public:
     UDS_38_RequestingtoTransferFileAck handlerDiagRequestingtoTransferFile(const Vector<UInt8>& payload);
     UDS_36_TransmittingDataAck handlerDiagTransmittingData(const Vector<UInt8>& payload);
     UDS_37_RequestingtoExitDownloadingModeAck handlerDiagRequestingtoExitDownloadingMode(UInt64 size) const;
-    Future<RID_0203_ProgramDepedenceCheckStartAck> diagProgramDepedenceCheck(const Vector<UInt8>& payload);
     Future<RID_FF12_VersionInstallationStartAck> diagVersionInstallation(const Vector<UInt8>& payload);
     Future<RID_FF13_SoftwareInstallProgressCheckStartAck> diagSoftwareInstallProgressCheck();
     Future<RID_FF14_SoftwareInstallStatusCheckStartAck> diagSoftwareInstallStatusCheck();
@@ -106,7 +104,6 @@ public:
     void diagInstallationProgressandResultObtainingInd(Message& msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
-    void diagGetVehicleStatusRes(Message& msg);
 
      /// @brief Callback function to handle the MD5 validation result.
      /// This function is called when an MD5 validation result message is received. It parses the message,

@@ -88,13 +88,6 @@
               <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/ota_app/Update_Diag_DID</PROVIDED-INTERFACE-TREF>
             </P-PORT-PROTOTYPE>
             <P-PORT-PROTOTYPE>
-              <SHORT-NAME>PP_Program_Dependency_Check</SHORT-NAME>
-              <DESC>
-                <L-2 L="FOR-ALL">Port for Programming dependency check rid 0203</L-2>
-              </DESC>
-              <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/ota_app/Update_Diag_RID</PROVIDED-INTERFACE-TREF>
-            </P-PORT-PROTOTYPE>
-            <P-PORT-PROTOTYPE>
               <SHORT-NAME>PP_Security_Signature_Verify</SHORT-NAME>
               <DESC>
                 <L-2 L="FOR-ALL">Port for Security signature verification rid DD02</L-2>

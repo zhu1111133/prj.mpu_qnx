@@ -35,7 +35,7 @@
                 </ARGUMENTS>
               </READ>
             </DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE>
-	    <DIAGNOSTIC-ECU-RESET-INTERFACE>
+            <DIAGNOSTIC-ECU-RESET-INTERFACE>
               <SHORT-NAME>DiagnosticEcuResetInterface</SHORT-NAME>
               <NAMESPACES>
                 <SYMBOL-PROPS>
@@ -62,6 +62,18 @@
                 </SYMBOL-PROPS>
               </NAMESPACES>
             </DIAGNOSTIC-GENERIC-UDS-INTERFACE>
+            <DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE>
+              <SHORT-NAME>DiagnosticRoutineInterface</SHORT-NAME>
+              <DESC>
+                <L-2 L="FOR-ALL">doip customer rid interface</L-2>
+              </DESC>
+              <NAMESPACES>
+                <SYMBOL-PROPS>
+                  <SHORT-NAME>DiagApp_1</SHORT-NAME>
+                  <SYMBOL>DiagApp</SYMBOL>
+                </SYMBOL-PROPS>
+              </NAMESPACES>
+            </DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE>
             <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
               <SHORT-NAME>DiagApp</SHORT-NAME>
               <PORTS>
@@ -96,6 +108,13 @@
                 <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_CustomService_0x85</SHORT-NAME>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-GENERIC-UDS-INTERFACE">/RB/DiagApp/DiagnosticGenericUdsInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_Routine0203</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for check programming preconditions rid 0203</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/RB/DiagApp/DiagnosticRoutineInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
               </PORTS>
             </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
