@@ -285,10 +285,10 @@ service ptp /system/sbin/ptp
     type ptp_t
     id 1001 1001
 
-###service bl31_log /system/sbin/bl31_log
-###    waitfor /proc/bl31_debug
-###    type bl31_log_t
-###    id 1001 1001
+service bl31_log /system/sbin/bl31_log
+    waitfor /proc/bl31_debug
+    type bl31_log_t
+    id 1001 1001
 
 service ddr_version /system/sbin/ddr_version
     waitfor /proc/ddr_version
@@ -334,16 +334,16 @@ service camsys /system/sbin/camsys -S /system/lib/libcamsys_stl.so
     type camsys_t
     id 1001 1001
 
-###service bootloader_log /system/sbin/bootloader_log
-###    waitfor /proc/bootloader_log
-###    type bootloader_log_t
-###    id 1001 1001
+service bootloader_log /system/sbin/bootloader_log
+    waitfor /proc/bootloader_log
+    type bootloader_log_t
+    id 1001 1001
 
-###service hobot-log /system/bin/hobot-log
-###    depend service bootloader_log
-###    waitfor /tmp/hb_log_restart_flag 40000
-###    type hobot_log_t
-###    class later
+service hobot-log /system/bin/hobot-log
+    depend service bootloader_log
+    waitfor /tmp/hb_log_restart_flag 40000
+    type hobot_log_t
+    class later
 
 service hobot-log-renm /system/usr/bin/python3 /system/bin/hobot-log-rename.py /log -m auto
     waitfor /tmp/hb_log_rename_restart_flag 10000
