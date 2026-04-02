@@ -39,7 +39,25 @@ using ::testing::_;
 using ::testing::Return;
 using ::testing::NiceMock;
 
-#include "peristency_app.hpp"
+#include "persistency.hpp"
+
+// ---------------------------------------------------------------------------
+// Forward declarations of free functions under test (defined in persistency.cpp)
+// ---------------------------------------------------------------------------
+int WriteToDatabase(const ara::core::String& database,
+                    const ara::core::String& key,
+                    const ara::core::String& value);
+
+int UpdateSparePartNumber(const ara::core::String& database,
+                          const ara::core::String& sparePartNumber);
+
+void WriteToFile(ara::core::StringView shortName,
+                 ara::core::StringView filename,
+                 ara::core::StringView message,
+                 ara::per::OpenMode mode);
+
+bool ReadFromDatabase(ara::core::StringView database,
+                      ara::core::StringView key);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // GMock class for KeyValueStorage (pure virtual interface)
@@ -89,7 +107,8 @@ struct KvsStubState
     std::shared_ptr<MockKeyValueStorage> kvsInstance;
 };
 
-static KvsStubState g_kvsStub;
+// Pointer set/cleared by fixture SetUp/TearDown; used by OpenKeyValueStorage stub.
+static KvsStubState* s_kvsStub = nullptr;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Forward declaration for FileStorage mock (fully defined at end of file)
@@ -105,7 +124,8 @@ struct FsStubState
     std::shared_ptr<MockFileStorage> fsInstance;
 };
 
-static FsStubState g_fsStub;
+// Pointer set/cleared by fixture SetUp/TearDown; used by OpenFileStorage stub.
+static FsStubState* s_fsStub = nullptr;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Stub implementation of the free function OpenKeyValueStorage
@@ -148,13 +168,13 @@ OpenFileStorage(const ara::core::InstanceSpecifier& /*fs*/) noexcept
         return ara::core::Result<SharedHandle<FileStorage>>(
             HandleFactory::MakeSharedHandle<FileStorage>(std::move(sp)));
     }
-    if (g_fsStub.openShouldFail)
+    if (s_fsStub == nullptr || s_fsStub->openShouldFail)
     {
         return ara::core::Result<SharedHandle<FileStorage>>::FromError(
             ara::core::ErrorCode(PerErrc::kStorageNotFound));
     }
     auto handle = HandleFactory::MakeSharedHandle<FileStorage>(
-        std::static_pointer_cast<FileStorage>(g_fsStub.fsInstance));
+        std::static_pointer_cast<FileStorage>(s_fsStub->fsInstance));
     return ara::core::Result<SharedHandle<FileStorage>>(std::move(handle));
 }
 
@@ -167,12 +187,12 @@ OpenKeyValueStorage(const ara::core::InstanceSpecifier& /*kvs*/) noexcept
         return ara::core::Result<SharedHandle<KeyValueStorage>>(
             HandleFactory::MakeSharedHandle<KeyValueStorage>(std::move(sp)));
     }
-    if (g_kvsStub.openShouldFail || g_kvsStub.kvsInstance == nullptr)
+    if (s_kvsStub == nullptr || s_kvsStub->openShouldFail || s_kvsStub->kvsInstance == nullptr)
     {
         return ara::core::Result<SharedHandle<KeyValueStorage>>::FromError(
             ara::core::ErrorCode(PerErrc::kStorageNotFound));
     }
-    auto handle = HandleFactory::MakeSharedHandle<KeyValueStorage>(g_kvsStub.kvsInstance);
+    auto handle = HandleFactory::MakeSharedHandle<KeyValueStorage>(s_kvsStub->kvsInstance);
     return ara::core::Result<SharedHandle<KeyValueStorage>>(std::move(handle));
 }
 
@@ -190,27 +210,31 @@ RemoveKeyValueStorageCache(std::shared_ptr<void> /*kvsImpl*/) noexcept
 class WriteToDatabaseTest : public ::testing::Test
 {
 protected:
+    KvsStubState kvsStub_;
+
     void SetUp() override
     {
-        g_kvsStub.openShouldFail = false;
-        g_kvsStub.kvsInstance    = std::make_shared<NiceMock<MockKeyValueStorage>>();
+        s_kvsStub = &kvsStub_;
+        kvsStub_.openShouldFail = false;
+        kvsStub_.kvsInstance    = std::make_shared<NiceMock<MockKeyValueStorage>>();
 
         // Sane defaults so uninteresting calls don't break tests
-        ON_CALL(*g_kvsStub.kvsInstance, IsWritable()).WillByDefault(Return(true));
-        ON_CALL(*g_kvsStub.kvsInstance, RemoveAllKeys())
+        ON_CALL(*kvsStub_.kvsInstance, IsWritable()).WillByDefault(Return(true));
+        ON_CALL(*kvsStub_.kvsInstance, RemoveAllKeys())
             .WillByDefault(Return(ara::core::Result<void>()));
-        ON_CALL(*g_kvsStub.kvsInstance, SyncToStorage())
+        ON_CALL(*kvsStub_.kvsInstance, SyncToStorage())
             .WillByDefault(Return(ara::core::Result<void>()));
-        ON_CALL(*g_kvsStub.kvsInstance, SetValueAny(_, _))
+        ON_CALL(*kvsStub_.kvsInstance, SetValueAny(_, _))
             .WillByDefault(Return(ara::core::Result<void>()));
     }
 
     void TearDown() override
     {
-        g_kvsStub.kvsInstance.reset();
+        kvsStub_.kvsInstance.reset();
+        s_kvsStub = nullptr;
     }
 
-    MockKeyValueStorage& mock() { return *g_kvsStub.kvsInstance; }
+    MockKeyValueStorage& mock() { return *kvsStub_.kvsInstance; }
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -236,7 +260,7 @@ TEST_F(WriteToDatabaseTest, HappyPath_ReturnsSuccess)
 /// TC-2: OpenKeyValueStorage fails → EXIT_FAILURE (step 2 error path)
 TEST_F(WriteToDatabaseTest, OpenKeyValueStorage_Fails_ReturnsFailure)
 {
-    g_kvsStub.openShouldFail = true;
+    kvsStub_.openShouldFail = true;
 
     const int result = WriteToDatabase("DB1_R_PORT", "test_key", "test_value");
 
@@ -364,24 +388,28 @@ TEST_F(WriteToDatabaseTest, SyncToStorage_NotCalled_WhenSetValueFails)
 class UpdateSparePartNumberTest : public ::testing::Test
 {
 protected:
+    KvsStubState kvsStub_;
+
     void SetUp() override
     {
-        g_kvsStub.openShouldFail = false;
-        g_kvsStub.kvsInstance    = std::make_shared<NiceMock<MockKeyValueStorage>>();
+        s_kvsStub = &kvsStub_;
+        kvsStub_.openShouldFail = false;
+        kvsStub_.kvsInstance    = std::make_shared<NiceMock<MockKeyValueStorage>>();
 
-        ON_CALL(*g_kvsStub.kvsInstance, IsWritable()).WillByDefault(Return(true));
-        ON_CALL(*g_kvsStub.kvsInstance, SetValueAny(_, _))
+        ON_CALL(*kvsStub_.kvsInstance, IsWritable()).WillByDefault(Return(true));
+        ON_CALL(*kvsStub_.kvsInstance, SetValueAny(_, _))
             .WillByDefault(Return(ara::core::Result<void>()));
-        ON_CALL(*g_kvsStub.kvsInstance, SyncToStorage())
+        ON_CALL(*kvsStub_.kvsInstance, SyncToStorage())
             .WillByDefault(Return(ara::core::Result<void>()));
     }
 
     void TearDown() override
     {
-        g_kvsStub.kvsInstance.reset();
+        kvsStub_.kvsInstance.reset();
+        s_kvsStub = nullptr;
     }
 
-    MockKeyValueStorage& mock() { return *g_kvsStub.kvsInstance; }
+    MockKeyValueStorage& mock() { return *kvsStub_.kvsInstance; }
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -405,7 +433,7 @@ TEST_F(UpdateSparePartNumberTest, HappyPath_ReturnsSuccess)
 /// TC-2: OpenKeyValueStorage fails → EXIT_FAILURE
 TEST_F(UpdateSparePartNumberTest, OpenKeyValueStorage_Fails_ReturnsFailure)
 {
-    g_kvsStub.openShouldFail = true;
+    kvsStub_.openShouldFail = true;
 
     const int result = UpdateSparePartNumber("DB2_R_PORT", "702000381AA");
 
@@ -493,11 +521,11 @@ TEST_F(UpdateSparePartNumberTest, DifferentSparePartValues_AllReturnSuccess)
     const ara::core::String values[] = {"000000000AA", "999999999ZZ", ""};
     for (const auto& val : values)
     {
-        g_kvsStub.kvsInstance = std::make_shared<NiceMock<MockKeyValueStorage>>();
-        ON_CALL(*g_kvsStub.kvsInstance, IsWritable()).WillByDefault(Return(true));
-        ON_CALL(*g_kvsStub.kvsInstance, SetValueAny(_, _))
+        kvsStub_.kvsInstance = std::make_shared<NiceMock<MockKeyValueStorage>>();
+        ON_CALL(*kvsStub_.kvsInstance, IsWritable()).WillByDefault(Return(true));
+        ON_CALL(*kvsStub_.kvsInstance, SetValueAny(_, _))
             .WillByDefault(Return(ara::core::Result<void>()));
-        ON_CALL(*g_kvsStub.kvsInstance, SyncToStorage())
+        ON_CALL(*kvsStub_.kvsInstance, SyncToStorage())
             .WillByDefault(Return(ara::core::Result<void>()));
 
         EXPECT_EQ(UpdateSparePartNumber("DB2_R_PORT", val), EXIT_SUCCESS)
@@ -612,10 +640,13 @@ MakeAccessorHandle(ara::per::ReadWriteAccessor* raw)
 class WriteToFileTest : public ::testing::Test
 {
 protected:
+    FsStubState fsStub_;
+
     void SetUp() override
     {
-        g_fsStub.openShouldFail = false;
-        g_fsStub.fsInstance     = std::make_shared<NiceMock<MockFileStorage>>();
+        s_fsStub = &fsStub_;
+        fsStub_.openShouldFail = false;
+        fsStub_.fsInstance     = std::make_shared<NiceMock<MockFileStorage>>();
 
         auto owned = new NiceMock<MockReadWriteAccessor>();
         rwRaw_ = owned;
@@ -625,7 +656,7 @@ protected:
         ON_CALL(*rwRaw_, SyncToFile())
             .WillByDefault(Return(ara::core::Result<void>()));
 
-        ON_CALL(*g_fsStub.fsInstance,
+        ON_CALL(*fsStub_.fsInstance,
                 OpenFileReadWrite(::testing::An<ara::core::StringView>(),
                                   ::testing::An<ara::per::OpenMode>()))
             .WillByDefault([this](ara::core::StringView, ara::per::OpenMode) {
@@ -646,10 +677,11 @@ protected:
             delete rwRaw_;
             rwRaw_ = nullptr;
         }
-        g_fsStub.fsInstance.reset();
+        fsStub_.fsInstance.reset();
+        s_fsStub = nullptr;
     }
 
-    MockFileStorage&        fsMock() { return *g_fsStub.fsInstance; }
+    MockFileStorage&        fsMock() { return *fsStub_.fsInstance; }
     MockReadWriteAccessor&  rwMock() { return *rwRaw_; }
 
     NiceMock<MockReadWriteAccessor>* rwRaw_{nullptr};
@@ -673,7 +705,7 @@ TEST_F(WriteToFileTest, HappyPath_AllOperationsSucceed)
 /// TC-2: OpenFileStorage fails – WriteText and SyncToFile must NOT be called
 TEST_F(WriteToFileTest, OpenFileStorage_Fails_DoesNotProceed)
 {
-    g_fsStub.openShouldFail = true;
+    fsStub_.openShouldFail = true;
 
     EXPECT_CALL(rwMock(), WriteText(_)).Times(0);
     EXPECT_CALL(rwMock(), SyncToFile()).Times(0);
@@ -754,26 +786,30 @@ TEST_F(WriteToFileTest, OpenFileReadWrite_ReceivesCorrectArguments)
 class ReadFromDatabaseTest : public ::testing::Test
 {
 protected:
+    KvsStubState kvsStub_;
+
     void SetUp() override
     {
-        g_kvsStub.openShouldFail = false;
-        g_kvsStub.kvsInstance    = std::make_shared<NiceMock<MockKeyValueStorage>>();
+        s_kvsStub = &kvsStub_;
+        kvsStub_.openShouldFail = false;
+        kvsStub_.kvsInstance    = std::make_shared<NiceMock<MockKeyValueStorage>>();
 
         // Default: FetchValueFromRamtable returns an error so GetValue<T> fails.
         // ReadFromDatabase still returns true in that path — the key tests are
         // (a) return false only on OpenKeyValueStorage failure, and
         // (b) FetchValueFromRamtable is called with the correct key.
-        ON_CALL(*g_kvsStub.kvsInstance, FetchValueFromRamtable(_, _))
+        ON_CALL(*kvsStub_.kvsInstance, FetchValueFromRamtable(_, _))
             .WillByDefault(Return(ara::core::Result<ara::core::Vector<uint8_t>>::FromError(
                 ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure))));
     }
 
     void TearDown() override
     {
-        g_kvsStub.kvsInstance.reset();
+        kvsStub_.kvsInstance.reset();
+        s_kvsStub = nullptr;
     }
 
-    MockKeyValueStorage& mock() { return *g_kvsStub.kvsInstance; }
+    MockKeyValueStorage& mock() { return *kvsStub_.kvsInstance; }
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -783,7 +819,7 @@ protected:
 /// TC-1: OpenKeyValueStorage fails → returns false
 TEST_F(ReadFromDatabaseTest, OpenKeyValueStorage_Fails_ReturnsFalse)
 {
-    g_kvsStub.openShouldFail = true;
+    kvsStub_.openShouldFail = true;
 
     const bool result = ReadFromDatabase("DB1_R_PORT", "test_key");
 
@@ -816,7 +852,7 @@ TEST_F(ReadFromDatabaseTest, GetValue_CalledWithCorrectKey)
 /// TC-4: FetchValueFromRamtable is NOT called when OpenKeyValueStorage fails
 TEST_F(ReadFromDatabaseTest, FetchValueFromRamtable_NotCalled_WhenOpenFails)
 {
-    g_kvsStub.openShouldFail = true;
+    kvsStub_.openShouldFail = true;
 
     EXPECT_CALL(mock(), FetchValueFromRamtable(_, _)).Times(0);
 
@@ -844,7 +880,7 @@ TEST_F(ReadFromDatabaseTest, EmptyKey_OpenSucceeds_ReturnsTrue)
 /// TC-7: Return value is strictly false (not merely falsy) when OpenKVS fails
 TEST_F(ReadFromDatabaseTest, ReturnValue_IsFalse_OnOpenFailure)
 {
-    g_kvsStub.openShouldFail = true;
+    kvsStub_.openShouldFail = true;
 
     EXPECT_EQ(ReadFromDatabase("DB1_R_PORT", "any_key"), false);
 }

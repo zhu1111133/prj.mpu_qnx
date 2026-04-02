@@ -14,33 +14,15 @@
 //  Name: Umme Kulsoom
 //  Department: MS/EBS1-SWC
 //=============================================================================
-/// @file persistency_app.hpp
+/// @file persistency.hpp
 //-----------------------------------------------------------------------------
-/// @brief Declaration of the PersistencyApp class and related free functions
+/// @brief Declaration of the PersistencyApp class
 //-----------------------------------------------------------------------------
 
-#pragma once
+#ifndef PERSISTENCY_HPP
+#define PERSISTENCY_HPP
 
 #include <ara/core/string_view.h>
-
-// ---------------------------------------------------------------------------
-// Forward declarations of free functions called by PersistencyApp::Run()
-// (defined in persistency.cpp and linked into the test binary)
-// ---------------------------------------------------------------------------
-int WriteToDatabase(const ara::core::String& database,
-                    const ara::core::String& key,
-                    const ara::core::String& value);
-
-int UpdateSparePartNumber(const ara::core::String& database,
-                          const ara::core::String& sparePartNumber);
-
-void WriteToFile(ara::core::StringView shortName,
-                 ara::core::StringView filename,
-                 ara::core::StringView message,
-                 ara::per::OpenMode mode);
-
-bool ReadFromDatabase(ara::core::StringView database,
-                      ara::core::StringView key);
 
 // ---------------------------------------------------------------------------
 // PersistencyApp — declarations only.
@@ -60,3 +42,5 @@ public:
 };
 
 }  // namespace Executable
+
+#endif  // PERSISTENCY_HPP
