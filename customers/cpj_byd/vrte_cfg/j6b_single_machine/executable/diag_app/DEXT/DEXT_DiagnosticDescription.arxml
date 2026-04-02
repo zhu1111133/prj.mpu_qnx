@@ -464,6 +464,15 @@
                   </SECURITY-LEVEL-REFS>
                 </DIAGNOSTIC-ACCESS-PERMISSION>
                 <DIAGNOSTIC-ACCESS-PERMISSION>
+                  <SHORT-NAME>AP_Programming_L2</SHORT-NAME>
+                  <DIAGNOSTIC-SESSION-REFS>
+                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Programming</DIAGNOSTIC-SESSION-REF>
+                  </DIAGNOSTIC-SESSION-REFS>
+                  <SECURITY-LEVEL-REFS>
+                    <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_2_SecurityAccess</SECURITY-LEVEL-REF>
+                  </SECURITY-LEVEL-REFS>
+                </DIAGNOSTIC-ACCESS-PERMISSION>
+                <DIAGNOSTIC-ACCESS-PERMISSION>
                   <SHORT-NAME>AP_Programming_Extended_L2</SHORT-NAME>
                   <DIAGNOSTIC-SESSION-REFS>
                     <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Extended</DIAGNOSTIC-SESSION-REF>
