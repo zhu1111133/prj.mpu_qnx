@@ -72,15 +72,15 @@ steps:
   # for this first we need to roll out a version without using $(code_repo_name) to have a clean setup as agents internally remember the path
   # TODO: Remove workaround and uncomment checkout below -- also remove TODO in issue checker
 
-  - ${{ if ne(variables['Build.Reason'], 'PullRequest') }}:
-    - checkout: ${{ parameters.repo }}
-      clean: ${{ parameters.clean }}
-      lfs: ${{ parameters.lfs }}
-      path: ${{ parameters.path }}
-      submodules: ${{ parameters.submodules }}
-      # fetchFilter: tree:0  # WARNING: treeless checkout will break LFS
-      fetchDepth: ${{ parameters.fetchDepth }}
-      condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
+  #- ${{ if ne(variables['Build.Reason'], 'PullRequest') }}:
+  - checkout: ${{ parameters.repo }}
+    clean: ${{ parameters.clean }}
+    lfs: ${{ parameters.lfs }}
+    path: ${{ parameters.path }}
+    submodules: ${{ parameters.submodules }}
+    # fetchFilter: tree:0  # WARNING: treeless checkout will break LFS
+    fetchDepth: ${{ parameters.fetchDepth }}
+    condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
 
   - bash: |
       set -exo pipefail
