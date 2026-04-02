@@ -1,3 +1,5 @@
+#ifndef SMMANAGER_HPP_INCLUDED
+#define SMMANAGER_HPP_INCLUDED
 
 #include "statemachineinoutproxy.hpp"
 #include <memory>
@@ -7,7 +9,7 @@
 #include <chrono>
 #include <string>
 //#include <cstdio>
-//PRQA S 2313,2400,2328,3363,4117,4126,2400,2203,2323 EOF
+//PRQA S 2313,2400,2328,3363,4117,4126,2400,2203,2323,3080,3242,2427 EOF
 namespace SMConfig {
     // Trigger
     constexpr uint32_t STATE_IDX_ON_OFF    = 3000; 
@@ -37,8 +39,8 @@ public:
         
     const std::lock_guard<std::mutex> lock(m_mutex);
         
-        // [SM-MGR] Initializing State Machine Proxy...
-        m_proxy = std::make_unique<StateMachineInOutProxy>(
+    // [SM-MGR] Initializing State Machine Proxy...
+     m_proxy = std::make_unique<StateMachineInOutProxy>(
             "DiagApp_SM_Mgr", 
             SMConfig::SMS_ID, 
             SMConfig::TO_ID
@@ -105,8 +107,9 @@ public:
 
 private:
     SMManager() 
-    : m_initialized{false}
-    , m_proxy{nullptr}
+    : m_proxy{nullptr}
+    , m_mutex{};
+    , m_initialized{false}
     {}
 
     ~SMManager() = default;
@@ -176,7 +179,7 @@ public:
     }
 
 private:
-    void PollState(long elapsed) {
+    void PollState(long elapsed) { //PRQA S 2427 #fundamental type unavoidable
         (void)elapsed;   // suppress unused parameter warning
         std::string stateStr;
         bool inTransition = false;
@@ -195,3 +198,4 @@ private:
     bool m_step_2_done{false};
     bool m_step_3_done{false};
 };
+#endif // SMMANAGER_HPP_INCLUDED

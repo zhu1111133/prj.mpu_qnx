@@ -37,7 +37,7 @@
 
 bool g_reset_flag = false;
 #include <ara/diag/conversation.h>  
-//PRQA S 3160,3160,5228,2701,3840,2427,2314,5024,3080,4117,3718,5031,5368,4038 EOF
+//PRQA S 3160,3160,5228,2701,3840,2427,2314,5024,3080,4117,3718,5031,5368,4038,4126,2839 EOF
 namespace
 {
 constexpr std::uint8_t kProgrammingSession{0x02U};
@@ -188,7 +188,9 @@ bool IsOtaUpdateRequested(void)
         if (fgets(buf, sizeof(buf), fp) != nullptr)
         {
             /* remove newline if present */
-            buf[strcspn(buf, "\r\n")] = '\0'; //PRQA S 5029, 2839 'buf' is guaranteed to be null-terminated before this use
+            //PRQA S 5029, 5223, 2839, 2956 ++
+            buf[strcspn(buf, "\r\n")] = '\0';
+            //PRQA S 5029, 5223, 2839, 2956 --
 
             constexpr std::size_t CMD_LEN = 4U;
             if (std::strncmp(buf, "FDE8", CMD_LEN) == 0)

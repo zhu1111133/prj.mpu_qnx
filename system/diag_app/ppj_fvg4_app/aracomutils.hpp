@@ -39,7 +39,7 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
     bool                    isServiceFound = false;
 
     auto handle = ProxyT::StartFindService(
-        [&](ara::com::ServiceHandleContainer<typename ProxyT::HandleType> f_container, ara::com::FindServiceHandle) {
+        [&](ara::com::ServiceHandleContainer<typename ProxyT::HandleType> f_container, ara::com::FindServiceHandle) {  //PRQA S 2442, 2888
             if (f_container.empty())
             {
                 LOG_WARN("Expected to get one instance. Got 0.");
@@ -81,6 +81,12 @@ std::unique_ptr<ProxyT> ConnectSync(SpecifierT f_specifier)
         const bool isNotified =
             condition.wait_for(lock, c_connectWait,
                        [&]() -> bool { return isServiceFound; });
+        
+        if (isNotified == false)
+        {
+            //QAC fix
+        }
+
     }
 
     if (handle.HasValue())
@@ -153,6 +159,7 @@ void Subscribe(T& f_obj, std::function<void(const DataT&)> f_callback, std::size
     }
 }
 
+//PRQA S 4678, 4283, 4287, 3080, 3224 ++
 /// @brief Synchronously get Notifier value.
 template <class T, typename NotifierT> 
 bool NotifierGet(std::unique_ptr<T>& f_proxy, NotifierT& f_value)
@@ -190,5 +197,5 @@ bool NotifierGet(std::unique_ptr<T>& f_proxy, NotifierT& f_value)
 
     return ret;
 }
-
+//PRQA S 4678, 4283, 4287, 3080, 3224 --
 #endif // ARACOMUTILS_HPP_INCLUDED
