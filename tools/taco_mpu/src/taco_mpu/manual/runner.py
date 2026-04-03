@@ -1,5 +1,5 @@
 """
-   Copyright (C) 2025 Robert Bosch GmbH.
+   Copyright (C) 2025-2026 Robert Bosch GmbH.
    The reproduction, distribution and utilization of this file as well
    as the communication of its contents to others without express
    authorization is prohibited. Offenders will be held liable for the
@@ -11,6 +11,7 @@ import logging
 from pathlib import Path
 from typing import Any
 import taco
+import yaml
 
 
 class ManualRunnerABC(taco.das.DASRunnerABC):
@@ -23,7 +24,7 @@ class ManualRunnerABC(taco.das.DASRunnerABC):
         # Input parameters
         repo_root = Path(__file__).parents[5]
         self.needs_file_pipeline = Path(repo_root) / "needs.json"
-        self.needs_file_repo = Path(repo_root) / ".build/html/needs.json"
+        self.needs_file_repo = Path(repo_root) / ".build/needs.json"
         self.rst_directory = Path(repo_root) / "tools/taco_mpu/examples/rst"
         self.test_suite = Path(repo_root) / "test/test_management/test_suites"
 
