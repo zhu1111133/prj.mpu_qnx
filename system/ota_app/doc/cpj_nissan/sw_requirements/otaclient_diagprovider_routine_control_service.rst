@@ -287,3 +287,121 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x21 = Failure
                0x22 = Inprogress
 
+
+.. req-sw:: RoutineControl service for switch A/B bank (RID 02A2)
+   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_09
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a) Send 31 01 02 A2 01 (select Bank A)
+                                 - Expected positive response: 71 01 02 A2 20 01
+                              b) Send 31 01 02 A2 02 (select Bank B)
+                                 - Expected positive response: 71 01 02 A2 20 02
+                              c) If the boot chain set fails, expected response: 71 01 02 A2 21 XX
+   :da_cfr_index: Low
+
+   The SW shall send a positive response for the subfunction 01 (StartRoutine) with routine identifier 0x02A2,
+   allowing the tester to switch the active A/B flash bank. On success, the FOTA status shall transition to
+   SwitchInProgress (0x05). The routineInfo byte indicates the result and the bankNumber byte reflects the
+   active bank actually set.
+
+   The request and response message format is as below:
+
+   .. code-block:: text
+
+      e.g.:
+      Select Bank B:
+      Send: 31 01 02 A2 02
+      Recv: 71 01 02 A2 20 02
+
+      Request code:
+         | RC    | RCTP  | RID_HB | RID_LB | BN    |
+         | 31    | 01    | 02     | A2     | 01    |
+
+         Byte Description:
+            RC     - RoutineControl Request SID (0x31)
+            RCTP   - routineControlType / subFunction (0x01 = StartRoutine)
+            RID_HB - routineIdentifier high byte (0x02)
+            RID_LB - routineIdentifier low byte  (0xA2)
+            BN     - bankNumber (input bank to switch to)
+               0x01 = Bank A
+               0x02 = Bank B
+
+      Response code:
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    | BN    |
+         | 71    | 01    | 02     | A2     | 20    | 01    |
+
+         Byte Description:
+            RCPR   - RoutineControl Response SID (0x71)
+            RCTP   - routineControlType (0x01)
+            RID_HB - routineIdentifier high byte (0x02)
+            RID_LB - routineIdentifier low byte  (0xA2)
+            RI     - routineInfo (result of the switch request)
+               0x20 = Successful
+               0x21 = Failure
+               0x22 = Inprogress
+            BN     - bankNumber (active bank after the switch)
+               0x01 = Bank A
+               0x02 = Bank B
+
+
+.. req-sw:: RoutineControl service for set boot chain (RID C002)
+   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_10
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a) Send 31 01 C0 02 01 (select Bank A)
+                                 - Expected positive response: 71 01 C0 02 20
+                              b) Send 31 01 C0 02 02 (select Bank B)
+                                 - Expected positive response: 71 01 C0 02 20
+                              c) If the boot chain set fails, expected response: 71 01 C0 02 21
+   :da_cfr_index: Low
+
+   The SW shall send a positive response for the subfunction 01 (StartRoutine) with routine identifier 0xC002,
+   allowing the tester to set the active boot chain. The routineInfo byte indicates the result only;
+   the active bank after the operation is not reflected in the response.
+
+   The request and response message format is as below:
+
+   .. code-block:: text
+
+      e.g.:
+      Select Bank B:
+      Send: 31 01 C0 02 02
+      Recv: 71 01 C0 02 20
+
+      Request code:
+         | RC    | RCTP  | RID_HB | RID_LB | BN    |
+         | 31    | 01    | C0     | 02     | 01    |
+
+         Byte Description:
+            RC     - RoutineControl Request SID (0x31)
+            RCTP   - routineControlType / subFunction (0x01 = StartRoutine)
+            RID_HB - routineIdentifier high byte (0xC0)
+            RID_LB - routineIdentifier low byte  (0x02)
+            BN     - bankNumber (input bank to set)
+               0x01 = Bank A
+               0x02 = Bank B
+
+      Response code:
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    |
+         | 71    | 01    | C0     | 02     | 20    |
+
+         Byte Description:
+            RCPR   - RoutineControl Response SID (0x71)
+            RCTP   - routineControlType (0x01)
+            RID_HB - routineIdentifier high byte (0xC0)
+            RID_LB - routineIdentifier low byte  (0x02)
+            RI     - routineInfo (result of the set boot chain request)
+               0x20 = Successful
+               0x21 = Failure
+               0x22 = Inprogress
+
