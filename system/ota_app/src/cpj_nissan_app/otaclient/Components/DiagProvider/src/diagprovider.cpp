@@ -25,7 +25,10 @@
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
 #include "otapersistence.hpp"
+#include "hashHelper.hpp"
 #include <string>
+#include <algorithm>
+#include <cctype>
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
@@ -1353,13 +1356,43 @@ Future<RID_FF06_SelfCheck_StartAck> DiagProvider::diagRidFF06SelfCheckStart(cons
     Promise<RID_FF06_SelfCheck_StartAck> p;
     Future<RID_FF06_SelfCheck_StartAck> f = p.get_future();
 
-    // do something here then wait() 
-    // f.wait();
+    // Compute SHA256 of update.zip
+    bosch::bsw::swupdate::utl::HashHelper hashHelper(ota_paths::SW_PACKAGE_PATH,
+                                                     bosch::bsw::swupdate::utl::HashHelper::Algorithm::SHA256);
+    String computedHash = hashHelper.getHash();  // lowercase hex, 64 chars
+    std::transform(computedHash.begin(), computedHash.end(), computedHash.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
+    Log_Debug(m_paraRef.log) << "FF06 computed SHA256: " << computedHash;
 
-    // dummy set_value to ignore wait()
-    p.set_value(RID_FF06_SelfCheck_StartAck{RID_FF06_SelfCheck_StartAck::IndicatesType::Successful,
-                                            RID_FF06_SelfCheck_StartAck::SelfCheckResultType::Passed});
+    // Compare with stored FD01 digest
+    const String storedHash = OtaPersistence::getDidFd01Digest(m_paraRef.persistence, "");
+    Log_Debug(m_paraRef.log) << "FF06 stored FD01 digest: " << storedHash;
 
+    const bool isComputedHashValid = (computedHash.size() == 64U);
+    const bool isStoredHashValid = (storedHash.size() == 64U);
+
+    RID_FF06_SelfCheck_StartAck::IndicatesType indicate{RID_FF06_SelfCheck_StartAck::IndicatesType::Failure};
+    RID_FF06_SelfCheck_StartAck::SelfCheckResultType selfCheckResult{RID_FF06_SelfCheck_StartAck::SelfCheckResultType::Failed};
+
+    if (!isComputedHashValid || !isStoredHashValid) {
+        // 71 01 FF 06 21 01: file read/hash error or invalid persisted digest.
+        Log_Error(m_paraRef.log) << "FF06 self check error: invalid hash data. computedLen="
+                                 << computedHash.size() << ", storedLen=" << storedHash.size();
+    }
+    else if (computedHash == storedHash) {
+        // 71 01 FF 06 20 00: matched.
+        indicate = RID_FF06_SelfCheck_StartAck::IndicatesType::Successful;
+        selfCheckResult = RID_FF06_SelfCheck_StartAck::SelfCheckResultType::Passed;
+        Log_Info(m_paraRef.log) << "FF06 self check: matched (20 00)";
+    }
+    else {
+        // 71 01 FF 06 20 01: mismatch.
+        indicate = RID_FF06_SelfCheck_StartAck::IndicatesType::Successful;
+        selfCheckResult = RID_FF06_SelfCheck_StartAck::SelfCheckResultType::Failed;
+        Log_Info(m_paraRef.log) << "FF06 self check: mismatch (20 01)";
+    }
+
+    p.set_value(RID_FF06_SelfCheck_StartAck{indicate, selfCheckResult});
     return f;
 }
 
@@ -1370,7 +1403,7 @@ void DiagProvider::diagRidFF06SelfCheckRes(const Message& msg)
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
     const RID_FF06_SelfCheck_StartAck l_diagRidFF06SelfCheckStartAck{RID_FF06_SelfCheck_StartAck::IndicatesType::Successful,
-                                                                     RID_FF06_SelfCheck_StartAck::SelfCheckResultType::Passed};
+                                                                      RID_FF06_SelfCheck_StartAck::SelfCheckResultType::Passed};
     auto pr = safeMapAt(msg.getSeqId());
     auto* p = &ara::core::get<ara::core::Promise<RID_FF06_SelfCheck_StartAck, ara::core::ErrorCode>>(pr);  
 

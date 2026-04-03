@@ -1092,7 +1092,7 @@
                             <DATA-ELEMENTS>
                               <DIAGNOSTIC-DATA-ELEMENT>
                                 <SHORT-NAME>Routine_FF06_Start_Req_DDE_0</SHORT-NAME>
-                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <ARRAY-SIZE-SEMANTICS>VARIABLE-SIZE</ARRAY-SIZE-SEMANTICS>
                                 <MAX-NUMBER-OF-ELEMENTS>3</MAX-NUMBER-OF-ELEMENTS>
                                 <SW-DATA-DEF-PROPS>
                                   <SW-DATA-DEF-PROPS-VARIANTS>

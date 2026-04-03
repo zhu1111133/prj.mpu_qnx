@@ -405,3 +405,72 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x21 = Failure
                0x22 = Inprogress
 
+
+.. req-sw:: RoutineControl service for self check / digest verify (RID FF06)
+   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_11
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a) Write a valid 32-byte SHA-256 digest via 2E FD01, then send 31 01 FF 06
+                                 - Expected positive response: 71 01 FF 06 20 00 (hash matched)
+                              b) Write a wrong 32-byte value via 2E FD01 (does not match actual file), then send 31 01 FF 06
+                                 - Expected positive response: 71 01 FF 06 20 01 (hash mismatch)
+                              c) When SW_PACKAGE_PATH file is absent or unreadable, send 31 01 FF 06
+                                 - Expected positive response: 71 01 FF 06 21 01 (error / cannot compute)
+   :da_cfr_index: Low
+
+   The SW shall compute the SHA-256 hash of the software package file at ``SW_PACKAGE_PATH`` (``/ota/bsw/update.zip``)
+   using the Poco SHA2Engine library, convert the digest to a 64-character uppercase hex string, and compare it
+   with the value stored in persistence slot ``DID_FD01`` (written by service 2E FD01).
+
+   The computed hash shall be printed via Log_Debug for traceability.
+
+   The two-byte result field in the response encodes both the operation outcome and the comparison result:
+   a ``routineInfo`` byte (0x20 = operation succeeded, 0x21 = operation failed / error) and a ``result`` byte
+   (0x00 = matched, 0x01 = not matched).
+
+   The request and response message format is as below:
+
+   .. code-block:: text
+
+      e.g.:
+      Hash matched:
+      Send: 31 01 FF 06
+      Recv: 71 01 FF 06 20 00
+
+      Request code:
+         | RC    | RCTP  | RID_HB | RID_LB |
+         | 31    | 01    | FF     | 06     |
+
+         Byte Description:
+            RC     - RoutineControl Request SID (0x31)
+            RCTP   - routineControlType / subFunction (0x01 = StartRoutine)
+            RID_HB - routineIdentifier high byte (0xFF)
+            RID_LB - routineIdentifier low byte  (0x06)
+
+      Response code:
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    | RS    |
+         | 71    | 01    | FF     | 06     | 20    | 00    |
+
+         Byte Description:
+            RCPR   - RoutineControl Response SID (0x71)
+            RCTP   - routineControlType (0x01)
+            RID_HB - routineIdentifier high byte (0xFF)
+            RID_LB - routineIdentifier low byte  (0x06)
+            RI     - routineInfo (operation outcome)
+               0x20 = Successful (hash computed and compared without error)
+               0x21 = Failure    (file unreadable, hash empty, or stored digest invalid)
+            RS     - result (comparison result, valid only when RI = 0x20)
+               0x00 = Passed  (computed SHA-256 matches DID_FD01 stored digest)
+               0x01 = Failed  (computed SHA-256 does NOT match DID_FD01 stored digest)
+
+      Implementation note:
+         - SHA-256 is computed with Poco::SHA2Engine256 via Poco::DigestStream and Poco::FileInputStream.
+         - The digest is converted to 64 uppercase hex characters before comparison.
+         - The stored digest in slot "DID_FD01" is also a 64-character uppercase hex string written by 2E FD01.
+         - If RI = 0x21, RS is always 0x01 (error sentinel).
+
